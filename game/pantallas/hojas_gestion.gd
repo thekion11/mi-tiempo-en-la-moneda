@@ -133,6 +133,11 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
 	accesos.add_child(inf)
 	c.add_child(accesos)
+	var hito := Hitos.texto(motor)  # #37: próximo hito del calendario (Cuenta Pública, Ley de Presupuestos, elecciones…)
+	if hito != "":
+		var lh := Tema.etiqueta(hito, 11, Tema.ORO, false, 600)
+		lh.name = "ProximoHito"
+		c.add_child(lh)
 	if not hay:
 		c.add_child(FilasUI.nota("El informe económico sale cada trimestre; el primero llega a las 13 semanas."))
 	if motor.estado.etapa != "gobierno":
@@ -197,6 +202,10 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 		bp.name = "AbrirFichaPersonaje"
 		bp.pressed.connect(func() -> void: capa.add_child(FichaPersonaje.crear(motor, avisar, cambio)))
 		col.add_child(bp)
+	var glo := Tema.boton_secundario("Glosario  ›", Tema.CREMA, 44)  # §FB #80 y #256: en el teléfono no hay menú de pausa
+	glo.name = "AbrirGlosario"
+	glo.pressed.connect(func() -> void: Glosario.abrir(capa, motor.catalogo_leyes))
+	col.add_child(glo)
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: árbol de habilidades; se compra entre gobiernos (pantalla final)
 		col.add_child(SeccionHabilidades.crear(motor, false))
 	return FilasUI.scroll(col)

@@ -6,6 +6,7 @@ signal continuar
 signal repetir
 
 var hay_guardado: bool = false
+var respaldo: Dictionary = {}  # #244: RespaldoGuardado.ofrecer(): el guardado está dañado y hay un respaldo sano
 var hay_ultima: bool = false  # hay una configuración previa (partido, afiliación y dificultad) para repetir
 var aviso: String = ""  # mensaje para el jugador (p. ej. guardado descartado)
 var datos: Dictionary = {}
@@ -51,7 +52,15 @@ func _ready() -> void:
 	n.text = "Nueva partida"
 	n.pressed.connect(func() -> void: nueva.emit())
 	col.add_child(n)
-	if hay_guardado:
+	if hay_guardado and not respaldo.is_empty():  # #244: en vez de «Continuar», la opción manual de restaurar el respaldo
+		col.add_child(Tema.etiqueta("Tu último guardado está dañado. Hay un respaldo del guardado anterior: puedes seguir desde ahí.", 12, Tema.CREMA))
+		var rr := Tema.boton("Restaurar respaldo", Tema.ORO, Tema.TINTA, 15, 50)
+		rr.name = "RestaurarRespaldo"
+		rr.pressed.connect(func() -> void:
+			RespaldoGuardado.restaurar(respaldo)
+			continuar.emit())
+		col.add_child(rr)
+	elif hay_guardado:
 		var c := Tema.boton("Continuar partida", Tema.PANEL, Tema.CREMA, 15, 50)
 		for e in ["normal", "hover"]:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
