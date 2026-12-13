@@ -88,7 +88,7 @@ func _correr() -> void:
 	var a1 := PantallaAjustes.new()
 	root.add_child(a1)
 	await _cuadros(3)
-	_check(_buscar(a1, "HSlider").is_empty() and _buscar(a1, "OptionButton").is_empty(), "fuera de Windows (Android) Ajustes no muestra la sección de escritorio")
+	_check(_buscar(a1, "HSlider").size() == 2 and _buscar(a1, "OptionButton").is_empty(), "fuera de Windows (Android) Ajustes muestra solo los volúmenes de música y efectos (§FB #203), sin ventana ni tamaño de interfaz")
 	a1.queue_free()
 	await _cuadros(2)
 	Disposicion.escritorio = true

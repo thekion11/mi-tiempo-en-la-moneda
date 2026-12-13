@@ -58,6 +58,7 @@ static func lineas(motor: MotorTurno) -> Array:
 		for p in pend.slice(0, 3):
 			t.append(String(p["texto"]))
 		out.append(Elenco.linea("asistente", "Te queda por hacer: %s." % ", ".join(t)))
+	out.append_array(Hitos.linea_asistente(motor))  # #37: «Próximo hito: faltan N semanas para…»
 	var hecho := carta_por_hecho(motor)
 	if hecho != "":
 		out.append(Elenco.linea("jefe_gabinete", hecho))

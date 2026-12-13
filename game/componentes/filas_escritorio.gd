@@ -27,15 +27,7 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 		AjustesEscritorio.guardar()
 		reescalar(filas.get_tree())
 		Feedback.sonar("toque")))
-	filas.add_child(_deslizador("Volumen de la música", AjustesEscritorio.musica, func(v: float) -> void:
-		AjustesEscritorio.musica = v
-		AjustesEscritorio.aplicar_volumenes()
-		AjustesEscritorio.guardar()))
-	filas.add_child(_deslizador("Volumen de los efectos", AjustesEscritorio.efectos, func(v: float) -> void:
-		AjustesEscritorio.efectos = v
-		AjustesEscritorio.aplicar_volumenes()
-		AjustesEscritorio.guardar()
-		Feedback.sonar("toque")))
+	volumenes(filas)
 	var abrir := Tema.boton("Abrir la carpeta de guardados", Tema.PANEL, Tema.TEXTO, 14, 48)
 	abrir.pressed.connect(AjustesEscritorio.abrir_carpeta_de_guardados)
 	filas.add_child(abrir)
@@ -59,6 +51,19 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 		if al_borrar.is_valid():
 			al_borrar.call())
 	filas.add_child(borrar)
+
+
+## Deslizadores de volumen de la música y de los efectos (Windows y, desde §FB #203, Android). Guardan al moverse.
+static func volumenes(filas: VBoxContainer) -> void:
+	filas.add_child(_deslizador("Volumen de la música", AjustesEscritorio.musica, func(v: float) -> void:
+		AjustesEscritorio.musica = v
+		AjustesEscritorio.aplicar_volumenes()
+		AjustesEscritorio.guardar()))
+	filas.add_child(_deslizador("Volumen de los efectos", AjustesEscritorio.efectos, func(v: float) -> void:
+		AjustesEscritorio.efectos = v
+		AjustesEscritorio.aplicar_volumenes()
+		AjustesEscritorio.guardar()
+		Feedback.sonar("toque")))
 
 
 ## Vuelve a calcular el lienzo lógico con el tamaño de interfaz elegido (en headless las pruebas fijan el lienzo a mano).
@@ -86,14 +91,16 @@ static func _selector(titulo: String, nombres: Array, actual: int, al_elegir: Ca
 
 
 static func _deslizador(titulo: String, valor: float, al_cambiar: Callable) -> Control:
+	## Windows: rótulo, deslizador y porcentaje en una fila. Teléfono (#203): el rótulo arriba y el deslizador a todo el ancho debajo.
 	var fila := HBoxContainer.new()
 	fila.custom_minimum_size = Vector2(0, 48)
 	var rot := Tema.etiqueta(titulo, 14, Tema.TEXTO)
 	rot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fila.add_child(rot)
 	var pct := Tema.etiqueta(Tema.pct_frac(valor), 13, Tema.TEXTO_SUAVE)
 	pct.custom_minimum_size = Vector2(52, 0)
+	pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var s := HSlider.new()
+	s.name = "Deslizador"
 	s.min_value = 0.0
 	s.max_value = 1.0
 	s.step = 0.05
@@ -102,6 +109,17 @@ static func _deslizador(titulo: String, valor: float, al_cambiar: Callable) -> C
 	s.value_changed.connect(func(v: float) -> void:
 		pct.text = Tema.pct_frac(v)
 		al_cambiar.call(v))
+	if not Disposicion.escritorio:
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 0)
+		v.add_child(rot)
+		s.custom_minimum_size.x = 0.0
+		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fila.add_child(s)
+		fila.add_child(pct)
+		v.add_child(fila)
+		return v
+	fila.add_child(rot)
 	fila.add_child(s)
 	fila.add_child(pct)
 	return fila

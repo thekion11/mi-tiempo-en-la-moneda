@@ -12,6 +12,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var p := motor.presupuesto.panel()
 	var col := FilasUI.col(8)
 	if motor.estado.etapa == "gobierno":
+		col.add_child(ResumenPresupuesto.crear(motor, float(p["gastado_anio"])))  # §FB #166, #167 y #169: total en US$, barras por partida y regla fiscal
 		col.add_child(SeccionLeyPresupuestos.crear(motor, avisar, al_cambio))  # Ley de Presupuestos anual (sistemas v3, G)
 		col.add_child(SeccionSubsidios.crear(motor, avisar, al_cambio))  # gasto permanente en subsidios (sistemas v3, E)
 	col.add_child(Tema.etiqueta("Presupuesto extra a ministerios", 15, Tema.TEXTO, true))
@@ -113,6 +114,8 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 					elegidas.erase(String(c["carta_id"])))
 			v.add_child(chk)
 	var respuesta := Tema.etiqueta("", 11, Tema.ORO, false, 600)
+	var confirmar := FilasUI.col(0)  # aquí aparece la confirmación del #173
+	confirmar.name = "ZonaConfirmar"
 	var niveles := HBoxContainer.new()  # pequeño / medio / grande en una fila compacta (revisión del usuario del 30-nov-2026)
 	niveles.add_theme_constant_override("separation", 6)
 	v.add_child(Tema.etiqueta("Elige el refuerzo:", 11, Tema.TEXTO_SUAVE))
@@ -124,7 +127,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 1.0  # las tres comparten el ancho
-		b.pressed.connect(func() -> void:
+		var asignar := func() -> void:
 			var r := motor.presupuesto.asignar(slot, String(nivel), elegidas)
 			if not bool(r.get("ok", false)):
 				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel."))]  # la alternativa siempre (#174)
@@ -132,7 +135,15 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 			Feedback.sonar("decision")
 			_abierto = slot
 			avisar.call("%s: %s por %d semanas; responde a tus prioridades en un %s." % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
-			al_cambio.call())
+			al_cambio.call()
+		b.pressed.connect(func() -> void:
+			for h in confirmar.get_children():
+				h.queue_free()
+			if ResumenPresupuesto.requiere_confirmar(motor.catalogo_leyes, float(p["fiscal"]), float(n["fiscal"])):  # #173: confirmar con el valor proyectado
+				confirmar.add_child(ResumenPresupuesto.confirmacion(motor.catalogo_leyes, float(p["fiscal"]), float(n["fiscal"]), asignar))
+				return
+			asignar.call())
 		niveles.add_child(b)
+	v.add_child(confirmar)
 	v.add_child(respuesta)
 	return v

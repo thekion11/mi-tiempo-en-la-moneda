@@ -27,8 +27,8 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	hoja.set_anchors_preset(Control.PRESET_CENTER)
 	hoja.offset_left = -210.0
 	hoja.offset_right = 210.0
-	hoja.offset_top = -228.0
-	hoja.offset_bottom = 228.0
+	hoja.offset_top = -258.0
+	hoja.offset_bottom = 258.0
 	hoja.grow_vertical = Control.GROW_DIRECTION_BOTH
 	raiz.add_child(hoja)
 	var v := VBoxContainer.new()
@@ -52,6 +52,10 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	avisos.name = "PausaAvisos"
 	avisos.pressed.connect(func() -> void: _ver_avisos(raiz, cerrar))
 	v.add_child(avisos)
+	var glo := Tema.boton("Glosario", Tema.PANEL, Tema.TEXTO, 15, 50)  # §FB #80 y #256: términos y siglas del juego
+	glo.name = "PausaGlosario"
+	glo.pressed.connect(func() -> void: Glosario.abrir(raiz, motor.catalogo_leyes if motor != null else {}))
+	v.add_child(glo)
 	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
 	pj.name = "PausaPersonaje"
 	pj.pressed.connect(func() -> void: al_personaje.call(raiz))

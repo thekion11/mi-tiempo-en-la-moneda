@@ -63,12 +63,18 @@ func _ready() -> void:
 			Ajustes.guardar()
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
+	if not Disposicion.escritorio:  # §FB #203: en Android, volumen de música y de efectos por separado (en Windows van en la columna «Escritorio»)
+		FilasEscritorio.volumenes(filas)
 	filas.add_child(FilasOpciones.tamano_letra())
 	filas.add_child(Tema.etiqueta("El tamaño de letra se aplica al abrir cada pantalla. Ahorro de batería: menos cuadros por segundo y sin animaciones decorativas. Letra para dislexia: Atkinson Hyperlegible. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja. Mostrar todo: sin la entrada gradual, todas las pestañas desde la primera semana. Modo simple: oculta Mundo, Empresas, Ciencia, Fondos e Instituciones; la partida sigue igual.", 11, Tema.TEXTO_SUAVE))
 	var rep := Tema.boton(TXT_REPETIR, Tema.PANEL, Tema.TEXTO, 14, 52)
 	rep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rep.pressed.connect(_repetir_tutorial)
 	filas.add_child(rep)
+	var glo := Tema.boton("Glosario", Tema.PANEL, Tema.TEXTO, 14, 52)  # §FB #80 y #256
+	glo.name = "AjustesGlosario"
+	glo.pressed.connect(func() -> void: Glosario.abrir(self))
+	filas.add_child(glo)
 	filas.add_child(Metricas.filas(func(t: String) -> void: _aviso.mostrar(t)))  # §DY: explicación, copiar y borrar
 	filas.add_child(FilasOpciones.ranuras(func() -> void: _ranura_cambiada = true))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida

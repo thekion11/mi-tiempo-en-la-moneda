@@ -4241,7 +4241,9 @@
           ]
         }
       ]
-    }
+    },
+    "margen_aviso_fiscal": 5.0,
+    "nota_aviso_fiscal": "§FB (#173, MEJORAS_PRUEBA_03DIC): antes de asignar un refuerzo, la hoja Hacienda pide confirmar con el valor proyectado si la caja fiscal quedaría bajo dinamica.fiscal_critico + margen_aviso_fiscal (zona en que la aprobación empieza a caer). Solo interfaz; no cambia la simulación."
   },
   "piso_ideologico": {
     "nota": "D-BW (27-nov-2026, pedido del usuario): núcleo duro. La aprobación de cada región (y por lo tanto la nacional, su promedio ponderado por población) y el voto de cada región no bajan de su piso. piso_región = base + peso_distancia x (distancia al centro / distancia_max) + peso_escanos x (escaños propios / escanos_ref) + peso_coalicion x (satisfacción media de la coalición/100 x cohesión/100) + peso_afinidad x afinidad_región + bono_bastion (solo la región bastión), entre 0 y tope_region. afinidad_región (0..1) es ILUSTRATIVA y determinista: hash(semilla, región) fija una inclinación -1..1 que se compara con el eje económico del partido. El piso nacional (promedio ponderado) nunca pasa de tope_nacional (decisión del usuario del 27-nov: 20 %). Como la aprobación no baja del piso, la caída por crisis se mide sobre el piso: una semana cuenta como crisis si la aprobación es menor que max(dinamica.umbral_crisis_aprobacion, piso nacional + crisis_margen_sobre_piso); es decir, sostenerse en el piso durante semanas_crisis_para_caida semanas hace caer al gobierno. Cifras ilustrativas.",
@@ -4467,6 +4469,8 @@
     "titulo_evento": "Ley de Presupuestos",
     "texto_evento": "Hacienda debe ingresar el proyecto de Ley de Presupuestos al Congreso (Art. 67 CPR). Elige la orientación en Gabinete › Hacienda, antes de que venza el plazo de 60 días.",
     "hora_evento": "09:00",
+    "gasto_total_pib_pct": 25.0,
+    "nota_gasto_total": "§FB (#166 y #167, MEJORAS_PRUEBA_03DIC): gasto total del Gobierno Central del año en % del PIB, para mostrar el presupuesto en millones de dólares con unidad_fiscal (25 % del PIB ≈ US$82.500 M con 1 punto ≈ 0,1 % del PIB ≈ US$330 M). Orden de magnitud de Chile (gasto del Gobierno Central cercano a un cuarto del PIB, DIPRES); cifra ILUSTRATIVA, rotulada en pantalla. Solo interfaz.",
     "orden": ["expansivo", "neutro", "austero"],
     "orientaciones": {
       "expansivo": {"nombre": "Expansivo", "texto": "Más gasto: sube la aprobación y el crecimiento a corto plazo, baja la caja fiscal.", "efectos": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.5}], "economia": {"crecimiento": 0.2}},

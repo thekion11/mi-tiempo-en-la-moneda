@@ -178,7 +178,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
-	m.datos = datos
+	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
 	m.nueva.connect(mostrar_afiliacion)
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima)
@@ -344,7 +344,7 @@ func guardar() -> void:
 	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
-			guardar_instantanea()  # al cerrar la semana (~10 ms): continuar después no simula el historial
+			guardar_instantanea(); IndicadorGuardado.mostrar(self)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»
 	RegistroPrueba.anotar("accion", motor, _huella_datos)
 
 

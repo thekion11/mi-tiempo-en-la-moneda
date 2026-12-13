@@ -1,8 +1,8 @@
 class_name AjustesEscritorio
 extends RefCounted
-## Preferencias de la versión de escritorio (solo Windows; en Android no existen ni cambian nada): modo de ventana y volumen de la música y de los
-## efectos. Se guardan en user://ajustes_escritorio.json (aparte de Ajustes, para no tocar el formato de las preferencias del teléfono).
-## E3 de docs/PENDIENTES_USUARIO.md (aprobado por el usuario, 1-dic-2026).
+## Preferencias de la versión de escritorio: modo de ventana y volumen de la música y de los efectos. Se guardan en user://ajustes_escritorio.json
+## (aparte de Ajustes, para no tocar el formato de las preferencias del teléfono). E3 de docs/PENDIENTES_USUARIO.md (aprobado por el usuario, 1-dic-2026).
+## §FB #203: los dos volúmenes valen también en Android (deslizadores en Ajustes); el modo de ventana y el tamaño de la interfaz, solo en Windows.
 
 const RUTA := "user://ajustes_escritorio.json"
 const BUS_EFECTOS := "Efectos"
@@ -93,14 +93,12 @@ static func poner_modo(nuevo: int) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
-## Al arrancar: carga lo guardado y lo aplica. Solo en Windows.
+## Al arrancar: carga lo guardado y lo aplica. Los volúmenes, en todas las plataformas (#203); el modo de ventana, solo en Windows.
 static func iniciar() -> void:
-	if not Disposicion.escritorio:
-		return
 	cargar()
 	asegurar_bus_efectos()
 	aplicar_volumenes()
-	if modo != MODO_VENTANA:
+	if Disposicion.escritorio and modo != MODO_VENTANA:
 		poner_modo(modo)
 
 
