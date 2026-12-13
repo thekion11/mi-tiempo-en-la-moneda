@@ -1,0 +1,41 @@
+class_name EventoDia
+extends RefCounted
+## Abre la hoja de un evento de la cola de la pantalla del día (separado de PantallaDia, que está en su tope de 450
+## líneas). Evento regional (§FB, mejoras #59 y #33): la hoja ofrece «Ir a la región» y, cuando la cola se vacía, la
+## región late en el mapa. La cola sigue siendo la de PantallaDia: al cerrar la hoja se llama a _siguiente_evento.
+
+
+static func abrir(d: PantallaDia, ev: Dictionary) -> void:
+	Feedback.sonar("evento")
+	var reg := CapasMapa.region_de_evento(ev)
+	var nombre := ""
+	for r in d.datos["regiones"]:
+		if String(r["id"]) == reg:
+			nombre = String(r["nombre"]).split(" y ")[0].trim_suffix(" de Santiago")  # «Magallanes», «Arica», «Metropolitana»
+	if nombre == "":
+		reg = ""  # un lugar que no es una región del mapa: el evento se trata como nacional
+	else:
+		d.set_meta("region_evento", reg)  # late en el mapa cuando ya no quede otra hoja encima
+	var seguir := func() -> void:
+		if d._cola_eventos.is_empty() and d.has_meta("region_evento"):
+			CapasMapa.pulsar(d._mapa, String(d.get_meta("region_evento")))
+			d.remove_meta("region_evento")
+		d._siguiente_evento()
+	var ir := Callable()
+	if reg != "":
+		ir = func() -> void: ir_a_region(d, reg)
+	d._capa.add_child(OverlaysDia.evento(ev, seguir, d.motor.catalogo_leyes["congreso"]["nombres"], d.motor.estado.dia_actual,
+			func(i: int) -> void:
+				var a := d.motor.estado.indicadores.duplicate()
+				Feedback.sonar("decision")
+				d._avisar(Barras.texto_decision(d.motor.eventos.decidir(String(ev["id"]), i), a, d.motor.estado.indicadores))
+				d._refrescar(), ir, nombre))
+
+
+static func ir_a_region(d: PantallaDia, reg: String) -> void:
+	## El mismo camino que elegir la región en el riel: la elige, vuelve a la pestaña Mapa si hace falta y acerca el mapa.
+	if d._panel_actual != "mapa":
+		d._abrir_panel("mapa")
+	d._on_region(reg)
+	d._mapa.acercar_a(reg)
+	CapasMapa.pulsar(d._mapa, reg)

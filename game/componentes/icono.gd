@@ -2,7 +2,7 @@ class_name Icono
 extends Control
 ## Íconos de línea vectoriales (sin emojis). Se dibujan en un cuadrado de `size`.
 
-const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital"]
+const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela"]
 ## Capital político (decisión del usuario del 30-nov-2026): una columna con su capitel, relleno, para no confundirlo con el
 ## rayo de los movimientos. Rectángulos [x, y, ancho, alto] y círculos [x, y, radio] en la cuadrícula de 24.
 const CAPITAL_RECTS := [[4.0, 3.5, 16.0, 2.6], [7.5, 7.6, 9.0, 1.6], [8.4, 9.2, 7.2, 9.0], [6.0, 18.2, 12.0, 1.6], [4.5, 19.8, 15.0, 2.2]]
@@ -48,9 +48,30 @@ func _draw() -> void:
 		_encargar(clave, k)
 
 
-func _encargar(clave: String, k: float) -> void:
+static func dibujar_en(ci: CanvasItem, p_tipo: String, p_color: Color, r: Rect2) -> void:
+	## El ícono dentro de otro lienzo (p. ej. la capa viva del mapa, §FB #128): desde la textura en caché si ya existe
+	## (un solo rectángulo por cuadro); si no, en vectores, y la encarga para los cuadros siguientes.
+	var k := clampf(ci.get_viewport().get_final_transform().get_scale().x, 1.0, 4.0) if ci.is_inside_tree() else 1.0
+	var clave := "%s|%s|%s|%d|%d|%.2f" % [p_tipo, p_color.to_html(), false, roundi(r.size.x), roundi(r.size.y), k]
+	var tex: Texture2D = _cache_tex.get(clave, null)
+	if tex != null:
+		ci.draw_texture_rect(tex, r, false)
+		return
+	var i := Icono.new()  # sin árbol: solo presta sus datos
+	i.tipo = p_tipo
+	i.color = p_color
+	i.size = r.size
+	i._trazar(ci, r.size, r.position)
+	if ci.is_inside_tree() and DisplayServer.get_name() != "headless":
+		i._encargar(clave, k, ci)
+	i.free()
+
+
+func _encargar(clave: String, k: float, quien: CanvasItem = null) -> void:
+	## Pinta el ícono una vez en una textura; al terminar repinta a `quien` (el propio ícono si no se indica).
+	var arbol := (quien if quien != null else self).get_tree()
 	if _encargos.has(clave):
-		(_encargos[clave]["esperan"] as Array).append(weakref(self))
+		(_encargos[clave]["esperan"] as Array).append(weakref(quien if quien != null else self))
 		return
 	var vp := SubViewport.new()
 	vp.disable_3d = true
@@ -73,8 +94,8 @@ func _encargar(clave: String, k: float) -> void:
 		i._trazar(lienzo, tam)
 		i.free())
 	vp.add_child(lienzo)
-	_encargos[clave] = {"vp": vp, "esperan": [weakref(self)]}
-	get_tree().root.add_child.call_deferred(vp)
+	_encargos[clave] = {"vp": vp, "esperan": [weakref(quien if quien != null else self)]}
+	arbol.root.add_child.call_deferred(vp)
 	RenderingServer.frame_post_draw.connect(func() -> void: Icono._recoger(clave), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 
 
@@ -105,14 +126,14 @@ static func _recoger(clave: String) -> void:
 				img.set_pixel(x, y, Color(px.r / px.a, px.g / px.a, px.b / px.a, px.a))
 	_cache_tex[clave] = ImageTexture.create_from_image(img)
 	for w in e["esperan"]:
-		var i: Icono = (w as WeakRef).get_ref()
+		var i: Variant = (w as WeakRef).get_ref()
 		if i != null and is_instance_valid(i):
-			i.queue_redraw()
+			(i as CanvasItem).queue_redraw()
 
 
-func _trazar(ci: CanvasItem, tam: Vector2) -> void:
+func _trazar(ci: CanvasItem, tam: Vector2, desde: Vector2 = Vector2.ZERO) -> void:
 	var s := minf(tam.x, tam.y)
-	var o := (tam - Vector2(s, s)) * 0.5
+	var o := desde + (tam - Vector2(s, s)) * 0.5
 	var u := s / 24.0
 	var w := maxf(1.3, s * TRAZO_POR_LADO)  # mismo peso visual en todos los tamaños
 	var P := func(x: float, y: float) -> Vector2: return o + Vector2(x, y) * u
@@ -196,6 +217,13 @@ func _trazar(ci: CanvasItem, tam: Vector2) -> void:
 			ci.draw_rect(Rect2(P.call(6, 3), Vector2(12, 18) * u), color, false, w, true)
 			ci.draw_line(P.call(9, 8), P.call(15, 8), color, w, true)
 			ci.draw_line(P.call(9, 12), P.call(15, 12), color, w, true)
+		"salud":  # obra de salud (hospital, CESFAM): cruz llena (§FB #128)
+			ci.draw_rect(Rect2(P.call(9.5, 4), Vector2(5, 16) * u), color)
+			ci.draw_rect(Rect2(P.call(4, 9.5), Vector2(16, 5) * u), color)
+		"escuela":  # obra de educación (escuela, liceo): libro abierto (§FB #128)
+			ci.draw_polyline(PackedVector2Array([P.call(12, 7), P.call(7, 5), P.call(3, 6), P.call(3, 19), P.call(7, 18), P.call(12, 20)]), color, w, true)
+			ci.draw_polyline(PackedVector2Array([P.call(12, 7), P.call(17, 5), P.call(21, 6), P.call(21, 19), P.call(17, 18), P.call(12, 20)]), color, w, true)
+			ci.draw_line(P.call(12, 7), P.call(12, 20), color, w, true)
 
 
 static func textura_capital(p_color: Color, lado: int = 18) -> ImageTexture:
