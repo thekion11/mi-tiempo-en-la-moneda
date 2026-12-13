@@ -89,6 +89,7 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	col.add_child(cuerpo)
 	_armar(cuerpo, cual, capa, motor, avisar, cambio)
 	Movimiento.aparecer(col)
+	PrimeraVez.panel(capa, "hoja_" + cual, Despacho.nombre_ministro(motor, "hacienda") if cual == "hacienda" else "")  # #81: ayuda de primera vez
 	return capa
 
 

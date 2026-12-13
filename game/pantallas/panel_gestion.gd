@@ -106,6 +106,7 @@ func _pintar() -> void:
 			c = _gabinete()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_zona.add_child(c)
+	PrimeraVez.panel(self, pestana)  # #81: la primera vez en cada pestaña, su personaje dice para qué sirve
 
 
 func _gabinete() -> Control:

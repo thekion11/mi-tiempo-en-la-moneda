@@ -52,6 +52,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var semana := "Semana %d" % e.turno_actual
 	var mano := "tienes %s y %s en la mano" % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
 	out.append(Elenco.linea("asistente", "%s: %s%s." % [semana, mano, ", %d con estrella cumplen promesas de campaña" % promesas if promesas > 0 else ""]))
+	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
+	if sug != "":
+		out.append(Elenco.linea("asistente", sug))
 	var pend := Pendientes.lista(motor)
 	if not pend.is_empty():
 		var t: Array[String] = []

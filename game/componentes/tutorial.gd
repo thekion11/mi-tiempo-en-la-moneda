@@ -83,6 +83,8 @@ static func marcar_visto(p_clave: String = "") -> void:
 	for k in (CLAVES if p_clave == "" else [p_clave]):
 		d[k] = true
 	_escribir(d)
+	if p_clave == "":
+		PrimeraVez.marcar_todo()  # también la bienvenida y las ayudas de cada panel (#81, #84)
 
 
 static func reiniciar() -> void:
@@ -90,6 +92,7 @@ static func reiniciar() -> void:
 	var d := _prefs()
 	for k in CLAVES:
 		d.erase(k)
+	d.erase(PrimeraVez.PREF)  # la bienvenida y las ayudas de cada panel vuelven a salir (#81, #84)
 	_escribir(d)
 
 

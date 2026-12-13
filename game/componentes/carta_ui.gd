@@ -18,6 +18,7 @@ var costo: int = 0
 var elegida: bool = false
 var atenuada: bool = false
 var promesa: bool = false  # §FB: la carta cumple una promesa de campaña pendiente (estrella negra y plateada en el borde)
+var nueva: bool = false  # mejora #70: primera vez que la ves en tu mano (cinta roja «¡Nueva!» sobre la ilustración; PrimeraVez.cartas_nuevas)
 static var _shader: Shader
 var _arte: TextureRect
 var _sup: Control  # capa superior: gema y cinta por encima de la ilustración
@@ -120,6 +121,8 @@ func _dibujar_sup() -> void:
 	_sup.draw_style_box(CajasCompartidas.degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
 	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 	_gema_en(_sup, Vector2(21, 21), 14.0)
+	if nueva:
+		cinta_nueva(_sup, size)
 
 
 var _t0: int = -1  # pulsación sobre la carta elegida: su «segundo toque» cuenta al soltar (P10: mantener abre la ficha)
@@ -244,6 +247,8 @@ func _pintar(ci: CanvasItem) -> void:
 		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
 		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 		_gema_en(ci, Vector2(21, 21), 14.0)
+		if nueva:
+			cinta_nueva(ci, size)
 	var tam_tit := 12 if elegida else 11
 	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, tam_tit)
 	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tit[0],
@@ -261,6 +266,15 @@ func _pintar(ci: CanvasItem) -> void:
 		estrella_promesa(ci, Vector2(w - 11.0, h * 0.5 + 6.0), 10.0)
 	if atenuada:
 		ci.draw_style_box(CajasCompartidas.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
+
+
+static func cinta_nueva(ci: CanvasItem, tam: Vector2) -> void:
+	## Mejora #70: cinta roja «¡Nueva!» al pie izquierdo de la ilustración (no tapa la gema, la categoría ni la estrella de promesa).
+	var r := Rect2(5.0, 5.0 + tam.y * 0.5 - 19.0, 52.0, 16.0)
+	ci.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(Color.BLACK, 0.3))
+	ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 4), r)
+	ci.draw_rect(Rect2(r.position.x, r.position.y, 3.0, r.size.y), Tema.ORO)
+	ci.draw_string(Tema.fuente_texto(800), r.position + Vector2(3, 12.0), "¡Nueva!", HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 3.0, 10, Tema.CREMA)
 
 
 static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:
