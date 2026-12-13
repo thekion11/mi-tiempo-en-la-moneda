@@ -191,11 +191,13 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	var lugar := lugares_agrupados(est.mano)  # #158: el abanico agrupa por color de ministerio (solo el dibujo; el índice en la mano no cambia)
 	var previas := _pos_prev
 	_pos_prev = {}
+	var prom := ManoUI.promesas_pendientes(motor)
 	var k := 0
 	for i in orden:
 		var id := String(est.mano[i]["id"])
 		var c := CartaUI.new()
 		var costo := motor.costo_carta(est.mano[i], ministro)
+		c.promesa = prom.has(id)  # §FB: estrella de promesa de campaña
 		c.configurar(est.mano[i], costo)
 		c.elegida = i == sel
 		c.atenuada = i != sel or costo > est.pa_actual
@@ -244,3 +246,12 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 			tw.tween_property(c, "position", destino, 0.25)
 		if i == sel:
 			Movimiento.mecer(c, destino.y, 3.0, 0.8)  # la elegida se mece suave tras posarse; el resto queda quieta
+
+
+static func promesas_pendientes(p_motor: MotorTurno) -> Dictionary:
+	## Ids de cartas que cumplen una promesa de campaña aún pendiente (solo gobernando): {id: true}.
+	var r := {}
+	if p_motor.estado.etapa == "gobierno":
+		for p in p_motor.estado.promesas_pendientes():
+			r[String(p["carta_id"])] = true
+	return r

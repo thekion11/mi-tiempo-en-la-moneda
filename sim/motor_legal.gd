@@ -218,6 +218,15 @@ func corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
 	return {"aplica": true, "ratio": ratio, "mensaje": msg, "modo": corr["modo"]}
 
 
+func mayoria(estado: EstadoSimulacion) -> bool:
+	## §FB: ¿la bancada propia más los aliados que suelen apoyar superan la mitad en ambas cámaras?
+	for camara in [true, false]:
+		var c := composicion(estado, camara)
+		if (int(c["propios"]) + int(c["aliados"])) * 2 <= int(c["total"]):
+			return false
+	return true
+
+
 static func costo_fiscal(efectos: Array) -> float:
 	## Puntos de fiscal que consume un conjunto de efectos (la suma de sus deltas negativos de `fiscal`, sin escalar).
 	var c := 0.0

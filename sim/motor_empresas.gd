@@ -246,7 +246,9 @@ func actuar(accion: String, id: String, b: String = "") -> Dictionary:
 
 
 func reproducir(ent: Dictionary) -> void:
-	## Replay de una entrada «ext» del módulo empresas.
+	## Replay de una entrada «ext» del módulo empresas (la cola de decisiones, §FB, tiene sus propias entradas).
+	if m.mod.cola_empresas.reproducir(ent):
+		return
 	if bool(verificar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))["ok"]):
 		_ejecutar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))
 
@@ -257,6 +259,18 @@ func _ejecutar(accion: String, id: String, b: String) -> String:
 		m.estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
 		return t
 	return _aplicar(accion, id, b)
+
+
+func ejecutar_desde_cola(accion: String, id: String, b: String) -> String:
+	## Ejecuta una decisión ya verificada que estaba en la cola (§FB): no es una entrada del guardado, la reproduce el amanecer.
+	return _ejecutar(accion, id, b)
+
+
+func capitalizar(id: String) -> void:
+	## Una ley que crearía una empresa que ya existe la capitaliza (§FB): suma la capacidad de un aporte de capital, sin cobrar caja.
+	var s := estado_de(id)
+	s["cap"] = _crecer(float(s["cap"]), float(_acc()["potenciar"]["capacidad"]))
+	_guardar(id, s)
 
 
 func fijar_retiro(id: String, frac: float) -> void:

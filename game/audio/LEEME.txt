@@ -3,3 +3,5 @@ Efectos de sonido sintetizados para este proyecto (ondas senoidales y ruido, gen
 Musica ambiente (musica_campana, musica_gobierno, musica_oposicion, musica_tension, musica_eleccion, musica_fin .ogg): sintetizada para este proyecto con tools/audio/generar_musica.py (colchones de sierras filtradas, arpegios y golpes; bucles sin costura). Sin muestras de terceros.
 
 Efectos agregados el 9-dic-2026 (ley_aprobada, ley_rechazada, fanfarria, multitud): sintetizados con tools/audio/generar_sonidos.py, igual que los demas.
+
+Mas musica (13-dic-2026: musica_gobierno_2, musica_gobierno_3, musica_previa, musica_fiestas, musica_crisis_fiscal, musica_oposicion_2 .ogg): sintetizada para este proyecto con tools/audio/generar_musica_2.py (cuerda pulsada Karplus-Strong, marimba, flauta suave, palmas y maraca de ruido filtrado, mas los colchones y golpes de generar_musica.py; bucles sin costura de 43 a 52 s). Variantes de gobierno y de oposicion que rotan, etapa previa, aire de cueca en 6/8 para Fiestas Patrias y pista de crisis fiscal. Sin muestras de terceros: sin licencias externas.

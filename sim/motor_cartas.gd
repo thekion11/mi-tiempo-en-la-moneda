@@ -317,6 +317,8 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
 	else:
 		_m.fx.marcar_cumplida(String(carta["id"]))
+	if _m.estado.etapa == "gobierno" and _m.mod.empresas.prop.sector_de_carta(String(carta["id"])) != "":
+		_m.estado.registrar_accion("empresa_por_ley", {"carta": carta["id"], "texto": _m.mod.empresas.prop.crear_por_ley(String(carta["id"]))}, true)  # §FB
 
 
 func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String = "", custom: Dictionary = {}, nombres: Dictionary = {}) -> Dictionary:

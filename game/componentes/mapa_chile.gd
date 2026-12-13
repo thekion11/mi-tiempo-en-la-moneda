@@ -323,6 +323,11 @@ func poner_fiesta(f: String) -> void:
 		(_decor as MapaDecor).fiesta = f
 
 
+func ids_regiones() -> Array:
+	## Ids de las regiones dibujadas (para efectos que recorren el país, §FB).
+	return _banda_y.keys()
+
+
 func posicion_global(id: String) -> Vector2:
 	## Punto de la región en coordenadas de pantalla (destino de la carta que vuela).
 	return get_global_transform() * (_cam() * centro(id) if _banda_y.has(id) else size * 0.5)

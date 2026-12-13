@@ -45,7 +45,12 @@ func _asegurar() -> Dictionary:
 		for ind in _cfg()["indicadores"]:
 			v[String(ind["id"])] = float(ind["inicial"])
 		e.economia = {"semana": 0, "acum": [0.0, 0.0], "valores": v, "serie": [{"semana": 0, "valores": v.duplicate()}]}
-	return e.economia["valores"]
+	var vals: Dictionary = e.economia["valores"]
+	if vals.size() < (_cfg()["indicadores"] as Array).size():  # §FB: un estado armado con menos indicadores recibe los nuevos en su valor inicial
+		for ind in _cfg()["indicadores"]:
+			if not vals.has(String(ind["id"])):
+				vals[String(ind["id"])] = float(ind["inicial"])
+	return vals
 
 
 func _def(id: String) -> Dictionary:
@@ -59,6 +64,11 @@ func _def(id: String) -> Dictionary:
 
 func _visible(x: float, decimales: int) -> float:
 	return ("%.*f" % [decimales, x]).to_float()
+
+
+func tiene(id: String) -> bool:
+	## ¿Existe el indicador `id` en los datos? (§FB: los indicadores nuevos pueden faltar en datos viejos).
+	return not _def(id).is_empty()
 
 
 func valor(id: String) -> float:
@@ -121,7 +131,7 @@ func _preparar() -> void:
 		_rev.append(float(ind["reversion"]))
 		_ruido.append(float(ind["ruido"]))
 		_min.append(float(ind["min"]))
-		_max.append(float(ind["max"]))
+		_max.append(float(ind.get("max", INF)))  # §FB: sin «max» el indicador no tiene techo (dueño: «el crecimiento maximo del pib ... no deberian existir»)
 	for en in cfg["enlaces"]:
 		_enlaces.append([int(pos[String(en["de"])]), int(pos[String(en["a"])]), float(en["peso"])])
 	_p_apr.resize(_ids.size())
@@ -216,7 +226,7 @@ static func _proyectar(ind: Dictionary, x: float, base: float, semanas: int) -> 
 	var h := base if semanas <= 0 else float(semanas)
 	var esperado := float(ind["media"]) + (x - float(ind["media"])) * pow(1.0 - float(ind["reversion"]), h)
 	var banda := float(ind["banda"]) * sqrt(h / base)
-	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind["max"]), esperado + banda)}
+	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind.get("max", INF)), esperado + banda)}
 
 
 func informe(diferir: bool = false) -> Dictionary:

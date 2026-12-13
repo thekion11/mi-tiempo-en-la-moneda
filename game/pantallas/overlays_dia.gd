@@ -287,8 +287,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
 				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
-			if decide and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
-				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas
+			if decide and not al_decidir.is_valid() and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
+				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas (con decisión, lo dice cada carta, §FB)
 		else:
 			var i: int = estado["i"]
 			var voto: Dictionary = v["voto"]
@@ -305,21 +305,17 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				_consecuencias(cuerpo, ev, voto, v["tc"], nombres, paginas)
 		if ev.get("opciones", null) != null and al_decidir.is_valid():  # decisión del jugador: no gasta movimientos
 			var ops: Array = ev["opciones"]
+			cuerpo.add_child(_centrada("Elige una carta", 12, Tema.ORO, true))  # §FB: las opciones son cartas, no un formulario
 			for k in range(ops.size()):
-				var marcas: Array[String] = []
-				if ops[k].has("riesgo"):
-					marcas.append("con riesgo")
-				if ops[k].has("diferido") or ops[k].has("cadena"):
-					marcas.append("con efecto a futuro")
-				var ob := Tema.boton(String(ops[k]["texto"]) + (("\n" + " · ".join(marcas)) if not marcas.is_empty() else ""), Tema.ROJO if k == 0 else Tema.PANEL, Tema.TEXTO, 13, 56)
-				ob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				var ob := CartaOpcion.crear(ops[k], k, k == 0)
 				ob.pressed.connect(func() -> void:
 					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
 					estado.erase("armar")
 					al_decidir.call(k)
 					capa.queue_free()
 					al_continuar.call())
-				col.add_child(ob)
+				cuerpo.add_child(ob)
+			Movimiento.escalonar(cuerpo, 0.0, Movimiento.PASO, 24)
 			return
 		var b := Barras.boton_jugar()
 		b.custom_minimum_size = Vector2(0, 52)

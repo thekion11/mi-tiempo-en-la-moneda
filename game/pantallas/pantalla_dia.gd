@@ -117,7 +117,7 @@ func _refrescar() -> void:
 	var props: Dictionary = {}
 	for pid in est.propuestas_abiertas:
 		props[String(motor.catalogo_propuestas[pid].get("region", ""))] = true
-	_mapa.actualizar(est.aprobacion_regional, obras, props); _mapa.poner_fiesta(Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))))  # feriados en el mapa vivo (#112)
+	_mapa.actualizar(est.aprobacion_regional, obras, props); Ambiente.fiesta(_mapa, motor, Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))))  # feriados en el mapa vivo (#112)
 	Barras.actualizar_evento(_r, motor)
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
@@ -209,7 +209,7 @@ func _jugar() -> void:
 		_avisar(Razones.texto(r))
 		return
 	_leer_reposicion(n_reg)
-	var msg := "Carta jugada." if not r.get("previa", false) else "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)." % Tema.dec(float(r["sube"]))
+	var msg := ("«%s» en marcha." % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else "Carta jugada.") if not r.get("previa", false) else "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)." % Tema.dec(float(r["sube"]))
 	if r.get("promesa", false):
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
@@ -222,7 +222,7 @@ func _jugar() -> void:
 		msg = "Propuesta abierta en el Comité de Planificación."
 		_abrir_panel("comite")
 	elif r.get("proyecto") != null:
-		msg = "Proyecto ingresado al Congreso."
+		msg = "«%s» ingresó al Congreso: mira la votación en la pestaña Congreso." % String(vuelo.get("carta", {}).get("titulo", "El proyecto"))
 	elif r.get("corrector", {}).get("aplica", false):
 		msg = "Versión viable aplicada (%s)." % Tema.pct_frac(float(r["corrector"]["ratio"]))
 	var cambios := BarrasConsecuencia.mostrar(_capa, antes, motor.estado.indicadores)  # consecuencia visible de la carta: barras grandes un momento (estilo Reigns) y resumen corto
@@ -252,7 +252,7 @@ func _delegar() -> void:
 			_avisar(Razones.texto(r))
 			return
 		_leer_reposicion(n_reg)
-		_avisar("Polémica ministerial: pierdes aprobación y capital." if r["escandalo"] else ("El ministro falló: efecto reducido." if r["fallo"] else "Delegada: el ministro la ejecutó sin gastar movimientos."))
+		_avisar(Feedback.texto_delegacion(r))  # §FB: quién, qué carta y cuántas delegaciones quedan
 		accion_hecha.emit()
 		_refrescar()))
 
@@ -325,7 +325,7 @@ func _resolver_eleccion() -> void:
 
 func _siguiente_evento() -> void:
 	if _cola_eventos.is_empty() or Tutorial.abierto(_capa):  # con el tutorial abierto, esperan: su cierre llama de nuevo
-		return
+		AsistenteSemana.al_vaciar_cola(self, _cola_eventos.is_empty() and not Tutorial.abierto(_capa)); return  # §FB: resumen de la semana
 	var ev: Dictionary = _cola_eventos.pop_front()
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
 		_avisar(Barras.texto_consecuencia(ev))

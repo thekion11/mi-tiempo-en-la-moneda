@@ -45,7 +45,10 @@ static func flotante(padre: Control, texto: String, pos: Vector2, color: Color =
 	if not Movimiento.activo() or texto == "":  # mismo criterio que el resto (Ajustes, headless y pruebas forzadas)
 		return
 	var l := Tema.etiqueta(texto, 14, color, true)
-	l.position = pos
+	l.custom_minimum_size.x = minf(260.0, maxf(120.0, padre.size.x - pos.x - 12.0))  # sin ancho, el texto se partía letra por letra (auditoría 13-dic-2026)
+	l.add_theme_color_override("font_outline_color", Tema.OCEANO)
+	l.add_theme_constant_override("outline_size", 4)
+	l.position = Vector2(clampf(pos.x, 8.0, maxf(8.0, padre.size.x - l.custom_minimum_size.x - 8.0)), pos.y)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	padre.add_child(l)
 	var tw := l.create_tween().set_parallel(true)
@@ -86,3 +89,20 @@ static func sello(capa: Control, texto: String, color: Color = Tema.ORO) -> void
 	tw.chain().tween_property(l, "modulate:a", 0.0, 0.35)
 	tw.chain().tween_callback(l.queue_free)
 	vibrar(25)
+
+
+static func texto_delegacion(r: Dictionary) -> String:
+	## §FB (dueño, 12-dic-2026: «se deben mejorar las notificaciones, ser mas especificas»): aviso de una carta delegada con quién la ejecutó,
+	## qué carta era, cómo salió y cuántas delegaciones quedan esta semana.
+	var quien := String(r.get("ministro_alias", ""))
+	quien = quien if quien != "" else "El ministro"
+	var carta := " «%s»" % String(r["titulo_carta"]) if String(r.get("titulo_carta", "")) != "" else ""
+	var n := int(r.get("quedan_delegaciones", -1))
+	var quedan := "" if n < 0 else (" No te quedan delegaciones esta semana." if n == 0 else (" Te queda 1 delegación esta semana." if n == 1 else " Te quedan %d delegaciones esta semana." % n))
+	if bool(r.get("escandalo", false)):
+		return "Polémica ministerial: %s se enredó con%s. Pierdes aprobación y capital.%s" % [quien, carta, quedan]
+	if bool(r.get("anulada", false)):
+		return "%s no ejecutó%s: la carta se perdió.%s" % [quien, carta, quedan]
+	if bool(r.get("fallo", false)):
+		return "%s ejecutó%s a medias: efecto reducido.%s" % [quien, carta, quedan]
+	return "%s ejecutó%s sin gastar tus movimientos.%s" % [quien, carta, quedan]

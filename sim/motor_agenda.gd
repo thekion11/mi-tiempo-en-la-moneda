@@ -1,8 +1,7 @@
 class_name MotorAgenda
 extends RefCounted
 ## Agenda legislativa (BM): el gobierno presenta un proyecto de ley por su cuenta (mensaje del Ejecutivo) y se tramita por etapas con semanas reales:
-## primer trámite, segundo trámite, comisión mixta (si hay diferencias), Tribunal Constitucional (si hay recurso) y promulgación.
-## Las cifras (urgencias, límites, plazos) viven en data/leyes.json › agenda. Las cartas jugadas desde la mano siguen con su votación única (MotorCartas).
+## primer trámite, segundo trámite, comisión mixta (si hay diferencias), Tribunal Constitucional (si hay recurso) y promulgación. Las cifras (urgencias, límites, plazos) viven en data/leyes.json › agenda. Las cartas jugadas desde la mano siguen con su votación única (MotorCartas).
 
 const ETAPAS_VOTO := ["primer_tramite", "segundo_tramite"]
 const NOMBRES_ETAPA := {"primer_tramite": "Primer trámite", "segundo_tramite": "Segundo trámite", "comision_mixta": "Comisión mixta",
@@ -50,8 +49,8 @@ func _bloqueo_carta(carta: Dictionary) -> String:
 		return "no_es_ley"
 	if _en_agenda(String(carta["id"])) or _m.estado.proyectos_ley.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == String(carta["id"])):
 		return "ya_en_tramite"
-	if _m.estado.cartas_ejecutadas.has(String(carta["id"])):
-		return "ya_ejecutada"
+	if _m.estado.cartas_ejecutadas.has(String(carta["id"])): return "ya_ejecutada"
+	if _m.mod.empresas.prop.carta_repetida(String(carta["id"])): return "empresa_ya_existe"  # §FB
 	if _semana_rechazo(String(carta["id"])) > _m.eventos.semana_abs():
 		return "en_espera_tras_rechazo"
 	if not _m.carta_disponible(carta):
@@ -60,7 +59,8 @@ func _bloqueo_carta(carta: Dictionary) -> String:
 
 
 func _lleno() -> bool:
-	return m.estado.agenda.size() >= int(_cfg()["max_simultaneos"])  # solo la agenda cuenta: las leyes de la mano tienen su régimen y no deben anular el pedido «presentar leyes desde mi gobierno»
+	return m.estado.agenda.size() >= int(_cfg()["max_simultaneos"]) and not (bool(_cfg().get("sin_tope_con_mayoria", false)) and m.legal.mayoria(m.estado))  # solo la agenda cuenta: las leyes de la mano tienen su régimen; con mayoría no hay tope (§FB)
+
 
 
 func estado_agenda() -> Dictionary:
@@ -71,7 +71,7 @@ func estado_agenda() -> Dictionary:
 		razon = "solo_en_gobierno"
 	elif _lleno():
 		razon = "agenda_llena"
-	return {"en_tramite": _m.estado.agenda.size(), "maximo": int(_cfg()["max_simultaneos"]), "puede_presentar": razon == "", "razon": razon}
+	return {"en_tramite": _m.estado.agenda.size(), "maximo": -1 if bool(_cfg().get("sin_tope_con_mayoria", false)) and _m.legal.mayoria(_m.estado) else int(_cfg()["max_simultaneos"]), "puede_presentar": razon == "", "razon": razon}
 
 
 func _recargo(urg: Dictionary) -> float:

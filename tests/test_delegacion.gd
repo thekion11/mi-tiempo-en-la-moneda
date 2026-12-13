@@ -37,8 +37,9 @@ func _init() -> void:
 	var r1 := m.delegar_carta(0, String(est.gabinete[0]))
 	_check(bool(r1["ok"]) and int(r1["costo"]) == 0 and est.pa_actual == pa, "delegar no gasta movimientos")
 	_check(est.mano.size() == 5, "la mano se rellena tras delegar")
-	_check(bool(m.delegar_carta(0, String(est.gabinete[1]))["ok"]), "segunda delegación permitida")
-	_check(String(m.delegar_carta(0, String(est.gabinete[1]))["razon"]) == "limite_delegaciones", "la tercera supera el tope por turno")
+	for k in range(1, int(d["max_por_turno"])):  # §FB: 4 por semana (antes 2)
+		_check(bool(m.delegar_carta(0, String(est.gabinete[1]))["ok"]), "delegación %d permitida" % (k + 1))
+	_check(String(m.delegar_carta(0, String(est.gabinete[1])).get("razon", "")) == "limite_delegaciones", "la que sigue supera el tope por turno")
 	m.terminar_turno()
 	_check(est.delegadas_turno == 0, "las delegaciones se renuevan cada turno")
 	# la probabilidad de fallo sube con el riesgo de ejecución

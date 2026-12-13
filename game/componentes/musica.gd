@@ -2,13 +2,21 @@ class_name Musica
 extends RefCounted
 ## Música ambiente (dirección visual v4): una pista en bucle por etapa (campaña, gobierno, oposición) y una de
 ## tensión durante las votaciones del Congreso. Las pistas se funden entre sí en ~1,5 s con dos reproductores.
-## Pistas sintetizadas por tools/audio/generar_musica.py (sin muestras de terceros). Respeta Ajustes › Música y
-## Sonido; en headless no hace nada.
+## Pistas sintetizadas por tools/audio/generar_musica.py y generar_musica_2.py (sin muestras de terceros). Respeta
+## Ajustes › Música y Sonido; en headless no hace nada.
+## Más música (13-dic-2026): gobierno y oposición rotan entre variantes, la etapa previa tiene pista propia y hay dos
+## capas como la de tensión: Fiestas Patrias (fiestas) y caja fiscal en zona crítica (crisis_fiscal).
 
 const VOLUMEN := -17.0  # dB: debajo de los efectos (-6 dB)
 const FUNDIDO := 1.5
 const PISTAS := {"campana": "musica_campana", "gobierno": "musica_gobierno", "oposicion": "musica_oposicion", "tension": "musica_tension",
-	"eleccion": "musica_eleccion", "fin": "musica_fin"}  # eleccion y fin: ítem 201 (noche electoral y pantalla final)
+	"eleccion": "musica_eleccion", "fin": "musica_fin",  # eleccion y fin: ítem 201 (noche electoral y pantalla final)
+	"gobierno_2": "musica_gobierno_2", "gobierno_3": "musica_gobierno_3", "oposicion_2": "musica_oposicion_2",
+	"previa": "musica_previa", "fiestas": "musica_fiestas", "crisis_fiscal": "musica_crisis_fiscal"}
+const VARIANTES := {"gobierno": ["gobierno", "gobierno_2", "gobierno_3"], "oposicion": ["oposicion", "oposicion_2"]}
+const ROTACION := 150.0  # s: la etapa pasa a su siguiente variante en el primer llamado a etapa() tras este tiempo sonando
+const CAPAS := ["tension", "fiestas", "crisis_fiscal"]  # se ponen encima de la etapa; por prioridad, la primera manda
+const SIN_CAPAS := ["eleccion", "fin"]  # la noche electoral y el final no ceden a fiestas ni a la crisis fiscal
 const REALCE := 2.0  # dB: ítem 64, la banda sonora sube 2 dB en la semana de la elección (sobre el volumen que eligió el usuario)
 
 static var _a: AudioStreamPlayer
@@ -16,6 +24,11 @@ static var _b: AudioStreamPlayer
 static var _actual: String = ""  # pista que suena
 static var _base: String = ""  # pista de la etapa (vuelve aquí al terminar la tensión)
 static var _tension: int = 0  # capas de tensión abiertas (votaciones encadenadas)
+static var _fiestas := false  # Fiestas Patrias en curso
+static var _crisis := false  # caja fiscal en zona crítica
+static var _familia: String = ""  # etapa pedida («gobierno», «oposicion», …) de la que sale la variante en _base
+static var _variante: int = 0  # índice dentro de VARIANTES[_familia]; avanza solo, no se reinicia al volver a la etapa
+static var _desde_ms: int = 0  # cuándo empezó a sonar la variante actual (para ROTACION)
 static var _streams: Dictionary = {}
 static var _fundido: Tween  # fundido en curso: se corta si llega otro cambio, para que no peleen dos tweens por el volumen
 static var realzada := false  # semana de la elección (ítem 64)
@@ -74,12 +87,37 @@ static func _stream(pista: String) -> AudioStream:
 
 
 static func etapa(nombre: String, semana_eleccion: bool = false) -> void:
-	## Pista de la etapa: «campana», «gobierno», «oposicion», «eleccion» o «fin» (cualquier otra, gobierno).
+	## Pista de la etapa: «previa», «campana», «gobierno», «oposicion», «eleccion» o «fin» (cualquier otra, gobierno).
+	## Gobierno y oposición rotan entre sus variantes: si la actual ya sonó ROTACION s, este llamado pasa a la siguiente.
 	## semana_eleccion (ítem 64): la pista suena REALCE dB más alta mientras dure esa semana.
-	_base = nombre if PISTAS.has(nombre) and nombre != "tension" else "gobierno"
+	var familia := nombre if PISTAS.has(nombre) and not CAPAS.has(nombre) else "gobierno"
+	var ahora := Time.get_ticks_msec()
+	if familia != _familia:
+		_familia = familia
+		_desde_ms = ahora
+	elif VARIANTES.has(familia) and ahora - _desde_ms >= int(ROTACION * 1000.0):
+		_variante += 1
+		_desde_ms = ahora
+	_base = variante(familia, _variante)
 	realce(semana_eleccion)
-	if _tension == 0:
-		_poner(_base)
+	_poner(_elegida())
+
+
+static func variante(familia: String, indice: int) -> String:
+	## La pista de la familia para un índice (circular); las etapas sin variantes devuelven su propia pista.
+	var lista: Array = VARIANTES.get(familia, [familia])
+	return String(lista[posmod(indice, lista.size())])
+
+
+static func _elegida() -> String:
+	## Lo que debe sonar: la tensión de una votación, luego fiestas, luego crisis fiscal y, si no, la pista de la etapa.
+	if _tension > 0:
+		return "tension"
+	if SIN_CAPAS.has(_familia):
+		return _base
+	if _fiestas:
+		return "fiestas"
+	return "crisis_fiscal" if _crisis else _base
 
 
 static func es_semana_eleccion(estado: EstadoSimulacion, semanas_campana: int) -> bool:
@@ -106,16 +144,29 @@ static func realce(on: bool) -> void:
 static func tension(on: bool) -> void:
 	## Votación en pantalla: la pista se funde a la de tensión y vuelve a la de la etapa al cerrarse.
 	_tension = maxi(0, _tension + (1 if on else -1))
-	_poner("tension" if _tension > 0 else _base)
+	_poner(_elegida())
+
+
+static func fiestas(on: bool) -> void:
+	## Semana de Fiestas Patrias: suena el aire de cueca sobre la etapa (no sobre la elección ni el final). Se puede llamar
+	## cada semana con el mismo valor: no es un contador como tension(), solo encendido o apagado.
+	_fiestas = on
+	_poner(_elegida())
+
+
+static func crisis_fiscal(on: bool) -> void:
+	## Caja fiscal en zona crítica: pista inquieta sobre la etapa hasta que se apague. Las fiestas y las votaciones mandan
+	## sobre ella mientras duran. Igual que fiestas(): encendido o apagado, sin contador.
+	_crisis = on
+	_poner(_elegida())
 
 
 static func al_cambiar_ajuste() -> void:
 	if not _activa():
 		_detener()
 		return
-	var p := _actual
 	_actual = ""
-	_poner(p if p != "" else _base)
+	_poner(_elegida())
 
 
 static func _poner(pista: String) -> void:

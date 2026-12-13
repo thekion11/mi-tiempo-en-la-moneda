@@ -7,6 +7,25 @@
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
 - `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
 
+## `ColaEmpresas` (`sim/cola_empresas.gd`)
+
+- `cfg() -> Dictionary` — Configuración de la cola ({} si los datos no la traen).
+- `cola_de(id: String) -> Array` — Decisiones en espera de una empresa, en orden ([] si no hay).
+- `total() -> int` — Decisiones en espera en todas las empresas.
+- `verificar_encolar(id: String, accion: String, _b: String) -> Dictionary` — ¿Se puede poner `accion` (con parámetro `b`) en la cola de la empresa `id`? {ok} o {ok:false, razon}.
+- `encolar(id: String, accion: String, b: String = "") -> Dictionary` — Anota una decisión en la cola de la empresa y la registra en el guardado. {ok, texto} o {ok:false, razon}.
+- `quitar(id: String, k: int) -> Dictionary` — Saca de la cola la decisión número `k` (desde 0) de la empresa; se registra en el guardado.
+- `reproducir(ent: Dictionary) -> bool` — Replay de «encolar» y «desencolar»; true si la entrada era de la cola.
+- `amanecer() -> void` — Al amanecer de cada semana de gobierno: ejecuta la primera decisión de cada cola si ya se puede; descarta las que esperaron demasiado.
+- `static nombre_accion(accion: String, b: String) -> String` — Nombre corto de una decisión para la cola.
+
+## `ConstruccionEstatal` (`sim/construccion_estatal.gd`)
+
+- `cfg() -> Dictionary` — Configuración ({} si los datos no la traen).
+- `bono() -> Dictionary` — {velocidad, calidad, obras_extra, empresas: [nombres]}: lo que aportan hoy las constructoras del Estado.
+- `bono_obras() -> Dictionary` — Lo que MotorObras usa al avanzar las obras (solo en gobierno): {velocidad, calidad}.
+- `obras_extra() -> int` — Obras simultáneas adicionales sin recargo de riesgo (0 fuera del gobierno).
+
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
@@ -76,6 +95,10 @@
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
 - `retiro_anual() -> void` — V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
 - `retiro_fijado(anio: int) -> String` — Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
+- `sector_de_carta(carta_id: String) -> String` — Sector del catálogo que crea esta carta de ley ("" si la carta no crea una empresa).
+- `existe(sector: String) -> bool` — ¿Ya hay una empresa vigente de ese sector creada en la partida? (las del catálogo real con el mismo nombre también cuentan)
+- `carta_repetida(carta_id: String) -> bool` — §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
+- `crear_por_ley(carta_id: String) -> String` — La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
 
 ## `Encuestas` (`sim/encuestas.gd`)
 
@@ -139,6 +162,13 @@
 - `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
+
+## `FondoEstabilizacion` (`sim/fondo_estabilizacion.gd`)
+
+- `cfg() -> Dictionary` — Configuración del fondo ({} si los datos no la traen).
+- `monto() -> float` — Puntos de fiscal guardados en el fondo.
+- `amanecer() -> void` — Paso semanal en gobierno: excedente de la semana al fondo, rendimiento, rescate de la caja y efecto en aprobación y deuda.
+- `resumen() -> Dictionary` — Para la UI: {activo, nombre, sigla, monto, rescates, ultimo_rescate, ultimo_deposito, rescate_bajo}.
 
 ## `GabineteVistas` (`sim/gabinete_vistas.gd`)
 
@@ -391,6 +421,7 @@
 
 ## `MotorEconomia` (`sim/motor_economia.gd`)
 
+- `tiene(id: String) -> bool` — ¿Existe el indicador `id` en los datos? (§FB: los indicadores nuevos pueden faltar en datos viejos).
 - `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
 - `media(id: String) -> float` — Media de largo plazo de un indicador económico (0 si no existe).
 - `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
@@ -433,7 +464,9 @@
 - `buscar(id: String) -> Dictionary` — Registro del catálogo con ese id ({} si no existe).
 - `verificar(accion: String, id: String, b: String) -> Dictionary` — ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
 - `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Ejecuta una acción sobre una empresa y la registra en el guardado. {ok, texto} o {ok:false, razon} sin cambiar nada.
-- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo empresas.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo empresas (la cola de decisiones, §FB, tiene sus propias entradas).
+- `ejecutar_desde_cola(accion: String, id: String, b: String) -> String` — Ejecuta una decisión ya verificada que estaba en la cola (§FB): no es una entrada del guardado, la reproduce el amanecer.
+- `capitalizar(id: String) -> void` — Una ley que crearía una empresa que ya existe la capitaliza (§FB): suma la capacidad de un aporte de capital, sin cobrar caja.
 - `fijar_retiro(id: String, frac: float) -> void` — Fija el retiro de utilidades (0–1) de una empresa sin pasar por la decisión semanal (Ley de Presupuestos, directorio, creación).
 - `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
@@ -545,6 +578,7 @@
 - `resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary` — recurso: la oposición acude al TC. cae: el TC declara inconstitucional (el gobierno pierde).
 - `static fmt_cifra(n: float, unidad: String) -> String` — Formatea una cifra para los mensajes del corrector («12 mil km»).
 - `corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
+- `mayoria(estado: EstadoSimulacion) -> bool` — §FB: ¿la bancada propia más los aliados que suelen apoyar superan la mitad en ambas cámaras?
 - `static costo_fiscal(efectos: Array) -> float` — Puntos de fiscal que consume un conjunto de efectos (la suma de sus deltas negativos de `fiscal`, sin escalar).
 - `presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary` — Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
 
@@ -597,6 +631,7 @@
 - `reponer() -> bool` — Devuelve al mazo las cartas del descarte que vuelven a estar disponibles; true si pudo reponer.
 - `refiltrar_mano() -> void` — Tras cambiar el gabinete: las cartas que dejaron de estar disponibles vuelven al descarte y entran otras.
 - `incorporar(ids: Array) -> Array[String]` — Desbloqueo (meta, evento o ventana): las cartas disponibles pasan al tope del mazo para robarse pronto.
+- `por_hecho(evt: Dictionary) -> String` — §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho (leyes.json ›
 - `ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]` — Cartas ligadas a una condición (evento, año...): índice precalculado con los datos (antes recorría las ~2.000 cartas por cada evento).
 - `reposicion() -> Array[String]` — DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (incluidas las que
 

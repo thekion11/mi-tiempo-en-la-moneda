@@ -1,0 +1,105 @@
+class_name CartaOpcion
+extends PanelContainer
+## Opción de una decisión dibujada como carta (§FB, dueño 12-dic-2026: «cuando se toman decisiones en tipo formulario siento que son feos, el
+## juego debe hacer incluso que las opciones que hoy son formularios pasen a ser cartas»). Carta crema con borde dorado: número de opción,
+## marcas (riesgo, efecto a futuro), el texto de la opción y fichas con hacia dónde mueve cada indicador (sin cifras exactas, como antes).
+## Se toca una vez para elegir. Solo presentación: quien la crea decide qué hace `pressed`. Un botón plano «Opcion<k>» cubre la carta (zona táctil,
+## foco de teclado y lector de pantalla); la carta es un PanelContainer para que el texto y las fichas midan bien su ancho.
+
+signal pressed
+
+const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "viviendas_anio": "Viviendas"}
+
+
+static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcion:
+	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?}) en la posición `k` (desde 0).
+	var c := CartaOpcion.new()
+	c.name = "CartaOpcion%d" % k
+	c.custom_minimum_size = Vector2(0, 72)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var borde := Tema.ORO if destacada else Tema.ORO.lerp(Tema.CREMA, 0.45)
+	c.add_theme_stylebox_override("panel", _caja(Tema.CREMA, borde, 2))
+	var b := Button.new()
+	b.name = "Opcion%d" % k
+	b.flat = true
+	b.accessibility_name = String(op.get("texto", ""))
+	b.tooltip_text = String(op.get("texto", ""))
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
+	for e in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(e, StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", Tema.foco())
+	b.mouse_entered.connect(func() -> void: c.add_theme_stylebox_override("panel", _caja(Tema.CREMA.lerp(Tema.ORO, 0.12), Tema.ORO, 3)))
+	b.mouse_exited.connect(func() -> void: c.add_theme_stylebox_override("panel", _caja(Tema.CREMA, borde, 2)))
+	b.pressed.connect(func() -> void: c.pressed.emit())
+	var m := MarginContainer.new()
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for lado in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + lado, 14)
+	for lado in ["top", "bottom"]:
+		m.add_theme_constant_override("margin_" + lado, 9)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 4)
+	var marcas: Array[String] = ["OPCIÓN %d" % (k + 1)]
+	if op.has("riesgo"):
+		marcas.append("CON RIESGO")
+	if op.has("diferido") or op.has("cadena"):
+		marcas.append("EFECTO A FUTURO")
+	var cab := Tema.etiqueta(" · ".join(marcas), 10, Tema.ROJO if op.has("riesgo") else Tema.GRIS_CLARO, true)
+	cab.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cab)
+	var tit := Tema.etiqueta(String(op.get("texto", "")), 14, Tema.TINTA, true)
+	tit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(tit)
+	var fichas := HFlowContainer.new()
+	fichas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fichas.add_theme_constant_override("h_separation", 6)
+	fichas.add_theme_constant_override("v_separation", 4)
+	for f in efectos_resumidos(op.get("efectos", [])):
+		fichas.add_child(_ficha(String(f[0]), bool(f[1])))
+	if fichas.get_child_count() == 0:
+		fichas.add_child(_ficha("Sin cambios inmediatos", true, true))
+	v.add_child(fichas)
+	m.add_child(v)
+	c.add_child(m)
+	c.add_child(b)  # encima: el toque en cualquier parte de la carta la elige
+	return c
+
+
+static func efectos_resumidos(efectos: Array) -> Array:
+	## [[texto, bueno]]: hacia dónde mueve cada indicador (↑ sube, ↓ baja; doble flecha si es un cambio grande), sin cambios menores a 0,5.
+	var out: Array = []
+	for e in efectos:
+		var d := float(e["delta"])
+		if absf(d) < 0.5:
+			continue
+		var ind := String(e["ind"])
+		var flecha := ("↑" if d > 0.0 else "↓").repeat(2 if absf(d) >= 3.0 else 1)
+		var bueno := d > 0.0 if ind != "riesgo_ejecucion" else d < 0.0
+		out.append(["%s %s" % [String(NOMBRES.get(ind, TableroGabinete.NOMBRES_IND.get(ind, ind))), flecha], bueno])
+	return out
+
+
+static func _ficha(texto: String, bueno: bool, neutra: bool = false) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fondo := Tema.CREMA.lerp(Tema.OCEANO, 0.1) if neutra else (Tema.SUBE.lerp(Tema.CREMA, 0.72) if bueno else Tema.BAJA.lerp(Tema.CREMA, 0.68))
+	var sb := Tema.caja(fondo, 9)
+	sb.content_margin_left = 8.0
+	sb.content_margin_right = 8.0
+	sb.content_margin_top = 2.0
+	sb.content_margin_bottom = 2.0
+	p.add_theme_stylebox_override("panel", sb)
+	var l := Tema.etiqueta_corta(texto, 11, Tema.GRIS_CLARO if neutra else (Tema.bien_tinta() if bueno else Tema.mal_tinta()), false, 600)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(l)
+	return p
+
+
+static func _caja(fondo: Color, borde: Color, grosor: int) -> StyleBoxFlat:
+	var sb := Tema.caja(fondo, 16, borde, grosor)
+	sb.shadow_color = Color(Color.BLACK, 0.25)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0, 3)
+	return sb

@@ -23,6 +23,9 @@ func robar(n: int) -> void:
 	var por_id: Dictionary = _m._cartas_por_id
 	var gab := _m.gabinete
 	gab.abrir_contexto()  # robar no cambia la disponibilidad: categorías, año y fiscal se calculan una vez
+	var sc: Dictionary = _m.catalogo_leyes["mano"].get("sin_caja", {})
+	var sin_caja: Dictionary = sc if not sc.is_empty() and e.etapa == "gobierno" and e.ind("fiscal") < float(sc["umbral"]) else {}
+	var crean: Dictionary = _m.catalogo_leyes.get("empresas_estado", {}).get("propiedad", {}).get("cartas_crean", {})
 	while e.mano.size() < n and intentos > 0:
 		intentos -= 1
 		if e.mazo.is_empty() and not reponer():
@@ -32,12 +35,25 @@ func robar(n: int) -> void:
 		if e.cartas_ejecutadas.has(id):
 			continue  # carta única ya ejecutada: sale del mazo
 		var carta: Dictionary = por_id[id]
-		if not gab.disponible(carta):
+		if not gab.disponible(carta) or _omitir(carta, sin_caja, crean):
 			e.descarte.append(id)  # no disponible ahora: vuelve al descarte y se reevalúa en la próxima reposición
 			continue
 		e.mano.append(carta)
 	gab.cerrar_contexto()
 	_asegurar_disenadas()
+
+
+func _omitir(carta: Dictionary, sin_caja: Dictionary, crean: Dictionary) -> bool:
+	## §FB: una ley que crea una empresa que ya existe no se reparte; sin caja, las cartas de gasto se reparten menos (sorteo propio por carta y semana).
+	## `crean`: empresas_estado › propiedad › cartas_crean, leído una vez por robo.
+	var cid := String(carta["id"])
+	if crean.has(cid) and m.mod.empresas.prop.carta_repetida(cid):
+		return true
+	if sin_caja.is_empty() or MotorLegal.costo_fiscal(carta["efectos"]) < float(sin_caja["costo_minimo"]):
+		return false
+	var _m := m
+	var h := Huella.fnv32("%d:%d:%d:%s:sin_caja" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, cid])
+	return float(h % 1000) / 1000.0 < float(sin_caja["prob_omitir"])
 
 
 func _asegurar_disenadas() -> void:
@@ -177,6 +193,36 @@ func incorporar(ids: Array) -> Array[String]:
 		nuevas.append(sid)
 	_m.gabinete.cerrar_contexto()
 	return nuevas
+
+
+func por_hecho(evt: Dictionary) -> String:
+	## §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho (leyes.json ›
+	## hechos_cartas) sube al tope. Devuelve el id de la carta ("" si no hay). Determinista: recorre el mazo en su orden.
+	var _m := m
+	var cfg: Dictionary = _m.catalogo_leyes.get("hechos_cartas", {})
+	if cfg.is_empty() or _m.estado.etapa != "gobierno":
+		return ""
+	var eid := String(evt["id"])
+	var cats: Array = []
+	for palabra in cfg["por_palabra"].keys():
+		if eid.contains(String(palabra)):
+			cats.append_array(cfg["por_palabra"][palabra])
+	if cats.is_empty():
+		return ""
+	_m.gabinete.abrir_contexto()
+	var elegida := ""
+	for i in range(_m.estado.mazo.size() - 1, -1, -1):  # el tope del mazo es el final del arreglo
+		var cid := String(_m.estado.mazo[i])
+		var c: Variant = _m._cartas_por_id.get(cid, null)
+		if c != null and cats.has(String(c["categoria"])) and _m.gabinete.disponible(c):
+			elegida = cid
+			break
+	_m.gabinete.cerrar_contexto()
+	if elegida == "" or int(cfg.get("max_por_evento", 1)) <= 0:
+		return ""
+	incorporar([elegida])
+	_m.estado.registrar_accion("carta_por_hecho", {"evento": eid, "titulo_evento": String(evt.get("titulo", "")), "carta": elegida, "titulo": String(_m._cartas_por_id[elegida]["titulo"])}, true)
+	return elegida
 
 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:

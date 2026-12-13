@@ -17,6 +17,7 @@ var carta: Dictionary = {}
 var costo: int = 0
 var elegida: bool = false
 var atenuada: bool = false
+var promesa: bool = false  # §FB: la carta cumple una promesa de campaña pendiente (estrella negra y plateada en el borde)
 static var _shader: Shader
 var _arte: TextureRect
 var _sup: Control  # capa superior: gema y cinta por encima de la ilustración
@@ -256,8 +257,27 @@ func _pintar(ci: CanvasItem) -> void:
 		var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
 		_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
 		n += 1
+	if promesa:
+		estrella_promesa(ci, Vector2(w - 11.0, h * 0.5 + 6.0), 10.0)
 	if atenuada:
 		ci.draw_style_box(CajasCompartidas.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
+
+
+static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:
+	## §FB (dueño, 12-dic-2026: «las cartas que salgan en el mazo y sirvan para cumplir una promesa de campaña tenga una estrellita negra y plateada
+	## en el borde de la carta»): estrella de cinco puntas negra con contorno plateado, montada sobre el borde derecho.
+	var plata := Color.WHITE.lerp(Tema.TEXTO_SUAVE, 0.55)
+	var pts := PackedVector2Array()
+	for k in range(10):
+		var ang := -PI * 0.5 + float(k) * PI / 5.0
+		pts.append(c + Vector2(cos(ang), sin(ang)) * (r if k % 2 == 0 else r * 0.45))
+	var aro := PackedVector2Array()
+	for k in range(10):
+		aro.append(c + (pts[k] - c) * 1.28)
+	ci.draw_colored_polygon(aro, plata)
+	ci.draw_colored_polygon(pts, Color.BLACK)
+	pts.append(pts[0])
+	ci.draw_polyline(pts, plata.lerp(Color.WHITE, 0.4), 1.0, true)
 
 
 static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:

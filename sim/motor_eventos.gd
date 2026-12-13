@@ -237,6 +237,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	_m.estado.registrar_accion("evento", {"id": evt["id"], "aplicado": aplicar}, true)
 	director.registrar(evt, semana_abs())  # deja constancia en lo ocurrido y en el historial del director
 	_m.mazo.incorporar(_m.mazo.ids_con_disponibilidad("evento", String(evt["id"])))  # desbloquea cartas ligadas a este evento
+	_m.mazo.por_hecho(evt)  # §FB: el hecho trae al tope del mazo una carta para responderlo
 	return res
 
 

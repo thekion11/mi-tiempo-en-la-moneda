@@ -21,6 +21,16 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
+	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, 12, 44)  # §FB: la charla con el equipo también desde Gestión
+	hab.name = "HablarEquipo"
+	hab.tooltip_text = "Despacho: cada área te dice lo suyo y te lleva a su menú"
+	hab.pressed.connect(func() -> void:
+		var p: Node = f
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			Despacho.abrir(p as PantallaDia))
+	f.add_child(hab)
 	for h in disponibles(motor):
 		var b := Tema.boton("%s  ›" % h[1], Tema.PANEL, Tema.ORO, 12, 44)
 		b.name = "Hoja_" + String(h[0])
@@ -130,6 +140,11 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		c.add_child(n)
 		return c
+	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
+	if bool(fees.get("activo", false)):
+		var nf := FilasUI.nota("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola." % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
+		nf.name = "NotaFEES"
+		c.add_child(nf)
 	c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo
 	var pp := PanelPresupuesto.crear(motor, avisar, tras)  # Ley de Presupuestos, subsidios y presupuesto extra a ministerios
 	pp.size_flags_vertical = Control.SIZE_EXPAND_FILL

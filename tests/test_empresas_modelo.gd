@@ -44,7 +44,7 @@ func _init() -> void:
 	_check(me.desvio_semanal() > d0, "la creada rentable suma su resultado completo a la caja")
 	_check(String(me.actuar("crear", "litio", "servicio").get("razon", "")) == "empresa_ya_creada", "un sector no se crea dos veces")
 	_check(bool(me.actuar("crear", "farmacia", "servicio")["ok"]) and bool(me.actuar("crear", "aerolinea", "mixta")["ok"]), "crear servicio y mixta")
-	_check(String(me.actuar("crear", "energia", "mixta").get("razon", "")) == "empresa_tope", "tope de empresas creadas")
+	_check(bool(me.actuar("crear", "energia", "mixta").get("ok", false)), "§FB: sin tope de empresas creadas")
 	var lit := me.resultado_anual(me.buscar("creada_litio"))
 	var far := me.resultado_anual(me.buscar("creada_farmacia"))
 	_check(lit > float(pr["sectores"]["litio"]["resultado"]) and far < float(pr["sectores"]["farmacia"]["resultado"]), "Estado empresario rinde más y servicio público menos")

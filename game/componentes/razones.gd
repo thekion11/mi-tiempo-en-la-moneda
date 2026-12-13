@@ -122,6 +122,8 @@ const TEXTOS := {
 	"empresa_tope": "La empresa ya llegó al límite de esa decisión: elige otra mejora.",
 	"empresa_sin_capital": "Una ley de empresas cuesta capital político: espera a recuperarlo o usa otra decisión.",
 	"empresa_ya_creada": "Ya creaste una empresa en ese sector: elige otro sector.",
+	"cola_llena": "Esa empresa ya tiene la fila de decisiones llena: espera a que se ejecute alguna o quita una.",
+	"empresa_ya_existe": "Esa empresa del Estado ya existe: elige otra carta o mejórala desde Empresas.",
 	"personaje_etapa": "Elige una opción en cada etapa de tu biografía: formación, primer oficio y carrera política.",
 	"personaje_rasgo": "Ese rasgo no existe: elige uno de la lista.",
 	"personaje_rasgos_cantidad": "Elige de 2 a 3 rasgos distintos para tu personaje.",

@@ -133,7 +133,11 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		izq.add_child(Tema.etiqueta(motivo, 12, Tema.ORO, true))
 	izq.add_child(detalle)
 	confirmar.pressed.connect(func() -> void:
+		var tit := String(motor.estado.mano[idx].get("titulo", "")) if idx < motor.estado.mano.size() else ""
 		var r := motor.delegar_carta(idx, String(elegido[0]), region)
+		r["titulo_carta"] = tit  # §FB: avisos más específicos (quién, qué y cuántas delegaciones quedan)
+		r["ministro_alias"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("alias", ""))
+		r["quedan_delegaciones"] = maxi(0, int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) - motor.estado.delegadas_turno)
 		var capa := raiz.get_parent() as Control
 		cerrar.call()
 		if capa != null and bool(r.get("ok", false)):  # mejora #61: un sello marca la carta delegada

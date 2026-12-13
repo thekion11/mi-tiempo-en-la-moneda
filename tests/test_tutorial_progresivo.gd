@@ -47,7 +47,8 @@ func _correr() -> void:
 	var camp: Dictionary = datos["leyes"]["tutorial_progresivo"]["semanas"]["campana"]
 	_check(not Desbloqueos.visible(m, "mundo") and not Desbloqueos.visible(m, "equipo"), "semana 1: Mundo y Equipo ocultos")
 	_check(not _tabs(m).has("Equipo") and _tabs(m).has("Gabinete"), "semana 1: pestaña Equipo oculta, Gabinete visible")
-	_check(Desbloqueos.pendientes(m).is_empty(), "semana 1: sin avisos")
+	var al_inicio := Desbloqueos.pendientes(m).filter(func(k: String) -> bool: return int(camp.get(k, 1)) > 1)  # §FB: Redes se ve y se avisa desde la semana 1
+	_check(al_inicio.is_empty(), "semana 1: sin avisos de lo que aún no llega (%s)" % str(al_inicio))
 	m.estado.turno_actual = int(camp["equipo"])
 	var avisos: Array[String] = []
 	var avisar := func(t: String) -> void: avisos.append(t)

@@ -24,9 +24,8 @@ static func crear(p_motor: MotorTurno, p_avisar: Callable, p_cambio: Callable) -
 
 
 func construir() -> void:
-	var fila := GridContainer.new()  # siete pestañas no caben en una fila de 358 px: filas de tres
-	fila.add_theme_constant_override("h_separation", 4)
-	fila.add_theme_constant_override("v_separation", 4)
+	var fila := HBoxContainer.new()  # §FB: pestañas como botones chicos en una sola fila que se desliza (antes una grilla de tres filas)
+	fila.add_theme_constant_override("separation", 6)
 	var tabs: Array = TABS
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
 		tabs = [["coalicion", "Coalición"]]
@@ -47,17 +46,20 @@ func construir() -> void:
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
-	fila.columns = mini(tabs.size(), 3)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0.0
+		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(String(t[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 28.0)
 		b.pressed.connect(func() -> void:
 			pestana = t[0]
 			reconstruir())
 		fila.add_child(b)
 	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios
-	add_child(fila)
+	var desliz := ScrollContainer.new()
+	desliz.name = "PestanasGestion"
+	desliz.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	desliz.custom_minimum_size.y = 48.0
+	desliz.add_child(fila)
+	add_child(desliz)
 	if Desbloqueos.quedan_ocultas(motor):  # §DW: el dueño quiere sacar el tutorial progresivo con un botón
 		var todo := Tema.boton("Mostrar todo", Tema.PANEL, Tema.TEXTO, 12, 44)
 		todo.size_flags_horizontal = Control.SIZE_EXPAND_FILL

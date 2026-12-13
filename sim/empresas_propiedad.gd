@@ -13,6 +13,9 @@ const PREFIJO := "creada_"
 
 var _ref: WeakRef
 var _azar := RandomNumberGenerator.new()
+var _vig_h := -1  # §FB: la lista vigente se arma de nuevo solo si cambió la propiedad (con empresas creadas se pedía varias veces por semana)
+var _vig_base: Array = []
+var _vig: Array = []
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -50,8 +53,12 @@ func resultado_modelo(id: String) -> float:
 
 func vigentes(base: Array) -> Array:
 	## Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
+	## La lista que devuelve es de solo lectura (se reutiliza mientras la propiedad no cambie).
 	if not m.estado.extra.has("empresas_prop"):
 		return base  # sin cambios de propiedad: el catálogo tal cual, sin armar el estado (§EX)
+	var h: int = (m.estado.extra["empresas_prop"] as Dictionary).hash()
+	if h == _vig_h and is_same(base, _vig_base):
+		return _vig
 	var st := _st()
 	var res: Array = []
 	for e in base:
@@ -62,6 +69,9 @@ func vigentes(base: Array) -> Array:
 		_agregar(res, {"id": String(id), "nombre": String(sec["nombre"]), "sector": String(sec["sector"]), "control": "total", "creada": true,
 				"participacion_estado": int(mo["participacion"]), "ministerio_relacionado": String(sec["ministerio"]), "ligada_a": null,
 				"resultado_anual_ilustrativo": float(sec["resultado"]), "dotacion": int(sec["dotacion"]), "fuente": "empresa creada en la partida"}, st)
+	_vig_h = h
+	_vig_base = base
+	_vig = res
 	return res
 
 
@@ -105,7 +115,8 @@ func limite_creadas() -> int:
 	var gob := 1
 	for entrada in _m.estado.carrera:
 		gob += 1 if String(entrada.get("resultado", "")) in ["fin_mandato", "crisis"] else 0
-	return int(cfg()["creadas_por_gobierno"]) * gob
+	var por_gob := int(cfg()["creadas_por_gobierno"])
+	return por_gob * gob if por_gob > 0 else 1 << 30  # §FB: 0 = sin límite (dueño, 12-dic-2026: «existe un limite de empresas estatales, eso no deberia ser»)
 
 
 func costo_crear(modelo: String) -> float:
@@ -282,3 +293,51 @@ func retiro_anual() -> void:
 func retiro_fijado(anio: int) -> String:
 	## Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
 	return String(_st()["retiros"].get(str(anio), ""))
+
+
+# --- Leyes que crean empresas (§FB) ---
+
+func sector_de_carta(carta_id: String) -> String:
+	## Sector del catálogo que crea esta carta de ley ("" si la carta no crea una empresa).
+	return String(cfg().get("cartas_crean", {}).get(carta_id, ""))
+
+
+func existe(sector: String) -> bool:
+	## ¿Ya hay una empresa vigente de ese sector creada en la partida? (las del catálogo real con el mismo nombre también cuentan)
+	var c := cfg()
+	if not c.get("sectores", {}).has(sector):
+		return false
+	var st: Dictionary = m.estado.extra.get("empresas_prop", {})
+	if st.get("creadas", {}).has(PREFIJO + sector):
+		return not st.get("cerradas", {}).has(PREFIJO + sector) and float(st.get("vendida", {}).get(PREFIJO + sector, 0.0)) < 1.0
+	var nombre := String(c["sectores"][sector]["nombre"])
+	for e in m.mod.empresas.empresas():
+		if String(e["id"]) == PREFIJO + sector or String(e.get("nombre", "")) == nombre:
+			return true
+	return false
+
+
+func carta_repetida(carta_id: String) -> bool:
+	## §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
+	var sec := sector_de_carta(carta_id)
+	return sec != "" and existe(sec)
+
+
+func crear_por_ley(carta_id: String) -> String:
+	## La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
+	## Devuelve el texto para el jugador ("" si la carta no crea empresa).
+	var sec := sector_de_carta(carta_id)
+	if sec == "":
+		return ""
+	var c := cfg()
+	var me: MotorEmpresas = m.mod.empresas
+	if existe(sec):
+		me.capitalizar(PREFIJO + sec)
+		return "%s ya existía: la ley la capitaliza." % String(c["sectores"][sec]["nombre"])
+	var st := _st()
+	var mo := String(c.get("modelo_por_ley", "servicio"))
+	st["creadas"][PREFIJO + sec] = sec
+	st["modelos"][PREFIJO + sec] = mo
+	_guardar(st)
+	me.fijar_retiro(PREFIJO + sec, float(c["modelos"][mo]["retiro_anual"]) / 100.0)
+	return "Nace %s por ley." % String(c["sectores"][sec]["nombre"])

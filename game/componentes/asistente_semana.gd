@@ -1,0 +1,148 @@
+class_name AsistenteSemana
+extends RefCounted
+## Asistente de la semana (§FB, dueño 12-dic-2026: «un asistente que pueda ayudarte a resumir lo que tienes que hacer de la semana», «que los
+## mensajes sean mas directos», «las consecuencias de las leyes debe verse en el dia a dia» y «cuando el fisco no tiene presupuestos los
+## personajes deben buscar opciones ... siendo comentado por los personajes»). Al terminar los eventos de cada semana, la asistente de agenda
+## resume en pocas frases lo que hay que hacer, lo que tus leyes hicieron y lo que viene; si la caja está en crisis habla Hacienda con opciones.
+## Se apaga en Ajustes («Asistente de la semana»). Solo presentación: lee el motor y abre las pantallas de siempre.
+
+const MAX_LINEAS := 5
+static var _visto: String = ""  # «ciclo:semana» ya resumida en esta sesión (una vez por semana)
+
+
+static func clave(motor: MotorTurno) -> String:
+	return "%d:%d:%s" % [motor.estado.ciclo, motor.estado.turno_actual, motor.estado.etapa]
+
+
+static func al_vaciar_cola(d: PantallaDia, libre: bool) -> void:
+	## Lo llama PantallaDia cuando ya no quedan eventos por mostrar. Muestra el resumen una vez por semana (no en pruebas headless).
+	if not libre or not Ajustes.asistente or DisplayServer.get_name() == "headless":
+		return
+	var k := clave(d.motor)
+	if k == _visto or not MotorTurno.ETAPAS_JUEGO.has(d.motor.estado.etapa):
+		return
+	_visto = k
+	abrir(d)
+
+
+static func abrir(d: PantallaDia) -> DialogoPersonaje:
+	## Abre el resumen de la semana (también desde el Despacho o las pruebas).
+	var motor := d.motor
+	var ops: Array = []
+	for p in Pendientes.lista(motor).slice(0, 2):
+		var pe := String(p["pestana"])
+		ops.append({"texto": "Ir: " + String(p["texto"]), "detalle": "Lo dejaste pendiente esta semana.", "accion": func() -> void:
+			if pe == "nacion":
+				Despacho.ir_nacion(d, 2)
+			else:
+				d._abrir_panel(pe)})
+	ops.append({"texto": "Hablar con el equipo", "detalle": "Despacho: cada área te dice lo suyo y te lleva a su menú.", "accion": func() -> void: Despacho.abrir(d)})
+	ops.append({"texto": "A trabajar", "detalle": "Cierra el resumen y vuelve al mapa.", "accion": func() -> void: pass})
+	return DialogoPersonaje.abrir(d._capa, lineas(motor), ops)
+
+
+static func lineas(motor: MotorTurno) -> Array:
+	## Las frases del resumen, en orden de importancia, con su personaje. Siempre al menos una.
+	var e := motor.estado
+	var out: Array = []
+	var promesas := 0
+	var prom := ManoUI.promesas_pendientes(motor)
+	for c in e.mano:
+		promesas += 1 if prom.has(String(c["id"])) else 0
+	var semana := "Semana %d" % e.turno_actual
+	var mano := "tienes %s y %s en la mano" % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
+	out.append(Elenco.linea("asistente", "%s: %s%s." % [semana, mano, ", %d con estrella cumplen promesas de campaña" % promesas if promesas > 0 else ""]))
+	var pend := Pendientes.lista(motor)
+	if not pend.is_empty():
+		var t: Array[String] = []
+		for p in pend.slice(0, 3):
+			t.append(String(p["texto"]))
+		out.append(Elenco.linea("asistente", "Te queda por hacer: %s." % ", ".join(t)))
+	var hecho := carta_por_hecho(motor)
+	if hecho != "":
+		out.append(Elenco.linea("jefe_gabinete", hecho))
+	var leyes := consecuencias(motor)
+	if leyes != "":
+		out.append(Elenco.linea("vocera", leyes))
+	if e.etapa == "gobierno":
+		var fis := e.ind("fiscal")
+		if fis < float(motor.catalogo_leyes["dinamica"]["fiscal_critico"]):
+			out.append(Elenco.linea("hacienda", sin_caja(motor), Despacho.nombre_ministro(motor, "hacienda")))
+		var fondo := fondo_semana(motor)
+		if fondo != "":
+			out.append(Elenco.linea("hacienda", fondo, Despacho.nombre_ministro(motor, "hacienda")))
+		var cola: Array[String] = motor.mod.cola_empresas.ultimos
+		if not cola.is_empty():
+			out.append(Elenco.linea("empresas", "De la cola de empresas: %s" % " ".join(cola.slice(0, 2))))
+	return out.slice(0, MAX_LINEAS)
+
+
+static func carta_por_hecho(motor: MotorTurno) -> String:
+	## §FB: el hecho de esta semana que trajo una carta para responderlo («Por el terremoto viene a tu mano …»).
+	var e := motor.estado
+	for i in range(e.registro_acciones.size() - 1, -1, -1):
+		var a: Dictionary = e.registro_acciones[i]
+		if int(a["turno"]) != e.turno_actual:
+			break
+		if String(a["tipo"]) == "carta_por_hecho":
+			return String(motor.catalogo_leyes["hechos_cartas"]["texto"]) % [String(a["detalle"]["titulo_evento"]), String(a["detalle"]["titulo"])]
+	return ""
+
+
+static func consecuencias(motor: MotorTurno) -> String:
+	## §FB: lo que tus leyes y cartas están haciendo en el día a día: cambios de la semana con causa, recaudación permanente y efectos que vienen.
+	var e := motor.estado
+	var partes: Array[String] = []
+	for f in motor.motivos_semana():
+		var causa := String(f["causa"])
+		if causa.begins_with("carta") or causa.contains("ley") or causa.contains("subsidio"):
+			partes.append("%s %s por %s" % [CartaUI._nombre_ind(String(f["ind"])).to_lower(), Tema.dec_signo(float(f["delta"])), causa])
+	var rec: float = motor.economia.recaudacion_semanal() if e.etapa == "gobierno" else 0.0
+	if rec > 0.0:
+		partes.append("tus leyes de recaudación suman %s a la caja cada semana" % Tema.dec_signo(rec, 2))
+	var prox := proximo_efecto(motor)
+	if prox != "":
+		partes.append(prox)
+	if partes.is_empty():
+		return ""
+	return "Lo que hicieron tus decisiones: %s." % "; ".join(partes.slice(0, 3))
+
+
+static func proximo_efecto(motor: MotorTurno) -> String:
+	## El efecto a futuro más cercano de una carta o ley ya vigente ("" si no hay).
+	var ahora := motor.eventos.semana_abs()
+	var mejor: Dictionary = {}
+	for p in motor.estado.pendientes:
+		if String(p.get("tipo", "")) == "efecto" and bool(p.get("carta", false)) and (mejor.is_empty() or int(p["semana"]) < int(mejor["semana"])):
+			mejor = p
+	if mejor.is_empty():
+		return ""
+	var c: Dictionary = motor._cartas_por_id.get(String(mejor["origen"]), {})
+	var faltan := maxi(0, int(mejor["semana"]) - ahora)
+	return "en %s llega el efecto de «%s»" % [Tema.cuantos(faltan, "semana", "semanas"), String(c.get("titulo", mejor["origen"]))]
+
+
+static func fondo_semana(motor: MotorTurno) -> String:
+	## Lo que hizo el FEES esta semana ("" si nada).
+	var f := motor.mod.fondo.resumen()
+	if not bool(f.get("activo", false)):
+		return ""
+	if float(f["ultimo_rescate"]) > 0.0:
+		return "El FEES repuso %s a la caja para sacarla de la crisis. Le quedan %s." % [Tema.dec(float(f["ultimo_rescate"]), 1), Tema.dec(float(f["monto"]), 1)]
+	if float(f["ultimo_deposito"]) > 0.0:
+		return "La caja llegó al máximo: guardamos %s de superávit en el FEES, que ya tiene %s y rinde cada semana." % [Tema.dec(float(f["ultimo_deposito"]), 1), Tema.dec(float(f["monto"]), 1)]
+	return ""
+
+
+static func sin_caja(motor: MotorTurno) -> String:
+	## §FB: con la caja en crisis, Hacienda busca opciones (y avisa que llegarán menos cartas de gasto).
+	var f := motor.mod.fondo.resumen()
+	var opciones: Array[String] = []
+	if float(f.get("monto", 0.0)) > 0.0:
+		opciones.append("el FEES repone la caja solo si baja de %s" % Tema.dec(float(f["rescate_bajo"]), 0))
+	opciones.append("subir un impuesto en Hacienda")
+	opciones.append("retirar más utilidades de las empresas del Estado")
+	opciones.append("recortar un subsidio flexible")
+	var sc: Dictionary = motor.catalogo_leyes["mano"].get("sin_caja", {})
+	var menos := " Mientras tanto te llegarán menos cartas de gasto." if not sc.is_empty() else ""
+	return "No hay plata para gastar. Opciones: %s.%s" % [", ".join(opciones), menos]
