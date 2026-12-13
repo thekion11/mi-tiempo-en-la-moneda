@@ -110,14 +110,8 @@ func _refrescar() -> void:
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
 	CabeceraGobierno.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
-	var obras: Dictionary = {}
-	for o in est.obras_en_curso:
-		obras[o["region"]] = int(obras.get(o["region"], 0)) + 1
-	_mapa.bastion = String(est.partido.get("region_bastion", ""))
-	var props: Dictionary = {}
-	for pid in est.propuestas_abiertas:
-		props[String(motor.catalogo_propuestas[pid].get("region", ""))] = true
-	_mapa.actualizar(est.aprobacion_regional, obras, props); Ambiente.fiesta(_mapa, motor, Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))))  # feriados en el mapa vivo (#112)
+	_mapa.bastion = String(est.partido.get("region_bastion", ""))  # obras por tipo, propuestas, fiesta, nieve e incendios (§FB):
+	CapasMapa.aplicar(_mapa, motor, Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false))))
 	Barras.actualizar_evento(_r, motor)
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
@@ -331,13 +325,7 @@ func _siguiente_evento() -> void:
 		_avisar(Barras.texto_consecuencia(ev))
 		_siguiente_evento()
 		return
-	Feedback.sonar("evento")
-	_capa.add_child(OverlaysDia.evento(ev, _siguiente_evento, motor.catalogo_leyes["congreso"]["nombres"], motor.estado.dia_actual,
-			func(i: int) -> void:
-				var a := motor.estado.indicadores.duplicate()
-				Feedback.sonar("decision")
-				_avisar(Barras.texto_decision(motor.eventos.decidir(String(ev["id"]), i), a, motor.estado.indicadores))
-				_refrescar()))
+	EventoDia.abrir(self, ev)  # hoja del evento; si es regional, «Ir a la región» y pulso en el mapa (§FB #59 y #33)
 
 
 func retomar_decisiones() -> void:

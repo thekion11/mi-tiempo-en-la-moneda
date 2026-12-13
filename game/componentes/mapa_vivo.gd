@@ -32,12 +32,18 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 		v.draw_arc(cb, 5.0 + 16.0 * k, 0.0, TAU, 32, Color(Tema.ORO, 0.8 * (1.0 - k)), 2.0, true)
 		v.draw_circle(cb, 3.5 + 0.8 * pulso, Tema.ORO)
 		v.draw_arc(cb, 3.5 + 0.8 * pulso, 0.0, TAU, 20, Tema.OCEANO, 1.2, true)
+	v.draw_set_transform_matrix(Transform2D.IDENTITY)  # obras a tamaño fijo (nítidas a cualquier zoom), con el ícono de su tipo (§FB #128)
 	for id in m.obras.keys():
-		if int(m.obras[id]) > 0 and m._banda_y.has(id):
-			var c := m.centro(id) + Vector2(10.0, -2.0 * sin(m._t * 2.4 + float(id.length())))
-			v.draw_circle(c, 11.0, Tema.OCEANO)
-			v.draw_circle(c, 9.5, Tema.ORO)
-			v.draw_string(Tema.fuente_titulo(), c + Vector2(-9.5, 4.5), str(int(m.obras[id])), HORIZONTAL_ALIGNMENT_CENTER, 19.0, 13, Tema.TINTA)
+		var n := int(m.obras[id])
+		if n > 0 and m._banda_y.has(id):
+			var c := m._cam() * m.centro(id) + Vector2(10.0, -2.0 * sin(m._t * 2.4 + float(id.length())))
+			v.draw_circle(c, 12.5, Tema.OCEANO)
+			v.draw_circle(c, 11.0, Tema.ORO)
+			Icono.dibujar_en(v, String(m.obra_tipo.get(id, "building")), Tema.TINTA, Rect2(c - Vector2(8.0, 8.0), Vector2(16.0, 16.0)))
+			if n > 1:  # más de una obra en la región: la cifra en una pastilla
+				v.draw_circle(c + Vector2(10.0, -9.0), 7.5, Tema.OCEANO)
+				v.draw_string(Tema.fuente_titulo(), c + Vector2(3.0, -5.0), str(n), HORIZONTAL_ALIGNMENT_CENTER, 14.0, 10, Tema.CREMA)
+	v.draw_set_transform_matrix(m._cam())
 	for id in m.propuestas.keys():
 		if bool(m.propuestas[id]) and m._banda_y.has(id):
 			var c2 := m.centro(id) + Vector2(-12.0, -2.0)

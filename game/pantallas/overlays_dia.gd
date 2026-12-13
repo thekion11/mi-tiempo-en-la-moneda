@@ -220,8 +220,16 @@ static func _fila_efectos(efectos: Array) -> HBoxContainer:
 	return fila
 
 
-static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, dia: int = 0, al_decidir: Callable = Callable()) -> Control:
+static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
 	## Evento del día. Si trae votación, se muestra cámara por cámara en el orden de tramitación (origen -> revisora).
+	## Evento regional (§FB #33): con `al_ir`, un botón secundario «Ir a la región» que, al continuar o decidir, lleva el mapa a `region`.
+	var ir := {"si": false}
+	if al_ir.is_valid():
+		var seguir := al_continuar
+		al_continuar = func() -> void:
+			if bool(ir["si"]):
+				al_ir.call()
+			seguir.call()
 	var capa := Control.new()
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	capa.set_meta("atras", "Responde el evento para seguir.")  # Atrás no salta un evento ni una votación
@@ -290,6 +298,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
 				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
+			if al_ir.is_valid():
+				cuerpo.add_child(_boton_region(ir, region))
 			if decide and not al_decidir.is_valid() and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
 				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas (con decisión, lo dice cada carta, §FB)
 		else:
@@ -345,6 +355,20 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	estado["armar"].call()
 	capa.tree_exited.connect(func() -> void: estado.clear())  # la lambda «armar» guarda `estado` (ciclo de referencias): se rompe al cerrar la hoja
 	return capa
+
+
+static func _boton_region(ir: Dictionary, region: String) -> Control:
+	## «Ir a la región» (secundario, centrado): no cierra el evento; al seguir, el mapa se acerca a la región. Se puede deshacer.
+	var b := Tema.boton_secundario("Ir a la región", Tema.CREMA, 44.0)
+	b.name = "IrRegion"
+	b.custom_minimum_size.x = 180.0
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.tooltip_text = "Al seguir, el mapa se acerca a %s" % region
+	b.toggle_mode = true  # un segundo toque lo deshace
+	b.toggled.connect(func(si: bool) -> void:
+		ir["si"] = si
+		b.text = ("Al seguir: %s" % region if region.length() <= 22 else "Al seguir: la región") if si else "Ir a la región")
+	return b
 
 
 static func _pasa(v: Dictionary, paginas: Array, i: int) -> bool:
