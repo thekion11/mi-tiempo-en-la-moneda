@@ -24,6 +24,7 @@ static func abrir(desde: Node, motor: MotorTurno) -> Control:
 		(p as PantallaDia)._capa.add_child(vista)
 	else:
 		desde.get_tree().root.add_child(vista)
+	PrimeraVez.panel(vista, "empresas")  # #81: ayuda de primera vez
 	return vista
 
 

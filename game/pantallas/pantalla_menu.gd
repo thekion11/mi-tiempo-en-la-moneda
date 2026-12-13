@@ -96,6 +96,7 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas.", 10, Tema.TEXTO_SUAVE))
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
+	PrimeraVez.bienvenida(self, func() -> void: nueva.emit())  # #84: primera apertura: la asistente saluda y dice la meta
 
 
 func _cinta() -> Control:

@@ -137,6 +137,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		var r := motor.delegar_carta(idx, String(elegido[0]), region)
 		r["titulo_carta"] = tit  # §FB: avisos más específicos (quién, qué y cuántas delegaciones quedan)
 		r["ministro_alias"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("alias", ""))
+		r["ministro_cartera"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("cartera", ""))  # #68: cargo en el aviso del ministro
 		r["quedan_delegaciones"] = maxi(0, int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) - motor.estado.delegadas_turno)
 		var capa := raiz.get_parent() as Control
 		cerrar.call()

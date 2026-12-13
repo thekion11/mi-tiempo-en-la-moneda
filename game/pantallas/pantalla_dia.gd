@@ -246,7 +246,7 @@ func _delegar() -> void:
 			_avisar(Razones.texto(r))
 			return
 		_leer_reposicion(n_reg)
-		_avisar(Feedback.texto_delegacion(r))  # §FB: quién, qué carta y cuántas delegaciones quedan
+		_avisar(AvisoPersonaje.delegacion(_capa, r))  # §FB: quién, qué carta y cuántas delegaciones quedan; #68: el ministro asiente o niega
 		accion_hecha.emit()
 		_refrescar()))
 
@@ -404,7 +404,7 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m)
-	Movimiento.aparecer(m)  # la hoja se funde y se asienta al abrirse
+	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
 
 
 func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: Dictionary = {}) -> void:

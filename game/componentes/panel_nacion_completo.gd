@@ -137,6 +137,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		info.visible = vista == 1
 		for k in range(2, 5):
 			(vistas[k] as Control).visible = vista == k
+		PrimeraVez.panel(caja, ["", "nacion_continente", "nacion_redes", "nacion_campana", "nacion_mundo"][vista])  # #81: ayuda de primera vez
 		for k in range(botones.size()):
 			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
 			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)

@@ -192,12 +192,15 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	var previas := _pos_prev
 	_pos_prev = {}
 	var prom := ManoUI.promesas_pendientes(motor)
+	var cintas := PrimeraVez.cartas_nuevas(motor)  # #70: cinta «¡Nueva!» en las cartas que ves por primera vez
+	var sugerida := SugerenciaCarta.sugerida(motor)  # #79: primera semana guiada, carta sugerida con contorno verde
 	var k := 0
 	for i in orden:
 		var id := String(est.mano[i]["id"])
 		var c := CartaUI.new()
 		var costo := motor.costo_carta(est.mano[i], ministro)
 		c.promesa = prom.has(id)  # §FB: estrella de promesa de campaña
+		c.nueva = cintas.has(id)
 		c.configurar(est.mano[i], costo)
 		c.elegida = i == sel
 		c.atenuada = i != sel or costo > est.pa_actual
@@ -214,6 +217,8 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		_pos_prev[id] = destino
 		c.tocada.connect(func(_c: CartaUI) -> void: tocada.emit(i))
 		add_child(c)
+		if i == sugerida:
+			SugerenciaCarta.marcar(c)
 		if not Movimiento.activo():  # «Animaciones» apagado (o headless): cada carta queda en su lugar, sin vuelo ni rebote
 			c.position = destino
 			c.rotation_degrees = rot
