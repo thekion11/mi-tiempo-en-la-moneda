@@ -7,8 +7,11 @@ extends Control
 var carta: Dictionary = {}
 var costo: int = 0
 var leyes: Dictionary = {}
+var aviso: String = ""  # §FB #112: «Puedes volver a presentarla en N semanas» si la ley fue rechazada hace poco
 var _arte: Control
 var _sabor: Label
+var _titulo: Label
+var _resumen: Label
 
 const ALTO_ARTE := 150.0
 const ALTO_ARTE_MIN := 56.0  # con letra grande la ilustración cede alto antes que el texto
@@ -17,8 +20,9 @@ const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital político", "
 	"riesgo_ejecucion": "Riesgo de ejecución", "viviendas_anio": "Viviendas al año", "rival": "Rival"}
 
 
-static func crear(p_carta: Dictionary, p_costo: int, p_leyes: Dictionary) -> FichaAmpliada:
+static func crear(p_carta: Dictionary, p_costo: int, p_leyes: Dictionary, p_aviso: String = "") -> FichaAmpliada:
 	var f := FichaAmpliada.new()
+	f.aviso = p_aviso
 	f.set_meta("atras", f.queue_free)  # botón Atrás de Android
 	f.carta = p_carta
 	f.costo = p_costo
@@ -68,14 +72,21 @@ func _ready() -> void:
 	cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
 	cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
 	v.add_child(cab)
-	v.add_child(Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true))
+	_titulo = Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true)
+	v.add_child(_titulo)
 	if String(carta.get("sabor", "")) != "":  # texto propio de las cartas curadas (antes no se mostraba en ninguna parte)
 		_sabor = Tema.etiqueta(String(carta["sabor"]), 12, Tema.TINTA)
 		v.add_child(_sabor)
 	if not leyes.is_empty():
-		v.add_child(Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600))
-	if FichaCarta.etiquetas(carta) != "":  # ítems 151 y 157: alcance de la aprobación y origen de la carta
-		v.add_child(Tema.etiqueta(FichaCarta.etiquetas(carta), 12, Tema.GRIS_CLARO, false, 600))
+		_resumen = Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600)
+		v.add_child(_resumen)
+	var marcas := FichaCarta.etiquetas(carta)  # ítems 151 y 157: alcance de la aprobación y origen de la carta
+	if FichaCarta.iniciativa_exclusiva(carta, leyes):  # §FB #111: ley con gasto público (en la misma línea: no suma un renglón aparte)
+		marcas = ("%s\n" % marcas if marcas != "" else "") + "Iniciativa exclusiva del Presidente (Art. 65)"
+	if marcas != "":
+		v.add_child(Tema.etiqueta(marcas, 12, Tema.GRIS_CLARO, false, 600))
+	if aviso != "":  # §FB #112: ley rechazada hace poco (Art. 68 si cayó en la cámara de origen)
+		v.add_child(Tema.etiqueta(aviso, 12, Tema.mal_tinta(), false, 600))
 	var efectos := VBoxContainer.new()
 	efectos.add_theme_constant_override("separation", 4)
 	for ef in carta.get("efectos", []):
@@ -113,6 +124,15 @@ func _ajustar_alto(marco: Control, hoja: Control) -> void:
 		necesita = hoja.get_combined_minimum_size().y
 	if necesita > piso - tope and _sabor != null:  # último recurso: se va el texto de ambientación, nunca un efecto ni el riesgo
 		_sabor.visible = false
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _titulo != null:  # ni así: el título largo baja de tamaño (sigue sobre el mínimo de 10 pt)
+		_titulo.add_theme_font_size_override("font_size", roundi(16.0 * Ajustes.escala_texto()))
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _resumen != null:  # y al final el resumen «impacto · Congreso · riesgo»: el riesgo y el efecto a futuro siguen abajo con cifras
+		_resumen.visible = false
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and hoja.get_child_count() > 0:  # y los renglones se juntan un poco
+		(hoja.get_child(0) as VBoxContainer).add_theme_constant_override("separation", 4)
 		necesita = hoja.get_combined_minimum_size().y
 	var alto := maxf(necesita, 300.0)
 	marco.position.y = minf(maxf(tope, base - alto), maxf(tope, piso - alto))

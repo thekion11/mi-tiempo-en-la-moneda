@@ -221,7 +221,7 @@ func _correr() -> void:
 	root.add_child(col_ok)
 	var v_ok := votos.duplicate()
 	v_ok["senado"] = 30
-	OverlaysDia._pagina_votacion(col_ok, "senado", v_ok, main.motor.catalogo_leyes["congreso"]["nombres"], "")
+	OverlaysDia._pagina_votacion(col_ok, "senado", v_ok, main.motor.catalogo_leyes["congreso"]["nombres"], 0)
 	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.ends_with("· 4 votos de margen")), "una votación aprobada dice su margen")
 	var v_ley := votos.duplicate()  # pendiente rápida 29: al promulgarse, «¿Sabías que…?» con el artículo de la CPR
 	v_ley["senado"] = 30

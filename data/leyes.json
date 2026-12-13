@@ -114,7 +114,30 @@
       "senado": "Senado"
     },
     "asistencia_presentes": 0.9,
-    "asistencia_nota": "ILUSTRATIVO: fracción de los miembros en ejercicio que se supone presente en una votación; convierte la base 'presentes' en umbral (DISENO_V2 / auditoría C1). No es un dato oficial."
+    "asistencia_nota": "ILUSTRATIVO: fracción de los miembros en ejercicio que se supone presente en una votación; convierte la base 'presentes' en umbral (DISENO_V2 / auditoría C1). No es un dato oficial.",
+    "presidentes_ficticios": {
+      "nota": "§FB #100 (dueño, 12-dic-2026): presidencias de la Cámara y del Senado con NOMBRES FICTICIOS (contenido inventado, no son personas reales). Uno de cada lista por gobierno, fijo por partida: índice = (semilla + ciclo) para la Cámara y (3 × semilla + ciclo) para el Senado, módulo el largo de la lista.",
+      "camara": [
+        "Fernanda Achurra Valdivieso",
+        "Tomás Ilabaca Riquelme",
+        "Javiera Curimil Sotomayor",
+        "Rodrigo Quezada Iturra",
+        "Constanza Peñailillo Araya",
+        "Benjamín Toledo Calfuqueo"
+      ],
+      "senado": [
+        "Patricia Henríquez Zañartu",
+        "Gonzalo Arriagada Venegas",
+        "Marcela Troncoso Painemal",
+        "Andrés Cifuentes Olave",
+        "Loreto Valenzuela Bascuñán",
+        "Héctor Maturana Saavedra"
+      ]
+    },
+    "numeracion_leyes": {
+      "nota": "§FB #113: «Mis leyes» numera las leyes que aprueba el jugador en orden de aprobación con números FICTICIOS que siguen al último número real presente en los datos del juego (Ley N° 21.857, data/eventos_reales.json, nov-2026), para no repetir el número de una ley real que el juego muestra.",
+      "ultimo_numero_real": 21857
+    }
   },
   "tc": {
     "capital_perdido_si_cae": 3.0
@@ -2828,6 +2851,8 @@
   "agenda": {
     "max_simultaneos": 3,
     "cooldown_rechazo_semanas": 8,
+    "semanas_art68_origen": 52,
+    "nota_art68": "§FB #112, Art. 68 CPR: «El proyecto que fuere desechado en general en la Cámara de su origen no podrá renovarse sino después de un año». Un proyecto rechazado en la cámara de origen espera estas semanas (52 = un año); si cae después (cámara revisora, comisión mixta o Tribunal Constitucional) rige cooldown_rechazo_semanas. La versión reducida (reingreso_reducido, D14 b) sigue disponible como simplificación del juego: se trata como un proyecto distinto y más acotado (el Art. 68 prevé además que el Presidente pida que su mensaje pase a la otra cámara, con dos tercios; eso no se modela).",
     "reingreso_reducido": {
       "escala_efecto": 0.6,
       "factor_costo": 0.5,

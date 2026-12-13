@@ -189,7 +189,7 @@ def validar_eventos(eventos: list, ids_fuentes: set, tipos: set, dias_mandato: i
             limite = {"gobierno": dias_mandato, "oposicion": 26 * 7}.get(e.get("etapa", "gobierno"), 56)  # oposición: leyes.json oposicion.semanas x 7
             if d is None or not 1 <= d <= limite:
                 raise ValueError(f"{ctx}: dia_objetivo fuera del período")
-        if e["votacion"] and e["votacion"]["tipo_ley"] not in tipos:
+        if e["votacion"] and e["votacion"].get("modo") != "acusacion" and e["votacion"]["tipo_ley"] not in tipos:  # la acusación (§FB #110) la valida validar_eventos_pr07
             raise ValueError(f"{ctx}: tipo_ley desconocido")
     por_id = {e["id"]: e for e in eventos}
     for e in eventos:  # decisiones: opciones, riesgos, efectos a futuro, cadenas y memoria

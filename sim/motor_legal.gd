@@ -148,6 +148,27 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 	}
 
 
+func acusacion(estado: EstadoSimulacion, quorum_camara: Dictionary, quorum_senado: Dictionary, recargo: float = 0.0) -> Dictionary:
+	## §FB #110: acusación constitucional contra un ministro (Art. 52 n.º 2 letra b y Art. 53 n.º 1 CPR; usa el azar como votar()). Acusan
+	## quienes no apoyan al gobierno, salvo las abstenciones. Ha lugar si en la Cámara llegan a `quorum_camara` (mayoría de presentes) y
+	## el acusado es culpable si además en el Senado llegan a `quorum_senado` (mayoría en ejercicio). camara/senado = votos que acusan.
+	## `recargo` (0 a 1): fracción de cada cámara que en una acusación deja de apoyar al gobierno (la oposición vota más unida que en una ley).
+	var b := _bases(estado)
+	var fr := float(leyes["congreso"]["fraccion_abstencion"])
+	var n_sen := int(b["n_sen"])
+	var n_dip := int(b["n_dip"])
+	var ruido := int(b["ruido"])
+	var sen := clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo), 0, n_sen)
+	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo), 0, n_dip)
+	var abst_sen := roundi(fr * float(n_sen - sen))
+	var abst_dip := roundi(fr * float(n_dip - dip))
+	var res := {"camara": n_dip - dip - abst_dip, "senado": n_sen - sen - abst_sen, "min_camara": umbral(quorum_camara, n_dip), "min_senado": umbral(quorum_senado, n_sen),
+		"abst_camara": abst_dip, "abst_senado": abst_sen, "contra_camara": dip, "contra_senado": sen, "total_camara": n_dip, "total_senado": n_sen}
+	res["ha_lugar"] = int(res["camara"]) >= int(res["min_camara"])
+	res["culpable"] = bool(res["ha_lugar"]) and int(res["senado"]) >= int(res["min_senado"])
+	return res
+
+
 func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 	## Bloques esperados de una cámara: bancada propia, aliados que suelen apoyar y oposición.
 	var h: Dictionary = leyes["hemiciclo"]
@@ -163,6 +184,13 @@ func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 	var coalicion := int(estado.apoyo_coalicion["camara" if camara else "senado"])
 	var aliados := roundi(float(maxi(0, total - propios - coalicion)) * apoyo) + coalicion  # como votar(): los escaños de la coalición salen del resto antes de aplicar el apoyo
 	return {"total": total, "propios": propios, "aliados": aliados, "oposicion": maxi(0, total - propios - aliados)}
+
+
+func oficialismo(estado: EstadoSimulacion) -> Dictionary:
+	## §FB #65: asientos que se cuentan con el gobierno en cada cámara (bancada propia + aliados que suelen apoyar): {camara, senado}. Solo lectura.
+	var cam := composicion(estado, true)
+	var sen := composicion(estado, false)
+	return {"camara": int(cam["propios"]) + int(cam["aliados"]), "senado": int(sen["propios"]) + int(sen["aliados"])}
 
 
 func resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary:

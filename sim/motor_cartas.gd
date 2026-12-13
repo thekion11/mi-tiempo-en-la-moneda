@@ -151,7 +151,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if e.etapa == "gobierno" and es_unica(carta) and e.cartas_ejecutadas.has(String(carta["id"])):
 		return {"ok": false, "razon": "ya_ejecutada"}
 	if e.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
-		return {"ok": false, "razon": "en_espera_tras_rechazo"}
+		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, String(carta["id"]))}
 	var escala_caja := 1.0
 	if e.etapa == "gobierno":
 		var sin_caja := _m.legal.presupuesto(carta["efectos"], e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
@@ -437,9 +437,12 @@ func resolver_proyectos() -> Array[Dictionary]:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
 		if ok:
 			_ejecutar_carta(carta, float(p["escala"]) * float(tc.get("escala", 1.0)), String(p["region"]))  # §EG: rechazo parcial del TC
-		else:
-			_m.agenda.liberar_rechazada(String(carta["id"]))  # no queda quemada: su promesa todavía se puede cumplir
-		_m.estado.registrar_accion("votacion", {"carta": carta["id"], "aprobada": ok, "senado": voto["senado"], "camara": voto["camara"], "tc": tc["recurso"]}, true)
+		var org := String(p.get("origen", "camara"))
+		var en_origen := not bool(voto["aprobada"]) and int(voto[org]) < int(voto["min_" + org])  # Art. 68 CPR: desechado en la cámara de origen (§FB #112)
+		if not ok:
+			_m.agenda.liberar_rechazada(String(carta["id"]), en_origen)  # no queda quemada: su promesa todavía se puede cumplir
+		_m.estado.registrar_accion("votacion", {"carta": carta["id"], "aprobada": ok, "senado": voto["senado"], "camara": voto["camara"], "tc": tc["recurso"],
+				"razon": "" if ok else ("tc" if bool(voto["aprobada"]) else ("origen" if en_origen else "revisora"))}, true)  # §FB #96: por qué cayó
 		vistos.append({"carta_id": carta["id"], "aprobada": ok, "voto": voto, "tc": tc, "origen": String(p.get("origen", "camara"))})
 	_m.estado.proyectos_ley = pendientes
 	return vistos

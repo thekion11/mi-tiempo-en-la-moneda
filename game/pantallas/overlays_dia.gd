@@ -28,7 +28,7 @@ static func _centrada(texto: String, tam: int, color: Color, titulo: bool = fals
 	return l
 
 
-static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, _requiere: String) -> void:
+static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, oficialismo: int = 0) -> void:
 	var es_cam := camara == "camara"
 	var total := int(voto["total_camara"]) if es_cam else int(voto["total_senado"])
 	var favor := int(voto["camara"]) if es_cam else int(voto["senado"])
@@ -46,6 +46,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
 	h.configurar_votos(total, favor, abst, contra)
+	h.oficialismo = mini(oficialismo, total)  # §FB #65: anillo dorado en los asientos del gobierno (propios + aliados)
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, favor)  # los votos caen; ajustada = más lenta
 	var leyenda := HBoxContainer.new()
@@ -55,6 +56,8 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
+	if h.oficialismo > 0:
+		col.add_child(_centrada("Anillo dorado: los %d asientos del oficialismo" % h.oficialismo, 11, Tema.TEXTO_SUAVE))
 	if dur > 0.0:  # el desglose aparece al terminar de caer los votos: nunca contradice la cifra que va contando
 		leyenda.modulate.a = 0.0
 		leyenda.create_tween().tween_property(leyenda, "modulate:a", 1.0, 0.25).set_delay(dur)
@@ -293,15 +296,21 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			var i: int = estado["i"]
 			var voto: Dictionary = v["voto"]
 			var pag_ok := true
+			if VotacionAcusacion.es(v):  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado solo si lo declara)
+				VotacionAcusacion.pagina(cuerpo, String(paginas[i]), v, nombres, String(ev.get("descripcion", "")) if i == 0 else "")
+				Feedback.sonar("mazo")
+				if i == 1 or not VotacionAcusacion.sigue(v):
+					VotacionAcusacion.consecuencias(cuerpo, ev, v)
+				i = -1  # ya armada: no pasa por las páginas de una ley
 			if i >= 0 and i < 2:
-				_pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, "")
+				_pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, int(v.get("oficialismo", {}).get(paginas[i], 0)))
 				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
 				var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
 				var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
 				pag_ok = fav >= minimo
 			if i == 0 and pag_ok:
 				_camino(cuerpo, paginas, 0, nombres)
-			if i == 1 or not pag_ok:
+			if i == 1 or (i == 0 and not pag_ok):
 				_consecuencias(cuerpo, ev, voto, v["tc"], nombres, paginas)
 		if ev.get("opciones", null) != null and al_decidir.is_valid():  # decisión del jugador: no gasta movimientos
 			var ops: Array = ev["opciones"]
@@ -339,6 +348,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 
 
 static func _pasa(v: Dictionary, paginas: Array, i: int) -> bool:
+	if VotacionAcusacion.es(v):  # la acusación pasa al Senado solo si la Cámara declaró que ha lugar
+		return i == 0 and VotacionAcusacion.sigue(v)
 	var voto: Dictionary = v["voto"]
 	var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
 	var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
@@ -352,5 +363,6 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
 		evs.append({"titulo": String(carta["titulo"]), "hora": "VOTACIÓN", "descripcion": String(tipo["nombre"]),
-				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")), "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"]}})
+				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")),
+				"votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"], "oficialismo": motor.legal.oficialismo(motor.estado)}})  # §FB #65
 	return evs

@@ -39,7 +39,9 @@ func _init() -> void:
 		else:
 			rechazadas += 1
 			_check(not e.cartas_ejecutadas.has(id), "rechazada: la ley deja de contar como ejecutada (semilla %d)" % semilla)
-			_check(int(e.agenda_rechazos.get(id, 0)) == m.eventos.semana_abs() + int(datos["leyes"]["agenda"]["cooldown_rechazo_semanas"]), "y queda en espera las semanas de los datos")
+			var vt: Dictionary = vistos[0]["voto"]
+			var espera := "semanas_art68_origen" if int(vt["camara"]) < int(vt["min_camara"]) else "cooldown_rechazo_semanas"  # §FB #112: Art. 68 si la desechó la cámara de origen
+			_check(int(e.agenda_rechazos.get(id, 0)) == m.eventos.semana_abs() + int(datos["leyes"]["agenda"][espera]), "y queda en espera las semanas de los datos (%s)" % espera)
 			_check(e.ind("capital") < capital, "el rechazo sigue costando capital")
 			_check(e.pendientes.size() == previos + 1 and not e.pendientes.any(func(p: Dictionary) -> bool: return String(p["origen"]) == id) and e.pendientes.any(func(p: Dictionary) -> bool: return String(p["origen"]) == "otra_cosa"), "el beneficio a futuro de una ley rechazada se anula (no se cobra por cada intento); lo demás sigue")
 			_check(m.agenda.en_espera(id), "en espera: tampoco se puede volver a jugar desde la mano")

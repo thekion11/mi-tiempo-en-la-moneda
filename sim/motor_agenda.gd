@@ -245,7 +245,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		return {"ok": false, "razon": est["razon"]}
 	var bloqueo := _bloqueo_carta(carta)
 	if bloqueo != "":
-		return {"ok": false, "razon": bloqueo}
+		return {"ok": false, "razon": bloqueo, "semanas": RegistroLeyes.semanas_espera(_m, carta_id)}
 	if ministro_id != "" and (not _m.catalogo_ministros.has(ministro_id) or not _m.estado.gabinete.has(ministro_id)):
 		return {"ok": false, "razon": "ministro_fuera_del_gabinete"}
 	if region_id != "" and not _m.regiones.existe(region_id):
@@ -353,11 +353,11 @@ func _final(p: Dictionary, aprobada: bool, voto: Dictionary, tc: Dictionary) -> 
 	return {"carta_id": p["carta_id"], "aprobada": aprobada, "voto": voto, "tc": tc, "origen": String(p["origen"]), "agenda": true, "etapa": p["etapa"], "urgencia": p["urgencia"]}
 
 
-func liberar_rechazada(carta_id: String) -> void:
+func liberar_rechazada(carta_id: String, en_origen: bool = false) -> void:
 	## Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
-	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`.
+	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`, o de `semanas_art68_origen` si la desechó la cámara de origen (Art. 68 CPR, §FB #112).
 	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
-	_m.estado.agenda_rechazos[carta_id] = _m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
+	_m.estado.agenda_rechazos[carta_id] = _m.eventos.semana_abs() + int(_cfg()["semanas_art68_origen" if en_origen else "cooldown_rechazo_semanas"])
 	anular_carta(carta_id)
 
 
@@ -378,7 +378,7 @@ func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = tr
 	var _m := m
 	if penal:
 		_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
-	liberar_rechazada(String(p["carta_id"]))
+	liberar_rechazada(String(p["carta_id"]), p["etapa"] == "primer_tramite")  # Art. 68: desechado en la cámara de origen
 	_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": false, "agenda": true, "etapa": p["etapa"], "tc": bool(tc["recurso"])})
 	return _final(p, false, voto, tc)
 

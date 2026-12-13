@@ -222,7 +222,14 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["efectos"] = []
 		aplicar = false
 	var v: Variant = evt.get("votacion", null)
-	if v != null:
+	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
+		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
+		aplicar = not bool(ac["culpable"])
+		ac["destituido"] = {} if aplicar else _m.gabinete.revisar_renuncia(String(v["ministerio"]), true)  # culpable: queda destituido (Art. 53 n.º 1)
+		if not aplicar:
+			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Senado acogió una acusación constitucional")
+		res["votacion"] = {"voto": ac, "tc": {"recurso": false, "cae": false}, "aprobada": aplicar, "origen": "camara", "modo": "acusacion"}
+	elif v != null:
 		var voto := _m.legal.votar(_m.estado, String(v["tipo_ley"]), int(v["votos_firmes_base"]) if v.get("votos_firmes_base", null) != null else -1)
 		var tc := _m.legal.resolver_tc(String(v["tipo_ley"]), float(v.get("prob_exito_tc", -1.0)))
 		aplicar = bool(voto["aprobada"]) and not bool(tc["cae"])
@@ -231,6 +238,8 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]))
 		elif bool(tc["cae"]):
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]))
+	if v != null:
+		res["votacion"]["oficialismo"] = _m.legal.oficialismo(_m.estado)  # §FB #65: el hemiciclo marca los asientos del gobierno
 	if aplicar and opciones == null:
 		for ef in evt["efectos_base"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")

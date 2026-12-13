@@ -94,7 +94,7 @@ func _abrir_ficha_en(pos: Vector2) -> bool:
 	hijos.reverse()
 	for c in hijos:
 		if c is CartaUI and not c.is_queued_for_deletion() and (c as CartaUI).get_global_rect().has_point(pos):
-			_ficha = FichaAmpliada.crear((c as CartaUI).carta, (c as CartaUI).costo, _motor.catalogo_leyes)
+			_ficha = FichaAmpliada.crear((c as CartaUI).carta, (c as CartaUI).costo, _motor.catalogo_leyes, RegistroLeyes.aviso_espera(_motor, String((c as CartaUI).carta.get("id", ""))))
 			get_tree().root.add_child(_ficha)
 			Feedback.vibrar(15)
 			return true

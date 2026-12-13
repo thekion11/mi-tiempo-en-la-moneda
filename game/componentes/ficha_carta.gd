@@ -40,6 +40,18 @@ static func etiquetas(carta: Dictionary) -> String:
 	return " · ".join(partes)
 
 
+static func iniciativa_exclusiva(carta: Dictionary, leyes: Dictionary) -> bool:
+	## §FB #111: un proyecto de ley que implica gasto público (costo fiscal > 0, MotorLegal.costo_fiscal) es de iniciativa exclusiva del
+	## Presidente (Art. 65 CPR: administración financiera o presupuestaria del Estado). El decreto supremo no es ley: no cuenta.
+	var ley: Variant = carta.get("requisitos", {}).get("ley", null)
+	if ley == null or MotorLegal.costo_fiscal(carta.get("efectos", [])) <= 0.0:
+		return false
+	for t in leyes.get("tipos_ley", []):
+		if String(t["id"]) == String(ley):
+			return bool(t.get("requiere_votacion", true))
+	return false
+
+
 static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 	var ex := exigencia(carta)
 	var extra := ""
