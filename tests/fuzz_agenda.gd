@@ -9,6 +9,7 @@ extends SceneTree
 const SIGUIENTE := {"primer_tramite": ["segundo_tramite"], "segundo_tramite": ["comision_mixta", "tc", "promulgacion"], "comision_mixta": ["tc", "promulgacion"], "tc": ["promulgacion"], "promulgacion": []}
 var _fallos := 0
 var _presentadas := 0
+var _sobre_tope := 0  # §FB: presentaciones aceptadas sobre el máximo (con mayoría)
 var _rechazadas_por_razon := {}
 var _promulgadas := 0
 var _rechazos_congreso := 0
@@ -36,7 +37,7 @@ func _init() -> void:
 	for i in range(n):
 		_partida(s0 + i, semanas)
 	var razones := ", ".join(_rechazadas_por_razon.keys().map(func(k: String) -> String: return "%s×%d" % [k, _rechazadas_por_razon[k]]))
-	print("FUZZ AGENDA %s (%d partidas; %d presentadas, %d promulgadas, %d rechazos del Congreso; rechazos por razón: %s; %d fallos)" % ["OK" if _fallos == 0 else "CON FALLOS", n, _presentadas, _promulgadas, _rechazos_congreso, razones, _fallos])
+	print("FUZZ AGENDA %s (%d partidas; %d presentadas, %d promulgadas, %d rechazos del Congreso; rechazos por razón: %s; %d sobre el máximo con mayoría; %d fallos)" % ["OK" if _fallos == 0 else "CON FALLOS", n, _presentadas, _promulgadas, _rechazos_congreso, razones, _sobre_tope, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
 
@@ -58,6 +59,7 @@ func _partida(semilla: int, semanas: int) -> void:
 	if not Bots.elegir(m, d, "codicioso", rng):
 		return
 	var mx := int(m.catalogo_leyes["agenda"]["max_simultaneos"])
+	var sin_tope := bool(m.catalogo_leyes["agenda"].get("sin_tope_con_mayoria", false))
 	var urgs: Array = (m.catalogo_leyes["agenda"]["urgencias"] as Array).map(func(u: Dictionary) -> String: return String(u["id"]))
 	var etapas_vistas := {}  # carta -> última etapa vista
 	var basura := ["", "xx", "no_existe", "-1"]
@@ -81,10 +83,15 @@ func _partida(semilla: int, semanas: int) -> void:
 			var dele0 := e.delegadas_turno
 			var n_ag0 := e.agenda.size()
 			var n_ent0 := e.entradas.size()
-			var llena := e.agenda.size() >= mx  # DECISIONES §BN: el cupo cuenta solo la agenda (las leyes jugadas desde la mano no lo llenan)
+			var mayoria := sin_tope and m.legal.mayoria(e)  # §FB: con mayoría en ambas cámaras no hay tope de proyectos
+			var llena := e.agenda.size() >= mx and not mayoria  # DECISIONES §BN: el cupo cuenta solo la agenda (las leyes jugadas desde la mano no lo llenan)
+			var sobre := e.agenda.size() >= mx
 			var r := m.agenda.presentar(carta_id, urg_id, min_id, delegar, reg)
 			if llena:  # con la agenda llena (en trámite) nada nuevo entra, sea cual sea el resto de los argumentos válidos
 				_check(not bool(r.get("ok", false)), "%s semana %d: se presentó un proyecto con la agenda llena (%d/%d)" % [ctx, w, e.agenda.size(), mx])
+			if sobre and bool(r.get("ok", false)):
+				_check(mayoria, "%s semana %d: sobre el máximo solo se presenta con mayoría" % [ctx, w])
+				_sobre_tope += 1
 			if bool(r.get("ok", false)):
 				_presentadas += 1
 				var costo := int(r.get("costo", -1))
@@ -96,7 +103,7 @@ func _partida(semilla: int, semanas: int) -> void:
 			else:
 				_rechazadas_por_razon[String(r.get("razon", "?"))] = int(_rechazadas_por_razon.get(String(r.get("razon", "?")), 0)) + 1
 				_check(e.pa_actual == pa0 and e.entradas.size() == n_ent0 and e.agenda.size() == n_ag0 and e.delegadas_turno == dele0, "%s: presentar rechazado (%s) cambió el estado" % [ctx, r.get("razon", "?")])
-		_check(e.agenda.size() <= mx, "%s semana %d: %d proyectos de la agenda sobre el máximo %d" % [ctx, w, e.agenda.size(), mx])
+		_check(e.agenda.size() <= mx or sin_tope, "%s semana %d: %d proyectos de la agenda sobre el máximo %d" % [ctx, w, e.agenda.size(), mx])
 		var ids := {}
 		for p in e.agenda:
 			_check(not ids.has(p["carta_id"]), "%s: la carta %s está dos veces en la agenda" % [ctx, p["carta_id"]])

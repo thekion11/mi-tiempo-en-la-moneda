@@ -49,11 +49,11 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 30. [S] Cerrar overlays con un toque fuera de la tarjeta (con confirmación si se pierde una decisión). **DECISIÓN DEL DUEÑO: cerrar al tocar fuera puede perder decisiones; hoy se cierra con botón o con Atrás (66badf5).** **HECHO (9-dic-2026, dueño, §EU): pausa y hoja de delegar (`CerrarFuera`); en delegar, con un ministro elegido, pide un segundo toque.**
 31. [S] Filtro «solo mi región» en la cartera de obras (`pantalla_cartera.gd`, ya tiene chips de región: dejar la región seleccionada marcada por defecto). **HECHO (65d7e70: la cartera abre filtrada por la región elegida en el mapa; «Todas» la quita).**
 32. [S] Buscador de cartas por texto en el baúl o la mano. **DECISIÓN DEL DUEÑO: buscador = componente nuevo.** **HECHO (9-dic-2026, dueño, §EU): lupa en el mapa, `BuscadorCartas` (solo lectura).**
-33. [S] Botón «Ir a la región» en cada evento regional. **PENDIENTE: la pantalla de evento y el salto al mapa tocan la cola de eventos de `pantalla_dia.gd`.**
+33. [S] Botón «Ir a la región» en cada evento regional. **PENDIENTE: la pantalla de evento y el salto al mapa tocan la cola de eventos de `pantalla_dia.gd`.** **HECHO (12-dic-2026, §FB): botón «Ir a la región» en los eventos que nombran una región (`EventoDia`).**
 34. [S] Que el toast (`toast.gd`) se pueda tocar para abrir el panel relacionado. **HECHO (681e99d: `Toast.mostrar(txt, destino)`; el aviso fiscal crítico abre Gabinete al tocarlo; zona de 44 px).**
 35. [S] Historial de toasts de la semana (los últimos 10) en la pausa. **DECISIÓN DEL DUEÑO: lista nueva en la pausa.** **HECHO (9-dic-2026, dueño, §EU): «Avisos de la semana» en la pausa (`HistorialAvisos`).**
 36. [S] Fecha real en la cabecera («lun 16-mar-2026») junto a «Sem. X». **YA RESUELTO (la cabecera ya muestra la fecha real bajo la semana: `Barras.fecha_texto`).**
-37. [S] Contador «faltan N semanas para…» del próximo hito (intermedias, cuenta pública del 1 de junio, presupuesto). **PENDIENTE: necesita cálculo de próximos hitos en `sim/` y espacio en la cabecera.**
+37. [S] Contador «faltan N semanas para…» del próximo hito (intermedias, cuenta pública del 1 de junio, presupuesto). **PENDIENTE: necesita cálculo de próximos hitos en `sim/` y espacio en la cabecera.** **HECHO (12-dic-2026, §FB): `Hitos`: próximo hito en la hoja de Hacienda y en la asistente de la semana.**
 38. [S] Cerrar la ficha de obra con deslizamiento hacia abajo. **PENDIENTE: gesto nuevo que choca con el desplazamiento de la ficha.**
 39. [S] Pantalla de pausa con «Reanudar» como primera opción y la más grande (`main.gd` línea ~393, `PanelPausa`). **YA RESUELTO (66badf5: `panel_pausa.gd` pone «Continuar» primero; botones de 50 px).**
 40. [S] Unificar los tamaños mínimos de botón en 48 px (hay botones de 44 en `panel_nacion_completo.gd`). **YA RESUELTO (41db9e1: fila del panel Nación a 48 px; `test_tactil` exige ≥ 44 px en todo).**
@@ -78,18 +78,18 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 56. [S] Silueta de La Moneda en el telón semanal (`telon_semana.gd`). **DECISIÓN DEL DUEÑO: arte nuevo.** **HECHO (9-dic-2026, §ET): `SiluetaMoneda`, dibujada por código.**
 57. [S] Barra de progreso de obra que «se llena» al abrir la ficha (`pantalla_hito.gd`). **HECHO (3076589: `Movimiento.barra` llena la barra desde 0 al abrir la ficha).**
 58. [S] Fuegos de obra terminada (`fuegos_mapa.gd`) también al terminar líneas de Metro. **YA RESUELTO (las líneas de Metro son obras en curso de su región: al terminar disparan los fuegos).**
-59. [S] Pulso en la región al llegar un evento regional. **PENDIENTE: enlazar el evento regional con el mapa desde `pantalla_dia.gd`.**
+59. [S] Pulso en la región al llegar un evento regional. **PENDIENTE: enlazar el evento regional con el mapa desde `pantalla_dia.gd`.** **HECHO (12-dic-2026, §FB): la región del evento pulsa y el mapa se acerca al continuar.**
 60. [S] Rebote leve de la mano al reponer cartas. **YA RESUELTO (`mano_ui.gd`: las cartas repuestas entran con rebote y giro dorado).**
 61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`). **HECHO (00f062f: `Feedback.sello` estampa «Delegada» o «Falló» al delegar).**
 62. [S] Indicador de «racha» de semanas con aprobación al alza. **DECISIÓN DEL DUEÑO: indicador nuevo en la cabecera.** **HECHO (9-dic-2026, dueño, §EU): píldora «Racha N sem» junto a la fecha (`Racha`).**
 63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande. **DECISIÓN DEL DUEÑO: tipografía de periódico = asset nuevo.** **HECHO (9-dic-2026, §ET): `TitularDiario` con estilo sobre Space Grotesk e Inter (no hay fuente de periódico OFL en el repositorio).**
 64. [S] Banda sonora que sube 2 dB en la semana de la elección. **DECISIÓN DEL DUEÑO: ajuste de mezcla de audio.** **HECHO (9-dic-2026, §ET): `Musica.REALCE` en la semana de la elección.**
-65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar. **PENDIENTE: `hemiciclo.gd` no recibe quién es oficialismo; hay que pasar el dato desde el motor.**
+65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar. **PENDIENTE: `hemiciclo.gd` no recibe quién es oficialismo; hay que pasar el dato desde el motor.** **HECHO (12-dic-2026, §FB): anillo dorado en los asientos del oficialismo en cada votación.**
 66. [S] Pequeña animación de «tic» verde en cada etapa del camino de la ley (`overlays_dia.gd::_camino`). **HECHO (28d9874: cada etapa cumplida aparece con un rebote escalonado; se apaga con «Reducir movimiento»).**
 67. [S] Transición suave entre «Campaña» y «Gobierno» (fundido con cambio de paleta). **DECISIÓN DEL DUEÑO: transición y cambio de paleta.** **HECHO (9-dic-2026, §ET): `TransicionEtapa` al cerrar el cambio de mando.**
-68. [S] Retrato del ministro que «asiente» o «niega» al delegar. **DECISIÓN DEL DUEÑO: retratos animados = arte nuevo.**
+68. [S] Retrato del ministro que «asiente» o «niega» al delegar. **DECISIÓN DEL DUEÑO: retratos animados = arte nuevo.** **HECHO (12-dic-2026, §FB): `AvisoPersonaje`: el ministro asiente o niega al delegar.**
 69. [S] Sonido de multitud lejana en las giras o visitas regionales (crítica 10). **DECISIÓN DEL DUEÑO: sonido nuevo.** **HECHO (9-dic-2026, §ET): `multitud.wav` en la gira a terreno y la visita de Estado.**
-70. [S] Etiqueta «¡Nuevo!» en las cartas que entran a la mano por primera vez. **PENDIENTE: marcar las cartas ya vistas toca estado o preferencias.**
+70. [S] Etiqueta «¡Nuevo!» en las cartas que entran a la mano por primera vez. **PENDIENTE: marcar las cartas ya vistas toca estado o preferencias.** **HECHO (12-dic-2026, §FB): cinta «¡Nueva!» en las cartas vistas por primera vez.**
 
 ## 3. Tutorial y onboarding
 
@@ -101,12 +101,12 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 76. [S] Paso del tutorial dedicado al Congreso: «cámara de origen, revisora, TC». **YA RESUELTO (66badf5: el paso «Agenda legislativa» explica urgencias y trámite; el camino de la ley se ve en cada votación).**
 77. [V] Los objetivos del tutorial repiten `_nav` varias veces (`tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]`): resaltar el botón exacto de cada pestaña, no toda la barra. **YA RESUELTO (dd85d28: `Barras.boton_nav` resalta el botón exacto).**
 78. [S] Indicar «Paso 3 de 6» en la tarjeta del tutorial. **YA RESUELTO (66badf5: `tutorial.gd` muestra «PASO X DE Y»).**
-79. [S] Primera semana guiada: sugerir qué carta jugar (resaltada). **PENDIENTE: no existe una heurística de «mejor carta».**
-80. [S] Glosario corto (PA, capital político, cohesión, TC, quórum) accesible desde la pausa. **DECISIÓN DEL DUEÑO: pantalla nueva en la pausa.**
-81. [S] Tooltips de primera vez en cada panel (una sola vez por panel). **PENDIENTE: una clave por panel y un componente común; no es pequeño.**
+79. [S] Primera semana guiada: sugerir qué carta jugar (resaltada). **PENDIENTE: no existe una heurística de «mejor carta».** **HECHO (12-dic-2026, §FB): `SugerenciaCarta`: carta sugerida y marcada en verde en las primeras semanas.**
+80. [S] Glosario corto (PA, capital político, cohesión, TC, quórum) accesible desde la pausa. **DECISIÓN DEL DUEÑO: pantalla nueva en la pausa.** **HECHO (12-dic-2026, §FB): glosario en la pausa, en Ajustes y en Partido (`Glosario`).**
+81. [S] Tooltips de primera vez en cada panel (una sola vez por panel). **PENDIENTE: una clave por panel y un componente común; no es pequeño.** **HECHO (12-dic-2026, §FB): `PrimeraVez.panel`: una línea de su personaje la primera vez que se abre cada panel.**
 82. [S] Explicar la dificultad en la pantalla de afiliación con un ejemplo concreto de escaños de partida. **HECHO (b4736ff: la descripción de cada nivel suma el umbral para ganar y la aprobación de partida desde `data/leyes.json`; los escaños de partida no cambian con la dificultad).**
 83. [S] Explicar en la afiliación que fundar un partido = 0 parlamentarios (después del cambio de la crítica 7). **HECHO (3724455 y 47783ea: la franja de la fundación dice «Parte con 0 escaños propios» para propio e independiente, en vez de la proyección ideológica que el motor no usa).**
-84. [S] Mensaje de bienvenida en la primera apertura con el objetivo en una frase. **PENDIENTE: la primera apertura pasa por `main.gd`.**
+84. [S] Mensaje de bienvenida en la primera apertura con el objetivo en una frase. **PENDIENTE: la primera apertura pasa por `main.gd`.** **HECHO (12-dic-2026, §FB): bienvenida de la asistente en la primera apertura.**
 85. [S] Pista contextual si el jugador no juega cartas en 2 semanas seguidas. **HECHO (e145923: `PistasDia`, una vez por racha).**
 86. [S] Pista si la aprobación cae 3 semanas seguidas («prueba con cartas regionales»). **HECHO (e145923: `PistasDia`, solo en gobierno, una vez por racha).**
 87. [S] Mostrar el umbral para ganar la elección en la campaña de forma visible (barra con línea de meta). **HECHO (c71a785: marca dorada del umbral en la barra del chip de aprobación durante la campaña).**
@@ -121,11 +121,11 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 93. [S] Mostrar el quórum requerido en números («necesitas 78 de 155») antes de presentar el proyecto. **YA RESUELTO (66badf5: la votación dice «Requiere N votos de M»; antes de presentar se ve la probabilidad).**
 94. [S] Simulación de conteo: «hoy tendrías ~X votos» al elegir la urgencia. **YA RESUELTO (66badf5: cada urgencia muestra su probabilidad de aprobación).**
 95. [S] Explicar cada urgencia (simple 30 días, suma 15, discusión inmediata 6) con su plazo real en `panel_agenda.gd`. **YA RESUELTO (66badf5: cada urgencia muestra sus días: simple 30, suma 15, inmediata 6).**
-96. [S] Lista de «proyectos muertos» con la razón por la que cayeron. **PENDIENTE: el motor no guarda la razón de caída de cada proyecto.**
+96. [S] Lista de «proyectos muertos» con la razón por la que cayeron. **PENDIENTE: el motor no guarda la razón de caída de cada proyecto.** **HECHO (12-dic-2026, §FB): «Proyectos que cayeron» con su razón en el panel del Congreso.**
 97. [S] Etiqueta de qué ministerio patrocina cada proyecto. **HECHO (8-dic-2026, lote 1: `MotorAgenda.en_tramite` entrega la `categoria` y la lista en trámite muestra el área que patrocina cada proyecto; prueba en `tests/test_agenda_legislativa.gd`).**
 98. [S] Colorear las etapas de `panel_agenda.gd::ETAPAS` según el estado (en curso, aprobada, rechazada). **YA RESUELTO (66badf5: etapas hechas en oro, actual con borde y pendientes tenues; la que avanzó late).**
 99. [S] Botón «retirar proyecto» (recupera una fracción de capital). **DECISIÓN DEL DUEÑO: mecánica nueva (recuperar capital).**
-100. [S] Mostrar el nombre del presidente de cada cámara (ficticio). **DECISIÓN DEL DUEÑO: nombres ficticios = contenido nuevo en `data/`.**
+100. [S] Mostrar el nombre del presidente de cada cámara (ficticio). **DECISIÓN DEL DUEÑO: nombres ficticios = contenido nuevo en `data/`.** **HECHO (12-dic-2026, §FB): presidencias ficticias de la Cámara y del Senado en el panel del Congreso.**
 101. [S] Comisión mixta: texto breve de qué es y por qué ocurre. **HECHO (c26b7d9: la agenda explica la comisión mixta cuando un proyecto llega a ella).**
 102. [V] **Hecho (4-dic-2026, decisión del dueño «quita»: el independiente también parte con 0 escaños; `afiliacion.opciones.independiente.escanos_fijos = 0`).** Los escaños propios dependen de la ideología (`generador_partido.gd::escanos_para`): con la crítica 7, dejarlo solo para partidos existentes.
 103. [S] Mostrar los escaños como «propios + coalición + independientes» en el hemiciclo. **YA RESUELTO (verificado el 8-dic-2026: `PanelesDia._camara_bloques` dibuja tu bancada, aliados y oposición, con leyenda y cifra de cada bloque).**
@@ -134,33 +134,33 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 106. [V] `asistencia_presentes` = 0,9 está rotulado como ILUSTRATIVO: mostrarlo en la UI como supuesto. **YA RESUELTO (dd85d28).**
 107. [S] Que la votación muestre «el proyecto se aprueba por X votos» (margen). **HECHO (e322f44: la votación dice «margen de N» cuando pasa; «faltaron N» ya existía al caer).**
 108. [S] Cuenta Pública del 1 de junio como evento fijo anual (Art. 24 CPR), reutilizando `escena_tv.gd`. **DECISIÓN DEL DUEÑO: evento fijo nuevo (mecánica).**
-109. [S] Interpelación de ministros (evento simple: el ministro pierde o gana cohesión). **DECISIÓN DEL DUEÑO: evento nuevo (mecánica).**
-110. [S] Acusación constitucional como evento raro con votación reutilizada. **DECISIÓN DEL DUEÑO: evento nuevo (mecánica).**
-111. [S] Indicar cuando una ley es de iniciativa exclusiva del Presidente (gasto, Art. 65). **PENDIENTE: hay que marcar en `data/` qué cartas son de iniciativa exclusiva.**
-112. [S] Al rechazarse una ley, ofrecer «reintentar en 1 año» (Art. 68: no se puede renovar antes de un año). **DECISIÓN DEL DUEÑO: regla nueva del Art. 68 en el motor.**
-113. [S] Archivar las leyes aprobadas en una lista «Mis leyes» con número ficticio (Ley N° 21.xxx). **DECISIÓN DEL DUEÑO: lista nueva con números de ley ficticios.**
+109. [S] Interpelación de ministros (evento simple: el ministro pierde o gana cohesión). **DECISIÓN DEL DUEÑO: evento nuevo (mecánica).** **HECHO (12-dic-2026, §FB): eventos de interpelación (Art. 52 n.º 1 letra b).**
+110. [S] Acusación constitucional como evento raro con votación reutilizada. **DECISIÓN DEL DUEÑO: evento nuevo (mecánica).** **HECHO (12-dic-2026, §FB): evento raro de acusación constitucional con votación propia (Arts. 52 y 53).**
+111. [S] Indicar cuando una ley es de iniciativa exclusiva del Presidente (gasto, Art. 65). **PENDIENTE: hay que marcar en `data/` qué cartas son de iniciativa exclusiva.** **HECHO (12-dic-2026, §FB): rótulo «Iniciativa exclusiva del Presidente (Art. 65)» en la ficha.**
+112. [S] Al rechazarse una ley, ofrecer «reintentar en 1 año» (Art. 68: no se puede renovar antes de un año). **DECISIÓN DEL DUEÑO: regla nueva del Art. 68 en el motor.** **HECHO (12-dic-2026, §FB): Art. 68: una ley rechazada en la cámara de origen espera 52 semanas.**
+113. [S] Archivar las leyes aprobadas en una lista «Mis leyes» con número ficticio (Ley N° 21.xxx). **DECISIÓN DEL DUEÑO: lista nueva con números de ley ficticios.** **HECHO (12-dic-2026, §FB): «Mis leyes» con número ficticio (Ley N° 21.858 en adelante).**
 
 ## 5. Mapa
 
 114. [V] Subir `MapaZoom.MAX` de 4.0 a 8.0 (`game/componentes/mapa_zoom.gd`). **YA RESUELTO (a17636c: `MapaZoom.MAX` = 8).**
-115. [S] Límite de zoom adaptativo por región (Aysén y Magallanes necesitan más). **PENDIENTE: límites por región en `mapa_zoom.gd`; medir con `medir_zoom.gd`.**
+115. [S] Límite de zoom adaptativo por región (Aysén y Magallanes necesitan más). **PENDIENTE: límites por región en `mapa_zoom.gd`; medir con `medir_zoom.gd`.** **HECHO (12-dic-2026, §FB): zoom hasta 10× sobre Aysén y Magallanes.**
 116. [S] Rótulos de capitales regionales al pasar de zoom 2x. **YA RESUELTO (verificado el 8-dic-2026: `MapaChile` rotula las capitales regionales a cualquier zoom, con halo, y los nombres de región al pasar de 1,6×).**
 117. [S] Rótulos de comunas sobre zoom 5x (con datos simplificados). **DECISIÓN DEL DUEÑO: geometría comunal nueva en `data/geo/`.**
 118. [S] Pellizco (pinch) suave con inercia en Android. **PENDIENTE: inercia del pellizco, a probar en Android.**
 119. [S] Botón «Ver todo» siempre visible al hacer zoom (`ir_a` ya existe en `mapa_zoom.gd`). **YA RESUELTO (66badf5: `test_mapa_zoom` prueba «Ver todo»).**
 120. [S] Mini-mapa de Chile completo en la esquina cuando hay zoom. **DECISIÓN DEL DUEÑO: componente nuevo.**
 121. [V] Acceso directo al continente (crítica 6). **YA RESUELTO (3df8838, issue #100: «Mundo» visible también en campaña).**
-122. [S] Mostrar capitales de los países vecinos en `mapa_continente.gd`. **PENDIENTE: sin verificar en `mapa_continente.gd`.**
+122. [S] Mostrar capitales de los países vecinos en `mapa_continente.gd`. **PENDIENTE: sin verificar en `mapa_continente.gd`.** **HECHO (12-dic-2026, §FB): 12 capitales en el mapa del continente.**
 123. [S] Rutas de exportación (líneas punteadas a China, EE. UU., UE) en la vista Mundo. **DECISIÓN DEL DUEÑO: capa nueva en la vista Mundo (política exterior, otro agente).**
-124. [S] Islas: Rapa Nui y Juan Fernández como recuadros (verificar si `data/geo` las incluye). **PENDIENTE: verificar `data/geo`; posible cambio de datos.**
+124. [S] Islas: Rapa Nui y Juan Fernández como recuadros (verificar si `data/geo` las incluye). **PENDIENTE: verificar `data/geo`; posible cambio de datos.** **HECHO (12-dic-2026, §FB): Rapa Nui y Juan Fernández en recuadros en Nación › Chile y en horizontal; en el mapa del teléfono no caben.**
 125. [S] Territorio Chileno Antártico como recuadro (verificar los datos y la nota de reclamación). **DECISIÓN DEL DUEÑO: rótulo de la reclamación antártica.**
 126. [S] Leyenda de colores de aprobación accesible desde el mapa (hoy `leyenda = false` en `cuerpo_dia.gd`). **DECISIÓN DEL DUEÑO: `leyenda = false` es a propósito (el riel ya muestra porcentaje y color, `cuerpo_dia.gd`).**
 127. [S] Selector de capa: aprobación, obras, alcaldías, gobernadores. **DECISIÓN DEL DUEÑO: selector de capas nuevo.**
-128. [S] Íconos de obra según el tipo (tren, hospital, escuela). **PENDIENTE: íconos nuevos por tipo de obra.**
+128. [S] Íconos de obra según el tipo (tren, hospital, escuela). **PENDIENTE: íconos nuevos por tipo de obra.** **HECHO (12-dic-2026, §FB): íconos de obra por tipo (tren, hospital, escuela…).**
 129. [V] Barcos ya en `mapa_decor.gd`: agregar puertos reales (Valparaíso, San Antonio, Antofagasta, Iquique, Talcahuano). **HECHO (lista de bots, Bloque 1: puertos reales en `mapa_decor.gd`, con fuente; verificado el 8-dic-2026).**
-130. [S] Nieve en la cordillera en invierno (junio–agosto). **PENDIENTE: decoración estacional en `mapa_decor.gd`, sin verificar.**
+130. [S] Nieve en la cordillera en invierno (junio–agosto). **PENDIENTE: decoración estacional en `mapa_decor.gd`, sin verificar.** **HECHO (12-dic-2026, §FB): nieve en la cordillera de junio a agosto.**
 131. [S] Feriados: banderas el 18 de septiembre, luces en Navidad, fuegos el Año Nuevo en Valparaíso. **YA RESUELTO (3df8838, issue #112: `game/componentes/feriados.gd`).**
-132. [S] Indicador de incendios forestales en verano (eventos reales existentes). **PENDIENTE: enlazar los eventos de incendio con el mapa.**
+132. [S] Indicador de incendios forestales en verano (eventos reales existentes). **PENDIENTE: enlazar los eventos de incendio con el mapa.** **HECHO (12-dic-2026, §FB): llama en la región tras un evento de incendio en verano.**
 133. [S] Animación de un bus eléctrico que llega (crítica 12). **DECISIÓN DEL DUEÑO: animación nueva (crítica 12).**
 134. [S] Doble toque en una región = zoom + selección (verificar el comportamiento actual). **YA RESUELTO (66badf5: doble toque acerca y vuelve en `mapa_zoom.gd`; `test_mapa_zoom`).**
 135. [S] Resaltar el borde de la región seleccionada con un trazo más grueso. **YA RESUELTO (verificado el 8-dic-2026: `MapaChile._pintar_base` traza la región elegida encima, en oro y 2,5 px).**
@@ -200,18 +200,18 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 ## 7. Economía y presupuesto
 
 165. [V] Ley de Presupuestos anual (crítica 11) como evento fijo. **PENDIENTE: Ley de Presupuestos (V3, otro agente).**
-166. [S] Mostrar el presupuesto total en millones de dólares con la etiqueta «ilustrativo». **PENDIENTE: presupuesto y Ley de Presupuestos (V3, otro agente).**
-167. [S] Gráfico simple de gasto por ministerio (barras) en `panel_presupuesto.gd`. **PENDIENTE: `panel_presupuesto.gd` lo trabaja el agente de la Ley de Presupuestos.**
+166. [S] Mostrar el presupuesto total en millones de dólares con la etiqueta «ilustrativo». **PENDIENTE: presupuesto y Ley de Presupuestos (V3, otro agente).** **HECHO (12-dic-2026, §FB): gasto total en US$ (ilustrativo) en el panel de presupuesto.**
+167. [S] Gráfico simple de gasto por ministerio (barras) en `panel_presupuesto.gd`. **PENDIENTE: `panel_presupuesto.gd` lo trabaja el agente de la Ley de Presupuestos.** **HECHO (12-dic-2026, §FB): barras de gasto por partida en el panel de presupuesto.**
 168. [S] Precio del cobre en la cabecera económica (`informe_economico.gd`). **YA RESUELTO (66badf5: indicador `cobre` del informe económico, `data/leyes.json › economia`).**
-169. [S] Regla de balance estructural como texto educativo. **PENDIENTE: texto educativo del informe; queda junto al trabajo fiscal de V3 (otro agente).**
-170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura. **PENDIENTE: indicador nuevo en `data/leyes.json › economia › indicadores` (PR de datos).**
+169. [S] Regla de balance estructural como texto educativo. **PENDIENTE: texto educativo del informe; queda junto al trabajo fiscal de V3 (otro agente).** **HECHO (12-dic-2026, §FB): texto plegable sobre el balance estructural (Leyes 20.128 y 21.148).**
+170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura. **PENDIENTE: indicador nuevo en `data/leyes.json › economia › indicadores` (PR de datos).** **HECHO (12-dic-2026, §FB): indicador de deuda pública (y 9 indicadores más).**
 171. [S] Mostrar el IPC y el desempleo de la semana en el informe. **YA RESUELTO (66badf5: inflación y desempleo en el informe trimestral, §CL).**
 172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador. — **HECHO (bbaf2d6): tooltip y toque en el chip «Fiscal» (`Barras.EXPLICA_FISCAL`)**
-173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico. **PENDIENTE: advertencia en `panel_presupuesto.gd` (agente de presupuesto).**
+173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico. **PENDIENTE: advertencia en `panel_presupuesto.gd` (agente de presupuesto).** **HECHO (12-dic-2026, §FB): confirmación si el refuerzo deja la caja cerca del umbral crítico.**
 174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte). **YA RESUELTO (dd85d28: `panel_presupuesto.gd` pinta siempre la alternativa, #174).**
 175. [S] Reajuste del sector público como evento anual (noviembre–diciembre). **YA RESUELTO (66badf5: `evt_opo_reajuste`; además el reajuste real llega por `eventos_reales.json`).**
 176. [S] Salario mínimo como evento anual con votación. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_salario_minimo_a1..a4 (22 de abril, votación de ley simple en la Cámara; fuente Ley 21.578, reajuste ilustrativo); tests/test_eventos_mejoras.gd).**
-177. [S] Fondo de Estabilización (FEES) como «colchón» visible. **PENDIENTE: subsidios y fiscal (V3, otro agente).**
+177. [S] Fondo de Estabilización (FEES) como «colchón» visible. **PENDIENTE: subsidios y fiscal (V3, otro agente).** **HECHO (12-dic-2026, §FB): FEES visible en la hoja de Hacienda; recibe lo que pasa de 100.**
 178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón). **PENDIENTE: exportaciones por sector exigen datos nuevos con fuente (acuerdos y TLC, otro agente).**
 179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). — **HECHO (10e943d): `Tema.pct_frac`, `Tema.dec_signo`; porcentajes, decimales y miles a mano pasan por `Tema`**
 
@@ -243,12 +243,12 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin. **HECHO (9-dic-2026, §ET): `musica_eleccion.ogg` y `musica_fin.ogg` con `tools/audio/generar_musica.py`; la música definitiva sigue en el Hito 1 (tarea humana).**
 202. [V] Los efectos de sonido son `.wav`: están bien por la latencia, pero son pequeños; revisar que se importen como «ADPCM» para ahorrar memoria. **YA RESUELTO (los `.import` no se versionan y Godot 4.7 importa los `.wav` con `compress/mode=2`, Quite OK Audio, más liviano que PCM).**
-203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]). **PENDIENTE: en Windows ya existen (`AjustesEscritorio`); en Android exige tocar `pantalla_ajustes.gd` y la maqueta de Ajustes.**
+203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]). **PENDIENTE: en Windows ya existen (`AjustesEscritorio`); en Android exige tocar `pantalla_ajustes.gd` y la maqueta de Ajustes.** **HECHO (12-dic-2026, §FB): deslizadores de música y efectos también en Android.**
 204. [S] Bus «SFX» propio para poder silenciar los efectos sin tocar Master. **HECHO (6e372b0: el bus de efectos existe en todas las plataformas).**
 205. [V] La atenuación de -14 dB al perder el foco ya existe: confirmar que pause del todo en Android al ir a segundo plano (ahorro de batería). **YA RESUELTO (66badf5: `Musica.pausar` detiene la música en segundo plano; `tests/test_segundo_plano.gd`).**
 206. [S] Sonido de pluma para la firma de ley. **HECHO (f26e4c9: `pluma.wav` sintetizado, suena al trazar la rúbrica).**
 207. [S] Sonido de mazo para la votación del Congreso. **HECHO (891b78e: `mazo.wav` sintetizado, suena en la votación de cada cámara).**
-208. [S] Cueca corta (sintetizada) para Fiestas Patrias. **PENDIENTE: la cueca pide composición; música definitiva en el Hito 1.**
+208. [S] Cueca corta (sintetizada) para Fiestas Patrias. **PENDIENTE: la cueca pide composición; música definitiva en el Hito 1.** **HECHO (12-dic-2026, §FB): cueca sintetizada para Fiestas Patrias (`musica_fiestas.ogg`).**
 209. [S] Variar el tono de `toque.wav` ±5 % para que no canse. **HECHO (eaec5c7: `toque` con tono aleatorio de 0,95 a 1,05, solo presentación).**
 210. [S] Fundido cruzado de 1 s entre pistas al cambiar de etapa. **YA RESUELTO (66badf5: `Musica.FUNDIDO` = 1,5 s con dos reproductores).**
 211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android). **DECISIÓN DEL DUEÑO: apagar la música por defecto cambia la primera impresión del juego.** **HECHO (7-dic-2026, dueño «2 si»: en Android la música parte apagada en el primer arranque; Windows sin cambio; `Ajustes.musica_por_defecto`).**
@@ -292,8 +292,8 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 240. [V] `guardado_partida.gd::escribir` ignora el resultado de `DirAccess.copy_absolute` (respaldo): registrar si falla. **YA RESUELTO (3df8838, issue #109).**
 241. [S] Verificar en Windows que `DirAccess.rename_absolute` sobre un archivo existente reemplace (en algunas plataformas falla si el destino existe); si falla, borrar el destino antes. **YA RESUELTO (3df8838, issue #109; ver Top 20 n.º 14).**
 242. [S] Autoguardado al ir a segundo plano en Android (`NOTIFICATION_APPLICATION_PAUSED`). **YA RESUELTO (66badf5, ver Top 20 n.º 13).**
-243. [S] Mostrar «Guardado» con un ícono discreto tras cada semana. **PENDIENTE: el aviso iría en `pantalla_dia.gd` o `main.gd` (topes de líneas), excluidos de este PR.**
-244. [S] Opción «Restaurar respaldo» en el menú si `guardado.json` está dañado (`guardado.bak` ya existe [V]). **PENDIENTE: la carga vive en `main.gd`; hoy `guardado.bak` se recupera solo (`tests/test_respaldo_guardado.gd`), falta la opción manual.**
+243. [S] Mostrar «Guardado» con un ícono discreto tras cada semana. **PENDIENTE: el aviso iría en `pantalla_dia.gd` o `main.gd` (topes de líneas), excluidos de este PR.** **HECHO (12-dic-2026, §FB): indicador «Guardado» al cerrar la semana.**
+244. [S] Opción «Restaurar respaldo» en el menú si `guardado.json` está dañado (`guardado.bak` ya existe [V]). **PENDIENTE: la carga vive en `main.gd`; hoy `guardado.bak` se recupera solo (`tests/test_respaldo_guardado.gd`), falta la opción manual.** **HECHO (12-dic-2026, §FB): «Restaurar respaldo» en el menú si el guardado está dañado.**
 245. [S] Varios espacios de guardado (3). **DECISIÓN DEL DUEÑO: varios espacios de guardado cambian el menú y el formato.**
 246. [S] Exportar la partida a un archivo (para soporte técnico). **DECISIÓN DEL DUEÑO: en Windows ya se abre la carpeta de guardados desde Ajustes; en Android hay que elegir un mecanismo (compartir, permisos).**
 247. [S] Comprobar que `instancia.lock` no quede huérfano tras un cierre forzado en Windows. **YA RESUELTO (66badf5: `AjustesEscritorio` ignora un `instancia.lock` cuyo proceso ya no existe).**
@@ -308,7 +308,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 253. [S] Revisar los nombres regionales con tilde: Ñuble, Biobío, Aysén, Tarapacá, Los Ríos, Valparaíso. **YA RESUELTO (no hay formas sin tilde en `game/`; `tools/validar_textos.py` y `tests/test_textos.gd` las vigilan).**
 254. [S] Unificar las formas de tratamiento (tú en toda la UI). **YA RESUELTO (verificado: no queda «usted» ni imperativos de usted en `game/`).**
 255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla. **HECHO (11b63d1: «semana» en vez de «turno» en avisos de equipo, razones y tutorial).**
-256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo. **PENDIENTE: contenido educativo nuevo con fuente; tarea de contenido.**
+256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo. **PENDIENTE: contenido educativo nuevo con fuente; tarea de contenido.** **HECHO (12-dic-2026, §FB): glosario de siglas (PA, TC, LOC, FEES, SECTRA…).**
 257. [S] Revisar los textos largos de eventos que se cortan en pantallas de 390 px. **YA RESUELTO (66badf5: `tests/test_fichas_largas.gd` prueba cada carta y evento con letra ×1,15 y ×1,5).**
 258. [V] `CLAUDE.md` tiene un error tipográfico («indepdata», por «independientes») — documento interno. **YA RESUELTO (la palabra ya no aparece en `CLAUDE.md`).**
 259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo). **HECHO (cd01c35: semanas y movimientos concuerdan en avisos de consecuencias, ficha ampliada, presupuestos, luna de miel y acciones rápidas).**
