@@ -139,7 +139,12 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"congreso":
 			return [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
 		"redes":
-			return [{"texto": "Abrir las redes", "detalle": "El muro de la semana: responde o publica.", "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
+			var ops_r: Array = [{"texto": "Abrir las redes", "detalle": "El muro de la semana: responde o publica.", "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
+			if motor.mod.prensa.activa():  # prensa y encuestas viven junto al muro (14-dic-2026)
+				ops_r.append({"texto": "Leer la prensa", "detalle": "Titulares de la semana según cada medio y encuestas.", "accion": func() -> void:
+					PanelPrensa.pestana_inicial = 1
+					Despacho.ir_nacion(d, 2)})
+			return ops_r
 		"empresas":
 			return [{"texto": "Ver las empresas", "detalle": "Mejoras, cola de decisiones, modelos y resultados.", "accion": func() -> void: PantallaEmpresas.abrir(d._capa, motor)}]
 		"gabinete":

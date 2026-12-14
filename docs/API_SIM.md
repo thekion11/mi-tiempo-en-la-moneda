@@ -174,6 +174,17 @@
 - `carta_repetida(carta_id: String) -> bool` — §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
 - `crear_por_ley(carta_id: String) -> String` — La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
 
+## `Encuestadoras` (`sim/encuestadoras.gd`)
+
+- `publicadas() -> Array` — Todas las encuestas guardadas, de la más antigua a la más reciente (solo lectura).
+- `de(enc_id: String) -> Array` — Encuestas de una encuestadora, de la más antigua a la más reciente.
+- `ultimas() -> Dictionary` — Última encuesta de cada encuestadora que ya publicó: {id: encuesta}.
+- `toca(enc: Dictionary, sem: int) -> bool` — ¿Publica esta encuestadora en la semana `sem`? (cadencia y desfase).
+- `ruido(sem: int, enc_id: String, k: int) -> float` — Error de muestreo entre -1 y 1 de la medición `k` (0 = aprobación, 1.. = temas en su orden) de una encuestadora en una semana.
+- `reales() -> Dictionary` — Aprobación verdadera de cada tema {id: x}: aprobación general + sesgo del tema + desvío de sus indicadores desde su valor inicial (con
+- `medir(enc: Dictionary, real: float, r: float) -> float` — Lo que publica la encuestadora sobre un valor verdadero con un error `r` (-1 a 1): efecto de casa + r × su ruido, entre 0 y 100, con un decimal.
+- `publicar(sem: int) -> void` — Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer). La aprobación verdadera por tema se
+
 ## `Encuestas` (`sim/encuestas.gd`)
 
 - `static registrar(m: MotorTurno) -> void` — Anota la encuesta de la semana (intención de voto, margen, umbral, rival, regiones débiles) sin usar el azar de la partida.
@@ -310,6 +321,10 @@
 
 - `static titulo(_m: MotorTurno, carta_id: String) -> String` — Título de una carta (su id si no está en el catálogo).
 - `static leer(p: ProfundidadPersonajes, _m: MotorTurno, con_promesas: bool) -> void` — Aplica los hechos de las acciones nuevas del registro (desde el cursor guardado), juntos por personaje y tipo de hecho (con las
+
+## `HechosPrensa` (`sim/hechos_prensa.gd`)
+
+- `static leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionary]` — Hechos de las acciones de gobierno del registro desde `desde`. `cats` recibe {categoría: cartas jugadas}. Los hechos sin nombre
 
 ## `Huella` (`sim/huella.gd`)
 
@@ -865,6 +880,20 @@
 - `verificar_gesto(id: String, tipo: String) -> Dictionary` — ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
 - `gesto(id: String, tipo: String) -> Dictionary` — Gesto con una figura (entrada «ext», accion «relacion»): mueve el vínculo y puede gatillar su evento. {ok} o {ok:false, razon}.
 
+## `MotorPrensa` (`sim/motor_prensa.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › prensa ({} si no existe: la prensa queda apagada).
+- `activa() -> bool` — ¿Hay prensa? (sección encendida en leyes.json y etapa de gobierno).
+- `ediciones() -> Array` — Ediciones publicadas, de la más antigua a la más reciente (solo lectura): [{semana, turno, ciclo, hechos, posturas, columna, efecto}].
+- `ultima() -> Dictionary` — Edición más reciente ({} si aún no hay).
+- `medio(id: String) -> Dictionary` — Ficha numérica de un medio (leyes.json › prensa › medios); {} si no existe.
+- `relacion(personaje: String) -> float` — Relación del periodista con el jugador (0 a 100); la neutra si no hay profundidad de personajes o el medio no tiene periodista.
+- `postura(md: Dictionary) -> float` — Postura del medio hacia el gobierno (negativa = hostil): sesgo + afinidad ideológica con tu partido + relación con su periodista.
+- `tono(md: Dictionary, h: Dictionary, p: float) -> String` — Encuadre de un hecho en un medio: «favorable», «neutral» u «hostil» (valencia del hecho + postura + simpatía por su categoría).
+- `amanecer() -> void` — Edición de la semana, influencia de la prensa hostil y encuestas. Una sola vez por semana de gobierno.
+- `eleccion(md: Dictionary, hechos: Array) -> int` — Índice del hecho que el medio pone en su titular: el de más peso × interés del medio por el tipo y por la categoría.
+- `titulares(ed: Dictionary) -> Array` — Titulares de una edición, uno por medio en el orden de leyes.json: [{medio, hecho, tipo, ref, cat, cifra, tono, postura, h}].
+
 ## `MotorPresupuesto` (`sim/motor_presupuesto.gd`)
 
 - `gastado_anio() -> float` — Fiscal ya comprometido en extras este año de gobierno (se compara con el tope anual de la regla fiscal).
@@ -1154,6 +1183,20 @@
 - `animo_sector() -> float` — -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
 - `efecto() -> float` — Puntos de aprobación nacional que suma (o resta) la sintonía esta semana.
 - `amanecer() -> void` — Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
+
+## `TextosPrensa` (`sim/textos_prensa.gd`)
+
+- `static datos() -> Dictionary` — Contenido de data/prensa.json ({} si falta).
+- `static medio(id: String) -> Dictionary` — {nombre, linea, tipo, descripcion} del medio.
+- `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
+- `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
+- `static ref(r: String) -> String` — Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
+- `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (un decimal si no es entero) y la unidad del indicador si la tiene.
+- `static titular(t: Dictionary, estilo: String) -> String` — Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
+- `static columna(c: Dictionary) -> Dictionary` — {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).
+- `static encuestadora(id: String) -> Dictionary` — {nombre, metodo} de la encuestadora.
+- `static tema(id: String) -> String` — Nombre del tema de las encuestas («Seguridad»).
+- `static cadencia(n: int) -> String` — «semanal», «quincenal» o «mensual».
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 

@@ -87,6 +87,7 @@ def main() -> int:
         errores += revisar(arch, json.loads((DATA / arch).read_text(encoding="utf-8")))
     errores += revisar_lineas(json.loads((DATA / "lineas_personajes.json").read_text(encoding="utf-8")))
     errores += revisar_lineas(sin_marcas(json.loads((DATA / "desenlaces.json").read_text(encoding="utf-8"))), "desenlaces.json")  # finales y logros para rejugar (14-dic-2026)
+    errores += revisar_lineas(json.loads((DATA / "prensa.json").read_text(encoding="utf-8")), "prensa.json")  # titulares y encuestas (14-dic-2026)
     razones = (Path(__file__).resolve().parents[1] / "game" / "componentes" / "razones.gd").read_text(encoding="utf-8")
     for clave, texto in re.findall(r'"([a-z_]+)":\s*"([^"]*)"', razones):
         if len(texto) > 140:

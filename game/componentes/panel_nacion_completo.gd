@@ -127,7 +127,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
 	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
 	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]
-	var armar := [Callable(), Callable(), func() -> Control: return PanelRedes.crear(motor, al_cambiar),
+	var armar := [Callable(), Callable(), func() -> Control: return PanelPrensa.crear_vista(motor, al_cambiar),  # Muro, y en gobierno también Prensa y Encuestas
 			func() -> Control: return PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new(),
 			func() -> Control: return PanelMundo.crear(motor, al_cambiar)]
 	for k in range(2, 5):

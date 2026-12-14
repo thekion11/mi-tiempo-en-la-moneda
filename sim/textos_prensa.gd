@@ -1,0 +1,103 @@
+class_name TextosPrensa
+extends RefCounted
+## Textos de la prensa y las encuestas (data/prensa.json): nombre y línea de cada medio, titulares por estilo, hecho y tono, columnas y
+## nombres de encuestadoras y temas. Solo presentación (no entra en la huella): MotorPrensa guarda claves y referencias, y aquí se arma el
+## texto. La plantilla se elige con el hash de la edición, así el mismo titular se lee igual cada vez que se abre.
+
+const RUTA := "res://data/prensa.json"
+const _NADA := {}
+
+static var _datos: Dictionary = {}
+
+
+static func datos() -> Dictionary:
+	## Contenido de data/prensa.json ({} si falta).
+	if _datos.is_empty() and FileAccess.file_exists(RUTA):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA))
+		if d is Dictionary:
+			_datos = d
+	return _datos
+
+
+static func medio(id: String) -> Dictionary:
+	## {nombre, linea, tipo, descripcion} del medio.
+	return datos().get("medios", _NADA).get(id, _NADA)
+
+
+static func nombre_medio(id: String) -> String:
+	## Nombre del medio («El Vocero Nacional»).
+	return String(medio(id).get("nombre", id))
+
+
+static func tono(t: String) -> String:
+	## «A favor», «Neutral» o «En contra».
+	return String(datos().get("tonos", _NADA).get(t, t))
+
+
+static func ref(r: String) -> String:
+	## Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
+	return String(datos().get("refs", _NADA).get(r.substr(1), "")) if r.begins_with("@") else r
+
+
+static func cifra(x: float, r: String = "") -> String:
+	## Número con coma decimal (un decimal si no es entero) y la unidad del indicador si la tiene.
+	var s := str(int(x)) if is_equal_approx(x, roundf(x)) else String.num(x, 1).replace(".", ",")
+	var u := String(datos().get("unidades", _NADA).get(r.substr(1), "")) if r.begins_with("@") else ""
+	return s if u == "" else s + " " + u
+
+
+static func _mayuscula(s: String) -> String:
+	if s.begins_with("¡") and s.length() > 1:
+		return "¡" + s.substr(1, 1).to_upper() + s.substr(2)
+	return s.left(1).to_upper() + s.substr(1) if s != "" else s
+
+
+static func _plantilla(estilo: String, tipo: String, t: String) -> Array:
+	var tit: Dictionary = datos().get("titulares", _NADA)
+	var l: Variant = tit.get(estilo, _NADA).get(tipo, _NADA).get(t)
+	if l == null:
+		l = tit.get("base", _NADA).get(tipo, _NADA).get(t, [])
+	return l
+
+
+static func titular(t: Dictionary, estilo: String) -> String:
+	## Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
+	var lista := _plantilla(estilo, String(t["tipo"]), String(t["tono"]))
+	if lista.is_empty():
+		return ref(String(t["ref"]))
+	var s := String(lista[int(t["h"]) % lista.size()])
+	var r := String(t["ref"])
+	var rt := ref(r)
+	var i := s.find("{ref}")
+	if i > 0 and not r.begins_with("@") and (datos().get("citar", []) as Array).has(String(t["tipo"])) and not s.substr(i - 2, 2) in [": ", "! "]:
+		rt = "«%s»" % rt  # título de una ley o de un evento en medio de la frase: entre comillas, como en la prensa
+	s = s.replace("{ref}", rt).replace("{cifra}", cifra(float(t.get("cifra", 0.0)), r))
+	s = s.replace("{cat}", String(datos().get("categorias", _NADA).get(String(t.get("cat", "")), "")))
+	return _mayuscula(s)
+
+
+static func columna(c: Dictionary) -> Dictionary:
+	## {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).
+	if c.is_empty():
+		return {}
+	var col: Dictionary = datos().get("columnas", _NADA)
+	var tema := String(col.get("temas", _NADA).get(String(c["tema"]), "la agenda del gobierno"))
+	var tits: Array = col.get("titulo", _NADA).get(String(c["tono"]), [""])
+	var cuerpos: Array = col.get("cuerpo", _NADA).get(String(c["tono"]), [""])
+	var h := int(c["h"])
+	return {"titulo": _mayuscula(String(tits[h % tits.size()]).replace("{tema}", tema)), "cuerpo": _mayuscula(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema)), "tema": tema}
+
+
+static func encuestadora(id: String) -> Dictionary:
+	## {nombre, metodo} de la encuestadora.
+	return datos().get("encuestadoras", _NADA).get(id, _NADA)
+
+
+static func tema(id: String) -> String:
+	## Nombre del tema de las encuestas («Seguridad»).
+	return String(datos().get("temas", _NADA).get(id, id))
+
+
+static func cadencia(n: int) -> String:
+	## «semanal», «quincenal» o «mensual».
+	return String(datos().get("cadencias", _NADA).get(str(n), "cada %d semanas" % n))

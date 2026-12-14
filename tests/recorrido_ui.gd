@@ -98,6 +98,13 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	for h in dia._capa.get_children():
 		if h is Control and h != dia._toast:
 			h.queue_free()
+	main.motor.mod.prensa.amanecer()  # prensa y encuestas (14-dic-2026): una edición y encuestas para recorrer sus pestañas
+	Despacho.ir_nacion(dia, 2)
+	for tab in ["PestanaPrensa", "PestanaEncuestas"]:
+		var bt: Node = dia._zona_panel.find_child(tab, true, false)
+		if bt != null:
+			(bt as Button).pressed.emit()
+			await paso.call("nación › " + String(tab).trim_prefix("Pestana").to_lower())
 	dia._abrir_panel("gabinete")  # menús propios de Gestión: Hacienda (presupuesto, impuestos, empresas), Mundo y Partido
 	for h in HojasGestion.disponibles(dia.motor):
 		HojasGestion.abrir(dia._zona_panel, String(h[0]), dia.motor, func(_t: String) -> void: pass, func() -> void: pass)

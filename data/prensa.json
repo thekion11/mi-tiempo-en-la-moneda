@@ -1,0 +1,1054 @@
+{
+ "nota": "Textos de la prensa y las encuestas (sim/motor_prensa.gd, sim/encuestadoras.gd; números en data/leyes.json › prensa). Solo presentación: no entra en la huella. Marcas: {ref} el hecho (ley, ministerio, evento, obra, país), {cifra} el número y {tema} el asunto de la columna. Medios y encuestadoras ficticios.",
+ "medios": {
+  "vocero": {
+   "nombre": "El Vocero Nacional",
+   "linea": "Centroderecha",
+   "tipo": "Diario de papel",
+   "descripcion": "Diario capitalino de tradición, sobrio y de lectores de elite."
+  },
+  "brecha": {
+   "nombre": "La Brecha",
+   "linea": "Izquierda",
+   "tipo": "Medio digital",
+   "descripcion": "Medio digital de investigación, cercano a las causas sociales."
+  },
+  "chispazo": {
+   "nombre": "El Chispazo",
+   "linea": "Sensacionalista",
+   "tipo": "Diario popular",
+   "descripcion": "Diario popular de titulares gritones y muchos clics."
+  },
+  "pulso": {
+   "nombre": "Pulso de Mercado",
+   "linea": "Negocios",
+   "tipo": "Diario económico",
+   "descripcion": "Diario económico que lee todo en clave de inversión."
+  },
+  "canal": {
+   "nombre": "Canal Nacional Noticias",
+   "linea": "Pública",
+   "tipo": "Televisión pública",
+   "descripcion": "Noticiero de la televisión pública, con el matinal más visto."
+  },
+  "sur": {
+   "nombre": "Radio Cordillera Sur",
+   "linea": "Regional",
+   "tipo": "Radio regional",
+   "descripcion": "Radio del sur con editoriales furiosos contra el centralismo."
+  }
+ },
+ "tonos": {
+  "favorable": "A favor",
+  "neutral": "Neutral",
+  "hostil": "En contra"
+ },
+ "categorias": {
+  "seguridad": "seguridad",
+  "politica": "política",
+  "salud": "salud",
+  "obras": "obras",
+  "transportes": "transporte",
+  "vivienda": "vivienda",
+  "educacion": "educación",
+  "economia": "economía",
+  "energia": "energía",
+  "social": "agenda social",
+  "hacienda": "Hacienda",
+  "medioambiente": "medioambiente",
+  "descentralizacion": "descentralización",
+  "oposicion": "oposición",
+  "estado": "modernización del Estado",
+  "comite": "planificación urbana"
+ },
+ "citar": [
+  "carta",
+  "ley_aprobada",
+  "ley_rechazada",
+  "proyecto",
+  "veto",
+  "crisis",
+  "evento",
+  "evento_bueno",
+  "respuesta_fallida"
+ ],
+ "refs": {
+  "asume": "el nuevo gobierno",
+  "traspie_voceria": "la vocería",
+  "traspie_redes": "las redes sociales",
+  "tranquila": "La Moneda",
+  "bala": "una medida extraordinaria",
+  "cadena_nacional": "la cadena nacional",
+  "impuestos": "los impuestos",
+  "sin_caja": "la caja fiscal",
+  "aprobacion": "la aprobación",
+  "crecimiento": "el crecimiento",
+  "desempleo": "el desempleo",
+  "inflacion": "la inflación"
+ },
+ "unidades": {
+  "crecimiento": "%",
+  "desempleo": "%",
+  "inflacion": "%"
+ },
+ "titulares": {
+  "base": {
+   "asume": {
+    "favorable": [
+     "Arranca el nuevo gobierno con viento a favor",
+     "Un gobierno nuevo llega a La Moneda con ganas de hacer"
+    ],
+    "neutral": [
+     "Asume el nuevo gobierno: estas son sus primeras tareas",
+     "Primer día en La Moneda: el gobierno toma el mando"
+    ],
+    "hostil": [
+     "Asume un gobierno con muchas promesas y poco margen",
+     "El nuevo gobierno llega con más dudas que certezas"
+    ]
+   },
+   "ley_aprobada": {
+    "favorable": [
+     "Triunfo legislativo: se aprueba {ref}",
+     "El gobierno saca adelante {ref}"
+    ],
+    "neutral": [
+     "El Congreso despacha {ref}",
+     "Se aprueba {ref} tras su paso por el Congreso"
+    ],
+    "hostil": [
+     "Pasa {ref} pese a las críticas",
+     "El oficialismo impone {ref} con los votos justos"
+    ]
+   },
+   "ley_rechazada": {
+    "favorable": [
+     "Revés en el Congreso: {ref} no logra los votos",
+     "{ref} se cae, pero el gobierno insistirá"
+    ],
+    "neutral": [
+     "El Congreso rechaza {ref}",
+     "{ref} no reúne los votos necesarios"
+    ],
+    "hostil": [
+     "Portazo del Congreso: se cae {ref}",
+     "Golpe al gobierno: el Congreso rechaza {ref}"
+    ]
+   },
+   "veto": {
+    "favorable": [
+     "El Presidente veta {ref} para corregirlo",
+     "Veto presidencial frena {ref} y abre un diálogo"
+    ],
+    "neutral": [
+     "El Ejecutivo veta {ref}",
+     "Veto presidencial a {ref}"
+    ],
+    "hostil": [
+     "Choque con el Congreso: el gobierno veta {ref}",
+     "La Moneda bloquea {ref} con un veto"
+    ]
+   },
+   "escandalo": {
+    "favorable": [
+     "El {ref} enfrenta cuestionamientos y da explicaciones",
+     "La Moneda respalda a su equipo en el {ref}"
+    ],
+    "neutral": [
+     "Polémica en el {ref}",
+     "Cuestionan a la autoridad del {ref}"
+    ],
+    "hostil": [
+     "Escándalo en el {ref} sacude al gobierno",
+     "Crece la presión sobre el {ref}"
+    ]
+   },
+   "renuncia": {
+    "favorable": [
+     "Cambio de mando en el gabinete: llega {ref}",
+     "El gobierno renueva su equipo: asume {ref}"
+    ],
+    "neutral": [
+     "Renuncia en el gabinete: asume {ref}",
+     "Cambio en el gabinete: entra {ref}"
+    ],
+    "hostil": [
+     "Otra baja en el gabinete: entra {ref} a apagar el fuego",
+     "El gabinete se desarma: asume {ref}"
+    ]
+   },
+   "ruptura_coalicion": {
+    "favorable": [
+     "{ref} deja la coalición y el gobierno busca nuevos apoyos",
+     "El gobierno sigue adelante tras la salida de {ref}"
+    ],
+    "neutral": [
+     "{ref} abandona la coalición de gobierno",
+     "Se quiebra la alianza con {ref}"
+    ],
+    "hostil": [
+     "Se desarma el oficialismo: {ref} da un portazo",
+     "Crisis en la coalición: {ref} se va"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "{ref}: el gobierno toma el control",
+     "{ref}: respuesta rápida desde La Moneda"
+    ],
+    "neutral": [
+     "{ref}: el país sigue el minuto a minuto",
+     "{ref} marca la semana"
+    ],
+    "hostil": [
+     "{ref} desborda al gobierno",
+     "{ref}: La Moneda llega tarde"
+    ]
+   },
+   "evento_bueno": {
+    "favorable": [
+     "{ref}: buenas noticias para el gobierno",
+     "{ref} le da un respiro a La Moneda"
+    ],
+    "neutral": [
+     "{ref}",
+     "{ref}: lo que hay que saber"
+    ],
+    "hostil": [
+     "{ref}, pero el gobierno no capitaliza",
+     "{ref} no alcanza a tapar los problemas"
+    ]
+   },
+   "evento": {
+    "favorable": [
+     "{ref}: el gobierno muestra iniciativa",
+     "{ref}: La Moneda marca la agenda"
+    ],
+    "neutral": [
+     "{ref}",
+     "{ref}: lo que hay que saber"
+    ],
+    "hostil": [
+     "{ref} pone a prueba al gobierno",
+     "{ref} deja más preguntas que respuestas"
+    ]
+   },
+   "respuesta_fallida": {
+    "favorable": [
+     "{ref}: el gobierno corrige el rumbo",
+     "{ref}: ajustes en La Moneda"
+    ],
+    "neutral": [
+     "{ref}: la respuesta del gobierno no convence",
+     "{ref}: cuestionan la salida del gobierno"
+    ],
+    "hostil": [
+     "{ref}: el gobierno se enreda",
+     "Error no forzado en {ref}"
+    ]
+   },
+   "traspie": {
+    "favorable": [
+     "Un tropiezo en {ref} que el gobierno ya busca aclarar",
+     "La Moneda explica sus dichos en {ref}"
+    ],
+    "neutral": [
+     "Polémica por {ref}",
+     "Dichos en {ref} generan ruido"
+    ],
+    "hostil": [
+     "Traspié del gobierno en {ref}",
+     "Otro autogol comunicacional en {ref}"
+    ]
+   },
+   "cadena_nacional": {
+    "favorable": [
+     "El Presidente habla al país y llama a la unidad",
+     "Cadena nacional: un mensaje claro desde La Moneda"
+    ],
+    "neutral": [
+     "El Presidente se dirige al país en cadena nacional",
+     "Cadena nacional desde La Moneda"
+    ],
+    "hostil": [
+     "Cadena nacional con más forma que fondo",
+     "El Presidente habla, pero no anuncia nada nuevo"
+    ]
+   },
+   "obra_terminada": {
+    "favorable": [
+     "Se inaugura {ref}: obra cumplida",
+     "Listo: {ref} ya presta servicio"
+    ],
+    "neutral": [
+     "Termina la construcción de {ref}",
+     "Entra en servicio {ref}"
+    ],
+    "hostil": [
+     "{ref} se inaugura tarde y con sobrecostos",
+     "Por fin: {ref} abre tras años de espera"
+    ]
+   },
+   "visita_exito": {
+    "favorable": [
+     "Gira exitosa: Chile y {ref} firman acuerdos",
+     "Visita de Estado a {ref} deja buenos frutos"
+    ],
+    "neutral": [
+     "El Presidente concluye su visita a {ref}",
+     "Visita oficial a {ref}"
+    ],
+    "hostil": [
+     "Visita a {ref}: mucha foto y poca sustancia",
+     "Gira a {ref} en plena semana difícil"
+    ]
+   },
+   "visita_fracaso": {
+    "favorable": [
+     "Visita a {ref} abre conversaciones que tomarán tiempo",
+     "El gobierno no se rinde tras la visita a {ref}"
+    ],
+    "neutral": [
+     "La visita a {ref} termina sin acuerdos",
+     "Gira a {ref} sin anuncios"
+    ],
+    "hostil": [
+     "Fracaso diplomático en {ref}",
+     "Viaje a {ref} termina con las manos vacías"
+    ]
+   },
+   "impuestos_sube": {
+    "favorable": [
+     "El gobierno ajusta impuestos para financiar sus compromisos",
+     "Más recursos para el Estado con el ajuste tributario"
+    ],
+    "neutral": [
+     "Suben los impuestos",
+     "Gobierno anuncia alza de impuestos"
+    ],
+    "hostil": [
+     "Alza de impuestos golpea el bolsillo",
+     "Llega el sablazo tributario"
+    ]
+   },
+   "impuestos_baja": {
+    "favorable": [
+     "Alivio tributario para familias y pymes",
+     "El gobierno baja impuestos para reactivar"
+    ],
+    "neutral": [
+     "Bajan los impuestos",
+     "Gobierno anuncia rebaja tributaria"
+    ],
+    "hostil": [
+     "Rebaja de impuestos deja un forado en la caja fiscal",
+     "Menos impuestos, menos recursos: dudas por la rebaja"
+    ]
+   },
+   "bala": {
+    "favorable": [
+     "Golpe de timón: La Moneda juega una carta fuerte",
+     "El gobierno saca su as bajo la manga"
+    ],
+    "neutral": [
+     "El gobierno usa una de sus herramientas extraordinarias",
+     "Movida especial desde La Moneda"
+    ],
+    "hostil": [
+     "Medida extraordinaria del gobierno abre polémica",
+     "La Moneda recurre a una carta de emergencia"
+    ]
+   },
+   "delegacion_fallida": {
+    "favorable": [
+     "Tropiezo en la gestión de {ref}, que promete corregir",
+     "{ref} revisará lo que falló"
+    ],
+    "neutral": [
+     "Falla una gestión encargada a {ref}",
+     "No resulta un encargo a {ref}"
+    ],
+    "hostil": [
+     "Desorden en el gabinete: falla {ref}",
+     "{ref} no cumple el encargo de La Moneda"
+    ]
+   },
+   "proyecto": {
+    "favorable": [
+     "El gobierno ingresa {ref} al Congreso",
+     "Comienza la tramitación de {ref}"
+    ],
+    "neutral": [
+     "Ingresa al Congreso {ref}",
+     "{ref} inicia su trámite"
+    ],
+    "hostil": [
+     "Otro proyecto más: ingresa {ref} sin los votos asegurados",
+     "{ref} llega al Congreso entre dudas"
+    ]
+   },
+   "carta": {
+    "favorable": [
+     "El gobierno pone en marcha {ref}",
+     "Avanza {ref}"
+    ],
+    "neutral": [
+     "Gobierno anuncia {ref}",
+     "En marcha {ref}"
+    ],
+    "hostil": [
+     "Anuncian {ref}, pero falta saber cómo se financia",
+     "{ref}: anuncio con letra chica"
+    ]
+   },
+   "aprobacion_sube": {
+    "favorable": [
+     "Repunta el gobierno: la aprobación sube {cifra} puntos",
+     "Buena semana: el apoyo al gobierno crece"
+    ],
+    "neutral": [
+     "La aprobación del gobierno sube {cifra} puntos",
+     "Sube la aprobación presidencial"
+    ],
+    "hostil": [
+     "Sube la aprobación, pero sigue lejos de lo prometido",
+     "Leve alza en la aprobación que no cambia el cuadro"
+    ]
+   },
+   "aprobacion_baja": {
+    "favorable": [
+     "Pese a la baja de {cifra} puntos, el gobierno mantiene su agenda",
+     "Semana difícil, aunque el gobierno no pierde el rumbo"
+    ],
+    "neutral": [
+     "La aprobación del gobierno cae {cifra} puntos",
+     "Baja la aprobación presidencial"
+    ],
+    "hostil": [
+     "Se desploma el gobierno: pierde {cifra} puntos",
+     "Caída libre: el apoyo al gobierno sigue bajando"
+    ]
+   },
+   "economia_buena": {
+    "favorable": [
+     "Buenas cifras: {ref} mejora a {cifra}",
+     "La economía da señales positivas"
+    ],
+    "neutral": [
+     "{ref}: {cifra}",
+     "Mejora {ref}"
+    ],
+    "hostil": [
+     "Mejora {ref}, pero el gobierno no tiene mérito",
+     "{ref} repunta por el viento externo"
+    ]
+   },
+   "economia_mala": {
+    "favorable": [
+     "{ref} empeora, pero el gobierno tiene un plan",
+     "Cifras de {ref} preocupan; La Moneda responde"
+    ],
+    "neutral": [
+     "{ref}: {cifra}",
+     "Empeora {ref}"
+    ],
+    "hostil": [
+     "Alarma económica: {ref} llega a {cifra}",
+     "Malas cifras: {ref} se dispara"
+    ]
+   },
+   "sin_caja": {
+    "favorable": [
+     "Hacienda ordena las cuentas en un año estrecho",
+     "El gobierno cuida cada peso"
+    ],
+    "neutral": [
+     "Caja fiscal en niveles bajos",
+     "Hacienda advierte poco margen de gasto"
+    ],
+    "hostil": [
+     "La caja fiscal toca fondo",
+     "Se acabó la plata: Hacienda en apuros"
+    ]
+   },
+   "tranquila": {
+    "favorable": [
+     "Semana tranquila en La Moneda",
+     "Gobierno trabaja en silencio"
+    ],
+    "neutral": [
+     "Semana sin grandes noticias en el gobierno",
+     "Poca agenda en La Moneda"
+    ],
+    "hostil": [
+     "Semana perdida para el gobierno",
+     "La Moneda sin agenda"
+    ]
+   }
+  },
+  "sobrio": {
+   "ley_aprobada": {
+    "favorable": [
+     "Aprobada {ref}: un paso en la dirección correcta"
+    ],
+    "neutral": [
+     "Congreso aprueba {ref}"
+    ],
+    "hostil": [
+     "Se aprueba {ref}, con costos que se verán después"
+    ]
+   },
+   "escandalo": {
+    "favorable": [
+     "El {ref} entrega su versión"
+    ],
+    "neutral": [
+     "Cuestionamientos al {ref}"
+    ],
+    "hostil": [
+     "El caso del {ref} deja en evidencia la improvisación del gobierno"
+    ]
+   },
+   "impuestos_sube": {
+    "favorable": [
+     "Ajuste tributario busca ordenar las finanzas"
+    ],
+    "neutral": [
+     "El gobierno sube impuestos"
+    ],
+    "hostil": [
+     "Alza tributaria pone en riesgo la inversión"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "{ref}: el gobierno actúa con firmeza"
+    ],
+    "neutral": [
+     "{ref} domina la agenda"
+    ],
+    "hostil": [
+     "{ref} revela un Estado sin preparación"
+    ]
+   }
+  },
+  "militante": {
+   "ley_aprobada": {
+    "favorable": [
+     "Victoria social: se aprueba {ref}"
+    ],
+    "neutral": [
+     "Se aprueba {ref}: qué cambia para la gente"
+    ],
+    "hostil": [
+     "{ref}: una ley a la medida de pocos"
+    ]
+   },
+   "ley_rechazada": {
+    "favorable": [
+     "El Congreso le da la espalda a {ref}"
+    ],
+    "neutral": [
+     "Cae {ref} en el Congreso"
+    ],
+    "hostil": [
+     "Se cae {ref} y el gobierno no supo negociar"
+    ]
+   },
+   "escandalo": {
+    "favorable": [
+     "El {ref} anuncia una auditoría"
+    ],
+    "neutral": [
+     "Documentos abren preguntas en el {ref}"
+    ],
+    "hostil": [
+     "Investigación: las cuentas que no cuadran en el {ref}"
+    ]
+   },
+   "impuestos_baja": {
+    "favorable": [
+     "Rebaja tributaria con foco en las pymes"
+    ],
+    "neutral": [
+     "Rebaja de impuestos: quién gana y quién pierde"
+    ],
+    "hostil": [
+     "Rebaja de impuestos favorece a los que más tienen"
+    ]
+   },
+   "impuestos_sube": {
+    "favorable": [
+     "Por fin: los que más tienen aportan más"
+    ],
+    "neutral": [
+     "Alza tributaria: los detalles"
+    ],
+    "hostil": [
+     "Alza de impuestos que no toca a los grandes"
+    ]
+   },
+   "carta": {
+    "favorable": [
+     "{ref}: una medida esperada por las comunidades"
+    ],
+    "neutral": [
+     "Qué significa {ref} para la gente"
+    ],
+    "hostil": [
+     "{ref} llega tarde y se queda corta"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "{ref}: organizaciones valoran la respuesta"
+    ],
+    "neutral": [
+     "{ref}: testimonios desde el terreno"
+    ],
+    "hostil": [
+     "{ref}: las comunidades siguen esperando"
+    ]
+   }
+  },
+  "tabloide": {
+   "asume": {
+    "favorable": [
+     "¡Llegó el nuevo Presidente!"
+    ],
+    "neutral": [
+     "¡Cambio de mando! Así fue el primer día"
+    ],
+    "hostil": [
+     "¡Ya empezó! Y los problemas también"
+    ]
+   },
+   "ley_aprobada": {
+    "favorable": [
+     "¡Pasó! {ref} es ley"
+    ],
+    "neutral": [
+     "¡Se aprobó {ref}!"
+    ],
+    "hostil": [
+     "¡Pasó la aplanadora! {ref} sale a la fuerza"
+    ]
+   },
+   "ley_rechazada": {
+    "favorable": [
+     "¡Uf! Se cae {ref}, pero La Moneda no se rinde"
+    ],
+    "neutral": [
+     "¡Chao! Se cayó {ref}"
+    ],
+    "hostil": [
+     "¡Paliza en el Congreso! {ref} al tacho"
+    ]
+   },
+   "escandalo": {
+    "favorable": [
+     "¡Desde el {ref} salen a dar la cara!"
+    ],
+    "neutral": [
+     "¡Polémica total en el {ref}!"
+    ],
+    "hostil": [
+     "¡Escándalo! El caso que remece al {ref}"
+    ]
+   },
+   "renuncia": {
+    "favorable": [
+     "¡Sangre nueva! Llega {ref}"
+    ],
+    "neutral": [
+     "¡Se movió el gabinete! Entra {ref}"
+    ],
+    "hostil": [
+     "¡Uno menos! Entra {ref} al baile del gabinete"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "¡Última hora! {ref}: el gobierno se la jugó"
+    ],
+    "neutral": [
+     "¡Última hora! {ref}"
+    ],
+    "hostil": [
+     "¡Caos total! {ref} y el gobierno ni aparece"
+    ]
+   },
+   "traspie": {
+    "favorable": [
+     "¡Ups! Tropiezo en {ref}"
+    ],
+    "neutral": [
+     "¡Quedó la grande en {ref}!"
+    ],
+    "hostil": [
+     "¡Otro condoro! Metida de pata en {ref}"
+    ]
+   },
+   "respuesta_fallida": {
+    "favorable": [
+     "¡Se equivocaron, pero corrigen!"
+    ],
+    "neutral": [
+     "¡Salió mal! {ref}"
+    ],
+    "hostil": [
+     "¡Desastre! {ref} y el gobierno enredado"
+    ]
+   },
+   "aprobacion_baja": {
+    "favorable": [
+     "¡Bajón! Pero el Presidente sigue firme"
+    ],
+    "neutral": [
+     "¡Cae la aprobación {cifra} puntos!"
+    ],
+    "hostil": [
+     "¡Se derrumba! {cifra} puntos menos"
+    ]
+   },
+   "aprobacion_sube": {
+    "favorable": [
+     "¡Sube y sube! {cifra} puntos más"
+    ],
+    "neutral": [
+     "¡Repunte de {cifra} puntos!"
+    ],
+    "hostil": [
+     "¡Sube {cifra}, pero no se crea tanto!"
+    ]
+   },
+   "impuestos_sube": {
+    "favorable": [
+     "¡Se viene el ajuste!"
+    ],
+    "neutral": [
+     "¡Suben los impuestos!"
+    ],
+    "hostil": [
+     "¡Le meten la mano al bolsillo!"
+    ]
+   },
+   "tranquila": {
+    "favorable": [
+     "¡Semana piola en La Moneda!"
+    ],
+    "neutral": [
+     "¡Pura calma en Palacio!"
+    ],
+    "hostil": [
+     "¡Siesta en La Moneda!"
+    ]
+   },
+   "carta": {
+    "favorable": [
+     "¡Atento! Llega {ref}"
+    ],
+    "neutral": [
+     "¡Anuncian {ref}!"
+    ],
+    "hostil": [
+     "¡{ref}! ¿Y con qué plata?"
+    ]
+   }
+  },
+  "economico": {
+   "economia_buena": {
+    "favorable": [
+     "Mercados celebran: {ref} llega a {cifra}"
+    ],
+    "neutral": [
+     "{ref} se ubica en {cifra}"
+    ],
+    "hostil": [
+     "{ref} mejora a {cifra} por factores externos"
+    ]
+   },
+   "economia_mala": {
+    "favorable": [
+     "{ref} en {cifra}: el plan económico se pone a prueba"
+    ],
+    "neutral": [
+     "{ref} se deteriora a {cifra}"
+    ],
+    "hostil": [
+     "Señal de alerta: {ref} se deteriora a {cifra}"
+    ]
+   },
+   "impuestos_sube": {
+    "favorable": [
+     "Ajuste tributario apunta a la sostenibilidad fiscal"
+    ],
+    "neutral": [
+     "Alza de impuestos: el impacto en la inversión"
+    ],
+    "hostil": [
+     "Alza tributaria enfría la inversión"
+    ]
+   },
+   "impuestos_baja": {
+    "favorable": [
+     "Rebaja tributaria es bien recibida por el empresariado"
+    ],
+    "neutral": [
+     "Rebaja de impuestos: costo fiscal y efectos"
+    ],
+    "hostil": [
+     "Rebaja tributaria sin financiamiento preocupa a los inversionistas"
+    ]
+   },
+   "sin_caja": {
+    "favorable": [
+     "Hacienda prioriza la responsabilidad fiscal"
+    ],
+    "neutral": [
+     "Caja fiscal en niveles bajos: los números"
+    ],
+    "hostil": [
+     "Estrechez fiscal amenaza la regla de balance"
+    ]
+   },
+   "ley_aprobada": {
+    "favorable": [
+     "Aprobada {ref}: certeza para los inversionistas"
+    ],
+    "neutral": [
+     "{ref} es ley: el impacto económico"
+    ],
+    "hostil": [
+     "{ref}: el costo fiscal que nadie calculó"
+    ]
+   },
+   "carta": {
+    "favorable": [
+     "{ref} apunta a destrabar inversiones"
+    ],
+    "neutral": [
+     "{ref}: lo que cuesta y lo que rinde"
+    ],
+    "hostil": [
+     "{ref}: dudas sobre su financiamiento"
+    ]
+   },
+   "aprobacion_baja": {
+    "favorable": [
+     "Pese a la baja en las encuestas, se mantiene el rumbo económico"
+    ],
+    "neutral": [
+     "Aprobación cae {cifra} puntos: lo que miran los mercados"
+    ],
+    "hostil": [
+     "Baja de {cifra} puntos agrega incertidumbre"
+    ]
+   }
+  },
+  "institucional": {
+   "ley_aprobada": {
+    "favorable": [
+     "Nueva ley: {ref} fue aprobada"
+    ],
+    "neutral": [
+     "Lo que tiene que saber de {ref}"
+    ],
+    "hostil": [
+     "{ref} fue aprobada en medio de la polémica"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "{ref}: autoridades coordinan la respuesta"
+    ],
+    "neutral": [
+     "Minuto a minuto: {ref}"
+    ],
+    "hostil": [
+     "{ref}: vecinos critican la respuesta"
+    ]
+   },
+   "cadena_nacional": {
+    "favorable": [
+     "Mensaje presidencial: los anuncios clave"
+    ],
+    "neutral": [
+     "El Presidente habló al país: lo que dijo"
+    ],
+    "hostil": [
+     "Cadena nacional: las críticas al mensaje"
+    ]
+   },
+   "escandalo": {
+    "favorable": [
+     "Gobierno entrega explicaciones por el caso del {ref}"
+    ],
+    "neutral": [
+     "Caso en el {ref}: lo que se sabe"
+    ],
+    "hostil": [
+     "Caso del {ref}: crecen las preguntas sin respuesta"
+    ]
+   },
+   "obra_terminada": {
+    "favorable": [
+     "Vecinos estrenan {ref}"
+    ],
+    "neutral": [
+     "Abre {ref}: horarios y servicios"
+    ],
+    "hostil": [
+     "Abre {ref}, con reclamos por los retrasos"
+    ]
+   }
+  },
+  "regional": {
+   "obra_terminada": {
+    "favorable": [
+     "Por fin en regiones: abre {ref}"
+    ],
+    "neutral": [
+     "Inauguran {ref}"
+    ],
+    "hostil": [
+     "Abre {ref}, pero el sur sigue esperando"
+    ]
+   },
+   "carta": {
+    "favorable": [
+     "El sur valora {ref}"
+    ],
+    "neutral": [
+     "{ref}: qué significa para las regiones"
+    ],
+    "hostil": [
+     "{ref}: otra vez pensado desde Santiago"
+    ]
+   },
+   "ley_aprobada": {
+    "favorable": [
+     "{ref} también llega a regiones"
+    ],
+    "neutral": [
+     "Se aprueba {ref}: el efecto en el sur"
+    ],
+    "hostil": [
+     "{ref}: ley hecha en Santiago para Santiago"
+    ]
+   },
+   "crisis": {
+    "favorable": [
+     "{ref}: la ayuda llega al sur"
+    ],
+    "neutral": [
+     "{ref}: así se vive en las regiones"
+    ],
+    "hostil": [
+     "{ref}: el sur, otra vez abandonado"
+    ]
+   },
+   "tranquila": {
+    "favorable": [
+     "Semana tranquila; en regiones se espera más"
+    ],
+    "neutral": [
+     "Poca agenda en La Moneda; el sur mira con atención"
+    ],
+    "hostil": [
+     "Santiago descansa y el sur espera"
+    ]
+   }
+  }
+ },
+ "columnas": {
+  "titulo": {
+   "favorable": [
+    "El rumbo correcto en {tema}",
+    "Lo que el gobierno está haciendo bien en {tema}"
+   ],
+   "neutral": [
+    "Preguntas abiertas sobre {tema}",
+    "Un mes de {tema}: balance provisorio"
+   ],
+   "hostil": [
+    "El problema de fondo con {tema}",
+    "Las cuentas que no cierran en {tema}"
+   ]
+  },
+  "cuerpo": {
+   "favorable": [
+    "Hay que reconocerlo: en {tema} el gobierno ha mostrado oficio. Falta, pero el camino se ve.",
+    "Con todo lo que se critica, en {tema} hubo decisiones sensatas. Ojalá no se pierdan en la próxima polémica."
+   ],
+   "neutral": [
+    "En {tema} hay avances y tropiezos. El gobierno tiene semanas para demostrar que hay un plan detrás de los anuncios.",
+    "Ni tan bien ni tan mal: en {tema} el gobierno va al día, pero sin brillo."
+   ],
+   "hostil": [
+    "En {tema} se repite el patrón: mucho anuncio, poca ejecución. El país no puede esperar otro mes así.",
+    "Lo de {tema} ya no es un tropiezo aislado: es una forma de gobernar. Y la cuenta la pagan otros."
+   ]
+  },
+  "temas": {
+   "ley_aprobada": "la agenda legislativa",
+   "ley_rechazada": "la relación con el Congreso",
+   "veto": "la relación con el Congreso",
+   "escandalo": "la conducta del gabinete",
+   "renuncia": "el gabinete",
+   "ruptura_coalicion": "la coalición",
+   "crisis": "las crisis",
+   "evento_bueno": "la agenda del gobierno",
+   "evento": "la agenda del gobierno",
+   "respuesta_fallida": "la gestión de crisis",
+   "traspie": "las comunicaciones",
+   "cadena_nacional": "las comunicaciones",
+   "obra_terminada": "las obras",
+   "visita_exito": "la política exterior",
+   "visita_fracaso": "la política exterior",
+   "impuestos_sube": "los impuestos",
+   "impuestos_baja": "los impuestos",
+   "bala": "las medidas extraordinarias",
+   "delegacion_fallida": "la gestión del gabinete",
+   "proyecto": "la agenda legislativa",
+   "carta": "la gestión del gobierno",
+   "aprobacion_sube": "las encuestas",
+   "aprobacion_baja": "las encuestas",
+   "economia_buena": "la economía",
+   "economia_mala": "la economía",
+   "sin_caja": "la caja fiscal",
+   "asume": "el nuevo gobierno",
+   "tranquila": "la agenda del gobierno"
+  }
+ },
+ "encuestadoras": {
+  "termometro": {
+   "nombre": "Termómetro Semanal",
+   "metodo": "Panel en línea"
+  },
+  "andino": {
+   "nombre": "Panel Ciudadano Andino",
+   "metodo": "Encuesta telefónica"
+  },
+  "cordillera": {
+   "nombre": "Instituto Cordillera",
+   "metodo": "Encuesta cara a cara en hogares"
+  },
+  "faro": {
+   "nombre": "Encuestadora Faro",
+   "metodo": "Encuesta mixta (teléfono y en línea)"
+  }
+ },
+ "temas": {
+  "seguridad": "Seguridad",
+  "economia": "Economía",
+  "costo_vida": "Costo de la vida",
+  "salud": "Salud",
+  "educacion": "Educación"
+ },
+ "cadencias": {
+  "1": "semanal",
+  "2": "quincenal",
+  "4": "mensual"
+ }
+}
