@@ -141,7 +141,8 @@ static func frente(r: RostroPixel) -> void:
 			for c in range(r.izq(t + 2), r.der(t + 2) + 1):
 				if c <= 13 or c >= 18:
 					r.pon(t + 2, c, RostroPixel.PELO)
-			_lados(r, t + 3, t + 19, 1, 2 if estilo == "largo" else 1)
+			_lados(r, t + 3, t + 15, 1, 2 if estilo == "largo" else 1)
+			_lados(r, t + 16, t + 19, 1, 0)
 			if estilo == "ondulado":
 				_textura(r, 4)
 		"tomate":
@@ -170,13 +171,15 @@ static func frente(r: RostroPixel) -> void:
 			for c in range(r.izq(t + 5), r.der(t + 5) + 1):
 				if c % 3 == 0:
 					r.pon(t + 5, c, RostroPixel.PELO)
-			_lados(r, t + 5, t + 20, 1, 2)
+			_lados(r, t + 5, t + 15, 1, 2)
+			_lados(r, t + 16, t + 20, 1, 0)
 		"rizado_largo":
 			_casco(r, t - 2, t + 2, 2)
 			for c in range(r.izq(t + 3) - 1, r.der(t + 3) + 2):
 				if c % 3 != 2:
 					r.pon(t + 3, c, RostroPixel.PELO)
-			_lados(r, t + 3, t + 18, 2, 2)
+			_lados(r, t + 3, t + 14, 2, 2)
+			_lados(r, t + 15, t + 18, 2, 0)
 			_textura(r, 3)
 	_sombrear(r)
 

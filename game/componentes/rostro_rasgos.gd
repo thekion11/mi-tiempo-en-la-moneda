@@ -21,6 +21,7 @@ const LENTES: Array[String] = ["", "redondos", "rectos", "gruesos", "medialuna"]
 const BARBAS: Array[String] = ["", "bigote", "barba", "candado", "sombra", "bigotazo", "patillas"]
 const ROPAS: Array[String] = ["traje", "blusa", "sueter", "bata", "camiseta", "uniforme", "chaleco"]
 const N_PIELES := 6
+const PESO_PIEL: Array[int] = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5]  # todos los tonos, más los medios y claros
 const N_COLORES_ROPA := 8
 const ROPA_POR_ESTILO := {"tecnico": 2, "politico": 1, "comunicador": 3, "negociador": 4}
 const DISTANCIA_MIN := 3
@@ -137,7 +138,7 @@ static func calcular(clave: String, pistas: Dictionary, sal: int) -> Dictionary:
 	var r := {}
 	r["fem"] = fem
 	r["forma"] = FORMAS[fam.randi() % FORMAS.size()]
-	r["piel"] = fam.randi() % N_PIELES
+	r["piel"] = PESO_PIEL[fam.randi() % PESO_PIEL.size()]
 	var cp := fam.randi() % 6  # sin canas; gris y blanco salen por la edad
 	if int(r["piel"]) >= 4:  # con piel oscura, pelo oscuro (las canas siguen saliendo por la edad)
 		cp = cp % 3
