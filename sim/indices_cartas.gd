@@ -20,7 +20,20 @@ var cats: Array[String] = []  # todas las categorías del catálogo, en orden de
 var info: Dictionary = {}  # id -> índice de su categoría en `cats` * 2 + 1 si tiene condiciones de disponibilidad (para revisar mazos sin llamar a disponible por carta)
 var nr_ids := PackedStringArray()  # cartas diseñadas (no_reales) en arrays paralelos: id y su `info`
 var nr_info := PackedInt32Array()
+var nr_d := PackedInt32Array()  # posición de cada carta diseñada en los arreglos d_* (-1 si otra carta del catálogo repite su id)
 var por_propuesta: Dictionary = {}  # propuesta del Comité -> ids de las cartas que la abren, en el orden del catálogo (§EX)
+var d_ix: Dictionary = {}  # id -> posición en los arreglos d_*: la disponibilidad fija de cada carta, leída una vez (DisponibilidadMazo)
+var d_cartas: Array[Dictionary] = []  # la carta de esa posición (solo se usa el precálculo si es la misma carta)
+var d_k := PackedInt32Array()  # su clase: posición en k_* (misma categoría y mismos años de disponibilidad)
+var k_cat := PackedInt32Array()  # por clase: índice de la categoría en `cats`
+var k_desde := PackedInt32Array()  # por clase: disponibilidad.anio_desde (o el mínimo entero si no tiene)
+var k_hasta := PackedInt32Array()  # por clase: disponibilidad.anio_hasta (o el máximo entero si no tiene)
+var _k_de: Dictionary = {}  # "categoría|desde|hasta" -> clase (solo al construir)
+var d_rara := PackedInt32Array()  # -1, o posición en d_marca/d_ev/d_fmin/d_meta si pide evento, fiscal mínimo o meta
+var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta
+var d_ev := PackedStringArray()
+var d_fmin := PackedFloat64Array()
+var d_meta := PackedStringArray()
 
 
 static func clave(v: Variant) -> String:
@@ -60,6 +73,7 @@ static func construir(cartas: Array) -> IndicesCartas:
 			x.no_reales.append(c)
 			x.nr_ids.append(id)
 			x.nr_info.append(inf)
+		x._precalcular_disp(c, id, x.cats.find(ca))
 		var pr: Variant = c.get("abre_propuesta_comite", null)
 		if pr != null:
 			if not x.por_propuesta.has(pr):
@@ -77,7 +91,41 @@ static func construir(cartas: Array) -> IndicesCartas:
 			if not x.disp[k].has(vk):
 				x.disp[k][vk] = []
 			x.disp[k][vk].append(c)
+	for c in x.no_reales:
+		var v: int = x.d_ix[String(c["id"])]
+		x.nr_d.append(v if is_same(x.d_cartas[v], c) else -1)
+	x._k_de = {}
 	return x
+
+
+func _precalcular_disp(c: Dictionary, id: String, icat: int) -> void:
+	## Arreglos d_* y k_*: lo que MotorGabinete.disponible lee de la carta (categoría, años, evento, fiscal y meta), convertido como allí.
+	var d: Variant = c.get("disponibilidad", null)
+	var dd: Dictionary = d if d != null else {}
+	d_ix[id] = d_k.size()
+	d_cartas.append(c)
+	var desde: Variant = dd.get("anio_desde", null)
+	var hasta: Variant = dd.get("anio_hasta", null)
+	var de := int(desde) if desde != null else -2147483648
+	var ha := int(hasta) if hasta != null else 2147483647
+	var kk := "%d|%d|%d" % [icat, de, ha]
+	if not _k_de.has(kk):
+		_k_de[kk] = k_cat.size()
+		k_cat.append(icat)
+		k_desde.append(de)
+		k_hasta.append(ha)
+	d_k.append(int(_k_de[kk]))
+	var ev: Variant = dd.get("evento", null)
+	var fmin: Variant = dd.get("fiscal_min", null)
+	var meta: Variant = dd.get("meta", null)
+	if ev == null and fmin == null and meta == null:
+		d_rara.append(-1)
+		return
+	d_rara.append(d_marca.size())
+	d_marca.append((1 if ev != null else 0) | (2 if fmin != null else 0) | (4 if meta != null else 0))
+	d_ev.append(String(ev) if ev != null else "")
+	d_fmin.append(float(fmin) if fmin != null else 0.0)
+	d_meta.append(String(meta) if meta != null else "")
 
 
 func que_abren(prop_id: String, catalogo: Array) -> Array[String]:

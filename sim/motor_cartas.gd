@@ -48,24 +48,24 @@ func no_reales() -> Array[Dictionary]:
 	return (_ref.get_ref() as MotorTurno).indices.no_reales
 
 
-func reales_para_mazo() -> Array[String]:
+func reales_para_mazo(ya: Variant = null) -> Array[String]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo).
-	## Sorteo sin reposición entre las cartas elegibles (no ejecutadas, no apartadas, con su categoría y condiciones vigentes): se prueban cartas
-	## al azar hasta juntar las necesarias (~30 pruebas) en vez de revisar y mezclar las ~1.700; si casi nada es elegible, se revisan todas.
+	## Sorteo sin reposición entre las elegibles (no ejecutadas, no apartadas, con su categoría y condiciones vigentes): ~30 pruebas al azar; si casi nada es elegible, se revisan todas. `ya`: las apartadas, si ya están.
 	var ix := _m.indices
 	var k := int(_m.catalogo_leyes["mano"].get("reales_en_mazo", 15))
 	var n := ix.r_ids.size()
 	var res: Array[String] = []
 	if n == 0 or k <= 0:
 		return res
-	var apartadas := {}  # descarte y mano como conjunto
-	for id in _m.estado.descarte:
-		apartadas[id] = true
-	for id in _m.estado.mazo:  # lo que ya está en el mazo (p. ej. el descarte recién repuesto) no se vuelve a sortear: una carta por proyecto
-		apartadas[id] = true
-	for x in _m.estado.mano:
-		apartadas[String(x["id"])] = true
+	var apartadas: Dictionary = ya if ya != null else {}  # descarte, mazo y mano como conjunto (`ya`: el de MotorMazo.reponer, con las mismas cartas reales)
+	if ya == null:
+		for id in _m.estado.descarte:
+			apartadas[id] = true
+		for id in _m.estado.mazo:  # lo que ya está en el mazo (p. ej. el descarte recién repuesto) no se vuelve a sortear: una carta por proyecto
+			apartadas[id] = true
+		for x in _m.estado.mano:
+			apartadas[String(x["id"])] = true
 	_m.gabinete.abrir_contexto()
 	var cat_ok := PackedByteArray()
 	for cat in ix.r_cats:
