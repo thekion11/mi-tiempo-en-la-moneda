@@ -2,6 +2,16 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
+
+- `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
+- `pendiente() -> Dictionary` — Arco abierto esperando tu respuesta: {id, pj, arco, vence, ops} o {}.
+- `vividos(id: String) -> Array` — Arcos que el personaje ya vivió en este gobierno.
+- `amanecer() -> void` — Vence el arco abierto (opción por defecto) o abre uno nuevo si toca.
+- `eventos_semana() -> Array[Dictionary]` — Avisos abiertos esta semana; se entregan una vez.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a un arco abierto: aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un arco.
+
 ## `AvisosAsesores` (`sim/avisos_asesores.gd`)
 
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
@@ -167,6 +177,19 @@
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
 
+## `FichasPersonajes` (`sim/fichas_personajes.gd`)
+
+- `static ampliado() -> Array` — Personajes de data/elenco_ampliado.json › personajes ([] si el archivo no existe o no trae la lista).
+- `static lineas() -> Dictionary` — Bancos de líneas de diálogo (data/lineas_personajes.json); {} si falta. Solo presentación: no entra en la huella.
+- `static eje(valor: Variant) -> Dictionary` — Ideología como {eco, inst} en −1..1: acepta un diccionario {eco, inst}, un número 0..100 (eje económico) o uno en −1..1.
+- `static a_cien(eco: float) -> float` — Eje económico −1..1 en la escala 0 (izquierda) a 100 (derecha) de la ficha.
+- `static base(m: MotorTurno, id: String) -> Dictionary` — Ficha base de un personaje: {id, tipo (ministro|asesor|otro), nombre, cargo, grupo, categoria, rasgo, lealtad, ambicion, competencia,
+- `static rasgo_de(texto: String, leal: float, amb: float, comp: float, cfg: Dictionary) -> String` — Rasgo de juego de un personaje del elenco ampliado: el id si ya es uno («leal»…); si no, por palabras de su descripción
+- `static afinidad(perfil: Dictionary, partido: Dictionary, distancia_max: float) -> float` — 1 = piensa como tu partido; 0 = a la distancia máxima o más (ejes eco/inst).
+- `static aliados(a: Dictionary, b: Dictionary, distancia: float) -> bool` — ¿Son aliados dos personajes? Piensan parecido (perfil a menos de `distancia`).
+- `static agendas() -> Array` — [[id, {clave: ±1}]] del elenco ampliado con postura sobre categorías o cartas (ver postura_agenda); solo los que tienen alguna.
+- `static postura_agenda(agenda: Variant, carta: Dictionary) -> int` — +1 si la carta va con la agenda del personaje, −1 si va en contra, 0 si no le toca. Acepta textos («salud», «carta_id»,
+
 ## `FondoEstabilizacion` (`sim/fondo_estabilizacion.gd`)
 
 - `cfg() -> Dictionary` — Configuración del fondo ({} si los datos no la traen).
@@ -205,6 +228,11 @@
 - `estaciones_validas(estaciones: Array) -> bool` — true si las estaciones existen en el grafo, son consecutivas distintas y su número está en el rango permitido.
 - `variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary` — Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
 - `advertencias(v: Dictionary, prop: Dictionary) -> Array[String]` — Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
+
+## `HechosPersonajes` (`sim/hechos_personajes.gd`)
+
+- `static titulo(_m: MotorTurno, carta_id: String) -> String` — Título de una carta (su id si no está en el catálogo).
+- `static leer(p: ProfundidadPersonajes, _m: MotorTurno) -> void` — Aplica los hechos de las acciones nuevas del registro (desde el cursor guardado) y las promesas recién cumplidas.
 
 ## `Huella` (`sim/huella.gd`)
 
@@ -253,6 +281,22 @@
 ## `LiberarMotor` (`sim/liberar_motor.gd`)
 
 - `static liberar(motor: RefCounted) -> void` — Corta los ciclos motor ↔ sub-motores (y el Callable de los pisos regionales) para que Godot libere la partida; el motor no se puede usar después.
+
+## `LineasPersonajes` (`sim/lineas_personajes.gd`)
+
+- `static emocion_de(animo: String) -> String` — Emoción para PersonajePixel a partir del ánimo de la ficha («contento» → «feliz»; los demás igual).
+- `static rol_de(f: Dictionary) -> String` — Rol de PersonajePixel (su accesorio) según quién es: Hacienda, vocería, oposición, prensa, partido o ministro.
+- `static nombre_arco(tipo: String) -> String` — Nombre corto del arco para los motivos («el escándalo», «la renuncia»…).
+- `static texto_opcion(tipo: String, oid: String) -> String` — Texto de la carta de una opción de arco.
+- `static texto(m: MotorTurno, id: String, situacion: String, vars: Dictionary = {}) -> String` — Línea del personaje para una situación (saludo, delegacion_bien, delegacion_mal, consulta, crisis, sin_caja, ley_aprobada,
+- `static recuerdo(m: MotorTurno, id: String) -> String` — Línea de memoria: el personaje menciona una decisión tuya que recuerda (la más reciente que va con su ánimo). "" si no recuerda nada.
+- `static rasgo(m: MotorTurno, id: String) -> String` — Frase que muestra el rasgo del personaje (leal, ambicioso, técnico, polémico, conciliador, filtrador).
+- `static linea(m: MotorTurno, id: String, situacion: String, vars: Dictionary = {}) -> Dictionary` — Línea lista para DialogoPersonaje/AvisoPersonaje: {quien, rol, cargo, texto, emocion, animo}. {} si no hay texto.
+- `static armar(m: MotorTurno, id: String, t: String) -> Dictionary` — Envuelve un texto dicho por el personaje `id` con su nombre, cargo, rol y emoción ({} si el texto está vacío).
+- `static charla(m: MotorTurno, id: String) -> Array` — Una o dos líneas de conversación: lo que recuerda de ti (si recuerda algo reciente) o su saludo según el ánimo; a veces, su rasgo.
+- `static evento_arco(m: MotorTurno, tipo: String, id: String) -> Dictionary` — Título y descripción del aviso de un arco, con la frase del personaje. {titulo, descripcion}.
+- `static resumen_ficha(m: MotorTurno, id: String) -> String` — Ficha en una línea: «Lealtad 62 · Ambición 40 · Competencia 71 · Rasgo: técnica · con molestia» (sin género).
+- `static de_area(m: MotorTurno, area: String) -> Array` — Lo que agregan los personajes a una charla del Despacho: en Gabinete, hasta dos ministros con algo que decir (su ánimo o un
 
 ## `LunaDeMiel` (`sim/luna_de_miel.gd`)
 
@@ -918,6 +962,27 @@
 - `nacional() -> float` — Piso nacional: promedio de los pisos regionales ponderado por población.
 - `umbral_crisis(base: float) -> float` — Umbral de aprobación bajo el cual cuenta una semana de crisis: el de siempre, o `crisis_margen_sobre_piso` puntos sobre el piso nacional si eso es más (con un piso alto la aprobación no baja del piso, así que la crisis se mide sobre lo que hay encima).
 - `resumen() -> Dictionary` — Solo lectura para la interfaz: {nacional, voto_duro (= nacional), por_region: [{id, piso, afinidad}], frenado} (frenado = puntos de aprobación nacional que el piso evitó perder esta semana).
+
+## `ProfundidadPersonajes` (`sim/profundidad_personajes.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › personajes_profundidad ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Está encendida la profundidad de personajes (hay sección en leyes.json)?
+- `meta() -> Dictionary` — Estado común (cursor del registro, arco pendiente, arcos vividos); lo crea si falta.
+- `elenco() -> Array[String]` — Personajes en juego ahora: ministros del gabinete, asesores contratados y elenco ampliado (en ese orden, sin repetir).
+- `estado_de(id: String, crear := false) -> Dictionary` — Estado vivo de un personaje. Sin `crear` no cambia nada: si aún no existe, devuelve el inicial sin guardarlo ({} si no existe el personaje).
+- `ficha(id: String) -> Dictionary` — Ficha completa para la interfaz: base (nombre, cargo, grupo, tipo) más los valores vivos (lealtad, ánimo, relación, memoria, arco).
+- `animo(id: String) -> String` — Ánimo del personaje: «neutral», «contento», «molesto» o «preocupado».
+- `relacion(id: String) -> float` — Relación con el jugador (0 a 100).
+- `memoria(id: String) -> Array` — Decisiones tuyas que el personaje recuerda, de la más antigua a la más reciente: [{semana, tipo, ref}].
+- `hecho(id: String, tipo: String, ref: String = "", recordar := true, veces: float = 1.0) -> void` — Aplica un hecho de leyes.json › personajes_profundidad › hechos al personaje (con los multiplicadores de su rasgo; `veces` lo
+- `recordar_en(st: Dictionary, tipo: String, ref: String) -> void` — Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
+- `animo_de(st: Dictionary, id: String) -> String` — Ánimo con las señales de la semana ya fijadas (_senales): molesto, preocupado, contento o neutral, en ese orden.
+- `amanecer() -> void` — Cada semana de gobierno lee las acciones nuevas del registro y fija el ánimo de quienes tocaron; cada `pase_semanas` semanas
+- `salida(id: String, despedido: bool) -> void` — Un personaje deja su cargo. Si lo despediste tú, sus aliados en el gabinete lo recuerdan.
+- `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de los arcos abiertos esta semana (los entrega una vez, para la lista de MotorEventos).
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta del jugador a un arco (la llama MotorEventos.decidir con los ids «pjp_»). Mismo formato de resultado.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «personajes».
+- `destacados(n: int) -> Array[String]` — Hasta `n` ministros del gabinete con algo que decir (ánimo no neutral o un recuerdo reciente), los más recientes primero.
 
 ## `Regiones` (`sim/regiones.gd`)
 

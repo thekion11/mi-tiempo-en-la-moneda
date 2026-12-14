@@ -80,6 +80,7 @@ static func hablar(d: PantallaDia, area: Dictionary) -> DialogoPersonaje:
 	var lineas: Array = []
 	for t in frases(motor, String(area["id"])):
 		lineas.append(Elenco.linea(rol, String(t), nombre))
+	lineas.append_array(LineasPersonajes.de_area(motor, String(area["id"])))  # los ministros hablan según su ánimo y lo que recuerdan
 	return DialogoPersonaje.abrir(d._capa, lineas, opciones(d, String(area["id"])))
 
 
@@ -137,7 +138,12 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"empresas":
 			return [{"texto": "Ver las empresas", "detalle": "Mejoras, cola de decisiones, modelos y resultados.", "accion": func() -> void: PantallaEmpresas.abrir(d._capa, motor)}]
 		"gabinete":
-			return [{"texto": "Abrir el gabinete", "detalle": "Ministros, equipo, coalición y nombramientos.", "accion": func() -> void: d._abrir_panel("gabinete")}]
+			var ops: Array = [{"texto": "Abrir el gabinete", "detalle": "Ministros, equipo, coalición y nombramientos.", "accion": func() -> void: d._abrir_panel("gabinete")}]
+			for mid in (motor.mod.profundidad.destacados(2) if motor.estado.etapa == "gobierno" else []):
+				var quien := String(mid)
+				ops.append({"texto": "Hablar con %s" % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
+					"accion": func() -> void: DialogoPersonaje.abrir(d._capa, LineasPersonajes.charla(motor, quien))})
+			return ops
 		"mundo":
 			return [{"texto": "Abrir Mundo", "detalle": "Países, organismos y acuerdos.", "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
 		"partido":

@@ -122,7 +122,7 @@ func procesar_semana() -> Array[Dictionary]:
 	if not lp.is_empty():
 		ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
-	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
+	ocurridos.append_array(_m.mod.personaje.eventos_semana() + _m.mod.profundidad.eventos_semana())  # personaje (V3-17..19) y arcos del elenco
 	return ocurridos
 
 
@@ -293,6 +293,7 @@ func gestiones_exteriores() -> Dictionary:
 func decidir(evento_id: String, idx: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
+	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
