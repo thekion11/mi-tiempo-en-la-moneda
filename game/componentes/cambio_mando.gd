@@ -53,6 +53,10 @@ func _ready() -> void:
 	col.offset_left = 24
 	col.offset_right = -24
 	col.offset_top = 540
+	if Disposicion.activa():  # 1280×720: el texto va al pie (con 540 fijos quedaba cortado bajo el borde)
+		col.anchor_top = 1.0
+		col.offset_top = -190.0
+		col.offset_left = 64.0
 	col.add_theme_constant_override("separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(col)
@@ -88,6 +92,9 @@ func _dibujar_banda(b: Control) -> void:
 	## Banda en diagonal (de arriba a la izquierda hacia abajo a la derecha) que se despliega con `_avance`.
 	var a := Vector2(-40.0, 90.0)
 	var z := Vector2(Tema.ANCHO + 40.0, 470.0)
+	if Disposicion.activa():  # en horizontal la banda cruza toda la ventana, no solo los primeros 390 px
+		a = Vector2(-40.0, b.size.y * 0.08)
+		z = Vector2(b.size.x + 40.0, b.size.y * 0.66)
 	var fin := a.lerp(z, _avance)
 	var dir := (z - a).normalized()
 	var nor := Vector2(-dir.y, dir.x)

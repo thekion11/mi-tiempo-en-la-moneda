@@ -111,7 +111,7 @@ static func crear(motor: MotorTurno) -> Control:
 		for e in filas:
 			lista.add_child(_fila(motor, e, capa))
 		if filas.is_empty():  # sin filas: que se diga por qué en vez de dejar la lista en blanco
-			var vacio := Tema.etiqueta("Aún no creas empresas: usa «Crear empresa»." if String(estado["filtro"]) == "creadas" else "No hay empresas en este grupo.", 12, Tema.TEXTO_SUAVE)
+			var vacio := FilasUI.vacio("Aún no creas empresas: usa «Crear empresa»." if String(estado["filtro"]) == "creadas" else "No hay empresas en este grupo.", "building")
 			vacio.name = "ListaEmpresasVacia"
 			lista.add_child(vacio)
 	refs["pintar"].call()

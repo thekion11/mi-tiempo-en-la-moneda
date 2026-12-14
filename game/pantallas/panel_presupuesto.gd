@@ -100,6 +100,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		v.add_child(Tema.etiqueta("Marca hasta %d prioridades (sin marcar: las del sector, en orden):" % int(p["max_prioridades"]), 11, Tema.TEXTO_SUAVE))
 		for c: Dictionary in cands.slice(0, 6):
 			var chk := CheckButton.new()
+			Interruptor.aplicar(chk)
 			chk.text = String(c["titulo"])
 			chk.custom_minimum_size = Vector2(0, Tema.TACTIL)
 			chk.add_theme_font_size_override("font_size", 12)

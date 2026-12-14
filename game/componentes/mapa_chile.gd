@@ -37,6 +37,7 @@ var x_centro_rel: float = 0.5
 var leyenda: bool = true
 var margen_leyenda: float = 0.0  # px libres a la derecha de la leyenda (p. ej. el riel de regiones)
 var ciudades_visibles: bool = true
+var zonas_rotulos: Array[Rect2] = []  # botones sobre el mapa (AccesosMapa, AccesosEquipo): ningún nombre de ciudad queda debajo
 var _camara := Transform2D.IDENTITY  # golpe de cámara al recibir una carta (dirección visual v4); el fondo no se mueve
 var _onda: Dictionary = {}  # {pos, t, color}: ondas del último impacto
 var _destello_id: String = ""
@@ -253,19 +254,8 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		var idx := PackedInt32Array(range(cerros.size()))
 		RenderingServer.canvas_item_add_triangle_array(ci.get_canvas_item(), idx, cerros, tonos)
 	MapaDecor.capa_base(ci, self, base)  # nieve de invierno y recuadros de las islas: en la caché, sin costo por cuadro
-	var fuente := Tema.fuente_texto(600)
 	ci.draw_set_transform_matrix(base)  # ciudades: posición con zoom, pero letra y punto a tamaño fijo (nítidos a cualquier zoom)
-	for c in (_ciudades if ciudades_visibles else []):
-		if c["nombre"] == "Santiago":
-			continue
-		var pc := cam * _transformar(Vector2(float(c["x"]), float(c["y"])))
-		ci.draw_circle(pc, 3.6, Tema.CREMA)
-		ci.draw_circle(pc, 2.0, Tema.OCEANO)
-		var nombre := String(c["nombre"])
-		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		if fino:  # halo oscuro: el nombre se lee nítido sobre cualquier color de región
-			ci.draw_string_outline(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
-		ci.draw_string(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
+	MapaDecor.rotulos_ciudades(ci, self, cam, fino)
 
 
 var _textura_base: UrbanoCache
@@ -277,7 +267,7 @@ func _base_en_cache() -> void:
 		_textura_base = UrbanoCache.new()
 		add_child(_textura_base)
 	var s := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0)  # escala real de la pantalla: nítido en el teléfono
-	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s|%s" % [hash(valores), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round(), invierno]
+	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s|%s|%s" % [hash(valores), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round(), invierno, zonas_rotulos]
 	var vista := _zoom.vista()  # la caché se repinta solo cuando cambian el zoom o el encuadre
 	_vista_cache = vista
 	_textura_base.pintar = func(ci: CanvasItem) -> void: _pintar_base(ci, Transform2D(0.0, Vector2(s, s), 0.0, Vector2.ZERO), vista)

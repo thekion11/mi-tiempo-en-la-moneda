@@ -75,7 +75,19 @@ static func construir(d: PantallaDia) -> Control:
 			d._on_region(id)
 			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
 	d._mapa.add_child(d._riel)
-	d._mapa.add_child(_accesos(d))
+	var accesos := _accesos(d)
+	d._mapa.add_child(accesos)
+	var equipo: Control = d._mapa.get_node("AccesosEquipo")
+	var zonas := func() -> void:  # los nombres de ciudad no quedan bajo los botones redondos de las dos columnas
+		var z: Array[Rect2] = []
+		for c: Control in [accesos, equipo]:
+			if c.size.y > 0.0:
+				z.append(Rect2(c.position, c.size).grow(2.0))
+		if z != d._mapa.zonas_rotulos:
+			d._mapa.zonas_rotulos = z
+			d._mapa.queue_redraw()
+	accesos.item_rect_changed.connect(zonas)
+	equipo.item_rect_changed.connect(zonas)
 	d.add_child(DeslizarPestanas.crear(d))  # #27: deslizar sobre la barra o la cabecera cambia de pestaña (nunca sobre el mapa ni la mano)
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()

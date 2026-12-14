@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
-		col.add_child(Tema.etiqueta("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes.", 13, Tema.TEXTO_SUAVE))
+		col.add_child(FilasUI.vacio("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes.", "train"))
 	for pid in abiertas:
 		_propuesta(col, motor, String(pid), al_aprobar)
 	if al_impulsar.is_valid():

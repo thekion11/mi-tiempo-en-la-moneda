@@ -197,29 +197,8 @@ static func imagen(categoria: String, alto: float, radio: float = 14.0, oscurece
 
 
 static func fondo_hero(categoria: String, fraccion: float = 0.62, oscurecer: float = 0.0, ruta_propia: String = "") -> Control:
-	## Fondo de pantalla completa: ilustración arriba que se funde con el océano hacia abajo.
-	var raiz := Control.new()
-	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
-	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ruta := ruta_propia if ruta_propia != "" else "res://game/arte/cartas/%s.jpg" % categoria
-	if ResourceLoader.exists(ruta):
-		raiz.add_child(ArtePropio.hero(ruta, fraccion, oscurecer))  # en escritorio, recortado alrededor del sujeto (ArtePropio.FOCO)
-	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(0.04, 0.13, 0.21, 0.30), Color(0.04, 0.13, 0.21, 0.78), Color("#0B2236"), Color("#07182A")])
-	g.offsets = PackedFloat32Array([0.0, fraccion * 0.62, fraccion, 1.0])
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0.5, 0.0)
-	gt.fill_to = Vector2(0.5, 1.0)
-	gt.width = 8
-	gt.height = 844
-	var vel := TextureRect.new()
-	vel.texture = gt
-	vel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	raiz.add_child(vel)
-	return raiz
+	## Fondo de pantalla completa: ilustración arriba que se funde con el océano hacia abajo (en horizontal, FondoHero la extiende).
+	return FondoHero.crear(categoria, fraccion, oscurecer, ruta_propia)
 
 
 static func subir_al_enfocar(campo: Control) -> void:
@@ -380,6 +359,16 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.add_theme_stylebox_override("disabled", caja(fondo.darkened(0.5), 18))
 	b.add_theme_stylebox_override("focus", foco())
 	return b
+
+
+static func colorear(b: Button, fondo: Color, color_texto: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0), grosor: int = 0) -> void:
+	## Pinta un botón de selección (pestaña o ficha elegida) en todos sus estados: antes solo cambiaba «normal» y, con el
+	## puntero encima (escritorio), la ficha elegida volvía al color de las demás.
+	b.add_theme_stylebox_override("normal", caja(fondo, radio, borde, grosor))
+	b.add_theme_stylebox_override("hover", caja(fondo.lightened(0.08), radio, borde, grosor))
+	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), radio, borde, grosor))
+	for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(est, color_texto)
 
 
 static func foco() -> StyleBox:

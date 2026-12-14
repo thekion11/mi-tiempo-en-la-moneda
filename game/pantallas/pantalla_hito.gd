@@ -33,9 +33,9 @@ static func _recorrido(linea: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], String(linea["nombre"]), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, 40)
-	sc.get_h_scroll_bar().modulate.a = 0.0
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # se desliza sin barra (la barra invisible quitaba alto a la tira)
 	var fila := HBoxContainer.new()
+	fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	fila.add_theme_constant_override("separation", 0)
 	var nombres: Array = linea.get("nombres_estaciones", [])
 	for i in range(nombres.size()):
@@ -56,9 +56,41 @@ static func _recorrido(linea: Dictionary) -> Control:
 		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(punto)
 		var l := Tema.etiqueta_corta(" " + String(nombres[i]) + " ", 11, Tema.TINTA, false, 600)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # a la altura de los puntos y de la flecha del borde
 		fila.add_child(l)
 	sc.add_child(fila)
-	v.add_child(sc)
+	var marco := Control.new()  # la tira y, encima, un desvanecido al borde derecho que avisa que sigue (se desliza con el dedo)
+	marco.custom_minimum_size = Vector2(0, 40)
+	marco.clip_contents = true
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marco.add_child(sc)
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 48
+	gt.height = 4
+	var borde := TextureRect.new()
+	borde.name = "DesvanecidoRecorrido"
+	borde.texture = gt
+	borde.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	borde.stretch_mode = TextureRect.STRETCH_SCALE
+	borde.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	borde.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	borde.offset_left = -48.0
+	marco.add_child(borde)
+	var flecha := Tema.etiqueta_corta("›", 18, UrbanoBase.COLOR_PROPIA, true)
+	flecha.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	flecha.offset_left = -14.0
+	flecha.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	borde.add_child(flecha)
+	var al_mover := func(_x: Variant = null) -> void:  # visible solo mientras queda recorrido a la derecha
+		var falta := fila.size.x - sc.size.x - float(sc.scroll_horizontal)
+		borde.modulate.a = clampf(falta / 24.0, 0.0, 1.0)
+	sc.get_h_scroll_bar().value_changed.connect(al_mover)
+	sc.resized.connect(al_mover)
+	fila.resized.connect(al_mover)
+	v.add_child(marco)
 	caja.add_child(v)
 	return caja
 
@@ -119,7 +151,9 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
-			izq.add_child(_recorrido(ln))
+			var rec := _recorrido(ln)
+			rec.name = "RecorridoLinea"
+			izq.add_child(rec)
 	var info := Tema.etiqueta("", 12, Color("#3C4A5A"))
 	var nom := Tema.etiqueta("", 16, Tema.TINTA, true)
 	var botones: Array[Button] = []
@@ -183,6 +217,9 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	ficha.add_child(tv)
 	medio.add_child(ficha)
 	if horizontal:
+		var rec_h := izq.get_node_or_null("RecorridoLinea")
+		if rec_h != null:  # escritorio: el recorrido va con la ficha, a la derecha (la obra usa todo el alto y la columna no queda vacía)
+			rec_h.reparent(medio)
 		var dos := HBoxContainer.new()
 		dos.add_theme_constant_override("separation", 16)
 		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
