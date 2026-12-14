@@ -41,5 +41,12 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			avisar.call(("Asesor despedido." if contratado else "Asesor contratado: +1 movimiento desde la próxima semana.") if bool(r["ok"]) else Razones.texto(r))
 			cambio.call())
 		v.add_child(b)
-		col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if contratado else Color(0, 0, 0, 0)))
+		var h := HBoxContainer.new()  # la cara del asesor (caricatura de pixel art, la misma de los diálogos) junto a su ficha
+		h.add_theme_constant_override("separation", 10)
+		var cara := FichaPersonaje.cara(String(id), String(a["nombre"]), "", 2, "medio")
+		cara.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		h.add_child(cara)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(v)
+		col.add_child(FilasUI.tarjeta(h, Tema.PANEL, Tema.ORO if contratado else Color(0, 0, 0, 0)))
 	return FilasUI.scroll(col)

@@ -43,6 +43,30 @@ static func _linea(col: VBoxContainer, titulo: String, texto: String) -> void:
 	col.add_child(FilasUI.tarjeta(c))
 
 
+## Cara de pixel art (PersonajePixel) quieta, con el ánimo que dice la partida para `id`.
+static func cara(id: String, nombre: String, rol: String, escala: int, encuadre: String, pistas: Dictionary = {}) -> PersonajePixel:
+	var p := PersonajePixel.new()
+	p.id = id
+	p.nombre = nombre
+	p.rol = rol
+	p.pistas = pistas
+	p.encuadre = encuadre
+	p.escala = escala
+	p.animado = false
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	p.emocion_de_estado()
+	return p
+
+
+static func _con_cara(texto: Control, c: PersonajePixel) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.add_child(c)
+	texto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(texto)
+	return h
+
+
 static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, tras_cambio: Callable) -> void:
 	var cfg: Dictionary = motor.catalogo_leyes.get("personaje", {})
 	if cfg.is_empty():
@@ -50,8 +74,14 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		return
 	var mp: MotorPersonaje = motor.mod.personaje
 	var pj := mp.personaje()
-	if String(pj.get("nombre", "")) != "":
-		_linea(col, "Nombre", String(pj["nombre"]))
+	var yo := FilasUI.col(2)
+	yo.add_child(Tema.etiqueta("Nombre", 11, Tema.TEXTO_SUAVE))
+	var nom := Tema.etiqueta(String(pj.get("nombre", "")) if String(pj.get("nombre", "")) != "" else "Tú", 16, Tema.TEXTO, true)
+	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	yo.add_child(nom)
+	var gob := motor.estado.etapa == "gobierno"
+	yo.add_child(Tema.etiqueta("Presidencia de la República" if gob else "Candidatura presidencial", 12, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", String(pj.get("nombre", "")), "presidente" if gob else "", 3, "busto"))))
 	var bio: Array = []
 	for et in PasoPersonaje.ETAPAS:
 		var o: Dictionary = cfg["etapas"][et[0]].get(String(pj.get("etapas", {}).get(et[0], "")), {})
@@ -114,7 +144,14 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 	col.add_child(FilasUI.nota("Personajes ficticios. Cifras ilustrativas."))
 	for id in mp.figuras():
 		var f: Dictionary = rc["figuras"][id]
-		_linea(col, "%s, %s" % [f["nombre"], f["papel"]], "Vínculo: %+d" % roundi(mp.relacion(String(id))))
+		var vin := mp.relacion(String(id))
+		var fila_f := FilasUI.col(2)
+		fila_f.add_child(Tema.etiqueta("%s, %s" % [f["nombre"], f["papel"]], 11, Tema.TEXTO_SUAVE))
+		fila_f.add_child(Tema.etiqueta("Vínculo: %+d" % roundi(vin), 13, Tema.TEXTO))
+		var c := cara("fig_" + String(id), String(f["nombre"]), "", 2, "cara", {"alias": String(f["papel"]), "retrato": f.get("retrato", {})})
+		if Animo.de(["fig_" + String(id), String(id)]) == "neutral":  # sin ánimo en la partida, la cara sigue el vínculo
+			c.emocion("contento" if vin >= 20.0 else ("molesto" if vin <= -20.0 else "neutral"))
+		col.add_child(FilasUI.tarjeta(_con_cara(fila_f, c)))
 		if motor.estado.etapa != "gobierno":
 			continue
 		var fila := HBoxContainer.new()

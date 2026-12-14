@@ -29,7 +29,16 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:
 	var prop: Dictionary = motor.catalogo_propuestas[pid]
 	col.add_child(Tema.etiqueta(String(prop["titulo"]), 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Presenta la " + String(prop["presenta"]).replace(" (personaje ficticio)", ""), 11, Tema.TEXTO_SUAVE))
+	var quien := String(prop["presenta"]).replace(" (personaje ficticio)", "")
+	var titular := motor.gabinete.titular("transportes") if motor.estado.etapa == "gobierno" else ""
+	var fila_q := HBoxContainer.new()  # cara de quien presenta: la ministra o el ministro de Transportes en el cargo, si lo hay
+	fila_q.add_theme_constant_override("separation", 8)
+	fila_q.add_child(FichaPersonaje.cara(titular, "" if titular != "" else quien, "ministro", 2, "cara", {"alias": "La " + quien}))
+	var et := Tema.etiqueta("Presenta " + (String(motor.catalogo_ministros[titular]["alias"]) if titular != "" else "la " + quien), 11, Tema.TEXTO_SUAVE)
+	et.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	et.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fila_q.add_child(et)
+	col.add_child(fila_q)
 	col.add_child(FilasUI.nota("Personaje ficticio · cifras ilustrativas"))
 	var estado := {"v": prop["variantes"][0], "custom": {}, "nombre": "", "est": [], "abierto": false}
 	var izq: BoxContainer = col  # el mapa y su leyenda

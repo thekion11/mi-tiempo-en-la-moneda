@@ -67,7 +67,7 @@ func _probar_aviso() -> void:
 		await process_frame
 		_check(a.texto() == String(l["texto"]), "la burbuja dice la línea")
 		_check(a.busto().nombre == String(l["quien"]) and a.busto().rol == "hacienda", "el busto es el personaje de la línea")
-		_check(a.busto().emocion_actual() == "feliz", "asentir pone la cara feliz")
+		_check(a.busto().emocion_actual() == "contento", "asentir pone la cara contenta")
 		_check(_no_bloquea(a), "el aviso no bloquea toques ni ratón (todo MOUSE_FILTER_IGNORE) en %s" % tam)
 		_check(_letra_minima(a) >= 10, "letra mínima 10 en el aviso (%d)" % _letra_minima(a))
 		var r := Rect2(a.position, a.size)
@@ -123,7 +123,7 @@ func _probar_delegacion() -> void:
 	_check(txt == Feedback.texto_delegacion(base), "devuelve el mismo texto del aviso dorado")
 	await process_frame
 	var a: AvisoPersonaje = AvisoPersonaje.actual(host)
-	_check(a != null and a.gesto == "asentir" and a.busto().emocion_actual() == "feliz", "si sale bien, el ministro asiente feliz")
+	_check(a != null and a.gesto == "asentir" and a.busto().emocion_actual() == "contento", "si sale bien, el ministro asiente contento")
 	_check(a != null and a.texto().contains("Plan de vacunas") and a.busto().nombre == "Rita Campos", "el aviso nombra la carta y al ministro")
 	_check(a != null and String(a.linea["cargo"]) == "Ministerio de Salud", "el cargo es la cartera del ministro")
 	a.cerrar()

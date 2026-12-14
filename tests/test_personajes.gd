@@ -52,9 +52,11 @@ func _probar_pixel() -> void:
 	_check(a.cuadricula() != sin_rol, "el rol agrega un accesorio a la cuadrícula")
 	var con_cara := a.cuadricula()
 	a.emocion("feliz")
-	_check(a.emocion_actual() == "feliz" and a.cuadricula() != con_cara, "la emoción feliz cambia la cara")
+	_check(a.emocion_actual() == "contento" and a.cuadricula() != con_cara, "«feliz» es la expresión contento y cambia la cara")
 	a.emocion("preocupado")
 	_check(a.cuadricula() != con_cara, "la emoción preocupada cambia la cara")
+	a.emocion("molesto")
+	_check(a.emocion_actual() == "molesto" and a.cuadricula() != con_cara, "la emoción molesta cambia la cara")
 	a.emocion("rara")
 	_check(a.emocion_actual() == "neutral", "una emoción desconocida vuelve a neutral")
 	var cerrada := a.cuadricula()
@@ -69,7 +71,7 @@ func _probar_pixel() -> void:
 	for rol in PersonajePixel.ROLES + ["desconocido"]:
 		var p := _pixel("Rol " + rol, rol)
 		capa.add_child(p)
-		_check(p.custom_minimum_size == Vector2(PersonajePixel.COLUMNAS * 5, PersonajePixel.FILAS * 5), "%s mide 100 × 120 con escala 5" % rol)
+		_check(p.custom_minimum_size == Vector2(PersonajePixel.COLUMNAS * 5, PersonajePixel.FILAS * 5), "%s mide 160 × 180 con escala 5" % rol)
 		p.escala = 3
 		_check(p.custom_minimum_size.x == PersonajePixel.COLUMNAS * 3, "%s cambia de escala" % rol)
 	await process_frame
