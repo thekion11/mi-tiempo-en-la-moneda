@@ -6,6 +6,8 @@ extends SceneTree
 ##    tras tu propio gobierno no regala voto por un rival en 0.
 ## 3) La «Red estatal de farmacias» crea la Farmacia Nacional como las demás leyes de empresas: no se presenta si ya existe.
 ## 4) La hoja de Hacienda dice cuándo llega el primer informe económico con economia › semanas_informe (antes «13» fijo en el texto).
+## 5) Con la reforma de reelección aprobada, el fin de mandato no anuncia «Sucesión: tu candidato ganó…» o «la oposición ganó…»
+##    mientras ofrece postularte o seguir gobernando: la sucesión la decide tu reelección.
 
 var _fallos := 0
 
@@ -111,11 +113,21 @@ func _informe(datos: Dictionary) -> void:
 	hoja.free()
 
 
+func _sucesion(datos: Dictionary) -> void:
+	var m := AyudaV2.gobierno(datos, 13)
+	_fin_mandato(m, 40.0, 3, 500)
+	_check(m.mandato.sucesion() != "", "sin reforma, el fin de mandato anuncia la sucesión")
+	m.estado.cartas_ejecutadas["reforma_reeleccion"] = true
+	_check(m.mandato.sucesion() == "", "con la reforma de reelección no hay sucesión anunciada (%s)" % m.mandato.sucesion())
+	_check(String(m.mandato.epilogo()["id"]) in ["reelegido", "reeleccion_fallida"], "el epílogo habla de la reelección")
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_epilogos(datos)
 	_rival(datos)
 	_farmacias(datos)
 	_informe(datos)
+	_sucesion(datos)
 	print("test_logica_14dic: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)

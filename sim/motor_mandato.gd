@@ -117,7 +117,8 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
-	if _m.estado.etapa != "fin_mandato":
+	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
+	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]
 	var ap := _m.estado.ind("aprobacion")
