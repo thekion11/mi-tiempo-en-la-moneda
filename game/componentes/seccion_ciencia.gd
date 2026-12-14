@@ -11,7 +11,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.name = "SeccionCiencia"
 	col.add_child(Tema.etiqueta("Ciencia e innovación", 15, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado." % mt.cupos(), 11, Tema.TEXTO_SUAVE))
-	var cupo := Tema.etiqueta("En curso: %d de %d programas" % [mt.activos().size(), mt.cupos()], 12, Tema.ORO, true)
+	var cupo := Tema.etiqueta("En curso: %d de %s" % [mt.activos().size(), Tema.cuantos(mt.cupos(), "programa", "programas")], 12, Tema.ORO, true)
 	cupo.name = "CuposCiencia"
 	col.add_child(cupo)
 	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})

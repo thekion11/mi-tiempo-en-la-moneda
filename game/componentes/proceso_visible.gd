@@ -12,7 +12,10 @@ static func atar(nodo: Node, mirar: CanvasItem = null, querido: Callable = Calla
 	var ojo: CanvasItem = mirar if mirar != null else nodo as CanvasItem
 	if ojo == null:
 		return
-	var aplicar := ProcesoVisible.aplicar.bind(nodo, ojo, querido)
+	# Una función anónima por llamada, no ProcesoVisible.aplicar.bind(...): Godot compara las funciones atadas solo por su base y
+	# la cantidad de argumentos, así que dos nodos mirando al mismo `ojo` (la obra 3D y su VigiaCalidad) chocaban y el
+	# segundo connect fallaba con «already connected» (el vigía quedaba sin enterarse de que la vista se ocultó).
+	var aplicar := func() -> void: ProcesoVisible.aplicar(nodo, ojo, querido)
 	ojo.visibility_changed.connect(aplicar)
 	nodo.tree_entered.connect(aplicar)
 	nodo.ready.connect(aplicar)  # Godot enciende _process al estar listo: se corrige justo después

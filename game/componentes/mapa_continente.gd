@@ -87,7 +87,12 @@ func _draw() -> void:
 	draw_string(f, Vector2(x, y - 14.0), "Potencias", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)
 	for pt in _vec["potencias"]:
 		draw_circle(Vector2(x + 14.0, y + 12.0), 14.0, Tema.color_aprobacion(float(pt["relacion"])).darkened(0.1))
-		draw_string(f, Vector2(x + 34.0, y + 17.0), String(pt["nombre"]), HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 36.0, 11, Tema.TEXTO)
+		var nom := String(pt["nombre"])
+		var w := size.x - x - 36.0
+		if f.get_string_size(nom, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x <= w:
+			draw_string(f, Vector2(x + 34.0, y + 17.0), nom, HORIZONTAL_ALIGNMENT_LEFT, w, 11, Tema.TEXTO)
+		else:  # «Unión Europea» no cabe en una línea junto al círculo: va en dos en vez de cortarse
+			draw_multiline_string(f, Vector2(x + 34.0, y + 10.0), nom, HORIZONTAL_ALIGNMENT_LEFT, w, 11, 2, Tema.TEXTO)
 		y += 56.0
 
 

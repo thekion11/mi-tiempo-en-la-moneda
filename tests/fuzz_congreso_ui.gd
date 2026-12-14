@@ -184,7 +184,7 @@ func _partida(d: Dictionary, semilla: int, nops: int) -> void:
 			var t := (etq as Label).text
 			if t.begins_with("Agenda del gobierno · "):
 				var ea := m.agenda.estado_agenda()
-				if t != "Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])]:
+				if t != PanelAgenda.texto_contador(ea):
 					_cabeceras_viejas += 1
 					if CABECERA_ESTRICTA:
 						_check(false, "%s op %d: la cabecera dice «%s» y el motor %d de %d" % [ctx, k, t, int(ea["en_tramite"]), int(ea["maximo"])])

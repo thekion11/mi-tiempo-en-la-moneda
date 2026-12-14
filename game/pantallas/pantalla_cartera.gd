@@ -5,6 +5,7 @@ extends Control
 
 const POR_PAGINA := 20
 const TIPOS := [["", "Todos"], ["proyecto_publico", "Obras públicas"], ["proyecto_de_ley", "Proyectos de ley"], ["reforma_constitucional", "Reformas"]]
+const NOMBRE_ESTADO := {"ejecucion": "en ejecución", "diseno": "en diseño", "licitacion": "en licitación", "En tramitación": "en tramitación"}  # códigos del generador sin tilde
 const NOMBRE_TIPO := {"proyecto_publico": "Obra pública", "proyecto_de_ley": "Proyecto de ley", "reforma_constitucional": "Reforma constitucional", "propuesta_constitucional": "Reforma constitucional"}
 
 signal cerrada
@@ -226,7 +227,7 @@ func _pintar() -> void:
 		var v := FilasUI.col(1)
 		v.add_child(Tema.etiqueta(String(c["titulo"]), 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("%s · %s · %s" % [NOMBRE_TIPO[String(m["tipo"])], _nombre_region(_s(m.get("region_id"))), BloqueoCarta.nombre_cat(String(c["categoria"]))], 11, Tema.TEXTO_SUAVE))
-		var real := "Estado real: %s" % (_s(m.get("estado_real")) if m.get("estado_real") != null else "sin dato")
+		var real := "Estado real: %s" % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else "sin dato")
 		if m.get("inversion_musd") != null:  # el número de boletín es interno: no se muestra al jugador
 			real += " · inversión US$ %s millones*" % Tema.miles(roundi(float(m["inversion_musd"])))
 		v.add_child(Tema.etiqueta(real, 11, Tema.TEXTO))

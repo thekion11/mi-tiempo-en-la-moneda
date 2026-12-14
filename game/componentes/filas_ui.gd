@@ -58,6 +58,7 @@ static func fila_boton(lineas: Array, fondo: Color, alto: float = 72.0) -> Butto
 	for l in lineas:
 		var et := Tema.etiqueta_corta(String(l[0]), int(l[1]), l[2], l.size() > 3 and bool(l[3]))
 		et.clip_text = true
+		et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # si no cabe, que se note el corte («…») en vez de cortar la letra a la mitad
 		v.add_child(et)
 	b.add_child(v)
 	return b

@@ -27,11 +27,18 @@ static func _costo(n: int) -> HBoxContainer:
 	return h
 
 
+static func texto_contador(ea: Dictionary) -> String:
+	## Cabecera de la agenda: «2 de 3 en trámite»; con mayoría propia no hay tope (maximo = -1, §FB) y antes decía «0 de -1».
+	if int(ea["maximo"]) < 0:
+		return "Agenda del gobierno · %d en trámite · sin tope por tu mayoría" % int(ea["en_tramite"])
+	return "Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])]
+
+
 static func tramite(motor: MotorTurno) -> VBoxContainer:
 	## Proyectos del gobierno en trámite: etapa, cámara, semanas restantes, probabilidad estimada y si va delegado.
 	var col := FilasUI.col(6)
 	var ea := motor.agenda.estado_agenda()
-	col.add_child(Tema.etiqueta("Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])], 15, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(texto_contador(ea), 15, Tema.TEXTO, true))
 	var lista := motor.agenda.en_tramite()
 	if lista.is_empty():
 		col.add_child(Tema.etiqueta("Aún no presentas proyectos propios. Abajo eliges uno y su urgencia.", 12, Tema.TEXTO_SUAVE))
