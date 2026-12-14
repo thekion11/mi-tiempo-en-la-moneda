@@ -12,7 +12,7 @@
       "pista": "Perder la elección presidencial."
     },
     "acusacion_en_puerta": {
-      "titulo": "Acorralado por los escándalos",
+      "titulo": "Un gobierno cercado por los escándalos",
       "apertura": "Con {escandalos_txt} encima, la oposición ya juntaba firmas para una acusación constitucional. No alcanzó a votarse: tu gobierno cayó antes, en la semana {semanas}.",
       "pista": "Caer con varios escándalos en tu equipo."
     },
@@ -62,7 +62,7 @@
       "pista": "Cumplir casi todo, inaugurar obras y terminar con aprobación alta."
     },
     "reformista": {
-      "titulo": "El gran reformador",
+      "titulo": "El gobierno de las reformas",
       "apertura": "Pasaron {leyes} leyes tuyas por el Congreso en un solo mandato. Pocos gobiernos movieron tanto el Diario Oficial.",
       "pista": "Aprobar muchas leyes y cumplir buena parte de tus promesas."
     },
@@ -82,7 +82,7 @@
       "pista": "Terminar muchas obras y dejar un gobierno correcto."
     },
     "traicionado": {
-      "titulo": "Rodeado de portazos",
+      "titulo": "Entre portazos",
       "apertura": "Terminaste el mandato, pero con {traiciones_txt} de tu propio equipo. Aprendiste tarde que en La Moneda las lealtades se miden por semana.",
       "pista": "Llegar al final aunque tu equipo te dé la espalda."
     },
@@ -97,7 +97,7 @@
       "pista": "Terminar con aprobación alta."
     },
     "regional": {
-      "titulo": "El presidente de las regiones",
+      "titulo": "El gobierno de las regiones",
       "apertura": "En {region} te quisieron como en ningún otro lugar: {region_aprob} % al cierre, muy por sobre el promedio del país. Allá ya hay una plaza con tu nombre.",
       "pista": "Ser mucho más querido en una región que en el resto del país."
     },
