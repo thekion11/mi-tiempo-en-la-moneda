@@ -23,7 +23,11 @@ const PERFILES := {
 }
 enum { VACIO, PIEL, PIEL_SOMBRA, PIEL_LUZ, ARRUGA, PELO, PELO_SOMBRA, PELO_LUZ, CEJA, OJO, OJO_BLANCO, BRILLO, MEJILLA, RUBOR, BOCA,
 	LENGUA, DIENTE, BARBA_SOMBRA, ROPA, ROPA_SOMBRA, ROPA_LUZ, CAMISA, CAMISA_SOMBRA, CORBATA, CORBATA_SOMBRA, LENTE, LENTE_BRILLO,
-	METAL, ACC_A, ACC_B, ACC_C, SUDOR, VENA, CONTORNO }
+	METAL, ACC_A, ACC_B, ACC_C, CASCO, SUDOR, VENA, CONTORNO }
+
+const MEMORIA_MAX := 400
+
+static var _memoria := {}  # clave de la cara y su estado -> cuadrícula
 
 var rejilla: Array[PackedInt32Array] = []
 var rasgos: Dictionary = {}
@@ -40,7 +44,20 @@ static func expresion(e: String) -> String:
 	return k if EXPRESIONES.has(k) else "neutral"
 
 
-## Cuadrícula completa del personaje.
+## Cuadrícula completa del personaje (filas compartidas desde la memoria: no se modifican). Las mismas caras se repiten en
+## listas, diálogos y avisos, así que se guardan las últimas MEMORIA_MAX.
+static func cuadricula(p_rasgos: Dictionary, p_rol: String, p_emocion: String, parpado: bool, boca_abierta: bool) -> Array[PackedInt32Array]:
+	var k := "%d|%s|%s|%d|%d" % [p_rasgos.hash(), p_rol, p_emocion, int(parpado), int(boca_abierta)]
+	if _memoria.has(k):
+		return _memoria[k]
+	if _memoria.size() >= MEMORIA_MAX:
+		_memoria.clear()
+	var g := construir(p_rasgos, p_rol, p_emocion, parpado, boca_abierta).rejilla
+	_memoria[k] = g
+	return g
+
+
+## Cuadrícula completa del personaje, armada de nuevo.
 static func construir(p_rasgos: Dictionary, p_rol: String, p_emocion: String, parpado: bool, boca_abierta: bool) -> RostroPixel:
 	var r := RostroPixel.new()
 	r.rasgos = p_rasgos
@@ -86,9 +103,15 @@ func en(f: int, c: int) -> int:
 
 ## Rectángulo de `cod` entre (f0, c0) y (f1, c1), incluidos.
 func caja(f0: int, c0: int, f1: int, c1: int, cod: int) -> void:
-	for f in range(f0, f1 + 1):
-		for c in range(c0, c1 + 1):
-			pon(f, c, cod)
+	var a := maxi(c0, 0)
+	var b := mini(c1, COLUMNAS - 1)
+	if a > b:
+		return
+	for f in range(maxi(f0, 0), mini(f1, FILAS - 1) + 1):
+		var fila: PackedInt32Array = rejilla[f]
+		for c in range(a, b + 1):
+			fila[c] = cod
+		rejilla[f] = fila
 
 
 ## Lo mismo a ambos lados del eje (columnas 15 y 16): `x` cuenta desde el borde exterior del ojo izquierdo (columna 11 - sep).
@@ -337,18 +360,20 @@ func _efectos() -> void:
 
 
 func _contorno() -> void:
-	var marcas: Array[Vector2i] = []
+	## Borde oscuro en las celdas vacías que tocan la silueta (acceso directo a las filas: es el paso más caro).
+	var marcas := PackedInt32Array()
 	for f in range(FILAS):
+		var fila: PackedInt32Array = rejilla[f]
+		var sup: PackedInt32Array = rejilla[f - 1] if f > 0 else PackedInt32Array()
+		var inf: PackedInt32Array = rejilla[f + 1] if f < FILAS - 1 else PackedInt32Array()
 		for c in range(COLUMNAS):
-			if rejilla[f][c] != VACIO:
+			if fila[c] != VACIO:
 				continue
-			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var v := en(f + d.x, c + d.y)
-				if v != VACIO and v != CONTORNO:
-					marcas.append(Vector2i(f, c))
-					break
+			if (c > 0 and fila[c - 1] != VACIO) or (c < COLUMNAS - 1 and fila[c + 1] != VACIO) \
+					or (f > 0 and sup[c] != VACIO) or (f < FILAS - 1 and inf[c] != VACIO):
+				marcas.append(f * COLUMNAS + c)
 	for m in marcas:
-		rejilla[m.x][m.y] = CONTORNO
+		rejilla[m / COLUMNAS][m % COLUMNAS] = CONTORNO
 
 
 # --- colores -------------------------------------------------------------------------------------------------------------
@@ -411,6 +436,7 @@ static func colores(p_rasgos: Dictionary, p_rol: String) -> Array[Color]:
 	cols[ACC_A] = acc[1]
 	cols[ACC_B] = acc[2]
 	cols[ACC_C] = acc[3]
+	cols[CASCO] = Tema.ESCALA_APROBACION[1].lerp(Tema.ORO, 0.35)
 	cols[SUDOR] = Tema.CELESTE.lerp(Tema.CREMA, 0.35)
 	cols[VENA] = Tema.ROJO
 	cols[CONTORNO] = Tema.OCEANO.lerp(negro, 0.5)

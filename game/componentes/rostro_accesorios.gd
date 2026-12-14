@@ -160,9 +160,9 @@ static func encima(r: RostroPixel) -> void:
 	for a in lista(r):
 		match String(a):
 			"casco":
-				r.caja(t - 3, 12, t - 3, 19, RostroPixel.ACC_A)
-				r.caja(t - 2, 10, t - 2, 21, RostroPixel.ACC_A)
-				r.caja(t - 1, 9, t + 1, 22, RostroPixel.ACC_A)
+				r.caja(t - 3, 12, t - 3, 19, RostroPixel.CASCO)
+				r.caja(t - 2, 10, t - 2, 21, RostroPixel.CASCO)
+				r.caja(t - 1, 9, t + 1, 22, RostroPixel.CASCO)
 				r.caja(t + 2, r.izq(t + 2) - 2, t + 2, r.der(t + 2) + 2, RostroPixel.METAL)
 				r.caja(t - 3, 15, t + 1, 16, RostroPixel.METAL)
 				r.caja(t - 2, 12, t - 1, 12, RostroPixel.BRILLO)

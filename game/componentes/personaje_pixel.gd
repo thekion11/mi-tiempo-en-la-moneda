@@ -85,6 +85,8 @@ var _parpado := 0.0  # > 0 mientras el ojo está cerrado
 var _boca_abierta := false
 var _reloj_boca := 0.0
 var _bob := 0.0
+var _tex: ImageTexture
+var _firma_tex := ""
 
 
 func _init() -> void:
@@ -186,7 +188,10 @@ func _asegurar_rasgos() -> void:
 	else:
 		var p := {"nombre": nombre, "rol": rol}
 		p.merge(pistas, true)
-		_rasgos = RostroRasgos.calcular(id if id != "" else nombre, p, 0)
+		var semilla := id if id != "" else nombre
+		if id in ["jugador", "tv_jugador"]:  # el jugador: su cara sale de su nombre, igual en la ficha y en la televisión
+			semilla = "jugador|" + Animo.nombre_jugador()
+		_rasgos = RostroRasgos.calcular(semilla, p, 0)
 	if peinado >= 0:
 		_rasgos["pelo"] = PEINADOS[peinado % PEINADOS.size()]
 	_colores = RostroPixel.colores(_rasgos, _rol_efectivo())
@@ -197,7 +202,7 @@ func _asegurar() -> void:
 	if not _sucio:
 		return
 	_sucio = false
-	_rejilla = RostroPixel.construir(_rasgos, _rol_efectivo(), _emocion, _parpado > 0.0, _boca_abierta).rejilla
+	_rejilla = RostroPixel.cuadricula(_rasgos, _rol_efectivo(), _emocion, _parpado > 0.0, _boca_abierta)
 
 
 func _process(delta: float) -> void:
@@ -227,18 +232,25 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	## Una sola textura de una celda por pixel, ampliada `escala` veces sin suavizado (texture_filter NEAREST): nítida y barata.
 	_asegurar()
 	var rc: Rect2i = ENCUADRES[encuadre]
+	var firma := "%d|%d|%s" % [_rejilla.hash(), _colores.hash(), encuadre]
+	if _tex == null or firma != _firma_tex:
+		_firma_tex = firma
+		var bytes := PackedByteArray()
+		var paleta := PackedByteArray()
+		for col in _colores:
+			paleta.append_array([col.r8, col.g8, col.b8, col.a8])
+		for f in range(rc.position.y, rc.end.y):
+			var fila: PackedInt32Array = _rejilla[f]
+			for c in range(rc.position.x, rc.end.x):
+				var i := fila[c] * 4
+				bytes.append_array(paleta.slice(i, i + 4))
+		var img := Image.create_from_data(rc.size.x, rc.size.y, false, Image.FORMAT_RGBA8, bytes)
+		if _tex != null and _tex.get_size() == Vector2(rc.size):
+			_tex.update(img)
+		else:
+			_tex = ImageTexture.create_from_image(img)
 	var lado := float(escala)
-	var y0 := _bob * lado * 0.5
-	for f in range(rc.position.y, rc.end.y):
-		var fila: PackedInt32Array = _rejilla[f]
-		var c := rc.position.x
-		while c < rc.end.x:  # une los pixeles iguales seguidos en un solo rectángulo (menos llamadas de dibujo)
-			var cod := fila[c]
-			var fin := c + 1
-			while fin < rc.end.x and fila[fin] == cod:
-				fin += 1
-			if cod != RostroPixel.VACIO:
-				draw_rect(Rect2((c - rc.position.x) * lado, roundf(y0) + (f - rc.position.y) * lado, (fin - c) * lado, lado), _colores[cod])
-			c = fin
+	draw_texture_rect(_tex, Rect2(0.0, roundf(_bob * lado * 0.5), rc.size.x * lado, rc.size.y * lado), false)

@@ -139,6 +139,10 @@ static func calcular(clave: String, pistas: Dictionary, sal: int) -> Dictionary:
 	r["forma"] = FORMAS[fam.randi() % FORMAS.size()]
 	r["piel"] = fam.randi() % N_PIELES
 	var cp := fam.randi() % 6  # sin canas; gris y blanco salen por la edad
+	if int(r["piel"]) >= 4:  # con piel oscura, pelo oscuro (las canas siguen saliendo por la edad)
+		cp = cp % 3
+	elif int(r["piel"]) == 3:
+		cp = cp % 4
 	r["nariz"] = NARICES[fam.randi() % NARICES.size()]
 	r["edad"] = [0, 0, 1, 1, 1, 2][rng.randi() % 6]
 	var nombre := String(pistas.get("alias", pistas.get("nombre", ""))).strip_edges()
@@ -256,25 +260,41 @@ static func _preparar() -> void:
 			entradas.append([String(d["id"]), {"alias": alias, "estilo": d.get("estilo", ""), "retrato": d.get("retrato", {})}])
 			if alias != "" and not _por_nombre.has(alias):
 				_por_nombre[alias] = String(d["id"])
-	var puestos: Array = []
+	var puestos: Array[PackedInt32Array] = []  # firmas de las caras ya puestas (comparar enteros es mucho más rápido)
 	for en in entradas:
 		var clave := String(en[0])
 		if _registro.has(clave):
 			continue
 		var mejor := {}
+		var mejor_f := PackedInt32Array()
 		var mejor_d := -1
 		for sal in range(40):
 			var r := calcular(clave, en[1], sal)
+			var fr := _firma(r)
 			var dmin := 99
-			for otro in puestos:
-				dmin = mini(dmin, distancia(r, otro))
+			for otra in puestos:
+				var d := 0
+				for i in range(fr.size()):
+					if fr[i] != otra[i]:
+						d += 1
+				dmin = mini(dmin, d)
+				if dmin < DISTANCIA_MIN:
+					break
 			if dmin > mejor_d:
 				mejor = r
+				mejor_f = fr
 				mejor_d = dmin
 			if dmin >= DISTANCIA_MIN:
 				break
 		_registro[clave] = mejor
-		puestos.append(mejor)
+		puestos.append(mejor_f)
+
+
+static func _firma(r: Dictionary) -> PackedInt32Array:
+	var f := PackedInt32Array()
+	for k in MAYORES:
+		f.append(str(r.get(k)).hash())
+	return f
 
 
 static func _leer(ruta: String) -> Array:

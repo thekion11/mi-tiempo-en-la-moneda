@@ -190,22 +190,24 @@ static func _textura(r: RostroPixel, paso: int) -> void:
 
 static func _sombrear(r: RostroPixel) -> void:
 	## Sombra del pelo a la derecha y en el borde de abajo, brillo arriba a la izquierda y sombra del pelo sobre la frente.
-	var cambios: Array = []
-	for f in range(RostroPixel.FILAS):
+	var cambios := PackedInt32Array()  # tríos: fila, columna, código
+	var pelo := RostroPixel.PELO
+	var piel := RostroPixel.PIEL
+	var luz := RostroPixel.PIEL_LUZ
+	for f in range(RostroPixel.FILAS - 1):
+		var fila: PackedInt32Array = r.rejilla[f]
+		var inf: PackedInt32Array = r.rejilla[f + 1]
 		for c in range(RostroPixel.COLUMNAS):
-			var v := r.en(f, c)
-			if v != RostroPixel.PELO:
+			if fila[c] != pelo:
 				continue
-			var abajo := r.en(f + 1, c)
-			if c >= 19 and not _es_pelo(r.en(f, c + 1)):
-				cambios.append([f, c, RostroPixel.PELO_SOMBRA])
-			elif abajo in [RostroPixel.PIEL, RostroPixel.PIEL_LUZ] and f >= RostroPixel.ARRIBA:
-				cambios.append([f, c, RostroPixel.PELO_SOMBRA])
-				cambios.append([f + 1, c, RostroPixel.PIEL_SOMBRA])
-			elif c <= 14 and c >= 10 and not _es_pelo(r.en(f - 1, c)) and f < RostroPixel.ARRIBA + 2:
-				cambios.append([f, c, RostroPixel.PELO_LUZ])
-	for k in cambios:
-		r.pon(int(k[0]), int(k[1]), int(k[2]))
+			if c >= 19 and (c == RostroPixel.COLUMNAS - 1 or not _es_pelo(fila[c + 1])):
+				cambios.append_array([f, c, RostroPixel.PELO_SOMBRA])
+			elif (inf[c] == piel or inf[c] == luz) and f >= RostroPixel.ARRIBA:
+				cambios.append_array([f, c, RostroPixel.PELO_SOMBRA, f + 1, c, RostroPixel.PIEL_SOMBRA])
+			elif c <= 14 and c >= 10 and f < RostroPixel.ARRIBA + 2 and (f == 0 or not _es_pelo(r.rejilla[f - 1][c])):
+				cambios.append_array([f, c, RostroPixel.PELO_LUZ])
+	for i in range(0, cambios.size(), 3):
+		r.pon(cambios[i], cambios[i + 1], cambios[i + 2])
 
 
 static func _es_pelo(v: int) -> bool:

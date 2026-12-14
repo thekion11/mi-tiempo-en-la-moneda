@@ -44,3 +44,14 @@ static func de(claves: Array) -> String:
 		var a: Variant = (v as Dictionary).get("animo", "neutral") if v is Dictionary else v
 		return RostroPixel.expresion(String(a))
 	return "neutral"
+
+
+## Nombre del personaje del jugador en la partida (o el de su partido; "" sin partida): la semilla de su cara, la misma en su ficha
+## y en la televisión.
+static func nombre_jugador() -> String:
+	var m := motor()
+	if m == null or m.estado == null:
+		return ""
+	var pj: Dictionary = m.mod.personaje.personaje() if m.mod != null and m.mod.personaje != null else {}
+	var n := String(pj.get("nombre", ""))
+	return n if n != "" else String(m.estado.partido.get("nombre", ""))
