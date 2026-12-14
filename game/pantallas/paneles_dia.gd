@@ -135,6 +135,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	for o in est.obras_en_curso:
 		var fase := MotorObras.fase_de(o)
 		var bo := Tema.boton("%s\nFase %d de 5: %s · %d %% · ver hito" % [o["nombre"], fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
+		bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # nombres de obra largos: el botón crece en alto, no ensancha el panel
 		bo.pressed.connect(func() -> void:
 			if al_abrir_obra.is_valid():
 				al_abrir_obra.call(o))
@@ -150,6 +151,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 				continue
 			var bp := Tema.boton("Pendiente · %s  ›" % String(pr["titulo"]), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
 			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo ensanchaba todo el panel del Congreso más allá de la pantalla
 			bp.pressed.connect(al_promesa.bind(String(pr["carta_id"])))
 			der.add_child(bp)
 	if al_cartera.is_valid():

@@ -99,7 +99,8 @@ func _armar() -> void:
 	_cargo = Tema.etiqueta("", 11, Tema.GRIS_CLARO, false, 600)
 	_cargo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_cargo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_cargo.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_cargo.max_lines_visible = 2  # un cargo largo («Jefa de bancada y enlace legislativo») baja a una segunda línea en vez de cortarse
+	_cargo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cab.add_child(_cargo)
 	_texto = Tema.etiqueta("", TAM_TEXTO, Tema.TINTA, true)
 	_texto.name = "Texto"

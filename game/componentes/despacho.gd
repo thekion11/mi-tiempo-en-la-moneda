@@ -51,7 +51,7 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		var n_emp: int = motor.mod.empresas.empresas().size()
 		var cola: int = motor.mod.cola_empresas.total()
 		out.append({"id": "empresas", "rol": "empresas", "categoria": "", "titulo": "Empresas del Estado",
-			"estado": "%d empresas%s." % [n_emp, " · %d %s en cola" % [cola, "decisión" if cola == 1 else "decisiones"] if cola > 0 else ""]})
+			"estado": "%s%s." % [Tema.cuantos(n_emp, "empresa", "empresas"), " · %d %s en cola" % [cola, "decisión" if cola == 1 else "decisiones"] if cola > 0 else ""]})
 		var max_d := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": "Gabinete y equipo",
 			"estado": "Puedes delegar %d de %d cartas esta semana." % [maxi(0, max_d - e.delegadas_turno), max_d]})

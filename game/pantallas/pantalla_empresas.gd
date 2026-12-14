@@ -71,8 +71,8 @@ static func crear(motor: MotorTurno) -> Control:
 	cab.add_child(volver)
 	col.add_child(cab)
 	var r: Dictionary = motor.mod.empresas.resumen()
-	var res := Tema.etiqueta("%d empresas · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s). Cifras ilustrativas." % [
-			int(r["n"]), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
+	var res := Tema.etiqueta("%s · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s). Cifras ilustrativas." % [
+			Tema.cuantos(int(r["n"]), "empresa", "empresas"), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
 	var nueva := Tema.boton("Crear empresa", Tema.ORO, Tema.TINTA, 13, 44)
@@ -106,8 +106,13 @@ static func crear(motor: MotorTurno) -> Control:
 				estado["filtro"] = String(f[0])
 				refs["pintar"].call())
 			chips.add_child(b)
-		for e in filtrar(motor, String(estado["filtro"])):
+		var filas := filtrar(motor, String(estado["filtro"]))
+		for e in filas:
 			lista.add_child(_fila(motor, e, capa))
+		if filas.is_empty():  # sin filas: que se diga por qué en vez de dejar la lista en blanco
+			var vacio := Tema.etiqueta("Aún no creas empresas: usa «Crear empresa»." if String(estado["filtro"]) == "creadas" else "No hay empresas en este grupo.", 12, Tema.TEXTO_SUAVE)
+			vacio.name = "ListaEmpresasVacia"
+			lista.add_child(vacio)
 	refs["pintar"].call()
 	return capa
 

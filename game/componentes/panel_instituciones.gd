@@ -55,7 +55,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			var id := String(i["id"])
 			var abierta: bool = String(sel["abierta"]) == id
 			var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
-			var b := FilasUI.fila_boton([[String(i["nombre"]), 13, Tema.TEXTO, true], ["%s%s" % [String(i["cabeza"]), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, "reforma vigente", "reformas vigentes")], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
+			var b := FilasUI.fila_boton([[_corto(String(i["nombre"])), 13, Tema.TEXTO, true], ["%s%s" % [String(i["cabeza"]), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, "reforma vigente", "reformas vigentes")], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
 			b.set_meta("institucion", id)
 			b.pressed.connect(func() -> void:
 				sel["abierta"] = "" if abierta else id
@@ -66,9 +66,17 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(FilasUI.nota("Funciones y nombramientos: Constitución y leyes vigentes (corte 2-dic-2026). Las reformas y sus efectos son ilustrativos del juego."))
 
 
+static func _corto(nombre: String) -> String:
+	## Nombre para la fila de 390 px: sin el paréntesis cuando es largo («Fuerzas Armadas (Ejército, Armada y Fuerza Aérea)»).
+	return nombre.get_slice(" (", 0) if nombre.length() > 36 else nombre
+
+
 static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearmar: Callable) -> Control:
 	var inst := motor.mod.instituciones
 	var cuerpo := FilasUI.col(6)
+	if _corto(String(i["nombre"])) != String(i["nombre"]):  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
+		cuerpo.add_child(Tema.etiqueta(String(i["nombre"]), 12, Tema.TEXTO, false, 600))
+	cuerpo.add_child(Tema.etiqueta("A cargo: %s" % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":
 		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))

@@ -57,6 +57,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 				var idx := i
 				var b := Tema.boton("Entregar «%s»" % motor.estado.mano[i]["titulo"], Tema.ROJO, Tema.TEXTO, 12, 44)
 				b.name = "Canje_%s_%d" % [cid, i]
+				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # títulos largos: dos líneas en vez de ensanchar la pestaña Internos
 				PulsacionLarga.enganchar(b, motor.estado.mano[i], motor)  # #24: mirar la carta antes de entregarla (soltar no la entrega)
 				b.pressed.connect(func() -> void:
 					var r := canje.canjear(idx, cid, pago_sugerido(motor))
