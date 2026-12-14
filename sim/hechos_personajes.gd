@@ -59,7 +59,16 @@ static func leer(p: ProfundidadPersonajes, _m: MotorTurno, con_promesas: bool) -
 					ya[0] += 1
 					ya[1] = dc["ministro"]
 				continue
-			_delegada(_m, dc, fallos, acc)
+			var mid := String(dc.get("ministro", ""))  # carta delegada (ver _delegada)
+			var cid := String(dc["id"])
+			if mid != "":
+				if fallos.has(mid):
+					_sumar(acc, mid, "delegacion_fallida", cid, true)
+					fallos.erase(mid)
+				else:
+					_sumar(acc, mid, "delegacion", cid, true)
+			if _hay_agendas:
+				_agenda(_m, FichasPersonajes.agendas(), cid, acc, 1)
 			continue
 		if not RELEVANTES.has(tipo_a) or a["etapa"] != "gobierno":
 			continue  # la mayoría de las acciones (cierres, eventos, obras…) no tocan a nadie

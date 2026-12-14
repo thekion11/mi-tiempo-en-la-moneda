@@ -225,8 +225,10 @@ func aplicar(st: Dictionary, lista: Array, recordar: bool) -> bool:
 	var hu := 0.0
 	var ex := 0.0
 	var algo := false
+	var por: Variant = _vec.get(rasgo)
 	for x in lista:
-		var v := _vector(rasgo, x[0])
+		var vv: Variant = por.get(x[0]) if por != null else null
+		var v: PackedFloat64Array = vv if vv != null else _vector(rasgo, x[0])
 		if v.is_empty():
 			continue
 		algo = true
@@ -269,7 +271,7 @@ func recordar_en(st: Dictionary, tipo: String, ref: String) -> void:
 	var sem := _sem if _en_lote else (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var mem: Array = st["memoria"]
 	var n := mem.size()
-	if n > 0 and mem[n - 1]["tipo"] == tipo and _menores.has(tipo):
+	if n > 0 and _menores.has(tipo) and mem[n - 1]["tipo"] == tipo:
 		mem.pop_back()  # lo cotidiano (una carta más de su área) reemplaza al recuerdo igual de la semana anterior: no desplaza lo importante
 		n -= 1
 	if n > 0 and sem - int(mem[0]["semana"]) > _mem_olvido:
@@ -322,8 +324,11 @@ func amanecer() -> void:
 	if not activo() or _m.estado.etapa != "gobierno":
 		return
 	if _elenco_firma != hash([_m.estado.gabinete, _m.estado.asesores]):
+		var todos0 := _todos()
 		for id in elenco():  # quien llega al gabinete o al equipo tiene ficha viva (y ánimo) desde su primera semana
-			estado_de(id, true)
+			if not todos0.has(id):
+				estado_de(id, true)
+				todos0 = _todos()
 	_senales(_m)
 	var n := int(_cfg_c["pase_semanas"])
 	var pase := _m.estado.turno_actual % n == 0
