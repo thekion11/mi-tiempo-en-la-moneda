@@ -15,6 +15,7 @@ static func armar(datos: Dictionary, semilla: int) -> MotorTurno:
 	motor.mod.empresas.catalogo = datos.get("empresas_estado", {})
 	motor.mod.subsidios.catalogo = datos.get("subsidios", [])
 	motor.mod.acuerdos.catalogo = datos.get("acuerdos", {})
+	motor.mod.agendas.cargar(datos.get("elenco_ampliado", {}))  # suma al catálogo un evento por agenda del elenco ampliado
 	return motor
 
 

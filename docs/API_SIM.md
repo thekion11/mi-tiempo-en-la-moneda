@@ -2,6 +2,17 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `AgendasElenco` (`sim/agendas_elenco.gd`)
+
+- `cargar(elenco: Variant) -> void` — Lee el elenco y suma al catálogo de eventos del motor uno por cada agenda con tipo conocido (sin sección en leyes, no suma nada).
+- `static nombre_corto(nombre: String) -> String` — Nombre para los títulos: sin el segundo apellido (cuatro palabras o más, o tres sin tratamiento como «Don»).
+- `personaje(id: String) -> Dictionary` — Ficha de un personaje del elenco ampliado ({} si no existe).
+- `evento_de(evento_id: String) -> Dictionary` — Evento armado de una agenda ({} si el id no es de una agenda).
+- `agendas() -> Array[Dictionary]` — [{evento, pid, tipo, avance, umbral, disparada}] de todas las agendas (para la interfaz y las pruebas).
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (después del director): avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura.
+- `linea(pid: String, situacion: String, sal: String = "") -> String` — Una línea del banco `situacion` del personaje, elegida con la semilla y `sal` (misma partida, misma línea). "" si no hay.
+- `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice el personaje tras tu respuesta a su agenda: {quien, cargo, grupo, retrato, texto, emocion, gesto} ({} si no es una agenda).
+
 ## `AvisosAsesores` (`sim/avisos_asesores.gd`)
 
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].

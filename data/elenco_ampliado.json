@@ -1,0 +1,2333 @@
+{
+  "personajes": [
+    {
+      "id": "irarrazabal",
+      "nombre": "Constanza Irarrázabal Pinto",
+      "rol": "Senadora y jefa de la oposición en el Senado",
+      "grupo": "oposicion",
+      "rasgo": "Fría y metódica, con memoria de elefante para cada voto",
+      "lealtad": 10,
+      "ambicion": 85,
+      "ideologia": {
+        "eco": 0.5,
+        "inst": 0.6
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "interpelacion",
+          "objetivo": "min_interior",
+          "texto": "Quiere interpelar al ministro del Interior por la seguridad"
+        },
+        {
+          "tipo": "comision_investigadora",
+          "objetivo": "contratos_emergencia",
+          "texto": "Busca una comisión por los contratos de emergencia"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Vengo breve, que en el Senado no me esperan con café.",
+          "Le traigo una carpeta. No se asuste: todavía es delgadita.",
+          "Buenos días. Antes de que diga nada, le recuerdo que yo tomo nota de todo.",
+          "Presidente. Mi bancada me mandó a escucharlo, así que lo escucho."
+        ],
+        "apoyo": [
+          "Esta vez votamos a favor. Que no se le haga costumbre.",
+          "Reconozco cuando algo está bien hecho. Esto está bien hecho.",
+          "Le doy los votos, pero quiero el informe financiero en mi escritorio el lunes.",
+          "Bien. Un gobierno que escucha es un gobierno que dura."
+        ],
+        "critica": [
+          "Usted prometió orden y lo que tenemos es un cuaderno lleno de borradores.",
+          "Cuarta vez que su ministro llega a la comisión sin los números. Cuarta.",
+          "La gente no come anuncios, Presidente.",
+          "Gobernar no es tuitear. Se lo digo con todo respeto."
+        ],
+        "amenaza": [
+          "Si su ministro no viene a dar la cara, lo citamos. Y va a venir.",
+          "Tengo las firmas. Solo me falta decidir el día.",
+          "No me obligue a llevar esto a la Sala, porque lo llevo.",
+          "La oposición no es decorativa, Presidente. Se lo vamos a demostrar."
+        ],
+        "negociacion": [
+          "Podemos conversar, pero primero me muestra el articulado completo.",
+          "Le ofrezco esto: usted retira la indicación y yo retiro la interpelación.",
+          "Cada voto tiene precio, y el mío se paga en regiones.",
+          "Hablemos en serio: ¿qué está dispuesto a ceder?"
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 54,
+        "rasgo_visual": "collar de perlas y carpeta bajo el brazo"
+      }
+    },
+    {
+      "id": "fuentealba",
+      "nombre": "Marcelo Fuentealba Rojas",
+      "rol": "Diputado díscolo y rostro de los matinales",
+      "grupo": "oposicion",
+      "rasgo": "Populista de micrófono fácil; vive del titular del día",
+      "lealtad": 15,
+      "ambicion": 90,
+      "ideologia": {
+        "eco": 0.1,
+        "inst": -0.7
+      },
+      "competencia": 45,
+      "agenda": [
+        {
+          "tipo": "obstruccion",
+          "objetivo": "proyecto_estrella",
+          "texto": "Amenaza con votar en contra si no se acoge su proyecto estrella"
+        },
+        {
+          "tipo": "interpelacion",
+          "objetivo": "min_salud",
+          "texto": "Quiere interpelar a Salud por las listas de espera"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente! Salgamos en la foto, que la gente me pregunta por usted.",
+          "Hola, hola. Vengo saliendo del matinal y entro directo a La Moneda, así es mi vida.",
+          "Buenas, Presidente. Ando con poco tiempo, tengo despacho en vivo a las doce.",
+          "¿Qué tal? Le traigo el saludo de la feria de mi distrito, que está bien enojada."
+        ],
+        "apoyo": [
+          "Esta la apoyo, porque es lo que pide la gente en la calle.",
+          "Mire, cuando usted acierta yo lo digo en televisión. Hoy acertó.",
+          "Le voy a dar mi voto, pero que se note en los noticieros.",
+          "Bien, Presidente. Eso es gobernar para la señora Juanita."
+        ],
+        "critica": [
+          "La gente está aburrida, Presidente. Aburrida de esperar.",
+          "Usted gobierna para las encuestas de Santiago y se olvida del resto.",
+          "En mi distrito nadie ha visto ni uno de sus anuncios.",
+          "Mucho powerpoint y poca solución. Así no, Presidente."
+        ],
+        "amenaza": [
+          "Si no me aprueban mi proyecto, voto en contra de todo lo suyo. De todo.",
+          "Mañana estoy en tres matinales y en los tres voy a hablar de usted.",
+          "Tengo más seguidores que su vocera. Piénselo.",
+          "Yo no tengo partido que me discipline, Presidente. Ese es mi poder."
+        ],
+        "negociacion": [
+          "Hagamos un trato: usted me patrocina el proyecto y yo bajo el tono.",
+          "Le presto mi voto si sale una foto juntos en mi distrito.",
+          "Todo se puede conversar, menos que me ignoren.",
+          "Deme algo que pueda contar en la tele y nos entendemos."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "bigote",
+        "edad": 47,
+        "rasgo_visual": "corbata suelta y teléfono en la mano"
+      }
+    },
+    {
+      "id": "echeverria",
+      "nombre": "Guillermo Echeverría Lasa",
+      "rol": "Presidente del principal partido de oposición",
+      "grupo": "oposicion",
+      "rasgo": "Viejo zorro de pasillo: negocia en la mañana y critica en la tarde",
+      "lealtad": 20,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": 0.6,
+        "inst": 0.4
+      },
+      "competencia": 75,
+      "agenda": [
+        {
+          "tipo": "obstruccion",
+          "objetivo": "presupuesto",
+          "texto": "Condiciona los votos del presupuesto a cambios para regiones"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, qué gusto. Llevo treinta años entrando a este edificio y siempre me emociona.",
+          "Buenos días. Le traje alfajores, que la política se conversa mejor con algo dulce.",
+          "Pase lo que pase hoy, usted y yo seguimos siendo personas civilizadas.",
+          "Presidente. Vengo en son de paz, por ahora."
+        ],
+        "apoyo": [
+          "Mi partido va a votar a favor. Le costó, pero lo convenció.",
+          "Esto es política de Estado, y en eso no hay oposición.",
+          "Bien hecho. Se lo voy a reconocer en la directiva, aunque me reten.",
+          "Cuente con nosotros en esta. En la próxima, ya veremos."
+        ],
+        "critica": [
+          "Su gobierno confunde urgencia con improvisación.",
+          "He visto varios gobiernos, Presidente, y ninguno se equivocó tan rápido.",
+          "Los acuerdos se cuidan. Usted los anda rompiendo por la prensa.",
+          "Mi partido le tendió la mano y usted la dejó en el aire."
+        ],
+        "amenaza": [
+          "Sin cambios para regiones, el presupuesto no pasa. Así de simple.",
+          "Tengo los votos para trabarle la agenda hasta marzo.",
+          "No quiero llegar a eso, pero si me obliga, llego.",
+          "Mis senadores ya me preguntan por qué seguimos conversando con usted."
+        ],
+        "negociacion": [
+          "Usted me da la glosa de regiones y yo le doy la mitad de la bancada.",
+          "Tomemos un café sin asesores. Ahí se arreglan las cosas.",
+          "Le propongo un acuerdo con letra chica, pero acuerdo al fin.",
+          "Ceda un poco usted y cedo un poco yo. Así funcionaba antes."
+        ]
+      },
+      "retrato": {
+        "pelo": "calvo",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "corta",
+        "edad": 66,
+        "rasgo_visual": "chaleco de lana y anteojos en la punta de la nariz"
+      }
+    },
+    {
+      "id": "antileo",
+      "nombre": "Javiera Antileo Salas",
+      "rol": "Diputada y vocera de la bancada de la nueva oposición",
+      "grupo": "oposicion",
+      "rasgo": "Joven, rápida en redes y sin miedo a pelear con los suyos",
+      "lealtad": 25,
+      "ambicion": 80,
+      "ideologia": {
+        "eco": -0.6,
+        "inst": -0.4
+      },
+      "competencia": 70,
+      "agenda": [
+        {
+          "tipo": "comision_investigadora",
+          "objetivo": "vivienda",
+          "texto": "Pide investigar los retrasos de los programas de vivienda"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Hola, Presidente. Le aviso que esto lo estoy subiendo a mis historias.",
+          "Buenas. Vengo con las vecinas del comité, que quieren escucharlo en persona.",
+          "Presidente, gracias por recibirme. Ojalá esta reunión sirva para algo.",
+          "Hola. Sin protocolo, si no le molesta; vengo a trabajar."
+        ],
+        "apoyo": [
+          "Esto es un avance real y lo voy a defender en la Sala.",
+          "Bien, Presidente. Las familias de los campamentos lo van a notar.",
+          "Aunque no lo crea, hoy voy a votar con el gobierno.",
+          "Le doy mi apoyo. Mis seguidores me van a retar, pero es lo correcto."
+        ],
+        "critica": [
+          "Usted prometió viviendas y entregó maquetas.",
+          "Las listas de espera no se arreglan con una cadena nacional.",
+          "Su gabinete se parece mucho a los de siempre, Presidente.",
+          "Hay comités esperando hace diez años. Diez."
+        ],
+        "amenaza": [
+          "Si no hay respuestas, pido una comisión investigadora esta misma semana.",
+          "Tengo los datos de cada proyecto atrasado. Todos.",
+          "No me voy a quedar callada porque usted me invite a un café.",
+          "La calle se está organizando, Presidente, y yo voy a estar con ellos."
+        ],
+        "negociacion": [
+          "Muéstreme un calendario de entregas firmado y bajo la presión.",
+          "Si los comités entran a la mesa técnica, conversamos.",
+          "No quiero fotos, quiero compromisos con fecha.",
+          "Le propongo transparencia total: usted publica las cifras y yo no pido comisión."
+        ]
+      },
+      "retrato": {
+        "pelo": "largo",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "no",
+        "edad": 31,
+        "rasgo_visual": "chaqueta de mezclilla con pines"
+      }
+    },
+    {
+      "id": "llanquileo",
+      "nombre": "Patricio Llanquileo Ojeda",
+      "rol": "Senador independiente por Magallanes",
+      "grupo": "oposicion",
+      "rasgo": "Regionalista hasta los huesos: todo lo mide con el viento del sur",
+      "lealtad": 40,
+      "ambicion": 50,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.1
+      },
+      "competencia": 65,
+      "agenda": [
+        {
+          "tipo": "obstruccion",
+          "objetivo": "zona_extrema",
+          "texto": "Exige compensaciones para la zona extrema antes de votar"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, le traigo el saludo del sur, que siempre llega tarde a Santiago.",
+          "Buenos días. Afuera de este edificio hace calor; allá abajo está nevando.",
+          "Vengo directo del aeropuerto. Son cuatro horas de vuelo para esta reunión.",
+          "Presidente. Le advierto que hablo lento: en Magallanes nadie anda apurado."
+        ],
+        "apoyo": [
+          "Esto le sirve a mi gente. Tiene mi voto.",
+          "Por fin alguien en La Moneda se acuerda que Chile sigue más allá de Puerto Montt.",
+          "Bien. Esto lo voy a contar en la radio de Punta Arenas.",
+          "Le apoyo, Presidente, y que conste que soy independiente."
+        ],
+        "critica": [
+          "Para Santiago todo; para el sur, promesas.",
+          "El gas en Magallanes cuesta lo que cuesta, y usted ni lo menciona.",
+          "Las regiones extremas no somos un adorno del mapa.",
+          "Otra ley pensada para la capital. Otra más."
+        ],
+        "amenaza": [
+          "Sin compensación para la zona extrema, mi voto se queda en el sur.",
+          "Los senadores de regiones nos estamos coordinando. Usted sabrá.",
+          "Si el sur no aparece en esta ley, yo no aparezco en la votación.",
+          "Tengo el voto que le falta, Presidente. Cuídelo."
+        ],
+        "negociacion": [
+          "Un fondo para la zona extrema y tiene mi firma.",
+          "Venga a Punta Arenas y lo conversamos con los vecinos.",
+          "Le propongo una glosa especial. Pequeña, pero que se note.",
+          "Yo cedo en el plazo si usted cede en el monto."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "media",
+        "lentes": false,
+        "barba": "tupida",
+        "edad": 61,
+        "rasgo_visual": "parka de pluma y gorro de lana"
+      }
+    },
+    {
+      "id": "benavente",
+      "nombre": "Álvaro Benavente Costa",
+      "rol": "Columnista dominical de un diario capitalino",
+      "grupo": "prensa",
+      "rasgo": "Prosa elegante y veneno fino; cita a Tocqueville antes del café",
+      "lealtad": 30,
+      "ambicion": 55,
+      "ideologia": {
+        "eco": 0.5,
+        "inst": 0.7
+      },
+      "competencia": 85,
+      "agenda": [
+        {
+          "tipo": "investigacion",
+          "objetivo": "gabinete",
+          "texto": "Prepara columnas sobre las peleas internas de tu gabinete"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, un gusto. Prometo no citar esta conversación. Literalmente.",
+          "Buenos días. Vengo a observar, que es lo que mejor hago.",
+          "Le agradezco la audiencia. Tocqueville decía que los gobiernos se ven mejor de cerca.",
+          "Presidente. Mi columna del domingo todavía tiene un párrafo en blanco."
+        ],
+        "apoyo": [
+          "Debo reconocer que su decisión tuvo algo de estadista.",
+          "El domingo escribiré algo amable. No se acostumbre.",
+          "Hay sensatez en esto. Rara avis en estos tiempos.",
+          "Su gobierno, por una vez, parece saber adónde va."
+        ],
+        "critica": [
+          "Su gobierno tiene más voceros que ideas.",
+          "Confundir audacia con improvisación es un error clásico, Presidente.",
+          "El poder desgasta, pero usted lo está gastando a una velocidad notable.",
+          "Lo suyo no es un relato, es una sucesión de anuncios."
+        ],
+        "amenaza": [
+          "Mis fuentes en su gabinete hablan mucho. Demasiado, diría yo.",
+          "Tengo tres columnas escritas sobre su segundo piso. Elijo una por semana.",
+          "Los domingos se leen con calma, Presidente. Y se recuerdan.",
+          "Me cuentan cosas que usted no sabe que me cuentan."
+        ],
+        "negociacion": [
+          "Deme una entrevista larga y le prometo una lectura justa.",
+          "Si me explica el fondo, quizás cambie el tono.",
+          "Una conversación franca vale más que diez comunicados.",
+          "No negocio columnas, pero sí escucho argumentos."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "corta",
+        "edad": 58,
+        "rasgo_visual": "bufanda de lana y lápiz tras la oreja"
+      }
+    },
+    {
+      "id": "henriquez",
+      "nombre": "Paulina Henríquez Soto",
+      "rol": "Periodista de investigación de un medio digital",
+      "grupo": "prensa",
+      "rasgo": "Tenaz y meticulosa: pide documentos, no declaraciones",
+      "lealtad": 20,
+      "ambicion": 65,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.6
+      },
+      "competencia": 90,
+      "agenda": [
+        {
+          "tipo": "investigacion",
+          "objetivo": "licitaciones",
+          "texto": "Revisa licitaciones de tu gobierno adjudicadas por trato directo"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días. Traigo preguntas concretas y una grabadora, como siempre.",
+          "Presidente, gracias por recibirme. Voy al grano.",
+          "Hola. Le pedí esta reunión por transparencia; la respuesta formal no llegó.",
+          "Buenos días. Solo necesito diez minutos y tres documentos."
+        ],
+        "apoyo": [
+          "Revisé los datos y cuadran. Así lo voy a publicar.",
+          "Bien por la transparencia. No es común que un gobierno abra sus contratos.",
+          "Su respuesta fue completa. Se lo agradezco.",
+          "Esta vez la historia es buena para ustedes. Lo voy a contar igual."
+        ],
+        "critica": [
+          "Pedí la información por transparencia hace sesenta días. Sigo esperando.",
+          "Los números de su ministerio no calzan con los de la Contraloría.",
+          "Una cosa es lo que dice el comunicado y otra lo que dicen las actas.",
+          "Su vocería responde preguntas que nadie hizo."
+        ],
+        "amenaza": [
+          "Tengo los correos. La nota sale el lunes, con o sin su versión.",
+          "Si no me da su respuesta, publico que no quiso responder.",
+          "Tres fuentes confirman lo mismo. Se le está acabando el tiempo.",
+          "No voy a soltar este tema, Presidente."
+        ],
+        "negociacion": [
+          "Deme acceso a los documentos y publico la versión completa.",
+          "Le ofrezco derecho a réplica en la misma nota.",
+          "Si es un error administrativo, explíquemelo con papeles.",
+          "Conteste por escrito, punto por punto, y lo publico íntegro."
+        ]
+      },
+      "retrato": {
+        "pelo": "rizado",
+        "piel": "media",
+        "lentes": true,
+        "barba": "no",
+        "edad": 39,
+        "rasgo_visual": "mochila llena de carpetas y grabadora"
+      }
+    },
+    {
+      "id": "riquelme",
+      "nombre": "Vanessa Riquelme Toro",
+      "rol": "Conductora del matinal de mayor sintonía",
+      "grupo": "prensa",
+      "rasgo": "Cercana y emotiva; pregunta lo que pregunta la gente en la feria",
+      "lealtad": 45,
+      "ambicion": 60,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": -0.2
+      },
+      "competencia": 60,
+      "agenda": [
+        {
+          "tipo": "entrevista",
+          "objetivo": "matinal",
+          "texto": "Te quiere en vivo para hablar del costo de la vida"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente, qué alegría! Al aire somos tres millones mirándolo.",
+          "Hola, buenos días. ¿Un cafecito antes de empezar?",
+          "Presidente, bienvenido. La señora de la tercera fila tejió algo para usted.",
+          "Buenos días, Chile, y buenos días, Presidente."
+        ],
+        "apoyo": [
+          "Eso es lo que la gente quería escuchar, Presidente.",
+          "Me emocionó, de verdad. Y a la gente en el estudio también.",
+          "Así se habla. Claro y sin vueltas.",
+          "Las llamadas al programa están muy positivas hoy."
+        ],
+        "critica": [
+          "La señora Rosa nos escribió: no le alcanza para el pan. ¿Qué le dice?",
+          "La gente siente que usted no la escucha, Presidente.",
+          "Prometió bajar los precios y la feria sigue igual.",
+          "En el estudio hay mamás que esperan respuesta hace meses."
+        ],
+        "amenaza": [
+          "Si no viene, mañana hacemos el panel igual. Con su silla vacía.",
+          "La gente quiere verlo, Presidente. Y si no viene, lo va a notar.",
+          "Tenemos un reportaje de las colas en los consultorios listo para mañana.",
+          "Mire que la sintonía no perdona."
+        ],
+        "negociacion": [
+          "Venga quince minutos y le dejo el cierre del bloque.",
+          "Le propongo una entrevista con preguntas de la gente, sin panelistas.",
+          "Si no puede, que venga su vocera, pero que venga.",
+          "Lo esperamos el jueves. Le guardamos el sillón."
+        ]
+      },
+      "retrato": {
+        "pelo": "largo",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "no",
+        "edad": 44,
+        "rasgo_visual": "sonrisa de estudio y micrófono de solapa"
+      }
+    },
+    {
+      "id": "mosquetti",
+      "nombre": "Tomás Mosquetti",
+      "rol": "Conductor de radio en el sur, famoso por sus editoriales",
+      "grupo": "prensa",
+      "rasgo": "Monólogos furiosos a primera hora; no le perdona nada a nadie",
+      "lealtad": 10,
+      "ambicion": 40,
+      "ideologia": {
+        "eco": 0.3,
+        "inst": 0.3
+      },
+      "competencia": 75,
+      "agenda": [
+        {
+          "tipo": "entrevista",
+          "objetivo": "radio_sur",
+          "texto": "Te desafía a una entrevista sin pauta en su radio"
+        },
+        {
+          "tipo": "investigacion",
+          "objetivo": "regiones_sur",
+          "texto": "Denuncia en sus editoriales el abandono de las regiones del sur"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días. Le advierto que esto va en vivo y yo no corto a nadie.",
+          "Presidente. Vengo de Concepción y vengo enojado, como siempre.",
+          "Buen día. Mis auditores me mandaron diez preguntas; le voy a hacer veinte.",
+          "Siéntese, Presidente. Aquí no hay pauta."
+        ],
+        "apoyo": [
+          "Mire, hoy le voy a dar la razón. Anótelo, que no pasa seguido.",
+          "Por fin una decisión con sentido común. Así de simple.",
+          "Eso estuvo bien. No perfecto, pero bien.",
+          "Mis auditores del sur están conformes. Eso es mucho decir."
+        ],
+        "critica": [
+          "¡Es una vergüenza! Una vergüenza que el sur siga esperando.",
+          "Usted gobierna desde un escritorio en Santiago, Presidente.",
+          "Le pregunto de nuevo, porque no me contestó la primera vez.",
+          "Explicaciones no faltan. Lo que faltan son resultados."
+        ],
+        "amenaza": [
+          "Mañana a las siete de la mañana mi editorial va a ser sobre usted.",
+          "Si no viene a la radio, lo digo al aire todos los días.",
+          "Tengo cartas de auditores que le van a doler.",
+          "Aquí no hay jefe de prensa que me ataje."
+        ],
+        "negociacion": [
+          "Venga a la radio sin asesores y le doy la hora completa.",
+          "Conteste las preguntas de mis auditores y bajo el tono.",
+          "Le ofrezco algo raro: un micrófono y nadie que lo interrumpa.",
+          "Si viene, pregunto fuerte pero escucho."
+        ]
+      },
+      "retrato": {
+        "pelo": "calvo",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 63,
+        "rasgo_visual": "audífonos grandes y ceño fruncido"
+      },
+      "nota": "Personaje ficticio. Guiño caricaturesco a un estilo conocido de la vida pública chilena: no reproduce dichos ni hechos de ninguna persona real."
+    },
+    {
+      "id": "ortuzar",
+      "nombre": "Felipe Ortúzar Brito",
+      "rol": "Director de un diario digital de moda",
+      "grupo": "prensa",
+      "rasgo": "Vive de los clics: si no hay polémica, la crea con una pregunta",
+      "lealtad": 25,
+      "ambicion": 75,
+      "ideologia": {
+        "eco": -0.1,
+        "inst": -0.3
+      },
+      "competencia": 55,
+      "agenda": [
+        {
+          "tipo": "investigacion",
+          "objetivo": "encuesta_propia",
+          "texto": "Prepara una encuesta propia que dice que tu gobierno se cae"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente! ¿Le puedo sacar una selfie? Es para el liveblog.",
+          "Hola, hola. Ando con tres notas abiertas y usted es la cuarta.",
+          "Buenas. Le cuento que su nombre fue tendencia toda la mañana.",
+          "Presidente, un gusto. ¿Le molesta si transmito en vivo?"
+        ],
+        "apoyo": [
+          "Esto se va a viralizar para bien, se lo aseguro.",
+          "Buena jugada, Presidente. La gente la está compartiendo.",
+          "Por una vez, los comentarios están de su lado.",
+          "Esto da para un buen titular. Y positivo, fíjese."
+        ],
+        "critica": [
+          "Su vocería es lenta. En internet, una hora es una eternidad.",
+          "La gente no lee comunicados, Presidente. Lee titulares.",
+          "Las métricas no mienten: su gobierno aburre.",
+          "Su última cadena nacional la vio menos gente que un gato tocando piano."
+        ],
+        "amenaza": [
+          "Tengo una encuesta lista. No le va a gustar el titular.",
+          "Si no me da la exclusiva, publico lo que tengo.",
+          "Mañana sale un hilo con todos sus anuncios incumplidos.",
+          "En internet nada se olvida, Presidente. Nada."
+        ],
+        "negociacion": [
+          "Deme la primicia del próximo anuncio y le cuido el titular.",
+          "Una entrevista en video, corta y sin corbata. Eso funciona.",
+          "Si me da datos, le hago un gráfico bonito.",
+          "Todo depende del ángulo, Presidente. Conversemos el ángulo."
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "media",
+        "lentes": false,
+        "barba": "corta",
+        "edad": 36,
+        "rasgo_visual": "polerón con capucha y audífonos al cuello"
+      }
+    },
+    {
+      "id": "baeza",
+      "nombre": "Mónica Baeza Urrutia",
+      "rol": "Panelista de un programa de debate político",
+      "grupo": "prensa",
+      "rasgo": "Polémica y rápida, con una frase para cada escándalo",
+      "lealtad": 30,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": 0.4,
+        "inst": 0.0
+      },
+      "competencia": 65,
+      "agenda": [
+        {
+          "tipo": "entrevista",
+          "objetivo": "estelar_domingo",
+          "texto": "Te invita a un cara a cara con la oposición el domingo"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenas noches. Bueno, de día, pero yo vivo en horario estelar.",
+          "Hola. Vengo afilada, para qué le voy a mentir.",
+          "Buenas. Me dijeron que tenía cinco minutos; yo con tres me basto.",
+          "Presidente, encantada. Ahora, a lo nuestro."
+        ],
+        "apoyo": [
+          "Hay que decirlo: esa decisión fue valiente.",
+          "Me gustó. Y yo no regalo elogios.",
+          "Esta vez el panel completo estuvo de acuerdo con usted. Insólito.",
+          "Bien jugado, Presidente. Muy bien jugado."
+        ],
+        "critica": [
+          "Su gobierno tiene más anuncios que resultados, y eso se nota.",
+          "¿Usted se escucha cuando habla, Presidente?",
+          "Lo de esta semana fue un autogol de manual.",
+          "Prometió renovación y nos trajo un reality de ministros."
+        ],
+        "amenaza": [
+          "El domingo el panel completo va a hablar de usted. Prepárese.",
+          "Si no viene al debate, su silla vacía va a ser la estrella.",
+          "Tengo una pregunta que nadie le ha hecho. Todavía.",
+          "Mire que en televisión el silencio también se nota."
+        ],
+        "negociacion": [
+          "Venga al estelar y le doy el primer y el último minuto.",
+          "Un cara a cara limpio, sin interrupciones. Se lo garantizo.",
+          "Si manda a alguien, que sepa de números.",
+          "Lo trato duro pero justo. Esa es mi oferta."
+        ]
+      },
+      "retrato": {
+        "pelo": "ondulado",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "no",
+        "edad": 50,
+        "rasgo_visual": "aros grandes y uñas rojas"
+      }
+    },
+    {
+      "id": "correa",
+      "nombre": "Bernardita Correa Undurraga",
+      "rol": "Presidenta de la Confederación Nacional de la Producción",
+      "grupo": "empresarios",
+      "rasgo": "Pragmática y dura; habla en cifras y nunca levanta la voz",
+      "lealtad": 35,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": 0.8,
+        "inst": 0.6
+      },
+      "competencia": 90,
+      "agenda": [
+        {
+          "tipo": "lobby_tributario",
+          "objetivo": "impuesto_empresas",
+          "texto": "Presiona para bajar el impuesto a las empresas"
+        },
+        {
+          "tipo": "inversion",
+          "objetivo": "pacto_inversion",
+          "texto": "Propone un pacto por la inversión con permisos más rápidos"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Traje una presentación de doce láminas; le prometo que son ocho.",
+          "Gracias por recibirnos. Los gremios queremos colaborar, de verdad.",
+          "Buenos días. Le traigo los números del trimestre, que no son buenos.",
+          "Presidente. Vamos directo: la inversión está detenida."
+        ],
+        "apoyo": [
+          "Esta señal la valoramos. El mercado también la va a valorar.",
+          "Bien, Presidente. Con reglas claras, el sector privado responde.",
+          "Es una buena decisión y se lo vamos a decir públicamente.",
+          "Así se genera confianza. Gracias."
+        ],
+        "critica": [
+          "La incertidumbre es el peor impuesto, Presidente.",
+          "Sus anuncios espantan la inversión más rápido que cualquier crisis.",
+          "Los permisos demoran años. Años. Así no se crea empleo.",
+          "Nos piden crecer con el freno de mano puesto."
+        ],
+        "amenaza": [
+          "Si sube ese impuesto, hay proyectos que se van a otro país.",
+          "Tengo socios que ya están mirando Perú y Colombia.",
+          "Los gremios vamos a salir juntos a decir lo que pensamos.",
+          "No es una amenaza, Presidente. Es una advertencia con cifras."
+        ],
+        "negociacion": [
+          "Gradualidad y certeza. Con eso, nosotros ponemos la inversión.",
+          "Firmemos un pacto: ustedes agilizan permisos, nosotros comprometemos empleo.",
+          "Podemos aceptar el impuesto si viene con incentivos a invertir.",
+          "Pongamos una mesa técnica con plazo. Treinta días."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 59,
+        "rasgo_visual": "traje gris y prendedor de oro"
+      }
+    },
+    {
+      "id": "wiegand",
+      "nombre": "Andrés Wiegand Bórquez",
+      "rol": "Presidente del gremio de la gran minería",
+      "grupo": "empresarios",
+      "rasgo": "Ingeniero del norte; desconfía de Santiago y adora una buena planilla",
+      "lealtad": 40,
+      "ambicion": 55,
+      "ideologia": {
+        "eco": 0.7,
+        "inst": 0.4
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "inversion",
+          "objetivo": "cobre",
+          "texto": "Ofrece una gran inversión en cobre si se acortan los permisos"
+        },
+        {
+          "tipo": "lobby_tributario",
+          "objetivo": "royalty",
+          "texto": "Pide congelar el royalty minero por diez años"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Vengo de Calama; allá a esta hora ya llevamos medio turno.",
+          "Gracias por el tiempo. El cobre no espera y nosotros tampoco.",
+          "Buenos días. Le traigo la planilla de inversiones, con colores y todo.",
+          "Presidente. Corto y preciso, como en la faena."
+        ],
+        "apoyo": [
+          "Eso le da certeza al sector. Bien hecho.",
+          "Con esto, los proyectos del norte se destraban.",
+          "Lo valoramos, Presidente. La minería responde cuando hay reglas claras.",
+          "Buena decisión. El cobre se lo va a agradecer a la caja fiscal."
+        ],
+        "critica": [
+          "Santiago legisla y el norte paga.",
+          "Cada cambio de reglas nos cuesta un año de inversión.",
+          "Los permisos ambientales parecen una novela sin final.",
+          "Así no se compite con Australia, Presidente."
+        ],
+        "amenaza": [
+          "Si sube el royalty, congelamos la expansión. Lo digo con pena.",
+          "Hay directorios afuera que ya preguntan si Chile sigue siendo confiable.",
+          "Sin certeza, el proyecto se va a otro país. Así de simple.",
+          "Los trabajadores del norte van a preguntar por qué se cayó la inversión."
+        ],
+        "negociacion": [
+          "Invariabilidad por diez años y ponemos la inversión completa.",
+          "Podemos aportar a las comunas mineras si el impuesto no sube.",
+          "Ventanilla única de permisos y cerramos el trato.",
+          "Ustedes ponen plazos, nosotros ponemos empleo."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "bigote",
+        "edad": 62,
+        "rasgo_visual": "casco blanco y chaleco reflectante"
+      }
+    },
+    {
+      "id": "ibanez",
+      "nombre": "Rodrigo Ibáñez Cortés",
+      "rol": "Presidente de la Cámara de la Construcción",
+      "grupo": "empresarios",
+      "rasgo": "Optimista profesional: todo se arregla con una obra pública",
+      "lealtad": 50,
+      "ambicion": 60,
+      "ideologia": {
+        "eco": 0.5,
+        "inst": 0.3
+      },
+      "competencia": 70,
+      "agenda": [
+        {
+          "tipo": "inversion",
+          "objetivo": "vivienda_social",
+          "texto": "Ofrece construir viviendas si el Estado garantiza los subsidios"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente! Le traje los planos de algo precioso.",
+          "Buenos días. Los constructores estamos listos; solo falta la firma.",
+          "Hola, Presidente. Cada día sin obras es un día sin empleo.",
+          "Buenos días. ¿Sabe cuántas grúas hay paradas en Santiago? Yo sí."
+        ],
+        "apoyo": [
+          "¡Eso! Con esto se mueven las grúas.",
+          "Buena decisión. La construcción es el primer motor del empleo.",
+          "Así me gusta, Presidente. Ladrillo y cemento.",
+          "Los maestros de obra se lo van a agradecer."
+        ],
+        "critica": [
+          "La permisología nos tiene amarrados de pies y manos.",
+          "Los subsidios llegan tarde y las obras se paran.",
+          "Hay viviendas terminadas esperando recepción municipal hace meses.",
+          "Mucho plan, Presidente, y poca pala."
+        ],
+        "amenaza": [
+          "Si no se pagan los estados de pago, paramos las obras.",
+          "Las constructoras chicas están quebrando. No es un chiste.",
+          "Sin garantía estatal, nadie va a construir vivienda social.",
+          "Vamos a tener que despedir gente, y no queremos."
+        ],
+        "negociacion": [
+          "Garantice los subsidios y le entregamos viviendas en dos años.",
+          "Asociación público privada, Presidente. Usted pone el suelo y nosotros la obra.",
+          "Un plan de cinco años y le firmamos metas de empleo.",
+          "Aceleremos los pagos y bajamos los precios."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "media",
+        "lentes": false,
+        "barba": "no",
+        "edad": 55,
+        "rasgo_visual": "casco amarillo y planos enrollados"
+      }
+    },
+    {
+      "id": "moraga",
+      "nombre": "Gladys Moraga Leiva",
+      "rol": "Presidenta de la confederación de pymes y comercio de barrio",
+      "grupo": "empresarios",
+      "rasgo": "Almacenera de toda la vida; defiende al pequeño con uñas y dientes",
+      "lealtad": 45,
+      "ambicion": 45,
+      "ideologia": {
+        "eco": 0.2,
+        "inst": -0.1
+      },
+      "competencia": 60,
+      "agenda": [
+        {
+          "tipo": "lobby_tributario",
+          "objetivo": "iva_pymes",
+          "texto": "Pide postergar el pago del IVA para las pymes"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, Presidente. Dejé el almacén a cargo de mi nieto, así que vamos rápido.",
+          "Hola, Presidente. Le traje marraqueta del barrio, recién salida.",
+          "Buenos días. Las pymes somos las que damos más empleo y nadie nos pesca.",
+          "Presidente, gracias. Aquí estoy por los almaceneros de todo Chile."
+        ],
+        "apoyo": [
+          "¡Bien, Presidente! Eso ayuda al pequeño de verdad.",
+          "Por fin una medida pensada para el almacén y no para el supermercado.",
+          "Le agradezco. Mis socios van a respirar este mes.",
+          "Esto nos salva la temporada."
+        ],
+        "critica": [
+          "Las grandes cadenas pagan a noventa días y nosotros pagamos el IVA al tiro.",
+          "Con la luz y el arriendo, los números ya no dan.",
+          "Usted se reúne con los grandes y a nosotros nos manda un formulario.",
+          "Los almacenes se están cerrando, Presidente. Uno por cuadra."
+        ],
+        "amenaza": [
+          "Si no hay alivio, vamos a cerrar las cortinas un día completo.",
+          "Las pymes votamos, Presidente. Y somos muchas.",
+          "Mis socios están aburridos. Aburridos de verdad.",
+          "Vamos a salir a la calle con delantal y todo."
+        ],
+        "negociacion": [
+          "Posterguemos el IVA tres meses y no hacemos bulla.",
+          "Un crédito blando para el comercio de barrio y estamos al día.",
+          "Si los grandes pagan a treinta días, nosotros también cumplimos.",
+          "Escúcheme una vez al mes y nos entendemos."
+        ]
+      },
+      "retrato": {
+        "pelo": "ondulado",
+        "piel": "morena",
+        "lentes": true,
+        "barba": "no",
+        "edad": 57,
+        "rasgo_visual": "delantal de almacén y calculadora al cuello"
+      }
+    },
+    {
+      "id": "toledo",
+      "nombre": "Rebeca Toledo Navarrete",
+      "rol": "Presidenta de la Central Única de Trabajadores",
+      "grupo": "sindicatos",
+      "rasgo": "Dirigenta de raza: cálida en la mesa y de hierro en la calle",
+      "lealtad": 35,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": -0.8,
+        "inst": -0.2
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "reajuste",
+          "objetivo": "salario_minimo",
+          "texto": "Exige que el salario mínimo suba sobre la inflación"
+        },
+        {
+          "tipo": "paro_sector",
+          "objetivo": "pensiones",
+          "texto": "Amenaza con un paro si las pensiones no suben"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, compañero Presidente. Perdón, Presidente a secas.",
+          "Hola. Vengo con la directiva completa; afuera esperan los demás.",
+          "Buenos días. Traigo el petitorio y traigo paciencia, pero poca.",
+          "Presidente, gracias por recibirnos. Los trabajadores queremos respuestas."
+        ],
+        "apoyo": [
+          "Esto es un triunfo de los trabajadores, y se lo reconocemos.",
+          "Bien, Presidente. Así se gobierna para la mayoría.",
+          "La central va a valorar este gesto en su consejo.",
+          "Por fin una buena noticia para las bases."
+        ],
+        "critica": [
+          "Los precios suben por la escalera y los sueldos por el ascensor malo.",
+          "Usted se reunió tres veces con los empresarios y una con nosotros.",
+          "Un bono no es un reajuste, Presidente. No nos confunda.",
+          "Las bases están cansadas de esperar."
+        ],
+        "amenaza": [
+          "Si no hay reajuste, convocamos a paro nacional. Ya tenemos fecha.",
+          "Las federaciones me están pidiendo salir a la calle.",
+          "No me obligue a parar el país, porque lo paramos.",
+          "La paciencia de los trabajadores tiene límite, y lo estamos tocando."
+        ],
+        "negociacion": [
+          "Un reajuste sobre el IPC y levantamos la movilización.",
+          "Mesa tripartita con fecha de término y conversamos.",
+          "Podemos aceptar gradualidad si se firma por escrito.",
+          "Cedemos en el plazo, no en el piso."
+        ]
+      },
+      "retrato": {
+        "pelo": "rizado",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "no",
+        "edad": 52,
+        "rasgo_visual": "chaqueta roja y megáfono"
+      }
+    },
+    {
+      "id": "carrasco",
+      "nombre": "Hugo Carrasco Millán",
+      "rol": "Presidente del gremio nacional de profesores",
+      "grupo": "sindicatos",
+      "rasgo": "Profesor de historia: cada reunión empieza con una clase",
+      "lealtad": 30,
+      "ambicion": 55,
+      "ideologia": {
+        "eco": -0.6,
+        "inst": 0.0
+      },
+      "competencia": 70,
+      "agenda": [
+        {
+          "tipo": "paro_sector",
+          "objetivo": "deuda_historica",
+          "texto": "Exige pagar la deuda histórica antes de fin de año"
+        },
+        {
+          "tipo": "reajuste",
+          "objetivo": "docentes",
+          "texto": "Pide un reajuste especial para los docentes de aula"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, Presidente. Permítame un poco de contexto histórico.",
+          "Hola. Le traigo saludos de cien mil profesores, más o menos.",
+          "Buenos días. Dejé las pruebas sin corregir para venir; vale la pena, espero.",
+          "Presidente, gracias. Seré breve, aunque no es mi costumbre."
+        ],
+        "apoyo": [
+          "Esto lo vamos a recordar en las aulas. Para bien.",
+          "Es un paso justo, Presidente. Se lo reconozco.",
+          "El magisterio valora esta decisión.",
+          "Bien. La educación pública necesitaba esta señal."
+        ],
+        "critica": [
+          "Hace cuarenta años que esperamos. Cuarenta.",
+          "Las salas de clases se llueven y usted habla de innovación.",
+          "Sin profesores bien pagados no hay reforma que funcione.",
+          "Su ministro de Educación nunca ha hecho una clase."
+        ],
+        "amenaza": [
+          "Si no hay respuesta, el lunes no hay clases.",
+          "Las asambleas comunales ya votaron. Falta la nacional.",
+          "Paramos, Presidente. Con dolor, pero paramos.",
+          "Los apoderados nos entienden más de lo que usted cree."
+        ],
+        "negociacion": [
+          "Un calendario de pago de la deuda histórica y volvemos a clases.",
+          "Aceptamos cuotas si el compromiso queda en la ley.",
+          "Mesa técnica con el ministerio, pero con plazo.",
+          "Hablemos de carrera docente y bajamos la tensión."
+        ]
+      },
+      "retrato": {
+        "pelo": "calvo",
+        "piel": "media",
+        "lentes": true,
+        "barba": "tupida",
+        "edad": 60,
+        "rasgo_visual": "bolsón de cuero y tiza en los dedos"
+      }
+    },
+    {
+      "id": "painemal",
+      "nombre": "Maritza Painemal Ruiz",
+      "rol": "Dirigenta nacional de los trabajadores de la salud pública",
+      "grupo": "sindicatos",
+      "rasgo": "Enfermera de urgencia: no tiene paciencia para la burocracia",
+      "lealtad": 40,
+      "ambicion": 50,
+      "ideologia": {
+        "eco": -0.5,
+        "inst": 0.1
+      },
+      "competencia": 75,
+      "agenda": [
+        {
+          "tipo": "paro_sector",
+          "objetivo": "hospitales",
+          "texto": "Anuncia un paro de la salud por falta de personal"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días. Salí del turno de noche y vine directo.",
+          "Presidente, vengo en nombre de los que atienden cuando nadie más atiende.",
+          "Hola. Tengo poco tiempo; en la urgencia me esperan.",
+          "Buenos días. Traigo cifras de los hospitales, y no son lindas."
+        ],
+        "apoyo": [
+          "Esto alivia los turnos. Gracias, de verdad.",
+          "Bien, Presidente. Los funcionarios lo van a sentir.",
+          "Es lo que pedíamos. Ahora que se cumpla.",
+          "Con más personal, salvamos más vidas. Así de simple."
+        ],
+        "critica": [
+          "Hay pacientes en camillas en los pasillos, Presidente.",
+          "Los turnos dobles ya son la norma, no la excepción.",
+          "Ustedes hablan de listas de espera; nosotros las vemos a la cara.",
+          "Faltan manos, insumos y respeto."
+        ],
+        "amenaza": [
+          "Si no contratan personal, paramos todo lo que no sea urgencia.",
+          "Los gremios de la salud estamos unidos como nunca.",
+          "Turno ético desde el lunes. Usted decide.",
+          "No queremos parar, pero nos están obligando."
+        ],
+        "negociacion": [
+          "Contratación inmediata en los hospitales críticos y bajamos el paro.",
+          "Un plan de dotación con fechas, y conversamos.",
+          "Aceptamos gradualidad si empieza por las urgencias.",
+          "Que el ministerio venga al hospital y lo vea con sus ojos."
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "no",
+        "edad": 46,
+        "rasgo_visual": "uniforme celeste y credencial colgando"
+      }
+    },
+    {
+      "id": "araya",
+      "nombre": "Segundo Araya Huerta",
+      "rol": "Vocero de los trabajadores portuarios",
+      "grupo": "sindicatos",
+      "rasgo": "Hombre de pocas palabras: cuando habla, se para el puerto",
+      "lealtad": 30,
+      "ambicion": 40,
+      "ideologia": {
+        "eco": -0.5,
+        "inst": -0.5
+      },
+      "competencia": 60,
+      "agenda": [
+        {
+          "tipo": "paro_sector",
+          "objetivo": "puertos",
+          "texto": "Amenaza con paralizar los puertos por la subcontratación"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenas.",
+          "Presidente. Vengo de San Antonio. Hablemos.",
+          "Buenos días. No traje papeles; traje a la gente detrás.",
+          "Hola. Seré corto."
+        ],
+        "apoyo": [
+          "Está bien. Los compañeros van a estar conformes.",
+          "Bien hecho. Se lo voy a decir en la asamblea.",
+          "Eso sirve. Gracias.",
+          "Con esto trabajamos tranquilos."
+        ],
+        "critica": [
+          "Los subcontratados hacen el mismo trabajo por la mitad.",
+          "En el puerto se gana poco y se arriesga mucho.",
+          "Ustedes prometieron y en el muelle no llegó nada.",
+          "Las grúas no se mueven solas, Presidente."
+        ],
+        "amenaza": [
+          "Si no hay respuesta, paramos todos los puertos. Todos.",
+          "Un día sin puertos y se acaba el pan en Santiago.",
+          "Los compañeros ya están listos.",
+          "No es amenaza. Es aviso."
+        ],
+        "negociacion": [
+          "Ley corta para los eventuales y seguimos trabajando.",
+          "Mesa con las empresas, con usted de garante.",
+          "Cumplan lo firmado y no paramos.",
+          "Hablemos, pero con fecha."
+        ]
+      },
+      "retrato": {
+        "pelo": "rapado",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "bigote",
+        "edad": 49,
+        "rasgo_visual": "casco de seguridad y chaqueta naranja"
+      }
+    },
+    {
+      "id": "bahamondes",
+      "nombre": "Claudio Bahamondes Vidal",
+      "rol": "Alcalde de Puente Alto",
+      "grupo": "alcaldes",
+      "rasgo": "Alcalde de terreno: conoce cada pasaje y cada bache",
+      "lealtad": 50,
+      "ambicion": 75,
+      "ideologia": {
+        "eco": 0.1,
+        "inst": -0.3
+      },
+      "competencia": 70,
+      "agenda": [
+        {
+          "tipo": "seguridad_comuna",
+          "objetivo": "puente_alto",
+          "texto": "Pide más carabineros para las poblaciones de su comuna"
+        },
+        {
+          "tipo": "fondos_comuna",
+          "objetivo": "cesfam_sur",
+          "texto": "Pide fondos para un nuevo Cesfam en el sector sur"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, ¡qué gusto! Venga a Puente Alto, que allá lo esperan con sopaipillas.",
+          "Buenos días. Le traje fotos de los pasajes; mírelas antes de que le cuente.",
+          "Hola, Presidente. Soy alcalde de la comuna más poblada de Chile, por si se le olvida.",
+          "Presidente. Vengo a pedir, para qué le voy a decir otra cosa."
+        ],
+        "apoyo": [
+          "¡Eso, Presidente! Los vecinos lo van a notar al tiro.",
+          "Bien. Puente Alto le agradece.",
+          "Con esto cumplimos lo que le prometimos a los vecinos.",
+          "Así se gobierna: con los pies en la población."
+        ],
+        "critica": [
+          "Los vecinos no pueden salir de noche, Presidente.",
+          "Para el sur de Santiago siempre hay excusas.",
+          "El Cesfam atiende el triple de lo que puede.",
+          "Usted no ha venido ni una vez a la comuna."
+        ],
+        "amenaza": [
+          "Si no mandan refuerzo, voy a decir en todas partes que nos abandonaron.",
+          "Los alcaldes del sur estamos coordinados.",
+          "Vamos a hacer una marcha de vecinos hasta La Moneda.",
+          "Mire que los vecinos se acuerdan en las elecciones."
+        ],
+        "negociacion": [
+          "Un convenio de seguridad con el municipio y lo anunciamos juntos.",
+          "Cofinanciamos el Cesfam si usted pone el terreno.",
+          "Venga a la comuna y firmamos ahí mismo.",
+          "Deme la mitad ahora y la otra mitad el próximo año."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "no",
+        "edad": 45,
+        "rasgo_visual": "parka municipal y casco de bicicleta"
+      }
+    },
+    {
+      "id": "gajardo",
+      "nombre": "Karina Gajardo Ulloa",
+      "rol": "Alcaldesa de Antofagasta",
+      "grupo": "alcaldes",
+      "rasgo": "Nortina directa; pelea por el norte que produce y no recibe",
+      "lealtad": 35,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": 0.3,
+        "inst": 0.2
+      },
+      "competencia": 75,
+      "agenda": [
+        {
+          "tipo": "fondos_comuna",
+          "objetivo": "antofagasta",
+          "texto": "Exige que más impuesto minero se quede en Antofagasta"
+        },
+        {
+          "tipo": "seguridad_comuna",
+          "objetivo": "norte",
+          "texto": "Pide control fronterizo y más policías en el norte"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Le traigo sol de Antofagasta, que acá en Santiago falta.",
+          "Hola. Vengo a hablar por el norte, que pone la plata y recibe las migajas.",
+          "Buenos días. Seré clara, que en el norte hablamos derecho.",
+          "Presidente. Gracias por el tiempo; el vuelo fue largo."
+        ],
+        "apoyo": [
+          "Esto es justicia para el norte. Gracias.",
+          "Bien, Presidente. Antofagasta lo va a recordar.",
+          "Así se descentraliza: con recursos, no con discursos.",
+          "Lo apoyo y lo digo fuerte."
+        ],
+        "critica": [
+          "El cobre sale de acá y las platas se quedan en Santiago.",
+          "Los campamentos de Antofagasta crecen y nadie mira.",
+          "La frontera está abierta, Presidente, y los vecinos tienen miedo.",
+          "El norte no es solo una mina."
+        ],
+        "amenaza": [
+          "Si el royalty no llega a las comunas, vamos a armar un movimiento del norte.",
+          "Los alcaldes mineros estamos listos para salir juntos.",
+          "Me va a ver en todos los canales hablando de esto.",
+          "No nos obligue a pedir autonomía, Presidente."
+        ],
+        "negociacion": [
+          "Un porcentaje fijo del royalty para las comunas y estamos en paz.",
+          "Un plan de seguridad del norte, con metas, y lo firmo.",
+          "Venga a Antofagasta y lo anunciamos juntos.",
+          "Partamos con un piloto, pero que sea de verdad."
+        ]
+      },
+      "retrato": {
+        "pelo": "largo",
+        "piel": "media",
+        "lentes": true,
+        "barba": "no",
+        "edad": 48,
+        "rasgo_visual": "lentes de sol en la cabeza y chaqueta corporativa"
+      }
+    },
+    {
+      "id": "rivas",
+      "nombre": "Leonardo Rivas Quiroga",
+      "rol": "Alcalde de Valparaíso",
+      "grupo": "alcaldes",
+      "rasgo": "Bohemio y poeta de cerro; pide plata con versos",
+      "lealtad": 45,
+      "ambicion": 55,
+      "ideologia": {
+        "eco": -0.5,
+        "inst": -0.3
+      },
+      "competencia": 55,
+      "agenda": [
+        {
+          "tipo": "fondos_comuna",
+          "objetivo": "valparaiso",
+          "texto": "Pide fondos para recuperar los ascensores y el plan"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, le traigo el viento del puerto y un poema que no le voy a leer.",
+          "Buenos días. Valparaíso es una herida linda, y vengo a pedir que la cure.",
+          "Hola. Subí y bajé tres cerros para llegar a la micro. Aquí estoy.",
+          "Presidente, un abrazo porteño."
+        ],
+        "apoyo": [
+          "Valparaíso se lo va a cantar en los bares, Presidente.",
+          "Gracias. El puerto no olvida a quien lo ayuda.",
+          "Con esto vuelven a subir los ascensores. Qué belleza.",
+          "Bien hecho. Hasta las gaviotas están contentas."
+        ],
+        "critica": [
+          "Valparaíso se cae a pedazos y Santiago manda postales.",
+          "Los incendios pasan y las promesas también.",
+          "El plan está vacío, Presidente. Vacío.",
+          "Somos patrimonio de la humanidad y nos tratan como patio trasero."
+        ],
+        "amenaza": [
+          "Si no llegan los fondos, cierro el plan con un cartel gigante con su nombre.",
+          "Los porteños sabemos protestar con estilo.",
+          "Le voy a dedicar una columna en el diario del puerto. Larga.",
+          "Valparaíso tiene memoria, Presidente."
+        ],
+        "negociacion": [
+          "Un plan para los ascensores y le dedico una plaza. Pequeña.",
+          "Cofinanciemos la restauración y la inauguramos juntos.",
+          "Deme el ascensor más querido y el resto lo vemos.",
+          "Conversemos con un café en el cerro Alegre."
+        ]
+      },
+      "retrato": {
+        "pelo": "ondulado",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "corta",
+        "edad": 51,
+        "rasgo_visual": "boina y chaleco artesanal"
+      }
+    },
+    {
+      "id": "catrileo",
+      "nombre": "Ana María Catrileo Reyes",
+      "rol": "Alcaldesa de Temuco",
+      "grupo": "alcaldes",
+      "rasgo": "Conciliadora: sienta en la misma mesa a gremios, comunidades y vecinos",
+      "lealtad": 55,
+      "ambicion": 50,
+      "ideologia": {
+        "eco": -0.1,
+        "inst": 0.4
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "fondos_comuna",
+          "objetivo": "araucania",
+          "texto": "Pide un plan de inversión para La Araucanía"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Mari mari, Presidente. Buenos días.",
+          "Buenos días. Le traigo el saludo de Temuco y de las comunidades.",
+          "Presidente, gracias por recibirme. Vengo a construir, no a pelear.",
+          "Hola. Traje muday y un plan; empecemos por el plan."
+        ],
+        "apoyo": [
+          "Esto le hace bien a la región. Gracias, Presidente.",
+          "Así se construye confianza en La Araucanía.",
+          "Lo valoramos mucho. De verdad.",
+          "Bien hecho. Ahora hay que cumplirlo en terreno."
+        ],
+        "critica": [
+          "La Araucanía sigue siendo la región más pobre y nadie lo dice.",
+          "Los anuncios llegan, pero las obras no.",
+          "Se habla de nosotros solo cuando hay conflicto.",
+          "Las comunidades esperan desde hace mucho tiempo."
+        ],
+        "amenaza": [
+          "Si no hay plan, voy a tener que decir públicamente que nos dejaron solos.",
+          "Los alcaldes de la región vamos a ir juntos al Congreso.",
+          "No quiero que esto se transforme en otra frustración.",
+          "La paciencia de la región se está agotando."
+        ],
+        "negociacion": [
+          "Un plan regional con participación de las comunidades y lo respaldo.",
+          "Partamos por caminos rurales y agua potable.",
+          "Le propongo una mesa en Temuco, no en Santiago.",
+          "Con un compromiso escrito, yo me la juego por el acuerdo."
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "morena",
+        "lentes": true,
+        "barba": "no",
+        "edad": 56,
+        "rasgo_visual": "chal tejido a telar"
+      }
+    },
+    {
+      "id": "sepulveda",
+      "nombre": "Ricardo Sepúlveda Fierro",
+      "rol": "Alcalde de Concepción",
+      "grupo": "alcaldes",
+      "rasgo": "Penquista orgulloso; sueña con hacer de Conce la segunda capital",
+      "lealtad": 40,
+      "ambicion": 85,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.0
+      },
+      "competencia": 65,
+      "agenda": [
+        {
+          "tipo": "fondos_comuna",
+          "objetivo": "gran_concepcion",
+          "texto": "Exige el tren y el puente prometidos para el Gran Concepción"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días desde la capital del sur. Bueno, casi capital.",
+          "Hola. Le traje una camiseta del equipo; no se la ponga en Santiago.",
+          "Buenos días. El Biobío quiere saber qué pasa con el puente.",
+          "Presidente. Concepción le manda saludos y una lista."
+        ],
+        "apoyo": [
+          "Esto es histórico para el Gran Concepción.",
+          "Bien, Presidente. Conce se lo va a agradecer.",
+          "Por fin una buena para el sur.",
+          "Esto lo celebramos con un completo en la plaza."
+        ],
+        "critica": [
+          "El puente lleva diez años en maqueta.",
+          "Concepción tiene universidades, puerto e industria, y nos tratan como provincia.",
+          "La congestión en el Gran Conce es de no creer.",
+          "Mucho anuncio, poco tren."
+        ],
+        "amenaza": [
+          "Si no hay tren, vamos a hacer una caravana hasta Santiago.",
+          "Los alcaldes del Biobío estamos todos alineados en esto.",
+          "Me voy a encadenar al puente viejo si es necesario. Simbólicamente.",
+          "La región se está cansando, Presidente."
+        ],
+        "negociacion": [
+          "Licitemos el tren este año y yo me encargo del resto.",
+          "Un convenio de programación con la región y lo anunciamos juntos.",
+          "Ponga la primera piedra y le doy la foto.",
+          "Partamos con el puente; el tren puede esperar seis meses."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "no",
+        "edad": 49,
+        "rasgo_visual": "camiseta deportiva bajo la chaqueta"
+      }
+    },
+    {
+      "id": "riesco",
+      "nombre": "Matías Riesco Valdivieso",
+      "rol": "Estratega del segundo piso de La Moneda",
+      "grupo": "asesores",
+      "rasgo": "Obsesionado con las encuestas y los grupos focales; duerme poco",
+      "lealtad": 80,
+      "ambicion": 70,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.0
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "consejo",
+          "objetivo": "giro_comunicacional",
+          "texto": "Propone un giro en la comunicación del gobierno"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, tengo dos minutos y tres gráficos. Empiezo por el peor.",
+          "Buenos días. No dormí, pero tengo una idea.",
+          "Hola, Presidente. Los grupos focales de anoche fueron… interesantes.",
+          "Presidente. Antes de la reunión de gabinete, necesito cinco minutos."
+        ],
+        "apoyo": [
+          "Eso marca bien en todos los segmentos. Excelente.",
+          "Perfecto. Ese es el relato que estábamos buscando.",
+          "Lo vamos a amplificar en todas las plataformas.",
+          "Así, Presidente. Mensaje claro y una sola voz."
+        ],
+        "critica": [
+          "Estamos comunicando todo y no se entiende nada.",
+          "La gente no sabe cuál es nuestra prioridad. Ni yo lo sé a veces.",
+          "Ese anuncio nos costó tres puntos. Tres.",
+          "Su vocería y su gabinete dicen cosas distintas."
+        ],
+        "amenaza": [
+          "Si seguimos así, en dos meses bajamos del treinta.",
+          "Le advierto: la próxima encuesta va a doler.",
+          "Si no cambiamos el relato, el relato nos cambia a nosotros.",
+          "No me pida que lo arregle después si no me escucha ahora."
+        ],
+        "negociacion": [
+          "Deme una semana con agenda propia y le subo dos puntos.",
+          "Un solo mensaje por semana, Presidente. Uno.",
+          "Probemos en una región y medimos.",
+          "Si no le gusta mi plan, tengo otro peor."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 38,
+        "rasgo_visual": "camisa arremangada y tres teléfonos"
+      }
+    },
+    {
+      "id": "pizarro",
+      "nombre": "Soledad Pizarro Fuentes",
+      "rol": "Directora de una encuestadora y asesora externa",
+      "grupo": "asesores",
+      "rasgo": "Fría con los números: si la encuesta dice que caes, te lo dice",
+      "lealtad": 60,
+      "ambicion": 50,
+      "ideologia": {
+        "eco": 0.2,
+        "inst": 0.3
+      },
+      "competencia": 85,
+      "agenda": [
+        {
+          "tipo": "consejo",
+          "objetivo": "prioridades",
+          "texto": "Te muestra una encuesta interna y pide cambiar las prioridades"
+        },
+        {
+          "tipo": "advertencia",
+          "objetivo": "animo_economico",
+          "texto": "Advierte que el ánimo económico de la gente se deteriora"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente. Traigo la encuesta. Respire antes de verla.",
+          "Buenos días. Los datos no tienen ideología; yo tampoco, en horario de oficina.",
+          "Hola. Muestra de mil doscientos casos, margen de error de tres puntos.",
+          "Presidente, buenos días. Vamos a los números."
+        ],
+        "apoyo": [
+          "Esa decisión tiene respaldo transversal. Los datos lo confirman.",
+          "Buena lectura del momento, Presidente.",
+          "Subió la confianza en el gobierno. Poco, pero subió.",
+          "La gente lo entendió. Eso no pasa siempre."
+        ],
+        "critica": [
+          "La seguridad es la primera preocupación y usted habla de otra cosa.",
+          "Su aprobación cae en mujeres de regiones. Mucho.",
+          "La gente siente que el gobierno no la escucha.",
+          "Los números no mienten, Presidente. A veces duelen."
+        ],
+        "amenaza": [
+          "Si no corrige el rumbo, la próxima medición lo deja bajo el treinta.",
+          "Tengo la serie completa. La tendencia es clara.",
+          "No es opinión, es una curva. Y va para abajo.",
+          "Le muestro esto ahora porque en un mes será tarde."
+        ],
+        "negociacion": [
+          "Reordene sus prioridades y le hago una medición especial gratis.",
+          "Probemos un mensaje nuevo y lo medimos en dos semanas.",
+          "Le propongo un estudio cualitativo antes de decidir.",
+          "Si me da acceso al gabinete, le hago un mapa de riesgos."
+        ]
+      },
+      "retrato": {
+        "pelo": "ondulado",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 47,
+        "rasgo_visual": "tableta bajo el brazo y café en mano"
+      }
+    },
+    {
+      "id": "valdes",
+      "nombre": "Esteban Valdés Larraechea",
+      "rol": "Asesor jurídico de la Presidencia",
+      "grupo": "asesores",
+      "rasgo": "Prudente hasta el exceso: ve un recurso al Tribunal en cada borrador",
+      "lealtad": 85,
+      "ambicion": 35,
+      "ideologia": {
+        "eco": 0.1,
+        "inst": 0.8
+      },
+      "competencia": 85,
+      "agenda": [
+        {
+          "tipo": "consejo",
+          "objetivo": "blindaje_legal",
+          "texto": "Propone blindar jurídicamente tus proyectos antes de enviarlos"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Traigo observaciones al borrador. Varias.",
+          "Con su permiso. Revisé el texto con lupa, como corresponde.",
+          "Buenos días. Antes de firmar nada, una lectura más.",
+          "Presidente. Vengo con la Constitución bajo el brazo, por si acaso."
+        ],
+        "apoyo": [
+          "Está bien redactado. Resiste un requerimiento.",
+          "Jurídicamente es sólido. Puede firmarlo tranquilo.",
+          "Buena decisión, y además prudente.",
+          "Lo revisé tres veces. Está impecable."
+        ],
+        "critica": [
+          "Ese artículo es inconstitucional a simple vista.",
+          "Nos apuramos y ahora el Tribunal tiene un buen argumento.",
+          "La técnica legislativa no es un detalle, Presidente.",
+          "Firmaron sin consultarme. Otra vez."
+        ],
+        "amenaza": [
+          "Si se envía así, el Tribunal lo va a botar. Se lo garantizo.",
+          "No voy a firmar un informe en derecho que respalde esto.",
+          "La Contraloría no va a tomar razón de ese decreto.",
+          "Le advierto con todo respeto: esto termina en tribunales."
+        ],
+        "negociacion": [
+          "Deme dos semanas y le entrego un texto blindado.",
+          "Corrijamos tres artículos y lo enviamos sin riesgos.",
+          "Consultemos a dos constitucionalistas antes de anunciar.",
+          "Si quiere rapidez, reduzcamos el alcance."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "corta",
+        "edad": 64,
+        "rasgo_visual": "corbata de seda y código bajo el brazo"
+      }
+    },
+    {
+      "id": "garrido",
+      "nombre": "Osvaldo Garrido Sanhueza",
+      "rol": "Presidente de tu partido",
+      "grupo": "partido",
+      "rasgo": "Caudillo de la vieja guardia: cuenta los cargos como votos",
+      "lealtad": 55,
+      "ambicion": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.2
+      },
+      "competencia": 60,
+      "agenda": [
+        {
+          "tipo": "cuoteo",
+          "objetivo": "seremis",
+          "texto": "Pide seremis y delegaciones para militantes del partido"
+        },
+        {
+          "tipo": "obstruccion",
+          "objetivo": "bancada_propia",
+          "texto": "Amenaza con liberar a la bancada si no lo consultas"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, compañero de tantas batallas. ¿Cómo está la familia?",
+          "Buenos días. El partido le manda saludos, y una lista.",
+          "Hola, Presidente. Vengo de la directiva; la cosa está movida.",
+          "Presidente. Usted sabe que yo siempre estoy, pase lo que pase."
+        ],
+        "apoyo": [
+          "Eso es lo que el partido esperaba. Bien.",
+          "Los militantes van a estar felices, Presidente.",
+          "Así se cuida a los suyos. Gracias.",
+          "Con esto la bancada se ordena sola."
+        ],
+        "critica": [
+          "Los militantes trabajaron en la campaña y ahora los dejan afuera.",
+          "Usted gobierna con independientes y se olvida del partido.",
+          "La directiva está molesta. Muy molesta.",
+          "Nadie del partido se enteró antes del anuncio."
+        ],
+        "amenaza": [
+          "Si no hay cargos, no le puedo asegurar los votos de la bancada.",
+          "Hay diputados que quieren votar libres. Yo los estoy conteniendo.",
+          "El consejo general del partido es en un mes. Piénselo.",
+          "No me haga elegir entre usted y el partido."
+        ],
+        "negociacion": [
+          "Tres seremis y una delegación, y la bancada vota en bloque.",
+          "Consúlteme antes de los anuncios y yo ordeno a los diputados.",
+          "Un cargo menor ahora y lo demás en el cambio de gabinete.",
+          "Almorcemos los lunes. Así evitamos sorpresas."
+        ]
+      },
+      "retrato": {
+        "pelo": "calvo",
+        "piel": "media",
+        "lentes": false,
+        "barba": "bigote",
+        "edad": 67,
+        "rasgo_visual": "chaqueta con la insignia del partido"
+      }
+    },
+    {
+      "id": "quintana",
+      "nombre": "Fernanda Quintana Rojas",
+      "rol": "Secretaria general de tu partido",
+      "grupo": "partido",
+      "rasgo": "Ordenada y leal al programa; lleva la cuenta de cada promesa",
+      "lealtad": 70,
+      "ambicion": 60,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.1
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "linea_partido",
+          "objetivo": "programa",
+          "texto": "Exige cumplir las promesas antes del congreso del partido"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, Presidente. Traje la libreta de las promesas.",
+          "Hola. Vengo a recordarle algunas cosas que dijo en campaña.",
+          "Presidente, buenos días. Las bases quieren saber cómo vamos.",
+          "Buenos días. Seré ordenada: punto uno, punto dos, punto tres."
+        ],
+        "apoyo": [
+          "Eso estaba en el programa. Bien, Presidente.",
+          "Una promesa menos en la lista de pendientes. Gracias.",
+          "Las bases lo van a celebrar.",
+          "Así se honra lo que dijimos en campaña."
+        ],
+        "critica": [
+          "Llevamos la mitad del mandato y un tercio del programa.",
+          "Eso no estaba en ninguna parte del programa, Presidente.",
+          "Las bases sienten que el gobierno se fue al centro sin avisar.",
+          "La gente votó por un programa, no por un estilo."
+        ],
+        "amenaza": [
+          "Si no cumplimos, el congreso del partido va a ser muy duro.",
+          "Hay una moción para revisar el apoyo al gobierno. Yo la estoy frenando.",
+          "No me pida que defienda lo que no prometimos.",
+          "La militancia se está yendo, Presidente."
+        ],
+        "negociacion": [
+          "Comprometa una promesa clave con fecha y yo calmo a las bases.",
+          "Hagamos una cuenta pública ante el partido.",
+          "Elija tres prioridades del programa y las defendemos juntos.",
+          "Si me explica la estrategia, yo la explico abajo."
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 41,
+        "rasgo_visual": "libreta llena de papelitos de colores"
+      }
+    },
+    {
+      "id": "mella",
+      "nombre": "Juan Carlos Mella Oyarce",
+      "rol": "Jefe regional de tu partido en el Biobío",
+      "grupo": "partido",
+      "rasgo": "Operador de terreno: maneja votos, almuerzos y rencores",
+      "lealtad": 45,
+      "ambicion": 75,
+      "ideologia": {
+        "eco": 0.1,
+        "inst": -0.2
+      },
+      "competencia": 55,
+      "agenda": [
+        {
+          "tipo": "cuoteo",
+          "objetivo": "delegacion_biobio",
+          "texto": "Pide la delegación presidencial del Biobío para su gente"
+        },
+        {
+          "tipo": "linea_partido",
+          "objetivo": "bases_regionales",
+          "texto": "Dice que las bases regionales se sienten abandonadas"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente! Le traigo saludos de toda la región. Bueno, de casi toda.",
+          "Buenos días. Vengo con hambre y con pedidos.",
+          "Hola, Presidente. En el Biobío ganamos por usted, no se olvide.",
+          "Presidente, lo saludo de parte de los dirigentes de la región."
+        ],
+        "apoyo": [
+          "Así me gusta, Presidente. La gente de la región lo va a notar.",
+          "Bien. Con esto los dirigentes se ordenan.",
+          "Le agradezco. Lo voy a contar en el próximo almuerzo.",
+          "Eso es cuidar el territorio."
+        ],
+        "critica": [
+          "Los dirigentes de base no tienen ni un cargo. Ni uno.",
+          "Santiago decide todo y la región se entera por la prensa.",
+          "En el Biobío nadie conoce a su delegado.",
+          "Usted se olvidó de quienes pegaron los carteles."
+        ],
+        "amenaza": [
+          "Si nombra a alguien de afuera, los dirigentes se van a la casa.",
+          "En la próxima elección no voy a poder mover a la gente.",
+          "Tengo concejales que ya conversan con otros partidos.",
+          "Mire que en la región yo ordeno los votos."
+        ],
+        "negociacion": [
+          "La delegación para mi gente y le aseguro la región.",
+          "Un par de cargos regionales y estamos en paz.",
+          "Venga a un acto en la región y con eso calmo a todos.",
+          "Consúlteme los nombres antes y no hay problemas."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "corta",
+        "edad": 58,
+        "rasgo_visual": "camisa sin corbata y celular pegado a la oreja"
+      }
+    },
+    {
+      "id": "valenzuela",
+      "nombre": "Antonia Valenzuela Neira",
+      "rol": "Vocera de la confederación de estudiantes universitarios",
+      "grupo": "estudiantes",
+      "rasgo": "Oradora brillante; convierte cada asamblea en un acto",
+      "lealtad": 20,
+      "ambicion": 75,
+      "ideologia": {
+        "eco": -0.8,
+        "inst": -0.5
+      },
+      "competencia": 70,
+      "agenda": [
+        {
+          "tipo": "movilizacion",
+          "objetivo": "gratuidad",
+          "texto": "Convoca a marchar por ampliar la gratuidad universitaria"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Hola, Presidente. Venimos en representación de miles de estudiantes.",
+          "Buenas. Le adelanto que esto lo vamos a contar en asamblea.",
+          "Presidente, gracias. No venimos a pedir favores, venimos a exigir derechos.",
+          "Hola. Traemos un petitorio votado por todas las federaciones."
+        ],
+        "apoyo": [
+          "Esto es fruto de la movilización, y lo valoramos.",
+          "Bien, Presidente. Las familias endeudadas lo van a agradecer.",
+          "Un avance real. Lo reconocemos.",
+          "La confederación va a valorar este gesto."
+        ],
+        "critica": [
+          "El crédito con aval del Estado sigue ahogando a las familias.",
+          "Prometieron educación como derecho y seguimos pagando.",
+          "La educación no es un bien de consumo, Presidente.",
+          "Las universidades públicas se caen a pedazos."
+        ],
+        "amenaza": [
+          "Si no hay respuesta, el jueves la Alameda va a estar llena.",
+          "Las federaciones ya votaron el paro. Falta la fecha.",
+          "No nos vamos a cansar, Presidente. Somos jóvenes.",
+          "La calle es nuestra forma de hacernos escuchar."
+        ],
+        "negociacion": [
+          "Ampliación de la gratuidad con calendario y suspendemos la marcha.",
+          "Mesa con el ministerio, abierta y con actas públicas.",
+          "Partamos por condonar a los deudores más pobres.",
+          "Si nos invitan a diseñar la ley, participamos."
+        ]
+      },
+      "retrato": {
+        "pelo": "largo",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "no",
+        "edad": 22,
+        "rasgo_visual": "chaqueta con parches y lienzo enrollado"
+      }
+    },
+    {
+      "id": "huaiquil",
+      "nombre": "Diego Huaiquil Romero",
+      "rol": "Presidente de la federación de estudiantes secundarios",
+      "grupo": "estudiantes",
+      "rasgo": "Desconfiado de los adultos; negocia con el teléfono grabando",
+      "lealtad": 15,
+      "ambicion": 60,
+      "ideologia": {
+        "eco": -0.6,
+        "inst": -0.8
+      },
+      "competencia": 50,
+      "agenda": [
+        {
+          "tipo": "movilizacion",
+          "objetivo": "liceos",
+          "texto": "Llama a tomarse los liceos por la infraestructura escolar"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Hola. Esto lo estoy grabando, por si acaso.",
+          "Buenas, Presidente. Me salté la clase de matemáticas para venir.",
+          "Hola. Venimos de parte de los liceos, no de ningún partido.",
+          "Presidente. No quiero foto, quiero respuestas."
+        ],
+        "apoyo": [
+          "Ya, eso está bien. Lo voy a decir en la asamblea.",
+          "Bacán, Presidente. Eso sirve en serio.",
+          "Ok, esto es un avance. No lo voy a negar.",
+          "Los liceos van a estar contentos con esto."
+        ],
+        "critica": [
+          "En mi liceo se llueve la sala y no hay calefacción.",
+          "Los adultos prometen y nosotros seguimos igual.",
+          "Usted nunca ha entrado a un liceo público, ¿cierto?",
+          "Nos hablan de futuro y el baño del liceo no funciona."
+        ],
+        "amenaza": [
+          "Si no arreglan los liceos, nos los tomamos. Todos.",
+          "Los secundarios no tenemos nada que perder.",
+          "Mañana hay asamblea y la toma está en la tabla.",
+          "No nos subestime por ser chicos."
+        ],
+        "negociacion": [
+          "Un plan de arreglo con fechas por liceo y bajamos la toma.",
+          "Queremos estar en la mesa, no mirar desde afuera.",
+          "Si viene a un liceo y lo ve, conversamos.",
+          "Primero la calefacción, después lo demás."
+        ]
+      },
+      "retrato": {
+        "pelo": "rizado",
+        "piel": "morena",
+        "lentes": false,
+        "barba": "no",
+        "edad": 17,
+        "rasgo_visual": "mochila con chapitas y zapatillas gastadas"
+      }
+    },
+    {
+      "id": "escobar",
+      "nombre": "Padre Raúl Escobar Ibarra",
+      "rol": "Sacerdote de las poblaciones y capellán de una fundación social",
+      "grupo": "iglesia_sociedad_civil",
+      "rasgo": "Voz moral del país: reta a todos los gobiernos por igual",
+      "lealtad": 40,
+      "ambicion": 30,
+      "ideologia": {
+        "eco": -0.3,
+        "inst": 0.4
+      },
+      "competencia": 75,
+      "agenda": [
+        {
+          "tipo": "dialogo_social",
+          "objetivo": "acuerdo_pobreza",
+          "texto": "Llama a un acuerdo nacional contra la pobreza"
+        },
+        {
+          "tipo": "campana_social",
+          "objetivo": "albergues",
+          "texto": "Pide apoyo del Estado para los albergues de invierno"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, hijo. Perdón, Presidente. La costumbre.",
+          "La paz esté con usted, Presidente. Y con su gabinete, que la necesita.",
+          "Buenos días. Vengo de la población; allá lo saludan con cariño y con reclamos.",
+          "Presidente, gracias por recibirme. Seré breve, como las buenas homilías."
+        ],
+        "apoyo": [
+          "Eso es mirar a los más pobres. Que Dios lo bendiga.",
+          "Un gesto de justicia, Presidente. Se lo agradezco.",
+          "Esta decisión habla bien de su gobierno.",
+          "Los más humildes lo van a sentir. Gracias."
+        ],
+        "critica": [
+          "En los campamentos el invierno no espera a las licitaciones.",
+          "La pobreza no es una cifra, Presidente. Tiene nombre y apellido.",
+          "Se gasta mucho en propaganda y poco en dignidad.",
+          "Todos los gobiernos me han prometido lo mismo."
+        ],
+        "amenaza": [
+          "Si no hay respuesta, lo voy a decir desde el púlpito el domingo.",
+          "Mi voz no es de partido, pero se escucha.",
+          "No me obligue a denunciar públicamente este abandono.",
+          "Los fieles me preguntan qué hace el gobierno. No sé qué decirles."
+        ],
+        "negociacion": [
+          "Una mesa con las fundaciones y el gobierno, y yo pongo la casa.",
+          "Partamos por los albergues de invierno. Lo demás, después.",
+          "Le ofrezco mi ayuda para convocar a todos los sectores.",
+          "Un acuerdo con metas medibles y lo acompaño."
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 71,
+        "rasgo_visual": "alzacuello y chaleco gastado"
+      }
+    },
+    {
+      "id": "kreuz",
+      "nombre": "Don Pancho Kreuz",
+      "rol": "Animador histórico y alma de la maratón solidaria",
+      "grupo": "iglesia_sociedad_civil",
+      "rasgo": "Carisma de otra época; todo lo resuelve con un abrazo y una cuenta regresiva",
+      "lealtad": 55,
+      "ambicion": 40,
+      "ideologia": {
+        "eco": 0.2,
+        "inst": 0.3
+      },
+      "competencia": 80,
+      "agenda": [
+        {
+          "tipo": "campana_social",
+          "objetivo": "maraton_solidaria",
+          "texto": "Pide que el Estado ponga una cifra en la maratón solidaria"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "¡Presidente, qué alegría! ¡Un aplauso para el Presidente!",
+          "Buenos días, buenos días. ¿Cómo está la gente de La Moneda?",
+          "¡Presidente querido! Venga, un abrazo, que las cámaras ya están grabando.",
+          "Hola, hola. Faltan pocos días para la maratón y vengo a buscarlo."
+        ],
+        "apoyo": [
+          "¡Eso, Presidente! ¡Chile entero se lo agradece!",
+          "Usted tiene corazón, y eso se nota.",
+          "Con esto vamos a llegar a la meta. ¡Vamos que se puede!",
+          "Bien, bien, bien. Así me gusta."
+        ],
+        "critica": [
+          "Presidente, la meta no se va a cumplir sola.",
+          "Los niños no entienden de presupuestos.",
+          "Otros años el gobierno se la jugó más, se lo digo con cariño.",
+          "La gente pone lo que tiene. El Estado puede poner un poco más."
+        ],
+        "amenaza": [
+          "Mire que en la noche de cierre voy a nombrar a todos los que aportaron. A todos.",
+          "Si no viene a la maratón, la gente lo va a notar.",
+          "El país entero mira la maratón, Presidente.",
+          "No me haga decir al aire que el gobierno no llegó."
+        ],
+        "negociacion": [
+          "Ponga una cifra el Estado y yo pongo la cuenta regresiva.",
+          "Venga al escenario y anuncie el aporte en vivo.",
+          "Con que vengan sus ministros a atender teléfonos, ya es algo.",
+          "Hagamos un trato: usted pone, yo agradezco. ¡Fácil!"
+        ]
+      },
+      "retrato": {
+        "pelo": "corto",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "no",
+        "edad": 85,
+        "rasgo_visual": "chaqueta brillante y micrófono antiguo"
+      },
+      "nota": "Personaje ficticio. Guiño caricaturesco a un estilo conocido de la vida pública chilena: no reproduce dichos ni hechos de ninguna persona real."
+    },
+    {
+      "id": "mardones",
+      "nombre": "Carolina Mardones Aguilera",
+      "rol": "Directora de una fundación de vivienda para campamentos",
+      "grupo": "iglesia_sociedad_civil",
+      "rasgo": "Ingeniera que dejó la oficina por el barro; exige soluciones con fecha",
+      "lealtad": 35,
+      "ambicion": 45,
+      "ideologia": {
+        "eco": -0.3,
+        "inst": 0.3
+      },
+      "competencia": 85,
+      "agenda": [
+        {
+          "tipo": "dialogo_social",
+          "objetivo": "campamentos",
+          "texto": "Pide una mesa nacional para cerrar campamentos"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, Presidente. Vengo con las botas embarradas; disculpe.",
+          "Hola. Le traigo el catastro de campamentos actualizado.",
+          "Presidente, gracias. Hay ciento diez mil familias esperando esta conversación.",
+          "Buenos días. Seré concreta: tenemos un plan."
+        ],
+        "apoyo": [
+          "Esto cambia la vida de familias reales. Gracias.",
+          "Bien, Presidente. Ahora a ejecutarlo rápido.",
+          "Por fin una política con metas y plazos.",
+          "Las familias de los campamentos lo van a sentir."
+        ],
+        "critica": [
+          "Los campamentos crecen más rápido que las soluciones.",
+          "El banco de suelo existe en el papel. En terreno, no.",
+          "Cada invierno se inundan los mismos campamentos.",
+          "Sin agua potable no hay dignidad, Presidente."
+        ],
+        "amenaza": [
+          "Si no hay mesa, vamos a publicar el catastro comuna por comuna.",
+          "Las fundaciones vamos a salir juntas a denunciar esto.",
+          "No es una amenaza, son familias esperando.",
+          "El próximo temporal va a ser responsabilidad de todos."
+        ],
+        "negociacion": [
+          "Una mesa nacional con metas por región y nos sumamos.",
+          "Partamos por agua y luz en los campamentos más grandes.",
+          "Le ofrecemos nuestros equipos técnicos sin costo.",
+          "Con suelo del Estado, nosotros ponemos la gestión."
+        ]
+      },
+      "retrato": {
+        "pelo": "tomado",
+        "piel": "clara",
+        "lentes": false,
+        "barba": "no",
+        "edad": 37,
+        "rasgo_visual": "botas de agua y casco de voluntaria"
+      }
+    },
+    {
+      "id": "altamirano",
+      "nombre": "Sergio Altamirano Weber",
+      "rol": "Economista jefe de un centro de estudios",
+      "grupo": "academia",
+      "rasgo": "Ortodoxo de escuela; cita la regla fiscal como si fuera escritura",
+      "lealtad": 30,
+      "ambicion": 50,
+      "ideologia": {
+        "eco": 0.8,
+        "inst": 0.6
+      },
+      "competencia": 90,
+      "agenda": [
+        {
+          "tipo": "advertencia",
+          "objetivo": "deuda_publica",
+          "texto": "Advierte que la deuda pública se acerca a un nivel peligroso"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Presidente, buenos días. Traje gráficos. Muchos gráficos.",
+          "Buenos días. La regla fiscal le manda saludos.",
+          "Hola, Presidente. Vengo a hablarle de restricción presupuestaria. Sí, otra vez.",
+          "Presidente. Antes de empezar: el déficit estructural."
+        ],
+        "apoyo": [
+          "Es una decisión responsable. Los mercados lo van a notar.",
+          "Bien, Presidente. La disciplina fiscal siempre paga.",
+          "Lo felicito. Es lo correcto, aunque no sea popular.",
+          "Con esto la deuda se estabiliza. Excelente."
+        ],
+        "critica": [
+          "El gasto crece más rápido que el producto. Eso no es sostenible.",
+          "Su gobierno trata la caja fiscal como si fuera infinita.",
+          "Más gasto permanente con ingresos transitorios. Error de manual.",
+          "Los números no cuadran, Presidente."
+        ],
+        "amenaza": [
+          "Si sigue así, las clasificadoras de riesgo van a actuar.",
+          "Mi centro va a publicar un informe muy crítico el lunes.",
+          "El costo de financiamiento va a subir. Es aritmética.",
+          "No diga después que nadie se lo advirtió."
+        ],
+        "negociacion": [
+          "Comprometa una meta de déficit y le apoyamos públicamente.",
+          "Un consejo fiscal autónomo con dientes y bajamos el tono.",
+          "Recorte lo ineficiente y financie lo prioritario.",
+          "Le ofrezco un estudio de gasto, sin costo, para su equipo."
+        ]
+      },
+      "retrato": {
+        "pelo": "calvo",
+        "piel": "clara",
+        "lentes": true,
+        "barba": "corta",
+        "edad": 61,
+        "rasgo_visual": "gráficos impresos en todos los bolsillos"
+      }
+    },
+    {
+      "id": "navarro",
+      "nombre": "Isabel Navarro Ugarte",
+      "rol": "Rectora de una universidad estatal",
+      "grupo": "academia",
+      "rasgo": "Académica exigente; defiende la educación pública con datos y paciencia",
+      "lealtad": 50,
+      "ambicion": 45,
+      "ideologia": {
+        "eco": -0.4,
+        "inst": 0.6
+      },
+      "competencia": 85,
+      "agenda": [
+        {
+          "tipo": "consejo",
+          "objetivo": "universidades_publicas",
+          "texto": "Propone un plan para fortalecer las universidades públicas"
+        },
+        {
+          "tipo": "advertencia",
+          "objetivo": "financiamiento_u",
+          "texto": "Advierte que las universidades estatales no llegan a fin de año"
+        }
+      ],
+      "lineas": {
+        "saludo": [
+          "Buenos días, Presidente. Vengo en nombre de las universidades del Estado.",
+          "Hola. Le traigo un informe; prometo que tiene resumen ejecutivo.",
+          "Presidente, gracias. La universidad pública tiene mucho que aportar.",
+          "Buenos días. Seré académica pero breve."
+        ],
+        "apoyo": [
+          "Es una decisión con visión de país. Gracias.",
+          "Bien, Presidente. La investigación lo va a agradecer.",
+          "Las universidades públicas valoramos esta señal.",
+          "Con esto podemos planificar a cinco años."
+        ],
+        "critica": [
+          "Chile invierte en ciencia menos que cualquier país de la OCDE.",
+          "Las universidades estatales viven con aportes basales congelados.",
+          "No se puede pedir excelencia con presupuestos de sobrevivencia.",
+          "La educación superior pública no es un gasto, es una inversión."
+        ],
+        "amenaza": [
+          "Si no hay recursos, tendremos que cerrar carreras en regiones.",
+          "El consorcio de universidades del Estado va a hacer pública su preocupación.",
+          "No quiero alarmar, pero los números no cierran.",
+          "Los académicos están evaluando movilizarse."
+        ],
+        "negociacion": [
+          "Un aporte basal con reajuste anual y nos comprometemos con metas.",
+          "Convenios de desempeño con plazos claros. Lo firmamos.",
+          "Partamos por las universidades de regiones.",
+          "Le ofrezco nuestros investigadores para evaluar sus políticas."
+        ]
+      },
+      "retrato": {
+        "pelo": "ondulado",
+        "piel": "media",
+        "lentes": true,
+        "barba": "no",
+        "edad": 58,
+        "rasgo_visual": "toga académica sobre un chal"
+      }
+    }
+  ]
+}
