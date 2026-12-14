@@ -2654,16 +2654,16 @@
     }
   },
   "finales": {
-    "nota": "Epílogos del mandato. Se evalúan en orden y gana el primero que cumpla todas sus condiciones (motivo, aprobacion_min/max, obras_min, legado_min = proporción de promesas cumplidas, fiscal_min/max). Solo texto: no cambia el estado ni el puntaje.",
+    "nota": "Epílogos del mandato. Se evalúan en orden y gana el primero que cumpla todas sus condiciones (motivo, aprobacion_min/max, obras_min, legado_min = proporción de promesas cumplidas, fiscal_min/max, tramo_min = tramo mínimo de legado_carrera según el puntaje, para que el epílogo no contradiga el tramo que se muestra al lado). Solo texto: no cambia el estado ni el puntaje.",
     "lista": [
       {"id": "intrascendente", "motivo": "fin_mandato", "promesas_max": 0, "titulo": "Un presidente intrascendente", "texto": "No prometiste nada y no dejaste compromisos que cumplir. Gobernaste sin rumbo y la historia apenas te recordará."},
       {"id": "reelegido", "motivo": "fin_mandato", "carta_ejecutada": "reforma_reeleccion", "aprobacion_min": 55.0, "titulo": "Un segundo mandato", "texto": "Reformaste la Constitución para poder continuar y la gente te respaldó. (Mecánica ilustrativa del juego: la regla real de reelección se verificará contra el texto oficial.)"},
       {"id": "reeleccion_fallida", "motivo": "fin_mandato", "carta_ejecutada": "reforma_reeleccion", "titulo": "Quisiste quedarte y no te acompañaron", "texto": "Impulsaste la reelección y pagaste el costo político: el respaldo no alcanzó. (Mecánica ilustrativa.)"},
       {"id": "derrota", "motivo": "derrota_electoral", "titulo": "La Moneda quedó lejos", "texto": "Tu campaña no convenció a suficientes votantes. La historia te recordará como quien casi llegó."},
       {"id": "caida", "motivo": "crisis", "titulo": "Un gobierno que no resistió", "texto": "La crisis política superó a tu administración. Tus reformas quedaron a medias y tu sucesor deberá retomarlas."},
-      {"id": "estadista", "motivo": "fin_mandato", "aprobacion_min": 60.0, "legado_min": 0.75, "obras_min": 3, "titulo": "El mandato del estadista", "texto": "Cumpliste tus promesas, dejaste obras visibles y terminaste con aprobación alta. Te recuerdan como un presidente que gobernó."},
+      {"id": "estadista", "motivo": "fin_mandato", "aprobacion_min": 60.0, "legado_min": 0.75, "obras_min": 3, "tramo_min": "correcto", "titulo": "El mandato del estadista", "texto": "Cumpliste tus promesas, dejaste obras visibles y terminaste con aprobación alta. Te recuerdan como un presidente que gobernó."},
       {"id": "popular", "motivo": "fin_mandato", "aprobacion_min": 60.0, "titulo": "Un presidente querido", "texto": "Terminaste con el cariño de la gente, aunque no todas tus promesas llegaron a puerto."},
-      {"id": "constructor", "motivo": "fin_mandato", "obras_min": 5, "titulo": "El presidente constructor", "texto": "Tu legado se ve en el paisaje: puentes, hospitales y líneas de Metro llevan tu sello."},
+      {"id": "constructor", "motivo": "fin_mandato", "obras_min": 5, "tramo_min": "correcto", "titulo": "El presidente constructor", "texto": "Tu legado se ve en el paisaje: puentes, hospitales y líneas de Metro llevan tu sello."},
       {"id": "austero", "motivo": "fin_mandato", "fiscal_min": 75.0, "titulo": "El presidente austero", "texto": "Entregaste las cuentas más ordenadas en años. Los mercados aplauden; la calle, a veces, no tanto."},
       {"id": "endeudado", "motivo": "fin_mandato", "fiscal_max": 40.0, "titulo": "Gastaste más de lo que había", "texto": "Tus programas fueron generosos, pero dejaste una caja fiscal frágil a quien te suceda."},
       {"id": "impopular", "motivo": "fin_mandato", "aprobacion_max": 35.0, "titulo": "Un cierre difícil", "texto": "Llegaste al final con poco respaldo. Resististe el mandato completo, y eso ya es algo."},

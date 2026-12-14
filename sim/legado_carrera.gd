@@ -40,3 +40,11 @@ static func resumen(carrera: Array, cfg: Dictionary) -> Dictionary:
 			nivel = String(n["nombre"])
 			break
 	return {"gobiernos": filas.size(), "puntaje_total": total, "mejor": mejor, "bono": clampf(bono, -float(cfg["tope_bono"]), float(cfg["tope_bono"])), "nivel": nivel if not filas.is_empty() else "", "filas": filas}
+
+
+static func alcanza(entrada: Dictionary, minimo: String, cfg: Dictionary) -> bool:
+	## ¿El periodo cerrado `entrada` ({resultado, puntaje}) llega al tramo `minimo` (id de cfg.tramos) o a uno mejor? Lo usan los epílogos
+	## con `tramo_min` (data/leyes.json › finales) para no decir «te recuerdan» de un gobierno que el legado da por «sin huella».
+	var orden: Array = cfg["tramos"].map(func(t: Dictionary) -> String: return String(t["id"]))  # de mayor a menor puntaje mínimo
+	var i := orden.find(String(tramo(entrada, cfg).get("id", "")))
+	return i >= 0 and i <= orden.find(minimo)

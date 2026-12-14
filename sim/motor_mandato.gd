@@ -149,6 +149,8 @@ func epilogo() -> Dictionary:
 			continue
 		if f.has("fiscal_max") and e.ind("fiscal") > float(f["fiscal_max"]):
 			continue
+		if f.has("tramo_min") and not LegadoCarrera.alcanza({"resultado": e.etapa, "puntaje": int(e.resultado_final.get("puntaje", calcular_puntaje()))}, String(f["tramo_min"]), _m.catalogo_leyes["legado_carrera"]):
+			continue  # el epílogo no contradice el tramo de legado que la pantalla de fin muestra al lado
 		return f
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
