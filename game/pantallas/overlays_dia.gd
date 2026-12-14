@@ -290,12 +290,16 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		cuerpo.add_child(_centrada(String(ev["titulo"]), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
 			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
+		var pj: Dictionary = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
+		if not pj.is_empty():
+			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
 		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null
 			if ef != null and not ef.is_empty() and not decide:
 				cuerpo.add_child(_fila_efectos(ef))
-			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), String(ev["descripcion"])), 13, Tema.TEXTO_SUAVE))
+			var desc := String(ev["descripcion"]).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
+			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), desc), 13, Tema.TEXTO_SUAVE))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección

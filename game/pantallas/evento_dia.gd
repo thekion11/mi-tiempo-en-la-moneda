@@ -29,6 +29,8 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 				var a := d.motor.estado.indicadores.duplicate()
 				Feedback.sonar("decision")
 				d._avisar(Barras.texto_decision(d.motor.eventos.decidir(String(ev["id"]), i), a, d.motor.estado.indicadores))
+				var re := d.motor.mod.agendas.reaccion(String(ev["id"]), i)  # el personaje del elenco reacciona a tu respuesta
+				AvisoPersonaje.mostrar(d._capa, CabeceraPersonaje.linea_aviso(re), String(re.get("gesto", "")))
 				d._refrescar(), ir, nombre))
 
 
