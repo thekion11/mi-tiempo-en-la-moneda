@@ -248,6 +248,7 @@
 
 - `static tramo(entrada: Dictionary, cfg: Dictionary) -> Dictionary` — Tramo de un periodo cerrado: {id, nombre, bono}. {} si no fue un gobierno (una derrota electoral no deja legado).
 - `static resumen(carrera: Array, cfg: Dictionary) -> Dictionary` — {gobiernos, puntaje_total, mejor, bono, nivel, filas: [{ciclo, nombre, puntaje, bono}]}: `bono` es la aprobación con que parte tu próxima
+- `static alcanza(entrada: Dictionary, minimo: String, cfg: Dictionary) -> bool` — ¿El periodo cerrado `entrada` ({resultado, puntaje}) llega al tramo `minimo` (id de cfg.tramos) o a uno mejor? Lo usan los epílogos
 
 ## `LiberarMotor` (`sim/liberar_motor.gd`)
 
