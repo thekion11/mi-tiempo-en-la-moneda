@@ -46,6 +46,24 @@ func _cfg() -> Dictionary:
 func _asegurar() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
+	var eco := e.economia
+	if is_same(eco, _as_eco):  # mismo estado económico que la última vez: sus valores ya están completos si son el mismo diccionario (§EX)
+		var v0: Variant = eco.get("valores")
+		if is_same(v0, _as_vals) and (v0 as Dictionary).size() == _as_n:
+			return v0
+	var r := _asegurar_lento(e)
+	_as_eco = e.economia
+	_as_vals = r
+	_as_n = r.size()
+	return r
+
+
+var _as_eco: Variant = null  # caché de _asegurar: estado.economia y sus valores ya completados (con su tamaño)
+var _as_vals: Variant = null
+var _as_n := -1
+
+
+func _asegurar_lento(e: EstadoSimulacion) -> Dictionary:
 	if not e.economia.has("valores"):
 		var v := {}
 		for ind in _cfg()["indicadores"]:

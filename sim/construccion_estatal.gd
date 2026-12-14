@@ -42,8 +42,11 @@ func _bono() -> Dictionary:
 	## la semana lo consultan el amanecer y el avance de las obras (§FB).
 	var _m: MotorTurno = _ref.get_ref()
 	var st: Dictionary = _m.estado.extra.get("empresas_prop", _VACIO)
+	var cr: Dictionary = st.get("creadas", _VACIO)
+	if cr.is_empty():
+		return _R0  # sin empresas creadas no hay constructoras: = _calcular(…) sin comparar ni copiar el estado de las empresas (§EX)
 	var acc: Dictionary = _m.estado.extra.get("empresas", _VACIO)
-	var orden: Array = (st.get("creadas", _VACIO) as Dictionary).keys()  # el orden de las creadas fija el orden de las sumas
+	var orden: Array = cr.keys()  # el orden de las creadas fija el orden de las sumas
 	if _k_prop != null and st == _k_prop and acc == _k_emp and orden == _k_orden:
 		return _k_r
 	_k_r = _calcular(_m, st)
@@ -54,6 +57,7 @@ func _bono() -> Dictionary:
 
 
 const _VACIO := {}
+const _R0 := {"velocidad": 0.0, "calidad": 0.0, "obras_extra": 0, "empresas": []}  # = _calcular sin creadas (solo lectura)
 
 
 func _calcular(_m: MotorTurno, st: Dictionary) -> Dictionary:

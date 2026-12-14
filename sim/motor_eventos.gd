@@ -146,8 +146,10 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Consecuencias programadas por decisiones anteriores: efectos diferidos y eventos en cadena que ya tocan esta semana.
 	var res: Array[Dictionary] = []
-	var quedan: Array[Dictionary] = []
 	var ahora := semana_abs()
+	if not _m.estado.pendientes.any(func(p: Dictionary) -> bool: return int(p["semana"]) <= ahora):
+		return res  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
+	var quedan: Array[Dictionary] = []
 	for p in _m.estado.pendientes:
 		if int(p["semana"]) > ahora:
 			quedan.append(p)

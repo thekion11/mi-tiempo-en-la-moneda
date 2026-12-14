@@ -5,6 +5,7 @@ extends RefCounted
 const _VACIO := {}
 var _esr: Dictionary = {}  # caché de indices.es_real (solo lectura, no cambia en la partida)
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var fichas := FichasCartas.new(self)  # ficha compilada de cada carta (sim/fichas_cartas.gd): jugar no vuelve a leer su diccionario
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -110,7 +111,7 @@ func reales_para_mazo() -> Array[String]:
 
 func es_unica(carta: Dictionary) -> bool:
 	## true si la carta solo puede ejecutarse una vez en el gobierno.
-	return bool(carta.get("unica", false)) or carta["requisitos"]["ley"] != null or carta.has("obra") or es_real(carta) or carta.get("abre_propuesta_comite", null) != null
+	return fichas.de(carta)[FichasCartas.UNICA]
 
 
 func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
@@ -146,13 +147,16 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	var costo := 0 if delegada else costo_carta(carta, ministro_id)
 	if costo > e.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
-	if e.etapa == "gobierno" and es_unica(carta) and e.cartas_ejecutadas.has(String(carta["id"])):
+	var gob := e.etapa == "gobierno"
+	var f: Array = fichas.de(carta) if gob else []  # en gobierno, lo que se lee de la carta, compilado una vez (§EX)
+	var id: String = f[FichasCartas.ID] if gob else String(carta["id"])
+	if gob and f[FichasCartas.UNICA] and e.cartas_ejecutadas.has(id):
 		return {"ok": false, "razon": "ya_ejecutada"}
-	if e.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
-		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, String(carta["id"]))}
+	if gob and f[FichasCartas.LEY] != null and _m.agenda.en_espera(id):
+		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, id)}
 	var escala_caja := 1.0
-	if e.etapa == "gobierno" and _m.legal.costo_fiscal_carta(carta) > 0.0:  # sin costo fiscal, presupuesto_carta no tiene nada que decir
-		var sin_caja := _m.legal.presupuesto_carta(carta, e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
+	if gob and float(f[FichasCartas.CF]) > 0.0:  # sin costo fiscal, presupuesto_carta no tiene nada que decir
+		var sin_caja := _m.legal._presupuesto(f[FichasCartas.CF], e)  # = presupuesto_carta: Legal -> Presupuesto, sin caja fiscal no se juega entera
 		if not sin_caja.is_empty():
 			if not _version_viable(carta, sin_caja): return sin_caja
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
@@ -161,14 +165,14 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	e.pa_actual -= costo
 	e.delegadas_turno += 1 if delegada else 0
 	e.mano.remove_at(idx)
-	e.descarte.append(String(carta["id"]))
+	e.descarte.append(id)
 	var res: Dictionary
 	if e.etapa == "campana":
 		res = _jugar_en_campana(carta, region_id)
 	elif e.etapa == "previa":
 		res = _m.mod.previa.jugar_carta(carta, region_id)  # etapa previa (§DZ): la carta prepara la lista de una región, sin promesa
 	else:
-		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja)
+		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja, f)
 		if escala_caja < 1.0:
 			res["version_viable"] = escala_caja
 	_m.coalicion.carta_jugada(carta)
@@ -212,12 +216,14 @@ func _version_viable(carta: Dictionary, sin_caja: Dictionary) -> bool:
 			and carta["requisitos"]["ley"] == null and not carta.has("obra") and carta.get("abre_propuesta_comite", null) == null
 
 
-func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: String, delegada: bool = false, urgencia_id: String = "", escala_caja: float = 1.0) -> Dictionary:
+func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: String, delegada: bool = false, urgencia_id: String = "", escala_caja: float = 1.0, f: Array = []) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var res := {"escandalo": false, "fallo": false, "corrector": {}, "proyecto": null, "propuesta": null}
+	if f.is_empty():
+		f = fichas.de(carta)
+	var cat: String = f[FichasCartas.CAT]
 	var corr := _m.legal.corregir(carta, _m.estado)
-	res["corrector"] = corr
-	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(String(carta["categoria"])) * _m.coalicion.mult_carta(carta) * _m.eventos.mult_ventana(String(carta["categoria"]))  # asesores, aliados y ventanas (PR-07)
+	var res := {"escandalo": false, "fallo": false, "corrector": corr, "proyecto": null, "propuesta": null}
+	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(cat) * _m.coalicion.mult_carta(carta) * _m.eventos.mult_ventana(cat)  # asesores, aliados y ventanas (PR-07)
 	if delegada:
 		var d := _m.gabinete.resolver_delegacion(carta, ministro_id)
 		escala *= float(d["escala"])
@@ -229,12 +235,12 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			_m.estado.registrar_accion("delegacion_anulada", {"carta": carta["id"], "ministro": ministro_id})
 			return res
 	else:
-		var tid := ministro_id if ministro_id != "" or _m.estado.etapa != "gobierno" else _m.gabinete.titular(String(carta["categoria"]))  # ministro elegido o titular de su área (§EX)
+		var tid := ministro_id if ministro_id != "" or _m.estado.etapa != "gobierno" else _m.gabinete.titular(cat)  # ministro elegido o titular de su área (§EX)
 		if tid != "":
 			var auto := ministro_id == ""  # titular automático: el riesgo de escándalo cuenta solo en parte
 			var mi: Dictionary = _m.catalogo_ministros[tid]
 			var ident: Dictionary = _m.catalogo_leyes["gabinete"]["identidad"]
-			if mi["categoria_afin"] == carta["categoria"] or auto:
+			if mi["categoria_afin"] == cat or auto:
 				escala *= 1.0 + float(mi["bono_ejecucion"])
 			if _m.eventos.relacion_actor(_m.gabinete.slot_de(tid)) >= float(ident["estrella_sobre"]):
 				escala *= 1.0 + float(ident["estrella_bono"])  # ministro estrella: tu buena relación se nota
@@ -244,10 +250,10 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 				_m.fx.delta_aprobacion(-float(esc["penal_aprobacion"]), "")
 				_m.fx.sumar_ind("capital", -float(esc["penal_capital"]))
 				_m.estado.registrar_accion("escandalo_ministro", {"ministro": tid})
-	if es_unica(carta):
-		_m.estado.cartas_ejecutadas[String(carta["id"])] = true
-	var ley: Variant = carta["requisitos"]["ley"]
-	var prop: Variant = carta.get("abre_propuesta_comite", null)
+	if f[FichasCartas.UNICA]:
+		_m.estado.cartas_ejecutadas[f[FichasCartas.ID]] = true
+	var ley: Variant = f[FichasCartas.LEY]
+	var prop: Variant = f[FichasCartas.PROP]
 	if ley != null and urgencia_id != "":  # agenda legislativa (BM): presentada por el gobierno, se tramita por etapas
 		res["proyecto"] = _m.agenda.abrir(carta, escala, region_id, urgencia_id, delegada)
 	elif ley != null:
@@ -262,8 +268,9 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			_m.estado.propuestas_abiertas.append(String(prop))
 		res["propuesta"] = prop
 	else:
-		_ejecutar_carta(carta, escala, region_id)
-	_consecuencias_carta(carta, res)
+		_ejecutar_carta(carta, escala, region_id, f)
+	if f[FichasCartas.RIESGO] or f[FichasCartas.DIFERIDO]:  # la mayoría de las cartas no tiene ni riesgo ni diferido (§EX)
+		_consecuencias_carta(carta, res)
 	return res
 
 
@@ -289,24 +296,30 @@ func _programar_diferido(carta: Dictionary) -> void:
 	_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(carta["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
 
 
-func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> void:
+func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Array = []) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var obra: Variant = carta.get("obra", null)
-	if carta["requisitos"]["ley"] != null and carta.has("diferido"):
+	if f.is_empty():
+		f = fichas.de(carta)
+	var obra: Variant = f[FichasCartas.OBRA]
+	if f[FichasCartas.LEY] != null and f[FichasCartas.DIFERIDO]:
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
-	if _m.estado.etapa == "gobierno":
-		_m.economia.carta_jugada(String(carta["categoria"]), escala, carta)  # lo ejecutado empuja la economía según su categoría (§CL)
+	var etapa := _m.estado.etapa
+	if etapa == "gobierno":
+		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta)  # lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
-	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
+	var opo := _m.oposicion if etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
 	if fx.motivos_activos:  # la causa solo se lee para anotar los motivos (al reproducir están apagados hasta el último cierre)
 		fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
-	for ef in carta["efectos"]:
-		var apr: bool = ef["ind"] == "aprobacion"
+	var efs: Array = f[FichasCartas.EFS]
+	var aprs: PackedByteArray = f[FichasCartas.APR]
+	var poss: PackedByteArray = f[FichasCartas.POS]
+	for i in range(efs.size()):  # banderas de aprobación y signo de cada efecto, ya leídas en la ficha
+		var apr := aprs[i] == 1
 		if obra != null and apr:
 			continue  # la aprobación de una obra llega con la inauguración
-		var mult := mult_pos if apr and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
-		fx.aplicar_efecto(ef, escala * mult * (opo.multiplicador(carta, ef) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
+		var mult := mult_pos if apr and poss[i] == 1 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		fx.aplicar_efecto(efs[i], escala * mult * (opo.multiplicador(carta, efs[i]) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	fx.causa_en_curso = ""
 	if obra != null:
 		var final: Array = []
@@ -316,9 +329,9 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 				if ef.has("alcance"):
 					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
 				final.append(fin)
-		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
+		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, f[FichasCartas.ID], final)
 	else:
-		_m.fx.marcar_cumplida(String(carta["id"]))
+		fx.marcar_cumplida(f[FichasCartas.ID])
 	if _m.estado.etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
 		_m.estado.registrar_accion("empresa_por_ley", {"carta": carta["id"], "texto": _m.mod.empresas.prop.crear_por_ley(String(carta["id"]))}, true)  # §FB
 
@@ -349,7 +362,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 			return {"ok": false, "razon": "trazado_invalido"}
 		variante = _m.grafo.variante_modificada(variante, custom["estaciones"], float(custom.get("ritmo", 0.0)), float(custom.get("cobertura", 0.0)))
 		variante_id = "M"
-	nombres = _nombres_limpios(nombres)
+	nombres = LineasJugador.nombres_limpios(nombres)
 	var id_linea := "P%d" % (_m.estado.lineas_jugador.size() + 1)
 	_m.estado.registrar_entrada("aprobar_propuesta", {"prop": prop_id, "variante": variante_id, "region": region_id, "custom": custom, "nombres": nombres})
 	_m.estado.pa_actual -= costo
@@ -365,7 +378,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	var dias := roundi(float(variante["plazo_anios"]) * 365.0 * ratio)
 	var titulo_obra := String(nombres.get("linea", "")) if String(nombres.get("linea", "")) != "" else String(prop["titulo"])
 	_m.obras.iniciar(_m.estado, "%s · %s" % [titulo_obra, variante["nombre"]], dias, region, "", final, {"propuesta": prop_id, "variante": variante_id, "linea": id_linea})
-	_registrar_linea(prop, prop_id, variante, variante_id, custom, nombres, id_linea)
+	LineasJugador.registrar(_m, prop, prop_id, variante, variante_id, custom, nombres, id_linea)
 	_m.estado.propuestas_abiertas.erase(prop_id)
 	_m.estado.propuestas_aprobadas.append(prop_id)
 	for id in _m.indices.que_abren(prop_id, _m.catalogo_cartas):  # índice precalculado (antes se recorrían las ~2.000 cartas, §EX)
@@ -374,46 +387,9 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	return {"ok": true, "ratio": ratio, "dias": dias, "costo": costo}
 
 
-
-
-func _registrar_linea(prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
-	## en construcción y pasa a operativa al terminar su obra. Se reconstruye al reproducir el guardado (por eventos).
-	var estaciones: Array = []
-	if _m.grafo.listo():
-		var ids: Array = custom["estaciones"] if not custom.is_empty() else _m.grafo.estaciones_base(variante)
-		for id in ids:
-			if _m.grafo.pos.has(id):
-				estaciones.append([snappedf(_m.grafo.pos[id].x, 0.0001), snappedf(_m.grafo.pos[id].y, 0.0001)])
-	var trazado: Array = []
-	for q in variante["trazado"]:
-		trazado.append([snappedf(float(q[0]), 0.0001), snappedf(float(q[1]), 0.0001)])
-	var nom_est: Array = []
-	var dados: Array = nombres.get("estaciones", [])
-	for i in range(estaciones.size()):
-		var n := String(dados[i]) if i < dados.size() else ""
-		nom_est.append(n if n != "" else "Estación %d" % (i + 1))
-	var nombre_linea := String(nombres.get("linea", ""))
-	_m.estado.lineas_jugador.append({"id": id_linea, "nombre": nombre_linea if nombre_linea != "" else String(prop["titulo"]), "nombre_propio": nombre_linea != "",
-			"prop": prop_id, "variante": variante_id, "trazado": trazado, "estaciones": estaciones, "nombres_estaciones": nom_est,
-			"estado": "en_construccion", "dia_aprobacion": _m.estado.dia_actual})
-
-
 static func limpiar_nombre(texto: String, maximo: int) -> String:
-	## Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
-	var t := ""
-	for i in range(texto.length()):
-		var c := texto.unicode_at(i)
-		t += " " if c < 32 or c == 127 else texto[i]
-	return " ".join(t.strip_edges().split(" ", false)).left(maximo)
-
-
-func _nombres_limpios(nombres: Dictionary) -> Dictionary:
-	var est: Array = []
-	for n in nombres.get("estaciones", []):
-		est.append(limpiar_nombre(String(n), 26))
-	return {"linea": limpiar_nombre(String(nombres.get("linea", "")), 30), "estaciones": est}
+	## Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo (sim/lineas_jugador.gd).
+	return LineasJugador.limpiar_nombre(texto, maximo)
 
 
 func resolver_proyectos() -> Array[Dictionary]:
