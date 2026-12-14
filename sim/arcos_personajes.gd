@@ -67,21 +67,81 @@ func amanecer(buscar: bool) -> void:
 	var c := _cfg()
 	if _m.estado.turno_actual < int(c["primera_semana"]) or sem - int(mt["ult"]) < int(c["separacion_semanas"]):
 		return
+	_buscar(_m, sem, mt)
+
+
+func _buscar(_m: MotorTurno, sem: int, mt: Dictionary) -> void:
+	## Una pasada por el elenco: a cada personaje se le busca su arco de mayor prioridad (PRIORIDAD) antes que el mejor ya encontrado;
+	## las condiciones van en línea y los sorteos solo cuando lo demás se cumple. El escándalo al azar se sortea una sola vez para todo el
+	## gabinete (la suma de las probabilidades de cada ministro), y solo si no hubo otro arco.
+	var c := _cfg()
+	var ren: Dictionary = c["renuncia"]
+	var tra: Dictionary = c["traicion"]
+	var rec: Dictionary = c["reconciliacion"]
+	var asc: Dictionary = c["ascenso"]
+	var esc: Dictionary = c["escandalo"]
+	var ren_leal := float(ren["lealtad_max"])
+	var ren_rel := float(ren["relacion_max"])
+	var tra_leal := float(tra["lealtad_max"])
+	var tra_amb := float(tra["ambicion_min"])
+	var rec_rel := float(rec["relacion_min"])
+	var rec_leal := float(rec["lealtad_min"])
+	var asc_comp := float(asc["competencia_min"])
+	var asc_leal := float(asc["lealtad_min"])
 	var todos: Dictionary = _m.estado.extra.get("personajes", _NADA)
-	var viv: Dictionary = mt["vividos"].get(str(_m.estado.ciclo), _NADA)
+	var viv_c: Dictionary = mt["vividos"].get(str(_m.estado.ciclo), _NADA)
+	var en_gab := {}
+	for g in _m.estado.gabinete:
+		en_gab[g] = true
 	var mejor := PRIORIDAD.size()
 	var quien := ""
-	for id in _prof().elenco():  # una pasada: a cada personaje se le busca su arco de mayor prioridad (antes que el mejor ya encontrado)
-		var st: Variant = todos.get(id)
-		if st == null or (st as Dictionary).has("fuera"):
+	var esc_cand: Array = []  # [id, probabilidad] de los ministros que pueden caer en un escándalo al azar
+	var esc_total := 0.0
+	for id in _prof().elenco():
+		var stv: Variant = todos.get(id)
+		if stv == null or (stv as Dictionary).has("fuera"):
 			continue
-		for i in range(mejor):
-			if _califica(_m, PRIORIDAD[i], id, sem, st, viv.get(id, _VACIO)):
-				mejor = i
-				quien = id
+		var st: Dictionary = stv
+		var viv: Array = viv_c.get(id, _VACIO)
+		var es_min := en_gab.has(id)
+		var leal := float(st["lealtad"])
+		var rel := float(st["relacion"])
+		var amb := float(st["ambicion"])
+		var rasgo: Variant = st["rasgo"]
+		var k := -1
+		if es_min and not viv.has("renuncia") and (leal <= ren_leal or rel <= ren_rel):
+			k = 0
+		elif mejor > 1 and es_min and st.has("esc") and not viv.has("escandalo"):
+			k = 1
+		elif mejor > 2 and leal <= tra_leal and amb >= tra_amb and not viv.has("traicion") \
+				and not (tra["grupos_excluidos"] as Array).has(FichasPersonajes.base(_m, id).get("grupo", "")) \
+				and _azar(_m, sem, "traicion", id) < float(tra["prob"]) * float(tra["mult_rasgo"].get(rasgo, 1.0)):
+			k = 2
+		elif mejor > 3 and st.has("herida") and rel >= rec_rel and leal >= rec_leal and not viv.has("reconciliacion"):
+			k = 3
+		elif mejor > 4 and es_min and float(st["competencia"]) >= asc_comp and leal >= asc_leal \
+				and amb >= float(asc["ambicion_min"]) - (float(asc["rebaja_ambicioso"]) if rasgo == "ambicioso" else 0.0) \
+				and int(st["exitos"]) >= int(asc["exitos_min"]) and not viv.has("ascenso") and _azar(_m, sem, "ascenso", id) < float(asc["prob"]):
+			k = 4
+		elif mejor > 5 and es_min and not viv.has("escandalo"):
+			var pe := (float(esc["prob_base"]) + float(esc["prob_por_riesgo"]) * float(_m.catalogo_ministros[id].get("riesgo_escandalo", 0.0))) \
+					* float(esc["mult_rasgo"].get(rasgo, 1.0))
+			esc_cand.append([id, pe])
+			esc_total += pe
+		if k >= 0 and k < mejor:
+			mejor = k
+			quien = id
+			if k == 0:
 				break
-		if mejor == 0:
-			break
+	if quien == "" and not esc_cand.is_empty():
+		var u := _azar(_m, sem, "escandalo", "")
+		if u < esc_total:
+			for x in esc_cand:
+				u -= float(x[1])
+				if u < 0.0:
+					quien = String(x[0])
+					break
+			mejor = PRIORIDAD.size() - 1
 	if quien != "":
 		_abrir(_m, "escandalo" if PRIORIDAD[mejor] == "escandalo_marcado" else String(PRIORIDAD[mejor]), quien, sem)
 
@@ -105,35 +165,6 @@ func _azar(_m: MotorTurno, sem: int, tipo: String, id: String) -> float:
 
 const _VACIO: Array = []
 const _NADA := {}
-
-
-func _califica(_m: MotorTurno, tipo: String, id: String, sem: int, st: Dictionary, viv: Array) -> bool:
-	## ¿Abre `id` el arco `tipo` esta semana? `st` es su estado vivo y `viv` los arcos que ya vivió en este gobierno.
-	var arco := "escandalo" if tipo == "escandalo_marcado" else tipo
-	if viv.has(arco):
-		return false
-	var es_min := _m.estado.gabinete.has(id)
-	var c: Dictionary = _cfg()[arco]
-	var leal := float(st["lealtad"])
-	var rasgo := String(st["rasgo"])
-	match tipo:
-		"renuncia":
-			return es_min and (leal <= float(c["lealtad_max"]) or float(st["relacion"]) <= float(c["relacion_max"]))
-		"escandalo_marcado":
-			return es_min and bool(st.get("esc", false))
-		"traicion":
-			return not (c["grupos_excluidos"] as Array).has(String(FichasPersonajes.base(_m, id).get("grupo", ""))) and leal <= float(c["lealtad_max"]) and float(st["ambicion"]) >= float(c["ambicion_min"]) \
-					and _azar(_m, sem, tipo, id) < float(c["prob"]) * float(c["mult_rasgo"].get(rasgo, 1.0))
-		"reconciliacion":
-			return bool(st.get("herida", false)) and float(st["relacion"]) >= float(c["relacion_min"]) and leal >= float(c["lealtad_min"])
-		"ascenso":
-			var rebaja := float(c["rebaja_ambicioso"]) if rasgo == "ambicioso" else 0.0
-			return es_min and float(st["competencia"]) >= float(c["competencia_min"]) and float(st["ambicion"]) >= float(c["ambicion_min"]) - rebaja \
-					and leal >= float(c["lealtad_min"]) and int(st["exitos"]) >= int(c["exitos_min"]) and _azar(_m, sem, tipo, id) < float(c["prob"])
-		"escandalo":
-			var riesgo := float(_m.catalogo_ministros[id].get("riesgo_escandalo", 0.0)) if es_min else 0.0
-			return es_min and _azar(_m, sem, tipo, id) < (float(c["prob_base"]) + float(c["prob_por_riesgo"]) * riesgo) * float(c["mult_rasgo"].get(rasgo, 1.0))
-	return false
 
 
 func _opciones(_m: MotorTurno, tipo: String, id: String) -> Array:

@@ -59,6 +59,12 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo lpd.
 - `amanecer() -> void` — Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
 
+## `DerivaPersonajes` (`sim/deriva_personajes.gd`)
+
+- `objetivo(_m: MotorTurno, id: String, b: Dictionary) -> float` — Lealtad hacia la que tiende el personaje: su base más su afinidad con tu ideología (memoria por personaje mientras no cambie tu
+- `static paso(k: float, n: int) -> float` — Fracción que avanza en `n` semanas una deriva semanal de fracción `k`.
+- `pase(_m: MotorTurno, n: int) -> void` — Pase de `n` semanas sobre todo el elenco (derivas semanales compuestas en n semanas) y los hechos cotidianos acumulados.
+
 ## `DirectorEventos` (`sim/director_eventos.gd`)
 
 - `exportar_memoria() -> Dictionary` — Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
@@ -187,7 +193,7 @@
 - `static rasgo_de(texto: String, leal: float, amb: float, comp: float, cfg: Dictionary) -> String` — Rasgo de juego de un personaje del elenco ampliado: el id si ya es uno («leal»…); si no, por palabras de su descripción
 - `static afinidad(perfil: Dictionary, partido: Dictionary, distancia_max: float) -> float` — 1 = piensa como tu partido; 0 = a la distancia máxima o más (ejes eco/inst).
 - `static aliados(a: Dictionary, b: Dictionary, distancia: float) -> bool` — ¿Son aliados dos personajes? Piensan parecido (perfil a menos de `distancia`).
-- `static agendas() -> Array` — [[id, {clave: ±1}]] del elenco ampliado con postura sobre categorías o cartas (ver postura_agenda); solo los que tienen alguna.
+- `static agendas() -> Dictionary` — Índice invertido de las agendas del elenco ampliado: {clave (categoría o id de carta): [[id del personaje, ±1], …]} (ver
 - `static postura_agenda(agenda: Variant, carta: Dictionary) -> int` — +1 si la carta va con la agenda del personaje, −1 si va en contra, 0 si no le toca. Acepta textos («salud», «carta_id»,
 
 ## `FondoEstabilizacion` (`sim/fondo_estabilizacion.gd`)
@@ -232,7 +238,7 @@
 ## `HechosPersonajes` (`sim/hechos_personajes.gd`)
 
 - `static titulo(_m: MotorTurno, carta_id: String) -> String` — Título de una carta (su id si no está en el catálogo).
-- `static leer(p: ProfundidadPersonajes, _m: MotorTurno) -> void` — Aplica los hechos de las acciones nuevas del registro (desde el cursor guardado) y las promesas recién cumplidas.
+- `static leer(p: ProfundidadPersonajes, _m: MotorTurno, con_promesas: bool) -> void` — Aplica los hechos de las acciones nuevas del registro (desde el cursor guardado), juntos por personaje y tipo de hecho (con las
 
 ## `Huella` (`sim/huella.gd`)
 
@@ -968,16 +974,21 @@
 - `cfg() -> Dictionary` — Sección leyes.json › personajes_profundidad ({} si no existe: el módulo queda apagado).
 - `activo() -> bool` — ¿Está encendida la profundidad de personajes (hay sección en leyes.json)?
 - `meta() -> Dictionary` — Estado común (cursor del registro, arco pendiente, arcos vividos); lo crea si falta.
-- `elenco() -> Array[String]` — Personajes en juego ahora: ministros del gabinete, asesores contratados y elenco ampliado (en ese orden, sin repetir).
+- `elenco() -> Array[String]` — Personajes en juego ahora: ministros del gabinete, asesores contratados y elenco ampliado (en ese orden, sin repetir). Se rearma
 - `estado_de(id: String, crear := false) -> Dictionary` — Estado vivo de un personaje. Sin `crear` no cambia nada: si aún no existe, devuelve el inicial sin guardarlo ({} si no existe el personaje).
 - `ficha(id: String) -> Dictionary` — Ficha completa para la interfaz: base (nombre, cargo, grupo, tipo) más los valores vivos (lealtad, ánimo, relación, memoria, arco).
 - `animo(id: String) -> String` — Ánimo del personaje: «neutral», «contento», «molesto» o «preocupado».
 - `relacion(id: String) -> float` — Relación con el jugador (0 a 100).
 - `memoria(id: String) -> Array` — Decisiones tuyas que el personaje recuerda, de la más antigua a la más reciente: [{semana, tipo, ref}].
 - `hecho(id: String, tipo: String, ref: String = "", recordar := true, veces: float = 1.0) -> void` — Aplica un hecho de leyes.json › personajes_profundidad › hechos al personaje (con los multiplicadores de su rasgo; `veces` lo
+- `hechos(id: String, lista: Array, recordar := true) -> void` — Varios hechos del mismo personaje de una vez ([[tipo, veces, referencia], …]): suma sus efectos (con su rasgo), anota cada uno en su
+- `aplicar(st: Dictionary, lista: Array, recordar: bool) -> bool` — Suma a un estado los hechos de la lista y los anota en su memoria (sin recalcular el ánimo); false si ninguno tenía efecto.
+- `acumulados() -> Dictionary` — leyes.json › personajes_profundidad › acumulados como conjunto: hechos cotidianos que la lectura guarda en meta › acum y DerivaPersonajes.pase aplica.
 - `recordar_en(st: Dictionary, tipo: String, ref: String) -> void` — Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
 - `animo_de(st: Dictionary, id: String) -> String` — Ánimo con las señales de la semana ya fijadas (_senales): molesto, preocupado, contento o neutral, en ese orden.
-- `amanecer() -> void` — Cada `pase_semanas` semanas (por costo: la deriva es lenta) primero deriva lealtad, relación, ambición, competencia y humor de
+- `amanecer() -> void` — Por costo (cada operación cuenta en el turno): cada `pase_semanas` semanas primero deriva lealtad, relación, ambición, competencia y
+- `fijar_senales() -> Array` — Guarda en el estado las señales de la semana (crisis, sin caja) con que se calcula el ánimo y las devuelve.
+- `tocar(id: String) -> void` — Marca a un personaje para recalcular su ánimo al cerrar la lectura en curso (o ya, fuera de ella).
 - `salida(id: String, despedido: bool) -> void` — Un personaje deja su cargo. Si lo despediste tú, sus aliados en el gabinete lo recuerdan.
 - `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de los arcos abiertos esta semana (los entrega una vez, para la lista de MotorEventos).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta del jugador a un arco (la llama MotorEventos.decidir con los ids «pjp_»). Mismo formato de resultado.

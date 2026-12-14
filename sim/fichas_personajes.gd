@@ -159,22 +159,25 @@ static func aliados(a: Dictionary, b: Dictionary, distancia: float) -> bool:
 	return Vector2(float(a["perfil"]["eco"]) - float(b["perfil"]["eco"]), float(a["perfil"]["inst"]) - float(b["perfil"]["inst"])).length() < distancia
 
 
-static var _agendas: Array = []
+static var _agendas: Dictionary = {}
 static var _agendas_listas := false
 
 
-static func agendas() -> Array:
-	## [[id, {clave: ±1}]] del elenco ampliado con postura sobre categorías o cartas (ver postura_agenda); solo los que tienen alguna.
+static func agendas() -> Dictionary:
+	## Índice invertido de las agendas del elenco ampliado: {clave (categoría o id de carta): [[id del personaje, ±1], …]} (ver
+	## postura_agenda); se arma una vez. Al leer una carta se consultan solo su id y su categoría, no todo el elenco.
 	if not _agendas_listas:
 		_agendas_listas = true
 		for p in ampliado():
-			var idx := {}
+			var vistas := {}
 			for x in p.get("agenda", []):
 				var par := _clave_agenda(x)
-				if String(par[0]) != "":
-					idx[par[0]] = par[1]
-			if not idx.is_empty():
-				_agendas.append([String(p["id"]), idx])
+				if String(par[0]) == "" or vistas.has(par[0]):
+					continue  # como en postura_agenda, vale la primera mención de cada clave
+				vistas[par[0]] = true
+				if not _agendas.has(par[0]):
+					_agendas[par[0]] = []
+				_agendas[par[0]].append([String(p["id"]), int(par[1])])
 	return _agendas
 
 

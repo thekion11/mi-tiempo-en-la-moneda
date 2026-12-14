@@ -4,17 +4,19 @@ extends RefCounted
 ## su personalidad deben cambiar con lo que hacen en el juego»). Cada ministro del gabinete, asesor contratado y personaje del elenco
 ## ampliado tiene una ficha viva (lealtad, ambición, competencia, ideología y rasgo; base en FichasPersonajes), un ánimo («neutral»,
 ## «contento», «molesto», «preocupado»), una relación con el jugador y una memoria corta de tus decisiones que lo tocaron. Cada amanecer de
-## gobierno lee las acciones nuevas del registro (cartas de su área, delegaciones, leyes aprobadas o rechazadas, vetos, consultas,
-## presupuesto, escándalos, despidos de aliados, promesas cumplidas), aplica los hechos de leyes.json › personajes_profundidad › hechos
-## (multiplicados por su rasgo), deriva la lealtad hacia lo que dicta tu ideología frente a la suya y abre arcos cortos (ArcosPersonajes).
+## gobierno lee (cada lectura_semanas) las acciones nuevas del registro (cartas de su área, delegaciones, leyes aprobadas o rechazadas, vetos,
+## consultas, presupuesto, escándalos, despidos de aliados, promesas cumplidas) y aplica los hechos de leyes.json › personajes_profundidad ›
+## hechos (multiplicados por su rasgo; los cotidianos, juntos en el pase); cada pase_semanas deriva la lealtad hacia lo que dicta tu
+## ideología frente a la suya (DerivaPersonajes) y busca arcos cortos (ArcosPersonajes).
 ## Estado: estado.extra["personajes"][id] = {animo, relacion, memoria: [{semana, tipo, ref}], lealtad, ambicion, competencia, ideologia,
 ## rasgo, humor, arco, exitos[, fuera, herida]} (la clave «animo» la lee el retrato para elegir la cara) y estado.extra["personajes_arcos"]
-## (cursor del registro, arco pendiente y arcos ya vividos). Sin RNG del motor: los sorteos de los arcos usan Huella.fnv32 de la semilla.
+## (cursor del registro, arco pendiente, arcos ya vividos y hechos cotidianos por aplicar). Sin RNG del motor: los sorteos de los arcos usan Huella.fnv32 de la semilla.
 
 const ANIMOS := ["neutral", "contento", "molesto", "preocupado"]
 
 var _ref: WeakRef
 var arcos: ArcosPersonajes
+var deriva: DerivaPersonajes
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -23,6 +25,7 @@ var m: MotorTurno:
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 	arcos = ArcosPersonajes.new(p_motor, self)
+	deriva = DerivaPersonajes.new(p_motor, self)
 
 
 var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
@@ -54,6 +57,7 @@ func activo() -> bool:
 
 const _NADA := {}  # valor por omisión de las búsquedas en caliente (un diccionario literal se crearía en cada llamada)
 const CLAVES := ["lealtad", "relacion", "ambicion", "competencia"]
+const _VACIO: Array = []
 
 
 func _todos() -> Dictionary:
@@ -64,21 +68,31 @@ func meta() -> Dictionary:
 	## Estado común (cursor del registro, arco pendiente, arcos vividos); lo crea si falta.
 	var e := (_ref.get_ref() as MotorTurno).estado
 	if not e.extra.has("personajes_arcos"):
-		e.extra["personajes_arcos"] = {"cursor": 0, "ult": -1000, "pend": {}, "vividos": {}, "prom": []}
+		e.extra["personajes_arcos"] = {"cursor": 0, "ult": -1000, "pend": {}, "vividos": {}, "prom": {}, "acum": {}}
 	return e.extra["personajes_arcos"]
 
 
+var _elenco: Array[String] = []
+var _elenco_firma: int = -1
+
+
 func elenco() -> Array[String]:
-	## Personajes en juego ahora: ministros del gabinete, asesores contratados y elenco ampliado (en ese orden, sin repetir).
+	## Personajes en juego ahora: ministros del gabinete, asesores contratados y elenco ampliado (en ese orden, sin repetir). Se rearma
+	## solo si cambió el gabinete o los asesores (no modificar la lista devuelta).
 	var _m: MotorTurno = _ref.get_ref()
+	var firma := hash([_m.estado.gabinete, _m.estado.asesores])
+	if firma == _elenco_firma:
+		return _elenco
+	_elenco_firma = firma
 	var res: Array[String] = []
-	res.append_array(_m.estado.gabinete)
-	for a in _m.estado.asesores:
-		if not res.has(a):
-			res.append(a)
-	for p in FichasPersonajes.ampliado():
-		if not res.has(String(p["id"])):
-			res.append(String(p["id"]))
+	var ya := {}
+	for lista in [_m.estado.gabinete, _m.estado.asesores, FichasPersonajes.ampliado()]:
+		for x in lista:
+			var id := String(x["id"]) if x is Dictionary else String(x)
+			if not ya.has(id):
+				ya[id] = true
+				res.append(id)
+	_elenco = res
 	return res
 
 
@@ -134,60 +148,123 @@ func memoria(id: String) -> Array:
 	return estado_de(id).get("memoria", [])
 
 
-func _mult(st: Dictionary, delta: float, clave: String) -> float:
-	var r: Dictionary = _r.get(st["rasgo"], _NADA)
-	if clave == "humor":
-		return delta * float(r.get("humor", 1.0))
-	return delta * float(r.get("pos" if delta >= 0.0 else "neg", 1.0))
-
-
 func hecho(id: String, tipo: String, ref: String = "", recordar := true, veces: float = 1.0) -> void:
 	## Aplica un hecho de leyes.json › personajes_profundidad › hechos al personaje (con los multiplicadores de su rasgo; `veces` lo
-	## repite: varias cartas de su área en la misma semana), lo anota en su memoria y recalcula su ánimo. Lo usan el amanecer (acciones del
-	## registro) y los arcos (decisiones del jugador).
+	## repite: varias cartas de su área en la misma semana), lo anota en su memoria y recalcula su ánimo. Lo usan los arcos (decisiones del
+	## jugador) y la salida de un ministro; la lectura del registro usa hechos(), que junta los de cada personaje.
+	hechos(id, [[tipo, veces, ref]], recordar)
+
+
+var _vec: Dictionary = {}  # rasgo -> {tipo de hecho -> [lealtad, relación, ambición, competencia, humor, éxito] ya con los multiplicadores}
+
+
+func _vector(rasgo: Variant, tipo: Variant) -> PackedFloat64Array:
+	## Efecto de un hecho sobre un personaje de ese rasgo (se arma una vez por par: cada operación cuenta en el turno).
+	var por: Variant = _vec.get(rasgo)
+	if por == null:
+		por = {}
+		_vec[rasgo] = por
+	var v: Variant = por.get(tipo)
+	if v == null:
+		var h: Dictionary = _h.get(tipo, _NADA)
+		var r: Dictionary = _r.get(rasgo, _NADA)
+		v = PackedFloat64Array()
+		if not h.is_empty():
+			for k in CLAVES:
+				var dl := float(h.get(k, 0.0))
+				v.append(dl * float(r.get("pos" if dl >= 0.0 else "neg", 1.0)))
+			v.append(float(h.get("humor", 0.0)) * float(r.get("humor", 1.0)))
+			v.append(float(h.get("exito", 0.0)))
+		por[tipo] = v
+	return v
+
+
+func hechos(id: String, lista: Array, recordar := true) -> void:
+	## Varios hechos del mismo personaje de una vez ([[tipo, veces, referencia], …]): suma sus efectos (con su rasgo), anota cada uno en su
+	## memoria y, fuera de la lectura del amanecer, recalcula su ánimo.
 	if cfg().is_empty():
 		return
-	var h: Dictionary = _h.get(tipo, _NADA)
 	var st := estado_de(id, true)
-	if h.is_empty() or st.is_empty():
+	if st.is_empty() or not aplicar(st, lista, recordar):
 		return
 	_tocados[id] = true
-	var r: Dictionary = _r.get(st["rasgo"], _NADA)
-	var pos := float(r.get("pos", 1.0))
-	var neg := float(r.get("neg", 1.0))
-	for k in CLAVES:
-		var v: Variant = h.get(k)
-		if v != null:
-			var dl := float(v) * veces
-			st[k] = clampf(float(st[k]) + dl * (pos if dl >= 0.0 else neg), 0.0, 100.0)
-	var hv: Variant = h.get("humor")
-	if hv != null:
-		var hmax := float(_dv["humor_max"])
-		st["humor"] = clampf(float(st["humor"]) + float(hv) * veces * float(r.get("humor", 1.0)), -hmax, hmax)
-	if h.has("exito"):
-		st["exitos"] = int(st["exitos"]) + int(h["exito"])
-	if recordar:
-		recordar_en(st, tipo, ref)
 	if not _en_lote:
 		_senales((_ref.get_ref() as MotorTurno))
 		st["animo"] = animo_de(st, id)
 
 
+func aplicar(st: Dictionary, lista: Array, recordar: bool) -> bool:
+	## Suma a un estado los hechos de la lista y los anota en su memoria (sin recalcular el ánimo); false si ninguno tenía efecto.
+	var rasgo: Variant = st["rasgo"]
+	var le := 0.0
+	var re := 0.0
+	var am := 0.0
+	var co := 0.0
+	var hu := 0.0
+	var ex := 0.0
+	var algo := false
+	for x in lista:
+		var v := _vector(rasgo, x[0])
+		if v.is_empty():
+			continue
+		algo = true
+		var n := float(x[1])
+		le += v[0] * n
+		re += v[1] * n
+		am += v[2] * n
+		co += v[3] * n
+		hu += v[4] * n
+		ex += v[5] * n
+		if recordar:
+			recordar_en(st, String(x[0]), String(x[2]))
+	if not algo:
+		return false
+	st["lealtad"] = clampf(float(st["lealtad"]) + le, 0.0, 100.0)
+	st["relacion"] = clampf(float(st["relacion"]) + re, 0.0, 100.0)
+	st["ambicion"] = clampf(float(st["ambicion"]) + am, 0.0, 100.0)
+	st["competencia"] = clampf(float(st["competencia"]) + co, 0.0, 100.0)
+	if hu != 0.0:
+		var hmax := float(_dv["humor_max"])
+		st["humor"] = clampf(float(st["humor"]) + hu, -hmax, hmax)
+	if ex != 0.0:
+		st["exitos"] = int(st["exitos"]) + roundi(ex)
+	return true
+
+
+var _menores: Dictionary = {}  # memoria › menores como conjunto (se arma con la sección)
+var _acumulados: Dictionary = {}
+
+
+func acumulados() -> Dictionary:
+	## leyes.json › personajes_profundidad › acumulados como conjunto: hechos cotidianos que la lectura guarda en meta › acum y DerivaPersonajes.pase aplica.
+	if _acumulados.is_empty():
+		for t in cfg().get("acumulados", []):
+			_acumulados[t] = true
+	return _acumulados
+
+
 func recordar_en(st: Dictionary, tipo: String, ref: String) -> void:
 	## Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
 	var mc: Dictionary = _cfg_c["memoria"]
+	if _menores.is_empty():
+		for t in mc["menores"]:
+			_menores[t] = true
 	var sem := _sem if _en_lote else (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var mem: Array = st["memoria"]
-	var menores: Array = mc["menores"]
-	if menores.has(tipo) and not mem.is_empty() and String(mem[mem.size() - 1]["tipo"]) == tipo:
+	var n := mem.size()
+	if n > 0 and mem[n - 1]["tipo"] == tipo and _menores.has(tipo):
 		mem.pop_back()  # lo cotidiano (una carta más de su área) reemplaza al recuerdo igual de la semana anterior: no desplaza lo importante
-	while not mem.is_empty() and sem - int(mem[0]["semana"]) > int(mc["olvido_semanas"]):
-		mem.pop_front()
-	if mem.size() >= int(mc["max"]):
+		n -= 1
+	if n > 0 and sem - int(mem[0]["semana"]) > int(mc["olvido_semanas"]):
+		var olvido := int(mc["olvido_semanas"])
+		while not mem.is_empty() and sem - int(mem[0]["semana"]) > olvido:
+			mem.pop_front()
+		n = mem.size()
+	if n >= int(mc["max"]):
 		var k := 0  # se olvida primero lo cotidiano más viejo; si todo es importante, lo más viejo
-		while k < mem.size() and not menores.has(String(mem[k]["tipo"])):
+		while k < n and not _menores.has(mem[k]["tipo"]):
 			k += 1
-		mem.remove_at(k if k < mem.size() else 0)
+		mem.remove_at(k if k < n else 0)
 	mem.append({"semana": sem, "tipo": tipo, "ref": ref})
 
 
@@ -213,23 +290,28 @@ func animo_de(st: Dictionary, id: String) -> String:
 
 # ---------------------------------------------------------------- amanecer
 func amanecer() -> void:
-	## Cada `pase_semanas` semanas (por costo: la deriva es lenta) primero deriva lealtad, relación, ambición, competencia y humor de
-	## todo el elenco; cada semana lee después las acciones nuevas del registro (así un hecho reciente pesa entero en el ánimo) y fija el
-	## ánimo de quienes tocó; al final vence el arco abierto si pasó su plazo y, en las semanas de pase, busca uno nuevo.
+	## Por costo (cada operación cuenta en el turno): cada `pase_semanas` semanas primero deriva lealtad, relación, ambición, competencia y
+	## humor de todo el elenco y aplica los hechos cotidianos guardados; cada `lectura_semanas` (y en el pase) lee después las acciones
+	## nuevas del registro, juntas por personaje y hecho (así un hecho reciente pesa entero en el ánimo), y fija el ánimo de quienes tocó;
+	## cada semana vence el arco abierto si pasó su plazo y, en las semanas de pase, busca uno nuevo.
 	var _m: MotorTurno = _ref.get_ref()
 	if not activo() or _m.estado.etapa != "gobierno":
 		return
+	if _elenco_firma != hash([_m.estado.gabinete, _m.estado.asesores]):
+		for id in elenco():  # quien llega al gabinete o al equipo tiene ficha viva (y ánimo) desde su primera semana
+			estado_de(id, true)
 	_senales(_m)
 	var n := int(_cfg_c["pase_semanas"])
 	var pase := _m.estado.turno_actual % n == 0
 	if pase:
-		_semana(_m, n)
+		deriva.pase(_m, n)
 	else:
 		_si_cambian_senales(_m)
 	_en_lote = true
 	_sem = _m.eventos.semana_abs()
 	_tocados = {}
-	HechosPersonajes.leer(self, _m)
+	if pase or _m.estado.turno_actual % int(_cfg_c["lectura_semanas"]) == 0:
+		HechosPersonajes.leer(self, _m, pase)
 	_en_lote = false
 	var todos := _todos()
 	for id in _tocados:
@@ -238,9 +320,23 @@ func amanecer() -> void:
 	arcos.amanecer(pase)
 
 
+var _senal_vista := [false, false, false]  # [ya comparada con el estado, crisis, sin caja] de la última revisión
+
+
+func fijar_senales() -> Array:
+	## Guarda en el estado las señales de la semana (crisis, sin caja) con que se calcula el ánimo y las devuelve.
+	var senal := [_crisis, _sin_caja]
+	meta()["senal"] = senal
+	_senal_vista = [true, _crisis, _sin_caja]
+	return senal
+
+
 func _si_cambian_senales(_m: MotorTurno) -> void:
 	## Si empezó o terminó una crisis (o la caja cruzó la zona crítica) desde el último cálculo, el ánimo de todos cambia ya, sin esperar
 	## al pase (las señales guardadas van en el estado, así el resultado no depende de cuándo se cargó la partida).
+	if _senal_vista[0] and _senal_vista[1] == _crisis and _senal_vista[2] == _sin_caja:
+		return
+	_senal_vista = [true, _crisis, _sin_caja]
 	var mt := meta()
 	var senal := [_crisis, _sin_caja]
 	if mt.get("senal", []) == senal:
@@ -254,6 +350,15 @@ func _si_cambian_senales(_m: MotorTurno) -> void:
 
 var _tocados: Dictionary = {}  # personajes con algún hecho en la lectura del registro en curso
 var _sem: int = 0  # semana de la lectura en curso (para la memoria)
+
+
+func tocar(id: String) -> void:
+	## Marca a un personaje para recalcular su ánimo al cerrar la lectura en curso (o ya, fuera de ella).
+	if _en_lote:
+		_tocados[id] = true
+	elif _todos().has(id):
+		_senales((_ref.get_ref() as MotorTurno))
+		_todos()[id]["animo"] = animo_de(_todos()[id], id)
 
 
 func salida(id: String, despedido: bool) -> void:
@@ -272,69 +377,6 @@ func salida(id: String, despedido: bool) -> void:
 		var bo := FichasPersonajes.base(_m, otro)
 		if otro != id and not bo.is_empty() and FichasPersonajes.aliados(b, bo, dist):
 			hecho(otro, "aliado_despedido", String(b["nombre"]))
-
-
-var _obj_firma: int = 0  # firma de tu ideología con que se calcularon _obj (lealtad objetivo de cada personaje): cambia muy poco
-var _obj: Dictionary = {}
-
-
-func _revisar_ideologia(_m: MotorTurno) -> void:
-	var firma := hash([_m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0)])
-	if firma != _obj_firma:
-		_obj_firma = firma
-		_obj = {}
-
-
-func _objetivo(_m: MotorTurno, id: String, b: Dictionary) -> float:
-	## Lealtad hacia la que tiende el personaje: su base más su afinidad con tu ideología (memoria por personaje mientras no cambie tu
-	## ideología; _revisar_ideologia la vacía si cambió).
-	var o: Variant = _obj.get(id)
-	if o == null:
-		var dmax := float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"])
-		o = clampf(float(b["lealtad"]) + float(cfg()["ficha"]["lealtad_por_afinidad"]) * (FichasPersonajes.afinidad(b["perfil"], _m.estado.partido, dmax) - 0.5) * 2.0, 0.0, 100.0)
-		_obj[id] = o
-	return float(o)
-
-
-static func _paso(k: float, n: int) -> float:
-	## Fracción que avanza en `n` semanas una deriva semanal de fracción `k`.
-	return 1.0 - pow(1.0 - k, n)
-
-
-func _semana(_m: MotorTurno, n: int) -> void:
-	## Pase de `n` semanas sobre todo el elenco (derivas semanales compuestas en n semanas).
-	meta()["senal"] = [_crisis, _sin_caja]
-	var dv := _dv
-	var k_leal := _paso(float(dv["lealtad_hacia_objetivo"]), n)
-	var k_rel := _paso(float(dv["relacion_hacia_lealtad"]), n)
-	var k_amb := _paso(float(dv["ambicion_hacia_base"]), n)
-	var k_comp := _paso(float(dv["competencia_hacia_base"]), n)
-	var decae := pow(float(dv["humor_decae"]), n)
-	var h_crisis := float(dv["humor_crisis"]) * n if _crisis else 0.0
-	var h_caja := float(dv["humor_sin_caja"]) * n if _sin_caja else 0.0
-	var hmax := float(dv["humor_max"])
-	_revisar_ideologia(_m)
-	var todos: Dictionary = _todos()
-	for id in elenco():
-		var st: Dictionary = todos[id] if todos.has(id) else estado_de(id, true)
-		if st.is_empty():
-			continue
-		if st.has("fuera"):
-			st.erase("fuera")
-		var b := FichasPersonajes.base(_m, id)
-		var leal := float(st["lealtad"])
-		leal += (_objetivo(_m, id, b) - leal) * k_leal
-		st["lealtad"] = leal
-		st["relacion"] = clampf(float(st["relacion"]) + (leal - float(st["relacion"])) * k_rel, 0.0, 100.0)
-		st["ambicion"] = float(st["ambicion"]) + (float(b["ambicion"]) - float(st["ambicion"])) * k_amb
-		st["competencia"] = float(st["competencia"]) + (float(b["competencia"]) - float(st["competencia"])) * k_comp
-		var hum := float(st["humor"]) * decae
-		if h_crisis != 0.0:
-			hum += _mult(st, h_crisis, "humor")
-		if h_caja != 0.0 and String(b["categoria"]) == "hacienda":
-			hum += _mult(st, h_caja, "humor")
-		st["humor"] = clampf(hum, -hmax, hmax)
-		st["animo"] = animo_de(st, id)
 
 
 # ---------------------------------------------------------------- eventos y decisiones (ArcosPersonajes)

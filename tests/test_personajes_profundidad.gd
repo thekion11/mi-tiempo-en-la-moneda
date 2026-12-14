@@ -73,7 +73,7 @@ func _veto(datos: Dictionary) -> void:
 	var antes := pr.ficha(id)
 	var r := mv.decidir("vetar")
 	_check(bool(r.get("ok", false)), "se puede vetar")
-	m.terminar_turno()
+	_avanzar(m, int(datos["leyes"]["personajes_profundidad"]["lectura_semanas"]))  # el registro se lee cada lectura_semanas
 	var despues := pr.ficha(id)
 	_check(float(despues["lealtad"]) < float(antes["lealtad"]), "el veto baja la lealtad (%.1f -> %.1f)" % [antes["lealtad"], despues["lealtad"]])
 	_check(float(despues["relacion"]) < float(antes["relacion"]), "el veto baja la relación (%.1f -> %.1f)" % [antes["relacion"], despues["relacion"]])
@@ -138,7 +138,7 @@ func _renuncia(datos: Dictionary) -> void:
 	_check(bool(r["ok"]) and not (r["renuncia"] as Dictionary).is_empty(), "aceptar la renuncia saca al ministro (asume otro)")
 	_check(not m.estado.gabinete.has(id) and m.gabinete.de_ministerio(slot) != "", "el cargo queda con otro ministro")
 	_check(not bool(m.eventos.decidir(String(ev["id"]), 0)["ok"]), "no se decide dos veces")
-	m.terminar_turno()
+	_avanzar(m, int(datos["leyes"]["personajes_profundidad"]["lectura_semanas"]))
 	_check(bool(m.mod.profundidad.estado_de(id).get("fuera", false)), "el ministro que se fue queda marcado fuera del gabinete")
 
 
@@ -160,13 +160,13 @@ func _traicion(datos: Dictionary) -> void:
 	st["rasgo"] = "filtrador"
 	var mt := m.mod.profundidad.meta()
 	var ev := {}
-	for _i in range(16):
-		st["lealtad"] = 25.0  # bajo el umbral de traición, sobre el de renuncia
+	for _i in range(64):  # se fija cada semana: la deriva del pase lo acerca a su lealtad de base
+		st["lealtad"] = 18.0  # bajo el umbral de traición (aun con la deriva de un pase), sobre el de renuncia
 		st["relacion"] = 40.0
 		st["ambicion"] = 90.0
 		mt["pend"] = {}
 		mt["ult"] = -1000
-		ev = _evento_arco(m, "traicion", 4)
+		ev = _evento_arco(m, "traicion", 1)
 		if not ev.is_empty():
 			break
 	_check(not ev.is_empty(), "un ministro filtrador, desleal y ambicioso termina filtrando (traición)")
@@ -214,7 +214,7 @@ func _ampliado(datos: Dictionary) -> void:
 		"lealtad": 5, "ambicion": 95, "competencia": 70, "ideologia": {"eco": 0.6, "inst": 0.2}, "agenda": [], "lineas": {"critica": ["Usted no escucha a nadie."]}}]
 	FichasPersonajes._ampliado_leido = true
 	FichasPersonajes._agendas_listas = false
-	FichasPersonajes._agendas = []
+	FichasPersonajes._agendas = {}
 	var m := _gobierno(datos, 41)
 	_avanzar(m, 20)
 	var f := m.mod.profundidad.ficha("opo_prueba")
@@ -225,4 +225,4 @@ func _ampliado(datos: Dictionary) -> void:
 	FichasPersonajes._ampliado = guardado
 	FichasPersonajes._ampliado_leido = leido
 	FichasPersonajes._agendas_listas = false
-	FichasPersonajes._agendas = []
+	FichasPersonajes._agendas = {}
