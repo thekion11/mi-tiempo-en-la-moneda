@@ -1,0 +1,1529 @@
+{
+ "nota": "Autoridades regionales FICTICIAS (gobernadores regionales electos según la Ley 21.073 y alcaldes de las comunas principales): nombres, partidos, rostros y obras pedidas son ilustrativos; no representan a autoridades reales. Los alcaldes con «elenco» toman nombre, rostro y frases de data/elenco_ampliado.json.",
+ "gobernadores": [
+  {
+   "id": "gob_arica_t",
+   "region": "arica",
+   "nombre": "Ximena Choque Villanueva",
+   "partido": "territorios_verdes",
+   "temperamento": "dialogante",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "morena",
+    "lentes": true,
+    "barba": "no",
+    "edad": 47,
+    "rasgo_visual": "aguayo sobre los hombros",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_arica_r",
+   "region": "arica",
+   "nombre": "Gonzalo Ticona Bravo",
+   "partido": "frente_tradicion",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 55,
+    "rasgo_visual": "chaqueta de cuero",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_tarapaca_t",
+   "region": "tarapaca",
+   "nombre": "Rubén Olivares Castro",
+   "partido": "sociedad_abierta",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "media",
+    "lentes": true,
+    "barba": "no",
+    "edad": 58,
+    "rasgo_visual": "carpeta de planos",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_tarapaca_r",
+   "region": "tarapaca",
+   "nombre": "Macarena Zepeda Luna",
+   "partido": "laborismo_austral",
+   "temperamento": "dialogante",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 41,
+    "rasgo_visual": "pañuelo de colores",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_antofagasta_t",
+   "region": "antofagasta",
+   "nombre": "Patricio Lemus Ortega",
+   "partido": "plataforma_voz",
+   "temperamento": "caudillo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 52,
+    "rasgo_visual": "casco minero bajo el brazo",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_antofagasta_r",
+   "region": "antofagasta",
+   "nombre": "Carolina Ahumada Rivera",
+   "partido": "compromiso_civico",
+   "temperamento": "tecnico",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 46,
+    "rasgo_visual": "chaqueta de ingeniera",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_atacama_t",
+   "region": "atacama",
+   "nombre": "Viviana Cortés Arancibia",
+   "partido": "convergencia_progresista",
+   "temperamento": "combativo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 50,
+    "rasgo_visual": "chal de lana",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_atacama_r",
+   "region": "atacama",
+   "nombre": "Héctor Valenzuela Tirado",
+   "partido": "vanguardia_civica",
+   "temperamento": "tecnico",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 60,
+    "rasgo_visual": "corbata y casco de faena",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_coquimbo_t",
+   "region": "coquimbo",
+   "nombre": "Esteban Marín Cifuentes",
+   "partido": "gremio_solidario",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "corta",
+    "edad": 54,
+    "rasgo_visual": "chaleco de campo",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_coquimbo_r",
+   "region": "coquimbo",
+   "nombre": "Daniela Toro Aguirre",
+   "partido": "horizonte_comun",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "rizado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 38,
+    "rasgo_visual": "polerón con capucha",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_valparaiso_t",
+   "region": "valparaiso",
+   "nombre": "Francisca Leiva Saavedra",
+   "partido": "horizonte_comun",
+   "temperamento": "combativo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 43,
+    "rasgo_visual": "bufanda porteña",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_valparaiso_r",
+   "region": "valparaiso",
+   "nombre": "Andrés Bustamante Hurtado",
+   "partido": "frente_tradicion",
+   "temperamento": "caudillo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 61,
+    "rasgo_visual": "piocha y terno azul",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_metropolitana_t",
+   "region": "metropolitana",
+   "nombre": "Marcela Echeverría Prat",
+   "partido": "comunidad_solidaria",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 57,
+    "rasgo_visual": "tablet bajo el brazo",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_metropolitana_r",
+   "region": "metropolitana",
+   "nombre": "Joaquín Larraín Undurraga",
+   "partido": "liga_libertad",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 44,
+    "rasgo_visual": "camisa sin corbata",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_ohiggins_t",
+   "region": "ohiggins",
+   "nombre": "Luis Alberto Moya Fuentes",
+   "partido": "laborismo_austral",
+   "temperamento": "dialogante",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 63,
+    "rasgo_visual": "chupalla en la mano",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_ohiggins_r",
+   "region": "ohiggins",
+   "nombre": "Bernardita Correa Vial",
+   "partido": "concilio_familia",
+   "temperamento": "tecnico",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 49,
+    "rasgo_visual": "collar de perlas",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_maule_t",
+   "region": "maule",
+   "nombre": "Fernando Retamal Opazo",
+   "partido": "vanguardia_civica",
+   "temperamento": "caudillo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 56,
+    "rasgo_visual": "manta de huaso",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_maule_r",
+   "region": "maule",
+   "nombre": "Javiera Muñoz Herrera",
+   "partido": "convergencia_progresista",
+   "temperamento": "dialogante",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 40,
+    "rasgo_visual": "chaqueta de mezclilla",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_nuble_t",
+   "region": "nuble",
+   "nombre": "Cecilia Parra Riquelme",
+   "partido": "compromiso_civico",
+   "temperamento": "dialogante",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 52,
+    "rasgo_visual": "chal de Quinchamalí",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_nuble_r",
+   "region": "nuble",
+   "nombre": "Mauricio Contreras Lagos",
+   "partido": "frente_obrero_popular",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "rizado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "barba",
+    "edad": 47,
+    "rasgo_visual": "parka sindical",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_biobio_t",
+   "region": "biobio",
+   "nombre": "Rodrigo Saldías Manríquez",
+   "partido": "liga_laica",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 59,
+    "rasgo_visual": "casco de seguridad",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_biobio_r",
+   "region": "biobio",
+   "nombre": "Paulina Medina Godoy",
+   "partido": "gremio_solidario",
+   "temperamento": "caudillo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 51,
+    "rasgo_visual": "chaqueta roja",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_araucania_t",
+   "region": "araucania",
+   "nombre": "Jaime Huenchullán Soto",
+   "partido": "territorios_verdes",
+   "temperamento": "dialogante",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 48,
+    "rasgo_visual": "trarilonco y chaqueta",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_araucania_r",
+   "region": "araucania",
+   "nombre": "Verónica Schmidt Kramer",
+   "partido": "frente_tradicion",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 53,
+    "rasgo_visual": "botas de campo",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_losrios_t",
+   "region": "losrios",
+   "nombre": "Andrea Navarro Solís",
+   "partido": "liga_laica",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 45,
+    "rasgo_visual": "impermeable verde",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_losrios_r",
+   "region": "losrios",
+   "nombre": "Cristián Ojeda Barría",
+   "partido": "vanguardia_civica",
+   "temperamento": "caudillo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 50,
+    "rasgo_visual": "chaleco de lana",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_loslagos_t",
+   "region": "loslagos",
+   "nombre": "Hugo Barrientos Alvarado",
+   "partido": "plataforma_voz",
+   "temperamento": "caudillo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 62,
+    "rasgo_visual": "gorro de lana chilote",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_loslagos_r",
+   "region": "loslagos",
+   "nombre": "Soledad Gallardo Uribe",
+   "partido": "laborismo_austral",
+   "temperamento": "combativo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "media",
+    "lentes": true,
+    "barba": "no",
+    "edad": 44,
+    "rasgo_visual": "parka de pescadora",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_aysen_t",
+   "region": "aysen",
+   "nombre": "Mónica Vera Levicán",
+   "partido": "sociedad_abierta",
+   "temperamento": "combativo",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 42,
+    "rasgo_visual": "parka austral",
+    "fem": true
+   }
+  },
+  {
+   "id": "gob_aysen_r",
+   "region": "aysen",
+   "nombre": "Iván Mansilla Haro",
+   "partido": "compromiso_civico",
+   "temperamento": "tecnico",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "barba",
+    "edad": 55,
+    "rasgo_visual": "gorro de lana",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_magallanes_t",
+   "region": "magallanes",
+   "nombre": "Nicolás Bórquez Pivcevic",
+   "partido": "convergencia_progresista",
+   "temperamento": "tecnico",
+   "electo": 2024,
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "corta",
+    "edad": 49,
+    "rasgo_visual": "bufanda gruesa",
+    "fem": false
+   }
+  },
+  {
+   "id": "gob_magallanes_r",
+   "region": "magallanes",
+   "nombre": "Tamara Yurac Gómez",
+   "partido": "concilio_familia",
+   "temperamento": "caudillo",
+   "electo": 2028,
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 46,
+    "rasgo_visual": "abrigo largo",
+    "fem": true
+   }
+  }
+ ],
+ "alcaldes": [
+  {
+   "id": "alc_arica",
+   "region": "arica",
+   "comuna": "Arica",
+   "nombre": "Marta Quispe",
+   "partido": "territorios_verdes",
+   "temperamento": "dialogante",
+   "obra": "Costanera norte de Arica",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 51,
+    "rasgo_visual": "poncho de alpaca",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_putre",
+   "region": "arica",
+   "comuna": "Putre",
+   "nombre": "Óscar Mamani",
+   "partido": "sociedad_abierta",
+   "temperamento": "caudillo",
+   "obra": "Agua potable para Putre",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 58,
+    "rasgo_visual": "sombrero de ala ancha",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_iquique",
+   "region": "tarapaca",
+   "comuna": "Iquique",
+   "nombre": "Renato Ugarte",
+   "partido": "plataforma_voz",
+   "temperamento": "caudillo",
+   "obra": "Borde costero de Iquique",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 49,
+    "rasgo_visual": "camisa de equipo de básquetbol",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_alto_hospicio",
+   "region": "tarapaca",
+   "comuna": "Alto Hospicio",
+   "nombre": "Gloria Cayo",
+   "partido": "frente_obrero_popular",
+   "temperamento": "combativo",
+   "obra": "Hospital de Alto Hospicio ampliado",
+   "retrato": {
+    "pelo": "rizado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 44,
+    "rasgo_visual": "chaleco reflectante",
+    "fem": true
+   }
+  },
+  {
+   "id": "gajardo",
+   "region": "antofagasta",
+   "comuna": "Antofagasta",
+   "elenco": true,
+   "temperamento": "combativo",
+   "obra": "Plan de campamentos de Antofagasta"
+  },
+  {
+   "id": "alc_calama",
+   "region": "antofagasta",
+   "comuna": "Calama",
+   "nombre": "Hernán Tapia",
+   "partido": "gremio_solidario",
+   "temperamento": "caudillo",
+   "obra": "Hospital de Calama ampliado",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 53,
+    "rasgo_visual": "casco minero",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_copiapo",
+   "region": "atacama",
+   "comuna": "Copiapó",
+   "nombre": "Sergio Callejas",
+   "partido": "vanguardia_civica",
+   "temperamento": "tecnico",
+   "obra": "Desaladora para Copiapó",
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 60,
+    "rasgo_visual": "planos enrollados",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_vallenar",
+   "region": "atacama",
+   "comuna": "Vallenar",
+   "nombre": "Inés Araya",
+   "partido": "convergencia_progresista",
+   "temperamento": "dialogante",
+   "obra": "Canal de regadío de Vallenar",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 47,
+    "rasgo_visual": "chaleco de huerta",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_la_serena",
+   "region": "coquimbo",
+   "comuna": "La Serena",
+   "nombre": "Paula Rojo",
+   "partido": "compromiso_civico",
+   "temperamento": "tecnico",
+   "obra": "Colector de aguas lluvia de La Serena",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 50,
+    "rasgo_visual": "blazer claro",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_coquimbo",
+   "region": "coquimbo",
+   "comuna": "Coquimbo",
+   "nombre": "Julio Pizarro",
+   "partido": "horizonte_comun",
+   "temperamento": "combativo",
+   "obra": "Paseo y caleta de Coquimbo",
+   "retrato": {
+    "pelo": "rizado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "barba",
+    "edad": 39,
+    "rasgo_visual": "camiseta del equipo local",
+    "fem": false
+   }
+  },
+  {
+   "id": "rivas",
+   "region": "valparaiso",
+   "comuna": "Valparaíso",
+   "elenco": true,
+   "temperamento": "dialogante",
+   "obra": "Ascensores y plan de Valparaíso"
+  },
+  {
+   "id": "alc_vina_del_mar",
+   "region": "valparaiso",
+   "comuna": "Viña del Mar",
+   "nombre": "Tomás Lagarrigue",
+   "partido": "liga_libertad",
+   "temperamento": "tecnico",
+   "obra": "Borde costero de Viña del Mar",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 42,
+    "rasgo_visual": "lentes de sol y blazer",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_santiago",
+   "region": "metropolitana",
+   "comuna": "Santiago",
+   "nombre": "Elena Valdivieso",
+   "partido": "liga_laica",
+   "temperamento": "tecnico",
+   "obra": "Parque inundable en Santiago poniente",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 55,
+    "rasgo_visual": "carpeta del concejo",
+    "fem": true
+   }
+  },
+  {
+   "id": "bahamondes",
+   "region": "metropolitana",
+   "comuna": "Puente Alto",
+   "elenco": true,
+   "temperamento": "caudillo",
+   "obra": "Cesfam del sector sur de Puente Alto"
+  },
+  {
+   "id": "alc_rancagua",
+   "region": "ohiggins",
+   "comuna": "Rancagua",
+   "nombre": "Andrés Moraga",
+   "partido": "laborismo_austral",
+   "temperamento": "dialogante",
+   "obra": "Parque urbano de Rancagua",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 57,
+    "rasgo_visual": "chaqueta celeste",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_san_fernando",
+   "region": "ohiggins",
+   "comuna": "San Fernando",
+   "nombre": "Teresa Lizana",
+   "partido": "concilio_familia",
+   "temperamento": "tecnico",
+   "obra": "Hospital de San Fernando ampliado",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 61,
+    "rasgo_visual": "broche de flor",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_talca",
+   "region": "maule",
+   "comuna": "Talca",
+   "nombre": "Rodrigo Vergara",
+   "partido": "vanguardia_civica",
+   "temperamento": "caudillo",
+   "obra": "Terminal de buses de Talca",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 48,
+    "rasgo_visual": "chaqueta de cuero",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_curico",
+   "region": "maule",
+   "comuna": "Curicó",
+   "nombre": "Ana Mella",
+   "partido": "comunidad_solidaria",
+   "temperamento": "dialogante",
+   "obra": "Hospital de Curicó: segunda etapa",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 45,
+    "rasgo_visual": "delantal de feria",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_chillan",
+   "region": "nuble",
+   "comuna": "Chillán",
+   "nombre": "Patricia Fuentealba",
+   "partido": "compromiso_civico",
+   "temperamento": "dialogante",
+   "obra": "Colector de aguas lluvia de Chillán",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 54,
+    "rasgo_visual": "chal de lana",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_san_carlos",
+   "region": "nuble",
+   "comuna": "San Carlos",
+   "nombre": "Luis Venegas",
+   "partido": "frente_obrero_popular",
+   "temperamento": "combativo",
+   "obra": "Hospital de San Carlos",
+   "retrato": {
+    "pelo": "rapado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "barba",
+    "edad": 41,
+    "rasgo_visual": "chaqueta de trabajo",
+    "fem": false
+   }
+  },
+  {
+   "id": "sepulveda",
+   "region": "biobio",
+   "comuna": "Concepción",
+   "elenco": true,
+   "temperamento": "caudillo",
+   "obra": "Puente y tren para el Gran Concepción"
+  },
+  {
+   "id": "alc_los_angeles",
+   "region": "biobio",
+   "comuna": "Los Ángeles",
+   "nombre": "Carmen Jofré",
+   "partido": "gremio_solidario",
+   "temperamento": "tecnico",
+   "obra": "Hospital de Los Ángeles ampliado",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 52,
+    "rasgo_visual": "casco forestal",
+    "fem": true
+   }
+  },
+  {
+   "id": "catrileo",
+   "region": "araucania",
+   "comuna": "Temuco",
+   "elenco": true,
+   "temperamento": "dialogante",
+   "obra": "Caminos rurales y agua potable rural"
+  },
+  {
+   "id": "alc_villarrica",
+   "region": "araucania",
+   "comuna": "Villarrica",
+   "nombre": "Diego Henríquez",
+   "partido": "sociedad_abierta",
+   "temperamento": "tecnico",
+   "obra": "Hospital de Villarrica",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 43,
+    "rasgo_visual": "chaqueta de montaña",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_valdivia",
+   "region": "losrios",
+   "comuna": "Valdivia",
+   "nombre": "Isabel Klein",
+   "partido": "liga_laica",
+   "temperamento": "dialogante",
+   "obra": "Nuevo puente urbano en Valdivia",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 49,
+    "rasgo_visual": "impermeable amarillo",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_la_union",
+   "region": "losrios",
+   "comuna": "La Unión",
+   "nombre": "Pedro Asenjo",
+   "partido": "vanguardia_civica",
+   "temperamento": "caudillo",
+   "obra": "Hospital de La Unión",
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 64,
+    "rasgo_visual": "chaleco de huaso",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_puerto_montt",
+   "region": "loslagos",
+   "comuna": "Puerto Montt",
+   "nombre": "Jorge Oyarzo",
+   "partido": "plataforma_voz",
+   "temperamento": "combativo",
+   "obra": "Costanera de Puerto Montt",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 50,
+    "rasgo_visual": "parka náutica",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_osorno",
+   "region": "loslagos",
+   "comuna": "Osorno",
+   "nombre": "Verónica Schulz",
+   "partido": "frente_tradicion",
+   "temperamento": "tecnico",
+   "obra": "Hospital de Osorno ampliado",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 56,
+    "rasgo_visual": "chaqueta de lana",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_coyhaique",
+   "region": "aysen",
+   "comuna": "Coyhaique",
+   "nombre": "Daniela Millar",
+   "partido": "territorios_verdes",
+   "temperamento": "combativo",
+   "obra": "Calefacción limpia para Coyhaique",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 40,
+    "rasgo_visual": "gorro de lana",
+    "fem": true
+   }
+  },
+  {
+   "id": "alc_aysen",
+   "region": "aysen",
+   "comuna": "Aysén",
+   "nombre": "Raúl Cárcamo",
+   "partido": "laborismo_austral",
+   "temperamento": "dialogante",
+   "obra": "Hospital de Puerto Aysén",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "barba",
+    "edad": 59,
+    "rasgo_visual": "botas de goma",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_punta_arenas",
+   "region": "magallanes",
+   "comuna": "Punta Arenas",
+   "nombre": "Claudio Ivelic",
+   "partido": "compromiso_civico",
+   "temperamento": "tecnico",
+   "obra": "Costanera del estrecho en Punta Arenas",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 53,
+    "rasgo_visual": "abrigo gris",
+    "fem": false
+   }
+  },
+  {
+   "id": "alc_puerto_natales",
+   "region": "magallanes",
+   "comuna": "Puerto Natales",
+   "nombre": "Sofía Vukasovic",
+   "partido": "convergencia_progresista",
+   "temperamento": "dialogante",
+   "obra": "Muelle multipropósito en Puerto Natales",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 44,
+    "rasgo_visual": "parka de guía",
+    "fem": true
+   }
+  }
+ ],
+ "regiones": {
+  "arica": {
+   "lugar": "Arica y Parinacota",
+   "cargo_de": "Arica y Parinacota",
+   "perfil": [
+    "frontera",
+    "agricultura",
+    "puertos"
+   ],
+   "obras": [
+    "Desaladora para el valle de Azapa",
+    "Terminal agropecuario de Arica"
+   ]
+  },
+  "tarapaca": {
+   "lugar": "Tarapacá",
+   "cargo_de": "Tarapacá",
+   "perfil": [
+    "mineria",
+    "puertos",
+    "frontera"
+   ],
+   "obras": [
+    "Segundo acceso a Alto Hospicio",
+    "Hospital de Alto Hospicio ampliado"
+   ]
+  },
+  "antofagasta": {
+   "lugar": "Antofagasta",
+   "cargo_de": "Antofagasta",
+   "perfil": [
+    "mineria",
+    "energia",
+    "puertos"
+   ],
+   "obras": [
+    "Hospital de Calama ampliado",
+    "Costanera sur de Antofagasta"
+   ]
+  },
+  "atacama": {
+   "lugar": "Atacama",
+   "cargo_de": "Atacama",
+   "perfil": [
+    "mineria",
+    "agricultura"
+   ],
+   "obras": [
+    "Embalse en el valle del Huasco",
+    "Desaladora para Copiapó"
+   ]
+  },
+  "coquimbo": {
+   "lugar": "Coquimbo",
+   "cargo_de": "Coquimbo",
+   "perfil": [
+    "mineria",
+    "agricultura",
+    "turismo"
+   ],
+   "obras": [
+    "Doble vía La Serena-Vallenar",
+    "Embalse en el valle del Elqui"
+   ]
+  },
+  "valparaiso": {
+   "lugar": "Valparaíso",
+   "cargo_de": "Valparaíso",
+   "perfil": [
+    "puertos",
+    "agricultura",
+    "industria"
+   ],
+   "obras": [
+    "Ascensores y plan de Valparaíso",
+    "Estudios del tren Valparaíso-Santiago"
+   ]
+  },
+  "metropolitana": {
+   "lugar": "la Región Metropolitana",
+   "cargo_de": "la Región Metropolitana",
+   "perfil": [
+    "servicios"
+   ],
+   "obras": [
+    "Cesfam del sector sur de Puente Alto",
+    "Parque inundable en Santiago poniente"
+   ]
+  },
+  "ohiggins": {
+   "lugar": "O'Higgins",
+   "cargo_de": "O'Higgins",
+   "perfil": [
+    "agricultura",
+    "mineria"
+   ],
+   "obras": [
+    "Hospital de Rancagua ampliado",
+    "Canal de riego para el secano"
+   ]
+  },
+  "maule": {
+   "lugar": "el Maule",
+   "cargo_de": "Maule",
+   "perfil": [
+    "agricultura",
+    "forestal"
+   ],
+   "obras": [
+    "Ruta costera del Maule",
+    "Hospital de Curicó: segunda etapa"
+   ]
+  },
+  "nuble": {
+   "lugar": "Ñuble",
+   "cargo_de": "Ñuble",
+   "perfil": [
+    "agricultura",
+    "forestal"
+   ],
+   "obras": [
+    "Obras de riego del embalse Punilla",
+    "Hospital de San Carlos"
+   ]
+  },
+  "biobio": {
+   "lugar": "el Biobío",
+   "cargo_de": "Biobío",
+   "perfil": [
+    "forestal",
+    "industria",
+    "puertos",
+    "energia"
+   ],
+   "obras": [
+    "Puente y tren para el Gran Concepción",
+    "Hospital de Los Ángeles ampliado"
+   ]
+  },
+  "araucania": {
+   "lugar": "La Araucanía",
+   "cargo_de": "La Araucanía",
+   "perfil": [
+    "forestal",
+    "agricultura",
+    "turismo"
+   ],
+   "obras": [
+    "Caminos rurales y agua potable rural",
+    "Hospital de Villarrica"
+   ]
+  },
+  "losrios": {
+   "lugar": "Los Ríos",
+   "cargo_de": "Los Ríos",
+   "perfil": [
+    "forestal",
+    "turismo"
+   ],
+   "obras": [
+    "Nuevo puente urbano en Valdivia",
+    "Hospital de La Unión"
+   ]
+  },
+  "loslagos": {
+   "lugar": "Los Lagos",
+   "cargo_de": "Los Lagos",
+   "perfil": [
+    "pesca",
+    "turismo"
+   ],
+   "obras": [
+    "Accesos al puente sobre el canal de Chacao",
+    "Hospital de Osorno ampliado"
+   ]
+  },
+  "aysen": {
+   "lugar": "Aysén",
+   "cargo_de": "Aysén",
+   "perfil": [
+    "pesca",
+    "turismo"
+   ],
+   "obras": [
+    "Pavimento de la Carretera Austral",
+    "Hospital de Puerto Aysén"
+   ]
+  },
+  "magallanes": {
+   "lugar": "Magallanes",
+   "cargo_de": "Magallanes y la Antártica Chilena",
+   "perfil": [
+    "energia",
+    "pesca",
+    "turismo"
+   ],
+   "obras": [
+    "Ruta a Puerto Natales mejorada",
+    "Muelle multipropósito en Puerto Natales"
+   ]
+  }
+ },
+ "lineas": {
+  "dialogante": {
+   "saludo": [
+    "Buenos días, Presidente. Vengo a conversar, que en {lugar} se avanza conversando.",
+    "Gracias por recibirme. Le traigo el saludo de {lugar} y una lista corta.",
+    "Presidente, partamos por lo que nos une, que es bastante.",
+    "Buenos días. En {lugar} queremos trabajar con usted, no contra usted."
+   ],
+   "apoyo": [
+    "En {lugar} se nota cuando el gobierno cumple. Gracias.",
+    "Así se trabaja: sentados a la mesa y con obras en terreno.",
+    "Lo digo en público: este gobierno se acordó de {lugar}.",
+    "Bien hecho, Presidente. La gente de {lugar} lo valora."
+   ],
+   "critica": [
+    "En {lugar} esperamos más, Presidente. Con respeto, pero esperamos más.",
+    "Las promesas llegan rápido; las obras, no tanto.",
+    "Me cuesta defenderlo en {lugar} cuando no hay respuestas.",
+    "No quiero pelear, pero la paciencia de {lugar} tiene un límite."
+   ],
+   "amenaza": [
+    "Si no hay respuesta, no voy a poder contener a la gente de {lugar}.",
+    "Hice todo lo posible por el diálogo. Ahora la calle va a hablar.",
+    "No me deje solo frente a los vecinos, Presidente.",
+    "Me cuesta decirlo, pero voy a acompañar la movilización."
+   ],
+   "pide": [
+    "Le traigo un proyecto para {lugar} que está listo para partir.",
+    "Una obra concreta y la anunciamos juntos en {lugar}.",
+    "La región pone parte; le pido que el gobierno ponga el resto.",
+    "Es una obra pequeña para Santiago y enorme para {lugar}."
+   ],
+   "negociacion": [
+    "Busquemos un punto medio: algo ahora y el resto el próximo año.",
+    "Armemos una mesa en {lugar} y salimos con un acuerdo.",
+    "Yo cedo en los plazos si usted cede en los recursos.",
+    "Firmemos un convenio y yo me encargo de explicarlo."
+   ]
+  },
+  "combativo": {
+   "saludo": [
+    "Presidente. Vengo directo, porque en {lugar} no tenemos tiempo que perder.",
+    "No le traigo flores. Le traigo el reclamo de {lugar}.",
+    "Buenos días. Seré breve y claro, como hablamos en {lugar}.",
+    "Aquí estoy, Presidente. Usted dirá si esto es una reunión o un trámite."
+   ],
+   "apoyo": [
+    "Esta vez cumplió. Lo reconozco, y eso que no me cuesta poco.",
+    "Bien. En {lugar} esto se celebra, pero seguimos atentos.",
+    "Lo apoyo en esto, y que conste que no es costumbre.",
+    "Así sí, Presidente. Siga así y nos vamos a entender."
+   ],
+   "critica": [
+    "Santiago decide y {lugar} paga la cuenta. Siempre igual.",
+    "Su gobierno se olvida de {lugar} cuando se apagan las cámaras.",
+    "Mucho anuncio y cero obras. Así no, Presidente.",
+    "La gente de {lugar} está cansada de esperar."
+   ],
+   "amenaza": [
+    "Si no hay respuesta, paramos la región. Así de simple.",
+    "Vamos a cortar la ruta y que se entere todo Chile.",
+    "No me pida calma, Presidente. Me pidieron eso hace un año.",
+    "Esta semana {lugar} sale a la calle, con o sin su permiso."
+   ],
+   "pide": [
+    "Necesitamos esta obra en {lugar} y la necesitamos este año.",
+    "No le pido un favor, le pido lo que nos corresponde.",
+    "Esta obra está atrasada hace diez años. Ponga la firma.",
+    "O financia esta obra o explica por qué {lugar} no importa."
+   ],
+   "negociacion": [
+    "Le acepto la mitad ahora si me firma la otra mitad hoy.",
+    "Pongamos plazos por escrito y le levanto la protesta.",
+    "No me gusta, pero lo puedo vender en {lugar}. Trato hecho.",
+    "Una mesa sí, pero con fecha de término."
+   ]
+  },
+  "tecnico": {
+   "saludo": [
+    "Buenos días. Traje los números de {lugar}; son claros.",
+    "Presidente, gracias. Tengo tres minutos de cifras y una propuesta.",
+    "Le dejo el informe de la región. Está todo en la página dos.",
+    "Buenos días. Vengo con un proyecto evaluado y su costo."
+   ],
+   "apoyo": [
+    "Los indicadores de {lugar} mejoran. Buen trabajo del gobierno.",
+    "La obra va en plazo y en presupuesto. Así da gusto.",
+    "Con esto, {lugar} sube en todos los indicadores. Gracias.",
+    "Bien ejecutado, Presidente. Lo voy a decir en el consejo regional."
+   ],
+   "critica": [
+    "Las cifras de {lugar} empeoran y no veo un plan.",
+    "El presupuesto regional se ejecuta tarde y mal.",
+    "Hay obras paradas en {lugar} por trámites de Santiago.",
+    "Sin recursos no hay gestión, Presidente. Es aritmética."
+   ],
+   "amenaza": [
+    "Voy a publicar las cifras de abandono de {lugar}. Todas.",
+    "El consejo regional va a rechazar el convenio si no hay cambios.",
+    "Me voy a sumar al reclamo. Los datos me respaldan.",
+    "No puedo seguir defendiendo números que no cuadran."
+   ],
+   "pide": [
+    "El proyecto para {lugar} tiene evaluación social aprobada. Falta financiarlo.",
+    "Con este monto partimos en seis meses. Lo tengo calculado.",
+    "Es la obra con mejor rentabilidad social de {lugar}.",
+    "Le propongo financiarla en dos etapas; el informe está listo."
+   ],
+   "negociacion": [
+    "Hagámoslo por etapas, con hitos medibles.",
+    "Cofinanciamos con el fondo regional si usted pone el resto.",
+    "Un convenio de programación a tres años y lo firmo hoy.",
+    "Le acepto el plazo si me asegura el flujo de caja."
+   ]
+  },
+  "caudillo": {
+   "saludo": [
+    "¡Presidente! En {lugar} lo esperan con asado, no se me haga el difícil.",
+    "Buenos días. Vengo en nombre de toda la gente de {lugar}, que es mucha.",
+    "Aquí me tiene. Usted sabe que en {lugar} mando yo, ¿no?",
+    "Presidente, un abrazo. Ahora, hablemos de lo nuestro."
+   ],
+   "apoyo": [
+    "¡Eso es, Presidente! En {lugar} se lo vamos a agradecer en grande.",
+    "Lo voy a decir en cada radio de {lugar}: este gobierno cumplió.",
+    "Así me gusta. Usted y yo vamos a hacer historia en {lugar}.",
+    "La gente de {lugar} no olvida a quien la ayuda."
+   ],
+   "critica": [
+    "En {lugar} ya preguntan si usted sabe dónde queda.",
+    "Yo lo apoyé y ahora me deja mal parado con mi gente.",
+    "Así no se trata a {lugar}, Presidente.",
+    "Me prometieron mucho y me cumplieron poco."
+   ],
+   "amenaza": [
+    "Si no hay respuesta, yo mismo encabezo la marcha.",
+    "Le voy a llenar la plaza de {lugar} con gente enojada.",
+    "Acuérdese de que en {lugar} la gente me sigue a mí.",
+    "Voy a ir a todos los matinales a contar cómo nos tratan."
+   ],
+   "pide": [
+    "Necesito esta obra para {lugar}. Se la debo a mi gente.",
+    "Firme esta obra y le pongo su nombre a la placa. Bueno, casi.",
+    "Es la obra que pide la gente de {lugar}. No me puede decir que no.",
+    "Deme esta obra y en {lugar} no lo vamos a olvidar en las elecciones."
+   ],
+   "negociacion": [
+    "Hagamos un trato de caballeros: usted pone la plata y yo la gente.",
+    "Le acepto la mitad si viene a inaugurar conmigo.",
+    "Si me da esto, yo le calmo la región. Palabra.",
+    "Firmemos aquí mismo y lo anunciamos juntos."
+   ]
+  }
+ },
+ "textos": {
+  "temperamentos": {
+   "dialogante": "Dialogante",
+   "combativo": "Combativo",
+   "tecnico": "Técnico",
+   "caudillo": "Caudillo"
+  },
+  "cargo_gobernador": "Gobernador regional de {region}",
+  "cargo_gobernadora": "Gobernadora regional de {region}",
+  "cargo_alcalde": "Alcalde de {comuna}",
+  "cargo_alcaldesa": "Alcaldesa de {comuna}",
+  "pedido": {
+   "titulo": "{nombre} pide una obra",
+   "descripcion": "Pide «{obra}». Aprobarla suma esa obra en la región (cofinanciada avanza más lento); postergarla enfría la relación.",
+   "opciones": {
+    "aprobar": "Aprobar la obra completa",
+    "cofinanciar": "Cofinanciar con la región",
+    "postergar": "Ahora no: postergar el pedido"
+   }
+  },
+  "protesta_gob": {
+   "titulo": "Paro regional en {lugar}",
+   "descripcion": "{nombre} encabeza un paro regional: la relación con el gobierno tocó fondo y la región se siente abandonada.",
+   "opciones": {
+    "negociar": "Negociar un plan para la región",
+    "mesa": "Instalar una mesa técnica",
+    "firme": "Mantener la postura"
+   }
+  },
+  "protesta_alc": {
+   "titulo": "Toma y marcha en {lugar}",
+   "descripcion": "{nombre} encabeza una marcha de vecinos y la toma de un acceso: reclama que el gobierno abandonó la comuna.",
+   "opciones": {
+    "negociar": "Negociar con los vecinos",
+    "mesa": "Instalar una mesa técnica",
+    "firme": "Mantener la postura"
+   }
+  },
+  "apoyo": {
+   "titulo": "{nombre} respalda al gobierno",
+   "descripcion": "La autoridad de {lugar} sale a defender tus políticas en la prensa regional: la relación pasa por su mejor momento."
+  },
+  "crisis": [
+   {
+    "clave": "escasez_hidrica",
+    "titulo": "Escasez hídrica en {lugar}",
+    "descripcion": "Los pozos se secan y {nombre} exige decretar zona de escasez: acusa que el gobierno llegó tarde.",
+    "opciones": {
+     "decreto": "Decretar escasez y enviar aljibes",
+     "riego": "Adelantar obras de riego",
+     "esperar": "Esperar las lluvias"
+    }
+   },
+   {
+    "clave": "paro_portuario",
+    "titulo": "Paro portuario en {lugar}",
+    "descripcion": "Los trabajadores portuarios paralizan los muelles y {nombre} los respalda: reclama inversión y empleo para la región.",
+    "opciones": {
+     "mesa": "Mesa con portuarios y la región",
+     "bono": "Bono y plan de empleo",
+     "firme": "No negociar con el puerto tomado"
+    }
+   },
+   {
+    "clave": "costo_austral",
+    "titulo": "Movimiento social en {lugar}",
+    "descripcion": "Barricadas por el costo de la vida y del combustible: {nombre} encabeza el reclamo por el aislamiento de la región.",
+    "opciones": {
+     "subsidio": "Subsidio al combustible austral",
+     "mesa": "Mesa social en la región",
+     "firme": "Despejar las rutas"
+    }
+   },
+   {
+    "clave": "zona_saturada",
+    "titulo": "Contaminación industrial en {lugar}",
+    "descripcion": "Escolares intoxicados cerca del parque industrial y {nombre} acusa abandono: exige cerrar las fuentes de contaminación.",
+    "opciones": {
+     "cierre": "Paralizar las fuentes contaminantes",
+     "plan": "Plan de descontaminación con plazos",
+     "estudio": "Encargar un estudio"
+    }
+   },
+   {
+    "clave": "temporal_aislamiento",
+    "titulo": "Temporal deja aisladas a comunas de {lugar}",
+    "descripcion": "Caminos cortados y comunas sin luz: {nombre} reclama que la ayuda no llega y que la región pide a gritos inversión.",
+    "opciones": {
+     "emergencia": "Desplegar la emergencia completa",
+     "fondo": "Fondo de reconstrucción regional",
+     "minimo": "Ayuda mínima por ahora"
+    }
+   }
+  ],
+  "nota_ui": "Gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios"
+ }
+}

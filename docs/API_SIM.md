@@ -1027,6 +1027,7 @@
 - `cargar(p_regiones: Array) -> void` — Carga las regiones y calcula los pesos por población.
 - `static sinc(e: Object) -> void` — Pone al día el diccionario de aprobación regional del estado `e` (lo llama su getter): vuelca lo que la Regiones enlazada tenga pendiente.
 - `existe(id: String) -> bool` — true si el id corresponde a una región.
+- `aprobacion_de(estado: EstadoSimulacion, id: String) -> float` — Aprobación vigente de una región (0 si no existe), leída del arreglo de trabajo: no vuelca ni invalida el diccionario del estado.
 - `refrescar_pisos() -> void` — Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
 - `piso_de(id: String) -> float` — Piso vigente de una región (al día con el estado); 0 si no existe.
 - `inicializar(estado: EstadoSimulacion, aprobacion: float, bastion: String, bono_bastion: float, variacion: float = 0.0) -> void` — Fija la aprobación regional inicial (bastión y variación determinista por semilla) y recalcula la nacional.
@@ -1092,3 +1093,40 @@
 
 - `static ruido(semilla: int, ciclo: int, ronda: int, id: String, r: float) -> float` — eps_i de una región: uniforme en [−r, r] y fijo para esa semilla, ciclo, vuelta y región.
 - `static calcular(regiones: Regiones, aprobacion_regional: Dictionary, desplazamiento: float, tope_min: float, tope_max: float, umbral: float, ruido_regional: float = 0.0, semilla: int = 0, ciclo: int = 1, ronda: int = 1, pisos: Dictionary = {}) -> Dictionary` — `desplazamiento` = choque nacional − penalización + efecto rival (el mismo para todas las regiones). Devuelve el voto nacional ponderado y el detalle por región.
+
+## `VozRegional` (`sim/voz_regional.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › regiones_voz ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Están encendidas las voces regionales (hay datos y sección activa en leyes.json)?
+- `cargar(p_datos: Variant) -> void` — Lee data/regiones_voz.json y arma las fichas por región (después de cargar el elenco ampliado, del que toma cinco alcaldes).
+- `st() -> Dictionary` — Estado guardado del módulo ({} hasta el primer pase de gobierno).
+- `autoridad(id: String) -> Dictionary` — Ficha de datos de una autoridad (gobernador o alcalde) por id; {} si no existe.
+- `gobernador(i: int) -> Dictionary` — Gobernador en ejercicio de la región i (titular o relevo).
+- `relacion(id: String) -> float` — Relación (0 a 100) de una autoridad con el gobierno; antes del primer pase, la de partida.
+- `base(f: Dictionary) -> float` — Relación de partida de una autoridad: afinidad ideológica de su partido con el tuyo, más el bono si su partido es de tu coalición.
+- `aliado(partido: String) -> bool` — ¿El partido es el tuyo o uno de tu coalición?
+- `sensibilidad(f: Dictionary) -> float` — Cuánto mueve el trato a la autoridad según su temperamento.
+- `animo(id: String) -> String` — Ánimo de la autoridad: «contento», «molesto», «preocupado» (aprobación de su región baja) o «neutral».
+- `amanecer() -> void` — Amanecer de gobierno: cada `cada_semanas` semanas, el pase (trato, deriva, efectos, declaraciones y candidatos a evento).
+- `cooperacion() -> Dictionary` — {región: fracción de velocidad extra de sus obras} (la lee MotorObras.avanzar; vacío antes del primer pase).
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): a lo más un evento de las voces regionales (ver VozRegionalEventos).
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a un evento de una autoridad regional (ids «vrg_», desde MotorEventos.decidir).
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «voz».
+- `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice la autoridad tras tu respuesta (mismo formato que AgendasElenco.reaccion; {} si no es un evento suyo).
+- `vista(region: String) -> Dictionary` — Solo salida, para la ficha de la región: {gobernador, alcaldes[], declaraciones[], lugar}; {} si la región no tiene voces.
+
+## `VozRegionalEventos` (`sim/voz_regional_eventos.gd`)
+
+- `static contraer(t: String) -> String` — «de el Maule» -> «del Maule», «a el Biobío» -> «al Biobío» (los lugares con artículo van dentro de frases hechas).
+- `lugar(i: int) -> String` — Cómo nombra la gente a la región i en una frase («el Maule», «la Región Metropolitana»).
+- `ficha(id: String) -> Dictionary` — {id, nombre, rol, grupo, retrato, temperamento, partido, lugar, region} para la interfaz.
+- `linea(id: String, situacion: String, sal: String) -> String` — Una línea del banco de la autoridad (su temperamento o, si es del elenco, sus propias frases), elegida con la semilla y `sal`.
+- `relevo(s: Dictionary) -> void` — Tras las regionales de la partida (estado.intermedias), el gobernador de cada región pasa a ser el de su bloque: con «oficialismo»
+- `declarar(s: Dictionary, ahora: int) -> void` — Cuando la relación de una autoridad cambió al menos `cambio_min` desde su última declaración, deja una nueva (apoyo o crítica).
+- `anotar(s: Dictionary, i: int, aut: String, situacion: String, ahora: int) -> void` — Agrega una declaración a la región i (las más recientes primero, hasta `max`).
+- `candidatos(s: Dictionary, ahora: int) -> void` — Cola de eventos posibles hasta el próximo pase: crisis, protestas, pedidos y respaldos, cada grupo del más urgente al menos.
+- `semana(ocurridos: Array) -> Array[Dictionary]` — A lo más un evento por semana desde la cola del pase (ver el encabezado). Vence la decisión pendiente si pasó su plazo.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al evento pendiente: aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+- `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice la autoridad tras tu respuesta (la última resuelta): {quien, cargo, grupo, retrato, personaje, texto, emocion, gesto}; {} si no.
+- `vista(region: String) -> Dictionary` — Para la ficha de la región: gobernador y alcaldes (ficha, relación, ánimo y lo que piden) y sus declaraciones recientes.

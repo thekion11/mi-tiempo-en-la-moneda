@@ -71,10 +71,15 @@ func _ready() -> void:
 	var gob := AlcaldiasTexto.gobernador(motor, region_id)  # mejora #137
 	if gob != "":
 		col.add_child(Tema.etiqueta(gob, 12, Tema.TEXTO_SUAVE))
-	var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
-	if nombres != "":
-		col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
-		col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
+	var voz := VozRegionUI.crear(motor, region_id)  # voces regionales (14-dic-2026): gobernador y alcaldes con cara, ánimo y declaraciones
+	if voz.get_child_count() > 0:
+		col.add_child(voz)
+	else:
+		var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
+		voz.queue_free()
+		if nombres != "":
+			col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
+			col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
 	if al_nacion.is_valid():
 		var nac := Tema.boton("Ver todo el país", Color("#0F3150"), Tema.TEXTO, 13, 48)

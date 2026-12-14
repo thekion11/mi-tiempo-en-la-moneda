@@ -91,6 +91,14 @@ func existe(id: String) -> bool:
 	return pesos.has(id)
 
 
+func aprobacion_de(estado: EstadoSimulacion, id: String) -> float:
+	## Aprobación vigente de una región (0 si no existe), leída del arreglo de trabajo: no vuelca ni invalida el diccionario del estado.
+	if not _vigente or estado.get_instance_id() != _e_id:
+		_enlazar(estado)
+	var i := _ids.find(id)
+	return _a[i] if i >= 0 else 0.0
+
+
 func refrescar_pisos() -> void:
 	## Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
 	if not proveedor_pisos.is_valid():

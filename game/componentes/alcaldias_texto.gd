@@ -36,20 +36,21 @@ static func gobernador(motor: MotorTurno, region_id: String) -> String:
 	return ""
 
 ## Lista de bots #8: alcaldes visibles sin pantalla nueva. Dos comunas reales por región (la capital regional y otra grande)
-## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo» y no afecta la simulación.
+## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo». Son los mismos de data/regiones_voz.json (voces
+## regionales, 14-dic-2026; cinco son del elenco ampliado): tests/test_regiones_voz.gd revisa que coincidan.
 const ALCALDES := {
 	"arica": [["Arica", "Marta Quispe"], ["Putre", "Óscar Mamani"]],
 	"tarapaca": [["Iquique", "Renato Ugarte"], ["Alto Hospicio", "Gloria Cayo"]],
-	"antofagasta": [["Antofagasta", "Lidia Barraza"], ["Calama", "Hernán Tapia"]],
+	"antofagasta": [["Antofagasta", "Karina Gajardo"], ["Calama", "Hernán Tapia"]],
 	"atacama": [["Copiapó", "Sergio Callejas"], ["Vallenar", "Inés Araya"]],
 	"coquimbo": [["La Serena", "Paula Rojo"], ["Coquimbo", "Julio Pizarro"]],
-	"valparaiso": [["Valparaíso", "Camila Orrego"], ["Viña del Mar", "Tomás Lagarrigue"]],
-	"metropolitana": [["Santiago", "Elena Valdivieso"], ["Puente Alto", "Mario Cifuentes"]],
+	"valparaiso": [["Valparaíso", "Leonardo Rivas"], ["Viña del Mar", "Tomás Lagarrigue"]],
+	"metropolitana": [["Santiago", "Elena Valdivieso"], ["Puente Alto", "Claudio Bahamondes"]],
 	"ohiggins": [["Rancagua", "Andrés Moraga"], ["San Fernando", "Teresa Lizana"]],
 	"maule": [["Talca", "Rodrigo Vergara"], ["Curicó", "Ana Mella"]],
-	"nuble": [["Chillán", "Patricia Sepúlveda"], ["San Carlos", "Luis Venegas"]],
-	"biobio": [["Concepción", "Felipe Jara"], ["Los Ángeles", "Carmen Sandoval"]],
-	"araucania": [["Temuco", "Rosa Painemal"], ["Villarrica", "Diego Henríquez"]],
+	"nuble": [["Chillán", "Patricia Fuentealba"], ["San Carlos", "Luis Venegas"]],
+	"biobio": [["Concepción", "Ricardo Sepúlveda"], ["Los Ángeles", "Carmen Jofré"]],
+	"araucania": [["Temuco", "Ana María Catrileo"], ["Villarrica", "Diego Henríquez"]],
 	"losrios": [["Valdivia", "Isabel Klein"], ["La Unión", "Pedro Asenjo"]],
 	"loslagos": [["Puerto Montt", "Jorge Oyarzo"], ["Osorno", "Verónica Schulz"]],
 	"aysen": [["Coyhaique", "Daniela Millar"], ["Aysén", "Raúl Cárcamo"]],
@@ -58,7 +59,7 @@ const ALCALDES := {
 
 
 static func alcaldes(region_id: String) -> String:
-	## «Alcaldes: Temuco, Rosa Painemal · Villarrica, Diego Henríquez»; vacío si la región no está. Los nombres son ficticios:
+	## «Alcaldes: Temuco, Ana María Catrileo · Villarrica, Diego Henríquez»; vacío si la región no está. Los nombres son ficticios:
 	## quien lo muestra agrega la nota al pie (FilasUI.nota, #196).
 	var partes: PackedStringArray = []
 	for par in ALCALDES.get(region_id, []):
