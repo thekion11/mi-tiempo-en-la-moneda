@@ -915,6 +915,7 @@
 - `inclinacion(id: String) -> float` — Inclinación ilustrativa de la región en el eje económico (-1 izquierda … 1 derecha), determinista por semilla. No representa datos reales.
 - `afinidad(id: String) -> float` — 0..1: qué tan cerca está la inclinación de la región del eje económico del partido (1 = misma posición).
 - `pisos() -> Dictionary` — Piso de aprobación y de voto por región (id -> puntos 0..100); sin partido o sin regiones, todos 0. El diccionario es de solo lectura (se reutiliza mientras no cambien sus entradas).
+- `cota_pisos() -> float` — Cifra que ningún piso regional supera (leyes.json › piso_ideologico.tope_region): Regiones no consulta los pisos mientras todas las regiones estén sobre ella.
 - `nacional() -> float` — Piso nacional: promedio de los pisos regionales ponderado por población.
 - `umbral_crisis(base: float) -> float` — Umbral de aprobación bajo el cual cuenta una semana de crisis: el de siempre, o `crisis_margen_sobre_piso` puntos sobre el piso nacional si eso es más (con un piso alto la aprobación no baja del piso, así que la crisis se mide sobre lo que hay encima).
 - `resumen() -> Dictionary` — Solo lectura para la interfaz: {nacional, voto_duro (= nacional), por_region: [{id, piso, afinidad}], frenado} (frenado = puntos de aprobación nacional que el piso evitó perder esta semana).
@@ -922,9 +923,10 @@
 ## `Regiones` (`sim/regiones.gd`)
 
 - `cargar(p_regiones: Array) -> void` — Carga las regiones y calcula los pesos por población.
+- `static sinc(e: Object) -> void` — Pone al día el diccionario de aprobación regional del estado `e` (lo llama su getter): vuelca lo que la Regiones enlazada tenga pendiente.
 - `existe(id: String) -> bool` — true si el id corresponde a una región.
 - `refrescar_pisos() -> void` — Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
-- `piso_de(id: String) -> float` — Piso vigente de una región (el último calculado); 0 si no existe.
+- `piso_de(id: String) -> float` — Piso vigente de una región (al día con el estado); 0 si no existe.
 - `inicializar(estado: EstadoSimulacion, aprobacion: float, bastion: String, bono_bastion: float, variacion: float = 0.0) -> void` — Fija la aprobación regional inicial (bastión y variación determinista por semilla) y recalcula la nacional.
 - `promedio(estado: EstadoSimulacion) -> float` — Aprobación nacional: promedio regional ponderado por población.
 - `mayor_potencial(estado: EstadoSimulacion, tope: float) -> String` — Región donde más rinde una jugada regional sin región elegida: la de mayor peso por aprobación que falta (población × (tope − aprobación)); desempata el primer id; "" si no hay regiones.

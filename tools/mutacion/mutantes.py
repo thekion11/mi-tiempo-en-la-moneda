@@ -13,7 +13,7 @@ MUTANTES = [
  ("M11", "sim/motor_coalicion.gd", 'c["satisfaccion"] = minf(100.0, float(c["satisfaccion"]) + float(_cfg()["bono_carta_afin"]))', 'c["satisfaccion"] = float(c["satisfaccion"]) + float(_cfg()["bono_carta_afin"])', "la satisfacción del aliado no tiene tope de 100"),
  ("M12", "sim/motor_mandato.gd", '+ _m.estado.ind("fiscal") * float(p["peso_fiscal"]) + _m.estado.ind("capital")', '+ _m.estado.ind("capital")', "el puntaje final ignora el indicador fiscal"),
  ("M13", "sim/motor_legal.gd", '"cae": rng.randf() >= p_exito', '"cae": rng.randf() < p_exito', "Tribunal Constitucional: cae con la probabilidad complementaria"),
- ("M14", "sim/regiones.gd", 'reg[id] = clampf(a + (ancla + sesgo - a) * tasa, 0.0, 100.0)', 'reg[id] = clampf(a + (ancla - sesgo - a) * tasa, 0.0, 100.0)', "el sesgo regional persistente tiene el signo invertido"),
+ ("M14", "sim/regiones.gd", 'var nuevo := clampf(a + (ancla + sesgo - a) * tasa, 0.0, 100.0)', 'var nuevo := clampf(a + (ancla - sesgo - a) * tasa, 0.0, 100.0)', "el sesgo regional persistente tiene el signo invertido"),
  ("M15", "sim/motor_coalicion.gd", 'est.internos_actual = maxi(0, est.internos_actual - int(cfg["penal_internos_malestar"]))', 'est.internos_actual = est.internos_actual - int(cfg["penal_internos_malestar"])', "los movimientos internos pueden quedar negativos"),
  ("M16", "sim/partida.gd", 'motor.buscar_meta(String(e["meta"]))', 'pass', "el replay ignora las entradas de tipo «meta»"),
  ("M17", "sim/encuestas.gd", 'snappedf(clampf(base + u * margen, 0.0, 100.0), 0.1)', 'snappedf(base + u * margen, 0.1)', "la intención de voto de la encuesta no se recorta a 0..100"),
@@ -207,10 +207,10 @@ MUTANTES += [
 
 # Piso ideológico (sim/piso_ideologico.gd) y luna de miel (sim/luna_de_miel.gd): los mata tests/fuzz_piso_luna.gd.
 MUTANTES += [
- ('PLP01', 'sim/regiones.gd', '\t\tif v < _p[i]:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)', '\t\tif false:', 'aplicar_delta ignora el piso ideológico'),
+ ('PLP01', 'sim/regiones.gd', '\t\t_p[i] = float(d.get(_ids[i], 0.0))', '\t\t_p[i] = 0.0', 'Regiones ignora el piso ideológico (aplicar_delta y la reversión)'),
  ('PLP02', 'sim/luna_de_miel.gd', '\tif s > n:\n\t\treturn 0.0', '\tif s >= n:\n\t\treturn 0.0', 'la luna de miel termina una semana antes (13 en vez de 14)'),
  ('PLP03', 'sim/voto_regional.gd', 'clampf(maxf(float(aprobacion_regional.get(id, 0.0)) + desplazamiento + eps, duro), tope_min, tope_max)', 'clampf(float(aprobacion_regional.get(id, 0.0)) + desplazamiento + eps, tope_min, tope_max)', 'el voto de una región puede bajar de su piso'),
  ('PLP04', 'sim/luna_de_miel.gd', '\treturn pow(float(n - (s - 1)) / float(n), float(c["exponente"])) * mult', '\treturn pow(float(n - (s - 1)) / float(n), float(c["exponente"]))', 'la luna de miel ignora la dificultad'),
- ('PLP05', 'sim/regiones.gd', 'estado.aprobacion_regional[id] = clampf(maxf(a + (b - a) * tasa, piso_de(String(id))), 0.0, 100.0)', 'estado.aprobacion_regional[id] = clampf(a + (b - a) * tasa, 0.0, 100.0)', 'la reversión a la base ignora el piso'),
+ ('PLP05', 'sim/regiones.gd', '_a[i] = clampf(maxf(a + (b - a) * tasa, _p[i]), 0.0, 100.0)', '_a[i] = clampf(a + (b - a) * tasa, 0.0, 100.0)', 'la reversión a la base ignora el piso'),
  ('PLP06', 'sim/luna_de_miel.gd', '\treturn pow(float(n - (s - 1)) / float(n)', '\treturn pow(float(n - s) / float(n)', 'la luna de miel parte un paso más abajo (no vale 1 en la semana 1)'),
 ]
