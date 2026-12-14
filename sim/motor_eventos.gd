@@ -17,6 +17,8 @@ var _por_id: Dictionary = {}  # índice del catálogo (se arma una vez; evita re
 var _por_etapa: Dictionary = {}  # etapa -> {"prog": [...], "alea": [...]}, en el orden del catálogo
 var _decisiones_alea: Array[String] = []  # ids de eventos aleatorios con opciones
 var _con_actor: Array[Dictionary] = []  # eventos que mueven la relación con un actor
+var _ca_ids := PackedStringArray()  # id de cada evento de _con_actor y la relación que da cada opción (se arman con el índice)
+var _ca_rel: Array[PackedFloat64Array] = []
 var _con_ventana: Array[Dictionary] = []  # eventos que abren una ventana de oportunidad (PR-07)
 var _ventana_cat: Dictionary = {}  # categoría -> eventos de _con_ventana de esa categoría, en el mismo orden (mult_ventana se consulta por cada carta)
 var _n_catalogo: int = -1
@@ -31,6 +33,8 @@ func _indice() -> void:
 	_por_etapa.clear()
 	_decisiones_alea.clear()
 	_con_actor.clear()
+	_ca_ids = PackedStringArray()
+	_ca_rel.clear()
 	_con_ventana.clear()
 	_ventana_cat.clear()
 	for evt in _m.catalogo_eventos:
@@ -43,6 +47,11 @@ func _indice() -> void:
 			_ventana_cat[vc].append(evt)
 		if evt.has("actor"):
 			_con_actor.append(evt)
+			_ca_ids.append(String(evt["id"]))
+			var rels := PackedFloat64Array()
+			for op in evt.get("opciones", []):
+				rels.append(float(op.get("relacion", 0)))
+			_ca_rel.append(rels)
 		var et := String(evt.get("etapa", "gobierno"))
 		if not _por_etapa.has(et):
 			var prog: Array[Dictionary] = []
@@ -362,12 +371,13 @@ func relaciones_actores() -> Array[Dictionary]:
 	var suma := {}
 	var nombres := {}
 	_indice()
-	for evt in _con_actor:
-		var eid := String(evt["id"])
-		if not _m.estado.decisiones.has(eid):
+	var dec: Dictionary = _m.estado.decisiones
+	for i in range(_ca_ids.size()):  # arrays paralelos de _con_actor: mismo orden y mismos valores que leer cada evento
+		var d: Variant = dec.get(_ca_ids[i])
+		if d == null:
 			continue
-		var a: Dictionary = evt["actor"]
-		suma[a["id"]] = float(suma.get(a["id"], 0.0)) + float(evt["opciones"][int(_m.estado.decisiones[eid])].get("relacion", 0))
+		var a: Dictionary = _con_actor[i]["actor"]
+		suma[a["id"]] = float(suma.get(a["id"], 0.0)) + _ca_rel[i][int(d)]
 		nombres[a["id"]] = String(a["nombre"])
 	var res: Array[Dictionary] = []
 	for id in suma.keys():

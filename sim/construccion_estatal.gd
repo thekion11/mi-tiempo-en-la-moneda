@@ -17,7 +17,12 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Configuración ({} si los datos no la traen).
-	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("obras", {})
+	if _cfg_c.is_empty():  # caché de la sección (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("obras", {})
+	return _cfg_c
+
+
+var _cfg_c: Dictionary = {}
 
 
 func bono() -> Dictionary:

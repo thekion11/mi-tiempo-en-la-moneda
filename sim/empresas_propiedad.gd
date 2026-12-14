@@ -27,7 +27,12 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Cifras de propiedad ({} si leyes.json no las trae).
-	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("propiedad", {})
+	if _cfg_c.is_empty():  # caché de la sección (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("propiedad", {})
+	return _cfg_c
+
+
+var _cfg_c: Dictionary = {}
 
 
 func _st() -> Dictionary:
@@ -276,10 +281,11 @@ func retiro_anual() -> void:
 	## V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
 	## de cada empresa con modelo aplica el retiro de su modelo. Sin empresas con modelo no hace nada (no crea estado).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	if not _m.estado.extra.has("empresas_prop") or (_st()["modelos"] as Dictionary).is_empty():
+	var st0: Variant = _m.estado.extra.get("empresas_prop")
+	if st0 == null or ((st0 as Dictionary).get("modelos", {}) as Dictionary).is_empty():  # = _st()["modelos"], sin armar la copia
 		return
 	var v: Dictionary = _m.mod.ley_presupuestos.ventana()
-	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or _st()["retiros"].has(str(int(v["anio"]))):
+	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or ((st0 as Dictionary).get("retiros", {}) as Dictionary).has(str(int(v["anio"]))):
 		return
 	var st := _st()
 	for id in st["modelos"].keys():

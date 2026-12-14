@@ -95,7 +95,9 @@ func mes_actual() -> int:
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
 	if total == _mes_dias and base == _mes_base:
 		return _mes_val  # misma fecha que la última consulta: no se vuelve a convertir
-	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00") + total * 86400
+	if base != _mes_base:
+		_mes_unix = Time.get_unix_time_from_datetime_string(base + "T00:00:00")  # leer la fecha base es lo caro: solo cuando cambia
+	var t := _mes_unix + total * 86400
 	_mes_base = base
 	_mes_dias = total
 	_mes_val = int(Time.get_datetime_dict_from_unix_time(t)["month"])
@@ -105,16 +107,21 @@ func mes_actual() -> int:
 var _mes_base: String = ""  # última fecha consultada en mes_actual (base y días) y su mes: solo una caché
 var _mes_dias: int = -1
 var _mes_val: int = 0
+var _mes_unix: int = 0  # fecha base de _mes_base en segundos
 
 
-func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
-	## Peso relativo ajustado por estación (`meses`) y por contexto (`contexto`: indicador bajo o alto → multiplicador).
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int, ind: Dictionary = {}) -> float:
+	## Peso relativo ajustado por estación (`meses`) y por contexto (`contexto`: indicador bajo o alto → multiplicador). `ind`: los indicadores (si no, los del estado).
 	var w := float(evt.get("peso_sorteo", 0.0))
 	if evt.has("meses"):
 		w *= float(cfg["estacion_en"]) if (evt["meses"] as Array).has(mes) else float(cfg["estacion_fuera"])
-	for c in evt.get("contexto", []):
-		var v := float(_m.estado.indicadores.get(String(c["ind"]), 0.0))
+	var ctx: Variant = evt.get("contexto")
+	if ctx == null:
+		return w
+	if ind.is_empty():
+		ind = (_ref.get_ref() as MotorTurno).estado.indicadores
+	for c in ctx:
+		var v := float(ind.get(String(c["ind"]), 0.0))
 		if (c.has("bajo") and v < float(c["bajo"])) or (c.has("alto") and v > float(c["alto"])):
 			w *= float(c["mult"])
 	return w
@@ -208,11 +215,13 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var pesos: PackedFloat64Array = []
 	var total := 0.0
 	var mes := 0  # se calcula solo si algún candidato depende de la estación
+	var uf := _ult_fam
+	var ind: Dictionary = _m.estado.indicadores
 	for i in range(ids.size()):
 		var t: Variant = oc.get(ids[i])
 		if t != null and ahora - int(t) < cd_evento:
 			continue
-		t = _ult_fam.get(fams[i])
+		t = uf.get(fams[i])
 		if t != null and ahora - int(t) < cd_familia:
 			continue
 		var f := flags[i]
@@ -224,7 +233,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if f & 2:
 			if mes == 0 and (pool[i] as Dictionary).has("meses"):
 				mes = mes_actual()
-			w = _peso_efectivo(pool[i], cfg, mes)
+			w = _peso_efectivo(pool[i], cfg, mes, ind)
 		cand.append(i)
 		pesos.append(w)
 		total += w

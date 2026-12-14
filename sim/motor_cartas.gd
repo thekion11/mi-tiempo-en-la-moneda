@@ -2,6 +2,7 @@ class_name MotorCartas
 extends RefCounted
 ## Pasos 4-6 y 7 (leyes): jugar cartas, delegar en ministros, Corrector de Realismo, propuestas del Comité y votación de proyectos.
 
+const _VACIO := {}
 var _esr: Dictionary = {}  # caché de indices.es_real (solo lectura, no cambia en la partida)
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
@@ -171,12 +172,14 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		if escala_caja < 1.0:
 			res["version_viable"] = escala_caja
 	_m.coalicion.carta_jugada(carta)
-	if bool(_m.catalogo_leyes["mano"]["continua"]):
+	var lm: Dictionary = _m.catalogo_leyes["mano"]
+	if bool(lm["continua"]):
 		if float(e.indicadores.get("fiscal", 0.0)) < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
 			_m.mazo.refiltrar_mano()
 		else:
-			_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
-	_m.mazo.reposicion()
+			_m.mazo.robar(int(lm["tamano"]))  # mano continua: entra otra carta al instante
+	if e.mano.is_empty():  # reposicion() no hace nada con cartas en la mano
+		_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
 	e.registrar_accion("carta", {"id": carta["id"], "costo": costo, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
@@ -296,11 +299,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
-	fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
+	if fx.motivos_activos:  # la causa solo se lee para anotar los motivos (al reproducir están apagados hasta el último cierre)
+		fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
 	for ef in carta["efectos"]:
-		if obra != null and ef["ind"] == "aprobacion":
+		var apr: bool = ef["ind"] == "aprobacion"
+		if obra != null and apr:
 			continue  # la aprobación de una obra llega con la inauguración
-		var mult := mult_pos if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		var mult := mult_pos if apr and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
 		fx.aplicar_efecto(ef, escala * mult * (opo.multiplicador(carta, ef) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	fx.causa_en_curso = ""
 	if obra != null:
@@ -314,7 +319,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
 	else:
 		_m.fx.marcar_cumplida(String(carta["id"]))
-	if _m.estado.etapa == "gobierno" and _m.mod.empresas.prop.sector_de_carta(String(carta["id"])) != "":
+	if _m.estado.etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
 		_m.estado.registrar_accion("empresa_por_ley", {"carta": carta["id"], "texto": _m.mod.empresas.prop.crear_por_ley(String(carta["id"]))}, true)  # §FB
 
 

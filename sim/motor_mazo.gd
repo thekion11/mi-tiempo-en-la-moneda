@@ -256,15 +256,16 @@ func refiltrar_mano() -> void:
 	## Tras cambiar el gabinete: las cartas que dejaron de estar disponibles vuelven al descarte y entran otras.
 	var e := _m.estado
 	var quedan: Array[Dictionary] = []
-	_m.gabinete.abrir_contexto()  # la disponibilidad no cambia mientras se revisa la mano y se roba: se calcula una vez
+	var gab := _m.gabinete
+	gab.abrir_contexto_m(_m)  # la disponibilidad no cambia mientras se revisa la mano y se roba: se calcula una vez
 	for c in e.mano:
-		if _m.gabinete.disponible(c):
+		if gab.disponible(c):
 			quedan.append(c)
 		else:
 			e.descarte.append(String(c["id"]))
 	e.mano = quedan
 	robar(int(_m.catalogo_leyes["mano"]["tamano"]))
-	_m.gabinete.cerrar_contexto()
+	gab.cerrar_contexto()
 
 
 func incorporar(ids: Array) -> Array[String]:
@@ -274,18 +275,25 @@ func incorporar(ids: Array) -> Array[String]:
 	var nuevas: Array[String] = []
 	if ids.is_empty():
 		return nuevas
-	_m.gabinete.abrir_contexto()  # incorporar no cambia la disponibilidad: categorías, año y fiscal se calculan una vez (§EX)
+	var gab := _m.gabinete
+	var por_id := _m._cartas_por_id
+	gab.abrir_contexto_m(_m)  # incorporar no cambia la disponibilidad: categorías, año y fiscal se calculan una vez (§EX)
 	for id in ids:
 		var sid := String(id)
-		if not _m._cartas_por_id.has(sid) or e.cartas_ejecutadas.has(sid) or not _m.gabinete.disponible(_m._cartas_por_id[sid]):
+		if not por_id.has(sid) or e.cartas_ejecutadas.has(sid) or not gab.disponible(por_id[sid]):
 			continue
-		if e.mano.any(func(c: Dictionary) -> bool: return c["id"] == sid):
+		var en_mano := false
+		for c in e.mano:  # = e.mano.any(...), sin armar una función por carta
+			if c["id"] == sid:
+				en_mano = true
+				break
+		if en_mano:
 			continue
 		e.mazo.erase(sid)
 		e.descarte.erase(sid)
 		e.mazo.append(sid)
 		nuevas.append(sid)
-	_m.gabinete.cerrar_contexto()
+	gab.cerrar_contexto()
 	return nuevas
 
 
@@ -297,26 +305,46 @@ func por_hecho(evt: Dictionary) -> String:
 	if cfg.is_empty() or _m.estado.etapa != "gobierno":
 		return ""
 	var eid := String(evt["id"])
-	var cats: Array = []
-	for palabra in cfg["por_palabra"].keys():
-		if eid.contains(String(palabra)):
-			cats.append_array(cfg["por_palabra"][palabra])
+	var cats: Array = _cats_hecho(cfg, eid)
 	if cats.is_empty():
 		return ""
-	_m.gabinete.abrir_contexto()
+	var gab := _m.gabinete
+	gab.abrir_contexto_m(_m)
 	var elegida := ""
-	for i in range(_m.estado.mazo.size() - 1, -1, -1):  # el tope del mazo es el final del arreglo
-		var cid := String(_m.estado.mazo[i])
-		var c: Variant = _m._cartas_por_id.get(cid, null)
-		if c != null and cats.has(String(c["categoria"])) and _m.gabinete.disponible(c):
+	var mazo := _m.estado.mazo
+	var por_id := _m._cartas_por_id
+	for i in range(mazo.size() - 1, -1, -1):  # el tope del mazo es el final del arreglo
+		var cid := String(mazo[i])
+		var c: Variant = por_id.get(cid, null)
+		if c != null and cats.has(String(c["categoria"])) and gab.disponible(c):
 			elegida = cid
 			break
-	_m.gabinete.cerrar_contexto()
+	gab.cerrar_contexto()
 	if elegida == "" or int(cfg.get("max_por_evento", 1)) <= 0:
 		return ""
 	incorporar([elegida])
 	_m.estado.registrar_accion("carta_por_hecho", {"evento": eid, "titulo_evento": String(evt.get("titulo", "")), "carta": elegida, "titulo": String(_m._cartas_por_id[elegida]["titulo"])}, true)
 	return elegida
+
+
+var _hc_de: Dictionary = {}  # hechos_cartas con que se armó _hc (caché por id de evento de sus categorías)
+var _hc: Dictionary = {}
+
+
+func _cats_hecho(cfg: Dictionary, eid: String) -> Array:
+	## Categorías ligadas a un hecho por las palabras de su id (leyes.json › hechos_cartas › por_palabra), en el orden de los datos.
+	if not is_same(cfg, _hc_de):
+		_hc_de = cfg
+		_hc = {}
+	var r: Variant = _hc.get(eid)
+	if r != null:
+		return r
+	var cats: Array = []
+	for palabra in cfg["por_palabra"].keys():
+		if eid.contains(String(palabra)):
+			cats.append_array(cfg["por_palabra"][palabra])
+	_hc[eid] = cats
+	return cats
 
 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:

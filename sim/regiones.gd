@@ -44,8 +44,12 @@ func refrescar_pisos() -> void:
 		_ult_pisos = {}
 		return
 	var d: Dictionary = proveedor_pisos.call()
-	if is_same(d, _ult_pisos):
-		return  # el proveedor devolvió el mismo diccionario (su caché no cambió): _p y piso_nacional ya están al día
+	if not is_same(d, _ult_pisos):
+		_tomar_pisos(d)
+
+
+func _tomar_pisos(d: Dictionary) -> void:
+	## Copia los pisos `d` a _p y recalcula el nacional (si el proveedor devolvió el mismo diccionario, ya están al día).
 	_ult_pisos = d
 	piso_nacional = 0.0
 	for i in range(_ids.size()):
@@ -103,37 +107,44 @@ func recalcular(estado: EstadoSimulacion) -> void:
 func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void:
 	## Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 	## Es lo más llamado de la simulación (cada cambio de aprobación): la región objetivo se busca una vez y el recorrido usa arrays paralelos.
-	if not proveedor_pisos.is_valid() or not is_same(proveedor_pisos.call(), _ult_pisos):
-		refrescar_pisos()  # solo si los pisos cambiaron (el proveedor guarda su resultado: la segunda consulta no recalcula, §EX)
+	if not proveedor_pisos.is_valid():
+		refrescar_pisos()
+	else:
+		var dp: Dictionary = proveedor_pisos.call()
+		if not is_same(dp, _ult_pisos):
+			_tomar_pisos(dp)  # solo si los pisos cambiaron (el proveedor guarda su resultado; una sola consulta, §EX)
 	var reg: Dictionary = estado.aprobacion_regional
 	var n := _ids.size()
 	if n == 0:
 		return
+	var ids := _ids  # locales: leer un campo del objeto en cada vuelta cuesta más
+	var pp := _p
+	var w := _w
 	var s := 0.0
 	var baja := delta < 0.0
 	if region == "":  # sin región objetivo (lo más común): el mismo delta para todas, sin comparar el índice en cada vuelta (§EX)
 		for i in n:
-			var id := _ids[i]
+			var id := ids[i]
 			var v := clampf(reg[id] + delta, 0.0, 100.0)  # clampf ya convierte a float (mismo valor que con float())
-			if v < _p[i]:
-				var p := _p[i]
-				piso_frenado += (p - v) * _w[i] if baja else 0.0
+			if v < pp[i]:
+				var p := pp[i]
+				piso_frenado += (p - v) * w[i] if baja else 0.0
 				v = p
 			reg[id] = v
-			s += v * _w[i]
+			s += v * w[i]
 		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
 		return
-	var ir := _ids.find(region)
+	var ir := ids.find(region)
 	var d_otras := delta * derrame
 	for i in n:
-		var id := _ids[i]
+		var id := ids[i]
 		var v := clampf(float(reg[id]) + (delta if i == ir else d_otras), 0.0, 100.0)
-		var p := _p[i]
+		var p := pp[i]
 		if v < p:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)
-			piso_frenado += (p - v) * _w[i] if baja else 0.0
+			piso_frenado += (p - v) * w[i] if baja else 0.0
 			v = p
 		reg[id] = v
-		s += v * _w[i]
+		s += v * w[i]
 	estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
 
 

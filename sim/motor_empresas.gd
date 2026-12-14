@@ -177,15 +177,20 @@ func estado_de(id: String) -> Dictionary:
 
 func multiplicador(id: String) -> float:
 	## 1 + capacidad ganada + efecto de la tarifa + efecto de la dotación + eficiencia del gerente (1 si no hubo acciones).
-	if not (_ref.get_ref() as MotorTurno).estado.extra.get("empresas", {}).has(id):
+	var g: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get("empresas", _VACIO).get(id)
+	if g == null:
 		return 1.0
 	var a := _acc()
-	var s := estado_de(id)
-	var mult := 1.0 + float(s["cap"]) + float(s["tarifa"]) * float(a["tarifa"]["resultado"])
-	mult += (1.0 - float(s["dot"])) / float(a["dotacion"]["paso"]) * float(a["dotacion"]["resultado_por_paso"])
-	if String(s["gerente"]) != "":
-		mult += float(a["nombrar"][String(s["gerente"])]["eficiencia"])
+	var s: Dictionary = g  # = estado_de(id), sin armar la copia: los campos que faltan valen lo mismo que en estado_de
+	var mult := 1.0 + float(s.get("cap", 0.0)) + float(s.get("tarifa", 0)) * float(a["tarifa"]["resultado"])
+	mult += (1.0 - float(s.get("dot", 1.0))) / float(a["dotacion"]["paso"]) * float(a["dotacion"]["resultado_por_paso"])
+	var ger := String(s.get("gerente", ""))
+	if ger != "":
+		mult += float(a["nombrar"][ger]["eficiencia"])
 	return mult
+
+
+const _VACIO := {}
 
 
 func buscar(id: String) -> Dictionary:
