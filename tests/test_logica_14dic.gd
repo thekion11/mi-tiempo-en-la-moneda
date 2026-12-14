@@ -2,6 +2,8 @@ extends SceneTree
 ## Auditoría de lógica (14-dic-2026): reglas que se contradecían.
 ## 1) El epílogo no contradice el tramo de legado: «El mandato del estadista» y «El presidente constructor» piden al menos un
 ##    «Gobierno correcto» (finales › tramo_min); antes salían junto a «Gobierno sin huella».
+## 2) «rival» (aprobación del gobierno rival) solo existe en la oposición: ninguna carta de gobierno lo mueve y la campaña de reelección
+##    tras tu propio gobierno no regala voto por un rival en 0.
 
 var _fallos := 0
 
@@ -50,8 +52,36 @@ func _epilogos(datos: Dictionary) -> void:
 	_check(not LegadoCarrera.alcanza({"resultado": "crisis", "puntaje": 999999}, "sin_huella", cfg), "un gobierno caído no alcanza ningún tramo")
 
 
+func _rival(datos: Dictionary) -> void:
+	for c in datos["cartas"]:
+		if String(c["categoria"]) == "oposicion":
+			continue
+		var partes: Array = [c["efectos"], c.get("riesgo", {}).get("efectos", []), c.get("diferido", {}).get("efectos", [])]
+		for p in partes:
+			for ef in p:
+				_check(String(ef["ind"]) != "rival", "la carta de gobierno %s mueve al rival (solo existe en la oposición)" % c["id"])
+	var opo: Dictionary = datos["leyes"]["oposicion"]
+	var m := Bots.partida_completa(datos, 1, "codicioso")
+	_check(m.estado.etapa == "fin_mandato", "el bot termina el mandato (%s)" % m.estado.etapa)
+	if m.estado.etapa != "fin_mandato":
+		return
+	m.estado.indicadores.erase("rival")
+	m.estado.cartas_ejecutadas["reforma_reeleccion"] = true
+	var r := m.continuar_carrera() if m.has_method("continuar_carrera") else m.mandato.continuar_carrera()
+	_check(bool(r["ok"]) and m.estado.etapa == "campana", "la reforma de reelección lleva a campaña")
+	_check(is_equal_approx(m.estado.ind("rival"), float(opo["rival_neutro"])), "en la reelección el rival queda neutro (%s)" % m.estado.ind("rival"))
+	var bono := float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - m.estado.ind("rival"))
+	_check(is_zero_approx(bono), "la reelección no regala votos por un gobierno rival que no existe (%s)" % bono)
+	var m2 := Bots.partida_completa(datos, 2, "codicioso")
+	if m2.estado.etapa == "fin_mandato":
+		m2.estado.cartas_ejecutadas.erase("reforma_reeleccion")
+		m2.mandato.continuar_carrera()
+		_check(m2.estado.etapa == "oposicion" and is_equal_approx(m2.estado.ind("rival"), float(opo["rival_inicial"])), "sin reforma, a la oposición con el rival de partida")
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_epilogos(datos)
+	_rival(datos)
 	print("test_logica_14dic: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)

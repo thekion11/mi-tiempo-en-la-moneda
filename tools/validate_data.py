@@ -173,6 +173,7 @@ def validar_cartas(cartas: list, ids_fuentes: set, tipos: set, props: set) -> No
         if c["abre_propuesta_comite"] and c["abre_propuesta_comite"] not in props:
             raise ValueError(f"{ctx}: propuesta inexistente")
         validar_disponibilidad(c, ctx)
+        if c["categoria"] != "oposicion" and any(ef["ind"] == "rival" for ef in c["efectos"] + c.get("riesgo", {}).get("efectos", []) + c.get("diferido", {}).get("efectos", [])): raise ValueError(f"{ctx}: el indicador 'rival' (gobierno rival) solo existe en la oposición")  # auditoría 14-dic-2026
         corr = c["corrector"]
         if corr and corr["meta"] <= 0:
             raise ValueError(f"{ctx}: meta del corrector debe ser positiva")

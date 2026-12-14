@@ -234,6 +234,7 @@ func caducar_tramites() -> void:
 func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado
+	var previa := e.etapa
 	e.dias_carrera += dias_cerrados
 	e.ciclo += 1
 	e.etapa = etapa
@@ -264,6 +265,8 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 		_m.regiones.inicializar(e, e.ind("aprobacion"), String(e.partido.get("region_bastion", "")), float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))
 	if etapa == "oposicion":
 		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_inicial"])  # el nuevo gobierno parte con luna de miel
+	elif etapa == "campana" and previa != "oposicion":  # campaña de reelección tras tu propio gobierno: no hay gobierno rival que juzgar (antes valía 0 y daba ~4 puntos de voto gratis)
+		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_neutro"])
 	e.registrar_accion("periodo_nuevo", {"etapa": etapa, "ciclo": e.ciclo})
 
 
