@@ -81,7 +81,7 @@ func _ready() -> void:
 	if horizontal:
 		col.anchor_right = 0.4
 		col.offset_right = -12
-		col.offset_top = 90
+		col.offset_top = 150  # la ilustración se ve arriba; el titular empieza en su tercio inferior
 	col.add_theme_constant_override("separation", 8)
 	add_child(col)
 	var titulos := {"fin_mandato": "Fin del mandato", "crisis": "Caída del gobierno", "derrota_electoral": "Derrota electoral"}
@@ -195,7 +195,9 @@ func _ready() -> void:
 		lista.add_child(FilasUI.tarjeta(v, Tema.PANEL))
 	lista.add_child(Tema.etiqueta("Huella de la partida (para reproducirla): " + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
 	if horizontal:
-		var der := FilasUI.scroll(lista)
+		var der := PanelContainer.new()  # el resumen va en un panel translúcido: se lee sobre la ilustración, que ahora cubre la pantalla
+		der.add_theme_stylebox_override("panel", Tema.caja(Color(Tema.OCEANO, 0.84), 18, Color(Tema.PANEL, 0.9), 1))
+		der.add_child(FilasUI.scroll(lista))
 		resumen = der
 		der.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		der.anchor_left = 0.4
@@ -212,10 +214,13 @@ func _ready() -> void:
 	var b := FilasUI.boton_pie("Intentar de nuevo" if derrota else "Volver al inicio")
 	b.pressed.connect(func() -> void: (reintentar if derrota else otra_vez).emit())
 	add_child(b)
+	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
+		b.anchor_right = 0.4
+		b.offset_left = 20.0
+		b.offset_right = -12.0
+		resumen.offset_bottom = -53.0
 	if derrota:
 		col.offset_bottom = -163.0
-		if horizontal:
-			resumen.offset_bottom = -163.0  # la columna del resumen
 		var sec := Tema.boton("Volver al inicio", Color.TRANSPARENT, Tema.TEXTO, 13, 44)
 		for e in ["normal", "hover", "pressed", "focus"]:
 			sec.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
@@ -226,6 +231,10 @@ func _ready() -> void:
 		sec.offset_right = -16.0
 		sec.offset_top = -157.0
 		sec.offset_bottom = -113.0
+		if horizontal:
+			sec.anchor_right = 0.4
+			sec.offset_left = 20.0
+			sec.offset_right = -12.0
 		sec.pressed.connect(func() -> void: otra_vez.emit())
 		add_child(sec)
 
