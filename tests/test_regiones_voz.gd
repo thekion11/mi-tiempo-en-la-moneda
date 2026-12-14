@@ -30,6 +30,7 @@ func _init() -> void:
 	_cooperacion()
 	_mandato_y_replay()
 	_vista()
+	_relevo()
 	print("test_regiones_voz: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)
 
@@ -306,3 +307,26 @@ func _vista() -> void:
 	_check(ui.find_children("Autoridad_*", "", true, false).size() == 3, "la ficha muestra tres autoridades con cara")
 	_check(ui.find_children("*", "PersonajePixel", true, false).size() == 3, "cada una con su cara de pixel art")
 	ui.free()
+
+
+func _relevo() -> void:
+	## Tras las regionales de la partida, cada región queda con el gobernador de su bloque (el más afín si gana el oficialismo).
+	var m := _gobierno(100)
+	if m == null:
+		return
+	var v := m.mod.voz
+	var s := _st(m)
+	var i := v.ids.find("maule")
+	var b0 := v.base(v.gob[i][0])
+	var b1 := v.base(v.gob[i][1])
+	var afin := 0 if b0 >= b1 else 1
+	m.estado.intermedias = {"fecha_iso": "2028-10-29", "vuelta": 1, "regiones": [{"id": "maule", "gobernador": "oposicion"}]}
+	v.eventos.relevo(s)
+	_check(int(s["gi"][i]) == 1 - afin, "si gana la oposición, gobierna el menos afín")
+	m.estado.intermedias = {"fecha_iso": "2028-10-29", "vuelta": 2, "regiones": [{"id": "maule", "gobernador": "oficialismo"}]}
+	v.eventos.relevo(s)
+	_check(int(s["gi"][i]) == afin, "si gana el oficialismo, gobierna el más afín")
+	_check(String(v.vista("maule")["gobernador"]["id"]) == String(v.gob[i][afin]["id"]), "la ficha muestra al gobernador en ejercicio")
+	var g := float(s["g"][i])
+	v.eventos.relevo(s)
+	_check(float(s["g"][i]) == g, "el mismo resultado no se aplica dos veces")
