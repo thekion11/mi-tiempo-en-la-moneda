@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -31,8 +31,8 @@ func construir() -> void:
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos"].has(t[0]))  # §EP: los internos solo gobernando
-		if ["ciencia", "nombramientos", "remocion", "internos"].has(pestana):
+		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
+		if ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(pestana):
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
@@ -42,6 +42,8 @@ func construir() -> void:
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 	if not motor.catalogo_leyes.has("remocion"):  # §EG
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "remocion")
+	if not motor.catalogo_leyes.has("crisis_gabinete"):  # cambio de gabinete con entrevistas (14-dic-2026)
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "cambio")
 	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
@@ -107,6 +109,8 @@ func _pintar() -> void:
 			c = PanelNombramientos.crear(motor, avisar, _accion)
 		"remocion":
 			c = PanelRemocion.crear(motor, avisar, _accion)
+		"cambio":
+			c = PanelCambioGabinete.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:
@@ -119,6 +123,13 @@ func _pintar() -> void:
 func _gabinete() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
+	if motor.estado.etapa == "gobierno" and not motor.mod.crisis_gab.crisis().is_empty():  # crisis de gabinete: un toque lleva a la pestaña «Cambio»
+		var b := Tema.boton("Crisis de gabinete: haz el cambio", Tema.ROJO, Tema.TEXTO, 13, 44)
+		b.name = "IrCambioGabinete"
+		b.pressed.connect(func() -> void:
+			pestana = "cambio"
+			reconstruir())
+		col.add_child(b)
 	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
 		avisar.call("Gabinete actualizado: tu mano se ajustó a las nuevas áreas.")
 		_accion(), avisar, true)

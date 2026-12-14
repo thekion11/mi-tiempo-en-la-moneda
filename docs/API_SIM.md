@@ -40,12 +40,42 @@
 - `amanecer() -> void` — Al amanecer de cada semana de gobierno: ejecuta la primera decisión de cada cola si ya se puede; descarta las que esperaron demasiado.
 - `static nombre_accion(accion: String, b: String) -> String` — Nombre corto de una decisión para la cola.
 
+## `ConsecuenciasGabinete` (`sim/consecuencias_gabinete.gd`)
+
+- `static aprobacion(c: Dictionary, n: int, con_crisis: bool) -> float` — Puntos de aprobación por cambiar `n` ministerios (con o sin crisis abierta).
+- `static reaccion(m: MotorTurno, c: Dictionary, sale: String) -> String` — Qué hace el ministro que sale: «oposicion», «critico» o "" (se retira en silencio), según su ficha viva.
+- `static previa(m: MotorTurno, mod: CrisisGabinete, st: Dictionary) -> Dictionary` — Lo que costaría confirmar el cambio en curso: {n, capital, aprobacion, cohesion}.
+- `static aplicar(m: MotorTurno, mod: CrisisGabinete, st: Dictionary) -> Dictionary` — Confirma el cambio en curso (ver la cabecera). Devuelve {ok, cambios: [{slot, sale, entra, reaccion}], aprobacion, cohesion, capital}.
+- `static semana(m: MotorTurno, st: Dictionary, sem: int) -> void` — Efectos semanales: luna de miel de los ministros nuevos (decae hasta su fin; con tope) y goteo de los que critican o se pasaron a la
+
 ## `ConstruccionEstatal` (`sim/construccion_estatal.gd`)
 
 - `cfg() -> Dictionary` — Configuración ({} si los datos no la traen).
 - `bono() -> Dictionary` — {velocidad, calidad, obras_extra, empresas: [nombres]}: lo que aportan hoy las constructoras del Estado.
 - `bono_obras() -> Dictionary` — Lo que MotorObras usa al avanzar las obras (solo en gobierno): {velocidad, calidad}.
 - `obras_extra() -> int` — Obras simultáneas adicionales sin recargo de riesgo (0 fuera del gobierno).
+
+## `CrisisGabinete` (`sim/crisis_gabinete.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › crisis_gabinete ({} si no existe).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `crisis() -> Dictionary` — Crisis abierta: {motivo (aprobacion|escandalos|intermedias), desde, vence} o {}.
+- `cambio() -> Dictionary` — Cambio de gabinete en curso: {slots, ternas: {slot: [ids]}, preguntas: {id: [pregunta]}, elegidos: {slot: id}} o {}.
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — ¿Se puede? accion «abrir» (a = ministerios separados por coma), «preguntar» (a = «ministerio|candidato», b = pregunta), «elegir»
+- `abrir(slots: Array) -> Dictionary` — Abre un cambio de gabinete con esos ministerios (ids de cargo, p. ej. «min_hacienda»): arma la terna de cada uno.
+- `preguntar(slot: String, candidato: String, pregunta: String) -> Dictionary` — Hace una pregunta (prioridades, lealtad, experiencia o polemicas) a un candidato de la terna; devuelve además la respuesta.
+- `elegir(slot: String, candidato: String) -> Dictionary` — Elige al candidato de la terna para ese ministerio ("" deja al ministro actual).
+- `confirmar() -> Dictionary` — Asumen los elegidos y se aplican las consecuencias: {ok, cambios: [{slot, sale, entra, reaccion}], aprobacion, cohesion}.
+- `cancelar() -> Dictionary` — Cierra el cambio en curso sin nombrar a nadie (la crisis, si hay, sigue corriendo).
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo crisis_gab.
+- `amanecer() -> void` — Cada semana de gobierno: lee escándalos y renuncias nuevos, abre o vence la crisis, aplica su presión, la luna de miel de los
+- `cerrar_crisis(sem: int) -> void` — La cierra un cambio confirmado (lo llama ConsecuenciasGabinete): empieza el enfriamiento.
+- `anunciar(ev: Dictionary) -> void` — Suma un aviso a los de la próxima entrega (lo usa ConsecuenciasGabinete para los que salen).
+- `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (crisis abierta o vencida, ministros que salieron y se pasan a la oposición o critican); se entregan una vez.
+- `entrevista(slot: String, candidato: String) -> Array[Dictionary]` — Respuestas ya dadas por el candidato en el cambio en curso (en el orden en que se preguntaron).
+- `quedan_preguntas(candidato: String) -> int` — Preguntas que aún se le pueden hacer a ese candidato en el cambio en curso.
+- `semanas_restantes() -> int` — Semanas que quedan de la crisis abierta (-1 si no hay).
+- `previa() -> Dictionary` — Lo que costaría confirmar ahora el cambio en curso: {n, capital, aprobacion, cohesion} (sin aplicar nada).
 
 ## `Datos` (`sim/datos.gd`)
 
@@ -134,6 +164,19 @@
 ## `Encuestas` (`sim/encuestas.gd`)
 
 - `static registrar(m: MotorTurno) -> void` — Anota la encuesta de la semana (intención de voto, margen, umbral, rival, regiones débiles) sin usar el azar de la partida.
+
+## `EntrevistasGabinete` (`sim/entrevistas_gabinete.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › crisis_gabinete ({} si no existe: el módulo queda apagado).
+- `static del_elenco(m: MotorTurno, slot: String) -> Dictionary` — Figura del elenco ampliado que calza con ese ministerio: {ministerio, id, estilo, bono_ejecucion, riesgo_escandalo, reduccion_costo_pa}
+- `static terna(m: MotorTurno, slot: String) -> Array[String]` — Candidatos para reemplazar al ministro de `slot`: los de data/ministros.json para ese cargo (por id) y la figura del elenco que calza,
+- `static es_del_elenco(m: MotorTurno, id: String) -> bool` — ¿Es una figura del elenco ampliado (aún no nombrada o ya inyectada en el catálogo)?
+- `static datos(m: MotorTurno, slot: String, id: String) -> Dictionary` — Ficha completa del candidato (para la entrevista y las pruebas; la interfaz solo muestra lo que se reveló): {id, nombre, cargo, estilo,
+- `static nivel(m: MotorTurno, d: Dictionary, pregunta: String) -> String` — Nivel que deja ver la pregunta: «alta» (fortaleza), «media», «baja» (riesgo), «rota» (lealtad de alguien que ya sacaste) o «aliado»
+- `static responder(m: MotorTurno, slot: String, id: String, pregunta: String) -> Dictionary` — Respuesta a una pregunta: {pregunta, texto_pregunta, nivel, respuesta, fortaleza, riesgo, revela}. La respuesta sale del banco de
+- `static resumen(respuestas: Array) -> String` — «Técnica sólida, pero choca con el partido»: fortalezas y riesgos de lo ya preguntado en una línea ("" si aún no se sabe nada).
+- `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
+- `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 

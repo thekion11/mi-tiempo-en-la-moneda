@@ -549,6 +549,11 @@
    "No olvido «{ref}». Ahí nos dio la espalda.",
    "«{ref}» fue exactamente lo contrario de lo que pedimos.",
    "Recuerdo «{ref}» cada vez que me pide apoyo."
+  ],
+  "nombramiento": [
+   "Recuerdo cuando me llamó para asumir en «{ref}». No lo voy a defraudar.",
+   "Usted me eligió en plena crisis. Eso no se olvida.",
+   "Llegué a «{ref}» por su decisión y aquí sigo, trabajando."
   ]
  },
  "arcos": {
@@ -834,6 +839,160 @@
     "Mi recomendación es actuar antes de que sea tarde.",
     "Los datos de esta semana no me gustan."
    ]
+  }
+ },
+ "entrevista": {
+  "nota": "Entrevistas del cambio de gabinete (sim/entrevistas_gabinete.gd): la respuesta del candidato y la fortaleza o el riesgo que deja ver, por pregunta y nivel. Placeholders: {partido}, {aliado}, {cargo}. Personajes ficticios.",
+  "preguntas": {
+   "prioridades": "¿Cuáles serían sus prioridades?",
+   "lealtad": "¿Puedo contar con usted cuando las cosas se pongan difíciles?",
+   "experiencia": "¿Qué ha gestionado antes?",
+   "polemicas": "¿Hay algo de su pasado que yo deba saber?"
+  },
+  "respuestas": {
+   "prioridades": {
+    "alta": [
+     "Lo mismo que usted prometió en campaña. Vengo a cumplir ese programa, no otro.",
+     "Mis prioridades son las de {partido}. Pensamos igual en lo grande.",
+     "Haría lo que firmamos en el programa, en el orden que usted diga."
+    ],
+    "media": [
+     "Comparto lo central del programa, aunque en algunas cosas tengo mi propia mirada.",
+     "Estoy de acuerdo en el qué; en el cómo tendremos que conversar.",
+     "Hay puntos del programa que haría distinto, pero no son los más importantes."
+    ],
+    "baja": [
+     "Le voy a ser franco: tengo ideas propias y no todas calzan con {partido}.",
+     "Yo haría un giro. Sé que a su partido no le va a gustar.",
+     "Mi agenda es otra. Si me nombra, que sea sabiendo eso."
+    ]
+   },
+   "lealtad": {
+    "alta": [
+     "Cuente conmigo. Si hay que poner la cara, la pongo yo.",
+     "No vengo por el cargo: vengo a acompañarlo hasta el final.",
+     "En las malas se conoce a la gente. Yo me quedo."
+    ],
+    "media": [
+     "Voy a ser leal mientras sigamos el mismo camino.",
+     "Puede contar conmigo, pero le voy a decir las cosas como son.",
+     "Soy leal al proyecto. Al cargo, no tanto."
+    ],
+    "baja": [
+     "Tengo mis propios planes a futuro y no los voy a esconder.",
+     "Lealtad sí, pero no a ciegas. Tengo una carrera que cuidar.",
+     "Digamos que este ministerio es una etapa, no el destino final."
+    ],
+    "rota": [
+     "No olvido cómo terminó lo anterior entre nosotros. Pero vengo a trabajar.",
+     "Usted ya me sacó una vez. Esta vez espero otro trato.",
+     "Volver no es fácil. Lo hago por el país, no por usted."
+    ]
+   },
+   "experiencia": {
+    "alta": [
+     "Dirigí equipos grandes y entregué a tiempo. Tengo los números para mostrarlo.",
+     "Conozco el área por dentro: presupuestos, licitaciones y la letra chica.",
+     "Vengo de gestionar crisis de verdad. Sé dónde están las palancas."
+    ],
+    "media": [
+     "Tengo algo de experiencia en el área y un buen equipo detrás.",
+     "No soy especialista, pero aprendo rápido y sé rodearme bien.",
+     "He estado cerca de la gestión, aunque nunca a cargo de todo."
+    ],
+    "baja": [
+     "Gestión directa, poca. Pero tengo convicción y llegada con la gente.",
+     "Lo mío ha sido más la calle que la oficina.",
+     "Sería mi primer cargo de esta envergadura, no le voy a mentir."
+    ]
+   },
+   "polemicas": {
+    "alta": [
+     "Nada. Mi hoja está limpia y la pueden revisar.",
+     "Pregúntele a quien quiera. No hay nada que esconder.",
+     "Llevo años en esto sin un solo sumario."
+    ],
+    "media": [
+     "Alguna declaración que se malinterpretó, nada más.",
+     "Hubo una nota de prensa hace años. Se aclaró.",
+     "Lo normal de alguien con años en la vida pública."
+    ],
+    "baja": [
+     "Prefiero no entrar en eso. La prensa siempre exagera.",
+     "Hay gente que habla de más sobre mí. No les crea todo.",
+     "Tengo algunos asuntos pendientes, pero nada que no se pueda manejar."
+    ]
+   }
+  },
+  "fortalezas": {
+   "prioridades": {
+    "alta": "Piensa como tu partido"
+   },
+   "lealtad": {
+    "alta": "Leal: no te va a mover el piso"
+   },
+   "experiencia": {
+    "alta": "Técnica sólida"
+   },
+   "polemicas": {
+    "alta": "Hoja limpia"
+   }
+  },
+  "riesgos": {
+   "prioridades": {
+    "baja": "Choca con el partido",
+    "aliado": "Choca con {aliado}, que tiene la cuota de ese ministerio"
+   },
+   "lealtad": {
+    "baja": "Agenda propia: puede ir por su cuenta",
+    "rota": "Resentido: no olvida que lo sacaste"
+   },
+   "experiencia": {
+    "baja": "Poca experiencia de gestión"
+   },
+   "polemicas": {
+    "baja": "Propenso a escándalos"
+   }
+  },
+  "revela": {
+   "prioridades": "Afinidad con tu partido: {valor} %",
+   "lealtad": "Lealtad {valor} · ambición {valor2}",
+   "experiencia": "Competencia {valor}",
+   "polemicas": "Riesgo de escándalo: {valor}"
+  },
+  "riesgo_nivel": {
+   "alta": "bajo",
+   "media": "medio",
+   "baja": "alto"
+  },
+  "crisis": {
+   "aprobacion": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "Con la aprobación por el suelo, tu partido y la coalición piden caras nuevas. Tienes {semanas} para hacer un cambio de gabinete en Gestión, pestaña «Cambio»; si no, la presión te pasará la cuenta."
+   },
+   "escandalos": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "Escándalos y salidas seguidas dejaron al equipo tocado. La prensa habla de crisis. Tienes {semanas} para un cambio de gabinete (Gestión, pestaña «Cambio»)."
+   },
+   "intermedias": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "La derrota en las elecciones de mitad de mandato se lee como castigo al gobierno. Tu sector exige un cambio de gabinete: tienes {semanas} (Gestión, pestaña «Cambio»)."
+   },
+   "linea": "Presidente, hay que cambiar el equipo. Así no llegamos.",
+   "ignorada": {
+    "titulo": "La crisis de gabinete pasó sin cambios",
+    "descripcion": "No hiciste el cambio de gabinete que pedían. La coalición lo toma como un desaire y el gobierno paga el costo."
+   }
+  },
+  "salientes": {
+   "oposicion": {
+    "titulo": "{nombre} se pasa a la vereda del frente",
+    "descripcion": "Tras dejar {cargo}, {nombre} se suma a la oposición y promete fiscalizar al gobierno."
+   },
+   "critico": {
+    "titulo": "{nombre} critica al gobierno",
+    "descripcion": "Tras su salida de {cargo}, {nombre} dice en entrevistas que el gobierno perdió el rumbo."
+   }
   }
  }
 }
