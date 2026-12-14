@@ -181,6 +181,11 @@ func relaciones_memo() -> Array[Dictionary]: return rel.memo()  # Como relacione
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
 
 
+func reconstruir() -> void:
+	## Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
+	director.reconstruir()
+
+
 func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)

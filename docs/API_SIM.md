@@ -167,6 +167,10 @@
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
 
+## `FichasCartas` (`sim/fichas_cartas.gd`)
+
+- `de(carta: Dictionary) -> Array` — Ficha de la carta (la compila la primera vez que se juega o se consulta).
+
 ## `FondoEstabilizacion` (`sim/fondo_estabilizacion.gd`)
 
 - `cfg() -> Dictionary` — Configuración del fondo ({} si los datos no la traen).
@@ -253,6 +257,12 @@
 ## `LiberarMotor` (`sim/liberar_motor.gd`)
 
 - `static liberar(motor: RefCounted) -> void` — Corta los ciclos motor ↔ sub-motores (y el Callable de los pisos regionales) para que Godot libere la partida; el motor no se puede usar después.
+
+## `LineasJugador` (`sim/lineas_jugador.gd`)
+
+- `static registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void` — La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
+- `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
+- `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
 
 ## `LunaDeMiel` (`sim/luna_de_miel.gd`)
 
@@ -380,7 +390,7 @@
 - `vista_carta(idx: int, ministro_id: String = "") -> Dictionary` — Datos de una carta de la mano para la interfaz: costo, corrector de realismo y si alcanzan los movimientos.
 - `jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary` — `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
 - `aprobar_propuesta(prop_id: String, variante_id: String, region_id: String = "", custom: Dictionary = {}, nombres: Dictionary = {}) -> Dictionary` — Aprueba una propuesta del Comité con una variante (A/B/C) o una personalizada y arranca su obra; registra la entrada.
-- `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
+- `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo (sim/lineas_jugador.gd).
 - `resolver_proyectos() -> Array[Dictionary]` — Vota los proyectos de ley cuyo plazo venció esta semana (Senado, Cámara y Tribunal Constitucional) y aplica sus efectos.
 
 ## `MotorCoalicion` (`sim/motor_coalicion.gd`)
@@ -494,7 +504,7 @@
 - `semana_abs() -> int` — Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
 - `procesar_semana() -> Array[Dictionary]` — Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y sortea el aleatorio con el director.
 - `relacion_actor(id: String) -> float` — Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
-- `relaciones_memo() -> Array[Dictionary]` — Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
+- `relaciones_memo() -> Array[Dictionary]` — Como relaciones_actores, memoizada y compartida (no se debe modificar).
 - `reconstruir() -> void` — Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
 - `aplicar_evento(evt: Dictionary) -> Dictionary` — Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 - `relacion_exterior(iso: String, base: float) -> float` — Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
@@ -942,6 +952,12 @@
 - `static semanas_espera(motor: MotorTurno, carta_id: String) -> int` — Semanas que faltan para poder presentar de nuevo una ley rechazada (0 si ya se puede): Art. 68 (52) o la espera corta.
 - `static aviso_espera(motor: MotorTurno, carta_id: String) -> String` — «Puedes volver a presentarla en N semanas» para una ley rechazada que todavía espera; vacío si no espera.
 - `static presidentes(motor: MotorTurno) -> Dictionary` — Presidencias ficticias (#100) de la Cámara y del Senado, fijas por partida y gobierno: {camara, senado} ('' si no hay lista).
+
+## `RelacionesActores` (`sim/relaciones_actores.gd`)
+
+- `relacion(id: String) -> float` — Relación con el actor (la base si aún no hay decisiones con él).
+- `memo() -> Array[Dictionary]` — Lista de relaciones memoizada y compartida (no se debe modificar).
+- `calcular() -> Array[Dictionary]` — [{id, nombre, relacion}] recién armada (no compartida), de mayor a menor relación.
 
 ## `RellenoGabinete` (`sim/relleno_gabinete.gd`)
 

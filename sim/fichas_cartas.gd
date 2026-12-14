@@ -6,19 +6,21 @@ extends RefCounted
 ## carta suelta de una prueba con el mismo id se vuelve a compilar). Las fichas viven en los índices del catálogo (IndicesCartas.fichas),
 ## que se comparten entre partidas. Solo una caché: no guarda estado de la partida ni usa el RNG.
 
-const CARTA := 0  # el diccionario de la carta (identidad con que se compiló)
-const ID := 1
-const CAT := 2
-const UNICA := 3
-const LEY := 4  # requisitos.ley (null si no es ley)
-const PROP := 5  # abre_propuesta_comite (null si no abre propuesta)
-const OBRA := 6  # obra (null si no tiene)
-const EFS := 7  # carta["efectos"] (el mismo arreglo)
-const APR := 8  # PackedByteArray: 1 si el efecto es de aprobación
-const POS := 9  # PackedByteArray: 1 si su delta es positivo
-const RIESGO := 10  # bool: tiene riesgo
-const DIFERIDO := 11  # bool: tiene efecto diferido
-const CF := 12  # costo fiscal (MotorLegal.costo_fiscal de sus efectos)
+enum {
+	CARTA,  # el diccionario de la carta (identidad con que se compiló)
+	ID,
+	CAT,
+	UNICA,
+	LEY,  # requisitos.ley (null si no es ley)
+	PROP,  # abre_propuesta_comite (null si no abre propuesta)
+	OBRA,  # obra (null si no tiene)
+	EFS,  # carta["efectos"] (el mismo arreglo)
+	APR,  # PackedByteArray: 1 si el efecto es de aprobación
+	POS,  # PackedByteArray: 1 si su delta es positivo
+	RIESGO,  # bool: tiene riesgo
+	DIFERIDO,  # bool: tiene efecto diferido
+	CF,  # costo fiscal (MotorLegal.costo_fiscal de sus efectos)
+}  # posición de cada campo en la ficha
 
 var _ref: WeakRef  # referencia débil a MotorCartas (para llegar a los índices del motor)
 var _ix: IndicesCartas = null  # índices del catálogo del motor (se leen la primera vez)
