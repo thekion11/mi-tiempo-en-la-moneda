@@ -6,6 +6,9 @@ extends RefCounted
 
 
 static func abrir(d: PantallaDia, ev: Dictionary) -> void:
+	if ev.has("cadena") or ev.has("debate"):  # cadena nacional ofrecida o debate televisado: charla con caras, no hoja de evento
+		CadenaDebateUI.aviso(d, ev, d._siguiente_evento)
+		return
 	Feedback.sonar("evento")
 	var reg := CapasMapa.region_de_evento(ev)
 	var nombre := ""
