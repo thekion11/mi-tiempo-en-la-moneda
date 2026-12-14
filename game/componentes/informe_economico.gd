@@ -73,6 +73,8 @@ static func crear(informe: Dictionary) -> Control:
 		for f in filas:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
+				if f.has("sectores"):
+					cc.add_child(InformeSecciones.sectores(f["sectores"]))
 		col.add_child(caja)
 	col.add_child(InformeSecciones.tabla(informe))
 	col.add_child(InformeSecciones.escenarios(informe))

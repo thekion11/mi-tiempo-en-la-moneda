@@ -365,7 +365,7 @@
 ## `MotorCartas` (`sim/motor_cartas.gd`)
 
 - `costo_carta(carta: Dictionary, ministro_id: String = "") -> int` — Costo en movimientos de una carta, con el descuento del ministro y los bonos del gabinete y los asesores.
-- `descartar_mano() -> void` — Cierre de turno: las cartas más antiguas sin jugar van al descarte para que la mano no se atasque con cartas imposibles de jugar.
+- `descartar_mano() -> void` — Cierre de turno: las cartas más antiguas sin jugar van al descarte (MotorMazo.descartar_fin_semana, que las anota para #154).
 - `es_real(carta: Dictionary) -> bool` — true si la carta es de un proyecto real (usa el índice; cae a su tipo si no está en el catálogo).
 - `no_reales() -> Array[Dictionary]` — Cartas diseñadas (no basadas en un proyecto real), del índice compartido.
 - `reales_para_mazo() -> Array[String]` — Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo).
@@ -630,6 +630,7 @@
 ## `MotorMazo` (`sim/motor_mazo.gd`)
 
 - `robar(n: int) -> void` — Roba cartas disponibles hasta completar la mano, rearmando el mazo desde el descarte si hace falta.
+- `descartar_fin_semana() -> void` — Cierre de turno: las cartas más antiguas sin jugar van al descarte (leyes.json › mano.descartes_por_turno) para que la mano no se atasque;
 - `reponer() -> bool` — Devuelve al mazo las cartas del descarte que vuelven a estar disponibles; true si pudo reponer.
 - `refiltrar_mano() -> void` — Tras cambiar el gabinete: las cartas que dejaron de estar disponibles vuelven al descarte y entran otras.
 - `incorporar(ids: Array) -> Array[String]` — Desbloqueo (meta, evento o ventana): las cartas disponibles pasan al tope del mazo para robarse pronto.

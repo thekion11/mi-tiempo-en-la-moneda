@@ -124,3 +124,34 @@ static func escenarios(informe: Dictionary) -> Control:
 	riesgo.name = "BalanceRiesgos"
 	v.add_child(riesgo)
 	return caja
+
+
+static func sectores(s: Dictionary) -> Control:
+	## #178: desglose de referencia bajo la fila de exportaciones (participación por sector, rotulada como ilustrativa, con su fuente).
+	var v := VBoxContainer.new()
+	v.name = "ExportacionesSector"
+	v.add_theme_constant_override("separation", 3)
+	v.add_child(Tema.etiqueta_corta(String(s["titulo"]), 10, Tema.TEXTO_SUAVE, false, 600))
+	for p in s["partes"]:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var n := Tema.etiqueta_corta(String(p["nombre"]), 10, Tema.TEXTO)
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n.clip_text = true
+		h.add_child(n)
+		var pct := float(p["pct"])
+		var barra := Control.new()
+		barra.custom_minimum_size = Vector2(110, 10)
+		barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		barra.draw.connect(func() -> void:
+			barra.draw_rect(Rect2(Vector2.ZERO, barra.size), Color(Tema.TEXTO_SUAVE, 0.15))
+			barra.draw_rect(Rect2(Vector2.ZERO, Vector2(barra.size.x * clampf(pct / 100.0, 0.0, 1.0), barra.size.y)), Color(Tema.ORO, 0.8)))
+		h.add_child(barra)
+		var l := Tema.etiqueta_corta("%s %%" % InformeEconomico._num(pct, 1), 10, Tema.TEXTO_SUAVE, false, 600)
+		l.custom_minimum_size = Vector2(46, 0)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		h.add_child(l)
+		v.add_child(h)
+	v.add_child(Tema.etiqueta(String(s.get("texto_fuente", "")), 10, Tema.TEXTO_SUAVE))
+	return v

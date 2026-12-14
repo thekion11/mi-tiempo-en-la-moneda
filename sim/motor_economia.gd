@@ -258,6 +258,8 @@ func _informe_base(v: Dictionary, previo: Dictionary, semana: int, serie: Array)
 		filas.append({"id": id, "grupo": String(ind["grupo"]), "nombre": String(ind["nombre"]), "unidad": String(ind["unidad"]), "decimales": int(ind["decimales"]), "valor": ahora,
 				"anterior": antes, "cambio": ahora - antes, "meta": ind.get("meta", null), "proy_min": snappedf(float(p["min"]), grano), "proy_max": snappedf(float(p["max"]), grano),
 				"bueno_si_sube": ind.get("bueno_si_sube", null)})
+		if ind.has("sectores"):  # #178: desglose de referencia (ilustrativo, con fuente) que la interfaz muestra bajo la fila
+			filas.back()["sectores"] = ind["sectores"]
 	var d_tasa := snappedf(float(v["tasa"]), paso) - snappedf(float(previo["tasa"]), paso)
 	var decision := "mantiene" if is_zero_approx(d_tasa) else ("sube" if d_tasa > 0.0 else "baja")
 	var meta_inf: Dictionary = _def("inflacion")["meta"]

@@ -3,6 +3,7 @@ extends RefCounted
 ## Mazo y mano continua (DISENO_V2 §3): la mano se rellena al instante y solo reparte cartas disponibles (gabinete, ventanas, eventos, metas).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var _rec_lim := 0  # #154: semana mínima de una anotación vigente (lo fija _recientes; no es estado de la partida)
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -26,11 +27,17 @@ func robar(n: int) -> void:
 	var sc: Dictionary = _m.catalogo_leyes["mano"].get("sin_caja", {})
 	var sin_caja: Dictionary = sc if not sc.is_empty() and e.etapa == "gobierno" and e.ind("fiscal") < float(sc["umbral"]) else {}
 	var crean: Dictionary = _m.catalogo_leyes.get("empresas_estado", {}).get("propiedad", {}).get("cartas_crean", {})
+	var rec := _recientes()  # #154: descartadas al cerrar una semana reciente (id -> semana), {} si no hay
+	var aplazadas: Array[String] = []
+	var rep_con_aplazadas := false  # ya se rearmó el mazo con cartas aplazadas: otra vuelta no trae nada nuevo
+	var agotado := false  # sin cartas que reponer: como antes, no se rehace la composición de la mano
 	while e.mano.size() < n and intentos > 0:
 		intentos -= 1
-		if e.mazo.is_empty() and not reponer():
-			gab.cerrar_contexto()
-			return
+		if e.mazo.is_empty():
+			if rep_con_aplazadas or not reponer():
+				agotado = not rep_con_aplazadas
+				break
+			rep_con_aplazadas = not aplazadas.is_empty()
 		var id: String = e.mazo.pop_back()
 		if e.cartas_ejecutadas.has(id):
 			continue  # carta única ya ejecutada: sale del mazo
@@ -38,9 +45,59 @@ func robar(n: int) -> void:
 		if not gab.disponible(carta) or _omitir(carta, sin_caja, crean):
 			e.descarte.append(id)  # no disponible ahora: vuelve al descarte y se reevalúa en la próxima reposición
 			continue
+		if not rec.is_empty() and _es_reciente(rec, id):
+			e.descarte.append(id)  # #154: recién descartada; vuelve solo si no queda otra (abajo)
+			if not aplazadas.has(id):
+				aplazadas.append(id)
+			continue
 		e.mano.append(carta)
+	for id in aplazadas:  # nunca queda la mano corta: si faltan cartas, entran las aplazadas en el orden en que salieron
+		if e.mano.size() >= n:
+			break
+		e.descarte.erase(id)
+		e.mazo.erase(id)
+		e.mano.append(por_id[id])
 	gab.cerrar_contexto()
-	_asegurar_disenadas()
+	if not agotado:
+		_asegurar_disenadas()
+
+
+func _recientes() -> Dictionary:
+	## #154: cartas descartadas al cerrar una de las últimas `mano.semanas_sin_repetir` semanas (id -> semana absoluta, más "_sem": la última);
+	## {} si ninguna sigue vigente. Deja en `_rec_lim` la semana mínima vigente (usar con es_reciente). Se poda al cerrar cada semana.
+	var _m := m
+	var rec: Dictionary = _m.estado.extra.get("mano_rec", {})
+	_rec_lim = _m.eventos.semana_abs() - int(_m.catalogo_leyes["mano"].get("semanas_sin_repetir", 0)) if not rec.is_empty() else 0
+	return {} if rec.is_empty() or int(rec.get("_sem", -1)) < _rec_lim else rec
+
+
+func _es_reciente(rec: Dictionary, id: String) -> bool:
+	return rec.has(id) and int(rec[id]) >= _rec_lim
+
+
+func descartar_fin_semana() -> void:
+	## Cierre de turno: las cartas más antiguas sin jugar van al descarte (leyes.json › mano.descartes_por_turno) para que la mano no se atasque;
+	## quedan anotadas con su semana para no volver a la mano la semana siguiente (#154, mano.semanas_sin_repetir).
+	var _m := m
+	var e := _m.estado
+	var lm: Dictionary = _m.catalogo_leyes["mano"]
+	var n := mini(int(lm.get("descartes_por_turno", 0)), e.mano.size())
+	var anotar := int(lm.get("semanas_sin_repetir", 0)) > 0
+	var rec: Dictionary = e.extra.get("mano_rec", {}) if anotar else {}
+	var sem := _m.eventos.semana_abs()
+	if anotar:  # poda: la semana que viene solo cuentan las de las últimas semanas_sin_repetir semanas
+		var lim := sem + 1 - int(lm["semanas_sin_repetir"])
+		for id in rec.keys():
+			if id != "_sem" and int(rec[id]) < lim:
+				rec.erase(id)
+	for _i in range(n):
+		var id := String(e.mano.pop_front()["id"])
+		e.descarte.append(id)
+		if anotar:
+			rec[id] = sem
+	if anotar and n > 0:
+		rec["_sem"] = sem  # semana de la anotación más reciente
+		e.extra["mano_rec"] = rec
 
 
 func _omitir(carta: Dictionary, sin_caja: Dictionary, crean: Dictionary) -> bool:
@@ -255,6 +312,14 @@ func reposicion() -> Array[String]:
 		var tmp := cand[i]
 		cand[i] = cand[j]
 		cand[j] = tmp
+	var rec := _recientes()
+	if not rec.is_empty():  # #154: las recién descartadas van al final, en su orden (entran solo si no alcanzan las demás); el sorteo no cambia
+		var tarde: Array[String] = []
+		var antes: Array[String] = []
+		for id in cand:
+			(tarde if _es_reciente(rec, id) else antes).append(id)
+		antes.append_array(tarde)
+		cand = antes
 	for id in cand.slice(0, int(_m.catalogo_leyes["mano"]["reposicion_cartas"])):
 		e.mazo.erase(id)
 		e.descarte.erase(id)
