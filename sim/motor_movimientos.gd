@@ -36,15 +36,31 @@ func amanecer() -> void:
 func bono_aprobacion() -> int:
 	## DISENO_V2 §11: movimientos extra por cada umbral de aprobación superado (tramos en leyes.json › bono_movimientos).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	var tramos: Array = _m.catalogo_leyes["bono_movimientos"]["tramos"]
+	if not is_same(tramos, _bt_de) or tramos.size() != _bt_n:  # umbrales armados una vez (los datos no se cambian durante la partida, §EX)
+		_bt_de = tramos
+		_bt_n = tramos.size()
+		_bt_u.clear()
+		_bt_mov.clear()
+		for t in tramos:
+			var u := float(t["desde"])
+			while u <= float(t["hasta"]) + 0.0001:
+				_bt_u.append(u)
+				_bt_mov.append(int(t["mov"]))
+				u += float(t["paso"])
 	var total := 0
 	var apr := float(_m.estado.indicadores.get("aprobacion", 0.0))
-	for t in _m.catalogo_leyes["bono_movimientos"]["tramos"]:
-		var u := float(t["desde"])
-		while u <= float(t["hasta"]) + 0.0001:
-			if apr >= u:
-				total += int(t["mov"])
-			u += float(t["paso"])
+	var us := _bt_u
+	for i in range(us.size()):
+		if apr >= us[i]:
+			total += _bt_mov[i]
 	return total
+
+
+var _bt_de: Variant = null  # caché de bono_aprobacion: tramos con que se armó, su tamaño, y cada umbral con sus movimientos
+var _bt_n := -1
+var _bt_u := PackedFloat64Array()
+var _bt_mov := PackedInt32Array()
 
 
 func fijar_movimientos() -> void:

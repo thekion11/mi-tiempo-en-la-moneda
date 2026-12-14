@@ -116,11 +116,9 @@ func procesar_semana() -> Array[Dictionary]:
 	if not elegido.is_empty():
 		ocurridos.append(aplicar_evento(elegido))
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
-	if not inf.is_empty():
-		ocurridos.append(inf)
+	if not inf.is_empty(): ocurridos.append(inf)
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
-	if not lp.is_empty():
-		ocurridos.append(lp)
+	if not lp.is_empty(): ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
 	return ocurridos
@@ -146,8 +144,12 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Consecuencias programadas por decisiones anteriores: efectos diferidos y eventos en cadena que ya tocan esta semana.
 	var res: Array[Dictionary] = []
-	var quedan: Array[Dictionary] = []
 	var ahora := semana_abs()
+	var vence := false  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
+	for p in _m.estado.pendientes:
+		if int(p["semana"]) <= ahora: vence = true; break
+	if not vence: return res
+	var quedan: Array[Dictionary] = []
 	for p in _m.estado.pendientes:
 		if int(p["semana"]) > ahora:
 			quedan.append(p)
@@ -169,33 +171,11 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	return res
 
 
-var _rel_firma: int = -1
-var _rel_mapa: Dictionary = {}  # actor -> relación, válido mientras no cambien las decisiones (se consulta en cada carta jugada)
+var rel := RelacionesActores.new(self)  # marco de actores memoizado (sim/relaciones_actores.gd)
 
 
-func relacion_actor(id: String) -> float:
-	## Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
-	relaciones_memo()
-	return float(_rel_mapa[id]) if _rel_mapa.has(id) else _rel_base
-
-
-var _rel_lista: Array[Dictionary] = []  # última lista de relaciones_actores (solo lectura), válida mientras `_rel_firma` sea la firma de las decisiones
-var _rel_base: float = 0.0
-
-
-func relaciones_memo() -> Array[Dictionary]:
-	## Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
-	## jugada, el gabinete y las consecuencias de los actores; antes cada uno recorría los eventos con actor por su cuenta (§EX).
-	var _m: MotorTurno = _ref.get_ref()
-	var firma := _m.estado.decisiones.hash()
-	if firma != _rel_firma:
-		_rel_firma = firma
-		_rel_mapa.clear()
-		_rel_lista = relaciones_actores()
-		_rel_base = float(_m.catalogo_leyes["actores"]["base"])
-		for a in _rel_lista:
-			_rel_mapa[String(a["id"])] = float(a["relacion"])
-	return _rel_lista
+func relacion_actor(id: String) -> float: return rel.relacion(id)  # Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
+func relaciones_memo() -> Array[Dictionary]: return rel.memo()  # Como relaciones_actores, memoizada y compartida (no se debe modificar).
 
 
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
@@ -365,25 +345,8 @@ func prob_bloqueo() -> float:
 
 
 func relaciones_actores() -> Array[Dictionary]:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Marco de actores (PR-24): [{id, nombre, relacion}] solo de los actores con quienes ya decidiste algo; derivado de estado.decisiones.
-	var cfg: Dictionary = _m.catalogo_leyes["actores"]
-	var suma := {}
-	var nombres := {}
-	_indice()
-	var dec: Dictionary = _m.estado.decisiones
-	for i in range(_ca_ids.size()):  # arrays paralelos de _con_actor: mismo orden y mismos valores que leer cada evento
-		var d: Variant = dec.get(_ca_ids[i])
-		if d == null:
-			continue
-		var a: Dictionary = _con_actor[i]["actor"]
-		suma[a["id"]] = float(suma.get(a["id"], 0.0)) + _ca_rel[i][int(d)]
-		nombres[a["id"]] = String(a["nombre"])
-	var res: Array[Dictionary] = []
-	for id in suma.keys():
-		res.append({"id": id, "nombre": nombres[id], "relacion": clampf(float(cfg["base"]) + float(cfg["paso"]) * float(suma[id]), 0.0, 100.0)})
-	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["relacion"]) > float(y["relacion"]))
-	return res
+	return rel.calcular()
 
 
 func _resuelta(p: Dictionary) -> bool:

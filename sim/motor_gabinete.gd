@@ -390,7 +390,10 @@ func validar_delegacion(ministro_id: String) -> Dictionary:
 		return {"ok": false, "razon": "ministro_fuera_del_gabinete"}
 	if _m.estado.delegadas_turno >= int(_m.catalogo_leyes["delegacion"]["max_por_turno"]):
 		return {"ok": false, "razon": "limite_delegaciones"}
-	return {"ok": true}
+	return _OK_DELEGAR
+
+
+const _OK_DELEGAR := {"ok": true}  # respuesta de solo lectura (sin armar un diccionario por carta delegada)
 
 
 func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
@@ -412,10 +415,11 @@ func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
 	## Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 	var d: Dictionary = _m.catalogo_leyes["delegacion"]
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
-	var p := prob_fallo(carta, ministro_id)
-	var res := {"fallo": false, "escandalo": false, "anulada": false, "prob_fallo": p, "escala": 1.0}
-	if mi["categoria_afin"] == carta["categoria"]:
-		res["escala"] = 1.0 + float(mi["bono_ejecucion"])
+	var afin: bool = mi["categoria_afin"] == carta["categoria"]
+	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
+			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"])  # = prob_fallo(carta, ministro_id), con lo ya leído
+	p = clampf(p - float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"]) if afin else p + float(d["recargo_fuera_de_area"]), float(d["prob_fallo_min"]), float(d["prob_fallo_max"]))
+	var res := {"fallo": false, "escandalo": false, "anulada": false, "prob_fallo": p, "escala": 1.0 + float(mi["bono_ejecucion"]) if afin else 1.0}
 	if _m.rng.randf() < p:
 		res["fallo"] = true
 		res["escala"] = float(res["escala"]) * float(d["escala_si_falla"])

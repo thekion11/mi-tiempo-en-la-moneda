@@ -34,6 +34,7 @@ var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta
 var d_ev := PackedStringArray()
 var d_fmin := PackedFloat64Array()
 var d_meta := PackedStringArray()
+var fichas: Dictionary = {}  # id -> ficha compilada de la carta (FichasCartas): se comparte entre partidas como el resto de los índices
 
 
 static func clave(v: Variant) -> String:
