@@ -34,6 +34,7 @@ var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y apor
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
+var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -68,6 +69,7 @@ func _init(p_motor: MotorTurno) -> void:
 	fondo = FondoEstabilizacion.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
+	agendas = AgendasElenco.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 
 
