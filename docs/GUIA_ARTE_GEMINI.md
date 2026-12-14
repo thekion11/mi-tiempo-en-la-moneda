@@ -26,6 +26,8 @@ Ilustración editorial plana en vector, estilo infografía de prensa moderna, fo
 | 6 | Fondos de eventos por tipo | 8 | 1080 × 1440 (3:4) | JPG calidad 85 | `game/arte/eventos/<familia>.jpg` | No (§DX: si la imagen existe se usa; si no, el fondo de siempre) |
 | 7 | Pantalla de carga (splash; ya existe) | 1 | 1080 × 1920 | PNG | `game/arte/marca/splash.png` | No |
 
+**Ya hechas por Claude (14-dic-2026, vector propio, equivalente a CC0):** los 13 fondos de eventos que faltaban (pieza 6: `politica`, `ministerio`, `institucion`, `externo`, `economia`, `cadena`, `naturaleza`, `vecino`, `medios`, `comision`, `oposicion`, `memoria`, `partido`; `social` ya era del dueño) y los fondos de pantalla `cambio_mando` (1080 × 1640), `fin_mandato` y `derrota` (1440 × 1060, la proporción con que los dibuja `Tema.fondo_hero`). Dibujadas a mano como SVG en código, sin IA de imágenes; fuentes y generador en `tools/arte/` (`tools/arte/svg/README.md`), revisión de paleta y peso con `tools/arte/revisar_paleta.py`. Si Gemini entrega una versión mejor, basta reemplazar el JPG con el mismo nombre. No se hizo `cartas/tecnologia.jpg`: ninguna carta usa hoy esa categoría ni ese arte.
+
 **Capturas de tienda:** Google Play exige capturas reales del juego (2 a 8, teléfono 9:16, mínimo 1080 × 1920). Se sacan del juego con `tests/captura_comparar.gd` o desde el teléfono; Gemini solo hace el **fondo** (pieza 3) y Claude compone encima la captura y un titular corto (textos de `docs/FICHA_TIENDA.md`). No inventar pantallas que el juego no tiene.
 
 ## 2. Prompts por tipo (pegar después del bloque de estilo)

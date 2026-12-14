@@ -16,6 +16,7 @@ Resumen de todo lo que entra al APK y bajo qué licencia. «Abierto» = decisió
 | Planes de SECTRA (`data/sectra_planes.json`) | Sitio público de SECTRA | Sin licencia de reutilización citada | **Abierto:** pedir autorización (A6) |
 | Cifras y proyectos (DIPRES, MOP, MINVU, MINSAL, Servel, BCN, INE) | Sitios oficiales; cada una en `data/fuentes.json` con fecha de corte | Información pública; las cifras ilustrativas van rotuladas | Hecho; ver auditoría de fuentes abajo |
 | Ilustraciones de cartas y portada (`game/arte/`, `docs/arte_originales/`) | Gemini, Canva y Figma (generación con IA) | Uso comercial **sin confirmar** (`docs/ARTE_PROMPTS.md`) | **Abierto:** confirmar términos antes de publicar |
+| Fondos de eventos y de pantalla dibujados por Claude (`game/arte/eventos/` salvo `social.jpg`; `game/arte/pantallas/cambio_mando.jpg`, `fin_mandato.jpg`, `derrota.jpg`) | Obra propia en vector, SVG escrito en código (`tools/arte/`, 14-dic-2026), sin IA de imágenes ni recursos de terceros | Sin restricciones (equivalente a CC0) | Ninguna |
 | Código del repositorio | Propio | Sin archivo `LICENSE` | **Abierto:** el usuario decide si lo publica y con qué licencia |
 
 ## Auditoría de `data/fuentes.json` (122 entradas)

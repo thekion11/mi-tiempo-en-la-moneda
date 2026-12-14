@@ -19,8 +19,13 @@ func _correr() -> void:
 	# Carpeta real sin imágenes propias: todo vacío y el diseño de siempre
 	ArtePropio.olvidar()
 	_check(ArtePropio.carta({"id": "viv_acelerar"}) == "", "sin imagen propia, la carta usa su arte por categoría")
-	_check(ArtePropio.evento({"id": "x", "familia": "politica"}) == "", "sin imagen propia, el evento queda igual")
-	_check(ArtePropio.pantalla("derrota", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	_check(ArtePropio.evento({"id": "x", "familia": "sin_familia"}) == "", "sin imagen propia, el evento queda igual")
+	_check(ArtePropio.pantalla("sin_pantalla", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	# Ilustraciones vectoriales de Claude (14-dic-2026): un fondo por cada familia de data/eventos.json y las 3 pantallas
+	for fam in ["politica", "ministerio", "institucion", "externo", "economia", "cadena", "naturaleza", "vecino", "medios", "comision", "oposicion", "memoria", "partido"]:
+		_check(ArtePropio.evento({"id": "x", "familia": fam}) == "res://game/arte/eventos/%s.jpg" % fam, "fondo de la familia %s" % fam)
+	for p in ["cambio_mando", "fin_mandato", "derrota"]:
+		_check(ArtePropio.pantalla(p, "z") == "res://game/arte/pantallas/%s.jpg" % p, "fondo de la pantalla %s" % p)
 	_check(ArtePropio.pantalla("menu") == "res://game/arte/pantallas/menu.jpg", "portada del menú del 8-dic (elección del dueño, §EQ)")
 	_check(ResourceLoader.exists("res://game/arte/marca/emblema.png"), "emblema decorativo (§EQ)")
 	# §EQ: los eventos sociales rotan entre eventos/social y las ilustraciones sociales de siempre, fijo por id
