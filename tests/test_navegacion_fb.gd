@@ -183,7 +183,7 @@ func _cache(dia: PantallaDia) -> void:
 	_check(is_same(_panel(dia), p1), "#236 tocar de nuevo Congreso reutiliza el panel")
 	dia._abrir_panel("mapa")
 	await _cuadros(1)
-	_check(_vivo(p1) and not dia._zona_panel.visible and p1.process_mode == Node.PROCESS_MODE_DISABLED, "#236 en el Mapa el panel queda oculto y en pausa")
+	_check(_vivo(p1) and not dia._zona_panel.visible, "#236 en el Mapa el panel queda oculto (sin pausar sus tweens de entrada)")
 	dia._abrir_panel("congreso")
 	await _cuadros(1)
 	_check(is_same(_panel(dia), p1) and dia._zona_panel.visible and p1.process_mode == Node.PROCESS_MODE_INHERIT, "#236 volver a Congreso sin cambios reutiliza el panel")

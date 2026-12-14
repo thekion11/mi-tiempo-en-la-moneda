@@ -23,8 +23,11 @@ func _cuadros(n: int) -> void:
 func _etiqueta(dia: PantallaDia) -> String:
 	for b in dia._nav.find_children("*", "Button", true, false):
 		if not (b as Button).flat:
+			var t: Array[String] = []  # «Avanzar» y, en su segunda línea, «N sin usar»
 			for l in b.find_children("*", "Label", true, false):
-				return (l as Label).text
+				if (l as Label).visible and (l as Label).text != "":
+					t.append((l as Label).text)
+			return " · ".join(t)
 	return ""
 
 

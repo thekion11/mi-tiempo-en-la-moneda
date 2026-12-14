@@ -9,7 +9,7 @@ extends RefCounted
 ## cualquier acción mueve: entradas del guardado, registro de acciones, semana, día, etapa, movimientos, mano e indicadores.
 ## Toda acción del jugador queda en `entradas` (guardado por eventos), así que tras cualquier acción el panel se rehace igual que antes.
 ##
-## Al ir al Mapa el panel no se libera: queda oculto y en pausa (sin _process ni animaciones) por si se vuelve a él. El Comité
+## Al ir al Mapa el panel no se libera: queda oculto (lo que tiene _process se detiene solo) por si se vuelve a él. El Comité
 ## no se guarda así (su vista 3D es pesada); se libera como siempre.
 
 const META := "huella_panel"
@@ -40,11 +40,11 @@ static func reusar(d: PantallaDia, cual: String) -> bool:
 	if cual == "mapa":
 		if not GUARDAR_OCULTO.has(String(p.get_meta("panel", ""))):
 			return false
-		p.process_mode = Node.PROCESS_MODE_DISABLED  # oculto: sin _process ni animaciones mientras se ve el mapa
+		# oculto: lo que tiene _process se detiene solo (ProcesoVisible, #228); no se pausa el nodo, porque un tween de entrada
+		# pausado a la mitad quedaría sin terminar (tests/test_animaciones_completas.gd)
 		return true
 	if String(p.get_meta("panel", "")) != cual or int(p.get_meta(META)) != huella(d, cual):
 		return false
-	p.process_mode = Node.PROCESS_MODE_INHERIT
 	p.modulate.a = 1.0  # por si quedó a medio fundir al irse: la entrada vuelve a partir entera
 	p.scale = Vector2.ONE
 	Movimiento.aparecer(p)

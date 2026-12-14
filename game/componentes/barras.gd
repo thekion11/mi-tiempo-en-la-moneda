@@ -254,9 +254,16 @@ static func _boton_central(texto: String, al_avanzar: Callable) -> Control:
 	var ip := Icono.crear("play", Tema.TEXTO, 16.0)
 	ip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vc.add_child(ip)
-	var l2 := Tema.etiqueta_corta(texto, 13, Tema.TEXTO, true)  # destino, como la maqueta («▶ Día 37»); la cabecera muestra el día actual
+	var partes := texto.split(" · ", true, 1)  # «Avanzar · 10 sin usar»: en dos líneas, porque en una no cabe en el botón redondo (se montaba sobre «Congreso»)
+	var l2 := Tema.etiqueta_corta(partes[0], 13, Tema.TEXTO, true)  # destino, como la maqueta («▶ Día 37»); la cabecera muestra el día actual
+	l2.name = "TextoAvanzar"
 	l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vc.add_child(l2)
+	var l3 := Tema.etiqueta_corta(partes[1] if partes.size() > 1 else "", 10, Tema.TEXTO, false)
+	l3.name = "TextoSinUsar"
+	l3.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l3.visible = partes.size() > 1
+	vc.add_child(l3)
 	cc.add_child(vc)
 	b.add_child(cc)
 	b.pressed.connect(al_avanzar)

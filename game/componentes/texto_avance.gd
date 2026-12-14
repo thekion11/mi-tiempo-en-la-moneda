@@ -12,8 +12,12 @@ static func refrescar(nav: Control, motor: MotorTurno) -> void:
 	## Reescribe la etiqueta del botón central (el único Button no plano de la barra) con el estado actual del motor.
 	if nav == null or not is_instance_valid(nav):
 		return
-	var t := texto(motor)
+	var partes := texto(motor).split(" · ", true, 1)  # dos líneas: «Avanzar» y, debajo y más chico, «N sin usar» (ver Barras._boton_central)
 	for b in nav.find_children("*", "Button", true, false):
 		if not (b as Button).flat:
 			for l in b.find_children("*", "Label", true, false):
-				(l as Label).text = t
+				if l.name == "TextoSinUsar":
+					(l as Label).text = partes[1] if partes.size() > 1 else ""
+					l.visible = partes.size() > 1
+				else:
+					(l as Label).text = partes[0]
