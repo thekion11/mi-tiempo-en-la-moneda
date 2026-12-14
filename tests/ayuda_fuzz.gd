@@ -44,6 +44,7 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 				m.mod.campana.grabar_spot(String(partes[rng.randi_range(0, 3)]), String(partes[rng.randi_range(4, partes.size() - 1)]), String(partes[rng.randi_range(8, partes.size() - 1)]))
 			else:
 				m.mod.campana.terreno(String((["puerta", "acto", "radio"] + basura)[rng.randi_range(0, 4)]), String(m.regiones.catalogo[rng.randi_range(0, m.regiones.catalogo.size() - 1)]["id"]) if rng.randf() < 0.8 else "")
+			_cambio_gabinete(m, rng, basura)
 		8:
 			m.acelerar_proyecto(rng.randi_range(-1, 4))
 		9:
@@ -99,3 +100,26 @@ static func diferencias(a: MotorTurno, b: MotorTurno) -> Array[String]:
 		if pa[k] != pb.get(k, ""):
 			dif.append(k)
 	return dif
+
+
+static func _cambio_gabinete(m: MotorTurno, rng: RandomNumberGenerator, basura: Array) -> void:
+	## Cambio de gabinete con entrevistas (14-dic-2026): abrir, preguntar, elegir, confirmar o cancelar, con datos válidos e inválidos.
+	var cg := m.mod.crisis_gab
+	var slots: Array = m.estado.gabinete.map(func(x: String) -> String: return m.gabinete.slot_de(x)) + basura
+	var cb := cg.cambio()
+	var ternas: Dictionary = cb.get("ternas", {})
+	var slot := String(ternas.keys()[rng.randi_range(0, ternas.size() - 1)]) if not ternas.is_empty() and rng.randf() < 0.8 else String(slots[rng.randi_range(0, slots.size() - 1)])
+	var cands: Array = Array(ternas.get(slot, [])) + basura
+	var cand := String(cands[rng.randi_range(0, cands.size() - 1)])
+	match rng.randi_range(0, 4):
+		0:
+			cg.abrir([slots[rng.randi_range(0, slots.size() - 1)], slots[rng.randi_range(0, slots.size() - 1)]] if rng.randf() < 0.5 else [slot])
+		1:
+			cg.preguntar(slot, cand, String((EntrevistasGabinete.PREGUNTAS + basura)[rng.randi_range(0, 8)]))
+		2:
+			cg.elegir(slot, cand)
+		3:
+			cg.confirmar()
+		4:
+			if rng.randf() < 0.3:
+				cg.cancelar()

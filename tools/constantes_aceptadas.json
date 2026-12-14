@@ -6,7 +6,8 @@
   "constantes_de_forma": "50.0: punto neutro de una escala 0-100 (satisfacción de un aliado, indicadores, aprobación del rival); 5.0 en motor_obras.gd: las 5 fases de una obra; 155 y 50 en motor_legal.gd: tamaño de las cámaras si el dato falta (data/leyes.json siempre lo trae); 1.0e6 y 1000.0: unidades (millones, miles)",
   "version_guardado": "19 en validar_guardado.gd: versión del formato del guardado (entrada reingresar, §EW); 18: semana del partido y cargos, §ER); 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
   "oposicion": "-1000 en motor_oposicion.gd: «nunca» para la semana de la última mesa (no es balance)",
-  "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance"
+  "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance",
+  "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)"
  },
  "aceptadas": {
   "datos.gd": [
@@ -158,6 +159,10 @@
   "arcos_personajes.gd": [
    "15",
    "16"
+  ],
+  "entrevistas_gabinete.gd": [
+   "50.0",
+   "80"
   ]
  }
 }

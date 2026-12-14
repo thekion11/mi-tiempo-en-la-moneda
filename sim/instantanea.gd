@@ -106,4 +106,5 @@ static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTu
 	motor.votaciones_semana.assign(d["votaciones"])
 	motor.eventos.director.importar_memoria(d["director"])  # el historial del director se guarda tal cual: inferirlo del máximo de semanas no coincide con el vivo
 	motor.eventos._indice()
+	EntrevistasGabinete.reinyectar(motor)  # figuras del elenco nombradas ministras: el catálogo del motor no va en la instantánea
 	return motor

@@ -36,6 +36,7 @@ var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
+var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -72,6 +73,7 @@ func _init(p_motor: MotorTurno) -> void:
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
 	profundidad = ProfundidadPersonajes.new(p_motor)
+	crisis_gab = CrisisGabinete.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 
 
@@ -94,6 +96,7 @@ func amanecer_gobierno() -> void:
 	actores.amanecer()
 	adp.amanecer()
 	remocion.amanecer()
+	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
@@ -138,3 +141,5 @@ func reproducir(ent: Dictionary) -> void:
 		remocion.reproducir(ent)
 	elif String(ent["modulo"]) == "personajes":
 		profundidad.reproducir(ent)
+	elif String(ent["modulo"]) == "crisis_gab":
+		crisis_gab.reproducir(ent)
