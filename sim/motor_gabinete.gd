@@ -205,34 +205,10 @@ func _anio(_m: MotorTurno) -> int:
 	return clampi(1 + (est.turno_actual - 1) * est.dias_por_turno / (int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / anios), 1, anios)
 
 
-func bloqueo(carta: Dictionary) -> Dictionary:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
-	var cat := String(carta["categoria"])
-	var oposicion := _m.estado.etapa == "oposicion"
-	if oposicion != (cat == "oposicion"):  # en oposición solo circulan sus cartas; en campaña y gobierno, nunca
-		return {"codigo": "etapa", "valor": "oposicion" if cat == "oposicion" else "gobierno"}
-	if oposicion:
-		return {}
-	if not categoria_activa(cat):
-		return {"codigo": "gabinete", "valor": cat}
-	var d: Variant = carta.get("disponibilidad", null)
-	if d == null:
-		return {}
-	var anio := anio_gobierno()
-	if d.get("anio_desde", null) != null and anio < int(d["anio_desde"]):
-		return {"codigo": "anio_desde", "valor": int(d["anio_desde"])}
-	if d.get("anio_hasta", null) != null and anio > int(d["anio_hasta"]):
-		return {"codigo": "anio_hasta", "valor": int(d["anio_hasta"])}
-	if d.get("evento", null) != null and not _m.estado.eventos_ocurridos.has(String(d["evento"])):
-		return {"codigo": "evento", "valor": String(d["evento"])}
-	if d.get("fiscal_min", null) != null and _m.estado.ind("fiscal") < float(d["fiscal_min"]):
-		return {"codigo": "fiscal", "valor": float(d["fiscal_min"])}
-	if d.get("meta", null) != null and not _m.estado.metas_cumplidas.has(String(d["meta"])):
-		return {"codigo": "meta", "valor": String(d["meta"])}
-	return {}
+func bloqueo(carta: Dictionary) -> Dictionary: return GabineteVistas.bloqueo(self, carta)  # Única regla de disponibilidad explicada: {} si la carta circula; si no, {codigo, valor} (sim/gabinete_vistas.gd).
 
 
+const _VACIO := {}
 var _cx_cats: Dictionary = {}  # contexto de disponibilidad fijo mientras dura un recorrido largo del catálogo (ver abrir_contexto), sin armar diccionarios
 var _cx_alias: Dictionary = {}
 var _cx_anio: int = 0
@@ -252,19 +228,23 @@ func abrir_contexto_m(_m: MotorTurno) -> void:
 	## abrir_contexto con el motor ya resuelto (lo llaman el robo y el mazo en cada carta jugada).
 	_ctx_nivel += 1
 	if _ctx_nivel == 1:
-		_cx_cats = _categorias(_m)
-		_cx_alias = _cfg()["categorias_alias"]
-		_cx_anio = _anio(_m)
-		_cx_fiscal = float(_m.estado.indicadores.get("fiscal", 0.0))
-		_cx_opo = _m.estado.etapa == "oposicion"
-		_cx_est = _m.estado
+		var est := _m.estado
+		var cfg := _cfg_c if not _cfg_c.is_empty() else _cfg()
+		var firma := est.gabinete.hash()  # = _categorias(_m) y _anio(_m), en línea (se abre en cada carta jugada)
+		_cx_cats = _cats if firma == _cats_firma else _categorias(_m)
+		_cx_alias = cfg["categorias_alias"]
+		var anios := int(cfg["anios_mandato"]) if est.etapa == "gobierno" else 1
+		_cx_anio = 1 if est.etapa != "gobierno" else clampi(1 + (est.turno_actual - 1) * est.dias_por_turno / (int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / anios), 1, anios)
+		_cx_fiscal = float(est.indicadores.get("fiscal", 0.0))
+		_cx_opo = est.etapa == "oposicion"
+		_cx_est = est
 
 
 func cerrar_contexto() -> void:
 	## Libera el contexto de consulta abierto con abrir_contexto().
 	_ctx_nivel = maxi(0, _ctx_nivel - 1)
 	if _ctx_nivel == 0:
-		_cx_cats = {}
+		_cx_cats = _VACIO  # sin armar un diccionario en cada cierre
 		_cx_est = null
 
 

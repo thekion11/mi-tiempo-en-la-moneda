@@ -176,6 +176,7 @@
 - `static efecto_semanal_de(g: MotorGabinete, ids: Array) -> Dictionary` — Solo salida (no cambia el estado): efecto semanal que daría este gabinete por estilos y afinidad, {indicador: delta}; lo mismo que aplica `amanecer`.
 - `static ficha_candidato(g: MotorGabinete, id: String) -> Dictionary` — Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo de escándalo).
 - `static efecto_de_nombrar(g: MotorGabinete, id: String) -> Dictionary` — Solo salida: cómo cambiaría el efecto semanal del gabinete si nombraras a `id` (reemplaza al que ocupe su ministerio, o se suma si está vacío): {indicador: diferencia por semana}.
+- `static bloqueo(g: MotorGabinete, carta: Dictionary) -> Dictionary` — Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
 
 ## `GeneradorPartido` (`sim/generador_partido.gd`)
 
@@ -512,7 +513,7 @@
 - `categorias_activas() -> Dictionary` — Categorías de cartas habilitadas por el gabinete actual (con caché por firma del gabinete).
 - `categoria_activa(cat: String) -> bool` — true si la categoría de cartas está habilitada por el gabinete.
 - `anio_gobierno() -> int` — Año de mandato 1..N (en campaña cuenta como año 1).
-- `bloqueo(carta: Dictionary) -> Dictionary` — Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
+- `bloqueo(carta: Dictionary) -> Dictionary` — Única regla de disponibilidad explicada: {} si la carta circula; si no, {codigo, valor} (sim/gabinete_vistas.gd).
 - `abrir_contexto() -> void` — Los recorridos de ~2.000 cartas (rearmar el mazo) consultan lo mismo una y otra vez: categorías activas, año y fiscal se calculan una vez.
 - `abrir_contexto_m(_m: MotorTurno) -> void` — abrir_contexto con el motor ya resuelto (lo llaman el robo y el mazo en cada carta jugada).
 - `cerrar_contexto() -> void` — Libera el contexto de consulta abierto con abrir_contexto().
