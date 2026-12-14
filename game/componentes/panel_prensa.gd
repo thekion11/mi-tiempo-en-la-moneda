@@ -67,7 +67,7 @@ static func crear(motor: MotorTurno) -> Control:
 	if ed.is_empty():
 		col.add_child(FilasUI.vacio("La prensa publica su primera edición al empezar la semana de gobierno.", "people"))
 	else:
-		var tits: Array = ed["titulares"]
+		var tits: Array = motor.mod.prensa.titulares(ed)
 		col.add_child(_portada(motor, ed, tits[0]))
 		var ancho := Disposicion.activa()
 		var rejilla := GridContainer.new()
@@ -92,7 +92,7 @@ static func crear(motor: MotorTurno) -> Control:
 			col.add_child(FilasUI.titulo("Ediciones anteriores"))
 			for k in range(previas.size() - 2, maxi(-1, previas.size() - 6), -1):
 				var pe: Dictionary = previas[k]
-				var t0: Dictionary = pe["titulares"][0]
+				var t0: Dictionary = motor.mod.prensa.titulares(pe)[0]
 				var fila := FilasUI.col(2)
 				fila.add_child(Tema.etiqueta_corta("Semana %d · %s" % [int(pe["turno"]), TextosPrensa.nombre_medio(String(t0["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
 				fila.add_child(Tema.etiqueta(texto_titular(motor, t0), 13, Tema.TEXTO))

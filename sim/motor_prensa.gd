@@ -8,7 +8,8 @@ extends RefCounted
 ## el mismo hecho sale «a favor», «neutral» o «en contra» según quién lo cuente. Cada `columna_cada` semanas un periodista firma una columna.
 ## Los medios hostiles con mala relación amplifican las malas noticias: restan un poco de aprobación, con tope semanal. Después publican las
 ## encuestadoras (Encuestadoras). Sin azar del motor: lo que varía sale de Huella.fnv32 de la semilla y la semana; el replay da lo mismo.
-## Estado: estado.extra["prensa"] = {cursor, ciclo, foto: {apr, fiscal, eco: {id: x}}, cats: [{categoría: n} por semana], ediciones: [...]}.
+## Estado: estado.extra["prensa"] = {cursor, ciclo, foto: {apr, fiscal, eco: {id: x}}, cats: [{categoría: n} por semana], ediciones: [{semana,
+## turno, ciclo, hechos, posturas: {medio: x}, columna, efecto}]}; los titulares se derivan de cada edición (titulares()).
 ## Los textos (titulares, columnas, nombres) los arma TextosPrensa desde data/prensa.json: aquí solo quedan claves y referencias.
 
 var _ref: WeakRef
@@ -47,7 +48,7 @@ func _st() -> Dictionary:
 
 
 func ediciones() -> Array:
-	## Ediciones publicadas, de la más antigua a la más reciente (solo lectura): [{semana, turno, ciclo, hechos, titulares, columna, efecto}].
+	## Ediciones publicadas, de la más antigua a la más reciente (solo lectura): [{semana, turno, ciclo, hechos, posturas, columna, efecto}].
 	return (_ref.get_ref() as MotorTurno).estado.extra.get("prensa", {}).get("ediciones", [])
 
 
@@ -73,17 +74,29 @@ func relacion(personaje: String) -> float:
 	return _m.mod.profundidad.relacion(personaje)
 
 
+var _af: Dictionary = {}  # medio -> afinidad ideológica con tu partido (caché; no es estado)
+var _rel := 0.0  # relación con el periodista leída en la última postura()
+var _rels: Dictionary = {}  # medio -> relación con su periodista en la edición recién armada (la usa _influir)
+var _af_de: Variant = null
+
+
 func postura(md: Dictionary) -> float:
 	## Postura del medio hacia el gobierno (negativa = hostil): sesgo + afinidad ideológica con tu partido + relación con su periodista.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	var dist := float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"])
-	var af := FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, dist)
-	var p := float(md["sesgo"]) + float(c["peso_afinidad"]) * (af * 2.0 - 1.0)
+	if not is_same(_af_de, _m.estado.partido):  # la afinidad solo cambia con el partido: se calcula una vez por medio
+		_af_de = _m.estado.partido
+		_af = {}
+	var af: Variant = _af.get(md["id"])
+	if af == null:
+		af = FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
+		_af[md["id"]] = af
+	var p := float(md["sesgo"]) + float(c["peso_afinidad"]) * (float(af) * 2.0 - 1.0)
 	var per := String(md.get("personaje", ""))
+	_rel = float(c["relacion_neutra"])
 	if per != "":
-		var neutra := float(c["relacion_neutra"])
-		p += float(c["peso_relacion"]) * (relacion(per) - neutra) / neutra
+		_rel = relacion(per)
+		p += float(c["peso_relacion"]) * (_rel - float(c["relacion_neutra"])) / float(c["relacion_neutra"])
 	return p
 
 
@@ -113,13 +126,14 @@ func amanecer() -> void:
 		st["cursor"] = 0  # el registro se reinició (periodo nuevo)
 	var cats := {}
 	var hechos: Array[Dictionary] = []
+	var f := _foto()  # la situación de hoy: se compara con la de la semana pasada y queda guardada para la próxima
 	if int(st["ciclo"]) != _m.estado.ciclo:
 		st["ciclo"] = _m.estado.ciclo
 		st["cats"] = []
 		hechos.append(HechosPrensa._hecho("asume", "@asume"))
 	else:
 		hechos = HechosPrensa.leer(_m, int(st["cursor"]), cats)
-		_hechos_foto(hechos, st["foto"])
+		_hechos_foto(hechos, st["foto"], f)
 	st["cursor"] = reg_n
 	var lc: Array = st["cats"]
 	lc.append(cats)
@@ -130,7 +144,7 @@ func amanecer() -> void:
 	while eds.size() > int(cfg()["historial_ediciones"]):
 		eds.pop_front()
 	_influir(ed)
-	st["foto"] = _foto()
+	st["foto"] = f
 	encuestas.publicar(sem)
 
 
@@ -143,20 +157,19 @@ func _foto() -> Dictionary:
 	return {"apr": _m.estado.ind("aprobacion"), "fiscal": _m.estado.ind("fiscal"), "eco": eco}
 
 
-func _hechos_foto(hechos: Array[Dictionary], f: Dictionary) -> void:
+func _hechos_foto(hechos: Array[Dictionary], f: Dictionary, hoy: Dictionary) -> void:
 	## Hechos que salen de comparar con la semana anterior: aprobación, economía y caja fiscal.
 	if f.is_empty():
 		return
-	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	var d := _m.estado.ind("aprobacion") - float(f["apr"])
+	var d := float(hoy["apr"]) - float(f["apr"])
 	if absf(d) >= float(c["aprobacion_cambio_min"]):
 		hechos.append(HechosPrensa._hecho("aprobacion_sube" if d > 0.0 else "aprobacion_baja", "@aprobacion", "", snappedf(absf(d), 0.1)))
 	var mejor := {}
-	for id in c["economia"]:
+	for id in hoy["eco"]:
 		if not f["eco"].has(id):
 			continue
-		var v := _m.economia.valor(String(id))
+		var v := float(hoy["eco"][id])
 		var dv := v - float(f["eco"][id])
 		if absf(dv) >= float(c["economia"][id]["umbral"]) and (mejor.is_empty() or absf(dv) > float(mejor["d"])):
 			var bueno := (dv > 0.0) == bool(c["economia"][id]["bueno_si_sube"])
@@ -164,11 +177,13 @@ func _hechos_foto(hechos: Array[Dictionary], f: Dictionary) -> void:
 	if not mejor.is_empty():
 		hechos.append(mejor["h"])
 	var u := float(c["sin_caja_umbral"])
-	if _m.estado.ind("fiscal") < u and float(f["fiscal"]) >= u:
-		hechos.append(HechosPrensa._hecho("sin_caja", "@sin_caja", "", snappedf(_m.estado.ind("fiscal"), 0.1)))
+	if float(hoy["fiscal"]) < u and float(f["fiscal"]) >= u:
+		hechos.append(HechosPrensa._hecho("sin_caja", "@sin_caja", "", snappedf(float(hoy["fiscal"]), 0.1)))
 
 
 func _edicion(sem: int, todos: Array[Dictionary]) -> Dictionary:
+	## Edición de la semana: los hechos de más peso y la postura de cada medio (con la relación de hoy con su periodista). Los titulares
+	## no se guardan: se derivan de esto con titulares() (por costo: cada operación cuenta en el turno).
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var pesos: Dictionary = c["hechos"]
@@ -182,22 +197,49 @@ func _edicion(sem: int, todos: Array[Dictionary]) -> Dictionary:
 		hechos.append(todos[i])
 	if hechos.is_empty():
 		hechos.append(HechosPrensa._hecho("tranquila", "@tranquila"))
-	var tits: Array = []
+	var posturas := {}
+	_rels = {}
 	for md in c["medios"]:
-		var mejor := 0
-		var puntos := -1.0
-		for k in range(hechos.size()):
-			var h: Dictionary = hechos[k]
-			var it: Dictionary = md["interes"]
-			var pts := float(pesos[h["tipo"]]["peso"]) * float(it.get(String(h["tipo"]), 1.0)) * float(it.get("cat:" + String(h["cat"]), 1.0))
-			if pts > puntos:
-				puntos = pts
-				mejor = k
-		var hm: Dictionary = hechos[mejor]
-		var p := postura(md)
-		tits.append({"medio": String(md["id"]), "hecho": mejor, "tipo": hm["tipo"], "ref": hm["ref"], "cat": hm["cat"], "cifra": hm["cifra"],
-			"tono": tono(md, hm, p), "postura": snappedf(p, 0.01), "h": Huella.fnv32("%d:%d:%s:prensa" % [_m.estado.semilla, sem, md["id"]])})
-	return {"semana": sem, "turno": _m.estado.turno_actual, "ciclo": _m.estado.ciclo, "hechos": hechos, "titulares": tits, "columna": _columna(sem, hechos), "efecto": 0.0}
+		posturas[md["id"]] = snappedf(postura(md), 0.01)
+		_rels[md["id"]] = _rel
+	return {"semana": sem, "turno": _m.estado.turno_actual, "ciclo": _m.estado.ciclo, "hechos": hechos, "posturas": posturas, "columna": _columna(sem, hechos), "efecto": 0.0}
+
+
+func eleccion(md: Dictionary, hechos: Array) -> int:
+	## Índice del hecho que el medio pone en su titular: el de más peso × interés del medio por el tipo y por la categoría.
+	var pesos: Dictionary = cfg()["hechos"]
+	var it: Dictionary = md["interes"]
+	var mejor := 0
+	var puntos := -1.0
+	for k in range(hechos.size()):
+		var h: Dictionary = hechos[k]
+		var pts := float(pesos[h["tipo"]]["peso"]) * float(it.get(h["tipo"], 1.0)) * float(it.get("cat:" + String(h["cat"]), 1.0))
+		if pts > puntos:
+			puntos = pts
+			mejor = k
+	return mejor
+
+
+var _tits_de: Dictionary = {}  # caché de titulares() por edición (no es estado: se rehace igual)
+
+
+func titulares(ed: Dictionary) -> Array:
+	## Titulares de una edición, uno por medio en el orden de leyes.json: [{medio, hecho, tipo, ref, cat, cifra, tono, postura, h}].
+	var _m: MotorTurno = _ref.get_ref()
+	var clave := "%d:%d" % [int(ed["ciclo"]), int(ed["semana"])]
+	if _tits_de.has(clave) and is_same(_tits_de[clave][0], ed):
+		return _tits_de[clave][1]
+	var tits: Array = []
+	for md in cfg()["medios"]:
+		var k := eleccion(md, ed["hechos"])
+		var hm: Dictionary = ed["hechos"][k]
+		var p := float(ed["posturas"].get(md["id"], 0.0))
+		tits.append({"medio": String(md["id"]), "hecho": k, "tipo": hm["tipo"], "ref": hm["ref"], "cat": hm["cat"], "cifra": hm["cifra"],
+			"tono": tono(md, hm, p), "postura": p, "h": Huella.fnv32("%d:%d:%s:prensa" % [_m.estado.semilla, int(ed["semana"]), md["id"]])})
+	if _tits_de.size() > 16:
+		_tits_de.clear()
+	_tits_de[clave] = [ed, tits]
+	return tits
 
 
 func _columna(sem: int, hechos: Array) -> Dictionary:
@@ -234,27 +276,21 @@ func _columna(sem: int, hechos: Array) -> Dictionary:
 
 func _influir(ed: Dictionary) -> void:
 	## Los medios hostiles con mala relación amplifican las malas noticias de la semana: resta pequeña de aprobación con tope semanal.
+	## Solo se arma el titular de los medios que pueden amplificar (postura bajo el umbral y periodista con mala relación).
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var inf: Dictionary = c["influencia"]
 	var total := 0.0
-	for t in ed["titulares"]:
-		if String(t["tono"]) != "hostil" or float(c["hechos"][t["tipo"]]["valencia"]) >= 0.0 or float(t["postura"]) > float(inf["umbral_postura"]):
+	for md in c["medios"]:
+		var p := float(ed["posturas"][md["id"]])
+		if p > float(inf["umbral_postura"]):
 			continue
-		var md := medio(String(t["medio"]))
-		var per := String(md.get("personaje", ""))
-		if per != "" and relacion(per) >= float(inf["umbral_relacion"]):
+		if String(md.get("personaje", "")) != "" and float(_rels.get(md["id"], relacion(String(md["personaje"])))) >= float(inf["umbral_relacion"]):
 			continue
-		total += float(inf["por_titular"]) * float(md["alcance"])
+		var hm: Dictionary = ed["hechos"][eleccion(md, ed["hechos"])]
+		if float(c["hechos"][hm["tipo"]]["valencia"]) < 0.0 and tono(md, hm, p) == "hostil":
+			total += float(inf["por_titular"]) * float(md["alcance"])
 	total = minf(total, float(inf["tope_semana"]))
 	if total > 0.0:
 		ed["efecto"] = -snappedf(total, 0.01)
 		_m.fx.sumar_ind("aprobacion", -total, String(inf["texto_motivo"]))
-
-
-func cartas_tema(categoria: String) -> int:
-	## Cartas de esa categoría jugadas en las últimas semanas (las encuestas por tema las leen).
-	var n := 0
-	for cs in (_ref.get_ref() as MotorTurno).estado.extra.get("prensa", {}).get("cats", []):
-		n += int(cs.get(categoria, 0))
-	return n

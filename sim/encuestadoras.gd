@@ -2,13 +2,12 @@ class_name Encuestadoras
 extends RefCounted
 ## Encuestadoras del gobierno (leyes.json › prensa › encuestadoras): cada una publica con su cadencia (semanal, quincenal o mensual) la
 ## aprobación del gobierno y la aprobación por tema (seguridad, economía, costo de la vida, salud, educación), con su efecto de casa (sesgo
-## fijo de su método) y un error de muestreo determinista: hash de (semilla, semana, encuestadora, tema), sin el azar de la partida. Solo lee
+## fijo de su método) y un error de muestreo determinista: bits del hash de (semilla, semana, encuestadora), sin el azar de la partida. Solo lee
 ## el estado: publicar nunca cambia la aprobación verdadera. La aprobación por tema verdadera sale de la aprobación general, el sesgo del tema,
 ## los indicadores que lo miden (desvío desde su valor inicial, con tope) y las cartas de su categoría jugadas en las últimas semanas.
 ## Estado: estado.extra["encuestas_prensa"] = [{enc, semana, turno, aprob, real, temas: {id: x}}] (lo más reciente al final, con tope).
 
 var _ref: WeakRef
-var _inicial: Dictionary = {}  # id de indicador económico -> valor inicial (leyes.json › economia › indicadores)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -42,50 +41,92 @@ func toca(enc: Dictionary, sem: int) -> bool:
 	return posmod(sem + int(enc["desfase"]), maxi(1, int(enc["cadencia"]))) == 0
 
 
-func ruido(sem: int, enc_id: String, clave: String) -> float:
-	## Error de muestreo entre -1 y 1 (se multiplica por el ruido de la encuestadora): hash de semilla, semana, encuestadora y clave.
-	var s := (_ref.get_ref() as MotorTurno).estado.semilla
-	return float(Huella.fnv32("%d:%d:%s:%s:encuesta" % [s, sem, enc_id, clave]) % 10001) / 10000.0 * 2.0 - 1.0
+func ruido(sem: int, enc_id: String, k: int) -> float:
+	## Error de muestreo entre -1 y 1 de la medición `k` (0 = aprobación, 1.. = temas en su orden) de una encuestadora en una semana.
+	return _ruidos(_base(sem, enc_id), k + 1)[k]
 
 
-func real_tema(tema: Dictionary) -> float:
-	## Aprobación verdadera de un tema: aprobación general + sesgo del tema + desvío de sus indicadores (con tope) + cartas recientes de su categoría.
+func _base(sem: int, enc_id: String) -> int:
+	return Huella.fnv32("%d:%d:%s:encuesta" % [(_ref.get_ref() as MotorTurno).estado.semilla, sem, enc_id])
+
+
+static func _ruidos(base: int, n: int) -> PackedFloat64Array:
+	## n errores entre -1 y 1 sacados de los bits del hash (cada 32 bits dan tres de 10 bits; el siguiente bloque sigue el FNV con «+»).
+	var res := PackedFloat64Array()
+	var h := base
+	while res.size() < n:
+		for j in range(3):
+			if res.size() < n:
+				res.append(float((h >> (j * 10)) & 1023) / 1023.0 * 2.0 - 1.0)
+		h = Huella.fnv32_mas(h, "+")
+	return res
+
+
+var _temas: Array = []  # temas ya compilados: [[id, sesgo, categoría, [[indicador, peso, valor inicial], …]], …] (caché; no es estado)
+
+
+func reales() -> Dictionary:
+	## Aprobación verdadera de cada tema {id: x}: aprobación general + sesgo del tema + desvío de sus indicadores desde su valor inicial (con
+	## tope) + cartas de su categoría jugadas en las últimas semanas (con tope).
 	var _m: MotorTurno = _ref.get_ref()
 	var c := _cfg()
-	if _inicial.is_empty():
+	if _temas.is_empty():
+		var ini := {}
 		for ind in _m.catalogo_leyes["economia"]["indicadores"]:
-			_inicial[String(ind["id"])] = float(ind["inicial"])
-	var desvio := 0.0
-	for x in tema["indicadores"]:
-		var id := String(x["ind"])
-		if _m.economia.tiene(id):
-			desvio += float(x["peso"]) * (_m.economia.valor(id) - float(_inicial.get(id, 0.0)))
+			ini[String(ind["id"])] = float(ind["inicial"])
+		for t in c["temas"]:
+			var inds: Array = []
+			for x in t["indicadores"]:
+				if ini.has(String(x["ind"])):
+					inds.append([String(x["ind"]), float(x["peso"]), float(ini[String(x["ind"])])])
+			_temas.append([String(t["id"]), float(t["sesgo"]), String(t["categoria"]), inds])
+	var cats := {}
+	for cs in _m.estado.extra.get("prensa", _NADA).get("cats", []):
+		for k in cs:
+			cats[k] = int(cats.get(k, 0)) + int(cs[k])
 	var tope := float(c["temas_tope"])
-	desvio = clampf(desvio, -tope, tope)
-	var cartas := minf(float(c["temas_tope_cartas"]), float(c["temas_bono_carta"]) * float(_m.mod.prensa.cartas_tema(String(tema["categoria"]))))
-	return clampf(_m.estado.ind("aprobacion") + float(tema["sesgo"]) + desvio + cartas, 0.0, 100.0)
+	var tope_c := float(c["temas_tope_cartas"])
+	var bono := float(c["temas_bono_carta"])
+	var apr := _m.estado.ind("aprobacion")
+	var res := {}
+	for t in _temas:
+		var desvio := 0.0
+		for x in t[3]:
+			desvio += float(x[1]) * (_m.economia.valor(x[0]) - float(x[2]))
+		res[t[0]] = clampf(apr + float(t[1]) + clampf(desvio, -tope, tope) + minf(tope_c, bono * float(cats.get(t[2], 0))), 0.0, 100.0)
+	return res
 
 
-func medir(enc: Dictionary, sem: int, real: float, clave: String) -> float:
-	## Lo que publica la encuestadora sobre un valor verdadero: efecto de casa + error de muestreo, entre 0 y 100, con un decimal.
-	return snappedf(clampf(real + float(enc["efecto_casa"]) + ruido(sem, String(enc["id"]), clave) * float(enc["ruido"]), 0.0, 100.0), 0.1)
+const _NADA := {}
+
+
+func medir(enc: Dictionary, real: float, r: float) -> float:
+	## Lo que publica la encuestadora sobre un valor verdadero con un error `r` (-1 a 1): efecto de casa + r × su ruido, entre 0 y 100, con un decimal.
+	return snappedf(clampf(real + float(enc["efecto_casa"]) + r * float(enc["ruido"]), 0.0, 100.0), 0.1)
 
 
 func publicar(sem: int) -> void:
-	## Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer).
+	## Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer). La aprobación verdadera por tema se
+	## calcula una vez por semana; los errores salen de un hash por encuestadora y semana.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := _cfg()
 	var e := _m.estado
-	if not e.extra.has("encuestas_prensa"):
-		e.extra["encuestas_prensa"] = []
-	var lista: Array = e.extra["encuestas_prensa"]
-	var real := e.ind("aprobacion")
+	var rt := {}  # aprobación verdadera por tema: se calcula solo si alguna encuestadora publica
 	for enc in c["encuestadoras"]:
 		if not toca(enc, sem):
 			continue
+		if rt.is_empty():
+			rt = reales()
+		if not e.extra.has("encuestas_prensa"):
+			e.extra["encuestas_prensa"] = []
+		var rs := _ruidos(_base(sem, String(enc["id"])), rt.size() + 1)
 		var temas := {}
-		for t in c["temas"]:
-			temas[String(t["id"])] = medir(enc, sem, real_tema(t), String(t["id"]))
-		lista.append({"enc": String(enc["id"]), "semana": sem, "turno": e.turno_actual, "aprob": medir(enc, sem, real, "aprobacion"), "real": snappedf(real, 0.1), "temas": temas})
+		var k := 1
+		for id in rt:
+			temas[id] = medir(enc, rt[id], rs[k])
+			k += 1
+		var real := e.ind("aprobacion")
+		e.extra["encuestas_prensa"].append({"enc": String(enc["id"]), "semana": sem, "turno": e.turno_actual, "aprob": medir(enc, real, rs[0]), "real": snappedf(real, 0.1), "temas": temas})
+	var lista: Array = e.extra.get("encuestas_prensa", [])
 	while lista.size() > int(c["historial_encuestas"]):
 		lista.pop_front()

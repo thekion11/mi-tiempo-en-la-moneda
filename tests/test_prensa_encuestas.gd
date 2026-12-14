@@ -105,7 +105,7 @@ func _hechos(datos: Dictionary) -> void:
 	var ed := m.mod.prensa.ultima()
 	var tipos: Array = (ed["hechos"] as Array).map(func(h: Dictionary) -> String: return String(h["tipo"]))
 	_check(tipos.has("escandalo") and tipos.has("ley_aprobada"), "la edición siguiente trae el escándalo y la ley (%s)" % str(tipos))
-	var textos: Array = (ed["titulares"] as Array).map(func(t: Dictionary) -> String: return PanelPrensa.texto_titular(m, t))
+	var textos: Array = m.mod.prensa.titulares(ed).map(func(t: Dictionary) -> String: return PanelPrensa.texto_titular(m, t))
 	_check(textos.any(func(s: String) -> bool: return s.contains("Ministerio de Hacienda")) and textos.any(func(s: String) -> bool: return s.contains(String(carta["titulo"]))), "los titulares nombran el ministerio y la ley: %s" % str(textos))
 	m.cerrar()
 
@@ -119,7 +119,7 @@ func _encuadre(datos: Dictionary) -> void:
 		var ed := pr._edicion(sem, [HechosPrensa._hecho(tipo, "Hecho de prueba", "salud")])
 		var textos := {}
 		var tonos := {}
-		for t in ed["titulares"]:
+		for t in pr.titulares(ed):
 			_check(int(t["hecho"]) == 0, "todos los medios cubren el único hecho de la semana")
 			textos[PanelPrensa.texto_titular(m, t)] = true
 			tonos[String(t["tono"])] = true
@@ -135,7 +135,7 @@ func _encuadre(datos: Dictionary) -> void:
 	_check(pr.tono(md, h, alta) == "favorable" and pr.tono(md, h, baja) != "favorable", "la misma ley se lee a favor con buena relación y no con mala")
 	var ed2 := pr._edicion(sem, [HechosPrensa._hecho("obra_terminada", "Puente", "obras"), HechosPrensa._hecho("economia_mala", "@desempleo", "", 9.1), HechosPrensa._hecho("escandalo", "Ministerio de Salud")])
 	var elige := {}
-	for t in ed2["titulares"]:
+	for t in pr.titulares(ed2):
 		elige[String(t["medio"])] = String(t["tipo"])
 	_check(elige["pulso"] == "economia_mala" and elige["chispazo"] == "escandalo" and elige["sur"] == "obra_terminada", "cada medio elige el hecho que le interesa: %s" % str(elige))
 	m.cerrar()
@@ -185,7 +185,7 @@ func _spam(m: MotorTurno, cfg: Dictionary) -> void:
 	for ed in eds:
 		_check(not semanas.has(int(ed["semana"])), "no hay dos ediciones en la misma semana")
 		semanas[int(ed["semana"])] = true
-		_check((ed["titulares"] as Array).size() == (cfg["medios"] as Array).size(), "un titular por medio")
+		_check(m.mod.prensa.titulares(ed).size() == (cfg["medios"] as Array).size() and (ed["posturas"] as Dictionary).size() == (cfg["medios"] as Array).size(), "un titular y una postura por medio")
 		_check((ed["hechos"] as Array).size() <= int(cfg["hechos_por_edicion"]), "hechos con tope")
 		_check(float(ed["efecto"]) <= 0.0 and float(ed["efecto"]) >= -float(cfg["influencia"]["tope_semana"]) - 0.001, "efecto de la prensa dentro del tope (%.2f)" % float(ed["efecto"]))
 		if not (ed["columna"] as Dictionary).is_empty():

@@ -6,6 +6,9 @@ extends RefCounted
 ## por categoría (las encuestas por tema las leen). Solo lectura del estado: no consume azar ni cambia nada.
 
 const _NADA := {}
+const _TIPOS := {"carta": true, "votacion": true, "presentar": true, "veto": true, "escandalo_ministro": true, "renuncia": true, "remocion_ministro": true,
+	"coalicion_ruptura": true, "evento": true, "decision": true, "voceria": true, "red_social": true, "obra_terminada": true, "visita_estado": true,
+	"impuestos": true, "bala": true, "delegacion_anulada": true, "cadena_nacional": true}  # acciones que pueden ser noticia (las demás se saltan)
 
 
 static func _hecho(tipo: String, ref: String = "", cat: String = "", cifra: float = 0.0) -> Dictionary:
@@ -39,25 +42,27 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 	var res: Array[Dictionary] = []
 	var vistos := {}
 	var reg := m.estado.registro_acciones
-	var carta_top := {}
+	var carta_top: Dictionary = {}
 	var costo_top := -1
 	var umbral := float(m.catalogo_leyes["prensa"]["umbral_evento"])
 	for i in range(maxi(0, desde), reg.size()):
 		var a: Dictionary = reg[i]
-		if String(a["etapa"]) != "gobierno":
+		var tipo: String = a["tipo"]
+		if not _TIPOS.has(tipo) or a["etapa"] != "gobierno":
 			continue
 		var d: Dictionary = a["detalle"]
 		var h := {}
-		match String(a["tipo"]):
+		match tipo:
 			"carta":
-				var cat := _cat_carta(m, String(d["id"]))
+				var cc: Dictionary = m._cartas_por_id.get(d["id"], _NADA)
+				var cat: String = cc.get("categoria", "")
 				cats[cat] = int(cats.get(cat, 0)) + 1
-				if int(d.get("costo", 0)) > costo_top:
-					costo_top = int(d.get("costo", 0))
-					carta_top = _hecho("carta", _titulo_carta(m, String(d["id"])), cat)
+				if int(d["costo"]) > costo_top:
+					costo_top = int(d["costo"])
+					carta_top = cc
 			"votacion":
-				var cid := String(d["carta"])
-				h = _hecho("ley_aprobada" if bool(d["aprobada"]) else "ley_rechazada", _titulo_carta(m, cid), _cat_carta(m, cid))
+				var cv: Dictionary = m._cartas_por_id.get(d["carta"], _NADA)
+				h = _hecho("ley_aprobada" if d["aprobada"] else "ley_rechazada", cv.get("titulo", ""), cv.get("categoria", ""))
 			"presentar":
 				h = _hecho("proyecto", _titulo_carta(m, String(d["id"])), _cat_carta(m, String(d["id"])))
 			"veto":
@@ -102,8 +107,8 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 			if not vistos.has(clave):
 				vistos[clave] = true
 				res.append(h)
-	if not carta_top.is_empty() and String(carta_top["ref"]) != "":
-		res.append(carta_top)
+	if not carta_top.is_empty():  # de las cartas jugadas queda la más cara (el título se busca una vez)
+		res.append(_hecho("carta", String(carta_top["titulo"]), String(carta_top["categoria"])))
 	return res
 
 

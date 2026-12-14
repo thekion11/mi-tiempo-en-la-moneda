@@ -137,10 +137,10 @@
 - `de(enc_id: String) -> Array` — Encuestas de una encuestadora, de la más antigua a la más reciente.
 - `ultimas() -> Dictionary` — Última encuesta de cada encuestadora que ya publicó: {id: encuesta}.
 - `toca(enc: Dictionary, sem: int) -> bool` — ¿Publica esta encuestadora en la semana `sem`? (cadencia y desfase).
-- `ruido(sem: int, enc_id: String, clave: String) -> float` — Error de muestreo entre -1 y 1 (se multiplica por el ruido de la encuestadora): hash de semilla, semana, encuestadora y clave.
-- `real_tema(tema: Dictionary) -> float` — Aprobación verdadera de un tema: aprobación general + sesgo del tema + desvío de sus indicadores (con tope) + cartas recientes de su categoría.
-- `medir(enc: Dictionary, sem: int, real: float, clave: String) -> float` — Lo que publica la encuestadora sobre un valor verdadero: efecto de casa + error de muestreo, entre 0 y 100, con un decimal.
-- `publicar(sem: int) -> void` — Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer).
+- `ruido(sem: int, enc_id: String, k: int) -> float` — Error de muestreo entre -1 y 1 de la medición `k` (0 = aprobación, 1.. = temas en su orden) de una encuestadora en una semana.
+- `reales() -> Dictionary` — Aprobación verdadera de cada tema {id: x}: aprobación general + sesgo del tema + desvío de sus indicadores desde su valor inicial (con
+- `medir(enc: Dictionary, real: float, r: float) -> float` — Lo que publica la encuestadora sobre un valor verdadero con un error `r` (-1 a 1): efecto de casa + r × su ruido, entre 0 y 100, con un decimal.
+- `publicar(sem: int) -> void` — Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer). La aprobación verdadera por tema se
 
 ## `Encuestas` (`sim/encuestas.gd`)
 
@@ -817,14 +817,15 @@
 
 - `cfg() -> Dictionary` — Sección leyes.json › prensa ({} si no existe: la prensa queda apagada).
 - `activa() -> bool` — ¿Hay prensa? (sección encendida en leyes.json y etapa de gobierno).
-- `ediciones() -> Array` — Ediciones publicadas, de la más antigua a la más reciente (solo lectura): [{semana, turno, ciclo, hechos, titulares, columna, efecto}].
+- `ediciones() -> Array` — Ediciones publicadas, de la más antigua a la más reciente (solo lectura): [{semana, turno, ciclo, hechos, posturas, columna, efecto}].
 - `ultima() -> Dictionary` — Edición más reciente ({} si aún no hay).
 - `medio(id: String) -> Dictionary` — Ficha numérica de un medio (leyes.json › prensa › medios); {} si no existe.
 - `relacion(personaje: String) -> float` — Relación del periodista con el jugador (0 a 100); la neutra si no hay profundidad de personajes o el medio no tiene periodista.
 - `postura(md: Dictionary) -> float` — Postura del medio hacia el gobierno (negativa = hostil): sesgo + afinidad ideológica con tu partido + relación con su periodista.
 - `tono(md: Dictionary, h: Dictionary, p: float) -> String` — Encuadre de un hecho en un medio: «favorable», «neutral» u «hostil» (valencia del hecho + postura + simpatía por su categoría).
 - `amanecer() -> void` — Edición de la semana, influencia de la prensa hostil y encuestas. Una sola vez por semana de gobierno.
-- `cartas_tema(categoria: String) -> int` — Cartas de esa categoría jugadas en las últimas semanas (las encuestas por tema las leen).
+- `eleccion(md: Dictionary, hechos: Array) -> int` — Índice del hecho que el medio pone en su titular: el de más peso × interés del medio por el tipo y por la categoría.
+- `titulares(ed: Dictionary) -> Array` — Titulares de una edición, uno por medio en el orden de leyes.json: [{medio, hecho, tipo, ref, cat, cifra, tono, postura, h}].
 
 ## `MotorPresupuesto` (`sim/motor_presupuesto.gd`)
 
