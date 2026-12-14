@@ -3,7 +3,7 @@
 
 Para cada imagen: reduce a 8 colores, y cada color con al menos 3 % del área debe quedar cerca (distancia RGB ≤ 40)
 de algún tramo entre dos colores de la paleta (las mezclas valen), y no puede ser verde ni morado.
-Revisa además el peso (eventos y pantallas < 250 KB). Uso: python3 tools/arte/revisar_paleta.py [archivos...]
+Revisa además el peso (eventos y pantallas < 250 KB; cartas_id < 120 KB). Uso: python3 tools/arte/revisar_paleta.py [archivos...]
 """
 import colorsys
 import itertools
@@ -15,6 +15,7 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parents[2]
 PALETA = ["#0B2236", "#16405F", "#F2C14E", "#C23B2E", "#FBF7EC", "#5BC0EB", "#07182A"]  # + el océano hondo de Tema
 LIMITE_KB = 250
+LIMITE_CARTAS_KB = 120  # cartas_id/ (las ilustraciones propias de una carta)
 UMBRAL = 40.0
 
 
@@ -53,14 +54,15 @@ def revisar(ruta):
             problemas.append("#%02X%02X%02X (%.1f %%, distancia %.1f%s)" % (
                 *c, parte * 100, d, ", verde" if verde else ", morado" if morado else ""))
     kb = Path(ruta).stat().st_size / 1024
-    if kb >= LIMITE_KB:
-        problemas.append("pesa %.0f KB (máx %d)" % (kb, LIMITE_KB))
+    limite = LIMITE_CARTAS_KB if Path(ruta).parent.name.startswith("cartas") else LIMITE_KB
+    if kb >= limite:
+        problemas.append("pesa %.0f KB (máx %d)" % (kb, limite))
     return problemas, filas, kb, im.size
 
 
 def main(args):
     rutas = [Path(a) for a in args] or sorted((RAIZ / "game/arte/eventos").glob("*.jpg")) + sorted(
-        (RAIZ / "game/arte/pantallas").glob("*.jpg"))
+        (RAIZ / "game/arte/pantallas").glob("*.jpg")) + sorted((RAIZ / "game/arte/cartas_id").glob("*.jpg"))
     fallos = 0
     for r in rutas:
         problemas, filas, kb, tam = revisar(r)

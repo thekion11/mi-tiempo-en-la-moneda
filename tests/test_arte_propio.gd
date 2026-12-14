@@ -31,6 +31,9 @@ func _correr() -> void:
 			["evt_cri_incendio", "incendio"], ["evt_cuenta_publica_a3", "cuenta_publica"], ["evt_elecciones_a4", "eleccion"]]:
 		_check(ArtePropio.evento({"id": par[0], "familia": "politica"}) == "res://game/arte/eventos/%s.jpg" % par[1], "evento insignia %s" % par[0])
 	_check(ArtePropio.evento({"id": "evt_vecino_per_elecciones", "familia": "vecino"}) == "res://game/arte/eventos/vecino.jpg", "elecciones de un vecino: fondo de su familia")
+	for id in ["plan_refinacion_cobre", "plan_litio_baterias", "plan_hidrogeno_enap", "plan_desaladoras", "plan_carretera_hidrica",
+			"plan_exportar_agua", "plan_empresa_ia", "plan_fondo_soberano"]:  # cartas del plan del dueño con ilustración propia (ronda 4)
+		_check(ArtePropio.carta({"id": id}) == "res://game/arte/cartas_id/%s.jpg" % id, "carta con ilustración propia: %s" % id)
 	# Formato horizontal: la franja baja se recorta alrededor del sujeto (FOCO), no por el centro
 	var reg := ArtePropio.region_foco(Vector2(1080, 1440), Vector2(1080, 450), 0.36)
 	_check(is_equal_approx(reg.size.y, 450.0) and is_equal_approx(reg.position.y, 1440 * 0.36 - 225.0), "recorte de escritorio centrado en el foco")
