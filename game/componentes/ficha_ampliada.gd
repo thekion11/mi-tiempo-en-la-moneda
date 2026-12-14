@@ -10,6 +10,7 @@ var leyes: Dictionary = {}
 var aviso: String = ""  # §FB #112: «Puedes volver a presentarla en N semanas» si la ley fue rechazada hace poco
 var _arte: Control
 var _sabor: Label
+var _dato: Label  # #148: línea «Dato real» con su fuente
 var _titulo: Label
 var _resumen: Label
 
@@ -98,7 +99,16 @@ func _ready() -> void:
 	v.add_child(efectos)
 	for extra in _lineas_extra(carta):  # efecto a futuro y riesgo: lo que la carta hará después, con cifras
 		v.add_child(Tema.etiqueta(extra, 12, Tema.GRIS_CLARO, false, 600))
-	v.add_child(Tema.etiqueta(("Cifras ilustrativas · " if bool(carta.get("cifras_ilustrativas", false)) else "") + "Suelta para cerrar", 11, Tema.GRIS_CLARO))  # CLAUDE.md: cifras ilustrativas rotuladas
+	var dato := FichaCarta.dato_real(carta)
+	if dato != "":
+		_dato = Tema.etiqueta(dato, 11, Tema.GRIS_CLARO)
+		_dato.name = "DatoReal"
+		v.add_child(_dato)
+	if FichaCarta.cifras_ilustrativas(carta):  # CLAUDE.md: cifras ilustrativas rotuladas, como nota al pie (#196, test_avisos_legales)
+		var nota := FilasUI.nota("Cifras ilustrativas")
+		nota.add_theme_color_override("font_color", Tema.GRIS_CLARO)  # la ficha es crema: el gris claro mantiene el contraste
+		v.add_child(nota)
+	v.add_child(Tema.etiqueta("Suelta para cerrar", 11, Tema.GRIS_CLARO))
 	_ajustar_alto.call_deferred(marco, hoja)
 	if Movimiento.activo():
 		marco.scale = Vector2.ONE * 0.6
@@ -125,6 +135,9 @@ func _ajustar_alto(marco: Control, hoja: Control) -> void:
 		necesita = hoja.get_combined_minimum_size().y
 	if necesita > piso - tope and _sabor != null:  # último recurso: se va el texto de ambientación, nunca un efecto ni el riesgo
 		_sabor.visible = false
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _dato != null:  # después, la línea del dato real (#148)
+		_dato.visible = false
 		necesita = hoja.get_combined_minimum_size().y
 	if necesita > piso - tope and _titulo != null:  # ni así: el título largo baja de tamaño (sigue sobre el mínimo de 10 pt)
 		_titulo.add_theme_font_size_override("font_size", roundi(16.0 * Ajustes.escala_texto()))

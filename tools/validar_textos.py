@@ -11,7 +11,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1] / "data"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF️‍]")
 # límites en caracteres: la ficha de 390 px muestra ~34 caracteres por línea a 12 pt; las descripciones largas se parten en líneas
-LIMITES = {"titulo": 60, "descripcion": 260, "texto": 80, "rasgo": 80, "alias": 40, "nombre": 70, "descripcion_larga": 600}
+LIMITES = {"titulo": 60, "descripcion": 260, "texto": 80, "rasgo": 80, "alias": 40, "nombre": 70, "descripcion_larga": 600, "dato_real": 170}
 # formas sin tilde que casi siempre son errores en textos de este juego (palabra completa, en minúsculas)
 SIN_TILDE = {"accion": "acción", "politica": "política", "economia": "economía", "region": "región", "educacion": "educación", "eleccion": "elección", "camara": "cámara",
              "pais": "país", "gobierno ": None, "proyecto de ley ": None, "aprobacion": "aprobación", "reforma tributaria ": None, "seguridad ": None, "salud ": None,
@@ -23,7 +23,7 @@ REALES = re.compile(r"\b(Kast|Boric|Matthei|Kaiser|Parisi|Bachelet|Piñera|Jadue
 # insultos y etiquetas de bando: la sátira es del juego (alias), no un lenguaje que tome partido por o contra un sector (CLAUDE.md §2)
 SESGO = re.compile(r"\b(corrupt[oa]s?|ladr[oó]n(es)?|fascistas?|comunistas?|facha[s]?|zurd[oa]s?|terroristas?|golpistas?|traidor(es)?|mentiros[oa]s?|inept[oa]s?)\b", re.I)
 PALABRAS = {k: v for k, v in SIN_TILDE.items() if v}
-CAMPOS = ("titulo", "descripcion", "texto", "rasgo", "alias", "nombre", "descripcion_larga")
+CAMPOS = ("titulo", "descripcion", "texto", "rasgo", "alias", "nombre", "descripcion_larga", "dato_real")
 
 
 def textos(obj, ruta=""):
