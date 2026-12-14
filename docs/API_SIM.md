@@ -76,6 +76,19 @@
 - `static paso(k: float, n: int) -> float` — Fracción que avanza en `n` semanas una deriva semanal de fracción `k`.
 - `pase(_m: MotorTurno, n: int) -> void` — Pase de `n` semanas sobre todo el elenco (derivas semanales compuestas en n semanas) y los hechos cotidianos acumulados.
 
+## `Desenlaces` (`sim/desenlaces.gd`)
+
+- `static textos() -> Dictionary` — Textos de data/desenlaces.json ({} si falta): finales, hechos, personas, legado, destinos y logros.
+- `static activo(leyes: Dictionary) -> bool` — ¿Hay catálogo de finales nuevo (leyes.json › desenlaces y sus textos)? Sin él, MotorMandato usa la lista clásica de finales.
+- `static catalogo(leyes: Dictionary) -> Array[Dictionary]` — Finales en el orden de evaluación, con su título y pista: [{id, motivo, titulo, pista}] (para la galería de la colección).
+- `static desde_periodo(reg: Array) -> int` — Índice del registro de acciones donde empieza el periodo en curso (después del último «periodo_nuevo»; 0 si no hay).
+- `static leyes_del_periodo(m: MotorTurno) -> Array[String]` — Cartas aprobadas como ley en el gobierno del periodo en curso, sin repetir, en el orden en que se aprobaron.
+- `static emergencias(m: MotorTurno) -> Dictionary` — Eventos que cuentan como emergencia (leyes.json › desenlaces › emergencias): los de las familias listadas, los de id con uno de los
+- `static resumen(m: MotorTurno) -> Dictionary` — Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, cohesion,
+- `static cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> bool` — ¿El resumen `r` cumple todas las condiciones? campo_min y campo_max sobre números; motivo y otros textos por igualdad; carta_ejecutada;
+- `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Id del primer final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar).
+- `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
+
 ## `DirectorEventos` (`sim/director_eventos.gd`)
 
 - `exportar_memoria() -> Dictionary` — Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
@@ -324,6 +337,16 @@
 - `static evento_arco(m: MotorTurno, tipo: String, id: String) -> Dictionary` — Título y descripción del aviso de un arco, con la frase del personaje. {titulo, descripcion}.
 - `static resumen_ficha(m: MotorTurno, id: String) -> String` — Ficha en una línea: «Lealtad 62 · Ambición 40 · Competencia 71 · Rasgo: técnica · con molestia» (sin género).
 - `static de_area(m: MotorTurno, area: String) -> Array` — Lo que agregan los personajes a una charla del Despacho: en Gabinete, hasta dos ministros con algo que decir (su ánimo o un
+
+## `LogrosCarrera` (`sim/logros_carrera.gd`)
+
+- `static catalogo(leyes: Dictionary) -> Array` — Logros de carrera en el orden de leyes.json: [{id, secreto, requisitos}].
+- `static cumplidos(r: Dictionary, leyes: Dictionary) -> Array[String]` — Ids de los logros cuyos requisitos cumple el resumen `r` (con las cifras de la colección ya sumadas).
+- `static con_coleccion(r: Dictionary, finales_vistos: int, mandatos_total: int, partidas_total: int) -> Dictionary` — Copia del resumen con las cifras de la colección entre partidas (para los logros de varias partidas).
+- `static meta(l: Dictionary) -> Dictionary` — Cifra única que el logro pide como mínimo ({campo, valor}) o {} si pide varias cosas o un máximo: solo esos muestran progreso.
+- `static texto(l: Dictionary) -> Dictionary` — {nombre, texto} del logro, con las cifras de sus requisitos escritas en el texto.
+- `static filas(leyes: Dictionary, logrados: Dictionary, mejores: Dictionary) -> Array[Dictionary]` — Para la galería: [{id, nombre, texto, logrado, secreto, progreso, meta}]: un secreto no logrado va con el texto de «secreto»;
+- `static mejores(previos: Dictionary, r: Dictionary, leyes: Dictionary) -> Dictionary` — Mejores marcas para el progreso: por cada campo que algún logro pide como cifra mínima, el mayor valor visto en un fin de periodo.
 
 ## `LunaDeMiel` (`sim/luna_de_miel.gd`)
 
@@ -701,7 +724,7 @@
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
-- `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
+- `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
 - `continuar_segundo_mandato() -> Dictionary` — Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
@@ -1052,6 +1075,16 @@
 - `relacion(id: String) -> float` — Relación con el actor (la base si aún no hay decisiones con él).
 - `memo() -> Array[Dictionary]` — Lista de relaciones memoizada y compartida (no se debe modificar).
 - `calcular() -> Array[Dictionary]` — [{id, nombre, relacion}] recién armada (no compartida), de mayor a menor relación.
+
+## `RelatoDesenlace` (`sim/relato_desenlace.gd`)
+
+- `static miles(n: int) -> String` — Entero con punto de miles (formato chileno): 9000 -> «9.000».
+- `static cifra(v: Variant) -> String` — Número para un texto: entero con miles si no tiene decimales; si no, un decimal con coma.
+- `static conteo(clave: String, n: int) -> String` — «una emergencia» o «3 emergencias» (data/desenlaces.json › conteos).
+- `static destacadas(m: MotorTurno, r: Dictionary) -> Array` — Títulos de las leyes más recordadas del periodo: primero las que cumplieron una promesa, luego en orden de aprobación.
+- `static valores(m: MotorTurno, r: Dictionary) -> Dictionary` — Marcas {campo} de los textos, ya escritas para el jugador.
+- `static parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]` — De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado.
+- `static destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]` — Qué fue de 3 o 4 personajes después del periodo (en la derrota: partido, asesoría y prensa): [{id, nombre, cargo, texto, clave}],
 
 ## `RellenoGabinete` (`sim/relleno_gabinete.gd`)
 

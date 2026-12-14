@@ -72,11 +72,21 @@ def revisar_lineas(obj, ruta="lineas_personajes.json") -> list:
     return revisar("lineas", {"id": ruta, "descripcion": obj}) if isinstance(obj, str) else []
 
 
+def sin_marcas(obj):
+    """Copia sin las marcas {campo} que el juego llena (data/desenlaces.json): sus nombres no son palabras del texto."""
+    if isinstance(obj, dict):
+        return {k: sin_marcas(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sin_marcas(v) for v in obj]
+    return re.sub(r"\{[a-z_]+\}", "0", obj) if isinstance(obj, str) else obj
+
+
 def main() -> int:
     errores = []
     for arch in ("cartas.json", "cartas_curadas.json", "eventos.json", "juego_eventos_reales.json", "ministros.json", "metas.json", "asesores.json", "coalicion.json"):
         errores += revisar(arch, json.loads((DATA / arch).read_text(encoding="utf-8")))
     errores += revisar_lineas(json.loads((DATA / "lineas_personajes.json").read_text(encoding="utf-8")))
+    errores += revisar_lineas(sin_marcas(json.loads((DATA / "desenlaces.json").read_text(encoding="utf-8"))), "desenlaces.json")  # finales y logros para rejugar (14-dic-2026)
     razones = (Path(__file__).resolve().parents[1] / "game" / "componentes" / "razones.gd").read_text(encoding="utf-8")
     for clave, texto in re.findall(r'"([a-z_]+)":\s*"([^"]*)"', razones):
         if len(texto) > 140:

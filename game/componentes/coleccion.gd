@@ -4,6 +4,9 @@ extends RefCounted
 ## los finales con nombre (data/leyes.json › finales) y los logros (MotorLogros) que el jugador ya alcanzó alguna vez, guardados
 ## en user://coleccion.json, aparte de la partida (no toca el guardado ni la huella). Las partidas «con trucos» no suman.
 ## Los ids son estables para conectarlos más adelante con Google Play Games / Steam: `al_desbloquear` recibe («final» | «logro», id).
+## 14-dic-2026: también guarda los logros para rejugar (LogrosCarrera; en «logros», con ids que no chocan con los del gobierno) y su
+## progreso en «progreso» = {partidas, mandatos, mejores: {campo: mejor marca}, contados: {semilla:ciclo:etapa: true}}. Un archivo viejo
+## sin «progreso» se lee igual (parte de cero); cada fin de periodo cuenta una sola vez aunque la pantalla se abra de nuevo.
 
 const ARCHIVO := "coleccion.json"
 
@@ -16,8 +19,8 @@ static func ruta() -> String:
 
 
 static func cargar() -> Dictionary:
-	## {finales: {id: fecha}, logros: {id: fecha}}; vacía si no existe o está dañada.
-	var base := {"finales": {}, "logros": {}}
+	## {finales: {id: fecha}, logros: {id: fecha}, progreso: {partidas, mandatos, mejores, contados}}; vacía si no existe o está dañada.
+	var base := {"finales": {}, "logros": {}, "progreso": {"partidas": 0, "mandatos": 0, "mejores": {}, "contados": {}}}
 	if not FileAccess.file_exists(ruta()):
 		return base
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta()))
@@ -26,12 +29,29 @@ static func cargar() -> Dictionary:
 	for k in ["finales", "logros"]:
 		if (d as Dictionary).get(k) is Dictionary:
 			base[k] = d[k]
+	var p: Variant = (d as Dictionary).get("progreso")
+	if p is Dictionary:
+		for k in ["partidas", "mandatos"]:
+			if p.get(k) is float or p.get(k) is int:
+				base["progreso"][k] = int(p[k])
+		for k in ["mejores", "contados"]:
+			if p.get(k) is Dictionary:
+				base["progreso"][k] = p[k]
 	return base
 
 
-static func registrar(final_id: String, logros: Array, fecha: String = "") -> Dictionary:
-	## Suma el final y los logros de una partida; devuelve {finales: [nuevos], logros: [nuevos]}. Idempotente.
-	var c := cargar()
+static func _guardar(c: Dictionary) -> void:
+	var f := FileAccess.open(ruta(), FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(c))
+
+
+static func registrar(final_id: String, logros: Array, fecha: String = "", c: Dictionary = {}) -> Dictionary:
+	## Suma el final y los logros de una partida; devuelve {finales: [nuevos], logros: [nuevos]}. Idempotente. `c`: colección ya cargada
+	## (se guarda siempre que se pase, para no perder el progreso que trae).
+	var forzar := not c.is_empty()
+	if c.is_empty():
+		c = cargar()
 	var nuevos := {"finales": [], "logros": []}
 	if fecha == "":
 		fecha = Time.get_date_string_from_system()
@@ -43,18 +63,42 @@ static func registrar(final_id: String, logros: Array, fecha: String = "") -> Di
 				nuevos[par[0]].append(String(id))
 				if al_desbloquear.is_valid():
 					al_desbloquear.call("final" if par[0] == "finales" else "logro", String(id))
-	if not (nuevos["finales"].is_empty() and nuevos["logros"].is_empty()):
-		var f := FileAccess.open(ruta(), FileAccess.WRITE)
-		if f != null:
-			f.store_string(JSON.stringify(c))
+	if forzar or not (nuevos["finales"].is_empty() and nuevos["logros"].is_empty()):
+		_guardar(c)
 	return nuevos
 
 
+const MAX_CONTADOS := 300  # fines de periodo recordados para no contarlos dos veces (los más viejos se olvidan)
+
+
 static func registrar_partida(motor: MotorTurno) -> Dictionary:
-	## Al ver la pantalla de fin: el epílogo alcanzado y los logros desbloqueados en la partida (nada si hubo trucos).
+	## Al ver la pantalla de fin: el final alcanzado, los logros del gobierno y los logros para rejugar que cumple el periodo (nada si
+	## hubo trucos). Devuelve {finales: [nuevos], logros: [nuevos], carrera: [ids de logros para rejugar que cumple este periodo]}.
 	if motor.mod.trucos.con_trucos():
-		return {"finales": [], "logros": []}
-	return registrar(String(motor.mandato.epilogo().get("id", "")), motor.mod.logros.desbloqueados().keys())
+		return {"finales": [], "logros": [], "carrera": []}
+	var fin := motor.mandato.epilogo()
+	var final_id := String(fin.get("id", ""))
+	var leyes := motor.catalogo_leyes
+	var c := cargar()
+	var pr: Dictionary = c["progreso"]
+	var e := motor.estado
+	var clave := "%d:%d:%s" % [e.semilla, e.ciclo, e.etapa]
+	var r: Dictionary = fin.get("resumen", Desenlaces.resumen(motor)) if Desenlaces.activo(leyes) else {}
+	if not (pr["contados"] as Dictionary).has(clave):
+		pr["contados"][clave] = true
+		pr["partidas"] = int(pr["partidas"]) + 1
+		pr["mandatos"] = int(pr["mandatos"]) + (1 if e.etapa == "fin_mandato" else 0)
+		while (pr["contados"] as Dictionary).size() > MAX_CONTADOS:
+			pr["contados"].erase(pr["contados"].keys()[0])
+	var carrera: Array[String] = []
+	if not r.is_empty():
+		var vistos: int = (c["finales"] as Dictionary).size() + (0 if final_id == "" or (c["finales"] as Dictionary).has(final_id) else 1)
+		var rc := LogrosCarrera.con_coleccion(r, vistos, int(pr["mandatos"]), int(pr["partidas"]))
+		pr["mejores"] = LogrosCarrera.mejores(pr["mejores"], rc, leyes)
+		carrera = LogrosCarrera.cumplidos(rc, leyes)
+	var res := registrar(final_id, Array(motor.mod.logros.desbloqueados().keys()) + Array(carrera), "", c)
+	res["carrera"] = carrera
+	return res
 
 
 static func texto_nuevos(nuevos: Dictionary, titulo_final: String) -> String:

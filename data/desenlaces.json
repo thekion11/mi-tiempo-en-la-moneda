@@ -1,0 +1,369 @@
+{
+  "nota": "Textos de los finales del periodo y de los logros para rejugar (dueño, 14-dic-2026: «Logros y finales: más finales distintos según tu legado, y logros para rejugar»). Las cifras y condiciones viven en data/leyes.json › desenlaces y › logros_carrera; aquí solo hay texto, con marcas {campo} que se llenan con lo que hiciste en la partida. Personajes y hechos de la partida, ficticios. Solo presentación: este archivo no entra en la huella.",
+  "finales": {
+    "derrota_estrecha": {
+      "titulo": "Por un puñado de votos",
+      "apertura": "Te faltaron {margen_voto} puntos para llegar a La Moneda. Esa noche nadie en tu comando quiso irse a dormir y todavía hay quien recalcula los votos mesa por mesa.",
+      "pista": "Perder la elección por muy poco."
+    },
+    "derrota": {
+      "titulo": "La Moneda quedó lejos",
+      "apertura": "Tu campaña no convenció a suficientes votantes: sacaste {voto} %. El comando se desarmó en una semana, entre abrazos, cajas de volantes y cuentas pendientes.",
+      "pista": "Perder la elección presidencial."
+    },
+    "acusacion_en_puerta": {
+      "titulo": "Acorralado por los escándalos",
+      "apertura": "Con {escandalos_txt} encima, la oposición ya juntaba firmas para una acusación constitucional. No alcanzó a votarse: tu gobierno cayó antes, en la semana {semanas}.",
+      "pista": "Caer con varios escándalos en tu equipo."
+    },
+    "caida_caja": {
+      "titulo": "Se acabó la plata",
+      "apertura": "La caja fiscal quedó en {fiscal} y ya no alcanzaba ni para lo comprometido. Sin plata y sin respaldo, tu gobierno se apagó en la semana {semanas}.",
+      "pista": "Caer con la caja fiscal vacía."
+    },
+    "caida_coalicion": {
+      "titulo": "Sin coalición no hay gobierno",
+      "apertura": "Tus aliados se fueron uno a uno. Sin votos en el Congreso ni partidos que te sostuvieran, dejaste el cargo en la semana {semanas}.",
+      "pista": "Caer después de que un aliado rompa contigo."
+    },
+    "caida_emergencias": {
+      "titulo": "Superado por las emergencias",
+      "apertura": "Te tocaron {crisis_txt} y cada una dejó menos espalda política. En la semana {semanas} ya no quedaba con qué responder.",
+      "pista": "Caer después de varias emergencias."
+    },
+    "caida": {
+      "titulo": "Un gobierno que no resistió",
+      "apertura": "La crisis política superó a tu administración en la semana {semanas}. Tus reformas quedaron a medias y quien te suceda tendrá que retomarlas.",
+      "pista": "Perder el gobierno por una crisis."
+    },
+    "intrascendente": {
+      "titulo": "Un presidente intrascendente",
+      "apertura": "No prometiste nada y no dejaste compromisos que cumplir. Gobernaste sin rumbo y la historia apenas te recordará.",
+      "pista": "Gobernar sin promesas de campaña."
+    },
+    "dinastia": {
+      "titulo": "Una década en La Moneda",
+      "apertura": "Dos mandatos seguidos y {aprobacion} % de aprobación al cierre. Para una generación entera fuiste la única persona que conocieron en La Moneda.",
+      "pista": "Terminar un segundo mandato seguido con buen respaldo."
+    },
+    "reelegido": {
+      "titulo": "Un segundo mandato",
+      "apertura": "Reformaste la Constitución para poder seguir y la gente te respaldó con {aprobacion} %. Tu nombre puede volver a estar en la papeleta.",
+      "pista": "Aprobar la reforma de reelección y terminar con buen respaldo."
+    },
+    "reeleccion_fallida": {
+      "titulo": "Quisiste quedarte y no te acompañaron",
+      "apertura": "Impulsaste la reelección y pagaste el costo: cerraste con {aprobacion} %. La reforma quedó escrita, pero el respaldo no alcanzó.",
+      "pista": "Aprobar la reforma de reelección sin el respaldo de la gente."
+    },
+    "estadista": {
+      "titulo": "El mandato del estadista",
+      "apertura": "Cumpliste {promesas_cumplidas} de {promesas} promesas, dejaste obras a la vista y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
+      "pista": "Cumplir casi todo, inaugurar obras y terminar con aprobación alta."
+    },
+    "reformista": {
+      "titulo": "El gran reformador",
+      "apertura": "Pasaron {leyes} leyes tuyas por el Congreso en un solo mandato. Pocos gobiernos movieron tanto el Diario Oficial.",
+      "pista": "Aprobar muchas leyes y cumplir buena parte de tus promesas."
+    },
+    "tecnocrata": {
+      "titulo": "El gobierno de los técnicos",
+      "apertura": "Cuentas en orden, una economía que creció más que su promedio y casi sin escándalos. Tu gobierno se estudia en las facultades de economía, aunque en la feria pocos lo comenten.",
+      "pista": "Ordenar la caja, hacer crecer la economía y evitar escándalos."
+    },
+    "empresario": {
+      "titulo": "El Estado empresario",
+      "apertura": "Creaste {empresas} empresas del Estado y las pusiste a producir. Tus partidarios hablan de soberanía; tus críticos, de un Estado que se agrandó demasiado.",
+      "pista": "Crear varias empresas del Estado."
+    },
+    "constructor": {
+      "titulo": "El presidente constructor",
+      "apertura": "Tu legado se ve en el paisaje: {obras} obras terminadas llevan tu sello, de puentes a hospitales.",
+      "pista": "Terminar muchas obras y dejar un gobierno correcto."
+    },
+    "traicionado": {
+      "titulo": "Rodeado de portazos",
+      "apertura": "Terminaste el mandato, pero con {traiciones_txt} de tu propio equipo. Aprendiste tarde que en La Moneda las lealtades se miden por semana.",
+      "pista": "Llegar al final aunque tu equipo te dé la espalda."
+    },
+    "sobreviviente": {
+      "titulo": "Capeaste todas las tormentas",
+      "apertura": "Te tocaron {crisis_txt} y llegaste igual al último día. Nadie apostaba a que tu gobierno durara; duró.",
+      "pista": "Terminar el mandato después de muchas emergencias."
+    },
+    "popular": {
+      "titulo": "Un presidente querido",
+      "apertura": "Terminaste con {aprobacion} % y el cariño de la gente, aunque no todas tus promesas llegaron a puerto.",
+      "pista": "Terminar con aprobación alta."
+    },
+    "regional": {
+      "titulo": "El presidente de las regiones",
+      "apertura": "En {region} te quisieron como en ningún otro lugar: {region_aprob} % al cierre, muy por sobre el promedio del país. Allá ya hay una plaza con tu nombre.",
+      "pista": "Ser mucho más querido en una región que en el resto del país."
+    },
+    "minoria": {
+      "titulo": "Gobernar contra la corriente",
+      "apertura": "El Congreso te rechazó {rechazos} proyectos. Gobernaste en minoría, negociando cada voto, y aun así llegaste al final.",
+      "pista": "Llegar al final con un Congreso que rechaza muchos de tus proyectos."
+    },
+    "austero": {
+      "titulo": "El presidente austero",
+      "apertura": "Entregaste las cuentas más ordenadas en años, con la caja en {fiscal}. Los mercados aplauden; la calle, a veces, no tanto.",
+      "pista": "Terminar con la caja fiscal muy alta."
+    },
+    "endeudado": {
+      "titulo": "Gastaste más de lo que había",
+      "apertura": "Tus programas fueron generosos, pero dejaste la caja en {fiscal}. Quien te suceda empezará con la calculadora en la mano.",
+      "pista": "Terminar con la caja fiscal baja."
+    },
+    "impopular": {
+      "titulo": "Un cierre difícil",
+      "apertura": "Llegaste al final con {aprobacion} % de aprobación. Resististe el mandato completo, y eso ya es algo.",
+      "pista": "Terminar el mandato con poco respaldo."
+    },
+    "buen_gobierno": {
+      "titulo": "Un gobierno que se extraña",
+      "apertura": "Sin grandes golpes de efecto, hiciste bien las cosas durante todo el mandato. Con los años, mucha gente empezó a decir que contigo se gobernaba mejor.",
+      "pista": "Dejar un gobierno recordado por su puntaje."
+    },
+    "transicion": {
+      "titulo": "Un mandato de transición",
+      "apertura": "Gobernaste sin grandes sobresaltos y entregaste el mando a la hora. Ni héroe ni villano: la historia lo juzgará.",
+      "pista": "Terminar el mandato sin destacar en nada."
+    }
+  },
+  "hechos": {
+    "leyes_varias": "Aprobaste {leyes} leyes. Las que más se recuerdan: {leyes_titulos}.",
+    "leyes_una": "Tu ley más recordada es {leyes_titulos}.",
+    "leyes_ninguna": "Ninguna ley tuya terminó su trámite: tu gobierno se jugó en decretos, obras y gestos.",
+    "obra": "Cortaste la cinta de {obra}.",
+    "obras_varias": "Cortaste la cinta de {obra} y de {obras_otras} más.",
+    "empresa": "Además, dejaste funcionando {empresa}.",
+    "metro": "Tu línea de Metro, «{linea}», quedó en el mapa.",
+    "campana": "Recorriste el país con {promesas} promesas bajo el brazo, pero no alcanzaste a cumplir ninguna desde La Moneda."
+  },
+  "personas": {
+    "region": "En {region} te quisieron como en ningún otro lugar ({region_aprob} % al cierre).",
+    "region_fria": "En {region_fria} nunca terminaron de creerte ({region_fria_aprob} %).",
+    "traicion": "{traicion} terminó dándote la espalda y todavía cuenta su versión en cada entrevista.",
+    "leal": "{leal} estuvo a tu lado hasta el último día.",
+    "rupturas": "En el camino perdiste aliados: {rupturas_txt} rompió con tu gobierno."
+  },
+  "legado": {
+    "recordado": "Con {puntaje} puntos, tu gobierno quedó entre los recordados. Los libros de historia le dedican un capítulo entero.",
+    "correcto": "Con {puntaje} puntos, tu gobierno quedó como un gobierno correcto: hizo su trabajo y entregó el país en orden.",
+    "sin_huella": "Con {puntaje} puntos, tu gobierno no dejó gran huella. En unos años, pocos recordarán en qué orden pasaron las cosas.",
+    "caido": "Tu gobierno quedó en la lista de los que no terminaron. Ese peso te acompañará en tu próxima campaña.",
+    "derrota": "No llegaste a gobernar, así que no dejas legado de gobierno. La próxima campaña parte desde cero."
+  },
+  "tropiezos": {
+    "crisis": "Te tocó enfrentar {crisis_txt}.",
+    "escandalos": "Cargaste con {escandalos_txt} en tu equipo.",
+    "ambos": "Enfrentaste {crisis_txt} y cargaste con {escandalos_txt} en tu equipo."
+  },
+  "conteos": {
+    "crisis": [
+      "una emergencia",
+      "{n} emergencias"
+    ],
+    "escandalos": [
+      "un escándalo",
+      "{n} escándalos"
+    ],
+    "traiciones": [
+      "un portazo",
+      "{n} portazos"
+    ],
+    "rupturas": [
+      "un partido aliado",
+      "{n} partidos aliados"
+    ],
+    "obras": [
+      "una obra",
+      "{n} obras"
+    ]
+  },
+  "destinos": {
+    "hacienda_bien": [
+      "Pasó al directorio de un banco y escribe una columna dominical sobre disciplina fiscal.",
+      "Da clases de finanzas públicas y cada año la prensa pide su opinión sobre el presupuesto."
+    ],
+    "hacienda_medio": [
+      "Volvió a la universidad y escribe una columna mensual en un diario económico.",
+      "Asesora a un gremio y evita hablar de tu gobierno en público."
+    ],
+    "hacienda_mal": [
+      "Escribe una columna en la que defiende cada peso gastado; pocos la leen hasta el final.",
+      "Se fue a trabajar fuera de Chile y no contesta cuando llaman para entrevistas."
+    ],
+    "traicion": [
+      "Fundó su propio movimiento y te critica en cada entrevista.",
+      "Publicó un libro sobre tu gobierno; el capítulo sobre ti se llama «Lo que nadie dijo».",
+      "Hoy compite por un escaño en el Senado desde la vereda de enfrente."
+    ],
+    "leal": [
+      "Sigue cerca: dirige la fundación que lleva tu nombre.",
+      "Se retiró de la política y dice que esos años fueron los mejores de su vida.",
+      "Asumió la presidencia de tu partido y cuida tu legado con celo."
+    ],
+    "opositor_gana": [
+      "Ganó la elección siguiente y llegó a La Moneda con un discurso contra todo lo que hiciste.",
+      "Encabezó la candidatura que te sucedió y hoy revisa una por una tus reformas."
+    ],
+    "opositor_renida": [
+      "Perdió la presidencia por un margen mínimo y prepara la revancha desde el Senado."
+    ],
+    "opositor_pierde": [
+      "Su sector volvió a perder; ahora escribe sus memorias y promete volver.",
+      "Dejó la jefatura de su bancada después de la derrota y comenta política en la radio."
+    ],
+    "opositor_espera": [
+      "Te espera en la próxima elección con el discurso ya escrito.",
+      "Dice en cada entrevista que la reelección fue un error y junta firmas para derogarla."
+    ],
+    "opositor_crisis": [
+      "Encabezó en el Congreso el acuerdo para la transición después de tu caída.",
+      "Fue la voz más dura en tus últimas semanas y hoy suena como presidenciable."
+    ],
+    "prensa_recordado": [
+      "Publicó una biografía tuya que fue el libro más vendido del año."
+    ],
+    "prensa_correcto": [
+      "Escribió una crónica de tu gobierno; la crítica la llamó «justa con todos»."
+    ],
+    "prensa_sin_huella": [
+      "Te dedica media página en su libro sobre la década."
+    ],
+    "prensa_caido": [
+      "Escribió la crónica de los últimos días de tu gobierno; se lee como una novela."
+    ],
+    "prensa_derrota": [
+      "Tituló su columna del lunes «La campaña que no fue» y la leyeron en todo el país."
+    ],
+    "partido_derrota": [
+      "Asumió la reconstrucción de tu partido después de la derrota.",
+      "Pidió una revisión completa de la campaña y quedó a cargo de la próxima."
+    ],
+    "asesor_derrota": [
+      "Abrió una consultora y cuenta en sus charlas qué falló en tu campaña."
+    ]
+  },
+  "logros": {
+    "planilla_impecable": {
+      "nombre": "Planilla impecable",
+      "texto": "Termina con la caja sobre {fiscal_min} y {escandalos_max} escándalos o menos."
+    },
+    "caja_de_acero": {
+      "nombre": "Caja de acero",
+      "texto": "Termina un mandato con la caja fiscal sobre {fiscal_min}."
+    },
+    "idolo": {
+      "nombre": "Ídolo de multitudes",
+      "texto": "Termina un mandato con {aprobacion_min} % de aprobación o más."
+    },
+    "cuadratura_del_circulo": {
+      "nombre": "La cuadratura del círculo",
+      "texto": "Termina con la caja sobre {fiscal_min} y la aprobación sobre {aprobacion_min} %."
+    },
+    "palabra_de_honor": {
+      "nombre": "Palabra de honor",
+      "texto": "Cumple todas tus promesas, con {promesas_min} o más."
+    },
+    "chile_en_obra": {
+      "nombre": "Chile en obra",
+      "texto": "Termina un mandato con {obras_min} obras terminadas."
+    },
+    "red_de_metro": {
+      "nombre": "Red de Metro",
+      "texto": "Crea {lineas_metro_min} líneas de Metro."
+    },
+    "fabrica_de_leyes": {
+      "nombre": "Fábrica de leyes",
+      "texto": "Aprueba {leyes_min} leyes en un solo periodo."
+    },
+    "congreso_a_tus_pies": {
+      "nombre": "Congreso a tus pies",
+      "texto": "Aprueba {leyes_min} leyes o más sin un solo rechazo."
+    },
+    "holding_estatal": {
+      "nombre": "Holding estatal",
+      "texto": "Crea {empresas_min} empresas del Estado."
+    },
+    "capitan_de_tormentas": {
+      "nombre": "Capitán de tormentas",
+      "texto": "Termina un mandato después de {crisis_min} emergencias o más."
+    },
+    "coalicion_de_hierro": {
+      "nombre": "Coalición de hierro",
+      "texto": "Termina sin rupturas y con la cohesión sobre {cohesion_min}."
+    },
+    "gabinete_leal": {
+      "nombre": "Gabinete leal",
+      "texto": "Termina sin portazos ni renuncias y con {escandalos_max} escándalos o menos."
+    },
+    "bastion": {
+      "nombre": "Bastión",
+      "texto": "Deja una región con {region_alta_min} % de aprobación o más."
+    },
+    "de_arica_a_magallanes": {
+      "nombre": "De Arica a Magallanes",
+      "texto": "Termina con todas las regiones sobre {region_baja_min} %."
+    },
+    "contra_todo_pronostico": {
+      "nombre": "Contra todo pronóstico",
+      "texto": "Completa un mandato en dificultad difícil."
+    },
+    "para_los_libros": {
+      "nombre": "Para los libros",
+      "texto": "Deja un gobierno en el tramo «Gobierno recordado»."
+    },
+    "coleccionista": {
+      "nombre": "Coleccionista de finales",
+      "texto": "Descubre {finales_vistos_min} finales distintos."
+    },
+    "archivo_presidencial": {
+      "nombre": "Archivo presidencial",
+      "texto": "Descubre {finales_vistos_min} finales distintos."
+    },
+    "oficio_de_gobernar": {
+      "nombre": "Oficio de gobernar",
+      "texto": "Completa {mandatos_total_min} mandatos, sumando todas tus partidas."
+    },
+    "estadista_de_carrera": {
+      "nombre": "Estadista de carrera",
+      "texto": "Suma {puntaje_carrera_min} puntos de legado en una carrera."
+    },
+    "las_reglas_del_juego": {
+      "nombre": "Las reglas del juego",
+      "texto": "Aprobaste la reforma de reelección."
+    },
+    "al_filo": {
+      "nombre": "Al filo",
+      "texto": "Llegaste al final del mandato con {aprobacion_max} % o menos."
+    },
+    "cria_cuervos": {
+      "nombre": "Cría cuervos",
+      "texto": "Dos personas de tu equipo te dieron la espalda en un gobierno."
+    },
+    "una_decada": {
+      "nombre": "Una década",
+      "texto": "Completaste un segundo mandato seguido."
+    },
+    "el_regreso": {
+      "nombre": "El regreso",
+      "texto": "Terminaste un mandato después de una caída o una derrota."
+    },
+    "record_de_brevedad": {
+      "nombre": "Récord de brevedad",
+      "texto": "Tu gobierno cayó antes de cumplir un año."
+    },
+    "por_un_pelo": {
+      "nombre": "Por un pelo",
+      "texto": "Perdiste una elección por menos de {margen_voto_max} punto."
+    }
+  },
+  "secreto": {
+    "nombre": "Logro secreto",
+    "texto": "Juega de otra manera para descubrirlo."
+  }
+}

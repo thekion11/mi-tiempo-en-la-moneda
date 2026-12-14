@@ -126,8 +126,11 @@ func sucesion() -> String:
 
 
 func epilogo() -> Dictionary:
-	## Final variado (solo texto, no toca el estado): primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
+	## Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
+	## 14-dic-2026); si no, el primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	if Desenlaces.activo(_m.catalogo_leyes):
+		return Desenlaces.calcular(_m)
 	var e := _m.estado
 	var total := e.promesas_campana.size()
 	var legado := fraccion_legado()
