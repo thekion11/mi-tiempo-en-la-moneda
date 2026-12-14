@@ -102,7 +102,9 @@ func _hacienda(datos: Dictionary) -> void:
 	var res := hoja.find_child("ResumenPresupuesto", true, false)
 	_check(res != null, "la hoja Hacienda trae el resumen del presupuesto")
 	var tot := hoja.find_child("TotalPresupuesto", true, false) as Label
-	_check(tot != null and tot.text.contains("US$82.500 M") and tot.text.contains("(ilustrativo)"), "el total va en millones de dólares rotulado «(ilustrativo)»")
+	_check(tot != null and tot.text.contains("US$82.500 M"), "el total va en millones de dólares")
+	var notas := res.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.has_meta("nota_legal") and l.text.contains("ilustrativos"))
+	_check(not notas.is_empty(), "el rótulo de cifras ilustrativas va como nota al pie (avisos legales, 30-nov-2026)")
 	var g := hoja.find_child("GraficoGasto", true, false)
 	var orden: Array = leyes["ley_presupuestos"]["debate"]["orden"]
 	_check(g != null and g.get_child_count() == orden.size(), "una barra por partida")

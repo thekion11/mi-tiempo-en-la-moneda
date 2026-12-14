@@ -7,7 +7,6 @@ extends RefCounted
 ## Cifras: ley_presupuestos › gasto_total_pib_pct y debate › partidas, unidad_fiscal, dinamica › fiscal_critico y
 ## presupuesto_ministerial › margen_aviso_fiscal.
 
-const ROTULO := "(ilustrativo)"
 const TITULO_REGLA := "Regla fiscal: el balance estructural"
 ## Texto educativo (#169). Fuentes: fuentes.json#ley_20128_responsabilidad_fiscal, #hacienda_fees y #ley_21148_cfa.
 const TEXTO_REGLA := "Desde 2001 Chile fija su gasto según sus ingresos estructurales: los que tendría el Fisco con la economía en su nivel de tendencia y con el precio del cobre de largo plazo, no los del año. Así, en los años buenos se ahorra y en los malos se puede gastar sin recortes bruscos. La Ley 20.128 de Responsabilidad Fiscal (2006) obliga a cada Presidente a publicar, dentro de 90 días desde que asume, las bases de su política fiscal con su meta de balance estructural, y de ella nacieron el Fondo de Reserva de Pensiones y el FEES, que guarda los excedentes. Desde 2019 el Consejo Fiscal Autónomo (Ley 21.148) vigila que la meta se cumpla. En el juego, la caja fiscal, la meta de la Ley de Presupuestos y el FEES lo representan de forma simplificada."
@@ -53,7 +52,7 @@ static func crear(motor: MotorTurno, gastado_extra: float) -> Control:
 	var v := FilasUI.col(6)
 	v.name = "ResumenPresupuesto"
 	v.add_child(Tema.etiqueta("Presupuesto del Estado", 15, Tema.TEXTO, true))
-	var tot := Tema.etiqueta("Gasto total del año: %s %s" % [musd(total), ROTULO], 13, Tema.ORO, false, 700)
+	var tot := Tema.etiqueta("Gasto total del año: %s" % musd(total), 13, Tema.ORO, false, 700)
 	tot.name = "TotalPresupuesto"
 	v.add_child(tot)
 	var r := reparto(motor)
