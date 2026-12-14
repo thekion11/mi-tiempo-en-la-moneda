@@ -311,7 +311,7 @@ func _fin_y_cartera(main: Node, dia: Node) -> void:
 		_check(ok and not cart.filtrados.is_empty(), "el filtro de tipo %s debe filtrar" % t)
 		_check(volver.get_global_rect() == rect_v, "el botón Volver debe quedar en el mismo sitio con el filtro " + t)
 	_boton(cart, "Obras públicas").pressed.emit()
-	_boton(cart, "Metropolitana").pressed.emit()
+	_boton(cart, "RM").pressed.emit()
 	await process_frame
 	_check(not cart.filtrados.is_empty() and cart.filtrados.all(func(c: Dictionary) -> bool: return String(c["meta"].get("region_id", "")) == "metropolitana"), "el filtro de región debe filtrar")
 	_boton(cart, "Todas").pressed.emit()

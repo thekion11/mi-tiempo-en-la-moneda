@@ -71,10 +71,11 @@ static func crear(motor: MotorTurno) -> Control:
 	cab.add_child(volver)
 	col.add_child(cab)
 	var r: Dictionary = motor.mod.empresas.resumen()
-	var res := Tema.etiqueta("%d empresas · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s). Cifras ilustrativas." % [
+	var res := Tema.etiqueta("%d empresas · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s)." % [
 			int(r["n"]), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196: rótulo legal como nota al pie, fuera de la frase
 	var nueva := Tema.boton("Crear empresa", Tema.ORO, Tema.TINTA, 13, 44)
 	nueva.name = "BotonCrearEmpresa"
 	nueva.pressed.connect(func() -> void: capa.add_child(panel_crear(motor)))

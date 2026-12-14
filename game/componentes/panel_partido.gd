@@ -19,9 +19,10 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		if al_cambiar.is_valid():
 			al_cambiar.call(hecho if bool(r.get("ok", false)) else Razones.texto(r))
 	col.add_child(FilasUI.titulo("Tu partido"))
-	var mil := Tema.etiqueta("%s militantes; crecen cada semana con tu aprobación hasta la elección y suman algo de voto a tus listas (ilustrativo). Tras la elección, el Estado aporta por cada voto (en capital)." % Tema.miles(int(v["militantes"])), 11, Tema.TEXTO_SUAVE)
+	var mil := Tema.etiqueta("%s militantes; crecen cada semana con tu aprobación hasta la elección y suman algo de voto a tus listas. Tras la elección, el Estado aporta por cada voto (en capital)." % Tema.miles(int(v["militantes"])), 11, Tema.TEXTO_SUAVE)
 	mil.name = "Militancia"
 	col.add_child(mil)
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	var dirs: Dictionary = cfg["directivas"]
 	if String(v["directiva"]) != "":
 		col.add_child(Tema.etiqueta("%s: %s" % [String(dirs[v["directiva"]]["nombre"]), String(dirs[v["directiva"]]["detalle"])], 12, Tema.TEXTO))
@@ -36,7 +37,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	var figs: Dictionary = cfg["figuras"]
 	var nombres := {}
 	for r in motor.regiones.catalogo:
-		nombres[String(r["id"])] = String(r["nombre"])
+		nombres[String(r["id"])] = NombreRegion.largo(String(r["nombre"]))
 	var filas := FilasUI.col(6)
 	for rid in motor.mod.previa.regiones():
 		var id := String(rid)

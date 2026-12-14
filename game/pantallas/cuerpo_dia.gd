@@ -26,7 +26,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
-		d._mapa.nombres[String(r["id"])] = String(r["nombre"])
+		d._mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	d._mapa.region_tocada.connect(d._on_region)
 	vista.add_child(d._mapa)
 	var col: BoxContainer = vista  # donde van la mano, el Corrector y los botones

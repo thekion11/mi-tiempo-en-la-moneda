@@ -187,7 +187,7 @@ func _correr() -> void:
 		for k in range(mini(chips.size(), regs.size())):
 			orden_ok = orden_ok and String(chips[k].text).begins_with(PanelSectra.nombre_corto(String(regs[k]["nombre"])))
 		_check(orden_ok, "SECTRA lista las regiones de norte a sur")
-		var rm: Array = chips.filter(func(b: Button) -> bool: return b.text.begins_with("Metropolitana"))
+		var rm: Array = chips.filter(func(b: Button) -> bool: return b.text.begins_with("RM "))
 		if not rm.is_empty():
 			(rm[0] as Button).pressed.emit()
 			await process_frame

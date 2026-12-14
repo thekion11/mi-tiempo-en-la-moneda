@@ -110,7 +110,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		elegir.custom_minimum_size = Vector2(0, 44)
 		elegir.add_theme_font_size_override("font_size", 13)
 		for i in range(regiones.size()):
-			elegir.add_item("%s · %d %%" % [String(regiones[i]["nombre"]), roundi(float(motor.estado.aprobacion_regional.get(regiones[i]["id"], 0.0)))], i)
+			elegir.add_item("%s · %d %%" % [NombreRegion.largo(String(regiones[i]["nombre"])), roundi(float(motor.estado.aprobacion_regional.get(regiones[i]["id"], 0.0)))], i)
 			if String(regiones[i]["id"]) == String(sel["region"]):
 				elegir.select(i)
 		elegir.item_selected.connect(func(i: int) -> void: sel["region"] = String(regiones[i]["id"]))

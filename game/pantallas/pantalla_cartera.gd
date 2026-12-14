@@ -47,7 +47,7 @@ static func _es_real(c: Dictionary) -> bool:
 func _nombre_region(id: String) -> String:
 	for r in datos["regiones"]:
 		if String(r["id"]) == id:
-			return String(r["nombre"]).replace(" de Santiago", "").replace(" Chilena", "")
+			return NombreRegion.largo(String(r["nombre"])).replace(" Chilena", "")
 	return "Nacional" if id == "" else id
 
 
@@ -141,7 +141,7 @@ func _ready() -> void:
 	v.add_child(Tema.etiqueta("Proyectos reales con su fuente y estado. Mirar la cartera no cambia tu partida.", 11, Tema.TEXTO_SUAVE))
 	var regiones: Array = [["", "Todas"]]
 	for r in datos["regiones"]:
-		regiones.append([String(r["id"]), _nombre_region(String(r["id"]))])
+		regiones.append([String(r["id"]), NombreRegion.corto(String(r["nombre"]))])  # chips: «RM» (#252)
 	var sectores := {}
 	for c in items:
 		sectores[String(c["categoria"])] = true

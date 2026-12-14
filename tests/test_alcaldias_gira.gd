@@ -55,7 +55,7 @@ func _init() -> void:
 	_check(AlcaldiasTexto.gobernador(m2, "maule").ends_with("segunda vuelta"), "gobernador en segunda vuelta (#137)")
 	for r in d["regiones"]:  # lista de bots #8: alcaldes ilustrativos en todas las regiones, rotulados
 		var al := AlcaldiasTexto.alcaldes(String(r["id"]))
-		_check(al.begins_with("Alcaldes (ilustrativo): ") and al.count(" · ") == 1, "alcaldes de %s: «%s»" % [r["id"], al])
+		_check(al.begins_with("Alcaldes: ") and al.count(" · ") == 1, "alcaldes de %s: «%s»" % [r["id"], al])
 	_check(AlcaldiasTexto.alcaldes("region_inexistente") == "", "sin alcaldes para una región desconocida")
 	if _fallos == 0:
 		print("ALCALDÍAS Y GIRA OK")

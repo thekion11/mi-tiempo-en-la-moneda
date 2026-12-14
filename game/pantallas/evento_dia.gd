@@ -11,7 +11,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	var nombre := ""
 	for r in d.datos["regiones"]:
 		if String(r["id"]) == reg:
-			nombre = String(r["nombre"]).split(" y ")[0].trim_suffix(" de Santiago")  # «Magallanes», «Arica», «Metropolitana»
+			nombre = NombreRegion.largo(String(r["nombre"]).split(" y ")[0])  # «Magallanes», «Arica», «Región Metropolitana» (#252)
 	if nombre == "":
 		reg = ""  # un lugar que no es una región del mapa: el evento se trata como nacional
 	else:

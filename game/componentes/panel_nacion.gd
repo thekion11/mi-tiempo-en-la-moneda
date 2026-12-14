@@ -14,7 +14,7 @@ func configurar(geo: Dictionary, regiones: Array, aprobacion: Dictionary, obras:
 	_mapa.estirar_x = 1.8
 	_mapa.x_centro_rel = 0.22 if Disposicion.activa() else 0.27
 	for r in regiones:  # al acercar el mapa se rotulan las regiones
-		_mapa.nombres[String(r["id"])] = String(r["nombre"])
+		_mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	_mapa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_mapa.cargar_geo(geo)
 	_mapa.actualizar(aprobacion, obras)
@@ -26,7 +26,7 @@ func configurar(geo: Dictionary, regiones: Array, aprobacion: Dictionary, obras:
 	add_child(_lista)
 	_filas.clear()
 	for r in regiones:
-		_filas.append({"id": r["id"], "nombre": String(r["nombre"]).replace(" de Santiago", "").replace(" y la Antártica Chilena", ""), "valor": float(aprobacion.get(r["id"], 0.0))})
+		_filas.append({"id": r["id"], "nombre": NombreRegion.largo(String(r["nombre"])).replace(" y la Antártica Chilena", ""), "valor": float(aprobacion.get(r["id"], 0.0))})
 	resized.connect(_lista.queue_redraw)
 	_lista.queue_redraw()
 

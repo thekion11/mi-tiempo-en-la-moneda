@@ -100,7 +100,7 @@ static func identidad(p_motor: MotorTurno) -> Control:
 		col.add_child(Tema.etiqueta("Base social: %s" % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
 	for r in p_motor.regiones.catalogo:
 		if String(r["id"]) == String(p.get("region_bastion", "")):
-			col.add_child(Tema.etiqueta("Región bastión: %s" % String(r["nombre"]), 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta("Región bastión: %s" % NombreRegion.largo(String(r["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var hab: Dictionary = leyes.get("habilidades", {}).get("opciones", {})
 	if hab.has(String(p.get("habilidad", ""))):
 		col.add_child(Tema.etiqueta("Tu habilidad: %s" % String(hab[String(p["habilidad"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
