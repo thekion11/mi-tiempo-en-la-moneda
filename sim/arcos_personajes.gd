@@ -124,8 +124,11 @@ func _buscar(_m: MotorTurno, sem: int, mt: Dictionary) -> void:
 				and int(st["exitos"]) >= int(asc["exitos_min"]) and not viv.has("ascenso") and _azar(_m, sem, "ascenso", id) < float(asc["prob"]):
 			k = 4
 		elif mejor > 5 and es_min and not viv.has("escandalo"):
-			var pe := (float(esc["prob_base"]) + float(esc["prob_por_riesgo"]) * float(_m.catalogo_ministros[id].get("riesgo_escandalo", 0.0))) \
-					* float(esc["mult_rasgo"].get(rasgo, 1.0))
+			var pe: Variant = _pe.get(id)
+			if pe == null:  # depende solo del ministro (riesgo y rasgo) y de la sección: se calcula una vez
+				pe = (float(esc["prob_base"]) + float(esc["prob_por_riesgo"]) * float(_m.catalogo_ministros[id].get("riesgo_escandalo", 0.0))) \
+						* float(esc["mult_rasgo"].get(rasgo, 1.0))
+				_pe[id] = pe
 			esc_cand.append([id, pe])
 			esc_total += pe
 		if k >= 0 and k < mejor:
@@ -144,6 +147,9 @@ func _buscar(_m: MotorTurno, sem: int, mt: Dictionary) -> void:
 			mejor = PRIORIDAD.size() - 1
 	if quien != "":
 		_abrir(_m, "escandalo" if PRIORIDAD[mejor] == "escandalo_marcado" else String(PRIORIDAD[mejor]), quien, sem)
+
+
+var _pe: Dictionary = {}  # ministro -> probabilidad de escándalo al azar
 
 
 const _TIPO_AZAR := {"traicion": 1, "ascenso": 2, "escandalo": 3, "esc_marca": 4}

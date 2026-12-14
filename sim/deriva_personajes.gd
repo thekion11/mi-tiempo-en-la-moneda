@@ -22,6 +22,7 @@ func _revisar_ideologia(_m: MotorTurno) -> void:
 	if firma != _obj_firma:
 		_obj_firma = firma
 		_obj = {}
+		_k = {}
 
 
 func objetivo(_m: MotorTurno, id: String, b: Dictionary) -> float:
@@ -63,33 +64,59 @@ func pase(_m: MotorTurno, n: int) -> void:
 	var mt := p.meta()
 	var acum: Dictionary = mt["acum"]
 	mt["acum"] = {}
+	var sem := _m.eventos.semana_abs()  # para la memoria (una vez por pase)
+	var hcrisis := h_crisis != 0.0
+	var hcaja := h_caja != 0.0
 	for id in p.elenco():
-		var st: Dictionary = todos[id] if todos.has(id) else p.estado_de(id, true)
+		var stv: Variant = todos.get(id)
+		var st: Dictionary = stv if stv != null else p.estado_de(id, true)
 		if st.is_empty():
 			continue
-		if st.has("fuera"):
-			st.erase("fuera")
-		var b := FichasPersonajes.base(_m, id)
+		st.erase("fuera")
+		var kv: Variant = _k.get(id)
+		var k: Array = kv if kv != null else _constantes(_m, id)  # [ambición base, competencia base, es de hacienda, lealtad objetivo]
 		var leal := float(st["lealtad"])
-		leal += (objetivo(_m, id, b) - leal) * k_leal
+		leal += (float(k[3]) - leal) * k_leal
 		st["lealtad"] = leal
-		st["relacion"] = clampf(float(st["relacion"]) + (leal - float(st["relacion"])) * k_rel, 0.0, 100.0)
-		st["ambicion"] = float(st["ambicion"]) + (float(b["ambicion"]) - float(st["ambicion"])) * k_amb
-		st["competencia"] = float(st["competencia"]) + (float(b["competencia"]) - float(st["competencia"])) * k_comp
+		var rel := float(st["relacion"])
+		st["relacion"] = clampf(rel + (leal - rel) * k_rel, 0.0, 100.0)
+		var amb := float(st["ambicion"])
+		st["ambicion"] = amb + (float(k[0]) - amb) * k_amb
+		var comp := float(st["competencia"])
+		st["competencia"] = comp + (float(k[1]) - comp) * k_comp
 		var hum := float(st["humor"]) * decae
-		if h_crisis != 0.0 or (h_caja != 0.0 and String(b["categoria"]) == "hacienda"):
+		var hac := bool(k[2])
+		if hcrisis or (hcaja and hac):
 			var mult := float(rasgos.get(st["rasgo"], ProfundidadPersonajes._NADA).get("humor", 1.0))
-			hum += h_crisis * mult + (h_caja * mult if String(b["categoria"]) == "hacienda" else 0.0)
+			hum += h_crisis * mult + (h_caja * mult if hac else 0.0)
 		st["humor"] = clampf(hum, -hmax, hmax)
 		var ac: Variant = acum.get(id)
 		if ac != null:
 			var lista: Array = []
 			var top := ""  # solo lo cotidiano más repetido del pase va a la memoria (cada recuerdo cuenta en el turno)
+			var top_n := 0
+			var top_x: Array = []
 			for t in ac:
-				lista.append([t, ac[t][0], ac[t][1]])
-				if top == "" or int(ac[t][0]) > int(ac[top][0]):
+				var x: Array = ac[t]
+				lista.append([t, x[0], x[1]])
+				var c := int(x[0])
+				if top == "" or c > top_n:
 					top = t
+					top_n = c
+					top_x = x
 			p.aplicar(st, lista, false)
-			var ref := String(ac[top][1])
-			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if ac[top].size() > 2 and bool(ac[top][2]) else ref)
+			var ref := String(top_x[1])
+			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if top_x.size() > 2 and bool(top_x[2]) else ref, sem)
 		st["animo"] = p.animo_de(st, id)
+
+
+var _k: Dictionary = {}  # id -> [ambición base, competencia base, es de hacienda, lealtad objetivo] (se borra si cambia tu ideología)
+
+
+func _constantes(_m: MotorTurno, id: String) -> Array:
+	var k: Variant = _k.get(id)
+	if k == null:
+		var b := FichasPersonajes.base(_m, id)
+		k = [float(b["ambicion"]), float(b["competencia"]), String(b["categoria"]) == "hacienda", objetivo(_m, id, b)]
+		_k[id] = k
+	return k
