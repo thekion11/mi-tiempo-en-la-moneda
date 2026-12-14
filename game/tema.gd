@@ -203,16 +203,7 @@ static func fondo_hero(categoria: String, fraccion: float = 0.62, oscurecer: flo
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ruta := ruta_propia if ruta_propia != "" else "res://game/arte/cartas/%s.jpg" % categoria
 	if ResourceLoader.exists(ruta):
-		var hero := TextureRect.new()
-		hero.texture = textura_arte(ruta)
-		hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		hero.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		hero.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		hero.set_anchors_preset(Control.PRESET_FULL_RECT)
-		hero.anchor_bottom = fraccion
-		hero.modulate = Color(1.0 - oscurecer, 1.0 - oscurecer, 1.0 - oscurecer)
-		hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		raiz.add_child(hero)
+		raiz.add_child(ArtePropio.hero(ruta, fraccion, oscurecer))  # en escritorio, recortado alrededor del sujeto (ArtePropio.FOCO)
 	var g := Gradient.new()
 	g.colors = PackedColorArray([Color(0.04, 0.13, 0.21, 0.30), Color(0.04, 0.13, 0.21, 0.78), Color("#0B2236"), Color("#07182A")])
 	g.offsets = PackedFloat32Array([0.0, fraccion * 0.62, fraccion, 1.0])

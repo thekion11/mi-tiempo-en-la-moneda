@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eventos_a  # noqa: E402
 import eventos_b  # noqa: E402
+import eventos_c  # noqa: E402
 import pantallas  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -21,7 +22,7 @@ LIMITE_KB = 250  # eventos y pantallas < 250 KB (docs/GUIA_ARTE_GEMINI.md §2.7)
 
 # nombre -> (función que devuelve el SVG, carpeta de destino en game/arte/)
 PIEZAS = {}
-for modulo, carpeta in ((eventos_a, "eventos"), (eventos_b, "eventos"), (pantallas, "pantallas")):
+for modulo, carpeta in ((eventos_a, "eventos"), (eventos_b, "eventos"), (eventos_c, "eventos"), (pantallas, "pantallas")):
     for nombre, fn in modulo.PIEZAS.items():
         PIEZAS[nombre] = (fn, carpeta)
 

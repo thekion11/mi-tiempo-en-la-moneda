@@ -70,7 +70,7 @@ func _ready() -> void:
 	var est := motor.estado
 	Musica.etapa("fin")  # ítem 201: pista propia del final (el balance del mandato o la derrota)
 	var r := est.resultado_final
-	add_child(Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35, ArtePropio.pantalla("fin_mandato" if est.etapa == "fin_mandato" else "derrota")))  # §DX
+	add_child(Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.5 if Disposicion.activa() else 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35, ArtePropio.pantalla("fin_mandato" if est.etapa == "fin_mandato" else "derrota")))  # §DX
 	var col := VBoxContainer.new()
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.offset_left = 20
