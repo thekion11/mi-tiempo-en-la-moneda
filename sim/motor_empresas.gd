@@ -69,30 +69,11 @@ func desvio_semanal() -> float:
 
 func _partes() -> Dictionary:
 	## {precio, gestion} por semana: desvío por precio del cobre o el petróleo (base × (factor − 1)) y el resto (gestión, modelos, creadas,
-	## vendidas o cerradas). Mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez (recorre las 36 empresas cada periodo).
-	var _m: MotorTurno = _ref.get_ref()
-	var precio := 0.0
-	var s := -prop.flujo_perdido_anual(catalogo.get("empresas", []))
-	var cfg := _cfg()
-	var el: Dictionary = cfg.get("elasticidad", {})
-	var eco := _m.economia
-	var acciones: Dictionary = _m.estado.extra.get("empresas", {})
-	var modelos: Dictionary = _m.estado.extra.get("empresas_prop", {}).get("modelos", {})
-	for e in empresas():
-		var id := String(e["id"])
-		var base := float(e["resultado_anual_ilustrativo"])
-		var f := 1.0
-		var liga: Variant = e.get("ligada_a", null)
-		if liga != null and el.has(String(liga)):
-			var media := eco.media(String(liga))
-			if media > 0.0:
-				f = 1.0 + float(el[String(liga)]) * (eco.valor(String(liga)) / media - 1.0)
-		var mult := multiplicador(id) if acciones.has(id) else 1.0
-		var rm := prop.resultado_modelo(id) if String(modelos.get(id, "")) != "" else 0.0
-		precio += base * (f - 1.0)
-		s += base + absf(base) * (mult - 1.0 + rm) - (0.0 if bool(e.get("creada", false)) else base)
-	var sem := float(cfg["semanas_por_anio"])
-	return {"precio": precio / sem, "gestion": s / sem}
+	## vendidas o cerradas). Mismo cálculo que resultado_anual por empresa (ver EmpresasPartes, que lo hace con tablas, §EX).
+	return _tablas_partes.partes(self, _ref.get_ref() as MotorTurno)
+
+
+var _tablas_partes := EmpresasPartes.new()
 
 
 func rendimiento() -> float:
@@ -195,10 +176,22 @@ const _VACIO := {}
 
 func buscar(id: String) -> Dictionary:
 	## Registro del catálogo con ese id ({} si no existe).
-	for e in empresas():
-		if String(e["id"]) == id:
-			return e
-	return {}
+	var lista := empresas()
+	if not is_same(lista, _bx_lista) or lista.size() != _bx_n:  # índice por id de la lista vigente (la misma mientras la propiedad no cambie)
+		_bx_lista = lista
+		_bx_n = lista.size()
+		_bx = {}
+		for e in lista:
+			var k := String(e["id"])
+			if not _bx.has(k):
+				_bx[k] = e  # la primera con ese id, como el recorrido
+	var r: Variant = _bx.get(id)
+	return r if r != null else {}
+
+
+var _bx_lista: Variant = null
+var _bx_n := -1
+var _bx: Dictionary = {}
 
 
 func verificar(accion: String, id: String, b: String) -> Dictionary:

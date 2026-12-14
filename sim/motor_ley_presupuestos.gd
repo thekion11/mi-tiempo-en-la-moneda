@@ -59,22 +59,41 @@ func ventana() -> Dictionary:
 	if _m.estado.etapa != "gobierno":
 		return res
 	var s := _dia_unix()
-	if _anio0 == 0:
-		_anio0 = int(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
-		_enero0 = int(Time.get_unix_time_from_datetime_string("%04d-01-01T00:00:00" % _anio0))
-	var anio := _anio0 + floori(float(s - _enero0) / (365.25 * 86400.0))  # el año exacto solo importa entre septiembre y diciembre: el redondeo de bisiestos no llega ahí
-	var o := _ingreso_unix(anio)
-	var fin := o + int(_cfg()["plazo_dias"]) * 86400
+	var plazo := int(_cfg()["plazo_dias"])
 	var dia_seg := 86400
 	var sem := _m.estado.dias_por_turno * dia_seg
-	if s + sem - dia_seg < o or s > fin:
+	if s != _v_s or sem != _v_sem or plazo != _v_pl:  # el plazo de una semana se calcula una vez (lo consultan varios módulos por semana)
+		if _anio0 == 0:
+			_anio0 = int(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
+			_enero0 = int(Time.get_unix_time_from_datetime_string("%04d-01-01T00:00:00" % _anio0))
+		var a := _anio0 + floori(float(s - _enero0) / (365.25 * 86400.0))  # el año exacto solo importa entre septiembre y diciembre: el redondeo de bisiestos no llega ahí
+		var o := _ingreso_unix(a)
+		var fin := o + plazo * 86400
+		_v_s = s
+		_v_sem = sem
+		_v_pl = plazo
+		_v_ab = not (s + sem - dia_seg < o or s > fin)
+		_v_anio = a
+		_v_prim = s <= o
+		_v_rest = int((fin - s) / sem)
+	if not _v_ab:
 		return res
+	var anio := _v_anio
 	res["abierta"] = true
 	res["anio"] = anio
-	res["primera_semana"] = s <= o
-	res["semanas_restantes"] = int((fin - s) / sem)
+	res["primera_semana"] = _v_prim
+	res["semanas_restantes"] = _v_rest
 	res["presentada"] = (_st()["anios"] as Dictionary).has(str(anio))
 	return res
+
+
+var _v_s := -1  # caché de ventana(): día, semana y plazo con que se calculó, y su resultado
+var _v_sem := 0
+var _v_pl := 0
+var _v_ab := false
+var _v_anio := 0
+var _v_prim := false
+var _v_rest := 0
 
 
 func pendiente() -> bool:

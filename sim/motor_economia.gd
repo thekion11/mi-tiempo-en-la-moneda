@@ -18,6 +18,9 @@ var _p_fis := PackedFloat64Array()
 var _pos := {}  # id -> primera posición en _ids (= _ids.find(id))
 var _defs := {}  # id -> definición del indicador en data/leyes.json (ver _def)
 var _enlaces: Array[Array] = []  # [de, a, peso] con índices
+var _en_de := PackedInt32Array()  # los mismos enlaces en arrays paralelos (el paso semanal los recorre sin leer arreglos genéricos)
+var _en_a := PackedInt32Array()
+var _en_w := PackedFloat64Array()
 var _azar := RandomNumberGenerator.new()  # ruido propio de la economía
 var _pre_sem := 0  # semilla con que se calculó _pre_h = fnv32("semilla:")
 var _pre_h := -1
@@ -139,6 +142,9 @@ func _preparar() -> void:
 		_max.append(float(ind.get("max", INF)))  # §FB: sin «max» el indicador no tiene techo (dueño: «el crecimiento maximo del pib ... no deberian existir»)
 	for en in cfg["enlaces"]:
 		_enlaces.append([int(pos[String(en["de"])]), int(pos[String(en["a"])]), float(en["peso"])])
+		_en_de.append(int(pos[String(en["de"])]))
+		_en_a.append(int(pos[String(en["a"])]))
+		_en_w.append(float(en["peso"]))
 	_p_apr.resize(_ids.size())
 	_p_fis.resize(_ids.size())
 	for i in range(_ids.size()):
@@ -166,19 +172,31 @@ func amanecer() -> void:
 	var ahora := PackedFloat64Array()
 	antes.resize(n)
 	ahora.resize(n)
+	var ids := _ids  # locales: leer un campo del objeto en cada vuelta cuesta más (§EX)
+	var med := _media
+	var rev := _rev
+	var ru := _ruido
+	var az := _azar
 	for i in range(n):
-		var x := float(v[_ids[i]])
+		var x := float(v[ids[i]])
 		antes[i] = x
-		ahora[i] = x + (_media[i] - x) * _rev[i] + _azar.randf_range(-_ruido[i], _ruido[i])
-	for en in _enlaces:  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
-		ahora[en[1]] += float(en[2]) * (antes[en[0]] - _media[en[0]])
+		ahora[i] = x + (med[i] - x) * rev[i] + az.randf_range(-ru[i], ru[i])
+	var de := _en_de
+	var a := _en_a
+	var w := _en_w
+	for k in range(de.size()):  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
+		ahora[a[k]] += w[k] * (antes[de[k]] - med[de[k]])
 	var apr := 0.0
 	var fis := 0.0
+	var mn := _min
+	var mx := _max
+	var pa := _p_apr
+	var pf := _p_fis
 	for i in range(n):
-		var x := clampf(ahora[i], _min[i], _max[i])
-		v[_ids[i]] = x
-		apr += (x - _media[i]) * _p_apr[i]
-		fis += (x - _media[i]) * _p_fis[i]
+		var x := clampf(ahora[i], mn[i], mx[i])
+		v[ids[i]] = x
+		apr += (x - med[i]) * pa[i]
+		fis += (x - med[i]) * pf[i]
 	var serie: Array = e.economia["serie"]
 	if semana - int(serie.back()["semana"]) >= int(cfg["semanas_informe"]):
 		serie.append({"semana": semana, "valores": v.duplicate()})

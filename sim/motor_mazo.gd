@@ -37,7 +37,8 @@ func robar(n: int) -> void:
 	var hay_rec := not rec.is_empty()
 	var lim := _rec_lim
 	var ej: Dictionary = e.cartas_ejecutadas
-	var aplazadas: Array[String] = []
+	var aplazadas := _aplazadas  # arreglo reutilizado (se vacía en cada robo; sin armar uno nuevo por carta jugada)
+	aplazadas.clear()
 	var rep_con_aplazadas := false  # ya se rearmó el mazo con cartas aplazadas: otra vuelta no trae nada nuevo
 	var agotado := false  # sin cartas que reponer: como antes, no se rehace la composición de la mano
 	while e.mano.size() < n and intentos > 0:
@@ -73,6 +74,7 @@ func robar(n: int) -> void:
 
 
 const _VACIO := {}  # diccionario vacío de solo lectura (evita armar uno en cada robo)
+var _aplazadas: Array[String] = []
 var _cl: Dictionary = {}  # catálogo de leyes con que se leyeron las secciones de abajo (se guardan las referencias, no los valores)
 var _lm: Dictionary = {}  # leyes › mano
 var _sc: Dictionary = {}  # leyes › mano › sin_caja ({} si no está)
@@ -99,7 +101,9 @@ func _recientes_m(_m: MotorTurno) -> Dictionary:
 		_rec_lim = 0
 		return _VACIO
 	var rec: Dictionary = rv
-	_rec_lim = est.dias_carrera / est.dias_por_turno + est.turno_actual - int(_m.catalogo_leyes["mano"].get("semanas_sin_repetir", 0))  # = semana_abs()
+	if not is_same(_m.catalogo_leyes, _cl):
+		_secciones(_m)
+	_rec_lim = est.dias_carrera / est.dias_por_turno + est.turno_actual - int(_lm.get("semanas_sin_repetir", 0))  # = semana_abs(); _lm = leyes › mano
 	return _VACIO if int(rec.get("_sem", -1)) < _rec_lim else rec
 
 
@@ -164,7 +168,9 @@ func _asegurar_disenadas_m(_m: MotorTurno) -> void:
 	## Composición de la mano (Fase B): al menos `mano.min_disenadas` cartas diseñadas a mano (no generadas de proyectos reales).
 	## Si faltan, una carta real de la mano vuelve al fondo del mazo y entra una diseñada disponible.
 	var e := _m.estado
-	var minimo := int(_m.catalogo_leyes["mano"].get("min_disenadas", 0))
+	if not is_same(_m.catalogo_leyes, _cl):
+		_secciones(_m)
+	var minimo := int(_lm.get("min_disenadas", 0))  # _lm = leyes › mano (la sección, leída en su lugar)
 	var n_dis := 0
 	var esr: Dictionary = _m.indices.es_real
 	for c in e.mano:

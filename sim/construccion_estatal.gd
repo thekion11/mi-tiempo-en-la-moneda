@@ -28,10 +28,37 @@ var _cfg_c: Dictionary = {}
 func bono() -> Dictionary:
 	## {velocidad, calidad, obras_extra, empresas: [nombres]}: lo que aportan hoy las constructoras del Estado.
 	## Solo cuentan las creadas en la partida (el catálogo real no trae constructoras): se leen directo del estado, sin armar la lista de empresas.
+	return _bono().duplicate(true)
+
+
+var _k_prop: Variant = null  # caché de _bono: copias del estado de propiedad y de gestión de las empresas con que se calculó (se comparan por contenido)
+var _k_emp: Variant = null
+var _k_r: Dictionary = {}
+var _k_orden: Array = []
+
+
+func _bono() -> Dictionary:
+	## = bono() de solo lectura y memorizado: solo depende de estado.extra › empresas_prop y › empresas (y de datos que no cambian);
+	## la semana lo consultan el amanecer y el avance de las obras (§FB).
+	var _m: MotorTurno = _ref.get_ref()
+	var st: Dictionary = _m.estado.extra.get("empresas_prop", _VACIO)
+	var acc: Dictionary = _m.estado.extra.get("empresas", _VACIO)
+	var orden: Array = (st.get("creadas", _VACIO) as Dictionary).keys()  # el orden de las creadas fija el orden de las sumas
+	if _k_prop != null and st == _k_prop and acc == _k_emp and orden == _k_orden:
+		return _k_r
+	_k_r = _calcular(_m, st)
+	_k_prop = st.duplicate(true)
+	_k_emp = acc.duplicate(true)
+	_k_orden = orden
+	return _k_r
+
+
+const _VACIO := {}
+
+
+func _calcular(_m: MotorTurno, st: Dictionary) -> Dictionary:
 	var c := cfg()
 	var r := {"velocidad": 0.0, "calidad": 0.0, "obras_extra": 0, "empresas": []}
-	var _m: MotorTurno = _ref.get_ref()
-	var st: Dictionary = _m.estado.extra.get("empresas_prop", {})
 	var creadas: Dictionary = st.get("creadas", {})
 	if c.is_empty() or creadas.is_empty():
 		return r
@@ -55,11 +82,11 @@ func bono() -> Dictionary:
 
 func bono_obras() -> Dictionary:
 	## Lo que MotorObras usa al avanzar las obras (solo en gobierno): {velocidad, calidad}.
-	return bono() if m != null and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else {}
+	return _bono() if m != null and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else {}  # de solo lectura (MotorObras solo la lee)
 
 
 func obras_extra() -> int:
 	## Obras simultáneas adicionales sin recargo de riesgo (0 fuera del gobierno).
 	if (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return 0
-	return int(bono()["obras_extra"])
+	return int(_bono()["obras_extra"])
