@@ -12,6 +12,7 @@ var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la
 var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
 var margen_sup: float = 0.0  # alto de la franja de fichas exteriores (§EE), si hay
+var ancho_lateral: float = 0.0  # formato horizontal: ancho del panel lateral (las potencias van ahí, no dibujadas)
 var acepta_cartas: bool = false  # §EE: el panel escucha carta_soltada
 ## Capitales de los países que se dibujan (§FB, mejora #122): nombre, latitud, longitud, lado del rótulo (-1 izquierda,
 ## 1 derecha) y, si hace falta, cuánto baja el rótulo para no tocar a otro. Coordenadas reales (fuente: data/fuentes.json › capitales_sudamerica_2026); La Paz es la sede de gobierno de
@@ -40,11 +41,25 @@ func cargar(geo: Dictionary, vecinos: Dictionary) -> void:
 
 
 func _area() -> Rect2:
-	## Mapa a la izquierda y columna de potencias a la derecha; conserva la proporción.
-	var ancho := size.x * 0.72
+	## Mapa a la izquierda y columna de potencias a la derecha; conserva la proporción. Con `ancho_lateral` (formato horizontal),
+	## la columna es un panel aparte (LateralContinente) y el mapa se centra en el ancho que queda.
+	var libre := size.x - ancho_lateral
+	var ancho := libre * 0.72 if ancho_lateral <= 0.0 else libre - 24.0
 	var alto := minf(size.y - 12.0 - margen_sup, ancho / float(_geo["ancho_rel"]))
 	var ancho_real := alto * float(_geo["ancho_rel"])
-	return Rect2(Vector2(6.0, margen_sup + (size.y - margen_sup - alto) * 0.5), Vector2(ancho_real, alto))
+	var x0 := 6.0 if ancho_lateral <= 0.0 else (libre - ancho_real) * 0.5
+	return Rect2(Vector2(x0, margen_sup + (size.y - margen_sup - alto) * 0.5), Vector2(ancho_real, alto))
+
+
+func poner_lateral(p: Control, ancho: float) -> void:
+	## Formato horizontal: la columna de leyenda, potencias y vecinos ocupa el borde derecho del mapa.
+	ancho_lateral = ancho
+	add_child(p)
+	p.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	p.offset_left = -ancho
+	p.offset_top = margen_sup + 4.0
+	p.offset_bottom = -4.0
+	queue_redraw()
 
 
 func poner_fichas(f: Control) -> void:
@@ -82,6 +97,8 @@ func _draw() -> void:
 	for iso in pines.keys():  # pines internacionales: un alfiler oro sobre cada país con una gestión tuya
 		if _tri.has(iso):
 			_pin(_centro(String(iso), r))
+	if ancho_lateral > 0.0:
+		return
 	var x := r.end.x + 14.0
 	var y := 40.0
 	draw_string(f, Vector2(x, y - 14.0), "Potencias", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)

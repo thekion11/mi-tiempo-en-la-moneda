@@ -106,6 +106,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 			var g: Array = gestiones[iso]
 			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.cargar(datos_sudamerica(), vec)
+		if Disposicion.activa():  # escritorio: el mapa más la columna de leyenda, potencias y vecinos (antes la mitad derecha quedaba vacía)
+			cont.poner_lateral(LateralContinente.crear(cont, vec), roundf(Disposicion.lienzo().x * LateralContinente.FRACCION))
 	Diferido.luego(cont, preparar_cont)
 	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -152,8 +154,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 			(vistas[k] as Control).visible = vista == k
 		PrimeraVez.panel(caja, ["", "nacion_continente", "nacion_redes", "nacion_campana", "nacion_mundo"][vista])  # #81: ayuda de primera vez
 		for k in range(botones.size()):
-			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
-			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
+			Tema.colorear(botones[k], Tema.ORO if k == vista else Tema.PANEL, Tema.TINTA if k == vista else Tema.TEXTO)
 	b_chile.pressed.connect(mostrar.bind(0))
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
@@ -173,7 +174,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 
 
 static func _geo_nombre(cont: MapaContinente, iso: String) -> String:
-	return String(cont._geo["paises"][iso]["nombre"])
+	return LateralContinente.nombre(cont, iso)
 
 
 static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: MapaContinente, fichas: FichasExteriores, info: Label, vec: Dictionary, al_cambiar: Callable) -> void:
