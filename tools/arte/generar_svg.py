@@ -13,15 +13,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eventos_a  # noqa: E402
 import eventos_b  # noqa: E402
+import eventos_c  # noqa: E402
+import eventos_d  # noqa: E402
+import cartas_plan  # noqa: E402
 import pantallas  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 SVG_DIR = RAIZ / "tools/arte/svg"
-LIMITE_KB = 250  # eventos y pantallas < 250 KB (docs/GUIA_ARTE_GEMINI.md §2.7)
+LIMITE_KB = {"cartas_id": 120}  # cartas < 120 KB; eventos y pantallas < 250 KB (docs/GUIA_ARTE_GEMINI.md §2.7)
 
 # nombre -> (función que devuelve el SVG, carpeta de destino en game/arte/)
 PIEZAS = {}
-for modulo, carpeta in ((eventos_a, "eventos"), (eventos_b, "eventos"), (pantallas, "pantallas")):
+for modulo, carpeta in ((eventos_a, "eventos"), (eventos_b, "eventos"), (eventos_c, "eventos"), (eventos_d, "eventos"), (pantallas, "pantallas"), (cartas_plan, "cartas_id")):
     for nombre, fn in modulo.PIEZAS.items():
         PIEZAS[nombre] = (fn, carpeta)
 
@@ -45,7 +48,7 @@ def franja_titulo(im, tope=0.2, y0=110, y1=760, rampa=90):
     return Image.fromarray(np.clip(srgb * 255 + 0.5, 0, 255).astype(np.uint8))
 
 
-def rasterizar(svg_texto, destino, titulo=False):
+def rasterizar(svg_texto, destino, titulo=False, limite_kb=250):
     import cairosvg
     from PIL import Image
     png = cairosvg.svg2png(bytestring=svg_texto.encode("utf-8"))
@@ -55,7 +58,7 @@ def rasterizar(svg_texto, destino, titulo=False):
     for calidad in (85, 80, 75, 70):
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=calidad, optimize=True, progressive=True, subsampling="4:2:0")
-        if buf.tell() < LIMITE_KB * 1024:
+        if buf.tell() < limite_kb * 1024:
             break
     destino.write_bytes(buf.getvalue())
     return im.size, buf.tell(), calidad
@@ -73,7 +76,8 @@ def main(args):
             print("svg", nombre)
             continue
         destino = RAIZ / "game/arte" / carpeta / ("%s.jpg" % nombre)
-        tam, peso, calidad = rasterizar(texto, destino, titulo=(carpeta == "eventos"))
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        tam, peso, calidad = rasterizar(texto, destino, titulo=(carpeta == "eventos"), limite_kb=LIMITE_KB.get(carpeta, 250))
         print("%-14s %s %dx%d %d KB (calidad %d)" % (nombre, destino.relative_to(RAIZ), tam[0], tam[1], peso // 1024, calidad))
     return 0
 

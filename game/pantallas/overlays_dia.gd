@@ -236,7 +236,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	capa.add_child(_fondo_radial())
 	var arte_ev := ArtePropio.evento(ev)  # §DX: fondo propio del evento (por id o por familia), si existe
 	if arte_ev != "":
-		capa.add_child(Tema.fondo_hero("", 0.5, 0.3, arte_ev))
+		capa.add_child(Tema.fondo_hero("", 0.72 if Disposicion.activa() else 0.5, 0.3, arte_ev))  # escritorio: franja más alta (la de 0,5 cortaba el sujeto)
 	if ev.get("votacion", null) != null:  # votación del Congreso: música de tensión mientras está en pantalla
 		Musica.tension(true)
 		capa.tree_exiting.connect(func() -> void: Musica.tension(false))

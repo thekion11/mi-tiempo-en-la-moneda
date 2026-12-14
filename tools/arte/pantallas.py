@@ -8,7 +8,7 @@ Tamaños según cómo los dibuja el juego (Tema.fondo_hero, 390×844):
 """
 import random
 
-from svg_base import (CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, camino, cielo, circ, elip, estrellas, f,
+from svg_base import (cordillera, ciudad, rayos, vineta, CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, camino, cielo, circ, elip, estrellas, f,
                       fundido_inferior, halo, linea, mezcla, poly, rect, siluetas, svg)
 
 
@@ -74,7 +74,7 @@ def cambio_mando():
     s.append(siluetas(6, 750, 1040, 1060, 1.3, PA, 6))
     s.append(siluetas(5, -20, 300, 1230, 1.7, OC2, 12))
     s.append(siluetas(5, 780, 1100, 1230, 1.7, OC2, 14))
-    return svg(W, H, "".join(s) + fundido_inferior(W, H, 1120, 1380))
+    return svg(W, H, "".join(s) + vineta(W, H, 0.5, 0.3) + fundido_inferior(W, H, 1120, 1380))
 
 
 def fin_mandato():
@@ -86,6 +86,8 @@ def fin_mandato():
     s.append(halo(720, 420, 460, OR, 4, 0.12))
     s.append(circ(720, 420, 230, OR) + circ(720, 420, 185, OR3, 0.5))
     s.append(estrellas(40, 0, 0, W, 240, 71))
+    s.append(cordillera(470, 170, 91, mezcla(OC, PA, 0.75), picos=9, ancho=W))  # cordillera al contraluz
+    s.append(ciudad(-10, 330, 560, 92, mezcla(OC, PA, 0.6), (80, 220), OR, 0.3) + ciudad(1110, 1450, 560, 93, mezcla(OC, PA, 0.6), (80, 220), OR, 0.3))
     # palacio en contraluz (sin escudo ni bandera)
     base = 640
     s.append(rect(180, 440, 1080, base - 440, mezcla(OC, PA, 0.55)))
@@ -101,6 +103,8 @@ def fin_mandato():
         x = 555 + k * 64
         s.append(rect(x, 400, 26, base - 400, mezcla(OC, PA, 0.75)))
     s.append(rect(680, 540, 80, 100, OR, op=0.85) + circ(720, 540, 40, OR, 0.85))
+    s.append(camino("M500 384 L720 300 L940 384", trazo=OR3, w=5, op=0.8) + linea(180, 440, 1260, 440, OR3, 4, op=0.55))  # contorno
+    s.append(rayos(720, 420, (200, 225, 315, 340), 900, 60, OR, 0.05))
     # aves
     rnd = random.Random(5)
     for _ in range(9):
@@ -113,7 +117,7 @@ def fin_mandato():
     for x in (130, 1310):
         s.append(linea(x, base + 120, x, base - 60, OC, 10) + circ(x, base - 70, 14, OR3) + halo(x, base - 70, 60, OR, 2, 0.2))
     s.append(siluetas(8, 80, 1360, base + 190, 1.1, OC, 9))
-    return svg(W, H, "".join(s) + fundido_inferior(W, H, 700, 900))
+    return svg(W, H, "".join(s) + vineta(W, H, 0.5, 0.4) + fundido_inferior(W, H, 700, 900))
 
 
 def derrota():
@@ -132,6 +136,7 @@ def derrota():
     # atril
     s.append(poly([(650, 470), (790, 470), (810, 690), (630, 690)], PA3))
     s.append(poly([(635, 455), (805, 455), (790, 474), (650, 474)], CR2))
+    s.append(linea(650, 476, 630, 690, CR3, 4, op=0.6) + linea(790, 476, 810, 690, CR3, 4, op=0.6))  # luz del foco en los cantos
     s.append(rect(700, 540, 40, 40, mezcla(PA, OC, 0.3), rx=20))
     # micrófono doblado hacia abajo
     s.append(camino("M770 456 C790 420 830 410 840 450", trazo=CR3, w=6))
@@ -151,7 +156,7 @@ def derrota():
     for _ in range(140):
         x, y = rnd.uniform(0, W), rnd.uniform(0, 700)
         s.append(linea(x, y, x - 10, y + 40, CR, 2, op=rnd.uniform(0.12, 0.3)))
-    return svg(W, H, "".join(s) + fundido_inferior(W, H, 720, 920))
+    return svg(W, H, "".join(s) + vineta(W, H, 0.6, 0.45) + fundido_inferior(W, H, 720, 920))
 
 
 PIEZAS = {

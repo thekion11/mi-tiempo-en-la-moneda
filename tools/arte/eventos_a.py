@@ -6,14 +6,14 @@ el arte se funde a océano y la mitad baja queda lisa, porque ahí va el texto d
 import math
 import random
 
-from svg_base import (CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, arco_puntos, camino, cielo, circ, elip,
+from svg_base import (vineta, ciudad, pino, rayos, OC_HONDO, CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, arco_puntos, camino, cielo, circ, elip,
                       estrellas, f, fundido_inferior, halo, linea, mezcla, poly, rect, svg)
 
 W, H = 1080, 1440
 
 
 def _cierre(cuerpo, desde=800, hasta=990):
-    return svg(W, H, cuerpo + fundido_inferior(W, H, desde, hasta))
+    return svg(W, H, cuerpo + vineta(W, H, 0.55, 0.36) + fundido_inferior(W, H, desde, hasta))
 
 
 def politica():
@@ -30,6 +30,8 @@ def politica():
         s.append(circ(x + 45, 192, 37, OR, op=0.10))
         s.append(linea(x + 45, 150, x + 45, 420, muro, 5))
         s.append(linea(x, 300, x + 90, 300, muro, 5))
+    for i in range(7):
+        s.append(rayos(105 + i * 150, 300, (75, 105), 520, 40, CR, 0.025))
     s.append(halo(540, 560, 430, PA, 4, 0.18))
     filas = 7
     for r in range(filas - 1, -1, -1):  # de la fila de atrás a la de adelante
@@ -128,6 +130,7 @@ def institucion():
     s = [cielo(W, H, OC, OC2), estrellas(60, 0, 0, W, 330, 11)]
     s.append(circ(170, 160, 54, CR3, 0.9) + circ(190, 150, 50, OC, 1.0))
     s.append(halo(540, 520, 520, PA, 4, 0.16))
+    s.append(ciudad(-10, 1090, 560, 17, mezcla(OC, PA, 0.4), (120, 300), mezcla(OR, OC, 0.45), 0.2))  # ciudad detrás
     # alas laterales
     for x0 in (20, 850):
         s.append(rect(x0, 470, 210, 300, mezcla(CR, PA, 0.55)))
@@ -161,103 +164,16 @@ def institucion():
     # escalinata
     for j in range(5):
         s.append(rect(140 - j * 22, 706 + j * 22, 800 + j * 44, 22, CR2 if j % 2 else CR3))
+    s.append(camino("M150 362 L540 210 L930 362", trazo=OR3, w=4, op=0.55))  # luz de contorno del frontón
+    s.append(rayos(540, 1000, (-80, -100), 700, 60, OR, 0.04))
+    for x, h in ((30, 330), (1050, 310), (150, 240), (930, 230)):  # árboles que enmarcan
+        s.append(pino(x, 860, h, OC_HONDO))
     # faroles
     for x in (95, 985):
         s.append(linea(x, 840, x, 610, OC2, 10))
         s.append(halo(x, 600, 70, OR, 3, 0.18))
         s.append(circ(x, 600, 16, OR3))
     return _cierre("".join(s), 800, 990)
-
-
-def externo():
-    """Globo terráqueo estilizado (tierras abstractas) con rutas de vuelo doradas."""
-    cx, cy, r = 540, 470, 290
-    s = [cielo(W, H, OC, OC2), estrellas(90, 0, 0, W, 860, 21)]
-    s.append(halo(cx, cy, r + 150, PA, 4, 0.2))
-    s.append('<defs><clipPath id="globo"><circle cx="%d" cy="%d" r="%d"/></clipPath></defs>' % (cx, cy, r))
-    s.append(circ(cx, cy, r, PA))
-    g = []
-    rnd = random.Random(5)
-    for (bx, by, br) in ((-150, -120, 120), (60, -170, 90), (140, 20, 130), (-90, 110, 110), (-230, 30, 70), (230, -110, 60)):
-        for _ in range(6):
-            g.append(circ(cx + bx + rnd.uniform(-br, br) * 0.6, cy + by + rnd.uniform(-br, br) * 0.5,
-                          br * rnd.uniform(0.35, 0.62), PA3))
-    for k in range(-4, 5):  # paralelos
-        g.append(linea(cx - r, cy + k * 60, cx + r, cy + k * 60, OC2, 2, op=0.45))
-    for k in range(1, 5):  # meridianos
-        g.append('<ellipse cx="%d" cy="%d" rx="%s" ry="%d" fill="none" stroke="%s" stroke-width="2" opacity="0.45"/>'
-                 % (cx, cy, f(r * k / 5), r, OC2))
-    g.append(circ(cx + 130, cy + 60, r, OC, 0.38))  # lado en sombra
-    s.append('<g clip-path="url(#globo)">%s</g>' % "".join(g))
-    s.append('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" stroke-width="4" opacity="0.6"/>' % (cx, cy, r, PA3))
-    # anillo de órbita (mitad de atrás ya tapada por el globo, se dibuja solo la de adelante)
-    s.append(camino("M%d %d A440 96 -12 0 0 %d %d" % (cx - 430, cy + 92, cx + 430, cy - 92), trazo=OR, w=4, op=0.55))
-    # rutas de vuelo
-    rutas = (((-170, -40), (150, -150), -230), ((-60, 150), (210, 60), -170), ((-220, 90), (-40, -200), -200),
-             ((40, 40), (250, -40), -120))
-    for (a, b, alto) in rutas:
-        x1, y1, x2, y2 = cx + a[0], cy + a[1], cx + b[0], cy + b[1]
-        mx, my = (x1 + x2) / 2, min(y1, y2) + alto
-        s.append(camino("M%s %s Q%s %s %s %s" % (f(x1), f(y1), f(mx), f(my), f(x2), f(y2)), trazo=OR, w=4,
-                        extra='stroke-dasharray="14 12"'))
-        for (x, y) in ((x1, y1), (x2, y2)):
-            s.append(circ(x, y, 15, OR, 0.3) + circ(x, y, 8, OR))
-        t = 0.55
-        px = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * mx + t * t * x2
-        py = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * my + t * t * y2
-        dx = 2 * (1 - t) * (mx - x1) + 2 * t * (x2 - mx)
-        dy = 2 * (1 - t) * (my - y1) + 2 * t * (y2 - my)
-        ang = math.degrees(math.atan2(dy, dx))
-        s.append('<g transform="translate(%s %s) rotate(%s)">%s</g>' % (f(px), f(py), f(ang), _avion()))
-    s.append(camino("M%d %d A440 96 -12 0 1 %d %d" % (cx - 430, cy + 92, cx + 430, cy - 92), trazo=OR3, w=3, op=0.0))
-    return _cierre("".join(s), 790, 980)
-
-
-def _avion():
-    """Avión crema visto desde arriba, apuntando a +x."""
-    return (poly([(30, 0), (18, -6), (-26, -6), (-30, 0), (-26, 6), (18, 6)], CR) +
-            poly([(8, -5), (-10, -34), (-20, -34), (-8, -5)], CR) + poly([(8, 5), (-10, 34), (-20, 34), (-8, 5)], CR) +
-            poly([(-20, -5), (-30, -16), (-36, -16), (-30, -3)], CR2) + poly([(-20, 5), (-30, 16), (-36, 16), (-30, 3)], CR2))
-
-
-def economia():
-    """Gráfico de barras que sube y baja, línea de tendencia y lingotes de cobre."""
-    s = [cielo(W, H, OC, OC2)]
-    for k in range(8):
-        s.append(linea(80, 230 + k * 75, 1000, 230 + k * 75, PA, 2, op=0.5))
-    alturas = (170, 250, 225, 330, 300, 420, 350)
-    colores = (PA2, PA3, PA2, OR2, PA3, OR, CR2)
-    base = 820
-    puntos = []
-    for i, (h, c) in enumerate(zip(alturas, colores)):
-        x = 70 + i * 88
-        s.append(poly([(x + 60, base - h), (x + 78, base - h - 14), (x + 78, base - 14), (x + 60, base)], mezcla(c, OC, 0.35)))
-        s.append(poly([(x, base - h), (x + 18, base - h - 14), (x + 78, base - h - 14), (x + 60, base - h)], mezcla(c, CR, 0.25)))
-        s.append(rect(x, base - h, 60, h, c))
-        puntos.append((x + 30, base - h - 70))
-    s.append(rect(60, base, 960, 10, PA3))
-    # línea de tendencia: sube en oro y el último tramo cae en rojo
-    d = "M" + " L".join("%s %s" % (f(x), f(y)) for x, y in puntos[:-1])
-    s.append(camino(d, trazo=OR, w=9))
-    (xa, ya), (xb, yb) = puntos[-2], puntos[-1]
-    s.append(linea(xa, ya, xb - 8, yb - 6, RO, 9))
-    s.append(poly([(xb + 14, yb + 6), (xb - 22, yb + 4), (xb - 4, yb - 26)], RO))
-    for x, y in puntos[:-1]:
-        s.append(circ(x, y, 13, OC) + circ(x, y, 8, OR))
-    # lingotes de cobre apilados (primer plano)
-    def lingote(x, y, e=0.95):
-        a, b, h = 150 * e, 110 * e, 44 * e
-        return (poly([(x, y), (x + a, y), (x + a - 18 * e, y - h), (x + 18 * e, y - h)], OR2) +
-                poly([(x + 18 * e, y - h), (x + a - 18 * e, y - h), (x + a - 30 * e, y - h - 22 * e), (x + 30 * e, y - h - 22 * e)], OR3) +
-                poly([(x + 22 * e, y - h + 6 * e), (x + a - 22 * e, y - h + 6 * e), (x + a - 8 * e, y - 6 * e), (x + 8 * e, y - 6 * e)], OR) +
-                linea(x + 40 * e, y - h - 8 * e, x + b, y - h - 8 * e, CR, 4, op=0.6))
-    s.append(elip(825, 866, 260, 26, OC, 0.6))
-    for i in range(3):
-        s.append(lingote(610 + i * 142, 862))
-    for i in range(2):
-        s.append(lingote(681 + i * 142, 800))
-    s.append(lingote(752, 738))
-    return _cierre("".join(s), 840, 1010)
 
 
 def cadena():
@@ -309,72 +225,9 @@ def _ficha(x, y, e, giro, destacada=False):
     return '<g transform="translate(%s %s) rotate(%s)">%s</g>' % (f(x), f(y), f(giro), "".join(c))
 
 
-def _colada(p, w0, w1, color):
-    """Cinta que se angosta de w0 a w1 siguiendo los puntos p."""
-    izq, der = [], []
-    for i, (x, y) in enumerate(p):
-        xa, ya = p[max(i - 1, 0)]
-        xb, yb = p[min(i + 1, len(p) - 1)]
-        dx, dy = xb - xa, yb - ya
-        n = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / n, dx / n
-        w = (w0 + (w1 - w0) * i / (len(p) - 1)) / 2
-        izq.append((x + nx * w, y + ny * w))
-        der.append((x - nx * w, y - ny * w))
-    return poly(izq + der[::-1], color)
-
-
-def naturaleza():
-    """Volcán en erupción sobre la cordillera, con pueblo iluminado al pie."""
-    s = [cielo(W, H, OC, OC2), estrellas(40, 0, 0, W, 300, 31)]
-    # cordillera de fondo
-    s.append(poly([(0, 560), (90, 430), (170, 500), (260, 380), (350, 470), (420, 420), (700, 430), (780, 340),
-                   (860, 450), (960, 370), (1080, 470), (1080, 800), (0, 800)], mezcla(OC, PA, 0.35)))
-    s.append(poly([(260, 380), (240, 410), (280, 412)], CR3) + poly([(780, 340), (760, 372), (800, 374)], CR3))
-    # columna de ceniza: sube y se abre hacia la derecha en nubes redondas
-    rnd = random.Random(3)
-    for k in range(60):
-        t = (k % 30) / 29
-        x = 560 + t * t * 200 + rnd.uniform(-50, 50) * (0.2 + t)
-        y = 400 - t * 300 + rnd.uniform(-20, 20)
-        rr = 30 + t * 80 + rnd.uniform(-12, 12)
-        s.append(circ(x, y, rr, (PA2, PA3, mezcla(PA, OC, 0.2))[k % 3], 0.8 - t * 0.25))
-    for k in range(10):
-        t = 0.3 + k / 14
-        s.append(circ(560 + t * t * 200 - 40 * t, 400 - t * 300 - 20, 22 + t * 40, CR3, 0.25))
-    s.append(halo(560, 410, 230, OR, 4, 0.12))
-    # volcán: cara iluminada a la izquierda, sombra a la derecha
-    s.append(poly([(90, 820), (490, 430), (630, 430), (1040, 820)], PA2))
-    s.append(poly([(560, 430), (630, 430), (1040, 820), (640, 820)], mezcla(OC, PA, 0.4)))
-    s.append(poly([(490, 430), (520, 470), (450, 560), (480, 640), (380, 740), (300, 820), (90, 820)], PA3, 0.35))
-    s.append(halo(560, 430, 160, OR, 3, 0.16))
-    s.append(elip(560, 432, 72, 16, OR))
-    s.append(elip(560, 430, 46, 8, OR3))
-    # coladas de lava: curvas suaves que bajan por la ladera
-    s.append(camino("M528 440 C520 520 450 540 470 620 C488 690 400 720 380 800", trazo=OR, w=30, op=0.35))
-    s.append(camino("M528 440 C520 520 450 540 470 620 C488 690 400 720 380 800", trazo=OR, w=16))
-    s.append(camino("M530 446 C522 510 462 540 474 600", trazo=RO, w=6))
-    s.append(camino("M598 442 C620 500 590 540 630 600 C655 640 650 680 700 720", trazo=OR, w=22, op=0.35))
-    s.append(camino("M598 442 C620 500 590 540 630 600 C655 640 650 680 700 720", trazo=OR, w=11))
-    for k in range(20):
-        s.append(circ(560 + rnd.uniform(-110, 110), 400 - rnd.uniform(0, 120), rnd.uniform(3, 7), OR, rnd.uniform(0.5, 1)))
-    # lomas y pueblo en primer plano
-    s.append(camino("M0 760 C200 700 380 740 540 770 C700 800 900 720 1080 740 L1080 900 L0 900 Z", OC2))
-    for k in range(9):
-        x = 70 + k * 110 + (k % 2) * 20
-        y = 770 + (k % 3) * 18
-        s.append(rect(x, y - 40, 60, 40, PA2) + poly([(x - 8, y - 40), (x + 30, y - 70), (x + 68, y - 40)], PA3))
-        s.append(rect(x + 22, y - 28, 16, 16, OR, op=0.9))
-    s.append(camino("M0 830 C260 800 520 850 760 830 C900 818 1000 826 1080 820 L1080 940 L0 940 Z", OC))
-    return _cierre("".join(s), 830, 1000)
-
-
 PIEZAS = {
     "politica": politica,
     "ministerio": ministerio,
     "institucion": institucion,
-    "externo": externo,
-    "economia": economia,
     "cadena": cadena,
-    "naturaleza": naturaleza,
 }
