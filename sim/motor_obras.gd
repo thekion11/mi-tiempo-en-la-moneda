@@ -8,6 +8,7 @@ var leyes: Dictionary = {}
 var rng: RandomNumberGenerator
 var regiones: Regiones
 var bono: Callable = Callable()  # §FB: {velocidad, calidad} de las constructoras del Estado (ConstruccionEstatal.bono_obras); se calcula del estado, no se guarda
+var coop: Callable = Callable()  # {región: fracción de velocidad} por la relación con su gobernador (VozRegional.cooperacion); se lee del estado
 var _calidad: float = 0.0
 
 
@@ -68,6 +69,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var b: Dictionary = bono.call() if bono.is_valid() else {}
 	var velocidad := float(b.get("velocidad", 0.0))
 	_calidad = float(b.get("calidad", 0.0))
+	var cp: Dictionary = coop.call() if coop.is_valid() else {}
 	var gobernadores := {}  # = ajuste_gobernador por región (la primera fila de cada región), leído una vez por semana
 	var filas: Array = estado.intermedias.get("regiones", [])
 	if not filas.is_empty():
@@ -85,7 +87,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
-			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + dias + int(round(float(dias) * velocidad))
+			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + dias + int(round(float(dias) * (velocidad + float(cp.get(String(obra["region"]), 0.0)))))
 		obra["fase"] = fase_de(obra)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5

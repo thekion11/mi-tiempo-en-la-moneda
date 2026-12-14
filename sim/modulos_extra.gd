@@ -38,6 +38,7 @@ var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (1
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
+var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -76,7 +77,9 @@ func _init(p_motor: MotorTurno) -> void:
 	profundidad = ProfundidadPersonajes.new(p_motor)
 	crisis_gab = CrisisGabinete.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
+	voz = VozRegional.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
+	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
 
 func amanecer_gobierno() -> void:
@@ -99,6 +102,7 @@ func amanecer_gobierno() -> void:
 	adp.amanecer()
 	remocion.amanecer()
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
+	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos y cola de eventos)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
@@ -146,3 +150,5 @@ func reproducir(ent: Dictionary) -> void:
 		profundidad.reproducir(ent)
 	elif String(ent["modulo"]) == "crisis_gab":
 		crisis_gab.reproducir(ent)
+	elif String(ent["modulo"]) == "voz":
+		voz.reproducir(ent)

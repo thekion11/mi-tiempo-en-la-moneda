@@ -123,6 +123,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.personaje.eventos_semana() + _m.mod.profundidad.eventos_semana())  # personaje (V3-17..19) y arcos del elenco
 	ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado: a lo más una, sin otra decisión en la semana
 	ocurridos.append_array(_m.mod.crisis_gab.eventos_semana())  # crisis de gabinete y ex ministros que critican (sim/crisis_gabinete.gd)
+	ocurridos.append_array(_m.mod.voz.eventos_semana(ocurridos))  # gobernadores y alcaldes: a lo más uno (VozRegionalEventos)
 	return ocurridos
 
 
@@ -276,6 +277,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
+	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):

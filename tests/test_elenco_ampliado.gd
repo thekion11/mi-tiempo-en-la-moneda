@@ -126,7 +126,7 @@ func _init() -> void:
 					otras_decisiones += 1
 			_check(en_semana <= 1, "semilla %d: %d agendas en una semana" % [semilla, en_semana])
 			_check(en_semana == 0 or otras_decisiones == 0, "semilla %d semana %d: agenda junto a otra decisión" % [semilla, ahora])
-			if semilla == 903 and m.estado.turno_actual == 120 and not probo_replay:
+			if m.estado.turno_actual == 120 and not probo_replay:  # la primera partida que llega a la semana 120 (antes fija en la semilla 903; cambia con el balance)
 				probo_replay = true
 				var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(h)))
 				var rep := Partida.reproducir(datos, g)

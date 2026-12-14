@@ -91,6 +91,46 @@ func existe(id: String) -> bool:
 	return pesos.has(id)
 
 
+func aprobacion_de(estado: EstadoSimulacion, id: String) -> float:
+	## Aprobación vigente de una región (0 si no existe), leída del arreglo de trabajo: no vuelca ni invalida el diccionario del estado.
+	if not _vigente or estado.get_instance_id() != _e_id:
+		_enlazar(estado)
+	var i := _ids.find(id)
+	return _a[i] if i >= 0 else 0.0
+
+
+func aprobaciones(estado: EstadoSimulacion) -> PackedFloat64Array:
+	## Copia de la aprobación de todas las regiones, en el orden del catálogo (una lectura para quien recorre las 16).
+	if not _vigente or estado.get_instance_id() != _e_id:
+		_enlazar(estado)
+	return _a.duplicate()
+
+
+func aplicar_por_region(estado: EstadoSimulacion, deltas: PackedFloat64Array) -> void:
+	## Suma a cada región su propio delta (en el orden del catálogo; sin derrame) en una sola pasada, con los pisos como aplicar_delta.
+	var n := _ids.size()
+	if n == 0 or deltas.size() != n:
+		return
+	refrescar_pisos()
+	if not _vigente or estado.get_instance_id() != _e_id:
+		_enlazar(estado)
+	var abajo := false
+	var s := 0.0
+	for i in n:
+		var v := clampf(_a[i] + deltas[i], 0.0, 100.0)
+		if v < cota_pisos:
+			abajo = true
+		var p := _p[i]
+		if v < p:
+			piso_frenado += (p - v) * _w[i] if deltas[i] < 0.0 else 0.0
+			v = p
+		_a[i] = v
+		s += v * _w[i]
+	_bajo = abajo
+	_sucio = true
+	estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
+
+
 func refrescar_pisos() -> void:
 	## Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
 	if not proveedor_pisos.is_valid():
