@@ -122,6 +122,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana() + _m.mod.profundidad.eventos_semana())  # personaje (V3-17..19) y arcos del elenco
 	ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado: a lo más una, sin otra decisión en la semana
+	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos) + _m.mod.debate.eventos_semana(ocurridos))  # cadena nacional ofrecida y debates televisados
 	return ocurridos
 
 

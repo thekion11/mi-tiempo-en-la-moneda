@@ -36,6 +36,8 @@ var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
+var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
+var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -72,6 +74,8 @@ func _init(p_motor: MotorTurno) -> void:
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
 	profundidad = ProfundidadPersonajes.new(p_motor)
+	cadena = CadenaNacional.new(p_motor)
+	debate = DebateTelevisado.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 
 
@@ -138,3 +142,7 @@ func reproducir(ent: Dictionary) -> void:
 		remocion.reproducir(ent)
 	elif String(ent["modulo"]) == "personajes":
 		profundidad.reproducir(ent)
+	elif String(ent["modulo"]) == "cadena":
+		cadena.reproducir(ent)
+	elif String(ent["modulo"]) == "debate":
+		debate.reproducir(ent)

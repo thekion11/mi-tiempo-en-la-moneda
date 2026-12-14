@@ -28,6 +28,24 @@
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
 - `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
 
+## `CadenaNacional` (`sim/cadena_nacional.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › cadena_debates › cadena ({} si no hay sección o está apagada).
+- `activo() -> bool` — ¿Hay cadena nacional en esta partida?
+- `tema(id: String) -> Dictionary` — Datos de un tema ({} si no existe).
+- `tono(id: String) -> Dictionary` — Datos de un tono ({} si no existe).
+- `cierre(id: String) -> Dictionary` — Datos de un cierre ({} si no existe).
+- `oportunidad() -> Dictionary` — Cadena ofrecida por el país y aún vigente: {motivo, ref, sem, vence} ({} si no hay).
+- `motivo() -> String` — «propia» o el motivo de la oportunidad vigente («crisis», «cuenta_publica», «ley»).
+- `espera() -> int` — Semanas que faltan para poder pedir una cadena propia (0 = ya se puede).
+- `temas() -> Array[Dictionary]` — Temas que se pueden elegir ahora: los generales y los del motivo vigente (primero estos).
+- `verificar() -> Dictionary` — ¿Se puede hablar en cadena nacional ahora? {ok, motivo, costo, gratis} o {ok: false, razon[, semanas]}.
+- `fatiga() -> float` — Multiplicador por cadenas recientes: fatiga^n con n las cadenas de las últimas ventana_fatiga semanas.
+- `vista(tema_id: String, tono_id: String, cierre_id: String) -> Dictionary` — Lo que se espera del discurso antes de darlo: {ok, aprob, riesgo, mal, sectores: {sector: delta}, efectos, regiones: {perfil: extra}}
+- `emitir(tema_id: String, tono_id: String, cierre_id: String) -> Dictionary` — Da el discurso: {ok, salio_mal, delta, motivo, cambios: [{sector, nombre, delta, antes, despues}], reacciones, regiones} o
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
+
 ## `ColaEmpresas` (`sim/cola_empresas.gd`)
 
 - `cfg() -> Dictionary` — Configuración de la cola ({} si los datos no la traen).
@@ -69,6 +87,21 @@
 - `decidir(accion: String, a: String = "", b: String = "") -> Dictionary` — Ejecuta una acción del debate y la registra («ext», módulo «lpd»). {ok, ...} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo lpd.
 - `amanecer() -> void` — Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
+
+## `DebateTelevisado` (`sim/debate_televisado.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › cadena_debates › debate ({} si no hay sección o está apagada).
+- `pendiente() -> Dictionary` — Debate abierto y aún en plazo ({} si no hay): {id, motivo, ref, rival, temas, sem, vence, ronda, pts, tonos, etapa}.
+- `tema(id: String) -> Dictionary` — Datos de un tema del debate ({} si no existe).
+- `tono(id: String) -> Dictionary` — Datos de un tono de respuesta ({} si no existe).
+- `rival() -> Dictionary` — Rival del debate pendiente: {id ("" si no es del elenco), nombre, cargo, rasgo, competencia} ({} sin debate).
+- `estilo(p: Dictionary, ronda: int) -> String` — Estilo del ataque del rival en esa ronda (con la semilla; su rasgo lo inclina a uno).
+- `ronda_actual() -> Dictionary` — Lo que muestra la ronda en curso: {ronda, rondas, tema, titulo, pregunta, ataque, estilo, pista, opciones: [{tono, texto, respuesta}]}
+- `verificar(tono_id: String) -> Dictionary` — ¿Se puede responder ahora con ese tono? {ok} o {ok: false, razon}.
+- `responder(tono_id: String) -> Dictionary` — Responde la ronda en curso: {ok, ronda, puntos, veredicto (bien|parejo|mal), fin, resultado (al final)} o {ok: false, razon}.
+- `rechazar() -> Dictionary` — Rechaza el debate antes de empezar: {ok, delta} o {ok: false, razon}. Cuesta menos que la silla vacía.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «debate».
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): vence el debate que quedó sin terminar (silla vacía o rondas abandonadas) y abre uno nuevo si toca
 
 ## `DerivaPersonajes` (`sim/deriva_personajes.gd`)
 
@@ -1067,6 +1100,18 @@
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
+
+## `SectoresCadena` (`sim/sectores_cadena.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — leyes.json › cadena_debates › sectores ({} si no hay sección).
+- `static lista(m: MotorTurno) -> Array` — Ids de los sectores en el orden de los datos.
+- `static nombre(m: MotorTurno, sector: String) -> String` — Nombre legible de un sector («Sindicatos», «Tu partido»…).
+- `static miembros(sector: String) -> Array[String]` — Ids de los personajes del elenco ampliado de ese grupo, en el orden del archivo.
+- `static relacion(m: MotorTurno, sector: String) -> float` — Relación del sector contigo (0 a 100): promedio de la de sus personajes (relacion_neutra si el sector no tiene personajes).
+- `static relaciones(m: MotorTurno) -> Dictionary` — {sector: relación} de todos los sectores de la lista.
+- `static sumar(acc: Dictionary, sectores: Dictionary, escala: float = 1.0) -> void` — Suma a `acc` los cambios por sector de un tono, un tema o un resultado.
+- `static aplicar(m: MotorTurno, acc: Dictionary, ref: String) -> Array[Dictionary]` — Reparte los cambios por sector entre sus personajes (hechos de ProfundidadPersonajes) y devuelve, de mayor a menor cambio,
+- `static reacciones(m: MotorTurno, cambios: Array[Dictionary], sal: String) -> Array[Dictionary]` — Hasta reacciones_max personajes que reaccionan en voz alta (el de cada sector que más cambió, alternando a favor y en contra):
 
 ## `Sintonia` (`sim/sintonia.gd`)
 
