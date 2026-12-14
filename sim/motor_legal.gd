@@ -264,14 +264,38 @@ static func costo_fiscal(efectos: Array) -> float:
 	return c
 
 
+const _VACIO := {}  # resultado vacío de solo lectura (sin armar un diccionario en cada carta)
+var _cf_cartas: Dictionary = {}  # id de carta -> [sus efectos, costo_fiscal] (caché: vale mientras la carta tenga el mismo arreglo de efectos)
+
+
+func costo_fiscal_carta(carta: Dictionary) -> float:
+	## costo_fiscal(carta["efectos"]) con caché por carta (se consulta al robar y al jugar cada carta; los efectos del catálogo no cambian).
+	var efs: Array = carta["efectos"]
+	var id: Variant = carta.get("id")
+	var c: Variant = _cf_cartas.get(id)
+	if c != null and is_same(c[0], efs):
+		return c[1]
+	var v := costo_fiscal(efs)
+	_cf_cartas[id] = [efs, v]
+	return v
+
+
 func presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary:
 	## Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
 	## (nunca un «no» seco: dice cuánto falta y qué hacer). Vacío si alcanza. Dueño, 7-dic-2026: «cuando el fiscal llega a 0
 	## nos sigue permitiendo usar cartas con fisco y eso está mal».
-	var c := costo_fiscal(efectos)
+	return _presupuesto(costo_fiscal(efectos), estado)
+
+
+func presupuesto_carta(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
+	## presupuesto(carta["efectos"], estado) con el costo fiscal de la carta en caché.
+	return _presupuesto(costo_fiscal_carta(carta), estado)
+
+
+func _presupuesto(c: float, estado: EstadoSimulacion) -> Dictionary:
 	var caja := float(estado.indicadores.get("fiscal", 0.0))
 	if c <= 0.0 or c <= caja:
-		return {}
+		return _VACIO
 	var msg := "La caja fiscal tiene %s puntos y esta acción pide %s." % [_coma(caja), _coma(c)]
 	var alt := "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
 	var ratio := caja / c

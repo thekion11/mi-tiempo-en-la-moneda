@@ -132,10 +132,10 @@
 - `inscripcion_abierta() -> bool` — true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
 - `cupo_max(region: String) -> int` — Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
 - `regiones() -> Array` — Ids de las regiones con diputados en la elección de este ciclo.
-- `lista(region: String) -> Dictionary` — Candidaturas inscritas en la región: {m, h} (mujeres y hombres); vacío si no hay.
+- `lista(region: String) -> Dictionary` — Candidaturas inscritas en la región: {(_ref.get_ref() as MotorTurno), h} (mujeres y hombres); vacío si no hay.
 - `verificar(region: String, mujeres: int, hombres: int) -> Dictionary` — {ok} o {ok: false, razon} sin cambiar nada: etapa, cierre, región y tope legal.
 - `inscribir(region: String, mujeres: int, hombres: int) -> Dictionary` — Inscribe (o reemplaza) la lista de la región; 0 y 0 la retira. Gratis en movimientos; solo hasta el cierre del Servel.
-- `lista_completa(region: String) -> Dictionary` — Propuesta de lista completa para la región con alternancia de sexos: {m, h} (mitad y mitad; el impar va a mujeres).
+- `lista_completa(region: String) -> Dictionary` — Propuesta de lista completa para la región con alternancia de sexos: {(_ref.get_ref() as MotorTurno), h} (mitad y mitad; el impar va a mujeres).
 - `inscribir_todas() -> int` — Atajo de la interfaz: inscribe una lista completa en cada región que aún no tiene. Devuelve cuántas inscribió.
 - `cuota() -> Dictionary` — Cuota de género nacional del partido: {total, mujeres, hombres, ok}. Con 0 candidaturas no hay incumplimiento (tampoco escaños).
 - `regiones_sin_inscribir() -> Array[String]` — Regiones que aún no tienen candidaturas inscritas.
@@ -514,6 +514,7 @@
 - `anio_gobierno() -> int` — Año de mandato 1..N (en campaña cuenta como año 1).
 - `bloqueo(carta: Dictionary) -> Dictionary` — Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
 - `abrir_contexto() -> void` — Los recorridos de ~2.000 cartas (rearmar el mazo) consultan lo mismo una y otra vez: categorías activas, año y fiscal se calculan una vez.
+- `abrir_contexto_m(_m: MotorTurno) -> void` — abrir_contexto con el motor ya resuelto (lo llaman el robo y el mazo en cada carta jugada).
 - `cerrar_contexto() -> void` — Libera el contexto de consulta abierto con abrir_contexto().
 - `categoria_circula(cat: String) -> bool` — ¿Circulan las cartas de esta categoría (sin condiciones propias)? Igual que las primeras reglas de `bloqueo`.
 - `disponible(carta: Dictionary) -> bool` — Misma regla que `bloqueo` (que además explica el motivo), sin crear diccionarios. Dentro de abrir/cerrar_contexto usa valores ya calculados.
@@ -582,7 +583,9 @@
 - `corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
 - `mayoria(estado: EstadoSimulacion) -> bool` — §FB: ¿la bancada propia más los aliados que suelen apoyar superan la mitad en ambas cámaras?
 - `static costo_fiscal(efectos: Array) -> float` — Puntos de fiscal que consume un conjunto de efectos (la suma de sus deltas negativos de `fiscal`, sin escalar).
+- `costo_fiscal_carta(carta: Dictionary) -> float` — costo_fiscal(carta["efectos"]) con caché por carta (se consulta al robar y al jugar cada carta; los efectos del catálogo no cambian).
 - `presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary` — Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
+- `presupuesto_carta(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — presupuesto(carta["efectos"], estado) con el costo fiscal de la carta en caché.
 
 ## `MotorLeyPresupuestos` (`sim/motor_ley_presupuestos.gd`)
 

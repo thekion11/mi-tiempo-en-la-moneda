@@ -17,7 +17,7 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["gabinete"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["gabinete"]
 	return _cfg_c
 
 
@@ -31,18 +31,18 @@ func por_defecto() -> Array[String]:
 
 func slot_de(id: String) -> String:
 	## Ministerio (cargo) que ocupa un candidato: cada ministerio tiene 3 candidatos con perfil propio (Fase C).
-	var cm: Dictionary = m.catalogo_ministros  # una sola resolución de la referencia débil
+	var cm: Dictionary = (_ref.get_ref() as MotorTurno).catalogo_ministros  # una sola resolución de la referencia débil
 	return String(cm[id].get("ministerio", id)) if cm.has(id) else id
 
 
 func tiene_ministerio(slot: String) -> bool:
 	## true si el gabinete tiene un ministro en ese cargo (ministerio).
-	return m.estado.gabinete.any(func(id: String) -> bool: return slot_de(id) == slot)
+	return (_ref.get_ref() as MotorTurno).estado.gabinete.any(func(id: String) -> bool: return slot_de(id) == slot)
 
 
 func de_ministerio(slot: String) -> String:
 	## Id del ministro que ocupa un cargo ('' si está vacío).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for id in _m.estado.gabinete:
 		if slot_de(id) == slot:
 			return id
@@ -50,7 +50,7 @@ func de_ministerio(slot: String) -> String:
 
 
 func afinidad(id: String) -> float:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## 1 = el ministro piensa como tu partido; 0 = distancia ideológica máxima (ejes eco/inst).
 	var pf: Dictionary = _m.catalogo_ministros[id].get("perfil", {"eco": 0.0, "inst": 0.0})
 	var d := Vector2(float(pf["eco"]) - float(_m.estado.partido.get("eje_eco", 0.0)), float(pf["inst"]) - float(_m.estado.partido.get("eje_inst", 0.0))).length()
@@ -63,7 +63,7 @@ var _titulares: Dictionary = {}  # categoría -> ministro titular, válido mient
 
 func titular(categoria: String) -> String:
 	## Ministro del gabinete que lleva las cartas de una categoría: el de mejor rendimiento (ahorro de costo y bono de ejecución) entre los de esa área.
-	var firma := m.estado.gabinete.hash()
+	var firma := (_ref.get_ref() as MotorTurno).estado.gabinete.hash()
 	if firma != _firma_tit:
 		_titulares.clear()
 		_firma_tit = firma
@@ -73,7 +73,7 @@ func titular(categoria: String) -> String:
 
 
 func _calcular_titular(categoria: String) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var mejor := ""
 	var mejor_p := -INF
 	for id in _m.estado.gabinete:
@@ -89,13 +89,13 @@ func _calcular_titular(categoria: String) -> String:
 
 
 func _puntaje(id: String, w: Dictionary, cubierta: bool) -> float:
-	var mi: Dictionary = m.catalogo_ministros[id]
+	var mi: Dictionary = (_ref.get_ref() as MotorTurno).catalogo_ministros[id]
 	return (0.0 if cubierta else float(w["cobertura"])) + float(w["ejecucion"]) * float(mi["bono_ejecucion"]) + float(w["ahorro"]) * float(mi["reduccion_costo_pa"]) \
 			- float(w["escandalo"]) * float(mi["riesgo_escandalo"]) + float(w.get("afinidad", 0.0)) * afinidad(id)
 
 
 func rellenar(elegidos: Array, modo: String = "") -> Array[Dictionary]:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## PR-05: completa el gabinete sin tocar lo ya escogido, un candidato por ministerio. Determinista (puntaje, desempate por id).
 	## No cambia el estado: devuelve [{id, motivo}] solo de los añadidos, para mostrarlos y poder deshacerlos.
 	var cfg: Dictionary = _cfg()["relleno"]
@@ -144,7 +144,7 @@ func rellenar(elegidos: Array, modo: String = "") -> Array[Dictionary]:
 
 
 func elegir(ids: Array) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Nombra el gabinete. Se puede cambiar en campaña o en la primera semana de gobierno (antes de gobernar).
 	var est := _m.estado
 	if est.etapa != "campana" and not (est.etapa == "gobierno" and est.turno_actual == 1):
@@ -171,7 +171,7 @@ var _cats: Dictionary = {}
 
 func categorias_activas() -> Dictionary:
 	## Categorías de cartas habilitadas por el gabinete actual (con caché por firma del gabinete).
-	return _categorias(m)
+	return _categorias((_ref.get_ref() as MotorTurno))
 
 
 func _categorias(_m: MotorTurno) -> Dictionary:
@@ -194,7 +194,7 @@ func categoria_activa(cat: String) -> bool:
 
 func anio_gobierno() -> int:
 	## Año de mandato 1..N (en campaña cuenta como año 1).
-	return _anio(m)
+	return _anio((_ref.get_ref() as MotorTurno))
 
 
 func _anio(_m: MotorTurno) -> int:
@@ -206,7 +206,7 @@ func _anio(_m: MotorTurno) -> int:
 
 
 func bloqueo(carta: Dictionary) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
 	var cat := String(carta["categoria"])
 	var oposicion := _m.estado.etapa == "oposicion"
@@ -238,20 +238,26 @@ var _cx_alias: Dictionary = {}
 var _cx_anio: int = 0
 var _cx_fiscal: float = 0.0
 var _cx_opo: bool = false
+var _cx_est: EstadoSimulacion  # estado del contexto abierto (evita resolver la referencia débil por carta con condiciones de evento o meta)
 var _ctx_nivel: int = 0
 
 
 func abrir_contexto() -> void:
 	## Los recorridos de ~2.000 cartas (rearmar el mazo) consultan lo mismo una y otra vez: categorías activas, año y fiscal se calculan una vez.
 	## Entre abrir y cerrar no debe cambiar el estado. Mismo resultado que `bloqueo`, sin crear diccionarios por carta.
+	abrir_contexto_m(_ref.get_ref() if _ctx_nivel == 0 else null)
+
+
+func abrir_contexto_m(_m: MotorTurno) -> void:
+	## abrir_contexto con el motor ya resuelto (lo llaman el robo y el mazo en cada carta jugada).
 	_ctx_nivel += 1
 	if _ctx_nivel == 1:
-		var _m := m  # una sola resolución de la referencia débil
 		_cx_cats = _categorias(_m)
 		_cx_alias = _cfg()["categorias_alias"]
 		_cx_anio = _anio(_m)
 		_cx_fiscal = float(_m.estado.indicadores.get("fiscal", 0.0))
 		_cx_opo = _m.estado.etapa == "oposicion"
+		_cx_est = _m.estado
 
 
 func cerrar_contexto() -> void:
@@ -259,11 +265,12 @@ func cerrar_contexto() -> void:
 	_ctx_nivel = maxi(0, _ctx_nivel - 1)
 	if _ctx_nivel == 0:
 		_cx_cats = {}
+		_cx_est = null
 
 
 func categoria_circula(cat: String) -> bool:
 	## ¿Circulan las cartas de esta categoría (sin condiciones propias)? Igual que las primeras reglas de `bloqueo`.
-	var oposicion := m.estado.etapa == "oposicion"
+	var oposicion := (_ref.get_ref() as MotorTurno).estado.etapa == "oposicion"
 	if oposicion != (cat == "oposicion"):
 		return false
 	return oposicion or categoria_activa(cat)
@@ -290,14 +297,14 @@ func disponible(carta: Dictionary) -> bool:
 		if hasta != null and _cx_anio > int(hasta):
 			return false
 		var ev: Variant = d.get("evento", null)
-		if ev != null and not m.estado.eventos_ocurridos.has(String(ev)):
+		if ev != null and not _cx_est.eventos_ocurridos.has(String(ev)):
 			return false
 		var fmin: Variant = d.get("fiscal_min", null)
 		if fmin != null and _cx_fiscal < float(fmin):
 			return false
 		var meta: Variant = d.get("meta", null)
-		return meta == null or m.estado.metas_cumplidas.has(String(meta))
-	var _m := m
+		return meta == null or _cx_est.metas_cumplidas.has(String(meta))
+	var _m: MotorTurno = _ref.get_ref()
 	var opo: bool = _m.estado.etapa == "oposicion"
 	if opo != (cat == "oposicion"):
 		return false
@@ -312,6 +319,7 @@ func disponible(carta: Dictionary) -> bool:
 func _disp_condiciones(d: Dictionary, anio_cx: int, fiscal_cx: float, en_ctx: bool) -> bool:
 	## Condiciones propias de la carta (año, evento, fiscal y meta), en el mismo orden que `bloqueo`; cada clave se lee una vez (§EX).
 	## La referencia débil `m` se resuelve solo si hace falta: en un contexto abierto, año y fiscal ya están calculados.
+	var _m: MotorTurno = _ref.get_ref()
 	var desde: Variant = d.get("anio_desde", null)
 	var hasta: Variant = d.get("anio_hasta", null)
 	if desde != null or hasta != null:
@@ -321,13 +329,13 @@ func _disp_condiciones(d: Dictionary, anio_cx: int, fiscal_cx: float, en_ctx: bo
 		if hasta != null and anio > int(hasta):
 			return false
 	var ev: Variant = d.get("evento", null)
-	if ev != null and not m.estado.eventos_ocurridos.has(String(ev)):
+	if ev != null and not _m.estado.eventos_ocurridos.has(String(ev)):
 		return false
 	var fmin: Variant = d.get("fiscal_min", null)
-	if fmin != null and (fiscal_cx if en_ctx else m.estado.ind("fiscal")) < float(fmin):
+	if fmin != null and (fiscal_cx if en_ctx else _m.estado.ind("fiscal")) < float(fmin):
 		return false
 	var meta: Variant = d.get("meta", null)
-	if meta != null and not m.estado.metas_cumplidas.has(String(meta)):
+	if meta != null and not _m.estado.metas_cumplidas.has(String(meta)):
 		return false
 	return true
 
@@ -339,7 +347,7 @@ var _ident_afin: float = 0.0
 
 
 func amanecer() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Efectos semanales del gabinete: el estilo de cada ministro y la afinidad ideológica media con tu partido (leyes.json › gabinete.identidad).
 	## Sin cambios en el gabinete ni en tu ideología el resultado es el mismo cada semana: se calcula una vez.
 	if _m.estado.etapa != "gobierno" or _m.estado.gabinete.is_empty():
@@ -367,7 +375,7 @@ func efecto_de_nombrar(id: String) -> Dictionary: return GabineteVistas.efecto_d
 
 
 func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Si tu relación con el ministro de ese ministerio cae bajo el umbral (o `forzar`, p. ej. un incidente de presupuesto), renuncia y asume el mejor candidato restante (la relación parte de cero).
 	var cfg: Dictionary = _cfg()["identidad"]
 	var actual := de_ministerio(actor_id)
@@ -395,7 +403,7 @@ func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
 # ---------------------------------------------------------------- Delegación
 func validar_delegacion(ministro_id: String) -> Dictionary:
 	## Comprueba que se puede delegar en ese ministro (en gobierno, en el gabinete y bajo el tope por turno); devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "ministro_no_disponible"}
 	if not _m.estado.gabinete.has(ministro_id):
@@ -407,7 +415,7 @@ func validar_delegacion(ministro_id: String) -> Dictionary:
 
 func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
 	## Probabilidad de que el ministro falle al ejecutar la carta delegada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var d: Dictionary = _m.catalogo_leyes["delegacion"]
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
 	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
@@ -420,7 +428,7 @@ func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
 
 
 func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 	var d: Dictionary = _m.catalogo_leyes["delegacion"]
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
