@@ -144,6 +144,7 @@
   },
   "personas": {
     "region": "En {region} te quisieron como en ningún otro lugar ({region_aprob} % al cierre).",
+    "region_tibia": "Ni siquiera en {region}, donde mejor te iba, pasaste del {region_aprob} %.",
     "region_fria": "En {region_fria} nunca terminaron de creerte ({region_fria_aprob} %).",
     "traicion": "{traicion} terminó dándote la espalda y todavía cuenta su versión en cada entrevista.",
     "leal": "{leal} estuvo a tu lado hasta el último día.",

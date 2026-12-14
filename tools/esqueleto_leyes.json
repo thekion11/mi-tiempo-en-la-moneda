@@ -1925,6 +1925,7 @@
 "/desenlaces/destinos": "dic",
 "/desenlaces/destinos/fiscal_bien": "num",
 "/desenlaces/destinos/fiscal_mal": "num",
+"/desenlaces/destinos/region_querida": "num",
 "/desenlaces/destinos/relacion_leal": "num",
 "/desenlaces/emergencias": "dic",
 "/desenlaces/emergencias/familias": "lista",

@@ -145,15 +145,16 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 	_juntar(res, hechos, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
 	var p: Dictionary = tx["personas"]
 	var gente: Array[String] = []
-	if String(v["region"]) != "" and id != "regional":
-		gente.append(String(p["region"]).format(v))
+	if String(v["region"]) != "" and id != "regional":  # con poca aprobación aun en tu mejor región, no se dice que «te quisieron»
+		var querida := float(r["region_alta"]) >= float(m.catalogo_leyes["desenlaces"]["destinos"]["region_querida"])
+		gente.append(String(p["region" if querida else "region_tibia"]).format(v))
 	if String(v["traicion"]) != "" and id != "traicionado":
 		gente.append(String(p["traicion"]).format(v))
 	elif int(r["rupturas"]) > 0 and id != "caida_coalicion":
 		gente.append(String(p["rupturas"]).format(v))
 	elif String(v["leal"]) != "" and motivo != "derrota_electoral":
 		gente.append(String(p["leal"]).format(v))
-	if gente.size() == 1 and String(v["region_fria"]) != "" and v["region_fria"] != v["region"]:
+	if gente.size() == 1 and String(v["region_fria"]) != "" and v["region_fria"] != v["region"] and float(r["region_alta"]) >= float(m.catalogo_leyes["desenlaces"]["destinos"]["region_querida"]):
 		gente.append(String(p["region_fria"]).format(v))
 	_juntar(res, gente, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
 	if motivo != "derrota_electoral" and not (id in YA_CUENTAN_TROPIEZOS):
