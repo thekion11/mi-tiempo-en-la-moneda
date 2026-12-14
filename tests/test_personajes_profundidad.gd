@@ -196,6 +196,8 @@ func _bots_y_replay(datos: Dictionary) -> void:
 			var re := Partida.reproducir(datos, g)
 			_check(re.estado.calcular_huella() == m.estado.calcular_huella(), "el guardado con arcos decididos se reproduce igual")
 			_check(str(re.estado.extra.get("personajes", {})) == str(m.estado.extra.get("personajes", {})), "fichas, ánimos y memorias iguales tras el replay")
+			_check(re.estado.entradas.size() == m.estado.entradas.size() and JSON.stringify(JSON.parse_string(JSON.stringify(re.estado.entradas))) == JSON.stringify(g["entradas"]),
+					"tras cargar reproduciendo, las respuestas a los arcos siguen en el historial (guardar de nuevo no las pierde)")
 	_check(tipos.size() >= 3, "en partidas de bots ocurren al menos 3 tipos de arco (%s)" % str(tipos.keys()))
 
 
