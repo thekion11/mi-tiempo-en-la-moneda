@@ -37,10 +37,10 @@ func _fuente_texto(id_ref: String) -> String:
 
 
 func leyes_aprobadas() -> Array[String]:
+	## Leyes aprobadas en este periodo, sin repetir (las mismas que cuenta el epílogo; las de gobiernos anteriores no entran).
 	var res: Array[String] = []
-	for a in motor.estado.registro_acciones:
-		if a["tipo"] == "votacion" and bool(a["detalle"].get("aprobada", false)) and motor._cartas_por_id.has(a["detalle"]["carta"]):
-			res.append(String(motor._cartas_por_id[a["detalle"]["carta"]]["titulo"]))
+	for c in Desenlaces.leyes_del_periodo(motor):
+		res.append(String(motor._cartas_por_id[c]["titulo"]))
 	return res
 
 
@@ -138,6 +138,10 @@ func _ready() -> void:
 		col.add_child(bo)
 	else:
 		lista.add_child(bo)
+	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
+	if relato != null:
+		lista.add_child(relato)
+	lista.add_child(SeccionDesenlace.logros(motor, nuevos))
 	if not est.carrera.is_empty():
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:

@@ -1,0 +1,242 @@
+class_name RelatoDesenlace
+extends RefCounted
+## Relato del final del periodo (Desenlaces): de 3 a 5 párrafos cortos que nombran lo que hiciste (tus leyes más recordadas, una obra
+## inaugurada, una empresa creada, tu línea de Metro, la región que más te quiso, quién te dio la espalda) y cierran con el párrafo del
+## tramo de legado (el mismo tramo que la pantalla de fin muestra al lado), y los destinos de 3 o 4 personajes después del gobierno
+## (tu ministro de Hacienda, quien te traicionó o te fue leal, la jefatura de la oposición y la prensa). Textos con marcas {campo} en
+## data/desenlaces.json; umbrales en leyes.json › desenlaces › destinos y › sucesion. Determinista: las variantes se eligen con
+## Huella.fnv32 de la semilla, el periodo y el personaje.
+
+## Finales cuyo primer párrafo ya habla de las emergencias o los escándalos: no se repiten en el párrafo de tropiezos.
+const YA_CUENTAN_TROPIEZOS := ["acusacion_en_puerta", "caida_emergencias", "sobreviviente"]
+
+
+static func _tx() -> Dictionary:
+	return Desenlaces.textos()
+
+
+static func miles(n: int) -> String:
+	## Entero con punto de miles (formato chileno): 9000 -> «9.000».
+	var s := str(absi(n))
+	var res := ""
+	while s.length() > 3:
+		res = "." + s.substr(s.length() - 3) + res
+		s = s.substr(0, s.length() - 3)
+	return ("-" if n < 0 else "") + s + res
+
+
+static func cifra(v: Variant) -> String:
+	## Número para un texto, redondeado a un decimal: entero con miles si el decimal es cero; si no, un decimal con coma.
+	var t := "%.1f" % float(v)
+	if t.ends_with(".0"):
+		return miles(t.to_int())
+	return t.replace(".", ",")
+
+
+static func conteo(clave: String, n: int) -> String:
+	## «una emergencia» o «3 emergencias» (data/desenlaces.json › conteos).
+	var c: Array = _tx().get("conteos", {}).get(clave, ["%d", "%d"])
+	return String(c[0] if n == 1 else c[1]).format({"n": n})
+
+
+static func _citar(titulos: Array) -> String:
+	var q: Array = titulos.map(func(t: String) -> String: return "«%s»" % t)
+	if q.size() <= 1:
+		return "".join(q)
+	return ", ".join(q.slice(0, q.size() - 1)) + " y " + String(q[q.size() - 1])
+
+
+static func destacadas(m: MotorTurno, r: Dictionary) -> Array:
+	## Títulos de las leyes más recordadas del periodo: primero las que cumplieron una promesa, luego en orden de aprobación.
+	var prom := {}
+	for p in m.estado.promesas_campana:
+		prom[String(p.get("carta_id", ""))] = true
+	var ids: Array = (r["leyes_ids"] as Array).filter(func(c: String) -> bool: return prom.has(c)) + (r["leyes_ids"] as Array).filter(func(c: String) -> bool: return not prom.has(c))
+	var n := int(m.catalogo_leyes["desenlaces"].get("leyes_destacadas", 2))
+	return ids.slice(0, n).map(func(c: String) -> String: return String(m._cartas_por_id[c]["titulo"]))
+
+
+static func _nombre(m: MotorTurno, id: String) -> String:
+	return String(FichasPersonajes.base(m, id).get("nombre", "")) if id != "" else ""
+
+
+static func _leal(m: MotorTurno, r: Dictionary) -> String:
+	## El ministro con mejor relación contigo, si llega a destinos › relacion_leal (ni quien te dio la espalda ni Hacienda, que tiene su destino).
+	var pp := m.mod.profundidad
+	if not pp.activo():
+		return ""
+	var mejor := ""
+	var umbral := float(m.catalogo_leyes["desenlaces"]["destinos"]["relacion_leal"])
+	for id in m.estado.gabinete:
+		if id == String(r.get("traicion_id", "")) or bool(pp.estado_de(id).get("fuera", false)) or _es_hacienda(m, id):
+			continue
+		if pp.relacion(id) >= umbral and (mejor == "" or pp.relacion(id) > pp.relacion(mejor)):
+			mejor = id
+	return mejor
+
+
+static func _es_hacienda(m: MotorTurno, id: String) -> bool:
+	return String(m.catalogo_ministros.get(id, {}).get("ministerio", "")) == "min_hacienda"
+
+
+static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
+	## Marcas {campo} de los textos, ya escritas para el jugador.
+	var e := m.estado
+	var v := {}
+	for k in ["aprobacion", "fiscal"]:
+		v[k] = "%d" % roundi(float(r[k]))
+	v["region_aprob"] = "%d" % roundi(float(r["region_alta"]))
+	v["region_fria_aprob"] = "%d" % roundi(float(r["region_baja"]))
+	for k in ["semanas", "leyes", "rechazos", "obras", "empresas", "promesas", "promesas_cumplidas", "puntaje"]:
+		v[k] = miles(int(r[k]))
+	v["voto"] = cifra(r["voto"])
+	v["margen_voto"] = cifra(r["margen_voto"])
+	v["region"] = String(r["region"])
+	v["region_fria"] = String(r["region_fria"])
+	v["crisis_txt"] = conteo("crisis", int(r["crisis"]))
+	v["escandalos_txt"] = conteo("escandalos", int(r["escandalos"]))
+	v["traiciones_txt"] = conteo("traiciones", int(r["traiciones"]))
+	v["rupturas_txt"] = conteo("rupturas", int(r["rupturas"]))
+	v["leyes_titulos"] = _citar(destacadas(m, r))
+	var obras := e.obras_terminadas
+	v["obra"] = String(obras[obras.size() - 1].get("nombre", "")) if not obras.is_empty() else ""
+	v["obras_otras"] = conteo("obras", obras.size() - 1)
+	v["empresa"] = ""
+	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
+	if not creadas.is_empty():
+		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
+		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
+	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
+	v["traicion"] = _nombre(m, String(r.get("traicion_id", "")))
+	v["leal"] = _nombre(m, _leal(m, r))
+	return v
+
+
+static func _juntar(res: Array[String], frases: Array[String], largo: int) -> void:
+	## Junta las frases en un párrafo sin pasar de `largo` caracteres (la primera va siempre; las demás, si caben).
+	if frases.is_empty():
+		return
+	var p := frases[0]
+	for f in frases.slice(1):
+		if p.length() + 1 + f.length() <= largo:
+			p += " " + f
+	res.append(p)
+
+
+static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
+	## De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado.
+	var tx := _tx()
+	var v := valores(m, r)
+	var motivo := String(r["motivo"])
+	var res: Array[String] = [String(tx["finales"][id]["apertura"]).format(v)]
+	var h: Dictionary = tx["hechos"]
+	var hechos: Array[String] = []
+	if motivo == "derrota_electoral":
+		if int(r["promesas"]) > 0:
+			hechos.append(String(h["campana"]).format(v))
+	else:
+		hechos.append(String(h["leyes_varias" if int(r["leyes"]) > 1 else ("leyes_una" if int(r["leyes"]) == 1 else "leyes_ninguna")]).format(v))
+		if String(v["obra"]) != "":
+			hechos.append(String(h["obras_varias" if int(r["obras"]) > 1 else "obra"]).format(v))
+		if String(v["empresa"]) != "":
+			hechos.append(String(h["empresa"]).format(v))
+		elif String(v["linea"]) != "":
+			hechos.append(String(h["metro"]).format(v))
+	_juntar(res, hechos, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
+	var p: Dictionary = tx["personas"]
+	var gente: Array[String] = []
+	if String(v["region"]) != "" and id != "regional":  # con poca aprobación aun en tu mejor región, no se dice que «te quisieron»
+		var querida := float(r["region_alta"]) >= float(m.catalogo_leyes["desenlaces"]["destinos"]["region_querida"])
+		gente.append(String(p["region" if querida else "region_tibia"]).format(v))
+	if String(v["traicion"]) != "" and id != "traicionado":
+		gente.append(String(p["traicion"]).format(v))
+	elif int(r["rupturas"]) > 0 and id != "caida_coalicion":
+		gente.append(String(p["rupturas"]).format(v))
+	elif String(v["leal"]) != "" and motivo != "derrota_electoral":
+		gente.append(String(p["leal"]).format(v))
+	if gente.size() == 1 and String(v["region_fria"]) != "" and v["region_fria"] != v["region"] and float(r["region_alta"]) >= float(m.catalogo_leyes["desenlaces"]["destinos"]["region_querida"]):
+		gente.append(String(p["region_fria"]).format(v))
+	_juntar(res, gente, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
+	if motivo != "derrota_electoral" and not (id in YA_CUENTAN_TROPIEZOS):
+		var tr: Dictionary = tx["tropiezos"]
+		var c := int(r["crisis"]) > 0
+		var s := int(r["escandalos"]) > 0
+		if c or s:
+			res.append(String(tr["ambos" if c and s else ("crisis" if c else "escandalos")]).format(v))
+	var clave := "derrota" if motivo == "derrota_electoral" else ("caido" if motivo == "crisis" else String(r["tramo"]))
+	res.append(String(tx["legado"].get(clave, "")).format(v))
+	return res
+
+
+static func _elegir(m: MotorTurno, clave: String, pj: String) -> String:
+	var lista: Array = _tx()["destinos"].get(clave, [])
+	if lista.is_empty():
+		return ""
+	return String(lista[Huella.fnv32("%d:%d:%s:%s" % [m.estado.semilla, m.estado.ciclo, clave, pj]) % lista.size()])
+
+
+static func _de_grupo(m: MotorTurno, grupo: String, menor_relacion: bool) -> String:
+	## Personaje del elenco ampliado de ese grupo: el de peor relación contigo (oposición) o uno fijo según la semilla (prensa, partido).
+	var ids: Array = []
+	for p in FichasPersonajes.ampliado():
+		if String(p.get("grupo", "")) == grupo:
+			ids.append(String(p["id"]))
+	if ids.is_empty():
+		return ""
+	if not menor_relacion or not m.mod.profundidad.activo():
+		return String(ids[Huella.fnv32("%d:%s" % [m.estado.semilla, grupo]) % ids.size()])
+	var peor := String(ids[0])
+	for id in ids:
+		if m.mod.profundidad.relacion(id) < m.mod.profundidad.relacion(peor):
+			peor = id
+	return peor
+
+
+static func _destino(m: MotorTurno, pj: String, clave: String) -> Dictionary:
+	var b := FichasPersonajes.base(m, pj)
+	var t := _elegir(m, clave, pj)
+	if b.is_empty() or t == "":
+		return {}
+	return {"id": pj, "nombre": String(b["nombre"]), "cargo": String(b.get("cargo", "")), "texto": t, "clave": clave}
+
+
+static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
+	## Qué fue de 3 o 4 personajes después del periodo (en la derrota: partido, asesoría y prensa): [{id, nombre, cargo, texto, clave}],
+	## con `clave` = la entrada de data/desenlaces.json › destinos que tocó (la interfaz elige con ella la cara del personaje).
+	var e := m.estado
+	var motivo := String(r["motivo"])
+	var pares: Array = []
+	if motivo == "derrota_electoral":
+		pares = [[_de_grupo(m, "partido", false), "partido_derrota"], [_de_grupo(m, "asesores", false), "asesor_derrota"], [_de_grupo(m, "prensa", false), "prensa_derrota"]]
+	else:
+		var cfg: Dictionary = m.catalogo_leyes["desenlaces"]["destinos"]
+		var hac := ""
+		for id in e.gabinete:
+			hac = id if _es_hacienda(m, id) else hac
+		var f := float(r["fiscal"])
+		pares.append([hac, "hacienda_bien" if f >= float(cfg["fiscal_bien"]) else ("hacienda_mal" if f <= float(cfg["fiscal_mal"]) else "hacienda_medio")])
+		var tr := String(r.get("traicion_id", ""))
+		pares.append([tr, "traicion"] if tr != "" and tr != hac else [_leal(m, r), "leal"])
+		pares.append([_de_grupo(m, "oposicion", true), _clave_oposicion(m, r)])
+		pares.append([_de_grupo(m, "prensa", false), "prensa_" + ("caido" if motivo == "crisis" else String(r["tramo"]))])
+	var res: Array[Dictionary] = []
+	var vistos := {}
+	for par in pares:
+		if String(par[0]) == "" or vistos.has(par[0]):
+			continue
+		var d := _destino(m, String(par[0]), String(par[1]))
+		if not d.is_empty():
+			vistos[par[0]] = true
+			res.append(d)
+	return res
+
+
+static func _clave_oposicion(m: MotorTurno, r: Dictionary) -> String:
+	## Destino de la jefatura opositora, coherente con la sucesión que anuncia MotorMandato.sucesion (mismos umbrales de leyes.json).
+	if String(r["motivo"]) == "crisis":
+		return "opositor_crisis"
+	if (r["cartas_ejecutadas"] as Dictionary).has("reforma_reeleccion"):
+		return "opositor_espera"
+	var c: Dictionary = m.catalogo_leyes["sucesion"]
+	var ap := float(r["aprobacion"])
+	return "opositor_pierde" if ap >= float(c["umbral_gana"]) else ("opositor_renida" if ap >= float(c["umbral_renida"]) else "opositor_gana")

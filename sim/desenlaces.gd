@@ -1,0 +1,256 @@
+class_name Desenlaces
+extends RefCounted
+## Finales del periodo según tu legado (dueño, 14-dic-2026: «Logros y finales: más finales distintos según tu legado, y logros para
+## rejugar»). Al cerrar un periodo (mandato completo, caída por crisis o derrota electoral) arma un resumen con varios ejes: tramo de
+## legado, aprobación final, caja y crecimiento, promesas cumplidas, leyes aprobadas y rechazadas del periodo, obras, empresas creadas,
+## emergencias, escándalos, rupturas de la coalición, renuncias y portazos del equipo (arcos de traición), la región que más te quiso, el
+## margen de una derrota y los mandatos seguidos. El final es el primero de leyes.json › desenlaces › lista cuyas condiciones se cumplen
+## (campo_min, campo_max, motivo, carta_ejecutada, tramo_min, tramo_max). El tramo mínimo y máximo evitan que el final contradiga el tramo
+## de legado que la pantalla de fin muestra al lado. El relato (párrafos y destinos de los personajes) lo arma RelatoDesenlace.
+## Solo lectura y determinista: no toca el estado ni usa el RNG del motor. Textos en data/desenlaces.json (fuera de la huella).
+
+const RUTA_TEXTOS := "res://data/desenlaces.json"
+const ESPECIALES := ["id", "motivo", "carta_ejecutada", "tramo_min", "tramo_max"]
+
+static var _textos: Dictionary = {}
+
+
+static func textos() -> Dictionary:
+	## Textos de data/desenlaces.json ({} si falta): finales, hechos, personas, legado, destinos y logros.
+	if _textos.is_empty() and FileAccess.file_exists(RUTA_TEXTOS):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA_TEXTOS))
+		if d is Dictionary:
+			_textos = d
+	return _textos
+
+
+static func activo(leyes: Dictionary) -> bool:
+	## ¿Hay catálogo de finales nuevo (leyes.json › desenlaces y sus textos)? Sin él, MotorMandato usa la lista clásica de finales.
+	return leyes.has("desenlaces") and textos().has("finales")
+
+
+static func catalogo(leyes: Dictionary) -> Array[Dictionary]:
+	## Finales en el orden de evaluación, con su título y pista: [{id, motivo, titulo, pista}] (para la galería de la colección).
+	var res: Array[Dictionary] = []
+	var tx: Dictionary = textos().get("finales", {})
+	for f in leyes.get("desenlaces", {}).get("lista", []):
+		var t: Dictionary = tx.get(String(f["id"]), {})
+		res.append({"id": String(f["id"]), "motivo": String(f["motivo"]), "titulo": String(t.get("titulo", f["id"])), "pista": String(t.get("pista", ""))})
+	return res
+
+
+static func desde_periodo(reg: Array) -> int:
+	## Índice del registro de acciones donde empieza el periodo en curso (después del último «periodo_nuevo»; 0 si no hay).
+	for i in range(reg.size() - 1, -1, -1):
+		if String(reg[i]["tipo"]) == "periodo_nuevo":
+			return i + 1
+	return 0
+
+
+static func leyes_del_periodo(m: MotorTurno) -> Array[String]:
+	## Cartas aprobadas como ley en el gobierno del periodo en curso, sin repetir, en el orden en que se aprobaron.
+	var res: Array[String] = []
+	var reg := m.estado.registro_acciones
+	for i in range(desde_periodo(reg), reg.size()):
+		var a: Dictionary = reg[i]
+		if String(a["tipo"]) == "votacion" and bool(a["detalle"].get("aprobada", false)):
+			var c := String(a["detalle"].get("carta", ""))
+			if m._cartas_por_id.has(c) and not res.has(c):
+				res.append(c)
+	return res
+
+
+static func emergencias(m: MotorTurno) -> Dictionary:
+	## Eventos que cuentan como emergencia (leyes.json › desenlaces › emergencias): los de las familias listadas, los de id con uno de los
+	## prefijos y los que traen cuenta regresiva (`plazo`, §DT-3). {id: true}.
+	var cfg: Dictionary = m.catalogo_leyes["desenlaces"].get("emergencias", {})
+	var res := {}
+	for ev in m.catalogo_eventos:
+		var id := String(ev["id"])
+		var si: bool = ev.has("plazo") or (cfg.get("familias", []) as Array).has(String(ev.get("familia", "")))
+		for p in cfg.get("prefijos", []):
+			si = si or id.begins_with(String(p))
+		if si:
+			res[id] = true
+	return res
+
+
+static func resumen(m: MotorTurno) -> Dictionary:
+	## Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, cohesion,
+	## capital, crecimiento (valor menos media), legado, promesas, promesas_cumplidas, leyes, rechazos, rechazo_frac, obras, lineas_metro,
+	## empresas, escandalos, escandalos_ano, crisis, crisis_ano (emergencias), rupturas, renuncias, traiciones, region_alta, region_baja,
+	## region_dif, margen_voto, voto, semanas, mandatos, caidas_previas, puntaje, puntaje_carrera. Textos: motivo, tramo, tramo_nombre, dificultad, region, region_fria, nivel_carrera.
+	var e := m.estado
+	var reg := e.registro_acciones
+	var emerg := emergencias(m)
+	var r := {"escandalos": 0, "crisis": 0, "rupturas": 0, "renuncias": 0, "rechazos": 0}
+	for i in range(desde_periodo(reg), reg.size()):
+		var a: Dictionary = reg[i]
+		var d: Dictionary = a["detalle"]
+		match String(a["tipo"]):
+			"votacion":
+				r["rechazos"] += 0 if bool(d.get("aprobada", false)) else 1
+			"escandalo_ministro", "adp_escandalo":
+				r["escandalos"] += 1
+			"empresa":
+				r["escandalos"] += 1 if String(d.get("accion", "")) == "escandalo" else 0
+			"coalicion_ruptura":
+				r["rupturas"] += 1
+			"renuncia":
+				r["renuncias"] += 1
+			"evento":
+				r["crisis"] += 1 if emerg.has(String(d.get("id", ""))) else 0
+	var leyes := leyes_del_periodo(m)
+	r["leyes"] = leyes.size()
+	r["leyes_ids"] = leyes
+	var motivo := e.etapa
+	r["motivo"] = motivo
+	r["aprobacion"] = e.ind("aprobacion")
+	r["fiscal"] = e.ind("fiscal")
+	r["cohesion"] = e.ind("cohesion")
+	r["capital"] = e.ind("capital")
+	var vals: Dictionary = e.economia.get("valores", {})  # se lee sin completar el estado económico (MotorEconomia.valor lo crearía)
+	r["crecimiento"] = float(vals.get("crecimiento", m.economia.media("crecimiento"))) - m.economia.media("crecimiento")
+	var total := e.promesas_campana.size()
+	r["promesas"] = total
+	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
+	r["legado"] = m.mandato.fraccion_legado()
+	r["obras"] = e.obras_terminadas.size()
+	r["lineas_metro"] = e.lineas_jugador.size()
+	r["empresas"] = m.mod.empresas.prop.n_creadas()
+	_traiciones(m, r)
+	_regiones(m, r)
+	r["semanas"] = e.turno_actual
+	var anios := maxf(1.0, float(e.turno_actual)) / float(m.catalogo_leyes["desenlaces"]["semanas_por_anio"])  # ritmos por año de gobierno
+	r["escandalos_ano"] = float(r["escandalos"]) / anios
+	r["crisis_ano"] = float(r["crisis"]) / anios
+	r["rechazo_frac"] = float(r["rechazos"]) / maxf(1.0, float(r["leyes"]) + float(r["rechazos"]))
+	r["mandatos"] = int(e.extra.get("mandatos_seguidos", 1))
+	r["dificultad"] = String(e.partido.get("dificultad", m.catalogo_leyes["dificultad"]["defecto"]))
+	var umbral := float(e.ultima_eleccion.get("umbral", float(m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"])))
+	r["voto"] = float(e.resultado_final.get("voto_final", 0.0))
+	r["margen_voto"] = maxf(0.0, umbral - float(r["voto"])) if motivo == "derrota_electoral" else 0.0
+	var caidas := 0
+	for c in e.carrera:
+		caidas += 1 if String(c.get("resultado", "")) in ["crisis", "derrota_electoral"] else 0
+	r["caidas_previas"] = caidas
+	var puntaje := int(e.resultado_final.get("puntaje", m.mandato.calcular_puntaje())) if motivo != "derrota_electoral" else 0
+	r["puntaje"] = puntaje
+	var cfg: Dictionary = m.catalogo_leyes["legado_carrera"]
+	var t := LegadoCarrera.tramo({"resultado": motivo, "puntaje": puntaje}, cfg)
+	r["tramo"] = String(t.get("id", ""))
+	r["tramo_nombre"] = String(t.get("nombre", ""))
+	var carrera: Array = e.carrera.duplicate()
+	if motivo in ["fin_mandato", "crisis"]:
+		carrera.append({"ciclo": e.ciclo, "resultado": motivo, "puntaje": puntaje})
+	var lc := LegadoCarrera.resumen(carrera, cfg)
+	r["puntaje_carrera"] = int(lc["puntaje_total"])
+	r["nivel_carrera"] = String(lc["nivel"])
+	r["cartas_ejecutadas"] = e.cartas_ejecutadas
+	return r
+
+
+static func _traiciones(m: MotorTurno, r: Dictionary) -> void:
+	## Portazos de tu equipo (ministros y asesores) en este gobierno: arcos de traición abiertos (ArcosPersonajes); también las renuncias por
+	## arco. Guarda a quien te dio la espalda (de tu equipo si lo hubo) para el relato.
+	var viv: Dictionary = m.estado.extra.get("personajes_arcos", {}).get("vividos", {}).get(str(m.estado.ciclo), {})
+	var n := 0
+	var primero := ""
+	var ids: Array = viv.keys()
+	ids.sort()
+	var fuera := ""
+	for id in ids:
+		var arcos: Array = viv[id]
+		var equipo := String(FichasPersonajes.base(m, String(id)).get("tipo", "")) in ["ministro", "asesor"]
+		if arcos.has("traicion"):
+			n += 1 if equipo else 0
+			primero = String(id) if primero == "" and equipo else primero
+			fuera = String(id) if fuera == "" else fuera
+		if arcos.has("renuncia"):
+			r["renuncias"] = int(r["renuncias"]) + 1
+	r["traiciones"] = n
+	r["traicion_id"] = primero if primero != "" else fuera  # quien te dio la espalda: alguien de tu equipo si lo hubo; si no, del elenco
+
+
+static func _regiones(m: MotorTurno, r: Dictionary) -> void:
+	## La región que más te quiso y la que menos, con su aprobación al cierre (vacío si la partida no tiene regiones).
+	var ap: Dictionary = m.estado.aprobacion_regional
+	var alta := ""
+	var baja := ""
+	for reg in m.regiones.catalogo:
+		var id := String(reg["id"])
+		if not ap.has(id):
+			continue
+		if alta == "" or float(ap[id]) > float(ap[alta]):
+			alta = id
+		if baja == "" or float(ap[id]) < float(ap[baja]):
+			baja = id
+	r["region_alta"] = float(ap.get(alta, 0.0))
+	r["region_baja"] = float(ap.get(baja, 0.0))
+	r["region_dif"] = float(r["region_alta"]) - float(r["aprobacion"]) if alta != "" else 0.0
+	r["region"] = _nombre_region(m, alta)
+	r["region_fria"] = _nombre_region(m, baja)
+
+
+static func _nombre_region(m: MotorTurno, id: String) -> String:
+	for reg in m.regiones.catalogo:
+		if String(reg["id"]) == id:
+			return String(reg.get("nombre", id))
+	return ""
+
+
+static func cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> bool:
+	## ¿El resumen `r` cumple todas las condiciones? campo_min y campo_max sobre números; motivo y otros textos por igualdad; carta_ejecutada;
+	## tramo_min y tramo_max sobre el orden de legado_carrera › tramos. Un campo que el resumen no trae no se cumple.
+	for k in cond:
+		var clave := String(k)
+		var v: Variant = cond[k]
+		match clave:
+			"id":
+				pass
+			"carta_ejecutada":
+				if not (r.get("cartas_ejecutadas", {}) as Dictionary).has(String(v)):
+					return false
+			"tramo_min", "tramo_max":
+				if not _en_tramo(String(r.get("tramo", "")), String(v), clave == "tramo_min", cfg_legado):
+					return false
+			_:
+				if clave.ends_with("_min") or clave.ends_with("_max"):
+					var campo := clave.substr(0, clave.length() - 4)
+					if not (r.get(campo) is float or r.get(campo) is int):
+						return false
+					var x := float(r[campo])
+					if (clave.ends_with("_min") and x < float(v)) or (clave.ends_with("_max") and x > float(v)):
+						return false
+				elif String(r.get(clave, "")) != String(v):
+					return false
+	return true
+
+
+static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictionary) -> bool:
+	## Tramos de mayor a menor puntaje: «mínimo» = ese o uno mejor; «máximo» = ese o uno peor. Sin tramo de gobierno (caído, derrota) no cumple.
+	var orden: Array = cfg["tramos"].map(func(t: Dictionary) -> String: return String(t["id"]))
+	var i := orden.find(tramo)
+	var j := orden.find(limite)
+	if i < 0 or j < 0:
+		return false
+	return i <= j if es_min else i >= j
+
+
+static func elegir(r: Dictionary, leyes: Dictionary) -> String:
+	## Id del primer final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar).
+	for f in leyes["desenlaces"]["lista"]:
+		if String(f["motivo"]) == String(r["motivo"]) and cumple(f, r, leyes["legado_carrera"]):
+			return String(f["id"])
+	return ""
+
+
+static func calcular(m: MotorTurno) -> Dictionary:
+	## Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
+	var r := resumen(m)
+	var id := elegir(r, m.catalogo_leyes)
+	if id == "":
+		return {"id": "", "titulo": "Fin de partida", "texto": "", "parrafos": [], "destinos": [], "tramo": String(r["tramo"]), "resumen": r}
+	var parrafos := RelatoDesenlace.parrafos(m, id, r)
+	return {"id": id, "titulo": String(textos()["finales"].get(id, {}).get("titulo", id)), "texto": parrafos[0] if not parrafos.is_empty() else "",
+		"parrafos": parrafos, "destinos": RelatoDesenlace.destinos(m, r), "tramo": String(r["tramo"]), "resumen": r}
