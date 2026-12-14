@@ -213,26 +213,43 @@ func animo_de(st: Dictionary, id: String) -> String:
 
 # ---------------------------------------------------------------- amanecer
 func amanecer() -> void:
-	## Cada semana de gobierno lee las acciones nuevas del registro y fija el ánimo de quienes tocaron; cada `pase_semanas` semanas
-	## (por costo: la deriva es lenta) deriva lealtad, relación, ambición, competencia y humor de todo el elenco y revisa los arcos.
+	## Cada `pase_semanas` semanas (por costo: la deriva es lenta) primero deriva lealtad, relación, ambición, competencia y humor de
+	## todo el elenco; cada semana lee después las acciones nuevas del registro (así un hecho reciente pesa entero en el ánimo) y fija el
+	## ánimo de quienes tocó; al final vence el arco abierto si pasó su plazo y, en las semanas de pase, busca uno nuevo.
 	var _m: MotorTurno = _ref.get_ref()
 	if not activo() or _m.estado.etapa != "gobierno":
 		return
 	_senales(_m)
+	var n := int(_cfg_c["pase_semanas"])
+	var pase := _m.estado.turno_actual % n == 0
+	if pase:
+		_semana(_m, n)
+	else:
+		_si_cambian_senales(_m)
 	_en_lote = true
 	_sem = _m.eventos.semana_abs()
 	_tocados = {}
 	HechosPersonajes.leer(self, _m)
 	_en_lote = false
-	var n := int(_cfg_c["pase_semanas"])
-	if _m.estado.turno_actual % n != 0:
-		var todos := _todos()
-		for id in _tocados:
-			if todos.has(id):
-				todos[id]["animo"] = animo_de(todos[id], String(id))
+	var todos := _todos()
+	for id in _tocados:
+		if todos.has(id):
+			todos[id]["animo"] = animo_de(todos[id], String(id))
+	arcos.amanecer(pase)
+
+
+func _si_cambian_senales(_m: MotorTurno) -> void:
+	## Si empezó o terminó una crisis (o la caja cruzó la zona crítica) desde el último cálculo, el ánimo de todos cambia ya, sin esperar
+	## al pase (las señales guardadas van en el estado, así el resultado no depende de cuándo se cargó la partida).
+	var mt := meta()
+	var senal := [_crisis, _sin_caja]
+	if mt.get("senal", []) == senal:
 		return
-	_semana(_m, n)
-	arcos.amanecer()
+	mt["senal"] = senal
+	var todos := _todos()
+	for id in elenco():
+		if todos.has(id):
+			todos[id]["animo"] = animo_de(todos[id], id)
 
 
 var _tocados: Dictionary = {}  # personajes con algún hecho en la lectura del registro en curso
@@ -286,6 +303,7 @@ static func _paso(k: float, n: int) -> float:
 
 func _semana(_m: MotorTurno, n: int) -> void:
 	## Pase de `n` semanas sobre todo el elenco (derivas semanales compuestas en n semanas).
+	meta()["senal"] = [_crisis, _sin_caja]
 	var dv := _dv
 	var k_leal := _paso(float(dv["lealtad_hacia_objetivo"]), n)
 	var k_rel := _paso(float(dv["relacion_hacia_lealtad"]), n)

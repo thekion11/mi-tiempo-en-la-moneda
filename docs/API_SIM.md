@@ -7,7 +7,7 @@
 - `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
 - `pendiente() -> Dictionary` — Arco abierto esperando tu respuesta: {id, pj, arco, vence, ops} o {}.
 - `vividos(id: String) -> Array` — Arcos que el personaje ya vivió en este gobierno.
-- `amanecer() -> void` — Vence el arco abierto (opción por defecto) o abre uno nuevo si toca.
+- `amanecer(buscar: bool) -> void` — Cada semana vence el arco abierto si pasó su plazo (opción por defecto); con `buscar` (semanas de pase) abre uno nuevo si toca.
 - `eventos_semana() -> Array[Dictionary]` — Avisos abiertos esta semana; se entregan una vez.
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a un arco abierto: aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un arco.
@@ -977,7 +977,7 @@
 - `hecho(id: String, tipo: String, ref: String = "", recordar := true, veces: float = 1.0) -> void` — Aplica un hecho de leyes.json › personajes_profundidad › hechos al personaje (con los multiplicadores de su rasgo; `veces` lo
 - `recordar_en(st: Dictionary, tipo: String, ref: String) -> void` — Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
 - `animo_de(st: Dictionary, id: String) -> String` — Ánimo con las señales de la semana ya fijadas (_senales): molesto, preocupado, contento o neutral, en ese orden.
-- `amanecer() -> void` — Cada semana de gobierno lee las acciones nuevas del registro y fija el ánimo de quienes tocaron; cada `pase_semanas` semanas
+- `amanecer() -> void` — Cada `pase_semanas` semanas (por costo: la deriva es lenta) primero deriva lealtad, relación, ambición, competencia y humor de
 - `salida(id: String, despedido: bool) -> void` — Un personaje deja su cargo. Si lo despediste tú, sus aliados en el gabinete lo recuerdan.
 - `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de los arcos abiertos esta semana (los entrega una vez, para la lista de MotorEventos).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta del jugador a un arco (la llama MotorEventos.decidir con los ids «pjp_»). Mismo formato de resultado.

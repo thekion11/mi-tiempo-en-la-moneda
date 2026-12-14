@@ -133,8 +133,9 @@ static func _promesas(p: ProfundidadPersonajes, _m: MotorTurno) -> void:
 	var mt := p.meta()
 	var vistas: Array = mt["prom"]
 	for pr in _m.estado.promesas_campana:
-		if bool(pr.get("cumplida", false)) and not vistas.has(String(pr["carta_id"])):
-			vistas.append(String(pr["carta_id"]))
+		var k := "%d:%s" % [_m.estado.ciclo, String(pr["carta_id"])]  # la misma promesa puede volver en otro gobierno
+		if bool(pr.get("cumplida", false)) and not vistas.has(k):
+			vistas.append(k)
 			var t := _titular(_m, String(pr["carta_id"]), {})
 			if t != "":
 				p.hecho(t, "promesa", String(pr.get("titulo", "")))

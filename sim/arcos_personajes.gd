@@ -52,8 +52,8 @@ func vividos(id: String) -> Array:
 	return _m.estado.extra.get("personajes_arcos", {}).get("vividos", {}).get(str(_m.estado.ciclo), {}).get(id, [])
 
 
-func amanecer() -> void:
-	## Vence el arco abierto (opción por defecto) o abre uno nuevo si toca.
+func amanecer(buscar: bool) -> void:
+	## Cada semana vence el arco abierto si pasó su plazo (opción por defecto); con `buscar` (semanas de pase) abre uno nuevo si toca.
 	var _m: MotorTurno = _ref.get_ref()
 	var mt := _prof().meta()
 	var sem := _m.eventos.semana_abs()
@@ -62,6 +62,8 @@ func amanecer() -> void:
 		if sem < int(pend["vence"]):
 			return
 		_resolver(int(_cfg()[String(pend["arco"])]["defecto"]))
+	if not buscar:
+		return
 	var c := _cfg()
 	if _m.estado.turno_actual < int(c["primera_semana"]) or sem - int(mt["ult"]) < int(c["separacion_semanas"]):
 		return
@@ -84,8 +86,21 @@ func amanecer() -> void:
 		_abrir(_m, "escandalo" if PRIORIDAD[mejor] == "escandalo_marcado" else String(PRIORIDAD[mejor]), quien, sem)
 
 
+const _TIPO_AZAR := {"traicion": 1, "ascenso": 2, "escandalo": 3, "esc_marca": 4}
+var _hid: Dictionary = {}  # id -> fnv32(id): los ids no cambian (el FNV en GDScript recorre cada byte y se consulta muchas veces)
+
+
 func _azar(_m: MotorTurno, sem: int, tipo: String, id: String) -> float:
-	return float(Huella.fnv32("%d:%d:pjp:%s:%s" % [_m.estado.semilla, sem, tipo, id]) % 10000) / 10000.0
+	## Sorteo determinista 0..1 de la semilla, la semana, el tipo y el personaje (mezcla entera tipo murmur; sin tocar el RNG del motor).
+	var h: Variant = _hid.get(id)
+	if h == null:
+		h = Huella.fnv32(id)
+		_hid[id] = h
+	var x: int = (int(h) ^ (_m.estado.semilla * 0x9E3779B1) ^ (sem * 0x85EBCA6B) ^ (int(_TIPO_AZAR.get(tipo, 0)) * 0xC2B2AE35)) & 0xFFFFFFFF
+	x = ((x ^ (x >> 16)) * 0x7FEB352D) & 0xFFFFFFFF
+	x = ((x ^ (x >> 15)) * 0x846CA68B) & 0xFFFFFFFF
+	x ^= x >> 16
+	return float(x % 10000) / 10000.0
 
 
 const _VACIO: Array = []

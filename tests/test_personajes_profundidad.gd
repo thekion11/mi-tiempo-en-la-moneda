@@ -19,6 +19,7 @@ func _init() -> void:
 	_veto(datos)
 	_renuncia(datos)
 	_renuncia_por_defecto(datos)
+	_traicion(datos)
 	_bots_y_replay(datos)
 	_ampliado(datos)
 	print("test_personajes_profundidad: ", "OK" if _fallos == 0 else "FALLO")
@@ -151,10 +152,35 @@ func _renuncia_por_defecto(datos: Dictionary) -> void:
 	_check(m.mod.profundidad.arcos.pendiente().is_empty(), "no queda un arco abierto tras vencer")
 
 
+func _traicion(datos: Dictionary) -> void:
+	var m := _gobierno(datos, 35)
+	_avanzar(m, 8)
+	var id: String = m.estado.gabinete[7]
+	var st := m.mod.profundidad.estado_de(id, true)
+	st["rasgo"] = "filtrador"
+	var mt := m.mod.profundidad.meta()
+	var ev := {}
+	for _i in range(16):
+		st["lealtad"] = 25.0  # bajo el umbral de traición, sobre el de renuncia
+		st["relacion"] = 40.0
+		st["ambicion"] = 90.0
+		mt["pend"] = {}
+		mt["ult"] = -1000
+		ev = _evento_arco(m, "traicion", 4)
+		if not ev.is_empty():
+			break
+	_check(not ev.is_empty(), "un ministro filtrador, desleal y ambicioso termina filtrando (traición)")
+	if ev.is_empty():
+		return
+	_check((ev["opciones"] as Array).size() == 3 and String(m.mod.profundidad.animo(id)) == "molesto", "la traición trae 3 opciones y el ministro queda molesto")
+	var r := m.eventos.decidir(String(ev["id"]), 1)
+	_check(bool(r["ok"]) and not m.estado.gabinete.has(id), "sacarlo del cargo lo saca del gabinete")
+
+
 func _bots_y_replay(datos: Dictionary) -> void:
 	var tipos := {}
 	var huella := Datos.huella(datos)
-	for par in [[3, "codicioso"], [7, "codicioso"], [12, "humano"]]:
+	for par in [[3, "codicioso"], [5, "humano"], [11, "azar"]]:
 		var m := Bots.partida_completa(datos, int(par[0]), String(par[1]))
 		for a in m.estado.registro_acciones:
 			if String(a["tipo"]) == "personaje_arco":
