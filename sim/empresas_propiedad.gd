@@ -102,12 +102,37 @@ func flujo_perdido_anual(base: Array) -> float:
 	if not _m.estado.extra.has("empresas_prop"):
 		return 0.0
 	var st := _st()
+	if not is_same(base, _fp_base) or base.size() != _fp_n:  # índice id -> posiciones en el catálogo (el catálogo no cambia en la partida)
+		_fp_base = base
+		_fp_n = base.size()
+		_fp_pos = {}
+		for i in range(base.size()):
+			var k := String(base[i]["id"])
+			var pos: PackedInt32Array = _fp_pos.get(k, PackedInt32Array())
+			pos.append(i)  # los Packed*Array son valores: se vuelve a guardar
+			_fp_pos[k] = pos
+	var idx := PackedInt32Array()  # §EX: solo suman las cerradas y las vendidas (las demás aportan 0 × base, que no cambia la suma)
+	for id in st["cerradas"]:
+		idx.append_array(_fp_pos.get(String(id), PackedInt32Array()))
+	for id in st["vendida"]:
+		idx.append_array(_fp_pos.get(String(id), PackedInt32Array()))
+	idx.sort()
 	var s := 0.0
-	for e in base:
+	var prev := -1
+	for i in idx:  # en el orden del catálogo, como el recorrido completo
+		if i == prev:
+			continue
+		prev = i
+		var e: Dictionary = base[i]
 		var id := String(e["id"])
 		var f := 1.0 if st["cerradas"].has(id) else float(st["vendida"].get(id, 0.0))
 		s += f * float(e["resultado_anual_ilustrativo"])
 	return s
+
+
+var _fp_base: Variant = null
+var _fp_n := -1
+var _fp_pos: Dictionary = {}
 
 
 func n_creadas() -> int:

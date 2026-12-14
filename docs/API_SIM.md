@@ -76,6 +76,10 @@
 - `delta_relacion(iso: String) -> float` — Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
 - `eventos_semana() -> Array[Dictionary]` — Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
 
+## `EmpresasPartes` (`sim/empresas_partes.gd`)
+
+- `partes(me: MotorEmpresas, _m: MotorTurno) -> Dictionary` — {precio, gestion} por semana de las empresas de `me` (= MotorEmpresas._partes): mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez.
+
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 
 - `cfg() -> Dictionary` — Cifras de propiedad ({} si leyes.json no las trae).

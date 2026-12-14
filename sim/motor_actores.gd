@@ -30,12 +30,26 @@ func _cfg() -> Dictionary:
 func regla(id: String) -> Dictionary:
 	## Regla de consecuencias de un actor ({} si no tiene): primero el id exacto, luego una clave-prefijo terminada en «_».
 	var por: Dictionary = _cfg().get("por_actor", {})
+	if not is_same(por, _rg_de):  # memoria por id (los datos no cambian en la partida): se busca el prefijo una vez por actor
+		_rg_de = por
+		_rg = {}
+	var r: Variant = _rg.get(id)
+	if r != null:
+		return r
+	var res: Dictionary = {}
 	if por.has(id):
-		return por[id]
-	for k in por.keys():
-		if String(k).ends_with("_") and id.begins_with(String(k)):
-			return por[k]
-	return {}
+		res = por[id]
+	else:
+		for k in por.keys():
+			if String(k).ends_with("_") and id.begins_with(String(k)):
+				res = por[k]
+				break
+	_rg[id] = res
+	return res
+
+
+var _rg_de: Variant = null
+var _rg: Dictionary = {}
 
 
 func consecuencias() -> Array[Dictionary]:
