@@ -58,8 +58,9 @@ const ALCALDES := {
 
 
 static func alcaldes(region_id: String) -> String:
-	## «Alcaldes (ilustrativo): Temuco, Rosa Painemal · Villarrica, Diego Henríquez»; vacío si la región no está.
+	## «Alcaldes: Temuco, Rosa Painemal · Villarrica, Diego Henríquez»; vacío si la región no está. Los nombres son ficticios:
+	## quien lo muestra agrega la nota al pie (FilasUI.nota, #196).
 	var partes: PackedStringArray = []
 	for par in ALCALDES.get(region_id, []):
 		partes.append("%s, %s" % [par[0], par[1]])
-	return "" if partes.is_empty() else "Alcaldes (ilustrativo): " + " · ".join(partes)
+	return "" if partes.is_empty() else "Alcaldes: " + " · ".join(partes)

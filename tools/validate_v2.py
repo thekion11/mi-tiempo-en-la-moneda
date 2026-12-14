@@ -106,7 +106,16 @@ def validar_disponibilidad_cartas(cartas: list, ids_eventos: set, categorias: se
     print(f"[INFO] Cartas con disponibilidad: {n}")
 
 
+def validar_dato_real(cartas: list, ids_fuentes: set) -> None:
+    """#148: la línea educativa «Dato real» de una carta lleva su propia fuente real (dato_real y dato_fuente van juntos)."""
+    for c in cartas:
+        fid = str(c.get("dato_fuente", "")).split("#", 1)[-1]
+        if ("dato_real" in c or "dato_fuente" in c) and (not c.get("dato_real") or fid not in ids_fuentes or fid == "ficticio_2026"):
+            raise ValueError(f"carta {c['id']}: dato_real sin dato_fuente real ('{fid}')")
+
+
 def validar_v2(datos: dict, ids_fuentes: set) -> None:
+    validar_dato_real(datos["cartas"], ids_fuentes)
     datos["metas"] = cargar_json("metas.json")
     validar_schema("metas.json", datos["metas"])
     validar_metas(datos["metas"], datos["cartas"], ids_fuentes)

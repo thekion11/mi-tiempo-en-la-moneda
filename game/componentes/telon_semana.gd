@@ -57,7 +57,7 @@ static func mostrar(capa: Control, p_antes: Array, p_despues: Array, ind_antes: 
 		t.encuesta_previa = encuestas[encuestas.size() - 2] if encuestas.size() > 1 else {}
 		t.ultima_de_campana = semanas_campana > 0 and String(t.encuesta.get("etapa", "")) == "campana" and int(t.encuesta.get("turno", 0)) > semanas_campana
 		for r in regiones:
-			t.nombres_region[String(r["id"])] = String(r["nombre"]).replace(" de Santiago", "").replace(" Chilena", "")
+			t.nombres_region[String(r["id"])] = NombreRegion.largo(String(r["nombre"])).replace(" Chilena", "")
 	capa.add_child(t)
 
 
@@ -195,7 +195,8 @@ func _bloque_encuesta() -> Control:
 	sep.color = Color(Tema.ORO, 0.5)
 	sep.custom_minimum_size = Vector2(0, 2)
 	v.add_child(sep)
-	v.add_child(Tema.etiqueta(("ÚLTIMA ENCUESTA ANTES DE LA ELECCIÓN" if ultima_de_campana else "ENCUESTA DE LA SEMANA") + " · ILUSTRATIVA", 11, Tema.ORO, true))
+	v.add_child(Tema.etiqueta("ÚLTIMA ENCUESTA ANTES DE LA ELECCIÓN" if ultima_de_campana else "ENCUESTA DE LA SEMANA", 11, Tema.ORO, true))
+	v.add_child(FilasUI.nota("Encuesta ilustrativa"))  # #196: rótulo legal al pie
 	var intencion := float(encuesta.get("intencion", 0.0))
 	var margen := float(encuesta.get("margen", 0.0))
 	var fila := HBoxContainer.new()

@@ -47,8 +47,8 @@ static func crear(motor: MotorTurno, region_ini: String, al_impulsar: Callable) 
 
 
 static func nombre_corto(nombre: String) -> String:
-	## «Metropolitana de Santiago» -> «Metropolitana», «Magallanes y la Antártica Chilena» -> «Magallanes», «Arica y Parinacota» -> «Arica».
-	return nombre.replace(" de Santiago", "").replace(" y la Antártica Chilena", "").replace(" y Parinacota", "")
+	## «Metropolitana de Santiago» -> «RM», «Magallanes y la Antártica Chilena» -> «Magallanes», «Arica y Parinacota» -> «Arica».
+	return NombreRegion.corto(nombre)  # chips de región: «RM» (#252)
 
 
 static func _cantidad(motor: MotorTurno, rid: String) -> int:

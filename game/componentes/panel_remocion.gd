@@ -18,7 +18,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		if bool(r["ok"]):
 			cambio.call()
 	col.add_child(Tema.etiqueta("MINISTROS · EXCLUSIVA CONFIANZA", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Los cambias cuando quieras por otro candidato del mismo ministerio (art. 32 CPR). Cuesta un poco de capital político (cifra ilustrativa).", 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Los cambias cuando quieras por otro candidato del mismo ministerio (art. 32 CPR). Cuesta un poco de capital político.", 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	for mid in motor.estado.gabinete:
 		var v := FilasUI.col(4)
 		var mi: Dictionary = motor.catalogo_ministros.get(mid, {})

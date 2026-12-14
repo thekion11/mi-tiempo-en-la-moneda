@@ -96,3 +96,51 @@ static func caber(msg: String) -> String:
 		palabras.remove_at(palabras.size() - 1)
 		palabras[palabras.size() - 1] = palabras[palabras.size() - 1].rstrip(".,;:") + "…"
 	return " ".join(palabras)
+
+
+static func cifras_ilustrativas(carta: Dictionary) -> bool:
+	## #196: las cifras de la carta son del juego (bandera arriba o en `meta`, como en las cartas reales de data/cartas_reales.json).
+	return bool(carta.get("cifras_ilustrativas", false)) or bool((carta.get("meta", {}) as Dictionary).get("cifras_ilustrativas", false))
+
+
+const ESTADOS_OBRA := {"ejecucion": "en ejecución", "terminado": "terminada", "diseno": "en diseño", "licitacion": "en licitación",
+	"perfil": "en etapa de perfil", "prefactibilidad": "en prefactibilidad", "idea": "en etapa de idea"}
+static var _fuentes: Dictionary = {}  # data/fuentes.json por id, leído una vez
+
+
+static func _institucion(ref: String) -> String:
+	if _fuentes.is_empty():
+		var lista: Variant = Datos.leer_json("res://data/fuentes.json")
+		for f in (lista if lista is Array else []):
+			_fuentes[String(f["id"])] = f
+	return String((_fuentes.get(ref.get_slice("#", 1), {}) as Dictionary).get("institucion", ""))
+
+
+static func dato_real(carta: Dictionary) -> String:
+	## #148: línea educativa «Dato real» con su fuente (data/fuentes.json). Las cartas diseñadas la traen escrita (`dato_real` y
+	## `dato_fuente`); las de proyectos reales la arman con su propia ficha (`meta`: boletín, estado y fecha de corte, o la obra
+	## con su mandante). Vacío si la carta no tiene un dato real verificado.
+	if String(carta.get("dato_real", "")) != "":
+		var inst := _institucion(String(carta.get("dato_fuente", "")))
+		return "Dato real: %s%s" % [String(carta["dato_real"]), (" Fuente: %s." % inst) if inst != "" else ""]
+	var m: Dictionary = carta.get("meta", {})
+	if not String(carta.get("id", "")).begins_with("real_") or m.is_empty():
+		return ""
+	var inst2 := _institucion(_s(carta.get("fuente")))
+	var fte := (" Fuente: %s." % inst2) if inst2 != "" else ""
+	if _s(m.get("boletin")) != "" and _s(m.get("fecha_ingreso")) != "":
+		var corte := (" al %s" % Hitos.fecha_corta(_s(m.get("fecha_corte")))) if _s(m.get("fecha_corte")) != "" else ""
+		var estado := _s(m.get("estado_real")).to_lower()
+		return "Dato real: boletín %s, ingresado el %s; %s%s.%s" % [_s(m["boletin"]), Hitos.fecha_corta(_s(m["fecha_ingreso"])),
+			estado if estado != "" else "en tramitación", corte, fte]
+	if _s(m.get("resultado")) != "":
+		return "Dato real: %s." % _s(m["resultado"]).trim_suffix(".")
+	if _s(m.get("tipo")) == "proyecto_publico" and _s(m.get("estado_real")) != "":
+		var mandante := _s(m.get("mandante")).get_slice(";", 0).get_slice(" (", 0)
+		return "Dato real: obra %s%s.%s" % [String(ESTADOS_OBRA.get(_s(m["estado_real"]), _s(m["estado_real"]))),
+			(" a cargo de " + mandante) if mandante != "" else "", fte]
+	return ""
+
+
+static func _s(v: Variant) -> String:
+	return "" if v == null else str(v)

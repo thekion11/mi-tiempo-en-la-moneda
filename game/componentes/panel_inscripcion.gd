@@ -8,7 +8,7 @@ extends RefCounted
 static func _nombres(motor: MotorTurno) -> Dictionary:
 	var n := {}
 	for r in motor.regiones.catalogo:
-		n[String(r["id"])] = String(r["nombre"])
+		n[String(r["id"])] = NombreRegion.largo(String(r["nombre"]))
 	return n
 
 
@@ -34,7 +34,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	var cierre := "La inscripción cierra el 18 de agosto (semana %d de %d de la etapa previa)." % [int(v["ultima_inscripcion"]), int(v["semanas"])]
 	if not bool(v["abierta"]):
 		cierre = "La inscripción ya cerró." + (" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios." if bool(v["rechazada"]) else " Tus listas quedaron inscritas.")
-	col.add_child(Tema.etiqueta("%s Por región puedes inscribir hasta los escaños a elegir más uno por distrito (Ley 18.700). Una región sin candidatos no te da escaños propios; una lista completa suma algo de voto (cifra ilustrativa)." % cierre, 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("%s Por región puedes inscribir hasta los escaños a elegir más uno por distrito (Ley 18.700). Una región sin candidatos no te da escaños propios; una lista completa suma algo de voto." % cierre, 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	var cuota := Tema.etiqueta(texto_cuota(v["cuota"], float(pv.cfg()["cuota_max_sexo"])), 12, Tema.TEXTO if bool(v["cuota"]["ok"]) else Tema.mal())
 	cuota.name = "Cuota"
 	col.add_child(cuota)

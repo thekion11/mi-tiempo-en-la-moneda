@@ -33,7 +33,7 @@ static func datos_region(m: MotorTurno, id: String) -> Dictionary:
 	for o in m.estado.obras_terminadas:
 		if String(o.get("region", "")) == id:
 			hechas.append(String(o["nombre"]))
-	return {"nombre": String(r.get("nombre", id)), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
+	return {"nombre": NombreRegion.largo(String(r.get("nombre", id))), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
 		"aprobacion": float(m.estado.aprobacion_regional.get(id, 0.0)), "nacional": m.estado.ind("aprobacion"), "piso": m.regiones.piso_de(id),
 		"obras_curso": curso, "obras_hechas": hechas}
 
@@ -74,6 +74,7 @@ func _ready() -> void:
 	var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
 	if nombres != "":
 		col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
+		col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
 	if al_nacion.is_valid():
 		var nac := Tema.boton("Ver todo el país", Color("#0F3150"), Tema.TEXTO, 13, 48)

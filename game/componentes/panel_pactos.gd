@@ -13,7 +13,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		return col
 	var pacto := pv.pacto()
 	col.add_child(FilasUI.titulo("Pacto electoral"))
-	col.add_child(Tema.etiqueta("Lista común con hasta %d partidos afines: sus votos se suman a tu lista en cada región y el reparto interno sigue el D'Hondt. Sus electos votan con tu bancada. Aporte ilustrativo." % int(cfg["max_aliados"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Lista común con hasta %d partidos afines: sus votos se suman a tu lista en cada región y el reparto interno sigue el D'Hondt. Sus electos votan con tu bancada." % int(cfg["max_aliados"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Aporte de los aliados: cifra ilustrativa"))  # #196
 	var abierta := pv.inscripcion_abierta()
 	var filas := FilasUI.col(6)
 	var ids: Array = motor.coalicion.partidos.keys()

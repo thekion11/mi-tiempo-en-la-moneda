@@ -173,7 +173,7 @@ static func texto_poblacion(res: Dictionary, ruido: float) -> String:
 static func _nombre(regiones: Array, id: String) -> String:
 	for r in regiones:
 		if String(r["id"]) == id:
-			return String(r["nombre"]).replace(" de Santiago", "").replace(" y la Antártica Chilena", "").replace(" Chilena", "")
+			return NombreRegion.largo(String(r["nombre"])).replace(" y la Antártica Chilena", "")  # #252: fila con espacio
 	return id
 
 

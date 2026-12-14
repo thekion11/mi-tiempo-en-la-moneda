@@ -173,7 +173,7 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	var nombre := _region
 	for r in datos["regiones"]:
 		if r["id"] == _region:
-			nombre = String(r["nombre"]).replace(" de Santiago", "").replace(" y la Antártica Chilena", "")  # cabe en la tarjeta
+			nombre = NombreRegion.corto(String(r["nombre"]))  # cabe en la tarjeta estrecha sobre el mapa (#252: «RM»)
 	var n_obras := 0
 	for o in est.obras_en_curso:
 		if o["region"] == _region:

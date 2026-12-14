@@ -293,7 +293,7 @@ func _mostrar_fundacion() -> void:
 	_region = OptionButton.new()
 	_region.custom_minimum_size = Vector2(0, 48)
 	for r in datos["regiones"]:
-		_region.add_item(String(r["nombre"]))
+		_region.add_item(NombreRegion.largo(String(r["nombre"])))
 		_region.set_item_metadata(_region.item_count - 1, String(r["id"]))
 		if r["id"] == "metropolitana":
 			_region.select(_region.item_count - 1)
