@@ -21,7 +21,13 @@ var pa_actual: int = 16
 var pa_maximo: int = 16
 
 var indicadores: Dictionary = IND_DEFECTO.duplicate()
-var aprobacion_regional: Dictionary = {}
+var aprobacion_regional: Dictionary = {}:  # Regiones trabaja en un arreglo propio; leer o asignar el diccionario le pide volcarlo antes (Regiones.sinc)
+	get:
+		Regiones.sinc(self)
+		return aprobacion_regional
+	set(v):
+		Regiones.sinc(self)
+		aprobacion_regional = v
 var aprobacion_base: Dictionary = {}  # base regional del partido (ancla de campaña)
 
 var partido: Dictionary = {}
@@ -212,9 +218,3 @@ func exportar_json(huella_datos: String = "") -> String:
 	set_meta("json_entradas", partes)  # en un meta y no en una variable: la instantánea solo guarda variables del script
 	return "{\"version\":%d,\"huella_datos\":%s,\"semilla\":%d,\"partido\":%s,\"entradas\":[%s]}" % [ValidarGuardado.VERSION, JSON.stringify(huella_datos), semilla, JSON.stringify(partido), ",".join(partes)]
 
-
-func _ids_mano() -> Array:
-	var ids: Array = []
-	for c in mano:
-		ids.append(c["id"])
-	return ids

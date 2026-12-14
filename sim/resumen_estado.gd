@@ -33,7 +33,7 @@ static func de(e: EstadoSimulacion) -> Dictionary:
 		"aprobacion_regional": e.aprobacion_regional.duplicate(true),
 		"partido": e.partido.duplicate(true),
 		"promesas": e.promesas_campana.duplicate(true),
-		"mano": e._ids_mano(),
+		"mano": e.mano.map(func(c: Dictionary) -> Variant: return c["id"]),
 		"mazo": e.mazo.size(),
 		"obras_en_curso": e.obras_en_curso.duplicate(true),
 		"obras_terminadas": e.obras_terminadas.size(),

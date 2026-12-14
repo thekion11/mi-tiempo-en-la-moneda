@@ -67,9 +67,8 @@ func pisos() -> Dictionary:
 	var bas: Variant = p0.get("region_bastion", "")
 	var npesos := _m.regiones.pesos.size()
 	if _k_ok and fz == _k_fz and npesos == _k_np and est.semilla == _k_sem \
-			and typeof(eco) == typeof(_k_eco) and typeof(inst) == typeof(_k_inst) and typeof(esc) == typeof(_k_esc) and typeof(bas) == typeof(_k_bas) \
-			and eco == _k_eco and inst == _k_inst and esc == _k_esc and bas == _k_bas:
-		return _cache  # mismas entradas que el último cálculo (comparadas sin armar un arreglo en cada llamada)
+			and is_same(eco, _k_eco) and is_same(inst, _k_inst) and is_same(esc, _k_esc) and is_same(bas, _k_bas):
+		return _cache  # mismas entradas que el último cálculo (is_same: mismo tipo y mismo valor; comparadas sin armar un arreglo en cada llamada)
 	var res := _calcular()
 	_k_ok = true
 	_k_fz = fz

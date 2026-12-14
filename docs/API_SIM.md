@@ -922,6 +922,7 @@
 ## `Regiones` (`sim/regiones.gd`)
 
 - `cargar(p_regiones: Array) -> void` — Carga las regiones y calcula los pesos por población.
+- `static sinc(e: Object) -> void` — Pone al día el diccionario de aprobación regional del estado `e` (lo llama su getter): vuelca lo que la Regiones enlazada tenga pendiente.
 - `existe(id: String) -> bool` — true si el id corresponde a una región.
 - `refrescar_pisos() -> void` — Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
 - `piso_de(id: String) -> float` — Piso vigente de una región (el último calculado); 0 si no existe.
