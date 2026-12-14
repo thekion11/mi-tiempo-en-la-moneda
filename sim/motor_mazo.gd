@@ -3,6 +3,10 @@ extends RefCounted
 ## Mazo y mano continua (DISENO_V2 §3): la mano se rellena al instante y solo reparte cartas disponibles (gabinete, ventanas, eventos, metas).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var _oc_sem := 0  # prefijo de _omitir_caja (semilla, ciclo y turno) ya pasado por el FNV
+var _oc_ciclo := 0
+var _oc_turno := 0
+var _oc_h := -1
 var _rec_lim := 0  # #154: semana mínima de una anotación vigente (lo fija _recientes; no es estado de la partida)
 var m: MotorTurno:
 	get:
@@ -143,7 +147,12 @@ func _omitir_caja(_m: MotorTurno, carta: Dictionary, sin_caja: Dictionary, cid: 
 	if _m.legal.costo_fiscal_carta(carta) < float(sin_caja["costo_minimo"]):
 		return false
 	var est := _m.estado
-	var h := Huella.fnv32("%d:%d:%d:%s:sin_caja" % [est.semilla, est.ciclo, est.turno_actual, cid])
+	if est.semilla != _oc_sem or est.ciclo != _oc_ciclo or est.turno_actual != _oc_turno or _oc_h < 0:  # prefijo de la semana (§FB: sorteo propio por carta y semana)
+		_oc_sem = est.semilla
+		_oc_ciclo = est.ciclo
+		_oc_turno = est.turno_actual
+		_oc_h = Huella.fnv32("%d:%d:%d:" % [est.semilla, est.ciclo, est.turno_actual])
+	var h := Huella.fnv32_mas(_oc_h, cid + ":sin_caja")  # = fnv32("semilla:ciclo:turno:id:sin_caja")
 	return float(h % 1000) / 1000.0 < float(sin_caja["prob_omitir"])
 
 
@@ -313,10 +322,16 @@ func por_hecho(evt: Dictionary) -> String:
 	var elegida := ""
 	var mazo := _m.estado.mazo
 	var por_id := _m._cartas_por_id
+	var ix := _m.indices
+	var info: Dictionary = ix.info if por_id.size() == ix.n else _VACIO  # sin cartas sueltas, la categoría de cada carta del catálogo sale del índice
+	var ok := _cats_ok(ix, eid, cats)
 	for i in range(mazo.size() - 1, -1, -1):  # el tope del mazo es el final del arreglo
 		var cid := String(mazo[i])
+		var inf: Variant = info.get(cid)
+		if inf != null and ok[int(inf) >> 1] == 0:
+			continue  # su categoría no responde a este hecho (= not cats.has(categoría))
 		var c: Variant = por_id.get(cid, null)
-		if c != null and cats.has(String(c["categoria"])) and gab.disponible(c):
+		if c != null and (inf != null or cats.has(String(c["categoria"]))) and gab.disponible(c):
 			elegida = cid
 			break
 	gab.cerrar_contexto()
@@ -345,6 +360,24 @@ func _cats_hecho(cfg: Dictionary, eid: String) -> Array:
 			cats.append_array(cfg["por_palabra"][palabra])
 	_hc[eid] = cats
 	return cats
+
+
+var _ok_ix: IndicesCartas  # índice con que se armaron las marcas de _ok (por id de evento: 1 si la categoría del índice responde al hecho)
+var _ok: Dictionary = {}
+
+
+func _cats_ok(ix: IndicesCartas, eid: String, cats: Array) -> PackedByteArray:
+	if not is_same(ix, _ok_ix):
+		_ok_ix = ix
+		_ok = {}
+	var r: Variant = _ok.get(eid)
+	if r != null:
+		return r
+	var ok := PackedByteArray()
+	for cat in ix.cats:
+		ok.append(1 if cats.has(cat) else 0)
+	_ok[eid] = ok
+	return ok
 
 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:

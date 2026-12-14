@@ -25,6 +25,7 @@ func cargar(p_regiones: Array) -> void:
 	_w = PackedFloat64Array()
 	_p = PackedFloat64Array()
 	_ult_pisos = {}
+	_rb_de = {}
 	for r in catalogo:
 		pesos[r["id"]] = float(r["poblacion_miles"]) / total if total > 0.0 else 0.0
 		_ids.append(r["id"])
@@ -153,22 +154,40 @@ func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia:
 	refrescar_pisos()
 	var reg: Dictionary = estado.aprobacion_regional
 	var base: Dictionary = estado.aprobacion_base
-	var media_base := 0.0
-	for i in range(_ids.size()):
-		media_base += float(base.get(_ids[i], 0.0)) * _w[i]
+	var bh := base.hash()
+	if bh != _rb_h or not is_same(base, _rb_de):  # la base solo cambia al empezar cada campaña: su media y sus valores se leen una vez (caché por contenido)
+		_rb_h = bh
+		_rb_de = base
+		_rb_media = 0.0
+		for i in range(_ids.size()):
+			_rb_media += float(base.get(_ids[i], 0.0)) * _w[i]
+		_rb_v = PackedFloat64Array()
+		for i in range(_ids.size()):
+			_rb_v.append(float(base.get(_ids[i], _rb_media)))
+	var media_base := _rb_media
+	var bv := _rb_v
+	var pp := _p
+	var w := _w
+	var ids := _ids
 	var s := 0.0  # = promedio(estado) tras el recorrido, sumado en el mismo orden (§EX)
-	for i in range(_ids.size()):
-		var id: String = _ids[i]
+	for i in range(ids.size()):
+		var id: String = ids[i]
 		var a := float(reg[id])
-		var sesgo := (float(base.get(id, media_base)) - media_base) * persistencia  # cada región conserva su carácter
+		var sesgo := (bv[i] - media_base) * persistencia  # cada región conserva su carácter
 		var nuevo := clampf(a + (ancla + sesgo - a) * tasa, 0.0, 100.0)
-		if nuevo < _p[i]:
-			piso_frenado += (_p[i] - nuevo) * _w[i] if nuevo < a else 0.0
-			nuevo = _p[i]
+		if nuevo < pp[i]:
+			piso_frenado += (pp[i] - nuevo) * w[i] if nuevo < a else 0.0
+			nuevo = pp[i]
 		reg[id] = nuevo
-		s += nuevo * _w[i]
+		s += nuevo * w[i]
 	if not pesos.is_empty():
 		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
+
+
+var _rb_h := 0  # caché de revertir: hash y diccionario de la aprobación base con que se calcularon su media y sus valores por región
+var _rb_de: Dictionary = {}
+var _rb_media := 0.0
+var _rb_v := PackedFloat64Array()
 
 
 func revertir_a_base(estado: EstadoSimulacion, tasa: float) -> void:

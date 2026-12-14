@@ -15,9 +15,12 @@ var _min := PackedFloat64Array()
 var _max := PackedFloat64Array()
 var _p_apr := PackedFloat64Array()
 var _p_fis := PackedFloat64Array()
+var _pos := {}  # id -> primera posición en _ids (= _ids.find(id))
 var _defs := {}  # id -> definición del indicador en data/leyes.json (ver _def)
 var _enlaces: Array[Array] = []  # [de, a, peso] con índices
 var _azar := RandomNumberGenerator.new()  # ruido propio de la economía
+var _pre_sem := 0  # semilla con que se calculó _pre_h = fnv32("semilla:")
+var _pre_h := -1
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -87,7 +90,7 @@ func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
 		_preparar()
 	var v := _asegurar()
 	for id in deltas:
-		var i := _ids.find(String(id))
+		var i: int = _pos.get(String(id), -1)  # = _ids.find(id)
 		v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, _min[i], _max[i])
 
 
@@ -125,6 +128,8 @@ func _preparar() -> void:
 	var cfg := _cfg()
 	var pos := {}
 	for ind in cfg["indicadores"]:
+		if not _pos.has(String(ind["id"])):
+			_pos[String(ind["id"])] = _ids.size()
 		pos[String(ind["id"])] = _ids.size()
 		_ids.append(String(ind["id"]))
 		_media.append(float(ind["media"]))
@@ -153,7 +158,10 @@ func amanecer() -> void:
 	var n := _ids.size()
 	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
 	e.economia["semana"] = semana
-	_azar.seed = Huella.fnv32("%d:%d:economia" % [e.semilla, semana])  # generador propio, sembrado por semilla y semana: no consume el azar de la partida
+	if e.semilla != _pre_sem or _pre_h < 0:
+		_pre_sem = e.semilla
+		_pre_h = Huella.fnv32("%d:" % e.semilla)
+	_azar.seed = Huella.fnv32_mas(_pre_h, "%d:economia" % semana)  # = fnv32("semilla:semana:economia"): generador propio, sembrado por semilla y semana (no consume el azar de la partida)
 	var antes := PackedFloat64Array()
 	var ahora := PackedFloat64Array()
 	antes.resize(n)

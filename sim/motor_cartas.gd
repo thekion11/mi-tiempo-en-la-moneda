@@ -151,7 +151,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if e.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, String(carta["id"]))}
 	var escala_caja := 1.0
-	if e.etapa == "gobierno":
+	if e.etapa == "gobierno" and _m.legal.costo_fiscal_carta(carta) > 0.0:  # sin costo fiscal, presupuesto_carta no tiene nada que decir
 		var sin_caja := _m.legal.presupuesto_carta(carta, e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
 		if not sin_caja.is_empty():
 			if not _version_viable(carta, sin_caja): return sin_caja
