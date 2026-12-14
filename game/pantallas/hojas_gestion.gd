@@ -131,9 +131,10 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	var inf := Tema.boton_secundario("Informe económico  ›", Tema.CREMA, 44)  # el último informe trimestral (§CL), a pedido
 	inf.name = "BotonInformeEconomico"
 	inf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada 13 semanas: antes no hay informe
+	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada economia › semanas_informe semanas: antes no hay informe
+	var sem_inf := int(motor.catalogo_leyes["economia"]["semanas_informe"])  # auditoría 14-dic: la cifra sale de los datos, no del texto
 	inf.disabled = not hay
-	inf.tooltip_text = "" if hay else "El primer informe trimestral llega a las 13 semanas."
+	inf.tooltip_text = "" if hay else "El primer informe trimestral llega a las %d semanas." % sem_inf
 	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
 	accesos.add_child(inf)
 	c.add_child(accesos)
@@ -143,7 +144,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		lh.name = "ProximoHito"
 		c.add_child(lh)
 	if not hay:
-		c.add_child(FilasUI.nota("El informe económico sale cada trimestre; el primero llega a las 13 semanas."))
+		c.add_child(FilasUI.nota("El informe económico sale cada trimestre; el primero llega a las %d semanas." % sem_inf))
 	if motor.estado.etapa != "gobierno":
 		var n := Tema.etiqueta("Los impuestos, la Ley de Presupuestos, los subsidios y los fondos a ministerios se manejan al gobernar.", 12, Tema.TEXTO_SUAVE)
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

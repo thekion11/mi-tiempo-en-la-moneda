@@ -5,6 +5,7 @@ extends SceneTree
 ## 2) «rival» (aprobación del gobierno rival) solo existe en la oposición: ninguna carta de gobierno lo mueve y la campaña de reelección
 ##    tras tu propio gobierno no regala voto por un rival en 0.
 ## 3) La «Red estatal de farmacias» crea la Farmacia Nacional como las demás leyes de empresas: no se presenta si ya existe.
+## 4) La hoja de Hacienda dice cuándo llega el primer informe económico con economia › semanas_informe (antes «13» fijo en el texto).
 
 var _fallos := 0
 
@@ -98,10 +99,23 @@ func _farmacias(datos: Dictionary) -> void:
 	_check(not carta.is_empty() and m.agenda._bloqueo_carta(carta) == "empresa_ya_existe", "la agenda no presenta la ley de una empresa que ya existe")
 
 
+func _informe(datos: Dictionary) -> void:
+	var m := AyudaV2.gobierno(datos, 11)
+	var eco: Dictionary = m.catalogo_leyes["economia"]
+	var antes := int(eco["semanas_informe"])
+	eco["semanas_informe"] = antes + 4
+	var hoja := HojasGestion.crear("hacienda", m, func(_t: String) -> void: pass, func() -> void: pass)
+	var b := hoja.find_child("BotonInformeEconomico", true, false) as Button
+	_check(b != null and b.tooltip_text.contains("%d semanas" % (antes + 4)), "el aviso del primer informe sale de los datos (%s)" % (b.tooltip_text if b != null else "sin botón"))
+	eco["semanas_informe"] = antes
+	hoja.free()
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_epilogos(datos)
 	_rival(datos)
 	_farmacias(datos)
+	_informe(datos)
 	print("test_logica_14dic: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)
