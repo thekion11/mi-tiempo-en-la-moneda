@@ -2757,6 +2757,7 @@
 "/empresas_estado/propiedad/cartas_crean": "dic",
 "/empresas_estado/propiedad/cartas_crean/cur_vivienda_banco_suelo": "texto",
 "/empresas_estado/propiedad/cartas_crean/estado_empresa_conectividad": "texto",
+"/empresas_estado/propiedad/cartas_crean/estado_empresa_farmacias": "texto",
 "/empresas_estado/propiedad/cartas_crean/estado_empresa_litio": "texto",
 "/empresas_estado/propiedad/cartas_crean/plan_construccion_prefab": "texto",
 "/empresas_estado/propiedad/cartas_crean/plan_empresa_ia": "texto",

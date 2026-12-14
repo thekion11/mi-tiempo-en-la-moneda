@@ -4,6 +4,7 @@ extends SceneTree
 ##    «Gobierno correcto» (finales › tramo_min); antes salían junto a «Gobierno sin huella».
 ## 2) «rival» (aprobación del gobierno rival) solo existe en la oposición: ninguna carta de gobierno lo mueve y la campaña de reelección
 ##    tras tu propio gobierno no regala voto por un rival en 0.
+## 3) La «Red estatal de farmacias» crea la Farmacia Nacional como las demás leyes de empresas: no se presenta si ya existe.
 
 var _fallos := 0
 
@@ -79,9 +80,28 @@ func _rival(datos: Dictionary) -> void:
 		_check(m2.estado.etapa == "oposicion" and is_equal_approx(m2.estado.ind("rival"), float(opo["rival_inicial"])), "sin reforma, a la oposición con el rival de partida")
 
 
+func _farmacias(datos: Dictionary) -> void:
+	var resp: Array[Dictionary] = []
+	for pr in datos["ideologia"]["preguntas"]:
+		resp.append(pr["opciones"][1])
+	var m := Partida.crear(datos, 7, GeneradorPartido.construir_partido("Aud", "AUD", "metropolitana", resp, datos["ideologia"]))
+	m.estado.etapa = "gobierno"
+	var prop := m.mod.empresas.prop
+	_check(prop.sector_de_carta("estado_empresa_farmacias") == "farmacia", "la red estatal de farmacias crea la Farmacia Nacional")
+	_check(not prop.carta_repetida("estado_empresa_farmacias"), "sin la empresa la ley de farmacias se puede presentar")
+	m.estado.indicadores["fiscal"] = 80.0
+	m.estado.indicadores["capital"] = 80.0
+	var r := m.mod.empresas.actuar("crear", "farmacia", "servicio")
+	_check(bool(r.get("ok", false)), "se crea la Farmacia Nacional (%s)" % r)
+	_check(prop.carta_repetida("estado_empresa_farmacias"), "con la Farmacia Nacional creada, la ley de farmacias queda repetida")
+	var carta: Dictionary = m._cartas_por_id.get("estado_empresa_farmacias", {})
+	_check(not carta.is_empty() and m.agenda._bloqueo_carta(carta) == "empresa_ya_existe", "la agenda no presenta la ley de una empresa que ya existe")
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_epilogos(datos)
 	_rival(datos)
+	_farmacias(datos)
 	print("test_logica_14dic: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)
