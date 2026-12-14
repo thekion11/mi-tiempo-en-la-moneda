@@ -5,48 +5,18 @@ Mismo lienzo y zonas que eventos_a.py (1080×1440; sujeto entre y≈150 y y≈85
 import math
 import random
 
-from svg_base import (CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, camino, cielo, circ, elip, estrellas, f,
+from svg_base import (vineta, rayos, CR, CR2, CR3, OC, OC2, OR, OR2, OR3, PA, PA2, PA3, RO, camino, cielo, circ, elip, estrellas, f,
                       fundido_inferior, halo, linea, mezcla, poly, rect, siluetas, svg)
 
 W, H = 1080, 1440
 
 
 def _cierre(cuerpo, desde=800, hasta=990):
-    return svg(W, H, cuerpo + fundido_inferior(W, H, desde, hasta))
+    return svg(W, H, cuerpo + vineta(W, H, 0.55, 0.36) + fundido_inferior(W, H, desde, hasta))
 
 
 def _g(x, y, giro, cuerpo, escala=1.0):
     return '<g transform="translate(%s %s) rotate(%s) scale(%s)">%s</g>' % (f(x), f(y), f(giro), f(escala), cuerpo)
-
-
-def vecino():
-    """Dos lomas separadas por una línea de frontera y un apretón de manos sobre el sol."""
-    s = [cielo(W, H, OC, OC2), estrellas(50, 0, 0, W, 360, 41)]
-    s.append(halo(540, 470, 330, OR, 4, 0.10))
-    s.append(circ(540, 470, 170, OR2, 0.55) + circ(540, 470, 140, OR, 0.35))
-    # lomas
-    s.append(camino("M-20 900 L-20 560 C120 470 300 470 420 560 C470 600 520 640 545 660 L545 900 Z", PA2))
-    s.append(camino("M1100 900 L1100 540 C960 460 790 470 680 560 C620 610 570 645 545 660 L545 900 Z", PA))
-    s.append(camino("M-20 620 C140 560 300 580 430 640 L545 700 L545 900 L-20 900 Z", mezcla(PA, OC, 0.25)))
-    s.append(camino("M1100 600 C930 560 790 590 660 650 L545 700 L545 900 L1100 900 Z", mezcla(OC, PA, 0.45)))
-    # frontera punteada y dos hitos
-    s.append(linea(545, 662, 545, 900, OR, 6, dash="18 16"))
-    for x, y in ((505, 690), (585, 690)):
-        s.append(poly([(x - 14, y + 34), (x - 9, y - 20), (x, y - 32), (x + 9, y - 20), (x + 14, y + 34)], CR2))
-    # apretón de manos (todo en un marco local, girado y ampliado)
-    m = [rect(-440, -50, 260, 100, PA3, rx=10), rect(-205, -58, 42, 116, CR, rx=8),
-         rect(185, -54, 260, 108, OR2, rx=10), rect(165, -62, 42, 124, CR, rx=8),
-         rect(-175, -46, 180, 92, CR2, rx=42),
-         rect(-25, -54, 200, 104, CR, rx=48)]
-    for k in range(4):  # dedos de la mano derecha que envuelven a la izquierda
-        y = -50 + k * 25
-        m.append(rect(-150, y, 170, 24, CR, rx=12))
-        m.append(linea(-138, y + 24, 0, y + 24, CR3, 2.5))
-        m.append(elip(-140, y + 12, 6, 8, CR2, 0.8))
-    m.append(rect(-40, -82, 130, 34, CR2, rx=17))  # pulgar izquierdo encima
-    m.append(linea(70, -46, 150, -46, CR3, 3, op=0.6))
-    s.append(_g(540, 390, -6, "".join(m), 1.22))
-    return _cierre("".join(s), 820, 1000)
 
 
 def medios():
@@ -89,40 +59,6 @@ def medios():
     return _cierre("".join(s), 820, 1000)
 
 
-def comision():
-    """Mesa redonda de una comisión vista desde arriba: sillas, carpetas, micrófonos y vasos."""
-    cx, cy = 540, 470
-    s = [rect(0, 0, W, H, OC2)]
-    for k in range(18):  # entablado
-        s.append(rect(0, k * 52, W, 50, mezcla(OC, PA, 0.35 if k % 2 else 0.5)))
-    s.append(circ(cx, cy, 430, PA))
-    s.append('<circle cx="%d" cy="%d" r="410" fill="none" stroke="%s" stroke-width="5" opacity="0.6"/>' % (cx, cy, OR))
-    s.append(circ(cx, cy, 380, OR, 0.07))
-    n = 12
-    for i in range(n):  # sillas
-        a = math.radians(i * 360 / n - 90)
-        x, y = cx + math.cos(a) * 335, cy + math.sin(a) * 335
-        silla = rect(-46, -30, 92, 70, CR if i % 3 else OR, rx=18) + rect(-50, 26, 100, 22, OR2 if i % 3 else CR2, rx=10)
-        s.append(_g(x, y, math.degrees(a) + 90, silla))
-    s.append(circ(cx + 12, cy + 16, 270, OC, 0.5))  # sombra
-    s.append(circ(cx, cy, 270, OR2) + circ(cx, cy, 258, PA3) + circ(cx, cy, 150, OR2) + circ(cx, cy, 140, OC2))
-    s.append(circ(cx, cy, 70, PA))
-    s.append('<circle cx="%d" cy="%d" r="100" fill="none" stroke="%s" stroke-width="3" opacity="0.7"/>' % (cx, cy, OR))
-    for i in range(n):  # puesto: carpeta, micrófono y vaso
-        a = math.radians(i * 360 / n - 90)
-        x, y = cx + math.cos(a) * 205, cy + math.sin(a) * 205
-        hoja = (rect(-28, -20, 56, 40, CR, rx=3) + rect(-22, -12, 36, 4, CR3) + rect(-22, -2, 44, 4, CR3) +
-                rect(-22, 8, 30, 4, CR3))
-        if i == 4:
-            hoja += rect(16, -20, 10, 40, RO)
-        s.append(_g(x, y, math.degrees(a) + 90, hoja))
-        xm, ym = cx + math.cos(a + 0.2) * 220, cy + math.sin(a + 0.2) * 220
-        xc, yc = cx + math.cos(a + 0.2) * 180, cy + math.sin(a + 0.2) * 180
-        s.append(linea(xm, ym, xc, yc, OC2, 5) + circ(xc, yc, 9, OR))
-        s.append(circ(cx + math.cos(a - 0.22) * 225, cy + math.sin(a - 0.22) * 225, 12, CR, 0.55))
-    return _cierre("".join(s), 830, 1010)
-
-
 def oposicion():
     """Multitud anónima con pancartas en blanco frente a la ciudad, y un megáfono dorado."""
     s = [cielo(W, H, OC, OC2), estrellas(30, 0, 0, W, 260, 51)]
@@ -137,6 +73,7 @@ def oposicion():
                 s.append(rect(x + 12, 640 - alto + j * 50, 12, 18, OR, op=0.5))
         x += ancho
     s.append(halo(540, 520, 380, OR, 3, 0.08))
+    s.append(rayos(540, 140, (60, 75, 105, 120), 700, 50, CR, 0.03))  # focos sobre la marcha
     filas = ((10, 520, 0.85, PA3, 3), (9, 610, 1.0, PA2, 5), (8, 720, 1.25, PA, 7), (6, 860, 1.6, OC2, 9))
     for n, y, e, color, sem in filas:
         rnd2 = random.Random(sem)
@@ -239,9 +176,7 @@ def partido():
 
 
 PIEZAS = {
-    "vecino": vecino,
     "medios": medios,
-    "comision": comision,
     "oposicion": oposicion,
     "memoria": memoria,
     "partido": partido,
