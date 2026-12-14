@@ -94,13 +94,19 @@ func pase(_m: MotorTurno, n: int) -> void:
 		if ac != null:
 			var lista: Array = []
 			var top := ""  # solo lo cotidiano más repetido del pase va a la memoria (cada recuerdo cuenta en el turno)
+			var top_n := 0
+			var top_x: Array = []
 			for t in ac:
-				lista.append([t, ac[t][0], ac[t][1]])
-				if top == "" or int(ac[t][0]) > int(ac[top][0]):
+				var x: Array = ac[t]
+				lista.append([t, x[0], x[1]])
+				var c := int(x[0])
+				if top == "" or c > top_n:
 					top = t
+					top_n = c
+					top_x = x
 			p.aplicar(st, lista, false)
-			var ref := String(ac[top][1])
-			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if ac[top].size() > 2 and bool(ac[top][2]) else ref, sem)
+			var ref := String(top_x[1])
+			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if top_x.size() > 2 and bool(top_x[2]) else ref, sem)
 		st["animo"] = p.animo_de(st, id)
 
 
