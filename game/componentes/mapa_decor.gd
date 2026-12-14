@@ -25,7 +25,7 @@ const NIEVE_DESDE_LAT := -27.0  # #130: la nieve de invierno cubre la cordillera
 const RECUADRO := Vector2(80.0, 48.0)  # #124: recuadro de cada isla oceánica (Rapa Nui, Juan Fernández)
 const ALTO_MIN_RECUADROS := 420.0  # en mapas más bajos (el día en el teléfono) no hay sitio: los recuadros no se dibujan
 ## Puertos reales (lista de bots #129): nombre, latitud y longitud de la ciudad puerto (fuente: data/fuentes.json › puertos_chile_2026).
-## Se marcan con un ancla; los dos barcos se mecen frente a Valparaíso y San Antonio.
+## Se marcan con un ancla; un barco se mece frente a Valparaíso (antes dos, uno encima del otro y sobre el nombre).
 const PUERTOS := [
 	["Arica", -18.476, -70.321], ["Iquique", -20.204, -70.152], ["Antofagasta", -23.650, -70.400],
 	["Coquimbo", -29.950, -71.339], ["Valparaíso", -33.036, -71.628], ["San Antonio", -33.593, -71.616],
@@ -108,8 +108,8 @@ func _draw() -> void:
 		if c == Vector2.INF:
 			break
 		_ancla(c)
-		if p[0] == "Valparaíso" or p[0] == "San Antonio":
-			_barco(c + Vector2(-16.0, 2.0))  # mar adentro, al oeste del puerto
+		if p[0] == "Valparaíso":
+			_barco(c + Vector2(-20.0, 17.0))  # mar adentro, bajo el nombre de la ciudad (no lo tapa)
 	# Fiestas Patrias: sin banderitas en el mapa («en el juego veo banderitas de chile por el mapa, sacalas», dueño, dic-2026)
 	if fiesta == "navidad":
 		var colores := [Tema.ORO, Tema.ROJO, Tema.CREMA, Color("#4CC38A")]
@@ -144,6 +144,54 @@ func _llama(c: Vector2, e: float) -> void:
 	draw_circle(c, 9.0, Color(Tema.OCEANO, 0.85))
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8) * e, c + Vector2(5, 0) * e, c + Vector2(3.5, 5) * e, c + Vector2(-3.5, 5) * e, c + Vector2(-5, 0) * e]), Tema.ROJO)
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -3) * e, c + Vector2(2.4, 2) * e, c + Vector2(0, 4.5) * e, c + Vector2(-2.4, 2) * e]), Tema.ORO)
+
+
+static func rotulos_ciudades(ci: CanvasItem, m: MapaChile, cam: Transform2D, fino: bool) -> void:
+	## Nombres de las ciudades a la izquierda de su punto (en el mar); si caerían bajo los botones del mapa (`zonas_rotulos`), en otro lugar libre (_lugar).
+	var fuente := Tema.fuente_texto(600)
+	for c in (m._ciudades if m.ciudades_visibles else []):
+		if c["nombre"] == "Santiago":
+			continue
+		var pc := cam * m._transformar(Vector2(float(c["x"]), float(c["y"])))
+		ci.draw_circle(pc, 3.6, Tema.CREMA)
+		ci.draw_circle(pc, 2.0, Tema.OCEANO)
+		var nombre := String(c["nombre"])
+		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var pos := _lugar(m, pc, ancho_txt)
+		if pos == Vector2.INF:  # ningún lugar libre de botones: solo el punto
+			continue
+		if fino:  # halo oscuro: el nombre se lee nítido sobre cualquier color de región
+			ci.draw_string_outline(fuente, pos, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
+		ci.draw_string(fuente, pos, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
+
+
+static func _lugar(m: MapaChile, pc: Vector2, ancho: float) -> Vector2:
+	## Dónde va el nombre de una ciudad: a la izquierda del punto (en el mar), como siempre; si cae bajo los botones del mapa,
+	## se prueba corrido, a la derecha, un poco más arriba o abajo y bajo el punto. INF si no cabe en ninguno.
+	var izq := Vector2(pc.x - 8.0 - ancho, pc.y + 3.5)
+	var cands: Array[Vector2] = [izq]
+	for z: Rect2 in m.zonas_rotulos:
+		if z.position.x < pc.x:
+			cands.append(Vector2(maxf(izq.x, z.end.x + 2.0), izq.y))
+	for dy in [0.0, 8.0, -8.0]:
+		cands.append(Vector2(pc.x + 8.0, pc.y + 3.5 + dy))
+	cands.append(Vector2(pc.x - ancho * 0.5, pc.y + 17.0))
+	for z: Rect2 in m.zonas_rotulos:
+		if z.position.x > pc.x:
+			cands.append(Vector2(minf(pc.x - ancho * 0.5, z.position.x - ancho - 2.0), pc.y + 17.0))
+	for c in cands:
+		var choca_punto := c.x < pc.x + 5.0 and c.x + ancho > pc.x - 5.0 and absf(c.y - 3.5 - pc.y) < 8.0
+		if not choca_punto and not _tapado(m, c, ancho):
+			return c
+	return Vector2.INF
+
+
+static func _tapado(m: MapaChile, pos: Vector2, ancho: float) -> bool:
+	var r := Rect2(pos.x - 1.0, pos.y - 10.0, ancho + 2.0, 13.0)
+	for z: Rect2 in m.zonas_rotulos:
+		if z.intersects(r):
+			return true
+	return false
 
 
 static func capa_base(ci: CanvasItem, m: MapaChile, base: Transform2D) -> void:
