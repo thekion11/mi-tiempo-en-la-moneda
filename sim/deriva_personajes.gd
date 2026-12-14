@@ -64,6 +64,7 @@ func pase(_m: MotorTurno, n: int) -> void:
 	var mt := p.meta()
 	var acum: Dictionary = mt["acum"]
 	mt["acum"] = {}
+	var sem := _m.eventos.semana_abs()  # para la memoria (una vez por pase)
 	var hcrisis := h_crisis != 0.0
 	var hcaja := h_caja != 0.0
 	for id in p.elenco():
@@ -99,7 +100,7 @@ func pase(_m: MotorTurno, n: int) -> void:
 					top = t
 			p.aplicar(st, lista, false)
 			var ref := String(ac[top][1])
-			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if ac[top].size() > 2 and bool(ac[top][2]) else ref)
+			p.recordar_en(st, top, HechosPersonajes.titulo(_m, ref) if ac[top].size() > 2 and bool(ac[top][2]) else ref, sem)
 		st["animo"] = p.animo_de(st, id)
 
 

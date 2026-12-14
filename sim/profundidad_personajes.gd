@@ -266,9 +266,11 @@ func acumulados() -> Dictionary:
 	return _acumulados
 
 
-func recordar_en(st: Dictionary, tipo: String, ref: String) -> void:
-	## Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
-	var sem := _sem if _en_lote else (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+func recordar_en(st: Dictionary, tipo: String, ref: String, sem: int = -1) -> void:
+	## Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas). `sem`: semana absoluta
+	## ya conocida (si no, la de la lectura en curso o la actual).
+	if sem < 0:
+		sem = _sem if _en_lote else (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var mem: Array = st["memoria"]
 	var n := mem.size()
 	if n > 0 and _menores.has(tipo) and mem[n - 1]["tipo"] == tipo:

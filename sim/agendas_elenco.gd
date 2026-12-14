@@ -309,10 +309,10 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 	var pm: Dictionary = st["p"]
 	var oc := _m.estado.eventos_ocurridos
 	var pre := -1  # prefijo «semilla:semana:» del desempate (FNV-1a en GDScript recorre cada byte)
-	for a in _agendas:
-		var id: String = a["evento"]
+	for i in range(_t_ev.size()):
+		var id := _t_ev[i]
 		var p := int(pm.get(id, 0))
-		if p < umbral or p < mejor_p or oc.has(id) or _reciente(String(a["pid"]), ahora):
+		if p < umbral or p < mejor_p or oc.has(id) or _reciente(String(_agendas[i]["pid"]), ahora):
 			continue
 		if p > mejor_p:
 			mejor = id
