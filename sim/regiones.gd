@@ -227,46 +227,65 @@ func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derra
 
 func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia: float = 0.0) -> void:
 	## Acerca cada región hacia un ancla (conservando su carácter) y recalcula la nacional.
-	refrescar_pisos()
+	## Los pisos se consultan como en aplicar_delta: solo si alguna región queda bajo cota_pisos (o de antemano si la vez anterior quedó alguna o no hay cota).
+	var antes := _bajo or cota_pisos == INF
+	if antes:
+		refrescar_pisos()
 	if not _vigente or estado.get_instance_id() != _e_id:
 		_enlazar(estado)
 	var base: Dictionary = estado.aprobacion_base
 	var bh := base.hash()
-	if bh != _rb_h or not is_same(base, _rb_de):  # la base solo cambia al empezar cada campaña: su media y sus valores se leen una vez (caché por contenido)
+	if bh != _rb_h or not is_same(base, _rb_de) or persistencia != _rb_pers:  # la base solo cambia al empezar cada campaña: su media y el sesgo de cada región se calculan una vez (caché por contenido)
 		_rb_h = bh
 		_rb_de = base
-		_rb_media = 0.0
+		_rb_pers = persistencia
+		var media_base := 0.0
 		for i in range(_ids.size()):
-			_rb_media += float(base.get(_ids[i], 0.0)) * _w[i]
-		_rb_v = PackedFloat64Array()
+			media_base += float(base.get(_ids[i], 0.0)) * _w[i]
+		_rb_s = PackedFloat64Array()
 		for i in range(_ids.size()):
-			_rb_v.append(float(base.get(_ids[i], _rb_media)))
-	var media_base := _rb_media
-	var bv := _rb_v
-	var pp := _p
-	var w := _w
-	var av := _a
-	_a = PackedFloat64Array()  # `av` queda como única referencia (escribir en él no copia el arreglo)
+			_rb_s.append((float(base.get(_ids[i], media_base)) - media_base) * persistencia)  # cada región conserva su carácter
+	var sg := _rb_s
+	var n := _a.size()
+	var nv := PackedFloat64Array()  # valores nuevos aparte: la segunda pasada necesita los de antes
+	nv.resize(n)
+	var t := cota_pisos
+	var abajo := false
 	var s := 0.0  # = promedio(estado) tras el recorrido, sumado en el mismo orden (§EX)
-	for i in range(av.size()):
-		var a := av[i]
-		var sesgo := (bv[i] - media_base) * persistencia  # cada región conserva su carácter
-		var nuevo := clampf(a + (ancla + sesgo - a) * tasa, 0.0, 100.0)
-		if nuevo < pp[i]:
-			piso_frenado += (pp[i] - nuevo) * w[i] if nuevo < a else 0.0
-			nuevo = pp[i]
-		av[i] = nuevo
-		s += nuevo * w[i]
-	_a = av
+	for i in n:
+		var a := _a[i]
+		var nuevo := clampf(a + (ancla + sg[i] - a) * tasa, 0.0, 100.0)
+		if nuevo < t:
+			abajo = true
+			if antes:
+				var p := _p[i]
+				if nuevo < p:
+					piso_frenado += (p - nuevo) * _w[i] if nuevo < a else 0.0
+					nuevo = p
+		nv[i] = nuevo
+		s += nuevo * _w[i]
+	_bajo = abajo
+	if abajo and not antes:  # pisos al día y segunda pasada, como en aplicar_delta
+		refrescar_pisos()
+		s = 0.0
+		for i in n:
+			var nuevo := nv[i]
+			var p := _p[i]
+			if nuevo < p:
+				piso_frenado += (p - nuevo) * _w[i] if nuevo < _a[i] else 0.0
+				nuevo = p
+				nv[i] = nuevo
+			s += nuevo * _w[i]
+	_a = nv
 	_sucio = true
 	if not pesos.is_empty():
 		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
 
 
-var _rb_h := 0  # caché de revertir: hash y diccionario de la aprobación base con que se calcularon su media y sus valores por región
+var _rb_h := 0  # caché de revertir: hash y diccionario de la aprobación base, y persistencia, con que se calculó el sesgo de cada región
 var _rb_de: Dictionary = {}
-var _rb_media := 0.0
-var _rb_v := PackedFloat64Array()
+var _rb_pers := NAN
+var _rb_s := PackedFloat64Array()
 
 
 func revertir_a_base(estado: EstadoSimulacion, tasa: float) -> void:
