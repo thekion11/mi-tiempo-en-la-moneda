@@ -31,8 +31,7 @@ static func crear(motor: MotorTurno, region_ini: String, al_impulsar: Callable) 
 	var elegir := func(rid: String) -> void:
 		for k in botones.keys():
 			var on: bool = k == rid
-			(botones[k] as Button).add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if on else Tema.PANEL, 14))
-			(botones[k] as Button).add_theme_color_override("font_color", Tema.TINTA if on else Tema.TEXTO)
+			Tema.colorear(botones[k] as Button, Tema.ORO if on else Tema.PANEL, Tema.TINTA if on else Tema.TEXTO)
 		_llenar(lista, motor, rid, al_impulsar)
 		if botones.has(rid):  # la región elegida siempre a la vista en la fila
 			desliza.ensure_control_visible.call_deferred(botones[rid])

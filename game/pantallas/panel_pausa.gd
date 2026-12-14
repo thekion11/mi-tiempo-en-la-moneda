@@ -25,8 +25,9 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	var hoja := PanelContainer.new()
 	hoja.add_theme_stylebox_override("panel", caja)
 	hoja.set_anchors_preset(Control.PRESET_CENTER)
-	hoja.offset_left = -210.0
-	hoja.offset_right = 210.0
+	var medio := minf(210.0, Disposicion.lienzo().x * 0.5 - 16.0)  # en 390 px la hoja de 420 salía por los dos bordes
+	hoja.offset_left = -medio
+	hoja.offset_right = medio
 	hoja.offset_top = -258.0
 	hoja.offset_bottom = 258.0
 	hoja.grow_vertical = Control.GROW_DIRECTION_BOTH

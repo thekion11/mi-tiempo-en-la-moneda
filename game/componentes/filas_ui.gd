@@ -99,3 +99,21 @@ static func boton_pie(texto: String, ancho_lectura: float = 0.0) -> Button:
 	b.offset_bottom = -53.0
 	Movimiento.halo(b, Tema.ORO, 26)  # halo del botón principal (no cambia su rectángulo)
 	return b
+
+
+static func vacio(texto: String, icono: String = "dot") -> PanelContainer:
+	## Estado vacío: tarjeta tenue con ícono y el porqué (y qué hacer), en vez de una línea suelta en la lista.
+	var v := col(6)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	var ic := Icono.crear(icono, Tema.TEXTO_SUAVE, 24.0)
+	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(ic)
+	var l := Tema.etiqueta(texto, 12, Tema.TEXTO_SUAVE)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	var p := tarjeta(v, Color(Tema.PANEL, 0.35), Color(Tema.PANEL.lightened(0.3), 0.6))
+	p.custom_minimum_size.y = 96.0
+	var sb := p.get_theme_stylebox("panel") as StyleBoxFlat
+	sb.content_margin_top = 16
+	sb.content_margin_bottom = 16
+	return p

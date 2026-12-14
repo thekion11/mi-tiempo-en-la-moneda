@@ -65,8 +65,7 @@ static func crear(ciudad_inicial: int = 0) -> Control:
 			h.queue_free()
 		for k in range(botones.size()):
 			var activo := k == i
-			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.TINTA if activo else Color.WHITE, 12, Tema.TINTA, 2))
-			botones[k].add_theme_color_override("font_color", Color.WHITE if activo else Tema.TINTA)
+			Tema.colorear(botones[k], Tema.TINTA if activo else Color.WHITE, Color.WHITE if activo else Tema.TINTA, 12, Tema.TINTA, 2)
 		var compartidas := _compartidas(ciudades[i]["lineas"])
 		for l: Dictionary in ciudades[i]["lineas"]:
 			lista.add_child(_tarjeta(l, compartidas))
