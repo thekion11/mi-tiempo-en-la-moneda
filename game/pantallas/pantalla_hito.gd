@@ -151,7 +151,9 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
-			izq.add_child(_recorrido(ln))
+			var rec := _recorrido(ln)
+			rec.name = "RecorridoLinea"
+			izq.add_child(rec)
 	var info := Tema.etiqueta("", 12, Color("#3C4A5A"))
 	var nom := Tema.etiqueta("", 16, Tema.TINTA, true)
 	var botones: Array[Button] = []
@@ -215,6 +217,9 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	ficha.add_child(tv)
 	medio.add_child(ficha)
 	if horizontal:
+		var rec_h := izq.get_node_or_null("RecorridoLinea")
+		if rec_h != null:  # escritorio: el recorrido va con la ficha, a la derecha (la obra usa todo el alto y la columna no queda vacía)
+			rec_h.reparent(medio)
 		var dos := HBoxContainer.new()
 		dos.add_theme_constant_override("separation", 16)
 		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
