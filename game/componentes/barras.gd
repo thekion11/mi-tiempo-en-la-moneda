@@ -238,38 +238,6 @@ static func boton_jugar() -> Button:
 	return b
 
 
-static func _boton_central(texto: String, al_avanzar: Callable) -> Control:
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(64, 64)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	for e in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#D65545") if e != "pressed" else Color("#A92F27"), Color("#B7332A"), 32, Color("#F4F0E4"), 3))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var vc := VBoxContainer.new()
-	vc.add_theme_constant_override("separation", -2)
-	vc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ip := Icono.crear("play", Tema.TEXTO, 16.0)
-	ip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vc.add_child(ip)
-	var partes := texto.split(" · ", true, 1)  # «Avanzar · 10 sin usar»: en dos líneas, porque en una no cabe en el botón redondo (se montaba sobre «Congreso»)
-	var l2 := Tema.etiqueta_corta(partes[0], 13, Tema.TEXTO, true)  # destino, como la maqueta («▶ Día 37»); la cabecera muestra el día actual
-	l2.name = "TextoAvanzar"
-	l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vc.add_child(l2)
-	var l3 := Tema.etiqueta_corta(partes[1] if partes.size() > 1 else "", 10, Tema.TEXTO, false)
-	l3.name = "TextoSinUsar"
-	l3.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l3.visible = partes.size() > 1
-	vc.add_child(l3)
-	cc.add_child(vc)
-	b.add_child(cc)
-	b.pressed.connect(al_avanzar)
-	return b
-
-
 static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = "Gabinete", activo: String = "mapa") -> Control:
 	## Barra inferior. En "Nación" la maqueta usa Cartas / Comité / [Día N] / Congreso / Gabinete.
 	## La pestaña abierta va en oro con un filo arriba (dirección visual v4).
@@ -281,7 +249,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 		items = [["Cartas", "mapa", "card"], ["Comité", "comite", "bars"], ["", "", ""], ["Congreso", "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	for par in items:
 		if par[1] == "":
-			fila.add_child(_boton_central(texto_dia, al_avanzar))
+			fila.add_child(TextoAvance.boton(texto_dia, al_avanzar))
 			continue
 		var b := Button.new()
 		b.name = "Nav_" + String(par[1])  # el tutorial resalta este botón y no toda la barra (#77)

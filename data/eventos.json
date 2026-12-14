@@ -14066,7 +14066,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 0.01,
     "titulo": "Acusación constitucional contra Interior",
-    "descripcion": "Diez diputados de oposición acusan a tu titular de Interior de dejar leyes sin ejecución. La Cámara vota si ha lugar (mayoría de presentes); si lo declara, el Senado resuelve como jurado (mayoría en ejercicio) y, si declara la culpabilidad, hay destitución (Art. 52 n.º 2 letra b y Art. 53 n.º 1 de la Constitución). Hecho ficticio.",
+    "descripcion": "Diez diputados de oposición acusan a tu titular de Interior de dejar leyes sin ejecución. La Cámara vota si ha lugar; si lo declara, el Senado resuelve como jurado y la culpa trae la destitución (Art. 52 y Art. 53 de la Constitución). Hecho ficticio.",
     "votacion": {
       "modo": "acusacion",
       "ministerio": "min_interior",
