@@ -24,6 +24,7 @@ static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
 static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Ciencia, Fondos e Instituciones (§EG, solo presentación)
 static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
+static var voces: bool = true  # voces cortas de los personajes (Voces, 14-dic-2026)
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
@@ -63,6 +64,7 @@ static func cargar() -> void:
 		modo_simple = bool(d.get("modo_simple", false))
 		metricas = bool(d.get("metricas", false))
 		asistente = bool(d.get("asistente", true))
+		voces = bool(d.get("voces", true))
 	aplicar_ahorro()
 	if dislexia:
 		Tema.reiniciar_fuentes()  # el tema raíz usa la letra para dislexia desde el primer cuadro
@@ -79,7 +81,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "asistente": asistente,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "asistente": asistente, "voces": voces,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura}))
 
 
@@ -97,6 +99,7 @@ static func leer(clave: String) -> bool:
 		"modo_simple": return modo_simple
 		"metricas": return metricas
 		"asistente": return asistente
+		"voces": return voces
 		"dislexia": return dislexia
 		"ahorro": return ahorro
 		_: return animaciones
@@ -104,7 +107,10 @@ static func leer(clave: String) -> bool:
 
 static func poner(clave: String, valor: bool) -> void:
 	match clave:
-		"sonido": sonido = valor
+		"sonido":
+			sonido = valor
+			if not valor:
+				Voces.callar()
 		"vibracion": vibracion = valor
 		"texto_grande": texto_grande = valor
 		"daltonico": daltonico = valor
@@ -118,6 +124,10 @@ static func poner(clave: String, valor: bool) -> void:
 		"modo_simple": modo_simple = valor
 		"metricas": metricas = valor
 		"asistente": asistente = valor
+		"voces":
+			voces = valor
+			if not valor:
+				Voces.callar()
 		"dislexia":
 			dislexia = valor
 			Tema.reiniciar_fuentes()

@@ -199,6 +199,7 @@ func _poner(l: Dictionary, g: String) -> void:
 	var cargo := String(l.get("cargo", ""))
 	_nombre.text = String(l.get("quien", "")) + (" · " + cargo if cargo != "" else "")
 	_texto.text = String(l.get("texto", ""))
+	Voces.hablar(_busto.rol, _busto.emocion_actual(), _texto.text)  # voz corta del personaje, con pausa (no en cada aviso)
 	_colocar()
 	if _tw != null and _tw.is_valid():
 		_tw.kill()
