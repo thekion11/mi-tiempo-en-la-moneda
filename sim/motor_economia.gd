@@ -15,6 +15,9 @@ var _min := PackedFloat64Array()
 var _max := PackedFloat64Array()
 var _p_apr := PackedFloat64Array()
 var _p_fis := PackedFloat64Array()
+var _nz_apr := PackedInt32Array()  # índices con peso no nulo en la aprobación y en la caja
+var _nz_fis := PackedInt32Array()
+var _ids_u: Array = []  # _ids sin tipo (se compara con las claves de los valores)
 var _pos := {}  # id -> primera posición en _ids (= _ids.find(id))
 var _defs := {}  # id -> definición del indicador en data/leyes.json (ver _def)
 var _enlaces: Array[Array] = []  # [de, a, peso] con índices
@@ -168,6 +171,11 @@ func _preparar() -> void:
 	for i in range(_ids.size()):
 		_p_apr[i] = float(cfg["efectos"]["aprobacion"].get(_ids[i], 0.0))
 		_p_fis[i] = float(cfg["efectos"]["fiscal"].get(_ids[i], 0.0))
+		if _p_apr[i] != 0.0:
+			_nz_apr.append(i)
+		if _p_fis[i] != 0.0:
+			_nz_fis.append(i)
+	_ids_u = Array(_ids)
 
 
 func amanecer() -> void:
@@ -186,19 +194,22 @@ func amanecer() -> void:
 		_pre_sem = e.semilla
 		_pre_h = Huella.fnv32("%d:" % e.semilla)
 	_azar.seed = Huella.fnv32_mas(_pre_h, "%d:economia" % semana)  # = fnv32("semilla:semana:economia"): generador propio, sembrado por semilla y semana (no consume el azar de la partida)
-	var antes := PackedFloat64Array()
-	var ahora := PackedFloat64Array()
-	antes.resize(n)
-	ahora.resize(n)
 	var ids := _ids  # locales: leer un campo del objeto en cada vuelta cuesta más (§EX)
+	var antes: PackedFloat64Array
+	if v.size() == n and v.keys() == _ids_u:  # valores en el orden de los indicadores: se leen de una vez, sin buscar cada id (§EX)
+		antes = PackedFloat64Array(v.values())
+	else:
+		antes.resize(n)
+		for i in range(n):
+			antes[i] = float(v[ids[i]])
+	var ahora := PackedFloat64Array()
+	ahora.resize(n)
 	var med := _media
 	var rev := _rev
 	var ru := _ruido
 	var az := _azar
 	for i in range(n):
-		var x := float(v[ids[i]])
-		antes[i] = x
-		ahora[i] = x + (med[i] - x) * rev[i] + az.randf_range(-ru[i], ru[i])
+		ahora[i] = antes[i] + (med[i] - antes[i]) * rev[i] + az.randf_range(-ru[i], ru[i])
 	var de := _en_de
 	var a := _en_a
 	var w := _en_w
@@ -208,13 +219,15 @@ func amanecer() -> void:
 	var fis := 0.0
 	var mn := _min
 	var mx := _max
+	for i in range(n):
+		ahora[i] = clampf(ahora[i], mn[i], mx[i])
+		v[ids[i]] = ahora[i]
 	var pa := _p_apr
 	var pf := _p_fis
-	for i in range(n):
-		var x := clampf(ahora[i], mn[i], mx[i])
-		v[ids[i]] = x
-		apr += (x - med[i]) * pa[i]
-		fis += (x - med[i]) * pf[i]
+	for i in _nz_apr:  # solo los indicadores con peso: un término nulo no cambia la suma (mismo orden de suma, §EX)
+		apr += (ahora[i] - med[i]) * pa[i]
+	for i in _nz_fis:
+		fis += (ahora[i] - med[i]) * pf[i]
 	var serie: Array = e.economia["serie"]
 	if semana - int(serie.back()["semana"]) >= int(cfg["semanas_informe"]):
 		serie.append({"semana": semana, "valores": v.duplicate()})
