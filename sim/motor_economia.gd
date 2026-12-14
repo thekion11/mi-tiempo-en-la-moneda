@@ -103,6 +103,11 @@ func valor(id: String) -> float:
 	return float(_asegurar().get(id, 0.0))
 
 
+func valores() -> Dictionary:
+	## Todos los valores actuales {id: x} (compartido: no modificar; para leer varios indicadores en un mismo paso).
+	return _asegurar()
+
+
 func media(id: String) -> float:
 	## Media de largo plazo de un indicador económico (0 si no existe).
 	var ind := _def(id)

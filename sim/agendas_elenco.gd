@@ -41,6 +41,7 @@ func cargar(elenco: Variant) -> void:
 	_por_id.clear()
 	_agendas.clear()
 	_por_evento.clear()
+	_t_cfg = null
 	for p in personajes:
 		_por_id[String(p["id"])] = p
 	var cfg := _cfg()
@@ -123,38 +124,145 @@ func _st() -> Dictionary:
 	return _m.estado.extra["agendas"]
 
 
-func _mult(t: Dictionary, pid: String) -> float:
-	## Multiplicador del avance semanal: condiciones del tipo (indicador bajo o alto) y relación contigo.
-	var _m: MotorTurno = _ref.get_ref()
-	var x := 1.0
-	for c in t["condiciones"]:
-		var v := _m.estado.ind(String(c["ind"])) if c.has("ind") else _m.economia.valor(String(c["eco"]))
-		if (c.has("bajo") and v < float(c["bajo"])) or (c.has("alto") and v > float(c["alto"])):
-			x *= float(c["mult"])
-	var r: Dictionary = _cfg()["relacion"]
-	var rel := _m.eventos.relacion_actor("el_" + pid)
-	if rel < float(r["bajo"]):
-		x *= float(r["mult_bajo"])
-	elif rel > float(r["alto"]):
-		x *= float(r["mult_alto"])
-	return x
+# Tablas fijas de las agendas para el paso semanal (por costo: cada operación cuenta en el turno). Se arman una vez, en la primera semana
+# de gobierno (la dificultad ya ajustó la sección), en arreglos paralelos al orden de _agendas.
+var _t_cfg: Variant = null  # sección con que se armaron las tablas
+var _t_ev := PackedStringArray()  # id de evento de cada agenda
+var _t_af := PackedFloat64Array()  # avance del tipo × factor de ambición y lealtad del personaje
+var _t_tipo := PackedInt32Array()  # índice del tipo usado (orden de primera aparición)
+var _t_rel := PackedStringArray()  # actor «el_<pid>» de cada agenda
+var _t_de_pid: Dictionary = {}  # pid -> PackedInt32Array con sus agendas
+var _t_x := PackedFloat64Array()  # multiplicador de condiciones de cada tipo en la semana en curso
+var _c_desde := PackedInt32Array()  # condiciones del tipo k: de _c_desde[k] a _c_desde[k + 1] (arreglos planos de abajo)
+var _c_eco := PackedByteArray()  # 1 si la condición lee un indicador económico, 0 si un indicador del estado
+var _c_clave := PackedStringArray()
+var _c_bajo := PackedFloat64Array()  # -INF si la condición no tiene «bajo»
+var _c_alto := PackedFloat64Array()  # INF si no tiene «alto»
+var _c_mult := PackedFloat64Array()
+var _t_crece := true  # avances y multiplicadores no negativos: una agenda en el tope no se mueve
+
+
+func _tablas(cfg: Dictionary) -> void:
+	if is_same(_t_cfg, cfg) and _t_af.size() == _agendas.size():
+		return
+	_t_cfg = cfg
+	var fa: Dictionary = cfg["factor_ambicion"]
+	var fl: Dictionary = cfg["factor_lealtad"]
+	var tipos := {}
+	var n := _agendas.size()
+	_t_ev.resize(n)
+	_t_af.resize(n)
+	_t_tipo.resize(n)
+	_t_rel.resize(n)
+	_t_de_pid.clear()
+	for arr: Variant in [_c_desde, _c_eco, _c_clave, _c_bajo, _c_alto, _c_mult]:
+		arr.clear()
+	for i in range(n):
+		var a: Dictionary = _agendas[i]
+		var p: Dictionary = _por_id[a["pid"]]
+		var t: Dictionary = cfg["tipos"][a["tipo"]]
+		var f := (float(fa["base"]) + float(fa["por_punto"]) * float(p["ambicion"])) * (float(fl["base"]) + float(fl["por_punto"]) * float(p["lealtad"]))
+		_t_ev[i] = String(a["evento"])
+		_t_af[i] = float(t["avance"]) * f  # mismo orden de las multiplicaciones que avance × f × multiplicador
+		if not tipos.has(a["tipo"]):
+			tipos[a["tipo"]] = _c_desde.size()
+			_c_desde.append(_c_clave.size())
+			for c: Dictionary in t["condiciones"]:
+				_c_eco.append(0 if c.has("ind") else 1)
+				_c_clave.append(String(c["ind"]) if c.has("ind") else String(c["eco"]))
+				_c_bajo.append(float(c["bajo"]) if c.has("bajo") else -INF)
+				_c_alto.append(float(c["alto"]) if c.has("alto") else INF)
+				_c_mult.append(float(c["mult"]))
+		_t_tipo[i] = int(tipos[a["tipo"]])
+		_t_rel[i] = "el_" + String(a["pid"])
+		if not _t_de_pid.has(a["pid"]):
+			_t_de_pid[a["pid"]] = PackedInt32Array()
+		var v: PackedInt32Array = _t_de_pid[a["pid"]]
+		v.append(i)
+		_t_de_pid[a["pid"]] = v
+	_t_x.resize(_c_desde.size())
+	_c_desde.append(_c_clave.size())
+	var r: Dictionary = cfg["relacion"]
+	_t_crece = float(r["mult_bajo"]) >= 0.0 and float(r["mult_alto"]) >= 0.0
+	for x in _t_af:
+		_t_crece = _t_crece and x >= 0.0
+	for x in _c_mult:
+		_t_crece = _t_crece and x >= 0.0
+
+
+var _vivas := PackedInt32Array()  # agendas bajo el tope (las del tope no se mueven); se rearma si cambia el diccionario de avances
+var _vivas_de: Variant = null
+var _t_gen := PackedInt32Array()  # semana (contador de llamadas) en que se calculó _t_x de cada tipo: se calcula solo si hace falta
+var _gen := 0
 
 
 func _avanzar(st: Dictionary) -> void:
+	## Avance semanal de cada agenda aún no disparada: avance × factor del personaje × condiciones de su tipo (una vez por tipo y
+	## semana) × relación contigo (indicador bajo o alto multiplica; la relación baja o alta también).
 	var _m: MotorTurno = _ref.get_ref()
 	var cfg := _cfg()
-	var fa: Dictionary = cfg["factor_ambicion"]
-	var fl: Dictionary = cfg["factor_lealtad"]
-	for a in _agendas:
-		var id := String(a["evento"])
-		if _m.estado.eventos_ocurridos.has(id):
+	_tablas(cfg)
+	var e := _m.estado
+	var pm: Dictionary = st["p"]
+	var tope := int(cfg["tope_avance"])
+	if not is_same(_vivas_de, pm):
+		_vivas_de = pm
+		_vivas.clear()
+		for i in range(_t_ev.size()):
+			if not _t_crece or int(pm.get(_t_ev[i], -1)) < tope:
+				_vivas.append(i)
+	if _vivas.is_empty():
+		return
+	_gen += 1
+	if _t_gen.size() != _t_x.size():
+		_t_gen.resize(_t_x.size())
+		_t_gen.fill(0)
+	var r: Dictionary = cfg["relacion"]
+	var r_bajo := float(r["bajo"])
+	var r_alto := float(r["alto"])
+	var m_bajo := float(r["mult_bajo"])
+	var m_alto := float(r["mult_alto"])
+	var rel := _m.eventos.rel.mapa()  # una vez por semana: las decisiones no cambian mientras avanzan las agendas
+	var rel_base := _m.eventos.rel.base()
+	var ind := e.indicadores
+	var eco: Variant = null
+	var oc := e.eventos_ocurridos
+	var ini_max := int(cfg["avance_inicial_max"]) + 1
+	var llegan := 0
+	for i in _vivas:
+		var id := _t_ev[i]
+		if oc.has(id):
 			continue
-		var p: Dictionary = _por_id[a["pid"]]
-		var t: Dictionary = cfg["tipos"][a["tipo"]]
-		if not st["p"].has(id):  # punto de partida distinto por agenda y semilla: no maduran todas a la vez
-			st["p"][id] = Huella.fnv32("%d:agenda:%s" % [_m.estado.semilla, id]) % (int(cfg["avance_inicial_max"]) + 1)
-		var f := (float(fa["base"]) + float(fa["por_punto"]) * float(p["ambicion"])) * (float(fl["base"]) + float(fl["por_punto"]) * float(p["lealtad"]))
-		st["p"][id] = mini(int(cfg["tope_avance"]), int(st["p"][id]) + roundi(float(t["avance"]) * f * _mult(t, String(a["pid"]))))
+		var actual: Variant = pm.get(id)
+		if actual == null:  # punto de partida distinto por agenda y semilla: no maduran todas a la vez
+			actual = Huella.fnv32("%d:agenda:%s" % [e.semilla, id]) % ini_max
+		var k := _t_tipo[i]
+		if _t_gen[k] != _gen:
+			_t_gen[k] = _gen
+			var x0 := 1.0
+			for j in range(_c_desde[k], _c_desde[k + 1]):
+				if _c_eco[j] == 1 and eco == null:
+					eco = _m.economia.valores()
+				var v := float((eco if _c_eco[j] == 1 else ind).get(_c_clave[j], 0.0))
+				if v < _c_bajo[j] or v > _c_alto[j]:
+					x0 *= _c_mult[j]
+			_t_x[k] = x0
+		var x := _t_x[k]
+		var rv := float(rel.get(_t_rel[i], rel_base))
+		if rv < r_bajo:
+			x *= m_bajo
+		elif rv > r_alto:
+			x *= m_alto
+		var nuevo := mini(tope, int(actual) + roundi(_t_af[i] * x))
+		pm[id] = nuevo
+		if nuevo >= tope:
+			llegan += 1
+	if llegan > 0 and _t_crece:  # las que llegaron al tope salen de la lista
+		var quedan := PackedInt32Array()
+		for i in _vivas:
+			if int(pm.get(_t_ev[i], -1)) < tope:
+				quedan.append(i)
+		_vivas = quedan
 
 
 func _cupo(st: Dictionary, ahora: int) -> bool:
@@ -171,8 +279,10 @@ func _cupo(st: Dictionary, ahora: int) -> bool:
 func _reciente(pid: String, ahora: int) -> bool:
 	## ¿El personaje ya tuvo un evento de agenda hace menos de separacion_personaje semanas?
 	var oc: Dictionary = (_ref.get_ref() as MotorTurno).estado.eventos_ocurridos
-	for a in _agendas:
-		if a["pid"] == pid and oc.has(a["evento"]) and ahora - int(oc[a["evento"]]) < int(_cfg()["separacion_personaje"]):
+	var sep := int(_cfg()["separacion_personaje"])
+	for i in _t_de_pid[pid]:
+		var ev: String = _agendas[i]["evento"]
+		if oc.has(ev) and ahora - int(oc[ev]) < sep:
 			return true
 	return false
 
@@ -194,20 +304,33 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 			return res  # una decisión o votación por semana basta
 	var mejor := ""
 	var mejor_p := -1
-	var mejor_h := 0
+	var mejor_h := -1  # desempate (se calcula solo si hay empate en el avance)
+	var umbral := int(cfg["umbral"])
+	var pm: Dictionary = st["p"]
+	var oc := _m.estado.eventos_ocurridos
+	var pre := -1  # prefijo «semilla:semana:» del desempate (FNV-1a en GDScript recorre cada byte)
 	for a in _agendas:
-		var id := String(a["evento"])
-		var p := int(st["p"].get(id, 0))
-		if p < int(cfg["umbral"]) or _m.estado.eventos_ocurridos.has(id) or _reciente(String(a["pid"]), ahora):
+		var id: String = a["evento"]
+		var p := int(pm.get(id, 0))
+		if p < umbral or p < mejor_p or oc.has(id) or _reciente(String(a["pid"]), ahora):
 			continue
-		var h := Huella.fnv32("%d:%d:%s" % [_m.estado.semilla, ahora, id])  # desempate que rota entre semanas
-		if p > mejor_p or (p == mejor_p and h > mejor_h):
+		if p > mejor_p:
 			mejor = id
 			mejor_p = p
+			mejor_h = -1
+			continue
+		if pre < 0:
+			pre = Huella.fnv32("%d:%d:" % [_m.estado.semilla, ahora])
+		if mejor_h < 0:
+			mejor_h = Huella.fnv32_mas(pre, mejor)
+		var h := Huella.fnv32_mas(pre, id)  # desempate que rota entre semanas
+		if h > mejor_h:
+			mejor = id
 			mejor_h = h
 	if mejor == "":
 		return res
-	st["p"][mejor] = 0
+	pm[mejor] = 0
+	_vivas_de = null  # vuelve a avanzar desde cero: se rearma la lista de agendas bajo el tope
 	st["u"].append(ahora)
 	while st["u"].size() > int(cfg["max_por_ventana"]):
 		st["u"].remove_at(0)

@@ -36,6 +36,16 @@ var _an: Dictionary = {}
 var _en_lote := false  # dentro del amanecer: el ánimo se recalcula una vez al final, no en cada hecho
 var _crisis := false  # señales de la semana para el ánimo (se fijan al empezar el amanecer o al decidir)
 var _sin_caja := false
+# Umbrales leídos una vez con la sección (por costo: cada operación cuenta en el turno).
+var _an_mh := 0.0  # ánimo › molesto_humor, molesto_relacion, contento_humor, contento_relacion
+var _an_mr := 0.0
+var _an_ch := 0.0
+var _an_cr := 0.0
+var _hmax := 0.0  # deriva › humor_max
+var _mem_max := 0  # memoria › max y olvido_semanas
+var _mem_olvido := 0
+var _fiscal_critico := 0.0
+var _hacienda: Dictionary = {}  # id -> true si su ficha base es del área de hacienda (la caja en rojo lo preocupa)
 
 
 func cfg() -> Dictionary:
@@ -47,6 +57,17 @@ func cfg() -> Dictionary:
 			_r = _cfg_c["rasgos"]
 			_dv = _cfg_c["deriva"]
 			_an = _cfg_c["animo"]
+			_an_mh = float(_an["molesto_humor"])
+			_an_mr = float(_an["molesto_relacion"])
+			_an_ch = float(_an["contento_humor"])
+			_an_cr = float(_an["contento_relacion"])
+			_hmax = float(_dv["humor_max"])
+			var mc: Dictionary = _cfg_c["memoria"]
+			_mem_max = int(mc["max"])
+			_mem_olvido = int(mc["olvido_semanas"])
+			for t in mc["menores"]:
+				_menores[t] = true
+			_fiscal_critico = float((_ref.get_ref() as MotorTurno).catalogo_leyes["dinamica"]["fiscal_critico"])
 	return _cfg_c
 
 
@@ -184,7 +205,8 @@ func hechos(id: String, lista: Array, recordar := true) -> void:
 	## memoria y, fuera de la lectura del amanecer, recalcula su ánimo.
 	if cfg().is_empty():
 		return
-	var st := estado_de(id, true)
+	var stv: Variant = _todos().get(id)
+	var st: Dictionary = stv if stv != null else estado_de(id, true)
 	if st.is_empty() or not aplicar(st, lista, recordar):
 		return
 	_tocados[id] = true
@@ -224,8 +246,7 @@ func aplicar(st: Dictionary, lista: Array, recordar: bool) -> bool:
 	st["ambicion"] = clampf(float(st["ambicion"]) + am, 0.0, 100.0)
 	st["competencia"] = clampf(float(st["competencia"]) + co, 0.0, 100.0)
 	if hu != 0.0:
-		var hmax := float(_dv["humor_max"])
-		st["humor"] = clampf(float(st["humor"]) + hu, -hmax, hmax)
+		st["humor"] = clampf(float(st["humor"]) + hu, -_hmax, _hmax)
 	if ex != 0.0:
 		st["exitos"] = int(st["exitos"]) + roundi(ex)
 	return true
@@ -245,22 +266,17 @@ func acumulados() -> Dictionary:
 
 func recordar_en(st: Dictionary, tipo: String, ref: String) -> void:
 	## Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
-	var mc: Dictionary = _cfg_c["memoria"]
-	if _menores.is_empty():
-		for t in mc["menores"]:
-			_menores[t] = true
 	var sem := _sem if _en_lote else (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var mem: Array = st["memoria"]
 	var n := mem.size()
 	if n > 0 and mem[n - 1]["tipo"] == tipo and _menores.has(tipo):
 		mem.pop_back()  # lo cotidiano (una carta más de su área) reemplaza al recuerdo igual de la semana anterior: no desplaza lo importante
 		n -= 1
-	if n > 0 and sem - int(mem[0]["semana"]) > int(mc["olvido_semanas"]):
-		var olvido := int(mc["olvido_semanas"])
-		while not mem.is_empty() and sem - int(mem[0]["semana"]) > olvido:
+	if n > 0 and sem - int(mem[0]["semana"]) > _mem_olvido:
+		while not mem.is_empty() and sem - int(mem[0]["semana"]) > _mem_olvido:
 			mem.pop_front()
 		n = mem.size()
-	if n >= int(mc["max"]):
+	if n >= _mem_max:
 		var k := 0  # se olvida primero lo cotidiano más viejo; si todo es importante, lo más viejo
 		while k < n and not _menores.has(mem[k]["tipo"]):
 			k += 1
@@ -270,22 +286,30 @@ func recordar_en(st: Dictionary, tipo: String, ref: String) -> void:
 
 func _senales(_m: MotorTurno) -> void:
 	_crisis = _m.estado.semanas_en_crisis > 0
-	_sin_caja = _m.estado.ind("fiscal") < float(_m.catalogo_leyes["dinamica"]["fiscal_critico"])
+	_sin_caja = float(_m.estado.indicadores.get("fiscal", 0.0)) < _fiscal_critico
 
 
 func animo_de(st: Dictionary, id: String) -> String:
 	## Ánimo con las señales de la semana ya fijadas (_senales): molesto, preocupado, contento o neutral, en ese orden.
-	var a := _an
 	var hum := float(st["humor"])
 	var rel := float(st["relacion"])
-	var arco := String(st["arco"])
-	if hum <= float(a["molesto_humor"]) or rel <= float(a["molesto_relacion"]) or arco == "traicion":
+	var arco: String = st["arco"]
+	if hum <= _an_mh or rel <= _an_mr or arco == "traicion":
 		return "molesto"
-	if _crisis or arco == "escandalo" or arco == "renuncia" or (_sin_caja and String(FichasPersonajes.base((_ref.get_ref() as MotorTurno), id).get("categoria", "")) == "hacienda"):
+	if _crisis or arco == "escandalo" or arco == "renuncia" or (_sin_caja and es_hacienda(id)):
 		return "preocupado"
-	if hum >= float(a["contento_humor"]) or rel >= float(a["contento_relacion"]):
+	if hum >= _an_ch or rel >= _an_cr:
 		return "contento"
 	return "neutral"
+
+
+func es_hacienda(id: String) -> bool:
+	## ¿La ficha base del personaje es del área de hacienda? (memoria por id: la ficha base no cambia en la partida).
+	var h: Variant = _hacienda.get(id)
+	if h == null:
+		h = String(FichasPersonajes.base((_ref.get_ref() as MotorTurno), id).get("categoria", "")) == "hacienda"
+		_hacienda[id] = h
+	return h
 
 
 # ---------------------------------------------------------------- amanecer
@@ -307,16 +331,17 @@ func amanecer() -> void:
 		deriva.pase(_m, n)
 	else:
 		_si_cambian_senales(_m)
-	_en_lote = true
-	_sem = _m.eventos.semana_abs()
-	_tocados = {}
 	if pase or _m.estado.turno_actual % int(_cfg_c["lectura_semanas"]) == 0:
+		_en_lote = true
+		_sem = _m.eventos.semana_abs()
+		_tocados.clear()
 		HechosPersonajes.leer(self, _m, pase)
-	_en_lote = false
-	var todos := _todos()
-	for id in _tocados:
-		if todos.has(id):
-			todos[id]["animo"] = animo_de(todos[id], String(id))
+		_en_lote = false
+		var todos := _todos()
+		for id in _tocados:
+			var st: Variant = todos.get(id)
+			if st != null:
+				st["animo"] = animo_de(st, String(id))
 	arcos.amanecer(pase)
 
 
@@ -335,7 +360,7 @@ func _si_cambian_senales(_m: MotorTurno) -> void:
 	## Si empezó o terminó una crisis (o la caja cruzó la zona crítica) desde el último cálculo, el ánimo de todos cambia ya, sin esperar
 	## al pase (las señales guardadas van en el estado, así el resultado no depende de cuándo se cargó la partida).
 	if _senal_vista[0] and _senal_vista[1] == _crisis and _senal_vista[2] == _sin_caja:
-		return
+		return  # lo común: nada cambió desde la semana pasada
 	_senal_vista = [true, _crisis, _sin_caja]
 	var mt := meta()
 	var senal := [_crisis, _sin_caja]

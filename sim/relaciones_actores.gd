@@ -25,6 +25,17 @@ func relacion(id: String) -> float:
 	return float(_mapa[id]) if _mapa.has(id) else _base
 
 
+func mapa() -> Dictionary:
+	## Relación de cada actor con decisiones ({id: relación}; los demás valen base()). Compartido: no modificar; vale hasta la próxima decisión.
+	memo()
+	return _mapa
+
+
+func base() -> float:
+	## Relación de un actor sin decisiones (vale tras memo() o mapa()).
+	return _base
+
+
 func memo() -> Array[Dictionary]:
 	## Lista de relaciones memoizada y compartida (no se debe modificar).
 	var ev: MotorEventos = _ref.get_ref()

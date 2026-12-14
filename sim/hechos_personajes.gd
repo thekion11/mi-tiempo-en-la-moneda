@@ -32,6 +32,7 @@ static func leer(p: ProfundidadPersonajes, _m: MotorTurno, con_promesas: bool) -
 	## (cada operación cuenta en el turno), las cartas jugadas sin delegar solo se cuentan en el recorrido y se reparten después, una vez por
 	## carta distinta, y las reacciones de grupo del elenco ampliado se aplican una vez por tipo.
 	var mt := p.meta()
+	_hay_agendas = not FichasPersonajes.agendas().is_empty()
 	var reg := _m.estado.registro_acciones
 	var desde := int(mt["cursor"])
 	if desde > reg.size():
@@ -133,11 +134,14 @@ static func leer(p: ProfundidadPersonajes, _m: MotorTurno, con_promesas: bool) -
 		_promesas(p, _m)
 
 
+static var _hay_agendas := false  # el elenco ampliado tiene agendas por carta o categoría (se revisa en cada lectura)
+
+
 static func _repartir(_m: MotorTurno, cartas: Dictionary, acc: Dictionary, tit: Dictionary) -> void:
 	## Las cartas contadas van al ministro que las firmó (o al titular de su área) y a las agendas del elenco ampliado; vacía `cartas`.
 	if cartas.is_empty():
 		return
-	var ag := FichasPersonajes.agendas()
+	var ag := FichasPersonajes.agendas() if _hay_agendas else ProfundidadPersonajes._NADA
 	for cid in cartas:
 		var x: Array = cartas[cid]
 		var mid := String(x[1])
@@ -169,10 +173,15 @@ const CONSULTA := {"aprobar": "consejo_aceptado", "presupuesto": "presupuesto", 
 static func _sumar(acc: Dictionary, id: String, tipo: String, ref: Variant, es_carta := false, n := 1) -> void:
 	var de: Variant = acc.get(id)
 	if de == null:
-		de = {}
-		acc[id] = de
+		acc[id] = {tipo: [n, ref, es_carta]}
+		return
 	var ya: Variant = de.get(tipo)
-	de[tipo] = [n if ya == null else int(ya[0]) + n, ref, es_carta]
+	if ya == null:
+		de[tipo] = [n, ref, es_carta]
+	else:  # el arreglo es de esta lectura (aún no pasa a meta › acum): se actualiza en su lugar
+		ya[0] = int(ya[0]) + n
+		ya[1] = ref
+		ya[2] = es_carta
 
 
 static func _delegada(_m: MotorTurno, d: Dictionary, fallos: Dictionary, acc: Dictionary) -> void:
@@ -181,11 +190,13 @@ static func _delegada(_m: MotorTurno, d: Dictionary, fallos: Dictionary, acc: Di
 	var cid := String(d["id"])
 	var mid := String(d.get("ministro", ""))
 	if mid != "":
-		_sumar(acc, mid, "delegacion_fallida" if fallos.has(mid) else "delegacion", cid, true)
-		fallos.erase(mid)
-	var ag := FichasPersonajes.agendas()
-	if not ag.is_empty():
-		_agenda(_m, ag, cid, acc, 1)
+		if fallos.has(mid):
+			_sumar(acc, mid, "delegacion_fallida", cid, true)
+			fallos.erase(mid)
+		else:
+			_sumar(acc, mid, "delegacion", cid, true)
+	if _hay_agendas:
+		_agenda(_m, FichasPersonajes.agendas(), cid, acc, 1)
 
 
 static var _mociones: Dictionary = {}  # moción de veto -> título
@@ -234,10 +245,15 @@ static func _grupos(p: ProfundidadPersonajes, tipo: String, n: int) -> void:
 	if (lista as Array).is_empty():
 		return
 	var hmax := float(p.cfg()["deriva"]["humor_max"])
+	var todos: Dictionary = p._todos()
 	for x in lista:
-		var st := p.estado_de(String(x[0]), true)
+		var stv: Variant = todos.get(x[0])
+		var st: Dictionary = stv if stv != null else p.estado_de(String(x[0]), true)
 		st["humor"] = clampf(float(st["humor"]) + float(x[1]) * n, -hmax, hmax)
-		p.tocar(String(x[0]))
+		if p._en_lote:
+			p._tocados[x[0]] = true
+		else:
+			p.tocar(String(x[0]))
 
 
 static func _promesas(p: ProfundidadPersonajes, _m: MotorTurno) -> void:
