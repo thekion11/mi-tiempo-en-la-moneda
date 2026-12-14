@@ -140,9 +140,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 	acc["pintar"] = func() -> void:
 		for c in chips.get_children():
 			var on: bool = String(c.get_meta("cat")) == estado["cat"]
-			for e in ["normal", "hover", "pressed"]:
-				(c as Button).add_theme_stylebox_override(e, Tema.caja(Tema.ORO if on else Tema.PANEL, 22, Tema.ORO, 1))
-			(c as Button).add_theme_color_override("font_color", Tema.TINTA if on else Tema.TEXTO)
+			Tema.colorear(c as Button, Tema.ORO if on else Tema.PANEL, Tema.TINTA if on else Tema.TEXTO, 22, Tema.ORO, 1)
 		for h in lista.get_children():
 			h.queue_free()
 		var vistos := 0
@@ -194,9 +192,12 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var titulo := Tema.etiqueta_corta(String(e["titulo"]), 12, Tema.TEXTO, false, 600)
-	titulo.clip_text = true
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # hasta dos líneas: la tarjeta tiene alto para ambas; sobre eso, «…»
+	titulo.max_lines_visible = 2
 	titulo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tx.add_child(titulo)
+	fila.minimum_size_changed.connect(func() -> void:  # la cabecera (un botón) crece con el título de dos líneas
+		cab.custom_minimum_size.y = maxf(52.0, fila.get_combined_minimum_size().y + 10.0))
 	var simple: Dictionary = e["urgencias"][0]
 	var sub := Tema.etiqueta_corta("aprobación %s · %s · %s" % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"]))], 11, Tema.TEXTO_SUAVE)
 	sub.clip_text = true  # lo importante va primero: si no cabe, se corta el tipo de ley
@@ -219,6 +220,7 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 	var carta: Dictionary = motor._cartas_por_id[id]
 	var ministro := motor.gabinete.titular(String(e["categoria"]))
 	var delegar := CheckButton.new()
+	Interruptor.aplicar(delegar)
 	delegar.custom_minimum_size = Vector2(0, Tema.TACTIL)
 	delegar.add_theme_font_size_override("font_size", 12)
 	delegar.text = "Delegar en el ministro"

@@ -54,6 +54,7 @@ func _ready() -> void:
 		sc.add_child(filas)
 	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Asistente de la semana", "asistente"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"], ["Mostrar todo desde el inicio", "mostrar_todo"], ["Modo simple", "modo_simple"], ["Métricas de prueba", "metricas"]]:
 		var cb := CheckButton.new()
+		Interruptor.aplicar(cb)
 		cb.text = fila[0]
 		cb.custom_minimum_size = Vector2(0, 52)
 		cb.button_pressed = Ajustes.leer(fila[1])
@@ -87,6 +88,9 @@ func _ready() -> void:
 		queue_free()
 		if _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
 			principal.mostrar_menu.call_deferred())
+	if Disposicion.activa():  # escritorio: un botón de ancho cómodo, centrado, en vez de una franja de 840 px
+		b.custom_minimum_size.x = 360.0
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(b)
 	_aviso = Toast.new()  # encima de todo: se agrega al final
 	add_child(_aviso)
