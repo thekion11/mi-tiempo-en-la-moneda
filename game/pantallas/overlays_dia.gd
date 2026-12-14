@@ -193,7 +193,7 @@ static func impacto_opciones(ops: Array) -> Control:
 		if op.has("riesgo"):
 			partes.append("con riesgo")
 		if op.has("diferido") or op.has("cadena"):
-			partes.append("efecto a futuro")
+			partes.append(DuracionEfecto.marca_opcion(op))  # #155: «efecto en 12 semanas», «sigue en 6 semanas»
 		var c := FilasUI.col(1)
 		c.add_child(Tema.etiqueta(String(op["texto"]), 12, Tema.TEXTO, false, 700))
 		c.add_child(Tema.etiqueta(" · ".join(partes) if not partes.is_empty() else "Sin cambios inmediatos", 11, Tema.TEXTO_SUAVE))
@@ -288,6 +288,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab += " · DÍA %d" % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
 		cuerpo.add_child(_centrada(String(ev["titulo"]), 24, Tema.TEXTO, true))
+		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
+			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
 		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null

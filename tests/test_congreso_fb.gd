@@ -273,7 +273,7 @@ func _interfaz(datos: Dictionary) -> void:
 	root.add_child(f)
 	await process_frame
 	var t := _textos(f, [])
-	_check(t.has("Iniciativa exclusiva del Presidente (Art. 65)"), "la ficha muestra la iniciativa exclusiva")
+	_check(t.any(func(x: String) -> bool: return x.contains("Iniciativa exclusiva del Presidente (Art. 65)")), "la ficha muestra la iniciativa exclusiva")
 	_check(t.has("Puedes volver a presentarla en 52 semanas"), "y el aviso del Art. 68")
 	f.queue_free()
 	# hemiciclo: el anillo del oficialismo y la cifra en rojo de la acusación no rompen el dibujo

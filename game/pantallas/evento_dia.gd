@@ -24,7 +24,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	var ir := Callable()
 	if reg != "":
 		ir = func() -> void: ir_a_region(d, reg)
-	d._capa.add_child(OverlaysDia.evento(ev, seguir, d.motor.catalogo_leyes["congreso"]["nombres"], d.motor.estado.dia_actual,
+	d._capa.add_child(OverlaysDia.evento(DuracionEfecto.enriquecer(ev, d.motor), seguir, d.motor.catalogo_leyes["congreso"]["nombres"], d.motor.estado.dia_actual,
 			func(i: int) -> void:
 				var a := d.motor.estado.indicadores.duplicate()
 				Feedback.sonar("decision")

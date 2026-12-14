@@ -60,7 +60,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var v := FilasUI.col(8)
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("BUSCAR CARTAS", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Escribe parte del nombre o del tema. Mirar no gasta movimientos.", 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta("Escribe parte del nombre o del tema. Mantén presionada una carta para ver su ficha. Mirar no gasta movimientos.", 11, Tema.TEXTO_SUAVE))
 	var campo := Tema.campo("Buscar (ej. metro, salud, pensiones)", 40)
 	campo.name = "CampoBuscar"
 	v.add_child(campo)
@@ -86,7 +86,9 @@ static func crear(motor: MotorTurno) -> Control:
 			col.add_child(Tema.etiqueta("%s · cuesta %d" % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
 			var e := estado(motor, c)
 			col.add_child(Tema.etiqueta(String(e[0]), 11, e[1], false, 600))
-			lista.add_child(FilasUI.tarjeta(col))
+			var tj := FilasUI.tarjeta(col)
+			PulsacionLarga.enganchar(tj, c, motor)  # #24: mantener el dedo muestra la ficha completa
+			lista.add_child(tj)
 		if res.size() > MAXIMO:
 			lista.add_child(FilasUI.nota("Hay %d cartas más: escribe algo más preciso." % (res.size() - MAXIMO)))
 	campo.text_changed.connect(pintar)

@@ -68,7 +68,9 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		cuerpo.add_child(der)
 		v.add_child(cuerpo)
 	izq.add_child(Tema.etiqueta("DELEGAR EN UN MINISTRO · %d de %d hoy" % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
-	izq.add_child(Tema.etiqueta(String(carta["titulo"]), 20 if h else 16, Tema.TEXTO, true))
+	var tit_carta := Tema.etiqueta(String(carta["titulo"]), 20 if h else 16, Tema.TEXTO, true)
+	PulsacionLarga.enganchar(tit_carta, carta, motor)  # #24: mantener el dedo sobre el nombre muestra la ficha completa
+	izq.add_child(tit_carta)
 	if h:  # la carta que se delega, a la vista
 		var marco := Control.new()
 		marco.custom_minimum_size = Vector2(146.0, 238.0)

@@ -37,7 +37,33 @@ static func etiquetas(carta: Dictionary) -> String:
 		partes.append(al)
 	if String(carta.get("id", "")).begins_with("real_"):  # ítem 157: carta de data/cartas_reales.json (proyecto con fuente)
 		partes.append("proyecto real")
+	var et := etapa(carta)
+	if et != "":
+		partes.append(et)
 	return " · ".join(partes)
+
+
+static func etapa(carta: Dictionary) -> String:
+	## Mejora #152: en qué etapa circula la carta, con la misma regla que MotorGabinete.bloqueo (solo lectura de los datos):
+	## las de categoría «oposicion» solo en la oposición; las demás en la etapa previa, la campaña (que cuenta como año 1) y el
+	## gobierno, salvo que su `disponibilidad` pida un año de mandato desde o hasta. Vacío si la carta no tiene categoría.
+	if carta.has("etapa_texto"):  # algo que no es una carta del mazo (una facultad presidencial) lo dice por sí mismo
+		return String(carta["etapa_texto"])
+	var cat := String(carta.get("categoria", ""))
+	if cat == "":
+		return ""
+	if cat == "oposicion":
+		return "se juega en la oposición"
+	var d: Variant = carta.get("disponibilidad", null)
+	var desde: Variant = d.get("anio_desde", null) if d is Dictionary else null
+	var hasta: Variant = d.get("anio_hasta", null) if d is Dictionary else null
+	if desde != null and int(desde) > 1:
+		if hasta != null and int(hasta) >= int(desde):
+			return "se juega en el gobierno, año %d%s" % [int(desde), "" if int(hasta) == int(desde) else " a %d" % int(hasta)]
+		return "se juega en el gobierno, desde el año %d" % int(desde)
+	if hasta != null:
+		return "se juega en campaña y en el gobierno hasta el año %d" % maxi(1, int(hasta))
+	return "se juega en campaña y en el gobierno"
 
 
 static func iniciativa_exclusiva(carta: Dictionary, leyes: Dictionary) -> bool:
