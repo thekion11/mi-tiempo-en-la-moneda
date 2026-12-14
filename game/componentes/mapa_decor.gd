@@ -35,6 +35,12 @@ const PUERTOS := [
 
 func _ready() -> void:
 	_actualizar_modo()
+	ProcesoVisible.atar(self, null, _al_verse)  # #228: oculto (bajo un panel) no procesa
+
+
+func _al_verse() -> bool:
+	_actualizar_modo()
+	return _animado
 
 
 func _actualizar_modo() -> void:

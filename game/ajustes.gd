@@ -72,7 +72,7 @@ static func aplicar_ahorro() -> void:
 	## Ahorro de batería: tope de cuadros y modo de bajo consumo (Godot solo repinta cuando algo cambia). En headless no se toca.
 	if DisplayServer.get_name() == "headless":
 		return
-	Engine.max_fps = FPS_AHORRO if ahorro else 0
+	Engine.max_fps = RitmoCuadros.tope_actual()  # FPS_AHORRO con ahorro; si no, el tope de la pantalla (#232)
 	OS.low_processor_usage_mode = ahorro
 
 

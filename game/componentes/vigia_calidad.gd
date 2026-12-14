@@ -19,6 +19,7 @@ static func poner(contenedor: Node, p_vp: SubViewport) -> void:
 	var v := VigiaCalidad.new()
 	v.vp = p_vp
 	contenedor.add_child(v)
+	ProcesoVisible.atar(v, contenedor as CanvasItem)  # #228: con la vista 3D oculta no mide
 
 
 func _process(delta: float) -> void:

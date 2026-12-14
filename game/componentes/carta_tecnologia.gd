@@ -17,6 +17,7 @@ var _recargando := false
 
 static func crear(motor: MotorTurno, p_id: String, n: int = 1, elegida: bool = false) -> CartaTecnologia:
 	var c := CartaTecnologia.new()
+	ProcesoVisible.atar(c)  # #228: en la pila oculta no late
 	c.id = p_id
 	c.name = "CartaTec_" + p_id
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
