@@ -24,28 +24,28 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("evolucion_personaje", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("evolucion_personaje", {})
 	return _cfg_c
 
 
 func _ext() -> Dictionary:
-	return m.estado.extra.get("evolucion", {})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("evolucion", {})
 
 
 func _asegurar() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("evolucion"):
 		_m.estado.extra["evolucion"] = {"exp": {}, "crisis": {}, "esc": {}, "rev": 0, "ult_rev": 0, "en_crisis": false, "gastada": 0, "cambio": 0}
 	return _m.estado.extra["evolucion"]
 
 
 func _activa() -> bool:
-	return not _cfg().is_empty() and m.mod.personaje.activo()
+	return not _cfg().is_empty() and (_ref.get_ref() as MotorTurno).mod.personaje.activo()
 
 
 func experiencia() -> int:
 	## Experiencia ganada en toda la carrera (gobiernos completos + hechos de cada gobierno, con tope por gobierno). 0 sin personaje propio.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _activa():
 		return 0
 	var suma := 0
@@ -65,7 +65,7 @@ func disponible() -> int:
 
 func exp_gobierno() -> int:
 	## Experiencia del gobierno en curso según lo vivido hasta ahora (acotada a tope_por_gobierno).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if not _activa() or _m.estado.etapa != "gobierno":
 		return 0
@@ -79,7 +79,7 @@ func exp_gobierno() -> int:
 
 func semanas_sin_tropiezo() -> int:
 	## Semanas de la carrera desde que salió a la luz el último esqueleto (o desde el inicio).
-	return m.eventos.semana_abs() - int(_ext().get("ult_rev", 0))
+	return (_ref.get_ref() as MotorTurno).eventos.semana_abs() - int(_ext().get("ult_rev", 0))
 
 
 func madurado() -> bool:
@@ -94,7 +94,7 @@ func factor_contra() -> float:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: anota crisis superadas, escándalos sobrevividos y la experiencia del gobierno en curso.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _activa() or _m.estado.etapa != "gobierno":
 		return
 	var clave := str(_m.estado.ciclo)
@@ -119,7 +119,7 @@ func amanecer() -> void:
 
 func verificar_cambio(nuevo: String) -> Dictionary:
 	## ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _activa() or _m.estado.etapa == "gobierno":
 		return {"ok": false, "razon": "evo_solo_entre_gobiernos"}
 	if not _m.catalogo_leyes["personaje"]["estilos"].has(nuevo) or nuevo == _m.mod.personaje.estilo():
@@ -136,13 +136,13 @@ func cambiar_estilo(nuevo: String) -> Dictionary:
 	var v := verificar_cambio(nuevo)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "evolucion", "accion": "estilo", "a": nuevo, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "evolucion", "accion": "estilo", "a": nuevo, "b": ""})
 	_aplicar(nuevo)
 	return {"ok": true}
 
 
 func _aplicar(nuevo: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _asegurar()
 	st["gastada"] = int(st["gastada"]) + int(_cfg()["costo_cambio_estilo_exp"])
 	st["cambio"] = _m.estado.ciclo

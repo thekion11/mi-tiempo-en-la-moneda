@@ -23,12 +23,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("voceria", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("voceria", {})
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("voceria", {"sem": -1000, "tipo": "", "racha": 0})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("voceria", {"sem": -1000, "tipo": "", "racha": 0})
 
 
 func tipo(id: String) -> Dictionary:
@@ -41,19 +41,19 @@ func tipo(id: String) -> Dictionary:
 
 ## Verdadero si ya se usó la vocería en la semana actual (una por semana).
 func usada_esta_semana() -> bool:
-	return int(_st()["sem"]) == m.eventos.semana_abs()
+	return int(_st()["sem"]) == (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 
 
 func hay_logro() -> bool:
 	## ¿Hay algo que defender? Una promesa cumplida o una obra terminada.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	return e.promesas_pendientes().size() < e.promesas_campana.size() or not e.obras_terminadas.is_empty()
 
 
 func rendimiento(id: String) -> float:
 	## Multiplicador por repetir: 1 la primera vez, decaimiento^n si se repite n semanas seguidas.
 	var st := _st()
-	var n := int(st["racha"]) if String(st["tipo"]) == id and m.eventos.semana_abs() - int(st["sem"]) <= 1 else 0
+	var n := int(st["racha"]) if String(st["tipo"]) == id and (_ref.get_ref() as MotorTurno).eventos.semana_abs() - int(st["sem"]) <= 1 else 0
 	return pow(float(_cfg()["decaimiento"]), n)
 
 
@@ -61,14 +61,14 @@ func riesgo(id: String) -> float:
 	## Probabilidad de que salga mal ahora.
 	var t := tipo(id)
 	var r := float(t["riesgo"])
-	if m.estado.ind("aprobacion") < float(_cfg()["umbral_credibilidad"]):
+	if (_ref.get_ref() as MotorTurno).estado.ind("aprobacion") < float(_cfg()["umbral_credibilidad"]):
 		r += float(_cfg()["riesgo_extra_baja_credibilidad"])
 	return clampf(r, 0.0, 1.0)
 
 
 func verificar(id: String) -> Dictionary:
 	## ¿Se puede usar la vocería de tipo `id` ahora? {ok, costo, efecto, riesgo} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var t := tipo(id)
 	if t.is_empty():
 		return {"ok": false, "razon": "voceria_invalida"}
@@ -88,12 +88,12 @@ func usar(id: String) -> Dictionary:
 	var v := verificar(id)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "voceria", "accion": id, "a": "", "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "voceria", "accion": id, "a": "", "b": ""})
 	return _ejecutar(id, v)
 
 
 func _ejecutar(id: String, v: Dictionary) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var sem := _m.eventos.semana_abs()
 	var st := _st()

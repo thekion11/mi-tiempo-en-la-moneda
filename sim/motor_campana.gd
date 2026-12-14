@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["campana_activa"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["campana_activa"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
 	## Estado de la campaña en curso (solo lectura: se escribe al actuar; cada campaña parte con su presupuesto completo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("campana", {})
 	if int(st.get("ciclo", -1)) == _m.estado.ciclo:
 		return st
@@ -50,7 +50,7 @@ func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
 
 func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
 	## ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "campana" or _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "camp_fuera_de_etapa"}
 	var s: Dictionary = _cfg()["spot"]
@@ -69,7 +69,7 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 
 func verificar_terreno(accion: String, region: String) -> Dictionary:
 	## ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "campana" or _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "camp_fuera_de_etapa"}
 	var a := Datos.por_id(_cfg()["terreno"], accion)
@@ -84,7 +84,7 @@ func verificar_terreno(accion: String, region: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array, escala: float, region: String) -> Array:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var hechos: Array = []
 	for ef in efectos:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * escala}
@@ -98,7 +98,7 @@ func _aplicar(efectos: Array, escala: float, region: String) -> Array:
 func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
 	## Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
 	## Se registra en el guardado. {ok, coherencia, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_spot(apertura, mensaje, cierre)
 	if not bool(v["ok"]):
 		return v
@@ -123,7 +123,7 @@ func terreno(accion: String, region: String) -> Dictionary:
 	var v := verificar_terreno(accion, region)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var a := Datos.por_id(_cfg()["terreno"], accion)
 	var st := _st()
 	e.registrar_entrada("camp", {"accion": accion, "a": region, "b": "", "c": ""})
@@ -145,7 +145,7 @@ func reproducir(ent: Dictionary) -> void:
 
 func vista() -> Dictionary:
 	## Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	return {"fondo": float(st["fondo"]), "spots_restantes": maxi(0, int(_cfg()["spot"]["max_por_campana"]) - int(st["spots"])),
 			"spot_esta_semana": int(st["usos"].get("spot", -1)) == _m.estado.turno_actual, "terreno_esta_semana": int(st["usos"].get("terreno", -1)) == _m.estado.turno_actual}

@@ -23,13 +23,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["mundo"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["mundo"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
 	## Estado del mundo (solo lectura: se escribe al actuar).
-	return m.estado.extra.get("mundo", {"rel": {}, "ultima": -1000, "visitas": 0})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("mundo", {"rel": {}, "ultima": -1000, "visitas": 0})
 
 
 func pais(iso: String) -> Dictionary:
@@ -47,7 +47,7 @@ func relacion(iso: String) -> float:
 		return 0.0
 	var cfg := _cfg()
 	var base := float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(p["grupo_onu"])]))
-	return clampf(m.eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)), 0.0, 100.0)
+	return clampf((_ref.get_ref() as MotorTurno).eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)), 0.0, 100.0)
 
 
 func tramo(valor: float) -> String:
@@ -87,13 +87,13 @@ func prob_exito(iso: String, objetivo: String) -> float:
 
 func semanas_para_visita() -> int:
 	## Semanas que faltan para poder hacer otra visita de Estado (0 = ya se puede).
-	var pasadas := m.eventos.semana_abs() - int(_st()["ultima"])
+	var pasadas := (_ref.get_ref() as MotorTurno).eventos.semana_abs() - int(_st()["ultima"])
 	return 0 if pasadas < 0 else maxi(0, int(_cfg()["visita"]["semanas_entre_visitas"]) - pasadas)  # si el contador de semanas retrocediera, la espera se da por cumplida
 
 
 func verificar_visita(iso: String, objetivo: String) -> Dictionary:
 	## ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var v: Dictionary = _cfg()["visita"]
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "mundo_fuera_de_etapa"}
@@ -111,7 +111,7 @@ func verificar_visita(iso: String, objetivo: String) -> Dictionary:
 func visitar(iso: String, objetivo: String) -> Dictionary:
 	## Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
 	## Se registra en el guardado. {ok, exito, efectos, relacion, texto} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_visita(iso, objetivo)
 	if not bool(v["ok"]):
 		return v
@@ -144,13 +144,13 @@ func sumar_relacion(iso: String, delta: float) -> void:
 		return
 	var st: Dictionary = _st().duplicate(true)
 	st["rel"][iso] = float(st["rel"].get(iso, 0.0)) + delta
-	m.estado.extra["mundo"] = st
+	(_ref.get_ref() as MotorTurno).estado.extra["mundo"] = st
 
 
 func jugar_exterior(idx: int, iso: String) -> Dictionary:
 	## §EE (dueño, 8-dic-2026: «3 a»): carta de relaciones exteriores arrastrada sobre un país del mapa: se juega como siempre y su
 	## efecto en la relación va a ese país. Solo cartas con «exterior». La entrada «destino» va DESPUÉS de la jugada en el guardado.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	if idx < 0 or idx >= e.mano.size() or not (e.mano[idx] as Dictionary).has("exterior"):
 		return {"ok": false, "razon": "mundo_carta_no_exterior"}
@@ -167,7 +167,7 @@ func jugar_exterior(idx: int, iso: String) -> Dictionary:
 
 func _destino(iso: String, id: String) -> void:
 	## Marca el país en la última jugada de esa carta (registro de acciones), que lee MotorEventos.gestiones_exteriores.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var reg := _m.estado.registro_acciones
 	for i in range(reg.size() - 1, -1, -1):
 		if String(reg[i]["tipo"]) == "carta" and String(reg[i]["detalle"]["id"]) == id:

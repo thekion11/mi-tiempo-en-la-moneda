@@ -25,13 +25,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["asesores"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["asesores"]
 	return _cfg_c
 
 
 func contratar(id: String) -> Dictionary:
 	## Contrata un asesor (hay un máximo de asesores); devuelve {ok, razon}.
-	var est := m.estado
+	var est := (_ref.get_ref() as MotorTurno).estado
 	if est.etapa != "campana" and est.etapa != "gobierno":
 		return {"ok": false, "razon": "partida_terminada"}
 	if not asesores.has(id):
@@ -48,7 +48,7 @@ func contratar(id: String) -> Dictionary:
 
 func despedir(id: String) -> Dictionary:
 	## Despide a un asesor; devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if not _m.estado.asesores.has(id):
 		return {"ok": false, "razon": "no_contratado"}
 	_m.estado.registrar_entrada("asesor", {"accion": "despedir", "id": id})
@@ -59,7 +59,7 @@ func despedir(id: String) -> Dictionary:
 
 func afinidad(id: String) -> float:
 	## 1 = misma ideología que el partido; 0 = distancia mayor o igual a `distancia_max` (ejes eco/inst de data/ideologia.json).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var ide: Dictionary = asesores[id]["ideologia"]
 	var dist := Vector2(float(ide["eco"]) - float(_m.estado.partido.get("eje_eco", 0.0)), float(ide["inst"]) - float(_m.estado.partido.get("eje_inst", 0.0))).length()
 	return clampf(1.0 - dist / float(_cfg()["distancia_max"]), 0.0, 1.0)
@@ -72,12 +72,12 @@ func _factor(id: String, _ef: Dictionary, positivo: bool) -> float:
 
 func movimientos_extra() -> int:
 	## Movimientos adicionales por turno que dan los asesores contratados.
-	return m.estado.asesores.size() * int(_cfg()["movimientos_extra"])
+	return (_ref.get_ref() as MotorTurno).estado.asesores.size() * int(_cfg()["movimientos_extra"])
 
 
 func mult_categoria(categoria: String) -> float:
 	## Multiplicador de efecto para una categoría de cartas según los asesores (bueno o malo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var mult := 1.0
 	for id in _m.estado.asesores:
 		for clave in _CLAVES_EFECTO:
@@ -92,7 +92,7 @@ const _CLAVES_EFECTO: Array[String] = ["efecto_positivo", "efecto_negativo"]
 
 func efectos_amanecer() -> void:
 	## Efectos de indicador de los asesores, una vez por turno de gobierno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for id in _m.estado.asesores:
 		for clave in ["efecto_positivo", "efecto_negativo"]:
 			var ef: Dictionary = asesores[id][clave]

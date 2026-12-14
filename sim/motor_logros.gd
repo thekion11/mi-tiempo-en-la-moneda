@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("logros", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("logros", {})
 	return _cfg_c
 
 
 func desbloqueados() -> Dictionary:
 	## {id: semana absoluta en que se desbloqueó}.
-	return m.estado.extra.get("logros", {})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("logros", {})
 
 
 func catalogo() -> Array:
@@ -42,7 +42,7 @@ func catalogo() -> Array:
 
 func bono_semanal() -> float:
 	## Aprobación que suman los logros cada semana (0 en una partida con trucos).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.mod.trucos.con_trucos():
 		return 0.0
 	var ya := desbloqueados()
@@ -100,7 +100,7 @@ func revisar() -> Array[String]:
 	var nuevos: Array[String] = []
 	if _cfg().is_empty() or m.estado.etapa != "gobierno" or m.mod.trucos.con_trucos():
 		return nuevos
-	var _m := m  # una sola resolución de la referencia débil
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil
 	var e := _m.estado
 	var ya := desbloqueados()
 	var d: Dictionary = {}  # copia solo si algo se desbloquea
@@ -173,7 +173,7 @@ func _cumple_i(i: int, e: EstadoSimulacion) -> bool:
 
 func amanecer() -> void:
 	## Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
 	revisar()

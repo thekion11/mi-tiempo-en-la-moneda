@@ -26,12 +26,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["ley_presupuestos"]["debate"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["ley_presupuestos"]["debate"]
 	return _cfg_c
 
 
 func _anios() -> Dictionary:
-	return m.estado.extra.get("lpd", {"anios": {}})["anios"]
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("lpd", {"anios": {}})["anios"]
 
 
 func registro(anio: int) -> Dictionary:
@@ -47,14 +47,14 @@ func abierto(anio: int) -> bool:
 
 func actual() -> Dictionary:
 	## Debate abierto de la ventana en curso, o {}.
-	var v := m.mod.ley_presupuestos.ventana()
+	var v := (_ref.get_ref() as MotorTurno).mod.ley_presupuestos.ventana()
 	return registro(int(v["anio"])) if bool(v["abierta"]) and abierto(int(v["anio"])) else {}
 
 
 func reparto_de(modo: String, orientacion: String) -> Dictionary:
 	## Reparto inicial (partida -> % del gasto, suma 100) de un modo: «automatico» sigue la orientación; «recomendado» parte de la base y suma
 	## el bono a cada partida cuyo ministro piensa como tu partido (lo descuenta del resto); «manual» parte de la base.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var res := {}
 	if modo == "automatico":
@@ -78,7 +78,7 @@ func reparto_de(modo: String, orientacion: String) -> Dictionary:
 
 func demanda(anio: int, semana: int) -> Dictionary:
 	## Demanda del debate de esa semana: {id, partida, nombre, texto, titular, ceder, mantener}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var h := Huella.fnv32("%d:%d:%d:%d:lpd" % [_m.estado.semilla, _m.estado.ciclo, anio, semana])
 	var d: Dictionary = (c["demandas"][h % (c["demandas"] as Array).size()] as Dictionary).duplicate(true)
@@ -97,7 +97,7 @@ func demanda(anio: int, semana: int) -> Dictionary:
 
 func demanda_pendiente() -> Dictionary:
 	## Demanda de esta semana aún sin responder, o {}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var r := actual()
 	var sem := _m.eventos.semana_abs()
 	if r.is_empty() or (r["resp"] as Dictionary).has(str(sem)):
@@ -107,7 +107,7 @@ func demanda_pendiente() -> Dictionary:
 
 func prob_aprobacion() -> float:
 	## Probabilidad de despacho (la cámara más difícil) con el apoyo ganado hasta ahora (para la interfaz).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var r := actual()
 	var p := _m.legal.prob_aprobacion(_m.estado, String(_m.catalogo_leyes["ley_presupuestos"]["tipo_ley"]), -float(r.get("apoyo", 0.0)))
 	return minf(float(p["senado"]), float(p["camara"]))
@@ -117,7 +117,7 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 	## ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ceder, mantener, votar.
 	var c := _cfg()
 	if accion == "abrir":
-		var v := m.mod.ley_presupuestos.verificar(a)
+		var v := (_ref.get_ref() as MotorTurno).mod.ley_presupuestos.verificar(a)
 		if not bool(v["ok"]):
 			return v
 		if not MODOS.has(b):
@@ -142,7 +142,7 @@ func decidir(accion: String, a: String = "", b: String = "") -> Dictionary:
 	var v := verificar(accion, a, b)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "lpd", "accion": accion, "a": a, "b": b})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "lpd", "accion": accion, "a": a, "b": b})
 	return _aplicar(accion, a, b)
 
 
@@ -153,7 +153,7 @@ func reproducir(ent: Dictionary) -> void:
 
 
 func _guardar(anio: int, r: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("lpd"):
 		_m.estado.extra["lpd"] = {"anios": {}}
 	_m.estado.extra["lpd"]["anios"][str(anio)] = r
@@ -176,7 +176,7 @@ func _mayor(r: Dictionary, salvo: String) -> String:
 
 
 func _efectos(lista: Array, factor: float) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in lista:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * factor}
 		if String(ef["ind"]) == "aprobacion":
@@ -185,7 +185,7 @@ func _efectos(lista: Array, factor: float) -> void:
 
 
 func _aplicar(accion: String, a: String, b: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var anio := int(_m.mod.ley_presupuestos.ventana()["anio"])
 	if accion == "abrir":
@@ -215,7 +215,7 @@ func _aplicar(accion: String, a: String, b: String) -> Dictionary:
 
 
 func _votar(anio: int) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var r: Dictionary = registro(anio).duplicate(true)
 	r["votada"] = true
@@ -228,7 +228,7 @@ func _votar(anio: int) -> Dictionary:
 
 func amanecer() -> void:
 	## Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("lpd") or _m.estado.etapa != "gobierno":
 		return
 	var v := _m.mod.ley_presupuestos.ventana()

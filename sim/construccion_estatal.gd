@@ -17,7 +17,7 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Configuración ({} si los datos no la traen).
-	return m.catalogo_leyes.get("empresas_estado", {}).get("obras", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("obras", {})
 
 
 func bono() -> Dictionary:
@@ -25,7 +25,7 @@ func bono() -> Dictionary:
 	## Solo cuentan las creadas en la partida (el catálogo real no trae constructoras): se leen directo del estado, sin armar la lista de empresas.
 	var c := cfg()
 	var r := {"velocidad": 0.0, "calidad": 0.0, "obras_extra": 0, "empresas": []}
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var st: Dictionary = _m.estado.extra.get("empresas_prop", {})
 	var creadas: Dictionary = st.get("creadas", {})
 	if c.is_empty() or creadas.is_empty():
@@ -50,11 +50,11 @@ func bono() -> Dictionary:
 
 func bono_obras() -> Dictionary:
 	## Lo que MotorObras usa al avanzar las obras (solo en gobierno): {velocidad, calidad}.
-	return bono() if m != null and m.estado.etapa == "gobierno" else {}
+	return bono() if m != null and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else {}
 
 
 func obras_extra() -> int:
 	## Obras simultáneas adicionales sin recargo de riesgo (0 fuera del gobierno).
-	if m.estado.etapa != "gobierno":
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return 0
 	return int(bono()["obras_extra"])

@@ -19,11 +19,11 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Configuración de la cola ({} si los datos no la traen).
-	return m.catalogo_leyes.get("empresas_estado", {}).get("cola", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("cola", {})
 
 
 func _st() -> Dictionary:
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if not e.extra.has("cola_empresas"):
 		e.extra["cola_empresas"] = {}
 	return e.extra["cola_empresas"]
@@ -45,7 +45,7 @@ func total() -> int:
 func verificar_encolar(id: String, accion: String, _b: String) -> Dictionary:
 	## ¿Se puede poner `accion` (con parámetro `b`) en la cola de la empresa `id`? {ok} o {ok:false, razon}.
 	var c := cfg()
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	if c.is_empty() or not (accion in c["acciones"]):
 		return {"ok": false, "razon": "empresa_parametro"}
 	if _m.estado.etapa != "gobierno":
@@ -65,7 +65,7 @@ func encolar(id: String, accion: String, b: String = "") -> Dictionary:
 	var v := verificar_encolar(id, accion, b)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "empresas", "accion": "encolar", "a": id, "b": accion + "|" + b})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "empresas", "accion": "encolar", "a": id, "b": accion + "|" + b})
 	return {"ok": true, "texto": _poner(id, accion, b)}
 
 
@@ -74,7 +74,7 @@ func quitar(id: String, k: int) -> Dictionary:
 	var q: Array = _st().get(id, [])
 	if k < 0 or k >= q.size():
 		return {"ok": false, "razon": "empresa_parametro"}
-	m.estado.registrar_entrada("ext", {"modulo": "empresas", "accion": "desencolar", "a": id, "b": str(k)})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "empresas", "accion": "desencolar", "a": id, "b": str(k)})
 	_sacar(id, k)
 	return {"ok": true, "texto": "Decisión quitada de la cola."}
 
@@ -97,7 +97,7 @@ func _poner(id: String, accion: String, b: String) -> String:
 	var st := _st()
 	if not st.has(id):
 		st[id] = []
-	(st[id] as Array).append({"accion": accion, "b": b, "desde": m.estado.turno_actual})
+	(st[id] as Array).append({"accion": accion, "b": b, "desde": (_ref.get_ref() as MotorTurno).estado.turno_actual})
 	return "En cola: %s (%d en espera)." % [nombre_accion(accion, b), (st[id] as Array).size()]
 
 
@@ -113,7 +113,7 @@ func _sacar(id: String, k: int) -> void:
 func amanecer() -> void:
 	## Al amanecer de cada semana de gobierno: ejecuta la primera decisión de cada cola si ya se puede; descarta las que esperaron demasiado.
 	ultimos.clear()
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno" or _st().is_empty():
 		return

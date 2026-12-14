@@ -23,7 +23,7 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["actores"].get("consecuencias", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["actores"].get("consecuencias", {})
 	return _cfg_c
 
 
@@ -46,7 +46,7 @@ func consecuencias() -> Array[Dictionary]:
 
 func _llenar() -> void:
 	## Recalcula la caché solo si cambiaron las decisiones (amanecer la recorre sin copiarla).
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var lista := _m.eventos.relaciones_memo()  # misma lista (el mismo objeto) mientras no cambien las decisiones (§EX)
 	if _hay_cache and is_same(lista, _lista_cache):
 		return
@@ -89,7 +89,7 @@ func estado_de(id: String) -> String:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: aplica la ayuda o el estorbo de cada institución aliada u hostil, con su causa en los motivos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_llenar()  # llena la caché si cambiaron las decisiones; se recorre sin copiarla
 	for x in _cache:
 		if float(x["delta"]) != 0.0:

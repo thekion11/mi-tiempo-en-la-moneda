@@ -22,12 +22,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("consultas_ministros", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("consultas_ministros", {})
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("consultas", {"resp": {}, "leal": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("consultas", {"resp": {}, "leal": {}})
 
 
 func opcion(id: String) -> Dictionary:
@@ -44,7 +44,7 @@ func _inicio(sem: int) -> int:
 
 func ministro_de(inicio: int) -> String:
 	## Id del ministro que consulta en el periodo que empieza en la semana `inicio` ("" sin gabinete).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var g: Array[String] = _m.estado.gabinete.duplicate()
 	if g.is_empty():
 		return ""
@@ -54,7 +54,7 @@ func ministro_de(inicio: int) -> String:
 
 func pendiente() -> Dictionary:
 	## Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return {}
 	var sem := _m.eventos.semana_abs()
@@ -81,12 +81,12 @@ func responder(id: String) -> Dictionary:
 		return {"ok": false, "razon": "consulta_sin_pendiente"}
 	if opcion(id).is_empty():
 		return {"ok": false, "razon": "consulta_invalida"}
-	m.estado.registrar_entrada("ext", {"modulo": "consultas", "accion": id, "a": "", "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "consultas", "accion": id, "a": "", "b": ""})
 	return _aplicar(p, id)
 
 
 func _aplicar(p: Dictionary, id: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var o := opcion(id)
 	if not _m.estado.extra.has("consultas"):
 		_m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
@@ -109,7 +109,7 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 
 func amanecer() -> void:
 	## Si la consulta del periodo venció sin respuesta, cuenta como posponer.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return
 	var sem := _m.eventos.semana_abs()

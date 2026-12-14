@@ -22,7 +22,7 @@ func cargar(lista: Array) -> void:
 
 
 func amanecer() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Paso 1 del turno: renueva delegaciones y movimientos internos, y abre las cartas cuya ventana de año comienza.
 	var e := _m.estado
 	e.delegadas_turno = 0
@@ -35,7 +35,7 @@ func amanecer() -> void:
 
 func bono_aprobacion() -> int:
 	## DISENO_V2 §11: movimientos extra por cada umbral de aprobación superado (tramos en leyes.json › bono_movimientos).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var total := 0
 	var apr := float(_m.estado.indicadores.get("aprobacion", 0.0))
 	for t in _m.catalogo_leyes["bono_movimientos"]["tramos"]:
@@ -48,7 +48,7 @@ func bono_aprobacion() -> int:
 
 
 func fijar_movimientos() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 	var e := _m.estado
 	e.bono_mov = {"aprobacion": bono_aprobacion() if e.etapa == "gobierno" else 0, "asesores": _m.equipo.movimientos_extra()}
@@ -65,7 +65,7 @@ func fijar_movimientos() -> void:
 func ahorro_movimientos() -> Dictionary:
 	## Salida para la UI (solo lectura): {disponibles, ingreso, tope, tope_efectivo, se_guardan, se_pierden}. `ingreso` = base + bono + asesores de esta semana;
 	## `tope` es el del ahorro (mano.tope_ahorro) y `tope_efectivo` = max(tope, ingreso); lo que sobra al cerrar la semana se guarda hasta ese tope.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
 	var tope := int(_m.catalogo_leyes["mano"]["tope_ahorro"])
@@ -74,7 +74,7 @@ func ahorro_movimientos() -> Dictionary:
 
 
 func _cobrar(costo: int) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno"}
 	if costo > _m.estado.internos_actual:
@@ -92,7 +92,7 @@ func metas_disponibles() -> Array[Dictionary]:
 
 
 func _motivo_meta(meta: Dictionary) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if _m.estado.metas_cumplidas.has(String(meta["id"])):
 		return "meta_cumplida"
 	if not _m.gabinete.categoria_activa(String(meta["sector"])):
@@ -104,7 +104,7 @@ func _motivo_meta(meta: Dictionary) -> String:
 
 func buscar_meta(meta_id: String) -> Dictionary:
 	## Movimiento interno: cumple una meta (aplica sus efectos y desbloquea cartas); devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if not metas.has(meta_id):
 		return {"ok": false, "razon": "meta_inexistente"}
 	var meta: Dictionary = metas[meta_id]
@@ -127,7 +127,7 @@ func buscar_meta(meta_id: String) -> Dictionary:
 
 func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	## Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var cfg: Dictionary = _m.catalogo_leyes["movimientos_internos"]["ajustar_sector"]
 	if direccion != 1 and direccion != -1:
 		return {"ok": false, "razon": "direccion_invalida"}
@@ -151,7 +151,7 @@ func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 
 func reducir_errores() -> Dictionary:
 	## Movimiento interno: baja el riesgo de ejecución; devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var cfg: Dictionary = _m.catalogo_leyes["movimientos_internos"]["reducir_errores"]
 	var cobro := _cobrar(int(cfg["costo"]))
 	if not bool(cobro["ok"]):
@@ -167,7 +167,7 @@ func reducir_errores() -> Dictionary:
 
 func acelerar_proyecto(idx: int) -> Dictionary:
 	## Movimiento interno: adelanta la obra en curso indicada; devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var cfg: Dictionary = _m.catalogo_leyes["movimientos_internos"]["acelerar_proyecto"]
 	if idx < 0 or idx >= _m.estado.obras_en_curso.size():
 		return {"ok": false, "razon": "indice_invalido"}

@@ -83,17 +83,17 @@ func proyecto(pid: String) -> Dictionary:
 
 func estado_de(pid: String) -> Dictionary:
 	## Lectura sin efectos: un proyecto sin trámite devuelve su etapa inicial sin tocar el estado de la partida.
-	return m.estado.sectra.get(pid, {"etapa": int(_por_id[pid]["etapa_ini"]), "hasta": 0})
+	return (_ref.get_ref() as MotorTurno).estado.sectra.get(pid, {"etapa": int(_por_id[pid]["etapa_ini"]), "hasta": 0})
 
 
 func musd(p: Dictionary) -> float:
 	## Inversión del proyecto en millones de dólares (ilustrativo).
-	return float(p["inversion_uf"]) * float(m.catalogo_leyes["sectra"]["uf_en_usd"]) / 1.0e6
+	return float(p["inversion_uf"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["sectra"]["uf_en_usd"]) / 1.0e6
 
 
 func en_curso() -> int:
 	## Cantidad de proyectos SECTRA en trámite.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var n := 0
 	for k in _m.estado.sectra.keys():
 		if int(_m.estado.sectra[k]["hasta"]) > 0:
@@ -103,7 +103,7 @@ func en_curso() -> int:
 
 func impulsar(pid: String) -> Dictionary:
 	## Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if _m.estado.etapa != "gobierno" or not existe(pid):
 		return {"ok": false, "razon": "proyecto_no_disponible"}
 	var st := estado_de(pid)
@@ -125,7 +125,7 @@ func impulsar(pid: String) -> Dictionary:
 
 
 func avanzar() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
 	var claves: Array = _m.estado.sectra.keys()
@@ -141,7 +141,7 @@ func avanzar() -> void:
 
 
 func _iniciar_ejecucion(pid: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var p: Dictionary = _por_id[pid]
 	var cfg: Dictionary = _m.catalogo_leyes["sectra"]
 	var mm := musd(p)

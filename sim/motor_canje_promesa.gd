@@ -19,13 +19,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("internos_promesas", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("internos_promesas", {})
 	return _cfg_c
 
 
 func usados() -> int:
 	## Canjes hechos en el mandato actual (el contador se reinicia con cada periodo de la carrera).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("canje_promesa", {})
 	return int(st.get("usados", 0)) if int(st.get("ciclo", -1)) == _m.estado.ciclo else 0
 
@@ -36,7 +36,7 @@ func restantes() -> int:
 
 
 func _en_mano(carta_id: String) -> bool:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for c in _m.estado.mano:
 		if String(c["id"]) == carta_id:
 			return true
@@ -45,7 +45,7 @@ func _en_mano(carta_id: String) -> bool:
 
 func motivo_promesa(carta_id: String) -> String:
 	## "" si la promesa de esa carta se puede empujar con un canje; si no, la razón (texto en game/componentes/razones.gd).
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var pendiente := _m.estado.promesas_pendientes().any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == carta_id)
 	if not pendiente:
 		return "canje_promesa_no_pendiente"
@@ -63,7 +63,7 @@ func motivo_promesa(carta_id: String) -> String:
 
 func promesas() -> Array[Dictionary]:
 	## Salida para la UI: promesas pendientes (sin repetir carta) con {carta_id, titulo, motivo}; motivo "" = se puede canjear.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var vistas := {}
 	for p in _m.estado.promesas_pendientes():
@@ -78,7 +78,7 @@ func promesas() -> Array[Dictionary]:
 func verificar(idx: int, carta_id: String, pago: String) -> Dictionary:
 	## ¿Se puede canjear la carta `idx` de la mano por la de la promesa `carta_id`, pagando con `pago` ("capital" o id de un aliado)?
 	## {ok, costo} o {ok:false, razon}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var cfg := _cfg()
 	if cfg.is_empty():
 		return {"ok": false, "razon": "canje_invalido"}
@@ -110,7 +110,7 @@ func canjear(idx: int, carta_id: String, pago: String) -> Dictionary:
 	var v := verificar(idx, carta_id, pago)
 	if not bool(v["ok"]):
 		return v
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var e := _m.estado
 	var cfg := _cfg()
 	e.registrar_entrada("canje_promesa", {"idx": idx, "carta": carta_id, "pago": pago})

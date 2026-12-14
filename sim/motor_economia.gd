@@ -33,12 +33,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["economia"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["economia"]
 	return _cfg_c
 
 
 func _asegurar() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	if not e.economia.has("valores"):
 		var v := {}
@@ -106,7 +106,7 @@ func choque_evento(evento_id: String) -> void:
 func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rq: Variant = carta.get("requisitos", null)
 	if rq != null and (rq as Dictionary).get("ley", null) != null:
 		var suma := 0.0
@@ -144,7 +144,7 @@ func _preparar() -> void:
 func amanecer() -> void:
 	## Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 	## cada `semanas_informe` guarda un punto de la serie; en gobierno, la economía mueve la aprobación y la caja fiscal dentro de sus topes.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _ids.is_empty():
 		_preparar()
 	var cfg := _cfg()
@@ -199,7 +199,7 @@ func recaudacion_semanal() -> float:
 	## §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
 	## por la actividad: crecimiento y consumo sobre su media la suben, bajo su media la bajan (economia › recaudacion).
 	var r: Dictionary = _cfg()["recaudacion"]
-	var base := float(m.estado.economia.get("leyes_fiscales", 0.0)) * float(r["fraccion_semanal"])
+	var base := float((_ref.get_ref() as MotorTurno).estado.economia.get("leyes_fiscales", 0.0)) * float(r["fraccion_semanal"])
 	if base <= 0.0:
 		return 0.0
 	var v := _asegurar()
@@ -209,7 +209,7 @@ func recaudacion_semanal() -> float:
 
 func toca_informe() -> bool:
 	## ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_asegurar()
 	var serie: Array = _m.estado.economia["serie"]
 	return serie.size() > 1 and int(serie.back()["semana"]) == int(_m.estado.economia["semana"])
@@ -232,7 +232,7 @@ static func _proyectar(ind: Dictionary, x: float, base: float, semanas: int) -> 
 func informe(diferir: bool = false) -> Dictionary:
 	## Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
 	## proy_max, bueno_si_sube}], tasa: {valor, anterior, decision}, comunicado, serie}. `anterior` es el informe previo (o el inicio).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := _asegurar()
 	var serie: Array = _m.estado.economia["serie"]
 	var previo: Dictionary = serie[serie.size() - 2]["valores"] if toca_informe() else serie.back()["valores"]

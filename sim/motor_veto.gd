@@ -23,16 +23,16 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("veto", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("veto", {})
 	return _cfg_c
 
 
 func _res() -> Dictionary:
-	return m.estado.extra.get("veto", {"res": {}})["res"]
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("veto", {"res": {}})["res"]
 
 
 func _semana_gob() -> int:
-	return m.estado.turno_actual
+	return (_ref.get_ref() as MotorTurno).estado.turno_actual
 
 
 func _inicio(sem: int) -> int:
@@ -43,14 +43,14 @@ func _inicio(sem: int) -> int:
 
 func mocion_de(inicio: int) -> Dictionary:
 	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var lista: Array = _cfg()["mociones"]
 	return lista[Huella.fnv32("%d:%d:%d:mocion" % [_m.estado.semilla, _m.estado.ciclo, inicio]) % lista.size()]
 
 
 func pendiente() -> Dictionary:
 	## Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return {}
 	var sem := _semana_gob()
 	var ini := _inicio(sem)
@@ -62,7 +62,7 @@ func pendiente() -> Dictionary:
 func prob_insistencia() -> float:
 	## Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
 	var c := _cfg()
-	var p := float(c["prob_insistencia_base"]) + float(c["prob_insistencia_por_aprobacion"]) * (50.0 - m.estado.ind("aprobacion"))
+	var p := float(c["prob_insistencia_base"]) + float(c["prob_insistencia_por_aprobacion"]) * (50.0 - (_ref.get_ref() as MotorTurno).estado.ind("aprobacion"))
 	return clampf(p, float(c["prob_insistencia_min"]), float(c["prob_insistencia_max"]))
 
 
@@ -70,7 +70,7 @@ func verificar_veto() -> Dictionary:
 	## ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 	if pendiente().is_empty():
 		return {"ok": false, "razon": "veto_sin_mocion"}
-	if m.estado.ind("capital") < float(_cfg()["costo_capital_veto"]):
+	if (_ref.get_ref() as MotorTurno).estado.ind("capital") < float(_cfg()["costo_capital_veto"]):
 		return {"ok": false, "razon": "veto_sin_capital"}
 	return {"ok": true}
 
@@ -86,12 +86,12 @@ func decidir(accion: String) -> Dictionary:
 		var v := verificar_veto()
 		if not bool(v["ok"]):
 			return v
-	m.estado.registrar_entrada("ext", {"modulo": "veto", "accion": accion, "a": "", "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "veto", "accion": accion, "a": "", "b": ""})
 	return {"ok": true, "resultado": _aplicar(p, accion)}
 
 
 func _efectos(mo: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in mo["efectos"]:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
@@ -100,7 +100,7 @@ func _efectos(mo: Dictionary) -> void:
 
 
 func _aplicar(p: Dictionary, accion: String) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var mo: Dictionary = p["mocion"]
 	var resultado := "promulgada" if accion == "promulgar" else ("tacita" if accion == "tacita" else "vetada")
@@ -122,7 +122,7 @@ func _aplicar(p: Dictionary, accion: String) -> String:
 
 func amanecer() -> void:
 	## Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return
 	var sem := _semana_gob()
 	var ini := _inicio(sem)

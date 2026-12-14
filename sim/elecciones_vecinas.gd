@@ -18,27 +18,27 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["elecciones_vecinas"]
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes["elecciones_vecinas"]
 
 
 func _dia(el: Dictionary) -> int:
 	## Día de la carrera (0 = inicio del primer mandato) en que se vota.
 	var id := String(el["id"])
 	if not _dias.has(id):
-		var base := Time.get_unix_time_from_datetime_string(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
+		var base := Time.get_unix_time_from_datetime_string(String((_ref.get_ref() as MotorTurno).catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
 		_dias[id] = int((Time.get_unix_time_from_datetime_string(String(el["fecha"]) + "T00:00:00") - base) / 86400)
 	return _dias[id]
 
 
 func _hoy() -> int:
 	## Primer día de la semana en curso, contado desde el inicio del primer mandato.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	return (e.dia_actual - 1) + (e.dias_carrera if e.ciclo > 1 else 0)
 
 
 func afin(el: Dictionary) -> bool:
 	## Resultado ficticio y determinista: ¿gana un gobierno afín a Chile?
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var clave := "%d:%s" % [_m.estado.semilla, String(el["id"])]
 	if _afin.has(clave):
 		return _afin[clave]
@@ -53,7 +53,7 @@ func afin(el: Dictionary) -> bool:
 
 func delta_relacion(iso: String) -> float:
 	## Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
 		return 0.0
 	var c := _cfg()
@@ -67,7 +67,7 @@ func delta_relacion(iso: String) -> float:
 
 func eventos_semana() -> Array[Dictionary]:
 	## Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var r: Array[Dictionary] = []
 	if _m.estado.etapa != "gobierno":
 		return r
