@@ -28,11 +28,8 @@ func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 
 
 func descartar_mano() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Cierre de turno: las cartas más antiguas sin jugar van al descarte para que la mano no se atasque con cartas imposibles de jugar.
-	var n := mini(int(_m.catalogo_leyes["mano"].get("descartes_por_turno", 0)), _m.estado.mano.size())
-	for _i in range(n):
-		_m.estado.descarte.append(String(_m.estado.mano.pop_front()["id"]))
+	## Cierre de turno: las cartas más antiguas sin jugar van al descarte (MotorMazo.descartar_fin_semana, que las anota para #154).
+	m.mazo.descartar_fin_semana()
 
 
 func es_real(carta: Dictionary) -> bool:

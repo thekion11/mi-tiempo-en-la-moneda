@@ -60,6 +60,8 @@
     "pa_por_turno": 5,
     "tope_ahorro": 10,
     "descartes_por_turno": 2,
+    "semanas_sin_repetir": 1,
+    "nota_sin_repetir": "#154 (docs/MEJORAS_PRUEBA_03DIC.md, prueba del 3-dic-2026: «evitar que se repita la misma carta 2 semanas seguidas en la mano»). Las cartas que salen de la mano al cerrar una semana no vuelven a robarse durante las semanas_sin_repetir semanas siguientes, salvo que no quede otra carta disponible (la mano nunca queda corta). 0 apaga la regla.",
     "reales_en_mazo": 15,
     "min_disenadas": 2,
     "costo_min": 1,
@@ -3308,7 +3310,35 @@
         "ruido": 0.25,
         "banda": 1.5,
         "min": -20.0,
-        "bueno_si_sube": true
+        "bueno_si_sube": true,
+        "sectores": {
+          "titulo": "Por sector, participación en 2024 (ilustrativo)",
+          "nota": "#178 (docs/MEJORAS_PRUEBA_03DIC.md: «mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón)»). Participación de cada sector en las exportaciones de Chile de 2024 (US$ 100.163 millones), redondeada a un decimal: cobre = concentrados + cátodos (48.820), fruta = total del Cuadro 3 (9.752), salmón y trucha = filas de salmón y trucha de la tabla por CIIU (6.402), celulosa = sus tres filas en la tabla por CIIU (2.968); resto = lo que falta para 100. Referencia fija, no se mueve en la partida: se muestra rotulada como ilustrativa bajo la fila de exportaciones del informe. Solo interfaz.",
+          "fuente": "fuentes.json#bcch_comercio_exterior_2024",
+          "texto_fuente": "Fuente: Banco Central de Chile, Indicadores de Comercio Exterior 2024.",
+          "partes": [
+            {
+              "nombre": "Cobre",
+              "pct": 48.7
+            },
+            {
+              "nombre": "Fruta",
+              "pct": 9.7
+            },
+            {
+              "nombre": "Salmón y trucha",
+              "pct": 6.4
+            },
+            {
+              "nombre": "Celulosa",
+              "pct": 3.0
+            },
+            {
+              "nombre": "Resto",
+              "pct": 32.2
+            }
+          ]
+        }
       },
       {
         "id": "pobreza",
