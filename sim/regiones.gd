@@ -6,7 +6,13 @@ var catalogo: Array[Dictionary] = []
 var pesos: Dictionary = {}
 var _ids := PackedStringArray()  # ids y pesos en arrays paralelos: los recorridos por región son lo más frecuente de la simulación
 var _w := PackedFloat64Array()
-var proveedor_pisos: Callable = Callable()  # () -> Dictionary id -> piso (PisoIdeologico.pisos); sin él no hay piso
+var proveedor_pisos: Callable = Callable():  # () -> Dictionary id -> piso (PisoIdeologico.pisos); sin él no hay piso
+	set(v):
+		proveedor_pisos = v
+		var o: Object = v.get_object() if v.is_valid() else null
+		cota_pisos = float(o.call(&"cota_pisos")) if o != null and o.has_method(&"cota_pisos") else INF
+var cota_pisos := INF  # ningún piso del proveedor pasa de esta cifra (la pide a su objeto al asignarlo): una región por encima no necesita consultarlo
+var _bajo := false  # en el último aplicar_delta alguna región quedó bajo cota_pisos: el siguiente consulta los pisos antes del recorrido
 var piso_nacional: float = 0.0  # promedio ponderado de los pisos regionales vigentes
 var piso_frenado: float = 0.0  # puntos de aprobación nacional que el piso evitó perder en la semana (solo salida para la UI; se vacía al cerrar el turno)
 var _p := PackedFloat64Array()  # pisos por región, en el orden de _ids
@@ -106,7 +112,8 @@ func _tomar_pisos(d: Dictionary) -> void:
 
 
 func piso_de(id: String) -> float:
-	## Piso vigente de una región (el último calculado); 0 si no existe.
+	## Piso vigente de una región (al día con el estado); 0 si no existe.
+	refrescar_pisos()
 	var i := _ids.find(id)
 	return _p[i] if i >= 0 else 0.0
 
@@ -161,44 +168,59 @@ func recalcular(estado: EstadoSimulacion) -> void:
 func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void:
 	## Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 	## Es lo más llamado de la simulación (cada cambio de aprobación): la región objetivo se busca una vez y el recorrido usa arrays paralelos.
-	if not proveedor_pisos.is_valid():
-		refrescar_pisos()
-	else:
-		var dp: Dictionary = proveedor_pisos.call()
-		if not is_same(dp, _ult_pisos):
-			_tomar_pisos(dp)  # solo si los pisos cambiaron (el proveedor guarda su resultado; una sola consulta, §EX)
+	## Los pisos solo pueden frenar a una región que quede bajo cota_pisos: si ninguna queda bajo ella no se consultan; si alguna queda, se
+	## consultan después y se aplican en una segunda pasada (mismo resultado que con los pisos de antemano, que es lo que se hace si la vez
+	## anterior alguna quedó bajo la cota o si no hay cota).
+	var antes := _bajo or cota_pisos == INF
+	if antes:
+		refrescar_pisos()  # una sola consulta al proveedor (si devuelve el mismo diccionario, los pisos ya están en _p, §EX)
 	var n := _ids.size()
 	if n == 0:
 		return
 	if not _vigente or estado.get_instance_id() != _e_id:
 		_enlazar(estado)
-	var a := _a  # locales: leer un campo del objeto en cada vuelta cuesta más
-	_a = PackedFloat64Array()  # `a` queda como única referencia: escribir en él no copia el arreglo
-	var pp := _p
-	var w := _w
+	var t := cota_pisos
+	var abajo := false
 	var s := 0.0
 	var baja := delta < 0.0
 	if region == "":  # sin región objetivo (lo más común): el mismo delta para todas, sin comparar el índice en cada vuelta (§EX)
 		for i in n:
-			var v := clampf(a[i] + delta, 0.0, 100.0)
-			if v < pp[i]:
-				var p := pp[i]
-				piso_frenado += (p - v) * w[i] if baja else 0.0
-				v = p
-			a[i] = v
-			s += v * w[i]
+			var v := clampf(_a[i] + delta, 0.0, 100.0)
+			if v < t:
+				abajo = true
+				if antes:
+					var p := _p[i]
+					if v < p:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)
+						piso_frenado += (p - v) * _w[i] if baja else 0.0
+						v = p
+			_a[i] = v
+			s += v * _w[i]
 	else:
 		var ir := _ids.find(region)
 		var d_otras := delta * derrame
 		for i in n:
-			var v := clampf(a[i] + (delta if i == ir else d_otras), 0.0, 100.0)
-			var p := pp[i]
-			if v < p:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)
-				piso_frenado += (p - v) * w[i] if baja else 0.0
+			var v := clampf(_a[i] + (delta if i == ir else d_otras), 0.0, 100.0)
+			if v < t:
+				abajo = true
+				if antes:
+					var p := _p[i]
+					if v < p:
+						piso_frenado += (p - v) * _w[i] if baja else 0.0
+						v = p
+			_a[i] = v
+			s += v * _w[i]
+	_bajo = abajo
+	if abajo and not antes:  # alguna región quedó bajo la cota: pisos al día y segunda pasada (el promedio se vuelve a sumar en el mismo orden)
+		refrescar_pisos()
+		s = 0.0
+		for i in n:
+			var v := _a[i]
+			var p := _p[i]
+			if v < p:
+				piso_frenado += (p - v) * _w[i] if baja else 0.0
 				v = p
-			a[i] = v
-			s += v * w[i]
-	_a = a
+				_a[i] = v
+			s += v * _w[i]
 	_sucio = true
 	estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
 

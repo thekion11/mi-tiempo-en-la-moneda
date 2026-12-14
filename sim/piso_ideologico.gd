@@ -82,6 +82,11 @@ func pisos() -> Dictionary:
 	return res
 
 
+func cota_pisos() -> float:
+	## Cifra que ningún piso regional supera (leyes.json › piso_ideologico.tope_region): Regiones no consulta los pisos mientras todas las regiones estén sobre ella.
+	return float(Dictionary((_ref.get_ref() as MotorTurno).catalogo_leyes.get("piso_ideologico", {})).get("tope_region", INF))
+
+
 func _calcular() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
