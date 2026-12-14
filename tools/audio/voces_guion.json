@@ -1,0 +1,31 @@
+{
+  "nota": "Guion de las voces cortas de los personajes (game/componentes/voces.gd). Personajes ficticios (game/componentes/elenco.gd); ninguna voz imita a una persona real. Cada rol tiene 5 frases de 1 a 3 s: saludo y acuerdo (animo neutral), contento, preocupado y molesto. voice_id: voces de la biblioteca de ElevenLabs con acento chileno (creative_list_voices, 14-dic-2026). prompt: una sola generacion por rol con eleven_v4, frases separadas por [long pause]; tools/audio/importar_voces.py la corta con las marcas de tiempo por palabra que devuelve ElevenLabs.",
+  "modelo": "eleven_v4",
+  "orden": ["saludo", "acuerdo", "contento", "preocupado", "molesto"],
+  "etiquetas": {"saludo": "[calm]", "acuerdo": "[warmly]", "contento": "[happy]", "preocupado": "[nervous]", "molesto": "[annoyed]"},
+  "roles": {
+    "asistente": {"voz": "Catalina", "voice_id": "5yNXxdAaHAkq8N8bGqwQ",
+      "frases": {"saludo": "Buenos días. Te traigo la agenda.", "acuerdo": "Anotado.", "contento": "¡Buenas noticias!", "preocupado": "Ojo, que viene algo complicado.", "molesto": "Esto no estaba en la agenda."}},
+    "jefe_gabinete": {"voz": "Andrés", "voice_id": "EeB79JF6GSvSLvGTzOw6",
+      "frases": {"saludo": "Con permiso.", "acuerdo": "Cuente conmigo.", "contento": "Salió bien, muy bien.", "preocupado": "Tenemos un problema.", "molesto": "No estoy de acuerdo."}},
+    "hacienda": {"voz": "Marcela", "voice_id": "PeRxbnxvwcESkQcDM8Fi",
+      "frases": {"saludo": "Te traigo los números.", "acuerdo": "Las cuentas cuadran.", "contento": "Buenas noticias en la caja.", "preocupado": "La caja no da para tanto.", "molesto": "Eso no está financiado."}},
+    "vocera": {"voz": "Javiera", "voice_id": "uQKt669VHGzAA4LAJAaT",
+      "frases": {"saludo": "Hay prensa esperando.", "acuerdo": "Yo me encargo del mensaje.", "contento": "La gente lo recibió bien.", "preocupado": "Esto se nos puede complicar.", "molesto": "Así no se puede comunicar."}},
+    "redes": {"voz": "Joaquín", "voice_id": "HqDjrw2JtdcxsDBOK5ZW",
+      "frases": {"saludo": "¡Ya, mira esto!", "acuerdo": "Lo subo altiro.", "contento": "¡Somos tendencia!", "preocupado": "Las redes están que arden.", "molesto": "Nos están funando."}},
+    "empresas": {"voz": "Carlos Fuenzalida", "voice_id": "tEKDPro5dE7lwNqfVC7E",
+      "frases": {"saludo": "Buenas tardes.", "acuerdo": "Las empresas siguen andando.", "contento": "Tuvimos utilidades.", "preocupado": "Hay números rojos.", "molesto": "Así no se administra una empresa."}},
+    "congreso": {"voz": "sandra", "voice_id": "cAzLs1rIO47XcpNAlQ2c",
+      "frases": {"saludo": "Te traigo noticias del Congreso.", "acuerdo": "Estoy contando los votos.", "contento": "¡Tenemos los votos!", "preocupado": "No nos dan los votos.", "molesto": "La bancada está molesta."}},
+    "mundo": {"voz": "Esteban Valenzuela", "voice_id": "fawH90GsqqfRlrMoVpk5",
+      "frases": {"saludo": "Saludos desde Cancillería.", "acuerdo": "Lo veremos por la vía diplomática.", "contento": "Excelente noticia para Chile.", "preocupado": "Hay tensión en la región.", "molesto": "Esto nos deja mal parados."}},
+    "oposicion": {"voz": "Jorge Godoy", "voice_id": "y80tTbaJlZYGD1zrIR8w",
+      "frases": {"saludo": "Vamos a fiscalizar.", "acuerdo": "Conversemos.", "contento": "Por fin una buena decisión.", "preocupado": "Esto le va a salir caro.", "molesto": "No vamos a aceptar esto."}}
+  },
+  "generado": {
+    "jefe_gabinete": {"flujo": "et4HELBOBYRhRYLGr1Qc", "nodo": "xiSraEdMXwAyiLubZeyy", "tomas": ["bumfJyvhh5I1GvTJF6Bw", "GzgGRR1LYExo9q11ChMv"],
+      "palabras_toma_1": [["Con permiso.", 0.16, 1.0], ["Cuente conmigo.", 2.387, 3.22], ["Salió bien, muy bien.", 4.32, 5.96], ["Tenemos un problema.", 7.16, 8.467], ["No estoy de acuerdo.", 9.28, 10.64]],
+      "palabras_toma_2": [["Con permiso.", 0.08, 1.0], ["Cuente conmigo.", 2.547, 3.4], ["Salió bien, muy bien.", 4.293, 6.04], ["Tenemos un problema.", 7.0, 8.1], ["No estoy de acuerdo.", 9.097, 10.32]]}
+  }
+}

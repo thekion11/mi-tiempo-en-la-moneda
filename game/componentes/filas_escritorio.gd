@@ -53,7 +53,7 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 	filas.add_child(borrar)
 
 
-## Deslizadores de volumen de la música y de los efectos (Windows y, desde §FB #203, Android). Guardan al moverse.
+## Deslizadores de volumen de la música, de los efectos y de las voces (Windows y, desde §FB #203, Android). Guardan al moverse.
 static func volumenes(filas: VBoxContainer) -> void:
 	filas.add_child(_deslizador("Volumen de la música", AjustesEscritorio.musica, func(v: float) -> void:
 		AjustesEscritorio.musica = v
@@ -64,6 +64,10 @@ static func volumenes(filas: VBoxContainer) -> void:
 		AjustesEscritorio.aplicar_volumenes()
 		AjustesEscritorio.guardar()
 		Feedback.sonar("toque")))
+	filas.add_child(_deslizador("Volumen de las voces", AjustesEscritorio.voces, func(v: float) -> void:  # Voces (14-dic-2026)
+		AjustesEscritorio.voces = v
+		AjustesEscritorio.aplicar_volumenes()
+		AjustesEscritorio.guardar()))
 
 
 ## Vuelve a calcular el lienzo lógico con el tamaño de interfaz elegido (en headless las pruebas fijan el lienzo a mano).

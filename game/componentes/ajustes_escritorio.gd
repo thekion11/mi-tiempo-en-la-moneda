@@ -14,6 +14,7 @@ const NOMBRES_MODO := ["En ventana", "Pantalla completa", "Sin bordes"]
 static var modo: int = MODO_VENTANA
 static var musica: float = 1.0  # volumen de la música, 0 a 1
 static var efectos: float = 1.0  # volumen de los efectos de sonido, 0 a 1
+static var voces: float = 1.0  # volumen de las voces de los personajes, 0 a 1 (Voces, 14-dic-2026)
 const NOMBRES_TAMANO_UI := ["Chica", "Normal", "Grande"]
 const FACTORES_TAMANO_UI: Array[float] = [0.85, 1.0, 1.2]  # escala de la interfaz del formato horizontal (dueño, 8-dic-2026, §EF punto 7)
 static var tamano_ui: int = 1  # 0 chica, 1 normal, 2 grande
@@ -38,13 +39,14 @@ static func cargar() -> void:
 		modo = clampi(int(d.get("modo", MODO_VENTANA)), MODO_VENTANA, MODO_SIN_BORDES)
 		musica = clampf(float(d.get("musica", 1.0)), 0.0, 1.0)
 		efectos = clampf(float(d.get("efectos", 1.0)), 0.0, 1.0)
+		voces = clampf(float(d.get("voces", 1.0)), 0.0, 1.0)
 		tamano_ui = clampi(int(d.get("tamano_ui", 1)), 0, FACTORES_TAMANO_UI.size() - 1)
 
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos, "tamano_ui": tamano_ui}))
+		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos, "voces": voces, "tamano_ui": tamano_ui}))
 
 
 ## Crea el bus de los efectos si no existe (la música ya tiene el suyo, Musica.BUS). Solo en escritorio.
@@ -59,10 +61,13 @@ static func asegurar_bus_efectos() -> void:
 static func aplicar_volumenes() -> void:
 	var i := AudioServer.get_bus_index(Musica.BUS)
 	if i >= 0:
-		AudioServer.set_bus_volume_db(i, db(musica) + (Musica.ATENUACION if Musica.atenuada else 0.0))
+		AudioServer.set_bus_volume_db(i, db(musica) + (Musica.ATENUACION if Musica.atenuada else 0.0) + (Voces.AGACHE_DB if Voces.agachada else 0.0))
 	var j := AudioServer.get_bus_index(BUS_EFECTOS)
 	if j >= 0:
 		AudioServer.set_bus_volume_db(j, db(efectos))
+	var k := AudioServer.get_bus_index(Voces.BUS)
+	if k >= 0:
+		AudioServer.set_bus_volume_db(k, db(voces))
 
 
 ## Modo de ventana actual según el sistema (para mostrarlo en el selector aunque se haya cambiado con F11).
