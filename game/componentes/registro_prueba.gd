@@ -65,7 +65,7 @@ static func informe() -> String:
 			mem_max = maxi(mem_max, int(d["mem"]))
 			if d["ev"] == "fin":
 				finales.append("partida %s: %s, puntaje %s" % [s, d.get("motivo", "?"), d.get("puntaje", "?")])
-	cab.append("partidas registradas: %d · fps mínimo observado: %s · memoria estática máx: %d MB" % [por_semilla.size(), str(fps_min) if fps_min < 999 else "?", mem_max])
+	cab.append("partidas registradas: %d · fps mínimo observado: %s · memoria estática máx: %d MB" % [por_semilla.size(), str(fps_min) if fps_min < 999 else "sin datos", mem_max])
 	for s in por_semilla.keys():
 		var p: Dictionary = por_semilla[s]
 		cab.append("- partida %s: %d acciones, turno máx %d, etapa %s, aprobación %s, duración %d min" % [s, p["acciones"], p["turno_max"], p["etapa"], p["ap"], int((int(p["t1"]) - int(p["t0"])) / 60)])

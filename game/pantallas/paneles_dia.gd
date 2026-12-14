@@ -50,7 +50,7 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 10)
-	for par in [[Tema.ORO, "Tu bancada %d" % int(comp["propios"])], [Tema.bien(), "Aliados %d" % int(comp["aliados"])], [Tema.mal(), "Oposición %d" % int(comp["oposicion"])]]:
+	for par in [[Tema.ORO, "Tu bancada %d" % int(comp["propios"])], [Tema.bien(), "Aliados %d" % int(comp["aliados"])], [Tema.mal(), ("Gobierno y otros %d" if motor.estado.etapa == "oposicion" else "Oposición %d") % int(comp["oposicion"])]]:  # en la oposición, el resto es el gobierno
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
