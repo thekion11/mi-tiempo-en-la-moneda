@@ -4,12 +4,12 @@ extends Control
 ## personajes deben tener forma física y esta debe interactuar con el jugador»). Un busto chico y una burbuja crema de una o dos
 ## líneas, arriba a la izquierda bajo el aviso dorado. No bloquea nada: todo el aviso ignora el ratón y los toques, así el mapa
 ## y la mano siguen respondiendo debajo. Se va solo a los pocos segundos (más con Ajustes › «Avisos más largos»).
-## Gestos: «asentir» (cabecea, feliz) y «negar» (sacude la cabeza, preocupado). Con Ajustes › «Reducir movimiento», sin
+## Gestos: «asentir» (cabecea, contento) y «negar» (sacude la cabeza, preocupado). Con Ajustes › «Reducir movimiento», sin
 ## animaciones o con ahorro de batería aparece y se va sin moverse. Si llega otro aviso con uno en pantalla, espera su turno.
 ## Reutilizable: AvisoPersonaje.mostrar(capa, Elenco.linea(rol, texto), gesto). Solo presentación.
 
 const ANCHO_MAX := 340.0
-const ESCALA := 3  # px por pixel del busto: 60 × 72 px
+const ESCALA := 2  # px por pixel del busto (32 × 36): 64 × 72 px
 const ARRIBA := 172.0  # bajo el aviso dorado (Toast, y = 112) y la cabecera del día
 const IZQUIERDA := 12.0
 const MAX_COLA := 3  # avisos en espera; los demás se descartan (son ayudas, no información única)
@@ -102,11 +102,12 @@ static func linea_delegacion(r: Dictionary) -> Dictionary:
 	elif bool(r.get("fallo", false)):
 		texto = "Salió a medias: %s rindió menos." % cual
 	var l := Elenco.linea("ministro", texto, quien)
+	l["id"] = String(r.get("ministro_id", ""))
 	if quien == "":
 		l["quien"] = "Tu ministro"
 	var cartera := String(r.get("ministro_cartera", ""))
 	l["cargo"] = cartera if cartera != "" else "Gabinete"
-	l["emocion"] = "feliz" if delegacion_bien(r) else "preocupado"
+	l["emocion"] = "contento" if delegacion_bien(r) else "preocupado"
 	return l
 
 
@@ -183,12 +184,16 @@ func en_cola() -> int:
 func _poner(l: Dictionary, g: String) -> void:
 	linea = l
 	gesto = g
+	_busto.id = String(l.get("id", ""))
 	_busto.nombre = String(l.get("quien", ""))
 	_busto.rol = String(l.get("rol", ""))
 	var emo := String(l.get("emocion", ""))
 	if emo == "":
-		emo = "feliz" if g == "asentir" else ("preocupado" if g == "negar" else "neutral")
-	_busto.emocion(emo)
+		emo = "contento" if g == "asentir" else ("preocupado" if g == "negar" else "")
+	if emo == "":
+		_busto.emocion_de_estado()  # sin gesto ni emoción en la línea: el ánimo del personaje en la partida
+	else:
+		_busto.emocion(emo)
 	var cargo := String(l.get("cargo", ""))
 	_nombre.text = String(l.get("quien", "")) + (" · " + cargo if cargo != "" else "")
 	_texto.text = String(l.get("texto", ""))

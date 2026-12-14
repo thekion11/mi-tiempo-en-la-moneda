@@ -3,20 +3,29 @@ extends RefCounted
 ## Elenco por omisión de los personajes que hablan con el jugador (asistente de la semana, jefatura de gabinete, Hacienda,
 ## vocería, redes, empresas del Estado, enlace con el Congreso y Cancillería). Todos son personajes ficticios con nombres
 ## inventados (CLAUDE.md §2: «personajes de pantalla ficticios»); cualquier parecido con una persona real es casual.
-## Cada ficha trae el nombre, el rol de PersonajePixel (su accesorio) y el cargo legible. Cuando la partida tiene un
+## Cada ficha trae el nombre, el rol de PersonajePixel (su accesorio), el cargo legible y pistas de su cara (`rostro`, RostroRasgos). Cuando la partida tiene un
 ## ministro real para ese cargo, `con_nombre` usa su nombre y un cargo sin género (no se adivina por el nombre).
 ## Solo presentación.
 
 const FICHAS := {
-	"asistente": {"nombre": "Catalina Fuenzalida", "rol": "asistente", "cargo": "Asistente de agenda presidencial", "neutro": "Agenda presidencial"},
-	"jefe_gabinete": {"nombre": "Joaquín Bustos Araya", "rol": "jefe_gabinete", "cargo": "Jefe de Gabinete", "neutro": "Jefatura de Gabinete"},
-	"hacienda": {"nombre": "Macarena Lillo Contreras", "rol": "hacienda", "cargo": "Ministra de Hacienda", "neutro": "Ministerio de Hacienda"},
-	"vocera": {"nombre": "Daniela Pino Saavedra", "rol": "vocera", "cargo": "Ministra Vocera de Gobierno", "neutro": "Vocería de Gobierno"},
-	"redes": {"nombre": "Benjamín Tapia", "rol": "redes", "cargo": "Encargado de redes sociales", "neutro": "Equipo de redes sociales"},
-	"empresas": {"nombre": "Héctor Gallardo Rojas", "rol": "empresas", "cargo": "Presidente del Sistema de Empresas Públicas", "neutro": "Sistema de Empresas Públicas"},
-	"congreso": {"nombre": "Rosa Vergara Molina", "rol": "congreso", "cargo": "Jefa de bancada y enlace legislativo", "neutro": "Enlace legislativo"},
-	"mundo": {"nombre": "Ignacio Cifuentes Lagos", "rol": "mundo", "cargo": "Canciller", "neutro": "Cancillería"},
-	"oposicion": {"nombre": "Gonzalo Pereira Muñoz", "rol": "oposicion", "cargo": "Jefe de la oposición", "neutro": "Oposición"},
+	"asistente": {"nombre": "Catalina Fuenzalida", "rol": "asistente", "cargo": "Asistente de agenda presidencial", "neutro": "Agenda presidencial",
+		"rostro": {"fem": true, "pelo": "cola castaño", "edad": "joven", "lentes": "redondos", "forma": "corazon"}},
+	"jefe_gabinete": {"nombre": "Joaquín Bustos Araya", "rol": "jefe_gabinete", "cargo": "Jefe de Gabinete", "neutro": "Jefatura de Gabinete",
+		"rostro": {"fem": false, "pelo": "raya negro", "edad": "adulto", "barba": "sombra", "forma": "cuadrada"}},
+	"hacienda": {"nombre": "Macarena Lillo Contreras", "rol": "hacienda", "cargo": "Ministra de Hacienda", "neutro": "Ministerio de Hacienda",
+		"rostro": {"fem": true, "pelo": "melena oscuro", "edad": "adulta", "forma": "ovalada"}},
+	"vocera": {"nombre": "Daniela Pino Saavedra", "rol": "vocera", "cargo": "Ministra Vocera de Gobierno", "neutro": "Vocería de Gobierno",
+		"rostro": {"fem": true, "pelo": "largo castaño", "edad": "joven", "forma": "ovalada"}},
+	"redes": {"nombre": "Benjamín Tapia", "rol": "redes", "cargo": "Encargado de redes sociales", "neutro": "Equipo de redes sociales",
+		"rostro": {"fem": false, "pelo": "despeinado claro", "edad": "joven", "forma": "alargada"}},
+	"empresas": {"nombre": "Héctor Gallardo Rojas", "rol": "empresas", "cargo": "Presidente del Sistema de Empresas Públicas", "neutro": "Sistema de Empresas Públicas",
+		"rostro": {"fem": false, "pelo": "entradas gris", "edad": "mayor", "barba": "bigotazo", "forma": "mofletuda"}},
+	"congreso": {"nombre": "Rosa Vergara Molina", "rol": "congreso", "cargo": "Jefa de bancada y enlace legislativo", "neutro": "Enlace legislativo",
+		"rostro": {"fem": true, "pelo": "tomate canoso", "edad": "mayor", "lentes": "medialuna", "forma": "redonda"}},
+	"mundo": {"nombre": "Ignacio Cifuentes Lagos", "rol": "mundo", "cargo": "Canciller", "neutro": "Cancillería",
+		"rostro": {"fem": false, "pelo": "atras canoso", "edad": "mayor", "barba": "candado", "forma": "alargada"}},
+	"oposicion": {"nombre": "Gonzalo Pereira Muñoz", "rol": "oposicion", "cargo": "Jefe de la oposición", "neutro": "Oposición",
+		"rostro": {"fem": false, "pelo": "copete castaño", "edad": "adulto", "barba": "barba", "forma": "cuadrada"}},
 }
 
 

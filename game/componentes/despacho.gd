@@ -7,18 +7,21 @@ extends RefCounted
 
 
 static func boton(d: PantallaDia) -> Button:
-	## Botón redondo de 48 px con la cara del jefe de gabinete (para la columna de accesos del mapa).
+	## Botón redondo de 54 px con la cara del jefe de gabinete (para la columna de accesos del mapa).
 	var b := Barras.boton_redondo("person")
 	for h in b.get_children():
 		h.queue_free()
 	b.name = "AccesoDespacho"
 	b.tooltip_text = "Despacho: habla con tu equipo y ve directo a lo que necesitas"
-	var cara := PersonajePixel.new()
+	var cara := PersonajePixel.new()  # la cabeza del jefe de gabinete (24 × 24 a 2 px), con su ánimo en la partida
+	cara.name = "Cara"
 	cara.nombre = String(Elenco.de("jefe_gabinete")["nombre"])
 	cara.rol = "jefe_gabinete"
+	cara.encuadre = "cara"
 	cara.escala = 2
 	cara.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cara.position = Vector2(4, 2)
+	cara.position = Vector2(3, 3)  # centrada en el botón de 54 px
+	cara.emocion_de_estado()
 	b.add_child(cara)
 	b.pressed.connect(func() -> void: abrir(d))
 	return b
@@ -67,7 +70,9 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	var ops: Array = []
 	for a in areas(motor):
 		var area: Dictionary = a
-		ops.append({"texto": String(area["titulo"]), "detalle": String(area["estado"]), "accion": func() -> void: hablar(d, area)})
+		var quien := Elenco.con_nombre(String(area["rol"]), nombre_ministro(motor, String(area["categoria"])) if String(area["categoria"]) != "" else "")
+		ops.append({"texto": String(area["titulo"]), "detalle": String(area["estado"]), "cara": {"nombre": quien["nombre"], "rol": quien["rol"]},
+			"accion": func() -> void: hablar(d, area)})
 	var saludo := "¿Con quién quiere hablar? Le resumo lo de hoy de cada área." if motor.estado.etapa == "gobierno" else "¿Con quién quiere hablar?"
 	return DialogoPersonaje.abrir(d._capa, [Elenco.linea("jefe_gabinete", saludo)], ops)
 

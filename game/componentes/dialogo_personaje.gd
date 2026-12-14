@@ -18,7 +18,7 @@ const COLA := 16.0  # largo de la cola de la burbuja (px)
 const OPCIONES_VISIBLES := 4  # tarjetas que se ven sin desplazar
 const TAM_TEXTO := 18
 
-## Opciones tras la última línea: {"texto", "detalle" (opcional), "accion": Callable}.
+## Opciones tras la última línea: {"texto", "detalle" (opcional), "cara" (opcional: {"nombre", "rol", "id"}), "accion": Callable}.
 var opciones: Array = []
 
 var _lineas: Array = []
@@ -134,7 +134,8 @@ func _armar() -> void:
 	_lista.resized.connect(_colocar)
 
 
-## Arranca el diálogo con `lineas` ({"quien", "rol", "texto"} y, si se quiere, "cargo" y "emocion").
+## Arranca el diálogo con `lineas` ({"quien", "rol", "texto"} y, si se quiere, "cargo", "id" y "emocion"; sin "emocion", la cara
+## muestra el ánimo del personaje en la partida).
 func decir(lineas: Array) -> void:
 	_lineas = lineas.duplicate()
 	_i = -1
@@ -230,9 +231,13 @@ func _mostrar_linea(k: int) -> void:
 		_lados[quien] = _lados.size() % 2
 	_activo = int(_lados[quien])
 	var p := _personajes[_activo]
+	p.id = String(l.get("id", ""))
 	p.nombre = quien
 	p.rol = rol
-	p.emocion(String(l.get("emocion", "neutral")))
+	if l.has("emocion"):  # la línea manda; si no dice nada, el ánimo del personaje en la partida (Animo)
+		p.emocion(String(l["emocion"]))
+	else:
+		p.emocion_de_estado()
 	p.visible = true
 	for j in range(_personajes.size()):
 		_personajes[j].modulate = Color.WHITE if j == _activo else Color(Tema.TEXTO_SUAVE, 0.75)
@@ -305,7 +310,16 @@ func _tarjeta(k: int, op: Dictionary) -> PanelContainer:
 	v.add_theme_constant_override("separation", 2)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	card.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if op.get("cara") is Dictionary:  # la carta lleva la cara de quien atiende esa área
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 12)
+		fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fila.add_child(_cara_opcion(op["cara"] as Dictionary))
+		fila.add_child(v)
+		card.add_child(fila)
+	else:
+		card.add_child(v)
 	v.add_child(Tema.etiqueta(String(op.get("texto", "")), 15, Tema.TINTA, true))
 	var detalle := String(op.get("detalle", ""))
 	if not detalle.is_empty():
@@ -325,6 +339,23 @@ func _tarjeta(k: int, op: Dictionary) -> PanelContainer:
 	return card
 
 
+static func _cara_opcion(c: Dictionary) -> PersonajePixel:
+	## Cabeza de 48 px (24 × 24 a 2 px) para una carta de opción: {"nombre", "rol", "id"} como en una línea.
+	var p := PersonajePixel.new()
+	p.id = String(c.get("id", ""))
+	p.nombre = String(c.get("nombre", ""))
+	p.rol = String(c.get("rol", ""))
+	p.encuadre = "cara"
+	p.escala = 2
+	p.animado = false
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if c.has("emocion"):
+		p.emocion(String(c["emocion"]))
+	else:
+		p.emocion_de_estado()
+	return p
+
+
 # --- disposición ---------------------------------------------------------------------------------------------------
 
 func _notification(what: int) -> void:
@@ -340,9 +371,9 @@ func _colocar() -> void:
 	var ancho := w > h or Disposicion.activa()
 	var m := 24.0 if ancho else 14.0
 	var abajo := h - Tema.margen_inferior(14.0)
-	var esc := 8 if ancho else 6
+	var esc := 5 if ancho else 4  # px por pixel del busto (32 × 36): 160 × 180 en horizontal, 128 × 144 en el teléfono
 	if h < 700.0 and not ancho:
-		esc = 5
+		esc = 3
 	for k in range(_personajes.size()):
 		var p := _personajes[k]
 		p.escala = esc

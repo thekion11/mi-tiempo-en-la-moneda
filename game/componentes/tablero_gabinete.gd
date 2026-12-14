@@ -73,10 +73,11 @@ class Puesto extends Button:
 	var al_soltar: Callable  # func(id_ministro)
 	var _nombre: Label
 	var _estado: Label
+	var _cara: PersonajePixel
 
 	func _init(p_slot: String, titulo: String) -> void:
 		slot = p_slot
-		custom_minimum_size = Vector2(Tema.TACTIL, 52)
+		custom_minimum_size = Vector2(Tema.TACTIL, 72)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var v := VBoxContainer.new()
@@ -84,6 +85,13 @@ class Puesto extends Button:
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.add_theme_constant_override("separation", 0)
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cara = PersonajePixel.new()  # la cabeza de quien ocupa el puesto (24 × 24 px), con su ánimo en la partida
+		_cara.encuadre = "cara"
+		_cara.escala = 1
+		_cara.animado = false
+		_cara.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_cara.visible = false
+		v.add_child(_cara)
 		_nombre = Tema.etiqueta_corta(titulo, 10, Tema.TEXTO, false, 700)
 		_estado = Tema.etiqueta_corta("", 10, Tema.TEXTO_SUAVE)
 		for l: Label in [_nombre, _estado]:
@@ -92,9 +100,18 @@ class Puesto extends Button:
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			v.add_child(l)
 		add_child(v)
+		resized.connect(func() -> void:  # en pantallas anchas la cara crece a 48 px
+			var e := 2 if size.x >= 110.0 else 1
+			if _cara.escala != e:
+				_cara.escala = e
+				custom_minimum_size.y = 72.0 + 24.0 * (e - 1))
 
-	func pintar(estado: String, activo: bool) -> void:
-		## estado: "elegido" | "auto" | "vacio"
+	func pintar(estado: String, activo: bool, id_ministro: String = "") -> void:
+		## estado: "elegido" | "auto" | "vacio"; `id_ministro`: quien ocupa el puesto (su cara arriba del nombre).
+		_cara.visible = id_ministro != ""
+		if id_ministro != "" and _cara.id != id_ministro:
+			_cara.id = id_ministro
+			_cara.emocion_de_estado()
 		var fondo := Tema.ORO if estado == "elegido" else Color(Tema.PANEL, 0.6)
 		var borde := Tema.ORO if activo else (Color("#8FA6BA") if estado == "auto" else Color("#2A6290"))
 		var caja := Tema.caja(fondo, 10, borde, 3 if activo else 1)
@@ -112,55 +129,44 @@ class Puesto extends Button:
 
 
 class Retrato extends Control:
-	## Retrato ilustrado del candidato (personaje ficticio): busto dibujado, tono y peinado fijos según su id; traje por estilo.
-	const PIELES := [Color("#F1C9A5"), Color("#D9A77E"), Color("#B57E57"), Color("#8A5A3C")]
-	const PELOS := [Color("#2B1B12"), Color("#5A3A22"), Color("#8C8C8C"), Color("#1A1A1A"), Color("#7A4A1E")]
-	const TRAJES := {"tecnico": Color("#1F5C46"), "politico": Color("#7A2A22"), "comunicador": Color("#2A6290"), "negociador": Color("#8A5A12")}  # negociador: oro oscuro
-	var semilla := 0
-	var estilo := ""
-	var femenino := false
-	var canas := false
+	## Retrato del candidato: su cara de pixel art (PersonajePixel con su id: la misma que en los diálogos y avisos, caricatura,
+	## nunca una foto), con la expresión que dice la partida (Animo). Si existe game/arte/retratos/<id> (§DX), se usa esa imagen.
 	var propio: Texture2D = null  # §DX: retrato propio en game/arte/retratos/<id>, si existe
+	var cara: PersonajePixel = null
 
 	func _init(id: String, p_estilo: String, alias: String, rasgos: Dictionary = {}) -> void:
-		## `rasgos` (ministros.json › retrato, opcional): recreación ilustrada que evoca a la figura del alias; nunca una foto.
-		semilla = absi(hash(id))
-		estilo = p_estilo
-		femenino = alias.begins_with("La ")
-		canas = bool(rasgos.get("canas", false))
+		## `rasgos` (ministros.json › retrato, opcional): pistas de la caricatura (canas, pelo, piel, lentes, barba, edad).
 		propio = ArtePropio.textura(ArtePropio.retrato(id))
 		custom_minimum_size = Vector2(60, 64)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip_contents = true
+		if propio == null:
+			cara = PersonajePixel.new()
+			cara.name = "Cara"
+			cara.id = id
+			cara.pistas = {"alias": alias, "estilo": p_estilo, "retrato": rasgos}
+			cara.encuadre = "medio"
+			cara.animado = false
+			cara.emocion_de_estado()
+			add_child(cara)
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED or what == NOTIFICATION_READY:
+			_ubicar()
+
+	func _ubicar() -> void:
+		if cara == null or size.x <= 0.0:
+			return
+		var rc: Rect2i = PersonajePixel.ENCUADRES["medio"]
+		cara.escala = maxi(1, floori(minf((size.x - 2.0) / rc.size.x, (size.y - 2.0) / rc.size.y)))
+		cara.size = cara.custom_minimum_size
+		cara.position = Vector2(roundf((size.x - cara.size.x) * 0.5), size.y - 1.0 - cara.size.y)
 
 	func _draw() -> void:
-		var w := size.x
-		var h := size.y
 		draw_style_box(Tema.caja(Color("#0E2A42"), 8, Color("#2A6290"), 1), Rect2(Vector2.ZERO, size))
 		if propio != null:  # cuadrado centrado dentro del marco
-			var lado := minf(w, h) - 4.0
-			draw_texture_rect(propio, Rect2((w - lado) * 0.5, (h - lado) * 0.5, lado, lado), false)
-			return
-		var piel: Color = PIELES[semilla % PIELES.size()]
-		var pelo: Color = Color("#C9C9C9") if canas else PELOS[(semilla / 7) % PELOS.size()]
-		var traje: Color = TRAJES.get(estilo, Tema.PANEL)
-		var c := Vector2(w * 0.5, h * 0.40)
-		var r := w * 0.19
-		if femenino:  # melena detrás de la cara
-			draw_circle(c + Vector2(0, r * 0.1), r * 1.22, pelo)
-			draw_rect(Rect2(c.x - r * 1.22, c.y + r * 0.1, r * 2.44, r * 1.3), pelo)
-		draw_colored_polygon(PackedVector2Array([Vector2(w * 0.08, h), Vector2(w * 0.16, h * 0.74), Vector2(w * 0.5, h * 0.64), Vector2(w * 0.84, h * 0.74), Vector2(w * 0.92, h)]), traje)
-		draw_colored_polygon(PackedVector2Array([Vector2(w * 0.42, h * 0.66), Vector2(w * 0.58, h * 0.66), Vector2(w * 0.5, h * 0.86)]), Tema.CREMA)
-		draw_rect(Rect2(c.x - r * 0.35, c.y + r * 0.7, r * 0.7, r * 0.8), piel)
-		draw_circle(c, r, piel)
-		draw_arc(c, r, PI * 1.05, PI * 1.95, 12, pelo, r * 0.7)  # pelo sobre la frente
-		draw_circle(c + Vector2(-r * 0.38, r * 0.05), r * 0.09, Tema.TINTA)
-		draw_circle(c + Vector2(r * 0.38, r * 0.05), r * 0.09, Tema.TINTA)
-		if semilla % 3 == 0:
-			draw_line(c + Vector2(-r * 0.35, r * 0.5), c + Vector2(r * 0.35, r * 0.5), Tema.TINTA, 1.4, true)
-		else:
-			draw_arc(c + Vector2(0, r * 0.25), r * 0.35, PI * 0.2, PI * 0.8, 8, Tema.TINTA, 1.4, true)
-		if (semilla / 3) % 4 == 0:  # corbata o pañuelo dorado en algunos
-			draw_colored_polygon(PackedVector2Array([Vector2(w * 0.47, h * 0.68), Vector2(w * 0.53, h * 0.68), Vector2(w * 0.5, h * 0.82)]), Tema.ORO)
+			var lado := minf(size.x, size.y) - 4.0
+			draw_texture_rect(propio, Rect2((size.x - lado) * 0.5, (size.y - lado) * 0.5, lado, lado), false)
 
 
 class Candidato extends Button:
