@@ -188,9 +188,20 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		t.add_child(usar)
 		t.add_child(respuesta)
 	var tarjeta := FilasUI.tarjeta(t, Tema.PANEL if not usada else Color(Tema.PANEL, 0.5))
+	PulsacionLarga.enganchar(tarjeta, como_carta(motor, it), motor, -1)  # #24: mantener el dedo muestra la ficha de la facultad
 	if usada:
 		tarjeta.modulate.a = 0.9  # más opaca: con 0,75 el texto suave quedaba en 4,35:1
 	return tarjeta
+
+
+static func como_carta(motor: MotorTurno, it: Dictionary) -> Dictionary:
+	## La facultad con la forma de una carta para la ficha ampliada (#24): título, texto, efectos y riesgo con su probabilidad estimada.
+	var c := {"id": String(it["id"]), "titulo": String(it["titulo"]), "sabor": String(it["texto"]), "categoria": "politica", "efectos": it["efectos"],
+			"etapa_texto": "facultad presidencial: solo en el gobierno"}
+	var r: Variant = motor.balas.definicion(String(it["id"])).get("riesgo", {})
+	if r is Dictionary and (r as Dictionary).has("efectos"):
+		c["riesgo"] = {"prob": float(it["riesgo_estimado"]), "efectos": r["efectos"]}
+	return c
 
 
 static func hoja_raiz(n: Node) -> Node:

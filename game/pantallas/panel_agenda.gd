@@ -176,6 +176,8 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	for st in ["normal", "hover", "pressed", "focus"]:
 		cab.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	cab.pressed.connect(al_tocar)
+	if motor._cartas_por_id.has(String(e["carta_id"])):  # #24: mantener el dedo muestra la ficha de la carta
+		PulsacionLarga.enganchar(cab, motor._cartas_por_id[String(e["carta_id"])], motor)
 	var fila := HBoxContainer.new()
 	fila.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fila.add_theme_constant_override("separation", 8)

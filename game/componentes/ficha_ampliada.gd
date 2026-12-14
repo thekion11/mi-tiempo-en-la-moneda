@@ -69,8 +69,9 @@ func _ready() -> void:
 		CartaUI.COLORES_CATEGORIA.get(carta.get("categoria", ""), Tema.PANEL).darkened(0.25), true)
 	cat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(cat)
-	cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
-	cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
+	if costo >= 0:  # una facultad presidencial (baúl, #24) no cuesta movimientos: sin rayo
+		cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
+		cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
 	v.add_child(cab)
 	_titulo = Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true)
 	v.add_child(_titulo)
@@ -80,7 +81,7 @@ func _ready() -> void:
 	if not leyes.is_empty():
 		_resumen = Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600)
 		v.add_child(_resumen)
-	var marcas := FichaCarta.etiquetas(carta)  # ítems 151 y 157: alcance de la aprobación y origen de la carta
+	var marcas := FichaCarta.etiquetas(carta)  # ítems 151 y 157: alcance de la aprobación y origen de la carta; #152: etapa en que se juega
 	if FichaCarta.iniciativa_exclusiva(carta, leyes):  # §FB #111: ley con gasto público (en la misma línea: no suma un renglón aparte)
 		marcas = ("%s\n" % marcas if marcas != "" else "") + "Iniciativa exclusiva del Presidente (Art. 65)"
 	if marcas != "":

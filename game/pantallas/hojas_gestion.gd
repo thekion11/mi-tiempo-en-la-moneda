@@ -58,7 +58,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 
 
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	var titulos := {"hacienda": ["GOBIERNO › HACIENDA", "Hacienda"], "mundo": ["GOBIERNO › MUNDO", "Mundo"], "partido": ["CARRERA › PARTIDO", "Partido y personaje"]}
+	var titulos := {"hacienda": [[["gobierno", "Gobierno"], ["hacienda", "Hacienda"]], "Hacienda"], "mundo": [[["gobierno", "Gobierno"], ["mundo", "Mundo"]], "Mundo"],
+			"partido": [[["carrera", "Carrera"], ["partido", "Partido"]], "Partido y personaje"]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -76,7 +77,9 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	var tit := VBoxContainer.new()
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
-	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][0]), 10, Tema.TEXTO_SUAVE, false, 700))
+	var migas := Migas.crear(titulos[cual][0])  # #17: «Gobierno › Mundo › América › Perú» (PanelMundo agrega lo suyo)
+	capa.set_meta("migas", migas)
+	tit.add_child(migas)
 	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), 22, Tema.TEXTO, true))
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)

@@ -42,7 +42,10 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 	for p in lista:
 		var v := FilasUI.col(4)
 		var cid := String(p["carta_id"])
-		v.add_child(Tema.etiqueta("Promesa: %s" % p["titulo"], 13, Tema.TEXTO, true))
+		var tp := Tema.etiqueta("Promesa: %s" % p["titulo"], 13, Tema.TEXTO, true)
+		if motor._cartas_por_id.has(cid):  # #24: mantener el dedo muestra la ficha de la carta prometida
+			PulsacionLarga.enganchar(tp, motor._cartas_por_id[cid], motor)
+		v.add_child(tp)
 		var motivo := String(p["motivo"])
 		if motivo != "":
 			var nota := Tema.etiqueta(Razones.texto({"razon": motivo}), 11, Tema.TEXTO_SUAVE)
@@ -54,6 +57,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 				var idx := i
 				var b := Tema.boton("Entregar «%s»" % motor.estado.mano[i]["titulo"], Tema.ROJO, Tema.TEXTO, 12, 44)
 				b.name = "Canje_%s_%d" % [cid, i]
+				PulsacionLarga.enganchar(b, motor.estado.mano[i], motor)  # #24: mirar la carta antes de entregarla (soltar no la entrega)
 				b.pressed.connect(func() -> void:
 					var r := canje.canjear(idx, cid, pago_sugerido(motor))
 					ejecutar.call(r, "Canje hecho: «%s» está en tu mano para cumplir la promesa." % r.get("entra", "")))

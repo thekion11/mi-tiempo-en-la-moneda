@@ -4,6 +4,7 @@ extends RefCounted
 
 const RUTA_VECINOS := "res://data/vecinos.json"
 const RUTA_SUDAMERICA := "res://data/geo/sudamerica.json"
+const VISTAS := ["chile", "continente", "redes", "campana", "mundo"]  # claves de las migas (#17), en el orden de la fila
 const ALTO_FILA := 48.0  # alto de los botones de la fila Chile/Continente/Redes/Campaña/Mundo (lista de bots #41); lo fija tests/test_fila_nacion_48px.gd
 
 # Pendiente rápida #27: los dos JSON del continente se leen y parsean una sola vez por sesión (solo lectura: nadie los modifica).
@@ -40,6 +41,15 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
+	var migas := Migas.crear([["nacion", "Nación"]])  # #17: «Nación › Continente › Perú»
+	vn.set_meta("migas", migas)
+	var mm := MarginContainer.new()
+	mm.add_theme_constant_override("margin_left", 16)
+	mm.add_theme_constant_override("margin_right", 16)
+	mm.add_theme_constant_override("margin_top", 4)
+	mm.visible = not (Tema.pantalla_baja() and Ajustes.escala_texto() > 1.2)  # teléfono bajo con letra muy grande: el renglón es para el evento
+	mm.add_child(migas)
+	vn.add_child(mm)
 	vn.add_child(_selector(pn, motor, al_cambiar, regiones, vista_inicial))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
@@ -110,7 +120,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
 		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
-				(" · Tu gestión: " + String(cont.pines[iso])) if cont.pines.has(iso) else ""])
+				(" · Tu gestión: " + String(cont.pines[iso])) if cont.pines.has(iso) else ""]
+		Migas.avisar(caja, "continente", [["pais", _geo_nombre(cont, iso)]]))
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
 	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
 	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]
@@ -121,6 +132,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		(vistas[k] as Control).visible = false
 	var botones := [b_chile, b_cont, b_redes, b_camp, b_mundo]
 	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo
+		Migas.avisar(caja, "nacion", [[VISTAS[vista], (botones[vista] as Button).text]])  # #17: antes de armar la vista, que dice lo suyo después
+		UltimoPanel.anotar_vista(vista)  # #20: la vista de Nación también se recuerda entre sesiones
 		if vista == 1:
 			preparar_cont.call()
 		if vista >= 2 and not (vistas[vista] as Control).has_meta("armada"):
@@ -154,6 +167,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		caja.add_child(vistas[k])
 	if vista_inicial > 0 and vista_inicial < botones.size() and (botones[vista_inicial] as Control).visible:
 		mostrar.call(vista_inicial)
+	else:
+		Migas.avisar(caja, "nacion", [["chile", "Chile"]])
 	return caja
 
 

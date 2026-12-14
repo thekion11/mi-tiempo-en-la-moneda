@@ -35,6 +35,19 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	return sc
 
 
+static func migas(motor: MotorTurno, sel: Dictionary) -> Array:
+	## Tramos de las migas (#17) después de «Mundo»: el modo (si no es la lista de países) o el continente y el país elegido.
+	if String(sel["modo"]) != "paises":
+		for par in MODOS:
+			if String(par[0]) == String(sel["modo"]):
+				return [["modo", String(par[1])]]
+		return []
+	var r: Array = [["continente_mundo", String(sel["continente"])]]
+	if String(sel["pais"]) != "":
+		r.append(["pais", String(motor.mod.mundo.pais(String(sel["pais"])).get("nombre", ""))])
+	return r
+
+
 static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary) -> void:
 	for h in col.get_children():
 		col.remove_child(h)
@@ -43,6 +56,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var cupo := Tema.etiqueta(texto_cupo(motor), 12, Tema.ORO if motor.estado.etapa == "gobierno" and motor.mod.mundo.semanas_para_visita() == 0 else Tema.TEXTO_SUAVE, false, 600)
 	cupo.name = "Cupo"
 	col.add_child(cupo)
+	Migas.avisar(col, "mundo", migas(motor, sel))  # #17: «Mundo › América › Perú» o «Mundo › Organismos»
 	if String(sel["pais"]) != "":
 		_ficha(col, motor, al_cambiar, sel, rearmar)
 		return

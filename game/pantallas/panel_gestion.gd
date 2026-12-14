@@ -46,11 +46,18 @@ func construir() -> void:
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
+	var migas := Migas.crear([["gestion", "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete"]])  # #17: el mismo nombre que su botón de la barra
+	for t in tabs:
+		if t[0] == pestana:
+			migas.despues_de("gestion", [[t[0], t[1]]])
+	set_meta("migas", migas)
+	add_child(migas)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
 		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(String(t[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 28.0)
 		b.pressed.connect(func() -> void:
 			pestana = t[0]
+			UltimoPanel.anotar_pestana(pestana)  # #20
 			reconstruir())
 		fila.add_child(b)
 	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios

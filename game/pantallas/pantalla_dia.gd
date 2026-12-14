@@ -330,7 +330,8 @@ func _siguiente_evento() -> void:
 
 func retomar_decisiones() -> void:
 	## Si Android cerró la app con un evento con decisión en pantalla, el motor lo deja pendiente (ocurrió, sin decisión):
-	## al continuar se vuelve a mostrar, para que el jugador elija y lleguen sus consecuencias.
+	## al continuar se vuelve a mostrar, para que el jugador elija y lleguen sus consecuencias. Antes, el último panel abierto (#20).
+	UltimoPanel.reabrir(self)
 	var ahora := motor.eventos.semana_abs()
 	for evt in motor.catalogo_eventos:
 		var id := String(evt["id"])
@@ -355,16 +356,19 @@ const ANCHO_COMITE := 1200.0  # el Comité lleva el mapa a un lado y la decisió
 
 
 func _abrir_panel(cual: String) -> void:
-	_panel_actual = cual
+	_panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
 	_poner_nav(cual == "nacion", cual)
-	for h in _zona_panel.get_children():
-		h.queue_free()
+	var reusar := CachePanel.reusar(self, cual)  # #236: si nada cambió, el mismo panel (al Mapa queda oculto y en pausa)
+	if not reusar:
+		for h in _zona_panel.get_children(): h.queue_free()
 	_zona_panel.visible = cual != "mapa"
 	var horizontal := Disposicion.activa()
 	_mapa.get_parent().visible = cual == "mapa" or (cual == "gabinete" and not horizontal)  # el panel opaco tapa la vista: no se dibuja debajo (Gabinete deja ver la fila de botones; en horizontal también la cubre)
 	if cual == "mapa":
 		return
 	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
+	if reusar:
+		return
 	var contenido: Control
 	match cual:
 		"comite":
@@ -403,7 +407,7 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_right", 0)
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
-	_zona_panel.add_child(m)
+	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
 	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
 
 

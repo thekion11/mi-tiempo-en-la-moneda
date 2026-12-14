@@ -24,7 +24,8 @@ static func crear(motor: MotorTurno) -> Control:
 		var filas: Array[String] = []
 		for l in leyes:
 			filas.append("%s · %s · semana %d" % [String(l["rotulo"]), String(l["titulo"]), int(l["turno"])])
-		col.add_child(_plegable("Mis leyes (%d)" % leyes.size(), filas, "Números de ley ficticios, en el orden en que se aprobaron.", "MisLeyes"))
+		col.add_child(_plegable("Mis leyes (%d)" % leyes.size(), filas, "Números de ley ficticios, en el orden en que se aprobaron. Mantén presionada una ley para ver su carta.", "MisLeyes",
+				leyes.map(func(l: Dictionary) -> String: return String(l["carta_id"])), motor))
 	if not caidas.is_empty():
 		var filas2: Array[String] = []
 		for c in caidas:
@@ -32,11 +33,13 @@ static func crear(motor: MotorTurno) -> Control:
 			if int(c["semanas_espera"]) > 0:
 				t += ". " + RegistroLeyes.aviso_espera(motor, String(c["carta_id"])) + "."
 			filas2.append(t)
-		col.add_child(_plegable("Proyectos que cayeron (%d)" % caidas.size(), filas2, "La razón de cada caída. Un proyecto desechado en la cámara de origen no puede renovarse sino después de un año (Art. 68 de la Constitución).", "ProyectosCaidos"))
+		col.add_child(_plegable("Proyectos que cayeron (%d)" % caidas.size(), filas2, "La razón de cada caída. Un proyecto desechado en la cámara de origen no puede renovarse sino después de un año (Art. 68 de la Constitución).", "ProyectosCaidos",
+				caidas.map(func(c: Dictionary) -> String: return String(c["carta_id"])), motor))
 	return col
 
 
-static func _plegable(titulo: String, filas: Array[String], nota: String, nombre: String) -> Control:
+static func _plegable(titulo: String, filas: Array[String], nota: String, nombre: String, ids: Array = [], motor: MotorTurno = null) -> Control:
+	## `ids`: la carta de cada fila (#24: mantener el dedo sobre la fila muestra su ficha ampliada).
 	var caja := FilasUI.col(6)
 	caja.name = nombre
 	var lista := FilasUI.col(6)
@@ -47,8 +50,11 @@ static func _plegable(titulo: String, filas: Array[String], nota: String, nombre
 	b.pressed.connect(func() -> void:
 		if lista.get_child_count() == 0:  # se arma al abrirla la primera vez
 			lista.add_child(FilasUI.nota(nota))
-			for f in filas:
-				lista.add_child(Tema.etiqueta(f, 12, Tema.TEXTO))
+			for k in range(filas.size()):
+				var l := Tema.etiqueta(filas[k], 12, Tema.TEXTO)
+				if motor != null and k < ids.size() and motor._cartas_por_id.has(String(ids[k])):
+					PulsacionLarga.enganchar(l, motor._cartas_por_id[String(ids[k])], motor)
+				lista.add_child(l)
 		lista.visible = not lista.visible
 		b.text = ("%s  ·  ocultar" if lista.visible else "%s  ›") % titulo)
 	caja.add_child(b)
