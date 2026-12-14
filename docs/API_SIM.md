@@ -506,6 +506,7 @@
 
 - `tiene(id: String) -> bool` — ¿Existe el indicador `id` en los datos? (§FB: los indicadores nuevos pueden faltar en datos viejos).
 - `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
+- `valores() -> Dictionary` — Todos los valores actuales {id: x} (compartido: no modificar; para leer varios indicadores en un mismo paso).
 - `media(id: String) -> float` — Media de largo plazo de un indicador económico (0 si no existe).
 - `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
 - `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
@@ -1011,8 +1012,9 @@
 - `hechos(id: String, lista: Array, recordar := true) -> void` — Varios hechos del mismo personaje de una vez ([[tipo, veces, referencia], …]): suma sus efectos (con su rasgo), anota cada uno en su
 - `aplicar(st: Dictionary, lista: Array, recordar: bool) -> bool` — Suma a un estado los hechos de la lista y los anota en su memoria (sin recalcular el ánimo); false si ninguno tenía efecto.
 - `acumulados() -> Dictionary` — leyes.json › personajes_profundidad › acumulados como conjunto: hechos cotidianos que la lectura guarda en meta › acum y DerivaPersonajes.pase aplica.
-- `recordar_en(st: Dictionary, tipo: String, ref: String) -> void` — Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas).
+- `recordar_en(st: Dictionary, tipo: String, ref: String, sem: int = -1) -> void` — Anota en la memoria (hasta memoria › max entradas; olvida lo más viejo y lo de hace más de olvido_semanas). `sem`: semana absoluta
 - `animo_de(st: Dictionary, id: String) -> String` — Ánimo con las señales de la semana ya fijadas (_senales): molesto, preocupado, contento o neutral, en ese orden.
+- `es_hacienda(id: String) -> bool` — ¿La ficha base del personaje es del área de hacienda? (memoria por id: la ficha base no cambia en la partida).
 - `amanecer() -> void` — Por costo (cada operación cuenta en el turno): cada `pase_semanas` semanas primero deriva lealtad, relación, ambición, competencia y
 - `fijar_senales() -> Array` — Guarda en el estado las señales de la semana (crisis, sin caja) con que se calcula el ánimo y las devuelve.
 - `tocar(id: String) -> void` — Marca a un personaje para recalcular su ánimo al cerrar la lectura en curso (o ya, fuera de ella).
@@ -1050,6 +1052,8 @@
 ## `RelacionesActores` (`sim/relaciones_actores.gd`)
 
 - `relacion(id: String) -> float` — Relación con el actor (la base si aún no hay decisiones con él).
+- `mapa() -> Dictionary` — Relación de cada actor con decisiones ({id: relación}; los demás valen base()). Compartido: no modificar; vale hasta la próxima decisión.
+- `base() -> float` — Relación de un actor sin decisiones (vale tras memo() o mapa()).
 - `memo() -> Array[Dictionary]` — Lista de relaciones memoizada y compartida (no se debe modificar).
 - `calcular() -> Array[Dictionary]` — [{id, nombre, relacion}] recién armada (no compartida), de mayor a menor relación.
 
