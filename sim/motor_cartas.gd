@@ -50,8 +50,8 @@ func no_reales() -> Array[Dictionary]:
 
 func reales_para_mazo(ya: Variant = null) -> Array[String]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo). Sorteo sin reposición
-	## entre las elegibles (no ejecutadas, no apartadas, con su categoría y condiciones vigentes): ~30 pruebas al azar; si casi nada es elegible, se revisan todas. `ya`: las apartadas, si ya están.
+	## Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo).
+	## Sorteo sin reposición entre las elegibles (no ejecutadas, no apartadas, con su categoría y condiciones vigentes): ~30 pruebas al azar; si casi nada es elegible, se revisan todas. `ya`: las apartadas, si ya están.
 	var ix := _m.indices
 	var k := int(_m.catalogo_leyes["mano"].get("reales_en_mazo", 15))
 	var n := ix.r_ids.size()

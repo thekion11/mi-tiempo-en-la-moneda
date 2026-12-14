@@ -53,7 +53,8 @@ func _robar(_m: MotorTurno, n: int) -> void:
 	var hay_rec := not rec.is_empty()
 	var ej: Dictionary = e.cartas_ejecutadas
 	var aplazadas := _aplazadas  # arreglo reutilizado (se vacía en cada robo; sin armar uno nuevo por carta jugada)
-	aplazadas.clear()
+	if not aplazadas.is_empty():
+		aplazadas.clear()
 	var rep_con_aplazadas := false  # ya se rearmó el mazo con cartas aplazadas: otra vuelta no trae nada nuevo
 	var agotado := false  # sin cartas que reponer: como antes, no se rehace la composición de la mano
 	while mano.size() < n and intentos > 0:
@@ -328,8 +329,8 @@ func refiltrar_mano() -> void:
 		_secciones(_m)
 	_preparar_disp(_m, e)  # la disponibilidad no cambia mientras se revisa la mano y se roba: se lee una vez
 	var mano := e.mano
-	var quedan: Array[Dictionary] = []
-	var cae := false  # la mano se rearma solo si sale alguna carta (si no, queda el mismo arreglo con las mismas cartas)
+	var quedan: Array[Dictionary]  # la mano se rearma solo si sale alguna carta (si no, queda el mismo arreglo con las mismas cartas)
+	var cae := false
 	for i in range(mano.size()):
 		var c: Dictionary = mano[i]
 		var v: Variant = _dix.get(c.get("id"))  # = _disp(c), en línea (DisponibilidadMazo)
@@ -345,6 +346,7 @@ func refiltrar_mano() -> void:
 			continue
 		if not cae:
 			cae = true
+			quedan = []
 			for j in range(i):
 				quedan.append(mano[j])
 		e.descarte.append(String(c["id"]))
