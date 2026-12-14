@@ -11,6 +11,7 @@ var _dix: Dictionary = {}
 var _dcart: Array[Dictionary] = []
 var _dk := PackedInt32Array()
 var _dr := PackedInt32Array()
+var _desr: Dictionary = {}  # IndicesCartas.es_real (id -> bool), ligado con los demás
 var _km := PackedByteArray()  # por clase: 0 sin calcular, 1 no disponible, 2 disponible (categoría, etapa y años)
 var _co := PackedByteArray()  # por categoría de IndicesCartas.cats: 0 sin calcular, 1 no circula, 2 circula (= MotorGabinete.categoria_circula)
 var _dgab: MotorGabinete
@@ -38,6 +39,7 @@ func _preparar_disp(_m: MotorTurno, est: EstadoSimulacion) -> void:
 		_dcart = ix.d_cartas
 		_dk = ix.d_k
 		_dr = ix.d_rara
+		_desr = ix.es_real
 		_co.resize(ix.cats.size())
 		_co.fill(0)
 		_km.resize(ix.k_cat.size())

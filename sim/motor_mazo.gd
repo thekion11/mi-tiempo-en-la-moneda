@@ -8,8 +8,7 @@ var _oc_sem := 0  # prefijo de _omitir_caja (semilla, ciclo y turno) ya pasado p
 var _oc_ciclo := 0
 var _oc_turno := 0
 var _oc_h := -1
-var _gasto_sc: Dictionary = {}  # leyes › mano › sin_caja con que se armó _gasto
-var _gasto: Dictionary = {}  # id -> [efectos, ¿es gasto?, bytes] (caché de _omitir_caja; no es estado de la partida)
+var _gasto: Dictionary = {}  # id -> [efectos, ¿es gasto?, bytes] (caché de _omitir_caja; se vacía con las secciones; no es estado de la partida)
 var _rec_lim := 0  # #154: semana mínima de una anotación vigente (lo fija _recientes; no es estado de la partida)
 var m: MotorTurno:
 	get:
@@ -41,8 +40,7 @@ func _robar(_m: MotorTurno, n: int) -> void:
 	var descarte := e.descarte
 	var intentos := mazo.size() + descarte.size() + _m.catalogo_cartas.size()  # tope: si nada está disponible, no se cuelga
 	var por_id: Dictionary = _m._cartas_por_id
-	var sc: Dictionary = _sc
-	var sin_caja: Dictionary = sc if not sc.is_empty() and e.etapa == "gobierno" and float(e.indicadores.get("fiscal", 0.0)) < float(sc["umbral"]) else _VACIO
+	var sin_caja := not _sc.is_empty() and e.etapa == "gobierno" and float(e.indicadores.get("fiscal", 0.0)) < _sc_umbral  # §FB: gasto sin caja
 	var crean := _crean
 	var rv: Variant = e.extra.get("mano_rec")  # #154: descartadas al cerrar una semana reciente (id -> semana); = _recientes_m, en línea
 	var rec: Dictionary = rv if rv != null else _VACIO
@@ -77,10 +75,10 @@ func _robar(_m: MotorTurno, n: int) -> void:
 			var b := _km[_dk[v]]
 			ok = (b == 2 or (b == 0 and _clase(_dk[v]) == 2)) and (_dr[v] < 0 or _rara(_dr[v]))
 		if not ok or (crean.has(id) and _m.mod.empresas.prop.carta_repetida(id)) \
-				or (not sin_caja.is_empty() and _omitir_caja(_m, carta, sin_caja, id)):  # §FB: empresa repetida o gasto sin caja
+				or (sin_caja and _omitir_caja(_m, e, carta, id)):  # §FB: empresa repetida o gasto sin caja
 			descarte.append(id)  # no disponible ahora: vuelve al descarte y se reevalúa en la próxima reposición
 			continue
-		if hay_rec and rec.has(id) and int(rec[id]) >= lim:  # = _es_reciente
+		if hay_rec and rec.has(id) and int(rec[id]) >= lim:
 			descarte.append(id)  # #154: recién descartada; vuelve solo si no queda otra (abajo)
 			if not aplazadas.has(id):
 				aplazadas.append(id)
@@ -92,14 +90,28 @@ func _robar(_m: MotorTurno, n: int) -> void:
 		descarte.erase(id)
 		mazo.erase(id)
 		mano.append(por_id[id])
-	if not agotado:
-		_asegurar_disenadas_m(_m)
+	if agotado:
+		return
+	var n_dis := 0  # = _asegurar_disenadas_m, en línea con la disponibilidad ya preparada (se roba tras cada carta jugada)
+	for c in mano:
+		var r: Variant = _desr.get(c["id"])
+		if not (r if r != null else _m.cartas.es_real(c)):
+			n_dis += 1
+			if n_dis >= _min_dis:
+				return
+	if n_dis < _min_dis:
+		_completar_disenadas(n_dis, _min_dis)
 
 
 const _VACIO := {}  # diccionario vacío de solo lectura (evita armar uno en cada robo)
 var _aplazadas: Array[String] = []
 var _rec_k := 0  # leyes › mano › semanas_sin_repetir
 var _min_dis := 0  # leyes › mano › min_disenadas
+var _tamano := 0  # leyes › mano › tamano
+var _desc_k := 0  # leyes › mano › descartes_por_turno
+var _sc_min := 0.0  # leyes › mano › sin_caja: costo_minimo, prob_omitir y umbral
+var _sc_prob := 0.0
+var _sc_umbral := 0.0
 var _cl: Dictionary = {}  # catálogo de leyes con que se leyeron las secciones de abajo (se guardan las referencias, no los valores)
 var _lm: Dictionary = {}  # leyes › mano
 var _sc: Dictionary = {}  # leyes › mano › sin_caja ({} si no está)
@@ -112,6 +124,12 @@ func _secciones(_m: MotorTurno) -> void:
 	_sc = _lm.get("sin_caja", {})
 	_rec_k = int(_lm.get("semanas_sin_repetir", 0))
 	_min_dis = int(_lm.get("min_disenadas", 0))
+	_tamano = int(_lm["tamano"])
+	_desc_k = int(_lm.get("descartes_por_turno", 0))
+	_gasto = {}  # caché de _omitir_caja por sin_caja
+	_sc_min = float(_sc["costo_minimo"]) if not _sc.is_empty() else 0.0
+	_sc_prob = float(_sc["prob_omitir"]) if not _sc.is_empty() else 0.0
+	_sc_umbral = float(_sc["umbral"]) if not _sc.is_empty() else 0.0
 	_crean = _cl.get("empresas_estado", {}).get("propiedad", {}).get("cartas_crean", {})
 
 
@@ -134,27 +152,25 @@ func _recientes_m(_m: MotorTurno) -> Dictionary:
 	return _VACIO if int(rec.get("_sem", -1)) < _rec_lim else rec
 
 
-func _es_reciente(rec: Dictionary, id: String) -> bool:
-	return rec.has(id) and int(rec[id]) >= _rec_lim
-
-
 func descartar_fin_semana() -> void:
 	## Cierre de turno: las cartas más antiguas sin jugar van al descarte (leyes.json › mano.descartes_por_turno) para que la mano no se atasque;
 	## quedan anotadas con su semana para no volver a la mano la semana siguiente (#154, mano.semanas_sin_repetir).
 	var _m: MotorTurno = _ref.get_ref()
+	if not is_same(_m.catalogo_leyes, _cl):
+		_secciones(_m)
 	var e := _m.estado
-	var lm: Dictionary = _m.catalogo_leyes["mano"]
-	var n := mini(int(lm.get("descartes_por_turno", 0)), e.mano.size())
-	var anotar := int(lm.get("semanas_sin_repetir", 0)) > 0
-	var rec: Dictionary = e.extra.get("mano_rec", {}) if anotar else {}
-	var sem := _m.eventos.semana_abs()
-	if anotar:  # poda: la semana que viene solo cuentan las de las últimas semanas_sin_repetir semanas
-		var lim := sem + 1 - int(lm["semanas_sin_repetir"])
+	var mano := e.mano
+	var n := mini(_desc_k, mano.size())
+	var anotar := _rec_k > 0
+	var rec: Dictionary = e.extra.get("mano_rec", {}) if anotar else _VACIO
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = eventos.semana_abs()
+	if anotar and not rec.is_empty():  # poda: la semana que viene solo cuentan las de las últimas semanas_sin_repetir semanas
+		var lim := sem + 1 - _rec_k
 		for id in rec.keys():
 			if id != "_sem" and int(rec[id]) < lim:
 				rec.erase(id)
 	for _i in range(n):
-		var id := String(e.mano.pop_front()["id"])
+		var id := String(mano.pop_front()["id"])
 		e.descarte.append(id)
 		if anotar:
 			rec[id] = sem
@@ -163,19 +179,15 @@ func descartar_fin_semana() -> void:
 		e.extra["mano_rec"] = rec
 
 
-func _omitir_caja(_m: MotorTurno, carta: Dictionary, sin_caja: Dictionary, cid: String) -> bool:
+func _omitir_caja(_m: MotorTurno, est: EstadoSimulacion, carta: Dictionary, cid: String) -> bool:
 	## Sin caja (§FB): una carta de gasto se omite con prob_omitir, con un sorteo propio por carta y semana.
-	if not is_same(sin_caja, _gasto_sc):
-		_gasto_sc = sin_caja
-		_gasto = {}
 	var efs: Variant = carta["efectos"]
 	var g: Variant = _gasto.get(cid)  # [efectos, ¿es gasto?, bytes de "id:sin_caja"]: vale mientras la carta tenga el mismo arreglo de efectos
 	if g == null or not is_same(g[0], efs):
-		g = [efs, not (_m.legal.costo_fiscal_carta(carta) < float(sin_caja["costo_minimo"])), (cid + ":sin_caja").to_utf8_buffer()]
+		g = [efs, not (_m.legal.costo_fiscal_carta(carta) < _sc_min), (cid + ":sin_caja").to_utf8_buffer()]
 		_gasto[cid] = g
 	if not g[1]:
 		return false
-	var est := _m.estado
 	if est.semilla != _oc_sem or est.ciclo != _oc_ciclo or est.turno_actual != _oc_turno or _oc_h < 0:  # prefijo de la semana (§FB: sorteo propio por carta y semana)
 		_oc_sem = est.semilla
 		_oc_ciclo = est.ciclo
@@ -184,7 +196,7 @@ func _omitir_caja(_m: MotorTurno, carta: Dictionary, sin_caja: Dictionary, cid: 
 	var h := _oc_h  # = Huella.fnv32_mas(_oc_h, cid + ":sin_caja") = fnv32("semilla:ciclo:turno:id:sin_caja"), con los bytes ya convertidos
 	for b: int in g[2]:
 		h = ((h ^ b) * 16777619) & 0xFFFFFFFF
-	return float(h % 1000) / 1000.0 < float(sin_caja["prob_omitir"])
+	return float(h % 1000) / 1000.0 < _sc_prob
 
 
 func _asegurar_disenadas_m(_m: MotorTurno) -> void:
@@ -282,6 +294,7 @@ func _reponer(_m: MotorTurno) -> bool:
 	var nr := ix.no_reales  # = cartas.no_reales(): cartas nuevas que nunca entraron al mazo (filtradas antes, p. ej. por gabinete)
 	var nr_ids := ix.nr_ids
 	var nr_d := ix.nr_d  # su posición en d_* (-1 si otra carta del catálogo repite su id)
+	var desde := mazo.size()
 	for i in range(nr.size()):
 		var id := nr_ids[i]
 		if presentes.has(id) or ejec.has(id):
@@ -295,7 +308,9 @@ func _reponer(_m: MotorTurno) -> bool:
 			ok = (b == 2 or (b == 0 and _clase(_dk[v]) == 2)) and (_dr[v] < 0 or _rara(_dr[v]))
 		if ok:
 			mazo.append(id)
-	mazo.append_array(_m.cartas.reales_para_mazo())
+	for i in range(desde, mazo.size()):  # con las diseñadas recién sumadas, presentes = las apartadas de reales_para_mazo
+		presentes[mazo[i]] = true
+	mazo.append_array(_m.cartas.reales_para_mazo(presentes))
 	var rng := _m.rng
 	for i in range(mazo.size() - 1, 0, -1):  # Fisher-Yates con la semilla de la partida
 		var j := rng.randi_range(0, i)
@@ -335,11 +350,18 @@ func refiltrar_mano() -> void:
 		e.descarte.append(String(c["id"]))
 	if cae:
 		e.mano = quedan
-	var n := int(_lm["tamano"])
-	if e.mano.size() >= n:  # = robar(n) con la mano llena
-		_asegurar_disenadas_m(_m)
-	else:
-		_robar(_m, n)
+	if e.mano.size() < _tamano:
+		_robar(_m, _tamano)
+	else:  # = robar(tamano) con la mano llena: _asegurar_disenadas_m, en línea con la disponibilidad ya preparada
+		var n_dis := 0
+		for c in e.mano:
+			var r: Variant = _desr.get(c["id"])
+			if not (r if r != null else _m.cartas.es_real(c)):
+				n_dis += 1
+				if n_dis >= _min_dis:
+					return
+		if n_dis < _min_dis:
+			_completar_disenadas(n_dis, _min_dis)
 
 
 func incorporar(ids: Array) -> Array[String]:
@@ -352,8 +374,7 @@ func incorporar(ids: Array) -> Array[String]:
 	return _incorporar(_m, ids)
 
 
-func _incorporar(_m: MotorTurno, ids: Array) -> Array[String]:
-	## incorporar con la disponibilidad ya preparada.
+func _incorporar(_m: MotorTurno, ids: Array) -> Array[String]:  # incorporar con la disponibilidad ya preparada
 	var e := _m.estado
 	var nuevas: Array[String] = []
 	var por_id := _m._cartas_por_id
@@ -377,11 +398,11 @@ func _incorporar(_m: MotorTurno, ids: Array) -> Array[String]:
 
 func por_hecho(evt: Dictionary) -> String:
 	## §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho sube al tope
-	## (MazoHechos). Devuelve el id de la carta ("" si no hay).
-	return _hechos.por_hecho(self, _ref.get_ref(), evt)
+	## (MazoAuxiliar). Devuelve el id de la carta ("" si no hay).
+	return _aux.por_hecho(self, _ref.get_ref(), evt)
 
 
-var _hechos := MazoHechos.new()  # cachés de por_hecho (categorías por hecho), sin referencia al motor
+var _aux := MazoAuxiliar.new()  # por_hecho (con sus cachés) y reposicion, sin referencia al motor
 
 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:
@@ -395,38 +416,5 @@ func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool 
 
 
 func reposicion() -> Array[String]:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (incluidas las que
-	## el sorteo del mazo dejó fuera). Registra la acción `reposicion` con los ids nuevos para que la UI la anime.
-	var e := _m.estado
-	var nuevas: Array[String] = []
-	if not e.mano.is_empty() or (e.pa_actual <= 0 and e.delegadas_turno >= int(_m.catalogo_leyes["delegacion"]["max_por_turno"])):
-		return nuevas
-	var cand: Array[String] = []
-	_m.gabinete.abrir_contexto()
-	for c in _m.catalogo_cartas:
-		var id: String = c["id"]
-		if not e.cartas_ejecutadas.has(id) and _m.gabinete.disponible(c):
-			cand.append(id)
-	_m.gabinete.cerrar_contexto()
-	for i in range(cand.size() - 1, 0, -1):
-		var j := _m.rng.randi_range(0, i)
-		var tmp := cand[i]
-		cand[i] = cand[j]
-		cand[j] = tmp
-	var rec := _recientes()
-	if not rec.is_empty():  # #154: las recién descartadas van al final, en su orden (entran solo si no alcanzan las demás); el sorteo no cambia
-		var tarde: Array[String] = []
-		var antes: Array[String] = []
-		for id in cand:
-			(tarde if _es_reciente(rec, id) else antes).append(id)
-		antes.append_array(tarde)
-		cand = antes
-	for id in cand.slice(0, int(_m.catalogo_leyes["mano"]["reposicion_cartas"])):
-		e.mazo.erase(id)
-		e.descarte.erase(id)
-		e.mano.append(_m._cartas_por_id[id])
-		nuevas.append(id)
-	if not nuevas.is_empty():
-		e.registrar_accion("reposicion", {"ids": nuevas})
-	return nuevas
+	## DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (MazoAuxiliar.reposicion).
+	return _aux.reposicion(self, _ref.get_ref())

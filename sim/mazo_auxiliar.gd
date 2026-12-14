@@ -1,7 +1,7 @@
-class_name MazoHechos
+class_name MazoAuxiliar
 extends RefCounted
-## §FB: cartas que responden a los hechos del gobierno (MotorMazo.por_hecho), con sus cachés por id de evento. No guarda el mazo ni el motor:
-## se pasan en cada llamada (MotorMazo mantiene la referencia débil).
+## Partes del mazo de uso esporádico: cartas que responden a los hechos del gobierno (§FB, MotorMazo.por_hecho, con sus cachés por id de evento)
+## y reposición de una mano vacía (MotorMazo.reposicion). No guarda el mazo ni el motor: se pasan en cada llamada (MotorMazo mantiene la referencia débil).
 
 
 func por_hecho(mz: MotorMazo, _m: MotorTurno, evt: Dictionary) -> String:
@@ -73,3 +73,40 @@ func _cats_ok(ix: IndicesCartas, eid: String, cats: Array) -> PackedByteArray:
 		ok.append(1 if cats.has(cat) else 0)
 	_ok[eid] = ok
 	return ok
+
+
+func reposicion(mz: MotorMazo, _m: MotorTurno) -> Array[String]:
+	## DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (incluidas las que
+	## el sorteo del mazo dejó fuera). Registra la acción `reposicion` con los ids nuevos para que la UI la anime.
+	var e := _m.estado
+	var nuevas: Array[String] = []
+	if not e.mano.is_empty() or (e.pa_actual <= 0 and e.delegadas_turno >= int(_m.catalogo_leyes["delegacion"]["max_por_turno"])):
+		return nuevas
+	var cand: Array[String] = []
+	_m.gabinete.abrir_contexto()
+	for c in _m.catalogo_cartas:
+		var id: String = c["id"]
+		if not e.cartas_ejecutadas.has(id) and _m.gabinete.disponible(c):
+			cand.append(id)
+	_m.gabinete.cerrar_contexto()
+	for i in range(cand.size() - 1, 0, -1):
+		var j := _m.rng.randi_range(0, i)
+		var tmp := cand[i]
+		cand[i] = cand[j]
+		cand[j] = tmp
+	var rec := mz._recientes_m(_m)
+	if not rec.is_empty():  # #154: las recién descartadas van al final, en su orden (entran solo si no alcanzan las demás); el sorteo no cambia
+		var tarde: Array[String] = []
+		var antes: Array[String] = []
+		for id in cand:
+			(tarde if rec.has(id) and int(rec[id]) >= mz._rec_lim else antes).append(id)  # recién descartada
+		antes.append_array(tarde)
+		cand = antes
+	for id in cand.slice(0, int(_m.catalogo_leyes["mano"]["reposicion_cartas"])):
+		e.mazo.erase(id)
+		e.descarte.erase(id)
+		e.mano.append(_m._cartas_por_id[id])
+		nuevas.append(id)
+	if not nuevas.is_empty():
+		e.registrar_accion("reposicion", {"ids": nuevas})
+	return nuevas
