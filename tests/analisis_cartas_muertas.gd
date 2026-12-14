@@ -70,6 +70,6 @@ func _init() -> void:
 		if not IndicesCartas.tipo_real(c2) and int(vistas[id]) >= 12 and int(jugadas.get(id, 0)) == 0:
 			muertas.append("%s (%s, costo %d, vista %d veces)" % [id, c2["categoria"], int(c2["costo_pa"]), int(vistas[id])])
 	print("MUERTAS diseñadas/curadas vistas ≥ 12 veces y nunca jugadas: %d" % muertas.size())
-	for x in muertas.slice(0, 25):
+	for x in muertas:
 		print("  ", x)
 	quit()
