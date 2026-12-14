@@ -93,6 +93,7 @@ func cargar_geo(geo: Dictionary) -> void:
 		_vivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_vivo.draw.connect(_dibujar_vivo)
 		add_child(_vivo)
+		ProcesoVisible.atar(self)  # #228: bajo un panel o el mapa urbano no procesa
 	if animar and _decor == null:
 		_decor = MapaDecor.new()
 		_decor.mapa = self

@@ -4,10 +4,9 @@ extends Control
 ## pixeles, mejillas rosadas y camisa simple, al estilo de un blog de desarrollo de RPG (pedido del dueño del 9-dic-2026:
 ## «que los consejeros tengan forma física» y «los personajes deben tener forma física y esta debe interactuar con el
 ## jugador»). Se dibuja en `_draw` con cuadrados de `escala` px sobre una cuadrícula de COLUMNAS × FILAS.
-## El aspecto sale del nombre (mismo nombre, mismo personaje: semilla por hash) y el rol suma un accesorio.
-## Vive: se mece 1 o 2 px, parpadea cada 3 a 5 s y mueve la boca mientras `hablando` es true. Sin animaciones
-## (Movimiento.activo() falso, ahorro de batería o Ajustes › Reducir movimiento) queda quieto. Solo presentación.
-## Los colores salen de mezclas de la paleta congelada (tests/test_paleta.gd), nunca de colores escritos a mano.
+## El aspecto sale del nombre (mismo nombre, mismo personaje: semilla por hash) y el rol suma un accesorio. Vive: se mece 1 o 2 px, parpadea
+## cada 3 a 5 s y mueve la boca mientras `hablando` es true. Sin animaciones (Movimiento falso, ahorro de batería o Reducir movimiento) queda
+## quieto; oculto no procesa (#228). Solo presentación. Los colores salen de mezclas de la paleta congelada (tests/test_paleta.gd).
 
 const COLUMNAS := 20
 const FILAS := 24
@@ -64,6 +63,15 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(COLUMNAS * escala, FILAS * escala)
 	_rehacer()
+	ProcesoVisible.atar(self, null, _reposo)
+
+
+func _reposo() -> bool:
+	if _bob != 0.0 or _parpado > 0.0:
+		_bob = 0.0
+		_parpado = 0.0
+		_rehacer()
+	return true
 
 
 ## Cambia la cara: "neutral", "feliz" o "preocupado" (boca y cejas).
@@ -111,10 +119,7 @@ func _indice_peinado() -> int:
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or not Movimiento.activo() or Ajustes.reducir:
-		if _bob != 0.0 or _parpado > 0.0:
-			_bob = 0.0
-			_parpado = 0.0
-			_rehacer()
+		_reposo()
 		return
 	_tiempo += delta
 	var cambio := false

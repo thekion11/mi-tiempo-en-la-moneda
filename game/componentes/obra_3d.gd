@@ -15,6 +15,7 @@ var _auto: bool = true
 
 
 func _init() -> void:
+	ProcesoVisible.atar(self)  # #228: oculta no gira
 	stretch = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_vp = SubViewport.new()
