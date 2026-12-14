@@ -1098,7 +1098,7 @@
    ],
    "obras": [
     "Segundo acceso a Alto Hospicio",
-    "Hospital de Alto Hospicio ampliado"
+    "Ruta costera Iquique-Tocopilla"
    ]
   },
   "antofagasta": {
@@ -1110,7 +1110,7 @@
     "puertos"
    ],
    "obras": [
-    "Hospital de Calama ampliado",
+    "Tren de pasajeros Antofagasta-Calama",
     "Costanera sur de Antofagasta"
    ]
   },
@@ -1123,7 +1123,7 @@
    ],
    "obras": [
     "Embalse en el valle del Huasco",
-    "Desaladora para Copiapó"
+    "Hospital regional de Copiapó ampliado"
    ]
   },
   "coquimbo": {
@@ -1148,7 +1148,7 @@
     "industria"
    ],
    "obras": [
-    "Ascensores y plan de Valparaíso",
+    "Embalse para el valle de Aconcagua",
     "Estudios del tren Valparaíso-Santiago"
    ]
   },
@@ -1159,8 +1159,8 @@
     "servicios"
    ],
    "obras": [
-    "Cesfam del sector sur de Puente Alto",
-    "Parque inundable en Santiago poniente"
+    "Corredor de buses en la Gran Avenida",
+    "Parque fluvial en la ribera del Mapocho"
    ]
   },
   "ohiggins": {
@@ -1177,14 +1177,14 @@
   },
   "maule": {
    "lugar": "el Maule",
-   "cargo_de": "Maule",
+   "cargo_de": "el Maule",
    "perfil": [
     "agricultura",
     "forestal"
    ],
    "obras": [
     "Ruta costera del Maule",
-    "Hospital de Curicó: segunda etapa"
+    "Hospital regional de Talca ampliado"
    ]
   },
   "nuble": {
@@ -1196,12 +1196,12 @@
    ],
    "obras": [
     "Obras de riego del embalse Punilla",
-    "Hospital de San Carlos"
+    "Ruta Chillán-costa mejorada"
    ]
   },
   "biobio": {
    "lugar": "el Biobío",
-   "cargo_de": "Biobío",
+   "cargo_de": "el Biobío",
    "perfil": [
     "forestal",
     "industria",
@@ -1209,8 +1209,8 @@
     "energia"
    ],
    "obras": [
-    "Puente y tren para el Gran Concepción",
-    "Hospital de Los Ángeles ampliado"
+    "Nuevo puente sobre el río Biobío",
+    "Ruta de la Madera mejorada"
    ]
   },
   "araucania": {
@@ -1222,8 +1222,8 @@
     "turismo"
    ],
    "obras": [
-    "Caminos rurales y agua potable rural",
-    "Hospital de Villarrica"
+    "Plan de inversión para La Araucanía",
+    "Doble vía Temuco-Villarrica"
    ]
   },
   "losrios": {
@@ -1234,8 +1234,8 @@
     "turismo"
    ],
    "obras": [
-    "Nuevo puente urbano en Valdivia",
-    "Hospital de La Unión"
+    "Ruta costera de Los Ríos",
+    "Hospital regional de Valdivia ampliado"
    ]
   },
   "loslagos": {
@@ -1247,7 +1247,7 @@
    ],
    "obras": [
     "Accesos al puente sobre el canal de Chacao",
-    "Hospital de Osorno ampliado"
+    "Conectividad para las islas de Chiloé"
    ]
   },
   "aysen": {
@@ -1259,7 +1259,7 @@
    ],
    "obras": [
     "Pavimento de la Carretera Austral",
-    "Hospital de Puerto Aysén"
+    "Aeródromo de Cochrane mejorado"
    ]
   },
   "magallanes": {
@@ -1272,7 +1272,7 @@
    ],
    "obras": [
     "Ruta a Puerto Natales mejorada",
-    "Muelle multipropósito en Puerto Natales"
+    "Hospital de Porvenir"
    ]
   }
  },

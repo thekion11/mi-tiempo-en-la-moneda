@@ -1028,6 +1028,8 @@
 - `static sinc(e: Object) -> void` — Pone al día el diccionario de aprobación regional del estado `e` (lo llama su getter): vuelca lo que la Regiones enlazada tenga pendiente.
 - `existe(id: String) -> bool` — true si el id corresponde a una región.
 - `aprobacion_de(estado: EstadoSimulacion, id: String) -> float` — Aprobación vigente de una región (0 si no existe), leída del arreglo de trabajo: no vuelca ni invalida el diccionario del estado.
+- `aprobaciones(estado: EstadoSimulacion) -> PackedFloat64Array` — Copia de la aprobación de todas las regiones, en el orden del catálogo (una lectura para quien recorre las 16).
+- `aplicar_por_region(estado: EstadoSimulacion, deltas: PackedFloat64Array) -> void` — Suma a cada región su propio delta (en el orden del catálogo; sin derrame) en una sola pasada, con los pisos como aplicar_delta.
 - `refrescar_pisos() -> void` — Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
 - `piso_de(id: String) -> float` — Piso vigente de una región (al día con el estado); 0 si no existe.
 - `inicializar(estado: EstadoSimulacion, aprobacion: float, bastion: String, bono_bastion: float, variacion: float = 0.0) -> void` — Fija la aprobación regional inicial (bastión y variación determinista por semilla) y recalcula la nacional.
@@ -1099,13 +1101,13 @@
 - `cfg() -> Dictionary` — Sección leyes.json › regiones_voz ({} si no existe: el módulo queda apagado).
 - `activo() -> bool` — ¿Están encendidas las voces regionales (hay datos y sección activa en leyes.json)?
 - `cargar(p_datos: Variant) -> void` — Lee data/regiones_voz.json y arma las fichas por región (después de cargar el elenco ampliado, del que toma cinco alcaldes).
+- `bases(s: Dictionary) -> PackedFloat64Array` — Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 32 alcaldes.
 - `st() -> Dictionary` — Estado guardado del módulo ({} hasta el primer pase de gobierno).
 - `autoridad(id: String) -> Dictionary` — Ficha de datos de una autoridad (gobernador o alcalde) por id; {} si no existe.
 - `gobernador(i: int) -> Dictionary` — Gobernador en ejercicio de la región i (titular o relevo).
 - `relacion(id: String) -> float` — Relación (0 a 100) de una autoridad con el gobierno; antes del primer pase, la de partida.
 - `base(f: Dictionary) -> float` — Relación de partida de una autoridad: afinidad ideológica de su partido con el tuyo, más el bono si su partido es de tu coalición.
 - `aliado(partido: String) -> bool` — ¿El partido es el tuyo o uno de tu coalición?
-- `sensibilidad(f: Dictionary) -> float` — Cuánto mueve el trato a la autoridad según su temperamento.
 - `animo(id: String) -> String` — Ánimo de la autoridad: «contento», «molesto», «preocupado» (aprobación de su región baja) o «neutral».
 - `amanecer() -> void` — Amanecer de gobierno: cada `cada_semanas` semanas, el pase (trato, deriva, efectos, declaraciones y candidatos a evento).
 - `cooperacion() -> Dictionary` — {región: fracción de velocidad extra de sus obras} (la lee MotorObras.avanzar; vacío antes del primer pase).
@@ -1120,11 +1122,11 @@
 - `static contraer(t: String) -> String` — «de el Maule» -> «del Maule», «a el Biobío» -> «al Biobío» (los lugares con artículo van dentro de frases hechas).
 - `lugar(i: int) -> String` — Cómo nombra la gente a la región i en una frase («el Maule», «la Región Metropolitana»).
 - `ficha(id: String) -> Dictionary` — {id, nombre, rol, grupo, retrato, temperamento, partido, lugar, region} para la interfaz.
-- `linea(id: String, situacion: String, sal: String) -> String` — Una línea del banco de la autoridad (su temperamento o, si es del elenco, sus propias frases), elegida con la semilla y `sal`.
+- `linea(id: String, situacion: String, sal: String, lugar_ya: String = "") -> String` — Una línea del banco de la autoridad (su temperamento o, si es del elenco, sus propias frases), elegida con la semilla y `sal`.
 - `relevo(s: Dictionary) -> void` — Tras las regionales de la partida (estado.intermedias), el gobernador de cada región pasa a ser el de su bloque: con «oficialismo»
 - `declarar(s: Dictionary, ahora: int) -> void` — Cuando la relación de una autoridad cambió al menos `cambio_min` desde su última declaración, deja una nueva (apoyo o crítica).
 - `anotar(s: Dictionary, i: int, aut: String, situacion: String, ahora: int) -> void` — Agrega una declaración a la región i (las más recientes primero, hasta `max`).
-- `candidatos(s: Dictionary, ahora: int) -> void` — Cola de eventos posibles hasta el próximo pase: crisis, protestas, pedidos y respaldos, cada grupo del más urgente al menos.
+- `candidatos(s: Dictionary, ahora: int) -> void` — Cola de eventos posibles hasta el próximo pase: crisis, protestas, pedidos y respaldos, cada grupo del más urgente al menos
 - `semana(ocurridos: Array) -> Array[Dictionary]` — A lo más un evento por semana desde la cola del pase (ver el encabezado). Vence la decisión pendiente si pasó su plazo.
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al evento pendiente: aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.

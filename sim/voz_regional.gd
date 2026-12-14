@@ -6,13 +6,14 @@ extends RefCounted
 ## ideológica con tu partido y cada `cada_semanas` (un «pase», en el amanecer) suma el trato que recibió su región: obras iniciadas y
 ## terminadas, cartas jugadas allí, giras, descentralización, cartas que golpean o favorecen su perfil productivo y el abandono; después
 ## deriva hacia su punto de partida. El pase aplica los efectos (aprobación regional, cooperación con las obras de la región y cohesión por
-## los gobernadores aliados), anota declaraciones y deja en cola los eventos candidatos, que VozRegionalEventos entrega a lo más uno por
-## semana. Por costo, fuera del pase el amanecer no hace nada y los eventos solo miran la cola.
+## los gobernadores aliados) y anota declaraciones; VozRegionalEventos arma la cola de eventos candidatos en la primera semana con cupo y
+## entrega a lo más uno por semana. Por costo, fuera del pase el amanecer no hace nada y los eventos solo miran topes y cola.
 ## Estado: estado.extra["voz_regional"] = {g: [relación del gobernador por región], gi: [0 titular / 1 relevo], a: [relación de cada
 ## alcalde, dos por región], rd: [relación en la última declaración, gobernadores y luego alcaldes], cur: cursor del registro, ot/tt: obras
 ## (todas y terminadas) por región en el último pase, ult: [semana de la última atención por región], ped: [semana del próximo pedido],
-## oi: [obra pedida siguiente], coop: {región: fracción de velocidad}, decl: [[semana, autoridad, situación]…] por región, cand, pend, u,
-## aut, cri, elec}. Sin RNG del motor: los desempates y los riesgos salen de Huella.fnv32 de la semilla.
+## oi: [obra pedida siguiente], coop: {región: fracción de velocidad}, decl: [[semana, autoridad, situación]…] por región, cand (cola de
+## eventos) y armar (la cola se arma en la primera semana con cupo después del pase), pend, u, aut, cri, elec, resp}.
+## Sin RNG del motor: los desempates y los riesgos salen de la semilla.
 
 var _ref: WeakRef
 var eventos: VozRegionalEventos
@@ -22,11 +23,27 @@ var m: MotorTurno:
 
 var datos: Dictionary = {}  # data/regiones_voz.json
 var ids := PackedStringArray()  # regiones en el orden del catálogo de Regiones
+var idx: Dictionary = {}  # id de región -> índice en ids
 var gob: Array = []  # por región: [titular, relevo] (fichas de datos)
 var alc: Array = []  # por región: [alcalde 1, alcalde 2] (fichas resueltas: los del elenco con su nombre y retrato)
+var obras_de: Array = []  # por región: obras que pide su gobernador (data/regiones_voz.json › regiones › obras)
 var _por_aut: Dictionary = {}  # id de autoridad -> [tipo ("g" o "a"), índice de región, índice dentro de la región]
-var _perfil: Dictionary = {}  # id de carta -> [signo, PackedInt32Array de regiones con un sector tocado]
+var _perfil: Dictionary = {}  # id de carta -> [signo, [regiones con un sector tocado]]
 var _cfg_c: Dictionary = {}
+# Por costo, lo fijo de cada autoridad se arma una vez al cargar, en arreglos por puesto (gobernador k de la región i: 2i+k; alcalde k: 2i+k):
+# ideología de su partido, id del partido ("" sin partido), sensibilidad y corrimiento del umbral de protesta de su temperamento.
+var g_eco := PackedFloat64Array()
+var g_inst := PackedFloat64Array()
+var g_pid := PackedStringArray()
+var g_sens := PackedFloat64Array()
+var g_prot := PackedFloat64Array()
+var a_eco := PackedFloat64Array()
+var a_inst := PackedFloat64Array()
+var a_pid := PackedStringArray()
+var a_sens := PackedFloat64Array()
+var a_prot := PackedFloat64Array()
+const _NADA := {}
+const _SIN: Array = []
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -57,7 +74,9 @@ func cargar(p_datos: Variant) -> void:
 	_perfil.clear()
 	if datos.is_empty():
 		return
+	idx.clear()
 	for r in _m.regiones.catalogo:
+		idx[String(r["id"])] = ids.size()
 		ids.append(String(r["id"]))
 		gob.append([])
 		alc.append([])
@@ -78,6 +97,10 @@ func cargar(p_datos: Variant) -> void:
 			f["partido"] = ""
 		_por_aut[String(a["id"])] = ["a", i, (alc[i] as Array).size()]
 		(alc[i] as Array).append(f)
+	obras_de.clear()
+	for i in range(ids.size()):
+		obras_de.append(datos["regiones"].get(ids[i], {}).get("obras", [""]))
+	_fijos()
 	var sectores := {}  # sector -> [regiones que lo tienen]
 	for i in range(ids.size()):
 		for s in datos["regiones"].get(ids[i], {}).get("perfil", []):
@@ -92,6 +115,68 @@ func cargar(p_datos: Variant) -> void:
 				if not rs.has(i):
 					rs.append(i)
 		_perfil[String(cid)] = [int(pc["signo"]), rs]
+
+
+func _fijos() -> void:
+	## Arreglos por puesto (ver arriba): ideología y partido, sensibilidad y umbral de protesta de cada gobernador y alcalde.
+	var n := 2 * ids.size()
+	g_eco.resize(n)
+	g_inst.resize(n)
+	g_pid.resize(n)
+	g_sens.resize(n)
+	g_prot.resize(n)
+	a_eco.resize(n)
+	a_inst.resize(n)
+	a_pid.resize(n)
+	a_sens.resize(n)
+	a_prot.resize(n)
+	for i in range(ids.size()):
+		for k in range(2):
+			var j := 2 * i + k
+			var f := _fijo(gob[i], k)
+			g_eco[j] = f[0]
+			g_inst[j] = f[1]
+			g_pid[j] = f[2]
+			g_sens[j] = f[3]
+			g_prot[j] = f[4]
+			f = _fijo(alc[i], k)
+			a_eco[j] = f[0]
+			a_inst[j] = f[1]
+			a_pid[j] = f[2]
+			a_sens[j] = f[3]
+			a_prot[j] = f[4]
+
+
+func _fijo(lista: Array, k: int) -> Array:
+	## [eco, inst, partido, sensibilidad, corrimiento de protesta] del puesto k de la lista (partido "" si no es de data/coalicion.json).
+	var f: Dictionary = lista[mini(k, lista.size() - 1)] if not lista.is_empty() else _NADA
+	var p: Dictionary = (_ref.get_ref() as MotorTurno).coalicion.partidos.get(String(f.get("partido", "")), _NADA)
+	var t: Dictionary = cfg().get("temperamentos", _NADA).get(String(f.get("temperamento", "")), _NADA)
+	if p.is_empty():
+		return [0.0, 0.0, "", float(t.get("sensibilidad", 1.0)), float(t.get("protesta", 0.0))]
+	return [float(p["ideologia"]["eco"]), float(p["ideologia"]["inst"]), String(f["partido"]), float(t.get("sensibilidad", 1.0)), float(t.get("protesta", 0.0))]
+
+
+func bases(s: Dictionary) -> PackedFloat64Array:
+	## Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 32 alcaldes.
+	var n := ids.size()
+	var res := PackedFloat64Array()
+	res.resize(3 * n)
+	for x in range(3 * n):
+		res[x] = _base_de(x < n, 2 * x + int(s["gi"][x]) if x < n else x - n)
+	return res
+
+
+func _base_de(es_gob: bool, j: int) -> float:
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var r: Dictionary = cfg()["relacion"]
+	var pid := g_pid[j] if es_gob else a_pid[j]
+	if pid == "":
+		return float(r["base"])
+	var de := (g_eco[j] if es_gob else a_eco[j]) - float(e.partido.get("eje_eco", 0.0))
+	var di := (g_inst[j] if es_gob else a_inst[j]) - float(e.partido.get("eje_inst", 0.0))
+	var af := 1.0 - clampf(sqrt(de * de + di * di) / float(r["distancia_max"]), 0.0, 1.0)
+	return clampf(float(r["base"]) + float(r["afinidad_k"]) * (af - 0.5) * 2.0 + (float(r["aliado"]) if aliado(pid) else 0.0), 0.0, 100.0)
 
 
 func st() -> Dictionary:
@@ -131,28 +216,14 @@ func relacion(id: String) -> float:
 
 func base(f: Dictionary) -> float:
 	## Relación de partida de una autoridad: afinidad ideológica de su partido con el tuyo, más el bono si su partido es de tu coalición.
-	var _m: MotorTurno = _ref.get_ref()
-	var r: Dictionary = cfg()["relacion"]
-	var pid := String(f.get("partido", ""))
-	var p: Dictionary = _m.coalicion.partidos.get(pid, {})
-	if p.is_empty():
-		return float(r["base"])
-	var ide: Dictionary = p["ideologia"]
-	var de := float(ide["eco"]) - float(_m.estado.partido.get("eje_eco", 0.0))
-	var di := float(ide["inst"]) - float(_m.estado.partido.get("eje_inst", 0.0))
-	var af := 1.0 - clampf(sqrt(de * de + di * di) / float(r["distancia_max"]), 0.0, 1.0)
-	return clampf(float(r["base"]) + float(r["afinidad_k"]) * (af - 0.5) * 2.0 + (float(r["aliado"]) if aliado(pid) else 0.0), 0.0, 100.0)
+	var k: Array = _por_aut.get(String(f.get("id", "")), _SIN)
+	return _base_de(k[0] == "g", 2 * int(k[1]) + int(k[2])) if not k.is_empty() else float(cfg()["relacion"]["base"])
 
 
 func aliado(partido: String) -> bool:
 	## ¿El partido es el tuyo o uno de tu coalición?
 	var e := (_ref.get_ref() as MotorTurno).estado
 	return partido != "" and (e.coalicion.has(partido) or partido == String(e.partido.get("partido_base", "")))
-
-
-func sensibilidad(f: Dictionary) -> float:
-	## Cuánto mueve el trato a la autoridad según su temperamento.
-	return float(cfg()["temperamentos"].get(String(f.get("temperamento", "")), {}).get("sensibilidad", 1.0))
 
 
 func animo(id: String) -> String:
@@ -218,11 +289,11 @@ func _contar_obras(s: Dictionary, ahora: int, con_trato: bool) -> PackedFloat64A
 	ot.resize(n)
 	tt.resize(n)
 	for o in _m.estado.obras_en_curso:
-		var i := ids.find(String(o.get("region", "")))
+		var i: int = idx.get(o["region"], -1)
 		if i >= 0:
 			ot[i] += 1
 	for o in _m.estado.obras_terminadas:
-		var i := ids.find(String(o.get("region", "")))
+		var i: int = idx.get(o["region"], -1)
 		if i >= 0:
 			ot[i] += 1
 			tt[i] += 1
@@ -262,16 +333,16 @@ func _pase(ahora: int) -> void:
 		if a["tipo"] != "carta" or a["etapa"] != "gobierno":
 			continue
 		var cid := String(a["detalle"]["id"])
-		var i := ids.find(String(a["detalle"].get("region", "")))
+		var i: int = idx.get(a["detalle"].get("region", ""), -1)
 		if i >= 0:
 			s["ult"][i] = ahora
 			if cid == gira:
 				d[i] += float(t["gira"])
 			else:
 				cartas[i] += float(t["carta_regional"])
-		if String(_m._cartas_por_id.get(cid, {}).get("categoria", "")) == "descentralizacion":
+		if String(_m._cartas_por_id.get(cid, _NADA).get("categoria", "")) == "descentralizacion":
 			desc += float(t["descentralizacion"])
-		var pf: Array = _perfil.get(cid, [])
+		var pf: Array = _perfil.get(cid, _SIN)
 		if not pf.is_empty():
 			for j in pf[1]:
 				d[j] += float(t["perfil_golpe"] if int(pf[0]) < 0 else t["perfil_favor"])
@@ -279,21 +350,24 @@ func _pase(ahora: int) -> void:
 	desc = minf(desc, float(t["tope_descentralizacion"]))
 	var der := float(c["relacion"]["deriva"])
 	var am := float(t["alcalde_mult"])
+	var b := bases(s)
+	var sg: Array = s["g"]
+	var sa: Array = s["a"]
+	var tope_c := float(t["tope_cartas"])
+	var aband := int(t["abandono_semanas"])
 	for i in range(n):
-		d[i] += minf(cartas[i], float(t["tope_cartas"])) + desc
-		if ahora - int(s["ult"][i]) >= int(t["abandono_semanas"]):
+		d[i] += minf(cartas[i], tope_c) + desc
+		if ahora - int(s["ult"][i]) >= aband:
 			d[i] += float(t["abandono"])
-		var g := gobernador(i)
-		var rg := float(s["g"][i]) + d[i] * sensibilidad(g)
-		s["g"][i] = clampf(rg + (base(g) - rg) * der, 0.0, 100.0)
+		var rg := float(sg[i]) + d[i] * g_sens[2 * i + int(s["gi"][i])]
+		sg[i] = clampf(rg + (b[i] - rg) * der, 0.0, 100.0)
 		for k in range((alc[i] as Array).size()):
-			var f: Dictionary = alc[i][k]
 			var j := 2 * i + k
-			var ra := float(s["a"][j]) + d[i] * am * sensibilidad(f)
-			s["a"][j] = clampf(ra + (base(f) - ra) * der, 0.0, 100.0)
+			var ra := float(sa[j]) + d[i] * am * a_sens[j]
+			sa[j] = clampf(ra + (b[n + j] - ra) * der, 0.0, 100.0)
 	_efectos(s)
 	eventos.declarar(s, ahora)
-	eventos.candidatos(s, ahora)
+	s["armar"] = true  # la cola de eventos se arma cuando haya cupo (VozRegionalEventos.semana)
 
 
 func _efectos(s: Dictionary) -> void:
@@ -304,21 +378,34 @@ func _efectos(s: Dictionary) -> void:
 	var coop := {}
 	var suma_al := 0.0
 	var n_al := 0
-	for i in range(ids.size()):
-		var x := (float(s["g"][i]) - c0) / c0
+	var n := ids.size()
+	var deltas := PackedFloat64Array()
+	deltas.resize(n)
+	var hay := false
+	var ka := float(ef["aprobacion_k"])
+	var pa := float(ef["peso_alcaldes"])
+	var amin := float(ef["aprobacion_min"])
+	var sg: Array = s["g"]
+	var sa: Array = s["a"]
+	for i in range(n):
+		var x := (float(sg[i]) - c0) / c0
 		var xa := 0.0
-		for k in range((alc[i] as Array).size()):
-			xa += (float(s["a"][2 * i + k]) - c0) / c0
-		xa /= maxf(1.0, float((alc[i] as Array).size()))
-		var da := float(ef["aprobacion_k"]) * (x + float(ef["peso_alcaldes"]) * xa)
-		if absf(da) >= float(ef["aprobacion_min"]):
-			_m.regiones.aplicar_delta(_m.estado, da, ids[i], 0.0)
+		var na := (alc[i] as Array).size()
+		for k in range(na):
+			xa += (float(sa[2 * i + k]) - c0) / c0
+		xa /= maxf(1.0, float(na))
+		var da := ka * (x + pa * xa)
+		if absf(da) >= amin:
+			deltas[i] = da
+			hay = true
 		var cp := float(ef["coop_k"]) * x
 		if absf(cp) >= float(ef["coop_min"]):
 			coop[ids[i]] = cp
-		if aliado(String(gobernador(i).get("partido", ""))):
-			suma_al += float(s["g"][i])
+		if aliado(g_pid[2 * i + int(s["gi"][i])]):
+			suma_al += float(sg[i])
 			n_al += 1
+	if hay:
+		_m.regiones.aplicar_por_region(_m.estado, deltas)
 	s["coop"] = coop
 	if n_al > 0:
 		var dc := clampf(float(ef["cohesion_k"]) * (suma_al / n_al - c0) / c0, -float(ef["cohesion_tope"]), float(ef["cohesion_tope"]))

@@ -48,7 +48,7 @@ func ficha(id: String) -> Dictionary:
 	var rol := ""
 	var lug := ""
 	if k[0] == "g":
-		rol = String(tx["cargo_gobernadora" if fem else "cargo_gobernador"]).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"]))
+		rol = contraer(String(tx["cargo_gobernadora" if fem else "cargo_gobernador"]).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
 		lug = lugar(k[1])
 	else:
 		var ag := (_ref.get_ref() as MotorTurno).mod.agendas.personaje(id)
@@ -60,8 +60,9 @@ func ficha(id: String) -> Dictionary:
 		"sigla": String(p.get("sigla", "")), "lugar": lug, "region": v.ids[k[1]]}
 
 
-func linea(id: String, situacion: String, sal: String) -> String:
+func linea(id: String, situacion: String, sal: String, lugar_ya: String = "") -> String:
 	## Una línea del banco de la autoridad (su temperamento o, si es del elenco, sus propias frases), elegida con la semilla y `sal`.
+	## Solo texto: no toca el estado, así que se elige con el hash nativo (más barato que Huella, que asegura lo que entra a la huella).
 	var v := _v()
 	var f := v.autoridad(id)
 	if f.is_empty():
@@ -73,8 +74,8 @@ func linea(id: String, situacion: String, sal: String) -> String:
 	var banco: Array = v.datos["lineas"].get(String(f["temperamento"]), {}).get(situacion, [])
 	if banco.is_empty():
 		return ""
-	var t := String(banco[Huella.fnv32("%d:%s:%s:%s" % [_m.estado.semilla, id, situacion, sal]) % banco.size()])
-	return contraer(t.replace("{lugar}", String(ficha(id)["lugar"])))
+	var t := String(banco[absi(("%d:%s:%s:%s" % [_m.estado.semilla, id, situacion, sal]).hash()) % banco.size()])
+	return contraer(t.replace("{lugar}", lugar_ya if lugar_ya != "" else String(ficha(id)["lugar"])))
 
 
 # ---------------------------------------------------------------- pase: relevo, declaraciones y candidatos
@@ -91,7 +92,7 @@ func relevo(s: Dictionary) -> void:
 		return
 	s["elec"] = clave
 	for fila in filas:
-		var i := v.ids.find(String(fila.get("id", "")))
+		var i: int = v.idx.get(String(fila.get("id", "")), -1)
 		var g := String(fila.get("gobernador", ""))
 		if i < 0 or (g != "oficialismo" and g != "oposicion") or (v.gob[i] as Array).size() < 2:
 			continue
@@ -108,18 +109,20 @@ func relevo(s: Dictionary) -> void:
 func declarar(s: Dictionary, ahora: int) -> void:
 	## Cuando la relación de una autoridad cambió al menos `cambio_min` desde su última declaración, deja una nueva (apoyo o crítica).
 	var v := _v()
-	var dc: Dictionary = v.cfg()["declaraciones"]
+	var minimo := float(v.cfg()["declaraciones"]["cambio_min"])
 	var n := v.ids.size()
-	for i in range(n):
-		var auts: Array = [[String(v.gobernador(i)["id"]), float(s["g"][i]), i]]
-		for k in range((v.alc[i] as Array).size()):
-			auts.append([String(v.alc[i][k]["id"]), float(s["a"][2 * i + k]), n + 2 * i + k])
-		for a in auts:
-			var dif := float(a[1]) - float(s["rd"][int(a[2])])
-			if absf(dif) < float(dc["cambio_min"]):
-				continue
-			s["rd"][int(a[2])] = a[1]
-			anotar(s, i, String(a[0]), "apoyo" if dif > 0.0 else "critica", ahora)
+	var rd: Array = s["rd"]
+	var sg: Array = s["g"]
+	var sa: Array = s["a"]
+	for x in range(3 * n):  # 16 gobernadores y luego 32 alcaldes, como rd
+		var rel := float(sg[x]) if x < n else float(sa[x - n])
+		var dif := rel - float(rd[x])
+		if absf(dif) < minimo:
+			continue
+		rd[x] = rel
+		var i := x if x < n else (x - n) / 2
+		var aut := String(v.gobernador(i)["id"]) if x < n else String(v.alc[i][(x - n) % 2]["id"])
+		anotar(s, i, aut, "apoyo" if dif > 0.0 else "critica", ahora)
 
 
 func anotar(s: Dictionary, i: int, aut: String, situacion: String, ahora: int) -> void:
@@ -131,66 +134,79 @@ func anotar(s: Dictionary, i: int, aut: String, situacion: String, ahora: int) -
 
 
 func candidatos(s: Dictionary, ahora: int) -> void:
-	## Cola de eventos posibles hasta el próximo pase: crisis, protestas, pedidos y respaldos, cada grupo del más urgente al menos.
+	## Cola de eventos posibles hasta el próximo pase: crisis, protestas, pedidos y respaldos, cada grupo del más urgente al menos
+	## (empates por la semilla). Entradas: [tipo, autoridad, región, clave de crisis u obra pedida, urgencia, desempate].
 	var _m: MotorTurno = _ref.get_ref()
 	var v := _v()
 	var c := v.cfg()
 	var n := v.ids.size()
+	var sg: Array = s["g"]
+	var sa: Array = s["a"]
+	var aprob := _m.regiones.aprobaciones(_m.estado)
 	var cand: Array = []
-	var aprob := PackedFloat64Array()
-	for i in range(n):
-		aprob.append(_m.regiones.aprobacion_de(_m.estado, v.ids[i]))
-	var mes := _m.eventos.director.mes_actual()
+	var mes := float(_m.eventos.director.mes_actual())
+	var ciclo := ":" + str(_m.estado.ciclo)
 	for clave in c["crisis"]:  # crisis: la región más molesta de las suyas, una vez por gobierno
 		var cr: Dictionary = c["crisis"][clave]
-		if s["cri"].has("%s:%d" % [clave, _m.estado.ciclo]) or (not (cr["meses"] as Array).is_empty() and not (cr["meses"] as Array).has(float(mes))):
+		var meses: Array = cr["meses"]
+		if (not meses.is_empty() and not meses.has(mes)) or s["cri"].has(clave + ciclo):
 			continue
 		var mejor := -1
 		for rid in cr["regiones"]:
-			var i := v.ids.find(String(rid))
-			if i >= 0 and float(s["g"][i]) < float(cr["relacion_max"]) and aprob[i] < float(cr["aprobacion_max"]) and (mejor < 0 or float(s["g"][i]) < float(s["g"][mejor])):
+			var i: int = v.idx.get(rid, -1)
+			if i >= 0 and float(sg[i]) < float(cr["relacion_max"]) and aprob[i] < float(cr["aprobacion_max"]) and (mejor < 0 or float(sg[i]) < float(sg[mejor])):
 				mejor = i
 		if mejor >= 0:
-			cand.append(["crisis", String(v.gobernador(mejor)["id"]), mejor, String(clave), float(s["g"][mejor])])
+			cand.append(["crisis", String(v.gobernador(mejor)["id"]), mejor, String(clave), float(sg[mejor]), mejor])
 	var pr: Dictionary = c["protesta"]
+	var ap: Dictionary = c["apoyo"]
+	var p_rel := float(pr["relacion_max"])
+	var p_apr := float(pr["aprobacion_max"])
+	var a_rel := float(ap["relacion_min"])
+	var a_apr := float(ap["aprobacion_min"])
+	var a_enf := int(ap["enfriamiento"])
 	var prot: Array = []
 	var apoyos: Array = []
-	var ap: Dictionary = c["apoyo"]
-	for i in range(n):
-		var auts: Array = [[v.gobernador(i), float(s["g"][i])]]
-		for k in range((v.alc[i] as Array).size()):
-			auts.append([v.alc[i][k], float(s["a"][2 * i + k])])
-		for a in auts:
-			var f: Dictionary = a[0]
-			var tope := float(pr["relacion_max"]) + float(c["temperamentos"].get(String(f.get("temperamento", "")), {}).get("protesta", 0.0))
-			if float(a[1]) < tope and aprob[i] < float(pr["aprobacion_max"]):
-				prot.append(["protesta", String(f["id"]), i, "", float(a[1])])
-			elif float(a[1]) >= float(ap["relacion_min"]) and aprob[i] >= float(ap["aprobacion_min"]) and ahora - int(s["aut"].get("apoyo:" + String(f["id"]), -1000)) >= int(ap["enfriamiento"]):
-				apoyos.append(["apoyo", String(f["id"]), i, "", -float(a[1])])
+	for x in range(3 * n):  # gobernadores en ejercicio y luego alcaldes
+		var i := x if x < n else (x - n) / 2
+		var rel := float(sg[x]) if x < n else float(sa[x - n])
+		var tope := p_rel + (v.g_prot[2 * i + int(s["gi"][i])] if x < n else v.a_prot[x - n])
+		if rel < tope and aprob[i] < p_apr:
+			prot.append(["protesta", _aut(v, s, x), i, "", rel, x])
+		elif rel >= a_rel and aprob[i] >= a_apr:
+			var aut := _aut(v, s, x)
+			if ahora - int(s["aut"].get("apoyo:" + aut, -1000)) >= a_enf:
+				apoyos.append(["apoyo", aut, i, "", -rel, x])
 	var ped: Array = []
+	var rmin := float(c["pedido"]["relacion_min"])
 	for i in range(n):
 		if ahora < int(s["ped"][i]):
 			continue
-		var turno := int(s["oi"][i]) % (1 + (v.alc[i] as Array).size())  # piden por turno: el gobernador y luego cada alcalde
-		var quien := v.gobernador(i)
-		var rq := float(s["g"][i])
-		var lista: Array = v.datos["regiones"][v.ids[i]]["obras"]
-		var obra := String(lista[(int(s["oi"][i]) / (1 + (v.alc[i] as Array).size())) % lista.size()])
-		if turno > 0:
-			quien = v.alc[i][turno - 1]
-			rq = float(s["a"][2 * i + turno - 1])
-			obra = String(quien["obra"])
-		if rq >= float(c["pedido"]["relacion_min"]):
-			ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i])])
-	var orden := func(x: Array, y: Array) -> bool:
-		if float(x[4]) != float(y[4]):
-			return float(x[4]) < float(y[4])
-		return Huella.fnv32("%d:%d:%s" % [_m.estado.semilla, ahora, x[1]]) < Huella.fnv32("%d:%d:%s" % [_m.estado.semilla, ahora, y[1]])
-	cand.sort_custom(orden)
-	prot.sort_custom(orden)
-	ped.sort_custom(orden)
-	apoyos.sort_custom(orden)
-	s["cand"] = cand + prot + ped + apoyos
+		var oi := int(s["oi"][i])
+		var turno := oi % 3  # piden por turno: el gobernador y luego cada uno de sus dos alcaldes
+		var rq := float(sg[i]) if turno == 0 else float(sa[2 * i + turno - 1])
+		if rq >= rmin:
+			var quien: Dictionary = v.gob[i][int(s["gi"][i])] if turno == 0 else v.alc[i][turno - 1]
+			var lista: Array = v.obras_de[i]
+			var obra := String(lista[(oi / 3) % lista.size()]) if turno == 0 else String(quien["obra"])
+			ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
+	var res: Array = []
+	var sal := Huella.fnv32("%d:%d" % [_m.estado.semilla, ahora]) & 0xffffff  # desempate que rota entre semanas y partidas (un solo hash)
+	for grupo in [cand, prot, ped, apoyos]:
+		if (grupo as Array).size() > 1:
+			for x in grupo:
+				x[5] = int(x[5]) ^ sal  # permutación de los puestos según `sal`
+			(grupo as Array).sort_custom(func(x: Array, y: Array) -> bool: return x[4] < y[4] or (x[4] == y[4] and x[5] < y[5]))
+		res.append_array(grupo)
+	s["cand"] = res
+
+
+func _aut(v: VozRegional, s: Dictionary, x: int) -> String:
+	## Id de la autoridad del puesto x (0..n-1 gobernadores en ejercicio, luego alcaldes).
+	var n := v.ids.size()
+	if x < n:
+		return String(v.gob[x][int(s["gi"][x])]["id"])
+	return String(v.alc[(x - n) / 2][(x - n) % 2]["id"])
 
 
 # ---------------------------------------------------------------- semana y decisiones
@@ -207,10 +223,9 @@ func semana(ocurridos: Array) -> Array[Dictionary]:
 		if ahora < int(pend["vence"]):
 			return _vacio
 		_vencer(s)
-	var cola: Array = s["cand"]
 	var c := _v().cfg()
 	var ev: Dictionary = c["eventos"]
-	if cola.is_empty() or _m.estado.turno_actual <= int(c["semana_minima"]):
+	if _m.estado.turno_actual <= int(c["semana_minima"]):
 		return _vacio
 	var en_ventana := 0
 	for u in s["u"]:
@@ -219,6 +234,12 @@ func semana(ocurridos: Array) -> Array[Dictionary]:
 		if ahora - int(u) < int(ev["ventana_semanas"]):
 			en_ventana += 1
 	if en_ventana >= int(ev["max_por_ventana"]):
+		return _vacio
+	if bool(s.get("armar", false)):  # por costo, la cola del último pase se arma recién la primera semana con cupo
+		s["armar"] = false
+		candidatos(s, ahora)
+	var cola: Array = s["cand"]
+	if cola.is_empty():
 		return _vacio
 	var con_decision := false
 	for e in ocurridos:
@@ -271,14 +292,14 @@ func _abrir(s: Dictionary, x: Array, ahora: int) -> Dictionary:
 		"descripcion": contraer(String(t["descripcion"]).replace("{nombre}", nombre).replace("{lugar}", String(f["lugar"])).replace("{obra}", obra)),
 		"hora": String(v.cfg()["eventos"]["hora"]), "votacion": null, "efectos": [], "menor": false, "region": v.ids[i], "voz": tipo,
 		"personaje": {"id": aut, "nombre": f["nombre"], "rol": f["rol"], "grupo": f["grupo"], "retrato": f["retrato"]},
-		"linea": linea(aut, sit, evid), "animo": v.animo(aut)}
+		"linea": linea(aut, sit, evid, String(f["lugar"])), "animo": v.animo(aut)}
 	var cfg_t: Dictionary = v.cfg()["crisis"][clave] if tipo == "crisis" else v.cfg().get(tipo, {})
 	_m.fx.causa_en_curso = String(res["titulo"])
 	for ef in cfg_t.get("inmediato", []) if tipo != "apoyo" else cfg_t["efectos"]:
 		_m.fx.aplicar_efecto(ef, 1.0, v.ids[i])
 	_m.fx.causa_en_curso = ""
 	if tipo == "crisis":
-		s["cri"]["%s:%d" % [clave, _m.estado.ciclo]] = ahora
+		s["cri"][clave + ":" + str(_m.estado.ciclo)] = ahora
 	elif tipo == "pedido":
 		clave = ""
 	if tipo == "apoyo":
@@ -289,8 +310,16 @@ func _abrir(s: Dictionary, x: Array, ahora: int) -> Dictionary:
 	else:
 		var ops: Dictionary = _opciones_cfg(tipo, clave)
 		var vista: Array = []
-		for k in ops:
-			vista.append({"texto": String(t["opciones"][k]), "efectos": (ops[k]["efectos"] as Array).duplicate(true)})
+		var pc: Dictionary = v.cfg()["pedido"]
+		for k in ops:  # la carta muestra efectos, riesgo y, si abre obra, su efecto al terminarla (solo vista: decide _resolver)
+			var o: Dictionary = ops[k]
+			var vo := {"texto": String(t["opciones"][k]), "efectos": (o["efectos"] as Array).duplicate(true), "relacion": signf(float(o["relacion"]))}
+			if o.has("riesgo"):
+				vo["riesgo"] = (o["riesgo"] as Dictionary).duplicate(true)
+			if o.has("obra"):
+				var dias := int(pc["dias_obra"] if String(o["obra"]) == "completa" else pc["dias_cofinanciada"])
+				vo["diferido"] = {"semanas": ceili(float(dias) / float(_m.estado.dias_por_turno)), "efectos": (pc["efectos_final"] as Array).duplicate(true)}
+			vista.append(vo)
 		res["opciones"] = vista
 		s["pend"] = {"id": evid, "tipo": tipo, "aut": aut, "i": i, "clave": clave, "obra": obra, "ops": ops.keys(), "vence": ahora + int(v.cfg()["eventos"]["plazo_semanas"])}
 		anotar(s, i, aut, sit, ahora)
@@ -401,14 +430,13 @@ func vista(region: String) -> Dictionary:
 		return {}
 	var s := v.st()
 	var lista: Array = v.datos["regiones"][region]["obras"]
-	var nal := (v.alc[i] as Array).size()
 	var oi := int(s["oi"][i]) if not s.is_empty() else 0
 	var auts: Array = []
 	for f in [v.gobernador(i)] + (v.alc[i] as Array):
 		var fi := ficha(String(f["id"]))
 		fi["relacion"] = v.relacion(String(f["id"]))
 		fi["animo"] = v.animo(String(f["id"]))
-		fi["pide"] = String(f.get("obra", lista[(oi / (1 + nal)) % lista.size()]))
+		fi["pide"] = String(f.get("obra", lista[(oi / 3) % lista.size()]))
 		auts.append(fi)
 	var decl: Array = []
 	for d in (s.get("decl", []) as Array)[i] if not s.is_empty() else []:
