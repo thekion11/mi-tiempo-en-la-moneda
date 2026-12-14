@@ -252,6 +252,11 @@ const TEXTOS := {
 	"opcion_invalida": "Esa opción no es válida; vuelve a intentarlo.",
 	"tipo_desconocido": "Esa opción no es válida; vuelve a intentarlo.",
 	"tipo_invalido": "Esa opción no es válida; vuelve a intentarlo.",
+	"cadena_inactiva": "Esta partida no tiene cadena nacional.",
+	"cadena_espera": "Los canales no aceptan otra cadena nacional tan pronto: espera unas semanas.",
+	"cadena_invalida": "Elige un tema y un tono de la lista para la cadena nacional.",
+	"debate_sin_pendiente": "No hay un debate televisado pendiente: sigue adelante.",
+	"debate_tono_invalido": "Elige una de las respuestas que ofrece el debate.",
 }
 
 

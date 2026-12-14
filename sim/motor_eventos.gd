@@ -112,20 +112,35 @@ func procesar_semana() -> Array[Dictionary]:
 		if _m.estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
 			continue  # los hitos con fecha real ocurren una sola vez (primer periodo)
 		ocurridos.append(aplicar_evento(evt))
-	var elegido := director.elegir_evento(grupo)
-	if not elegido.is_empty():
-		ocurridos.append(aplicar_evento(elegido))
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
 	if not inf.is_empty(): ocurridos.append(inf)
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
 	if not lp.is_empty(): ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana() + _m.mod.profundidad.eventos_semana())  # personaje (V3-17..19) y arcos del elenco
-	ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado: a lo más una, sin otra decisión en la semana
 	ocurridos.append_array(_m.mod.crisis_gab.eventos_semana())  # crisis de gabinete y ex ministros que critican (sim/crisis_gabinete.gd)
-	ocurridos.append_array(_m.mod.voz.eventos_semana(ocurridos))  # gobernadores y alcaldes: a lo más uno (VozRegionalEventos)
-	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos) + _m.mod.debate.eventos_semana(ocurridos))  # cadena nacional ofrecida y debates televisados
+	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
+	# Ritmo (14-dic-2026): las agendas del elenco, las voces regionales y el evento al azar del director comparten un solo cupo: salen
+	# solo en una semana que todavía no trae otro evento de pantalla, para no pasar de uno por semana. Las agendas y las voces guardan
+	# su avance y su cola en el estado: lo que no sale esta semana sale después.
+	if _sin_eventos(ocurridos):
+		ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado
+	if _sin_eventos(ocurridos):
+		ocurridos.append_array(_m.mod.voz.eventos_semana(ocurridos))  # gobernadores y alcaldes
+	if _sin_eventos(ocurridos):
+		var elegido := director.elegir_evento(grupo)
+		if not elegido.is_empty():
+			ocurridos.append(aplicar_evento(elegido))
+	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
 	return ocurridos
+
+
+static func _sin_eventos(ocurridos: Array) -> bool:
+	## ¿La semana todavía no trae ningún evento de pantalla (los avisos «menores» de una carta no cuentan)?
+	for e in ocurridos:
+		if not e.get("menor", false):
+			return false
+	return true
 
 
 func _cumple_requisitos(evt: Dictionary) -> bool:

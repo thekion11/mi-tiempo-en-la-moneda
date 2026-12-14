@@ -55,6 +55,8 @@ func _init() -> void:
 				ult_any = semana
 				vistos[String(ev["id"])] = true
 				if not por_id.has(String(ev["id"])):
+					if ev.get("opciones", null) != null and not String(ev["id"]).begins_with("cadena"):
+						decisiones += 1  # decisión de un personaje, una región o el gabinete (14-dic-2026): cuenta para el total del mandato
 					continue  # consecuencia diferida de una decisión (pantalla aparte, sin ficha en el catálogo)
 				var d: Dictionary = por_id[String(ev["id"])]
 				if d["tipo"] != "aleatorio_semilla":

@@ -232,7 +232,7 @@ func _ajustes() -> void:
 	root.add_child(a)
 	await _cuadros(3)
 	var sl: Array = a.find_children("*", "HSlider", true, false)
-	_check(sl.size() == 2, "en Android Ajustes tiene dos deslizadores: música y efectos (%d)" % sl.size())
+	_check(sl.size() == 3, "en Android Ajustes tiene tres deslizadores: música, efectos y voces (%d)" % sl.size())
 	_check(a.find_children("*", "OptionButton", true, false).is_empty(), "en Android no aparecen el modo de ventana ni el tamaño de la interfaz")
 	_check(_textos(a).contains("Volumen de la música") and _textos(a).contains("Volumen de los efectos"), "los rótulos de los volúmenes")
 	if sl.size() == 2:

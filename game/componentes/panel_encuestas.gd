@@ -168,7 +168,7 @@ class Grafico:
 		while v <= hi + 0.01:
 			var y: float = y_de.call(v)
 			draw_line(Vector2(area.position.x, y), Vector2(area.end.x, y), Color(Tema.TEXTO_SUAVE, 0.18), 1.0)
-			draw_string(f, Vector2(0.0, y + 4.0), "%d %%" % roundi(v), HORIZONTAL_ALIGNMENT_RIGHT, 30.0, 10, Tema.TEXTO_SUAVE)
+			draw_string(f, Vector2(0.0, y + 4.0), Tema.pct(v), HORIZONTAL_ALIGNMENT_RIGHT, 30.0, 10, Tema.TEXTO_SUAVE)
 			v += paso
 		draw_string(f, Vector2(area.position.x, size.y - 6.0), "semana %d" % maxi(1, desde - desfase), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		draw_string(f, Vector2(area.end.x - 90.0, size.y - 6.0), "semana %d" % (hasta - desfase), HORIZONTAL_ALIGNMENT_RIGHT, 90.0, 10, Tema.TEXTO_SUAVE)

@@ -1091,6 +1091,11 @@
           "tipo": "paro_sector",
           "objetivo": "hospitales",
           "texto": "Anuncia un paro de la salud por falta de personal"
+        },
+        {
+          "tipo": "reajuste",
+          "objetivo": "funcionarios_salud",
+          "texto": "Exige un reajuste para los funcionarios de la salud"
         }
       ],
       "lineas": {

@@ -304,32 +304,44 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 			return res  # una decisión o votación por semana basta
 	var mejor := ""
 	var mejor_p := -1
-	var mejor_h := -1  # desempate (se calcula solo si hay empate en el avance)
+	var mejor_n := 0  # veces que ya apareció su personaje en la partida: entre agendas igual de maduras gana quien menos ha aparecido
+	var mejor_h := -1  # desempate final (se calcula solo si hay empate en avance y apariciones)
 	var umbral := int(cfg["umbral"])
 	var pm: Dictionary = st["p"]
+	var veces: Dictionary = st.get("n", {})
 	var oc := _m.estado.eventos_ocurridos
 	var pre := -1  # prefijo «semilla:semana:» del desempate (FNV-1a en GDScript recorre cada byte)
 	for i in range(_t_ev.size()):
 		var id := _t_ev[i]
 		var p := int(pm.get(id, 0))
-		if p < umbral or p < mejor_p or oc.has(id) or _reciente(String(_agendas[i]["pid"]), ahora):
+		if p < umbral or p < mejor_p or oc.has(id):
 			continue
-		if p > mejor_p:
+		var pid := String(_agendas[i]["pid"])
+		var n := int(veces.get(pid, 0))
+		if p == mejor_p and n > mejor_n:
+			continue
+		if _reciente(pid, ahora):
+			continue
+		if p > mejor_p or n < mejor_n:
 			mejor = id
 			mejor_p = p
+			mejor_n = n
 			mejor_h = -1
 			continue
 		if pre < 0:
 			pre = Huella.fnv32("%d:%d:" % [_m.estado.semilla, ahora])
 		if mejor_h < 0:
-			mejor_h = Huella.fnv32_mas(pre, mejor)
-		var h := Huella.fnv32_mas(pre, id)  # desempate que rota entre semanas
+			mejor_h = Huella.mezcla32(Huella.fnv32_mas(pre, mejor))
+		var h := Huella.mezcla32(Huella.fnv32_mas(pre, id))  # desempate que rota entre semanas; mezclado para que ninguna agenda quede siempre atrás
 		if h > mejor_h:
 			mejor = id
 			mejor_h = h
 	if mejor == "":
 		return res
 	pm[mejor] = 0
+	var pid_m := String(_por_evento[mejor]["personaje"]["id"])
+	veces[pid_m] = int(veces.get(pid_m, 0)) + 1
+	st["n"] = veces
 	_vivas_de = null  # vuelve a avanzar desde cero: se rearma la lista de agendas bajo el tope
 	st["u"].append(ahora)
 	while st["u"].size() > int(cfg["max_por_ventana"]):
