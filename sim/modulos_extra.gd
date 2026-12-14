@@ -39,6 +39,8 @@ var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de min
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
+var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
+var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -78,6 +80,8 @@ func _init(p_motor: MotorTurno) -> void:
 	crisis_gab = CrisisGabinete.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
 	voz = VozRegional.new(p_motor)
+	cadena = CadenaNacional.new(p_motor)
+	debate = DebateTelevisado.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -152,3 +156,7 @@ func reproducir(ent: Dictionary) -> void:
 		crisis_gab.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
+	elif String(ent["modulo"]) == "cadena":
+		cadena.reproducir(ent)
+	elif String(ent["modulo"]) == "debate":
+		debate.reproducir(ent)

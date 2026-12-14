@@ -124,6 +124,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado: a lo más una, sin otra decisión en la semana
 	ocurridos.append_array(_m.mod.crisis_gab.eventos_semana())  # crisis de gabinete y ex ministros que critican (sim/crisis_gabinete.gd)
 	ocurridos.append_array(_m.mod.voz.eventos_semana(ocurridos))  # gobernadores y alcaldes: a lo más uno (VozRegionalEventos)
+	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos) + _m.mod.debate.eventos_semana(ocurridos))  # cadena nacional ofrecida y debates televisados
 	return ocurridos
 
 

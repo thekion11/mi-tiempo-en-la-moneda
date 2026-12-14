@@ -58,6 +58,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		var max_d := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": "Gabinete y equipo",
 			"estado": "Puedes delegar %d de %d cartas esta semana." % [maxi(0, max_d - e.delegadas_turno), max_d]})
+	if CadenaDebateUI.visible(motor):
+		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": "Cadena nacional y debates", "estado": CadenaDebateUI.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
 		out.append({"id": "mundo", "rol": "mundo", "categoria": "", "titulo": "Mundo", "estado": "Países, visitas de Estado y organismos."})
 	out.append({"id": "partido", "rol": "vocera", "categoria": "", "titulo": "Partido y personaje", "estado": "Tu partido, tu legado y tus habilidades."})
@@ -123,6 +125,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append("Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación.")
 		"partido":
 			out.append("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje.")
+		"cadena":
+			out.append(CadenaDebateUI.estado_corto(motor) + " Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes.")
 	return out
 
 
@@ -156,6 +160,8 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			return ops
 		"mundo":
 			return [{"texto": "Abrir Mundo", "detalle": "Países, organismos y acuerdos.", "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
+		"cadena":
+			return CadenaDebateUI.opciones_despacho(d)
 		"partido":
 			return [{"texto": "Abrir Partido", "detalle": "Partido, legado y personaje.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "partido", motor, avisar, cambio)}]
 	return []
