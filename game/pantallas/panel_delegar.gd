@@ -142,6 +142,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		r["ministro_alias"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("alias", ""))
 		r["ministro_cartera"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("cartera", ""))  # #68: cargo en el aviso del ministro
 		r["quedan_delegaciones"] = maxi(0, int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) - motor.estado.delegadas_turno)
+		r["linea_personaje"] = LineasPersonajes.linea(motor, String(elegido[0]), "delegacion_bien" if AvisoPersonaje.delegacion_bien(r) else "delegacion_mal", {"carta": tit})
 		var capa := raiz.get_parent() as Control
 		cerrar.call()
 		if capa != null and bool(r.get("ok", false)):  # mejora #61: un sello marca la carta delegada

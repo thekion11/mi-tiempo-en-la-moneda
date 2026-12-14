@@ -58,6 +58,7 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 		var e: Dictionary = entradas[i]
 		if i == ultimo_cierre:
 			motor.fx.motivos_activos = true
+		var n_ent := motor.estado.entradas.size()
 		match String(e["tipo"]):
 			"jugar":
 				motor.cartas.jugar_carta(int(e["idx"]), String(e["ministro"]), String(e["region"]), bool(e.get("delegada", false)))
@@ -136,6 +137,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
+		if motor.estado.entradas.size() == n_ent:  # las réplicas de los módulos («ext», «camp»…) no vuelven a anotar su entrada:
+			motor.estado.registrar_entrada(String(e["tipo"]), e)  # se anota tal cual, así guardar después de cargar no la pierde
 	motor.economia.diferir_informe = false
 	motor.fx.motivos_activos = true
 	for ev in motor.ultimos_eventos:

@@ -63,10 +63,20 @@ def revisar(nombre: str, datos) -> list:
     return errores
 
 
+def revisar_lineas(obj, ruta="lineas_personajes.json") -> list:
+    """Bancos de líneas de los personajes: cada frase (cualquier texto del archivo salvo la nota) con las mismas reglas que los demás textos."""
+    if isinstance(obj, dict):
+        return [e for k, v in obj.items() if k != "nota" for e in revisar_lineas(v, f"{ruta}/{k}")]
+    if isinstance(obj, list):
+        return [e for i, v in enumerate(obj) for e in revisar_lineas(v, f"{ruta}[{i}]")]
+    return revisar("lineas", {"id": ruta, "descripcion": obj}) if isinstance(obj, str) else []
+
+
 def main() -> int:
     errores = []
     for arch in ("cartas.json", "cartas_curadas.json", "eventos.json", "juego_eventos_reales.json", "ministros.json", "metas.json", "asesores.json", "coalicion.json"):
         errores += revisar(arch, json.loads((DATA / arch).read_text(encoding="utf-8")))
+    errores += revisar_lineas(json.loads((DATA / "lineas_personajes.json").read_text(encoding="utf-8")))
     razones = (Path(__file__).resolve().parents[1] / "game" / "componentes" / "razones.gd").read_text(encoding="utf-8")
     for clave, texto in re.findall(r'"([a-z_]+)":\s*"([^"]*)"', razones):
         if len(texto) > 140:

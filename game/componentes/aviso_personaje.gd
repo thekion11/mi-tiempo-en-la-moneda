@@ -91,6 +91,8 @@ static func gesto_delegacion(r: Dictionary) -> String:
 
 ## La frase del ministro, en primera persona y corta (una línea de burbuja).
 static func linea_delegacion(r: Dictionary) -> Dictionary:
+	if r.get("linea_personaje") is Dictionary and not (r["linea_personaje"] as Dictionary).is_empty():
+		return r["linea_personaje"]  # la línea del ministro según su ánimo (LineasPersonajes, desde el panel de delegar)
 	var quien := String(r.get("ministro_alias", "")).strip_edges()
 	var carta := String(r.get("titulo_carta", ""))
 	var cual := "«%s»" % carta if carta != "" else "la carta"
