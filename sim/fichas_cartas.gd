@@ -3,7 +3,8 @@ extends RefCounted
 ## Ficha compilada de cada carta (§EX, ronda 4 de rendimiento): lo que jugar una carta lee de su diccionario (categoría, si es única,
 ## ley, obra, propuesta, riesgo, diferido, costo fiscal y sus efectos con las banderas de aprobación y de signo), leído una sola vez
 ## por carta. Las cartas del catálogo no cambian durante la partida; la ficha vale mientras la carta sea el mismo diccionario (una
-## carta suelta de una prueba con el mismo id se vuelve a compilar). Solo una caché: no guarda estado de la partida ni usa el RNG.
+## carta suelta de una prueba con el mismo id se vuelve a compilar). Las fichas viven en los índices del catálogo (IndicesCartas.fichas),
+## que se comparten entre partidas. Solo una caché: no guarda estado de la partida ni usa el RNG.
 
 const CARTA := 0  # el diccionario de la carta (identidad con que se compiló)
 const ID := 1
@@ -19,8 +20,9 @@ const RIESGO := 10  # bool: tiene riesgo
 const DIFERIDO := 11  # bool: tiene efecto diferido
 const CF := 12  # costo fiscal (MotorLegal.costo_fiscal de sus efectos)
 
-var _ref: WeakRef  # referencia débil a MotorCartas (es_real usa su índice)
-var _fichas: Dictionary = {}  # id -> ficha
+var _ref: WeakRef  # referencia débil a MotorCartas (para llegar a los índices del motor)
+var _ix: IndicesCartas = null  # índices del catálogo del motor (se leen la primera vez)
+var _fichas: Dictionary = {}  # = _ix.fichas: id -> ficha
 
 
 func _init(p_cartas: MotorCartas) -> void:
@@ -29,6 +31,9 @@ func _init(p_cartas: MotorCartas) -> void:
 
 func de(carta: Dictionary) -> Array:
 	## Ficha de la carta (la compila la primera vez que se juega o se consulta).
+	if _ix == null:
+		_ix = ((_ref.get_ref() as MotorCartas)._ref.get_ref() as MotorTurno).indices
+		_fichas = _ix.fichas
 	var f: Variant = _fichas.get(carta["id"])
 	if f != null and is_same(f[CARTA], carta):
 		return f
@@ -44,7 +49,9 @@ func _compilar(carta: Dictionary) -> Array:
 		pos.append(1 if float(ef["delta"]) > 0.0 else 0)
 	var ley: Variant = carta["requisitos"]["ley"]
 	var prop: Variant = carta.get("abre_propuesta_comite", null)
-	var unica := bool(carta.get("unica", false)) or ley != null or carta.has("obra") or (_ref.get_ref() as MotorCartas).es_real(carta) or prop != null  # = MotorCartas.es_unica
+	var id: String = carta["id"]
+	var real: bool = _ix.es_real[id] if _ix.es_real.has(id) else IndicesCartas.tipo_real(carta)  # = MotorCartas.es_real con los índices del motor
+	var unica := bool(carta.get("unica", false)) or ley != null or carta.has("obra") or real or prop != null  # = MotorCartas.es_unica
 	var f: Array = [carta, String(carta["id"]), String(carta["categoria"]), unica, ley, prop, carta.get("obra", null), efs, apr, pos,
 			carta.has("riesgo"), carta.has("diferido"), MotorLegal.costo_fiscal(efs)]
 	_fichas[carta["id"]] = f

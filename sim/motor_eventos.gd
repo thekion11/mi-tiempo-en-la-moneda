@@ -116,11 +116,9 @@ func procesar_semana() -> Array[Dictionary]:
 	if not elegido.is_empty():
 		ocurridos.append(aplicar_evento(elegido))
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
-	if not inf.is_empty():
-		ocurridos.append(inf)
+	if not inf.is_empty(): ocurridos.append(inf)
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
-	if not lp.is_empty():
-		ocurridos.append(lp)
+	if not lp.is_empty(): ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
 	return ocurridos
@@ -147,8 +145,10 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	## Consecuencias programadas por decisiones anteriores: efectos diferidos y eventos en cadena que ya tocan esta semana.
 	var res: Array[Dictionary] = []
 	var ahora := semana_abs()
-	if not _m.estado.pendientes.any(func(p: Dictionary) -> bool: return int(p["semana"]) <= ahora):
-		return res  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
+	var vence := false  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
+	for p in _m.estado.pendientes:
+		if int(p["semana"]) <= ahora: vence = true; break
+	if not vence: return res
 	var quedan: Array[Dictionary] = []
 	for p in _m.estado.pendientes:
 		if int(p["semana"]) > ahora:

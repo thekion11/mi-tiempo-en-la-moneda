@@ -396,8 +396,12 @@ func resolver_proyectos() -> Array[Dictionary]:
 	## Vota los proyectos de ley cuyo plazo venció esta semana (Senado, Cámara y Tribunal Constitucional) y aplica sus efectos.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
-	var pendientes: Array[Dictionary] = []
 	var vistos: Array[Dictionary] = []
+	var vence := false  # la mayoría de las semanas no se vota nada: la lista queda tal cual, sin rearmarla (§EX)
+	for p in _m.estado.proyectos_ley:
+		if int(p["dia_votacion"]) < limite: vence = true; break
+	if not vence: return vistos
+	var pendientes: Array[Dictionary] = []
 	for p in _m.estado.proyectos_ley:
 		if int(p["dia_votacion"]) >= limite:
 			pendientes.append(p)

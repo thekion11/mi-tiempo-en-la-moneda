@@ -31,8 +31,7 @@ func bono() -> Dictionary:
 	return _bono().duplicate(true)
 
 
-var _k_prop: Variant = null  # caché de _bono: copias del estado de propiedad y de gestión de las empresas con que se calculó (se comparan por contenido)
-var _k_emp: Variant = null
+var _k_prop: Variant = null  # caché de _bono: copia de lo que leyó _calcular (creadas, cerradas, vendidas y gestión de cada creada; se compara por contenido)
 var _k_r: Dictionary = {}
 var _k_orden: Array = []
 
@@ -46,13 +45,14 @@ func _bono() -> Dictionary:
 	if cr.is_empty():
 		return _R0  # sin empresas creadas no hay constructoras: = _calcular(…) sin comparar ni copiar el estado de las empresas (§EX)
 	var acc: Dictionary = _m.estado.extra.get("empresas", _VACIO)
-	var orden: Array = cr.keys()  # el orden de las creadas fija el orden de las sumas
-	if _k_prop != null and st == _k_prop and acc == _k_emp and orden == _k_orden:
+	var clave: Array = [cr, st.get("cerradas"), st.get("vendida")]  # lo que _calcular lee: creadas (en su orden), cerradas, vendidas y la gestión de cada creada (§EX)
+	for id in cr:
+		clave.append(acc.get(id))
+	if _k_prop != null and clave == _k_prop and cr.keys() == _k_orden:
 		return _k_r
 	_k_r = _calcular(_m, st)
-	_k_prop = st.duplicate(true)
-	_k_emp = acc.duplicate(true)
-	_k_orden = orden
+	_k_prop = clave.duplicate(true)
+	_k_orden = cr.keys()  # el orden de las creadas fija el orden de las sumas
 	return _k_r
 
 

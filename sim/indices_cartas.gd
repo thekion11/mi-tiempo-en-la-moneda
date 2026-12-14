@@ -21,6 +21,7 @@ var info: Dictionary = {}  # id -> índice de su categoría en `cats` * 2 + 1 si
 var nr_ids := PackedStringArray()  # cartas diseñadas (no_reales) en arrays paralelos: id y su `info`
 var nr_info := PackedInt32Array()
 var por_propuesta: Dictionary = {}  # propuesta del Comité -> ids de las cartas que la abren, en el orden del catálogo (§EX)
+var fichas: Dictionary = {}  # id -> ficha compilada de la carta (FichasCartas): se comparte entre partidas como el resto de los índices
 
 
 static func clave(v: Variant) -> String:
