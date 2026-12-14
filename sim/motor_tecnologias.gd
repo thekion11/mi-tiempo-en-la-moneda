@@ -23,17 +23,17 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("tecnologias", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("tecnologias", {})
 	return _cfg_c
 
 
 func _est() -> Dictionary:
 	## Estado de lectura (no crea la clave en estado.extra).
-	return m.estado.extra.get("tec", {"activos": {}, "completas": []})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("tec", {"activos": {}, "completas": []})
 
 
 func _est_rw() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("tec"):
 		_m.estado.extra["tec"] = {"activos": {}, "completas": []}
 	return _m.estado.extra["tec"]
@@ -49,7 +49,7 @@ func definicion(id: String) -> Dictionary:
 
 func cupos() -> int:
 	## Programas que pueden investigarse a la vez: cupos_base más los del nodo «Ciencia» del árbol de habilidades (V3-25), con tope cupos_max.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var extra := int(_m.mod.habilidad.mod("cupos_tecnologia")) if _m.mod != null and _m.mod.habilidad != null else 0
 	return mini(int(c.get("cupos_base", 0)) + extra, int(c.get("cupos_max", c.get("cupos_base", 0))))
@@ -91,7 +91,7 @@ func verificar_inicio(id: String) -> Dictionary:
 	var t := definicion(id)
 	if t.is_empty():
 		return {"ok": false, "razon": "tec_desconocida"}
-	if m.estado.etapa != "gobierno":
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return {"ok": false, "razon": "tec_solo_gobierno"}
 	if completas().has(id) or activos().has(id):
 		return {"ok": false, "razon": "tec_ya_investigada"}
@@ -107,7 +107,7 @@ func iniciar(id: String) -> Dictionary:
 	var v := verificar_inicio(id)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "iniciar", "a": id, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "tec", "accion": "iniciar", "a": id, "b": ""})
 	_iniciar(id)
 	return v
 
@@ -116,19 +116,19 @@ func cancelar(id: String) -> Dictionary:
 	## Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
 	if not activos().has(id):
 		return {"ok": false, "razon": "tec_no_activa"}
-	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "cancelar", "a": id, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "tec", "accion": "cancelar", "a": id, "b": ""})
 	_cancelar(id)
 	return {"ok": true}
 
 
 func _iniciar(id: String) -> void:
 	_est_rw()["activos"][id] = 0
-	m.estado.registrar_accion("tec", {"id": id, "accion": "iniciar"})
+	(_ref.get_ref() as MotorTurno).estado.registrar_accion("tec", {"id": id, "accion": "iniciar"})
 
 
 func _cancelar(id: String) -> void:
 	_est_rw()["activos"].erase(id)
-	m.estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
+	(_ref.get_ref() as MotorTurno).estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
 
 
 func recurrente(clave: String) -> float:
@@ -141,7 +141,7 @@ func recurrente(clave: String) -> float:
 
 func amanecer() -> void:
 	## Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return
 	var c := _cfg()
@@ -165,7 +165,7 @@ func amanecer() -> void:
 
 
 func _completar(t: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var id := String(t["id"])
 	var est := _est_rw()
 	est["activos"].erase(id)
@@ -209,7 +209,7 @@ func cartas_permanentes() -> Array:
 
 func recarga_restante(id: String) -> int:
 	## Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
-	return maxi(0, int(_est().get("recarga", {}).get(id, 0)) - m.eventos.semana_abs())
+	return maxi(0, int(_est().get("recarga", {}).get(id, 0)) - (_ref.get_ref() as MotorTurno).eventos.semana_abs())
 
 
 func efectos_carta(id: String) -> Array:
@@ -224,7 +224,7 @@ func costo_carta() -> int:
 
 func verificar_carta(id: String) -> Dictionary:
 	## ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not cartas_permanentes().has(id):
 		return {"ok": false, "razon": "tec_carta_no_tuya"}
 	if _m.estado.etapa != "gobierno":
@@ -241,13 +241,13 @@ func jugar_carta(id: String) -> Dictionary:
 	var v := verificar_carta(id)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "jugar", "a": id, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "tec", "accion": "jugar", "a": id, "b": ""})
 	_jugar_carta(id)
 	return v
 
 
 func _jugar_carta(id: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg_carta()
 	_m.estado.pa_actual -= costo_carta()
 	for ef in efectos_carta(id):

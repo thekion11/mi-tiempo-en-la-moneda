@@ -23,13 +23,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["oposicion_activa"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["oposicion_activa"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
 	## Estado del periodo de oposición en curso (solo lectura: el de otro periodo no cuenta; se escribe al actuar).
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if int(e.opo.get("ciclo", -1)) == e.ciclo:
 		return e.opo
 	return {"ciclo": e.ciclo, "postura": "", "semanas": "", "comisiones": [], "usos": {}, "mesas": 0}
@@ -37,7 +37,7 @@ func _st() -> Dictionary:
 
 func semanas() -> int:
 	## Cuántas semanas dura este periodo de oposición (la duración elegida, o la corta por defecto).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var d: Dictionary = _cfg()["duraciones"]
 	var elegida := String(_m.estado.opo.get("semanas", "")) if int(_m.estado.opo.get("ciclo", -1)) == _m.estado.ciclo else ""
 	return int(d[elegida]["semanas"]) if d.has(elegida) else int(_m.catalogo_leyes["oposicion"]["semanas"])
@@ -45,7 +45,7 @@ func semanas() -> int:
 
 func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
 	## Cuánto rinde un efecto de una carta de oposición según tu postura (1 si no elegiste, no es carta de oposición o no estás en oposición).
-	if m.estado.etapa != "oposicion" or String(carta.get("categoria", "")) != "oposicion":
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "oposicion" or String(carta.get("categoria", "")) != "oposicion":
 		return 1.0
 	var p := Datos.por_id(_cfg()["posturas"], String(_st()["postura"]))
 	return float(p["mult"].get(String(ef["ind"]), 1.0)) if not p.is_empty() else 1.0
@@ -53,14 +53,14 @@ func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
 
 func prob_negociar() -> float:
 	## Probabilidad de éxito al negociar una comisión o una mesa con el gobierno: sale de tu peso en el Congreso (bancada, aliados y cohesión).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["negociacion"]
 	return clampf(float(c["base"]) + float(c["peso_bloqueo"]) * _m.eventos.prob_bloqueo() + _m.mod.personaje.reaccion("oposicion_mesa"), float(c["min"]), float(c["max"]))
 
 
 func bono_bloqueo() -> float:
 	## Lo que suman tus comisiones a la probabilidad de que tu postura prospere en las votaciones del gobierno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "oposicion" or int(_m.estado.opo.get("ciclo", -1)) != _m.estado.ciclo:
 		return 0.0
 	var total := 0.0
@@ -70,12 +70,12 @@ func bono_bloqueo() -> float:
 
 
 func _usada(clave: String) -> bool:
-	return int(_st()["usos"].get(clave, -1)) == m.estado.turno_actual
+	return int(_st()["usos"].get(clave, -1)) == (_ref.get_ref() as MotorTurno).estado.turno_actual
 
 
 func verificar(accion: String, id: String) -> Dictionary:
 	## ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if e.etapa != "oposicion":
 		return {"ok": false, "razon": "opo_fuera_de_etapa"}
 	var cfg := _cfg()
@@ -122,20 +122,20 @@ func verificar(accion: String, id: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array, escala: float = 1.0) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in efectos:
 		_m.fx.aplicar_efecto({"ind": ef["ind"], "delta": float(ef["delta"]) * escala, "alcance": "nacional"}, 1.0, "")
 
 
 func _suerte(clave: String, prob: float) -> bool:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_azar.seed = Huella.fnv32("%d:%d:opo:%s" % [_m.estado.semilla, _m.eventos.semana_abs(), clave])
 	return _azar.randf() < prob
 
 
 func actuar(accion: String, id: String) -> Dictionary:
 	## Ejecuta una acción de oposición y la registra en el guardado. {ok, exito, efectos, texto} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(accion, id)
 	if not bool(v["ok"]):
 		return v
@@ -180,7 +180,7 @@ func actuar(accion: String, id: String) -> Dictionary:
 
 func amanecer() -> void:
 	## Cada semana de oposición: el beneficio de las comisiones que presides.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if int(_m.estado.opo.get("ciclo", -1)) != _m.estado.ciclo:
 		return
 	for id in _m.estado.opo["comisiones"]:
@@ -190,6 +190,6 @@ func amanecer() -> void:
 func vista() -> Dictionary:
 	## Para la interfaz (solo lectura): {postura, semanas, semanas_restantes, comisiones, mesas_restantes, prob_negociar, usada: {negociar, criticar, bancada}}.
 	var st := _st()
-	return {"postura": String(st["postura"]), "semanas": semanas(), "semanas_restantes": maxi(0, semanas() - m.estado.turno_actual + 1), "comisiones": (st["comisiones"] as Array).duplicate(),
+	return {"postura": String(st["postura"]), "semanas": semanas(), "semanas_restantes": maxi(0, semanas() - (_ref.get_ref() as MotorTurno).estado.turno_actual + 1), "comisiones": (st["comisiones"] as Array).duplicate(),
 			"mesas_restantes": maxi(0, int(_cfg()["mesa"]["max_por_periodo"]) - int(st["mesas"])), "prob_negociar": prob_negociar(),
 			"usada": {"negociar": _usada("negociar"), "criticar": _usada("criticar"), "bancada": _usada("bancada")}}

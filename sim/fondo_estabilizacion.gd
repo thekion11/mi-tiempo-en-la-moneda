@@ -17,11 +17,11 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Configuración del fondo ({} si los datos no la traen).
-	return m.catalogo_leyes.get("fondo_estabilizacion", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("fondo_estabilizacion", {})
 
 
 func _st() -> Dictionary:
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if not e.extra.has("fees"):
 		e.extra["fees"] = {"monto": float(cfg().get("inicial", 0.0)), "rescates": 0, "depositos": 0.0, "ultimo_rescate": 0.0, "ultimo_deposito": 0.0}
 	return e.extra["fees"]
@@ -36,7 +36,7 @@ func monto() -> float:
 
 func amanecer() -> void:
 	## Paso semanal en gobierno: excedente de la semana al fondo, rendimiento, rescate de la caja y efecto en aprobación y deuda.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return

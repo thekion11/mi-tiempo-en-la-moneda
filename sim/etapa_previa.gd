@@ -20,12 +20,12 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Fila data/leyes.json › etapa_previa ({} si no existe).
-	return m.catalogo_leyes.get("etapa_previa", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("etapa_previa", {})
 
 
 func iniciar() -> void:
 	## Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	var e := _m.estado
 	if not bool(c.get("activo", false)) or not bool(e.partido.get("previa", false)):
@@ -38,7 +38,7 @@ func iniciar() -> void:
 
 
 func _st() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("previa", {})
 	return st if int(st.get("ciclo", -1)) == _m.estado.ciclo else {}
 
@@ -50,12 +50,12 @@ func hay_previa() -> bool:
 
 func semana_partido() -> bool:
 	## true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
-	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool(m.estado.partido.get("semana_partido", false))
+	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool((_ref.get_ref() as MotorTurno).estado.partido.get("semana_partido", false))
 
 
 func es_semana_partido() -> bool:
 	## true durante la semana del partido (semana 1 de la etapa previa de una partida con la marca).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return semana_partido() and _m.estado.etapa == "previa" and not _st().is_empty() and _m.estado.turno_actual == 1
 
 
@@ -85,19 +85,19 @@ static func _dias_entre(desde_iso: String, hasta_iso: String) -> int:
 func ultima_semana_inscripcion() -> int:
 	## Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4; 5 con la semana del partido).
 	var d := _dias_entre(fecha_inicio(), String(cfg()["fecha_limite_inscripcion"]))
-	return clampi(d / m.estado.dias_por_turno + 1, 1, semanas())
+	return clampi(d / (_ref.get_ref() as MotorTurno).estado.dias_por_turno + 1, 1, semanas())
 
 
 func inscripcion_abierta() -> bool:
 	## true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	return _m.estado.etapa == "previa" and not st.is_empty() and not bool(st["cerrada"]) and _m.estado.turno_actual <= ultima_semana_inscripcion()
 
 
 func cupo_max(region: String) -> int:
 	## Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var ce: Dictionary = _m.catalogo_leyes.get("congreso_electo", {})
 	var dip: Dictionary = EleccionParlamentaria.diputados_del_ciclo(ce, _m.estado.ciclo) if not ce.is_empty() else {}
 	if not dip.has(region):
@@ -107,19 +107,19 @@ func cupo_max(region: String) -> int:
 
 func regiones() -> Array:
 	## Ids de las regiones con diputados en la elección de este ciclo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var ce: Dictionary = _m.catalogo_leyes.get("congreso_electo", {})
 	return EleccionParlamentaria.diputados_del_ciclo(ce, _m.estado.ciclo).keys() if not ce.is_empty() else []
 
 
 func lista(region: String) -> Dictionary:
-	## Candidaturas inscritas en la región: {m, h} (mujeres y hombres); vacío si no hay.
+	## Candidaturas inscritas en la región: {(_ref.get_ref() as MotorTurno), h} (mujeres y hombres); vacío si no hay.
 	return _st().get("listas", {}).get(region, {})
 
 
 func verificar(region: String, mujeres: int, hombres: int) -> Dictionary:
 	## {ok} o {ok: false, razon} sin cambiar nada: etapa, cierre, región y tope legal.
-	if m.estado.etapa != "previa" or _st().is_empty():
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "previa" or _st().is_empty():
 		return {"ok": false, "razon": "fuera_de_previa"}
 	if not inscripcion_abierta():
 		return {"ok": false, "razon": "inscripcion_cerrada"}
@@ -132,7 +132,7 @@ func verificar(region: String, mujeres: int, hombres: int) -> Dictionary:
 
 func inscribir(region: String, mujeres: int, hombres: int) -> Dictionary:
 	## Inscribe (o reemplaza) la lista de la región; 0 y 0 la retira. Gratis en movimientos; solo hasta el cierre del Servel.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(region, mujeres, hombres)
 	if not bool(v["ok"]):
 		return v
@@ -147,7 +147,7 @@ func inscribir(region: String, mujeres: int, hombres: int) -> Dictionary:
 
 
 func lista_completa(region: String) -> Dictionary:
-	## Propuesta de lista completa para la región con alternancia de sexos: {m, h} (mitad y mitad; el impar va a mujeres).
+	## Propuesta de lista completa para la región con alternancia de sexos: {(_ref.get_ref() as MotorTurno), h} (mitad y mitad; el impar va a mujeres).
 	var n := cupo_max(region)
 	return {"m": n - n / 2, "h": n / 2}
 
@@ -186,7 +186,7 @@ func regiones_sin_inscribir() -> Array[String]:
 
 func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
 	## Carta jugada en la etapa previa: se presenta como preparación de la lista en la región elegida (o el bastión). Sin promesa.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var reg := region_id if region_id != "" else String(_m.estado.partido.get("region_bastion", ""))
 	if reg == "" or cupo_max(reg) == 0:
@@ -199,7 +199,7 @@ func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
 
 func tras_cerrar() -> void:
 	## Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	if e.etapa == "previa" or e.etapa == "campana":
 		_m.mod.partido.semana()  # la militancia crece hasta la elección (§EB)
@@ -222,7 +222,7 @@ func bono(region: String) -> float:
 	if l.is_empty():
 		return 0.0
 	var lleno := float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region)))
-	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + m.mod.partido.bono(region)
+	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + (_ref.get_ref() as MotorTurno).mod.partido.bono(region)
 
 
 func listas_para_eleccion() -> Dictionary:
@@ -242,7 +242,7 @@ func listas_para_eleccion() -> Dictionary:
 
 # ---------------------------------------------------------------- Pactos electorales (etapa 4, §EA)
 func _cfg_pacto() -> Dictionary:
-	return m.catalogo_leyes.get("pactos_electorales", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("pactos_electorales", {})
 
 
 func pacto() -> Array[String]:
@@ -254,7 +254,7 @@ func pacto() -> Array[String]:
 
 func distancia(id: String) -> float:
 	## Distancia ideológica entre tu partido y el aliado (suma de diferencias en los dos ejes, 0 a 4).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var ide: Dictionary = _m.coalicion.partidos[id]["ideologia"]
 	var p := _m.estado.partido
 	return absf(float(p.get("eje_eco", 0.0)) - float(ide["eco"])) + absf(float(p.get("eje_inst", 0.0)) - float(ide["inst"]))
@@ -262,12 +262,12 @@ func distancia(id: String) -> float:
 
 func aporte(id: String) -> float:
 	## Puntos de voto que el aliado suma a la lista común en cada región (ilustrativo: proporcional a sus diputados).
-	return float(_cfg_pacto()["aporte_por_diputado"]) * float(m.coalicion.partidos[id]["escanos_camara"])
+	return float(_cfg_pacto()["aporte_por_diputado"]) * float((_ref.get_ref() as MotorTurno).coalicion.partidos[id]["escanos_camara"])
 
 
 func verificar_pacto(id: String, firmar: bool) -> Dictionary:
 	## {ok} o {ok: false, razon}: solo en la etapa previa hasta el cierre de inscripción, con partidos afines y un tope de aliados.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not bool(_cfg_pacto().get("activo", false)) or _m.estado.etapa != "previa" or _st().is_empty():
 		return {"ok": false, "razon": "fuera_de_previa"}
 	if not inscripcion_abierta():
@@ -287,7 +287,7 @@ func verificar_pacto(id: String, firmar: bool) -> Dictionary:
 
 func pactar(id: String, firmar: bool) -> Dictionary:
 	## Firma (o deja) una lista común con un partido ficticio. Sin costo en movimientos; se registra la entrada «pacto».
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_pacto(id, firmar)
 	if not bool(v["ok"]):
 		return v
@@ -303,5 +303,5 @@ func pactar(id: String, firmar: bool) -> Dictionary:
 
 func vista() -> Dictionary:
 	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
-	return {"semana": m.estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
+	return {"semana": (_ref.get_ref() as MotorTurno).estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
 		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false))}

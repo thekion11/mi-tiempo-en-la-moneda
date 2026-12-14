@@ -28,7 +28,7 @@ func exportar_memoria() -> Dictionary:
 
 func importar_memoria(d: Dictionary) -> void:
 	## Restaura el historial exportado con `exportar_memoria`.
-	m.eventos._indice()
+	(_ref.get_ref() as MotorTurno).eventos._indice()
 	_ult_fam = (d["ult_fam"] as Dictionary).duplicate()
 	_ult_dec = int(d["ult_dec"])
 	_dec_sem = (d["dec_sem"] as Dictionary).duplicate()
@@ -39,7 +39,7 @@ func importar_memoria(d: Dictionary) -> void:
 
 func reconstruir() -> void:
 	## Tras restaurar una instantánea: rehace el historial incremental del director a partir de lo ocurrido (es lo mismo que fue acumulando aplicar_evento).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_m.eventos._indice()
 	_ult_fam.clear()
 	_ult_dec = -1000
@@ -67,7 +67,7 @@ func reconstruir() -> void:
 
 func _sincronizar() -> void:
 	## Si lo ocurrido se reinició (nuevo periodo de la carrera), el historial incremental también.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.eventos_ocurridos.size() < _n_visto:
 		_ult_fam.clear()
 		_ult_dec = -1000
@@ -78,14 +78,14 @@ func _sincronizar() -> void:
 
 
 func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
-	m.eventos._indice()
+	(_ref.get_ref() as MotorTurno).eventos._indice()
 	_sincronizar()
 	_cd_decision = ahora - _ult_dec < int(cfg["cooldown_decision"])
 
 
 func mes_actual() -> int:
 	## Mes del calendario (1 a 12) de la semana en curso: desde el ciclo 2 hay un solo reloj; en el ciclo 1 la campaña y el gobierno tienen su fecha base.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var cal: Dictionary = _m.catalogo_leyes["calendario"]
 	var e := _m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
@@ -95,7 +95,9 @@ func mes_actual() -> int:
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
 	if total == _mes_dias and base == _mes_base:
 		return _mes_val  # misma fecha que la última consulta: no se vuelve a convertir
-	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00") + total * 86400
+	if base != _mes_base:
+		_mes_unix = Time.get_unix_time_from_datetime_string(base + "T00:00:00")  # leer la fecha base es lo caro: solo cuando cambia
+	var t := _mes_unix + total * 86400
 	_mes_base = base
 	_mes_dias = total
 	_mes_val = int(Time.get_datetime_dict_from_unix_time(t)["month"])
@@ -105,16 +107,21 @@ func mes_actual() -> int:
 var _mes_base: String = ""  # última fecha consultada en mes_actual (base y días) y su mes: solo una caché
 var _mes_dias: int = -1
 var _mes_val: int = 0
+var _mes_unix: int = 0  # fecha base de _mes_base en segundos
 
 
-func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
-	## Peso relativo ajustado por estación (`meses`) y por contexto (`contexto`: indicador bajo o alto → multiplicador).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int, ind: Dictionary = {}) -> float:
+	## Peso relativo ajustado por estación (`meses`) y por contexto (`contexto`: indicador bajo o alto → multiplicador). `ind`: los indicadores (si no, los del estado).
 	var w := float(evt.get("peso_sorteo", 0.0))
 	if evt.has("meses"):
 		w *= float(cfg["estacion_en"]) if (evt["meses"] as Array).has(mes) else float(cfg["estacion_fuera"])
-	for c in evt.get("contexto", []):
-		var v := float(_m.estado.indicadores.get(String(c["ind"]), 0.0))
+	var ctx: Variant = evt.get("contexto")
+	if ctx == null:
+		return w
+	if ind.is_empty():
+		ind = (_ref.get_ref() as MotorTurno).estado.indicadores
+	for c in ctx:
+		var v := float(ind.get(String(c["ind"]), 0.0))
 		if (c.has("bajo") and v < float(c["bajo"])) or (c.has("alto") and v > float(c["alto"])):
 			w *= float(c["mult"])
 	return w
@@ -126,7 +133,7 @@ var _ultima: int = -1000  # semana del último evento ocurrido (se actualiza en 
 
 func es_menor(evt: Dictionary) -> bool:
 	## Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if evt["tipo"] != "aleatorio_semilla" or evt.has("opciones") or evt["votacion"] != null:
 		return false
 	var suma := 0.0
@@ -136,7 +143,7 @@ func es_menor(evt: Dictionary) -> bool:
 
 
 func _silencio(ahora: int) -> int:
-	return ahora + 1000 if m.estado.eventos_ocurridos.is_empty() else ahora - _ultima
+	return ahora + 1000 if (_ref.get_ref() as MotorTurno).estado.eventos_ocurridos.is_empty() else ahora - _ultima
 
 
 func _decisiones_ultimo_anio(ahora: int) -> int:
@@ -155,7 +162,7 @@ func elegir_evento(grupo: Dictionary) -> Dictionary:
 
 
 func _elegir(grupo: Dictionary) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Director v2 (data/leyes.json «director_eventos»): a lo sumo un evento aleatorio por semana, con probabilidad que sube con el silencio,
 	## decisiones entre un mínimo y un máximo por año, estaciones y contexto. Determinista con la semilla.
 	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
@@ -185,7 +192,7 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 	var dec_anio := _decisiones_ultimo_anio(ahora)
 	var p_dec := float(cfg["prob_decision"])
 	if dec_anio < int(cfg["decisiones_min_anio"]):
-		return 1.0 if m.estado.etapa == "gobierno" else p_dec
+		return 1.0 if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else p_dec
 	if dec_anio >= int(cfg["decisiones_max_anio"]):
 		return 0.0
 	return p_dec
@@ -193,7 +200,7 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 
 func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_menores: bool = false) -> Dictionary:
 	## Sortea un evento del grupo `par` entre los candidatos fuera de cooldown y con requisitos cumplidos, ponderados por su peso efectivo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var ev := _m.eventos
 	var oc: Dictionary = _m.estado.eventos_ocurridos
 	var cd_evento := int(cfg["cooldown_evento"])
@@ -208,11 +215,13 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var pesos: PackedFloat64Array = []
 	var total := 0.0
 	var mes := 0  # se calcula solo si algún candidato depende de la estación
+	var uf := _ult_fam
+	var ind: Dictionary = _m.estado.indicadores
 	for i in range(ids.size()):
 		var t: Variant = oc.get(ids[i])
 		if t != null and ahora - int(t) < cd_evento:
 			continue
-		t = _ult_fam.get(fams[i])
+		t = uf.get(fams[i])
 		if t != null and ahora - int(t) < cd_familia:
 			continue
 		var f := flags[i]
@@ -224,7 +233,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if f & 2:
 			if mes == 0 and (pool[i] as Dictionary).has("meses"):
 				mes = mes_actual()
-			w = _peso_efectivo(pool[i], cfg, mes)
+			w = _peso_efectivo(pool[i], cfg, mes, ind)
 		cand.append(i)
 		pesos.append(w)
 		total += w
@@ -240,7 +249,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 
 func registrar(evt: Dictionary, ahora: int) -> void:
 	## Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_m.eventos._indice()
 	_sincronizar()
 	_m.estado.eventos_ocurridos[String(evt["id"])] = ahora

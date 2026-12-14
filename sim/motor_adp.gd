@@ -27,17 +27,17 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("adp", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("adp", {})
 	return _cfg_c
 
 
 func activa() -> bool:
 	## true si hay datos de ADP y se está gobernando.
-	return not _cfg().is_empty() and m.estado.etapa == "gobierno"
+	return not _cfg().is_empty() and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno"
 
 
 func _st() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("adp", {})
 	if st.is_empty() or int(st["per"]) != _m.estado.dias_carrera:  # período nuevo: cupos y plazo nuevos; los jefes siguen en sus cargos
 		st = {"per": _m.estado.dias_carrera, "directos": 0, "usados": [], "ratif": [], "jefes": st.get("jefes", {}), "conc": {}}
@@ -54,7 +54,7 @@ func servicio(sid: String) -> Dictionary:
 
 func semana_gobierno() -> int:
 	## Semana del período presidencial (1 = primera); 0 fuera del gobierno.
-	return LunaDeMiel.semana(m.estado)
+	return LunaDeMiel.semana((_ref.get_ref() as MotorTurno).estado)
 
 
 func en_plazo() -> bool:
@@ -77,7 +77,7 @@ func semanas_restantes() -> int:
 
 func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
 	## ¿Se puede? accion «directo» (con perfil «tecnico» o «politico»), «mantener» (perfil vacío) o «concurso». {ok, ...} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa():
 		return {"ok": false, "razon": "adp_fuera_de_etapa"}
 	if servicio(sid).is_empty():
@@ -135,12 +135,12 @@ func _actuar(accion: String, sid: String, perfil: String) -> Dictionary:
 	var v := verificar(accion, sid, perfil)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("adp", {"accion": accion, "id": sid, "perfil": perfil})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("adp", {"accion": accion, "id": sid, "perfil": perfil})
 	return _ejecutar(accion, sid, perfil)
 
 
 func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var sem := _m.eventos.semana_abs()
 	if accion == "directo":
@@ -170,7 +170,7 @@ func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
 
 
 func _asumir(st: Dictionary, sid: String, perfil: String, sem: int) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	(st["jefes"] as Dictionary)[sid] = {"perfil": perfil, "sem": sem, "esc": false}
 	var ef: Dictionary = _cfg()["perfiles"][perfil]["efectos"]
 	for k in ef:
@@ -179,7 +179,7 @@ func _asumir(st: Dictionary, sid: String, perfil: String, sem: int) -> void:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: terminan los concursos vencidos y los jefes políticos pueden caer en un escándalo (una vez cada uno).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa() or not _m.estado.extra.has("adp"):
 		return
 	var st := _st()
@@ -206,7 +206,7 @@ func amanecer() -> void:
 
 func panel() -> Dictionary:
 	## Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, ratificado, escandalo, concurso_semanas, puede_directo, puede_mantener, puede_concurso}]}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var sem := _m.eventos.semana_abs()
 	var filas: Array = []

@@ -24,12 +24,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("subsidios", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("subsidios", {})
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("subsidios", {"f": {}, "der": {}, "sem": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("subsidios", {"f": {}, "der": {}, "sem": {}})
 
 
 func subsidio(id: String) -> Dictionary:
@@ -66,7 +66,7 @@ func costo_base() -> float:
 
 func verificar(accion: String, id: String, dir: int) -> Dictionary:
 	## ¿Se puede ajustar (dir ±1) o derogar ese subsidio ahora? {ok} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var s := subsidio(id)
 	if _cfg().is_empty() or s.is_empty() or not accion in ["ajustar", "derogar"]:
 		return {"ok": false, "razon": "subsidio_invalido"}
@@ -96,7 +96,7 @@ func ajustar(id: String, dir: int) -> Dictionary:
 	var v := verificar("ajustar", id, dir)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "subsidios", "accion": "ajustar", "a": id, "b": str(dir)})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "subsidios", "accion": "ajustar", "a": id, "b": str(dir)})
 	return _ejecutar("ajustar", id, dir)
 
 
@@ -105,12 +105,12 @@ func derogar(id: String) -> Dictionary:
 	var v := verificar("derogar", id, 0)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "subsidios", "accion": "derogar", "a": id, "b": "0"})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "subsidios", "accion": "derogar", "a": id, "b": "0"})
 	return _ejecutar("derogar", id, 0)
 
 
 func _ejecutar(accion: String, id: String, dir: int) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("subsidios"):
 		_m.estado.extra["subsidios"] = {"f": {}, "der": {}, "sem": {}}
 	var st: Dictionary = _m.estado.extra["subsidios"]
@@ -132,7 +132,7 @@ func _ejecutar(accion: String, id: String, dir: int) -> Dictionary:
 
 func amanecer() -> void:
 	## Cobra cada semana de gobierno la diferencia de gasto permanente respecto de la partida (ahorro si se recortó).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or not _m.estado.extra.has("subsidios"):
 		return
 	var d := costo_base() - costo_total()

@@ -21,19 +21,19 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Fila data/leyes.json › partido_estructura ({} si no existe).
-	return m.catalogo_leyes.get("partido_estructura", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("partido_estructura", {})
 
 
 func iniciar() -> void:
 	## Al empezar la etapa previa: crea la estructura del partido con la militancia inicial.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not bool(cfg().get("activo", false)) or _m.estado.etapa != "previa":
 		return
 	_m.estado.extra["partido_org"] = {"ciclo": _m.estado.ciclo, "directiva": "", "figuras": {}, "militantes": float(cfg()["militancia_inicial"]), "fondos": -1.0}
 
 
 func _st() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("partido_org", {})
 	return st if int(st.get("ciclo", -1)) == _m.estado.ciclo else {}
 
@@ -67,7 +67,7 @@ func _rostros() -> int:
 
 func verificar(accion: String, region: String, valor: String) -> Dictionary:
 	## {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa() or _m.estado.etapa != "previa" or not _m.mod.previa.inscripcion_abierta():
 		return {"ok": false, "razon": "fuera_de_previa"}
 	if accion == "cargo":
@@ -92,7 +92,7 @@ func verificar(accion: String, region: String, valor: String) -> Dictionary:
 
 func actuar(accion: String, region: String, valor: String) -> Dictionary:
 	## Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(accion, region, valor)
 	if not bool(v["ok"]):
 		return v
@@ -157,7 +157,7 @@ func _oficio(puesto: String, figura_id: String) -> float:
 
 func verificar_cargo(puesto: String, figura_id: String) -> Dictionary:
 	## {ok} o {ok: false, razon}: solo en la semana del partido, puesto con cupo libre y figura sin otro cargo.
-	if not activa() or not m.mod.previa.es_semana_partido():
+	if not activa() or not (_ref.get_ref() as MotorTurno).mod.previa.es_semana_partido():
 		return {"ok": false, "razon": "fuera_semana_partido"}
 	if not _puestos().has(puesto) or not figuras_partido().has(figura_id):
 		return {"ok": false, "razon": "opcion_invalida"}
@@ -169,7 +169,7 @@ func verificar_cargo(puesto: String, figura_id: String) -> Dictionary:
 
 
 func _asignar_cargo(st: Dictionary, puesto: String, figura_id: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not st.has("cargos"):
 		st["cargos"] = {}
 	if not st["cargos"].has(puesto):
@@ -198,12 +198,12 @@ func semana() -> void:
 	if st.is_empty() or int(st.get("fondos", -1.0)) >= 0:
 		return
 	var tasa := float(cfg()["militancia_semanal_por_aprobacion"]) * (1.0 + float(cfg()["directivas"].get(directiva(), {}).get("militancia_extra", 0.0)))
-	st["militantes"] = float(st["militantes"]) + tasa * m.estado.ind("aprobacion")
+	st["militantes"] = float(st["militantes"]) + tasa * (_ref.get_ref() as MotorTurno).estado.ind("aprobacion")
 
 
 func cobrar_fondos(resultado: Dictionary) -> float:
 	## Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	if st.is_empty() or float(st["fondos"]) >= 0.0:
 		return 0.0

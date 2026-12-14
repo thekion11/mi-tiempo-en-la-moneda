@@ -38,7 +38,11 @@ static func sha(v: Variant) -> String:
 
 static func fnv32(texto: String) -> int:
 	## FNV-1a de 32 bits sobre UTF-8: valor fijo en todas las versiones de Godot (hash() no lo garantiza).
-	var h := 2166136261
-	for b in texto.to_utf8_buffer():
-		h = ((h ^ int(b)) * 16777619) & 0xFFFFFFFF
+	return fnv32_mas(2166136261, texto)
+
+
+static func fnv32_mas(h: int, texto: String) -> int:
+	## Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
+	for b: int in texto.to_utf8_buffer():
+		h = ((h ^ b) * 16777619) & 0xFFFFFFFF
 	return h

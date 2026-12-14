@@ -19,7 +19,7 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["balas_plata"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["balas_plata"]
 	return _cfg_c
 
 
@@ -33,7 +33,7 @@ func definicion(id: String) -> Dictionary:
 
 func _usadas_del_ciclo() -> Dictionary:
 	## id -> turno de las balas usadas en el periodo actual (cada periodo de gobierno tiene su propia reserva).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
 	var todas: Dictionary = _m.estado.balas.get("usadas", {})
 	for id in todas.keys():
@@ -45,7 +45,7 @@ func _usadas_del_ciclo() -> Dictionary:
 func usos_habilitados() -> int:
 	## Balas que se pueden haber usado hasta ahora: las iniciales, y todo el cupo desde el año `anio_uso_extra`.
 	var c := _cfg()
-	return int(c["usos_max"]) if m.gabinete.anio_gobierno() >= int(c["anio_uso_extra"]) else int(c["usos_iniciales"])
+	return int(c["usos_max"]) if (_ref.get_ref() as MotorTurno).gabinete.anio_gobierno() >= int(c["anio_uso_extra"]) else int(c["usos_iniciales"])
 
 
 func usos_restantes() -> int:
@@ -55,7 +55,7 @@ func usos_restantes() -> int:
 
 func semanas_de_espera() -> int:
 	## Semanas que faltan para poder usar otra bala (0 si no hay enfriamiento).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var ultimo := 0
 	var hay := false
 	for t in _usadas_del_ciclo().values():
@@ -66,7 +66,7 @@ func semanas_de_espera() -> int:
 
 func _proyectos() -> Array[Dictionary]:
 	## Proyectos de ley en trámite por las dos vías (cartas de la mano y agenda legislativa): {fuente, pos, p}. El índice de la lista es el `idx` de los objetivos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	for i in range(_m.estado.proyectos_ley.size()):
 		res.append({"fuente": "ley", "pos": i, "p": _m.estado.proyectos_ley[i]})
@@ -77,7 +77,7 @@ func _proyectos() -> Array[Dictionary]:
 
 func objetivos(def: Dictionary) -> Array[Dictionary]:
 	## Proyectos de ley en trámite sobre los que la bala puede actuar ({idx, carta_id, titulo, tipo_ley, dias, fuente}); vacío si la bala no necesita objetivo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var accion := String(def["accion"])
 	if accion != "adelantar_votacion" and accion != "saltar_congreso":
@@ -105,24 +105,25 @@ func objetivos(def: Dictionary) -> Array[Dictionary]:
 
 
 func _cumple(cond: Dictionary, def: Dictionary) -> bool:
-	var e := m.estado
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
 	match String(cond["tipo"]):
 		"proyecto_en_tramite":
 			return not objetivos(def).is_empty()
 		"anio_min":
-			return m.gabinete.anio_gobierno() >= int(cond["valor"])
+			return _m.gabinete.anio_gobierno() >= int(cond["valor"])
 		"indicador_min":
 			return e.ind(String(cond["ind"])) >= float(cond["valor"])
 		"indicador_max":
 			return e.ind(String(cond["ind"])) <= float(cond["valor"])
 		"evento_reciente":
 			for id in cond["ids"]:
-				if e.eventos_ocurridos.has(String(id)) and m.eventos.semana_abs() - int(e.eventos_ocurridos[String(id)]) <= int(_cfg()["semanas_reciente"]):
+				if e.eventos_ocurridos.has(String(id)) and _m.eventos.semana_abs() - int(e.eventos_ocurridos[String(id)]) <= int(_cfg()["semanas_reciente"]):
 					return true
 			return false
 		"oposicion_mayoritaria":
 			for camara in [true, false]:
-				var c := m.legal.composicion(e, camara)
+				var c := _m.legal.composicion(e, camara)
 				if int(c["oposicion"]) * 2 > int(c["total"]):
 					return true
 			return false
@@ -135,7 +136,7 @@ func _cumple(cond: Dictionary, def: Dictionary) -> bool:
 
 func _ministros_sin_firma(minimo: float) -> Array[String]:
 	## Alias de los ministros del gabinete cuya relación contigo está bajo el mínimo (no firmarían un decreto de insistencia).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[String] = []
 	for id in _m.estado.gabinete:
 		if _m.eventos.relacion_actor(_m.gabinete.slot_de(id)) < minimo:
@@ -146,13 +147,13 @@ func _ministros_sin_firma(minimo: float) -> Array[String]:
 func riesgo_estimado(def: Dictionary) -> float:
 	## Probabilidad (0 a 1) de que la bala salga mal ahora: base + peso x (centro - indicador), acotada.
 	var r: Dictionary = def["riesgo"]
-	var p := float(r["prob_base"]) + float(r["peso"]) * (float(r["centro"]) - m.estado.ind(String(r["ind"])))
+	var p := float(r["prob_base"]) + float(r["peso"]) * (float(r["centro"]) - (_ref.get_ref() as MotorTurno).estado.ind(String(r["ind"])))
 	return clampf(p, float(r["min"]), float(r["max"]))
 
 
 func _verificar(def: Dictionary, objetivo: int, reducida: bool) -> Dictionary:
 	## Todas las comprobaciones sin cambiar nada; si algo falla devuelve {ok:false, razon, mensaje, alternativa} (nunca un «no» seco).
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var c := _cfg()
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno", "mensaje": "Las facultades presidenciales son del gobierno.", "alternativa": "Gana la elección para tener acceso a la reserva."}
@@ -208,7 +209,7 @@ func baul() -> Dictionary:
 func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 	## Usa una bala de la reserva. objetivo: índice en estado.proyectos_ley (-1 = el proyecto más lejano de votarse). reducida: acepta la versión con menos
 	## capital. Devuelve {ok, ...resultado} o {ok:false, razon, mensaje, alternativa}. Una sola tirada de azar (el riesgo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var def := definicion(id)
 	if def.is_empty():
@@ -269,7 +270,7 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 
 func _anular_pendiente_negativo() -> String:
 	## Quita de las consecuencias programadas la de efecto neto más negativo; devuelve su origen ('' si no había).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var peor := -1
 	var peor_suma := 0.0
 	var lista := _m.estado.pendientes
@@ -291,7 +292,7 @@ func _anular_pendiente_negativo() -> String:
 
 func _salio_mal(id: String, turno: int) -> bool:
 	## Resultado del último uso de la bala en esa semana (registro de acciones), para el historial del baúl.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for i in range(_m.estado.registro_acciones.size() - 1, -1, -1):
 		var a: Dictionary = _m.estado.registro_acciones[i]
 		if String(a["tipo"]) == "bala" and String(a["detalle"]["id"]) == id and int(a["turno"]) == turno:

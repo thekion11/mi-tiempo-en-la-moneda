@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("aprobacion_sintonia", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("aprobacion_sintonia", {})
 	return _cfg_c
 
 
 func animo_partido() -> float:
 	## -1..1: satisfacción de tu propio partido (o la cohesión si no está en la coalición).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for c in _m.estado.coalicion.values():
 		if bool(c.get("propio", false)):
 			return (float(c["satisfaccion"]) - 50.0) / 50.0
@@ -37,7 +37,7 @@ func animo_partido() -> float:
 
 func animo_sector() -> float:
 	## -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var s := 0.0
 	var w := 0.0
 	for id in _m.estado.coalicion:
@@ -61,7 +61,7 @@ func efecto() -> float:
 
 func amanecer() -> void:
 	## Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
 	var e := efecto()

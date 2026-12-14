@@ -118,13 +118,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("personaje", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("personaje", {})
 	return _cfg_c
 
 
 func personaje() -> Dictionary:
 	## Personaje de la partida; sin uno guardado, el derivado de la habilidad (solo lectura, sin efectos).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var pj: Dictionary = _m.estado.partido.get("personaje", {})
 	if not pj.is_empty() or _cfg().is_empty():
 		return pj
@@ -134,11 +134,11 @@ func personaje() -> Dictionary:
 
 func activo() -> bool:
 	## ¿La partida tiene personaje propio (con efectos)?
-	return not _cfg().is_empty() and not (m.estado.partido.get("personaje", {}) as Dictionary).is_empty()
+	return not _cfg().is_empty() and not ((_ref.get_ref() as MotorTurno).estado.partido.get("personaje", {}) as Dictionary).is_empty()
 
 
 func _st() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("personaje"):
 		_m.estado.extra["personaje"] = {"aplicado": 0, "estilo": String(_m.estado.partido["personaje"]["estilo"]), "cambio": 0}
 	return _m.estado.extra["personaje"]
@@ -156,7 +156,7 @@ func estilo() -> String:
 
 func amanecer() -> void:
 	## Gobierno: al empezar cada gobierno aplica los mods de biografía y rasgos; cada semana, los del estilo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo() or _m.estado.etapa != "gobierno":
 		return
 	var st := _st()
@@ -178,7 +178,7 @@ func amanecer() -> void:
 
 func verificar_cambio(nuevo: String) -> Dictionary:
 	## ¿Se puede cambiar al estilo `nuevo`? Una vez por gobierno, con capital suficiente.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "personaje_sin_gobierno"}
 	if not _cfg()["estilos"].has(nuevo) or nuevo == estilo():
@@ -195,13 +195,13 @@ func cambiar_estilo(nuevo: String) -> Dictionary:
 	var v := verificar_cambio(nuevo)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "personaje", "accion": "estilo", "a": nuevo, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "personaje", "accion": "estilo", "a": nuevo, "b": ""})
 	_aplicar_cambio(nuevo)
 	return {"ok": true}
 
 
 func _aplicar_cambio(nuevo: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	st["estilo"] = nuevo
 	st["cambio"] = _m.estado.ciclo
@@ -221,7 +221,7 @@ func reproducir(ent: Dictionary) -> void:
 # ---------------------------------------------------------------- V3-19: reacciones al estilo
 func reaccion(clave: String) -> float:
 	## Reacción de los actores a tu estilo (ministros_lealtad, congreso, oposicion_mesa); 0 sin personaje propio. No crea estado.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo():
 		return 0.0
 	var est := String(_m.estado.extra.get("personaje", {}).get("estilo", _m.estado.partido["personaje"]["estilo"]))
@@ -238,7 +238,7 @@ static func apoyo_congreso(estado: EstadoSimulacion, leyes: Dictionary) -> float
 
 
 func _semana_prensa() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var sem := _m.eventos.semana_abs()
 	if sem % int(c["prensa_cada_semanas"]) != 0:
@@ -260,14 +260,14 @@ func eventos_semana() -> Array[Dictionary]:
 
 
 func _aplicar(efectos: Dictionary, motivo: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for k in efectos:
 		_m.fx.sumar_ind(String(k), float(efectos[k]), motivo)
 
 
 # ---------------------------------------------------------------- V3-17: pasado y reputación
 func _sorteo(clave: String, ids: Array, n: int) -> Array:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var orden := ids.duplicate()
 	orden.sort()
 	_azar.seed = Huella.fnv32("%d:pj:%s" % [_m.estado.semilla, clave])
@@ -281,7 +281,7 @@ func _sorteo(clave: String, ids: Array, n: int) -> Array:
 
 func pasado() -> Array:
 	## Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo():
 		return []
 	var pj: Dictionary = _m.estado.partido["personaje"]
@@ -294,7 +294,7 @@ func pasado() -> Array:
 
 func revelados() -> Array:
 	## Esqueletos que ya salieron a la luz.
-	return m.estado.extra.get("personaje", {}).get("revelados", [])
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("personaje", {}).get("revelados", [])
 
 
 func reputacion() -> float:
@@ -307,7 +307,7 @@ func reputacion() -> float:
 
 
 func _semana_pasado() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["pasado"]
 	var sem := _m.eventos.semana_abs()
 	for id in pasado():
@@ -335,7 +335,7 @@ func figuras() -> Array:
 	## Las figuras ficticias de tu personaje (ids): las de partido.personaje.relaciones o las sorteadas con la semilla.
 	if not activo():
 		return []
-	var pj: Dictionary = m.estado.partido["personaje"]
+	var pj: Dictionary = (_ref.get_ref() as MotorTurno).estado.partido["personaje"]
 	if pj.has("relaciones"):
 		return (pj["relaciones"] as Dictionary).keys()
 	var c: Dictionary = _cfg()["relaciones"]
@@ -344,7 +344,7 @@ func figuras() -> Array:
 
 func relacion(id: String) -> float:
 	## Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["relaciones"]
 	var ini := float(_m.estado.partido["personaje"].get("relaciones", {}).get(id, c["figuras"][id]["ini"]))
 	var d := float(_m.estado.extra.get("personaje", {}).get("rel", {}).get(id, 0.0))
@@ -352,7 +352,7 @@ func relacion(id: String) -> float:
 
 
 func _mover(id: String, delta: float) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not figuras().has(id) or delta == 0.0:
 		return
 	var st := _st()
@@ -383,7 +383,7 @@ func _semana_relaciones() -> void:
 
 func verificar_gesto(id: String, tipo: String) -> Dictionary:
 	## ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "personaje_sin_gobierno"}
 	if not figuras().has(id) or not tipo in ["acercar", "enfrentar"]:
@@ -400,13 +400,13 @@ func gesto(id: String, tipo: String) -> Dictionary:
 	var v := verificar_gesto(id, tipo)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "personaje", "accion": "relacion", "a": id, "b": tipo})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "personaje", "accion": "relacion", "a": id, "b": tipo})
 	_aplicar_gesto(id, tipo)
 	return {"ok": true}
 
 
 func _aplicar_gesto(id: String, tipo: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["relaciones"]
 	var motivo := String(_cfg()["texto_motivo_relacion"])
 	_st()["gesto"] = _m.eventos.semana_abs()

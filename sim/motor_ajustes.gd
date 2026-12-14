@@ -19,12 +19,12 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("ajustes_rapidos", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("ajustes_rapidos", {})
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("ajustes", {"sem": -1, "cambios": 0, "nivel": 0, "ultima_tributaria": -1000}).duplicate(true)
 	if int(st["sem"]) != _m.eventos.semana_abs():
 		st["sem"] = _m.eventos.semana_abs()
@@ -40,7 +40,7 @@ func cambios_restantes() -> int:
 
 func verificar_cambio(idx: int) -> Dictionary:
 	## ¿Se puede cambiar la carta `idx` de la mano? {ok, costo} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg().get("cambio_carta", {})
 	if c.is_empty() or idx < 0 or idx >= _m.estado.mano.size():
 		return {"ok": false, "razon": "ajuste_invalido"}
@@ -53,7 +53,7 @@ func verificar_cambio(idx: int) -> Dictionary:
 
 func cambiar_carta(idx: int) -> Dictionary:
 	## Manda la carta `idx` de la mano al descarte y roba otra. {ok, sale, entra} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_cambio(idx)
 	if not bool(v["ok"]):
 		return v
@@ -79,12 +79,12 @@ func nivel_impuestos() -> int:
 func semanas_para_tributaria() -> int:
 	## Semanas que faltan para poder mover otra vez los impuestos (0 = ya se puede).
 	var t: Dictionary = _cfg().get("impuestos", {})
-	return maxi(0, int(t.get("semanas_entre_cambios", 0)) - (m.eventos.semana_abs() - int(_st()["ultima_tributaria"])))
+	return maxi(0, int(t.get("semanas_entre_cambios", 0)) - ((_ref.get_ref() as MotorTurno).eventos.semana_abs() - int(_st()["ultima_tributaria"])))
 
 
 func verificar_impuestos(dir: int) -> Dictionary:
 	## ¿Se pueden subir (dir = 1) o bajar (dir = -1) los impuestos ahora? {ok, costo, efectos} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var t: Dictionary = _cfg().get("impuestos", {})
 	if t.is_empty() or (dir != 1 and dir != -1):
 		return {"ok": false, "razon": "ajuste_invalido"}
@@ -103,7 +103,7 @@ func verificar_impuestos(dir: int) -> Dictionary:
 
 func mover_impuestos(dir: int) -> Dictionary:
 	## Sube (1) o baja (-1) los impuestos un tramo: gasta movimientos y capital y aplica los efectos del tramo. {ok, nivel, efectos} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_impuestos(dir)
 	if not bool(v["ok"]):
 		return v

@@ -68,8 +68,21 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var b: Dictionary = bono.call() if bono.is_valid() else {}
 	var velocidad := float(b.get("velocidad", 0.0))
 	_calidad = float(b.get("calidad", 0.0))
+	var gobernadores := {}  # = ajuste_gobernador por región (la primera fila de cada región), leído una vez por semana
+	var filas: Array = estado.intermedias.get("regiones", [])
+	if not filas.is_empty():
+		var x := float(leyes["intermedias"]["riesgo_regional_gobernador"])
+		for fila in filas:
+			var rid := String(fila.get("id", ""))
+			if not gobernadores.has(rid):
+				var gob := String(fila.get("gobernador", ""))
+				gobernadores[rid] = -x if gob == "oficialismo" else (x if gob == "oposicion" else 0.0)
+	var lo: Dictionary = leyes["obras"]
+	var k_retraso := float(lo["prob_retraso_por_riesgo"])
+	var tope := float(lo["tope_prob_retraso"])
 	for obra in estado.obras_en_curso:
-		if rng.randf() < prob_retraso(estado, String(obra["region"])):
+		var riesgo := float(estado.indicadores.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(String(obra["region"]), 0.0))  # = prob_retraso(estado, región), en línea
+		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
 			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + dias + int(round(float(dias) * velocidad))

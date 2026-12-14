@@ -15,7 +15,7 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func _titulo(carta_id: String) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for c in _m.catalogo_cartas:
 		if String(c["id"]) == carta_id:
 			return String(c["titulo"])
@@ -23,7 +23,7 @@ func _titulo(carta_id: String) -> String:
 
 
 func _asesor(i: int) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var a := _m.estado.asesores
 	var id := a[posmod(i + _m.estado.turno_actual, a.size())]
 	return String(_m.equipo.asesores.get(id, {}).get("nombre", id))
@@ -31,11 +31,12 @@ func _asesor(i: int) -> String:
 
 func pendientes() -> Array[Dictionary]:
 	## Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
-	var cfg: Dictionary = m.catalogo_leyes.get("asesores_aviso", {})
+	var _m: MotorTurno = _ref.get_ref()
+	var cfg: Dictionary = _m.catalogo_leyes.get("asesores_aviso", {})
 	var res: Array[Dictionary] = []
-	if cfg.is_empty() or m.estado.etapa != "gobierno":
+	if cfg.is_empty() or _m.estado.etapa != "gobierno":
 		return res
-	var e := m.estado
+	var e := _m.estado
 	for i in range(e.obras_en_curso.size()):
 		var o: Dictionary = e.obras_en_curso[i]
 		var r := int(o.get("retrasos", 0))
@@ -46,15 +47,15 @@ func pendientes() -> Array[Dictionary]:
 		if faltan >= int(cfg["dias_restantes_aviso"]) and String(p["urgencia"]) == String(cfg["urgencia_base"]):
 			res.append({"tipo": "ley", "carta_id": String(p["carta_id"]), "peso": float(faltan) / float(e.dias_por_turno), "texto": "%s sigue en %s por %d días más. Si lo necesitas antes, súbele la urgencia en la pestaña «Congreso»." % [_titulo(String(p["carta_id"])), String(p["etapa"]).replace("_", " "), faltan]})
 	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["peso"]) > float(y["peso"]))
-	var cupos := m.mod.adp.cupos_restantes()  # después de las obras y leyes atrasadas
+	var cupos := _m.mod.adp.cupos_restantes()  # después de las obras y leyes atrasadas
 	if cupos > 0:
-		res.append({"tipo": "adp", "peso": float(cupos), "texto": "Te quedan %d nombramientos directos de jefes de servicio y %d semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos»." % [cupos, m.mod.adp.semanas_restantes()]})
+		res.append({"tipo": "adp", "peso": float(cupos), "texto": "Te quedan %d nombramientos directos de jefes de servicio y %d semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos»." % [cupos, _m.mod.adp.semanas_restantes()]})
 	return res
 
 
 func de_la_semana() -> Array[Dictionary]:
 	## Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	if _m.estado.asesores.is_empty():
 		return res

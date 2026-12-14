@@ -20,33 +20,33 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["presupuesto_ministerial"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["presupuesto_ministerial"]
 	return _cfg_c
 
 
 func _activos() -> Dictionary:
-	return m.estado.presupuesto.get("activos", {})
+	return (_ref.get_ref() as MotorTurno).estado.presupuesto.get("activos", {})
 
 
 func _clave_anio() -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return "%d:%d" % [_m.estado.ciclo, _m.gabinete.anio_gobierno()]
 
 
 func gastado_anio() -> float:
 	## Fiscal ya comprometido en extras este año de gobierno (se compara con el tope anual de la regla fiscal).
-	return float(m.estado.presupuesto.get("gasto", {}).get(_clave_anio(), 0.0))
+	return float((_ref.get_ref() as MotorTurno).estado.presupuesto.get("gasto", {}).get(_clave_anio(), 0.0))
 
 
 func semanas_libre(slot: String) -> int:
 	## Semanas que faltan para poder volver a asignar extra a ese ministerio (0 si puede).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return maxi(0, int(_m.estado.presupuesto.get("libre", {}).get(slot, 0)) - _m.estado.turno_actual)
 
 
 func fraccion_alineada(slot: String) -> float:
 	## Fracción esperada del extra que el ministro dedica a TUS prioridades: lealtad, afinidad ideológica y competencia, acotada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var id := _m.gabinete.de_ministerio(slot)
 	if id == "":
 		return 0.0
@@ -70,7 +70,7 @@ func _sector(slot: String) -> Array[Dictionary]:
 
 func _sectores() -> Dictionary:
 	## Todos los ministerios de una pasada: cada proyecto va al ministerio de su titular (antes se recorría todo por cada ministerio y nivel).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var por := {}
 	var e := _m.estado
 	var vistos := {}
@@ -96,7 +96,7 @@ func _sectores() -> Dictionary:
 
 
 func _slot_de_carta(carta_id: String) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _m._cartas_por_id.get(carta_id, {})
 	if c.is_empty():
 		return ""
@@ -105,12 +105,12 @@ func _slot_de_carta(carta_id: String) -> String:
 
 
 func _titulo(cid: String, x: Dictionary) -> String:
-	var c: Dictionary = m._cartas_por_id.get(cid, {})
+	var c: Dictionary = (_ref.get_ref() as MotorTurno)._cartas_por_id.get(cid, {})
 	return String(c.get("titulo", x.get("nombre", cid)))
 
 
 func _es_del_sector(carta_id: String, slot: String) -> bool:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _m._cartas_por_id.get(carta_id, {})
 	if c.is_empty():
 		return false
@@ -136,13 +136,14 @@ func _efecto(nivel: String, f: float) -> Dictionary:
 
 func _verificar(slot: String, nivel: String, prio: Array) -> Dictionary:
 	## Todas las comprobaciones sin cambiar nada; si falla: {ok:false, razon, mensaje, alternativa} (nunca un «no» seco).
+	var _m: MotorTurno = _ref.get_ref()
 	var c := _cfg()
-	var e := m.estado
+	var e := _m.estado
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno", "mensaje": "El presupuesto extra a ministerios solo existe en el gobierno.", "alternativa": "Gana la elección para disponer del presupuesto."}
 	if not c["niveles"].has(nivel):
 		return {"ok": false, "razon": "nivel_desconocido", "mensaje": "Ese nivel de presupuesto no existe.", "alternativa": "Elige pequeño, medio o grande."}
-	if m.gabinete.de_ministerio(slot) == "":
+	if _m.gabinete.de_ministerio(slot) == "":
 		return {"ok": false, "razon": "ministerio_vacio", "mensaje": "Ese ministerio no tiene ministro.", "alternativa": "Nombra a un ministro en el gabinete primero."}
 	if _activos().has(slot):
 		return {"ok": false, "razon": "ya_activo", "mensaje": "Ese ministerio ya tiene presupuesto extra en curso.", "alternativa": "Espera a que termine la temporada."}
@@ -183,7 +184,7 @@ func _nivel_barato() -> String:
 
 func _nivel_viable(_slot: String) -> String:
 	## El nivel más alto que sí cabría hoy (fiscal, tope anual y capital); '' si ninguno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var mejor := ""
 	var mejor_k := -1.0
@@ -209,7 +210,7 @@ func niveles_posibles(slot: String) -> Array[String]:
 
 func panel() -> Dictionary:
 	## Solo lectura para la pestaña Gabinete: topes globales y, por ministerio con ministro, extra asignado, fracción alineada esperada, riesgo y efecto semanal.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var filas: Array[Dictionary] = []
 	var e := _m.estado
@@ -238,7 +239,7 @@ func panel() -> Dictionary:
 
 func asignar(slot: String, nivel: String, prioridades: Array = []) -> Dictionary:
 	## Asigna presupuesto extra a un ministerio por una temporada. prioridades: ids de cartas (obras, leyes o promesas de su sector; vacío = automático).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := _verificar(slot, nivel, prioridades)
 	if not bool(v["ok"]):
 		return v
@@ -269,7 +270,7 @@ func fijar_prioridades(slot: String, prioridades: Array) -> Dictionary:
 	var vivos: Array = _sector(slot).map(func(x: Dictionary) -> String: return String(x["carta_id"]))
 	if prioridades.size() > int(_cfg()["max_prioridades"]) or not prioridades.all(func(id: String) -> bool: return vivos.has(id)):
 		return {"ok": false, "razon": "prioridad_invalida", "mensaje": "Solo puedes priorizar hasta %d proyectos de ese sector." % int(_cfg()["max_prioridades"]), "alternativa": "Elige entre los proyectos del sector que aparecen en la ficha."}
-	m.estado.registrar_entrada("presupuesto", {"accion": "prioridades", "slot": slot, "nivel": "", "prio": prioridades.duplicate()})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("presupuesto", {"accion": "prioridades", "slot": slot, "nivel": "", "prio": prioridades.duplicate()})
 	act[slot]["prio"] = prioridades.duplicate()
 	return {"ok": true}
 
@@ -277,7 +278,7 @@ func fijar_prioridades(slot: String, prioridades: Array) -> Dictionary:
 func amanecer() -> void:
 	## Cada semana de gobierno: cada ministerio con extra acelera obras y leyes de su sector (más las prioritarias, menos su agenda propia) y baja el riesgo de ejecución;
 	## con probabilidad (1 - fracción alineada) hay un incidente (pide más, discrepa, filtra, desvía o renuncia). Al terminar la temporada queda en enfriamiento.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	_m.mod.ley_presupuestos.amanecer()  # meta de balance de la Ley de Presupuestos del año anterior (sistemas v3, G)
 	if e.etapa != "gobierno" or _activos().is_empty():
@@ -312,12 +313,13 @@ func amanecer() -> void:
 
 func _incidente(slot: String, f: float) -> void:
 	## El ministro usa parte del extra en su propia agenda y eso trae un incidente (pesos y efectos en data; la renuncia solo si la fracción alineada es muy baja).
+	var _m: MotorTurno = _ref.get_ref()
 	var d: Dictionary = _cfg()["desvio"]
 	var opciones: Array = (d["eventos"] as Array).filter(func(x: Dictionary) -> bool: return not x.has("fraccion_max") or f <= float(x["fraccion_max"]))
 	var total := 0.0
 	for x in opciones:
 		total += float(x["peso"])
-	var r := m.rng.randf() * total
+	var r := _m.rng.randf() * total
 	var elegido: Dictionary = opciones[opciones.size() - 1]
 	for x in opciones:
 		r -= float(x["peso"])
@@ -325,15 +327,15 @@ func _incidente(slot: String, f: float) -> void:
 			elegido = x
 			break
 	for ef in elegido["efectos"]:
-		m.fx.aplicar_efecto(ef, 1.0, "")
-	m.estado.registrar_accion("presupuesto_incidente", {"slot": slot, "evento": String(elegido["id"])})
+		_m.fx.aplicar_efecto(ef, 1.0, "")
+	_m.estado.registrar_accion("presupuesto_incidente", {"slot": slot, "evento": String(elegido["id"])})
 	if bool(elegido.get("renuncia", false)):
-		m.gabinete.revisar_renuncia(slot, true)
+		_m.gabinete.revisar_renuncia(slot, true)
 		_terminar(slot)
 
 
 func _terminar(slot: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var p: Dictionary = _m.estado.presupuesto
 	var act: Dictionary = p.get("activos", {})
 	act.erase(slot)

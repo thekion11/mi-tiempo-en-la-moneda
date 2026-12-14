@@ -28,17 +28,17 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["ley_presupuestos"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["ley_presupuestos"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("lp", {"anios": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("lp", {"anios": {}})
 
 
 func _dia_unix() -> int:
 	## Primer día de la semana en curso del gobierno (mismo reloj que la cabecera: inicio del mandato + días jugados).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	if _base < 0:
 		_base = int(Time.get_unix_time_from_datetime_string(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00"))
@@ -54,7 +54,7 @@ func _ingreso_unix(anio: int) -> int:
 func ventana() -> Dictionary:
 	## Plazo de la ley en la semana actual (solo lectura): {abierta, anio, primera_semana, semanas_restantes, presentada}. `anio` es el año de
 	## ingreso (la ley rige el año siguiente). Fuera del gobierno o del plazo, abierta = false.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {"abierta": false, "anio": 0, "primera_semana": false, "semanas_restantes": 0, "presentada": false}
 	if _m.estado.etapa != "gobierno":
 		return res
@@ -90,7 +90,7 @@ func registro(anio: int) -> Dictionary:
 
 func opciones() -> Array[Dictionary]:
 	## Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var cfg := _cfg()
 	var p := _m.legal.prob_aprobacion(_m.estado, String(cfg["tipo_ley"]))
 	var lista: Array[Dictionary] = []
@@ -105,7 +105,7 @@ func opciones() -> Array[Dictionary]:
 
 func verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary:
 	## ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros {id: porcentaje} de empresas (V3-10) se validan con EmpresasPropiedad; ajustes (subsidios) aún deben ir vacíos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "lp_fuera_de_etapa"}
 	if not (_cfg()["orientaciones"] as Dictionary).has(orientacion):
@@ -132,7 +132,7 @@ func presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}
 	var v := verificar(orientacion, retiros, ajustes)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ley_presupuestos", {"anio": int(v["anio"]), "orientacion": orientacion, "retiros": retiros, "ajustes": {}})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ley_presupuestos", {"anio": int(v["anio"]), "orientacion": orientacion, "retiros": retiros, "ajustes": {}})
 	return aplicar(int(v["anio"]), orientacion, 0.0, retiros)
 
 
@@ -140,7 +140,7 @@ func aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictio
 	## Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
 	## efectos de la orientación, votación con `apoyo` (fracción de cada cámara ganada en el debate) y costo si no se despacha. Gancho V3-10: los
 	## `retiros` {id: porcentaje} fijan el retiro anual de las empresas (MotorEmpresas.fijar_retiros_ley).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var cfg := _cfg()
 	if not retiros.is_empty():
@@ -171,7 +171,7 @@ func aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictio
 
 func amanecer() -> void:
 	## Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("lp") or _m.estado.etapa != "gobierno":
 		return
 	var s := _dia_unix()

@@ -2,6 +2,7 @@ class_name MotorCartas
 extends RefCounted
 ## Pasos 4-6 y 7 (leyes): jugar cartas, delegar en ministros, Corrector de Realismo, propuestas del Comité y votación de proyectos.
 
+const _VACIO := {}
 var _esr: Dictionary = {}  # caché de indices.es_real (solo lectura, no cambia en la partida)
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
@@ -15,7 +16,7 @@ func _init(p_motor: MotorTurno) -> void:
 
 func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 	## Costo en movimientos de una carta, con el descuento del ministro y los bonos del gabinete y los asesores.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if ministro_id == "" and _m.estado.etapa == "gobierno":  # sin delegar, en gobierno, la lleva el titular de su área (Fase C), con el motor ya resuelto (§EX)
 		ministro_id = _m.gabinete.titular(String(carta["categoria"]))
 	var costo := int(carta["costo_pa"])
@@ -29,14 +30,14 @@ func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 
 func descartar_mano() -> void:
 	## Cierre de turno: las cartas más antiguas sin jugar van al descarte (MotorMazo.descartar_fin_semana, que las anota para #154).
-	m.mazo.descartar_fin_semana()
+	(_ref.get_ref() as MotorTurno).mazo.descartar_fin_semana()
 
 
 func es_real(carta: Dictionary) -> bool:
 	## true si la carta es de un proyecto real (usa el índice; cae a su tipo si no está en el catálogo).
 	var id: String = carta["id"]
 	if _esr.is_empty():
-		_esr = m.indices.es_real
+		_esr = (_ref.get_ref() as MotorTurno).indices.es_real
 	if not _esr.has(id):
 		return IndicesCartas.tipo_real(carta)  # carta suelta que no está en el catálogo (pruebas)
 	return _esr[id]
@@ -44,11 +45,11 @@ func es_real(carta: Dictionary) -> bool:
 
 func no_reales() -> Array[Dictionary]:
 	## Cartas diseñadas (no basadas en un proyecto real), del índice compartido.
-	return m.indices.no_reales
+	return (_ref.get_ref() as MotorTurno).indices.no_reales
 
 
 func reales_para_mazo() -> Array[String]:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo).
 	## Sorteo sin reposición entre las cartas elegibles (no ejecutadas, no apartadas, con su categoría y condiciones vigentes): se prueban cartas
 	## al azar hasta juntar las necesarias (~30 pruebas) en vez de revisar y mezclar las ~1.700; si casi nada es elegible, se revisan todas.
@@ -114,18 +115,18 @@ func es_unica(carta: Dictionary) -> bool:
 
 func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
 	## Datos de una carta de la mano para la interfaz: costo, corrector de realismo y si alcanzan los movimientos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var carta: Dictionary = _m.estado.mano[idx]
 	var corr := {"aplica": false, "ratio": 1.0, "mensaje": ""}
 	if _m.estado.etapa == "gobierno":
 		corr = _m.legal.corregir(carta, _m.estado)
-	var caja := _m.legal.presupuesto(carta["efectos"], _m.estado) if _m.estado.etapa == "gobierno" else {}
+	var caja := _m.legal.presupuesto_carta(carta, _m.estado) if _m.estado.etapa == "gobierno" else {}
 	return {"costo": costo_carta(carta, ministro_id), "corrector": corr,
 			"alcanza": costo_carta(carta, ministro_id) <= _m.estado.pa_actual, "fiscal_ok": caja.is_empty()}
 
 
 func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado  # y del estado: se consulta en casi cada línea (§EX)
 	## `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
 	if not MotorTurno.ETAPAS_JUEGO.has(e.etapa):
@@ -150,8 +151,8 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if e.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, String(carta["id"]))}
 	var escala_caja := 1.0
-	if e.etapa == "gobierno":
-		var sin_caja := _m.legal.presupuesto(carta["efectos"], e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
+	if e.etapa == "gobierno" and _m.legal.costo_fiscal_carta(carta) > 0.0:  # sin costo fiscal, presupuesto_carta no tiene nada que decir
+		var sin_caja := _m.legal.presupuesto_carta(carta, e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
 		if not sin_caja.is_empty():
 			if not _version_viable(carta, sin_caja): return sin_caja
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
@@ -171,12 +172,14 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		if escala_caja < 1.0:
 			res["version_viable"] = escala_caja
 	_m.coalicion.carta_jugada(carta)
-	if bool(_m.catalogo_leyes["mano"]["continua"]):
+	var lm: Dictionary = _m.catalogo_leyes["mano"]
+	if bool(lm["continua"]):
 		if float(e.indicadores.get("fiscal", 0.0)) < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
 			_m.mazo.refiltrar_mano()
 		else:
-			_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
-	_m.mazo.reposicion()
+			_m.mazo.robar(int(lm["tamano"]))  # mano continua: entra otra carta al instante
+	if e.mano.is_empty():  # reposicion() no hace nada con cartas en la mano
+		_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
 	e.registrar_accion("carta", {"id": carta["id"], "costo": costo, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
@@ -184,7 +187,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 
 
 func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var camp: Dictionary = _m.catalogo_leyes["campana"]
 	var ef_apr := 0.0
 	for ef in carta["efectos"]:
@@ -205,12 +208,12 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 
 func _version_viable(carta: Dictionary, sin_caja: Dictionary) -> bool:
 	## Una carta de efecto inmediato (sin ley, obra ni propuesta) se puede jugar a escala si la caja paga al menos el mínimo viable.
-	return sin_caja.has("ratio") and float(sin_caja["ratio"]) >= float(m.catalogo_leyes["dinamica"]["ratio_obra_min"]) \
+	return sin_caja.has("ratio") and float(sin_caja["ratio"]) >= float((_ref.get_ref() as MotorTurno).catalogo_leyes["dinamica"]["ratio_obra_min"]) \
 			and carta["requisitos"]["ley"] == null and not carta.has("obra") and carta.get("abre_propuesta_comite", null) == null
 
 
 func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: String, delegada: bool = false, urgencia_id: String = "", escala_caja: float = 1.0) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"escandalo": false, "fallo": false, "corrector": {}, "proyecto": null, "propuesta": null}
 	var corr := _m.legal.corregir(carta, _m.estado)
 	res["corrector"] = corr
@@ -265,7 +268,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 
 
 func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cartas con riesgo (puede salir mal) o efecto a futuro (consecuencia programada): mismo modelo que las decisiones de eventos.
 	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]):
 		res["salio_mal"] = true
@@ -281,13 +284,13 @@ func _programar_diferido(carta: Dictionary) -> void:
 	## Efecto a futuro de la carta, contado desde que rige. Antes una ley lo programaba al presentarse: con la tramitación por etapas
 	## (agenda) el beneficio diferido llegaba antes que la ley o aunque el Congreso la rechazara (dueño, 7-dic-2026: «el impacto de las
 	## cartas parece no seguir durante la historia»).
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var d: Dictionary = carta["diferido"]
 	_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(carta["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
 
 
 func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var obra: Variant = carta.get("obra", null)
 	if carta["requisitos"]["ley"] != null and carta.has("diferido"):
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
@@ -296,11 +299,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
-	fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
+	if fx.motivos_activos:  # la causa solo se lee para anotar los motivos (al reproducir están apagados hasta el último cierre)
+		fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
 	for ef in carta["efectos"]:
-		if obra != null and ef["ind"] == "aprobacion":
+		var apr: bool = ef["ind"] == "aprobacion"
+		if obra != null and apr:
 			continue  # la aprobación de una obra llega con la inauguración
-		var mult := mult_pos if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		var mult := mult_pos if apr and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
 		fx.aplicar_efecto(ef, escala * mult * (opo.multiplicador(carta, ef) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	fx.causa_en_curso = ""
 	if obra != null:
@@ -314,13 +319,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
 	else:
 		_m.fx.marcar_cumplida(String(carta["id"]))
-	if _m.estado.etapa == "gobierno" and _m.mod.empresas.prop.sector_de_carta(String(carta["id"])) != "":
+	if _m.estado.etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
 		_m.estado.registrar_accion("empresa_por_ley", {"carta": carta["id"], "texto": _m.mod.empresas.prop.crear_por_ley(String(carta["id"]))}, true)  # §FB
 
 
 func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String = "", custom: Dictionary = {}, nombres: Dictionary = {}) -> Dictionary:
 	## Aprueba una propuesta del Comité con una variante (A/B/C) o una personalizada y arranca su obra; registra la entrada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if _m.estado.etapa != "gobierno" or not _m.estado.propuestas_abiertas.has(prop_id):
 		return {"ok": false, "razon": "propuesta_no_disponible"}
 	var prop: Dictionary = _m.catalogo_propuestas[prop_id]
@@ -372,7 +377,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 
 
 func _registrar_linea(prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
 	## en construcción y pasa a operativa al terminar su obra. Se reconstruye al reproducir el guardado (por eventos).
 	var estaciones: Array = []
@@ -413,7 +418,7 @@ func _nombres_limpios(nombres: Dictionary) -> Dictionary:
 
 func resolver_proyectos() -> Array[Dictionary]:
 	## Vota los proyectos de ley cuyo plazo venció esta semana (Senado, Cámara y Tribunal Constitucional) y aplica sus efectos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
 	var pendientes: Array[Dictionary] = []
 	var vistos: Array[Dictionary] = []
