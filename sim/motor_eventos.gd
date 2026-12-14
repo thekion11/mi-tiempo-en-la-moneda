@@ -171,41 +171,14 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	return res
 
 
-var _rel_firma: int = -1
-var _rel_mapa: Dictionary = {}  # actor -> relación, válido mientras no cambien las decisiones (se consulta en cada carta jugada)
+var rel := RelacionesActores.new(self)  # marco de actores memoizado (sim/relaciones_actores.gd)
 
 
-func relacion_actor(id: String) -> float:
-	## Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
-	relaciones_memo()
-	return float(_rel_mapa[id]) if _rel_mapa.has(id) else _rel_base
-
-
-var _rel_lista: Array[Dictionary] = []  # última lista de relaciones_actores (solo lectura), válida mientras `_rel_firma` sea la firma de las decisiones
-var _rel_base: float = 0.0
-
-
-func relaciones_memo() -> Array[Dictionary]:
-	## Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
-	## jugada, el gabinete y las consecuencias de los actores; antes cada uno recorría los eventos con actor por su cuenta (§EX).
-	var _m: MotorTurno = _ref.get_ref()
-	var firma := _m.estado.decisiones.hash()
-	if firma != _rel_firma:
-		_rel_firma = firma
-		_rel_mapa.clear()
-		_rel_lista = relaciones_actores()
-		_rel_base = float(_m.catalogo_leyes["actores"]["base"])
-		for a in _rel_lista:
-			_rel_mapa[String(a["id"])] = float(a["relacion"])
-	return _rel_lista
+func relacion_actor(id: String) -> float: return rel.relacion(id)  # Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
+func relaciones_memo() -> Array[Dictionary]: return rel.memo()  # Como relaciones_actores, memoizada y compartida (no se debe modificar).
 
 
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
-
-
-func reconstruir() -> void:
-	## Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
-	director.reconstruir()
 
 
 func aplicar_evento(evt: Dictionary) -> Dictionary:
@@ -367,25 +340,8 @@ func prob_bloqueo() -> float:
 
 
 func relaciones_actores() -> Array[Dictionary]:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Marco de actores (PR-24): [{id, nombre, relacion}] solo de los actores con quienes ya decidiste algo; derivado de estado.decisiones.
-	var cfg: Dictionary = _m.catalogo_leyes["actores"]
-	var suma := {}
-	var nombres := {}
-	_indice()
-	var dec: Dictionary = _m.estado.decisiones
-	for i in range(_ca_ids.size()):  # arrays paralelos de _con_actor: mismo orden y mismos valores que leer cada evento
-		var d: Variant = dec.get(_ca_ids[i])
-		if d == null:
-			continue
-		var a: Dictionary = _con_actor[i]["actor"]
-		suma[a["id"]] = float(suma.get(a["id"], 0.0)) + _ca_rel[i][int(d)]
-		nombres[a["id"]] = String(a["nombre"])
-	var res: Array[Dictionary] = []
-	for id in suma.keys():
-		res.append({"id": id, "nombre": nombres[id], "relacion": clampf(float(cfg["base"]) + float(cfg["paso"]) * float(suma[id]), 0.0, 100.0)})
-	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["relacion"]) > float(y["relacion"]))
-	return res
+	return rel.calcular()
 
 
 func _resuelta(p: Dictionary) -> bool:

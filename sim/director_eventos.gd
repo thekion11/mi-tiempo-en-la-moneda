@@ -208,7 +208,6 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var pool: Array = grupo[par[0]]
 	var rg: Dictionary = grupo[par[1]]
 	var ids: PackedStringArray = rg["ids"]
-	var fams: PackedStringArray = rg["fams"]
 	var base: PackedFloat64Array = rg["pesos"]
 	var flags: PackedInt32Array = rg["flags"]
 	var cand: PackedInt32Array = []
@@ -217,12 +216,20 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var mes := 0  # se calcula solo si algún candidato depende de la estación
 	var uf := _ult_fam
 	var ind: Dictionary = _m.estado.indicadores
+	if not rg.has("fam_i"):  # familias del pool como índices (se arman una vez): el descanso por familia se mira una vez por familia, no por evento (§EX)
+		_familias(rg)
+	var fam_n: PackedStringArray = rg["fam_n"]
+	var fam_i: PackedInt32Array = rg["fam_i"]
+	var bloq := PackedByteArray()
+	bloq.resize(fam_n.size())
+	for j in range(fam_n.size()):
+		var tf: Variant = uf.get(fam_n[j])
+		bloq[j] = 1 if tf != null and ahora - int(tf) < cd_familia else 0
 	for i in range(ids.size()):
 		var t: Variant = oc.get(ids[i])
 		if t != null and ahora - int(t) < cd_evento:
 			continue
-		t = uf.get(fams[i])
-		if t != null and ahora - int(t) < cd_familia:
+		if bloq[fam_i[i]] == 1:
 			continue
 		var f := flags[i]
 		if f & 1 and not ev._cumple_requisitos(pool[i]):
@@ -245,6 +252,20 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if r <= 0.0:
 			return pool[cand[j]]
 	return pool[cand[cand.size() - 1]]
+
+
+func _familias(rg: Dictionary) -> void:
+	## Agrega al registro del pool sus familias distintas (fam_n) y la de cada evento como índice (fam_i).
+	var fam_n := PackedStringArray()
+	var fam_i := PackedInt32Array()
+	for f in (rg["fams"] as PackedStringArray):
+		var k := fam_n.find(f)
+		if k < 0:
+			k = fam_n.size()
+			fam_n.append(f)
+		fam_i.append(k)
+	rg["fam_n"] = fam_n
+	rg["fam_i"] = fam_i
 
 
 func registrar(evt: Dictionary, ahora: int) -> void:
