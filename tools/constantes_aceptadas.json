@@ -158,6 +158,14 @@
   "arcos_personajes.gd": [
    "15",
    "16"
+  ],
+  "encuestadoras.gd": [
+   "0.1",
+   "10001"
+  ],
+  "motor_prensa.gd": [
+   "0.01",
+   "0.1"
   ]
  }
 }

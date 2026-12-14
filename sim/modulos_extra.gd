@@ -36,6 +36,7 @@ var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
+var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -72,6 +73,7 @@ func _init(p_motor: MotorTurno) -> void:
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
 	profundidad = ProfundidadPersonajes.new(p_motor)
+	prensa = MotorPrensa.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 
 
@@ -95,6 +97,7 @@ func amanecer_gobierno() -> void:
 	adp.amanecer()
 	remocion.amanecer()
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
+	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
