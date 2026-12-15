@@ -16,7 +16,11 @@
     "edad": 47,
     "rasgo_visual": "aguayo sobre los hombros",
     "fem": true
-   }
+   },
+   "lealtad": 58,
+   "ambicion": 44,
+   "competencia": 65,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_arica_r",
@@ -33,7 +37,11 @@
     "edad": 55,
     "rasgo_visual": "chaqueta de cuero",
     "fem": false
-   }
+   },
+   "lealtad": 43,
+   "ambicion": 70,
+   "competencia": 51,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_tarapaca_t",
@@ -50,7 +58,11 @@
     "edad": 58,
     "rasgo_visual": "carpeta de planos",
     "fem": false
-   }
+   },
+   "lealtad": 53,
+   "ambicion": 43,
+   "competencia": 66,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_tarapaca_r",
@@ -67,7 +79,11 @@
     "edad": 41,
     "rasgo_visual": "pañuelo de colores",
     "fem": true
-   }
+   },
+   "lealtad": 58,
+   "ambicion": 46,
+   "competencia": 67,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_antofagasta_t",
@@ -84,7 +100,11 @@
     "edad": 52,
     "rasgo_visual": "casco minero bajo el brazo",
     "fem": false
-   }
+   },
+   "lealtad": 35,
+   "ambicion": 76,
+   "competencia": 56,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_antofagasta_r",
@@ -101,7 +121,11 @@
     "edad": 46,
     "rasgo_visual": "chaqueta de ingeniera",
     "fem": true
-   }
+   },
+   "lealtad": 55,
+   "ambicion": 42,
+   "competencia": 74,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_atacama_t",
@@ -118,7 +142,11 @@
     "edad": 50,
     "rasgo_visual": "chal de lana",
     "fem": true
-   }
+   },
+   "lealtad": 35,
+   "ambicion": 62,
+   "competencia": 66,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_atacama_r",
@@ -135,7 +163,11 @@
     "edad": 60,
     "rasgo_visual": "corbata y casco de faena",
     "fem": false
-   }
+   },
+   "lealtad": 46,
+   "ambicion": 43,
+   "competencia": 81,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_coquimbo_t",
@@ -152,7 +184,11 @@
     "edad": 54,
     "rasgo_visual": "chaleco de campo",
     "fem": false
-   }
+   },
+   "lealtad": 61,
+   "ambicion": 32,
+   "competencia": 84,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_coquimbo_r",
@@ -169,7 +205,11 @@
     "edad": 38,
     "rasgo_visual": "polerón con capucha",
     "fem": true
-   }
+   },
+   "lealtad": 36,
+   "ambicion": 56,
+   "competencia": 57,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_valparaiso_t",
@@ -186,7 +226,11 @@
     "edad": 43,
     "rasgo_visual": "bufanda porteña",
     "fem": true
-   }
+   },
+   "lealtad": 37,
+   "ambicion": 76,
+   "competencia": 62,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_valparaiso_r",
@@ -203,7 +247,11 @@
     "edad": 61,
     "rasgo_visual": "piocha y terno azul",
     "fem": false
-   }
+   },
+   "lealtad": 30,
+   "ambicion": 78,
+   "competencia": 56,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_metropolitana_t",
@@ -220,7 +268,11 @@
     "edad": 57,
     "rasgo_visual": "tablet bajo el brazo",
     "fem": true
-   }
+   },
+   "lealtad": 52,
+   "ambicion": 30,
+   "competencia": 69,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_metropolitana_r",
@@ -237,7 +289,11 @@
     "edad": 44,
     "rasgo_visual": "camisa sin corbata",
     "fem": false
-   }
+   },
+   "lealtad": 27,
+   "ambicion": 59,
+   "competencia": 49,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_ohiggins_t",
@@ -254,7 +310,11 @@
     "edad": 63,
     "rasgo_visual": "chupalla en la mano",
     "fem": false
-   }
+   },
+   "lealtad": 49,
+   "ambicion": 33,
+   "competencia": 55,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_ohiggins_r",
@@ -271,7 +331,11 @@
     "edad": 49,
     "rasgo_visual": "collar de perlas",
     "fem": true
-   }
+   },
+   "lealtad": 48,
+   "ambicion": 47,
+   "competencia": 81,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_maule_t",
@@ -288,7 +352,11 @@
     "edad": 56,
     "rasgo_visual": "manta de huaso",
     "fem": false
-   }
+   },
+   "lealtad": 41,
+   "ambicion": 65,
+   "competencia": 44,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_maule_r",
@@ -305,7 +373,11 @@
     "edad": 40,
     "rasgo_visual": "chaqueta de mezclilla",
     "fem": true
-   }
+   },
+   "lealtad": 51,
+   "ambicion": 47,
+   "competencia": 59,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_nuble_t",
@@ -322,7 +394,11 @@
     "edad": 52,
     "rasgo_visual": "chal de Quinchamalí",
     "fem": true
-   }
+   },
+   "lealtad": 57,
+   "ambicion": 51,
+   "competencia": 61,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_nuble_r",
@@ -339,7 +415,11 @@
     "edad": 47,
     "rasgo_visual": "parka sindical",
     "fem": false
-   }
+   },
+   "lealtad": 32,
+   "ambicion": 65,
+   "competencia": 63,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_biobio_t",
@@ -356,7 +436,11 @@
     "edad": 59,
     "rasgo_visual": "casco de seguridad",
     "fem": false
-   }
+   },
+   "lealtad": 60,
+   "ambicion": 44,
+   "competencia": 70,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_biobio_r",
@@ -373,7 +457,11 @@
     "edad": 51,
     "rasgo_visual": "chaqueta roja",
     "fem": true
-   }
+   },
+   "lealtad": 35,
+   "ambicion": 78,
+   "competencia": 63,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_araucania_t",
@@ -390,7 +478,11 @@
     "edad": 48,
     "rasgo_visual": "trarilonco y chaqueta",
     "fem": false
-   }
+   },
+   "lealtad": 60,
+   "ambicion": 52,
+   "competencia": 56,
+   "rasgo": "conciliador"
   },
   {
    "id": "gob_araucania_r",
@@ -407,7 +499,11 @@
     "edad": 53,
     "rasgo_visual": "botas de campo",
     "fem": true
-   }
+   },
+   "lealtad": 41,
+   "ambicion": 69,
+   "competencia": 65,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_losrios_t",
@@ -424,7 +520,11 @@
     "edad": 45,
     "rasgo_visual": "impermeable verde",
     "fem": true
-   }
+   },
+   "lealtad": 43,
+   "ambicion": 32,
+   "competencia": 66,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_losrios_r",
@@ -441,7 +541,11 @@
     "edad": 50,
     "rasgo_visual": "chaleco de lana",
     "fem": false
-   }
+   },
+   "lealtad": 31,
+   "ambicion": 83,
+   "competencia": 58,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_loslagos_t",
@@ -458,7 +562,11 @@
     "edad": 62,
     "rasgo_visual": "gorro de lana chilote",
     "fem": false
-   }
+   },
+   "lealtad": 49,
+   "ambicion": 64,
+   "competencia": 59,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gob_loslagos_r",
@@ -475,7 +583,11 @@
     "edad": 44,
     "rasgo_visual": "parka de pescadora",
     "fem": true
-   }
+   },
+   "lealtad": 30,
+   "ambicion": 71,
+   "competencia": 60,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_aysen_t",
@@ -492,7 +604,11 @@
     "edad": 42,
     "rasgo_visual": "parka austral",
     "fem": true
-   }
+   },
+   "lealtad": 38,
+   "ambicion": 65,
+   "competencia": 59,
+   "rasgo": "polemico"
   },
   {
    "id": "gob_aysen_r",
@@ -509,7 +625,11 @@
     "edad": 55,
     "rasgo_visual": "gorro de lana",
     "fem": false
-   }
+   },
+   "lealtad": 52,
+   "ambicion": 30,
+   "competencia": 84,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_magallanes_t",
@@ -526,7 +646,11 @@
     "edad": 49,
     "rasgo_visual": "bufanda gruesa",
     "fem": false
-   }
+   },
+   "lealtad": 47,
+   "ambicion": 40,
+   "competencia": 68,
+   "rasgo": "tecnico"
   },
   {
    "id": "gob_magallanes_r",
@@ -543,7 +667,11 @@
     "edad": 46,
     "rasgo_visual": "abrigo largo",
     "fem": true
-   }
+   },
+   "lealtad": 39,
+   "ambicion": 70,
+   "competencia": 46,
+   "rasgo": "ambicioso"
   }
  ],
  "alcaldes": [
@@ -563,7 +691,11 @@
     "edad": 51,
     "rasgo_visual": "poncho de alpaca",
     "fem": true
-   }
+   },
+   "lealtad": 52,
+   "ambicion": 33,
+   "competencia": 59,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_putre",
@@ -581,7 +713,33 @@
     "edad": 58,
     "rasgo_visual": "sombrero de ala ancha",
     "fem": false
-   }
+   },
+   "lealtad": 45,
+   "ambicion": 68,
+   "competencia": 57,
+   "rasgo": "ambicioso"
+  },
+  {
+   "id": "alc_camarones",
+   "region": "arica",
+   "comuna": "Camarones",
+   "nombre": "Lidia Condori",
+   "partido": "comunidad_solidaria",
+   "temperamento": "dialogante",
+   "obra": "Agua potable rural en Codpa",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 58,
+    "rasgo_visual": "sombrero de paja",
+    "fem": true
+   },
+   "lealtad": 56,
+   "ambicion": 38,
+   "competencia": 60,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_iquique",
@@ -599,7 +757,11 @@
     "edad": 49,
     "rasgo_visual": "camisa de equipo de básquetbol",
     "fem": false
-   }
+   },
+   "lealtad": 41,
+   "ambicion": 82,
+   "competencia": 53,
+   "rasgo": "ambicioso"
   },
   {
    "id": "alc_alto_hospicio",
@@ -617,7 +779,33 @@
     "edad": 44,
     "rasgo_visual": "chaleco reflectante",
     "fem": true
-   }
+   },
+   "lealtad": 29,
+   "ambicion": 56,
+   "competencia": 62,
+   "rasgo": "polemico"
+  },
+  {
+   "id": "alc_pozo_almonte",
+   "region": "tarapaca",
+   "comuna": "Pozo Almonte",
+   "nombre": "Wilson Choque",
+   "partido": "plataforma_voz",
+   "temperamento": "caudillo",
+   "obra": "Posta rural en La Tirana",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 52,
+    "rasgo_visual": "jockey del club de fútbol",
+    "fem": false
+   },
+   "lealtad": 32,
+   "ambicion": 81,
+   "competencia": 52,
+   "rasgo": "ambicioso"
   },
   {
    "id": "gajardo",
@@ -643,7 +831,33 @@
     "edad": 53,
     "rasgo_visual": "casco minero",
     "fem": false
-   }
+   },
+   "lealtad": 47,
+   "ambicion": 67,
+   "competencia": 46,
+   "rasgo": "ambicioso"
+  },
+  {
+   "id": "alc_tocopilla",
+   "region": "antofagasta",
+   "comuna": "Tocopilla",
+   "nombre": "Yasna Ardiles",
+   "partido": "frente_obrero_popular",
+   "temperamento": "combativo",
+   "obra": "Hospital de Tocopilla terminado",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 44,
+    "rasgo_visual": "polerón de la caleta",
+    "fem": true
+   },
+   "lealtad": 35,
+   "ambicion": 71,
+   "competencia": 64,
+   "rasgo": "polemico"
   },
   {
    "id": "alc_copiapo",
@@ -661,7 +875,11 @@
     "edad": 60,
     "rasgo_visual": "planos enrollados",
     "fem": false
-   }
+   },
+   "lealtad": 42,
+   "ambicion": 31,
+   "competencia": 83,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_vallenar",
@@ -679,7 +897,33 @@
     "edad": 47,
     "rasgo_visual": "chaleco de huerta",
     "fem": true
-   }
+   },
+   "lealtad": 48,
+   "ambicion": 36,
+   "competencia": 62,
+   "rasgo": "conciliador"
+  },
+  {
+   "id": "alc_caldera",
+   "region": "atacama",
+   "comuna": "Caldera",
+   "nombre": "Mauricio Godoy",
+   "partido": "sociedad_abierta",
+   "temperamento": "tecnico",
+   "obra": "Planta de tratamiento de Caldera",
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "corta",
+    "edad": 56,
+    "rasgo_visual": "camisa de lino",
+    "fem": false
+   },
+   "lealtad": 48,
+   "ambicion": 29,
+   "competencia": 67,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_la_serena",
@@ -697,7 +941,11 @@
     "edad": 50,
     "rasgo_visual": "blazer claro",
     "fem": true
-   }
+   },
+   "lealtad": 46,
+   "ambicion": 48,
+   "competencia": 77,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_coquimbo",
@@ -715,7 +963,33 @@
     "edad": 39,
     "rasgo_visual": "camiseta del equipo local",
     "fem": false
-   }
+   },
+   "lealtad": 26,
+   "ambicion": 68,
+   "competencia": 62,
+   "rasgo": "polemico"
+  },
+  {
+   "id": "alc_ovalle",
+   "region": "coquimbo",
+   "comuna": "Ovalle",
+   "nombre": "Carla Galleguillos",
+   "partido": "convergencia_progresista",
+   "temperamento": "dialogante",
+   "obra": "Embalse menor para el Limarí",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "media",
+    "lentes": true,
+    "barba": "no",
+    "edad": 49,
+    "rasgo_visual": "aros de cobre",
+    "fem": true
+   },
+   "lealtad": 62,
+   "ambicion": 37,
+   "competencia": 58,
+   "rasgo": "conciliador"
   },
   {
    "id": "rivas",
@@ -741,7 +1015,33 @@
     "edad": 42,
     "rasgo_visual": "lentes de sol y blazer",
     "fem": false
-   }
+   },
+   "lealtad": 47,
+   "ambicion": 43,
+   "competencia": 67,
+   "rasgo": "tecnico"
+  },
+  {
+   "id": "alc_quilpue",
+   "region": "valparaiso",
+   "comuna": "Quilpué",
+   "nombre": "Gerardo Silva Muñoz",
+   "partido": "concilio_familia",
+   "temperamento": "caudillo",
+   "obra": "Estero de Quilpué recuperado",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 61,
+    "rasgo_visual": "corbata con escudo comunal",
+    "fem": false
+   },
+   "lealtad": 34,
+   "ambicion": 80,
+   "competencia": 45,
+   "rasgo": "ambicioso"
   },
   {
    "id": "alc_santiago",
@@ -759,7 +1059,11 @@
     "edad": 55,
     "rasgo_visual": "carpeta del concejo",
     "fem": true
-   }
+   },
+   "lealtad": 58,
+   "ambicion": 46,
+   "competencia": 79,
+   "rasgo": "tecnico"
   },
   {
    "id": "bahamondes",
@@ -768,6 +1072,28 @@
    "elenco": true,
    "temperamento": "caudillo",
    "obra": "Cesfam del sector sur de Puente Alto"
+  },
+  {
+   "id": "alc_maipu",
+   "region": "metropolitana",
+   "comuna": "Maipú",
+   "nombre": "Josefina Arancibia",
+   "partido": "horizonte_comun",
+   "temperamento": "combativo",
+   "obra": "Metro a Maipú sur",
+   "retrato": {
+    "pelo": "rizado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "no",
+    "edad": 38,
+    "rasgo_visual": "parka morada",
+    "fem": true
+   },
+   "lealtad": 33,
+   "ambicion": 56,
+   "competencia": 47,
+   "rasgo": "polemico"
   },
   {
    "id": "alc_rancagua",
@@ -785,7 +1111,11 @@
     "edad": 57,
     "rasgo_visual": "chaqueta celeste",
     "fem": false
-   }
+   },
+   "lealtad": 50,
+   "ambicion": 46,
+   "competencia": 59,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_san_fernando",
@@ -803,7 +1133,33 @@
     "edad": 61,
     "rasgo_visual": "broche de flor",
     "fem": true
-   }
+   },
+   "lealtad": 46,
+   "ambicion": 35,
+   "competencia": 77,
+   "rasgo": "tecnico"
+  },
+  {
+   "id": "alc_pichilemu",
+   "region": "ohiggins",
+   "comuna": "Pichilemu",
+   "nombre": "Matías Lizama",
+   "partido": "territorios_verdes",
+   "temperamento": "tecnico",
+   "obra": "Defensas costeras en Pichilemu",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "corta",
+    "edad": 41,
+    "rasgo_visual": "chaqueta de surf",
+    "fem": false
+   },
+   "lealtad": 53,
+   "ambicion": 46,
+   "competencia": 70,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_talca",
@@ -821,7 +1177,11 @@
     "edad": 48,
     "rasgo_visual": "chaqueta de cuero",
     "fem": false
-   }
+   },
+   "lealtad": 44,
+   "ambicion": 84,
+   "competencia": 62,
+   "rasgo": "ambicioso"
   },
   {
    "id": "alc_curico",
@@ -839,7 +1199,33 @@
     "edad": 45,
     "rasgo_visual": "delantal de feria",
     "fem": true
-   }
+   },
+   "lealtad": 52,
+   "ambicion": 38,
+   "competencia": 71,
+   "rasgo": "conciliador"
+  },
+  {
+   "id": "alc_linares",
+   "region": "maule",
+   "comuna": "Linares",
+   "nombre": "Rosa Espinoza",
+   "partido": "frente_tradicion",
+   "temperamento": "caudillo",
+   "obra": "Hospital de Linares ampliado",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 57,
+    "rasgo_visual": "chal tejido a telar",
+    "fem": true
+   },
+   "lealtad": 50,
+   "ambicion": 68,
+   "competencia": 58,
+   "rasgo": "ambicioso"
   },
   {
    "id": "alc_chillan",
@@ -857,7 +1243,11 @@
     "edad": 54,
     "rasgo_visual": "chal de lana",
     "fem": true
-   }
+   },
+   "lealtad": 50,
+   "ambicion": 44,
+   "competencia": 67,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_san_carlos",
@@ -875,7 +1265,33 @@
     "edad": 41,
     "rasgo_visual": "chaqueta de trabajo",
     "fem": false
-   }
+   },
+   "lealtad": 27,
+   "ambicion": 75,
+   "competencia": 57,
+   "rasgo": "polemico"
+  },
+  {
+   "id": "alc_bulnes",
+   "region": "nuble",
+   "comuna": "Bulnes",
+   "nombre": "Hernán Saavedra",
+   "partido": "laborismo_austral",
+   "temperamento": "dialogante",
+   "obra": "Canal de riego para Bulnes",
+   "retrato": {
+    "pelo": "calvo",
+    "piel": "media",
+    "lentes": false,
+    "barba": "tupida",
+    "edad": 63,
+    "rasgo_visual": "manta de huaso",
+    "fem": false
+   },
+   "lealtad": 51,
+   "ambicion": 52,
+   "competencia": 56,
+   "rasgo": "conciliador"
   },
   {
    "id": "sepulveda",
@@ -901,7 +1317,33 @@
     "edad": 52,
     "rasgo_visual": "casco forestal",
     "fem": true
-   }
+   },
+   "lealtad": 48,
+   "ambicion": 30,
+   "competencia": 69,
+   "rasgo": "tecnico"
+  },
+  {
+   "id": "alc_talcahuano",
+   "region": "biobio",
+   "comuna": "Talcahuano",
+   "nombre": "Francisca Cid",
+   "partido": "compromiso_civico",
+   "temperamento": "tecnico",
+   "obra": "Muro de contención en el puerto",
+   "retrato": {
+    "pelo": "largo",
+    "piel": "clara",
+    "lentes": true,
+    "barba": "no",
+    "edad": 45,
+    "rasgo_visual": "casco de faena portuaria",
+    "fem": true
+   },
+   "lealtad": 42,
+   "ambicion": 42,
+   "competencia": 66,
+   "rasgo": "tecnico"
   },
   {
    "id": "catrileo",
@@ -927,7 +1369,33 @@
     "edad": 43,
     "rasgo_visual": "chaqueta de montaña",
     "fem": false
-   }
+   },
+   "lealtad": 55,
+   "ambicion": 38,
+   "competencia": 71,
+   "rasgo": "tecnico"
+  },
+  {
+   "id": "alc_angol",
+   "region": "araucania",
+   "comuna": "Angol",
+   "nombre": "Ricardo Neira",
+   "partido": "vanguardia_civica",
+   "temperamento": "combativo",
+   "obra": "Hospital de Angol ampliado",
+   "retrato": {
+    "pelo": "rapado",
+    "piel": "media",
+    "lentes": false,
+    "barba": "bigote",
+    "edad": 50,
+    "rasgo_visual": "chaqueta de tweed",
+    "fem": false
+   },
+   "lealtad": 34,
+   "ambicion": 73,
+   "competencia": 65,
+   "rasgo": "polemico"
   },
   {
    "id": "alc_valdivia",
@@ -945,7 +1413,11 @@
     "edad": 49,
     "rasgo_visual": "impermeable amarillo",
     "fem": true
-   }
+   },
+   "lealtad": 67,
+   "ambicion": 32,
+   "competencia": 72,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_la_union",
@@ -963,7 +1435,33 @@
     "edad": 64,
     "rasgo_visual": "chaleco de huaso",
     "fem": false
-   }
+   },
+   "lealtad": 45,
+   "ambicion": 66,
+   "competencia": 45,
+   "rasgo": "ambicioso"
+  },
+  {
+   "id": "alc_panguipulli",
+   "region": "losrios",
+   "comuna": "Panguipulli",
+   "nombre": "Ana Luisa Huichalaf",
+   "partido": "comunidad_solidaria",
+   "temperamento": "dialogante",
+   "obra": "Costanera del lago Panguipulli",
+   "retrato": {
+    "pelo": "tomado",
+    "piel": "morena",
+    "lentes": false,
+    "barba": "no",
+    "edad": 54,
+    "rasgo_visual": "trarilonco de plata",
+    "fem": true
+   },
+   "lealtad": 62,
+   "ambicion": 43,
+   "competencia": 61,
+   "rasgo": "conciliador"
   },
   {
    "id": "alc_puerto_montt",
@@ -981,7 +1479,11 @@
     "edad": 50,
     "rasgo_visual": "parka náutica",
     "fem": false
-   }
+   },
+   "lealtad": 29,
+   "ambicion": 60,
+   "competencia": 60,
+   "rasgo": "polemico"
   },
   {
    "id": "alc_osorno",
@@ -999,7 +1501,33 @@
     "edad": 56,
     "rasgo_visual": "chaqueta de lana",
     "fem": true
-   }
+   },
+   "lealtad": 53,
+   "ambicion": 34,
+   "competencia": 79,
+   "rasgo": "tecnico"
+  },
+  {
+   "id": "alc_castro",
+   "region": "loslagos",
+   "comuna": "Castro",
+   "nombre": "Mario Cárdenas",
+   "partido": "liga_laica",
+   "temperamento": "tecnico",
+   "obra": "Agua potable para Chiloé",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "media",
+    "lentes": true,
+    "barba": "corta",
+    "edad": 59,
+    "rasgo_visual": "chaleco de lana chilota",
+    "fem": false
+   },
+   "lealtad": 44,
+   "ambicion": 32,
+   "competencia": 69,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_coyhaique",
@@ -1017,7 +1545,11 @@
     "edad": 40,
     "rasgo_visual": "gorro de lana",
     "fem": true
-   }
+   },
+   "lealtad": 44,
+   "ambicion": 61,
+   "competencia": 50,
+   "rasgo": "polemico"
   },
   {
    "id": "alc_aysen",
@@ -1035,7 +1567,33 @@
     "edad": 59,
     "rasgo_visual": "botas de goma",
     "fem": false
-   }
+   },
+   "lealtad": 61,
+   "ambicion": 48,
+   "competencia": 54,
+   "rasgo": "conciliador"
+  },
+  {
+   "id": "alc_chile_chico",
+   "region": "aysen",
+   "comuna": "Chile Chico",
+   "nombre": "Gladys Barría",
+   "partido": "plataforma_voz",
+   "temperamento": "caudillo",
+   "obra": "Muelle de Chile Chico",
+   "retrato": {
+    "pelo": "ondulado",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "no",
+    "edad": 60,
+    "rasgo_visual": "gorro de lana",
+    "fem": true
+   },
+   "lealtad": 35,
+   "ambicion": 68,
+   "competencia": 60,
+   "rasgo": "ambicioso"
   },
   {
    "id": "alc_punta_arenas",
@@ -1053,7 +1611,11 @@
     "edad": 53,
     "rasgo_visual": "abrigo gris",
     "fem": false
-   }
+   },
+   "lealtad": 62,
+   "ambicion": 32,
+   "competencia": 78,
+   "rasgo": "tecnico"
   },
   {
    "id": "alc_puerto_natales",
@@ -1071,7 +1633,33 @@
     "edad": 44,
     "rasgo_visual": "parka de guía",
     "fem": true
-   }
+   },
+   "lealtad": 64,
+   "ambicion": 40,
+   "competencia": 55,
+   "rasgo": "conciliador"
+  },
+  {
+   "id": "alc_porvenir",
+   "region": "magallanes",
+   "comuna": "Porvenir",
+   "nombre": "Tomás Mimica",
+   "partido": "gremio_solidario",
+   "temperamento": "combativo",
+   "obra": "Conectividad con Tierra del Fuego",
+   "retrato": {
+    "pelo": "corto",
+    "piel": "clara",
+    "lentes": false,
+    "barba": "tupida",
+    "edad": 47,
+    "rasgo_visual": "parka roja",
+    "fem": false
+   },
+   "lealtad": 42,
+   "ambicion": 60,
+   "competencia": 58,
+   "rasgo": "polemico"
   }
  ],
  "regiones": {
@@ -1086,7 +1674,10 @@
    "obras": [
     "Desaladora para el valle de Azapa",
     "Terminal agropecuario de Arica"
-   ]
+   ],
+   "capital": "Arica",
+   "provincias": 2,
+   "comunas": 4
   },
   "tarapaca": {
    "lugar": "Tarapacá",
@@ -1099,7 +1690,10 @@
    "obras": [
     "Segundo acceso a Alto Hospicio",
     "Ruta costera Iquique-Tocopilla"
-   ]
+   ],
+   "capital": "Iquique",
+   "provincias": 2,
+   "comunas": 7
   },
   "antofagasta": {
    "lugar": "Antofagasta",
@@ -1112,7 +1706,10 @@
    "obras": [
     "Tren de pasajeros Antofagasta-Calama",
     "Costanera sur de Antofagasta"
-   ]
+   ],
+   "capital": "Antofagasta",
+   "provincias": 3,
+   "comunas": 9
   },
   "atacama": {
    "lugar": "Atacama",
@@ -1124,7 +1721,10 @@
    "obras": [
     "Embalse en el valle del Huasco",
     "Hospital regional de Copiapó ampliado"
-   ]
+   ],
+   "capital": "Copiapó",
+   "provincias": 3,
+   "comunas": 9
   },
   "coquimbo": {
    "lugar": "Coquimbo",
@@ -1137,7 +1737,10 @@
    "obras": [
     "Doble vía La Serena-Vallenar",
     "Embalse en el valle del Elqui"
-   ]
+   ],
+   "capital": "La Serena",
+   "provincias": 3,
+   "comunas": 15
   },
   "valparaiso": {
    "lugar": "Valparaíso",
@@ -1150,7 +1753,10 @@
    "obras": [
     "Embalse para el valle de Aconcagua",
     "Estudios del tren Valparaíso-Santiago"
-   ]
+   ],
+   "capital": "Valparaíso",
+   "provincias": 8,
+   "comunas": 38
   },
   "metropolitana": {
    "lugar": "la Región Metropolitana",
@@ -1161,7 +1767,10 @@
    "obras": [
     "Corredor de buses en la Gran Avenida",
     "Parque fluvial en la ribera del Mapocho"
-   ]
+   ],
+   "capital": "Santiago",
+   "provincias": 6,
+   "comunas": 52
   },
   "ohiggins": {
    "lugar": "O'Higgins",
@@ -1173,7 +1782,10 @@
    "obras": [
     "Hospital de Rancagua ampliado",
     "Canal de riego para el secano"
-   ]
+   ],
+   "capital": "Rancagua",
+   "provincias": 3,
+   "comunas": 33
   },
   "maule": {
    "lugar": "el Maule",
@@ -1185,7 +1797,10 @@
    "obras": [
     "Ruta costera del Maule",
     "Hospital regional de Talca ampliado"
-   ]
+   ],
+   "capital": "Talca",
+   "provincias": 4,
+   "comunas": 30
   },
   "nuble": {
    "lugar": "Ñuble",
@@ -1197,7 +1812,10 @@
    "obras": [
     "Obras de riego del embalse Punilla",
     "Ruta Chillán-costa mejorada"
-   ]
+   ],
+   "capital": "Chillán",
+   "provincias": 3,
+   "comunas": 21
   },
   "biobio": {
    "lugar": "el Biobío",
@@ -1211,7 +1829,10 @@
    "obras": [
     "Nuevo puente sobre el río Biobío",
     "Ruta de la Madera mejorada"
-   ]
+   ],
+   "capital": "Concepción",
+   "provincias": 3,
+   "comunas": 33
   },
   "araucania": {
    "lugar": "La Araucanía",
@@ -1224,7 +1845,10 @@
    "obras": [
     "Plan de inversión para La Araucanía",
     "Doble vía Temuco-Villarrica"
-   ]
+   ],
+   "capital": "Temuco",
+   "provincias": 2,
+   "comunas": 32
   },
   "losrios": {
    "lugar": "Los Ríos",
@@ -1236,7 +1860,10 @@
    "obras": [
     "Ruta costera de Los Ríos",
     "Hospital regional de Valdivia ampliado"
-   ]
+   ],
+   "capital": "Valdivia",
+   "provincias": 2,
+   "comunas": 12
   },
   "loslagos": {
    "lugar": "Los Lagos",
@@ -1248,7 +1875,10 @@
    "obras": [
     "Accesos al puente sobre el canal de Chacao",
     "Conectividad para las islas de Chiloé"
-   ]
+   ],
+   "capital": "Puerto Montt",
+   "provincias": 4,
+   "comunas": 30
   },
   "aysen": {
    "lugar": "Aysén",
@@ -1260,7 +1890,10 @@
    "obras": [
     "Pavimento de la Carretera Austral",
     "Aeródromo de Cochrane mejorado"
-   ]
+   ],
+   "capital": "Coyhaique",
+   "provincias": 4,
+   "comunas": 10
   },
   "magallanes": {
    "lugar": "Magallanes",
@@ -1273,7 +1906,10 @@
    "obras": [
     "Ruta a Puerto Natales mejorada",
     "Hospital de Porvenir"
-   ]
+   ],
+   "capital": "Punta Arenas",
+   "provincias": 4,
+   "comunas": 11
   }
  },
  "lineas": {

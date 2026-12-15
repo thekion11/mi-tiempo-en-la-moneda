@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Voces regionales (data/regiones_voz.json y data/leyes.json › regiones_voz; 14-dic-2026): cada región del catálogo con titular y relevo
-de gobernador y dos alcaldes, ids y nombres únicos, partidos de data/coalicion.json, temperamentos con su banco de líneas completo, alcaldes
+de gobernador y tres alcaldes, capital, provincias y comunas, ids y nombres únicos, partidos de data/coalicion.json, temperamentos con su banco de líneas completo, alcaldes
 del elenco que existen en data/elenco_ampliado.json, opciones y crisis iguales en los textos y en leyes.json, cartas de perfil que existen
 y sectores que alguna región tiene, efectos válidos, ningún apellido de un gobernador regional real y textos que ve el jugador sin emojis,
 con tildes y de largo razonable. Lo llama tools/validate_data.py. Uso suelto: python3 tools/validar_regiones_voz.py
@@ -66,8 +66,10 @@ def validar(voz: dict, leyes: dict, regiones: list, coalicion: list, elenco: dic
             errores += _texto(o, f"región {rid}/obras", 60)
         if len([g for g in voz["gobernadores"] if g["region"] == rid]) != 2:
             errores.append(f"región {rid}: debe tener titular y relevo de gobernador")
-        if len([a for a in voz["alcaldes"] if a["region"] == rid]) != 2:
-            errores.append(f"región {rid}: debe tener dos alcaldes")
+        if len([a for a in voz["alcaldes"] if a["region"] == rid]) != 3:
+            errores.append(f"región {rid}: debe tener tres alcaldes")
+        if not rg.get("capital") or int(rg.get("provincias", 0)) < 1 or int(rg.get("comunas", 0)) < int(rg.get("provincias", 0)):
+            errores.append(f"región {rid}: le falta capital, provincias o comunas")
     for f in voz["gobernadores"] + voz["alcaldes"]:
         ctx = f"autoridad {f['id']}"
         nombre = del_elenco.get(f["id"], {}).get("nombre", "") if f.get("elenco") else f.get("nombre", "")
@@ -89,6 +91,9 @@ def validar(voz: dict, leyes: dict, regiones: list, coalicion: list, elenco: dic
             errores.append(f"{ctx}: temperamento desconocido «{f['temperamento']}»")
         if "comuna" in f:
             errores += _texto(f.get("obra", ""), f"{ctx}/obra", 60)
+        if not f.get("elenco") and (any(not 0 <= f.get(k, -1) <= 100 for k in ("lealtad", "ambicion", "competencia"))
+                                    or f.get("rasgo") not in leyes["personajes_profundidad"]["ficha"]["rasgos"]):
+            errores.append(f"{ctx}: ficha incompleta (lealtad, ambición, competencia de 0 a 100 y rasgo de personajes_profundidad)")
     for t, bancos in voz["lineas"].items():
         for sit in SITUACIONES:
             if len(bancos.get(sit, [])) < 4:

@@ -16,7 +16,7 @@
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "nombre": {"type": "string", "minLength": 3, "maxLength": 40},
           "rol": {"type": "string", "minLength": 3, "maxLength": 80},
-          "grupo": {"enum": ["oposicion", "prensa", "empresarios", "sindicatos", "alcaldes", "asesores", "partido", "iglesia_sociedad_civil", "academia", "estudiantes"]},
+          "grupo": {"enum": ["oposicion", "prensa", "empresarios", "sindicatos", "alcaldes", "asesores", "partido", "iglesia_sociedad_civil", "academia", "estudiantes", "delegados", "instituciones"]},
           "rasgo": {"type": "string", "maxLength": 80},
           "lealtad": {"type": "number", "minimum": 0, "maximum": 100},
           "ambicion": {"type": "number", "minimum": 0, "maximum": 100},
@@ -49,10 +49,14 @@
               "lentes": {"type": "boolean"},
               "barba": {"enum": ["no", "bigote", "corta", "tupida"]},
               "edad": {"type": "integer", "minimum": 15, "maximum": 95},
-              "rasgo_visual": {"type": "string", "minLength": 3, "maxLength": 60}
+              "rasgo_visual": {"type": "string", "minLength": 3, "maxLength": 60},
+              "fem": {"type": "boolean"}
             }
           },
-          "nota": {"type": "string", "minLength": 10, "maxLength": 260}
+          "nota": {"type": "string", "minLength": 10, "maxLength": 260},
+          "region": {"type": "string", "description": "Delegados: región donde ejerce al empezar el gobierno («» si es de reemplazo)"},
+          "perfil_cargo": {"enum": ["tecnico", "politico", "territorial"], "description": "Delegados: perfil del cargo"},
+          "institucion": {"type": "string", "description": "Jefes de institución: id en data/instituciones.json"}
         }
       }
     }
