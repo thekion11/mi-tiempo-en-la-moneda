@@ -423,8 +423,11 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 
 
 func reproducir(ent: Dictionary) -> void:
-	## Replay de una entrada «ext» del módulo «personajes».
-	arcos.reproducir(ent)
+	## Replay de una entrada «ext» del módulo «personajes» (respuesta a un arco o charla con respuesta, CharlaPersonajes).
+	if String(ent["accion"]) == "charla":
+		CharlaPersonajes.reproducir((_ref.get_ref() as MotorTurno), ent)
+	else:
+		arcos.reproducir(ent)
 
 
 func destacados(n: int) -> Array[String]:

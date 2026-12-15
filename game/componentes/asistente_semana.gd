@@ -51,7 +51,8 @@ static func lineas(motor: MotorTurno) -> Array:
 		promesas += 1 if prom.has(String(c["id"])) else 0
 	var semana := "Semana %d" % e.turno_actual
 	var mano := "tienes %s y %s en la mano" % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
-	out.append(Elenco.linea("asistente", "%s: %s%s." % [semana, mano, ", %d con estrella cumplen promesas de campaña" % promesas if promesas > 0 else ""]))
+	var abre := "%s: %s%s." % [semana, mano, ", %d con estrella cumplen promesas de campaña" % promesas if promesas > 0 else ""]
+	out.append(Elenco.linea("asistente", VozEscrita.adornar("elenco:asistente", abre, motor.eventos.semana_abs())))  # con su voz (15-dic-2026)
 	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
 	if sug != "":
 		out.append(Elenco.linea("asistente", sug))
@@ -64,7 +65,7 @@ static func lineas(motor: MotorTurno) -> Array:
 	out.append_array(Hitos.linea_asistente(motor))  # #37: «Próximo hito: faltan N semanas para…»
 	var hecho := carta_por_hecho(motor)
 	if hecho != "":
-		out.append(Elenco.linea("jefe_gabinete", hecho))
+		out.append(Elenco.linea("jefe_gabinete", VozEscrita.adornar("elenco:jefe_gabinete", hecho, motor.eventos.semana_abs())))
 	var leyes := consecuencias(motor)
 	if leyes != "":
 		out.append(Elenco.linea("vocera", leyes))

@@ -20,7 +20,7 @@
     "Hoy hasta el café de La Moneda me supo mejor. Vamos bien.",
     "Mi equipo anda motivado, y eso en este trabajo vale oro.",
     "Si seguimos así, este gobierno va a dejar huella. Cuente conmigo.",
-    "Me alegra verlo. Traigo buenas noticias y más ganas que nunca."
+    "Qué gusto saludarle. Traigo buenas noticias y más ganas que nunca."
    ],
    "molesto": [
     "Le hablo con franqueza: en este gabinete no se escucha a nadie.",
@@ -555,6 +555,24 @@
    "Usted me eligió en plena crisis. Eso no se olvida.",
    "Llegué a «{ref}» por su decisión y aquí sigo, trabajando.",
    "No me olvido de quién confió en mí cuando el gobierno estaba contra las cuerdas."
+  ],
+  "charla_reconocer": [
+   "Todavía me acuerdo de cuando me agradeció el trabajo. Se nota cuando alguien mira.",
+   "Me quedó grabado el reconocimiento de la otra vez.",
+   "Usted me dijo que íbamos bien. Me lo tomé en serio.",
+   "No es común que en este cargo le den las gracias a uno. Usted lo hizo."
+  ],
+  "charla_exigir": [
+   "La última vez me apretó harto. Tomé nota.",
+   "Usted me pidió más, y le traje más. Ahora le pido yo.",
+   "Me acuerdo de la exigencia de la otra vez. No se me olvida.",
+   "Me exigió resultados. Aquí van, aunque costaron."
+  ],
+  "charla_escuchar": [
+   "La otra vez me escuchó, y eso cambió el ánimo de mi equipo.",
+   "Gracias por la conversación de la otra semana. Me hizo bien.",
+   "Me acuerdo de que me escuchó cuando nadie más lo hacía.",
+   "Desde que conversamos, mi equipo trabaja con otra cara."
   ]
  },
  "arcos": {

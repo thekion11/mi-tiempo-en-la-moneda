@@ -48,6 +48,17 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
 
+## `CharlaPersonajes` (`sim/charla_personajes.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › personajes_profundidad › charla ({} si no existe: no hay respuestas).
+- `static verificar(m: MotorTurno, id: String, tono: String) -> Dictionary` — ¿Se puede responder ahora a `id` con `tono`? {ok, razon}: sin_charla, etapa, tono_invalido, sin_personaje o ya_hablaron.
+- `static puede(m: MotorTurno, id: String) -> bool` — ¿Acepta hoy una respuesta de charla? (cualquier tono).
+- `static veces(m: MotorTurno, id: String, tono: String) -> float` — Multiplicador del hecho según el ánimo del personaje antes de responder (charla › ajuste; 1 si falta).
+- `static efecto(m: MotorTurno, id: String, tono: String) -> Dictionary` — Vista previa de la respuesta: {relacion, lealtad, humor} que sumaría hoy (con su rasgo y su ánimo). Solo lectura.
+- `static responder(m: MotorTurno, id: String, tono: String) -> Dictionary` — Respuesta del jugador en la charla: la registra (entrada «ext») y aplica su efecto. {ok, razon, tono, animo_antes, animo, relacion}.
+- `static aplicar(m: MotorTurno, id: String, tono: String) -> Dictionary` — Aplica la respuesta sin registrarla (la usan responder y el replay). Sin recuerdo en la memoria: la charla es cotidiana.
+- `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» de charla (si hoy se puede, como al jugarla).
+
 ## `ColaEmpresas` (`sim/cola_empresas.gd`)
 
 - `cfg() -> Dictionary` — Configuración de la cola ({} si los datos no la traen).
@@ -1153,7 +1164,7 @@
 - `salida(id: String, despedido: bool) -> void` — Un personaje deja su cargo. Si lo despediste tú, sus aliados en el gabinete lo recuerdan.
 - `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de los arcos abiertos esta semana (los entrega una vez, para la lista de MotorEventos).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta del jugador a un arco (la llama MotorEventos.decidir con los ids «pjp_»). Mismo formato de resultado.
-- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «personajes».
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «personajes» (respuesta a un arco o charla con respuesta, CharlaPersonajes).
 - `destacados(n: int) -> Array[String]` — Hasta `n` ministros del gabinete con algo que decir (ánimo no neutral o un recuerdo reciente), los más recientes primero.
 
 ## `Regiones` (`sim/regiones.gd`)

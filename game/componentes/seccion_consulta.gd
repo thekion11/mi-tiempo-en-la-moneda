@@ -15,7 +15,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 		return FilasUI.tarjeta(v)
 	var mi: Dictionary = motor.catalogo_ministros.get(String(p["ministro"]), {})
 	v.add_child(Tema.etiqueta(String(mi.get("alias", p["ministro"])), 14, Tema.TEXTO, true))
-	var dicho := LineasPersonajes.texto(motor, String(p["ministro"]), "consulta")  # lo dice según su ánimo con tu gobierno
+	var dicho := VozEscrita.decir(motor, String(p["ministro"]), "consulta")  # lo dice según su ánimo con tu gobierno
 	if dicho != "":
 		v.add_child(Tema.etiqueta("«%s»" % dicho, 12, Tema.TEXTO, true))
 	v.add_child(Tema.etiqueta("%s pide tu decisión sobre un proyecto de su cartera. Si no respondes antes de la semana %d, se da por pospuesto." % [String(mi.get("cartera", "")), int(p["vence"]) + 1], 11, Tema.TEXTO_SUAVE))
