@@ -49,6 +49,7 @@
 | `CONTRIBUIR.md` | Guía de una página para quien herede el proyecto |
 | `ARQUITECTURA_SIM.md` | Mapa de dependencias de `sim/`, tamaño y tiempos de `data/` |
 | `API_SIM.md` | Índice de las funciones públicas de `sim/` (generado) |
+| `NATIVO.md` | Extensión nativa opcional en C++ (GDExtension): cómo compilar, reglas para un resultado idéntico y patrón para portar módulos |
 | `FORMATO_GUARDADO.md` | Formato del guardado, versiones y qué se rompe al cambiar datos |
 | `DATOS.md` | Fuentes, licencias y datos por verificar |
 | `COBERTURA_GAME.md` | Funciones de `game/` que ninguna prueba ejercita |

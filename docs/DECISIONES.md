@@ -1477,3 +1477,25 @@ de los ganadores ya que queremos ganar» y «cuando las revises, comparas y pues
 - Pruebas ajustadas a lo que creció en la ronda 7: 3 alcaldes por región, 4 candidatos por ministerio, elenco de 71 (se exige que el 90 % tenga evento en 11 partidas), voces regionales 5 a 60 por mandato (el exterior comparte el cupo; subir la cuota de voz de 0,18 a 0,24 solo llevaba de 5 a 7 y quitaba agendas, así que no se cambió), eventos al azar mínimo 100 en la prueba de invariantes, veto con el bot «completo».
 - Error real corregido: el juego abortaba al cerrar porque la traducción de plantillas (con script) seguía registrada (`IdiomaDatos.soltar`).
 - Pendiente: `test_rendimiento` sigue en rojo (turno medio ≈2,0 ms aquí; tope 1,4 sin cambiar). Por eso PR #253 no se junta a main hasta resolverlo.
+
+## R10-CPP. Extensión nativa en C++ (GDExtension) para el cálculo de la semana (ronda 10, rama `r10-cpp`, 15-dic-2026)
+
+Citas del dueño: el 14-dic-2026, «aligera, optimiza mediante codigo hasta que baje de los 1 ms»; el 15-dic-2026, a la pregunta «¿Cómo bajo
+el cálculo de cada semana de 2 ms a menos de 1 ms?» con las opciones «Cada 2 semanas / Reescribir en C++ / Todavía no», respondió
+«Reescribir en C++». CLAUDE.md §3 ya lo permitía («C++ solo vía GDExtension en bucles con cuello de botella comprobado»). Sin mecánicas,
+pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de oro y `test_determinismo` sin regenerar).
+
+- **Base:** carpeta `nativo/` (godot-cpp 10.0.1-stable fijado por commit, API de Godot 4.7, `-ffp-contract=off`, sin matemática rápida),
+  `tools/nativo/obtener_godot_cpp.sh` (descarga fijada, no submódulo: la extensión es opcional) y `tools/nativo/compilar.sh`. La extensión
+  es **opcional**: `sim/nativo.gd` la detecta una vez (clase y versión); sin binario, con un binario de otra versión o con
+  `SIM_SIN_NATIVO=1`, todo corre por GDScript con el mismo resultado. Los binarios no se suben: los compila el CI.
+- **Primer núcleo portado: prensa y encuestas** (`NucleoPrensa`: hechos de la semana, edición, columna, influencia de la prensa hostil y
+  encuestas). `tests/test_nativo.gd` compara cada semana, byte a byte, prensa, encuestas e indicadores con y sin la ruta nativa.
+- **Cuánto bajó:** −8,6 % de instrucciones por semana (9,93 M → 9,07 M); turno medio de `test_rendimiento` 2,12–2,17 → 1,94–2,02 ms en este
+  equipo; la prensa de ~245 a ~120 µs por semana. **La meta de 1 ms no se alcanza con un módulo:** el costo está repartido en ~60 módulos;
+  tabla y camino en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.
+- **Plataformas:** Linux (CI y local), Windows x86_64 (MSVC en `windows.yml`; la DLL va en el instalador y el portable) y Android arm64
+  (NDK en `android.yml`) tienen binario; su compilación nunca bloquea la exportación (si falla, el paquete sale con GDScript). **Web sigue
+  con la ruta GDScript** (necesitaría las plantillas web con soporte de extensiones, distintas de las que se suben a itch.io); el preset
+  «Web» excluye `nativo/*` y su exportación queda igual que antes.
+- **Patrón para portar los demás módulos en paralelo:** `docs/NATIVO.md`.

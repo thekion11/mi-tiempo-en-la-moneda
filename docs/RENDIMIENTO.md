@@ -5,6 +5,37 @@ Pedido del dueño (14-dic-2026): «aligera, optimiza mediante codigo hasta que b
 Regla de esta ronda: **el resultado no cambia**. Las pruebas de oro, `test_determinismo` y las huellas de las 12 partidas reproducidas
 quedan idénticas; el tope `TOPE_TURNO_MS` de `tests/test_rendimiento.gd` no se tocó.
 
+## Ronda 10 (15-dic-2026, rama `r10-cpp`): extensión nativa en C++, primer núcleo (prensa y encuestas)
+
+Decisión del dueño (15-dic-2026): «Reescribir en C++». Base, reglas y patrón en `docs/NATIVO.md`. El resultado sigue idéntico: las
+mismas partidas con y sin la extensión dan prensa, encuestas e indicadores iguales **byte a byte** cada semana (`tests/test_nativo.gd`),
+y las pruebas de oro y `test_determinismo` pasan con y sin ella. Las cifras «sin» son la ruta GDScript (la de web y la de cualquier
+plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
+
+| Medición (este equipo) | Sin extensión (GDScript) | Con extensión (C++) | Cambio |
+|---|---|---|---|
+| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,203 G | 4,755 G | **−8,6 %** |
+| Instrucciones por semana | 9,93 M | 9,07 M | −0,86 M |
+| `test_rendimiento`, turno medio (editor, solo, 2 corridas alternadas) | 2,12 y 2,17 ms | 1,94 y 2,02 ms | −7 a −9 % |
+| Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
+| Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
+
+Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
+`NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
+diccionario con clave de texto sigue costando ~450–700 instrucciones (hay que hashear la clave), por eso el código de diccionarios rinde
+~2 veces GDScript y no 10: la ganancia vino de compilar la configuración una vez, no armar diccionarios intermedios (solo los 5 hechos que
+quedan en la edición) y comparar tipos como enteros.
+
+**La meta de 1 ms sigue lejos:** con la prensa en C++ la semana queda en ~1,95–2,0 ms en este equipo (en el CI de GitHub, que medía 1,52 ms
+con GDScript, la misma proporción daría ≈1,40, justo en el tope; el trabajo «pruebas» del CI sigue midiendo la ruta GDScript y el trabajo
+«nativo» informa la cifra con la extensión). Portar un módulo de ~60 ahorra lo que pesa ese módulo; para bajar de 1 ms hay que portar la mayor parte de `sim/` y mantener
+el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué portar un módulo no basta`). Siguientes candidatos, en orden, en
+`docs/NATIVO.md › Próximos candidatos`. En la plantilla *release* la reproducción completa de 12 partidas varió ±5 % entre corridas (1,73 a
+1,88 ms por semana con y sin la extensión), más que lo que ahorra la prensa (~0,11 ms): para comparar, usar callgrind o la medición por parte.
+
+Para medir con y sin la extensión: `SIM_SIN_NATIVO=1 godot --headless --path . -s tests/test_rendimiento.gd` (sin) y la misma orden sin
+la variable (con; requiere `bash tools/nativo/compilar.sh linux template_debug`).
+
 ## Resultado (15-dic-2026, ronda 9, rama `r9-pF`)
 
 **No se llegó a 1 ms.** La semana bajó alrededor de un 3 a 4 %. Las cifras en milisegundos dependen mucho de la carga del equipo
