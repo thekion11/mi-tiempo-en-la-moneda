@@ -40,7 +40,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		for ef in o["efectos"]:
 			if String(ef["ind"]) == "fiscal":
 				fis += float(ef["delta"])
-		var detalle := Idioma.t("%s\n%s · aprobación probable %s") % [String(o["texto"]), UnidadFiscal.texto(leyes, fis) if fis != 0.0 else Idioma.t("sin cambio fiscal"), Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)]
+		var detalle := Idioma.t("%s\n%s · aprobación probable %s") % [String(o["texto"]), texto_fiscal(leyes, fis) if fis != 0.0 else Idioma.t("sin cambio fiscal"), Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)]
 		var b := Tema.boton("%s%s\n%s" % ["» " if String(o["id"]) == _elegida else "", String(o["nombre"]), detalle], Tema.PANEL.lightened(0.2 if String(o["id"]) == _elegida else 0.08), Tema.TEXTO, 12, 72)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.name = "Orientacion_" + String(o["id"])
@@ -71,5 +71,21 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		avisar.call(Idioma.t("Ley de Presupuestos %d: %s.") % [int(r["anio"]) + 1, Idioma.t("despachada") if bool(r["aprobada"]) else Idioma.t("rechazada, rige la del Ejecutivo con costo de capital")])
 		al_cambio.call())
 	col.add_child(bd)
-	col.add_child(FilasUI.nota(UnidadFiscal.rotulo(leyes).capitalize()))
+	col.add_child(FilasUI.nota(Idioma.t(UnidadFiscal.rotulo(leyes)).capitalize()))
 	return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)
+
+
+static func texto_fiscal(leyes: Dictionary, puntos: float) -> String:
+	## UnidadFiscal.texto (sim/, en español) en el idioma activo: en inglés, «−3 fiscal ≈ US$990 M (0.3 % of GDP; illustrative figure)».
+	if Idioma.actual == "es":
+		return UnidadFiscal.texto(leyes, puntos)
+	var musd := roundi(absf(UnidadFiscal.a_musd(leyes, puntos)))
+	var miles := str(musd)
+	var i := miles.length() - 3
+	while i > 0:
+		miles = miles.insert(i, ",")
+		i -= 3
+	var pct := ("%.2f" % absf(UnidadFiscal.a_pct_pib(leyes, puntos))).rstrip("0").rstrip(".")
+	var signo := "−" if puntos < 0.0 else ("+" if puntos > 0.0 else "")
+	var pts := ("%.1f" % absf(puntos)).trim_suffix(".0")
+	return Idioma.t("%s%s de fiscal ≈ US$%s M (%s %% del PIB; %s)") % [signo, pts, miles, pct, Idioma.t(UnidadFiscal.rotulo(leyes))]

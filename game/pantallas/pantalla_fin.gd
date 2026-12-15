@@ -26,7 +26,7 @@ static func fecha_corta(iso: String) -> String:
 	var p := iso.split("-")
 	if p.size() != 3:
 		return iso
-	return "%d %s %s" % [int(p[2]), MESES[clampi(int(p[1]) - 1, 0, 11)], p[0]]
+	return "%d %s %s" % [int(p[2]), Idioma.t(MESES[clampi(int(p[1]) - 1, 0, 11)]), p[0]]
 
 
 func _fuente_texto(id_ref: String) -> String:

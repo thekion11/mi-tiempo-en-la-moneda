@@ -27,7 +27,7 @@ static func veredicto(res: Dictionary) -> Array:
 
 static func _fecha(iso: String) -> String:
 	var p := iso.split("-")
-	return "%d %s %s" % [int(p[2]), Barras.MESES[int(p[1]) - 1], p[0]] if p.size() == 3 else iso
+	return "%d %s %s" % [int(p[2]), Idioma.t(Barras.MESES[int(p[1]) - 1]), p[0]] if p.size() == 3 else iso
 
 
 static func filas(res: Dictionary) -> Array:

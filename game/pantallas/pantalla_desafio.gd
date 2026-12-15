@@ -33,13 +33,13 @@ func _ready() -> void:
 	mc.add_child(col)
 	col.add_child(Tema.etiqueta(Idioma.t("DESAFÍO DE LA SEMANA"), 11, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Semana %d de %d") % [int(semana["semana"]), int(semana["anio"])], 24, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC).") % DesafioSemanal.texto_rango(semana), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC).") % rango(semana), 12, Tema.TEXTO_SUAVE))
 	var lista := FilasUI.col(10)
 	col.add_child(FilasUI.scroll(lista))
 	var mod: Dictionary = cond["modificador"]
 	var mv := FilasUI.col(4)
 	mv.add_child(Tema.etiqueta(Idioma.t("Modificador: ") + Idioma.t(String(mod["nombre"])), 16, Tema.ORO, true))
-	mv.add_child(Tema.etiqueta(String(mod["descripcion"]), 13, Tema.TEXTO))
+	mv.add_child(Tema.etiqueta(Idioma.t(String(mod["descripcion"])), 13, Tema.TEXTO))
 	lista.add_child(FilasUI.tarjeta(mv, Tema.PANEL, Tema.ORO))
 	lista.add_child(_condiciones(cond))
 	lista.add_child(Tema.etiqueta(Idioma.t("Puntaje: el del legado de tu mandato (aprobación, promesas cumplidas, obras, caja y capital). Una derrota en la elección vale 0."), 12, Tema.TEXTO_SUAVE))
@@ -105,3 +105,17 @@ func _ranking(clave: String) -> Control:
 			var mod := DesafioSemanal.modificador(datos["leyes"], String(x["modificador"]))
 			v.add_child(Tema.etiqueta(Idioma.t("%s · %s: %s puntos") % [String(x["semana"]), String(mod.get("nombre", x["modificador"])), Tema.miles(int(x["puntaje"]))], 12, Tema.TEXTO))
 	return v
+
+
+static func rango(info: Dictionary) -> String:
+	## La semana en palabras en el idioma activo: como DesafioSemanal.texto_rango (sim/, en español), con las plantillas y los meses por
+	## Idioma.t («del 14 al 20 de diciembre de 2026» / «14–20 December 2026»).
+	var a := String(info["lunes"]).split("-")
+	var b := String(info["domingo"]).split("-")
+	var ma := Idioma.t(String(DesafioSemanal.MESES[int(a[1]) - 1]))
+	var mb := Idioma.t(String(DesafioSemanal.MESES[int(b[1]) - 1]))
+	if a[0] != b[0]:
+		return Idioma.t("del %d de %s de %s al %d de %s de %s") % [int(a[2]), ma, a[0], int(b[2]), mb, b[0]]
+	if a[1] != b[1]:
+		return Idioma.t("del %d de %s al %d de %s de %s") % [int(a[2]), ma, int(b[2]), mb, b[0]]
+	return Idioma.t("del %d al %d de %s de %s") % [int(a[2]), int(b[2]), mb, b[0]]

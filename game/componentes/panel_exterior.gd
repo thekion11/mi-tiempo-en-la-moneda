@@ -56,7 +56,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	cab.add_child(quien)
 	v.add_child(cab)
 	var lineas: Array = tx["lineas"][iso][nv]
-	v.add_child(Tema.etiqueta("«%s»" % String(lineas[Huella.fnv32(iso + nv) % lineas.size()]), 13, Tema.CREMA, false, 600))
+	v.add_child(Tema.etiqueta("«%s»" % Idioma.t(String(lineas[Huella.fnv32(iso + nv) % lineas.size()])), 13, Tema.CREMA, false, 600))
 	var t := ex.tension(iso)
 	var rel := motor.eventos.relacion_exterior(iso, float(motor.catalogo_leyes["mundo"]["relaciones_iniciales"].get(iso, 50.0)))
 	var med := Tema.etiqueta(Idioma.t("Tensión %d/100 · relación %d/100") % [roundi(t), roundi(rel)], 12, Tema.TEXTO, false, 600)

@@ -92,9 +92,9 @@ static func identidad(p_motor: MotorTurno) -> Control:
 	var col := FilasUI.col(4)
 	col.name = "Identidad"
 	col.add_child(Tema.etiqueta("%s (%s)" % [String(p.get("nombre", "")), String(p.get("sigla", ""))], 16, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Línea: %s") % String(p.get("perfil", "")), 12, Tema.ORO, false, 700))
+	col.add_child(Tema.etiqueta(Idioma.t("Línea: %s") % Idioma.t(String(p.get("perfil", ""))), 12, Tema.ORO, false, 700))
 	if p.has("lema"):
-		col.add_child(Tema.etiqueta("«%s»" % String(p["lema"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta("«%s»" % Idioma.t(String(p["lema"])), 11, Tema.TEXTO_SUAVE))
 	var bases: Dictionary = leyes.get("personalizacion_partido", {}).get("bases", {}).get("opciones", {})
 	if p.has("base_social") and bases.has(String(p["base_social"])):
 		col.add_child(Tema.etiqueta(Idioma.t("Base social: %s") % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))

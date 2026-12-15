@@ -88,7 +88,7 @@ static func _proyecto(motor: MotorTurno, x: Dictionary, cambio: Callable) -> Con
 	var camara := String(x["camara"]) != "senado"
 	var pr := bc.proyeccion(cid, camara)
 	var v := FilasUI.col(4)
-	v.add_child(Tema.etiqueta(String(x["titulo"]), 13, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t(String(x["titulo"])), 13, Tema.TEXTO, true))
 	var si := int(pr.get("si", 0))
 	var minimo := int(pr.get("minimo", 0))
 	var ok := si >= minimo
@@ -176,7 +176,7 @@ static func charla(desde: Node, motor: MotorTurno, cid: String, bid: String, cam
 		var g := bc.ganancia(cid, bid, oid)
 		var cs := bc.costos(oid, bid)
 		var detalle := (Idioma.t("+%d diputados y +%d senadores · %s") % [g[0], g[1], _costo_texto(cs, o)]) if bool(v["ok"]) else Razones.texto(v)
-		ops.append({"texto": String(o["titulo"]), "detalle": detalle, "accion": func() -> void:
+		ops.append({"texto": Idioma.t(String(o["titulo"])), "detalle": detalle, "accion": func() -> void:
 			var r := bc.negociar(cid, bid, oid)
 			cambio.call((Idioma.t("%s acepta: ganas %d diputados y %d senadores.") % [String(p["sigla"]), int(r["ganancia"][0]), int(r["ganancia"][1])]) if bool(r["ok"]) else Razones.texto(r))})
 	ops.append({"texto": Idioma.t("Dejarlo para otra vez"), "detalle": Idioma.t("No ofreces nada y la bancada vota como iba a votar."), "accion": func() -> void: pass})

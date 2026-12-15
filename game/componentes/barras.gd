@@ -52,7 +52,7 @@ static func crisis(est: EstadoSimulacion, din: Dictionary) -> Dictionary:
 
 static func fecha_texto(leyes: Dictionary, etapa: String, turno: int, dia: int, ciclo: int = 1, dias_carrera: int = 0, semana_partido: bool = false) -> String:
 	var d := _fecha(leyes, etapa, turno, dia, ciclo, dias_carrera, semana_partido)
-	return "%s %d %s %d" % [Idioma.t(String(DIAS[int(d["weekday"])])), int(d["day"]), MESES[int(d["month"]) - 1], int(d["year"])]
+	return "%s %d %s %d" % [Idioma.t(String(DIAS[int(d["weekday"])])), int(d["day"]), Idioma.t(MESES[int(d["month"]) - 1]), int(d["year"])]
 
 
 static func insignia() -> Control:

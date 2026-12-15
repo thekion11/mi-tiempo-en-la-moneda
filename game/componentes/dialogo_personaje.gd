@@ -243,7 +243,7 @@ func _mostrar_linea(k: int) -> void:
 		_personajes[j].modulate = Color.WHITE if j == _activo else Color(Tema.TEXTO_SUAVE, 0.75)
 		_personajes[j].hablando = false
 	_nombre.text = quien
-	var cargo := String(l.get("cargo", Elenco.cargo(rol) if not rol.is_empty() else ""))
+	var cargo := Idioma.t(String(l.get("cargo", Elenco.cargo(rol) if not rol.is_empty() else "")))  # cargos que llegan de datos o de reservas en español
 	_cargo.text = cargo
 	_cargo.visible = not cargo.is_empty()
 	_texto.text = String(l.get("texto", "")); Voces.hablar(Voces.clave(l), p.emocion_actual(), _texto.text)  # voz con pausa

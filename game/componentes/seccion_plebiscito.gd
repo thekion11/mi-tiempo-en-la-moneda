@@ -117,7 +117,7 @@ static func grafico(enc: Array) -> Control:
 	var ley := HFlowContainer.new()
 	ley.add_theme_constant_override("h_separation", 8)
 	for par in [[Tema.ORO, Idioma.t("promedio")], [Tema.CREMA, Idioma.t("cada encuesta")], [Tema.TEXTO_SUAVE, "50 %"]]:
-		ley.add_child(Icono.crear("dot", par[0], 10.0))
+		ley.add_child(Icono.crear("dot", par[0], 12.0))
 		ley.add_child(Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE))
 	v.add_child(ley)
 	return v

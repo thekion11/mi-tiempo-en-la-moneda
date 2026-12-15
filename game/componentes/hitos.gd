@@ -98,7 +98,7 @@ static func proximo(motor: MotorTurno) -> Dictionary:
 static func fecha_corta(iso: String) -> String:
 	## «1 jun 2027».
 	var d := Time.get_datetime_dict_from_unix_time(_unix(iso))
-	return "%d %s %d" % [int(d["day"]), Barras.MESES[int(d["month"]) - 1], int(d["year"])]
+	return "%d %s %d" % [int(d["day"]), Idioma.t(Barras.MESES[int(d["month"]) - 1]), int(d["year"])]
 
 
 static func texto(motor: MotorTurno) -> String:

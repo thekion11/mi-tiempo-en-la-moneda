@@ -146,7 +146,7 @@ static func _pintar(cuerpo: VBoxContainer, titulo: Label, motor: MotorTurno, pin
 
 
 static func _pie(cuerpo: VBoxContainer, motor: MotorTurno) -> void:
-	cuerpo.add_child(FilasUI.nota(Idioma.t("Bases: Ley de Presupuestos 2026 por partida (BCN, montos de la DIPRES, sin el Tesoro Público). Montos en US$ y efectos: %s.") % UnidadFiscal.rotulo(motor.catalogo_leyes)))
+	cuerpo.add_child(FilasUI.nota(Idioma.t("Bases: Ley de Presupuestos 2026 por partida (BCN, montos de la DIPRES, sin el Tesoro Público). Montos en US$ y efectos: %s.") % Idioma.t(UnidadFiscal.rotulo(motor.catalogo_leyes))))
 
 
 static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable) -> void:
@@ -272,7 +272,7 @@ static func _ministerios(motor: MotorTurno, p: Dictionary, monto: float) -> Stri
 		n += 1
 		if n > 2:
 			break
-		var nombre := String(motor.catalogo_ministros.get(motor.gabinete.de_ministerio(String(k)), {}).get("cartera", String(k))).replace("Ministerio de ", "").replace("Ministerio del ", "")
+		var nombre := Idioma.t(String(motor.catalogo_ministros.get(motor.gabinete.de_ministerio(String(k)), {}).get("cartera", String(k)))).replace("Ministerio de ", "").replace("Ministerio del ", "").replace("Ministry of the ", "").replace("Ministry of ", "").replace("Ministry ", "")
 		partes.append("%s %s" % [nombre, ResumenPresupuesto.musd(monto * float(pesos[k]) / suma)])
 	var resto := pesos.size() - partes.size()
 	return ", ".join(partes) + (Idioma.t(" y %d más") % resto if resto > 0 else "")
@@ -295,7 +295,7 @@ static func _demanda(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	var t := FilasUI.col(2)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.add_child(Tema.etiqueta(Idioma.t("Prensa: «%s»") % Idioma.t(String(d["titular"])), 10, Tema.TEXTO_SUAVE))
-	t.add_child(Tema.etiqueta(String(d["texto"]), 12, Tema.TEXTO))
+	t.add_child(Tema.etiqueta(Idioma.t(String(d["texto"])), 12, Tema.TEXTO))
 	h.add_child(t)
 	v.add_child(h)
 	var fila := HBoxContainer.new()

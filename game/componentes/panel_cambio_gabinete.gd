@@ -238,8 +238,8 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 
 static func _respuesta(r: Dictionary) -> Control:
 	var v := FilasUI.col(2)
-	v.add_child(Tema.etiqueta(String(r["texto_pregunta"]), 11, Tema.TEXTO_SUAVE))
-	v.add_child(Tema.etiqueta("«%s»" % String(r["respuesta"]), 12, Tema.TEXTO))
+	v.add_child(Tema.etiqueta(Idioma.t(String(r["texto_pregunta"])), 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta("«%s»" % Idioma.t(String(r["respuesta"])), 12, Tema.TEXTO))
 	if String(r["fortaleza"]) != "":
 		v.add_child(Tema.etiqueta(Idioma.t("A favor: %s") % String(r["fortaleza"]), 11, Tema.SUBE, false, 600))
 	if String(r["riesgo"]) != "":

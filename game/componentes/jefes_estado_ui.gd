@@ -57,7 +57,7 @@ static func _fila(j: Dictionary) -> Control:
 	var t := FilasUI.col(1)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.add_child(Tema.etiqueta(String(j["nombre"]), 12, Tema.TEXTO, true))
-	var lr := Tema.etiqueta(String(j["rol"]), 11, Tema.TEXTO_SUAVE)
+	var lr := Tema.etiqueta(Idioma.t(String(j["rol"])), 11, Tema.TEXTO_SUAVE)
 	lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.add_child(lr)
 	var animo := String(j["animo"])
@@ -65,7 +65,7 @@ static func _fila(j: Dictionary) -> Control:
 		Tema.bien() if animo == "contento" else (Tema.mal() if animo in ["molesto", "preocupado"] else Tema.TEXTO_SUAVE)))
 	t.add_child(Tema.etiqueta(Idioma.t("Competencia %d · lealtad %d · %s") % [roundi(float(j["competencia"])), roundi(float(j["lealtad"])), Idioma.t(String(RASGOS.get(j["rasgo"], j["rasgo"])))], 11, Tema.TEXTO_SUAVE))
 	if String(j["linea"]) != "":
-		var ll := Tema.etiqueta("«%s»" % String(j["linea"]), 11, Tema.TEXTO)
+		var ll := Tema.etiqueta("«%s»" % Idioma.t(String(j["linea"])), 11, Tema.TEXTO)
 		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(ll)
 	h.add_child(t)

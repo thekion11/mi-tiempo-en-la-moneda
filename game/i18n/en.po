@@ -2747,7 +2747,7 @@ msgstr "Musica"
 
 #: game/componentes/nombre_region.gd:8
 msgid "Región Metropolitana"
-msgstr "the Metropolitan Region"
+msgstr "Metropolitan Region"
 
 #: game/componentes/nombre_region.gd:9
 msgid "RM"
@@ -3697,23 +3697,23 @@ msgstr "Simple law"
 msgid "Reforma constitucional"
 msgstr "Constitutional reform"
 
-#: game/componentes/panel_instituciones.gd:80
+#: game/componentes/panel_instituciones.gd:81
 msgid "A cargo: %s"
 msgstr "Headed by: %s"
 
-#: game/componentes/panel_instituciones.gd:83
+#: game/componentes/panel_instituciones.gd:84
 msgid "Hoy: %s"
 msgstr "Today: %s"
 
-#: game/componentes/panel_instituciones.gd:87
+#: game/componentes/panel_instituciones.gd:88
 msgid "Cómo se nombra: %s"
 msgstr "How it's appointed: %s"
 
-#: game/componentes/panel_instituciones.gd:92
+#: game/componentes/panel_instituciones.gd:93
 msgid "Vigente: %s"
 msgstr "In force: %s"
 
-#: game/componentes/panel_instituciones.gd:94
+#: game/componentes/panel_instituciones.gd:95
 msgid "%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s"
 msgstr "%s\n%s · %s\nSenate %d %% · Chamber %d %% · %s"
 
@@ -6177,6 +6177,14 @@ msgstr "The echoes of your decisions will be felt for weeks."
 msgid "Volver al gobierno"
 msgstr "Back to government"
 
+#: game/componentes/sala_crisis_ui.gd:32
+msgid "Gobernación regional"
+msgstr "Regional governor's office"
+
+#: game/componentes/sala_crisis_ui.gd:32
+msgid "Gobierno regional"
+msgstr "Regional government"
+
 #: game/componentes/sala_crisis_ui.gd:69
 msgid "%s %s Abrimos la sala de crisis: las primeras horas van a pesar más que todo lo que venga después."
 msgstr "%s %s We're opening the crisis room: the first hours will weigh more than everything that comes after."
@@ -6548,6 +6556,10 @@ msgstr "Bill submitted to Congress: the budget debate begins."
 #: game/componentes/seccion_ley_presupuestos.gd:63
 msgid "Presentar sin debate (votación inmediata)"
 msgstr "Submit without debate (immediate vote)"
+
+#: game/componentes/seccion_ley_presupuestos.gd:91
+msgid "%s%s de fiscal ≈ US$%s M (%s %% del PIB; %s)"
+msgstr "%s%s fiscal ≈ US$%s M (%s %% of GDP; %s)"
 
 #: game/componentes/seccion_logros.gd:13
 msgid "Partida con trucos: no gana logros."
@@ -9245,6 +9257,18 @@ msgstr "Your previous weeks"
 msgid "%s · %s: %s puntos"
 msgstr "%s · %s: %s points"
 
+#: game/pantallas/pantalla_desafio.gd:118
+msgid "del %d de %s de %s al %d de %s de %s"
+msgstr "%d %s %s – %d %s %s"
+
+#: game/pantallas/pantalla_desafio.gd:120
+msgid "del %d de %s al %d de %s de %s"
+msgstr "%d %s – %d %s %s"
+
+#: game/pantallas/pantalla_desafio.gd:121
+msgid "del %d al %d de %s de %s"
+msgstr "%d–%d %s %s"
+
 #: game/pantallas/pantalla_desafio.gd:34
 msgid "DESAFÍO DE LA SEMANA"
 msgstr "CHALLENGE OF THE WEEK"
@@ -10775,6 +10799,18 @@ msgstr "Villarrica"
 msgid "Viña del Mar"
 msgstr "Viña del Mar"
 
+msgid "abr"
+msgstr "Apr"
+
+msgid "abril"
+msgstr "April"
+
+msgid "ago"
+msgstr "Aug"
+
+msgid "agosto"
+msgstr "August"
+
 msgid "asesor"
 msgstr "adviser"
 
@@ -10789,6 +10825,9 @@ msgstr "card"
 
 msgid "cartas"
 msgstr "cards"
+
+msgid "cifra ilustrativa"
+msgstr "illustrative figure"
 
 msgid "comuna"
 msgstr "municipality"
@@ -10808,6 +10847,12 @@ msgstr "slot"
 msgid "cupos"
 msgstr "slots"
 
+msgid "dic"
+msgstr "Dec"
+
+msgid "diciembre"
+msgstr "December"
+
 msgid "día"
 msgstr "day"
 
@@ -10823,8 +10868,20 @@ msgstr "company"
 msgid "empresas"
 msgstr "companies"
 
+msgid "ene"
+msgstr "Jan"
+
+msgid "enero"
+msgstr "January"
+
 msgid "explota"
 msgstr "blows up"
+
+msgid "feb"
+msgstr "Feb"
+
+msgid "febrero"
+msgstr "February"
 
 msgid "gobierno"
 msgstr "government"
@@ -10835,11 +10892,35 @@ msgstr "governments"
 msgid "interacciones"
 msgstr "interactions"
 
+msgid "jul"
+msgstr "Jul"
+
+msgid "julio"
+msgstr "July"
+
+msgid "jun"
+msgstr "Jun"
+
+msgid "junio"
+msgstr "June"
+
 msgid "logro"
 msgstr "achievement"
 
 msgid "logros"
 msgstr "achievements"
+
+msgid "mar"
+msgstr "Mar"
+
+msgid "marzo"
+msgstr "March"
+
+msgid "may"
+msgstr "May"
+
+msgid "mayo"
+msgstr "May"
 
 msgid "ministerio"
 msgstr "ministry"
@@ -10852,6 +10933,18 @@ msgstr "move"
 
 msgid "movimientos"
 msgstr "moves"
+
+msgid "nov"
+msgstr "Nov"
+
+msgid "noviembre"
+msgstr "November"
+
+msgid "oct"
+msgstr "Oct"
+
+msgid "octubre"
+msgstr "October"
 
 msgid "oferta"
 msgstr "offer"
@@ -10888,6 +10981,12 @@ msgstr "week"
 
 msgid "semanas"
 msgstr "weeks"
+
+msgid "sep"
+msgstr "Sep"
+
+msgid "septiembre"
+msgstr "September"
 
 msgid "voto"
 msgstr "vote"

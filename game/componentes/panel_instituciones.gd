@@ -41,7 +41,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var mo := inst.modernizacion()
 	if int(mo["total"]) > 0:  # P07-10: avance de la modernización del Estado (sus etapas están en la ficha de la Presidencia)
 		var t_mo := Idioma.t("Modernización del Estado: %d de %d etapas.") % [int(mo["hechas"]), int(mo["total"])]
-		t_mo += Idioma.t(" Siguiente: %s (ficha de la Presidencia).") % String(inst.reforma(String(mo["siguiente"]))["nombre"]) if String(mo["siguiente"]) != "" else Idioma.t(" Completa.")
+		t_mo += Idioma.t(" Siguiente: %s (ficha de la Presidencia).") % Idioma.t(String(inst.reforma(String(mo["siguiente"]))["nombre"])) if String(mo["siguiente"]) != "" else Idioma.t(" Completa.")
 		var et_mo := Tema.etiqueta(t_mo, 12, Tema.TEXTO, false, 600)
 		et_mo.name = "AvanceModernizacion"
 		col.add_child(et_mo)
@@ -56,7 +56,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			var id := String(i["id"])
 			var abierta: bool = String(sel["abierta"]) == id
 			var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
-			var b := FilasUI.fila_boton([[_corto(String(i["nombre"])), 13, Tema.TEXTO, true], ["%s%s" % [String(i["cabeza"]), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
+			var b := FilasUI.fila_boton([[_corto(Idioma.t(String(i["nombre"]))), 13, Tema.TEXTO, true], ["%s%s" % [Idioma.t(String(i["cabeza"])), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
 			b.set_meta("institucion", id)
 			b.pressed.connect(func() -> void:
 				sel["abierta"] = "" if abierta else id
@@ -75,23 +75,24 @@ static func _corto(nombre: String) -> String:
 static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearmar: Callable) -> Control:
 	var inst := motor.mod.instituciones
 	var cuerpo := FilasUI.col(6)
-	if _corto(String(i["nombre"])) != String(i["nombre"]):  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
-		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(i["nombre"])), 12, Tema.TEXTO, false, 600))
-	cuerpo.add_child(Tema.etiqueta(Idioma.t("A cargo: %s") % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
+	var nom := Idioma.t(String(i["nombre"]))
+	if _corto(nom) != nom:  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
+		cuerpo.add_child(Tema.etiqueta(nom, 12, Tema.TEXTO, false, 600))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("A cargo: %s") % Idioma.t(String(i["cabeza"])), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
 	var jefe := motor.mod.autoridades.jefe_de(String(i["id"]))
 	if not jefe.is_empty():
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("Hoy: %s") % String(jefe["nombre"]), 11, Tema.TEXTO))
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":
-		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))
-	cuerpo.add_child(Tema.etiqueta(Idioma.t("Cómo se nombra: %s") % String(i["como_se_nombra"]), 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(base), 10, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Cómo se nombra: %s") % Idioma.t(String(i["como_se_nombra"])), 11, Tema.TEXTO_SUAVE))
 	for f in i["funciones"]:
-		cuerpo.add_child(Tema.etiqueta("· %s" % String(f), 12, Tema.TEXTO))
+		cuerpo.add_child(Tema.etiqueta("· %s" % Idioma.t(String(f)), 12, Tema.TEXTO))
 	for r in inst.reformas_de(String(i["id"])):
 		if bool(r["vigente"]):
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("Vigente: %s") % Idioma.t(String(r["nombre"])), 12, Tema.bien(), false, 600))
 			continue
-		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [String(r["nombre"]), String(r["descripcion"]), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
+		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [Idioma.t(String(r["nombre"])), Idioma.t(String(r["descripcion"])), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("reforma", String(r["id"]))
 		b.disabled = not bool(inst.verificar(String(r["id"]))["ok"])

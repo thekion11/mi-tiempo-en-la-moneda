@@ -95,7 +95,14 @@ static func valor(v: String) -> String:
 	if tr != t:
 		return tr
 	tr = String(TranslationServer.translate(v))
-	return tr if tr != v else t
+	if tr != v:
+		return tr
+	if t.length() > 1 and t[0] != t[0].to_upper():  # «salud» (sim/ lo puso en minúscula): se busca «Salud» y vuelve en minúscula
+		var may := t[0].to_upper() + t.substr(1)
+		tr = String(TranslationServer.translate(may))
+		if tr != may:
+			return tr[0].to_lower() + tr.substr(1)
+	return t
 
 
 func _compilar(p: Dictionary) -> void:
