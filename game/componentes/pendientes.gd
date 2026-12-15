@@ -57,5 +57,5 @@ static func resumen(motor: MotorTurno) -> String:
 		return ""
 	var partes: Array[String] = []
 	for p in l.slice(0, 3):
-		partes.append(String(p["texto"]))
+		partes.append(Idioma.t(String(p["texto"])))
 	return Idioma.t("Te queda: %s%s. Pulsa de nuevo para terminar la semana igual.") % [", ".join(partes), Idioma.t(" y más") if l.size() > 3 else ""]

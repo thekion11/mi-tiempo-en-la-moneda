@@ -112,7 +112,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	for id in cfg["estilos"]:
 		if String(id) == est:
 			continue
-		var b := Tema.boton(String(cfg["estilos"][id]["nombre"]), Tema.PANEL, Tema.TEXTO, 14, 48)
+		var b := Tema.boton(Idioma.t(String(cfg["estilos"][id]["nombre"])), Tema.PANEL, Tema.TEXTO, 14, 48)
 		b.name = "EstiloPersonaje_%s" % id
 		var ver := mp.verificar_cambio(String(id))
 		b.disabled = not bool(ver["ok"])
@@ -186,7 +186,7 @@ static func _evolucion(col: VBoxContainer, motor: MotorTurno, cfg: Dictionary, a
 	for id in cfg["estilos"]:
 		if String(id) == motor.mod.personaje.estilo():
 			continue
-		var b := Tema.boton(String(cfg["estilos"][id]["nombre"]), Tema.PANEL, Tema.TEXTO, 14, 48)
+		var b := Tema.boton(Idioma.t(String(cfg["estilos"][id]["nombre"])), Tema.PANEL, Tema.TEXTO, 14, 48)
 		b.name = "EstiloEntre_%s" % id
 		var ver := ev.verificar_cambio(String(id))
 		b.disabled = not bool(ver["ok"])

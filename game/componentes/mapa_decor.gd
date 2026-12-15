@@ -155,7 +155,7 @@ static func rotulos_ciudades(ci: CanvasItem, m: MapaChile, cam: Transform2D, fin
 		var pc := cam * m._transformar(Vector2(float(c["x"]), float(c["y"])))
 		ci.draw_circle(pc, 3.6, Tema.CREMA)
 		ci.draw_circle(pc, 2.0, Tema.OCEANO)
-		var nombre := String(c["nombre"])
+		var nombre := Idioma.t(String(c["nombre"]))
 		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var pos := _lugar(m, pc, ancho_txt)
 		if pos == Vector2.INF:  # ningún lugar libre de botones: solo el punto
@@ -241,7 +241,7 @@ static func sitio_recuadros(m: MapaChile) -> Dictionary:
 	for c in (m._ciudades if m.ciudades_visibles else []):  # el rótulo de cada ciudad, como lo dibuja MapaChile (Santiago no se rotula)
 		if c["nombre"] != "Santiago":
 			var pc := m._transformar(Vector2(float(c["x"]), float(c["y"])))
-			var w := fuente.get_string_size(String(c["nombre"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+			var w := fuente.get_string_size(Idioma.t(String(c["nombre"])), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 			obst.append(Rect2(pc.x - 8.0 - w, pc.y - 7.0, w + 12.0, 14.0))
 	for h in m.get_children():
 		if h is Control and (h as Control).visible and (h as Control).size.x < m.size.x * 0.9:

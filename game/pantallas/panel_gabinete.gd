@@ -39,7 +39,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 	var modos: Dictionary = motor.catalogo_leyes["gabinete"]["relleno"]["modos"]
 	for modo in modos.keys():
 		var costo := RellenoGabinete.costo(motor, String(modo))  # la «máxima eficacia» cuesta capital político (dueño, 7-dic-2026)
-		var b := Tema.boton(String(modos[modo]["nombre"]) + ("" if costo <= 0.0 else Idioma.t(" (−%d de capital)") % roundi(costo)), Tema.PANEL, Tema.TEXTO, 12, 44)
+		var b := Tema.boton(Idioma.t(String(modos[modo]["nombre"])) + ("" if costo <= 0.0 else Idioma.t(" (−%d de capital)") % roundi(costo)), Tema.PANEL, Tema.TEXTO, 12, 44)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # en el panel del día es más angosto: dos líneas antes que cortar el texto
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
@@ -267,7 +267,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		contenido.add_child(Tema.etiqueta("Cartas bloqueadas con tu gabinete actual", 14, Tema.TEXTO, true))
 		Diferido.por_partes(contenido, func() -> Array: return BloqueoCarta.bloqueadas(motor, 30), func(e: Dictionary) -> Control:  # solo se muestran 30: no hace falta redactar las ~1.500 restantes
 			var v := FilasUI.col(0)
-			v.add_child(Tema.etiqueta(String(e["carta"]["titulo"]), 12, Tema.TEXTO, false, 600))
+			v.add_child(Tema.etiqueta(Idioma.t(String(e["carta"]["titulo"])), 12, Tema.TEXTO, false, 600))
 			v.add_child(Tema.etiqueta(Idioma.t("Bloqueada: ") + String(e["motivo"]), 11, FilasUI.ROJO_TEXTO))
 			return FilasUI.tarjeta(v, Tema.OCEANO.lightened(0.06)))
 	var sc := FilasUI.scroll(contenido)

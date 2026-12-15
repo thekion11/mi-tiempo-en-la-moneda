@@ -28,7 +28,7 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:
 	var prop: Dictionary = motor.catalogo_propuestas[pid]
-	col.add_child(Tema.etiqueta(String(prop["titulo"]), 20, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t(String(prop["titulo"])), 20, Tema.TEXTO, true))
 	var quien := String(prop["presenta"]).replace(" (personaje ficticio)", "")
 	var titular := motor.gabinete.titular("transportes") if motor.estado.etapa == "gobierno" else ""
 	var fila_q := HBoxContainer.new()  # cara de quien presenta: la ministra o el ministro de Transportes en el cargo, si lo hay

@@ -45,7 +45,7 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 	for p in lista:
 		var v := FilasUI.col(3)
 		var nuevo := String(p["carta_id"]) == _recien
-		v.add_child(Tema.etiqueta((Idioma.t("Recién presentado · ") if nuevo else "") + String(p["titulo"]), 12, Tema.ORO if nuevo else Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta((Idioma.t("Recién presentado · ") if nuevo else "") + Idioma.t(String(p["titulo"])), 12, Tema.ORO if nuevo else Tema.TEXTO, false, 600))
 		v.add_child(_etapas(String(p["carta_id"]), String(p["etapa"])))
 		var area := _area(String(p.get("categoria", "")))  # mejora #97: el ministerio que patrocina el proyecto
 		var donde := (area + " · " if area != "" else "") + String(p["etapa_nombre"]) + ((" · " + String(motor.catalogo_leyes["congreso"]["nombres"].get(p["camara"], p["camara"]))) if String(p["camara"]) != "" else "")
@@ -191,7 +191,7 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var titulo := Tema.etiqueta_corta(String(e["titulo"]), 12, Tema.TEXTO, false, 600)
+	var titulo := Tema.etiqueta_corta(Idioma.t(String(e["titulo"])), 12, Tema.TEXTO, false, 600)
 	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # hasta dos líneas: la tarjeta tiene alto para ambas; sobre eso, «…»
 	titulo.max_lines_visible = 2
 	titulo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -266,9 +266,9 @@ static func _opciones(motor: MotorTurno, id: String, ministro: String, delegar: 
 	## Opciones del Corrector: otra urgencia (tocable: la presenta así), versión por tramos o esperar (solo explican).
 	for o in corrector.get("opciones", []):
 		if String(o["tipo"]) == "urgencia":
-			var b := Tema.boton(String(o["texto"]), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+			var b := Tema.boton(Idioma.t(String(o["texto"])), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.pressed.connect(func() -> void: _enviar(motor, id, String(o["urgencia"]), ministro, delegar != null and delegar.button_pressed, destino, al_presentar))
 			destino.add_child(b)
 		else:
-			destino.add_child(Tema.etiqueta("· " + String(o["texto"]), 11, Tema.TEXTO_SUAVE))
+			destino.add_child(Tema.etiqueta("· " + Idioma.t(String(o["texto"])), 11, Tema.TEXTO_SUAVE))

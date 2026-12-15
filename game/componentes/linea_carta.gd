@@ -8,7 +8,7 @@ static var _SIN_BOLETIN := RegEx.create_from_string("\\s*\\(\\d{4,6}(-\\d{1,2})?
 
 
 static func titulo(c: Dictionary) -> String:
-	return _SIN_BOLETIN.sub(String(c["titulo"]), "")
+	return _SIN_BOLETIN.sub(Idioma.t(String(c["titulo"])), "")
 
 
 static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:

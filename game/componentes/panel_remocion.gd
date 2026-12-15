@@ -49,7 +49,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	col.add_child(Tema.etiqueta(String(cfg.get("ayuda", "No se remueven a voluntad: el proceso tarda semanas y puede fracasar.")), 11, Tema.TEXTO_SUAVE))
 	for f in p["autonomos"]:
 		var v2 := FilasUI.col(4)
-		v2.add_child(Tema.etiqueta(String(f["nombre"]), 12, Tema.TEXTO, false, 600))
+		v2.add_child(Tema.etiqueta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600))
 		var est := String(f["via"])
 		if bool(f["vacante"]):
 			est = Idioma.t("Removido: cargo vacante.")

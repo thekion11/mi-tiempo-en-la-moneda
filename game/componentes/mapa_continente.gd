@@ -104,7 +104,7 @@ func _draw() -> void:
 	draw_string(f, Vector2(x, y - 14.0), tr("Potencias"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)
 	for pt in _vec["potencias"]:
 		draw_circle(Vector2(x + 14.0, y + 12.0), 14.0, Tema.color_aprobacion(float(pt["relacion"])).darkened(0.1))
-		var nom := String(pt["nombre"])
+		var nom := Idioma.t(String(pt["nombre"]))
 		var w := size.x - x - 36.0
 		if f.get_string_size(nom, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x <= w:
 			draw_string(f, Vector2(x + 34.0, y + 17.0), tr(nom), HORIZONTAL_ALIGNMENT_LEFT, w, 11, Tema.TEXTO)

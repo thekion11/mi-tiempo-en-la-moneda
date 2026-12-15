@@ -32,7 +32,7 @@ static func datos_region(m: MotorTurno, id: String) -> Dictionary:
 			curso.append(Idioma.t("%s (fase %d de 5)") % [String(o["nombre"]), MotorObras.fase_de(o)])
 	for o in m.estado.obras_terminadas:
 		if String(o.get("region", "")) == id:
-			hechas.append(String(o["nombre"]))
+			hechas.append(Idioma.t(String(o["nombre"])))
 	return {"nombre": NombreRegion.largo(String(r.get("nombre", id))), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
 		"aprobacion": float(m.estado.aprobacion_regional.get(id, 0.0)), "nacional": m.estado.ind("aprobacion"), "piso": m.regiones.piso_de(id),
 		"obras_curso": curso, "obras_hechas": hechas}
@@ -51,7 +51,7 @@ func _ready() -> void:
 	var d := datos_region(motor, region_id)
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("FICHA DE LA REGIÓN", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(String(d["nombre"]), 18, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t(String(d["nombre"])), 18, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta(tr("%s mil habitantes · %s %% del país") % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
 	var dif := float(d["aprobacion"]) - float(d["nacional"])
 	col.add_child(Tema.etiqueta(tr("Aprobación aquí: %d %% (%s%d frente al país)") % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))

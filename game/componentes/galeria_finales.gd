@@ -29,7 +29,7 @@ static func filas(p_leyes: Dictionary, col: Dictionary) -> Dictionary:
 		vistos[f["id"]] = true
 		var ok: bool = (col["finales"] as Dictionary).has(String(f["id"]))
 		res["n_finales"] += 1 if ok else 0
-		var texto := String(f["pista"]) if nuevos else (String(f["texto"]) if ok else Idioma.t("Final por descubrir."))
+		var texto := String(f["pista"]) if nuevos else (Idioma.t(String(f["texto"])) if ok else Idioma.t("Final por descubrir."))
 		res["finales"].append({"id": f["id"], "titulo": f["titulo"] if ok else "???", "texto": texto, "logrado": ok})
 	var pr: Dictionary = col.get("progreso", {})
 	res["carrera"] = LogrosCarrera.filas(p_leyes, col["logros"], pr.get("mejores", {}))
@@ -91,8 +91,8 @@ func _ficha(f: Dictionary) -> Control:
 	var v := FilasUI.col(2)
 	v.name = "Ficha_" + String(f["id"])
 	var ok := bool(f["logrado"])
-	v.add_child(Tema.etiqueta(String(f["titulo"]), 14, Tema.ORO if ok else Tema.TEXTO_SUAVE, true))
-	var t := Tema.etiqueta(String(f["texto"]), 11, Tema.TEXTO if ok else Tema.TEXTO_SUAVE)
+	v.add_child(Tema.etiqueta(Idioma.t(String(f["titulo"])), 14, Tema.ORO if ok else Tema.TEXTO_SUAVE, true))
+	var t := Tema.etiqueta(Idioma.t(String(f["texto"])), 11, Tema.TEXTO if ok else Tema.TEXTO_SUAVE)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	if float(f.get("meta", -1.0)) > 0.0:  # progreso hacia la cifra que pide el logro (mejor marca guardada)

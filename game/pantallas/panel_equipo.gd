@@ -30,8 +30,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var afin := motor.equipo.afinidad(id)
 		var atenuacion := 1.0 - float(cfg["mitigacion_afin"]) * afin
 		var v := FilasUI.col(3)
-		v.add_child(Tema.etiqueta(String(a["nombre"]) + (Idioma.t(" · CONTRATADO") if contratado else ""), 13, Tema.ORO if contratado else Tema.TEXTO, true))
-		v.add_child(Tema.etiqueta(String(a["perfil"]), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])) + (Idioma.t(" · CONTRATADO") if contratado else ""), 13, Tema.ORO if contratado else Tema.TEXTO, true))
+		v.add_child(Tema.etiqueta(Idioma.t(String(a["perfil"])), 11, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta(Idioma.t("A favor: ") + texto_efecto(a["efecto_positivo"]), 11, Tema.bien(), false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("En contra: ") + texto_efecto(a["efecto_negativo"], atenuacion), 11, FilasUI.ROJO_TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("Afinidad con tu partido: %s (atenúa lo negativo)") % Tema.pct_frac(afin), 11, Tema.TEXTO_SUAVE))

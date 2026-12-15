@@ -27,7 +27,7 @@ static func crear(cont: MapaContinente, vec: Dictionary) -> Control:
 	v.add_child(_leyenda())
 	v.add_child(_seccion(Idioma.t("Potencias")))
 	for p in vec.get("potencias", []):
-		v.add_child(_ficha(String(p["nombre"]), float(p["relacion"]), String(p.get("tema", "")), Callable()))
+		v.add_child(_ficha(Idioma.t(String(p["nombre"])), float(p["relacion"]), String(p.get("tema", "")), Callable()))
 	v.add_child(_seccion(Idioma.t("Vecinos y región")))
 	var isos: Array = (vec["paises"] as Dictionary).keys().filter(func(i: String) -> bool: return i != "CHL" and cont._geo.get("paises", {}).has(i))
 	var rel := func(i: String) -> float: return float(cont.relaciones.get(i, vec["paises"][i]["relacion"]))

@@ -42,6 +42,15 @@ FUENTES = {
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
+    "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "dificultad.niveles.*.nombre",
+                            "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
+                            "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",
+                            "partida_corta.descripcion_completa", "logros.catalogo.*.nombre", "logros.catalogo.*.texto",
+                            "finales.lista.*.titulo", "finales.lista.*.texto", "tipos_ley.*.nombre",
+                            "balas_plata.catalogo.*.titulo", "balas_plata.catalogo.*.texto", "balas_plata.catalogo.*.requiere.*.falla",
+                            "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
+                            "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
+                            "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil"]),
 }
 IGNORAR = {"game/componentes/rostro_rasgos.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)

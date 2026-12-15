@@ -73,7 +73,7 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	for a in areas(motor):
 		var area: Dictionary = a
 		var quien := Elenco.con_nombre(String(area["rol"]), nombre_ministro(motor, String(area["categoria"])) if String(area["categoria"]) != "" else "")
-		ops.append({"texto": String(area["titulo"]), "detalle": String(area["estado"]), "cara": {"nombre": quien["nombre"], "rol": quien["rol"]},
+		ops.append({"texto": Idioma.t(String(area["titulo"])), "detalle": String(area["estado"]), "cara": {"nombre": quien["nombre"], "rol": quien["rol"]},
 			"accion": func() -> void: hablar(d, area)})
 	var saludo := Idioma.t("¿Con quién quiere hablar? Le resumo lo de hoy de cada área.") if motor.estado.etapa == "gobierno" else Idioma.t("¿Con quién quiere hablar?")
 	return DialogoPersonaje.abrir(d._capa, [Elenco.linea("jefe_gabinete", saludo)], ops)

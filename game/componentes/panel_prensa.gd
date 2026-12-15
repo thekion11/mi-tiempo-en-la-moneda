@@ -169,7 +169,7 @@ static func _columna(motor: MotorTurno, c: Dictionary) -> Control:
 	var tx := TextosPrensa.columna(c)
 	var v := FilasUI.col(4)
 	v.add_child(Tema.etiqueta_corta("COLUMNA DE OPINIÓN", 11, Tema.ORO, true))
-	var tit := Tema.etiqueta(String(tx["titulo"]), 17, Tema.TEXTO, true)
+	var tit := Tema.etiqueta(Idioma.t(String(tx["titulo"])), 17, Tema.TEXTO, true)
 	tit.name = "TituloColumna"
 	v.add_child(tit)
 	var autor := String(motor.mod.profundidad.ficha(String(c["autor"])).get("nombre", ""))

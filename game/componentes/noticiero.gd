@@ -26,7 +26,7 @@ static func titulares_de(eventos: Array) -> Array[String]:
 	var res: Array[String] = []
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and res.size() < MAX_TITULARES:
-			res.append(String(ev["titulo"]))
+			res.append(Idioma.t(String(ev["titulo"])))
 	return res
 
 

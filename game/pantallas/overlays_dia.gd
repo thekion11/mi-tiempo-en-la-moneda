@@ -197,7 +197,7 @@ static func impacto_opciones(ops: Array) -> Control:
 		if op.has("diferido") or op.has("cadena"):
 			partes.append(DuracionEfecto.marca_opcion(op))  # #155: «efecto en 12 semanas», «sigue en 6 semanas»
 		var c := FilasUI.col(1)
-		c.add_child(Tema.etiqueta(String(op["texto"]), 12, Tema.TEXTO, false, 700))
+		c.add_child(Tema.etiqueta(Idioma.t(String(op["texto"])), 12, Tema.TEXTO, false, 700))
 		c.add_child(Tema.etiqueta(" · ".join(partes) if not partes.is_empty() else Idioma.t("Sin cambios inmediatos"), 11, Tema.TEXTO_SUAVE))
 		v.add_child(FilasUI.tarjeta(c))
 	return v
@@ -289,7 +289,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		if dia > 0:
 			cab += Idioma.t(" · DÍA %d") % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
-		cuerpo.add_child(_centrada(String(ev["titulo"]), 24, Tema.TEXTO, true))
+		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
 			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
 		var pj: Dictionary = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
@@ -300,8 +300,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			var decide: bool = ev.get("opciones", null) != null
 			if ef != null and not ef.is_empty() and not decide:
 				cuerpo.add_child(_fila_efectos(ef))
-			var desc := String(ev["descripcion"]).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
-			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), desc), 13, Tema.TEXTO_SUAVE))
+			var desc := Idioma.t(String(ev["descripcion"])).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
+			cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
@@ -394,7 +394,7 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 	for vt in motor.votaciones_semana:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
-		evs.append({"titulo": String(carta["titulo"]), "hora": Idioma.t("VOTACIÓN"), "descripcion": String(tipo["nombre"]),
+		evs.append({"titulo": Idioma.t(String(carta["titulo"])), "hora": Idioma.t("VOTACIÓN"), "descripcion": Idioma.t(String(tipo["nombre"])),
 				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")),
 				"votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"], "oficialismo": motor.legal.oficialismo(motor.estado)}})  # §FB #65
 	return evs

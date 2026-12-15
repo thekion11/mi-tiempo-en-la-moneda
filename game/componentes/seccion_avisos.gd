@@ -16,5 +16,5 @@ static func crear(motor: MotorTurno) -> Control:
 		v.add_child(Tema.etiqueta("Tus proyectos van al día. Tus asesores no tienen nada que advertir esta semana.", 12, Tema.TEXTO_SUAVE))
 	for a in avisos:
 		v.add_child(Tema.etiqueta(String(a["asesor"]), 12, Tema.TEXTO, true))
-		v.add_child(Tema.etiqueta(String(a["texto"]), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t(String(a["texto"])), 11, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(v)

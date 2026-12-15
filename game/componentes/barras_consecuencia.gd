@@ -73,7 +73,7 @@ func _fila(f: Dictionary) -> Control:
 	h.name = "Fila_" + String(f["ind"])
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_theme_constant_override("separation", 10)
-	var nom := Tema.etiqueta(String(f["nombre"]), 13, Tema.TEXTO, true)
+	var nom := Tema.etiqueta(Idioma.t(String(f["nombre"])), 13, Tema.TEXTO, true)
 	nom.custom_minimum_size.x = 92.0
 	h.add_child(nom)
 	var barra := Control.new()

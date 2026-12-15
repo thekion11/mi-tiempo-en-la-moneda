@@ -69,7 +69,7 @@ static func _inicial(motor: MotorTurno, ids: Array) -> String:
 static func _nombre_region(motor: MotorTurno, rid: String) -> String:
 	for r in motor.regiones.catalogo:
 		if r["id"] == rid:
-			return String(r["nombre"])
+			return Idioma.t(String(r["nombre"]))
 	return rid
 
 
@@ -101,7 +101,7 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	pc.add_child(v)
-	v.add_child(Tema.etiqueta(String(p["nombre"]), 14, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t(String(p["nombre"])), 14, Tema.TEXTO, true))
 	var st: Dictionary = motor.sectra.estado_de(String(p["id"]))
 	var etapa := int(st["etapa"])
 	var fila := HBoxContainer.new()

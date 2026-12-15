@@ -107,7 +107,7 @@ static func texto(motor: MotorTurno) -> String:
 	if h.is_empty():
 		return ""
 	var n := int(h["semanas"])
-	var nombre := String(h["nombre"])
+	var nombre := Idioma.t(String(h["nombre"]))
 	if n == 0:
 		return Idioma.t("Esta semana: %s (%s)") % [nombre, fecha_corta(String(h["fecha_iso"]))]
 	return Idioma.t("%s %s para %s (%s)") % [Idioma.t("Falta") if n == 1 else Idioma.t("Faltan"), Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]

@@ -23,7 +23,7 @@ static func resumen(informe: Dictionary) -> Control:
 	var v: VBoxContainer = caja.get_child(0)
 	v.add_child(InformeEconomico._encabezado(Idioma.t("Resumen")))
 	for p in informe["resumen"]:
-		v.add_child(Tema.etiqueta_corta(String(p["titulo"]), 11, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta_corta(Idioma.t(String(p["titulo"])), 11, Tema.TEXTO, false, 600))
 		var parrafo := Tema.etiqueta(texto_resumen(p), 12, Tema.TEXTO_SUAVE)
 		parrafo.set_meta("tema", String(p["tema"]))
 		v.add_child(parrafo)
@@ -117,7 +117,7 @@ static func escenarios(informe: Dictionary) -> Control:
 	var v: VBoxContainer = caja.get_child(0)
 	v.add_child(InformeEconomico._encabezado(Idioma.t("Escenarios y riesgos")))
 	for es in informe["escenarios"]:
-		v.add_child(Tema.etiqueta_corta(String(es["nombre"]), 11, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta_corta(Idioma.t(String(es["nombre"])), 11, Tema.TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("%s Tasa en dos años: %s %% · inflación: %s %%.") % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
 	var sesgo := String(informe["riesgos"]["sesgo"])
 	var riesgo := Tema.etiqueta(String(informe["riesgos"]["texto"]), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
@@ -131,11 +131,11 @@ static func sectores(s: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.name = "ExportacionesSector"
 	v.add_theme_constant_override("separation", 3)
-	v.add_child(Tema.etiqueta_corta(String(s["titulo"]), 10, Tema.TEXTO_SUAVE, false, 600))
+	v.add_child(Tema.etiqueta_corta(Idioma.t(String(s["titulo"])), 10, Tema.TEXTO_SUAVE, false, 600))
 	for p in s["partes"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 8)
-		var n := Tema.etiqueta_corta(String(p["nombre"]), 10, Tema.TEXTO)
+		var n := Tema.etiqueta_corta(Idioma.t(String(p["nombre"])), 10, Tema.TEXTO)
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		n.clip_text = true
 		h.add_child(n)

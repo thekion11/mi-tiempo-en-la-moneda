@@ -186,7 +186,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 			var v := VBoxContainer.new()
 			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var nom := Tema.etiqueta_corta(String(o["nombre"]), 13, Tema.TINTA, false, 700)
+			var nom := Tema.etiqueta_corta(Idioma.t(String(o["nombre"])), 13, Tema.TINTA, false, 700)
 			nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # el nombre largo termina en «…» según el ancho disponible
 			nom.custom_minimum_size = Vector2(10, 0)
 			nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL

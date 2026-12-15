@@ -16,7 +16,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.add_child(cupo)
 	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})
 	if not hab.is_empty() and not motor.mod.habilidad.comprados().has("ges_ciencia"):
-		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % String(hab["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % Idioma.t(String(hab["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var ramas: Dictionary = cfg["ramas"]
 	for rama in ramas:
 		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))

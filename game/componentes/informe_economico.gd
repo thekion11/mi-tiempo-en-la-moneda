@@ -69,7 +69,7 @@ static func crear(informe: Dictionary) -> Control:
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
 		var cc: VBoxContainer = caja.get_child(0)
-		cc.add_child(_encabezado(String(g["nombre"])))
+		cc.add_child(_encabezado(Idioma.t(String(g["nombre"]))))
 		for f in filas:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
@@ -142,7 +142,7 @@ static func _fila(f: Dictionary, serie: Array) -> Control:
 	var nom := VBoxContainer.new()
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nom.add_theme_constant_override("separation", 0)
-	var n := Tema.etiqueta_corta(String(f["nombre"]), 12, Tema.TEXTO, false, 600)
+	var n := Tema.etiqueta_corta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600)
 	n.clip_text = true
 	nom.add_child(n)
 	var sub := Tema.etiqueta_corta(Idioma.t("%s · a un año %s") % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)

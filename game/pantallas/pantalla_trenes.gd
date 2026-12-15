@@ -70,7 +70,7 @@ static func crear(ciudad_inicial: int = 0) -> Control:
 		for l: Dictionary in ciudades[i]["lineas"]:
 			lista.add_child(_tarjeta(l, compartidas))
 	for i in range(ciudades.size()):
-		var b := Tema.boton(String(ciudades[i]["nombre"]), Color.WHITE, Tema.TINTA, 13, 44)
+		var b := Tema.boton(Idioma.t(String(ciudades[i]["nombre"])), Color.WHITE, Tema.TINTA, 13, 44)
 		b.name = "Ciudad_" + String(ciudades[i]["id"])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostrar.bind(i))
@@ -101,7 +101,7 @@ static func _tarjeta(l: Dictionary, compartidas: Dictionary) -> Control:
 	v.add_theme_constant_override("separation", 6)
 	var est: Array = l["estaciones"]
 	var cab := HBoxContainer.new()
-	var nombre := Tema.etiqueta(String(l["nombre"]), 14, Tema.TINTA, true)
+	var nombre := Tema.etiqueta(Idioma.t(String(l["nombre"])), 14, Tema.TINTA, true)
 	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cab.add_child(nombre)

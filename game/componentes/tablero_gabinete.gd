@@ -243,7 +243,7 @@ class Candidato extends Button:
 		v.add_child(grilla)
 		fila.add_child(v)
 		add_child(fila)
-		tooltip_text = String(ficha["rasgo"])
+		tooltip_text = Idioma.t(String(ficha["rasgo"]))
 
 	func _get_drag_data(_pos: Vector2) -> Variant:
 		if get_viewport().gui_is_dragging():

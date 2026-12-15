@@ -134,12 +134,12 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 	var usada := bool(it["usada"])
 	var t := FilasUI.col(4)
 	var arriba := HBoxContainer.new()
-	var tit := Tema.etiqueta(String(it["titulo"]), 13, Tema.TEXTO if not usada else Tema.TEXTO_SUAVE, true)
+	var tit := Tema.etiqueta(Idioma.t(String(it["titulo"])), 13, Tema.TEXTO if not usada else Tema.TEXTO_SUAVE, true)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	arriba.add_child(tit)
 	arriba.add_child(Icono.cifra_capital(Tema.dec(float(it["costo_capital"]), 0), Tema.ORO))  # costo en capital político, con su ícono
 	t.add_child(arriba)
-	t.add_child(Tema.etiqueta(String(it["texto"]), 11, Tema.TEXTO_SUAVE))
+	t.add_child(Tema.etiqueta(Idioma.t(String(it["texto"])), 11, Tema.TEXTO_SUAVE))
 	var ef := _efectos(it["efectos"])
 	var riesgo := float(it["riesgo_estimado"])
 	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), String(it["riesgo_texto"])], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
@@ -149,7 +149,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		for o in objs:
 			if int(o["dias"]) > int(lejos["dias"]):
 				lejos = o
-		t.add_child(Tema.etiqueta(Idioma.t("Actúa sobre: %s (el más lejano de votarse)") % String(lejos["titulo"]), 11, Tema.TEXTO_SUAVE))
+		t.add_child(Tema.etiqueta(Idioma.t("Actúa sobre: %s (el más lejano de votarse)") % Idioma.t(String(lejos["titulo"])), 11, Tema.TEXTO_SUAVE))
 	if usada:
 		var mal := bool(it.get("salio_mal", false))
 		t.add_child(Tema.etiqueta(Idioma.t("Ya la usaste en la semana %d: %s.") % [int(it["turno_uso"]), Idioma.t("salió mal") if mal else Idioma.t("salió bien")], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
@@ -196,7 +196,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 
 static func como_carta(motor: MotorTurno, it: Dictionary) -> Dictionary:
 	## La facultad con la forma de una carta para la ficha ampliada (#24): título, texto, efectos y riesgo con su probabilidad estimada.
-	var c := {"id": String(it["id"]), "titulo": String(it["titulo"]), "sabor": String(it["texto"]), "categoria": "politica", "efectos": it["efectos"],
+	var c := {"id": String(it["id"]), "titulo": Idioma.t(String(it["titulo"])), "sabor": Idioma.t(String(it["texto"])), "categoria": "politica", "efectos": it["efectos"],
 			"etapa_texto": Idioma.t("facultad presidencial: solo en el gobierno")}
 	var r: Variant = motor.balas.definicion(String(it["id"])).get("riesgo", {})
 	if r is Dictionary and (r as Dictionary).has("efectos"):

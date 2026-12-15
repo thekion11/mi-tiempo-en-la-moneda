@@ -120,11 +120,11 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 		if String(ev["debate"]["motivo"]) != "campana":
 			ops.append({"texto": Idioma.t("Rechazar la invitación"), "detalle": Idioma.t("Cuesta un poco de aprobación y molesta a la prensa, menos que no llegar."), "abre": false,
 				"accion": func() -> void: _rechazar(d)})
-		_paso(d, [_moderadora(motor, String(ev["descripcion"]))], ops, fin)
+		_paso(d, [_moderadora(motor, Idioma.t(String(ev["descripcion"])))], ops, fin)
 		return
 	var ops2: Array = [{"texto": Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
 		{"texto": Idioma.t("Ahora no"), "detalle": Idioma.t("La oferta sigue unos días: está en el Despacho."), "abre": false, "accion": func() -> void: pass}]
-	_paso(d, [_vocera(String(ev["descripcion"]))], ops2, fin)
+	_paso(d, [_vocera(Idioma.t(String(ev["descripcion"])))], ops2, fin)
 
 
 static func estado_corto(motor: MotorTurno) -> String:
@@ -223,7 +223,7 @@ static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id:
 	Feedback.sonar("multitud" if not bool(r["salio_mal"]) else "error")
 	var lineas: Array = [_yo(motor, Idioma.t(String(APERTURAS.get(tono_id, "%s"))) % String(t["texto"]).to_lower(), "contento" if tono_id != "combativo" else "molesto")]
 	for re in r["reacciones"]:
-		lineas.append(_del_elenco(motor, String(re["id"]), String(re["texto"]), String(re["emocion"])))
+		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	lineas.append(_vocera(resumen_cadena(motor, r)))
 	_paso(d, lineas, [], func() -> void:
 		_hecho(d, resumen_cadena(motor, r))
@@ -236,7 +236,7 @@ static func resumen_cadena(_motor: MotorTurno, r: Dictionary) -> String:
 	var mejor: Array[String] = []
 	var peor: Array[String] = []
 	for c in r["cambios"]:
-		(mejor if float(c["delta"]) > 0.0 else peor).append(String(c["nombre"]))
+		(mejor if float(c["delta"]) > 0.0 else peor).append(Idioma.t(String(c["nombre"])))
 	var txt := Idioma.t("%s aprobación %s.") % [Idioma.t("Salió mal:") if bool(r["salio_mal"]) else Idioma.t("Salió bien:"), _signo(float(r["delta"]))]
 	if not mejor.is_empty():
 		txt += Idioma.t(" Mejoró con %s") % ", ".join(mejor.slice(0, 3))
@@ -260,14 +260,14 @@ static func debate(d: PantallaDia, fin: Callable) -> void:
 		if fin.is_valid():
 			fin.call()
 		return
-	var lineas: Array = [_moderadora(motor, Idioma.t("Ronda %d de %d, %s. %s") % [int(r["ronda"]), int(r["rondas"]), String(r["titulo"]).to_lower(), String(r["pregunta"])]),
+	var lineas: Array = [_moderadora(motor, Idioma.t("Ronda %d de %d, %s. %s") % [int(r["ronda"]), int(r["rondas"]), Idioma.t(String(r["titulo"])).to_lower(), String(r["pregunta"])]),
 		_rival_linea(motor, String(r["ataque"]), "molesto")]
 	if String(r["pista"]) != "":
 		lineas.append(_del_elenco(motor, String(motor.catalogo_leyes["cadena_debates"]["debate"]["asesor_pista"]), String(r["pista"]), "preocupado"))
 	var ops: Array = []
 	for o in r["opciones"]:
 		var op: Dictionary = o
-		ops.append({"texto": String(op["texto"]), "detalle": "«%s»" % String(op["respuesta"]), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
+		ops.append({"texto": Idioma.t(String(op["texto"])), "detalle": "«%s»" % String(op["respuesta"]), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
 			"accion": func() -> void: _responder(d, String(op["tono"]), String(op["respuesta"]), fin)})
 	var escena := _escena(d, Idioma.t("Debate televisado"), int(r["ronda"]), int(r["rondas"]))  # antes de la charla: queda detrás del velo
 	_paso(d, lineas, ops, fin).cerrado.connect(escena.queue_free)
@@ -298,7 +298,7 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		if txt != "":
 			lineas.append(_rival_linea(motor, txt, "molesto" if bajo else "neutral", riv))
 	for re in res["reacciones"]:
-		lineas.append(_del_elenco(motor, String(re["id"]), String(re["texto"]), String(re["emocion"])))
+		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	var resumen := resumen_debate(motor, res)
 	lineas.append(_moderadora(motor, resumen))
 	_paso(d, lineas, [], func() -> void:
@@ -311,7 +311,7 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 static func resumen_debate(motor: MotorTurno, res: Dictionary) -> String:
 	## «Ganaste el debate: aprobación +1,8. Mejoró con Prensa y Tu partido; empeoró con Oposición.»
 	var r := {"salio_mal": false, "delta": res["delta"], "cambios": res["cambios"]}
-	return resumen_cadena(motor, r).replace("Salió bien:", String(res["texto"]) + ":")
+	return resumen_cadena(motor, r).replace("Salió bien:", Idioma.t(String(res["texto"])) + ":")
 
 
 static func _rechazar(d: PantallaDia) -> void:

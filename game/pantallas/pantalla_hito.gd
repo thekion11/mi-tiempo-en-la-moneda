@@ -30,7 +30,7 @@ static func _recorrido(linea: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	var estado := Idioma.t("operativa") if String(linea["estado"]) == "operativa" else Idioma.t("en construcción")
-	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], String(linea["nombre"]), estado], 11, Tema.GRIS_CLARO, false, 700))
+	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], Idioma.t(String(linea["nombre"])), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # se desliza sin barra (la barra invisible quitaba alto a la tira)
@@ -119,7 +119,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
-	var titulo := Tema.etiqueta(String(obra["nombre"]), 24, Tema.TINTA, true)
+	var titulo := Tema.etiqueta(Idioma.t(String(obra["nombre"])), 24, Tema.TINTA, true)
 	titulo.name = "TituloHito"
 	caja_titulo.add_child(titulo)
 	col.add_child(caja_titulo)
@@ -158,8 +158,8 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	var nom := Tema.etiqueta("", 16, Tema.TINTA, true)
 	var botones: Array[Button] = []
 	var actualizar := func(f: int) -> void:
-		nom.text = String(fases[f - 1]["titulo"])
-		info.text = String(fases[f - 1]["descripcion"])
+		nom.text = Idioma.t(String(fases[f - 1]["titulo"]))
+		info.text = Idioma.t(String(fases[f - 1]["descripcion"]))
 		fase_pill.text = Idioma.t(String(CORTAS[f - 1]))
 		for i in range(5):
 			var sel := i == f - 1

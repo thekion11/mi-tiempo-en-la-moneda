@@ -134,7 +134,7 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	var txt := VBoxContainer.new()
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	txt.add_theme_constant_override("separation", 2)
-	txt.add_child(Tema.etiqueta(String(e["nombre"]), 13, Tema.TEXTO, false, 600))
+	txt.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 13, Tema.TEXTO, false, 600))
 	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), Idioma.t("Control total") if String(e["control"]) == "total" else Idioma.t("Participación"), int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
 	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
 	fila.add_child(txt)
@@ -191,7 +191,7 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 	cuerpo.add_theme_constant_override("separation", 8)
 	sc.add_child(cuerpo)
 	col.add_child(sc)
-	cuerpo.add_child(Tema.etiqueta(String(e["nombre"]), 20, Tema.TEXTO, true))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 20, Tema.TEXTO, true))
 	var r: float = motor.mod.empresas.resultado_anual(e)
 	var mid := String(e.get("ministerio_relacionado", ""))
 	var mins: Dictionary = motor.catalogo_ministros.get(mid, {})
@@ -245,7 +245,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	]
 	var pr: Dictionary = me.prop.cfg()
 	if not pr.is_empty():
-		grupos.append([Idioma.t("Modelo de gestión (por ley)"), pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
+		grupos.append([Idioma.t("Modelo de gestión (por ley)"), pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), Idioma.t(String(pr["modelos"][k]["nombre"]))])])
 		grupos.append([Idioma.t("Propiedad (por ley)"), [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", Idioma.t("Privatizar")], ["cerrar", "", Idioma.t("Cerrar")]]])
 	for g in grupos:
 		if String(g[0]) != "":
@@ -258,7 +258,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(func() -> void:
 				var r: Dictionary = me.actuar(String(op[0]), id, String(op[1]))
-				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var txt := Idioma.t(String(r["texto"])) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
 				var padre := velo.get_parent()
 				if padre != null:
 					padre.remove_child(velo)  # fuera ya: la ficha nueva conserva el nombre «FichaEmpresa»
@@ -328,16 +328,16 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s: %s Capital inicial %s.") % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
 	for s in pr["orden_sectores"]:
 		var sec: Dictionary = pr["sectores"][s]
-		cuerpo.add_child(Tema.etiqueta(String(sec["nombre"]).to_upper(), 10, Tema.ORO, false, 700))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(sec["nombre"])).to_upper(), 10, Tema.ORO, false, 700))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
 		for k in pr["orden_modelos"]:
-			var b := Tema.boton(String(pr["modelos"][k]["nombre"]), Tema.PANEL, Tema.TEXTO, 12, 44)
+			var b := Tema.boton(Idioma.t(String(pr["modelos"][k]["nombre"])), Tema.PANEL, Tema.TEXTO, 12, 44)
 			b.name = "Crear_%s_%s" % [String(s), String(k)]
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(func() -> void:
 				var r: Dictionary = me.actuar("crear", String(s), String(k))
-				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var txt := Idioma.t(String(r["texto"])) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
 				var padre := velo.get_parent()
 				if padre != null:
 					padre.remove_child(velo)

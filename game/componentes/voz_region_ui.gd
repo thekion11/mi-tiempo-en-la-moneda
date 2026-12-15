@@ -57,7 +57,7 @@ static func _fila(a: Dictionary, es_gobernador: bool) -> Control:
 	h.add_child(cara)
 	var t := FilasUI.col(1)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_child(Tema.etiqueta(String(a["nombre"]), 12, Tema.TEXTO, true))
+	t.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])), 12, Tema.TEXTO, true))
 	var cargo := String(a["rol"])
 	if String(a.get("sigla", "")) != "":
 		cargo += " · " + String(a["sigla"])

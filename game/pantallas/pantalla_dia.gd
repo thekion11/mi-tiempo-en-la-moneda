@@ -95,7 +95,7 @@ func _refrescar() -> void:
 	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():
-		_r["fecha"].text = String(cri["corto"])
+		_r["fecha"].text = Idioma.t(String(cri["corto"]))
 	_r["fecha"].add_theme_color_override("font_color", Tema.mal() if not cri.is_empty() else Tema.TEXTO_SUAVE); Barras.distintivos(_nav, motor)
 	var pa_txt := ManoUI.texto_pastilla(est, int(motor.movimientos.ahorro_movimientos()["tope_efectivo"]))
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
@@ -208,7 +208,7 @@ func _jugar() -> void:
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
 			if rg["id"] == _region:
-				donde = tr("en ") + String(rg["nombre"])
+				donde = tr("en ") + Idioma.t(String(rg["nombre"]))
 		msg = tr("Promesa %s: +%s de aprobación%s") % [donde, Tema.dec(float(r["delta_aprobacion"])), tr(". Toca el mapa para dirigir la próxima") if donde == "nacional" else ""]
 	elif r.get("escandalo", false):
 		msg = tr("Polémica ministerial: pierdes aprobación y capital.")
@@ -283,7 +283,7 @@ func _terminar_turno() -> void:
 	if not cri.is_empty():
 		_avisar(String(cri["largo"]))
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
-		_avisar(String(corte["texto"]))
+		_avisar(Idioma.t(String(corte["texto"])))
 	elif PistasDia.pista(est) != "":  # mejoras #85 y #86: sin cartas 2 semanas o aprobación cayendo 3
 		_avisar(PistasDia.pista(est))
 	_cola_eventos.append_array(nuevos)

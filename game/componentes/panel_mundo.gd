@@ -181,4 +181,4 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 static func nombre_visible(p: Dictionary, ancho: float, tam: int) -> String:
 	var oficial := String(p.get("nombre_oficial", p["nombre"]))
 	var f := Tema.fuente_titulo()
-	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else String(p["nombre"])
+	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else Idioma.t(String(p["nombre"]))

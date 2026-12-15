@@ -40,7 +40,7 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 	var d := dlp.demanda_pendiente()
 	if not d.is_empty():
 		col.add_child(Tema.etiqueta(Idioma.t("Prensa: «%s»") % String(d["titular"]), 11, Tema.TEXTO_SUAVE))
-		col.add_child(Tema.etiqueta(String(d["texto"]), 12, Tema.TEXTO))
+		col.add_child(Tema.etiqueta(Idioma.t(String(d["texto"])), 12, Tema.TEXTO))
 		var fila_d := HBoxContainer.new()
 		for acc in [["ceder", Idioma.t("Ceder")], ["mantener", Idioma.t("Mantener")]]:
 			var b := Tema.boton(String(acc[1]), Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 48)

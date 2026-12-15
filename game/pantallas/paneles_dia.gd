@@ -144,12 +144,12 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
 		if not corte.is_empty():
-			der.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
+			der.add_child(Tema.etiqueta(Idioma.t(String(corte["texto"])), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
 		for pr in est.promesas_campana:
 			if pr["cumplida"] or not al_promesa.is_valid():
-				der.add_child(Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+				der.add_child(Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + Idioma.t(String(pr["titulo"])), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
 				continue
-			var bp := Tema.boton(Idioma.t("Pendiente · %s  ›") % String(pr["titulo"]), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
+			var bp := Tema.boton(Idioma.t("Pendiente · %s  ›") % Idioma.t(String(pr["titulo"])), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
 			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo ensanchaba todo el panel del Congreso más allá de la pantalla
 			bp.pressed.connect(al_promesa.bind(String(pr["carta_id"])))

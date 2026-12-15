@@ -44,7 +44,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			por_negociar.append(a)
 			continue
 		var cuerpo := FilasUI.col(4)
-		cuerpo.add_child(Tema.etiqueta(String(a["nombre"]), 13, Tema.TEXTO, true, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])), 13, Tema.TEXTO, true, 600))
 		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else Idioma.t("ratificado en tu gobierno (acuerdo inventado)")], 11, Tema.TEXTO_SUAVE, false, 600))
 		if gob:
 			var chips := HFlowContainer.new()
@@ -52,7 +52,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			chips.add_theme_constant_override("v_separation", 6)
 			for c in cfg["capitulos"]:
 				var hecho: bool = (a["capitulos"] as Array).has(String(c["id"]))
-				var b := Tema.boton(String(c["nombre"]), Tema.bien() if hecho else Color("#0F3150"), Tema.TINTA if hecho else Tema.TEXTO, 11, 44)
+				var b := Tema.boton(Idioma.t(String(c["nombre"])), Tema.bien() if hecho else Color("#0F3150"), Tema.TINTA if hecho else Tema.TEXTO, 11, 44)
 				b.set_meta("capitulo", "%s:%s" % [String(a["id"]), String(c["id"])])
 				b.disabled = hecho or not bool(ac.verificar("modernizar", String(a["id"]), String(c["id"]))["ok"])
 				b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.modernizar(String(a["id"]), String(c["id"])), "modernizar")))

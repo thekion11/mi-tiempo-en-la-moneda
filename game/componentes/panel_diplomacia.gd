@@ -131,8 +131,8 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 				col.add_child(Tema.etiqueta("No hay resoluciones en votación esta semana.", 12, Tema.TEXTO_SUAVE))
 			else:
 				var caja := FilasUI.col(6)
-				caja.add_child(Tema.etiqueta(String(r["titulo"]), 14, Tema.TEXTO, true))
-				caja.add_child(Tema.etiqueta(String(r["descripcion"]), 12, Tema.TEXTO_SUAVE))
+				caja.add_child(Tema.etiqueta(Idioma.t(String(r["titulo"])), 14, Tema.TEXTO, true))
+				caja.add_child(Tema.etiqueta(Idioma.t(String(r["descripcion"])), 12, Tema.TEXTO_SUAVE))
 				for par in POSTURAS:
 					var ef: Array = r["opciones"][par[0]]["efectos"]
 					caja.add_child(_accion("%s%s" % [String(par[1]), "" if ef.is_empty() else "\n" + PanelRedes.texto_efectos(ef)], "voto:" + String(par[0]), gobierno, func() -> void: avisar.call("voto", dip.actuar("voto", String(par[0])))))

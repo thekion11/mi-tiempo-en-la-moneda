@@ -191,7 +191,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 	cabeza.add_child(cara)
 	var dv := FilasUI.col(2)
 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dv.add_child(Tema.etiqueta(String(d["nombre"]), 13, Tema.TEXTO, true))
+	dv.add_child(Tema.etiqueta(Idioma.t(String(d["nombre"])), 13, Tema.TEXTO, true))
 	var origen := Idioma.t("Figura conocida") if bool(d["elenco"]) else Idioma.t(String(ESTILOS.get(String(d["estilo"]), Idioma.t("Candidato"))))
 	dv.add_child(Tema.etiqueta(origen, 11, Tema.ORO, false, 600))
 	dv.add_child(Tema.etiqueta(String(d["publico"]), 11, Tema.TEXTO_SUAVE))

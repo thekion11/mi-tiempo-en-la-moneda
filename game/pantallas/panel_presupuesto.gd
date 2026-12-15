@@ -58,7 +58,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, String(m["cartera"])), 12, Tema.TEXTO, false, 700)
+	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"]))), 12, Tema.TEXTO, false, 700)
 	nom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(nom)
 	var sub := Tema.etiqueta_corta(String(m["alias"]), 11, Tema.TEXTO_SUAVE)
@@ -101,7 +101,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		for c: Dictionary in cands.slice(0, 6):
 			var chk := CheckButton.new()
 			Interruptor.aplicar(chk)
-			chk.text = String(c["titulo"])
+			chk.text = Idioma.t(String(c["titulo"]))
 			chk.custom_minimum_size = Vector2(0, Tema.TACTIL)
 			chk.add_theme_font_size_override("font_size", 12)
 			chk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

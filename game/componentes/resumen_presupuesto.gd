@@ -79,7 +79,7 @@ static func barras(c: Dictionary, partidas: Dictionary, total: float) -> Control
 		var fila := FilasUI.col(1)
 		fila.name = "Barra_" + String(id)
 		var h := HBoxContainer.new()
-		var nom := Tema.etiqueta_corta(String(c["partidas"][id]["nombre"]), 11, Tema.TEXTO)
+		var nom := Tema.etiqueta_corta(Idioma.t(String(c["partidas"][id]["nombre"])), 11, Tema.TEXTO)
 		nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nom.clip_text = true
 		nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

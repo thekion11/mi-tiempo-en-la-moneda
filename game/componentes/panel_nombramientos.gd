@@ -40,8 +40,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var sid := String(f["id"])
 		if bool(f["puede_directo"]):
 			for pid in ["tecnico", "politico"]:
-				var b := Tema.boton_secundario(Idioma.t("Nombrar %s") % String(cfg["perfiles"][pid]["nombre"]).to_lower(), Tema.CREMA, 44)
-				b.tooltip_text = String(cfg["perfiles"][pid]["detalle"])
+				var b := Tema.boton_secundario(Idioma.t("Nombrar %s") % Idioma.t(String(cfg["perfiles"][pid]["nombre"])).to_lower(), Tema.CREMA, 44)
+				b.tooltip_text = Idioma.t(String(cfg["perfiles"][pid]["detalle"]))
 				b.pressed.connect(func() -> void: hecho.call(motor.mod.adp.nombrar(sid, pid), Idioma.t("Nombraste al nuevo jefe del %s.") % String(f["sigla"])))
 				v.add_child(b)
 		if bool(f["puede_mantener"]):

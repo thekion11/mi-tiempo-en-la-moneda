@@ -225,7 +225,7 @@ func _pintar() -> void:
 		var c: Dictionary = filtrados[i]
 		var m: Dictionary = c["meta"]
 		var v := FilasUI.col(1)
-		v.add_child(Tema.etiqueta(String(c["titulo"]), 13, Tema.TEXTO, true))
+		v.add_child(Tema.etiqueta(Idioma.t(String(c["titulo"])), 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("%s · %s · %s" % [tr(String(NOMBRE_TIPO[String(m["tipo"])])), _nombre_region(_s(m.get("region_id"))), BloqueoCarta.nombre_cat(String(c["categoria"]))], 11, Tema.TEXTO_SUAVE))
 		var real := tr("Estado real: %s") % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else tr("sin dato"))
 		if m.get("inversion_musd") != null:  # el número de boletín es interno: no se muestra al jugador

@@ -15,8 +15,8 @@ static func crear(motor: MotorTurno) -> Control:
 		v.add_child(Tema.etiqueta(Idioma.t("%d de %d · +%s de aprobación por semana") % [hechos, lista.size(), Tema.dec(lg.bono_semanal())], 12, Tema.ORO, true))
 	for l in lista:
 		var col := Tema.TEXTO if bool(l["logrado"]) else Tema.TEXTO_SUAVE
-		v.add_child(Tema.etiqueta((Idioma.t("Logrado · ") if bool(l["logrado"]) else "") + String(l["nombre"]), 13, col, bool(l["logrado"])))
-		var t := Tema.etiqueta(String(l["texto"]), 11, Tema.TEXTO_SUAVE)
+		v.add_child(Tema.etiqueta((Idioma.t("Logrado · ") if bool(l["logrado"]) else "") + Idioma.t(String(l["nombre"])), 13, col, bool(l["logrado"])))
+		var t := Tema.etiqueta(Idioma.t(String(l["texto"])), 11, Tema.TEXTO_SUAVE)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(t)
 	return FilasUI.tarjeta(v)

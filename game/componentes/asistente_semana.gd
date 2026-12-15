@@ -31,7 +31,7 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	var ops: Array = []
 	for p in Pendientes.lista(motor).slice(0, 2):
 		var pe := String(p["pestana"])
-		ops.append({"texto": Idioma.t("Ir: ") + String(p["texto"]), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
+		ops.append({"texto": Idioma.t("Ir: ") + Idioma.t(String(p["texto"])), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
 			if pe == "nacion":
 				Despacho.ir_nacion(d, 2)
 			else:
@@ -59,7 +59,7 @@ static func lineas(motor: MotorTurno) -> Array:
 	if not pend.is_empty():
 		var t: Array[String] = []
 		for p in pend.slice(0, 3):
-			t.append(String(p["texto"]))
+			t.append(Idioma.t(String(p["texto"])))
 		out.append(Elenco.linea("asistente", Idioma.t("Te queda por hacer: %s.") % ", ".join(t)))
 	out.append_array(Hitos.linea_asistente(motor))  # #37: «Próximo hito: faltan N semanas para…»
 	var hecho := carta_por_hecho(motor)

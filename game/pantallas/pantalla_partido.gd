@@ -157,11 +157,11 @@ func _mostrar_pregunta() -> void:
 	Movimiento.aparecer(img)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Color("#2E6490"), 1))
-	tarjeta.add_child(Tema.etiqueta(String(p["texto"]), 17, Tema.TEXTO, true))
+	tarjeta.add_child(Tema.etiqueta(Idioma.t(String(p["texto"])), 17, Tema.TEXTO, true))
 	izq.add_child(tarjeta)
 	var i := 0
 	for op in p["opciones"]:
-		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], String(op["etiqueta"]))
+		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], Idioma.t(String(op["etiqueta"])))
 		b.pressed.connect(_responder.bind(op))
 		der.add_child(b)
 		Movimiento.aparecer(b, 0.12 + 0.07 * float(i))
@@ -303,7 +303,7 @@ func _mostrar_fundacion() -> void:
 	_habilidad = OptionButton.new()
 	_habilidad.custom_minimum_size = Vector2(0, 48)
 	for k in hab["opciones"]:
-		_habilidad.add_item(String(hab["opciones"][k]["nombre"]))
+		_habilidad.add_item(Idioma.t(String(hab["opciones"][k]["nombre"])))
 		_habilidad.set_item_metadata(_habilidad.item_count - 1, String(k))
 		if k == String(personaje.get("habilidad", hab["defecto"])):
 			_habilidad.select(_habilidad.item_count - 1)
@@ -338,7 +338,7 @@ func _mostrar_fundacion() -> void:
 	_dificultad.custom_minimum_size = Vector2(0, 48)
 	var niveles: Dictionary = datos["leyes"]["dificultad"]["niveles"]
 	for k in niveles:
-		_dificultad.add_item(String(niveles[k]["nombre"]))
+		_dificultad.add_item(Idioma.t(String(niveles[k]["nombre"])))
 		_dificultad.set_item_metadata(_dificultad.item_count - 1, String(k))
 		if k == datos["leyes"]["dificultad"]["defecto"]:
 			_dificultad.select(_dificultad.item_count - 1)
@@ -397,7 +397,7 @@ func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> voi
 	for s in cfg["simbolos"]:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(44, 44)
-		b.tooltip_text = String(s["nombre"])
+		b.tooltip_text = Idioma.t(String(s["nombre"]))
 		b.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL, 12))
 		b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.1), 12))
 		b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL, 12, Tema.ORO, 2))
@@ -438,7 +438,7 @@ func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> voi
 	_base_social.custom_minimum_size = Vector2(0, 48)
 	var bases: Dictionary = cfg["bases"]["opciones"]
 	for k in bases:
-		_base_social.add_item(String(bases[k]["nombre"]))
+		_base_social.add_item(Idioma.t(String(bases[k]["nombre"])))
 		_base_social.set_item_metadata(_base_social.item_count - 1, String(k))
 		if k == cfg["bases"]["defecto"]:
 			_base_social.select(_base_social.item_count - 1)

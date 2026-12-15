@@ -299,8 +299,8 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 	if not motor.ultimos_eventos.is_empty():
 		ev = motor.ultimos_eventos[0]
 		refs["ev_hora"].text = Idioma.t("• EVENTO · %s") % String(ev["hora"])
-		refs["ev_titulo"].text = String(ev["titulo"])
-		refs["ev_sub"].text = String(ev["descripcion"])
+		refs["ev_titulo"].text = Idioma.t(String(ev["titulo"]))
+		refs["ev_sub"].text = Idioma.t(String(ev["descripcion"]))
 		return
 	var prox: Dictionary = {}
 	for e in motor.catalogo_eventos:
@@ -309,11 +309,11 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 				prox = e
 	if prox.is_empty():
 		refs["ev_hora"].text = "• SIN EVENTOS"
-		refs["ev_titulo"].text = "Semana tranquila"
+		refs["ev_titulo"].text = Idioma.t("Semana tranquila")
 		refs["ev_sub"].text = "No hay eventos programados."
 		return
 	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · DÍA %d") % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
-	refs["ev_titulo"].text = String(prox["titulo"])
+	refs["ev_titulo"].text = Idioma.t(String(prox["titulo"]))
 	refs["ev_sub"].text = sub_proximo(prox, motor)
 
 
@@ -322,7 +322,7 @@ static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
 	## (votos_firmes_base nulo, como la Ley de Presupuestos) o no hay votación, la descripción del evento.
 	var v: Variant = prox.get("votacion", null)
 	if v == null or v.get("votos_firmes_base", null) == null:
-		return String(prox["descripcion"])
+		return Idioma.t(String(prox["descripcion"]))
 	return Idioma.t("%d votos firmes · mínimo %d") % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
 
 

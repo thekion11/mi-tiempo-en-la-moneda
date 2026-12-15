@@ -27,8 +27,8 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 	var v := FilasUI.col(6)
 	v.name = "SeccionVeto"
 	v.add_child(Tema.etiqueta("PROYECTO DEL CONGRESO EN TU ESCRITORIO", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta(String(mo["titulo"]), 14, Tema.TEXTO, true))
-	v.add_child(Tema.etiqueta(String(mo["detalle"]), 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t(String(mo["titulo"])), 14, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t(String(mo["detalle"])), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(Idioma.t("Si lo promulgas: %s.") % PanelRedes.texto_efectos(mo["efectos"]), 11, Tema.TEXTO))
 	v.add_child(Tema.etiqueta(Idioma.t("Si no decides antes de la semana %d, se promulga solo.") % (int(p["vence"]) + 1), 11, Tema.TEXTO_SUAVE))
 	var prom := Tema.boton("Promulgar", Color("#0F3150"), Tema.TEXTO, 13, 48)

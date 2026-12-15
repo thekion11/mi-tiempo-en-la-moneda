@@ -70,7 +70,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 		cab.add_child(quien)
 		cab.add_child(_chip(Idioma.t(String(TONOS.get(p["tono"], p["tono"]))), Tema.bien() if p["tono"] == "apoyo" else (Tema.mal() if p["tono"] == "critica" else Tema.ORO)))
 		cuerpo.add_child(cab)
-		cuerpo.add_child(Tema.etiqueta(String(p["texto"]), 13, Tema.TEXTO))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(p["texto"])), 13, Tema.TEXTO))
 		if bool(p["respondida"]):
 			cuerpo.add_child(Tema.etiqueta("Ya respondiste a esta publicación.", 11, Tema.TEXTO_SUAVE))
 		elif puede:

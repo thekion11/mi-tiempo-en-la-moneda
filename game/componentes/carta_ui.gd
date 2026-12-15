@@ -250,7 +250,7 @@ func _pintar(ci: CanvasItem) -> void:
 		if nueva:
 			cinta_nueva(ci, size)
 	var tam_tit := 12 if elegida else 11
-	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, tam_tit)
+	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit)
 	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
 	var y := h - 40.0

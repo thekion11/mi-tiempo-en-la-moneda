@@ -37,7 +37,7 @@ func _tarjetas() -> void:
 		_col.alignment = BoxContainer.ALIGNMENT_CENTER  # escritorio: el grupo queda centrado en la ventana, no pegado arriba con la mitad vacía
 	for k in ["propio", "independiente", "existente"]:
 		if fila != _col:
-			fila.add_child(_tarjeta_horizontal(String(ops[k]["nombre"]), String(ops[k]["descripcion"]), k))
+			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
 		var b := Tema.boton("%s\n%s" % [ops[k]["nombre"], ops[k]["descripcion"]], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
