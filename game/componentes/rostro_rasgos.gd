@@ -233,7 +233,7 @@ static func _fijos(pistas: Dictionary) -> Dictionary:
 		f["lentes"] = (String(l) if LENTES.has(String(l)) else "rectos") if l is String else ("rectos" if bool(l) else "")
 	if d.has("barba"):
 		var b: Variant = d["barba"]
-		f["barba"] = (String(b) if BARBAS.has(String(b)) else "barba") if b is String else ("barba" if bool(b) else "")
+		f["barba"] = (String(b) if BARBAS.has(String(b)) else ("" if String(b) in ["no", "ninguna"] else "barba")) if b is String else ("barba" if bool(b) else "")  # «no»: sin barba
 	if d.has("edad"):
 		var e: Variant = d["edad"]
 		if e is String:

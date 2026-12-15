@@ -1,0 +1,157 @@
+class_name AutoridadesEstado
+extends RefCounted
+## Jefes de las instituciones del Estado que reaccionan a lo que haces (dueño, 15-dic-2026: «faltarán personajes»): Contralor, Banco
+## Central, Fiscal Nacional, Corte Suprema, Tribunal Constitucional, Servel, Consejo para la Transparencia, Defensoría Penal, INDH,
+## Carabineros, PDI y Estado Mayor Conjunto, todos ficticios (data/elenco_ampliado.json, grupo «instituciones»; sus funciones reales en
+## data/instituciones.json). Cada `cada_semanas` de gobierno lee las acciones nuevas del registro y el estado del país, y cada regla de
+## data/leyes.json › autoridades_estado que se cumple empuja la agenda de su jefe (AgendasElenco.empujar): la agenda dispara su evento
+## con decisión al llegar al umbral, dentro del cupo compartido de eventos (RitmoEventos), así que no hay avalancha. Las decisiones son
+## entradas «decision» normales; el ánimo, la memoria y los arcos de cada jefe los lleva ProfundidadPersonajes.
+## Estado: estado.extra["aes"] = {cur: cursor del registro, ult: {regla: semana del último empuje}}. Sin RNG.
+
+var _ref: WeakRef
+const _NADA := {}
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func cfg() -> Dictionary:
+	## Sección leyes.json › autoridades_estado ({} si no existe: el módulo queda apagado).
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("autoridades_estado", _NADA)
+
+
+func jefes() -> Array[Dictionary]:
+	## Fichas del elenco ampliado de los jefes de instituciones (grupo «instituciones»), en el orden del archivo.
+	var res: Array[Dictionary] = []
+	for p in (_ref.get_ref() as MotorTurno).mod.agendas.personajes:
+		if String(p.get("grupo", "")) == "instituciones":
+			res.append(p)
+	return res
+
+
+func jefe_de(institucion: String) -> Dictionary:
+	## Ficha del jefe de una institución de data/instituciones.json ({} si el elenco no trae uno).
+	for p in jefes():
+		if String(p.get("institucion", "")) == institucion:
+			return p
+	return {}
+
+
+func amanecer() -> void:
+	## Cada `cada_semanas` de gobierno, desde `semana_minima`: lee el registro nuevo y empuja las agendas de las reglas que se cumplen.
+	var _m: MotorTurno = _ref.get_ref()
+	var c := cfg()
+	var e := _m.estado
+	if c.is_empty() or not bool(c.get("activo", false)) or e.etapa != "gobierno":
+		return
+	if not e.extra.has("aes"):
+		e.extra["aes"] = {"cur": e.registro_acciones.size(), "ult": {}}
+	if e.turno_actual < int(c["semana_minima"]) or e.turno_actual % int(c["cada_semanas"]) != 0:
+		return
+	var s: Dictionary = e.extra["aes"]
+	var desde := int(s["cur"])
+	if desde > e.registro_acciones.size():
+		desde = 0  # gobierno nuevo: el registro empezó de nuevo
+	var cuenta := _contar(desde)
+	s["cur"] = e.registro_acciones.size()
+	var ahora := _m.eventos.semana_abs()
+	var enf := int(c["enfriamiento"])
+	for r in c["reglas"]:
+		var rid := String(r["id"])
+		if ahora - int(s["ult"].get(rid, ahora - enf)) < enf or not _cumple(r["cuando"], cuenta):
+			continue
+		if _m.mod.agendas.empujar(String(r["pid"]), String(r["tipo"]), int(r["puntos"])):
+			s["ult"][rid] = ahora
+
+
+func _contar(desde: int) -> Dictionary:
+	## Lo nuevo del registro desde `desde`: {gasto: cartas con costo fiscal, cat: {categoría: n}, tipo: {tipo de acción: [detalles]}}.
+	var _m: MotorTurno = _ref.get_ref()
+	var reg := _m.estado.registro_acciones
+	var gasto := 0
+	var cat := {}
+	var tipos := {}
+	for k in range(desde, reg.size()):
+		var a: Dictionary = reg[k]
+		if String(a["etapa"]) != "gobierno":
+			continue
+		var t := String(a["tipo"])
+		if t == "carta":
+			var carta: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), _NADA)
+			var ca := String(carta.get("categoria", ""))
+			cat[ca] = int(cat.get(ca, 0)) + 1
+			for ef in carta.get("efectos", []):
+				if String(ef.get("ind", "")) == "fiscal" and float(ef.get("delta", 0.0)) < 0.0:
+					gasto += 1
+					break
+		else:
+			if not tipos.has(t):
+				tipos[t] = []
+			(tipos[t] as Array).append(a["detalle"])
+	return {"gasto": gasto, "cat": cat, "tipo": tipos}
+
+
+func _cumple(w: Dictionary, cuenta: Dictionary) -> bool:
+	## ¿Se cumple la condición `cuando` de una regla (ver la nota de leyes.json › autoridades_estado)?
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	if w.has("cartas_gasto"):
+		return int(cuenta["gasto"]) >= int(w["cartas_gasto"]) and e.ind("fiscal") < float(w["fiscal_bajo"])
+	if w.has("cartas_categoria"):
+		return int(cuenta["cat"].get(String(w["cartas_categoria"]), 0)) >= int(w["min"])
+	if w.has("registro"):
+		var n := 0
+		for det in cuenta["tipo"].get(String(w["registro"]), []):
+			var ok := true
+			for k in w.get("detalle", _NADA):
+				ok = ok and det.get(k) == w["detalle"][k]
+			n += 1 if ok else 0
+		return n >= int(w["min"])
+	if w.has("elecciones"):
+		var px := _m.intermedias.proxima()
+		return not px.is_empty() and int(px["semanas_restantes"]) <= int(w["elecciones"])
+	var v := _m.economia.valor(String(w["eco"])) if w.has("eco") else e.ind(String(w.get("ind", "")))
+	return v > float(w["alto"]) if w.has("alto") else v < float(w["bajo"])
+
+
+func vista() -> Array[Dictionary]:
+	## Solo salida, para la vista «Instituciones»: [{id, nombre, rol, institucion, retrato, animo, relacion, lealtad, competencia, rasgo,
+	## linea, situacion}] de cada jefe; la línea sale de su banco según su ánimo.
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[Dictionary] = []
+	var prof := _m.mod.profundidad
+	for p in jefes():
+		var id := String(p["id"])
+		var f := prof.ficha(id) if prof.activo() else FichasPersonajes.base(_m, id)
+		var animo := String(f.get("animo", "neutral"))
+		var sit := "apoyo" if animo == "contento" else ("critica" if animo == "molesto" else "saludo")
+		res.append({"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
+			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 0.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
+			"competencia": float(f.get("competencia", p["competencia"])), "rasgo": String(f.get("rasgo", "")), "situacion": sit,
+			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())})
+	return res
+
+
+func cifras() -> Dictionary:
+	## Solo salida: la escala real del Estado que modela la partida, contada desde los datos (para la vista «Instituciones» y las
+	## pruebas): {regiones, provincias, comunas, municipios, gobernadores, delegados, delegados_provinciales, diputados, distritos,
+	## senadores, circunscripciones, jefes}. Provincias y comunas: data/regiones_voz.json (BCN); municipios: leyes.json › intermedias.
+	var _m: MotorTurno = _ref.get_ref()
+	var regs: Dictionary = _m.mod.voz.datos.get("regiones", _NADA)
+	var prov := 0
+	var com := 0
+	for r in regs:
+		prov += int(regs[r].get("provincias", 0))
+		com += int(regs[r].get("comunas", 0))
+	var mun := 0
+	var alc: Dictionary = _m.catalogo_leyes.get("intermedias", _NADA).get("alcaldias", _NADA)
+	for r in alc:
+		mun += int(alc[r])
+	var ce: Dictionary = _m.catalogo_leyes.get("congreso_electo", _NADA)
+	return {"regiones": _m.regiones.catalogo.size(), "provincias": prov, "comunas": com, "municipios": mun,
+		"gobernadores": _m.mod.voz.gob.size(), "delegados": _m.mod.delegados.iniciales.size(), "delegados_provinciales": prov - regs.size(),
+		"diputados": int(_m.catalogo_leyes["hemiciclo"]["total_diputados"]), "senadores": int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]),
+		"distritos": (_m.catalogo_leyes.get("distritos_electorales", _NADA).get("distritos", []) as Array).size(),
+		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size()}

@@ -35,33 +35,34 @@ static func gobernador(motor: MotorTurno, region_id: String) -> String:
 			return "Gobernación regional: " + String(txt.get(g, g))
 	return ""
 
-## Lista de bots #8: alcaldes visibles sin pantalla nueva. Dos comunas reales por región (la capital regional y otra grande)
-## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo». Son los mismos de data/regiones_voz.json (voces
-## regionales, 14-dic-2026; cinco son del elenco ampliado): tests/test_regiones_voz.gd revisa que coincidan.
-const ALCALDES := {
-	"arica": [["Arica", "Marta Quispe"], ["Putre", "Óscar Mamani"]],
-	"tarapaca": [["Iquique", "Renato Ugarte"], ["Alto Hospicio", "Gloria Cayo"]],
-	"antofagasta": [["Antofagasta", "Karina Gajardo"], ["Calama", "Hernán Tapia"]],
-	"atacama": [["Copiapó", "Sergio Callejas"], ["Vallenar", "Inés Araya"]],
-	"coquimbo": [["La Serena", "Paula Rojo"], ["Coquimbo", "Julio Pizarro"]],
-	"valparaiso": [["Valparaíso", "Leonardo Rivas"], ["Viña del Mar", "Tomás Lagarrigue"]],
-	"metropolitana": [["Santiago", "Elena Valdivieso"], ["Puente Alto", "Claudio Bahamondes"]],
-	"ohiggins": [["Rancagua", "Andrés Moraga"], ["San Fernando", "Teresa Lizana"]],
-	"maule": [["Talca", "Rodrigo Vergara"], ["Curicó", "Ana Mella"]],
-	"nuble": [["Chillán", "Patricia Fuentealba"], ["San Carlos", "Luis Venegas"]],
-	"biobio": [["Concepción", "Ricardo Sepúlveda"], ["Los Ángeles", "Carmen Jofré"]],
-	"araucania": [["Temuco", "Ana María Catrileo"], ["Villarrica", "Diego Henríquez"]],
-	"losrios": [["Valdivia", "Isabel Klein"], ["La Unión", "Pedro Asenjo"]],
-	"loslagos": [["Puerto Montt", "Jorge Oyarzo"], ["Osorno", "Verónica Schulz"]],
-	"aysen": [["Coyhaique", "Daniela Millar"], ["Aysén", "Raúl Cárcamo"]],
-	"magallanes": [["Punta Arenas", "Claudio Ivelic"], ["Puerto Natales", "Sofía Vukasovic"]],
-}
+## Lista de bots #8: alcaldes visibles sin pantalla nueva. Una sola fuente: los alcaldes ficticios de data/regiones_voz.json (tres
+## comunas reales por región, la capital primero; los del elenco toman su nombre de data/elenco_ampliado.json, sin el segundo apellido).
+static var _alcaldes: Dictionary = {}  # región -> [[comuna, nombre]] (se lee una vez)
+
+
+static func _leer() -> Dictionary:
+	if not _alcaldes.is_empty():
+		return _alcaldes
+	var voz: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/regiones_voz.json"))
+	var el: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/elenco_ampliado.json"))
+	var nombres := {}
+	if el is Dictionary:
+		for p in el.get("personajes", []):
+			nombres[String(p["id"])] = " ".join(String(p["nombre"]).split(" ").slice(0, -1))
+	if voz is Dictionary:
+		for a in voz.get("alcaldes", []):
+			var r := String(a["region"])
+			if not _alcaldes.has(r):
+				_alcaldes[r] = []
+			var n := String(nombres.get(String(a["id"]), "")) if bool(a.get("elenco", false)) else String(a.get("nombre", ""))
+			(_alcaldes[r] as Array).append([String(a["comuna"]), n])
+	return _alcaldes
 
 
 static func alcaldes(region_id: String) -> String:
 	## «Alcaldes: Temuco, Ana María Catrileo · Villarrica, Diego Henríquez»; vacío si la región no está. Los nombres son ficticios:
 	## quien lo muestra agrega la nota al pie (FilasUI.nota, #196).
 	var partes: PackedStringArray = []
-	for par in ALCALDES.get(region_id, []):
+	for par in _leer().get(region_id, []):
 		partes.append("%s, %s" % [par[0], par[1]])
 	return "" if partes.is_empty() else "Alcaldes: " + " · ".join(partes)

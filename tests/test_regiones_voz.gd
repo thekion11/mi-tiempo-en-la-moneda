@@ -114,7 +114,7 @@ func _trato() -> void:
 	var ra := float(_st(a)["g"][i_maule])
 	var rb := float(_st(b)["g"][i_maule])
 	_check(ra > rb + 5.0, "obra y gira suben la relación del gobernador del Maule (%.1f frente a %.1f)" % [ra, rb])
-	_check(float(_st(a)["a"][2 * i_maule]) > float(_st(b)["a"][2 * i_maule]), "y también la de sus alcaldes")
+	_check(float(_st(a)["a"][a.mod.voz.na * i_maule]) > float(_st(b)["a"][b.mod.voz.na * i_maule]), "y también la de sus alcaldes")
 	_check(float(_st(a)["g"][i_anto]) < float(_st(b)["g"][i_anto]) - 2.0, "el royalty minero baja la relación en Antofagasta (%.1f frente a %.1f)" % [float(_st(a)["g"][i_anto]), float(_st(b)["g"][i_anto])])
 	_check(a.estado.aprobacion_regional["maule"] > b.estado.aprobacion_regional["maule"], "mejor relación, más aprobación en la región")
 	_check(ini_maule > 0.0, "la relación parte de la afinidad")
@@ -234,7 +234,7 @@ func _pedido() -> void:
 			break
 	_check(not ped2.is_empty() and String(ped2["personaje"]["id"]) == String(v.alc[i][0]["id"]), "después pide un alcalde de la región")
 	if not ped2.is_empty():
-		var j := 2 * i
+		var j := v.na * i
 		var ra := float(s["a"][j])
 		var n1 := m.estado.obras_en_curso.size()
 		m.eventos.decidir(String(ped2["id"]), 2)
@@ -310,13 +310,14 @@ func _vista() -> void:
 	for _k in range(12):
 		_semana(m)
 	var vi := m.mod.voz.vista("valparaiso")
-	_check(not vi.is_empty() and (vi["alcaldes"] as Array).size() == 2, "la vista trae gobernador y dos alcaldes")
+	_check(not vi.is_empty() and (vi["alcaldes"] as Array).size() == 3, "la vista trae gobernador y tres alcaldes")
 	_check(String(vi["gobernador"]["rol"]).begins_with("Goberna") and String(vi["gobernador"]["pide"]) != "", "el gobernador con su cargo y lo que pide")
 	_check(String(vi["alcaldes"][0]["nombre"]) == "Leonardo Rivas Quiroga", "el alcalde de Valparaíso es el del elenco")
 	_check(m.mod.voz.vista("region_inexistente").is_empty(), "sin vista para una región desconocida")
 	var ui := VozRegionUI.crear(m, "valparaiso")
-	_check(ui.find_children("Autoridad_*", "", true, false).size() == 3, "la ficha muestra tres autoridades con cara")
-	_check(ui.find_children("*", "PersonajePixel", true, false).size() == 3, "cada una con su cara de pixel art")
+	_check(ui.find_children("Autoridad_*", "", true, false).size() == 4, "la ficha muestra gobernador y tres alcaldes con cara")
+	_check(ui.find_children("Delegado_*", "", true, false).size() == 1, "y al delegado presidencial")
+	_check(ui.find_children("*", "PersonajePixel", true, false).size() == 5, "cada uno con su cara de pixel art")
 	ui.free()
 
 

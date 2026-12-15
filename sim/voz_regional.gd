@@ -1,7 +1,7 @@
 class_name VozRegional
 extends RefCounted
 ## Regiones con voz propia (dueño, 14-dic-2026: «Regiones con voz propia: alcaldes y gobernadores que piden obras, protestan o te apoyan
-## según cómo los trates»). Cada región tiene un gobernador regional electo (Ley 21.073) y dos alcaldes de sus comunas principales, todos
+## según cómo los trates»). Cada región tiene un gobernador regional electo (Ley 21.073) y tres alcaldes de sus comunas principales, todos
 ## ficticios (data/regiones_voz.json; cinco alcaldes son del elenco ampliado). Su relación con el gobierno (0 a 100) parte de la afinidad
 ## ideológica con tu partido y cada `cada_semanas` (un «pase», en el amanecer) suma el trato que recibió su región: obras iniciadas y
 ## terminadas, cartas jugadas allí, giras, descentralización, cartas que golpean o favorecen su perfil productivo y el abandono; después
@@ -9,7 +9,7 @@ extends RefCounted
 ## los gobernadores aliados) y anota declaraciones; VozRegionalEventos arma la cola de eventos candidatos en la primera semana con cupo y
 ## entrega a lo más uno por semana. Por costo, fuera del pase el amanecer no hace nada y los eventos solo miran topes y cola.
 ## Estado: estado.extra["voz_regional"] = {g: [relación del gobernador por región], gi: [0 titular / 1 relevo], a: [relación de cada
-## alcalde, dos por región], rd: [relación en la última declaración, gobernadores y luego alcaldes], cur: cursor del registro, ot/tt: obras
+## alcalde, na por región], rd: [relación en la última declaración, gobernadores y luego alcaldes], cur: cursor del registro, ot/tt: obras
 ## (todas y terminadas) por región en el último pase, ult: [semana de la última atención por región], ped: [semana del próximo pedido],
 ## oi: [obra pedida siguiente], coop: {región: fracción de velocidad}, decl: [[semana, autoridad, situación]…] por región, cand (cola de
 ## eventos) y armar (la cola se arma en la primera semana con cupo después del pase), pend, u, aut, cri, elec, resp}.
@@ -25,12 +25,13 @@ var datos: Dictionary = {}  # data/regiones_voz.json
 var ids := PackedStringArray()  # regiones en el orden del catálogo de Regiones
 var idx: Dictionary = {}  # id de región -> índice en ids
 var gob: Array = []  # por región: [titular, relevo] (fichas de datos)
-var alc: Array = []  # por región: [alcalde 1, alcalde 2] (fichas resueltas: los del elenco con su nombre y retrato)
+var alc: Array = []  # por región: sus na alcaldes (fichas resueltas: los del elenco con su nombre y retrato)
+var na := 2  # alcaldes por región (todas tienen los mismos; data/regiones_voz.json trae tres)
 var obras_de: Array = []  # por región: obras que pide su gobernador (data/regiones_voz.json › regiones › obras)
 var _por_aut: Dictionary = {}  # id de autoridad -> [tipo ("g" o "a"), índice de región, índice dentro de la región]
 var _perfil: Dictionary = {}  # id de carta -> [signo, [regiones con un sector tocado]]
 var _cfg_c: Dictionary = {}
-# Por costo, lo fijo de cada autoridad se arma una vez al cargar, en arreglos por puesto (gobernador k de la región i: 2i+k; alcalde k: 2i+k):
+# Por costo, lo fijo de cada autoridad se arma una vez al cargar, en arreglos por puesto (gobernador k de la región i: 2i+k; alcalde k: na·i+k):
 # ideología de su partido, id del partido ("" sin partido), sensibilidad y corrimiento del umbral de protesta de su temperamento.
 var g_eco := PackedFloat64Array()
 var g_inst := PackedFloat64Array()
@@ -98,7 +99,9 @@ func cargar(p_datos: Variant) -> void:
 		_por_aut[String(a["id"])] = ["a", i, (alc[i] as Array).size()]
 		(alc[i] as Array).append(f)
 	obras_de.clear()
+	na = 1
 	for i in range(ids.size()):
+		na = maxi(na, (alc[i] as Array).size())
 		obras_de.append(datos["regiones"].get(ids[i], {}).get("obras", [""]))
 	_fijos()
 	var sectores := {}  # sector -> [regiones que lo tienen]
@@ -119,32 +122,27 @@ func cargar(p_datos: Variant) -> void:
 
 func _fijos() -> void:
 	## Arreglos por puesto (ver arriba): ideología y partido, sensibilidad y umbral de protesta de cada gobernador y alcalde.
-	var n := 2 * ids.size()
-	g_eco.resize(n)
-	g_inst.resize(n)
-	g_pid.resize(n)
-	g_sens.resize(n)
-	g_prot.resize(n)
-	a_eco.resize(n)
-	a_inst.resize(n)
-	a_pid.resize(n)
-	a_sens.resize(n)
-	a_prot.resize(n)
+	for arr in [g_eco, g_inst, g_pid, g_sens, g_prot]:
+		arr.resize(2 * ids.size())
+	for arr in [a_eco, a_inst, a_pid, a_sens, a_prot]:
+		arr.resize(na * ids.size())
 	for i in range(ids.size()):
-		for k in range(2):
-			var j := 2 * i + k
+		for k in range(maxi(2, na)):
 			var f := _fijo(gob[i], k)
-			g_eco[j] = f[0]
-			g_inst[j] = f[1]
-			g_pid[j] = f[2]
-			g_sens[j] = f[3]
-			g_prot[j] = f[4]
-			f = _fijo(alc[i], k)
-			a_eco[j] = f[0]
-			a_inst[j] = f[1]
-			a_pid[j] = f[2]
-			a_sens[j] = f[3]
-			a_prot[j] = f[4]
+			if k < 2:
+				g_eco[2 * i + k] = f[0]
+				g_inst[2 * i + k] = f[1]
+				g_pid[2 * i + k] = f[2]
+				g_sens[2 * i + k] = f[3]
+				g_prot[2 * i + k] = f[4]
+			if k < na:
+				var j := na * i + k
+				f = _fijo(alc[i], k)
+				a_eco[j] = f[0]
+				a_inst[j] = f[1]
+				a_pid[j] = f[2]
+				a_sens[j] = f[3]
+				a_prot[j] = f[4]
 
 
 func _fijo(lista: Array, k: int) -> Array:
@@ -158,11 +156,11 @@ func _fijo(lista: Array, k: int) -> Array:
 
 
 func bases(s: Dictionary) -> PackedFloat64Array:
-	## Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 32 alcaldes.
+	## Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 48 alcaldes.
 	var n := ids.size()
 	var res := PackedFloat64Array()
-	res.resize(3 * n)
-	for x in range(3 * n):
+	res.resize((1 + na) * n)
+	for x in range((1 + na) * n):
 		res[x] = _base_de(x < n, 2 * x + int(s["gi"][x]) if x < n else x - n)
 	return res
 
@@ -211,13 +209,13 @@ func relacion(id: String) -> float:
 		return base(autoridad(id))
 	if k[0] == "g":
 		return float(s["g"][k[1]]) if String(gobernador(k[1])["id"]) == id else base(autoridad(id))
-	return float(s["a"][2 * int(k[1]) + int(k[2])])
+	return float(s["a"][na * int(k[1]) + int(k[2])])
 
 
 func base(f: Dictionary) -> float:
 	## Relación de partida de una autoridad: afinidad ideológica de su partido con el tuyo, más el bono si su partido es de tu coalición.
 	var k: Array = _por_aut.get(String(f.get("id", "")), _SIN)
-	return _base_de(k[0] == "g", 2 * int(k[1]) + int(k[2])) if not k.is_empty() else float(cfg()["relacion"]["base"])
+	return _base_de(k[0] == "g", (2 if k[0] == "g" else na) * int(k[1]) + int(k[2])) if not k.is_empty() else float(cfg()["relacion"]["base"])
 
 
 func aliado(partido: String) -> bool:
@@ -362,10 +360,11 @@ func _pase(ahora: int) -> void:
 		var rg := float(sg[i]) + d[i] * g_sens[2 * i + int(s["gi"][i])]
 		sg[i] = clampf(rg + (b[i] - rg) * der, 0.0, 100.0)
 		for k in range((alc[i] as Array).size()):
-			var j := 2 * i + k
+			var j := na * i + k
 			var ra := float(sa[j]) + d[i] * am * a_sens[j]
 			sa[j] = clampf(ra + (b[n + j] - ra) * der, 0.0, 100.0)
 	_efectos(s)
+	_m.mod.delegados.pase(s)  # delegados presidenciales: aprobación, obras y trato con el gobernador
 	eventos.declarar(s, ahora)
 	s["armar"] = true  # la cola de eventos se arma cuando haya cupo (VozRegionalEventos.semana)
 
@@ -392,7 +391,7 @@ func _efectos(s: Dictionary) -> void:
 		var xa := 0.0
 		var na := (alc[i] as Array).size()
 		for k in range(na):
-			xa += (float(sa[2 * i + k]) - c0) / c0
+			xa += (float(sa[na * i + k]) - c0) / c0
 		xa /= maxf(1.0, float(na))
 		var da := ka * (x + pa * xa)
 		if absf(da) >= amin:

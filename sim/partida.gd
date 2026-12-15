@@ -16,6 +16,7 @@ static func armar(datos: Dictionary, semilla: int) -> MotorTurno:
 	motor.mod.subsidios.catalogo = datos.get("subsidios", [])
 	motor.mod.acuerdos.catalogo = datos.get("acuerdos", {})
 	motor.mod.agendas.cargar(datos.get("elenco_ampliado", {}))  # suma al catálogo un evento por agenda del elenco ampliado
+	motor.mod.delegados.cargar(motor.mod.agendas.personajes)  # delegados presidenciales regionales del elenco ampliado
 	motor.mod.voz.cargar(datos.get("regiones_voz", {}))  # gobernadores y alcaldes con voz propia (después del elenco: toma cinco alcaldes)
 	return motor
 

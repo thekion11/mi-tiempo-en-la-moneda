@@ -114,14 +114,14 @@ func declarar(s: Dictionary, ahora: int) -> void:
 	var rd: Array = s["rd"]
 	var sg: Array = s["g"]
 	var sa: Array = s["a"]
-	for x in range(3 * n):  # 16 gobernadores y luego 32 alcaldes, como rd
+	for x in range((1 + v.na) * n):  # 16 gobernadores y luego 48 alcaldes, como rd
 		var rel := float(sg[x]) if x < n else float(sa[x - n])
 		var dif := rel - float(rd[x])
 		if absf(dif) < minimo:
 			continue
 		rd[x] = rel
-		var i := x if x < n else (x - n) / 2
-		var aut := String(v.gobernador(i)["id"]) if x < n else String(v.alc[i][(x - n) % 2]["id"])
+		var i := x if x < n else (x - n) / v.na
+		var aut := String(v.gobernador(i)["id"]) if x < n else String(v.alc[i][(x - n) % v.na]["id"])
 		anotar(s, i, aut, "apoyo" if dif > 0.0 else "critica", ahora)
 
 
@@ -167,8 +167,8 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 	var a_enf := int(ap["enfriamiento"])
 	var prot: Array = []
 	var apoyos: Array = []
-	for x in range(3 * n):  # gobernadores en ejercicio y luego alcaldes
-		var i := x if x < n else (x - n) / 2
+	for x in range((1 + v.na) * n):  # gobernadores en ejercicio y luego alcaldes
+		var i := x if x < n else (x - n) / v.na
 		var rel := float(sg[x]) if x < n else float(sa[x - n])
 		var tope := p_rel + (v.g_prot[2 * i + int(s["gi"][i])] if x < n else v.a_prot[x - n])
 		if rel < tope and aprob[i] < p_apr:
@@ -183,12 +183,12 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 		if ahora < int(s["ped"][i]):
 			continue
 		var oi := int(s["oi"][i])
-		var turno := oi % 3  # piden por turno: el gobernador y luego cada uno de sus dos alcaldes
-		var rq := float(sg[i]) if turno == 0 else float(sa[2 * i + turno - 1])
+		var turno := oi % (1 + v.na)  # piden por turno: el gobernador y luego cada uno de sus alcaldes
+		var rq := float(sg[i]) if turno == 0 else float(sa[v.na * i + turno - 1])
 		if rq >= rmin:
 			var quien: Dictionary = v.gob[i][int(s["gi"][i])] if turno == 0 else v.alc[i][turno - 1]
 			var lista: Array = v.obras_de[i]
-			var obra := String(lista[(oi / 3) % lista.size()]) if turno == 0 else String(quien["obra"])
+			var obra := String(lista[(oi / (1 + v.na)) % lista.size()]) if turno == 0 else String(quien["obra"])
 			ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
 	var res: Array = []
 	var sal := Huella.fnv32("%d:%d" % [_m.estado.semilla, ahora]) & 0xffffff  # desempate que rota entre semanas y partidas (un solo hash)
@@ -206,7 +206,7 @@ func _aut(v: VozRegional, s: Dictionary, x: int) -> String:
 	var n := v.ids.size()
 	if x < n:
 		return String(v.gob[x][int(s["gi"][x])]["id"])
-	return String(v.alc[(x - n) / 2][(x - n) % 2]["id"])
+	return String(v.alc[(x - n) / v.na][(x - n) % v.na]["id"])
 
 
 # ---------------------------------------------------------------- semana y decisiones
@@ -346,7 +346,7 @@ func _relacion(s: Dictionary, aut: String, delta: float) -> void:
 	if k[0] == "g":
 		s["g"][k[1]] = clampf(float(s["g"][k[1]]) + delta, 0.0, 100.0)
 	else:
-		var j := 2 * int(k[1]) + int(k[2])
+		var j := _v().na * int(k[1]) + int(k[2])
 		s["a"][j] = clampf(float(s["a"][j]) + delta, 0.0, 100.0)
 
 
@@ -436,7 +436,7 @@ func vista(region: String) -> Dictionary:
 		var fi := ficha(String(f["id"]))
 		fi["relacion"] = v.relacion(String(f["id"]))
 		fi["animo"] = v.animo(String(f["id"]))
-		fi["pide"] = String(f.get("obra", lista[(oi / 3) % lista.size()]))
+		fi["pide"] = String(f.get("obra", lista[(oi / (1 + v.na)) % lista.size()]))
 		auts.append(fi)
 	var decl: Array = []
 	for d in (s.get("decl", []) as Array)[i] if not s.is_empty() else []:

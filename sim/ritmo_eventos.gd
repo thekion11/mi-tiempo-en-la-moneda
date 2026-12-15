@@ -6,7 +6,7 @@ extends RefCounted
 ##    debates) sale siempre y no gasta fichas.
 ## 2. Lo urgente de los personajes (arcos y crisis de gabinete) sale siempre, pero cada aviso de pantalla gasta una ficha (se puede quedar
 ##    en deuda hasta `fichas_piso`): así deja menos espacio a lo opcional.
-## 3. Lo opcional (agendas del elenco, voces regionales y el evento al azar del director) sale solo en una semana sin otro evento de
+## 3. Lo opcional (agendas del elenco, voces regionales, jefes de instituciones y delegados, y el evento al azar del director) sale solo en una semana sin otro evento de
 ##    pantalla, con una ficha disponible y con probabilidad que sube con el silencio; pasadas silencio_max semanas sin nada, sale igual.
 ##    Las fuentes se turnan según sus cuotas: primero la que va más atrasada frente a su cuota (empates en el orden de los datos).
 ## También lleva la última semana con un evento de pantalla de cualquier fuente (el silencio que mira el cupo). Estado:
@@ -86,7 +86,7 @@ func _orden(c: Dictionary, n: Dictionary) -> Array:
 	var orden: Array = (c["orden"] as Array).duplicate()
 	var atraso := {}
 	for k in orden:
-		atraso[k] = float(cu[k]) * total - float(n.get(k, 0))
+		atraso[k] = float(cu.get(k, 0.0)) * total - float(n.get(k, 0))  # una fuente sin cuota va al final
 	var pos := {}
 	for i in range(orden.size()):
 		pos[orden[i]] = i
@@ -102,6 +102,8 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.agendas.disparar(ocurridos)
 		"voz":
 			res = _m.mod.voz.eventos_semana(ocurridos)
+		"estado":  # jefes de instituciones y delegados (agendas con «empuje»: AutoridadesEstado, DelegadosPresidenciales)
+			res = _m.mod.agendas.disparar(ocurridos, true)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():

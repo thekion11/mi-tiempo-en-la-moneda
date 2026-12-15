@@ -76,8 +76,8 @@ def validar(elenco: dict, leyes: dict, validar_schema=None) -> None:
         for c in t["condiciones"]:
             if ("ind" in c) == ("eco" in c) or ("bajo" in c) == ("alto" in c) or c["mult"] <= 0:
                 errores.append(f"{ctx}: condición mal formada {c}")
-        if t["avance"] <= 0:
-            errores.append(f"{ctx}: avance debe ser positivo")
+        if t["avance"] <= 0 and not (t.get("empuje") and t["avance"] == 0):
+            errores.append(f"{ctx}: avance debe ser positivo (o 0 en un tipo con «empuje»)")
     usados = {a["tipo"] for p in elenco["personajes"] for a in p["agenda"]}
     for tid in set(tipos) - usados:
         errores.append(f"agendas_elenco/{tid}: ningún personaje lo usa")
