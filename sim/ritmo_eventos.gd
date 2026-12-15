@@ -93,6 +93,11 @@ var _nat: Object = null  # NucleoEventos configurado para el cupo, o null: ruta 
 var _nat_visto := false
 
 
+func releer_configuracion() -> void:
+	## La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
+	_nat_visto = false
+
+
 func _nativo(c: Dictionary) -> Object:
 	if not _nat_visto:
 		_nat_visto = true

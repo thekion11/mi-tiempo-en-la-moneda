@@ -62,6 +62,7 @@ func _solo_voz(m: MotorTurno) -> MotorTurno:
 	c["cuotas"] = {"agenda": 0.0, "voz": 1.0, "azar": 0.0}
 	c["fichas_semana"] = float(c["fichas_tope"])
 	c["prob_semana"] = 1.0
+	m.eventos.ritmo.releer_configuracion()  # la ruta nativa (C++) compiló la configuración al empezar: que lea la nueva
 	return m
 
 
