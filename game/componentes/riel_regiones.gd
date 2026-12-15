@@ -152,7 +152,7 @@ func orden_visible() -> Array[String]:
 func _ordenar() -> void:
 	if _col == null:
 		return
-	cabecera.text = String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"]))
+	cabecera.text = tr(String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
 	var i := 1  # la cabecera va siempre primero
 	for id in ordenar_ids(_norte_sur, orden, _aprob, _nombres):
 		_col.move_child(_botones[id], i)

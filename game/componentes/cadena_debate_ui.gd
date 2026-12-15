@@ -221,7 +221,7 @@ static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id:
 			fin.call()
 		return
 	Feedback.sonar("multitud" if not bool(r["salio_mal"]) else "error")
-	var lineas: Array = [_yo(motor, String(APERTURAS.get(tono_id, "%s")) % String(t["texto"]).to_lower(), "contento" if tono_id != "combativo" else "molesto")]
+	var lineas: Array = [_yo(motor, Idioma.t(String(APERTURAS.get(tono_id, "%s"))) % String(t["texto"]).to_lower(), "contento" if tono_id != "combativo" else "molesto")]
 	for re in r["reacciones"]:
 		lineas.append(_del_elenco(motor, String(re["id"]), String(re["texto"]), String(re["emocion"])))
 	lineas.append(_vocera(resumen_cadena(motor, r)))

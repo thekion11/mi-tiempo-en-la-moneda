@@ -32,7 +32,7 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 			Despacho.abrir(p as PantallaDia))
 	f.add_child(hab)
 	for h in disponibles(motor):
-		var b := Tema.boton("%s  ›" % h[1], Tema.PANEL, Tema.ORO, 12, 44)
+		var b := Tema.boton("%s  ›" % Idioma.t(String(h[1])), Tema.PANEL, Tema.ORO, 12, 44)
 		b.name = "Hoja_" + String(h[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0

@@ -59,7 +59,7 @@ func _ready() -> void:
 	var d: Dictionary = motor.fx.motivos_de(indicador)
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("¿POR QUÉ PASÓ ESTO?", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(String(NOMBRES.get(indicador, indicador)), 18, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(tr(String(NOMBRES.get(indicador, indicador))), 18, Tema.TEXTO, true))
 	var ahora := Tema.etiqueta(tr("Ahora: %d") % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
 	if bool(d["conocido"]):
 		var t := float(d["total"])

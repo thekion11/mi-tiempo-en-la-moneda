@@ -25,7 +25,7 @@ const TERMINOS := [
 static func texto(t: Array, leyes: Dictionary) -> String:
 	## Definición con las cifras del juego (desde data/leyes.json, nunca fijas).
 	var mano: Dictionary = leyes.get("mano", {})
-	return String(t[1]).format({"pa": int(mano.get("pa_por_turno", 5)), "tope": int(mano.get("tope_ahorro", 10)), "critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30))})
+	return Idioma.t(String(t[1])).format({"pa": int(mano.get("pa_por_turno", 5)), "tope": int(mano.get("tope_ahorro", 10)), "critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30))})
 
 
 static func nombre_fuente(id: String, lista: Array) -> String:

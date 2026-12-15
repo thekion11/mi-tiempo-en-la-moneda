@@ -11,7 +11,7 @@ static func texto_efectos(efectos: Array) -> String:
 	var partes: Array[String] = []
 	for ef in efectos:
 		var d := float(ef["delta"])
-		partes.append("%s %s%s" % [String(NOMBRES_IND.get(ef["ind"], ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
+		partes.append("%s %s%s" % [Idioma.t(String(NOMBRES_IND.get(ef["ind"], ef["ind"]))), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
 	return " · ".join(partes)
 
 
@@ -19,7 +19,7 @@ static func texto_mult(mult: Dictionary) -> String:
 	## «Gobierno ×1,4 · Capital ×0,7»: cuánto rinden tus cartas de oposición con esa postura.
 	var partes: Array[String] = []
 	for k in mult:
-		partes.append("%s ×%s" % [String(NOMBRES_IND.get(k, k)), Tema.dec(float(mult[k]), 2)])
+		partes.append("%s ×%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), Tema.dec(float(mult[k]), 2)])
 	return " · ".join(partes)
 
 

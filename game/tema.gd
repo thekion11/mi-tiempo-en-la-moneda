@@ -259,11 +259,12 @@ static func perilla(radio: float, relleno: Color, borde: Color) -> ImageTexture:
 
 
 static func miles(n: int) -> String:
-	## Entero con punto de miles, como se escribe en Chile y en la maqueta: 1200 -> «1.200», -15400 -> «-15.400».
+	## Entero con punto de miles, como se escribe en Chile y en la maqueta: 1200 -> «1.200», -15400 -> «-15.400» (en inglés, coma).
 	var s := str(absi(n))
 	var out := ""
+	var sep := "," if Idioma.ingles() else "."
 	while s.length() > 3:
-		out = "." + s.right(3) + out
+		out = sep + s.right(3) + out
 		s = s.left(s.length() - 3)
 	return ("-" if n < 0 else "") + s + out
 
@@ -403,13 +404,14 @@ static func estilo_tarjeta(b: Button) -> void:
 
 
 static func dec(x: float, decimales: int = 1) -> String:
-	## Número con coma decimal, como se escribe en Chile: 3.5 -> «3,5» (tests/test_claridad.gd).
-	return (("%." + str(decimales) + "f") % x).replace(".", ",")
+	## Número con coma decimal, como se escribe en Chile: 3.5 -> «3,5» (tests/test_claridad.gd); en inglés, con punto.
+	var t := ("%." + str(decimales) + "f") % x
+	return t if Idioma.ingles() else t.replace(".", ",")
 
 
 static func cuantos(n: int, singular: String, plural: String) -> String:
-	## «1 carta», «3 cartas»: concuerda el número con el sustantivo (sin «carta(s)»).
-	return "%d %s" % [n, singular if n == 1 else plural]
+	## «1 carta», «3 cartas»: concuerda el número con el sustantivo (sin «carta(s)»). Las palabras se traducen (en.po).
+	return "%d %s" % [n, Idioma.t(singular if n == 1 else plural)]
 
 
 static func pct(v: float) -> String:

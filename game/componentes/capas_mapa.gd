@@ -22,8 +22,8 @@ const LUGARES := {
 ## Tipo de obra -> ícono (Icono.TIPOS), primero por palabras del nombre y si no por la categoría de la carta (#128).
 const PALABRAS_OBRA := [
 	["salud", ["hospital", "cesfam", "sapu", "clinica", "salud", "consultorio"]],
-	["escuela", ["escuela", "liceo", "colegio", "jardin infantil", "universidad", "educa"]],
-	["train", ["metro", "tren", "ferro", "tranvia", "teleferico", "biotren", "efe ", "buses", "corredor", "transporte"]],
+	["escuela", ["escuela", "liceo", "colegio", "jardin infantil", "universidad", "educa"]],  # i18n: no
+	["train", ["metro", "tren", "ferro", "tranvia", "teleferico", "biotren", "efe ", "buses", "corredor", "transporte"]],  # i18n: no
 	["home", ["vivienda", "barrio", "campamento", "habitacional"]],
 	["bolt", ["energia", "electric", "solar", "hidrogeno", "transmision", "eolic"]],
 ]

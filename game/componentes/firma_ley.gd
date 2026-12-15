@@ -47,7 +47,7 @@ func _draw() -> void:
 	draw_line(Vector2(x0, base_y + 4.0), Vector2(x0 + ancho, base_y + 4.0), Color(Tema.TEXTO_SUAVE, 0.7), 1.0)
 	var etq := "Presidente(a) de la República"
 	var fuente := Tema.fuente_texto(400)
-	draw_string(fuente, Vector2(x0, base_y + 20.0), etq, HORIZONTAL_ALIGNMENT_CENTER, ancho, 10, Tema.TEXTO_SUAVE)
+	draw_string(fuente, Vector2(x0, base_y + 20.0), tr(etq), HORIZONTAL_ALIGNMENT_CENTER, ancho, 10, Tema.TEXTO_SUAVE)
 	var n := int(round(progreso * float(_puntos.size() - 1)))
 	if n >= 1:
 		var trazo := PackedVector2Array()
@@ -66,4 +66,4 @@ func _draw() -> void:
 		var r := Rect2(Vector2(x0 + ancho - w - 14.0, 2.0), Vector2(w + 12.0, 20.0))
 		draw_rect(r, Color(Tema.bien(), 0.14))
 		draw_rect(r, Tema.bien(), false, 2.0)
-		draw_string(f2, r.position + Vector2(6.0, 15.0), sello, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.bien())
+		draw_string(f2, r.position + Vector2(6.0, 15.0), tr(sello), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.bien())

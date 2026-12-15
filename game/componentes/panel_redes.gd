@@ -12,7 +12,7 @@ static func texto_efectos(efectos: Array) -> String:
 	var partes: Array[String] = []
 	for ef in efectos:
 		var d := float(ef["delta"])
-		partes.append("%s %s%s" % [String(NOMBRES_IND.get(ef["ind"], ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
+		partes.append("%s %s%s" % [Idioma.t(String(NOMBRES_IND.get(ef["ind"], ef["ind"]))), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
 	return " · ".join(partes)
 
 
@@ -68,7 +68,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 		quien.add_child(Tema.etiqueta_corta(String(p["autor"]), 13, Tema.TEXTO, false, 600))
 		quien.add_child(Tema.etiqueta_corta(String(p["usuario"]), 11, Tema.TEXTO_SUAVE))
 		cab.add_child(quien)
-		cab.add_child(_chip(String(TONOS.get(p["tono"], p["tono"])), Tema.bien() if p["tono"] == "apoyo" else (Tema.mal() if p["tono"] == "critica" else Tema.ORO)))
+		cab.add_child(_chip(Idioma.t(String(TONOS.get(p["tono"], p["tono"]))), Tema.bien() if p["tono"] == "apoyo" else (Tema.mal() if p["tono"] == "critica" else Tema.ORO)))
 		cuerpo.add_child(cab)
 		cuerpo.add_child(Tema.etiqueta(String(p["texto"]), 13, Tema.TEXTO))
 		if bool(p["respondida"]):
@@ -119,5 +119,5 @@ static func _avatar(nombre: String, tipo: String) -> Control:
 		c.draw_circle(Vector2(18, 18), 18.0, Color(Tema.TEXTO, 0.25))
 		c.draw_circle(Vector2(18, 18), 16.5, fondo)
 		var tinta := Tema.TINTA if fondo in [Tema.CREMA, Tema.ORO, Tema.SUBE] else Tema.TEXTO
-		c.draw_string(fuente, Vector2(0, 24), inicial, HORIZONTAL_ALIGNMENT_CENTER, 36, 18, tinta))
+		c.draw_string(fuente, Vector2(0, 24), Idioma.t(inicial), HORIZONTAL_ALIGNMENT_CENTER, 36, 18, tinta))
 	return c

@@ -78,7 +78,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 			grilla.add_theme_constant_override("v_separation", 6)
 			for op in cfg["spot"][parte[0]]:
 				var elegido := String(sel[parte[1]]) == String(op["id"])
-				var b := Tema.boton("%s\n%s" % [String(op["nombre"]), String(TONOS[op["tono"]])], Tema.ORO if elegido else Color("#0F3150"), Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
+				var b := Tema.boton("%s\n%s" % [String(op["nombre"]), Idioma.t(String(TONOS[op["tono"]]))], Tema.ORO if elegido else Color("#0F3150"), Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				b.set_meta("parte", "%s:%s" % [parte[1], op["id"]])

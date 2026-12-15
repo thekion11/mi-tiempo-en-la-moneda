@@ -9,7 +9,7 @@ const NOMBRES := {"BRA": "Brasil", "PER": "Perú", "SUR": "Surinam"}  # la geome
 
 
 static func nombre(cont: MapaContinente, iso: String) -> String:
-	return String(NOMBRES.get(iso, cont._geo["paises"][iso]["nombre"]))
+	return Idioma.t(String(NOMBRES.get(iso, cont._geo["paises"][iso]["nombre"])))
 
 
 static func crear(cont: MapaContinente, vec: Dictionary) -> Control:

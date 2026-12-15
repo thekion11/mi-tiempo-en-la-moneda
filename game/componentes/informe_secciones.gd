@@ -72,7 +72,7 @@ static func corredor(informe: Dictionary) -> Control:
 		g.draw_polyline(centro, Tema.ORO, 2.5, true)
 		g.draw_circle(centro[0], 3.5, Tema.ORO)
 		for marca in [lo + 0.25, hi - 0.25]:
-			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), InformeEconomico._num(marca, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
+			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), Idioma.t(InformeEconomico._num(marca, 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
 	v.add_child(g)
 	var fin: Dictionary = pts.back()
 	v.add_child(Tema.etiqueta(Idioma.t("Hoy %s %% · en dos años %s %% (entre %s y %s)") % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))

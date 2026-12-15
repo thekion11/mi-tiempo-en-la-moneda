@@ -144,7 +144,7 @@ func _mostrar() -> void:
 	var p: Array = pasos[_paso]
 	_contador.text = tr("PASO %d DE %d") % [_paso + 1, pasos.size()]
 	_titulo.text = String(p[0])
-	_texto.text = String(p[1]).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
+	_texto.text = tr(String(p[1])).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
 	_siguiente.text = "Siguiente" if _paso < pasos.size() - 1 else "Entendido"
 	if _paso < objetivos.size() and is_instance_valid(objetivos[_paso]) and objetivos[_paso] is Control:
 		var r: Rect2 = (objetivos[_paso] as Control).get_global_rect().grow(6.0)

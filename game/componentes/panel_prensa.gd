@@ -34,7 +34,7 @@ static func crear_vista(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		for j in range(botones.size()):
 			Tema.colorear(botones[j], Tema.ORO if j == k else Tema.PANEL, Tema.TINTA if j == k else Tema.TEXTO)
 	for k in range(PESTANAS.size()):
-		var b := Tema.boton(PESTANAS[k], Tema.PANEL, Tema.TEXTO, 13, 44)
+		var b := Tema.boton(Idioma.t(String(PESTANAS[k])), Tema.PANEL, Tema.TEXTO, 13, 44)
 		b.name = "Pestana" + PESTANAS[k]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostrar.bind(k))

@@ -147,4 +147,4 @@ class EsquemaTren extends Control:
 			else:
 				draw_circle(Vector2(x, y), 6.5 if terminal else 4.5, color)
 				draw_circle(Vector2(x, y), 2.0, Color.WHITE)
-			draw_string(fuerte if terminal or combinaciones.has(nombre) else fuente, Vector2(x + 16.0, y + 5.0), nombre, HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 20.0, 12, Tema.TINTA)
+			draw_string(fuerte if terminal or combinaciones.has(nombre) else fuente, Vector2(x + 16.0, y + 5.0), Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 20.0, 12, Tema.TINTA)

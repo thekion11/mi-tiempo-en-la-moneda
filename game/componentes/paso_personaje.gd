@@ -37,7 +37,7 @@ static func texto_mods(mods: Dictionary) -> String:
 	## «aprobación +3 %, capital -4 %» (fracciones del indicador).
 	var partes: Array = []
 	for k in mods:
-		partes.append("%s %s%d %%" % [IND.get(k, String(k)), "+" if float(mods[k]) >= 0.0 else "-", absi(roundi(float(mods[k]) * 100.0))])
+		partes.append("%s %s%d %%" % [Idioma.t(String(IND.get(k, String(k)))), "+" if float(mods[k]) >= 0.0 else "-", absi(roundi(float(mods[k]) * 100.0))])
 	return ", ".join(partes)
 
 

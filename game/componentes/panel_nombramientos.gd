@@ -29,7 +29,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	for f in motor.mod.adp.panel()["filas"]:  # una sola lectura del motor por hoja
 		var v := FilasUI.col(4)
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["sigla"]), String(f["nombre"])], 13, Tema.TEXTO, false, 600))
-		var estado := Idioma.t("Jefe: %s") % String(PERFILES.get(String(f["perfil"]), f["perfil"]))
+		var estado := Idioma.t("Jefe: %s") % Idioma.t(String(PERFILES.get(String(f["perfil"]), f["perfil"])))
 		if bool(f["ratificado"]) and String(f["perfil"]) == "":
 			estado = "Jefe: actual (ratificado)"
 		if int(f["concurso_semanas"]) >= 0:

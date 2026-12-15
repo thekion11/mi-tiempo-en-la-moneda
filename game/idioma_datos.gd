@@ -12,11 +12,14 @@ const RAIZ := "res://data/i18n/"
 const RAIZ_DATOS := "res://data/"
 
 static var _cargados: Dictionary = {}  # idioma -> Translation registrada
+static var _presentacion: Dictionary = {}  # idioma -> {archivo: copia traducida} de los textos que sim/ arma con plantillas
 static var _datos: Dictionary = {}  # los datos de la partida (Main), para las plantillas de las cartas generadas
 
 
 static func cargar(idioma: String) -> void:
-	## Registra la traducción de los datos del idioma (una sola vez por idioma y arranque).
+	## Registra la traducción de los datos del idioma (una sola vez por idioma y arranque) y pone en uso los textos de
+	## presentación traducidos (o los originales, con "es").
+	_poner_presentacion(idioma)
 	if _cargados.has(idioma) or not DirAccess.dir_exists_absolute(RAIZ + idioma):
 		return
 	var tr := Translation.new()
@@ -32,9 +35,40 @@ static func cargar(idioma: String) -> void:
 			plantillas = capa["plantillas"]
 		if capa.has("archivo"):
 			registrar(tr, capa)
+			if String(capa["archivo"]) in PRESENTACION:
+				_presentacion.get_or_add(idioma, {})[String(capa["archivo"])] = copia_traducida(capa)
 	_cargados[idioma] = tr
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
+	_poner_presentacion(idioma)
+
+
+## Textos de solo presentación que sim/ arma con plantillas ({ref}, {tema}, {n}…) desde su propia copia en memoria: la
+## traducción tiene que entrar antes de llenar la plantilla, así que se cambia esa copia (no la huella: ninguno de estos
+## archivos entra en Datos.huella, y nada de la simulación lee su contenido).
+const PRESENTACION: Array[String] = ["prensa.json", "desenlaces.json", "lineas_personajes.json"]
+
+
+static func _poner_presentacion(idioma: String) -> void:
+	var copias: Dictionary = _presentacion.get(idioma, {})
+	TextosPrensa._datos = copias.get("prensa.json", {})  # {} = se vuelve a leer el original
+	Desenlaces._textos = copias.get("desenlaces.json", {})
+	FichasPersonajes._lineas = copias.get("lineas_personajes.json", {})
+
+
+static func copia_traducida(capa: Dictionary) -> Variant:
+	## El JSON original de la capa con sus textos reemplazados por la traducción (solo capas por ruta, sin «clave»).
+	var origen: Variant = Datos.leer_json(RAIZ_DATOS + String(capa["archivo"]))
+	var textos: Dictionary = capa.get("textos", {})
+	for ruta in textos:
+		var pasos := String(ruta).split(".")
+		var padre: Variant = _en_ruta(origen, ".".join(pasos.slice(0, pasos.size() - 1)))
+		var ultimo := pasos[pasos.size() - 1]
+		if padre is Dictionary and (padre as Dictionary).get(ultimo) is String:
+			padre[ultimo] = String(textos[ruta])
+		elif padre is Array and ultimo.is_valid_int() and int(ultimo) < (padre as Array).size():
+			padre[int(ultimo)] = String(textos[ruta])
+	return origen
 
 
 static func registrar(tr: Translation, capa: Dictionary) -> int:
@@ -86,6 +120,8 @@ static func al_cargar_datos(datos: Dictionary) -> void:
 	## Main entrega los datos al cargarlos: las cartas generadas de proyectos reales se traducen por plantilla.
 	_datos = datos
 	for idioma in _cargados:
+		if not FileAccess.file_exists(RAIZ + idioma + "/plantillas.json"):
+			continue
 		var capa: Variant = Datos.leer_json(RAIZ + idioma + "/plantillas.json")
 		if capa is Dictionary:
 			_registrar_plantillas(_cargados[idioma], capa.get("plantillas", {}))

@@ -26,7 +26,7 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 	caja.add_child(aviso)
 	var arbol := hab.arbol()
 	for rama in RAMAS:
-		caja.add_child(Tema.etiqueta(String(RAMAS[rama]).to_upper(), 11, Tema.TEXTO_SUAVE, true))
+		caja.add_child(Tema.etiqueta(Idioma.t(String(RAMAS[rama])).to_upper(), 11, Tema.TEXTO_SUAVE, true))
 		for n in arbol:
 			if String(n["rama"]) != rama:
 				continue

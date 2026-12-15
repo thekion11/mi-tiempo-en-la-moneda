@@ -160,7 +160,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	var actualizar := func(f: int) -> void:
 		nom.text = String(fases[f - 1]["titulo"])
 		info.text = String(fases[f - 1]["descripcion"])
-		fase_pill.text = CORTAS[f - 1]
+		fase_pill.text = Idioma.t(String(CORTAS[f - 1]))
 		for i in range(5):
 			var sel := i == f - 1
 			var fondo := Tema.TINTA if sel else Color.WHITE
@@ -180,7 +180,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 			actualizar.call(i + 1))
 		botones.append(b)
 		v.add_child(b)
-		var l := Tema.etiqueta_corta(CORTAS[i], 10, Tema.GRIS_CLARO)
+		var l := Tema.etiqueta_corta(Idioma.t(String(CORTAS[i])), 10, Tema.GRIS_CLARO)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)
 		fila.add_child(v)

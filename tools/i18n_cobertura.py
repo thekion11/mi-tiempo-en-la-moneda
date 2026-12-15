@@ -33,16 +33,17 @@ FUENTES = {
     "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
     "eventos.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto", "votacion.nota"]),
     "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion"]),
-    "elenco_ampliado.json": ("personajes", "id", ["cargo", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
-    "lineas_personajes.json": ("", "", ["situaciones.*.*.*"]),
-    "desenlaces.json": ("", "", ["finales.*.*", "destinos.*.*", "relatos.*.*", "titulos.*", "ejes.*.*"]),
+    "elenco_ampliado.json": ("personajes", "id", ["rol", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
+    "lineas_personajes.json": ("", "", ["**"]),
+    "desenlaces.json": ("", "", ["**"]),
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
     "ministros.json": ("", "id", ["cartera", "rasgo", "frase", "bio"]),
     "asesores.json": ("", "id", ["perfil"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
-    "prensa.json": ("", "", ["titulares.*.*.*.*", "columnas.*.*.*"]),
+    "prensa.json": ("", "", ["**"]),
 }
+IGNORAR = {"game/componentes/rostro_rasgos.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
 LITERAL = re.compile(r'''(&|\^)?"((?:[^"\\]|\\.)*)"''')
@@ -53,6 +54,7 @@ NO_UI = re.compile(r"\b(print|prints|printerr|push_error|push_warning|assert|set
                    r"tween_property|play|call|callv|has_method|is_class|leer_json|file_exists|open|get_file_as_string|"
                    r"set|property_list|get_indexed|match|compile|search|sub|search_all|InputMap\.\w+|_s|str_campo|ArtePropio\.\w+|"
                    r"fondo_hero|Huella\.\w+|tecla|pantalla|Musica\.\w+|Voces\.\w+|Metricas\.\w+|marcar|visto|ya_visto)\(\s*[^()]*$")
+CLAVE_INTERNA = re.compile(r'"(pelo|edad|forma|lentes|barba|rol|rostro|id|tipo|arte|icono|clave|categoria)"\s*:\s*$')
 SOLO_ID = re.compile(r"^[a-z0-9_.%/:#\-\[\]{}|<>=+*!?,]*$")
 MARCAS = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[sdifxXc%v]")
 BBCODE = re.compile(r"\[/?[a-z_]+(?:=[^\]]*)?\]")
@@ -97,9 +99,11 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
     res: dict[str, list[str]] = {}
     for ruta in sorted((RAIZ / carpeta).rglob("*.gd")):
         rel = str(ruta.relative_to(RAIZ))
+        if rel in IGNORAR:
+            continue
         for n, linea in enumerate(ruta.read_text(encoding="utf-8").splitlines(), 1):
             codigo = sin_comentario(linea)
-            if not codigo.strip() or codigo.lstrip().startswith(("const ARCHIVOS", "class_name", "extends", "signal")):
+            if "# i18n: no" in linea or not codigo.strip() or codigo.lstrip().startswith(("const ARCHIVOS", "class_name", "extends", "signal")):
                 continue
             for m in LITERAL.finditer(codigo):
                 if m.group(1):  # &"StringName" o ^"NodePath"
@@ -110,7 +114,7 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
                     continue
                 if NO_UI.search(antes) and not re.search(r"\b(tr|t|atr)\(\s*$", antes):
                     continue
-                if re.search(r"(==|!=|\bin)\s*$", antes) or re.search(r"\.name\s*=\s*$", antes):
+                if CLAVE_INTERNA.search(antes) or re.search(r"(==|!=|\bin)\s*$", antes) or re.search(r"\.name\s*=\s*$", antes):
                     continue
                 res.setdefault(t, []).append(f"{rel}:{n}")
     return res
@@ -170,8 +174,20 @@ def escribir_po(pares: dict[str, str], ruta: pathlib.Path = PO, lugares: dict[st
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 
 
+NO_TEXTO = {"nota", "citar", "unidades", "id", "tipo", "grupo"}  # claves que no son texto para el jugador
+
+
 def _rutas(v, patron: list[str], pref: str = ""):
-    ## Recorre `v` siguiendo el patrón («*» = cualquier índice o clave); entrega (ruta, texto).
+    ## Recorre `v` siguiendo el patrón («*» = cualquier índice o clave, «**» = todo); entrega (ruta, texto).
+    if patron == ["**"]:
+        if isinstance(v, str):
+            if v.strip() and pref:
+                yield pref.lstrip("."), v
+        elif isinstance(v, (list, dict)):
+            for k, h in (enumerate(v) if isinstance(v, list) else v.items()):
+                if str(k) not in NO_TEXTO:
+                    yield from _rutas(h, patron, f"{pref}.{k}")
+        return
     if not patron:
         if isinstance(v, str) and v.strip():
             yield pref.lstrip("."), v

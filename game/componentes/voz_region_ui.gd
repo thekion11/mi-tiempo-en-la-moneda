@@ -67,7 +67,7 @@ static func _fila(a: Dictionary, es_gobernador: bool) -> Control:
 	var rel := roundi(float(a["relacion"]))
 	var animo := String(a["animo"])
 	var col_animo := Tema.bien() if animo == "contento" else (Tema.mal() if animo in ["molesto", "preocupado"] else Tema.TEXTO_SUAVE)
-	t.add_child(Tema.etiqueta(Idioma.t("%s · relación %d de 100") % [String(ANIMOS.get(animo, animo)), rel], 11, col_animo))
+	t.add_child(Tema.etiqueta(Idioma.t("%s · relación %d de 100") % [Idioma.t(String(ANIMOS.get(animo, animo))), rel], 11, col_animo))
 	if String(a.get("temperamento", "")) != "":
 		t.add_child(Tema.etiqueta(Idioma.t("Temperamento: ") + String(a["temperamento"]).to_lower(), 11, Tema.TEXTO_SUAVE))
 	if String(a.get("pide", "")) != "":

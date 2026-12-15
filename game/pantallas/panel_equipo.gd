@@ -13,7 +13,7 @@ static func texto_efecto(ef: Dictionary, factor: float = 1.0) -> String:
 	if String(ef["tipo"]) == "categoria":
 		var pct := roundi(float(ef["mult"]) * 100.0 * factor)
 		return Idioma.t("%s %d %% en cartas de %s") % ["+" if pct >= 0 else "−", absi(pct), BloqueoCarta.nombre_cat(String(ef["categoria"]))]
-	return Idioma.t("%s %s por semana") % [IND.get(String(ef["ind"]), String(ef["ind"])), _num(float(ef["delta"]) * factor)]
+	return Idioma.t("%s %s por semana") % [Idioma.t(String(IND.get(String(ef["ind"]), String(ef["ind"])))), _num(float(ef["delta"]) * factor)]
 
 
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:

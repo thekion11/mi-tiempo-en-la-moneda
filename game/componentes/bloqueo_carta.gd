@@ -7,7 +7,7 @@ const NOMBRES := {"politica": "Política", "educacion": "Educación", "energia":
 
 
 static func nombre_cat(cat: String) -> String:
-	return String(NOMBRES.get(cat, cat.capitalize()))
+	return Idioma.t(String(NOMBRES.get(cat, cat.capitalize())))
 
 
 static func motivo(motor: MotorTurno, carta: Dictionary) -> String:

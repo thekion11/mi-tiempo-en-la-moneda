@@ -116,10 +116,10 @@ func _preparar_arte() -> void:
 func _dibujar_sup() -> void:
 	## Cinta de categoría y gema de PA, sobre la ilustración.
 	var base: Color = COLORES_CATEGORIA.get(String(carta["categoria"]), Tema.PANEL)
-	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
+	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
 	var cinta := Rect2(size.x - 68.0, 9, 62, 16)
 	_sup.draw_style_box(CajasCompartidas.degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
-	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
+	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 	_gema_en(_sup, Vector2(21, 21), 14.0)
 	if nueva:
 		cinta_nueva(_sup, size)
@@ -151,7 +151,7 @@ func _fondo_sin_arte(ci: CanvasItem, arte: Rect2, base: Color) -> void:
 	## se vea vacía o rota (todas las categorías tienen arte: tests/test_claridad.gd lo comprueba).
 	ci.draw_style_box(CajasCompartidas.degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
 	var nom: String = NOMBRES_CAT.get(String(carta.get("categoria", "")), String(carta.get("categoria", "")).to_upper())
-	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), nom, HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
+	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), tr(nom), HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
 
 
 func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
@@ -172,7 +172,7 @@ func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
 	else:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
-	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), texto, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
+	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
 
 
 func _draw() -> void:
@@ -241,17 +241,17 @@ func _pintar(ci: CanvasItem) -> void:
 	var arte := Rect2(5, 5, w - 10, h * 0.50)
 	if _arte == null:
 		_fondo_sin_arte(ci, arte, base)
-	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
+	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
 	if _arte == null:
 		var cinta := Rect2(w - 68.0, 9, 62, 16)
 		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
-		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
+		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 		_gema_en(ci, Vector2(21, 21), 14.0)
 		if nueva:
 			cinta_nueva(ci, size)
 	var tam_tit := 12 if elegida else 11
 	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, tam_tit)
-	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tit[0],
+	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
 	var y := h - 40.0
 	var n := 0
@@ -274,7 +274,7 @@ static func cinta_nueva(ci: CanvasItem, tam: Vector2) -> void:
 	ci.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(Color.BLACK, 0.3))
 	ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 4), r)
 	ci.draw_rect(Rect2(r.position.x, r.position.y, 3.0, r.size.y), Tema.ORO)
-	ci.draw_string(Tema.fuente_texto(800), r.position + Vector2(3, 12.0), "¡Nueva!", HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 3.0, 10, Tema.CREMA)
+	ci.draw_string(Tema.fuente_texto(800), r.position + Vector2(3, 12.0), Idioma.t("¡Nueva!"), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 3.0, 10, Tema.CREMA)
 
 
 static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:

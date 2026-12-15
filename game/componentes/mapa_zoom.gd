@@ -188,6 +188,6 @@ static func rotular(ci: CanvasItem, nombres: Dictionary, ids: Array, zoom: float
 			continue
 		puestos.append(r)
 		ci.draw_style_box(Tema.caja(Color(0.04, 0.13, 0.21, 0.82), 8), r)
-		ci.draw_string(f, r.position + Vector2(6.0, 14.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
+		ci.draw_string(f, r.position + Vector2(6.0, 14.5), Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
 		tocables.append([String(id), Rect2(r.position.x, r.get_center().y - 22.0, maxf(r.size.x, 44.0), 44.0)])
 	return tocables

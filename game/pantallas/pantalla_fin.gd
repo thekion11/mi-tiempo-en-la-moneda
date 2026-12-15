@@ -57,8 +57,8 @@ func eventos_reales() -> Array[Dictionary]:
 func _dato(titulo: String, valor: String) -> Control:
 	var v := FilasUI.col(0)
 	var cifra := Tema.etiqueta(valor, 22, Tema.ORO, true)
-	if valor.replace(".", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
-		Movimiento.contar(cifra, float(valor.replace(".", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
+	if valor.replace(".", "").replace(",", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
+		Movimiento.contar(cifra, float(valor.replace(".", "").replace(",", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
 	v.add_child(cifra)
 	v.add_child(Tema.etiqueta(titulo, 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v)

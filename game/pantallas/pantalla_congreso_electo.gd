@@ -138,7 +138,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) 
 	for i in bloques.size():
 		var par := HBoxContainer.new()
 		par.add_child(Icono.crear("dot", cols[i], 12.0))
-		par.add_child(Tema.etiqueta_corta("%s %d" % [LISTAS[i] if i < LISTAS.size() else "Otra", int(bloques[i])], 11, Tema.TEXTO_SUAVE))
+		par.add_child(Tema.etiqueta_corta("%s %d" % [Idioma.t(String(LISTAS[i])) if i < LISTAS.size() else "Otra", int(bloques[i])], 11, Tema.TEXTO_SUAVE))
 		ley.add_child(par)
 	col.add_child(ley)
 	col.add_child(Tema.etiqueta(texto_mayoria(int(bloques[0]), total), 12, Tema.bien() if int(bloques[0]) >= mayoria(total) else Tema.ORO, false, 600))
@@ -150,13 +150,13 @@ static func detalle_region(f: Dictionary) -> String:
 	var d: Array = f["camara"]
 	var partes: Array = []
 	for i in d.size():
-		partes.append("%s %d" % [LISTAS[i], int(d[i])])
+		partes.append("%s %d" % [Idioma.t(String(LISTAS[i])), int(d[i])])
 	var t := Idioma.t("Tu lista sacó %s de los votos. Diputados (%d): %s.") % [Tema.pct(float(f["voto_lista"])), int(f["total_dip"]), ", ".join(partes)]
 	var s: Array = f["senado"]
 	if bool(f["renovado"]):
 		var ps: Array = []
 		for i in s.size():
-			ps.append("%s %d" % [LISTAS[i], int(s[i])])
+			ps.append("%s %d" % [Idioma.t(String(LISTAS[i])), int(s[i])])
 		t += Idioma.t(" Senado (se renovó, %d): %s.") % [int(f["total_sen"]), ", ".join(ps)]
 	elif not s.is_empty():
 		t += Idioma.t(" Senado: no se votó; conservas %d de %d senadores.") % [int(s[0]), int(f["total_sen"])]

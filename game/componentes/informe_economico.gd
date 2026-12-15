@@ -215,7 +215,7 @@ static func _grafico(serie: Array, f: Dictionary) -> Control:
 		var y := func(x: float) -> float: return h - (x - lo) / (hi - lo) * h
 		g.draw_rect(Rect2(eje, y.call(float(meta["max"])), w, y.call(float(meta["min"])) - y.call(float(meta["max"]))), Color(Tema.bien(), 0.14))
 		for marca in [float(meta["min"]), float(meta["centro"]), float(meta["max"])]:
-			g.draw_string(fuente, Vector2(0, y.call(marca) + 4.0), _num(marca, 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+			g.draw_string(fuente, Vector2(0, y.call(marca) + 4.0), Idioma.t(_num(marca, 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		g.draw_dashed_line(Vector2(eje, y.call(float(meta["centro"]))), Vector2(eje + w, y.call(float(meta["centro"]))), Color(Tema.bien(), 0.75), 1.0, 4.0)
 		var corte := eje + w * 0.72  # a la derecha del corte, la proyección
 		var n := pts.size()

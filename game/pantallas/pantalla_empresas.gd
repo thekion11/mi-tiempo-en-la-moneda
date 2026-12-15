@@ -135,7 +135,7 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	txt.add_theme_constant_override("separation", 2)
 	txt.add_child(Tema.etiqueta(String(e["nombre"]), 13, Tema.TEXTO, false, 600))
-	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [SECTORES.get(String(e["sector"]), String(e["sector"])), "Control total" if String(e["control"]) == "total" else "Participación", int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
+	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), "Control total" if String(e["control"]) == "total" else "Participación", int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
 	txt.add_child(Tema.etiqueta(("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
 	fila.add_child(txt)
 	var ver := Tema.boton_secundario("Ficha", Tema.CREMA, 44)
@@ -152,7 +152,7 @@ static func texto_precio(motor: MotorTurno, e: Dictionary) -> String:
 	if liga == null:
 		return Idioma.t("No está ligada a un precio internacional.")
 	var f: float = motor.mod.empresas.factor(e)
-	var nombre := String(PRECIOS.get(String(liga), String(liga)))
+	var nombre := Idioma.t(String(PRECIOS.get(String(liga), String(liga))))
 	if is_equal_approx(f, 1.0):
 		return Idioma.t("Ligada al precio de %s: hoy sin efecto sobre su resultado base.") % nombre
 	return Idioma.t("Ligada al precio de %s: hoy %s %d %% sobre su resultado base.") % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
@@ -198,7 +198,7 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 	var filas := [
 		["Resultado del año", ("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r)],
 		["Resultado base", usd(motor, float(e["resultado_anual_ilustrativo"]))],
-		["Sector", String(SECTORES.get(String(e["sector"]), String(e["sector"])))],
+		["Sector", Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"]))))],
 		["Control del Estado", Idioma.t("%s, %d %% del capital") % ["Total" if String(e["control"]) == "total" else "Parcial", int(e["participacion_estado"])]],
 		["Ministerio", String(mins.get("cartera", "Sin ministerio relacionado"))],
 		["Dotación", Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],

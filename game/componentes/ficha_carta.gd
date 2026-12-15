@@ -11,7 +11,7 @@ static func impacto(carta: Dictionary, leyes: Dictionary) -> String:
 	var cfg: Dictionary = leyes["impacto_carta"]
 	if pts <= float(cfg["pequeno"]):
 		return Idioma.t("pequeño")
-	return "mediano" if pts <= float(cfg["mediano"]) else "grande"
+	return Idioma.t("mediano") if pts <= float(cfg["mediano"]) else Idioma.t("grande")
 
 
 static func exigencia(carta: Dictionary) -> String:
@@ -137,7 +137,7 @@ static func dato_real(carta: Dictionary) -> String:
 		return Idioma.t("Dato real: %s.") % _s(m["resultado"]).trim_suffix(".")
 	if _s(m.get("tipo")) == "proyecto_publico" and _s(m.get("estado_real")) != "":
 		var mandante := _s(m.get("mandante")).get_slice(";", 0).get_slice(" (", 0)
-		return Idioma.t("Dato real: obra %s%s.%s") % [String(ESTADOS_OBRA.get(_s(m["estado_real"]), _s(m["estado_real"]))),
+		return Idioma.t("Dato real: obra %s%s.%s") % [Idioma.t(String(ESTADOS_OBRA.get(_s(m["estado_real"]), _s(m["estado_real"])))),
 			(Idioma.t(" a cargo de ") + mandante) if mandante != "" else "", fte]
 	return ""
 

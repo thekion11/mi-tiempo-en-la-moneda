@@ -18,7 +18,7 @@ const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": 
 
 
 static func corto(slot: String, cartera: String) -> String:
-	return String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", "")))
+	return Idioma.t(String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", ""))))
 
 
 static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
@@ -27,7 +27,7 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 	for k in ef.keys():
 		var d := float(ef[k])
 		if absf(d) >= 0.005:
-			partes.append("%s %s%s%s" % [String(NOMBRES_IND.get(k, k)), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
+			partes.append("%s %s%s%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
 	return " · ".join(partes)
 
 
@@ -223,7 +223,7 @@ class Candidato extends Button:
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(nombre)
-		var etiqueta_estilo := String(ESTILOS.get(ficha["estilo"], ficha["estilo"])) + (" · en el cargo" if nombrado else "")
+		var etiqueta_estilo := Idioma.t(String(ESTILOS.get(ficha["estilo"], ficha["estilo"]))) + (" · en el cargo" if nombrado else "")
 		var est := Tema.etiqueta_corta(etiqueta_estilo, 10, Tema.ORO, false, 600)
 		est.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(est)
@@ -238,7 +238,7 @@ class Candidato extends Button:
 		var afin := float(ficha["afinidad"])
 		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
 		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
-		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
+		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + Idioma.t(String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"]))) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
 		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		fila.add_child(v)

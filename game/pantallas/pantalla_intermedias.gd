@@ -221,7 +221,7 @@ static func _fila(regiones: Array, r: Dictionary, vuelta: int) -> Control:
 	barra.resized.connect(func() -> void: marca.position = Vector2(barra.size.x * meta / 100.0 - 1.0, -2.0))
 	caja.add_child(barra)
 	var alc := "" if vuelta == 2 else Idioma.t(" · %d de %d alcaldías") % [int(r["alcaldias_oficialismo"]), int(r["alcaldias_total"])]
-	caja.add_child(Tema.etiqueta_corta("%s%s" % [String(ETIQUETA.get(g, g)), alc], 10, Tema.TEXTO_SUAVE))
+	caja.add_child(Tema.etiqueta_corta("%s%s" % [Idioma.t(String(ETIQUETA.get(g, g))), alc], 10, Tema.TEXTO_SUAVE))
 	return caja
 
 

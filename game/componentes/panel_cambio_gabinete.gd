@@ -50,7 +50,7 @@ static func _aviso_crisis(col: VBoxContainer, motor: MotorTurno) -> void:
 	v.add_child(Tema.etiqueta("CRISIS DE GABINETE", 11, Tema.ORO, true))
 	var n := maxi(1, cg.semanas_restantes())
 	var t := Tema.etiqueta(Idioma.t("Te piden caras nuevas %s. Tienes %s para hacer un cambio; si no, la coalición te pasará la cuenta. Con crisis, el cambio sube la aprobación.") % [
-		String(MOTIVOS.get(String(cr["motivo"]), "")), Tema.cuantos(n, "semana", "semanas")], 12, Tema.TEXTO)
+		Idioma.t(String(MOTIVOS.get(String(cr["motivo"]), ""))), Tema.cuantos(n, "semana", "semanas")], 12, Tema.TEXTO)
 	v.add_child(t)
 	col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ROJO))
 
@@ -192,7 +192,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 	var dv := FilasUI.col(2)
 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dv.add_child(Tema.etiqueta(String(d["nombre"]), 13, Tema.TEXTO, true))
-	var origen := "Figura conocida" if bool(d["elenco"]) else String(ESTILOS.get(String(d["estilo"]), "Candidato"))
+	var origen := "Figura conocida" if bool(d["elenco"]) else Idioma.t(String(ESTILOS.get(String(d["estilo"]), "Candidato")))
 	dv.add_child(Tema.etiqueta(origen, 11, Tema.ORO, false, 600))
 	dv.add_child(Tema.etiqueta(String(d["publico"]), 11, Tema.TEXTO_SUAVE))
 	cabeza.add_child(dv)
@@ -218,7 +218,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 		for p in EntrevistasGabinete.PREGUNTAS:
 			if hechas.has(p):
 				continue
-			var bp := Tema.boton_secundario(String(ETIQUETAS[p]), Tema.CREMA, 44)
+			var bp := Tema.boton_secundario(Idioma.t(String(ETIQUETAS[p])), Tema.CREMA, 44)
 			bp.name = "Preguntar_%s_%s" % [id, p]
 			bp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bp.custom_minimum_size.x = 0.0

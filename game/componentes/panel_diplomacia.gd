@@ -10,7 +10,7 @@ const POSTURAS := [["favor", "A favor"], ["abstencion", "Abstención"], ["contra
 
 
 static func texto_estado(o: Dictionary, estado: String) -> String:
-	var t := String(ESTADOS.get(estado, estado))
+	var t := Idioma.t(String(ESTADOS.get(estado, estado)))
 	return Idioma.t("%s desde %d") % [t, int(o["desde"])] if o["desde"] != null and estado == String(o["estado_chile"]) else t
 
 
@@ -122,7 +122,7 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 			var g: Dictionary = cfg["gestion_grupo"]
 			for grupo in GRUPOS.keys():
 				var hechas := int(v["apoyo"].get(grupo, 0))
-				col.add_child(_accion(Idioma.t("%s · %d de %d gestiones\nCuesta %s de capital y suma apoyo en todo el grupo.") % [String(GRUPOS[grupo]), hechas, int(g["max_por_grupo"]), Tema.dec(float(g["costo_capital"]))], "gestion:" + String(grupo), bool(dip.verificar_gestion(String(grupo))["ok"]), func() -> void: avisar.call("gestion", dip.actuar("gestion", String(grupo)))))
+				col.add_child(_accion(Idioma.t("%s · %d de %d gestiones\nCuesta %s de capital y suma apoyo en todo el grupo.") % [Idioma.t(String(GRUPOS[grupo])), hechas, int(g["max_por_grupo"]), Tema.dec(float(g["costo_capital"]))], "gestion:" + String(grupo), bool(dip.verificar_gestion(String(grupo))["ok"]), func() -> void: avisar.call("gestion", dip.actuar("gestion", String(grupo)))))
 			col.add_child(_accion("Ir a la votación de la Asamblea General", "votacion", gobierno and s == 0, func() -> void: avisar.call("votacion", dip.actuar("votacion")), 48.0))
 		"asiento":
 			estado.text = Idioma.t("Chile es miembro no permanente del Consejo: le quedan %s.") % Tema.cuantos(int(v["semanas_asiento"]), "semana", "semanas")

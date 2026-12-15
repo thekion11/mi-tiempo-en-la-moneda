@@ -209,7 +209,7 @@ static func _rotulos(ci: CanvasItem, c: Dictionary, tam: Vector2, zoom: float, p
 			var o := Vector2(p.x + desp.x, p.y + desp.y + 3.5)
 			ci.draw_rect(caja, Color(0.98, 0.97, 0.93, 0.82))  # fondo suave: el nombre se lee aunque pase una línea por detrás
 			ci.draw_string_outline(f, o, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0.98, 0.97, 0.93, 0.9))
-			ci.draw_string(f, o, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
+			ci.draw_string(f, o, Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
 			break
 	# fichas con el número de la línea en los terminales y flechas donde la línea sigue fuera del mapa
 	var fb := Tema.fuente_titulo()
@@ -234,7 +234,7 @@ static func _rotulos(ci: CanvasItem, c: Dictionary, tam: Vector2, zoom: float, p
 			else:
 				ci.draw_circle(p2, 10.0, Color.WHITE)
 				ci.draw_circle(p2, 8.4, l["color"])
-				ci.draw_string(fb, p2 + Vector2(-8, 4.2), UrbanoBase.nombre_corto(String(l["id"])), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, tinta)
+				ci.draw_string(fb, p2 + Vector2(-8, 4.2), Idioma.t(UrbanoBase.nombre_corto(String(l["id"]))), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, tinta)
 
 
 static func linea_en(pos_local: Vector2, tam: Vector2, margen: Vector2, propias: Array, umbral: float = 14.0) -> String:
