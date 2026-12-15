@@ -32,7 +32,7 @@ static func texto_resultado(motor: MotorTurno, accion: String, r: Dictionary) ->
 
 
 static func _accion(texto: String, meta: String, activo: bool, al_tocar: Callable, alto: float = 52.0) -> Button:
-	var b := Tema.boton(texto, Color("#0F3150"), Tema.TEXTO, 12, alto)
+	var b := Tema.boton(texto, FilasUI.HONDO, Tema.TEXTO, 12, alto)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.set_meta("accion", meta)
 	b.disabled = not activo

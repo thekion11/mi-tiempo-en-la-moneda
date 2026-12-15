@@ -124,7 +124,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var ancho_nombre := (Disposicion.lienzo().x - 40.0) / (2.0 if Disposicion.activa() else 1.0) - 72.0  # fila menos márgenes y la cifra de la derecha
 	for p in lista:
 		var rel := float(p["relacion"])
-		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
+		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
 		b.set_meta("pais", String(p["iso"]))
 		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -167,7 +167,7 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(FilasUI.titulo("Visita de Estado"))
 	for o in motor.catalogo_leyes["mundo"]["visita"]["objetivos"]:
 		var v := mundo.verificar_visita(iso, String(o["id"]))
-		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s %s") % [String(o["nombre"]), roundi(100.0 * mundo.prob_exito(iso, String(o["id"]))), String(o["descripcion"]), PanelRedes.texto_efectos(o["exito"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s %s") % [String(o["nombre"]), roundi(100.0 * mundo.prob_exito(iso, String(o["id"]))), String(o["descripcion"]), PanelRedes.texto_efectos(o["exito"])], FilasUI.HONDO, Tema.TEXTO, 12, 64)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("objetivo", String(o["id"]))
 		b.disabled = not bool(v["ok"])

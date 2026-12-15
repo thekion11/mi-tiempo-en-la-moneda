@@ -56,7 +56,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			var id := String(i["id"])
 			var abierta: bool = String(sel["abierta"]) == id
 			var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
-			var b := FilasUI.fila_boton([[_corto(Idioma.t(String(i["nombre"]))), 13, Tema.TEXTO, true], ["%s%s" % [Idioma.t(String(i["cabeza"])), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
+			var b := FilasUI.fila_boton([[_corto(Idioma.t(String(i["nombre"]))), 13, Tema.TEXTO, true], ["%s%s" % [Idioma.t(String(i["cabeza"])), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], FilasUI.HONDO if not abierta else Tema.PANEL, 52.0)
 			b.set_meta("institucion", id)
 			b.pressed.connect(func() -> void:
 				sel["abierta"] = "" if abierta else id
@@ -92,7 +92,7 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 		if bool(r["vigente"]):
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("Vigente: %s") % Idioma.t(String(r["nombre"])), 12, Tema.bien(), false, 600))
 			continue
-		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [Idioma.t(String(r["nombre"])), Idioma.t(String(r["descripcion"])), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
+		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [Idioma.t(String(r["nombre"])), Idioma.t(String(r["descripcion"])), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], FilasUI.HONDO, Tema.TEXTO, 12, 84)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("reforma", String(r["id"]))
 		b.disabled = not bool(inst.verificar(String(r["id"]))["ok"])

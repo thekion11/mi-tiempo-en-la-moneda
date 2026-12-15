@@ -38,7 +38,7 @@ static func crear(motor: MotorTurno) -> Control:
 	g.hasta = motor.eventos.semana_abs()
 	g.desfase = motor.eventos.semana_abs() - motor.estado.turno_actual  # el eje dice la semana del mandato, como la cabecera
 	g.custom_minimum_size = Vector2(0, 190)
-	col.add_child(FilasUI.tarjeta(g, Color("#0F3150")))
+	col.add_child(FilasUI.tarjeta(g, FilasUI.HONDO))
 	var leyenda := HFlowContainer.new()
 	leyenda.add_theme_constant_override("h_separation", 12)
 	for i in range(lista.size()):

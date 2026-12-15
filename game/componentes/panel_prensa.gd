@@ -175,7 +175,7 @@ static func _columna(motor: MotorTurno, c: Dictionary) -> Control:
 	var autor := String(motor.mod.profundidad.ficha(String(c["autor"])).get("nombre", ""))
 	v.add_child(Tema.etiqueta(Idioma.t("Por %s, en %s") % [autor, TextosPrensa.nombre_medio(String(c["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
 	v.add_child(Tema.etiqueta(String(tx["cuerpo"]), 13, Tema.TEXTO))
-	return FilasUI.tarjeta(v, Color("#0F3150"), Color(Tema.ORO, 0.5))
+	return FilasUI.tarjeta(v, FilasUI.HONDO, Color(Tema.ORO, 0.5))
 
 
 static func _chip(texto: String, color: Color, sobre_claro: bool) -> Control:

@@ -53,7 +53,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 100  # por encima de las capas de la pantalla del día, que dibujaban encima del fondo
 	var fondo := ColorRect.new()
-	fondo.color = Color(0.03, 0.09, 0.15, 1.0)  # opaco: con 0,97 se leía la pantalla de abajo entre las filas
+	fondo.color = Tema.OCEANO  # opaco: con 0,97 se leía la pantalla de abajo entre las filas
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	var mc := MarginContainer.new()

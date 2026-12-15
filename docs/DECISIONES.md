@@ -1426,3 +1426,9 @@ Citas del dueño (12-dic-2026, con la imagen de estilo `ejemplo_estilo_devblog2.
 - `game/audio/LEEME.txt` explica cómo se genera todo y que es provisorio hasta tener compositor.
 
 **Prueba:** `tests/test_banda_sonora.gd` (archivos y duración, cada etapa y capa elige su tema, motor real con sala de crisis y plebiscito, lectura sin cambios en el estado, avisos una sola vez, toque de botón, costo). Lectura por refresco ≈ 5 µs; el tiempo por semana del motor no cambia (no se toca `sim/`).
+## FC. Estilo visual parejo para postular al Fondo Audiovisual (15-dic-2026)
+
+Punto 6 de la lista `06-cambios-al-juego-para-postular.md` («Estilo visual parejo: revisar que todas las pantallas usen la misma paleta, tipografía e ilustración vectorial; anotar las que desentonan»). Reabre §EJ solo para esa lista; citas del dueño: «puedes revisar a los ganadores del fondo al fomento audiovisual para ver que nos falta para estar al nivel de los ganadores ya que queremos ganar» y «cuando las revises, comparas y pues haces las mejoras necesarias».
+
+Solo presentación (sin cambios en `sim/` ni `data/`, huella igual, paleta congelada intacta): tokens `FilasUI.HONDO` (el `#0F3150` que estaba escrito a mano 33 veces) y `FilasUI.TAM_TITULO_PANTALLA` (22), fondo océano en Ajustes, Desafío y consola de trucos, un solo botón rojo en el Desafío, `Tema.bien()/mal()` en las pantallas nuevas (daltonismo), jefes de institución en tarjetas y pie de la imagen para compartir que ya no se pisa en inglés. Revisión completa, capturas y lo que queda (con su porqué) en `docs/ESTILO_VISUAL.md`; vigila `tests/test_estilo_parejo.gd`.
+

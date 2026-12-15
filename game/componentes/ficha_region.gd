@@ -83,7 +83,7 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
 	var pie := FilasUI.col(6)  # los botones quedan fijos al pie: la sección de voces regionales alarga la ficha y se desplaza
 	if al_nacion.is_valid():
-		var nac := Tema.boton("Ver todo el país", Color("#0F3150"), Tema.TEXTO, 13, 48)
+		var nac := Tema.boton("Ver todo el país", FilasUI.HONDO, Tema.TEXTO, 13, 48)
 		nac.pressed.connect(func() -> void:
 			queue_free()
 			al_nacion.call())

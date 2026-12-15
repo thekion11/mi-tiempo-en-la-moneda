@@ -29,7 +29,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	elif abierta:
 		col.add_child(Tema.etiqueta("Elige el estilo de la directiva central (una vez):", 12, Tema.TEXTO))
 		for k in dirs:
-			var b := Tema.boton("%s · %s" % [String(dirs[k]["nombre"]), String(dirs[k]["detalle"])], Color("#0F3150"), Tema.TEXTO, 12, 48)
+			var b := Tema.boton("%s · %s" % [String(dirs[k]["nombre"]), String(dirs[k]["detalle"])], FilasUI.HONDO, Tema.TEXTO, 12, 48)
 			b.name = "Directiva_" + String(k)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.pressed.connect(func() -> void: hacer.call("directiva", "", String(k), Idioma.t("Elegiste la %s.") % String(dirs[k]["nombre"]).to_lower()))
@@ -57,7 +57,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		if abierta:
 			for par in [["local", Idioma.t("Local")], ["nacional", Idioma.t("Rostro")], ["dirigente", Idioma.t("Dirig.")]]:
 				var tipo := String(par[0])
-				var b := Tema.boton(String(par[1]), Tema.ORO if actual == tipo else Color("#0F3150"), Tema.TINTA if actual == tipo else Tema.TEXTO, 12, 44)
+				var b := Tema.boton(String(par[1]), Tema.ORO if actual == tipo else FilasUI.HONDO, Tema.TINTA if actual == tipo else Tema.TEXTO, 12, 44)
 				b.custom_minimum_size.x = 62
 				b.disabled = actual == tipo
 				b.pressed.connect(func() -> void: hacer.call("figura", id, tipo, Idioma.t("%s encabeza la lista de %s.") % [String(figs[tipo]["nombre"]), String(nombres.get(id, id))]))

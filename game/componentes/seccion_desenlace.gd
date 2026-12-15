@@ -90,7 +90,7 @@ static func logros(motor: MotorTurno, nuevos: Dictionary) -> Control:
 static func _chip(nombre: String, nuevo: bool) -> Control:
 	var p := PanelContainer.new()
 	p.name = "Logro"
-	p.add_theme_stylebox_override("panel", Tema.caja(Color("#0F3150") if nuevo else Tema.PANEL, 12, Tema.ORO if nuevo else Color(0, 0, 0, 0), 1))
+	p.add_theme_stylebox_override("panel", Tema.caja(FilasUI.HONDO if nuevo else Tema.PANEL, 12, Tema.ORO if nuevo else Color(0, 0, 0, 0), 1))
 	var l := Tema.etiqueta_corta((Idioma.t("Nuevo · ") if nuevo else "") + nombre, 12, Tema.ORO if nuevo else Tema.TEXTO, nuevo)
 	p.add_child(l)
 	return p

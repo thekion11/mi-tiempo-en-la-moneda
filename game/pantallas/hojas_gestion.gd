@@ -80,7 +80,7 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	var migas := Migas.crear(titulos[cual][0])  # #17: «Gobierno › Mundo › América › Perú» (PanelMundo agrega lo suyo)
 	capa.set_meta("migas", migas)
 	tit.add_child(migas)
-	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), 22, Tema.TEXTO, true))
+	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
 	volver.name = "BotonVolverHoja"
