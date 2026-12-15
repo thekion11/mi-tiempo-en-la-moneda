@@ -20,6 +20,7 @@ plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 | Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
 | Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
 | Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
+| Mazo y mano + aprobación regional (`NucleoMazo`, `NucleoRegiones`; rama `r10-cartas`), instrucciones por semana, callgrind | 9,01 M (con prensa y tendencia en C++) | 8,62 M | **−4,3 %** (−0,39 M) |
 
 Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
 `NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
@@ -33,6 +34,15 @@ con GDScript, la misma proporción daría ≈1,37, apenas bajo el tope de 1,4; e
 el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué portar un módulo no basta`). Siguientes candidatos, en orden, en
 `docs/NATIVO.md › Próximos candidatos`. En la plantilla *release* la reproducción completa de 12 partidas varió ±5 % entre corridas (1,73 a
 1,88 ms por semana con y sin la extensión), más que lo que ahorra la prensa (~0,11 ms): para comparar, usar callgrind o la medición por parte.
+
+**Cartas (rama `r10-cartas`).** Antes de portar se midió con callgrind envolviendo cada función de GDScript en un llamado nativo
+(instrucciones exactas por función, sin el ruido del reloj): jugar una carta cuesta ~415 mil instrucciones (~4,5 cartas y ~1,86 M por
+semana) y votar los proyectos ~0,32 M por semana, repartidas en ~25 funciones. Se portaron las dos piezas concentradas: el mazo
+(robar, revisar la mano, descartar: ~0,4 M por semana en GDScript contando lo que sigue en GDScript, como reponer el mazo con el
+RNG; ~0,18 M menos en C++) y el recorrido de la aprobación por región (~31 mil instrucciones por llamada en GDScript, ~11 llamadas por
+semana entre cartas, eventos y decisiones; en C++ queda el costo de cruzar: ~0,21 M menos). Total: 3 partidas reproducidas (524 semanas) 4,723 G → 4,518 G
+instrucciones (todo en GDScript: 5,222 G). A ~4,6 mil instrucciones por µs (este equipo, editor) son ~85 µs menos por semana; el reloj no lo
+distingue aquí (el equipo compartido varió ±10 % entre corridas: `test_rendimiento` dio 2,02 y 2,03 ms con carga 3 en 4 núcleos).
 
 Para medir con y sin la extensión: `SIM_SIN_NATIVO=1 godot --headless --path . -s tests/test_rendimiento.gd` (sin) y la misma orden sin
 la variable (con; requiere `bash tools/nativo/compilar.sh linux template_debug`).

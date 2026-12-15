@@ -16,6 +16,8 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `nativo/src/aritmetica.h` | `clampf`, `minf`, `absf`, `snappedf`, `posmod` y FNV-1a idénticos a los de GDScript / `sim/huella.gd` |
 | `nativo/src/nucleo_prensa.*` | Clase `NucleoPrensa`: prensa y encuestas (primer núcleo portado) |
 | `nativo/src/nucleo_tendencia.*` | Clase `NucleoTendencia`: tendencia del día de las redes (segundo núcleo, mismo patrón) |
+| `nativo/src/nucleo_mazo.*` | Clase `NucleoMazo`: robar, revisar la mano y descartar al cerrar la semana (`sim/mazo_nativo.gd` le responde lo que vive en otros módulos) |
+| `nativo/src/nucleo_regiones.*` | Clase `NucleoRegiones`: recorridos de la aprobación por región (`Regiones.aplicar_delta` y `revertir`) |
 | `nativo/nucleo.gdextension.plantilla` | Se copia a `nativo/nucleo.gdextension` solo cuando se compila alguna biblioteca |
 | `sim/nativo.gd` | `Nativo.disponible(clase)` / `Nativo.crear(clase)`: se decide una vez por proceso |
 | `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas, tendencia e indicadores iguales byte a byte cada semana |
@@ -129,7 +131,8 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 | Voces regionales (`sim/voz_regional*.gd`) | ~55 | Pase cada pocas semanas; mucho texto (bancos) que conviene dejar en GDScript |
 | Personajes con profundidad (`hechos_personajes.gd`, `deriva_personajes.gd`) | ~150 | Lee el registro, pero llama a `salida()`, `hechos()`, arcos y gabinete: hay que devolver una lista de hechos y aplicarlos en GDScript |
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |
-| Cartas jugadas (`motor_cartas.gd`, `motor_mazo.gd`) | ~300 | El más caro, pero toca efectos, economía, ministros y la mano: requiere portar el modelo de efectos completo |
+| ~~Mazo y mano~~ (`motor_mazo.gd`) y ~~aprobación regional~~ (`regiones.gd`) | ~0,4 M + ~0,35 M instr. | **Hecho** (`NucleoMazo`, `NucleoRegiones`): −0,39 M instrucciones por semana |
+| Resto de jugar una carta (`motor_cartas.gd`) | ~1,4 M instr. | Repartido: relación con actores (~53 mil instr. por consulta), `MotorGabinete.titular` (~13 mil), registro de acciones (~9 mil por acción, ~13 por semana), economía (~19 mil por carta), `fichas.de` (~12 mil). Portarlo exige mantener en C++ el estado caliente (indicadores, gabinete, relaciones) en vez de leer diccionarios con clave de texto |
 | Eventos de la semana (`motor_eventos.procesar_semana`) | ~240 | Es un orquestador de ~15 módulos: se porta módulo por módulo, no como una pieza |
 
 ## Por qué portar un módulo no basta para llegar a 1 ms

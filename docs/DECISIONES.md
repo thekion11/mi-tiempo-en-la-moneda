@@ -1500,3 +1500,24 @@ pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de 
   con la ruta GDScript** (necesitaría las plantillas web con soporte de extensiones, distintas de las que se suben a itch.io); el preset
   «Web» excluye `nativo/*` y su exportación queda igual que antes.
 - **Patrón para portar los demás módulos en paralelo:** `docs/NATIVO.md`.
+
+## R10-cartas. Jugar cartas: mazo y aprobación regional en C++ (ronda 10, rama `r10-cartas`, 15-dic-2026)
+
+Mismo encargo del dueño que §R10-CPP («Reescribir en C++», 15-dic-2026; «aligera, optimiza mediante codigo hasta que baje de los 1 ms»,
+14-dic-2026). Sin mecánicas ni datos nuevos: pruebas de oro y `test_determinismo` iguales con y sin la extensión, sin regenerar.
+
+- **Qué se midió antes de portar** (callgrind con cada función envuelta en un llamado nativo, 3 partidas reproducidas): jugar cartas
+  cuesta ~1,86 M instrucciones por semana (~20 % de la semana) y votar los proyectos ~0,32 M, pero repartidas en ~25 funciones de
+  ~10 módulos (efectos, economía, gabinete, coalición, registro, legal). Lo concentrado y portable con resultado idéntico eran dos piezas:
+  el **mazo y la mano** (robar, revisar la mano al empezar la semana y tras cada carta, descartar al cerrar; ~0,4 M) y el **recorrido de
+  la aprobación por región** (`Regiones.aplicar_delta`, ~11 veces por semana a ~31 mil instrucciones cada una, no solo por cartas: también
+  eventos y decisiones; y `Regiones.revertir`).
+- **`NucleoMazo`** (`nativo/src/nucleo_mazo.*`, `sim/mazo_nativo.gd`): `MotorMazo.robar`, `refiltrar_mano` y `descartar_fin_semana`, con la
+  disponibilidad de `DisponibilidadMazo`. Lo que vive en otros módulos (categorías del gabinete, año, cartas sueltas, reponer el mazo con
+  el RNG de la partida, empresas, costo fiscal) se le pide a GDScript con las mismas llamadas de la ruta GDScript.
+- **`NucleoRegiones`** (`nativo/src/nucleo_regiones.*`): los dos recorridos por región en double y en el mismo orden; el estado sigue en
+  `Regiones`.
+- **Cuánto bajó:** de 9,01 M a 8,62 M instrucciones por semana (−4,3 %; callgrind, 3 partidas); detalle en `docs/RENDIMIENTO.md`.
+- **No se portó (y por qué):** el resto de jugar una carta es una cadena de lecturas de diccionarios del estado repartida en módulos de
+  otros dueños (relación con los actores, titular del gabinete, registro de acciones, economía, coalición); en C++ cada una de esas
+  lecturas cuesta casi lo mismo que en GDScript. Propuesta de diseño en `docs/NATIVO.md › Próximos candidatos`.
