@@ -141,6 +141,21 @@
 - `static paso(k: float, n: int) -> float` — Fracción que avanza en `n` semanas una deriva semanal de fracción `k`.
 - `pase(_m: MotorTurno, n: int) -> void` — Pase de `n` semanas sobre todo el elenco (derivas semanales compuestas en n semanas) y los hechos cotidianos acumulados.
 
+## `DesafioSemanal` (`sim/desafio_semanal.gd`)
+
+- `static dias_civiles(y: int, m: int, d: int) -> int` — Días desde el 1-ene-1970 de una fecha del calendario gregoriano (algoritmo de H. Hinnant; vale para años negativos).
+- `static fecha_civil(dias: int) -> Vector3i` — Inversa de `dias_civiles`: (año, mes, día) del día número `dias` desde el 1-ene-1970.
+- `static semana_iso(y: int, m: int, d: int) -> Dictionary` — Semana ISO 8601 de una fecha: {anio, semana, clave «2026-W51», lunes y domingo «AAAA-MM-DD»}. La semana es de lunes a
+- `static semana_de_hoy() -> Dictionary` — Semana ISO de la fecha UTC del sistema: la misma en todo el mundo durante la semana (el cambio es el lunes a las 00:00 UTC).
+- `static fnv32(s: String) -> int` — FNV-1a de 32 bits sobre los bytes UTF-8: igual en todas las plataformas y versiones (no depende de String.hash()).
+- `static semilla(clave: String) -> int` — Semilla de la partida del desafío de la semana `clave` (en el rango de las semillas normales: menos de 2.000.000.000).
+- `static condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary` — Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
+- `static partido(cond: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
+- `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
+- `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
+- `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
+- `static texto_rango(info: Dictionary) -> String` — «del 14 al 20 de diciembre de 2026» (o «del 28 de diciembre de 2026 al 3 de enero de 2027») para una semana de `semana_iso`.
+
 ## `Desenlaces` (`sim/desenlaces.gd`)
 
 - `static textos() -> Dictionary` — Textos de data/desenlaces.json ({} si falta): finales, hechos, personas, legado, destinos y logros.

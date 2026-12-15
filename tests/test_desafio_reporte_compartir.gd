@@ -221,6 +221,17 @@ func _pantallas(datos: Dictionary) -> void:
 		var hoy := DesafioSemanal.semana_de_hoy()
 		_check(recibido.size() == 1 and int(recibido[0][1]) == DesafioSemanal.semilla(hoy["clave"]) and recibido[0][0]["desafio"]["semana"] == hoy["clave"], "«Jugar el desafío» entrega el partido y la semilla de esta semana")
 	menu.queue_free()
+	var main: Node = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_ULTIMA))
+	var cond := DesafioSemanal.condiciones("2026-W51", datos["leyes"], datos["regiones"], datos["ideologia"])
+	(main._pantalla as PantallaMenu).desafio.emit(DesafioSemanal.partido(cond, datos), int(cond["semilla"]))
+	await process_frame
+	_check(main.motor != null and main.motor.estado.semilla == int(cond["semilla"]) and main.motor.estado.partido.has("desafio"), "el menú arranca la partida del desafío con la semilla de la semana")
+	_check(not FileAccess.file_exists(main.RUTA_ULTIMA), "el desafío no pasa a ser la configuración de «Partida rápida»")
+	main.queue_free()
+	await process_frame
 	var aj := PantallaAjustes.new()
 	root.add_child(aj)
 	await process_frame

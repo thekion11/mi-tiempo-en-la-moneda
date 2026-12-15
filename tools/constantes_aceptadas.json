@@ -7,11 +7,31 @@
   "version_guardado": "19 en validar_guardado.gd: versión del formato del guardado (entrada reingresar, §EW); 18: semana del partido y cargos, §ER); 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
   "oposicion": "-1000 en motor_oposicion.gd: «nunca» para la semana de la última mesa (no es balance)",
   "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance",
-  "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)"
+  "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)",
+  "desafio_semanal": "desafio_semanal.gd (15-dic-2026): constantes del calendario gregoriano para la semana ISO (algoritmo days_from_civil de H. Hinnant: 400, 399, 146096, 146097, 36524, 1460, 365, 153, 719468, -3, 9, 10, 6), FNV-1a de 32 bits (2166136261, 16777619) y el tope de 2.000.000.000 de las semillas de main.gd; no son balance"
  },
  "aceptadas": {
   "datos.gd": [
    "64"
+  ],
+  "desafio_semanal.gd": [
+   "-3",
+   "-9",
+   "10",
+   "1460",
+   "146096",
+   "146097",
+   "153",
+   "16777619",
+   "2000000000",
+   "2166136261",
+   "365",
+   "36524",
+   "399",
+   "400",
+   "6",
+   "719468",
+   "9"
   ],
   "director_eventos.gd": [
    "52",
