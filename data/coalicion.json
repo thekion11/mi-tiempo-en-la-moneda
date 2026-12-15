@@ -29,7 +29,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "biobio",
+    "lider": {
+      "id": "jb_laborismo_austral",
+      "nombre": "Hernán Quilodrán Soto",
+      "retrato": {
+        "fem": false,
+        "pelo": "entradas canoso",
+        "edad": "mayor",
+        "barba": "bigote",
+        "forma": "cuadrada"
+      }
+    }
   },
   {
     "id": "convergencia_progresista",
@@ -61,7 +73,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "metropolitana",
+    "lider": {
+      "id": "jb_convergencia_progresista",
+      "nombre": "Valentina Ossandón Ríos",
+      "retrato": {
+        "fem": true,
+        "pelo": "melena castaño",
+        "edad": "adulta",
+        "lentes": "rectos",
+        "forma": "ovalada"
+      }
+    }
   },
   {
     "id": "comunidad_solidaria",
@@ -93,7 +117,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "maule",
+    "lider": {
+      "id": "jb_comunidad_solidaria",
+      "nombre": "Ricardo Fuentealba Leiva",
+      "retrato": {
+        "fem": false,
+        "pelo": "raya gris",
+        "edad": "mayor",
+        "lentes": "medialuna",
+        "forma": "redonda"
+      }
+    }
   },
   {
     "id": "frente_obrero_popular",
@@ -125,7 +161,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "antofagasta",
+    "lider": {
+      "id": "jb_frente_obrero_popular",
+      "nombre": "Marisol Catalán Huenchumil",
+      "retrato": {
+        "fem": true,
+        "pelo": "cola negro",
+        "edad": "adulta",
+        "forma": "redonda"
+      }
+    }
   },
   {
     "id": "horizonte_comun",
@@ -157,7 +204,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "valparaiso",
+    "lider": {
+      "id": "jb_horizonte_comun",
+      "nombre": "Tomás Aravena Cid",
+      "retrato": {
+        "fem": false,
+        "pelo": "despeinado castaño",
+        "edad": "joven",
+        "barba": "sombra",
+        "forma": "alargada"
+      }
+    }
   },
   {
     "id": "sociedad_abierta",
@@ -188,7 +247,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "metropolitana",
+    "lider": {
+      "id": "jb_sociedad_abierta",
+      "nombre": "Paula Retamal Vidal",
+      "retrato": {
+        "fem": true,
+        "pelo": "pixie claro",
+        "edad": "joven",
+        "forma": "corazon"
+      }
+    }
   },
   {
     "id": "liga_laica",
@@ -219,7 +289,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "valparaiso",
+    "lider": {
+      "id": "jb_liga_laica",
+      "nombre": "Esteban Mardones Toro",
+      "retrato": {
+        "fem": false,
+        "pelo": "calvo",
+        "edad": "mayor",
+        "barba": "candado",
+        "forma": "mofletuda"
+      }
+    }
   },
   {
     "id": "territorios_verdes",
@@ -251,7 +333,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "araucania",
+    "lider": {
+      "id": "jb_territorios_verdes",
+      "nombre": "Ayelén Painequeo Rivas",
+      "retrato": {
+        "fem": true,
+        "pelo": "largo negro",
+        "edad": "joven",
+        "forma": "ovalada"
+      }
+    }
   },
   {
     "id": "compromiso_civico",
@@ -283,7 +376,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "metropolitana",
+    "lider": {
+      "id": "jb_compromiso_civico",
+      "nombre": "Francisco Larraín Ugarte",
+      "retrato": {
+        "fem": false,
+        "pelo": "atras castaño",
+        "edad": "adulto",
+        "forma": "alargada"
+      }
+    }
   },
   {
     "id": "gremio_solidario",
@@ -315,7 +419,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "ohiggins",
+    "lider": {
+      "id": "jb_gremio_solidario",
+      "nombre": "Isidora Echeverría Prat",
+      "retrato": {
+        "fem": true,
+        "pelo": "ondulado rubio",
+        "edad": "adulta",
+        "forma": "ovalada"
+      }
+    }
   },
   {
     "id": "vanguardia_civica",
@@ -347,7 +462,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "nuble",
+    "lider": {
+      "id": "jb_vanguardia_civica",
+      "nombre": "Matías Undurraga Sanhueza",
+      "retrato": {
+        "fem": false,
+        "pelo": "copete claro",
+        "edad": "joven",
+        "forma": "cuadrada"
+      }
+    }
   },
   {
     "id": "frente_tradicion",
@@ -381,7 +507,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "maule",
+    "lider": {
+      "id": "jb_frente_tradicion",
+      "nombre": "Gloria Bascuñán Errázuriz",
+      "retrato": {
+        "fem": true,
+        "pelo": "tomate canoso",
+        "edad": "mayor",
+        "lentes": "redondos",
+        "forma": "redonda"
+      }
+    }
   },
   {
     "id": "liga_libertad",
@@ -413,7 +551,19 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "magallanes",
+    "lider": {
+      "id": "jb_liga_libertad",
+      "nombre": "Gaspar Rencoret Lira",
+      "retrato": {
+        "fem": false,
+        "pelo": "corto negro",
+        "edad": "adulto",
+        "barba": "barba",
+        "forma": "cuadrada"
+      }
+    }
   },
   {
     "id": "plataforma_voz",
@@ -445,7 +595,18 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "loslagos",
+    "lider": {
+      "id": "jb_plataforma_voz",
+      "nombre": "Camila Barrientos Oyarzún",
+      "retrato": {
+        "fem": true,
+        "pelo": "flequillo castaño",
+        "edad": "joven",
+        "forma": "corazon"
+      }
+    }
   },
   {
     "id": "concilio_familia",
@@ -477,6 +638,17 @@
     ],
     "fuente": "fuentes.json#ficticio_2026",
     "cifras_ilustrativas": true,
-    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales)."
+    "nota_escanos": "Partido ficticio; escaños ilustrativos (peso de juego, no datos oficiales).",
+    "region_fuerte": "biobio",
+    "lider": {
+      "id": "jb_concilio_familia",
+      "nombre": "Josefina Ahumada Bravo",
+      "retrato": {
+        "fem": true,
+        "pelo": "rizado_largo castaño",
+        "edad": "adulta",
+        "forma": "ovalada"
+      }
+    }
   }
 ]

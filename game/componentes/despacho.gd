@@ -120,6 +120,7 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 		"congreso":
 			var ag := motor.agenda.estado_agenda()
 			out.append("Tienes %d %s en trámite." % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes"] + (" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras." if int(ag["maximo"]) < 0 else " Sin mayoría propia puedes tener hasta %d a la vez." % int(ag["maximo"])))
+			out.append_array(frases_bancadas(motor))
 		"redes":
 			out.append("Hay %d publicaciones nuevas sobre el gobierno. %s" % [motor.redes.muro().size(), "Puedes responder una o publicar algo propio esta semana." if motor.redes.restantes() > 0 else "Ya usaste la interacción de esta semana."])
 		"empresas":
@@ -142,6 +143,21 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 	return out
 
 
+static func frases_bancadas(motor: MotorTurno) -> Array[String]:
+	## Bancadas, socios que amenazan y plebiscito en curso, en una o dos frases (15-dic-2026).
+	var out: Array[String] = []
+	var n := motor.mod.bancadas.negociables().size()
+	if n > 0:
+		out.append("Hay %s por votar: antes de la votación puedes negociar con las bancadas un cargo, una obra o un cambio." % Tema.cuantos(n, "proyecto", "proyectos"))
+	for id in motor.estado.coalicion:
+		if not motor.mod.tension.amenaza(String(id)).is_empty():
+			out.append("%s amenaza con irse de la coalición: respóndele en Gabinete, pestaña Coalición." % String(motor.coalicion.partidos[id]["sigla"]))
+	if motor.mod.plebiscito.en_campana():
+		var pm := motor.mod.plebiscito.promedio()
+		out.append("Plebiscito en campaña: el Sí va en %s %% en las encuestas." % Tema.dec(pm, 0) if pm >= 0.0 else "Plebiscito en campaña: la primera encuesta sale esta semana.")
+	return out
+
+
 static func opciones(d: PantallaDia, id: String) -> Array:
 	## Cartas de acción del área: la primera lleva a su menú.
 	var motor := d.motor
@@ -158,7 +174,16 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"crisis":
 			return [{"texto": "Volver a la sala de crisis", "detalle": "Retomas en la hora en que quedaste.", "accion": func() -> void: SalaCrisisUI.abrir(d)}]
 		"congreso":
-			return [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
+			var ops_c: Array = [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
+			var neg := motor.mod.bancadas.negociables()
+			if not neg.is_empty():  # bancadas (15-dic-2026): directo a la negociación del primer proyecto por votar
+				var cid := String(neg[0]["carta_id"])
+				ops_c.append({"texto": "Negociar votos", "detalle": "Bancadas que aún pueden votar «%s»." % String(neg[0]["titulo"]), "accion": func() -> void:
+					SeccionBancadas.abierto = cid
+					d._abrir_panel("congreso")})
+			if motor.mod.plebiscito.en_campana():
+				ops_c.append({"texto": "Campaña del plebiscito", "detalle": "Encuestas y la acción de campaña de la semana.", "accion": func() -> void: d._abrir_panel("congreso")})
+			return ops_c
 		"redes":
 			var ops_r: Array = [{"texto": "Abrir las redes", "detalle": "El muro de la semana: responde o publica.", "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
 			if motor.mod.prensa.activa():  # prensa y encuestas viven junto al muro (14-dic-2026)

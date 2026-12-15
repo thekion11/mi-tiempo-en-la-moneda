@@ -47,6 +47,9 @@ var ejecucion_lp: EjecucionPresupuesto  # consecuencias del reparto de la Ley de
 var sala: SalaCrisis  # sala de crisis: las primeras horas de terremotos, incendios, epidemias y estallidos (15-dic-2026)
 var tendencia: TendenciaRedes  # tendencia del día del muro de redes (15-dic-2026)
 var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15-dic-2026)
+var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
+var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
+var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -94,6 +97,9 @@ func _init(p_motor: MotorTurno) -> void:
 	sala = SalaCrisis.new(p_motor)
 	tendencia = TendenciaRedes.new(p_motor)
 	exterior = MotorExterior.new(p_motor)
+	bancadas = Bancadas.new(p_motor)
+	tension = CoalicionTension.new(p_motor)
+	plebiscito = MotorPlebiscito.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -126,6 +132,8 @@ func amanecer_gobierno() -> void:
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
+	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -185,3 +193,14 @@ func reproducir(ent: Dictionary) -> void:
 		tendencia.reproducir(ent)
 	elif String(ent["modulo"]) == "exterior":
 		exterior.reproducir(ent)
+	elif String(ent["modulo"]) == "bancadas":
+		bancadas.reproducir(ent)
+	elif String(ent["modulo"]) == "coal":
+		tension.reproducir(ent)
+	elif String(ent["modulo"]) == "pleb":
+		plebiscito.reproducir(ent)
+
+
+func eventos_congreso() -> Array[Dictionary]:
+	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
+	return bancadas.eventos_semana() + plebiscito.eventos_semana()

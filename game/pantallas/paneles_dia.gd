@@ -98,6 +98,9 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var electo := PantallaCongresoElecto.vista(motor, true)  # §DR: resultado de la elección parlamentaria, regiones tocables
 	if electo != null:
 		col.add_child(_tarjeta(electo))
+	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() else null  # bancadas y negociación de votos (15-dic-2026)
+	if bancadas != null:
+		col.add_child(bancadas)
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
@@ -129,6 +132,9 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		Diferido.luego(agenda, func(a: Control) -> void:
 			a.add_child(PanelAgenda.tramite(motor))
 			a.add_child(PanelAgenda.presentar(motor, al_presentar, abierto)))
+	var pleb := SeccionPlebiscito.crear(motor, al_presentar) if al_presentar.is_valid() else null  # plebiscito con campaña y encuestas (15-dic-2026)
+	if pleb != null:
+		der.add_child(pleb)
 	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
 	if est.obras_en_curso.is_empty():
 		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))

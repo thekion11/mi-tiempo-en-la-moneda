@@ -386,7 +386,7 @@ func _abrir_panel(cual: String) -> void:
 						_avisar(t), int(get_meta("vista_nacion", 0)))  # acceso directo «Mundo» del mapa (issue #100)
 		"congreso":
 			contenido = PanelesDia.congreso(motor, _abrir_hito, _abrir_cartera, func(msg: String) -> void:
-					_avisar(msg)
+					if msg != "": _avisar(msg)  # "" = solo refrescar (abrir o cerrar una sección)
 					accion_hecha.emit()
 					_refrescar()
 					_abrir_panel("congreso"), String(motor.estado.mano[_sel]["id"]) if _mano_tocada and _sel < motor.estado.mano.size() else "", func(cid: String) -> void: AccionesRapidas.ir_a_promesa(self, cid))

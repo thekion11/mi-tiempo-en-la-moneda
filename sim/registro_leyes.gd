@@ -6,8 +6,8 @@ extends RefCounted
 ## en la cámara de origen) y las presidencias ficticias de cada cámara. Todo es solo lectura.
 
 const RAZONES := {"origen": "rechazado en general en la cámara de origen (Art. 68: un año de espera)", "revisora": "rechazado en la cámara revisora",
-		"comision_mixta": "rechazado tras la comisión mixta", "tc": "lo derribó el Tribunal Constitucional", "": "rechazado en el Congreso"}
-const ETAPA_RAZON := {"primer_tramite": "origen", "segundo_tramite": "revisora", "comision_mixta": "comision_mixta", "tc": "tc"}
+		"comision_mixta": "rechazado tras la comisión mixta", "tc": "lo derribó el Tribunal Constitucional", "plebiscito": "lo rechazó la ciudadanía en un plebiscito", "": "rechazado en el Congreso"}
+const ETAPA_RAZON := {"primer_tramite": "origen", "segundo_tramite": "revisora", "comision_mixta": "comision_mixta", "tc": "tc", "plebiscito": "plebiscito"}
 
 
 static func es_ley(motor: MotorTurno, carta_id: String) -> bool:

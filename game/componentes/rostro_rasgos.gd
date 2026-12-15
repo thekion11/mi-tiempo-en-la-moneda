@@ -262,6 +262,12 @@ static func _preparar() -> void:
 			entradas.append([String(d["id"]), {"alias": alias, "estilo": d.get("estilo", ""), "retrato": d.get("retrato", {})}])
 			if alias != "" and not _por_nombre.has(alias):
 				_por_nombre[alias] = String(d["id"])
+	for e in _leer("res://data/coalicion.json"):  # jefaturas de bancada de los partidos ficticios (15-dic-2026), al final: no mueven las otras caras
+		var l: Dictionary = (e as Dictionary).get("lider", {})
+		if l.has("id"):
+			entradas.append([String(l["id"]), {"alias": String(l["nombre"]), "retrato": l.get("retrato", {})}])
+			if not _por_nombre.has(String(l["nombre"])):
+				_por_nombre[String(l["nombre"])] = String(l["id"])
 	var puestos: Array[PackedInt32Array] = []  # firmas de las caras ya puestas (comparar enteros es mucho más rápido)
 	for en in entradas:
 		var clave := String(en[0])

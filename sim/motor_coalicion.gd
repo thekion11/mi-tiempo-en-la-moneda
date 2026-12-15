@@ -66,6 +66,8 @@ func unirse(id: String) -> Dictionary:
 		return {"ok": false, "razon": "ya_aliado"}
 	if _n_aliados() >= int(_cfg()["max_aliados"]):
 		return {"ok": false, "razon": "limite_aliados"}
+	if est.etapa == "gobierno" and (_ref.get_ref() as MotorTurno).mod.tension.bloquea_union(id):
+		return {"ok": false, "razon": "rencor_coalicion"}  # rompió contigo: vuelve solo reconciliándose
 	est.registrar_entrada("coalicion", {"accion": "unirse", "id": id})
 	est.coalicion[id] = {"satisfaccion": float(_cfg()["satisfaccion_inicial"]), "ministros": [], "asesores": []}
 	_recalcular_apoyo()
@@ -89,6 +91,8 @@ func salir(id: String, ruptura: bool = false) -> Dictionary:
 		var dep := dependencia()
 		_m.fx.sumar_ind("cohesion", -float(_cfg()["penal_ruptura_cohesion"]) * dep, "un aliado rompió la coalición")
 		_m.fx.sumar_ind("capital", -float(_cfg()["penal_ruptura_capital"]) * dep)
+		if ruptura:
+			_m.mod.tension.al_romper(id)  # aprobación, rencor en el Congreso y aviso (sim/coalicion_tension.gd)
 	est.registrar_accion("coalicion_ruptura" if ruptura else "coalicion_salida", {"id": id})
 	return {"ok": true}
 
@@ -156,9 +160,13 @@ func carta_jugada(carta: Dictionary) -> void:
 		if partidos[id]["categorias_pedidas"].has(cat):
 			c["satisfaccion"] = minf(100.0, float(c["satisfaccion"]) + float(_cfg()["bono_carta_afin"]))
 			cambio = true
+			if _m.estado.etapa == "gobierno":
+				_m.mod.tension.carta_jugada(c, true)  # rumbo: lo acercas a su línea
 		elif partidos[id]["categorias_rechazadas"].has(cat):
 			c["satisfaccion"] = maxf(0.0, float(c["satisfaccion"]) - float(_cfg()["penal_carta_rechazada"]))
 			cambio = true
+			if _m.estado.etapa == "gobierno":
+				_m.mod.tension.carta_jugada(c, false)  # rumbo: te alejas de su línea
 	if cambio:  # el apoyo en el Congreso solo se recalcula si cambió alguna satisfacción
 		_recalcular_apoyo()
 
@@ -199,6 +207,7 @@ func amanecer() -> void:
 	if cohesion != 0.0:
 		_m.fx.sumar_ind("cohesion", cohesion, "ánimo de los partidos de tu coalición")
 	_exigir_cargos(est, cfg)
+	_m.mod.tension.amanecer()  # ultimátums, rumbo y salidas al vencer el plazo (sim/coalicion_tension.gd)
 	for id in est.coalicion.keys():  # un aliado muy insatisfecho rompe el pacto
 		if float(est.coalicion[id]["satisfaccion"]) < float(cfg["umbral_ruptura"]):
 			salir(id, true)
