@@ -45,7 +45,20 @@ static func cargar(idioma: String) -> void:
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
 	TranslationServer.add_translation(huecos)  # después de la exacta: solo se consulta cuando el texto no está tal cual
+	var arbol := Engine.get_main_loop() as SceneTree
+	if arbol != null and not arbol.root.tree_exiting.is_connected(soltar):  # al cerrar, antes de que Godot libere los scripts
+		arbol.root.tree_exiting.connect(soltar)
 	_poner_presentacion(idioma)
+
+
+static func soltar() -> void:
+	## Saca del servidor de traducciones las de plantillas (tienen script): si quedan registradas al cerrar, Godot aborta al salir.
+	for h: TraduccionPlantillas in _huecos.values():
+		TranslationServer.remove_translation(h)
+	_huecos.clear()
+	for idioma in _cargados.keys():
+		TranslationServer.remove_translation(_cargados[idioma])
+	_cargados.clear()
 
 
 ## Textos de solo presentación que sim/ arma con plantillas ({ref}, {tema}, {n}…) desde su propia copia en memoria: la

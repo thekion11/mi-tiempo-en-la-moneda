@@ -209,6 +209,8 @@ static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Diction
 	if propia and apertura == "" and cierre == "":
 		cierre = _pieza(p.get("cierres", []), h >> 25) if (es_resp or (h >> 3) % 2 == 0 or _saluda(nucleo)) else ""
 		apertura = _pieza(p.get("aperturas", []), h >> 2) if cierre == "" else ""
+	if propia and es_resp and apertura == "" and not frio:  # respuestas: núcleos y cierres cortos compartidos; su apertura la hace suya
+		apertura = _pieza(p.get("aperturas", []), h >> 2)
 	var piezas: Array[String] = [apertura, nucleo, ctx_txt, color, cierre]
 	var tope := int(PIEZAS_MAX.get(largo, 3))
 	for quitar in ([3, 2, 4, 0] if propia else [3, 4, 0, 2]):  # sobran piezas o caracteres: primero el color, luego el cierre, la apertura y el contexto

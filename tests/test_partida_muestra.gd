@@ -69,7 +69,7 @@ func _interfaz() -> void:
 	await _cuadros(2)
 	var menu: Control = main._pantalla
 	var boton := menu.find_child("PartidaMuestra", true, false) as Button
-	_check(boton != null and boton.text == TranslationServer.translate("Partida de muestra (año 3)"), "el menú ofrece «Partida de muestra (año 3)»")
+	_check(boton != null and boton.text == TranslationServer.translate("Muestra: año 3"), "el menú ofrece la partida de muestra del año 3")
 	var ver := menu.find_child("VersionJuego", true, false) as Label
 	_check(ver != null and ver.text.contains(VersionJuego.numero()) and VersionJuego.numero() == String(ProjectSettings.get_setting("application/config/version")),
 			"el menú muestra la versión del proyecto (%s)" % (ver.text if ver != null else "sin etiqueta"))

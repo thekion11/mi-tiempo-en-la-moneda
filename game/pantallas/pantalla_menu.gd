@@ -96,13 +96,17 @@ func _ready() -> void:
 		pd.hay_guardado = hay_guardado
 		pd.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))
 		add_child(pd))
-	col.add_child(ds)
+	var fila_ds := HBoxContainer.new()  # el desafío y la partida de muestra comparten fila: el menú cabe en teléfonos bajos con letra grande
+	fila_ds.add_theme_constant_override("separation", 8)
+	fila_ds.add_child(ds)
 	if PartidaMuestra.disponible():  # Fondo Audiovisual, punto 2: el jurado ve el año 3 sin jugar 130 semanas; no toca la partida del jugador
-		var pm := Tema.boton_secundario(tr("Partida de muestra (año 3)"), Tema.CREMA)
+		var pm := Tema.boton_secundario(tr("Muestra: año 3"), Tema.CREMA)
 		pm.name = "PartidaMuestra"
+		pm.tooltip_text = tr("Partida de muestra (año 3)")
 		pm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pm.pressed.connect(func() -> void: muestra.emit())
-		col.add_child(pm)
+		fila_ds.add_child(pm)
+	col.add_child(fila_ds)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)

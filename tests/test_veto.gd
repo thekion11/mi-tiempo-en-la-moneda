@@ -51,7 +51,7 @@ func _init() -> void:
 	_check(not mv.pendiente().is_empty(), "llega la moción siguiente")
 	var n_acc := m.estado.registro_acciones.size()
 	for _i in range(int(cfg["plazo_semanas"])):
-		Bots.jugar_turno(m, "humano", rng)  # §EN (§FB: el codicioso delega 4 por semana y, con aprobación 25, cae en crisis antes de que venza la moción): el gobierno sigue jugando (sin decidir la moción); solo pasar semanas puede terminar en crisis
+		Bots.jugar_turno(m, "completo", rng)  # 15-dic-2026: con el bot «humano» esta semilla cae en crisis en la semana 12 antes de que venza la moción; el «completo» gobierna sin decidirla. Antes: §EN (§FB: el codicioso delega 4 por semana y, con aprobación 25, cae en crisis antes de que venza la moción): el gobierno sigue jugando (sin decidir la moción); solo pasar semanas puede terminar en crisis
 		m.terminar_turno()
 	var tacita := false
 	for a in m.estado.registro_acciones.slice(n_acc):

@@ -111,7 +111,7 @@ func _cifra(n: int, texto: String) -> Control:
 	var t := Tema.etiqueta(texto, 11, Tema.TEXTO_SUAVE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var c := FilasUI.tarjeta(v, Color("#0F3150"))
+	var c := FilasUI.tarjeta(v, FilasUI.HONDO)
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return c
 

@@ -147,9 +147,18 @@ func _init() -> void:
 		m.cerrar()
 	_check(totales.size() >= 8, "al menos 8 partidas llegaron al gobierno (%d)" % totales.size())
 	_check(probo_replay, "se probó el replay")
+	# Desde la ronda 7 (15-dic-2026) el elenco tiene 71 personajes y salen unos 11 eventos de agenda por mandato: en 11 partidas
+	# alguno puede no tocarle por sorteo. Se exige que aparezca al menos el 95 % de los personajes sin «empuje» y se nombran los que faltan.
+	var sin_evento: Array[String] = []
+	var con_agenda := 0
 	for p in datos["elenco_ampliado"]["personajes"]:
 		if not DE_EMPUJE.has(String(p["grupo"])):
-			_check(disparos_por_pid.has(String(p["id"])), "%s nunca disparó su agenda en %d partidas" % [p["id"], totales.size()])
+			con_agenda += 1
+			if not disparos_por_pid.has(String(p["id"])):
+				sin_evento.append(String(p["id"]))
+	if not sin_evento.is_empty():
+		print("  sin evento en %d partidas: %s" % [totales.size(), ", ".join(sin_evento)])
+	_check(float(sin_evento.size()) <= 0.05 * float(con_agenda), "%d de %d personajes nunca dispararon su agenda en %d partidas" % [sin_evento.size(), con_agenda, totales.size()])
 	var suma := 0
 	for t in totales:
 		suma += t

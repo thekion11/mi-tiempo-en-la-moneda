@@ -297,6 +297,11 @@ const TEXTOS := {
 	"cadena_invalida": "Elige un tema y un tono de la lista para la cadena nacional.",
 	"debate_sin_pendiente": "No hay un debate televisado pendiente: sigue adelante.",
 	"debate_tono_invalido": "Elige una de las respuestas que ofrece el debate.",
+	"sin_charla": "En esta partida no hay conversaciones con los personajes: sigue con tus cartas.",
+	"etapa": "Eso solo se puede hacer durante el gobierno.",
+	"tono_invalido": "Elige una de las respuestas que ofrece la conversación.",
+	"sin_personaje": "Esa persona ya no está en tu equipo ni en el elenco: elige a otra.",
+	"ya_hablaron": "Ya conversaste con esta persona esta semana: vuelve la próxima.",
 }
 
 

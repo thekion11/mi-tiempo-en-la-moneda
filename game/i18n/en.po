@@ -11124,3 +11124,21 @@ msgstr "Capture mode on: F8, F9 and F10 advance 1, 4 and 13 weeks."
 #: game/componentes/modo_captura.gd
 msgid "Modo captura desactivado."
 msgstr "Capture mode off."
+
+msgid "En esta partida no hay conversaciones con los personajes: sigue con tus cartas."
+msgstr "This game has no conversations with the characters: carry on with your cards."
+
+msgid "Eso solo se puede hacer durante el gobierno."
+msgstr "You can only do that while in government."
+
+msgid "Elige una de las respuestas que ofrece la conversación."
+msgstr "Pick one of the replies the conversation offers."
+
+msgid "Esa persona ya no está en tu equipo ni en el elenco: elige a otra."
+msgstr "That person is no longer on your team or in the cast: pick someone else."
+
+msgid "Ya conversaste con esta persona esta semana: vuelve la próxima."
+msgstr "You already talked with this person this week: come back next week."
+
+msgid "Muestra: año 3"
+msgstr "Sample: year 3"

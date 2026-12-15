@@ -25,7 +25,8 @@ func agregar(es: String, en: String) -> void:
 		es = es.left(i) + "{s%d}" % n + es.substr(i + 2)
 		en = en.left(j) + "{s%d}" % n + en.substr(j + 2)
 		n += 1
-	if en == "" or _vistas.has(es) or _marca.search(es) == null or _marca.sub(es, "", true).strip_edges().length() < 5:
+	var sin_marca: bool = _marca.search(es) == null
+	if en == "" or es in _vistas or sin_marca or _marca.sub(es, "", true).strip_edges().length() < 5:
 		return  # sin marcas, o casi solo marcas («{nombre}: {texto}» calzaría con cualquier cosa)
 	var fijo := es.get_slice("{", 0)
 	for prep in [" de ", " a "]:  # «… regional de {region}» también calza con «… regional del Biobío»
