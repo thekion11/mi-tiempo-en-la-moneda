@@ -16,11 +16,22 @@ var _marca := RegEx.create_from_string("\\{([a-z_0-9]+)\\}")
 
 
 func agregar(es: String, en: String) -> void:
-	## Registra una plantilla con marcas y su traducción (ignora textos sin marcas o ya registrados).
+	## Registra una plantilla con marcas y su traducción (ignora textos sin marcas o ya registrados). Un «%s» de los datos que sim/
+	## llena con formato cuenta como marca («Balance de las primeras horas de %s»).
+	var n := 0
+	while es.contains("%s") and en.contains("%s"):
+		var i := es.find("%s")
+		var j := en.find("%s")
+		es = es.left(i) + "{s%d}" % n + es.substr(i + 2)
+		en = en.left(j) + "{s%d}" % n + en.substr(j + 2)
+		n += 1
 	if en == "" or _vistas.has(es) or _marca.search(es) == null or _marca.sub(es, "", true).strip_edges().length() < 5:
 		return  # sin marcas, o casi solo marcas («{nombre}: {texto}» calzaría con cualquier cosa)
-	var p := {"en": en, "es": es, "re": null, "grupos": []}
 	var fijo := es.get_slice("{", 0)
+	for prep in [" de ", " a "]:  # «… regional de {region}» también calza con «… regional del Biobío»
+		if fijo.ends_with(prep):
+			fijo = fijo.left(fijo.length() - prep.length() + 1)
+	var p := {"en": en, "es": es, "re": null, "grupos": [], "pre": fijo}
 	if fijo.length() >= PREFIJO:
 		(_por_prefijo.get_or_add(fijo.left(PREFIJO), []) as Array).append(p)
 	else:
@@ -40,7 +51,7 @@ func _get_message(src_message: StringName, _context: StringName) -> StringName:
 	if s.length() < 6:
 		return &""
 	for p in _por_prefijo.get(s.left(PREFIJO), []):
-		if s.begins_with(String(p["es"]).get_slice("{", 0)):
+		if s.begins_with(String(p["pre"])):
 			var r := _llenar(p, s)
 			if r != "":
 				return StringName(r)

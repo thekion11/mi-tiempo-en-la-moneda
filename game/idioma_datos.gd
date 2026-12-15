@@ -104,7 +104,7 @@ static func _par(tr: Translation, original: Variant, traduccion: Variant) -> int
 	if not original is String or not traduccion is String or String(traduccion).is_empty() or String(original).is_empty():
 		return 0
 	tr.add_message(String(original), String(traduccion))
-	if String(original).contains("{") and _huecos.has(tr.locale):
+	if (String(original).contains("{") or String(original).contains("%s")) and _huecos.has(tr.locale):
 		(_huecos[tr.locale] as TraduccionPlantillas).agregar(String(original), String(traduccion))
 	return 1
 

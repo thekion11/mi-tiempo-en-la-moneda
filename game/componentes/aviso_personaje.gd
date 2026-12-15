@@ -95,7 +95,7 @@ static func linea_delegacion(r: Dictionary) -> Dictionary:
 		return r["linea_personaje"]  # la línea del ministro según su ánimo (LineasPersonajes, desde el panel de delegar)
 	var quien := String(r.get("ministro_alias", "")).strip_edges()
 	var carta := String(r.get("titulo_carta", ""))
-	var cual := "«%s»" % carta if carta != "" else Idioma.t("la carta")
+	var cual := "«%s»" % Idioma.t(carta) if carta != "" else Idioma.t("la carta")
 	var texto := Idioma.t("Listo: %s ya está en marcha.") % cual
 	if bool(r.get("escandalo", false)):
 		texto = Idioma.t("Me enredé con %s. Fue un error mío.") % cual

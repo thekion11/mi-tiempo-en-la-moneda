@@ -5,7 +5,7 @@
  "textos": {
   "min_interior": {
    "cartera": "Ministry of the Interior",
-   "rasgo": "Career technocrat: organizes, measures and delivers",
+   "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Sleeps with the phone on the pillow.",
    "bio": "Loses sleep over public order and relations with regions and municipalities. Seeks a middle ground between State and market and respects institutions to the letter."
   },
@@ -71,7 +71,7 @@
   },
   "min_salud": {
    "cartera": "Ministry of Health",
-   "rasgo": "Career technocrat: organizes, measures and delivers",
+   "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Knows the waiting lists by heart.",
    "bio": "Oversees waiting lists, hospitals and clinics. Leans toward a more present State and is pragmatic about the rules."
   },
@@ -137,7 +137,7 @@
   },
   "min_cultura": {
    "cartera": "Ministry of Cultures, Arts and Heritage",
-   "rasgo": "Career technocrat: organizes, measures and delivers",
+   "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Goes to the theater on Mondays too.",
    "bio": "Defends heritage, the arts and the creative industries. Leans toward a more present State and likes to break the mold."
   },
@@ -452,6 +452,156 @@
    "rasgo": "Prioritizes prevention and coordination",
    "frase": "Prefers prevention to pursuit.",
    "bio": "Takes on organized crime, the police forces and fear on the streets. Trusts markets and investment more and respects institutions to the letter."
+  },
+  "min_interior_d": {
+   "cartera": "Ministry of the Interior",
+   "rasgo": "Born regionalist: arrives with the mayors already on board",
+   "frase": "Knows every mayor by their nickname.",
+   "bio": "Comes from governing a young region and knows how to ask Santiago for things without a fight. Saves red tape with the municipalities; more steady than brilliant."
+  },
+  "min_exteriores_d": {
+   "cartera": "Ministry of Foreign Affairs",
+   "rasgo": "Foreign-trade technocrat: closes chapters, not headlines",
+   "frase": "Knows the wine tariffs by heart.",
+   "bio": "Spent twenty years at free-trade negotiating tables. Moves the agenda at little political cost, but lacks street smarts in a diplomatic crisis."
+  },
+  "min_defensa_d": {
+   "cartera": "Ministry of National Defence",
+   "rasgo": "Command discipline: tidies up the chain of command, clashes with the press",
+   "frase": "Greets everyone with a firm handshake.",
+   "bio": "Spent a lifetime in the Navy and knows every procurement contract. Brings order without spending capital, but the martial tone costs on television."
+  },
+  "min_hacienda_d": {
+   "cartera": "Ministry of Finance",
+   "rasgo": "Guardian of the budget line: saves on every item",
+   "frase": "Finds the money hidden in every budget line.",
+   "bio": "Made a career in the office that draws up the Budget Act. Saves you red tape with Congress, but carries no weight of her own in the markets."
+  },
+  "min_segegob_d": {
+   "cartera": "Government Spokesperson's Office",
+   "rasgo": "Friendly voice: reaches the regions, lets phrases slip",
+   "frase": "Greets the listeners of every region by name.",
+   "bio": "Hosted the morning show on a southern radio station for years. Connects with people without spending capital, but improvises far too much."
+  },
+  "min_economia_d": {
+   "cartera": "Ministry of Economy, Development and Tourism",
+   "rasgo": "Voice of the corner shop: unblocks the small stuff, not the big",
+   "frase": "Counts the closed-down shops on every street.",
+   "bio": "Founded a grocers' association and knows 30-day payment terms first-hand. Saves red tape, but big investors don't take her seriously."
+  },
+  "min_social_d": {
+   "cartera": "Ministry of Social Development and Family",
+   "rasgo": "Fieldworker: knows every case file, asks for more budget",
+   "frase": "Has the social registry in her head.",
+   "bio": "Worked thirty years at the municipal social-assistance office. Light on red tape and loved in the poorer neighbourhoods, though she rarely delivers a big number."
+  },
+  "min_educacion_d": {
+   "cartera": "Ministry of Education",
+   "rasgo": "School administrator: knows enrolment, clashes with the unions",
+   "frase": "Talks about freedom of choice in every meeting.",
+   "bio": "Runs a network of schools in the north. Saves moves with parents, but the teachers' union sees him as an adversary."
+  },
+  "min_justicia_d": {
+   "cartera": "Ministry of Justice and Human Rights",
+   "rasgo": "A prosecutor's rigour: puts the courts in order, doesn't negotiate",
+   "frase": "Arrives with the case file underlined.",
+   "bio": "Led a regional prosecutor's office and knows every prison in the country. Saves red tape with the justice system, but negotiates little in Congress."
+  },
+  "min_trabajo_d": {
+   "cartera": "Ministry of Labour and Social Security",
+   "rasgo": "Veteran trade unionist: calms strikes, scares business groups",
+   "frase": "Turns up to the table with a hard hat and a folder.",
+   "bio": "Was a union leader at a state-owned mine. Saves on negotiating tables, but business distrusts every announcement."
+  },
+  "min_obras_d": {
+   "cartera": "Ministry of Public Works",
+   "rasgo": "Works in remote areas: saves on logistics, moves slowly",
+   "frase": "Knows when every mountain pass closes.",
+   "bio": "Built roads on the Carretera Austral in the rain with no signal. Saves moves on regional works, but his pace is slow for the capital."
+  },
+  "min_salud_d": {
+   "cartera": "Ministry of Health",
+   "rasgo": "Hospital manager: knows the beds, not the politics",
+   "frase": "Does ward rounds in A&E on Sundays.",
+   "bio": "Ran a regional hospital during a pandemic. Saves red tape with the health services, but is a stranger in Congress."
+  },
+  "min_vivienda_d": {
+   "cartera": "Ministry of Housing and Urban Development",
+   "rasgo": "Shanty-town organiser: mobilises people, messes up the numbers",
+   "frase": "Knows every housing committee by name.",
+   "bio": "Came into politics from a committee of families living doubled-up. Moves families without spending capital, but promises more keys than the budget can hold."
+  },
+  "min_agricultura_d": {
+   "cartera": "Ministry of Agriculture",
+   "rasgo": "Family farmer: talks to the countryside, forgets the city",
+   "frase": "Checks the price of wine before the newspaper.",
+   "bio": "Her family has grown vines on the dry-farmed coast for four generations. Saves red tape with farming groups, but the urban agenda is foreign to her."
+  },
+  "min_mineria_d": {
+   "cartera": "Ministry of Mining",
+   "rasgo": "Small-scale mining: defends the prospectors, clashes with the big companies",
+   "frase": "Brings rock samples to every meeting.",
+   "bio": "Worked a mine shaft in Tierra Amarilla with her father. Saves red tape with small-scale mining, but big mining looks at her warily."
+  },
+  "min_transportes_d": {
+   "cartera": "Ministry of Transport and Telecommunications",
+   "rasgo": "A man of the road: unblocks freight transport, threatens strikes",
+   "frase": "Knows every toll by heart.",
+   "bio": "Led the truck owners' association and knows how to shut down a highway. Saves moves with freight transport, but his style scares everyone else."
+  },
+  "min_bienes_d": {
+   "cartera": "Ministry of National Assets",
+   "rasgo": "Land registry up to date: puts state land in order, without flair",
+   "frase": "Carries a folded map in his pocket.",
+   "bio": "Surveyed state land from Porvenir to Puerto Williams. Saves registry red tape, but nobody knows him outside his agency."
+  },
+  "min_energia_d": {
+   "cartera": "Ministry of Energy",
+   "rasgo": "Solar entrepreneur: brings in investment, clashes with regulators",
+   "frase": "Measures the desert's solar radiation on her phone.",
+   "bio": "Set up a solar-panel company in Calama and knows every concession. Saves red tape with energy companies, but regulators see her as an interested party."
+  },
+  "min_ambiente_d": {
+   "cartera": "Ministry of the Environment",
+   "rasgo": "Outdoors man: defends the parks, distrusts industry",
+   "frase": "Shows up at La Moneda in hiking boots.",
+   "bio": "Spent years looking after trails in a southern national park. Saves red tape with local communities, but companies see him as an adversary."
+  },
+  "min_segpres_d": {
+   "cartera": "Ministry General Secretariat of the Presidency",
+   "rasgo": "Legislative operator: counts party votes, not people's",
+   "frase": "Carries the Senate rulebook with coloured tabs.",
+   "bio": "Was a caucus adviser for three terms. Saves moves in Congress, but his first loyalty is to his party."
+  },
+  "min_deporte_d": {
+   "cartera": "Ministry of Sport",
+   "rasgo": "Popular athlete: fills stadiums, doesn't know the State",
+   "frase": "Jogs to her meetings.",
+   "bio": "Won the capital's marathon and then coached schoolchildren in her commune. Mobilises without spending capital, but the federations' rulebooks are beyond her."
+  },
+  "min_mujer_d": {
+   "cartera": "Ministry of Women and Gender Equity",
+   "rasgo": "Family-court litigator: down to earth, not much of an activist",
+   "frase": "Knows every child-support case.",
+   "bio": "Litigated for years in regional family courts. Saves red tape with the judiciary, but women's organisations find her distant."
+  },
+  "min_cultura_d": {
+   "cartera": "Ministry of Cultures, Arts and Heritage",
+   "rasgo": "Folk-club artist: rallies the artists, divides the public",
+   "frase": "Tunes the guitar before every meeting.",
+   "bio": "Has spent forty years singing at folk clubs and festivals. Saves red tape with the arts world, but his opinions inflame the other half of the country."
+  },
+  "min_ciencia_d": {
+   "cartera": "Ministry of Science, Technology, Knowledge and Innovation",
+   "rasgo": "Scientist with reach: explains the sky, asks for funding",
+   "frase": "Talks about galaxies the way others talk about the weather.",
+   "bio": "Ran an observatory in the north and fills auditoriums talking about stars. Saves red tape with the universities, but asks for more funding than there is."
+  },
+  "min_seguridad_d": {
+   "cartera": "Ministry of Public Security",
+   "rasgo": "Police command: knows the stations, clashes with human rights",
+   "frase": "Reads the police report before the newspaper.",
+   "bio": "Was zone chief in the country's toughest region. Saves red tape with the police, but every statement he makes starts a controversy."
   }
  }
 }

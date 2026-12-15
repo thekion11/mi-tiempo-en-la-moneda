@@ -10781,6 +10781,9 @@ msgstr "adviser"
 msgid "asesores"
 msgstr "advisers"
 
+msgid "calidez"
+msgstr "warmth"
+
 msgid "carta"
 msgstr "card"
 
@@ -10819,6 +10822,9 @@ msgstr "company"
 
 msgid "empresas"
 msgstr "companies"
+
+msgid "explota"
+msgstr "blows up"
 
 msgid "gobierno"
 msgstr "government"

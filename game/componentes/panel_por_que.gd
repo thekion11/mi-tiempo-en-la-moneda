@@ -40,7 +40,7 @@ static func lineas(m: MotorTurno, ind: String) -> Array[Dictionary]:
 	var d: Dictionary = m.fx.motivos_de(ind)
 	var res: Array[Dictionary] = []
 	for f in d["filas"]:
-		res.append({"texto": String(f["causa"]), "delta": float(f["delta"])})
+		res.append({"texto": Idioma.t(String(f["causa"])), "delta": float(f["delta"])})
 	if bool(d["conocido"]) and absf(float(d["otros"])) >= float(m.catalogo_leyes["dinamica"]["motivo_delta_minimo"]):
 		res.append({"texto": OTRAS, "delta": float(d["otros"])})
 	return res

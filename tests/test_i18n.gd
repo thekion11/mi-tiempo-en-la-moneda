@@ -25,6 +25,7 @@ func _correr() -> void:
 	IdiomaDatos.al_cargar_datos(datos)
 	_check(Idioma.actual == "es", "las pruebas arrancan en español (locale/test y locale/fallback = es)")
 	_catalogos()
+	_plantillas_y_voces()
 	_respaldo(datos)
 	await _selector()
 	_huella_datos(datos)
@@ -51,6 +52,29 @@ func _catalogos() -> void:
 	_check(Idioma.t("Nueva partida") == "Nueva partida", "de vuelta en español, la interfaz queda en español")
 	_check(Idioma.t("Hacienda pide un ajuste") == "Hacienda pide un ajuste", "de vuelta en español, los datos quedan en español")
 	_check(Tema.miles(1234567) == "1.234.567", "de vuelta en español, los miles llevan punto")
+
+
+func _plantillas_y_voces() -> void:
+	## Textos que sim/ arma llenando marcas (TraduccionPlantillas) y la voz escrita con sus piezas en inglés; al volver, todo en español.
+	Idioma.aplicar("en")
+	_check(Idioma.t("Paro regional en el Maule") == "Regional strike in Maule", "plantilla con marca: «%s»" % Idioma.t("Paro regional en el Maule"))
+	_check(Idioma.t("Gobernador regional del Biobío") == "Regional Governor of Biobío", "plantilla con contracción: «%s»" % Idioma.t("Gobernador regional del Biobío"))
+	_check(Idioma.t("Balance de las primeras horas de el terremoto") == "Review of the first hours of the earthquake", "plantilla con %%s y valor traducido")
+	_check(Idioma.t("Ninguna plantilla calza con esto") == "Ninguna plantilla calza con esto", "un texto sin plantilla queda igual")
+	VozEscrita.olvidar()
+	var ctx := {"aprobacion": 37, "fiscal": 25, "semanas": 2, "sin_caja": true, "region": "Maule", "region_aprob": 28}
+	var en := ""
+	for id in ["min_hacienda", "min_obras", "elenco:asistente", "fuentealba", "gob_arica_t"]:
+		for sit in ["saludo", "consulta", "crisis", "sin_caja", "resp_escuchar"]:
+			en += VozEscrita.componer(id, sit, "neutral", ctx, "i18n") + "\n"
+	var espanol := RegEx.create_from_string("\\b(usted|Presidente|semana|caja|que|los|las|con)\\b")
+	_check(en.length() > 400 and espanol.search(en) == null, "la voz escrita en inglés no deja piezas en español: %s" % en.left(160))
+	_check(String(VozPerfiles.perfil("elenco:hacienda")["resumen"]).begins_with("Sober economist"), "el perfil a mano trae su resumen en inglés")
+	Idioma.aplicar("es")
+	VozEscrita.olvidar()
+	var es := VozEscrita.componer("min_obras", "saludo", "neutral", ctx, "i18n")
+	_check(espanol.search(es) != null or es.contains("¿") or es.contains("ñ"), "de vuelta en español, la voz escrita habla español: %s" % es)
+	VozEscrita.olvidar()
 
 
 func _respaldo(datos: Dictionary) -> void:

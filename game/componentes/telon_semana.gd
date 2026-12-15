@@ -31,7 +31,7 @@ static func lineas_motivos(lista: Array) -> Array[String]:
 	var res: Array[String] = []
 	for m in lista:
 		var d := float(m["delta"])
-		res.append("%s %s%s: %s" % [String(nombres.get(m["ind"], m["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d)), String(m["causa"])])
+		res.append("%s %s%s: %s" % [String(nombres.get(m["ind"], m["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d)), Idioma.t(String(m["causa"]))])
 	return res
 
 

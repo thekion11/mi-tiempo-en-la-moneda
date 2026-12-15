@@ -99,7 +99,7 @@ static func consecuencias(motor: MotorTurno) -> String:
 	var e := motor.estado
 	var partes: Array[String] = []
 	for f in motor.motivos_semana():
-		var causa := String(f["causa"])
+		var causa := Idioma.t(String(f["causa"]))
 		if causa.begins_with("carta") or causa.contains("ley") or causa.contains("subsidio"):
 			partes.append(Idioma.t("%s %s por %s") % [CartaUI._nombre_ind(String(f["ind"])).to_lower(), Tema.dec_signo(float(f["delta"])), causa])
 	var rec: float = motor.economia.recaudacion_semanal() if e.etapa == "gobierno" else 0.0

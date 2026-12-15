@@ -271,7 +271,7 @@ static func contexto(m: MotorTurno, id: String) -> Dictionary:
 			var ult: Dictionary = mem[mem.size() - 1]
 			var tipo := String(ult["tipo"])
 			if String(ult.get("ref", "")) != "" and RECUERDOS_CON_TITULO.has(tipo):
-				ctx["ref"] = String(ult["ref"])
+				ctx["ref"] = Idioma.t(String(ult["ref"]))  # el título de la ley en el idioma de la interfaz
 				var val := int(cfg["hechos"].get(tipo, {}).get("valencia", 0))
 				ctx["mem_tipo"] = "mem_veto" if tipo == "veto" else ("mem_pos" if val > 0 else "mem_neg")
 	return ctx
@@ -403,5 +403,5 @@ static func de_area(m: MotorTurno, area: String) -> Array:
 			var sp := m.gabinete.de_ministerio("min_segpres")
 			var v := ultima_votacion(m)
 			if sp != "" and not v.is_empty():
-				res.append(linea(m, sp, "ley_aprobada" if bool(v["aprobada"]) else "ley_rechazada", {"ley": String(v["titulo"])}))
+				res.append(linea(m, sp, "ley_aprobada" if bool(v["aprobada"]) else "ley_rechazada", {"ley": Idioma.t(String(v["titulo"]))}))
 	return res.filter(func(x: Dictionary) -> bool: return not x.is_empty())

@@ -28,8 +28,7 @@ static func aplicar(codigo: String) -> void:
 	## Cambia el idioma de toda la interfaz. Las etiquetas con texto fijo se traducen al instante; lo armado con formato se
 	## vuelve a armar al reabrir la pantalla (PantallaAjustes la reabre junto con el menú o el día).
 	actual = codigo if codigo in CODIGOS else "es"
-	if actual != "es":
-		IdiomaDatos.cargar(actual)
+	IdiomaDatos.cargar(actual)  # en español solo devuelve los textos de presentación originales (prensa, finales, voz escrita…)
 	TranslationServer.set_locale(actual)
 
 
