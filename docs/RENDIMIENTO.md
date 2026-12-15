@@ -5,6 +5,50 @@ Pedido del dueño (14-dic-2026): «aligera, optimiza mediante codigo hasta que b
 Regla de esta ronda: **el resultado no cambia**. Las pruebas de oro, `test_determinismo` y las huellas de las 12 partidas reproducidas
 quedan idénticas; el tope `TOPE_TURNO_MS` de `tests/test_rendimiento.gd` no se tocó.
 
+## Ronda 10, «recorte» (15-dic-2026, rama `r10-recorte`): meta de 1,7 ms
+
+Dueño, 15-dic-2026: «baja a 1.7 ms y con eso estamos». `TOPE_TURNO_MS` = 1,7; los demás topes de `tests/test_rendimiento.gd` no cambiaron
+(peor < 2,0 ms, reproducir sin instantánea < 400 ms, cargar un guardado). Sobre `r10-cpp` (todos los núcleos en C++). El resultado no
+cambia: oro (30 días, 4 semanas, completa), `test_determinismo` y `test_nativo` pasan con y sin `SIM_SIN_NATIVO=1`, y las huellas de las
+12 partidas reproducidas del banco son las mismas.
+
+| Medición (mismo equipo y misma sesión; 4 núcleos) | Antes (`r10-cpp`) | Después (`r10-recorte`) |
+|---|---|---|
+| `test_rendimiento` con la extensión: turno medio / peor / reproducir peor | 1,70 / 1,87 / 404 ms | **1,43 / 1,51 / 326**, **1,56 / 1,70 / 366**, **1,49 / 1,68 / 364** (3 corridas seguidas, OK) |
+| `test_rendimiento` sin la extensión (`SIM_SIN_NATIVO=1`) | 2,05 / 2,17 / 468 ms | 1,90 / 2,01 / 435 y 1,91 / 2,07 / 448 (no llega a los topes: son para la extensión) |
+| Instrucciones, 3 partidas reproducidas tras una de calentamiento (524 semanas), con la extensión | 3,898 G (7,44 M por semana) | **3,445 G** (6,57 M; −11,6 %) |
+| Ídem, ruta GDScript | 5,174 G | 4,895 G (−5,4 %) |
+
+El equipo varía mucho entre corridas (en esta sesión el mismo código «antes» dio reproducir peor entre 404 y 563 ms y turno medio entre
+1,62 y 2,07): las cifras valen en la misma sesión y alternadas. Medido así, el turno medio bajó ~12 % con la extensión y ~7 % sin ella.
+
+**Qué se cambió (mismo resultado):**
+
+- Costos fijos de cada partida compartidos entre motores con los mismos datos (las reproducciones usan las secciones de leyes sin copiar,
+  así que la identidad de esas secciones es la clave; cada caché guarda las dos últimas configuraciones: la de las reproducciones y la del
+  último motor con leyes propias): índice del catálogo de eventos (`IndiceEventos`), eventos de las agendas del elenco (`AgendasEventos`),
+  posiciones y adyacencia del grafo de trazado, fichas del elenco ampliado y de figuras del entorno, núcleos configurados de mazo y
+  personajes (`MazoNativo`, `PersonajesNativo`: configurarlos costaba ~2 ms por partida cada uno; al pasar de un motor a otro rehacen sus
+  cachés) y el gabinete inicial (`MotorGabinete.por_defecto`, ~2 ms). Crear un motor bajó de ~6,5 a ~3,3 ms.
+- Mazo en C++ (`NucleoMazo` 3): reponer el mazo con el sorteo de cartas reales y el barajado con el RNG de la partida (antes volvía a
+  GDScript, ~0,9 M instrucciones cada vez), incorporar cartas desbloqueadas, la carta que trae un hecho (`MazoAuxiliar.por_hecho`), el costo
+  fiscal de cada carta y el reconocimiento de cartas del catálogo por la identidad de su diccionario (sin leer su id).
+- Ids por condición de disponibilidad armados una vez en los índices compartidos (`IndicesCartas.ids_con`).
+- `DelegadosPresidenciales.pase` con la configuración leída una vez y calidad, gobernador y aliado en línea; `AgendasElenco.empujar` con un
+  índice por personaje (las dos propuestas de diseño de la sección «personajes y voces» de abajo).
+- `ValidarGuardado`: las claves y tipos de cada entrada se compilan una vez; `RelacionesActores._vector` recorre solo las decisiones
+  tomadas; `RellenoGabinete.vueltas` con índices enteros; `MotorEventos.semana_abs` sin llamadas intermedias.
+- `Huella.fnv32` por C++ cuando hay extensión (`NucleoPrensa.fnv32_mas`; `Huella.fnv32_gd` es la referencia y `test_nativo` las compara).
+- Registros de acciones con diccionarios recién armados sin copia profunda (`registrar_accion(..., true)`).
+
+**Lo que queda** (perfil por función, ruta nativa): la semana es GDScript en ~85 %, repartido en ~70 módulos sin uno dominante. Los más
+caros: jugar una carta (~20 %: efectos, economía, delegación, titular, registro), el paso de eventos (~15 %: cupo, debates, cadena
+nacional, pendientes, cumbres), el cierre (~10 %: proyectos y votaciones, obras) y el amanecer de los módulos (profundidad y prensa ya en
+C++). Crear y liberar diccionarios pesa más que las instrucciones: liberar un motor de mandato completo cuesta ~9 ms, ~5,5 de ellos el
+registro de acciones (~2.800 acciones de dos diccionarios cada una, cuyo formato entra en la huella). Bajar a ~1,5 / 1,8 / 350 con margen
+en cualquier equipo pide portar a C++ el resto de jugar una carta y del paso de eventos con el estado caliente en estructuras nativas
+(ver `docs/NATIVO.md › Por qué portar un módulo no basta`).
+
 ## Ronda 10 (15-dic-2026, rama `r10-cpp`): extensión nativa en C++ (prensa y encuestas; tendencia de redes)
 
 Decisión del dueño (15-dic-2026): «Reescribir en C++». Base, reglas y patrón en `docs/NATIVO.md`. El resultado sigue idéntico: las

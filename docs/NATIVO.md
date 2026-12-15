@@ -17,6 +17,7 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `nativo/src/nucleo_prensa.*` | Clase `NucleoPrensa`: prensa y encuestas (primer núcleo portado) |
 | `nativo/src/nucleo_tendencia.*` | Clase `NucleoTendencia`: tendencia del día de las redes (segundo núcleo, mismo patrón) |
 | `nativo/src/nucleo_mazo.*` | Clase `NucleoMazo`: robar, revisar la mano y descartar al cerrar la semana (`sim/mazo_nativo.gd` le responde lo que vive en otros módulos) |
+| `nativo/src/nucleo_mazo_reponer.cpp` | `NucleoMazo`: reponer el mazo (sorteo de cartas reales y barajado con el `RandomNumberGenerator` de la partida), incorporar cartas y la carta que trae un hecho (ronda «recorte») |
 | `nativo/src/nucleo_regiones.*` | Clase `NucleoRegiones`: recorridos de la aprobación por región (`Regiones.aplicar_delta` y `revertir`) |
 | `nativo/src/nucleo_personajes.*` | Clase `NucleoPersonajes`: lectura del registro, pase de deriva, ánimo y búsqueda de arcos de los personajes (`sim/personajes_nativo.gd`) |
 | `nativo/src/nucleo_voz.*` | Clase `NucleoVoz`: pase de las voces regionales (`sim/voz_nativo.gd`) |
@@ -155,6 +156,16 @@ Propuestas de diseño (cambian el código, no el resultado): (1) un contador de 
 por semana (~15 µs) y las agendas dejarían de preguntar `eventos_ocurridos.has` por cada una; (2) el avance de las agendas y el cupo
 guardados en C++ y copiados a `estado.extra` solo al guardar o tomar la instantánea; (3) el índice del catálogo compartido entre motores
 de la misma partida de datos (hoy cada reproducción lo arma de nuevo).
+
+### Un núcleo configurado se comparte entre motores (ronda «recorte», 15-dic-2026)
+
+Configurar un núcleo compila los índices del catálogo y las secciones de leyes (~2 ms en mazo y en personajes). Las reproducciones de
+guardados usan las secciones de leyes sin copiar (`Partida.leyes_motor`), así que dos motores con los mismos datos tienen las mismas
+secciones (`is_same`). `MazoNativo` y `PersonajesNativo` guardan en una variable `static` las dos últimas configuraciones (la de las
+reproducciones y la del último motor con leyes propias) y reutilizan el núcleo si coinciden; **nunca reconfiguran un núcleo compartido**
+(otro motor podría estar usándolo): crean uno nuevo. Lo que depende del motor se rehace al cambiar de motor: `NucleoMazo` compara la
+instancia del estado de cada llamada (`de_motor`: cachés de disponibilidad y cartas por id de ese motor, `MazoNativo._pid`) y
+`NucleoPersonajes.reiniciar()` olvida titulares y fichas de hacienda cuando lo usa otra `ProfundidadPersonajes` (metadato `motor`).
 
 ## Por qué portar un módulo no basta para llegar a 1 ms
 
