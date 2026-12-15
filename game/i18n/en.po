@@ -7225,69 +7225,53 @@ msgstr "Got it"
 msgid "Siguiente"
 msgstr "Next"
 
-#: game/componentes/tutorial.gd:15
+#: game/componentes/tutorial.gd:17
 msgid "1. Tu partido"
 msgstr "1. Your party"
 
-#: game/componentes/tutorial.gd:15
-msgid "Empiezas en la semana del partido: reparte presidencia, secretaría, tesorería y vocerías. Listas y pactos, hasta el 18 de agosto."
-msgstr "You start in the party week: assign the chair, secretary, treasurer and spokespeople. Lists and pacts, until August 18."
-
-#: game/componentes/tutorial.gd:16
-msgid "2. Tus promesas"
-msgstr "2. Your promises"
-
-#: game/componentes/tutorial.gd:16
-msgid "Cada carta que juegas antes de la elección queda como promesa: al gobernar debes cumplirla. Elige las que puedas cumplir."
-msgstr "Every card you play before the election becomes a promise: in government you must keep it. Choose the ones you can keep."
-
 #: game/componentes/tutorial.gd:17
+msgid "Toca Congreso para armar tu partido: cargos de la directiva, listas al Congreso y pactos."
+msgstr "Tap Congress to set up your party: leadership posts, congressional lists and pacts."
+
+#: game/componentes/tutorial.gd:18
+msgid "2. Juega cartas"
+msgstr "2. Play cards"
+
+#: game/componentes/tutorial.gd:18
+msgid "Toca una carta dos veces o deslízala hacia arriba. Cada carta de campaña queda como promesa para tu gobierno."
+msgstr "Tap a card twice or swipe it up. Every campaign card becomes a promise for your government."
+
+#: game/componentes/tutorial.gd:19
 msgid "3. Movimientos"
 msgstr "3. Moves"
 
-#: game/componentes/tutorial.gd:17
-msgid "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."
-msgstr "Each card costs 1 to 3. You get {pa} per week (plus bonuses) and what you don't spend is saved, up to {tope}."
+#: game/componentes/tutorial.gd:19
+msgid "Mira el rayo: cada carta cuesta de 1 a 3 movimientos. Lo que no gastes se guarda, hasta {tope}."
+msgstr "Look at the lightning bolt: each card costs 1 to 3 moves. What you don't spend is saved, up to {tope}."
 
-#: game/componentes/tutorial.gd:18
+#: game/componentes/tutorial.gd:20
 msgid "4. Tu campaña"
 msgstr "4. Your campaign"
 
-#: game/componentes/tutorial.gd:18
-msgid "En Mapa › Campaña arma el spot de la franja (apertura, mensaje y cierre) y sal a terreno por región con tu presupuesto."
-msgstr "In Map › Campaign build your TV airtime ad (opening, message and closing) and do fieldwork by region with your budget."
-
-#: game/componentes/tutorial.gd:19
-msgid "5. Planes nacionales"
-msgstr "5. National plans"
-
-#: game/componentes/tutorial.gd:19
-msgid "En el mazo hay cartas de los planes nacionales (movilidad, ferrocarriles, energía, clima y ciudad): obras grandes con beneficio diferido."
-msgstr "The deck has cards from the national plans (mobility, railways, energy, climate and cities): big works with deferred benefits."
-
 #: game/componentes/tutorial.gd:20
-msgid "6. Crisis rápidas"
-msgstr "6. Quick crises"
-
-#: game/componentes/tutorial.gd:20
-msgid "Algunos eventos traen cuenta regresiva: si respondes la misma semana ganas +{rap_ap} de aprobación y +{rap_cap} de capital; la respuesta ingeniosa suma más."
-msgstr "Some events come with a countdown: if you answer the same week you gain +{rap_ap} approval and +{rap_cap} capital; the clever answer adds more."
+msgid "Toca Mapa › Campaña para armar tu spot de televisión y salir a terreno por región."
+msgstr "Tap Map › Campaign to build your TV ad and do fieldwork by region."
 
 #: game/componentes/tutorial.gd:21
-msgid "7. Cerrar la semana"
-msgstr "7. Ending the week"
+msgid "5. Terminar semana"
+msgstr "5. End the week"
 
 #: game/componentes/tutorial.gd:21
-msgid "Termina tus jugadas con el botón del centro. En la {sem}.ª semana de campaña se vota: hacen falta unos {umbral} %."
-msgstr "Finish your plays with the center button. The vote comes in campaign week {sem}: you need about {umbral} %."
+msgid "Toca «Terminar semana» al acabar. Si llega una crisis con cuenta regresiva, respóndela esa misma semana: suma aprobación."
+msgstr "Tap «End week» when you're done. If a crisis with a countdown arrives, answer it that same week: it adds approval."
 
 #: game/componentes/tutorial.gd:22
-msgid "8. Al ganar"
-msgstr "8. If you win"
+msgid "6. La meta"
+msgstr "6. The goal"
 
 #: game/componentes/tutorial.gd:22
-msgid "Nombras tu gabinete y se abren la delegación (hasta {deleg} cartas por semana) y los movimientos internos de Gabinete › Internos."
-msgstr "You appoint your cabinet and unlock delegation (up to {deleg} cards per week) and the internal moves in Cabinet › Internal."
+msgid "Mira la semana: en la {sem}.ª de campaña se vota y necesitas cerca del {umbral} %. Si ganas, nombras tu gabinete y gobiernas."
+msgstr "Watch the week: the vote comes in campaign week {sem} and you need about {umbral} %. If you win, you appoint your cabinet and govern."
 
 #: game/componentes/tutorial.gd:25
 msgid "Cumple tus promesas: están en Congreso y en tu mano. Lo que no cumplas pesa en tu legado."
