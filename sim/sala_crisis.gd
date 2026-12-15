@@ -15,6 +15,7 @@ extends RefCounted
 
 const MODULO := "sala"
 const _NADA := {}
+const _SIN_EVENTOS: Array[Dictionary] = []
 
 var _ref: WeakRef
 var _cfg_c: Dictionary = {}
@@ -304,10 +305,10 @@ func _elegir(h: int) -> String:
 
 func eventos_semana() -> Array[Dictionary]:
 	## Aviso de la crisis que estalló esta semana (urgente, de pantalla) y, a su tiempo, el aviso breve del balance.
-	var res: Array[Dictionary] = []
 	var s := estado()
-	if s.is_empty():
-		return res
+	if s.is_empty() or ((s["act"] as Dictionary).is_empty() and (s["bal"] as Dictionary).is_empty()):
+		return _SIN_EVENTOS  # la gran mayoría de las semanas: sin armar arreglos nuevos
+	var res: Array[Dictionary] = []
 	var _m: MotorTurno = _ref.get_ref()
 	var act: Dictionary = s["act"]
 	if not act.is_empty() and not bool(act.get("anunciada", true)):

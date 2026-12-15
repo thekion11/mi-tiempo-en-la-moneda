@@ -58,6 +58,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	draw_style_box(Tema.caja(Color(Tema.OCEANO.lerp(Color.BLACK, 0.3), 0.94), 12, Tema.ROJO, 2), Rect2(Vector2(-2, -1), size + Vector2(6, 3)))
 	var c := Vector2(21, 22)
 	draw_circle(c, 20.0, Tema.ROJO.lerp(Color.BLACK, 0.2))
 	draw_arc(c, 20.0, 0.0, TAU, 40, Tema.CREMA, 2.0)

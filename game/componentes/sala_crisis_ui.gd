@@ -7,6 +7,8 @@ extends RefCounted
 ## Si cierras la charla, la sala queda pendiente en el Despacho hasta el fin de la semana (después se resuelve sola, con costo).
 ## Solo presentación: decide SalaCrisis (motor.mod.sala).
 
+const IND := {"aprobacion": "aprobación", "capital": "capital", "cohesion": "cohesión", "fiscal": "caja fiscal", "riesgo_ejecucion": "riesgo de ejecución"}
+
 
 static func linea(motor: MotorTurno, quien: String, texto: String, emocion: String = "", tipo: String = "") -> Dictionary:
 	## Línea de diálogo de quien habla en la sala: «pj:<id>» (persona de sala_crisis › personas), «min:<ministerio>» (su titular),
@@ -35,6 +37,12 @@ static func linea(motor: MotorTurno, quien: String, texto: String, emocion: Stri
 	return l
 
 
+static func _elenco(rol: String, texto: String, emocion: String) -> Dictionary:
+	var l := Elenco.linea(rol, texto)
+	l["emocion"] = emocion
+	return l
+
+
 static func pendiente(motor: MotorTurno) -> bool:
 	## ¿Hay una sala de crisis abierta esta semana?
 	return motor.estado.etapa == "gobierno" and not motor.mod.sala.pendiente().is_empty()
@@ -58,7 +66,7 @@ static func abrir(d: PantallaDia, fin: Callable = Callable()) -> void:
 	reloj.position = Vector2(Disposicion.lado(12.0, 760.0), Tema.margen_superior() + 4.0)
 	var previas: Array = []
 	if int(act["etapa"]) == 0:
-		previas.append(Elenco.linea("jefe_gabinete", "%s %s Abrimos la sala de crisis: las primeras horas van a pesar más que todo lo que venga después." % [String(c["titulo"]) + ".", String(c["descripcion"])], "preocupado"))
+		previas.append(_elenco("jefe_gabinete", "%s %s Abrimos la sala de crisis: las primeras horas van a pesar más que todo lo que venga después." % [String(c["titulo"]) + ".", String(c["descripcion"])], "preocupado"))
 	_etapa(d, reloj, previas, fin)
 
 
@@ -87,7 +95,7 @@ static func _etapa(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Call
 		ops.append({"texto": String(o["texto"]), "detalle": "%s %s" % [String(o["detalle"]), _efectos(o, peso, String(horas[k]))],
 			"accion": func() -> void: _decidir(d, reloj, idx, fin)})
 	if not bloqueadas.is_empty():
-		lineas.append(Elenco.linea("jefe_gabinete", "Sin estado de catástrofe no podemos «%s»." % bloqueadas[0].to_lower(), "preocupado"))
+		lineas.append(_elenco("jefe_gabinete", "Todavía no podemos «%s»: falta una decisión anterior." % bloqueadas[0].to_lower(), "preocupado"))
 	var ctx := {"sigue": false}
 	var envueltas: Array = []
 	for o in ops:
@@ -115,7 +123,7 @@ static func _efectos(o: Dictionary, peso: float, hora: String) -> String:
 	var partes: Array[String] = []
 	for ef in o["efectos"]:
 		var v := float(ef["delta"]) * peso
-		partes.append("%s %s%s" % [String(TableroGabinete.NOMBRES_IND.get(String(ef["ind"]), ef["ind"])).to_lower(), "+" if v >= 0.0 else "−", Tema.dec(absf(v))])
+		partes.append("%s %s%s" % [String(IND.get(String(ef["ind"]), ef["ind"])), "+" if v >= 0.0 else "−", Tema.dec(absf(v))])
 	var pre := "En %s pesa ×%s" % [hora, Tema.dec(peso)]
 	return "%s: %s." % [pre, ", ".join(partes)] if not partes.is_empty() else pre + "."
 
@@ -155,7 +163,7 @@ static func _balance(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Ca
 	else:
 		txt += "Hubo aciertos y errores. Ahora viene lo largo: la reconstrucción."
 	var lineas := previas.duplicate()
-	lineas.append(Elenco.linea("jefe_gabinete", txt, "feliz" if pts >= float(b["bueno"]) else ("molesto" if pts <= float(b["malo"]) else "neutral")))
+	lineas.append(_elenco("jefe_gabinete", txt, "feliz" if pts >= float(b["bueno"]) else ("molesto" if pts <= float(b["malo"]) else "neutral")))
 	reloj.etapa = 3
 	var dlg := DialogoPersonaje.abrir(d._capa, lineas, [{"texto": "Volver al gobierno", "detalle": "Los ecos de tus decisiones se sentirán durante semanas.", "accion": func() -> void: pass}])
 	dlg.name = "SalaCrisisBalance"

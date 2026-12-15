@@ -240,7 +240,7 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 	if dl >= umbral:
 		dice = "%s lo agradecerá y su sector mejorará durante el año." % quien
 	elif dl <= -umbral:
-		dice = "A %s le molestará el recorte; las regiones lo notarán." % quien
+		dice = "%s resentirá el recorte y las regiones lo notarán." % quien
 	var ld := Tema.etiqueta(dice, 10, Tema.SUBE if dl >= umbral else (Tema.BAJA if dl <= -umbral else Tema.TEXTO_SUAVE))
 	ld.name = "Reaccion"
 	v.add_child(ld)
@@ -261,6 +261,8 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 static func _ministerios(motor: MotorTurno, p: Dictionary, monto: float) -> String:
 	## «Trabajo US$15.600 M, Vivienda US$6.200 M y 1 más»: el monto de la partida repartido como en la ley real.
 	var pesos: Dictionary = p.get("ministerios_peso", {})
+	if pesos.size() <= 1:
+		return "todo en un ministerio"
 	var suma := 0.0
 	for k in pesos:
 		suma += float(pesos[k])
@@ -364,7 +366,9 @@ static func _resultado(cuerpo: VBoxContainer, motor: MotorTurno, anio: int) -> v
 		h.add_theme_constant_override("separation", 8)
 		var alias := String(motor.catalogo_ministros.get(String(mid), {}).get("alias", String(mid)))
 		h.add_child(cara(String(mid), alias, "ministro"))
-		h.add_child(Tema.etiqueta(("%s: contento con %d puntos más para su partida." if int(ms[mid]) > 0 else "%s: molesto por %d puntos menos.") % [alias, absi(int(ms[mid]))], 11, Tema.SUBE if int(ms[mid]) > 0 else Tema.BAJA))
+		var lm := Tema.etiqueta(("%s: agradece %d puntos más para su partida." if int(ms[mid]) > 0 else "%s: reclama por %d puntos menos para su partida.") % [alias, absi(int(ms[mid]))], 11, Tema.SUBE if int(ms[mid]) > 0 else Tema.BAJA)
+		lm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(lm)
 		v.add_child(h)
 	var gs: Dictionary = cons.get("gobernadores", {})
 	var arriba := 0
