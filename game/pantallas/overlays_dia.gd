@@ -96,6 +96,8 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 
 static func con_articulo(prep: String, camara: String) -> String:
 	## «al Senado», «en el Senado», «a la Cámara de Diputadas y Diputados»: antes decía «a la Senado».
+	if Idioma.ingles():
+		return "%s the %s" % ["to" if prep == "a" else "in", Idioma.t(camara)]  # i18n: no
 	var masculino := camara.begins_with("Senado")
 	if prep == "a" and masculino:
 		return Idioma.t("al ") + camara

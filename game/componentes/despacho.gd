@@ -46,7 +46,7 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 			"estado": Idioma.t("Caja fiscal %s de 100%s.") % [Tema.dec(e.ind("fiscal"), 0), Idioma.t(" · FEES %s") % Tema.dec(float(f["monto"]), 1) if bool(f.get("activo", false)) else ""]})
 	var ag := motor.agenda.estado_agenda()
 	out.append({"id": "congreso", "rol": "congreso", "categoria": "", "titulo": Idioma.t("Congreso"),
-		"estado": (Idioma.t("%d %s en trámite%s.") % [int(ag["en_tramite"]), Idioma.t("ley") if int(ag["en_tramite"]) == 1 else "leyes", Idioma.t(", sin tope por tu mayoría") if int(ag["maximo"]) < 0 else ""]) if gob else Idioma.t("Votaciones y bancadas.")})
+		"estado": (Idioma.t("%d %s en trámite%s.") % [int(ag["en_tramite"]), Idioma.t("ley") if int(ag["en_tramite"]) == 1 else Idioma.t("leyes"), Idioma.t(", sin tope por tu mayoría") if int(ag["maximo"]) < 0 else ""]) if gob else Idioma.t("Votaciones y bancadas.")})
 	if motor.redes.activa():
 		out.append({"id": "redes", "rol": "redes", "categoria": "", "titulo": Idioma.t("Redes sociales"),
 			"estado": Idioma.t("%d %s nuevas · %s") % [motor.redes.muro().size(), Idioma.t("publicación") if motor.redes.muro().size() == 1 else Idioma.t("publicaciones"), Idioma.t("te queda la interacción de la semana") if motor.redes.restantes() > 0 else Idioma.t("ya usaste la interacción de la semana")]})

@@ -345,4 +345,4 @@ static func porque(res: Dictionary, piso: float) -> String:
 
 static func _puntos(x: float) -> String:
 	var n := maxi(1, roundi(absf(x)))
-	return "%d %s" % [n, "punto" if n == 1 else "puntos"]
+	return Tema.cuantos(n, "punto", "puntos")

@@ -1198,6 +1198,10 @@ msgid "final «%s»"
 msgstr "ending “%s”"
 
 #: game/componentes/coleccion.gd:111
+msgid " y "
+msgstr " and "
+
+#: game/componentes/coleccion.gd:111
 msgid "Nuevo en tu colección: "
 msgstr "New in your collection: "
 
@@ -1468,6 +1472,10 @@ msgstr "Votes and caucuses."
 #: game/componentes/despacho.gd:49
 msgid "ley"
 msgstr "law"
+
+#: game/componentes/despacho.gd:49
+msgid "leyes"
+msgstr "laws"
 
 #: game/componentes/despacho.gd:51
 msgid "Redes sociales"
@@ -6661,119 +6669,119 @@ msgstr "Office: each area tells you its news and takes you to its menu"
 msgid "Carrera"
 msgstr "Career"
 
-#: game/pantallas/overlays_dia.gd:101
+#: game/pantallas/overlays_dia.gd:103
 msgid "al "
 msgstr "to the "
 
-#: game/pantallas/overlays_dia.gd:110
+#: game/pantallas/overlays_dia.gd:112
 msgid "El proyecto cae en %s y no llega %s: pierdes capital político."
 msgstr "The bill falls in %s and doesn't reach %s: you lose political capital."
 
-#: game/pantallas/overlays_dia.gd:112
+#: game/pantallas/overlays_dia.gd:114
 msgid "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político."
 msgstr "Approved %s, but rejected %s: the bill dies and you lose political capital."
 
-#: game/pantallas/overlays_dia.gd:114
+#: game/pantallas/overlays_dia.gd:116
 msgid "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s"
 msgstr "Approved in both chambers. As an organic constitutional or interpretive law it goes through the Constitutional Court's mandatory preventive review: %s"
 
-#: game/pantallas/overlays_dia.gd:114
+#: game/pantallas/overlays_dia.gd:116
 msgid "la declara inconstitucional, cae y pierdes capital político."
 msgstr "it declares it unconstitutional, it falls and you lose political capital."
 
-#: game/pantallas/overlays_dia.gd:114
+#: game/pantallas/overlays_dia.gd:116
 msgid "la encuentra conforme y se promulga."
 msgstr "it finds it compliant and it's enacted."
 
-#: game/pantallas/overlays_dia.gd:114
+#: game/pantallas/overlays_dia.gd:116
 msgid "objeta algunas disposiciones (rechazo parcial): se promulga sin ellas y rinde menos."
 msgstr "it objects to some provisions (partial rejection): it's enacted without them and yields less."
 
-#: game/pantallas/overlays_dia.gd:116
+#: game/pantallas/overlays_dia.gd:118
 msgid "Aprobado en ambas cámaras, pero el Tribunal Constitucional acoge el recurso de la oposición: la norma cae y pierdes capital político."
 msgstr "Approved in both chambers, but the Constitutional Court upholds the opposition's appeal: the rule falls and you lose political capital."
 
-#: game/pantallas/overlays_dia.gd:118
+#: game/pantallas/overlays_dia.gd:120
 msgid "Aprobado en ambas cámaras. La oposición recurrió al Tribunal Constitucional, pero fue rechazado: la norma se promulga."
 msgstr "Approved in both chambers. The opposition appealed to the Constitutional Court, but it was rejected: the rule is enacted."
 
-#: game/pantallas/overlays_dia.gd:120
+#: game/pantallas/overlays_dia.gd:122
 msgid "Aprobado %s y %s. Se promulga sin reparos."
 msgstr "Approved %s and %s. Enacted without objections."
 
-#: game/pantallas/overlays_dia.gd:152
+#: game/pantallas/overlays_dia.gd:154
 msgid "Esta norma es %s y su tramitación se rige por el %s (Constitución Política de la República)."
 msgstr "This rule is %s and its passage is governed by the %s (Political Constitution of the Republic)."
 
-#: game/pantallas/overlays_dia.gd:152
+#: game/pantallas/overlays_dia.gd:154
 msgid "de rango legal"
 msgstr "of legal rank"
 
-#: game/pantallas/overlays_dia.gd:152
+#: game/pantallas/overlays_dia.gd:154
 msgid "una «%s»"
 msgstr "a “%s”"
 
-#: game/pantallas/overlays_dia.gd:164
+#: game/pantallas/overlays_dia.gd:166
 msgid "¿Sabías que…?"
 msgstr "Did you know…?"
 
-#: game/pantallas/overlays_dia.gd:184
+#: game/pantallas/overlays_dia.gd:186
 msgid "Qué implica cada opción"
 msgstr "What each option means"
 
-#: game/pantallas/overlays_dia.gd:194
+#: game/pantallas/overlays_dia.gd:196
 msgid "con riesgo"
 msgstr "risky"
 
-#: game/pantallas/overlays_dia.gd:207
+#: game/pantallas/overlays_dia.gd:209
 msgid "Credibilidad fiscal"
 msgstr "Fiscal credibility"
 
-#: game/pantallas/overlays_dia.gd:207
+#: game/pantallas/overlays_dia.gd:209
 msgid "Viviendas/año"
 msgstr "Homes/year"
 
-#: game/pantallas/overlays_dia.gd:248
+#: game/pantallas/overlays_dia.gd:250
 msgid "Franja electoral"
 msgstr "Campaign airtime"
 
-#: game/pantallas/overlays_dia.gd:282
+#: game/pantallas/overlays_dia.gd:284
 msgid "EVENTO · %s"
 msgstr "EVENT · %s"
 
-#: game/pantallas/overlays_dia.gd:284
+#: game/pantallas/overlays_dia.gd:286
 msgid "%s · RONDA %d DE %d"
 msgstr "%s · ROUND %d OF %d"
 
-#: game/pantallas/overlays_dia.gd:286
+#: game/pantallas/overlays_dia.gd:288
 msgid "INFORME ECONÓMICO · %s"
 msgstr "ECONOMIC REPORT · %s"
 
-#: game/pantallas/overlays_dia.gd:288
+#: game/pantallas/overlays_dia.gd:290
 msgid " · DÍA %d"
 msgstr " · DAY %d"
 
-#: game/pantallas/overlays_dia.gd:333
+#: game/pantallas/overlays_dia.gd:335
 msgid "Elige una carta"
 msgstr "Choose a card"
 
-#: game/pantallas/overlays_dia.gd:349
+#: game/pantallas/overlays_dia.gd:351
 msgid "Pasa %s"
 msgstr "%s happens"
 
-#: game/pantallas/overlays_dia.gd:368
+#: game/pantallas/overlays_dia.gd:370
 msgid "Ir a la región"
 msgstr "Go to the region"
 
-#: game/pantallas/overlays_dia.gd:372
+#: game/pantallas/overlays_dia.gd:374
 msgid "Al seguir, el mapa se acerca a %s"
 msgstr "When you continue, the map zooms to %s"
 
-#: game/pantallas/overlays_dia.gd:376
+#: game/pantallas/overlays_dia.gd:378
 msgid "Al seguir: %s"
 msgstr "When you continue: %s"
 
-#: game/pantallas/overlays_dia.gd:376
+#: game/pantallas/overlays_dia.gd:378
 msgid "Al seguir: la región"
 msgstr "When you continue: the region"
 
@@ -6781,7 +6789,7 @@ msgstr "When you continue: the region"
 msgid "Requiere %d votos de %d %s"
 msgstr "Requires %d votes of %d %s"
 
-#: game/pantallas/overlays_dia.gd:395
+#: game/pantallas/overlays_dia.gd:397
 msgid "VOTACIÓN"
 msgstr "VOTE"
 
@@ -9352,6 +9360,9 @@ msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
 msgid "CAMPANA"
 msgstr "CAMPAIGN"
 
+msgid "Cámara de Diputadas y Diputados"
+msgstr "Chamber of Deputies"
+
 msgid "DESCENTRALIZACION"
 msgstr "REGIONS"
 
@@ -9381,6 +9392,9 @@ msgstr "SECURITY"
 
 msgid "SOCIAL"
 msgstr "SOCIAL"
+
+msgid "Senado"
+msgstr "Senate"
 
 msgid "TECNOLOGIA"
 msgstr "TECHNOLOGY"
@@ -9444,9 +9458,6 @@ msgstr "governments"
 
 msgid "interacciones"
 msgstr "interactions"
-
-msgid "leyes"
-msgstr "laws"
 
 msgid "logro"
 msgstr "achievement"
