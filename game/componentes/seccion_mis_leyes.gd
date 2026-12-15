@@ -10,7 +10,7 @@ static func presidencias(motor: MotorTurno) -> Control:
 	if String(p["camara"]) == "" and String(p["senado"]) == "":
 		return null
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
-	return FilasUI.nota(Idioma.t("Presidencia de la %s: %s\nPresidencia del %s: %s\n(nombres ficticios)") % [String(nombres["camara"]), String(p["camara"]), String(nombres["senado"]), String(p["senado"])])
+	return FilasUI.nota(Idioma.t("Presidencia de la %s: %s\nPresidencia del %s: %s\n(nombres ficticios)") % [Idioma.t(String(nombres["camara"])), String(p["camara"]), Idioma.t(String(nombres["senado"])), String(p["senado"])])
 
 
 static func crear(motor: MotorTurno) -> Control:

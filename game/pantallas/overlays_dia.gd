@@ -35,7 +35,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var abst := int(voto["abst_camara"]) if es_cam else int(voto["abst_senado"])
 	var contra := int(voto["contra_camara"]) if es_cam else int(voto["contra_senado"])
 	var minimo := int(voto["min_camara"]) if es_cam else int(voto["min_senado"])
-	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [String(nombres[camara]).to_upper(), total], 11, Tema.ORO, true))
+	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [Idioma.t(String(nombres[camara])).to_upper(), total], 11, Tema.ORO, true))
 	var req := _centrada(Idioma.t("Requiere %d votos de %d %s") % [minimo, total, "diputados" if es_cam else "senadores"], 13, Tema.TEXTO_SUAVE)
 	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
 		req.text += Idioma.t(" · faltaron %d") % (minimo - favor)

@@ -60,7 +60,10 @@ func tramos() -> Array[String]:
 
 
 func _pintar() -> void:
-	text = SEPARADOR.join(_textos)
+	var vistos := PackedStringArray()
+	for t in _textos:
+		vistos.append(Idioma.t(t))
+	text = SEPARADOR.join(vistos)
 	tooltip_text = text
 
 

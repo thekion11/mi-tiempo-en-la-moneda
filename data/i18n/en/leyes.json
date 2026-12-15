@@ -173,6 +173,21 @@
   "actores.consecuencias.por_actor.bcentral.texto_hostil": "the Central Bank keeps its distance",
   "actores.consecuencias.por_actor.fiscalia.texto_hostil": "the Prosecutor's Office investigates your people",
   "actores.consecuencias.por_actor.tc.texto_hostil": "the Constitutional Court stops you",
-  "actores.consecuencias.por_actor.comision_.texto_hostil": "a congressional committee blocks you"
+  "actores.consecuencias.por_actor.comision_.texto_hostil": "a congressional committee blocks you",
+  "sucesion.textos.gana": "Your candidate won the presidency: the project continues.",
+  "sucesion.textos.renida": "It was close and went to a runoff; the result was left open.",
+  "sucesion.textos.pierde": "The opposition won the presidency: some of your reforms will be up for debate.",
+  "veto.mociones.0.titulo": "New national holiday",
+  "veto.mociones.1.titulo": "Pension fund withdrawal",
+  "veto.mociones.2.titulo": "Cut in lawmakers' pay",
+  "veto.mociones.3.titulo": "Special fund for the regions",
+  "veto.mociones.4.titulo": "Rate freeze",
+  "veto.mociones.5.titulo": "More oversight of the Executive",
+  "veto.mociones.0.detalle": "A congressional motion that adds a holiday. Popular, but it costs productivity.",
+  "veto.mociones.1.detalle": "Allows an extraordinary withdrawal of pension savings. Very popular; it hurts savings and pushes up inflation.",
+  "veto.mociones.2.detalle": "Cuts the pay of public officials. Popular and cheap, but it annoys your caucus.",
+  "veto.mociones.3.detalle": "Creates a fund with committed spending the Executive didn't ask for.",
+  "veto.mociones.4.detalle": "Freezes basic utility rates for a year. Relief for households; regulated companies demand compensation.",
+  "veto.mociones.5.detalle": "Expands the powers of investigative committees over your government."
  }
 }

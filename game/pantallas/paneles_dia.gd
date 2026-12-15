@@ -116,7 +116,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 3))
 		barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ORO, 3))
 		var v := VBoxContainer.new()
-		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), nombres[origen], nombres[revisora]], 12, Tema.TEXTO))
+		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
 		v.add_child(barra)
 		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
 		der.add_child(_tarjeta(v))

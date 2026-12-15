@@ -6077,11 +6077,11 @@ msgstr "Women"
 msgid "Segpres"
 msgstr "Segpres"
 
-#: game/componentes/tablero_gabinete.gd:122
+#: game/componentes/tablero_gabinete.gd:127
 msgid "automático"
 msgstr "automatic"
 
-#: game/componentes/tablero_gabinete.gd:122
+#: game/componentes/tablero_gabinete.gd:127
 msgid "vacío"
 msgstr "empty"
 
@@ -6089,35 +6089,35 @@ msgstr "empty"
 msgid "Seguridad"
 msgstr "Security"
 
-#: game/componentes/tablero_gabinete.gd:226
+#: game/componentes/tablero_gabinete.gd:231
 msgid " · en el cargo"
 msgstr " · in office"
 
-#: game/componentes/tablero_gabinete.gd:239
+#: game/componentes/tablero_gabinete.gd:244
 msgid "Ejecución"
 msgstr "Execution"
 
-#: game/componentes/tablero_gabinete.gd:240
+#: game/componentes/tablero_gabinete.gd:245
 msgid "Polémica"
 msgstr "Controversy"
 
-#: game/componentes/tablero_gabinete.gd:241
+#: game/componentes/tablero_gabinete.gd:246
 msgid "Ahorro"
 msgstr "Savings"
 
-#: game/componentes/tablero_gabinete.gd:241
+#: game/componentes/tablero_gabinete.gd:246
 msgid "Ahorro "
 msgstr "Savings "
 
-#: game/componentes/tablero_gabinete.gd:242
+#: game/componentes/tablero_gabinete.gd:247
 msgid "Afinidad"
 msgstr "Affinity"
 
-#: game/componentes/tablero_gabinete.gd:40
+#: game/componentes/tablero_gabinete.gd:45
 msgid "%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo."
 msgstr "%s\nIf you appoint them: %s. Tap again to appoint."
 
-#: game/componentes/tablero_gabinete.gd:40
+#: game/componentes/tablero_gabinete.gd:45
 msgid "el efecto semanal no cambia"
 msgstr "the weekly effect doesn't change"
 
@@ -9356,6 +9356,9 @@ msgstr "Prisons"
 #: game/pantallas/pantalla_urbano.gd:76
 msgid "Trenes de EFE: Santiago · Valparaíso · Concepción  ›"
 msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
+
+msgid "/sem"
+msgstr "/wk"
 
 msgid "CAMPANA"
 msgstr "CAMPAIGN"

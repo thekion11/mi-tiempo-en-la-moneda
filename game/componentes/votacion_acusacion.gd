@@ -25,7 +25,7 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 	var minimo := int(voto["min_" + camara])
 	if es_cam and descripcion != "":  # la votación no muestra la descripción del evento: aquí va el porqué y las reglas
 		col.add_child(_centrada(descripcion, 12, Tema.TEXTO_SUAVE))
-	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [String(nombres[camara]).to_upper(), total], 11, Tema.ORO, true))
+	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [Idioma.t(String(nombres[camara])).to_upper(), total], 11, Tema.ORO, true))
 	var req := _centrada(Idioma.t("Para %s se requieren %d votos (%s)") % [Idioma.t("declarar que ha lugar") if es_cam else Idioma.t("declarar la culpabilidad"), minimo,
 			Idioma.t("mayoría de presentes") if es_cam else Idioma.t("mayoría en ejercicio")], 13, Tema.TEXTO_SUAVE)
 	req.text += Idioma.t(" · faltaron %d") % (minimo - acusan) if acusan < minimo else Idioma.t(" · los alcanzan")

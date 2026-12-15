@@ -17,7 +17,12 @@ const AREAS := {"economia": "Economía", "educacion": "Educación", "energia": "
 const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo"}
 
 
+const CORTOS_EN := {"min_exteriores": "Foreign", "min_obras": "Works", "min_bienes": "Assets", "min_ambiente": "Environ."}  # i18n: no
+
+
 static func corto(slot: String, cartera: String) -> String:
+	if Idioma.ingles() and CORTOS_EN.has(slot):
+		return String(CORTOS_EN[slot])  # en inglés el nombre largo no cabe en la ficha
 	return Idioma.t(String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", ""))))
 
 
@@ -27,16 +32,16 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 	for k in ef.keys():
 		var d := float(ef[k])
 		if absf(d) >= 0.005:
-			partes.append("%s %s%s%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
+			partes.append("%s %s%s%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), Idioma.t(sufijo)])
 	return " · ".join(partes)
 
 
 static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	## Pie de la ficha del candidato elegido: rasgo, su frase y su biografía (ficticias, ministros.json) y qué cambia si lo nombras (V1).
-	var partes: Array[String] = ["«%s»." % String(ministro.get("rasgo", ""))]
+	var partes: Array[String] = ["«%s»." % Idioma.t(String(ministro.get("rasgo", "")))]
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
-			partes.append(String(ministro[k]))
+			partes.append(Idioma.t(String(ministro[k])))
 	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else Idioma.t("el efecto semanal no cambia")]
 
 

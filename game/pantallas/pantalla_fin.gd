@@ -111,7 +111,7 @@ func _ready() -> void:
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "":
-		var su := Tema.etiqueta(tr("Sucesión: ") + motor.mandato.sucesion(), 12, Tema.ORO)
+		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
 	if String(epi["texto"]) != "":
