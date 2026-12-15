@@ -3369,6 +3369,7 @@
 "/director_eventos/cupo_compartido/orden[0]": "texto",
 "/director_eventos/cupo_compartido/orden[1]": "texto",
 "/director_eventos/cupo_compartido/orden[2]": "texto",
+"/director_eventos/cupo_compartido/prob_decision": "num",
 "/director_eventos/cupo_compartido/prob_semana": "num",
 "/director_eventos/decisiones_max_anio": "num",
 "/director_eventos/decisiones_min_anio": "num",

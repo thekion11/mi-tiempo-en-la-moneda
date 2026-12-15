@@ -1222,10 +1222,8 @@
 - `cfg() -> Dictionary` — Sección director_eventos › cupo_compartido de data/leyes.json.
 - `st() -> Dictionary` — Estado del ritmo del gobierno en curso (se reinicia con cada gobierno).
 - `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
-- `decisiones_anio(ahora: int) -> int` — Decisiones de todas las fuentes en las últimas 52 semanas.
-- `ultima_decision() -> int` — Semana de la última decisión de cualquier fuente (-1000 si no hubo).
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
-- `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: anota si la semana tuvo un evento de pantalla (el silencio) y una decisión de una fuente sin fecha (agenda,
+- `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 
 ## `SectoresCadena` (`sim/sectores_cadena.gd`)
 

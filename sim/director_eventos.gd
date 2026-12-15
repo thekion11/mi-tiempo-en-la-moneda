@@ -82,8 +82,10 @@ func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
 	_m.eventos._indice()
 	_sincronizar()
 	var ult := _ult_dec
-	if _m.estado.etapa == "gobierno":  # en gobierno cuentan las decisiones de todas las fuentes sin fecha (sim/ritmo_eventos.gd)
-		ult = maxi(ult, _m.eventos.ritmo.ultima_decision())
+	if _m.estado.etapa == "gobierno":  # con el cupo compartido el descanso es entre sus propias decisiones (las programadas y las de otras fuentes ya van separadas)
+		ult = -1000
+		for id in _dec_sem:
+			ult = maxi(ult, int(_dec_sem[id]))
 	_cd_decision = ahora - ult < int(cfg["cooldown_decision"])
 
 
@@ -209,11 +211,12 @@ func _elegir_tipo(grupo: Dictionary, cfg: Dictionary, ahora: int, forzado: bool)
 
 func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 	## Probabilidad de que el evento de la semana sea una decisión: sube a 1 bajo el mínimo anual (en gobierno) y cae a 0 sobre el máximo.
-	var _m: MotorTurno = _ref.get_ref()
-	var dec_anio := _m.eventos.ritmo.decisiones_anio(ahora) if _m.estado.etapa == "gobierno" else _decisiones_ultimo_anio(ahora)
+	## Cuenta solo sus decisiones. En gobierno, bajo el mínimo sube a cupo_compartido › prob_decision (no a 1: las agendas, los arcos y
+	## las voces también traen decisiones y el cupo compartido acota el total).
+	var dec_anio := _decisiones_ultimo_anio(ahora)
 	var p_dec := float(cfg["prob_decision"])
 	if dec_anio < int(cfg["decisiones_min_anio"]):
-		return 1.0 if _m.estado.etapa == "gobierno" else p_dec
+		return float(cfg["cupo_compartido"]["prob_decision"]) if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else p_dec
 	if dec_anio >= int(cfg["decisiones_max_anio"]):
 		return 0.0
 	return p_dec
