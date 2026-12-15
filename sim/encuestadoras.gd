@@ -47,7 +47,17 @@ func ruido(sem: int, enc_id: String, k: int) -> float:
 
 
 func _base(sem: int, enc_id: String) -> int:
-	return Huella.fnv32("%d:%d:%s:encuesta" % [(_ref.get_ref() as MotorTurno).estado.semilla, sem, enc_id])
+	var sd := (_ref.get_ref() as MotorTurno).estado.semilla  # = fnv32("semilla:sem:enc:encuesta"), con el prefijo de la semilla ya convertido
+	if sd != _pre_sd or not _pre_ok:
+		_pre_sd = sd
+		_pre_ok = true
+		_pre_h = Huella.fnv32("%d:" % sd)
+	return Huella.fnv32_mas(_pre_h, "%d:%s:encuesta" % [sem, enc_id])
+
+
+var _pre_sd := 0
+var _pre_ok := false
+var _pre_h := 0
 
 
 static func _ruidos(base: int, n: int) -> PackedFloat64Array:

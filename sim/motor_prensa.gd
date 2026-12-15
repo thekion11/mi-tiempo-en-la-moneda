@@ -187,14 +187,21 @@ func _edicion(sem: int, todos: Array[Dictionary]) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var pesos: Dictionary = c["hechos"]
-	var orden := range(todos.size())
-	orden.sort_custom(func(a: int, b: int) -> bool:
-		var pa := float(pesos[todos[a]["tipo"]]["peso"])
-		var pb := float(pesos[todos[b]["tipo"]]["peso"])
-		return pa > pb or (pa == pb and a < b))
-	var hechos: Array = []
-	for i in orden.slice(0, int(c["hechos_por_edicion"])):
-		hechos.append(todos[i])
+	var k := int(c["hechos_por_edicion"])
+	var hechos: Array = []  # los k de más peso, a igual peso en el orden de llegada (= ordenar por peso y luego por índice, y cortar)
+	var ws := PackedFloat64Array()
+	for i in range(todos.size()):
+		var w := float(pesos[todos[i]["tipo"]]["peso"])
+		var j := hechos.size()
+		while j > 0 and ws[j - 1] < w:
+			j -= 1
+		if j >= k:
+			continue
+		hechos.insert(j, todos[i])
+		ws.insert(j, w)
+		if hechos.size() > k:
+			hechos.resize(k)
+			ws.resize(k)
 	if hechos.is_empty():
 		hechos.append(HechosPrensa._hecho("tranquila", "@tranquila"))
 	var posturas := {}
@@ -285,8 +292,10 @@ func _influir(ed: Dictionary) -> void:
 		var p := float(ed["posturas"][md["id"]])
 		if p > float(inf["umbral_postura"]):
 			continue
-		if String(md.get("personaje", "")) != "" and float(_rels.get(md["id"], relacion(String(md["personaje"])))) >= float(inf["umbral_relacion"]):
-			continue
+		if String(md.get("personaje", "")) != "":
+			var rv: Variant = _rels.get(md["id"])  # la de la edición recién armada (sin evaluar relacion() si ya está)
+			if float(rv if rv != null else relacion(String(md["personaje"]))) >= float(inf["umbral_relacion"]):
+				continue
 		var hm: Dictionary = ed["hechos"][eleccion(md, ed["hechos"])]
 		if float(c["hechos"][hm["tipo"]]["valencia"]) < 0.0 and tono(md, hm, p) == "hostil":
 			total += float(inf["por_titular"]) * float(md["alcance"])

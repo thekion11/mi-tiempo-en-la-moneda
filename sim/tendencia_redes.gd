@@ -215,11 +215,24 @@ func semana(_eventos: Array) -> void:
 	var tipos: Dictionary = cfg()["tipos"]
 	var mejor := {}
 	var peso := 0.0
+	if not is_same(_imp_de, _m._cartas_por_id):
+		_imp_de = _m._cartas_por_id
+		_imp = {}
+	var p_imp := float(tipos["carta_impopular"]["peso"])
 	for i in range(cur, reg.size()):
 		var a: Dictionary = reg[i]
-		if a["etapa"] != "gobierno":
-			continue
-		var c := _candidato(_m, String(a["tipo"]), a["detalle"])
+		var ta: String = a["tipo"]
+		if not _CAND.has(ta) or a["etapa"] != "gobierno":
+			continue  # = _candidato(…) vacío: la mayoría de las acciones no pueden ser tendencia
+		if ta == "carta":  # lo más frecuente: solo se arma el candidato si la carta resta aprobación y ganaría (mismo resultado, sin un diccionario por carta)
+			var cid: String = a["detalle"]["id"]
+			var imp: Variant = _imp.get(cid)
+			if imp == null:
+				imp = _impopular(_m, cid)
+				_imp[cid] = imp
+			if not imp or p_imp < peso:
+				continue
+		var c := _candidato(_m, ta, a["detalle"])
 		if not c.is_empty() and String(c["ref"]) != "" and float(tipos[c["tipo"]]["peso"]) >= peso:
 			peso = float(tipos[c["tipo"]]["peso"])
 			mejor = c
@@ -235,6 +248,20 @@ func semana(_eventos: Array) -> void:
 	s["cur"] = reg.size()
 	s["t"] = mejor
 	s["r"] = ""
+
+
+const _CAND := {"red_social": true, "voceria": true, "carta": true, "escandalo_ministro": true, "decision": true, "votacion": true,
+	"obra_terminada": true, "voz_regional": true, "exterior_incidente": true, "evento": true}  # tipos de acción con caso en _candidato
+var _imp: Dictionary = {}  # carta -> ¿resta aprobación? (caché del catálogo; no es estado)
+var _imp_de: Variant = null
+
+
+static func _impopular(_m: MotorTurno, cid: String) -> bool:
+	var suma := 0.0
+	for ef in _m._cartas_por_id.get(cid, _NADA).get("efectos", []):
+		if String(ef.get("ind", "")) == "aprobacion":
+			suma += float(ef["delta"])
+	return suma < 0.0
 
 
 func _candidato(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:

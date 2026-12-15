@@ -294,11 +294,12 @@ func _invitacion(_m: MotorTurno, st: Dictionary, ocurridos: Array, sem: int) -> 
 		return {}
 	if e.etapa != "gobierno":
 		return {}
-	var px := _m.intermedias.proxima()
 	var clave := "intermedias_%d" % e.ciclo
-	if not px.is_empty() and int(px["turno"]) - e.turno_actual == int(c["semanas_antes_intermedias"]) and not st["hechos"].has(clave):
-		st["hechos"][clave] = true
-		return {"motivo": "intermedias"}
+	if not st["hechos"].has(clave):  # la fecha de las intermedias solo se busca mientras su debate no ha salido (proxima() es de solo lectura)
+		var px := _m.intermedias.proxima()
+		if not px.is_empty() and int(px["turno"]) - e.turno_actual == int(c["semanas_antes_intermedias"]):
+			st["hechos"][clave] = true
+			return {"motivo": "intermedias"}
 	var ley := _presentada(_m, st)
 	if ley != "" and sem - int(st["ult_proy"]) >= int(c["separacion_proyecto"]):
 		st["ult_proy"] = sem

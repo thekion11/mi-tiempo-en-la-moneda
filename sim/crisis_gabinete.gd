@@ -210,6 +210,10 @@ func amanecer() -> void:
 	ConsecuenciasGabinete.semana(_m, st, sem)
 
 
+var _golpes: Dictionary = {}  # tipos de acción que cuentan como golpe (caché de leyes.json; no es estado)
+var _golpes_de: Variant = null
+
+
 func _leer_golpes(_m: MotorTurno, st: Dictionary, sem: int, d: Dictionary) -> void:
 	var reg := _m.estado.registro_acciones
 	var desde := int(st["cursor"])
@@ -217,10 +221,15 @@ func _leer_golpes(_m: MotorTurno, st: Dictionary, sem: int, d: Dictionary) -> vo
 		desde = 0
 	st["cursor"] = reg.size()
 	var golpes: Array = st["golpes"]
+	if not is_same(_golpes_de, d["golpes"]):
+		_golpes_de = d["golpes"]
+		_golpes = {}
+		for g in d["golpes"]:
+			_golpes[String(g)] = true
 	for i in range(desde, reg.size()):
 		var x: Dictionary = reg[i]
 		var t := String(x["tipo"])
-		if (d["golpes"] as Array).has(t) or (t == "personaje_arco" and String(x["detalle"].get("fase", "")) == "abre" \
+		if _golpes.has(t) or (t == "personaje_arco" and String(x["detalle"].get("fase", "")) == "abre" \
 				and (d["arcos"] as Array).has(String(x["detalle"].get("arco", "")))):
 			golpes.append(sem)
 	var ventana := int(d["golpes_ventana_semanas"])
