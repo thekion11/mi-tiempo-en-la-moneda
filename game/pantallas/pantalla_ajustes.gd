@@ -83,6 +83,11 @@ func _ready() -> void:
 	filas.add_child(FilasOpciones.ranuras(func() -> void: _ranura_cambiada = true))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
 		FilasEscritorio.agregar(der, _al_borrar_partida)
+	var ver := VersionJuego.etiqueta()  # Fondo Audiovisual, punto 1: versión a la vista; 7 toques encienden el modo captura del video (punto 3)
+	ver.custom_minimum_size = Vector2(0, 44)  # el gesto oculto es un objetivo táctil
+	ver.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	ModoCaptura.vigilar(ver, func(t: String) -> void: _aviso.mostrar(t))
+	filas.add_child(ver)
 	Movimiento.escalonar(filas, 0.0, 0.05)
 	var b := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 15, 52)
 	b.pressed.connect(func() -> void:
