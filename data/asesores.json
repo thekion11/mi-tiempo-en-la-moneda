@@ -18,7 +18,22 @@
       "delta": -0.3
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "rectos"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Los números no mienten.",
+        "La regla fiscal no se negocia."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_sindicalista",
@@ -39,7 +54,23 @@
       "delta": -0.3
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "barba": "bigotazo"
+    },
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Lota",
+      "profesion": "Dirigente sindical",
+      "muletillas": [
+        "Mis compañeros me preguntan.",
+        "Con la gente, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_jurista",
@@ -60,7 +91,22 @@
       "delta": -0.3
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "lentes": "medialuna"
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "serio",
+      "origen": "Valparaíso",
+      "profesion": "Abogada constitucionalista",
+      "muletillas": [
+        "Ojo con el plazo legal.",
+        "Eso lo revisa la Contraloría."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_comunicador",
@@ -81,7 +127,21 @@
       "delta": 0.4
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulto"
+    },
+    "voz": {
+      "registro": "coloquial",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Publicista",
+      "muletillas": [
+        "Esto prende, se lo digo.",
+        "Hay que salir a contarlo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_urbanista",
@@ -102,7 +162,22 @@
       "mult": -0.1
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "redondos"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "calido",
+      "origen": "Concepción",
+      "profesion": "Arquitecta urbanista",
+      "muletillas": [
+        "Primero el suelo.",
+        "Vamos por partes."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_energetico",
@@ -123,7 +198,22 @@
       "mult": -0.1
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulto",
+      "lentes": "rectos"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Antofagasta",
+      "profesion": "Ingeniero eléctrico",
+      "muletillas": [
+        "La red no aguanta promesas.",
+        "Le traigo el dato."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_ambientalista",
@@ -144,7 +234,21 @@
       "mult": -0.1
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "joven"
+    },
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Valdivia",
+      "profesion": "Bióloga",
+      "muletillas": [
+        "El humedal no se negocia.",
+        "La ciencia ya habló."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_legislativo",
@@ -165,7 +269,22 @@
       "delta": -0.2
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "canas": true
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "picaro",
+      "origen": "Talca",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Los votos están contados.",
+        "Déjeme hablar con la bancada."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_seguridad",
@@ -186,7 +305,22 @@
       "delta": -0.3
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "pelo": "rapado"
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Temuco",
+      "profesion": "Oficial de Ejército en retiro",
+      "muletillas": [
+        "Orden y coordinación.",
+        "Le hablo con franqueza."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "as_salubrista",
@@ -207,6 +341,20 @@
       "delta": -0.2
     },
     "fuente": "fuentes.json#ficticio_2026",
-    "cifras_ilustrativas": true
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta"
+    },
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Rancagua",
+      "profesion": "Médica de familia",
+      "muletillas": [
+        "En el consultorio se ve todo.",
+        "Prevenir sale más barato."
+      ],
+      "trato": "usted"
+    }
   }
 ]

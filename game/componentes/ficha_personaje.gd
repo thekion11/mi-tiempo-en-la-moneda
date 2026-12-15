@@ -58,6 +58,15 @@ static func cara(id: String, nombre: String, rol: String, escala: int, encuadre:
 	return p
 
 
+## Fila con la cara de una figura de data/figuras_entorno.json (FichasPersonajes.entorno: coalición, directiva del partido, entorno,
+## rival de la campaña) a la izquierda y `texto` a la derecha. Sin la figura en los datos, la cara sale del id (siempre la misma).
+static func con_figura(id: String, texto: Control, escala: int = 2) -> HBoxContainer:
+	var f: Dictionary = FichasPersonajes.entorno().get(id, {})
+	var c := cara(id, String(f.get("nombre", "")), "partido" if String(f.get("grupo", "")) in ["partido", "coalicion"] else "", escala, "cara", {"retrato": f.get("retrato", {})})
+	c.name = "Cara"
+	return _con_cara(texto, c)
+
+
 static func _con_cara(texto: Control, c: PersonajePixel) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
@@ -148,8 +157,9 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 		var fila_f := FilasUI.col(2)
 		fila_f.add_child(Tema.etiqueta("%s, %s" % [f["nombre"], f["papel"]], 11, Tema.TEXTO_SUAVE))
 		fila_f.add_child(Tema.etiqueta("Vínculo: %+d" % roundi(vin), 13, Tema.TEXTO))
-		var c := cara("fig_" + String(id), String(f["nombre"]), "", 2, "cara", {"alias": String(f["papel"]), "retrato": f.get("retrato", {})})
-		if Animo.de(["fig_" + String(id), String(id)]) == "neutral":  # sin ánimo en la partida, la cara sigue el vínculo
+		var fe: Dictionary = FichasPersonajes.entorno().get("entorno:" + String(id), {})  # r7: su cara registrada (data/figuras_entorno.json)
+		var c := cara("entorno:" + String(id), String(f["nombre"]), "", 2, "cara", {"alias": String(f["papel"]), "retrato": fe.get("retrato", f.get("retrato", {}))})
+		if Animo.de(["entorno:" + String(id), String(id)]) == "neutral":  # sin ánimo en la partida, la cara sigue el vínculo
 			c.emocion("contento" if vin >= 20.0 else ("molesto" if vin <= -20.0 else "neutral"))
 		col.add_child(FilasUI.tarjeta(_con_cara(fila_f, c)))
 		if motor.estado.etapa != "gobierno":

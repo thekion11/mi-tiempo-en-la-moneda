@@ -1,7 +1,7 @@
 extends SceneTree
 ## Paneles de gestión (mata los mutantes G23–G28): movimientos internos (aviso de «solo en gobierno», plural del costo, porcentaje de avance de la obra),
 ## asesores (botón contratar/despedir y afinidad en %) y afiliación (solo «existente» abre la lista de partidos).
-## G20 (gabinete `<=` tam) es equivalente: hay 75 ministros en 25 cargos y el tamaño es 25, nunca se llega a elegir uno más.
+## G20 (gabinete `<=` tam) es equivalente: hay 100 ministros en 25 cargos y el tamaño es 25, nunca se llega a elegir uno más.
 
 var _fallos := 0
 var _elegida: Array = []

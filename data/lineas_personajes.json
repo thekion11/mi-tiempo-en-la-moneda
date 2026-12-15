@@ -858,6 +858,94 @@
     "Mi recomendación es actuar antes de que sea tarde.",
     "Los datos de esta semana no me gustan."
    ]
+  },
+  "coalicion": {
+   "neutral": [
+    "La directiva quiere saber qué viene para su área.",
+    "El partido cumple, pero pide que se cumpla con él.",
+    "Traigo la lista de lo que la bancada necesita esta semana."
+   ],
+   "contento": [
+    "La coalición está firme. Se nota cuando se escucha a todos.",
+    "El partido respalda la agenda: buen momento para votar.",
+    "Así se gobierna en coalición, Presidente."
+   ],
+   "molesto": [
+    "Nos piden votos y no nos dan espacio. Eso tiene un límite.",
+    "Si el gobierno sigue decidiendo solo, la directiva revisará el pacto.",
+    "El partido no es un buzón: queremos participar."
+   ],
+   "preocupado": [
+    "La militancia pregunta si seguimos en el gobierno.",
+    "Las encuestas asustan a mis parlamentarios.",
+    "Necesito algo que mostrar a mis bases."
+   ]
+  },
+  "entorno": {
+   "neutral": [
+    "Pasaba por aquí y quise saludar.",
+    "Tanto tiempo. Usted sigue igual, pero con más canas.",
+    "¿Se acuerda de cuando empezamos?"
+   ],
+   "contento": [
+    "Estoy orgulloso de lo que está haciendo.",
+    "Me lo comentan en todas partes: va bien.",
+    "Cuente conmigo para lo que necesite."
+   ],
+   "molesto": [
+    "Me cuesta reconocerlo, la verdad.",
+    "No es lo que conversamos tantas veces.",
+    "Me están preguntando por usted y no sé qué decir."
+   ],
+   "preocupado": [
+    "Lo veo cansado. Cuídese.",
+    "Hay ruido alrededor suyo. Tenga cuidado.",
+    "Esto se puede poner difícil."
+   ]
+  },
+  "campana": {
+   "neutral": [
+    "Nos vemos en el debate.",
+    "El país decidirá, no las encuestas.",
+    "Tengo un plan; usted, un eslogan."
+   ],
+   "contento": [
+    "Hoy la gente nos escuchó a nosotros.",
+    "Las encuestas empiezan a moverse.",
+    "Buen día para la campaña, para la mía."
+   ],
+   "molesto": [
+    "Usted promete lo que no puede pagar.",
+    "Que el país lo vea: no tiene cómo financiarlo.",
+    "Su campaña vive de anuncios."
+   ],
+   "preocupado": [
+    "Todavía queda campaña, no cante victoria.",
+    "La elección no se gana en la tele.",
+    "Veremos qué dicen las urnas."
+   ]
+  },
+  "equipo": {
+   "neutral": [
+    "Presidente, le dejé la agenda del día.",
+    "Tengo dos temas rápidos y uno largo.",
+    "Todo en orden por acá. Por ahora."
+   ],
+   "contento": [
+    "Buena semana para el equipo.",
+    "Lo que hicimos se está notando.",
+    "El equipo está con ánimo, Presidente."
+   ],
+   "molesto": [
+    "Nos están llegando reclamos de todos lados.",
+    "No es fácil defender esto, Presidente.",
+    "Necesito que me escuche cinco minutos."
+   ],
+   "preocupado": [
+    "Hay algo que quiero que sepa antes que la prensa.",
+    "Las cifras de esta semana no son buenas.",
+    "Tenemos que hablar de lo que viene."
+   ]
   }
  },
  "entrevista": {

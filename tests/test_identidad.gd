@@ -1,5 +1,5 @@
 extends SceneTree
-## Fases B y C: gabinete con identidad (3 candidatos por ministerio), titular automático, renuncias y composición de la mano.
+## Fases B y C: gabinete con identidad (al menos 4 candidatos por ministerio desde r7), titular automático, renuncias y composición de la mano.
 
 var _fallos := 0
 
@@ -14,7 +14,7 @@ func _init() -> void:
 	var slots := {}
 	for mi in datos["ministros"]:
 		slots[mi["ministerio"]] = int(slots.get(mi["ministerio"], 0)) + 1
-	_check(datos["ministros"].size() == 75 and slots.size() == 25 and slots.values().all(func(n: int) -> bool: return n == 3), "25 ministerios con 3 candidatos cada uno")
+	_check(datos["ministros"].size() >= 100 and slots.size() == 25 and slots.values().all(func(n: int) -> bool: return n >= 4), "25 ministerios con al menos 4 candidatos cada uno")
 	var m := AyudaV2.gobierno(datos, 31)
 	var g := m.estado.gabinete
 	var vistos := {}

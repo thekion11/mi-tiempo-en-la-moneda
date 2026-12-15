@@ -2762,7 +2762,7 @@
   },
   "gabinete": {
     "identidad": {
-      "nota": "Fase C: cada ministerio tiene 3 candidatos con perfil propio. estilos: efectos semanales por cada ministro del gabinete con ese estilo (se suman). peso_afinidad: cohesión semanal por la afinidad ideológica media del gabinete con tu partido (distancia_max normaliza). escala_riesgo_auto: fracción del riesgo de escándalo del ministro titular que se aplica al jugar una carta de su área sin delegar. renuncia_bajo / estrella_sobre: relación con el ministro (0 a 100) bajo la cual renuncia y sobre la cual rinde más (estrella_bono).",
+      "nota": "Fase C: cada ministerio tiene al menos 4 candidatos con perfil propio (r7, 15-dic-2026: el cuarto es una cuota de partido que ahorra movimientos con ejecución modesta). estilos: efectos semanales por cada ministro del gabinete con ese estilo (se suman). peso_afinidad: cohesión semanal por la afinidad ideológica media del gabinete con tu partido (distancia_max normaliza). escala_riesgo_auto: fracción del riesgo de escándalo del ministro titular que se aplica al jugar una carta de su área sin delegar. renuncia_bajo / estrella_sobre: relación con el ministro (0 a 100) bajo la cual renuncia y sobre la cual rinde más (estrella_bono).",
       "estilos": {
         "tecnico": {"riesgo_ejecucion": -0.03},
         "politico": {"capital": 0.03},
@@ -2785,6 +2785,7 @@
       }
     },
     "titular": {"peso_reduccion_costo": 0.1, "peso_riesgo_escandalo": 0.1, "nota": "Quién lleva las cartas de un área: bono_ejecucion + peso_reduccion_costo x reduccion_costo_pa - peso_riesgo_escandalo x riesgo_escandalo (desempata el id)."},
+    "vitrina": {"nota": "Solo presentación (selector del gabinete): umbrales para rotular las fortalezas y los riesgos de cada candidato a partir de sus cifras (bono de ejecución, polémica, afinidad con tu partido y ahorro). No cambian la partida.", "ejecucion_alta": 0.18, "ejecucion_baja": 0.08, "polemica_alta": 0.1, "polemica_baja": 0.04, "afinidad_alta": 0.7, "afinidad_baja": 0.35},
     "tamano": 25,
     "anios_mandato": 4,
     "categorias_siempre": [
