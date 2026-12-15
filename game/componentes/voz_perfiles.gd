@@ -174,15 +174,15 @@ static func _dos(lista: Array, h: int) -> Array:
 	return [lista[a], lista[b]]
 
 
-const NOMBRE_REGISTRO := {"formal": "formal", "semiformal": "cercano pero cuidado", "coloquial": "coloquial"}
+const NOMBRE_REGISTRO := {"formal": "habla formal", "semiformal": "habla cercana pero cuidada", "coloquial": "habla coloquial"}
 const NOMBRE_LARGO := {"corto": "frases cortas", "medio": "frases medianas", "largo": "se extiende"}
 const NOMBRE_HUMOR := {"seco": "humor seco", "ironico": "ironía", "calido": "calidez", "campechano": "humor de barrio", "ninguno": "sin humor"}
-const NOMBRE_MOLESTO := {"frio": "se enfría", "explosivo": "explota", "pasivo": "lo deja caer", "ironico": "se pone irónico"}
+const NOMBRE_MOLESTO := {"frio": "se enfría", "explosivo": "explota", "pasivo": "suelta indirectas", "ironico": "responde con ironía"}
 
 
 static func resumen(p: Dictionary) -> String:
-	## Descripción corta del perfil para la ficha: «Formal, frases medianas, humor seco; molesto, se enfría».
-	var r := "%s, %s, %s; molesto, %s" % [String(NOMBRE_REGISTRO.get(p["registro"], p["registro"])), String(NOMBRE_LARGO.get(p["largo"], p["largo"])),
+	## Descripción corta del perfil para la ficha: «Habla formal, frases medianas, humor seco; si se molesta, se enfría» (sin marcar género).
+	var r := "%s, %s, %s; si se molesta, %s" % [String(NOMBRE_REGISTRO.get(p["registro"], p["registro"])), String(NOMBRE_LARGO.get(p["largo"], p["largo"])),
 		String(NOMBRE_HUMOR.get(p["humor"], p["humor"])), String(NOMBRE_MOLESTO.get(p["molesto"], p["molesto"]))]
 	if String(p.get("trato", "usted")) == "tu":
 		r += "; tutea"

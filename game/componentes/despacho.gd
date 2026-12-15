@@ -165,6 +165,8 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 				var quien := String(mid)
 				ops.append({"texto": "Hablar con %s" % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
 					"accion": func() -> void: CharlaDialogo.abrir(d._capa, motor, quien, cambio)})  # con su voz y respuestas que cambian la relación
+			if motor.estado.etapa == "gobierno" and motor.mod.profundidad.activo():
+				ops.append({"texto": "Conversar con otro ministro", "detalle": "Elige a quién escuchar: cada uno habla a su manera.", "accion": func() -> void: elegir_ministro(d, cambio)})
 			return ops
 		"mundo":
 			return [{"texto": "Abrir Mundo", "detalle": "Países, organismos y acuerdos.", "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
@@ -173,6 +175,22 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"partido":
 			return [{"texto": "Abrir Partido", "detalle": "Partido, legado y personaje.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "partido", motor, avisar, cambio)}]
 	return []
+
+
+static func elegir_ministro(d: PantallaDia, cambio: Callable) -> DialogoPersonaje:
+	## El jefe de gabinete ofrece a todos los ministros, cada uno con su cara, su ánimo y cómo habla (VozPerfiles.resumen); al elegir,
+	## la charla con ese ministro (CharlaDialogo), con respuestas si hoy las acepta.
+	var motor := d.motor
+	var ops: Array = []
+	for mid in motor.estado.gabinete:
+		var quien := String(mid)
+		var mi: Dictionary = motor.catalogo_ministros.get(quien, {})
+		var an := String(LineasPersonajes.ANIMO_TEXTO.get(motor.mod.profundidad.animo(quien), "en calma"))
+		var detalle := "%s · %s" % [an.left(1).to_upper() + an.substr(1), String(VozPerfiles.perfil(quien)["resumen"])]
+		ops.append({"texto": "%s (%s)" % [String(mi.get("alias", quien)), TableroGabinete.corto(motor.gabinete.slot_de(quien), String(mi.get("cartera", "")))],
+			"detalle": detalle, "cara": {"nombre": String(mi.get("alias", "")), "rol": "ministro", "id": quien},
+			"accion": func() -> void: CharlaDialogo.abrir(d._capa, motor, quien, cambio)})
+	return DialogoPersonaje.abrir(d._capa, [Elenco.linea("jefe_gabinete", "¿Con quién quiere conversar? Le digo cómo anda cada uno.")], ops)
 
 
 static func ir_nacion(d: PantallaDia, vista: int) -> void:
