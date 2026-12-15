@@ -46,12 +46,32 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            nativo/godot-cpp
+            nativo/.sconsign*.dblite
+          key: nativo-android-arm64-${{ hashFiles('tools/nativo/obtener_godot_cpp.sh', 'nativo/SConstruct') }}
+      - name: Extensión nativa para Android arm64 (opcional; docs/NATIVO.md)
+        # Si no compila, el APK sale igual con la ruta GDScript (mismo resultado, algo más lenta): este paso nunca bloquea el APK.
+        continue-on-error: true
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="$(ls $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -n 1)"; fi
+          "$SDKM" --install "ndk;28.1.13356709" > /dev/null
+          pip install scons
+          bash tools/nativo/compilar.sh android template_debug template_release -- arch=arm64 ndk_version=28.1.13356709
       - name: Exportar APK de depuración
         run: |
           mkdir -p build
           python3 tools/generar_version.py
           godot --headless --import --path . || true
-          godot --headless --path . --export-debug "Android" build/presidente-debug.apk
+          # con la extensión nativa si se compiló; si la exportación con ella fallara, se exporta sin ella (ruta GDScript)
+          godot --headless --path . --export-debug "Android" build/presidente-debug.apk || {
+            echo "::warning::La exportación con la extensión nativa falló: se exporta sin ella"
+            rm -f nativo/nucleo.gdextension; godot --headless --import --path . || true
+            godot --headless --path . --export-debug "Android" build/presidente-debug.apk; }
+          if [ -f nativo/nucleo.gdextension ]; then unzip -l build/presidente-debug.apk | grep -q "libnucleo" && echo "APK con la extensión nativa" || echo "::warning::El APK no lleva la extensión nativa"; fi
       - name: Auditar el manifiesto del APK (informativo)
         continue-on-error: true
         run: python3 tools/auditar_apk.py build/presidente-debug.apk
@@ -90,7 +110,10 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Exportar APK de lanzamiento
         run: |
-          godot --headless --path . --export-release "Android" build/presidente.apk
+          godot --headless --path . --export-release "Android" build/presidente.apk || {
+            echo "::warning::La exportación con la extensión nativa falló: se exporta sin ella"
+            rm -f nativo/nucleo.gdextension; godot --headless --import --path . || true
+            godot --headless --path . --export-release "Android" build/presidente.apk; }
           test -s build/presidente.apk
           ls -l build/presidente.apk
           test "$(stat -c %s build/presidente.apk)" -lt 157286400

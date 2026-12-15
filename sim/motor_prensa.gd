@@ -82,26 +82,37 @@ var _af_de: Variant = null
 
 func postura(md: Dictionary) -> float:
 	## Postura del medio hacia el gobierno (negativa = hostil): sesgo + afinidad ideológica con tu partido + relación con su periodista.
-	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	if not is_same(_af_de, _m.estado.partido):  # la afinidad solo cambia con el partido: se calcula una vez por medio
-		_af_de = _m.estado.partido
-		_af = {}
-	var pv: Variant = _af.get(md["id"])  # sesgo + afinidad del medio (solo cambian con el partido)
-	if pv == null:
-		var af := FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
-		pv = float(md["sesgo"]) + float(c["peso_afinidad"]) * (af * 2.0 - 1.0)
-		_af[md["id"]] = pv
-	var p: float = pv
+	var p := _sesgo_afinidad(md)
 	var per := String(md.get("personaje", ""))
 	_rel = float(c["relacion_neutra"])
 	if per != "":
-		var prof := _m.mod.profundidad  # = relacion(per), en línea: el estado vivo del periodista si ya existe
-		if prof.activo():
-			var stv: Variant = prof._todos().get(per)
-			_rel = float((stv as Dictionary).get("relacion", 0.0)) if stv != null else prof.relacion(per)
+		_rel = _relacion_viva(per)
 		p += float(c["peso_relacion"]) * (_rel - float(c["relacion_neutra"])) / float(c["relacion_neutra"])
 	return p
+
+
+func _sesgo_afinidad(md: Dictionary) -> float:
+	## Sesgo + peso × afinidad ideológica del medio con tu partido (solo cambia con el partido: se calcula una vez por medio).
+	var _m: MotorTurno = _ref.get_ref()
+	if not is_same(_af_de, _m.estado.partido):
+		_af_de = _m.estado.partido
+		_af = {}
+	var pv: Variant = _af.get(md["id"])
+	if pv == null:
+		var af := FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
+		pv = float(md["sesgo"]) + float(cfg()["peso_afinidad"]) * (af * 2.0 - 1.0)
+		_af[md["id"]] = pv
+	return pv
+
+
+func _relacion_viva(per: String) -> float:
+	## = relacion(per), en línea: el estado vivo del periodista si ya existe; la neutra sin profundidad de personajes.
+	var prof := (_ref.get_ref() as MotorTurno).mod.profundidad
+	if not prof.activo():
+		return float(cfg()["relacion_neutra"])
+	var stv: Variant = prof._todos().get(per)
+	return float((stv as Dictionary).get("relacion", 0.0)) if stv != null else prof.relacion(per)
 
 
 func tono(md: Dictionary, h: Dictionary, p: float) -> String:
@@ -124,6 +135,14 @@ func amanecer() -> void:
 	var sem := _m.eventos.semana_abs()
 	var eds: Array = st["ediciones"]
 	if not eds.is_empty() and int(eds.back()["semana"]) == sem:
+		return
+	if not _nat_visto:  # ruta nativa (sim/nativo.gd): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoPrensa")
+		if _nat != null and not _configurar_nativo():
+			_nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
+	if _nat != null:
+		_amanecer_nativo(st, sem)
 		return
 	var reg_n := _m.estado.registro_acciones.size()
 	if int(st["cursor"]) > reg_n:
@@ -149,6 +168,64 @@ func amanecer() -> void:
 		eds.pop_front()
 	_influir(ed)
 	st["foto"] = f
+	encuestas.publicar(sem)
+
+
+var _nat: Object = null  # NucleoPrensa (C++) o null: ruta GDScript
+var _nat_visto := false
+var _nat_pv := PackedFloat64Array()
+var _nat_pv_de: Variant = null
+var _nat_pers: Array[String] = []  # periodista de cada medio, en el orden de leyes.json ("" = sin periodista)
+const _NADA := {}
+
+
+func _configurar_nativo() -> bool:
+	## Pasa a C++ la configuración (leyes.json › prensa), los indicadores económicos que existen y sus valores iniciales (una vez).
+	## Falso si los datos traen algo que la ruta nativa no sabe tratar (entonces se usa la de GDScript).
+	var _m: MotorTurno = _ref.get_ref()
+	var ids: Array = []
+	for id in cfg()["economia"]:
+		if _m.economia.tiene(String(id)):
+			ids.append(id)
+	var ini := {}
+	for ind in _m.catalogo_leyes["economia"]["indicadores"]:
+		ini[String(ind["id"])] = float(ind["inicial"])
+	if not bool(_nat.configurar(cfg(), ids, ini, _m.catalogo_leyes)):
+		return false
+	for md in cfg()["medios"]:
+		_nat_pers.append(String(md.get("personaje", "")))
+	encuestas.nat = _nat
+	return true
+
+
+func _amanecer_nativo(st: Dictionary, sem: int) -> void:
+	## = el resto de amanecer() en C++ (NucleoPrensa.amanecer): mismos hechos, edición, influencia y encuestas, con el mismo resultado.
+	var _m: MotorTurno = _ref.get_ref()
+	var c := cfg()
+	if not is_same(_nat_pv_de, _m.estado.partido):
+		_nat_pv_de = _m.estado.partido
+		_nat_pv = PackedFloat64Array()
+		for md in c["medios"]:
+			_nat_pv.append(_sesgo_afinidad(md))
+	var neutra := float(c["relacion_neutra"])
+	var rels := PackedFloat64Array()
+	var prof := _m.mod.profundidad
+	var activo := prof.activo()  # = _relacion_viva() de cada periodista, en una pasada
+	var todos: Dictionary = prof._todos() if activo else _NADA
+	for per: String in _nat_pers:
+		if per == "" or not activo:
+			rels.append(neutra)
+		else:
+			var stv: Variant = todos.get(per)
+			rels.append(float((stv as Dictionary).get("relacion", 0.0)) if stv != null else prof.relacion(per))
+	var mundo := _m.mod.mundo
+	if mundo._por_iso.is_empty():
+		mundo.pais("")  # arma su índice por código (solo caché)
+	var e := _m.estado
+	var tot: float = _nat.amanecer(st, e.registro_acciones, sem, e.turno_actual, e.ciclo, e.semilla, e.indicadores, _m.economia.valores(), _nat_pv, rels,
+		[_m._cartas_por_id, _m.catalogo_ministros, _m.coalicion.partidos, _m.eventos._por_id, mundo._por_iso])
+	if tot > 0.0:
+		_m.fx.sumar_ind("aprobacion", -tot, String(c["influencia"]["texto_motivo"]))
 	encuestas.publicar(sem)
 
 

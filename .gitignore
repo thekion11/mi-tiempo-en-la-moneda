@@ -27,3 +27,14 @@ google-services.json
 # Ajustes de importación versionados: el arte de cartas y la portada se guardan como WebP con pérdida (calidad 0,8), no sin pérdida (pesaban 4-6 veces más en la APK)
 !game/arte/cartas/*.jpg.import
 !game/arte/marca/*.jpg.import
+
+# Extensión nativa (docs/NATIVO.md): godot-cpp se descarga con tools/nativo/obtener_godot_cpp.sh y las bibliotecas las compila
+# tools/nativo/compilar.sh (o el CI); nucleo.gdextension se genera desde su plantilla solo cuando hay biblioteca
+nativo/godot-cpp/
+nativo/bin/
+nativo/nucleo.gdextension
+nativo/src/*.o
+nativo/src/*.os
+nativo/src/*.obj
+nativo/.sconsign*.dblite
+nativo/nucleo.gdextension.uid

@@ -49,6 +49,8 @@ Name: "escritorio"; Description: "Crear un acceso directo en el escritorio"; Gro
 
 [Files]
 Source: "{#Origen}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
+; extensión nativa de la simulación (docs/NATIVO.md): solo si el CI la compiló; sin ella el juego usa la ruta GDScript
+Source: "{#Origen}\*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]
 Name: "{autoprograms}\{#AppNombre}"; Filename: "{app}\{#AppExe}"

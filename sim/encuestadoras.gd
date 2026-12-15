@@ -8,6 +8,7 @@ extends RefCounted
 ## Estado: estado.extra["encuestas_prensa"] = [{enc, semana, turno, aprob, real, temas: {id: x}}] (lo más reciente al final, con tope).
 
 var _ref: WeakRef
+var nat: Object = null  ## NucleoPrensa (C++) si MotorPrensa eligió la ruta nativa (sim/nativo.gd); null = GDScript
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -120,8 +121,11 @@ func publicar(sem: int) -> void:
 	## Publica las encuestas que tocan esta semana (las llama MotorPrensa al final de su amanecer). La aprobación verdadera por tema se
 	## calcula una vez por semana; los errores salen de un hash por encuestadora y semana.
 	var _m: MotorTurno = _ref.get_ref()
-	var c := _cfg()
 	var e := _m.estado
+	if nat != null:  # = lo de abajo, en C++
+		nat.publicar(e.extra, e.extra.get("prensa", _NADA), _m.economia.valores(), e.ind("aprobacion"), sem, e.turno_actual, e.semilla)
+		return
+	var c := _cfg()
 	var rt := {}  # aprobación verdadera por tema: se calcula solo si alguna encuestadora publica
 	for enc in c["encuestadoras"]:
 		if not toca(enc, sem):

@@ -1,0 +1,29 @@
+// Registro de la extensión nativa de la simulación (GDExtension). Ver docs/NATIVO.md.
+#include <gdextension_interface.h>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/core/defs.hpp>
+#include <godot_cpp/godot.hpp>
+
+#include "nucleo_prensa.h"
+
+using namespace godot;
+
+static void iniciar_modulo(ModuleInitializationLevel p_nivel) {
+	if (p_nivel != MODULE_INITIALIZATION_LEVEL_SCENE) {
+		return;
+	}
+	GDREGISTER_CLASS(NucleoPrensa);
+}
+
+static void terminar_modulo(ModuleInitializationLevel p_nivel) {
+}
+
+extern "C" {
+GDExtensionBool GDE_EXPORT nucleo_iniciar(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
+	godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
+	init_obj.register_initializer(iniciar_modulo);
+	init_obj.register_terminator(terminar_modulo);
+	init_obj.set_minimum_library_initialization_level(MODULE_INITIALIZATION_LEVEL_SCENE);
+	return init_obj.init();
+}
+}
