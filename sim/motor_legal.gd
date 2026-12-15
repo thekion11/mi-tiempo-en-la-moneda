@@ -78,16 +78,17 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
 
 
-func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0) -> Dictionary:
+func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
 	## Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+	## `bono`: votos negociados con las bancadas ({camara, senado}; Bancadas).
 	var t := tipo(tipo_id)
 	if t.is_empty():
 		return {"senado": 0.0, "camara": 0.0}
 	if not bool(t.get("requiere_votacion", true)):
 		return {"senado": 1.0, "camara": 1.0}
 	var b := _bases(estado)
-	return {"senado": _p_quorum(int(b["sen"]) - roundi(float(b["n_sen"]) * recargo), int(b["ruido"]), int(t["votos_minimos"]), int(b["n_sen"])),
-			"camara": _p_quorum(int(b["dip"]) - roundi(float(b["n_dip"]) * recargo), int(b["ruido"]) * 3, int(t["votos_minimos_camara"]), int(b["n_dip"]))}
+	return {"senado": _p_quorum(int(b["sen"]) - roundi(float(b["n_sen"]) * recargo) + int(bono.get("senado", 0)), int(b["ruido"]), int(t["votos_minimos"]), int(b["n_sen"])),
+			"camara": _p_quorum(int(b["dip"]) - roundi(float(b["n_dip"]) * recargo) + int(bono.get("camara", 0)), int(b["ruido"]) * 3, int(t["votos_minimos_camara"]), int(b["n_dip"]))}
 
 
 func _p_quorum(base: int, ruido: int, minimo: int, total: int) -> float:
@@ -113,9 +114,10 @@ func acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0)
 	return {"aprobada": sen >= minimo, "senado": sen, "min_senado": minimo, "total_senado": n}
 
 
-func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0) -> Dictionary:
+func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
 	## Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
-	## `recargo` (0 a 1): fracción de cada cámara que se pierde por tramitar con urgencia (agenda legislativa).
+	## `recargo` (0 a 1): fracción de cada cámara que se pierde por tramitar con urgencia (agenda legislativa). `bono`: votos negociados
+	## con las bancadas ({camara, senado}; Bancadas), que se suman antes de topar en el tamaño de la cámara (no cambian la tirada).
 	var t := tipo(tipo_id)
 	if t.is_empty():
 		return {"aprobada": false, "razon": "tipo_desconocido"}
@@ -133,8 +135,8 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 	if votos_firmes_senado >= 0:
 		sen = votos_firmes_senado
 	else:
-		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo), 0, n_sen)
-	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo), 0, n_dip)
+		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo) + int(bono.get("senado", 0)), 0, n_sen)
+	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo) + int(bono.get("camara", 0)), 0, n_dip)
 	var fr := float(c["fraccion_abstencion"])  # presentación: parte de los no-favorables se abstiene
 	var abst_sen := roundi(fr * float(n_sen - sen))
 	var abst_dip := roundi(fr * float(n_dip - dip))

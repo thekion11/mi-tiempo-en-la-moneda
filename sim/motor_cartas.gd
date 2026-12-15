@@ -407,7 +407,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 			pendientes.append(p)
 			continue
 		var carta: Dictionary = _m._cartas_por_id[p["carta_id"]]
-		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]))
+		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, 0.0, p.get("neg", _VACIO))  # votos negociados con las bancadas
 		var tc := {"recurso": false, "cae": false}
 		var ok := bool(voto["aprobada"])
 		if ok:

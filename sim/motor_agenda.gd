@@ -88,13 +88,13 @@ func _prob_tc(tipo_id: String) -> float:
 	return 1.0 - pr * (1.0 - float(t["prob_exito_tc"]))
 
 
-func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite") -> float:
-	## Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy (sin usar el azar). Salida de solo lectura para la UI.
+func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite", bono: Dictionary = {}) -> float:
+	## Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy y los votos negociados (`bono`; sin usar el azar). Solo lectura.
 	var _m: MotorTurno = _ref.get_ref()
 	var t := _m.legal.tipo(tipo_id)
 	if t.is_empty():
 		return 0.0
-	var pr := _m.legal.prob_aprobacion(_m.estado, tipo_id, _recargo(urg))
+	var pr := _m.legal.prob_aprobacion(_m.estado, tipo_id, _recargo(urg), bono)
 	var p := 1.0
 	if desde == "primer_tramite":
 		p *= float(pr["senado"]) * float(pr["camara"]) if bool(t.get("requiere_votacion", true)) else 1.0
@@ -226,7 +226,7 @@ func en_tramite() -> Array[Dictionary]:
 				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
-				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]))})
+				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}))})
 	return res
 
 
@@ -319,7 +319,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 	var etapa := String(p["etapa"])
 	match etapa:
 		"primer_tramite", "segundo_tramite", "comision_mixta":
-			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)))
+			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)), p.get("neg", {}))
 			var cam := _camara_de(p) if etapa != "comision_mixta" else ""
 			var ok: bool = bool(voto["aprobada"]) if cam == "" else (int(voto[cam]) >= int(voto["min_" + cam]))
 			_m.estado.registrar_accion("tramite", {"carta": p["carta_id"], "etapa": etapa, "ok": ok, "senado": voto["senado"], "camara": voto["camara"]})

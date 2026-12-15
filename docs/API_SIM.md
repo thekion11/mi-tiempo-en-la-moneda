@@ -30,6 +30,32 @@
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
 - `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
 
+## `Bancadas` (`sim/bancadas.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › bancadas ({} si no hay sección).
+- `activo() -> bool` — ¿Hay bancadas negociables en esta partida?
+- `oferta(id: String) -> Dictionary` — Definición de una oferta ({} si no existe).
+- `memoria(bid: String) -> Dictionary` — Lo que una bancada recuerda de ti: {conf, ap (apetito vigente), rotas, ok}. Solo lectura.
+- `cupo_libre(oferta_id: String) -> int` — Cargos de ese tipo que aún puedes repartir en este gobierno (-1 = sin cupo: obras y cambios).
+- `usar_cupo(oferta_id: String, n: int) -> int` — Gasta hasta `n` cargos de un tipo (la coalición los usa al ceder cupos regionales); devuelve cuántos gastó.
+- `lista() -> Array[Dictionary]` — Bancadas de hoy (sin la propia): [{id, sigla, nombre, aliado, rencor, lider, region}] en el orden de los datos.
+- `static repartir(total: int, pesos: Array) -> Array[int]` — Reparte `total` en enteros proporcionales a `pesos` (resto mayor; empates por orden).
+- `inclinacion(bid: String, categoria: String) -> float` — Cuánto se inclina una bancada a votar contigo en un proyecto de esa categoría (-1 a 1, se suma al apoyo base). Solo lectura.
+- `proyeccion(carta_id: String, camara: bool) -> Dictionary` — Votos esperados por bancada en una cámara para un proyecto en trámite (sin azar): {total, minimo, si, propios, filas:
+- `proyecto(carta_id: String) -> Dictionary` — Proyecto en trámite de esa carta (agenda legislativa o ley de la mano), o {}.
+- `recargo(p: Dictionary) -> float` — Fracción de cada cámara que la urgencia le resta al proyecto (solo los de la agenda llevan urgencia).
+- `negociables() -> Array[Dictionary]` — Proyectos que todavía van a votación: [{carta_id, titulo, camara (la próxima que vota)}]. Solo lectura.
+- `costos(oferta_id: String, bid: String) -> Dictionary` — Costo de una oferta a esa bancada, con su apetito: {capital, cohesion, aprobacion, fiscal} (positivos = lo que pierdes).
+- `ganancia(carta_id: String, bid: String, oferta_id: String) -> Array[int]` — Votos que ganarías con esa oferta: [diputados, senadores]. Solo lectura.
+- `verificar(carta_id: String, bid: String, oferta_id: String) -> Dictionary` — ¿Se puede hacer esa oferta ahora? {ok, costos, ganancia} o {ok: false, razon}.
+- `negociar(carta_id: String, bid: String, oferta_id: String) -> Dictionary` — Hace la oferta: paga sus costos, suma los votos al proyecto y deja la promesa o el cargo. {ok, ganancia, costos} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «bancadas».
+- `promesas() -> Array` — Obras prometidas aún vigentes: [{b, region, vence, costo, carta}]. Solo lectura.
+- `amanecer() -> void` — Cada semana de gobierno (solo si hay promesas): las obras que vencen se pagan de la caja o se rompen.
+- `eventos_semana() -> Array[Dictionary]` — Paso 2 (tienen fecha): un aviso por cada obra prometida que venció esta semana, dicho por la jefatura de esa bancada.
+- `static nombre_region(_m: MotorTurno, id: String) -> String` — Nombre legible de una región ("su región" si no existe).
+- `personaje(bid: String) -> Dictionary` — Jefatura de una bancada para la cabecera de un evento: {id, nombre, rol, grupo, retrato}.
+
 ## `CadenaNacional` (`sim/cadena_nacional.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › cadena_debates › cadena ({} si no hay sección o está apagada).
@@ -47,6 +73,27 @@
 - `emitir(tema_id: String, tono_id: String, cierre_id: String) -> Dictionary` — Da el discurso: {ok, salio_mal, delta, motivo, cambios: [{sector, nombre, delta, antes, despues}], reacciones, regiones} o
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
+
+## `CoalicionTension` (`sim/coalicion_tension.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › coalicion › tension ({} si no hay o está apagada).
+- `rencor(id: String) -> float` — 1 recién rota la coalición con ese partido; baja a 0 en semanas_rencor semanas. 0 si nunca rompió. Solo lectura.
+- `umbral(id: String) -> float` — Satisfacción bajo la cual ese socio amenaza: sube con el apetito que le diste.
+- `amenaza(id: String) -> Dictionary` — Ultimátum vigente de un socio: {mot, sem, vence} o {}.
+- `carta_jugada(c: Dictionary, pide: bool) -> void` — Una carta de una categoría que el socio pide (true) o rechaza (false): mueve su rumbo.
+- `amanecer() -> void` — Cada semana de gobierno (desde MotorCoalicion.amanecer): decae el rumbo, vencen los ultimátums y nacen los nuevos.
+- `al_romper(id: String) -> void` — Llamada por MotorCoalicion.salir cuando un socio rompe enojado: aprobación, rencor y aviso.
+- `respuestas(id: String) -> Array[Dictionary]` — Respuestas posibles al ultimátum de un socio: [{id, titulo, detalle, ok, razon, prob}]. Solo lectura.
+- `prob(id: String, resp: String) -> float` — Probabilidad de que la respuesta resulte (1 salvo «negociar», que depende de su afinidad).
+- `verificar(id: String, resp: String) -> Dictionary` — ¿Se puede responder así ahora? {ok} o {ok: false, razon}.
+- `responder(id: String, resp: String) -> Dictionary` — Responde el ultimátum: {ok, resulto, satisfaccion} o {ok: false, razon}.
+- `ex_aliados() -> Array[Dictionary]` — Partidos que rompieron contigo: [{id, rencor, puede, costo}] (puede = ya admite reconciliación). Solo lectura.
+- `costo_reconciliar(id: String) -> float` — Capital que cuesta reconciliarse: más mientras más fresco el rencor.
+- `bloquea_union(id: String) -> bool` — Un partido con rencor no vuelve con una invitación simple: hay que reconciliarse.
+- `verificar_reconciliar(id: String) -> Dictionary` — ¿Se puede pedir la reconciliación ahora? {ok} o {ok: false, razon[, costo]}.
+- `reconciliar(id: String) -> Dictionary` — Vuelve un ex socio: paga capital y entra con satisfacción baja. {ok} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «coal».
+- `eventos_semana() -> Array[Dictionary]` — Paso 2 (urgentes, gastan ficha del ritmo): un aviso por cada ultimátum nuevo y cada ruptura de la semana, dicho por la jefatura de su bancada.
 
 ## `ColaEmpresas` (`sim/cola_empresas.gd`)
 
@@ -462,6 +509,7 @@
 
 - `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
+- `eventos_congreso() -> Array[Dictionary]` — Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
 
 ## `MotorActores` (`sim/motor_actores.gd`)
 
@@ -508,7 +556,7 @@
 
 - `urgencia(id: String) -> Dictionary` — Definición de una urgencia (simple, suma, inmediata); {} si no existe.
 - `estado_agenda() -> Dictionary` — Salida para la UI: {en_tramite, maximo, puede_presentar, razon}.
-- `prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite") -> float` — Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy (sin usar el azar). Salida de solo lectura para la UI.
+- `prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite", bono: Dictionary = {}) -> float` — Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy y los votos negociados (`bono`; sin usar el azar). Solo lectura.
 - `abrir(carta: Dictionary, escala: float, region_id: String, urgencia_id: String, delegada: bool) -> Dictionary` — Ingresa el proyecto a la agenda (lo llama MotorCartas al ejecutar una presentación) y lo deja en su primera etapa.
 - `agenda_catalogo(categoria: String = "") -> Array[Dictionary]` — Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano.
 - `en_tramite() -> Array[Dictionary]` — Proyectos de la agenda en trámite: {carta_id, titulo, categoria, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
@@ -773,10 +821,10 @@
 - `umbral(t: Dictionary, total: int) -> int` — Votos mínimos en una cámara de `total` miembros: base "en_ejercicio" (todos) o "presentes" (asistencia supuesta);
 - `tipo(id: String) -> Dictionary` — Definición de un tipo de ley (quórum, trámite, TC); {} si no existe.
 - `apoyo_base(estado: EstadoSimulacion) -> float` — Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
-- `prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0) -> Dictionary` — Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+- `prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
 - `prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
 - `acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary` — Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
-- `votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0) -> Dictionary` — Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
+- `votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
 - `acusacion(estado: EstadoSimulacion, quorum_camara: Dictionary, quorum_senado: Dictionary, recargo: float = 0.0) -> Dictionary` — §FB #110: acusación constitucional contra un ministro (Art. 52 n.º 2 letra b y Art. 53 n.º 1 CPR; usa el azar como votar()). Acusan
 - `composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary` — Bloques esperados de una cámara: bancada propia, aliados que suelen apoyar y oposición.
 - `oficialismo(estado: EstadoSimulacion) -> Dictionary` — §FB #65: asientos que se cuentan con el gobierno en cada cámara (bancada propia + aliados que suelen apoyar): {camara, senado}. Solo lectura.
@@ -1128,6 +1176,26 @@
 - `nacional() -> float` — Piso nacional: promedio de los pisos regionales ponderado por población.
 - `umbral_crisis(base: float) -> float` — Umbral de aprobación bajo el cual cuenta una semana de crisis: el de siempre, o `crisis_margen_sobre_piso` puntos sobre el piso nacional si eso es más (con un piso alto la aprobación no baja del piso, así que la crisis se mide sobre lo que hay encima).
 - `resumen() -> Dictionary` — Solo lectura para la interfaz: {nacional, voto_duro (= nacional), por_region: [{id, piso, afinidad}], frenado} (frenado = puntos de aprobación nacional que el piso evitó perder esta semana).
+
+## `MotorPlebiscito` (`sim/plebiscito.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › plebiscito ({} si no hay o está apagado).
+- `actual() -> Dictionary` — Plebiscito en curso (campaña o resultado de esta semana) o {}. Solo lectura.
+- `en_campana() -> bool` — ¿Hay una campaña plebiscitaria abierta?
+- `historial() -> Array` — Plebiscitos ya votados en la carrera: [{carta, tipo, si, gana, sem}].
+- `candidatos() -> Array[Dictionary]` — Medidas que hoy se pueden llevar a votación popular: [{carta_id, titulo, tipo, origen ("tramite" o "rechazada"), ok, razon, costo}].
+- `dias_hasta_voto(tipo: String) -> int` — Días desde hoy hasta la votación: 120 días tras el decreto y el domingo siguiente si no cae en domingo (Art. 129 CPR); semanas fijas en la consulta.
+- `verificar(tipo: String, carta_id: String) -> Dictionary` — ¿Se puede convocar ahora? {ok, semanas, fecha} o {ok: false, razon[, costo]}.
+- `convocar(tipo: String, carta_id: String) -> Dictionary` — Decreto de convocatoria: paga el capital, saca la medida del Congreso y abre la campaña. {ok, semanas, fecha} o {ok: false, razon}.
+- `ancla(p: Dictionary) -> float` — Hacia dónde va el «Sí» verdadero esta semana (0 a 100).
+- `accion(id: String) -> Dictionary` — Definición de una acción de campaña ({} si no existe).
+- `verificar_accion(id: String) -> Dictionary` — ¿Se puede hacer esta acción de campaña ahora? (una por semana). {ok} o {ok: false, razon}.
+- `campana(id: String) -> Dictionary` — Acción de campaña de la semana: {ok, delta, mal} o {ok: false, razon}.
+- `encuestas() -> Array` — Encuestas publicadas en esta campaña: [{enc, sem, si}] (lo más reciente al final).
+- `promedio() -> float` — Promedio del «Sí» en la última encuesta de cada encuestadora (-1 si aún no hay).
+- `amanecer() -> void` — Cada semana de gobierno con campaña abierta: el «Sí» se mueve, publican las encuestadoras y, en la semana de la votación, se vota.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «pleb».
+- `eventos_semana() -> Array[Dictionary]` — Paso 2 (tienen fecha): aviso breve de las encuestas cada aviso_cada semanas y el resultado la semana de la votación.
 
 ## `ProfundidadPersonajes` (`sim/profundidad_personajes.gd`)
 

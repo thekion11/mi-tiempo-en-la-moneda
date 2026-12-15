@@ -121,8 +121,9 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # personaje (V3-17..19)
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
+	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
-		var urgentes := _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # arcos del elenco y crisis de gabinete
+		var urgentes := _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # arcos, crisis de gabinete y ultimátums de la coalición
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
 	else:
