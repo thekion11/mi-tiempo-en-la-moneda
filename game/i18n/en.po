@@ -10293,53 +10293,85 @@ msgstr "the vote in the regions"
 msgid "gobernadores regionales y ejecución de obras"
 msgstr "regional governors and project execution"
 
-#: game/pantallas/pantalla_menu.gd:107
-msgid "Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas."
-msgstr "A work of satirical fiction: real politicians appear only under aliases and recreated portraits; the other characters are fictional and the figures, illustrative."
+#: game/pantallas/pantalla_menu.gd:16
+msgid "Obra de ficción satírica: los nombres parodiados no representan dichos ni hechos reales de nadie; los demás personajes son ficticios y las cifras, ilustrativas."
+msgstr "A work of satirical fiction: parodied names do not represent anyone's real statements or actions; the other characters are fictional and the figures, illustrative."
 
-#: game/pantallas/pantalla_menu.gd:167
+#: game/componentes/creditos.gd:41
 msgid "Créditos y atribuciones"
 msgstr "Credits and attributions"
 
-#: game/pantallas/pantalla_menu.gd:168
-msgid "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n"
-msgstr "Notice: a work of satirical fiction. Real politicians appear only under satirical aliases and recreated portraits (caricatures, never photos). Ministers, advisers, parties and other on-screen characters are fictional. Figures marked as illustrative are not official data; real dates and rules cite their source (Servel, Constitution, SECTRA). Within the game these labels appear as footnotes.\n\n"
+#: game/componentes/creditos.gd:8
+msgid "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con nombres parodiados y retratos recreados (caricaturas, nunca fotos): esos personajes no representan dichos ni hechos reales. Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras son ilustrativas salvo que citen su fuente (Servel, Constitución, SECTRA)."
+msgstr "Notice: a work of satirical fiction. Real politicians appear only under parodied names and recreated portraits (caricatures, never photos): those characters do not represent real statements or actions. Ministers, advisers, parties and other on-screen characters are fictional. Figures are illustrative unless they cite their source (Servel, Constitution, SECTRA)."
 
-#: game/pantallas/pantalla_menu.gd:169
-msgid "Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n"
-msgstr "Regions map: simplified public GeoJSON (see docs/DATOS.md).\n"
+#: game/componentes/creditos.gd:12
+msgid "Mario Vargas Duranti"
+msgstr "Mario Vargas Duranti"
 
-#: game/pantallas/pantalla_menu.gd:170
-msgid "Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n"
-msgstr "Streets, Metro, river and parks of Greater Santiago: © OpenStreetMap contributors (ODbL), BBBike extract. Relief: public elevation tiles (Terrarium).\n"
+#: game/componentes/creditos.gd:10
+msgid "(por definir)"
+msgstr "(to be confirmed)"
 
-#: game/pantallas/pantalla_menu.gd:171
-msgid "Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n"
-msgstr "Metro lines 7, 8 and 9: OpenStreetMap route; colors from es.wikipedia and Wikidata (not confirmed by Metro S.A.). Stations of lines in operation checked against the Red Metropolitana GTFS (DTPM).\n"
+#: game/componentes/creditos.gd:12
+msgid "Responsable del proyecto, dirección del juego y diseño"
+msgstr "Project lead, game director and design"
 
-#: game/pantallas/pantalla_menu.gd:172
-msgid "Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n"
-msgstr "South America map: Natural Earth (public domain), simplified; an illustrative map that defines no borders or claims. Relations between countries: illustrative figures.\n"
+#: game/componentes/creditos.gd
+msgid "Dirección de arte"
+msgstr "Art direction"
 
-#: game/pantallas/pantalla_menu.gd:173
-msgid "Ilustraciones de cartas generadas con IA (Gemini y Canva) para este proyecto.\n"
-msgstr "Card illustrations generated with AI (Gemini and Canva) for this project.\n"
+#: game/componentes/creditos.gd
+msgid "Programación en Godot"
+msgstr "Godot programming"
 
-#: game/pantallas/pantalla_menu.gd:174
-msgid "Tipografías: Space Grotesk e Inter (SIL OFL 1.1).\n"
-msgstr "Typefaces: Space Grotesk and Inter (SIL OFL 1.1).\n"
+#: game/componentes/creditos.gd
+msgid "Música y sonido"
+msgstr "Music and sound"
 
-#: game/pantallas/pantalla_menu.gd:175
-msgid "Música y efectos de sonido: sintetizados para este proyecto (tools/audio), sin muestras de terceros.\n"
-msgstr "Music and sound effects: synthesized for this project (tools/audio), with no third-party samples.\n"
+#: game/componentes/creditos.gd
+msgid "QA y localización"
+msgstr "QA and localization"
 
-#: game/pantallas/pantalla_menu.gd:176
-msgid "Motor: Godot Engine (MIT).\n"
-msgstr "Engine: Godot Engine (MIT).\n"
+#: game/componentes/creditos.gd
+msgid "Recursos de terceros"
+msgstr "Third-party resources"
 
-#: game/pantallas/pantalla_menu.gd:177
-msgid "Cifras marcadas como ilustrativas no representan datos oficiales."
-msgstr "Figures marked as illustrative don't represent official data."
+#: game/componentes/creditos.gd
+msgid "Motor: Godot Engine (licencia MIT)."
+msgstr "Engine: Godot Engine (MIT license)."
+
+#: game/componentes/creditos.gd
+msgid "Tipografías: Space Grotesk, Inter y Atkinson Hyperlegible (SIL Open Font License 1.1)."
+msgstr "Typefaces: Space Grotesk, Inter and Atkinson Hyperlegible (SIL Open Font License 1.1)."
+
+#: game/componentes/creditos.gd
+msgid "Calles, Metro, río, parques y edificios de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium)."
+msgstr "Streets, Metro, river, parks and buildings of Greater Santiago: © OpenStreetMap contributors (ODbL), BBBike extract. Relief: public elevation tiles (Terrarium)."
+
+#: game/componentes/creditos.gd
+msgid "Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones en operación cotejadas con el GTFS de la Red Metropolitana (DTPM)."
+msgstr "Metro lines 7, 8 and 9: OpenStreetMap route; colors from es.wikipedia and Wikidata (not confirmed by Metro S.A.). Stations in operation checked against the Red Metropolitana GTFS (DTPM)."
+
+#: game/componentes/creditos.gd
+msgid "Mapa de regiones: GeoJSON público simplificado. Mapa de Sudamérica: Natural Earth (dominio público), mapa ilustrativo que no define límites ni reclamos."
+msgstr "Regions map: simplified public GeoJSON. South America map: Natural Earth (public domain), an illustrative map that defines no borders or claims."
+
+#: game/componentes/creditos.gd
+msgid "Datos públicos de Servel, BCN, Dipres, MOP, SECTRA, EFE, INE y otros organismos del Estado, cada uno con su fuente y fecha de corte."
+msgstr "Public data from Servel, BCN, Dipres, MOP, SECTRA, EFE, INE and other State bodies, each with its source and cut-off date."
+
+#: game/componentes/creditos.gd
+msgid "Ilustraciones de cartas y portada: generadas con herramientas de IA (Gemini, Canva y Figma) para este proyecto. Fondos de eventos y pantallas: vector propio."
+msgstr "Card and cover illustrations: generated with AI tools (Gemini, Canva and Figma) for this project. Event and screen backgrounds: original vector art."
+
+#: game/componentes/creditos.gd
+msgid "Música y efectos de sonido: sintetizados por código para este proyecto, sin muestras de terceros."
+msgstr "Music and sound effects: synthesized in code for this project, with no third-party samples."
+
+#: game/componentes/creditos.gd
+msgid "Voces de los personajes: voces sintéticas generadas con un servicio de texto a voz."
+msgstr "Character voices: synthetic voices generated with a text-to-speech service."
 
 #: game/pantallas/pantalla_menu.gd:37
 msgid "SIMULADOR POLÍTICO POR TURNOS"

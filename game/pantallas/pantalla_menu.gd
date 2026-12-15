@@ -13,6 +13,9 @@ var aviso: String = ""  # mensaje para el jugador (p. ej. guardado descartado)
 var datos: Dictionary = {}
 var _creditos: PanelContainer
 
+## Aviso de ficción del menú (ronda 9, punto 8; en inglés por game/i18n/en.po). Empieza como lo busca tests/test_avisos_legales.gd.
+const AVISO_FICCION := "Obra de ficción satírica: los nombres parodiados no representan dichos ni hechos reales de nadie; los demás personajes son ficticios y las cifras, ilustrativas."
+
 
 func _ready() -> void:
 	## Dirección visual v4 (lienzo de Claude Design, artboard «Menú principal»): insignia, cinta tricolor,
@@ -104,7 +107,7 @@ func _ready() -> void:
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
-	col.add_child(Tema.etiqueta("Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas.", 10, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(AVISO_FICCION, 10, Tema.TEXTO_SUAVE))  # siempre visible y pequeño (ronda 9, punto 8)
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
 	PrimeraVez.bienvenida(self, func() -> void: nueva.emit())  # #84: primera apertura: la asistente saluda y dice la meta
@@ -135,15 +138,20 @@ func _mostrar_creditos() -> void:
 		_creditos.queue_free()
 		_creditos = null
 		return
-	_creditos = PanelContainer.new()  # P4: hoja inferior que deja visible el título del juego
-	var sb := Tema.caja(Tema.PANEL, 20, Color("#2A6290"), 1)
-	sb.shadow_color = Color(0, 0, 0, 0.5)
-	sb.shadow_size = 18
-	sb.content_margin_left = 18
-	sb.content_margin_right = 18
-	sb.content_margin_top = 16
-	sb.content_margin_bottom = 16
-	_creditos.add_theme_stylebox_override("panel", sb)
+	_creditos = Creditos.crear(_mostrar_creditos)  # P4: hoja inferior que deja visible el título del juego (equipo, aviso y terceros: ronda 9)
+	add_child(_creditos)
+	var arriba := _ubicar_creditos()
+	if Movimiento.activo():
+		_creditos.position.y += 520.0
+		var tw := _creditos.create_tween()
+		tw.tween_property(_creditos, "position:y", arriba, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.finished.connect(func() -> void:
+			if is_instance_valid(_creditos):
+				_ubicar_creditos())  # mover la posición no debe cambiar el alto: «Cerrar» queda siempre a la vista
+
+
+func _ubicar_creditos() -> float:
+	## Anclas y márgenes de la hoja de créditos; devuelve su borde superior.
 	_creditos.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var arriba := 330.0
 	if Disposicion.activa():  # escritorio: la hoja ocupa la zona derecha y deja visibles el título y los botones del menú
@@ -156,32 +164,4 @@ func _mostrar_creditos() -> void:
 		_creditos.offset_right = -Disposicion.lado(12.0, 900.0)
 		_creditos.offset_bottom = -12
 	_creditos.offset_top = arriba
-	_creditos.set_meta("atras", _mostrar_creditos)  # botón Atrás de Android: cierra los créditos
-	add_child(_creditos)
-	if Movimiento.activo():
-		_creditos.position.y += 520.0
-		_creditos.create_tween().tween_property(_creditos, "position:y", arriba, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	_creditos.add_child(v)
-	v.add_child(Tema.etiqueta("Créditos y atribuciones", 18, Tema.ORO, true))
-	var txt := tr("Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n") \
-		+ tr("Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n") \
-		+ tr("Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n") \
-		+ tr("Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n") \
-		+ tr("Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n") \
-		+ tr("Ilustraciones de cartas generadas con IA (Gemini y Canva) para este proyecto.\n") \
-		+ tr("Tipografías: Space Grotesk e Inter (SIL OFL 1.1).\n") \
-		+ tr("Música y efectos de sonido: sintetizados para este proyecto (tools/audio), sin muestras de terceros.\n") \
-		+ tr("Motor: Godot Engine (MIT).\n") \
-		+ tr("Cifras marcadas como ilustrativas no representan datos oficiales.")
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var lbl := Tema.etiqueta(txt, 12, Tema.TEXTO)
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(lbl)
-	v.add_child(sc)
-	var cerrar := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 14, 48)
-	cerrar.pressed.connect(_mostrar_creditos)
-	v.add_child(cerrar)
+	return arriba
