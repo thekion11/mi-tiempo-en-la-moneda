@@ -74,6 +74,8 @@ func _buscar(_m: MotorTurno, sem: int, mt: Dictionary) -> void:
 	## Una pasada por el elenco: a cada personaje se le busca su arco de mayor prioridad (PRIORIDAD) antes que el mejor ya encontrado;
 	## las condiciones van en línea y los sorteos solo cuando lo demás se cumple. El escándalo al azar se sortea una sola vez para todo el
 	## gabinete (la suma de las probabilidades de cada ministro), y solo si no hubo otro arco.
+	if _prof()._nativa.buscar(self, _m, sem, mt):
+		return  # ruta nativa (C++, sim/personajes_nativo.gd): elige el mismo arco
 	var c := _cfg()
 	var ren: Dictionary = c["renuncia"]
 	var tra: Dictionary = c["traicion"]

@@ -37,6 +37,7 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 		turnos += 1
 		var x := m.estado.extra
 		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores]))
+		fotos.append(var_to_bytes([x.get("personajes", {}), x.get("personajes_arcos", {})]))  # profundidad de personajes (NucleoPersonajes)
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -58,6 +59,7 @@ func _init() -> void:
 			continue
 		var n: Array = _partida(datos, sd, false)
 		_check((n[2] as MotorTurno).mod.prensa._nat != null and (n[2] as MotorTurno).mod.tendencia._nat != null, "semilla %d: sin forzar, la prensa y la tendencia van por la ruta nativa" % sd)
+		_check((n[2] as MotorTurno).mod.profundidad._nativa._nat != null and (g[2] as MotorTurno).mod.profundidad._nativa._nat == null, "semilla %d: la profundidad de personajes va por C++ solo sin forzar" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		_check(fg.size() == fn.size(), "semilla %d: mismas semanas de gobierno (%d y %d)" % [sd, fg.size(), fn.size()])
@@ -85,5 +87,20 @@ func _init() -> void:
 		var textos := ["", "a", "123:termometro:encuesta", "ñandú – «prensa»", "%d:%d:columna" % [-5, 42]]
 		for t in textos:
 			_check(int(np.fnv32_mas(2166136261, t)) == Huella.fnv32(t), "fnv32 de C++ = Huella.fnv32 para «%s»" % t)
+	if hay:
+		# sorteo de los arcos de personajes (ArcosPersonajes._azar): enteros que se desbordan en int64, mismos bits en C++
+		var mp := Partida.crear(datos, 5, GeneradorPartido.construir_partido("R", "RRR", "metropolitana", [], datos["ideologia"]))
+		var npj: Object = Nativo.crear("NucleoPersonajes")
+		var difs := 0
+		var rr := RandomNumberGenerator.new()
+		rr.seed = 11
+		for i in range(3000):
+			mp.estado.semilla = [0, 5, 123456789, 9007199254740993, -42, rr.randi()][i % 6] if i < 600 else rr.randi() * 65536 + rr.randi()
+			var tipo: String = ["traicion", "ascenso", "escandalo", "esc_marca", "otro"][i % 5]
+			var idp: String = ["", "min_hacienda_a", "ñandú «x»", "pj_%d" % rr.randi()][i % 4]
+			var sem := rr.randi_range(-50, 5000)
+			if mp.mod.profundidad.arcos._azar(mp, sem, tipo, idp) != float(npj.sorteo(mp.estado.semilla, sem, int(ArcosPersonajes._TIPO_AZAR.get(tipo, 0)), idp)):
+				difs += 1
+		_check(difs == 0, "sorteo de arcos de C++ = ArcosPersonajes._azar (%d diferencias)" % difs)
 	print("test_nativo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)

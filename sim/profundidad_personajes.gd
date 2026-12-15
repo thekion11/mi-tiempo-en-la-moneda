@@ -46,6 +46,7 @@ var _mem_max := 0  # memoria › max y olvido_semanas
 var _mem_olvido := 0
 var _fiscal_critico := 0.0
 var _hacienda: Dictionary = {}  # id -> true si su ficha base es del área de hacienda (la caja en rojo lo preocupa)
+var _nativa := PersonajesNativo.new()  # ruta nativa del amanecer (C++, docs/NATIVO.md); si no hay binario, todo sigue por GDScript
 
 
 func cfg() -> Dictionary:
@@ -332,6 +333,7 @@ func amanecer() -> void:
 				estado_de(id, true)
 				todos0 = _todos()
 	_senales(_m)
+	if _nativa.amanecer(self, _m): return  # el resto del amanecer por la ruta nativa (sim/personajes_nativo.gd), mismo resultado
 	var n := int(_cfg_c["pase_semanas"])
 	var pase := _m.estado.turno_actual % n == 0
 	if pase:
