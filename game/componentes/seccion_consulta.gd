@@ -21,7 +21,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 	v.add_child(Tema.etiqueta(Idioma.t("%s pide tu decisión sobre un proyecto de su cartera. Si no respondes antes de la semana %d, se da por pospuesto.") % [String(mi.get("cartera", "")), int(p["vence"]) + 1], 11, Tema.TEXTO_SUAVE))
 	for o in motor.catalogo_leyes["consultas_ministros"]["opciones"]:
 		var id := String(o["id"])
-		var b := Tema.boton("%s\n%s" % [String(o["texto"]), String(o["detalle"])], Color("#0F3150"), Tema.TEXTO, 12, 52)
+		var b := Tema.boton("%s\n%s" % [String(o["texto"]), String(o["detalle"])], FilasUI.HONDO, Tema.TEXTO, 12, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("consulta", id)
 		b.pressed.connect(func() -> void:

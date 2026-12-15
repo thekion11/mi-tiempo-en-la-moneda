@@ -21,7 +21,7 @@ static func crear() -> Control:
 	v.add_theme_constant_override("separation", 10)
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("INFORME DE PRUEBA", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Copia este informe y envíalo", 20, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta("Copia este informe y envíalo", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

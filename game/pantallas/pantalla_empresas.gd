@@ -63,7 +63,7 @@ static func crear(motor: MotorTurno) -> Control:
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
 	tit.add_child(Tema.etiqueta_corta("GOBIERNO › HACIENDA", 10, Tema.TEXTO_SUAVE, false, 700))
-	tit.add_child(Tema.etiqueta_corta("Empresas del Estado", 22, Tema.TEXTO, true))
+	tit.add_child(Tema.etiqueta_corta("Empresas del Estado", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
 	volver.name = "BotonVolverEmpresas"
@@ -128,7 +128,7 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	var r: float = motor.mod.empresas.resultado_anual(e)
 	var sem := ColorRect.new()  # semáforo: verde con utilidad, rojo con déficit
 	sem.name = "Semaforo"
-	sem.color = Tema.SUBE if r >= 0.0 else Tema.BAJA
+	sem.color = Tema.bien() if r >= 0.0 else Tema.mal()
 	sem.custom_minimum_size = Vector2(8, 0)
 	fila.add_child(sem)
 	var txt := VBoxContainer.new()
@@ -136,7 +136,7 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	txt.add_theme_constant_override("separation", 2)
 	txt.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 13, Tema.TEXTO, false, 600))
 	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), Idioma.t("Control total") if String(e["control"]) == "total" else Idioma.t("Participación"), int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
-	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
+	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.bien() if r >= 0.0 else Tema.mal(), false, 600))
 	fila.add_child(txt)
 	var ver := Tema.boton_secundario("Ficha", Tema.CREMA, 44)
 	ver.name = "Ficha_" + String(e["id"])

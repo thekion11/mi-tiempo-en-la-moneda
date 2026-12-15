@@ -38,7 +38,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			info.add_child(et)
 		fila.add_child(info)
 		if abierta:
-			var b := Tema.boton(Idioma.t("Dejar") if en else Idioma.t("Firmar"), Color("#0F3150") if en else Tema.ORO, Tema.TEXTO if en else Tema.TINTA, 12, 44)
+			var b := Tema.boton(Idioma.t("Dejar") if en else Idioma.t("Firmar"), FilasUI.HONDO if en else Tema.ORO, Tema.TEXTO if en else Tema.TINTA, 12, 44)
 			b.custom_minimum_size.x = 76
 			b.disabled = not bool(ok.get("ok", false))
 			b.pressed.connect(func() -> void:

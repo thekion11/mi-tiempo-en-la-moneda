@@ -15,7 +15,7 @@ func _ready() -> void:
 	set_meta("atras", queue_free)  # botón Atrás de Android y Esc
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fondo := ColorRect.new()
-	fondo.color = Color(0.03, 0.09, 0.15, 1.0)
+	fondo.color = Tema.OCEANO  # el mismo fondo que la galería, los informes y las capas de gestión
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Tapa.cubrir(self, false)
@@ -32,7 +32,7 @@ func _ready() -> void:
 	var col := FilasUI.col(10)
 	mc.add_child(col)
 	col.add_child(Tema.etiqueta(Idioma.t("DESAFÍO DE LA SEMANA"), 11, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Semana %d de %d") % [int(semana["semana"]), int(semana["anio"])], 24, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Semana %d de %d") % [int(semana["semana"]), int(semana["anio"])], FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC).") % rango(semana), 12, Tema.TEXTO_SUAVE))
 	var lista := FilasUI.col(10)
 	col.add_child(FilasUI.scroll(lista))
@@ -52,7 +52,7 @@ func _ready() -> void:
 	lista.add_child(b)
 	lista.add_child(_ranking(String(semana["clave"])))
 	lista.add_child(FilasUI.nota(Idioma.t("El ranking es local: se guarda solo en este dispositivo y no se envía a ninguna parte. Para comparar, al terminar copia el texto de tu resultado y pégalo en los comentarios del juego en itch.io.")))
-	var cerrar := Tema.boton(Idioma.t("Cerrar"), Tema.ROJO, Tema.TEXTO, 15, 50)
+	var cerrar := Tema.boton_secundario(Idioma.t("Cerrar"), Tema.CREMA, 48.0)  # un solo botón rojo por pantalla: el de jugar
 	if Disposicion.activa():
 		cerrar.custom_minimum_size.x = 360.0
 		cerrar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

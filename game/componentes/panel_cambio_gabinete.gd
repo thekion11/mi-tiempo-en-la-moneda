@@ -241,7 +241,7 @@ static func _respuesta(r: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta(Idioma.t(String(r["texto_pregunta"])), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta("«%s»" % Idioma.t(String(r["respuesta"])), 12, Tema.TEXTO))
 	if String(r["fortaleza"]) != "":
-		v.add_child(Tema.etiqueta(Idioma.t("A favor: %s") % String(r["fortaleza"]), 11, Tema.SUBE, false, 600))
+		v.add_child(Tema.etiqueta(Idioma.t("A favor: %s") % String(r["fortaleza"]), 11, Tema.bien(), false, 600))
 	if String(r["riesgo"]) != "":
 		v.add_child(Tema.etiqueta(Idioma.t("Riesgo: %s") % String(r["riesgo"]), 11, FilasUI.ROJO_TEXTO, false, 600))
 	if String(r["revela"]) != "":

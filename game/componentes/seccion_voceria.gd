@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 		var id := String(t["id"])
 		var ver := vc.verificar(id)
 		var linea := (Idioma.t("Aprobación +%s · %d %% de riesgo") % [Tema.dec(float(ver["efecto"])), roundi(100.0 * float(ver["riesgo"]))]) if bool(ver["ok"]) else Razones.texto(ver)
-		var b := Tema.boton("%s\n%s" % [String(t["texto"]), linea], Color("#0F3150") if bool(ver["ok"]) else Tema.PANEL, Tema.TEXTO if bool(ver["ok"]) else Tema.TEXTO_SUAVE, 12, 52)
+		var b := Tema.boton("%s\n%s" % [String(t["texto"]), linea], FilasUI.HONDO if bool(ver["ok"]) else Tema.PANEL, Tema.TEXTO if bool(ver["ok"]) else Tema.TEXTO_SUAVE, 12, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not bool(ver["ok"])
 		b.set_meta("voceria", id)

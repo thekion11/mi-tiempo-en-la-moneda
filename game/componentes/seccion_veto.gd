@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 	v.add_child(Tema.etiqueta(Idioma.t(String(mo["detalle"])), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(Idioma.t("Si lo promulgas: %s.") % PanelRedes.texto_efectos(mo["efectos"]), 11, Tema.TEXTO))
 	v.add_child(Tema.etiqueta(Idioma.t("Si no decides antes de la semana %d, se promulga solo.") % (int(p["vence"]) + 1), 11, Tema.TEXTO_SUAVE))
-	var prom := Tema.boton("Promulgar", Color("#0F3150"), Tema.TEXTO, 13, 48)
+	var prom := Tema.boton("Promulgar", FilasUI.HONDO, Tema.TEXTO, 13, 48)
 	prom.set_meta("veto", "promulgar")
 	prom.pressed.connect(func() -> void:
 		Feedback.sonar("decision")
@@ -39,7 +39,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 	v.add_child(prom)
 	var ok := bool(mv.verificar_veto()["ok"])
 	var linea := Idioma.t("Cuesta %s de capital · %d %% de que insistan con dos tercios") % [Tema.dec(float(cfg["costo_capital_veto"])), roundi(100.0 * float(p["prob_insistencia"]))] if ok else Razones.texto(mv.verificar_veto())
-	var vet := Tema.boton(Idioma.t("Vetar\n%s") % linea, Color("#0F3150") if ok else Tema.PANEL, Tema.TEXTO if ok else Tema.TEXTO_SUAVE, 12, 52)
+	var vet := Tema.boton(Idioma.t("Vetar\n%s") % linea, FilasUI.HONDO if ok else Tema.PANEL, Tema.TEXTO if ok else Tema.TEXTO_SUAVE, 12, 52)
 	vet.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vet.disabled = not ok
 	vet.set_meta("veto", "vetar")

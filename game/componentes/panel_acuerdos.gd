@@ -52,7 +52,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			chips.add_theme_constant_override("v_separation", 6)
 			for c in cfg["capitulos"]:
 				var hecho: bool = (a["capitulos"] as Array).has(String(c["id"]))
-				var b := Tema.boton(Idioma.t(String(c["nombre"])), Tema.bien() if hecho else Color("#0F3150"), Tema.TINTA if hecho else Tema.TEXTO, 11, 44)
+				var b := Tema.boton(Idioma.t(String(c["nombre"])), Tema.bien() if hecho else FilasUI.HONDO, Tema.TINTA if hecho else Tema.TEXTO, 11, 44)
 				b.set_meta("capitulo", "%s:%s" % [String(a["id"]), String(c["id"])])
 				b.disabled = hecho or not bool(ac.verificar("modernizar", String(a["id"]), String(c["id"]))["ok"])
 				b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.modernizar(String(a["id"]), String(c["id"])), "modernizar")))
@@ -61,7 +61,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		col.add_child(FilasUI.tarjeta(cuerpo))
 	col.add_child(FilasUI.titulo("Por negociar"))
 	for a in por_negociar:
-		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s (acuerdo inventado)") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s (acuerdo inventado)") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], FilasUI.HONDO, Tema.TEXTO, 12, 64)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("acuerdo", String(a["id"]))
 		b.disabled = not gob or not bool(ac.verificar("negociar", String(a["id"]))["ok"])

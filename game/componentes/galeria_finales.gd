@@ -56,7 +56,7 @@ func _ready() -> void:
 	var col := FilasUI.col(8)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_child(Tema.etiqueta("TU COLECCIÓN", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Finales y logros", 20, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta("Finales y logros", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Se guardan entre partidas. Las partidas con trucos no suman.", 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.titulo(tr("Finales: %d de %d") % [d["n_finales"], d["finales"].size()]))
 	for f in d["finales"]:
@@ -106,4 +106,4 @@ func _ficha(f: Dictionary) -> Control:
 		fila.add_child(barra)
 		fila.add_child(Tema.etiqueta_corta(tr("%s de %s") % [RelatoDesenlace.cifra(snappedf(pr, 1.0 if meta >= 10.0 else 0.1)), RelatoDesenlace.cifra(meta)], 11, Tema.TEXTO_SUAVE))
 		v.add_child(fila)
-	return FilasUI.tarjeta(v, Color("#0F3150") if ok else Tema.OCEANO, Tema.ORO if ok else Color(0, 0, 0, 0))
+	return FilasUI.tarjeta(v, FilasUI.HONDO if ok else Tema.OCEANO, Tema.ORO if ok else Color(0, 0, 0, 0))

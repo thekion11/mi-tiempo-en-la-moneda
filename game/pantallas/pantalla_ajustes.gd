@@ -18,7 +18,7 @@ func _ready() -> void:
 	set_meta("atras", queue_free)  # botón Atrás de Android
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # antes quedaba en tamaño 0: sin fondo, el menú se veía detrás
 	var fondo := ColorRect.new()
-	fondo.color = Color(0.03, 0.09, 0.15, 1.0)
+	fondo.color = Tema.OCEANO
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Tapa.cubrir(self, false)  # fondo opaco: el menú (o la pausa y el día) de abajo no se dibuja
@@ -32,7 +32,7 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 12)
 	mc.add_child(col)
-	col.add_child(Tema.etiqueta("Ajustes", 24, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta("Ajustes", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	var sc := ScrollContainer.new()  # en un teléfono bajo con barra de gestos las 7 filas no caben: se desplazan y «Cerrar» queda fijo
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

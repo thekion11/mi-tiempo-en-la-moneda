@@ -41,7 +41,6 @@ static func lineas_cifras(c: Dictionary) -> PackedStringArray:
 
 static func _fila(j: Dictionary) -> Control:
 	var h := HBoxContainer.new()
-	h.name = "Jefe_" + String(j["id"])
 	h.add_theme_constant_override("separation", 10)
 	var cara := PersonajePixel.new()
 	cara.id = String(j["id"])
@@ -69,4 +68,6 @@ static func _fila(j: Dictionary) -> Control:
 		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(ll)
 	h.add_child(t)
-	return h
+	var tj := FilasUI.tarjeta(h, FilasUI.HONDO)  # misma tarjeta hundida que las filas de instituciones de abajo
+	tj.name = "Jefe_" + String(j["id"])
+	return tj

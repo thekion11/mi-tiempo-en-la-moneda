@@ -112,7 +112,7 @@ static func _encabezado(texto: String) -> Control:
 static func _titular(rotulo: String, cifra: String, estado: String, color: Color) -> Control:
 	var caja := PanelContainer.new()
 	caja.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var est := Tema.caja(Color("#0F3150"), 14, Color(Tema.ORO, 0.45), 1)
+	var est := Tema.caja(FilasUI.HONDO, 14, Color(Tema.ORO, 0.45), 1)
 	est.content_margin_left = 12.0
 	est.content_margin_right = 12.0
 	est.content_margin_top = 10.0

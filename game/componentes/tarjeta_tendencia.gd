@@ -5,7 +5,7 @@ extends RefCounted
 ## lo que dicen tres periodistas del elenco (con su cara). Abajo, cómo terminó la de la semana pasada. Solo presentación: todo lo decide
 ## TendenciaRedes; los textos salen de TextosTendencia.
 
-const COLORES_CLASE := {"error": Tema.ROJO, "crisis": Tema.ORO, "bulo": Tema.TEXTO_SUAVE, "positivo": Tema.SUBE, "neutro": Tema.TEXTO_SUAVE}
+const COLORES_CLASE := {"error": Tema.ROJO, "crisis": Tema.ORO, "bulo": Tema.TEXTO_SUAVE, "neutro": Tema.TEXTO_SUAVE}  # «positivo»: Tema.bien() (daltonismo)
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) -> Control:
@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	sobre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(sobre)
 	var cl := td.clase()
-	cab.add_child(PanelRedes._chip(TextosTendencia.clase(cl), COLORES_CLASE.get(cl, Tema.TEXTO_SUAVE)))
+	cab.add_child(PanelRedes._chip(TextosTendencia.clase(cl), _color(cl, Tema.TEXTO_SUAVE)))
 	v.add_child(cab)
 	var txt_et := TextosTendencia.etiqueta(t)
 	var et := Tema.etiqueta(txt_et, 24 if txt_et.length() <= 20 else (20 if txt_et.length() <= 25 else 17), Tema.CREMA, true)  # una etiqueta no tiene espacios: mejor achicarla que cortarla
@@ -77,7 +77,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		var fin := Tema.etiqueta(TextosTendencia.resultado(ant, PanelRedes.texto_efectos(ant.get("efectos", []))), 11, Tema.TEXTO_SUAVE)
 		fin.name = "TendenciaAnterior"
 		v.add_child(fin)
-	var tj := FilasUI.tarjeta(v, Color("#0F3150"), Color(COLORES_CLASE.get(cl, Tema.ORO), 0.7))
+	var tj := FilasUI.tarjeta(v, FilasUI.HONDO, Color(_color(cl, Tema.ORO), 0.7))
 	tj.name = "TendenciaDelDia"
 	return tj
 
@@ -90,7 +90,7 @@ static func _medidor(titulo: String, valor: int) -> Control:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(t)
 	var palabra := Idioma.t("furia") if valor <= -50 else (Idioma.t("molestia") if valor < -10 else (Idioma.t("tibia") if valor <= 10 else (Idioma.t("simpatía") if valor < 50 else Idioma.t("celebración"))))
-	fila.add_child(Tema.etiqueta_corta(palabra, 11, Tema.BAJA if valor < -10 else (Tema.SUBE if valor > 10 else Tema.TEXTO_SUAVE), false, 600))
+	fila.add_child(Tema.etiqueta_corta(palabra, 11, Tema.mal() if valor < -10 else (Tema.bien() if valor > 10 else Tema.TEXTO_SUAVE), false, 600))
 	col.add_child(fila)
 	var c := Control.new()
 	c.name = "MedidorSentimiento"
@@ -102,7 +102,7 @@ static func _medidor(titulo: String, valor: int) -> Control:
 		var n := 24
 		for i in range(n):
 			var x0 := w * float(i) / float(n)
-			c.draw_rect(Rect2(x0, 3, w / float(n) + 0.5, 8), Tema.BAJA.lerp(Tema.SUBE, float(i) / float(n - 1)))
+			c.draw_rect(Rect2(x0, 3, w / float(n) + 0.5, 8), Tema.mal().lerp(Tema.bien(), float(i) / float(n - 1)))
 		var x := w * (float(valor) + 100.0) / 200.0
 		c.draw_rect(Rect2(clampf(x - 2.0, 0.0, w - 4.0), 0, 4, 14), Tema.CREMA)
 		c.draw_rect(Rect2(clampf(x - 1.0, 1.0, w - 3.0), 1, 2, 12), Tema.TINTA))
@@ -117,7 +117,7 @@ static func _barra(p: float) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.draw.connect(func() -> void:
 		c.draw_rect(Rect2(0, 0, c.size.x, 8), Color(Tema.TEXTO, 0.15))
-		c.draw_rect(Rect2(0, 0, c.size.x * clampf(p, 0.0, 1.0), 8), Tema.BAJA if p >= 0.5 else Tema.ORO))
+		c.draw_rect(Rect2(0, 0, c.size.x * clampf(p, 0.0, 1.0), 8), Tema.mal() if p >= 0.5 else Tema.ORO))
 	return c
 
 
@@ -141,3 +141,7 @@ static func _reaccion(motor: MotorTurno, x: Dictionary, h: int) -> Control:
 	txt.add_child(Tema.etiqueta("«%s»" % TextosTendencia.reaccion(tono, h + Huella.fnv32(String(x["medio"]))), 12, PanelPrensa.color_tono(tono) if tono != "sin_respuesta" else Tema.TEXTO))
 	fila.add_child(txt)
 	return fila
+
+
+static func _color(cl: String, otro: Color) -> Color:
+	return Tema.bien() if cl == "positivo" else COLORES_CLASE.get(cl, otro)

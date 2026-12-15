@@ -69,13 +69,13 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		fila.add_child(info)
 		if bool(v["abierta"]):
 			for par in [["+M", mu + 1, ho, Idioma.t("Sumaste una candidata")], ["+H", mu, ho + 1, Idioma.t("Sumaste un candidato")]]:
-				var b := Tema.boton(String(par[0]), Color("#0F3150"), Tema.TEXTO, 13, 44)
+				var b := Tema.boton(String(par[0]), FilasUI.HONDO, Tema.TEXTO, 13, 44)
 				b.custom_minimum_size.x = 46
 				b.disabled = mu + ho >= tope
 				b.pressed.connect(func() -> void: aviso.call(pv.inscribir(id, int(par[1]), int(par[2])), Idioma.t("%s en %s.") % [String(par[3]), String(nombres.get(id, id))]))
 				fila.add_child(b)
 			var completa := mu + ho == 0
-			var bl := Tema.boton(Idioma.t("Completa") if completa else Idioma.t("Retirar"), Tema.ORO if completa else Color("#0F3150"), Tema.TINTA if completa else Tema.TEXTO, 12, 44)
+			var bl := Tema.boton(Idioma.t("Completa") if completa else Idioma.t("Retirar"), Tema.ORO if completa else FilasUI.HONDO, Tema.TINTA if completa else Tema.TEXTO, 12, 44)
 			bl.custom_minimum_size.x = 76
 			var lc := pv.lista_completa(id)
 			bl.pressed.connect(func() -> void:

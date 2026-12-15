@@ -102,7 +102,7 @@ static func armar(c: Dictionary) -> Control:
 	regla.custom_minimum_size = Vector2(0, 3)
 	dv.add_child(regla)
 	dv.add_child(_texto(Idioma.t(String(c["titular"])).to_upper(), 46, Tema.TINTA, TitularDiario.fuente_titular(), Vector2.ZERO, 0))
-	var baj := String(c["final"]) + ((": " + String(c["epilogo"])) if String(c["epilogo"]) != "" else "")
+	var baj := String(c["final"]) + ((": " + String(c["epilogo"])) if String(c["epilogo"]) not in ["", String(c["final"])] else "")
 	dv.add_child(_texto(baj, 24, Tema.ROJO, TitularDiario.fuente_bajada(), Vector2.ZERO, 0))
 	col.add_child(diario)
 	var grilla := GridContainer.new()
@@ -125,8 +125,19 @@ static func armar(c: Dictionary) -> Control:
 		col.add_child(_texto(reg, 24, Tema.TEXTO, Tema.fuente_texto(500), Vector2.ZERO, 0))
 	if String(c["desafio"]) != "":
 		col.add_child(_texto(String(c["desafio"]), 22, Tema.CREMA, tit, Vector2.ZERO, 0))
-	raiz.add_child(_texto(Idioma.t("Obra de ficción satírica: diario, titular y personajes ficticios; cifras ilustrativas de una partida."), 18, Tema.TEXTO_SUAVE, Tema.fuente_texto(400), Vector2(48, 1262), 984))
-	raiz.add_child(_texto(ReporteFallo.URL_ITCH.trim_prefix("https://"), 20, Tema.ORO, tit, Vector2(48, 1296), 984))
+	var pie := VBoxContainer.new()  # pie anclado abajo: si el aviso ocupa dos líneas (inglés), sube en vez de pisar el enlace
+	pie.add_theme_constant_override("separation", 6)
+	pie.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	pie.offset_left = 48.0
+	pie.offset_right = -48.0
+	pie.offset_bottom = -30.0
+	pie.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	raiz.add_child(pie)
+	for par in [[Idioma.t("Obra de ficción satírica: diario, titular y personajes ficticios; cifras ilustrativas de una partida."), 16, Tema.TEXTO_SUAVE, Tema.fuente_texto(400)],
+			[ReporteFallo.URL_ITCH.trim_prefix("https://"), 20, Tema.ORO, tit]]:
+		var l := _texto(String(par[0]), int(par[1]), par[2], par[3], Vector2.ZERO, 0)
+		l.custom_minimum_size.x = float(TAM.x - 96)
+		pie.add_child(l)
 	return raiz
 
 

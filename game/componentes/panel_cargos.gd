@@ -37,7 +37,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 					continue
 				var f: Dictionary = figs[id]
 				var oficio := String(f.get("oficio", "")) == puesto
-				var b := Tema.boton("%s · %s%s" % [String(f["nombre"]), String(f["papel"]), " ★" if oficio else ""], Tema.ORO if oficio else Color("#0F3150"), Tema.TINTA if oficio else Tema.TEXTO, 12, 44)
+				var b := Tema.boton("%s · %s%s" % [String(f["nombre"]), String(f["papel"]), " ★" if oficio else ""], Tema.ORO if oficio else FilasUI.HONDO, Tema.TINTA if oficio else Tema.TEXTO, 12, 44)
 				b.name = "Cargo_%s_%s" % [puesto, id]
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.pressed.connect(func() -> void:

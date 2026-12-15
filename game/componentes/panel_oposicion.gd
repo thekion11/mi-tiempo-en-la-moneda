@@ -48,7 +48,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			al_cambiar.call(texto_resultado(accion, r))
 	var boton := func(titulo: String, detalle: String, accion: String, id: String, marcado: bool = false) -> Button:
 		var ok := bool(motor.oposicion.verificar(accion, id)["ok"])
-		var b := Tema.boton("%s\n%s" % [titulo, detalle], Tema.ORO if marcado else Color("#0F3150"), Tema.TINTA if marcado else Tema.TEXTO, 12, 52)
+		var b := Tema.boton("%s\n%s" % [titulo, detalle], Tema.ORO if marcado else FilasUI.HONDO, Tema.TINTA if marcado else Tema.TEXTO, 12, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not ok and not marcado
 		b.set_meta("accion", accion + ":" + id)

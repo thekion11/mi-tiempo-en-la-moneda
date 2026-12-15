@@ -5,7 +5,7 @@ extends RefCounted
 ## cumbres del año con la situación real de Chile en cada foro. Solo presentación: todo lo decide MotorExterior.
 
 const MESES := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-const COLOR_NIVEL := {"calma": Tema.SUBE, "roce": Tema.ORO, "tension": Tema.BAJA, "crisis": Tema.ROJO}
+const COLOR_NIVEL := {"roce": Tema.ORO, "crisis": Tema.ROJO}  # calma y tensión: Tema.bien() y Tema.mal() (cambian con daltonismo)
 
 
 static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> void:
@@ -50,7 +50,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	quien.add_child(Tema.etiqueta(String(motor.mod.mundo.pais(iso).get("nombre", iso)).to_upper(), 11, Tema.ORO, true))
 	quien.add_child(Tema.etiqueta(String(l["nombre"]), 15, Tema.TEXTO, true))
 	quien.add_child(Tema.etiqueta(String(l["cargo"]), 11, Tema.TEXTO_SUAVE))
-	var chip := PanelRedes._chip(String(tx["niveles"][nv]), COLOR_NIVEL[nv])
+	var chip := PanelRedes._chip(String(tx["niveles"][nv]), color_nivel(nv))
 	chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	quien.add_child(chip)
 	cab.add_child(quien)
@@ -62,7 +62,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	var med := Tema.etiqueta(Idioma.t("Tensión %d/100 · relación %d/100") % [roundi(t), roundi(rel)], 12, Tema.TEXTO, false, 600)
 	med.name = "Tension_" + iso
 	v.add_child(med)
-	v.add_child(_barra(t, COLOR_NIVEL[nv]))
+	v.add_child(_barra(t, color_nivel(nv)))
 	if gob:
 		var falta := ex.semanas_para_gesto(iso)
 		if falta > 0:
@@ -81,7 +81,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 				efs.append({"ind": "tension", "delta": float(g["tension"])})
 				partes.append(PanelRedes.texto_efectos(efs))
 				var titulo := Idioma.t(String(tx["gestos"][id])).replace("{nombre}", AgendasElenco.nombre_corto(String(l["nombre"]))).replace("{pais}", String(motor.mod.mundo.pais(iso).get("nombre", iso)))
-				var b := Tema.boton("%s\n%s" % [titulo, " · ".join(partes)], Color("#0F3150"), Tema.TEXTO, 11, 64)
+				var b := Tema.boton("%s\n%s" % [titulo, " · ".join(partes)], FilasUI.HONDO, Tema.TEXTO, 11, 64)
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				b.set_meta("gesto", id)
@@ -93,7 +93,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 			v.add_child(fila)
 	for tra in ex.tratados.lista(iso):
 		v.add_child(_tratado(motor, tra, tx, gob, avisar))
-	return FilasUI.tarjeta(v, Tema.PANEL, Color(COLOR_NIVEL[nv], 0.6))
+	return FilasUI.tarjeta(v, Tema.PANEL, Color(color_nivel(nv), 0.6))
 
 
 static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: bool, avisar: Callable) -> Control:
@@ -107,7 +107,7 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(nom)
 	var est := String(tr["estado"])
-	var chips := {"libre": [Idioma.t("Sin negociar"), Tema.TEXTO_SUAVE], "negociando": [Idioma.t("Negociando"), Tema.ORO], "vigente": [Idioma.t("Vigente"), Tema.SUBE], "fracaso": [Idioma.t("Se cayó"), Tema.BAJA], "rechazado": [Idioma.t("Rechazado"), Tema.BAJA]}
+	var chips := {"libre": [Idioma.t("Sin negociar"), Tema.TEXTO_SUAVE], "negociando": [Idioma.t("Negociando"), Tema.ORO], "vigente": [Idioma.t("Vigente"), Tema.bien()], "fracaso": [Idioma.t("Se cayó"), Tema.mal()], "rechazado": [Idioma.t("Rechazado"), Tema.mal()]}
 	cab.add_child(PanelRedes._chip(String(chips[est][0]), chips[est][1]))
 	v.add_child(cab)
 	v.add_child(Tema.etiqueta(String(t["descripcion"]), 11, Tema.TEXTO_SUAVE))
@@ -142,7 +142,7 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 			var r := ex.tratados.negociar(id)
 			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("Empezó la negociación de «%s»: primera ronda en %s.") % [Idioma.t(String(t["nombre"])), Tema.cuantos(int(c["semanas_ronda"]), "semana", "semanas")]))
 		v.add_child(b)
-	return FilasUI.tarjeta(v, Color("#0F3150"))
+	return FilasUI.tarjeta(v, FilasUI.HONDO)
 
 
 static func _barra(t: float, color: Color) -> Control:
@@ -153,3 +153,12 @@ static func _barra(t: float, color: Color) -> Control:
 		c.draw_rect(Rect2(0, 0, c.size.x, 10), Color(Tema.TEXTO, 0.15))
 		c.draw_rect(Rect2(0, 0, c.size.x * clampf(t / 100.0, 0.0, 1.0), 10), color))
 	return c
+
+
+static func color_nivel(nv: String) -> Color:
+	## Color del nivel de tensión: calma y tensión siguen Ajustes › daltonismo como todo «sube/baja» del juego.
+	if nv == "calma":
+		return Tema.bien()
+	if nv == "tension":
+		return Tema.mal()
+	return COLOR_NIVEL.get(nv, Tema.TEXTO_SUAVE)

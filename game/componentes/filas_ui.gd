@@ -2,6 +2,8 @@ class_name FilasUI
 extends RefCounted
 
 const ROJO_TEXTO := Color("#F59A87")  # rojo de la paleta aclarado: contraste ≥ 4.5:1 sobre panel para texto pequeño
+const HONDO := Color("#0F3150")  # panel hundido (mezcla de panel y océano): botones de opción y tarjetas secundarias (docs/ESTILO_VISUAL.md)
+const TAM_TITULO_PANTALLA := 22  # título de una pantalla o capa completa con «Volver» o «Cerrar» (docs/ESTILO_VISUAL.md)
 ## Piezas comunes de los paneles de gestión: scroll, tarjetas, títulos y filas táctiles de varias líneas.
 
 

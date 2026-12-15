@@ -92,7 +92,7 @@ static func _delegado(col: VBoxContainer, motor: MotorTurno, region: String, sel
 	if not bool(dv["puede"]):
 		return
 	var esp := int(dv["espera"])
-	var b := Tema.boton(Idioma.t("Cambiar delegado") if esp == 0 else Idioma.t("Cambio posible en %s") % Tema.cuantos(esp, "semana", "semanas"), Color("#0F3150"), Tema.TEXTO, 12, 44)
+	var b := Tema.boton(Idioma.t("Cambiar delegado") if esp == 0 else Idioma.t("Cambio posible en %s") % Tema.cuantos(esp, "semana", "semanas"), FilasUI.HONDO, Tema.TEXTO, 12, 44)
 	b.name = "CambiarDelegado"
 	b.disabled = esp > 0
 	b.pressed.connect(func() -> void:

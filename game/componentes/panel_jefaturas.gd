@@ -24,7 +24,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 			continue
 		for p in motor.catalogo_leyes["instituciones"]["jefaturas"]["perfiles"]:
 			var pid := String(p["id"])
-			var b := Tema.boton(Idioma.t("%s · Senado %s") % [Idioma.t(String(p["nombre"])), Tema.pct_frac(float(f["probs"][pid]))], Color("#0F3150"), Tema.TEXTO, 12, 48)
+			var b := Tema.boton(Idioma.t("%s · Senado %s") % [Idioma.t(String(p["nombre"])), Tema.pct_frac(float(f["probs"][pid]))], FilasUI.HONDO, Tema.TEXTO, 12, 48)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.set_meta("jefe", "%s:%s" % [String(f["id"]), pid])
 			b.disabled = not bool(Jefaturas.verificar(motor, String(f["id"]), pid)["ok"])
