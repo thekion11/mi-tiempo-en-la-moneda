@@ -17,15 +17,15 @@ static func motivo(motor: MotorTurno, carta: Dictionary) -> String:
 		return ""
 	var v: Variant = b["valor"]
 	match String(b["codigo"]):
-		"gabinete": return "Falta un ministro de %s en el gabinete" % nombre_cat(String(v))
-		"etapa": return "Solo disponible en %s" % ("la oposición" if String(v) == "oposicion" else "el gobierno")
-		"anio_desde": return "Disponible desde el año %d de gobierno" % int(v)
-		"anio_hasta": return "Solo existía hasta el año %d de gobierno" % int(v)
-		"evento": return "Se activa con un evento (%s)" % String(v)
-		"fiscal": return "Requiere caja fiscal de %d o más" % roundi(float(v))
+		"gabinete": return Idioma.t("Falta un ministro de %s en el gabinete") % nombre_cat(String(v))
+		"etapa": return Idioma.t("Solo disponible en %s") % ("la oposición" if String(v) == "oposicion" else "el gobierno")
+		"anio_desde": return Idioma.t("Disponible desde el año %d de gobierno") % int(v)
+		"anio_hasta": return Idioma.t("Solo existía hasta el año %d de gobierno") % int(v)
+		"evento": return Idioma.t("Se activa con un evento (%s)") % String(v)
+		"fiscal": return Idioma.t("Requiere caja fiscal de %d o más") % roundi(float(v))
 		_:
 			var meta: Dictionary = motor.movimientos.metas.get(String(v), {})
-			return "Se desbloquea con la meta «%s»" % String(meta.get("nombre", v))
+			return Idioma.t("Se desbloquea con la meta «%s»") % String(meta.get("nombre", v))
 
 
 static func bloqueadas(motor: MotorTurno, maximo: int = -1) -> Array[Dictionary]:

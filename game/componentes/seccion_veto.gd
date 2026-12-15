@@ -9,12 +9,12 @@ static func texto_resultado(r: Dictionary) -> String:
 		return Razones.texto(r)
 	match String(r["resultado"]):
 		"promulgada":
-			return "Promulgaste la ley del Congreso."
+			return Idioma.t("Promulgaste la ley del Congreso.")
 		"vetada":
-			return "Vetaste el proyecto y el Congreso no reunió los dos tercios: el proyecto cae."
+			return Idioma.t("Vetaste el proyecto y el Congreso no reunió los dos tercios: el proyecto cae.")
 		"insistida":
-			return "Vetaste, pero las Cámaras insistieron con dos tercios: la ley se promulga igual y pierdes capital."
-	return "Listo."
+			return Idioma.t("Vetaste, pero las Cámaras insistieron con dos tercios: la ley se promulga igual y pierdes capital.")
+	return Idioma.t("Listo.")
 
 
 static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
@@ -29,8 +29,8 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 	v.add_child(Tema.etiqueta("PROYECTO DEL CONGRESO EN TU ESCRITORIO", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta(String(mo["titulo"]), 14, Tema.TEXTO, true))
 	v.add_child(Tema.etiqueta(String(mo["detalle"]), 11, Tema.TEXTO_SUAVE))
-	v.add_child(Tema.etiqueta("Si lo promulgas: %s." % PanelRedes.texto_efectos(mo["efectos"]), 11, Tema.TEXTO))
-	v.add_child(Tema.etiqueta("Si no decides antes de la semana %d, se promulga solo." % (int(p["vence"]) + 1), 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Si lo promulgas: %s.") % PanelRedes.texto_efectos(mo["efectos"]), 11, Tema.TEXTO))
+	v.add_child(Tema.etiqueta(Idioma.t("Si no decides antes de la semana %d, se promulga solo.") % (int(p["vence"]) + 1), 11, Tema.TEXTO_SUAVE))
 	var prom := Tema.boton("Promulgar", Color("#0F3150"), Tema.TEXTO, 13, 48)
 	prom.set_meta("veto", "promulgar")
 	prom.pressed.connect(func() -> void:
@@ -38,8 +38,8 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 		al_hecho.call(texto_resultado(mv.decidir("promulgar"))))
 	v.add_child(prom)
 	var ok := bool(mv.verificar_veto()["ok"])
-	var linea := "Cuesta %s de capital · %d %% de que insistan con dos tercios" % [Tema.dec(float(cfg["costo_capital_veto"])), roundi(100.0 * float(p["prob_insistencia"]))] if ok else Razones.texto(mv.verificar_veto())
-	var vet := Tema.boton("Vetar\n%s" % linea, Color("#0F3150") if ok else Tema.PANEL, Tema.TEXTO if ok else Tema.TEXTO_SUAVE, 12, 52)
+	var linea := Idioma.t("Cuesta %s de capital · %d %% de que insistan con dos tercios") % [Tema.dec(float(cfg["costo_capital_veto"])), roundi(100.0 * float(p["prob_insistencia"]))] if ok else Razones.texto(mv.verificar_veto())
+	var vet := Tema.boton(Idioma.t("Vetar\n%s") % linea, Color("#0F3150") if ok else Tema.PANEL, Tema.TEXTO if ok else Tema.TEXTO_SUAVE, 12, 52)
 	vet.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vet.disabled = not ok
 	vet.set_meta("veto", "vetar")

@@ -57,7 +57,7 @@ static func fuente_bajada() -> Font:
 
 
 static func titular_de(titulo: String) -> String:
-	return "¡SE PROMULGA %s!" % titulo.to_upper()
+	return Idioma.t("¡SE PROMULGA %s!") % titulo.to_upper()
 
 
 static func mostrar(capa: Node, ev: Dictionary) -> TitularDiario:
@@ -97,7 +97,7 @@ func _ready() -> void:
 	var tit := _etiqueta(titular_de(titulo_ley), fuente_titular(), 26, Tema.TINTA)
 	tit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(tit)
-	var baj := _etiqueta("El Congreso despacha la %s y el Ejecutivo la promulga." % tipo_ley.get_slice(" (", 0).to_lower(), fuente_bajada(), 12, Tema.GRIS_CLARO)
+	var baj := _etiqueta(tr("El Congreso despacha la %s y el Ejecutivo la promulga.") % tipo_ley.get_slice(" (", 0).to_lower(), fuente_bajada(), 12, Tema.GRIS_CLARO)
 	baj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(baj)
 	var nota := _etiqueta("Diario ficticio", fuente_bajada(), 10, Tema.GRIS_CLARO)  # #196: rótulo legal al pie, no en la cabecera

@@ -58,14 +58,14 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("TU COLECCIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Finales y logros", 20, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Se guardan entre partidas. Las partidas con trucos no suman.", 11, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.titulo("Finales: %d de %d" % [d["n_finales"], d["finales"].size()]))
+	col.add_child(FilasUI.titulo(tr("Finales: %d de %d") % [d["n_finales"], d["finales"].size()]))
 	for f in d["finales"]:
 		col.add_child(_ficha(f))
-	col.add_child(FilasUI.titulo("Logros del gobierno: %d de %d" % [d["n_logros"], d["logros"].size()]))
+	col.add_child(FilasUI.titulo(tr("Logros del gobierno: %d de %d") % [d["n_logros"], d["logros"].size()]))
 	for l in d["logros"]:
 		col.add_child(_ficha(l))
 	if not (d["carrera"] as Array).is_empty():
-		col.add_child(FilasUI.titulo("Logros para rejugar: %d de %d" % [d["n_carrera"], d["carrera"].size()]))
+		col.add_child(FilasUI.titulo(tr("Logros para rejugar: %d de %d") % [d["n_carrera"], d["carrera"].size()]))
 		for l in d["carrera"]:
 			col.add_child(_ficha({"id": l["id"], "titulo": l["nombre"], "texto": l["texto"], "logrado": l["logrado"], "progreso": l["progreso"], "meta": l["meta"]}))
 	var sc := ScrollContainer.new()
@@ -104,6 +104,6 @@ func _ficha(f: Dictionary) -> Control:
 		barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(barra)
-		fila.add_child(Tema.etiqueta_corta("%s de %s" % [RelatoDesenlace.cifra(snappedf(pr, 1.0 if meta >= 10.0 else 0.1)), RelatoDesenlace.cifra(meta)], 11, Tema.TEXTO_SUAVE))
+		fila.add_child(Tema.etiqueta_corta(tr("%s de %s") % [RelatoDesenlace.cifra(snappedf(pr, 1.0 if meta >= 10.0 else 0.1)), RelatoDesenlace.cifra(meta)], 11, Tema.TEXTO_SUAVE))
 		v.add_child(fila)
 	return FilasUI.tarjeta(v, Color("#0F3150") if ok else Tema.OCEANO, Tema.ORO if ok else Color(0, 0, 0, 0))

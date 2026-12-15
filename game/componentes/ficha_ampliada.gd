@@ -84,7 +84,7 @@ func _ready() -> void:
 		v.add_child(_resumen)
 	var marcas := FichaCarta.etiquetas(carta)  # ítems 151 y 157: alcance de la aprobación y origen de la carta; #152: etapa en que se juega
 	if FichaCarta.iniciativa_exclusiva(carta, leyes):  # §FB #111: ley con gasto público (en la misma línea: no suma un renglón aparte)
-		marcas = ("%s\n" % marcas if marcas != "" else "") + "Iniciativa exclusiva del Presidente (Art. 65)"
+		marcas = ("%s\n" % marcas if marcas != "" else "") + tr("Iniciativa exclusiva del Presidente (Art. 65)")
 	if marcas != "":
 		v.add_child(Tema.etiqueta(marcas, 12, Tema.GRIS_CLARO, false, 600))
 	if aviso != "":  # §FB #112: ley rechazada hace poco (Art. 68 si cayó en la cámara de origen)
@@ -160,9 +160,9 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 	var lista := func(efs: Array) -> String: return " · ".join(efs.map(func(ef: Dictionary) -> String: return "%s %s" % [String(NOMBRES.get(ef["ind"], ef["ind"])), _cifra(float(ef["delta"]))]))
 	if c.has("diferido"):
 		var desde := " desde que se apruebe" if c.get("requisitos", {}).get("ley", null) != null else ""  # una ley lo programa al aprobarse
-		res.append("En %s%s: %s" % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
+		res.append(Idioma.t("En %s%s: %s") % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
 	if c.has("riesgo"):
-		res.append("Puede salir mal (%d %%): %s" % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
+		res.append(Idioma.t("Puede salir mal (%d %%): %s") % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
 	return res
 
 

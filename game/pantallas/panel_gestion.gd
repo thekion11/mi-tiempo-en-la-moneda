@@ -170,4 +170,4 @@ static func texto_relaciones(p_motor: MotorTurno) -> String:
 				t += " (%s)" % est
 		partes.append(t)
 	var resto := actores.size() - partes.size()
-	return "Tu relación con los actores (0 a 100): %s%s." % [" · ".join(partes), (" y %d más" % resto) if resto > 0 else ""]
+	return Idioma.t("Tu relación con los actores (0 a 100): %s%s.") % [" · ".join(partes), (Idioma.t(" y %d más") % resto) if resto > 0 else ""]

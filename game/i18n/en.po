@@ -1,0 +1,9 @@
+# Mis Años en La Moneda: textos de la interfaz en inglés (msgid = texto original en español).
+# Cobertura y claves faltantes: python3 tools/i18n_cobertura.py
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Ajustes"
+msgstr "Settings"

@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Cobertura de la traducción al inglés (interfaz y datos).
+
+Interfaz: extrae de game/**/*.gd los literales que llegan a la pantalla (mismo criterio amplio que tools/textos_ui.py,
+más los que ya van dentro de tr()/Idioma.t()) y los compara con el catálogo gettext game/i18n/en.po (msgid = español).
+Datos: compara los campos de texto de data/*.json listados en FUENTES con la capa paralela data/i18n/en/<archivo>.json
+(por id y campo). También revisa que cada traducción conserve los marcadores de formato (%s, %d, %.1f…) y las
+etiquetas BBCode del original, y avisa de traducciones viejas (el español cambió desde que se tradujo: --sellar).
+
+Uso:
+  python3 tools/i18n_cobertura.py                 # resumen por archivo
+  python3 tools/i18n_cobertura.py --faltan        # además, cada clave que falta (interfaz y datos)
+  python3 tools/i18n_cobertura.py --faltan game/pantallas/pantalla_fin.gd
+  python3 tools/i18n_cobertura.py --pot salida.po # escribe las claves de la interfaz que faltan como plantilla .po
+  python3 tools/i18n_cobertura.py --sellar        # guarda la huella del español traducido (data/i18n/en/_origen.json)
+  python3 tools/i18n_cobertura.py --verificar     # sale con 1 si hay marcadores rotos o claves duplicadas en en.po
+"""
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+PO = RAIZ / "game" / "i18n" / "en.po"
+CAPA = RAIZ / "data" / "i18n" / "en"
+ORIGEN = CAPA / "_origen.json"
+
+# Datos traducibles: archivo de data/ -> (ruta de la lista, campo id, patrones de campo). Un patrón usa «*» para cualquier
+# índice de lista o clave de diccionario. Con id "" las claves son rutas desde la raíz.
+FUENTES = {
+    "cartas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
+    "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
+    "eventos.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto", "votacion.nota"]),
+    "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion"]),
+    "elenco_ampliado.json": ("personajes", "id", ["cargo", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
+    "lineas_personajes.json": ("", "", ["situaciones.*.*.*"]),
+    "desenlaces.json": ("", "", ["finales.*.*", "destinos.*.*", "relatos.*.*", "titulos.*", "ejes.*.*"]),
+    "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
+    "ministros.json": ("", "id", ["cartera", "rasgo", "frase", "bio"]),
+    "asesores.json": ("", "id", ["perfil"]),
+    "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
+    "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
+    "prensa.json": ("", "", ["titulares.*.*.*.*", "columnas.*.*.*"]),
+}
+PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
+
+LITERAL = re.compile(r'''(&|\^)?"((?:[^"\\]|\\.)*)"''')
+NO_UI = re.compile(r"\b(print|prints|printerr|push_error|push_warning|assert|set_meta|get_meta|has_meta|remove_meta|connect|disconnect|"
+                   r"emit_signal|load|preload|ResourceLoader\.\w+|add_theme_\w+|get_theme_\w+|has_theme_\w+|remove_theme_\w+|find_child|"
+                   r"find_children|get_node|get_node_or_null|has_node|is_in_group|add_to_group|get_setting|has_setting|is_action\w*|"
+                   r"get|has|erase|begins_with|ends_with|split|get_slice|replace|contains|find|count|sonar|vibrar|etapa|set_shader_parameter|"
+                   r"tween_property|play|call|callv|has_method|is_class|leer_json|file_exists|open|get_file_as_string|"
+                   r"set|property_list|get_indexed|match|compile|search|sub|search_all|InputMap\.\w+|_s|str_campo|ArtePropio\.\w+|"
+                   r"fondo_hero|Huella\.\w+|tecla|pantalla|Musica\.\w+|Voces\.\w+|Metricas\.\w+|marcar|visto|ya_visto)\(\s*[^()]*$")
+SOLO_ID = re.compile(r"^[a-z0-9_.%/:#\-\[\]{}|<>=+*!?,]*$")
+MARCAS = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[sdifxXc%v]")
+BBCODE = re.compile(r"\[/?[a-z_]+(?:=[^\]]*)?\]")
+
+
+def es_texto(t: str) -> bool:
+    ## Criterio de «texto de pantalla»: letras, algo de prosa (espacio, mayúscula inicial o tilde) y que no parezca un id.
+    if len(t) < 2 or t.startswith(("res://", "user://", "#", "uid://", "http")) or SOLO_ID.fullmatch(t):
+        return False
+    if not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}", t):
+        return False
+    if re.fullmatch(r"[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*", t):  # NombreDeNodo
+        return False
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_.]+", t) or re.fullmatch(r"[a-z]+_[a-z_0-9]+", t):  # rutas de propiedades e ids
+        return False
+    return " " in t or bool(re.match(r"[A-ZÁÉÍÓÚÑ¿¡«]", t)) or bool(re.search(r"[áéíóúñ]", t))
+
+
+def desescapar(t: str) -> str:
+    return re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "'": "'"}.get(m.group(1), "\\" + m.group(1)), t)
+
+
+def sin_comentario(linea: str) -> str:
+    ## Corta el comentario «# …» que no esté dentro de un literal.
+    dentro = False
+    i = 0
+    while i < len(linea):
+        c = linea[i]
+        if c == "\\" and dentro:
+            i += 2
+            continue
+        if c == '"':
+            dentro = not dentro
+        elif c == "#" and not dentro:
+            return linea[:i]
+        i += 1
+    return linea
+
+
+def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
+    ## Texto -> lugares («archivo:línea») donde aparece.
+    res: dict[str, list[str]] = {}
+    for ruta in sorted((RAIZ / carpeta).rglob("*.gd")):
+        rel = str(ruta.relative_to(RAIZ))
+        for n, linea in enumerate(ruta.read_text(encoding="utf-8").splitlines(), 1):
+            codigo = sin_comentario(linea)
+            if not codigo.strip() or codigo.lstrip().startswith(("const ARCHIVOS", "class_name", "extends", "signal")):
+                continue
+            for m in LITERAL.finditer(codigo):
+                if m.group(1):  # &"StringName" o ^"NodePath"
+                    continue
+                t = desescapar(m.group(2))
+                antes, despues = codigo[: m.start()], codigo[m.end():]
+                if not es_texto(t) or re.match(r"\s*:(?!=)", despues) and not re.search(r"\?\s*$", antes):  # clave de diccionario o rama de match
+                    continue
+                if NO_UI.search(antes) and not re.search(r"\b(tr|t|atr)\(\s*$", antes):
+                    continue
+                if re.search(r"(==|!=|\bin)\s*$", antes) or re.search(r"\.name\s*=\s*$", antes):
+                    continue
+                res.setdefault(t, []).append(f"{rel}:{n}")
+    return res
+
+
+def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
+    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos.
+    pares: dict[str, str] = {}
+    repetidos: list[str] = []
+    if not ruta.exists():
+        return pares, repetidos
+    actual, campo, buf = {}, None, ""
+
+    def cerrar() -> None:
+        if campo:
+            actual[campo] = buf
+
+    for linea in ruta.read_text(encoding="utf-8").splitlines() + [""]:
+        s = linea.strip()
+        if s.startswith(("msgid ", "msgstr ")):
+            cerrar()
+            if s.startswith("msgid ") and "msgid" in actual:
+                if actual["msgid"]:
+                    if actual["msgid"] in pares:
+                        repetidos.append(actual["msgid"])
+                    pares[actual["msgid"]] = actual.get("msgstr", "")
+                actual = {}
+            campo, buf = s.split(" ", 1)[0], desescapar(s.split(" ", 1)[1][1:-1])
+        elif s.startswith('"') and campo:
+            buf += desescapar(s[1:-1])
+        elif not s:
+            cerrar()
+            campo = None
+            if actual.get("msgid"):
+                if actual["msgid"] in pares:
+                    repetidos.append(actual["msgid"])
+                pares[actual["msgid"]] = actual.get("msgstr", "")
+            actual = {}
+    return pares, repetidos
+
+
+def escapar_po(t: str) -> str:
+    return t.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t")
+
+
+def escribir_po(pares: dict[str, str], ruta: pathlib.Path = PO, lugares: dict[str, list[str]] | None = None) -> None:
+    ## Escribe el catálogo ordenado (con «#: archivo:línea» del primer lugar si se conoce).
+    lineas = [
+        "# Mis Años en La Moneda: textos de la interfaz en inglés (msgid = texto original en español).",
+        "# Cobertura y claves faltantes: python3 tools/i18n_cobertura.py --faltan",
+        'msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Language: en\\n"', "",
+    ]
+    for k in sorted(pares, key=lambda x: ((lugares or {}).get(x, ["~"])[0], x)):
+        if lugares and k in lugares:
+            lineas.append("#: " + lugares[k][0])
+        lineas += [f'msgid "{escapar_po(k)}"', f'msgstr "{escapar_po(pares[k])}"', ""]
+    ruta.write_text("\n".join(lineas), encoding="utf-8")
+
+
+def _rutas(v, patron: list[str], pref: str = ""):
+    ## Recorre `v` siguiendo el patrón («*» = cualquier índice o clave); entrega (ruta, texto).
+    if not patron:
+        if isinstance(v, str) and v.strip():
+            yield pref.lstrip("."), v
+        return
+    p, resto = patron[0], patron[1:]
+    if p == "*":
+        hijos = enumerate(v) if isinstance(v, list) else (v.items() if isinstance(v, dict) else [])
+        for k, h in hijos:
+            yield from _rutas(h, resto, f"{pref}.{k}")
+    elif isinstance(v, dict) and p in v:
+        yield from _rutas(v[p], resto, f"{pref}.{p}")
+
+
+def textos_datos(archivo: str) -> dict[str, dict[str, str]]:
+    ## id (o "" en modo ruta) -> {campo: texto en español}.
+    lista, clave, patrones = FUENTES[archivo]
+    raiz = json.loads((RAIZ / "data" / archivo).read_text(encoding="utf-8"))
+    res: dict[str, dict[str, str]] = {}
+    if clave == "":
+        for pat in patrones:
+            for r, t in _rutas(raiz, pat.split(".")):
+                res.setdefault("", {})[r] = t
+        return res
+    items = raiz
+    for p in filter(None, lista.split(".")):
+        items = items[p]
+    for it in items:
+        for pat in patrones:
+            for r, t in _rutas(it, pat.split(".")):
+                res.setdefault(str(it[clave]), {})[r] = t
+    return res
+
+
+def capa(archivo: str) -> dict:
+    ruta = CAPA / archivo
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"textos": {}}
+
+
+def traducciones(archivo: str) -> dict[str, dict[str, str]]:
+    c = capa(archivo)
+    return {"": c.get("textos", {})} if FUENTES[archivo][1] == "" else c.get("textos", {})
+
+
+def marcas_rotas(orig: str, trad: str) -> bool:
+    return sorted(MARCAS.findall(orig)) != sorted(MARCAS.findall(trad)) or sorted(BBCODE.findall(orig)) != sorted(BBCODE.findall(trad))
+
+
+def huella(t: str) -> str:
+    return hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    faltan = "--faltan" in args
+    filtro = next((a for a in args if not a.startswith("--") and (a.endswith(".gd") or a.endswith(".json"))), "")
+    ui = textos_ui()
+    po, repetidos = leer_po()
+    errores = 0
+    por_archivo: dict[str, list[int]] = {}
+    for t, lugares in ui.items():
+        for archivo in {lg.rsplit(":", 1)[0] for lg in lugares}:
+            par = por_archivo.setdefault(archivo, [0, 0])
+            par[0] += 1
+            par[1] += 1 if po.get(t) else 0
+    total = len(ui)
+    hechos = sum(1 for t in ui if po.get(t))
+    print(f"INTERFAZ (game/): {hechos}/{total} textos distintos traducidos ({100.0 * hechos / max(1, total):.1f} %) en {PO.relative_to(RAIZ)}")
+    for archivo, (n, ok) in sorted(por_archivo.items(), key=lambda x: (x[1][1] / x[1][0], x[0])):
+        if (not filtro and ok < n) or filtro == archivo:
+            print(f"  {ok:4d}/{n:<4d} {archivo}")
+            if faltan:
+                for t, lugares in sorted(ui.items()):
+                    if not po.get(t) and any(lg.startswith(archivo + ":") for lg in lugares):
+                        print(f"        falta: {t!r}")
+    for k, v in po.items():
+        if v and marcas_rotas(k, v):
+            print(f"  MARCAS DISTINTAS en en.po: {k!r} -> {v!r}")
+            errores += 1
+    for k in repetidos:
+        print(f"  msgid REPETIDO en en.po: {k!r}")
+        errores += 1
+    origen = json.loads(ORIGEN.read_text(encoding="utf-8")) if ORIGEN.exists() else {}
+    sello: dict[str, str] = {}
+    print("DATOS (data/ -> data/i18n/en/):")
+    for archivo in FUENTES:
+        es = textos_datos(archivo)
+        en = traducciones(archivo)
+        n = ok = viejos = 0
+        for id_, campos in es.items():
+            for campo, t in campos.items():
+                n += 1
+                tr = en.get(id_, {}).get(campo, "")
+                clave = f"{archivo}|{id_}|{campo}"
+                if tr:
+                    ok += 1
+                    sello[clave] = huella(t)
+                    if clave in origen and origen[clave] != huella(t):
+                        viejos += 1
+                    if marcas_rotas(t, tr):
+                        print(f"  MARCAS DISTINTAS {archivo} {id_}.{campo}")
+                        errores += 1
+                elif faltan and (not filtro or filtro == archivo):
+                    print(f"        falta: {archivo} {id_ or '(raíz)'} {campo}: {t[:70]!r}")
+        extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
+        print(f"  {ok:5d}/{n:<5d} {100.0 * ok / max(1, n):5.1f} %  {archivo}{extra}")
+    reales = json.loads((RAIZ / "data" / "cartas_reales.json").read_text(encoding="utf-8"))
+    por_plantilla = sum(1 for c in reales if any(c["titulo"].startswith(p) for p in PLANTILLAS))
+    propias = capa("cartas_reales.json").get("textos", {})
+    print(f"  cartas_reales.json: {por_plantilla} títulos por plantilla (plantillas.json) + {len(propias)} traducidos uno a uno; "
+          f"el resto son nombres propios de obras o títulos de proyectos de ley en español")
+    if "--sellar" in args:
+        ORIGEN.write_text(json.dumps(sello, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        print(f"sellado: {len(sello)} textos en {ORIGEN.relative_to(RAIZ)}")
+    if "--pot" in args:
+        salida = pathlib.Path(args[args.index("--pot") + 1])
+        escribir_po({t: "" for t in ui if not po.get(t)}, salida, ui)
+        print(f"plantilla con {sum(1 for t in ui if not po.get(t))} claves -> {salida}")
+    return 1 if errores and "--verificar" in args else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

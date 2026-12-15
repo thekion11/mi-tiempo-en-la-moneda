@@ -40,7 +40,7 @@ static func aviso(motor: MotorTurno) -> String:
 	var n := int(p["semanas_restantes"])
 	if n < 0 or n > 8:
 		return ""
-	return "Elecciones regionales esta semana" if n == 0 else "Elecciones regionales en %d sem" % n
+	return Idioma.t("Elecciones regionales esta semana") if n == 0 else Idioma.t("Elecciones regionales en %d sem") % n
 
 
 static func simular(motor: MotorTurno, vuelta: int = 1) -> Dictionary:

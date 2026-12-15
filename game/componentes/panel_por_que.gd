@@ -27,7 +27,7 @@ static func conectar(refs: Dictionary, capa_de: Callable, motor_de: Callable) ->
 		var ind := String(k)
 		var c := (refs["chips"][k] as Control).get_parent().get_parent() as Control
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
-		c.tooltip_text = String(Barras.EXPLICA_INDICADOR.get(ind, "")) + " Toca para ver por qué cambió esta semana."  # Windows: pista con qué mide cada indicador (§EF punto 8)
+		c.tooltip_text = String(Barras.EXPLICA_INDICADOR.get(ind, "")) + Idioma.t(" Toca para ver por qué cambió esta semana.")  # Windows: pista con qué mide cada indicador (§EF punto 8)
 		c.gui_input.connect(func(ev: InputEvent) -> void:
 			var toque: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
 			var capa: Control = capa_de.call()
@@ -60,10 +60,10 @@ func _ready() -> void:
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("¿POR QUÉ PASÓ ESTO?", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(String(NOMBRES.get(indicador, indicador)), 18, Tema.TEXTO, true))
-	var ahora := Tema.etiqueta("Ahora: %d" % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
+	var ahora := Tema.etiqueta(tr("Ahora: %d") % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
 	if bool(d["conocido"]):
 		var t := float(d["total"])
-		ahora.text += " · esta semana %s%s" % ["+" if t >= 0.0 else "−", Tema.dec(absf(t))]
+		ahora.text += tr(" · esta semana %s%s") % ["+" if t >= 0.0 else "−", Tema.dec(absf(t))]
 	col.add_child(ahora)
 	var filas := lineas(motor, indicador)
 	if filas.is_empty():

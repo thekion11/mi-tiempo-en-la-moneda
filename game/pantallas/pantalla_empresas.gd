@@ -32,7 +32,7 @@ static func usd(motor: MotorTurno, puntos: float) -> String:
 	## «+1,2 pts · US$396 M» (millones ilustrativos según data/leyes.json › unidad_fiscal).
 	var musd := roundi(absf(UnidadFiscal.a_musd(motor.catalogo_leyes, puntos)))
 	var s := "−" if puntos < 0.0 else "+"
-	return "%s%s pts · %sUS$%s M" % [s, Tema.dec(absf(puntos), 2), "−" if puntos < 0.0 else "", Tema.miles(musd)]
+	return Idioma.t("%s%s pts · %sUS$%s M") % [s, Tema.dec(absf(puntos), 2), "−" if puntos < 0.0 else "", Tema.miles(musd)]
 
 
 static func filtrar(motor: MotorTurno, filtro: String) -> Array:
@@ -71,7 +71,7 @@ static func crear(motor: MotorTurno) -> Control:
 	cab.add_child(volver)
 	col.add_child(cab)
 	var r: Dictionary = motor.mod.empresas.resumen()
-	var res := Tema.etiqueta("%s · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s)." % [
+	var res := Tema.etiqueta(Idioma.t("%s · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s).") % [
 			Tema.cuantos(int(r["n"]), "empresa", "empresas"), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
@@ -150,12 +150,12 @@ static func texto_precio(motor: MotorTurno, e: Dictionary) -> String:
 	## Precio ligado y su efecto de hoy sobre el resultado («ligada a el cobre: hoy +12 % sobre su resultado base»).
 	var liga: Variant = e.get("ligada_a", null)
 	if liga == null:
-		return "No está ligada a un precio internacional."
+		return Idioma.t("No está ligada a un precio internacional.")
 	var f: float = motor.mod.empresas.factor(e)
 	var nombre := String(PRECIOS.get(String(liga), String(liga)))
 	if is_equal_approx(f, 1.0):
-		return "Ligada al precio de %s: hoy sin efecto sobre su resultado base." % nombre
-	return "Ligada al precio de %s: hoy %s %d %% sobre su resultado base." % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
+		return Idioma.t("Ligada al precio de %s: hoy sin efecto sobre su resultado base.") % nombre
+	return Idioma.t("Ligada al precio de %s: hoy %s %d %% sobre su resultado base.") % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
 
 
 static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Control:
@@ -199,9 +199,9 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		["Resultado del año", ("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r)],
 		["Resultado base", usd(motor, float(e["resultado_anual_ilustrativo"]))],
 		["Sector", String(SECTORES.get(String(e["sector"]), String(e["sector"])))],
-		["Control del Estado", "%s, %d %% del capital" % ["Total" if String(e["control"]) == "total" else "Parcial", int(e["participacion_estado"])]],
+		["Control del Estado", Idioma.t("%s, %d %% del capital") % ["Total" if String(e["control"]) == "total" else "Parcial", int(e["participacion_estado"])]],
 		["Ministerio", String(mins.get("cartera", "Sin ministerio relacionado"))],
-		["Dotación", "%s personas (aprox.)" % Tema.miles(int(e.get("dotacion", 0)))],
+		["Dotación", Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],
 		["Precio", texto_precio(motor, e)],
 		["Fuente", String(e.get("fuente", "s/d"))],
 		["Modelo de gestión", _nombre_modelo(motor, String(e["id"]))],
@@ -216,7 +216,7 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		_gestion(motor, e, cuerpo, velo, aviso)
 	if bool(e.get("creada", false)):
 		cuerpo.add_child(FilasUI.nota("Empresa creada en la partida."))
-	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas (1 punto fiscal ≈ US$%s M)." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
+	cuerpo.add_child(FilasUI.nota(Idioma.t("Cifras ilustrativas (1 punto fiscal ≈ US$%s M).") % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
 	return velo
 
 
@@ -227,10 +227,10 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var s := me.estado_de(id)
 	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
 	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
-	var est := "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d" % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
+	var est := Idioma.t("Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d") % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
 			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"])]
 	if int(s["mod_lista"]) >= 0:
-		est += " · modernización lista en la semana %d" % int(s["mod_lista"])
+		est += Idioma.t(" · modernización lista en la semana %d") % int(s["mod_lista"])
 	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
 	if aviso != "":
 		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
@@ -246,7 +246,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var pr: Dictionary = me.prop.cfg()
 	if not pr.is_empty():
 		grupos.append(["Modelo de gestión (por ley)", pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
-		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", "Vender " + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
+		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
 	for g in grupos:
 		if String(g[0]) != "":
 			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))
@@ -266,17 +266,17 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 				velo.queue_free())
 			fila.add_child(b)
 		cuerpo.add_child(fila)
-	cuerpo.add_child(Tema.etiqueta("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos." % [
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos.") % [
 			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -me.costo("expandir", id)), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
 	if not pr.is_empty():
-		cuerpo.add_child(Tema.etiqueta("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones." % [
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones.") % [
 				Tema.dec(float(pr["costo_capital_ley"]), 1), usd(motor, me.prop.venta(e, "total")), usd(motor, -me.prop.indemnizacion(e))], 10, Tema.TEXTO_SUAVE))
 
 
 static func _nombre_modelo(motor: MotorTurno, id: String) -> String:
 	var mo: String = motor.mod.empresas.prop.modelo_de(id)
 	if mo == "":
-		return "El de partida (se puede cambiar por ley)"
+		return Idioma.t("El de partida (se puede cambiar por ley)")
 	return String(motor.mod.empresas.prop.cfg()["modelos"][mo]["nombre"])
 
 
@@ -317,7 +317,7 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 	var pr := me.prop.cfg()
 	if pr.is_empty():
 		return velo
-	cuerpo.add_child(Tema.etiqueta("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas)." % [
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas).") % [
 			Tema.dec(float(pr["costo_capital_ley"]), 1), me.prop.n_creadas(), me.prop.limite_creadas()], 12, Tema.TEXTO))
 	if aviso != "":
 		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
@@ -325,7 +325,7 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 		cuerpo.add_child(av)
 	for k in pr["orden_modelos"]:
 		var mo: Dictionary = pr["modelos"][k]
-		cuerpo.add_child(Tema.etiqueta("%s: %s Capital inicial %s." % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s: %s Capital inicial %s.") % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
 	for s in pr["orden_sectores"]:
 		var sec: Dictionary = pr["sectores"][s]
 		cuerpo.add_child(Tema.etiqueta(String(sec["nombre"]).to_upper(), 10, Tema.ORO, false, 700))

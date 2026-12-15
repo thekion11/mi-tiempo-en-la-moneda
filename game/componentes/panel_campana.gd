@@ -12,7 +12,7 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	## Lo que rendiría el spot elegido: «2 de 3 partes con el mismo tono · rinde ×1,1 · Aprobación +1,3».
 	var cfg: Dictionary = motor.catalogo_leyes["campana_activa"]["spot"]
 	if String(sel["a"]) == "" or String(sel["b"]) == "" or String(sel["c"]) == "":
-		return "Elige una apertura, un mensaje y un cierre. Si comparten tono, el mensaje rinde más."
+		return Idioma.t("Elige una apertura, un mensaje y un cierre. Si comparten tono, el mensaje rinde más.")
 	var c := motor.mod.campana.coherencia(String(sel["a"]), String(sel["b"]), String(sel["c"]))
 	var iguales := 1
 	for k in cfg["coherencia"].keys():
@@ -27,8 +27,8 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	for x in cfg["cierres"]:
 		if String(x["id"]) == String(sel["c"]):
 			riesgo = float(x.get("riesgo", 0.0))
-	var base := "%s · rinde ×%s · %s" % ["Las 3 partes comparten tono" if iguales == 3 else ("2 de 3 partes comparten tono" if iguales == 2 else "Cada parte va por su lado"), Tema.dec(c), PanelRedes.texto_efectos(efectos)]
-	return base if riesgo <= 0.0 else "%s · %d %% de riesgo de que el ataque se devuelva" % [base, roundi(100.0 * riesgo)]
+	var base := Idioma.t("%s · rinde ×%s · %s") % ["Las 3 partes comparten tono" if iguales == 3 else ("2 de 3 partes comparten tono" if iguales == 2 else "Cada parte va por su lado"), Tema.dec(c), PanelRedes.texto_efectos(efectos)]
+	return base if riesgo <= 0.0 else Idioma.t("%s · %d %% de riesgo de que el ataque se devuelva") % [base, roundi(100.0 * riesgo)]
 
 
 static func texto_resultado(r: Dictionary) -> String:
@@ -36,7 +36,7 @@ static func texto_resultado(r: Dictionary) -> String:
 		return Razones.texto(r)
 	if r.has("salio_mal"):
 		return "%s %s." % ["El spot salió mal:" if bool(r["salio_mal"]) else "Spot al aire:", PanelRedes.texto_efectos(r["efectos"])]
-	return "Hecho: %s." % PanelRedes.texto_efectos(r["efectos"])
+	return Idioma.t("Hecho: %s.") % PanelRedes.texto_efectos(r["efectos"])
 
 
 static func crear(motor: MotorTurno, regiones: Array, al_cambiar: Callable) -> Control:
@@ -61,13 +61,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		if al_cambiar.is_valid():
 			al_cambiar.call(texto_resultado(r))
 		rearmar.call()
-	var fondo := Tema.etiqueta("Presupuesto de campaña: %s de %s" % [Tema.dec(float(v["fondo"])), Tema.dec(float(cfg["fondo_inicial"]))], 13, Tema.ORO, false, 600)
+	var fondo := Tema.etiqueta(Idioma.t("Presupuesto de campaña: %s de %s") % [Tema.dec(float(v["fondo"])), Tema.dec(float(cfg["fondo_inicial"]))], 13, Tema.ORO, false, 600)
 	fondo.name = "Fondo"
 	col.add_child(fondo)
 	# --- Spot de la franja ---
 	col.add_child(FilasUI.titulo("Spot para la franja de TV"))
 	var puede_spot := int(v["spots_restantes"]) > 0 and not bool(v["spot_esta_semana"])
-	col.add_child(Tema.etiqueta("Te %s. Cuesta %s del presupuesto." % ["queda 1 spot" if int(v["spots_restantes"]) == 1 else "quedan %d spots" % int(v["spots_restantes"]), Tema.dec(float(cfg["spot"]["costo_fondo"]))] if puede_spot else ("Ya grabaste un spot esta semana: vuelve la próxima." if int(v["spots_restantes"]) > 0 else "Ya grabaste todos los spots de esta campaña."), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Te %s. Cuesta %s del presupuesto.") % ["queda 1 spot" if int(v["spots_restantes"]) == 1 else Idioma.t("quedan %d spots") % int(v["spots_restantes"]), Tema.dec(float(cfg["spot"]["costo_fondo"]))] if puede_spot else ("Ya grabaste un spot esta semana: vuelve la próxima." if int(v["spots_restantes"]) > 0 else "Ya grabaste todos los spots de esta campaña."), 12, Tema.TEXTO_SUAVE))
 	if puede_spot:
 		for parte in PARTES:
 			var cuerpo := FilasUI.col(6)
@@ -117,7 +117,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		col.add_child(elegir)
 		for a in cfg["terreno"]:
 			var ok := bool(motor.mod.campana.verificar_terreno(String(a["id"]), String(sel["region"]))["ok"])
-			var b := Tema.boton("%s · cuesta %s\n%s %s (%s)" % [String(a["nombre"]), Tema.dec(float(a["costo_fondo"])), String(a["descripcion"]), PanelRedes.texto_efectos(a["efectos"]), "en la región elegida" if bool(a["regional"]) else "en todo el país"], Color("#0F3150"), Tema.TEXTO, 12, 56)
+			var b := Tema.boton(Idioma.t("%s · cuesta %s\n%s %s (%s)") % [String(a["nombre"]), Tema.dec(float(a["costo_fondo"])), String(a["descripcion"]), PanelRedes.texto_efectos(a["efectos"]), "en la región elegida" if bool(a["regional"]) else "en todo el país"], Color("#0F3150"), Tema.TEXTO, 12, 56)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.set_meta("terreno", String(a["id"]))
 			b.disabled = not ok

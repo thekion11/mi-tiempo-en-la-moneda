@@ -61,7 +61,7 @@ static func crear(informe: Dictionary) -> Control:
 	var m: Dictionary = fi["meta"]
 	tarjeta.get_child(0).add_child(_encabezado("Inflación y proyección a un año"))
 	tarjeta.get_child(0).add_child(_grafico(informe["serie"], fi))
-	var nota := Tema.etiqueta("Meta %s %% · tolerancia %s a %s · proyección %s" % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
+	var nota := Tema.etiqueta(Idioma.t("Meta %s %% · tolerancia %s a %s · proyección %s") % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
 	tarjeta.get_child(0).add_child(nota)
 	col.add_child(tarjeta)
 	col.add_child(InformeSecciones.corredor(informe))
@@ -145,7 +145,7 @@ static func _fila(f: Dictionary, serie: Array) -> Control:
 	var n := Tema.etiqueta_corta(String(f["nombre"]), 12, Tema.TEXTO, false, 600)
 	n.clip_text = true
 	nom.add_child(n)
-	var sub := Tema.etiqueta_corta("%s · a un año %s" % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("%s · a un año %s") % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
 	sub.clip_text = true
 	nom.add_child(sub)
 	h.add_child(nom)

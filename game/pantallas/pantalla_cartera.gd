@@ -49,14 +49,14 @@ func _nombre_region(id: String) -> String:
 	for r in datos["regiones"]:
 		if String(r["id"]) == id:
 			return NombreRegion.largo(String(r["nombre"])).replace(" Chilena", "")
-	return "Nacional" if id == "" else id
+	return tr("Nacional") if id == "" else id
 
 
 func _fuente(c: Dictionary) -> String:
 	var id := String(c.get("fuente", "")).get_slice("#", 1)
 	for f in datos.get("fuentes", []):
 		if String(f["id"]) == id:
-			return "%s · corte %s" % [f["institucion"], f["fecha_corte"]]
+			return tr("%s · corte %s") % [f["institucion"], f["fecha_corte"]]
 	return String(c.get("fuente", "sin fuente"))
 
 
@@ -70,7 +70,7 @@ func _estado_partida(c: Dictionary) -> Array:
 		return ["En tu mano ahora", Tema.ORO]
 	var mot := BloqueoCarta.motivo(motor, c)
 	if mot != "":
-		return ["Bloqueada · " + mot, FilasUI.ROJO_TEXTO]
+		return [tr("Bloqueada · ") + mot, FilasUI.ROJO_TEXTO]
 	return ["Disponible en tu mazo" if est.mazo.has(String(c["id"])) else "Disponible (aún no sorteada)", Tema.TEXTO]
 
 
@@ -227,13 +227,13 @@ func _pintar() -> void:
 		var v := FilasUI.col(1)
 		v.add_child(Tema.etiqueta(String(c["titulo"]), 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("%s · %s · %s" % [NOMBRE_TIPO[String(m["tipo"])], _nombre_region(_s(m.get("region_id"))), BloqueoCarta.nombre_cat(String(c["categoria"]))], 11, Tema.TEXTO_SUAVE))
-		var real := "Estado real: %s" % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else "sin dato")
+		var real := tr("Estado real: %s") % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else "sin dato")
 		if m.get("inversion_musd") != null:  # el número de boletín es interno: no se muestra al jugador
-			real += " · inversión US$ %s millones*" % Tema.miles(roundi(float(m["inversion_musd"])))
+			real += tr(" · inversión US$ %s millones*") % Tema.miles(roundi(float(m["inversion_musd"])))
 		v.add_child(Tema.etiqueta(real, 11, Tema.TEXTO))
 		var ep := _estado_partida(c)
 		v.add_child(Tema.etiqueta(String(ep[0]), 11, ep[1], false, 600))
-		v.add_child(Tema.etiqueta("Fuente: " + _fuente(c), 10, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(tr("Fuente: ") + _fuente(c), 10, Tema.TEXTO_SUAVE))
 		_lista.add_child(FilasUI.tarjeta(v))
 	if total > 0:
 		_lista.add_child(FilasUI.nota("* Inversión: cifra ilustrativa"))

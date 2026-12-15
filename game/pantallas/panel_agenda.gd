@@ -12,7 +12,7 @@ static var _etapa_vista := {}  # carta_id -> etapa la última vez que se mostró
 
 
 static func _area(cat: String) -> String:
-	return "Descentralización" if cat == "descentralizacion" else String(TableroGabinete.AREAS.get(cat, cat.capitalize()))
+	return Idioma.t("Descentralización") if cat == "descentralizacion" else String(TableroGabinete.AREAS.get(cat, cat.capitalize()))
 
 
 static func _costo(n: int) -> HBoxContainer:
@@ -30,8 +30,8 @@ static func _costo(n: int) -> HBoxContainer:
 static func texto_contador(ea: Dictionary) -> String:
 	## Cabecera de la agenda: «2 de 3 en trámite»; con mayoría propia no hay tope (maximo = -1, §FB) y antes decía «0 de -1».
 	if int(ea["maximo"]) < 0:
-		return "Agenda del gobierno · %d en trámite · sin tope por tu mayoría" % int(ea["en_tramite"])
-	return "Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])]
+		return Idioma.t("Agenda del gobierno · %d en trámite · sin tope por tu mayoría") % int(ea["en_tramite"])
+	return Idioma.t("Agenda del gobierno · %d de %d en trámite") % [int(ea["en_tramite"]), int(ea["maximo"])]
 
 
 static func tramite(motor: MotorTurno) -> VBoxContainer:
@@ -49,7 +49,7 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 		v.add_child(_etapas(String(p["carta_id"]), String(p["etapa"])))
 		var area := _area(String(p.get("categoria", "")))  # mejora #97: el ministerio que patrocina el proyecto
 		var donde := (area + " · " if area != "" else "") + String(p["etapa_nombre"]) + ((" · " + String(motor.catalogo_leyes["congreso"]["nombres"].get(p["camara"], p["camara"]))) if String(p["camara"]) != "" else "")
-		v.add_child(Tema.etiqueta("%s · faltan %d %s%s" % [donde, int(p["semanas_restantes"]), "semana" if int(p["semanas_restantes"]) == 1 else "semanas", " · delegado" if bool(p["delegada"]) else ""], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("%s · faltan %d %s%s") % [donde, int(p["semanas_restantes"]), "semana" if int(p["semanas_restantes"]) == 1 else "semanas", " · delegado" if bool(p["delegada"]) else ""], 11, Tema.TEXTO_SUAVE))
 		if String(p["etapa"]) == "comision_mixta":  # #101: qué es la comisión mixta y por qué ocurre
 			v.add_child(Tema.etiqueta("Comisión mixta: diputados y senadores buscan un texto común porque las cámaras no se pusieron de acuerdo.", 11, Tema.TEXTO_SUAVE))
 		var prob := float(p["prob_aprobacion"])
@@ -59,7 +59,7 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 		barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(barra)
-		fila.add_child(Tema.etiqueta_corta("aprobación %s" % Tema.pct(prob * 100.0), 11, Tema.TEXTO, false, 600))
+		fila.add_child(Tema.etiqueta_corta(Idioma.t("aprobación %s") % Tema.pct(prob * 100.0), 11, Tema.TEXTO, false, 600))
 		v.add_child(fila)
 		var t := FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if nuevo else Color(0, 0, 0, 0))
 		col.add_child(t)
@@ -103,7 +103,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 		return col
 	for rr in motor.agenda.reingresables():  # D14 b: tras un rechazo, la versión reducida vuelve sin esperar
 		var rid := String(rr["carta_id"])
-		var b := Tema.boton("Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)" % [rr["titulo"], roundi(float(rr["escala"]) * 100.0), int(rr["costo"]), Tema.pct(float(rr["prob"]) * 100.0)], Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton(Idioma.t("Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)") % [rr["titulo"], roundi(float(rr["escala"]) * 100.0), int(rr["costo"]), Tema.pct(float(rr["prob"]) * 100.0)], Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.pressed.connect(func() -> void:
 			if bool(motor.agenda.reingresar_reducida(rid).get("ok", false)):
@@ -199,7 +199,7 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	fila.minimum_size_changed.connect(func() -> void:  # la cabecera (un botón) crece con el título de dos líneas
 		cab.custom_minimum_size.y = maxf(52.0, fila.get_combined_minimum_size().y + 10.0))
 	var simple: Dictionary = e["urgencias"][0]
-	var sub := Tema.etiqueta_corta("aprobación %s · %s · %s" % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"]))], 11, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("aprobación %s · %s · %s") % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"]))], 11, Tema.TEXTO_SUAVE)
 	sub.clip_text = true  # lo importante va primero: si no cabe, se corta el tipo de ley
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tx.add_child(sub)
@@ -225,19 +225,19 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 	delegar.add_theme_font_size_override("font_size", 12)
 	delegar.text = "Delegar en el ministro"
 	if ministro != "" and bool(motor.gabinete.validar_delegacion(ministro)["ok"]):
-		delegar.text = "Delegar en %s · no gasta movimientos · falla %s" % [motor.catalogo_ministros[ministro]["alias"], Tema.pct(motor.gabinete.prob_fallo(carta, ministro) * 100.0)]
+		delegar.text = Idioma.t("Delegar en %s · no gasta movimientos · falla %s") % [motor.catalogo_ministros[ministro]["alias"], Tema.pct(motor.gabinete.prob_fallo(carta, ministro) * 100.0)]
 	else:
 		delegar.disabled = true
 	delegar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var respuesta := FilasUI.col(4)
 	v.add_child(Tema.etiqueta("Elige la urgencia (más rápida cuesta capital político):", 11, Tema.TEXTO_SUAVE))
 	for u in e["urgencias"]:
-		var b := Tema.boton("%s · %s · %d días · aprobación %s" % [Tema.dec(float(u["costo_capital"]), 0), u["nombre"], int(u["dias"]), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton(Idioma.t("%s · %s · %d días · aprobación %s") % [Tema.dec(float(u["costo_capital"]), 0), u["nombre"], int(u["dias"]), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.icon = Icono.textura_capital(Tema.TEXTO)  # «[columna] 2 · Simple · 30 días»: el costo en capital va primero, con su ícono
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not bool(u["alcanza"])
 		if b.disabled:  # apagada, pero dice por qué (nunca un «no» seco)
-			b.text += " · falta capital (tienes %s)" % Tema.dec(motor.estado.ind("capital"), 0)
+			b.text += Idioma.t(" · falta capital (tienes %s)") % Tema.dec(motor.estado.ind("capital"), 0)
 		b.pressed.connect(func() -> void: _enviar(motor, id, String(u["id"]), ministro, delegar.button_pressed, respuesta, al_presentar))
 		v.add_child(b)
 	v.add_child(delegar)

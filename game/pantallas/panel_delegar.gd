@@ -67,7 +67,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		cuerpo.add_child(izq)
 		cuerpo.add_child(der)
 		v.add_child(cuerpo)
-	izq.add_child(Tema.etiqueta("DELEGAR EN UN MINISTRO · %d de %d hoy" % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
+	izq.add_child(Tema.etiqueta(Idioma.t("DELEGAR EN UN MINISTRO · %d de %d hoy") % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
 	var tit_carta := Tema.etiqueta(String(carta["titulo"]), 20 if h else 16, Tema.TEXTO, true)
 	PulsacionLarga.enganchar(tit_carta, carta, motor)  # #24: mantener el dedo sobre el nombre muestra la ficha completa
 	izq.add_child(tit_carta)
@@ -102,10 +102,10 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		elegido[0] = id
 		var p := motor.prob_fallo_delegacion(idx, id)
 		var mi: Dictionary = motor.catalogo_ministros[id]
-		detalle.text = "%s: %d %% de fallar. %s" % [mi["alias"], roundi(p * 100.0),
+		detalle.text = Idioma.t("%s: %d %% de fallar. %s") % [mi["alias"], roundi(p * 100.0),
 				"Es de su área: ejecuta mejor." if mi["categoria_afin"] == carta["categoria"] else "Fuera de su área: más riesgo."]
 		detalle.add_theme_color_override("font_color", color_riesgo(p))
-		confirmar.text = "Delegar con %s de riesgo" % Tema.pct_frac(p)
+		confirmar.text = Idioma.t("Delegar con %s de riesgo") % Tema.pct_frac(p)
 		confirmar.disabled = motivo != ""
 		for k in botones.keys():
 			var on: bool = k == id
@@ -123,7 +123,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			mejor = id
 		var afin: bool = mi["categoria_afin"] == carta["categoria"]
 		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], " · de su área" if afin else ""], 13, Tema.TEXTO, true],
-				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %s" % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
+				[mi["cartera"], 11, Tema.TEXTO_SUAVE], [Idioma.t("Probabilidad de fallo: %s") % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
 		b.pressed.connect(elegir.bind(id))
 		lista.add_child(b)

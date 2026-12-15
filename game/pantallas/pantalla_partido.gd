@@ -112,12 +112,12 @@ func _actualizar_franja() -> void:
 		_franja_perfil.text = "Perfil: sin definir"
 		_franja_escanos.text = "Responde para proyectar tu bancada inicial."
 		return
-	_franja_perfil.text = "Perfil: " + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
+	_franja_perfil.text = tr("Perfil: ") + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
 	var op: Dictionary = datos["leyes"]["afiliacion"]["opciones"].get(afiliacion, {})
 	if op.has("escanos_fijos"):  # #83: propio e independiente parten con los escaños fijos de data (hoy 0), no con la proyección ideológica
-		_franja_escanos.text = "Parte con %d escaños propios" % int(op["escanos_fijos"])
+		_franja_escanos.text = tr("Parte con %d escaños propios") % int(op["escanos_fijos"])
 		return
-	_franja_escanos.text = "Proyección: %d de %d escaños en el Senado" % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
+	_franja_escanos.text = tr("Proyección: %d de %d escaños en el Senado") % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
 
 
 func _avance(fraccion: float) -> void:
@@ -136,7 +136,7 @@ func _limpiar() -> void:
 func _mostrar_pregunta() -> void:
 	_limpiar()
 	var total := _preguntas().size()
-	_titulo.text = "%s · Pregunta %d de %d" % ["Confirma tus posturas" if afiliacion == "existente" else "Fundación de Partido", _paso + 1, total]
+	_titulo.text = tr("%s · Pregunta %d de %d") % ["Confirma tus posturas" if afiliacion == "existente" else "Fundación de Partido", _paso + 1, total]
 	_avance(float(_paso) / float(total + 1))
 	_actualizar_franja()
 	var p: Dictionary = _preguntas()[_paso]
@@ -170,7 +170,7 @@ func _mostrar_pregunta() -> void:
 	var n_todas: int = (datos["ideologia"]["preguntas"] as Array).size()
 	if afiliacion != "existente" and _paso == 0 and n_rapido < n_todas:  # solo si los datos traen un test corto además del completo
 		var alt := Button.new()
-		alt.text = ("Hacer el test completo (%d preguntas)" % n_todas) if _rapido else ("Volver al test rápido (%d preguntas)" % n_rapido)
+		alt.text = (tr("Hacer el test completo (%d preguntas)") % n_todas) if _rapido else (tr("Volver al test rápido (%d preguntas)") % n_rapido)
 		alt.flat = true
 		alt.custom_minimum_size = Vector2(0, 44)
 		alt.add_theme_font_size_override("font_size", 12)
@@ -350,7 +350,7 @@ func _mostrar_fundacion() -> void:
 	_mostrar.call()
 	form.add_child(desc)
 	_duracion = SelectorDuracion.agregar(form, datos["leyes"])
-	var ir := Tema.boton("Iniciar Campaña · %d Semanas" % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
+	var ir := Tema.boton(tr("Iniciar Campaña · %d Semanas") % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
 	Movimiento.escalonar(_contenido, 0.0, 0.06)
@@ -359,7 +359,7 @@ func _mostrar_fundacion() -> void:
 static func texto_dificultad(nivel: Dictionary, umbral_base: float) -> String:
 	## Mejora #82: la descripción del nivel con cifras concretas (desde data/leyes.json): votos para ganar y aprobación de partida.
 	var ap := float(nivel["aprobacion_inicial"])
-	return "%s Para ganar: %s de los votos; aprobación de partida %s." % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), "sin cambio" if is_zero_approx(ap) else Tema.dec_signo(ap) + " puntos"]
+	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), "sin cambio" if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
 
 
 func _fundar() -> void:

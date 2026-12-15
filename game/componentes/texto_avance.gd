@@ -5,7 +5,7 @@ extends RefCounted
 
 static func texto(motor: MotorTurno) -> String:
 	var n := int(motor.movimientos.ahorro_movimientos()["disponibles"])
-	return "Avanzar · %d sin usar" % n if n > 0 else "Avanzar"
+	return Idioma.t("Avanzar · %d sin usar") % n if n > 0 else "Avanzar"
 
 
 static func refrescar(nav: Control, motor: MotorTurno) -> void:

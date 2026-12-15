@@ -100,7 +100,7 @@ static func texto_gobernador(ajuste: float) -> String:
 	if is_zero_approx(ajuste):
 		return ""
 	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
-	return "Gobernador regional %s: Riesgo de ejecución %s%s en esta obra." % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
 
 
 static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:
@@ -116,7 +116,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
 	var variante := String(obra.get("variante", ""))
-	col.add_child(Tema.etiqueta("OBRA APROBADA%s" % ((" · VARIANTE " + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
+	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
 	var titulo := Tema.etiqueta(String(obra["nombre"]), 24, Tema.TINTA, true)
@@ -137,7 +137,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	pila.custom_minimum_size = Vector2(0, 250)
 	tarjeta.add_child(pila)
 	pila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dia := _pildora("Día %d de %d" % [int(obra["dias_avanzados"]), int(obra["dias_totales"])], Color.WHITE, Tema.TINTA)
+	var dia := _pildora(Idioma.t("Día %d de %d") % [int(obra["dias_avanzados"]), int(obra["dias_totales"])], Color.WHITE, Tema.TINTA)
 	dia.position = Vector2(12, 10)
 	pila.add_child(dia)
 	var fase_pill := _pildora("", Tema.TINTA, Tema.TEXTO)

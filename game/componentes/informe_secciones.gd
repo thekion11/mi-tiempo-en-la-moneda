@@ -75,7 +75,7 @@ static func corredor(informe: Dictionary) -> Control:
 			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), InformeEconomico._num(marca, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
 	v.add_child(g)
 	var fin: Dictionary = pts.back()
-	v.add_child(Tema.etiqueta("Hoy %s %% · en dos años %s %% (entre %s y %s)" % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Hoy %s %% · en dos años %s %% (entre %s y %s)") % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
 	return caja
 
 
@@ -118,7 +118,7 @@ static func escenarios(informe: Dictionary) -> Control:
 	v.add_child(InformeEconomico._encabezado("Escenarios y riesgos"))
 	for es in informe["escenarios"]:
 		v.add_child(Tema.etiqueta_corta(String(es["nombre"]), 11, Tema.TEXTO, false, 600))
-		v.add_child(Tema.etiqueta("%s Tasa en dos años: %s %% · inflación: %s %%." % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("%s Tasa en dos años: %s %% · inflación: %s %%.") % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
 	var sesgo := String(informe["riesgos"]["sesgo"])
 	var riesgo := Tema.etiqueta(String(informe["riesgos"]["texto"]), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
 	riesgo.name = "BalanceRiesgos"

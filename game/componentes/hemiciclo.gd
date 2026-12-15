@@ -169,7 +169,7 @@ func _dibujar_votacion() -> void:
 			draw_line(p0, p1, Color(Tema.ORO, 0.25), 9.0, true)
 		draw_line(p0, p1, Color(Tema.ORO, 1.0 if cruzo else 0.5), 3.0 if cruzo else 2.0, true)
 		var f := Tema.fuente_texto(600)
-		var et := "mín. %d" % minimo
+		var et := tr("mín. %d") % minimo
 		var w := f.get_string_size(et, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var pe := _centro + dir * (_r_ext + _radio_punto + 16.0)
 		draw_string(f, pe - Vector2(w * 0.5, -4.0), et, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.ORO if cruzo else Tema.TEXTO_SUAVE)

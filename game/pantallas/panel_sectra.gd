@@ -106,11 +106,11 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 	var etapa := int(st["etapa"])
 	var fila := HBoxContainer.new()
 	var mm := motor.sectra.musd(p)
-	fila.add_child(PanelesDia._chip("Inversión", ("US$%s M" % Tema.miles(roundi(mm))) if mm > 0.0 else "s/d", Tema.CREMA))
+	fila.add_child(PanelesDia._chip("Inversión", (Idioma.t("US$%s M") % Tema.miles(roundi(mm))) if mm > 0.0 else "s/d", Tema.CREMA))
 	fila.add_child(PanelesDia._chip("TIR", ("%s %%" % Tema.dec(float(p["tir"]))) if bool(p["tiene_tir"]) else "s/d", Tema.CREMA))
 	fila.add_child(PanelesDia._chip("Etapa", ETAPAS[mini(etapa, 3)], Tema.CREMA))
 	v.add_child(fila)
-	v.add_child(Tema.etiqueta("Mandante: %s · Estado SECTRA: %s" % [p["mandante"], p["estado"]], 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Mandante: %s · Estado SECTRA: %s") % [p["mandante"], p["estado"]], 11, Tema.TEXTO_SUAVE))
 	var btn := Barras.boton_jugar()
 	btn.add_theme_font_size_override("font_size", 13)
 	btn.custom_minimum_size = Vector2(0, 48)
@@ -119,10 +119,10 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 		btn.text = "En ejecución como obra"
 		btn.disabled = true
 	elif int(st["hasta"]) > 0:
-		btn.text = "En trámite hasta el día %d" % int(st["hasta"])
+		btn.text = Idioma.t("En trámite hasta el día %d") % int(st["hasta"])
 		btn.disabled = true
 	else:
-		btn.text = "Impulsar a %s · cuesta %d" % [ETAPAS[etapa + 1].to_lower(), costo]
+		btn.text = Idioma.t("Impulsar a %s · cuesta %d") % [ETAPAS[etapa + 1].to_lower(), costo]
 		btn.disabled = motor.estado.etapa != "gobierno" or costo > motor.estado.pa_actual or motor.sectra.en_curso() >= int(motor.catalogo_leyes["sectra"]["max_simultaneos"])
 		btn.pressed.connect(func() -> void: al_impulsar.call(String(p["id"])))
 	v.add_child(btn)

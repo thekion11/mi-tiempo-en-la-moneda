@@ -13,7 +13,7 @@ static func texto_voto(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
 	var v: Dictionary = r["voto"]
-	return "%s Senado %d de %d necesarios, Cámara %d de %d. %s." % ["Reforma aprobada:" if bool(r["aprobada"]) else "Reforma rechazada:", int(v["senado"]), int(v["min_senado"]), int(v["camara"]), int(v["min_camara"]), PanelRedes.texto_efectos(r["efectos"])]
+	return Idioma.t("%s Senado %d de %d necesarios, Cámara %d de %d. %s.") % ["Reforma aprobada:" if bool(r["aprobada"]) else "Reforma rechazada:", int(v["senado"]), int(v["min_senado"]), int(v["camara"]), int(v["min_camara"]), PanelRedes.texto_efectos(r["efectos"])]
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -34,13 +34,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(FilasUI.titulo("Instituciones del Estado"))
 	var gobierno := motor.estado.etapa == "gobierno"
 	var espera := inst.semanas_para_reforma()
-	var cupo := Tema.etiqueta("Las reformas se proponen desde el gobierno." if not gobierno else ("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else "Próxima reforma institucional en %s." % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
+	var cupo := Tema.etiqueta("Las reformas se proponen desde el gobierno." if not gobierno else (Idioma.t("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso.") % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else Idioma.t("Próxima reforma institucional en %s.") % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
 	cupo.name = "CupoInstituciones"
 	col.add_child(cupo)
 	var mo := inst.modernizacion()
 	if int(mo["total"]) > 0:  # P07-10: avance de la modernización del Estado (sus etapas están en la ficha de la Presidencia)
-		var t_mo := "Modernización del Estado: %d de %d etapas." % [int(mo["hechas"]), int(mo["total"])]
-		t_mo += " Siguiente: %s (ficha de la Presidencia)." % String(inst.reforma(String(mo["siguiente"]))["nombre"]) if String(mo["siguiente"]) != "" else " Completa."
+		var t_mo := Idioma.t("Modernización del Estado: %d de %d etapas.") % [int(mo["hechas"]), int(mo["total"])]
+		t_mo += Idioma.t(" Siguiente: %s (ficha de la Presidencia).") % String(inst.reforma(String(mo["siguiente"]))["nombre"]) if String(mo["siguiente"]) != "" else " Completa."
 		var et_mo := Tema.etiqueta(t_mo, 12, Tema.TEXTO, false, 600)
 		et_mo.name = "AvanceModernizacion"
 		col.add_child(et_mo)
@@ -76,18 +76,18 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 	var cuerpo := FilasUI.col(6)
 	if _corto(String(i["nombre"])) != String(i["nombre"]):  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
 		cuerpo.add_child(Tema.etiqueta(String(i["nombre"]), 12, Tema.TEXTO, false, 600))
-	cuerpo.add_child(Tema.etiqueta("A cargo: %s" % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("A cargo: %s") % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":
 		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))
-	cuerpo.add_child(Tema.etiqueta("Cómo se nombra: %s" % String(i["como_se_nombra"]), 11, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Cómo se nombra: %s") % String(i["como_se_nombra"]), 11, Tema.TEXTO_SUAVE))
 	for f in i["funciones"]:
 		cuerpo.add_child(Tema.etiqueta("· %s" % String(f), 12, Tema.TEXTO))
 	for r in inst.reformas_de(String(i["id"])):
 		if bool(r["vigente"]):
-			cuerpo.add_child(Tema.etiqueta("Vigente: %s" % String(r["nombre"]), 12, Tema.bien(), false, 600))
+			cuerpo.add_child(Tema.etiqueta(Idioma.t("Vigente: %s") % String(r["nombre"]), 12, Tema.bien(), false, 600))
 			continue
-		var b := Tema.boton("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s" % [String(r["nombre"]), String(r["descripcion"]), String(TIPOS.get(r["tipo_ley"], r["tipo_ley"])), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
+		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [String(r["nombre"]), String(r["descripcion"]), String(TIPOS.get(r["tipo_ley"], r["tipo_ley"])), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("reforma", String(r["id"]))
 		b.disabled = not bool(inst.verificar(String(r["id"]))["ok"])

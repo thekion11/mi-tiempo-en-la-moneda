@@ -41,7 +41,7 @@ static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcio
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", 4)
-	var marcas: Array[String] = ["OPCIÓN %d" % (k + 1)]
+	var marcas: Array[String] = [Idioma.t("OPCIÓN %d") % (k + 1)]
 	if op.has("riesgo"):
 		marcas.append("CON RIESGO")
 	if op.has("diferido") or op.has("cadena"):

@@ -21,7 +21,7 @@ static func total_musd(leyes: Dictionary) -> float:
 
 static func musd(v: float) -> String:
 	## «US$82.500 M» con punto de miles.
-	return "US$%s M" % Tema.miles(roundi(v))
+	return Idioma.t("US$%s M") % Tema.miles(roundi(v))
 
 
 static func reparto(motor: MotorTurno) -> Dictionary:
@@ -37,7 +37,7 @@ static func reparto(motor: MotorTurno) -> Dictionary:
 		for a in anios:
 			var r := dlp.registro(int(str(a)))
 			if bool(r.get("votada", false)) and r.get("reparto") is Dictionary:
-				return {"origen": "Ley de Presupuestos %d" % (int(str(a)) + 1), "partidas": r["reparto"]}
+				return {"origen": Idioma.t("Ley de Presupuestos %d") % (int(str(a)) + 1), "partidas": r["reparto"]}
 	var base := {}
 	for id in c["orden"]:
 		base[id] = int(c["partidas"][id]["base"])
@@ -52,17 +52,17 @@ static func crear(motor: MotorTurno, gastado_extra: float) -> Control:
 	var v := FilasUI.col(6)
 	v.name = "ResumenPresupuesto"
 	v.add_child(Tema.etiqueta("Presupuesto del Estado", 15, Tema.TEXTO, true))
-	var tot := Tema.etiqueta("Gasto total del año: %s" % musd(total), 13, Tema.ORO, false, 700)
+	var tot := Tema.etiqueta(Idioma.t("Gasto total del año: %s") % musd(total), 13, Tema.ORO, false, 700)
 	tot.name = "TotalPresupuesto"
 	v.add_child(tot)
 	var r := reparto(motor)
-	var sub := "%s · %s del PIB" % [String(r["origen"]), Tema.pct(float(leyes["ley_presupuestos"]["gasto_total_pib_pct"]))]
+	var sub := Idioma.t("%s · %s del PIB") % [String(r["origen"]), Tema.pct(float(leyes["ley_presupuestos"]["gasto_total_pib_pct"]))]
 	if gastado_extra > 0.0:
-		sub += " · más %s en refuerzos extra este año" % musd(UnidadFiscal.a_musd(leyes, gastado_extra))
+		sub += Idioma.t(" · más %s en refuerzos extra este año") % musd(UnidadFiscal.a_musd(leyes, gastado_extra))
 	v.add_child(Tema.etiqueta(sub, 11, Tema.TEXTO_SUAVE))
 	v.add_child(barras(c, r["partidas"], total))
 	var uf: Dictionary = leyes["unidad_fiscal"]
-	v.add_child(FilasUI.nota("Montos ilustrativos: 1 punto de fiscal ≈ %s %% del PIB ≈ US$%s M." % [Tema.dec(float(uf["pib_pct_por_punto"]), 1), Tema.miles(int(uf["musd_por_punto"]))]))
+	v.add_child(FilasUI.nota(Idioma.t("Montos ilustrativos: 1 punto de fiscal ≈ %s %% del PIB ≈ US$%s M.") % [Tema.dec(float(uf["pib_pct_por_punto"]), 1), Tema.miles(int(uf["musd_por_punto"]))]))
 	v.add_child(_regla())
 	return FilasUI.tarjeta(v, Tema.PANEL, Color(0, 0, 0, 0))
 
@@ -124,8 +124,8 @@ static func texto_aviso(leyes: Dictionary, fiscal: float, costo: float) -> Strin
 	## «La caja fiscal quedaría en 33 (hoy 39)…», con el valor proyectado y el umbral crítico.
 	var proy := fiscal - costo
 	var critico := float(leyes["dinamica"]["fiscal_critico"])
-	var donde := "bajo el umbral crítico de %s" % Tema.dec(critico, 0) if proy < critico else "a %s del umbral crítico de %s" % [Tema.dec(proy - critico, 0), Tema.dec(critico, 0)]
-	return "La caja fiscal quedaría en %s (hoy %s), %s: bajo ese nivel la aprobación cae cada semana. ¿Asignar igual?" % [Tema.dec(proy, 0), Tema.dec(fiscal, 0), donde]
+	var donde := Idioma.t("bajo el umbral crítico de %s") % Tema.dec(critico, 0) if proy < critico else Idioma.t("a %s del umbral crítico de %s") % [Tema.dec(proy - critico, 0), Tema.dec(critico, 0)]
+	return Idioma.t("La caja fiscal quedaría en %s (hoy %s), %s: bajo ese nivel la aprobación cae cada semana. ¿Asignar igual?") % [Tema.dec(proy, 0), Tema.dec(fiscal, 0), donde]
 
 
 static func confirmacion(leyes: Dictionary, fiscal: float, costo: float, al_confirmar: Callable) -> Control:

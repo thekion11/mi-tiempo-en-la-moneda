@@ -35,13 +35,13 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var abst := int(voto["abst_camara"]) if es_cam else int(voto["abst_senado"])
 	var contra := int(voto["contra_camara"]) if es_cam else int(voto["contra_senado"])
 	var minimo := int(voto["min_camara"]) if es_cam else int(voto["min_senado"])
-	col.add_child(_centrada("%s · %d MIEMBROS" % [String(nombres[camara]).to_upper(), total], 11, Tema.ORO, true))
-	var req := _centrada("Requiere %d votos de %d %s" % [minimo, total, "diputados" if es_cam else "senadores"], 13, Tema.TEXTO_SUAVE)
+	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [String(nombres[camara]).to_upper(), total], 11, Tema.ORO, true))
+	var req := _centrada(Idioma.t("Requiere %d votos de %d %s") % [minimo, total, "diputados" if es_cam else "senadores"], 13, Tema.TEXTO_SUAVE)
 	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
-		req.text += " · faltaron %d" % (minimo - favor)
+		req.text += Idioma.t(" · faltaron %d") % (minimo - favor)
 		req.add_theme_color_override("font_color", Tema.mal())
 	else:  # pendiente rápida 15: el margen con que se aprueba
-		req.text += " · justo en el umbral" if favor == minimo else " · %s de margen" % Tema.cuantos(favor - minimo, "voto", "votos")
+		req.text += " · justo en el umbral" if favor == minimo else Idioma.t(" · %s de margen") % Tema.cuantos(favor - minimo, "voto", "votos")
 	col.add_child(req)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
@@ -52,12 +52,12 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 12)
-	for par in [[Tema.bien(), "A favor %d" % favor], [Color("#9AA9C0"), "Abstención %d" % abst], [Tema.mal(), "En contra %d" % contra]]:
+	for par in [[Tema.bien(), Idioma.t("A favor %d") % favor], [Color("#9AA9C0"), Idioma.t("Abstención %d") % abst], [Tema.mal(), Idioma.t("En contra %d") % contra]]:
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
 	if h.oficialismo > 0:
-		col.add_child(_centrada("Anillo dorado: los %d asientos del oficialismo" % h.oficialismo, 11, Tema.TEXTO_SUAVE))
+		col.add_child(_centrada(Idioma.t("Anillo dorado: los %d asientos del oficialismo") % h.oficialismo, 11, Tema.TEXTO_SUAVE))
 	if dur > 0.0:  # el desglose aparece al terminar de caer los votos: nunca contradice la cifra que va contando
 		leyenda.modulate.a = 0.0
 		leyenda.create_tween().tween_property(leyenda, "modulate:a", 1.0, 0.25).set_delay(dur)
@@ -71,7 +71,7 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	cv.add_child(Tema.etiqueta("Camino de la ley", 14, Tema.TEXTO, true))
-	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación (dentro de 10 días, Art. 75)"]]  # #92: dos pasos separados; #91: plazo real de promulgación
+	var pasos := [["1", Idioma.t("%s (cámara de origen)") % nombres[paginas[0]]], ["2", Idioma.t("%s (cámara revisora)") % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación (dentro de 10 días, Art. 75)"]]  # #92: dos pasos separados; #91: plazo real de promulgación
 	for k in range(pasos.size()):
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 8)
@@ -98,7 +98,7 @@ static func con_articulo(prep: String, camara: String) -> String:
 	## «al Senado», «en el Senado», «a la Cámara de Diputadas y Diputados»: antes decía «a la Senado».
 	var masculino := camara.begins_with("Senado")
 	if prep == "a" and masculino:
-		return "al " + camara
+		return Idioma.t("al ") + camara
 	return "%s %s %s" % [prep, "el" if masculino else "la", camara]
 
 
@@ -107,17 +107,17 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	var primera_ok: bool = (int(voto["camara"]) >= int(voto["min_camara"])) if orden[0] == "camara" else (int(voto["senado"]) >= int(voto["min_senado"]))
 	var segunda_ok: bool = (int(voto["senado"]) >= int(voto["min_senado"])) if orden[0] == "camara" else (int(voto["camara"]) >= int(voto["min_camara"]))
 	if not primera_ok:
-		texto = "El proyecto cae en %s y no llega %s: pierdes capital político." % [con_articulo("en", nombres[orden[0]]), con_articulo("a", nombres[orden[1]])]
+		texto = Idioma.t("El proyecto cae en %s y no llega %s: pierdes capital político.") % [con_articulo("en", nombres[orden[0]]), con_articulo("a", nombres[orden[1]])]
 	elif not segunda_ok:
-		texto = "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político." % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
+		texto = Idioma.t("Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político.") % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	elif bool(tc["recurso"]) and not bool(tc.get("requerimiento", true)):  # issue #105: solo el control preventivo obligatorio (Art. 93 N° 1)
-		texto = "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s" % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else ("objeta algunas disposiciones (rechazo parcial): se promulga sin ellas y rinde menos." if bool(tc.get("parcial", false)) else "la encuentra conforme y se promulga.")]
+		texto = Idioma.t("Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s") % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else ("objeta algunas disposiciones (rechazo parcial): se promulga sin ellas y rinde menos." if bool(tc.get("parcial", false)) else "la encuentra conforme y se promulga.")]
 	elif bool(tc["recurso"]) and bool(tc["cae"]):
 		texto = "Aprobado en ambas cámaras, pero el Tribunal Constitucional acoge el recurso de la oposición: la norma cae y pierdes capital político."
 	elif bool(tc["recurso"]):
 		texto = "Aprobado en ambas cámaras. La oposición recurrió al Tribunal Constitucional, pero fue rechazado: la norma se promulga."
 	else:
-		texto = "Aprobado %s y %s. Se promulga sin reparos." % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
+		texto = Idioma.t("Aprobado %s y %s. Se promulga sin reparos.") % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color(0.06, 0.18, 0.3, 0.55), 14, Color("#2B5D86"), 1))
 	var cv := VBoxContainer.new()
@@ -149,7 +149,7 @@ static func texto_sabias_que(ev: Dictionary) -> String:
 	if art.is_empty():
 		return ""
 	var tipo := String(ev.get("tipo_ley", "")).strip_edges()
-	return "Esta norma es %s y su tramitación se rige por el %s (Constitución Política de la República)." % [("una «%s»" % tipo) if tipo != "" else "de rango legal", art]
+	return Idioma.t("Esta norma es %s y su tramitación se rige por el %s (Constitución Política de la República).") % [(Idioma.t("una «%s»") % tipo) if tipo != "" else "de rango legal", art]
 
 
 static func sabias_que(ev: Dictionary) -> Control:
@@ -279,13 +279,13 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				sc.clip_contents = cuerpo.get_combined_minimum_size().y > sc.size.y + 0.5
 		sc.resized.connect(recorte)
 		cuerpo.minimum_size_changed.connect(recorte)
-		var cab := ("EVENTO · %s" % String(ev["hora"]))
+		var cab := (Idioma.t("EVENTO · %s") % String(ev["hora"]))
 		if ev.has("escena"):  # debate o entrevista: cabecera de escena con el avance de las rondas
-			cab = "%s · RONDA %d DE %d" % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
+			cab = Idioma.t("%s · RONDA %d DE %d") % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
 		if ev.has("informe"):
-			cab = "INFORME ECONÓMICO · %s" % String(ev["hora"])
+			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
 		if dia > 0:
-			cab += " · DÍA %d" % dia
+			cab += Idioma.t(" · DÍA %d") % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
 		cuerpo.add_child(_centrada(String(ev["titulo"]), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
@@ -346,7 +346,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		b.custom_minimum_size = Vector2(0, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # «Pasa a la Cámara de Diputadas y Diputados» no cabe en una línea: baja a dos
 		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
-		b.text = "Continuar" if ultima else "Pasa %s" % con_articulo("a", nombres[paginas[1]])
+		b.text = "Continuar" if ultima else Idioma.t("Pasa %s") % con_articulo("a", nombres[paginas[1]])
 		b.pressed.connect(func() -> void:
 			if capa.is_queued_for_deletion(): return  # ítem 272: un segundo toque rápido no llama dos veces a al_continuar
 			if ultima:
@@ -369,11 +369,11 @@ static func _boton_region(ir: Dictionary, region: String) -> Control:
 	b.name = "IrRegion"
 	b.custom_minimum_size.x = 180.0
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.tooltip_text = "Al seguir, el mapa se acerca a %s" % region
+	b.tooltip_text = Idioma.t("Al seguir, el mapa se acerca a %s") % region
 	b.toggle_mode = true  # un segundo toque lo deshace
 	b.toggled.connect(func(si: bool) -> void:
 		ir["si"] = si
-		b.text = ("Al seguir: %s" % region if region.length() <= 22 else "Al seguir: la región") if si else "Ir a la región")
+		b.text = (Idioma.t("Al seguir: %s") % region if region.length() <= 22 else "Al seguir: la región") if si else "Ir a la región")
 	return b
 
 

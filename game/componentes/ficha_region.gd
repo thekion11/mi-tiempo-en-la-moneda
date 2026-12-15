@@ -29,7 +29,7 @@ static func datos_region(m: MotorTurno, id: String) -> Dictionary:
 	var hechas: Array[String] = []
 	for o in m.estado.obras_en_curso:
 		if String(o.get("region", "")) == id:
-			curso.append("%s (fase %d de 5)" % [String(o["nombre"]), MotorObras.fase_de(o)])
+			curso.append(Idioma.t("%s (fase %d de 5)") % [String(o["nombre"]), MotorObras.fase_de(o)])
 	for o in m.estado.obras_terminadas:
 		if String(o.get("region", "")) == id:
 			hechas.append(String(o["nombre"]))
@@ -52,19 +52,19 @@ func _ready() -> void:
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("FICHA DE LA REGIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(String(d["nombre"]), 18, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("%s mil habitantes · %s %% del país" % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("%s mil habitantes · %s %% del país") % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
 	var dif := float(d["aprobacion"]) - float(d["nacional"])
-	col.add_child(Tema.etiqueta("Aprobación aquí: %d %% (%s%d frente al país)" % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))
-	col.add_child(Tema.etiqueta("Piso de tu voto duro aquí: " + Tema.pct(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("Aprobación aquí: %d %% (%s%d frente al país)") % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))
+	col.add_child(Tema.etiqueta(tr("Piso de tu voto duro aquí: ") + Tema.pct(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Obras", 13, Tema.TEXTO, true))
 	var curso: Array = d["obras_curso"]
 	var hechas: Array = d["obras_hechas"]
 	if curso.is_empty() and hechas.is_empty():
 		col.add_child(Tema.etiqueta("Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida.", 12, Tema.TEXTO_SUAVE))
 	for o in curso:
-		col.add_child(Tema.etiqueta("En curso: %s" % String(o), 12, Tema.TEXTO))
+		col.add_child(Tema.etiqueta(tr("En curso: %s") % String(o), 12, Tema.TEXTO))
 	for o in hechas:
-		col.add_child(Tema.etiqueta("Terminada: %s" % String(o), 12, Tema.bien()))
+		col.add_child(Tema.etiqueta(tr("Terminada: %s") % String(o), 12, Tema.bien()))
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))

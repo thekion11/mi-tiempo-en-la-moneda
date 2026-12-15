@@ -166,7 +166,7 @@ func _ready() -> void:
 
 
 func _poner_titular(i: int) -> void:
-	_cuenta.text = "TITULAR %d DE %d" % [i + 1, titulares.size()] if titulares.size() > 1 else "TITULAR DE LA SEMANA"
+	_cuenta.text = tr("TITULAR %d DE %d") % [i + 1, titulares.size()] if titulares.size() > 1 else "TITULAR DE LA SEMANA"
 	_titular.text = titulares[i]
 	_tercio.modulate.a = 0.0
 	_tercio.position.x = -40.0

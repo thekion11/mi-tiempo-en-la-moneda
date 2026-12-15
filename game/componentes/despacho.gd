@@ -43,21 +43,21 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 	if gob:
 		var f := motor.mod.fondo.resumen()
 		out.append({"id": "hacienda", "rol": "hacienda", "categoria": "hacienda", "titulo": "Hacienda",
-			"estado": "Caja fiscal %s de 100%s." % [Tema.dec(e.ind("fiscal"), 0), " · FEES %s" % Tema.dec(float(f["monto"]), 1) if bool(f.get("activo", false)) else ""]})
+			"estado": Idioma.t("Caja fiscal %s de 100%s.") % [Tema.dec(e.ind("fiscal"), 0), Idioma.t(" · FEES %s") % Tema.dec(float(f["monto"]), 1) if bool(f.get("activo", false)) else ""]})
 	var ag := motor.agenda.estado_agenda()
 	out.append({"id": "congreso", "rol": "congreso", "categoria": "", "titulo": "Congreso",
-		"estado": ("%d %s en trámite%s." % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes", ", sin tope por tu mayoría" if int(ag["maximo"]) < 0 else ""]) if gob else "Votaciones y bancadas."})
+		"estado": (Idioma.t("%d %s en trámite%s.") % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes", ", sin tope por tu mayoría" if int(ag["maximo"]) < 0 else ""]) if gob else "Votaciones y bancadas."})
 	if motor.redes.activa():
 		out.append({"id": "redes", "rol": "redes", "categoria": "", "titulo": "Redes sociales",
-			"estado": "%d %s nuevas · %s" % [motor.redes.muro().size(), "publicación" if motor.redes.muro().size() == 1 else "publicaciones", "te queda la interacción de la semana" if motor.redes.restantes() > 0 else "ya usaste la interacción de la semana"]})
+			"estado": Idioma.t("%d %s nuevas · %s") % [motor.redes.muro().size(), "publicación" if motor.redes.muro().size() == 1 else "publicaciones", "te queda la interacción de la semana" if motor.redes.restantes() > 0 else "ya usaste la interacción de la semana"]})
 	if gob:
 		var n_emp: int = motor.mod.empresas.empresas().size()
 		var cola: int = motor.mod.cola_empresas.total()
 		out.append({"id": "empresas", "rol": "empresas", "categoria": "", "titulo": "Empresas del Estado",
-			"estado": "%s%s." % [Tema.cuantos(n_emp, "empresa", "empresas"), " · %d %s en cola" % [cola, "decisión" if cola == 1 else "decisiones"] if cola > 0 else ""]})
+			"estado": "%s%s." % [Tema.cuantos(n_emp, "empresa", "empresas"), Idioma.t(" · %d %s en cola") % [cola, "decisión" if cola == 1 else "decisiones"] if cola > 0 else ""]})
 		var max_d := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": "Gabinete y equipo",
-			"estado": "Puedes delegar %d de %d cartas esta semana." % [maxi(0, max_d - e.delegadas_turno), max_d]})
+			"estado": Idioma.t("Puedes delegar %d de %d cartas esta semana.") % [maxi(0, max_d - e.delegadas_turno), max_d]})
 	if CadenaDebateUI.visible(motor):
 		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": "Cadena nacional y debates", "estado": CadenaDebateUI.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -101,32 +101,32 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			var fis := e.ind("fiscal")
 			var cri := float(motor.catalogo_leyes["dinamica"]["fiscal_critico"])
 			if fis < cri:
-				out.append("La caja está en %s, bajo la zona crítica de %s: cada semana así baja tu aprobación." % [Tema.dec(fis, 0), Tema.dec(cri, 0)])
+				out.append(Idioma.t("La caja está en %s, bajo la zona crítica de %s: cada semana así baja tu aprobación.") % [Tema.dec(fis, 0), Tema.dec(cri, 0)])
 				out.append(AsistenteSemana.sin_caja(motor))
 			else:
-				out.append("La caja está en %s de 100. Lo que pase de 100 se guarda en el FEES, que hoy tiene %s y rinde cada semana." % [Tema.dec(fis, 0), Tema.dec(float(f.get("monto", 0.0)), 1)])
+				out.append(Idioma.t("La caja está en %s de 100. Lo que pase de 100 se guarda en el FEES, que hoy tiene %s y rinde cada semana.") % [Tema.dec(fis, 0), Tema.dec(float(f.get("monto", 0.0)), 1)])
 			if motor.economia.tiene("deuda"):
-				out.append("La deuda pública va en %s %% del PIB y el crecimiento en %s %%." % [Tema.dec(motor.economia.valor("deuda")), Tema.dec(motor.economia.valor("crecimiento"))])
+				out.append(Idioma.t("La deuda pública va en %s %% del PIB y el crecimiento en %s %%.") % [Tema.dec(motor.economia.valor("deuda")), Tema.dec(motor.economia.valor("crecimiento"))])
 		"congreso":
 			var ag := motor.agenda.estado_agenda()
-			out.append("Tienes %d %s en trámite." % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes"] + (" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras." if int(ag["maximo"]) < 0 else " Sin mayoría propia puedes tener hasta %d a la vez." % int(ag["maximo"])))
+			out.append(Idioma.t("Tienes %d %s en trámite.") % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes"] + (" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras." if int(ag["maximo"]) < 0 else Idioma.t(" Sin mayoría propia puedes tener hasta %d a la vez.") % int(ag["maximo"])))
 		"redes":
-			out.append("Hay %d publicaciones nuevas sobre el gobierno. %s" % [motor.redes.muro().size(), "Puedes responder una o publicar algo propio esta semana." if motor.redes.restantes() > 0 else "Ya usaste la interacción de esta semana."])
+			out.append(Idioma.t("Hay %d publicaciones nuevas sobre el gobierno. %s") % [motor.redes.muro().size(), "Puedes responder una o publicar algo propio esta semana." if motor.redes.restantes() > 0 else "Ya usaste la interacción de esta semana."])
 		"empresas":
 			var b: Dictionary = motor.mod.construccion.bono()
-			out.append("Administramos %d empresas. Puedes dejar decisiones en cola: se hacen solas, una por semana y empresa, cuando hay caja." % motor.mod.empresas.empresas().size())
+			out.append(Idioma.t("Administramos %d empresas. Puedes dejar decisiones en cola: se hacen solas, una por semana y empresa, cuando hay caja.") % motor.mod.empresas.empresas().size())
 			if float(b["velocidad"]) > 0.0:
-				out.append("Nuestras constructoras aceleran las obras un %s %% y bajan los retrasos un %s %%." % [Tema.dec(float(b["velocidad"]) * 100.0, 0), Tema.dec(float(b["calidad"]) * 100.0, 0)])
+				out.append(Idioma.t("Nuestras constructoras aceleran las obras un %s %% y bajan los retrasos un %s %%.") % [Tema.dec(float(b["velocidad"]) * 100.0, 0), Tema.dec(float(b["calidad"]) * 100.0, 0)])
 			else:
 				out.append("Si creas una constructora o un banco de suelo, las obras avanzan más rápido y con menos retrasos.")
 		"gabinete":
-			out.append("Esta semana puedes delegar hasta %d cartas en tus ministros sin gastar movimientos; cada uno puede fallar según su competencia." % int(motor.catalogo_leyes["delegacion"]["max_por_turno"]))
+			out.append(Idioma.t("Esta semana puedes delegar hasta %d cartas en tus ministros sin gastar movimientos; cada uno puede fallar según su competencia.") % int(motor.catalogo_leyes["delegacion"]["max_por_turno"]))
 		"mundo":
 			out.append("Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación.")
 		"partido":
 			out.append("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje.")
 		"cadena":
-			out.append(CadenaDebateUI.estado_corto(motor) + " Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes.")
+			out.append(CadenaDebateUI.estado_corto(motor) + Idioma.t(" Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes."))
 	return out
 
 
@@ -155,7 +155,7 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			var ops: Array = [{"texto": "Abrir el gabinete", "detalle": "Ministros, equipo, coalición y nombramientos.", "accion": func() -> void: d._abrir_panel("gabinete")}]
 			for mid in (motor.mod.profundidad.destacados(2) if motor.estado.etapa == "gobierno" else []):
 				var quien := String(mid)
-				ops.append({"texto": "Hablar con %s" % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
+				ops.append({"texto": Idioma.t("Hablar con %s") % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
 					"accion": func() -> void: DialogoPersonaje.abrir(d._capa, LineasPersonajes.charla(motor, quien))})
 			return ops
 		"mundo":

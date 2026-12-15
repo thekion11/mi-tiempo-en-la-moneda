@@ -83,7 +83,7 @@ static func logros(motor: MotorTurno, nuevos: Dictionary) -> Control:
 	var lg := motor.mod.logros.catalogo()
 	if not lg.is_empty():
 		var hechos := lg.filter(func(x: Dictionary) -> bool: return bool(x["logrado"])).size()
-		v.add_child(Tema.etiqueta("Logros del gobierno: %d de %d" % [hechos, lg.size()], 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Logros del gobierno: %d de %d") % [hechos, lg.size()], 12, Tema.TEXTO_SUAVE))
 	return v
 
 

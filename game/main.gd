@@ -99,7 +99,7 @@ func _ready() -> void:
 	if not faltan.is_empty():  # instalación dañada: un mensaje claro en vez de un error de script
 		mostrar_error_datos(faltan)
 		return
-	datos = Datos.cargar_todo()
+	datos = Datos.cargar_todo(); IdiomaDatos.al_cargar_datos(datos)  # inglés: títulos de las cartas generadas por plantilla
 	_huella_datos = Datos.huella_rapida(datos)  # una sola vez por arranque, y en disco por versión de datos: calcularla cada vez costaría ~1-2 s en un teléfono modesto
 	geo = Datos.leer_json("res://data/geo/regiones_mapa.json")
 	var g := Gradient.new()
@@ -160,7 +160,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 	col.add_theme_constant_override("separation", 14)
 	fondo.add_child(col)
 	col.add_child(Tema.etiqueta("No se pudieron cargar los datos del juego", 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play." % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play.") % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
 	var b := Barras.boton_jugar()
 	b.text = "Cerrar el juego"
 	b.pressed.connect(func() -> void: get_tree().quit())

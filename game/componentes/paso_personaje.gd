@@ -64,7 +64,7 @@ func _construir() -> void:
 	for id in _cfg()["rasgos"]:
 		var r: Dictionary = _cfg()["rasgos"][id]
 		rasgos[id] = "%s\n%s" % [r["nombre"], texto_mods((r["pro"] as Dictionary).merged(r["contra"]))]
-	_grupo(col, "rasgos", "Rasgos (de %d a %d, cada uno con su costo)" % [int(_cfg()["rasgos_min"]), int(_cfg()["rasgos_max"])], rasgos, 60)
+	_grupo(col, "rasgos", tr("Rasgos (de %d a %d, cada uno con su costo)") % [int(_cfg()["rasgos_min"]), int(_cfg()["rasgos_max"])], rasgos, 60)
 	var estilos := {}
 	for id in _cfg()["estilos"]:
 		estilos[id] = String(_cfg()["estilos"][id]["nombre"])
@@ -150,7 +150,7 @@ func _refrescar() -> void:
 				_:
 					on = String(pj["etapas"].get(g, "")) == String(id)
 			_marcar(_botones[g][id], on)
-	_propuesta.text = "Tu trayectoria propone: %s" % leyes["habilidades"]["opciones"][propuesta()]["nombre"]
+	_propuesta.text = tr("Tu trayectoria propone: %s") % leyes["habilidades"]["opciones"][propuesta()]["nombre"]
 	var v := MotorPersonaje.validar(pj, _cfg())
 	_aviso.text = "" if bool(v["ok"]) else Razones.texto(v)
 	_continuar.disabled = not bool(v["ok"])

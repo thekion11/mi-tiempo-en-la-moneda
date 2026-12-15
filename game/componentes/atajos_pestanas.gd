@@ -22,7 +22,7 @@ static func accion(ev: InputEvent) -> String:
 ## Texto del atajo de una pestaña, para su pista al pasar el ratón (#29): «F2 o Ctrl+2».
 static func atajo(pestana: String) -> String:
 	var i := PESTANAS.find(pestana)
-	return "" if i < 0 else "F%d o Ctrl+%d" % [i + 1, i + 1]
+	return "" if i < 0 else Idioma.t("F%d o Ctrl+%d") % [i + 1, i + 1]
 
 
 ## Ejecuta el atajo en la pantalla del día. Devuelve true si lo era.

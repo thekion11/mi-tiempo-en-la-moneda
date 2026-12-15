@@ -155,15 +155,15 @@ func _mostrar_creditos() -> void:
 	_creditos.add_child(v)
 	v.add_child(Tema.etiqueta("Créditos y atribuciones", 18, Tema.ORO, true))
 	var txt := "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n" \
-		+ "Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n" \
-		+ "Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n" \
-		+ "Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n" \
-		+ "Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n" \
-		+ "Ilustraciones de cartas generadas con IA (Gemini y Canva) para este proyecto.\n" \
-		+ "Tipografías: Space Grotesk e Inter (SIL OFL 1.1).\n" \
-		+ "Música y efectos de sonido: sintetizados para este proyecto (tools/audio), sin muestras de terceros.\n" \
-		+ "Motor: Godot Engine (MIT).\n" \
-		+ "Cifras marcadas como ilustrativas no representan datos oficiales."
+		+ tr("Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n") \
+		+ tr("Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n") \
+		+ tr("Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n") \
+		+ tr("Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n") \
+		+ tr("Ilustraciones de cartas generadas con IA (Gemini y Canva) para este proyecto.\n") \
+		+ tr("Tipografías: Space Grotesk e Inter (SIL OFL 1.1).\n") \
+		+ tr("Música y efectos de sonido: sintetizados para este proyecto (tools/audio), sin muestras de terceros.\n") \
+		+ tr("Motor: Godot Engine (MIT).\n") \
+		+ tr("Cifras marcadas como ilustrativas no representan datos oficiales.")
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

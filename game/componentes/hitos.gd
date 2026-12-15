@@ -109,11 +109,11 @@ static func texto(motor: MotorTurno) -> String:
 	var n := int(h["semanas"])
 	var nombre := String(h["nombre"])
 	if n == 0:
-		return "Esta semana: %s (%s)" % [nombre, fecha_corta(String(h["fecha_iso"]))]
-	return "%s %s para %s (%s)" % ["Falta" if n == 1 else "Faltan", Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]
+		return Idioma.t("Esta semana: %s (%s)") % [nombre, fecha_corta(String(h["fecha_iso"]))]
+	return Idioma.t("%s %s para %s (%s)") % ["Falta" if n == 1 else "Faltan", Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]
 
 
 static func linea_asistente(motor: MotorTurno) -> Array:
 	## Para el asistente de la semana: [] o una frase con el próximo hito.
 	var t := texto(motor)
-	return [] if t == "" else [Elenco.linea("asistente", "Próximo hito: %s." % (t.left(1).to_lower() + t.substr(1)))]
+	return [] if t == "" else [Elenco.linea("asistente", Idioma.t("Próximo hito: %s.") % (t.left(1).to_lower() + t.substr(1)))]

@@ -11,6 +11,7 @@ const AVISO_REPETIR := "El tutorial se mostrará de nuevo en tu próxima semana"
 
 var _aviso: Toast
 var _ranura_cambiada := false  # al cerrar, el menú se vuelve a armar para ofrecer «Continuar» de la ranura nueva
+var idioma_cambiado := false  # al cerrar, la pantalla de abajo se vuelve a armar en el idioma nuevo (FilaIdioma)
 
 
 func _ready() -> void:
@@ -52,6 +53,7 @@ func _ready() -> void:
 		dos.add_child(der)
 	else:
 		sc.add_child(filas)
+	filas.add_child(FilaIdioma.crear(_al_cambiar_idioma))
 	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Voces de los personajes", "voces"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Asistente de la semana", "asistente"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"], ["Mostrar todo desde el inicio", "mostrar_todo"], ["Modo simple", "modo_simple"], ["Métricas de prueba", "metricas"]]:
 		var cb := CheckButton.new()
 		Interruptor.aplicar(cb)
@@ -86,7 +88,9 @@ func _ready() -> void:
 		var principal := get_tree().current_scene
 		cerrada.emit()
 		queue_free()
-		if _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
+		if idioma_cambiado:
+			FilaIdioma.rehacer(principal)
+		elif _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
 			principal.mostrar_menu.call_deferred())
 	if Disposicion.activa():  # escritorio: un botón de ancho cómodo, centrado, en vez de una franja de 840 px
 		b.custom_minimum_size.x = 360.0
@@ -94,6 +98,15 @@ func _ready() -> void:
 	col.add_child(b)
 	_aviso = Toast.new()  # encima de todo: se agrega al final
 	add_child(_aviso)
+
+
+func _al_cambiar_idioma() -> void:
+	## La misma pantalla se vuelve a abrir en el idioma nuevo (con las filas armadas con formato ya traducidas).
+	var nueva := PantallaAjustes.new()
+	nueva.idioma_cambiado = true
+	nueva._ranura_cambiada = _ranura_cambiada
+	get_parent().add_child(nueva)
+	queue_free()
 
 
 func _repetir_tutorial() -> void:

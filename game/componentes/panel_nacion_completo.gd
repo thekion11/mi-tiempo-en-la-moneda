@@ -104,7 +104,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		var gestiones: Dictionary = motor.eventos.gestiones_exteriores()  # PR-06: pines de la política exterior
 		for iso in gestiones.keys():
 			var g: Array = gestiones[iso]
-			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+			cont.pines[iso] = Idioma.t("%s (semana %d)") % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.cargar(datos_sudamerica(), vec)
 		if Disposicion.activa():  # escritorio: el mapa más la columna de leyenda, potencias y vecinos (antes la mitad derecha quedaba vacía)
 			cont.poner_lateral(LateralContinente.crear(cont, vec), roundf(Disposicion.lienzo().x * LateralContinente.FRACCION))
@@ -121,8 +121,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
-		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
-				(" · Tu gestión: " + String(cont.pines[iso])) if cont.pines.has(iso) else ""]
+		info.text = Idioma.t("%s · relación %d/100 · %s%s") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
+				(Idioma.t(" · Tu gestión: ") + String(cont.pines[iso])) if cont.pines.has(iso) else ""]
 		Migas.avisar(caja, "continente", [["pais", _geo_nombre(cont, iso)]]))
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
 	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
@@ -184,11 +184,11 @@ static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: Map
 		cont.relaciones[iso] = motor.eventos.relacion_exterior(iso, float(vec["paises"].get(iso, {}).get("relacion", 50.0)))
 		var g: Array = motor.eventos.gestiones_exteriores().get(iso, [])
 		if not g.is_empty():
-			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+			cont.pines[iso] = Idioma.t("%s (semana %d)") % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.queue_redraw()
 		fichas.pintar(motor)
 		cont.margen_sup = 50.0 if fichas.visible else 0.0
-		info.text = "Jugaste la carta sobre %s: relación %d/100." % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
+		info.text = Idioma.t("Jugaste la carta sobre %s: relación %d/100.") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
 		al_cambiar.call(info.text)
 	else:
 		info.text = Razones.texto(r)

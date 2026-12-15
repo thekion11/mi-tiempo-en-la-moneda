@@ -72,7 +72,7 @@ func _draw() -> void:
 	if corte > 0:
 		var x := r.position.x + paso * float(corte)
 		draw_line(Vector2(x, r.position.y), Vector2(x, r.end.y), Color(1, 1, 1, 0.18), 1.0)
-		var camp := "Campaña %d" % int(puntos[0]["anio"])  # el año de la campaña va aquí: en la fila de años se encima con el siguiente
+		var camp := tr("Campaña %d") % int(puntos[0]["anio"])  # el año de la campaña va aquí: en la fila de años se encima con el siguiente
 		draw_string(f, Vector2(r.position.x + 2, r.end.y + 30), camp, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		var w_camp := f.get_string_size(camp, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		draw_string(f, Vector2(maxf(x + 4.0, r.position.x + w_camp + 12.0), r.end.y + 30), "Gobierno", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)

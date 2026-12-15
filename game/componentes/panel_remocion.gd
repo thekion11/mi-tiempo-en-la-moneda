@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			if bool(rm.verificar("ministro", mid, String(otro))["ok"]):
 				n += 1
 				var ent := String(otro)
-				var b := Tema.boton_secundario("Cambiar por %s" % String(motor.catalogo_ministros[ent].get("alias", ent)), Tema.CREMA, 44)
+				var b := Tema.boton_secundario(Idioma.t("Cambiar por %s") % String(motor.catalogo_ministros[ent].get("alias", ent)), Tema.CREMA, 44)
 				b.pressed.connect(func() -> void: hecho.call(rm.cambiar_ministro(mid, ent), "Cambio de gabinete: asume el nuevo ministro."))
 				v.add_child(b)
 		col.add_child(FilasUI.tarjeta(v))
@@ -41,9 +41,9 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		col.add_child(Tema.etiqueta("Aún no nombraste jefes de servicio (hoja Nombramientos).", 11, Tema.TEXTO_SUAVE))
 	for sid in p["adp_jefes"]:
 		var s := motor.mod.adp.servicio(String(sid))
-		var b2 := Tema.boton_secundario("Pedir la renuncia: %s" % String(s.get("sigla", sid)), Tema.CREMA, 44)
+		var b2 := Tema.boton_secundario(Idioma.t("Pedir la renuncia: %s") % String(s.get("sigla", sid)), Tema.CREMA, 44)
 		b2.tooltip_text = "Ley 19.882: cuesta capital político e indemnización (ilustrativas). El cargo se llena por concurso."
-		b2.pressed.connect(func() -> void: hecho.call(rm.remover_jefe(String(sid)), "Aceptaste la renuncia del jefe del %s: llama a concurso." % String(s.get("sigla", sid))))
+		b2.pressed.connect(func() -> void: hecho.call(rm.remover_jefe(String(sid)), Idioma.t("Aceptaste la renuncia del jefe del %s: llama a concurso.") % String(s.get("sigla", sid))))
 		col.add_child(b2)
 	col.add_child(Tema.etiqueta("AUTORIDADES AUTÓNOMAS · SOLO VÍA LEGAL", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(String(cfg.get("ayuda", "No se remueven a voluntad: el proceso tarda semanas y puede fracasar.")), 11, Tema.TEXTO_SUAVE))
@@ -54,7 +54,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		if bool(f["vacante"]):
 			est = "Removido: cargo vacante."
 		elif int(f["semanas_restantes"]) >= 0:
-			est = "Proceso en curso: se resuelve en %s." % Tema.cuantos(maxi(1, int(f["semanas_restantes"])), "semana", "semanas")
+			est = Idioma.t("Proceso en curso: se resuelve en %s.") % Tema.cuantos(maxi(1, int(f["semanas_restantes"])), "semana", "semanas")
 		v2.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
 		if bool(f["puede"]):
 			var cid := String(f["id"])

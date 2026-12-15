@@ -30,7 +30,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 		return col
 	var canje: MotorCanjePromesa = motor.mod.canje
 	col.add_child(FilasUI.titulo("Empujar una promesa"))
-	col.add_child(Tema.etiqueta("Entrega una carta de tu mano y recibe la carta que cumple una promesa de campaña. Cuesta %d mov. interno y %s de capital (o %s de satisfacción de un aliado). Quedan %d de %d canjes este mandato." % [
+	col.add_child(Tema.etiqueta(Idioma.t("Entrega una carta de tu mano y recibe la carta que cumple una promesa de campaña. Cuesta %d mov. interno y %s de capital (o %s de satisfacción de un aliado). Quedan %d de %d canjes este mandato.") % [
 			int(cfg["costo_internos"]), Tema.dec(float(cfg["costo_capital"])), Tema.dec(float(cfg["costo_satisfaccion"])), canje.restantes(), int(cfg["tope_por_mandato"])], 11, Tema.TEXTO_SUAVE))
 	var lista := canje.promesas()
 	if lista.is_empty():
@@ -42,7 +42,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 	for p in lista:
 		var v := FilasUI.col(4)
 		var cid := String(p["carta_id"])
-		var tp := Tema.etiqueta("Promesa: %s" % p["titulo"], 13, Tema.TEXTO, true)
+		var tp := Tema.etiqueta(Idioma.t("Promesa: %s") % p["titulo"], 13, Tema.TEXTO, true)
 		if motor._cartas_por_id.has(cid):  # #24: mantener el dedo muestra la ficha de la carta prometida
 			PulsacionLarga.enganchar(tp, motor._cartas_por_id[cid], motor)
 		v.add_child(tp)
@@ -52,10 +52,10 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 			nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			v.add_child(nota)
 		else:
-			v.add_child(Tema.etiqueta("Entrega una de tus cartas%s:" % (" (pagas con %s)" % txt_pago if txt_pago != "" else ""), 11, Tema.ORO))
+			v.add_child(Tema.etiqueta(Idioma.t("Entrega una de tus cartas%s:") % (Idioma.t(" (pagas con %s)") % txt_pago if txt_pago != "" else ""), 11, Tema.ORO))
 			for i in motor.estado.mano.size():
 				var idx := i
-				var b := Tema.boton("Entregar «%s»" % motor.estado.mano[i]["titulo"], Tema.ROJO, Tema.TEXTO, 12, 44)
+				var b := Tema.boton(Idioma.t("Entregar «%s»") % motor.estado.mano[i]["titulo"], Tema.ROJO, Tema.TEXTO, 12, 44)
 				b.name = "Canje_%s_%d" % [cid, i]
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # títulos largos: dos líneas en vez de ensanchar la pestaña Internos
 				PulsacionLarga.enganchar(b, motor.estado.mano[i], motor)  # #24: mirar la carta antes de entregarla (soltar no la entrega)

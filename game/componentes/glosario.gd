@@ -31,10 +31,10 @@ static func texto(t: Array, leyes: Dictionary) -> String:
 static func nombre_fuente(id: String, lista: Array) -> String:
 	## «Fuente: institución» para el término real; «Término del juego» si no tiene fuente.
 	if id == "":
-		return "Término del juego"
+		return Idioma.t("Término del juego")
 	for f in lista:
 		if f is Dictionary and String(f.get("id", "")) == id:
-			return "Fuente: %s" % String(f["institucion"])
+			return Idioma.t("Fuente: %s") % String(f["institucion"])
 	return ""
 
 

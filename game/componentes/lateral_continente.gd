@@ -110,7 +110,7 @@ static func _ficha(nombre: String, relacion: float, tema: String, al_tocar: Call
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, Tema.TACTIL)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.tooltip_text = "Ver %s en el mapa" % nombre
+	b.tooltip_text = Idioma.t("Ver %s en el mapa") % nombre
 	b.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL, 12))
 	b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.08), 12, Tema.PANEL.lightened(0.25), 1))
 	b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL.darkened(0.15), 12, Tema.ORO, 1))

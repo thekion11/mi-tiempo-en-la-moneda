@@ -10,14 +10,14 @@ static func impacto(carta: Dictionary, leyes: Dictionary) -> String:
 			pts += absf(float(ef["delta"]))
 	var cfg: Dictionary = leyes["impacto_carta"]
 	if pts <= float(cfg["pequeno"]):
-		return "pequeño"
+		return Idioma.t("pequeño")
 	return "mediano" if pts <= float(cfg["mediano"]) else "grande"
 
 
 static func exigencia(carta: Dictionary) -> String:
 	var req: Dictionary = carta.get("requisitos", {})
 	if req.get("quorum", null) != null or req.get("ley", null) != null:
-		return "pasa por el Congreso"
+		return Idioma.t("pasa por el Congreso")
 	return ""
 
 
@@ -25,7 +25,7 @@ static func alcance(carta: Dictionary) -> String:
 	## Ítem 151: el efecto de aprobación de la carta es nacional o regional (§CA); vacío si la carta no lo declara.
 	for ef in carta.get("efectos", []):
 		if String(ef.get("ind", "")) == "aprobacion" and ef.has("alcance"):
-			return "aprobación " + String(ef["alcance"])
+			return Idioma.t("aprobación ") + String(ef["alcance"])
 	return ""
 
 
@@ -53,17 +53,17 @@ static func etapa(carta: Dictionary) -> String:
 	if cat == "":
 		return ""
 	if cat == "oposicion":
-		return "se juega en la oposición"
+		return Idioma.t("se juega en la oposición")
 	var d: Variant = carta.get("disponibilidad", null)
 	var desde: Variant = d.get("anio_desde", null) if d is Dictionary else null
 	var hasta: Variant = d.get("anio_hasta", null) if d is Dictionary else null
 	if desde != null and int(desde) > 1:
 		if hasta != null and int(hasta) >= int(desde):
-			return "se juega en el gobierno, año %d%s" % [int(desde), "" if int(hasta) == int(desde) else " a %d" % int(hasta)]
-		return "se juega en el gobierno, desde el año %d" % int(desde)
+			return Idioma.t("se juega en el gobierno, año %d%s") % [int(desde), "" if int(hasta) == int(desde) else " a %d" % int(hasta)]
+		return Idioma.t("se juega en el gobierno, desde el año %d") % int(desde)
 	if hasta != null:
-		return "se juega en campaña y en el gobierno hasta el año %d" % maxi(1, int(hasta))
-	return "se juega en campaña y en el gobierno"
+		return Idioma.t("se juega en campaña y en el gobierno hasta el año %d") % maxi(1, int(hasta))
+	return Idioma.t("se juega en campaña y en el gobierno")
 
 
 static func iniciativa_exclusiva(carta: Dictionary, leyes: Dictionary) -> bool:
@@ -85,14 +85,14 @@ static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 		extra += " · con riesgo"
 	if carta.has("diferido"):
 		extra += " · efecto a futuro"
-	return "impacto " + impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
+	return Idioma.t("impacto ") + impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
 
 
 static func caber(msg: String) -> String:
 	## El panel del corrector mide 66 px (cabecera + 3 líneas de 10 pt): si el mensaje no cabe se corta en una palabra y termina en "…".
 	var f := Tema.fuente_texto(400)
 	var palabras := msg.split(" ")
-	while palabras.size() > 1 and f.get_multiline_string_size("Corrector: " + " ".join(palabras), HORIZONTAL_ALIGNMENT_LEFT, 304, 10).y > f.get_height(10) * 3.05:
+	while palabras.size() > 1 and f.get_multiline_string_size(Idioma.t("Corrector: ") + " ".join(palabras), HORIZONTAL_ALIGNMENT_LEFT, 304, 10).y > f.get_height(10) * 3.05:
 		palabras.remove_at(palabras.size() - 1)
 		palabras[palabras.size() - 1] = palabras[palabras.size() - 1].rstrip(".,;:") + "…"
 	return " ".join(palabras)
@@ -122,23 +122,23 @@ static func dato_real(carta: Dictionary) -> String:
 	## con su mandante). Vacío si la carta no tiene un dato real verificado.
 	if String(carta.get("dato_real", "")) != "":
 		var inst := _institucion(String(carta.get("dato_fuente", "")))
-		return "Dato real: %s%s" % [String(carta["dato_real"]), (" Fuente: %s." % inst) if inst != "" else ""]
+		return Idioma.t("Dato real: %s%s") % [String(carta["dato_real"]), (Idioma.t(" Fuente: %s.") % inst) if inst != "" else ""]
 	var m: Dictionary = carta.get("meta", {})
 	if not String(carta.get("id", "")).begins_with("real_") or m.is_empty():
 		return ""
 	var inst2 := _institucion(_s(carta.get("fuente")))
-	var fte := (" Fuente: %s." % inst2) if inst2 != "" else ""
+	var fte := (Idioma.t(" Fuente: %s.") % inst2) if inst2 != "" else ""
 	if _s(m.get("boletin")) != "" and _s(m.get("fecha_ingreso")) != "":
-		var corte := (" al %s" % Hitos.fecha_corta(_s(m.get("fecha_corte")))) if _s(m.get("fecha_corte")) != "" else ""
+		var corte := (Idioma.t(" al %s") % Hitos.fecha_corta(_s(m.get("fecha_corte")))) if _s(m.get("fecha_corte")) != "" else ""
 		var estado := _s(m.get("estado_real")).to_lower()
-		return "Dato real: boletín %s, ingresado el %s; %s%s.%s" % [_s(m["boletin"]), Hitos.fecha_corta(_s(m["fecha_ingreso"])),
+		return Idioma.t("Dato real: boletín %s, ingresado el %s; %s%s.%s") % [_s(m["boletin"]), Hitos.fecha_corta(_s(m["fecha_ingreso"])),
 			estado if estado != "" else "en tramitación", corte, fte]
 	if _s(m.get("resultado")) != "":
-		return "Dato real: %s." % _s(m["resultado"]).trim_suffix(".")
+		return Idioma.t("Dato real: %s.") % _s(m["resultado"]).trim_suffix(".")
 	if _s(m.get("tipo")) == "proyecto_publico" and _s(m.get("estado_real")) != "":
 		var mandante := _s(m.get("mandante")).get_slice(";", 0).get_slice(" (", 0)
-		return "Dato real: obra %s%s.%s" % [String(ESTADOS_OBRA.get(_s(m["estado_real"]), _s(m["estado_real"]))),
-			(" a cargo de " + mandante) if mandante != "" else "", fte]
+		return Idioma.t("Dato real: obra %s%s.%s") % [String(ESTADOS_OBRA.get(_s(m["estado_real"]), _s(m["estado_real"]))),
+			(Idioma.t(" a cargo de ") + mandante) if mandante != "" else "", fte]
 	return ""
 
 

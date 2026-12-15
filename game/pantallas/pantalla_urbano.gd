@@ -162,7 +162,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		var sp := Control.new()
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cab2.add_child(sp)
-		cab2.add_child(Tema.etiqueta_corta("%d de %d" % [mini(lista.size(), 3), lista.size()], 11, Tema.GRIS_CLARO))
+		cab2.add_child(Tema.etiqueta_corta(Idioma.t("%d de %d") % [mini(lista.size(), 3), lista.size()], 11, Tema.GRIS_CLARO))
 		hoja.add_child(cab2)
 		if lista.is_empty():
 			hoja.add_child(Tema.etiqueta("No hay obras de este tipo en curso. Juega cartas de esta categoría o aprueba una propuesta del Comité.", 12, Tema.GRIS_CLARO))

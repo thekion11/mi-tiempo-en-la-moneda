@@ -13,7 +13,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		return col
 	var pacto := pv.pacto()
 	col.add_child(FilasUI.titulo("Pacto electoral"))
-	col.add_child(Tema.etiqueta("Lista común con hasta %d partidos afines: sus votos se suman a tu lista en cada región y el reparto interno sigue el D'Hondt. Sus electos votan con tu bancada." % int(cfg["max_aliados"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Lista común con hasta %d partidos afines: sus votos se suman a tu lista en cada región y el reparto interno sigue el D'Hondt. Sus electos votan con tu bancada.") % int(cfg["max_aliados"]), 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Aporte de los aliados: cifra ilustrativa"))  # #196
 	var abierta := pv.inscripcion_abierta()
 	var filas := FilasUI.col(6)
@@ -32,7 +32,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for et in [Tema.etiqueta_corta(String(p["nombre"]), 13, Tema.TEXTO, true),
-				Tema.etiqueta_corta("%d diputados · +%s de voto · %s" % [int(p["escanos_camara"]), Tema.pct(pv.aporte(id)), "en tu pacto" if en else "afín"], 11, Tema.TEXTO_SUAVE)]:
+				Tema.etiqueta_corta(Idioma.t("%d diputados · +%s de voto · %s") % [int(p["escanos_camara"]), Tema.pct(pv.aporte(id)), "en tu pacto" if en else "afín"], 11, Tema.TEXTO_SUAVE)]:
 			et.clip_text = true
 			et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			info.add_child(et)

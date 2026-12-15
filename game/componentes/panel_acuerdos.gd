@@ -8,22 +8,22 @@ static func texto_resultado(r: Dictionary, que: String) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
 	if que == "rechazar":
-		return "Rechazaste la propuesta: la relación con ese país baja un poco."
-	return "Negociación abierta: termina la semana %d y después la ratifica el Congreso." % int(r["fin"]) if r.has("fin") else "Propuesta aceptada: empieza la negociación."
+		return Idioma.t("Rechazaste la propuesta: la relación con ese país baja un poco.")
+	return Idioma.t("Negociación abierta: termina la semana %d y después la ratifica el Congreso.") % int(r["fin"]) if r.has("fin") else "Propuesta aceptada: empieza la negociación."
 
 
 static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> void:
 	var ac := motor.mod.acuerdos
 	var cfg: Dictionary = motor.catalogo_leyes["acuerdos"]
 	var gob := motor.estado.etapa == "gobierno"
-	col.add_child(Tema.etiqueta("Negociar o modernizar cuesta %s y %s de capital. Los acuerdos nuevos y los capítulos modernizados empujan la inversión y el crecimiento." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))], 12, Tema.TEXTO_SUAVE, false, 600))
+	col.add_child(Tema.etiqueta(Idioma.t("Negociar o modernizar cuesta %s y %s de capital. Los acuerdos nuevos y los capítulos modernizados empujan la inversión y el crecimiento.") % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))], 12, Tema.TEXTO_SUAVE, false, 600))
 	var pr := ac.propuesta()
 	if not pr.is_empty():
 		var a := ac.acuerdo(String(pr["id"]))
 		var cuerpo := FilasUI.col(6)
 		var pp := motor.mod.mundo.pais(String(pr["iso"]))
-		cuerpo.add_child(Tema.etiqueta("Propuesta de %s" % String(pp.get("nombre_oficial", pp.get("nombre", ""))), 14, Tema.ORO, true))  # nombre oficial (§EF punto 9)
-		cuerpo.add_child(Tema.etiqueta("%s (acuerdo inventado) · %d %% de éxito si aceptas" % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Propuesta de %s") % String(pp.get("nombre_oficial", pp.get("nombre", ""))), 14, Tema.ORO, true))  # nombre oficial (§EF punto 9)
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s (acuerdo inventado) · %d %% de éxito si aceptas") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
 		for par in [[true, "Aceptar"], [false, "Rechazar"]]:
@@ -36,7 +36,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		col.add_child(FilasUI.tarjeta(cuerpo))
 	var neg := ac.negociacion()
 	if not neg.is_empty():
-		col.add_child(Tema.etiqueta("En negociación: %s%s · termina la semana %d" % [String(ac.acuerdo(String(neg["id"]))["nombre"]), "" if String(neg["cap"]) == "" else " (capítulo %s)" % String(neg["cap"]), int(neg["fin"])], 12, Tema.ORO, false, 600))
+		col.add_child(Tema.etiqueta(Idioma.t("En negociación: %s%s · termina la semana %d") % [String(ac.acuerdo(String(neg["id"]))["nombre"]), "" if String(neg["cap"]) == "" else Idioma.t(" (capítulo %s)") % String(neg["cap"]), int(neg["fin"])], 12, Tema.ORO, false, 600))
 	col.add_child(FilasUI.titulo("Vigentes"))
 	var por_negociar: Array[Dictionary] = []
 	for a in ac.lista():
@@ -45,7 +45,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			continue
 		var cuerpo := FilasUI.col(4)
 		cuerpo.add_child(Tema.etiqueta(String(a["nombre"]), 13, Tema.TEXTO, true, 600))
-		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), ("vigente desde %d" % int(a["vigor"])) if bool(a["real"]) else "ratificado en tu gobierno (acuerdo inventado)"], 11, Tema.TEXTO_SUAVE, false, 600))
+		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else "ratificado en tu gobierno (acuerdo inventado)"], 11, Tema.TEXTO_SUAVE, false, 600))
 		if gob:
 			var chips := HFlowContainer.new()
 			chips.add_theme_constant_override("h_separation", 6)
@@ -61,7 +61,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		col.add_child(FilasUI.tarjeta(cuerpo))
 	col.add_child(FilasUI.titulo("Por negociar"))
 	for a in por_negociar:
-		var b := Tema.boton("%s · %d %% de éxito\n%s (acuerdo inventado)" % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s (acuerdo inventado)") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("acuerdo", String(a["id"]))
 		b.disabled = not gob or not bool(ac.verificar("negociar", String(a["id"]))["ok"])

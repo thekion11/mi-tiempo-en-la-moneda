@@ -98,8 +98,8 @@ static func mayoria(total: int) -> int:
 static func texto_mayoria(propios: int, total: int) -> String:
 	var m := mayoria(total)
 	if propios >= m:
-		return "Tu bancada tiene mayoría propia: %d de %d (mayoría: %d)." % [propios, total, m]
-	return "Sin mayoría propia: te faltan %d para %d de %d. Necesitas aliados." % [m - propios, m, total]
+		return Idioma.t("Tu bancada tiene mayoría propia: %d de %d (mayoría: %d).") % [propios, total, m]
+	return Idioma.t("Sin mayoría propia: te faltan %d para %d de %d. Necesitas aliados.") % [m - propios, m, total]
 
 
 static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) -> VBoxContainer:
@@ -108,7 +108,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) 
 	var t := Tema.etiqueta_corta(titulo, 15, Tema.TEXTO, true)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(t)
-	fila.add_child(Tema.etiqueta_corta("%d escaños" % total, 11, Tema.TEXTO_SUAVE))
+	fila.add_child(Tema.etiqueta_corta(Idioma.t("%d escaños") % total, 11, Tema.TEXTO_SUAVE))
 	col.add_child(fila)
 	var cols := colores()
 	if compacto:  # pestaña Congreso: una barra apilada (los hemiciclos de la bancada ya están arriba)
@@ -151,19 +151,19 @@ static func detalle_region(f: Dictionary) -> String:
 	var partes: Array = []
 	for i in d.size():
 		partes.append("%s %d" % [LISTAS[i], int(d[i])])
-	var t := "Tu lista sacó %s de los votos. Diputados (%d): %s." % [Tema.pct(float(f["voto_lista"])), int(f["total_dip"]), ", ".join(partes)]
+	var t := Idioma.t("Tu lista sacó %s de los votos. Diputados (%d): %s.") % [Tema.pct(float(f["voto_lista"])), int(f["total_dip"]), ", ".join(partes)]
 	var s: Array = f["senado"]
 	if bool(f["renovado"]):
 		var ps: Array = []
 		for i in s.size():
 			ps.append("%s %d" % [LISTAS[i], int(s[i])])
-		t += " Senado (se renovó, %d): %s." % [int(f["total_sen"]), ", ".join(ps)]
+		t += Idioma.t(" Senado (se renovó, %d): %s.") % [int(f["total_sen"]), ", ".join(ps)]
 	elif not s.is_empty():
-		t += " Senado: no se votó; conservas %d de %d senadores." % [int(s[0]), int(f["total_sen"])]
+		t += Idioma.t(" Senado: no se votó; conservas %d de %d senadores.") % [int(s[0]), int(f["total_sen"])]
 	else:
-		t += " Senado: no se votó esta vez; sus %d senadores siguen de la elección anterior." % int(f["total_sen"])
+		t += Idioma.t(" Senado: no se votó esta vez; sus %d senadores siguen de la elección anterior.") % int(f["total_sen"])
 	for x in f.get("distritos", []):
-		t += "\nDistrito %d (%d): tú %d · %s · %d candidatos" % [int(x["numero"]), int(x["escanos"]), int(x["listas"][0]), Tema.pct(float(x["voto_lista"])), int(x["candidatos"])]
+		t += Idioma.t("\nDistrito %d (%d): tú %d · %s · %d candidatos") % [int(x["numero"]), int(x["escanos"]), int(x["listas"][0]), Tema.pct(float(x["voto_lista"])), int(x["candidatos"])]
 	return t
 
 
@@ -181,8 +181,8 @@ static func _fila_region(f: Dictionary) -> VBoxContainer:
 	var caja := FilasUI.col(2)
 	var d: Array = f["camara"]
 	var s: Array = f["senado"]
-	var sen := ("%d de %d sen." % [int(s[0]), int(f["total_sen"])]) if not s.is_empty() else "Senado no votó"
-	var b := FilasUI.fila_boton([[String(f["nombre"]), 12, Tema.TEXTO, false], ["%d de %d dip. · %s · ver detalle" % [int(d[0]), int(f["total_dip"]), sen], 11, Tema.TEXTO_SUAVE]], Tema.PANEL, 52.0)
+	var sen := (Idioma.t("%d de %d sen.") % [int(s[0]), int(f["total_sen"])]) if not s.is_empty() else "Senado no votó"
+	var b := FilasUI.fila_boton([[String(f["nombre"]), 12, Tema.TEXTO, false], [Idioma.t("%d de %d dip. · %s · ver detalle") % [int(d[0]), int(f["total_dip"]), sen], 11, Tema.TEXTO_SUAVE]], Tema.PANEL, 52.0)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.name = "Region_" + String(f["id"])
 	caja.add_child(b)
@@ -212,13 +212,13 @@ static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
 		camaras.add_theme_constant_override("separation", 24)
 		col.add_child(camaras)
 	var c1 := _camara(String(nombres["camara"]), r["camara"], int(r["total_camara"]), compacto)
-	var c2 := _camara("%s (renovación parcial)" % String(nombres["senado"]), r["senado"], int(r["total_senado"]), compacto)
+	var c2 := _camara(Idioma.t("%s (renovación parcial)") % String(nombres["senado"]), r["senado"], int(r["total_senado"]), compacto)
 	for c in [c1, c2]:
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		camaras.add_child(FilasUI.tarjeta(c) if not compacto else c)
-	var nota := "En la 1ª vuelta se votaron los %d diputados y la mitad del Senado que tocaba; reparto D'Hondt por distrito (Cámara) y por región (Senado)." % int(r["total_camara"])
+	var nota := Idioma.t("En la 1ª vuelta se votaron los %d diputados y la mitad del Senado que tocaba; reparto D'Hondt por distrito (Cámara) y por región (Senado).") % int(r["total_camara"])
 	if int(r["heredado"]) > 0:
-		nota += " En las regiones que no votaron senadores conservas %d escaños de tu partido." % int(r["heredado"])
+		nota += Idioma.t(" En las regiones que no votaron senadores conservas %d escaños de tu partido.") % int(r["heredado"])
 	col.add_child(Tema.etiqueta(nota, 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.titulo("Por región (toca una para ver el detalle)"))
 	var lista := FilasUI.col(6)
@@ -246,7 +246,7 @@ static func crear(motor: MotorTurno, al_continuar: Callable) -> Control:
 	v.add_child(Tema.etiqueta("ELECCIÓN PARLAMENTARIA · 1ª VUELTA", 10, Tema.ORO, true))
 	var r := resumen(motor)
 	var propios := int(r.get("camara", [0])[0]) if not r.is_empty() else 0
-	v.add_child(Tema.etiqueta("Tu bancada: %d diputados y %d senadores" % [propios, int(r.get("senado", [0])[0]) if not r.is_empty() else 0], 22, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t("Tu bancada: %d diputados y %d senadores") % [propios, int(r.get("senado", [0])[0]) if not r.is_empty() else 0], 22, Tema.TEXTO, true))
 	var cuerpo := vista(motor)
 	if cuerpo != null:
 		v.add_child(FilasUI.scroll(cuerpo))

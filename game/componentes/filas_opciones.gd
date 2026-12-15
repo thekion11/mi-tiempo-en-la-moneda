@@ -55,6 +55,6 @@ static func ranuras(al_cambiar: Callable) -> VBoxContainer:
 		Feedback.sonar("toque")
 		al_cambiar.call())
 	for n in range(1, Ranuras.CANTIDAD + 1):
-		col.add_child(Tema.etiqueta("Ranura %d: %s" % [n, Ranuras.resumen(n)], 12, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Ranura %d: %s") % [n, Ranuras.resumen(n)], 12, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Cada ranura guarda una partida aparte. La partida en curso sigue en su ranura; la elegida se usa al volver al menú.", 11, Tema.TEXTO_SUAVE))
 	return col

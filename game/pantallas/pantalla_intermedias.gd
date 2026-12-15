@@ -16,7 +16,7 @@ static func veredicto(res: Dictionary) -> Array:
 		var disputadas := filas(res)
 		var tuyas := disputadas.filter(func(r: Dictionary) -> bool: return String(r["segunda"]["ganador"]) == "oficialismo").size()
 		var mitad := tuyas * 2 >= disputadas.size()
-		return ["Ganas %d de %d segundas vueltas" % [tuyas, disputadas.size()], Tema.bien() if mitad else FilasUI.ROJO_TEXTO, "%d DE %d" % [tuyas, disputadas.size()]]
+		return [Idioma.t("Ganas %d de %d segundas vueltas") % [tuyas, disputadas.size()], Tema.bien() if mitad else FilasUI.ROJO_TEXTO, Idioma.t("%d DE %d") % [tuyas, disputadas.size()]]
 	match String(res.get("veredicto", "")):
 		"ganada":
 			return ["Triunfo en regiones", Tema.bien(), "TRIUNFO"]
@@ -43,23 +43,23 @@ static func total_gobernaciones(res: Dictionary) -> int:
 
 
 static func texto_gobernaciones(n: int, total: int, en_segunda: int) -> String:
-	return "Gobernaciones: %d de %d%s" % [n, total, "" if en_segunda <= 0 else " · %d a segunda vuelta" % en_segunda]
+	return Idioma.t("Gobernaciones: %d de %d%s") % [n, total, "" if en_segunda <= 0 else Idioma.t(" · %d a segunda vuelta") % en_segunda]
 
 
 static func texto_alcaldias(n: int, total: int) -> String:
-	return "Alcaldías: %s de %s" % [Tema.miles(n), Tema.miles(total)]
+	return Idioma.t("Alcaldías: %s de %s") % [Tema.miles(n), Tema.miles(total)]
 
 
 static func porque(res: Dictionary) -> String:
 	var alc := int(res["alcaldias_oficialismo"])
 	var tot := maxi(1, int(res["alcaldias_total"]))
-	var base := "Tu coalición gana %d de %d gobernaciones y %s de %s alcaldías (%s)." % [int(res["gobernadores_oficialismo"]), total_gobernaciones(res), Tema.miles(alc), Tema.miles(tot), Tema.pct(float(alc) / float(tot) * 100.0)]
+	var base := Idioma.t("Tu coalición gana %d de %d gobernaciones y %s de %s alcaldías (%s).") % [int(res["gobernadores_oficialismo"]), total_gobernaciones(res), Tema.miles(alc), Tema.miles(tot), Tema.pct(float(alc) / float(tot) * 100.0)]
 	if int(res.get("vuelta", 1)) == 1 and int(res["gobernadores_en_segunda"]) > 0:
-		base += " En %d %s nadie llegó al 40 %%: hay segunda votación en 4 semanas." % [int(res["gobernadores_en_segunda"]), "región" if int(res["gobernadores_en_segunda"]) == 1 else "regiones"]
+		base += Idioma.t(" En %d %s nadie llegó al 40 %%: hay segunda votación en 4 semanas.") % [int(res["gobernadores_en_segunda"]), "región" if int(res["gobernadores_en_segunda"]) == 1 else "regiones"]
 	var ap := float(res.get("aprobacion_nacional", -1.0))
 	if ap >= 50.0 and String(res.get("veredicto", "")) != "castigo":  # la buena aprobación empuja a tus candidatos (indicación del usuario)
-		return base + " Tu buena aprobación (%s) empujó a tus candidatos en las regiones." % Tema.pct(ap)
-	return base + " El voto de cada región sale de tu aprobación allí y de tu piso ideológico."
+		return base + Idioma.t(" Tu buena aprobación (%s) empujó a tus candidatos en las regiones.") % Tema.pct(ap)
+	return base + Idioma.t(" El voto de cada región sale de tu aprobación allí y de tu piso ideológico.")
 
 
 const POR := {"ganada": "mitad de mandato ganada", "empate": "resultado dividido", "castigo": "castigo en las urnas",
@@ -102,7 +102,7 @@ static func texto_obras(res: Dictionary, puntos: float) -> String:
 	if propios + ajenos == 0 or puntos <= 0.0:
 		return ""
 	var p := Tema.dec(puntos, 0) if is_equal_approx(puntos, roundf(puntos)) else Tema.dec(puntos)
-	return "Obras por región: Riesgo de ejecución −%s en %s con gobernador tuyo y +%s en %s con gobernador opositor." % [p, _n_regiones(propios), p, _n_regiones(ajenos)]
+	return Idioma.t("Obras por región: Riesgo de ejecución −%s en %s con gobernador tuyo y +%s en %s con gobernador opositor.") % [p, _n_regiones(propios), p, _n_regiones(ajenos)]
 
 
 static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_continuar: Callable, geo: Dictionary = {}) -> Control:
@@ -220,7 +220,7 @@ static func _fila(regiones: Array, r: Dictionary, vuelta: int) -> Control:
 	var meta := 50.0 if vuelta == 2 else 40.0
 	barra.resized.connect(func() -> void: marca.position = Vector2(barra.size.x * meta / 100.0 - 1.0, -2.0))
 	caja.add_child(barra)
-	var alc := "" if vuelta == 2 else " · %d de %d alcaldías" % [int(r["alcaldias_oficialismo"]), int(r["alcaldias_total"])]
+	var alc := "" if vuelta == 2 else Idioma.t(" · %d de %d alcaldías") % [int(r["alcaldias_oficialismo"]), int(r["alcaldias_total"])]
 	caja.add_child(Tema.etiqueta_corta("%s%s" % [String(ETIQUETA.get(g, g)), alc], 10, Tema.TEXTO_SUAVE))
 	return caja
 

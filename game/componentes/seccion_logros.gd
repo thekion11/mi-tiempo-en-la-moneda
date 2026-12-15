@@ -12,7 +12,7 @@ static func crear(motor: MotorTurno) -> Control:
 	if motor.mod.trucos.con_trucos():
 		v.add_child(Tema.etiqueta("Partida con trucos: no gana logros.", 12, Tema.ORO))
 	else:
-		v.add_child(Tema.etiqueta("%d de %d · +%s de aprobación por semana" % [hechos, lista.size(), Tema.dec(lg.bono_semanal())], 12, Tema.ORO, true))
+		v.add_child(Tema.etiqueta(Idioma.t("%d de %d · +%s de aprobación por semana") % [hechos, lista.size(), Tema.dec(lg.bono_semanal())], 12, Tema.ORO, true))
 	for l in lista:
 		var col := Tema.TEXTO if bool(l["logrado"]) else Tema.TEXTO_SUAVE
 		v.add_child(Tema.etiqueta(("Logrado · " if bool(l["logrado"]) else "") + String(l["nombre"]), 13, col, bool(l["logrado"])))

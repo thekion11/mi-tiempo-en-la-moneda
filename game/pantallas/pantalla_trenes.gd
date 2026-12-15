@@ -55,7 +55,7 @@ static func crear(ciudad_inicial: int = 0) -> Control:
 	lista.add_theme_constant_override("separation", 14)
 	scroll.add_child(lista)
 	col.add_child(scroll)
-	var nota := Tema.etiqueta("Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s" % [String(d.get("fuente", "")), String(d.get("corte", "")), String(d.get("pendiente", ""))], 10, Tema.GRIS_CLARO)
+	var nota := Tema.etiqueta(Idioma.t("Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s") % [String(d.get("fuente", "")), String(d.get("corte", "")), String(d.get("pendiente", ""))], 10, Tema.GRIS_CLARO)
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(nota)
 	var ciudades: Array = d.get("ciudades", [])
@@ -105,9 +105,9 @@ static func _tarjeta(l: Dictionary, compartidas: Dictionary) -> Control:
 	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cab.add_child(nombre)
-	cab.add_child(Tema.etiqueta_corta("%d estaciones" % est.size(), 11, Tema.GRIS_CLARO))
+	cab.add_child(Tema.etiqueta_corta(Idioma.t("%d estaciones") % est.size(), 11, Tema.GRIS_CLARO))
 	v.add_child(cab)
-	v.add_child(Tema.etiqueta_corta("Opera: %s" % String(l.get("operador", "EFE")), 10, Tema.GRIS_CLARO))
+	v.add_child(Tema.etiqueta_corta(Idioma.t("Opera: %s") % String(l.get("operador", "EFE")), 10, Tema.GRIS_CLARO))
 	var esq := EsquemaTren.new()
 	esq.color = Color(String(l["color"]))
 	esq.estaciones = est

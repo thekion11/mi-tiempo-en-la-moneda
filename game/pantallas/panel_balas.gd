@@ -64,11 +64,11 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	var cab := HBoxContainer.new()
 	var tv := FilasUI.col(2)
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tv.add_child(Tema.etiqueta_corta("FACULTADES PRESIDENCIALES · %d de %d disponibles" % [int(b["usos_restantes"]), int(b["usos_habilitados"])], 10, Tema.ORO, true))
+	tv.add_child(Tema.etiqueta_corta(Idioma.t("FACULTADES PRESIDENCIALES · %d de %d disponibles") % [int(b["usos_restantes"]), int(b["usos_habilitados"])], 10, Tema.ORO, true))
 	tv.add_child(Tema.etiqueta("Recursos extraordinarios: no cuestan movimientos sino capital político, y cada una sirve una vez por mandato.", 11, Tema.TEXTO_SUAVE))
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	if int(b["semanas_espera"]) > 0:
-		tv.add_child(Tema.etiqueta("La próxima se puede usar en %d %s." % [int(b["semanas_espera"]), "semana" if int(b["semanas_espera"]) == 1 else "semanas"], 11, Tema.ORO, false, 600))
+		tv.add_child(Tema.etiqueta(Idioma.t("La próxima se puede usar en %d %s.") % [int(b["semanas_espera"]), "semana" if int(b["semanas_espera"]) == 1 else "semanas"], 11, Tema.ORO, false, 600))
 	cab.add_child(tv)
 	var x := Tema.boton("×", Color(0, 0, 0, 0), Tema.TEXTO, 22, Tema.TACTIL)
 	x.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
@@ -142,17 +142,17 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 	t.add_child(Tema.etiqueta(String(it["texto"]), 11, Tema.TEXTO_SUAVE))
 	var ef := _efectos(it["efectos"])
 	var riesgo := float(it["riesgo_estimado"])
-	t.add_child(Tema.etiqueta("%sRiesgo %s: %s" % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), String(it["riesgo_texto"])], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
+	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), String(it["riesgo_texto"])], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
 	var objs: Array = it["objetivos"]
 	if not objs.is_empty():
 		var lejos: Dictionary = objs[0]
 		for o in objs:
 			if int(o["dias"]) > int(lejos["dias"]):
 				lejos = o
-		t.add_child(Tema.etiqueta("Actúa sobre: %s (el más lejano de votarse)" % String(lejos["titulo"]), 11, Tema.TEXTO_SUAVE))
+		t.add_child(Tema.etiqueta(Idioma.t("Actúa sobre: %s (el más lejano de votarse)") % String(lejos["titulo"]), 11, Tema.TEXTO_SUAVE))
 	if usada:
 		var mal := bool(it.get("salio_mal", false))
-		t.add_child(Tema.etiqueta("Ya la usaste en la semana %d: %s." % [int(it["turno_uso"]), "salió mal" if mal else "salió bien"], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
+		t.add_child(Tema.etiqueta(Idioma.t("Ya la usaste en la semana %d: %s.") % [int(it["turno_uso"]), "salió mal" if mal else "salió bien"], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
 	elif not bool(it["disponible"]) and not bool(it["viable_reducida"]):
 		t.add_child(Tema.etiqueta(String(it["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
 		if String(it["alternativa"]) != "":
@@ -174,7 +174,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 			if confirmar["id"] != it["id"]:  # primer toque: confirma costo y riesgo
 				confirmar["id"] = it["id"]
 				usar.icon = Icono.textura_capital(Tema.TEXTO)  # el ícono del capital va pegado a la cifra del costo
-				usar.text = "%s · Confirmar · riesgo %s" % [Tema.dec(float(it["costo_capital"]), 0), Tema.pct(riesgo * 100.0)]
+				usar.text = Idioma.t("%s · Confirmar · riesgo %s") % [Tema.dec(float(it["costo_capital"]), 0), Tema.pct(riesgo * 100.0)]
 				return
 			var r := motor.balas.usar(String(it["id"]), -1, reducida)
 			if not bool(r.get("ok", false)):
@@ -184,7 +184,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 			var capa_dia: Node = hoja_raiz(usar)
 			cerrar.call()
 			destello(capa_dia, bool(r.get("salio_mal", false)))
-			al_usar.call("Salió mal: %s" % String(r.get("texto_riesgo", "")) if bool(r.get("salio_mal", false)) else "Usaste «%s»." % String(it["titulo"])))
+			al_usar.call("Salió mal: %s" % String(r.get("texto_riesgo", "")) if bool(r.get("salio_mal", false)) else Idioma.t("Usaste «%s».") % String(it["titulo"])))
 		t.add_child(usar)
 		t.add_child(respuesta)
 	var tarjeta := FilasUI.tarjeta(t, Tema.PANEL if not usada else Color(Tema.PANEL, 0.5))

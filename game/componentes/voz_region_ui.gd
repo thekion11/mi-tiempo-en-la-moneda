@@ -22,7 +22,7 @@ static func crear(motor: MotorTurno, region: String) -> Control:
 		col.add_child(_fila(a, false))
 	var coop := float(v["cooperacion"])
 	if absf(coop) >= 0.01:
-		var txt := "La gobernación %s tus obras aquí: %s %d %% de avance por semana" % ["acelera" if coop > 0.0 else "frena", "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
+		var txt := Idioma.t("La gobernación %s tus obras aquí: %s %d %% de avance por semana") % ["acelera" if coop > 0.0 else "frena", "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
 		col.add_child(Tema.etiqueta(txt, 11, Tema.bien() if coop > 0.0 else Tema.mal()))
 	var decl: Array = v["declaraciones"]
 	if not decl.is_empty():
@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno, region: String) -> Control:
 			if String(d["texto"]) == "":
 				continue
 			var hace := maxi(0, int(v["semana"]) - int(d["semana"]))
-			var cuando := "esta semana" if hace == 0 else "hace %s" % Tema.cuantos(hace, "semana", "semanas")
+			var cuando := "esta semana" if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
 			var l := Tema.etiqueta("«%s» — %s, %s" % [String(d["texto"]), String(d["quien"]), cuando], 11,
 				Tema.bien() if String(d["situacion"]) == "apoyo" else (Tema.mal() if String(d["situacion"]) in ["critica", "amenaza"] else Tema.TEXTO_SUAVE))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -67,11 +67,11 @@ static func _fila(a: Dictionary, es_gobernador: bool) -> Control:
 	var rel := roundi(float(a["relacion"]))
 	var animo := String(a["animo"])
 	var col_animo := Tema.bien() if animo == "contento" else (Tema.mal() if animo in ["molesto", "preocupado"] else Tema.TEXTO_SUAVE)
-	t.add_child(Tema.etiqueta("%s · relación %d de 100" % [String(ANIMOS.get(animo, animo)), rel], 11, col_animo))
+	t.add_child(Tema.etiqueta(Idioma.t("%s · relación %d de 100") % [String(ANIMOS.get(animo, animo)), rel], 11, col_animo))
 	if String(a.get("temperamento", "")) != "":
-		t.add_child(Tema.etiqueta("Temperamento: " + String(a["temperamento"]).to_lower(), 11, Tema.TEXTO_SUAVE))
+		t.add_child(Tema.etiqueta(Idioma.t("Temperamento: ") + String(a["temperamento"]).to_lower(), 11, Tema.TEXTO_SUAVE))
 	if String(a.get("pide", "")) != "":
-		var lp := Tema.etiqueta("Pide: " + String(a["pide"]), 11, Tema.ORO)
+		var lp := Tema.etiqueta(Idioma.t("Pide: ") + String(a["pide"]), 11, Tema.ORO)
 		lp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(lp)
 	h.add_child(t)

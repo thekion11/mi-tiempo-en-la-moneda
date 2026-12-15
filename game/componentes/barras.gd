@@ -33,8 +33,8 @@ static func legado(est: EstadoSimulacion, lg: Dictionary) -> Dictionary:
 			var faltan := int(t) - est.turno_actual
 			var cap := float(lg["penal_capital"]) * float(pend)
 			var apr := float(lg["penal_aprobacion"]) * float(pend)
-			var cuando := "al cerrar esta semana" if faltan == 0 else ("en 1 semana" if faltan == 1 else "en %d semanas" % faltan)
-			return {"faltan": faltan, "texto": "Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s." % [
+			var cuando := "al cerrar esta semana" if faltan == 0 else ("en 1 semana" if faltan == 1 else Idioma.t("en %d semanas") % faltan)
+			return {"faltan": faltan, "texto": Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
 				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]}
 	return {}
 
@@ -46,8 +46,8 @@ static func crisis(est: EstadoSimulacion, din: Dictionary) -> Dictionary:
 	if est.etapa != "gobierno" or est.ind("aprobacion") >= umbral:
 		return {}
 	var quedan := maxi(1, int(din["semanas_crisis_para_caida"]) - est.semanas_en_crisis)
-	return {"corto": "Crisis: caes en %d semana%s" % [quedan, "" if quedan == 1 else "s"],
-		"largo": "Aprobación bajo %d %%: si no sube, el gobierno cae %s." % [roundi(umbral), "al cerrar esta semana" if quedan == 1 else "en %d semanas" % quedan]}
+	return {"corto": Idioma.t("Crisis: caes en %d semana%s") % [quedan, "" if quedan == 1 else "s"],
+		"largo": Idioma.t("Aprobación bajo %d %%: si no sube, el gobierno cae %s.") % [roundi(umbral), "al cerrar esta semana" if quedan == 1 else Idioma.t("en %d semanas") % quedan]}
 
 
 static func fecha_texto(leyes: Dictionary, etapa: String, turno: int, dia: int, ciclo: int = 1, dias_carrera: int = 0, semana_partido: bool = false) -> String:
@@ -298,7 +298,7 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 	var ev: Dictionary = {}
 	if not motor.ultimos_eventos.is_empty():
 		ev = motor.ultimos_eventos[0]
-		refs["ev_hora"].text = "• EVENTO · %s" % String(ev["hora"])
+		refs["ev_hora"].text = Idioma.t("• EVENTO · %s") % String(ev["hora"])
 		refs["ev_titulo"].text = String(ev["titulo"])
 		refs["ev_sub"].text = String(ev["descripcion"])
 		return
@@ -312,7 +312,7 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 		refs["ev_titulo"].text = "Semana tranquila"
 		refs["ev_sub"].text = "No hay eventos programados."
 		return
-	refs["ev_hora"].text = "• PRÓXIMO · %s · DÍA %d" % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
+	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · DÍA %d") % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
 	refs["ev_titulo"].text = String(prox["titulo"])
 	refs["ev_sub"].text = sub_proximo(prox, motor)
 
@@ -323,7 +323,7 @@ static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
 	var v: Variant = prox.get("votacion", null)
 	if v == null or v.get("votos_firmes_base", null) == null:
 		return String(prox["descripcion"])
-	return "%d votos firmes · mínimo %d" % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
+	return Idioma.t("%d votos firmes · mínimo %d") % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
 
 
 static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
@@ -339,7 +339,7 @@ static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
 static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary) -> String:
 	## Aviso tras responder un evento: lo que cambió, si la opción salió mal y si habrá consecuencias más adelante.
 	if not bool(r.get("ok", false)):
-		return "No se pudo registrar la decisión."
+		return Idioma.t("No se pudo registrar la decisión.")
 	var t := "Decisión tomada."
 	var c := resumen_cambios(antes, despues)
 	if c != "":
@@ -349,15 +349,15 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 	elif bool(r.get("salio_mal", false)):
 		t += " Salió mal."
 	if int(r.get("futuro", 0)) > 0:
-		t += " Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"]))
+		t += Idioma.t(" Habrá consecuencias en %s.") % ("una semana" if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"]))
 	if not r.get("renuncia", {}).is_empty():
-		t += " Renunció %s; asume %s." % [r["renuncia"]["ministro"], r["renuncia"]["nuevo"]]
+		t += Idioma.t(" Renunció %s; asume %s.") % [r["renuncia"]["ministro"], r["renuncia"]["nuevo"]]
 	return t
 
 
 static func sufijo_carta(r: Dictionary) -> String:
 	## Texto que se suma al aviso de una carta con riesgo o efecto a futuro.
-	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (" Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
+	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (Idioma.t(" Habrá consecuencias en %s.") % ("una semana" if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
 
 
 static func texto_consecuencia(ev: Dictionary) -> String:
@@ -366,7 +366,7 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 	for ef in ev["efectos"]:
 		d[String(ef["ind"])] = float(ef["delta"])
 	var c := resumen_cambios({}, d)
-	var cabeza := "Consecuencia: %s" % String(ev["descripcion"]) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [String(ev["titulo"]), String(ev["descripcion"])]
+	var cabeza := Idioma.t("Consecuencia: %s") % String(ev["descripcion"]) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [String(ev["titulo"]), String(ev["descripcion"])]
 	return cabeza + ((" " + c + ".") if c != "" else "")
 
 
@@ -405,7 +405,7 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana
 		chip.set_meta("tinta", Tema.mal() if fiscal_malo else (Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO))
 		if k == "fiscal":
-			chip.tooltip_text = EXPLICA_FISCAL + ((" Caja fiscal bajo %d: resta aprobación cada semana." % roundi(fiscal_critico)) if fiscal_malo else "")
+			chip.tooltip_text = EXPLICA_FISCAL + ((Idioma.t(" Caja fiscal bajo %d: resta aprobación cada semana.") % roundi(fiscal_critico)) if fiscal_malo else "")
 		if Movimiento.activo():
 			chip.create_tween().tween_method(func(f: float) -> void:
 				chip.set_meta("frac", f)

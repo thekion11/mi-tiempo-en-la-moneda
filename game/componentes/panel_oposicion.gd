@@ -31,7 +31,7 @@ static func texto_resultado(accion: String, r: Dictionary) -> String:
 		var ef: Array = r["efectos"]
 		return String(hecho[accion]) + ((" " + texto_efectos(ef) + ".") if not ef.is_empty() else "")
 	if accion == "comision":
-		return "Conseguiste la presidencia de la comisión." if bool(r["exito"]) else "La negociación fracasó: no conseguiste la comisión."
+		return Idioma.t("Conseguiste la presidencia de la comisión.") if bool(r["exito"]) else "La negociación fracasó: no conseguiste la comisión."
 	var cab := {"mesa": ["Hubo acuerdo:", "La mesa fracasó:"], "criticar": ["La crítica caló:", "La crítica se devolvió:"]}
 	return "%s %s." % [String(cab[accion][0 if bool(r["exito"]) else 1]), texto_efectos(r["efectos"])]
 
@@ -56,13 +56,13 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			b.pressed.connect(hacer.bind(accion, id))
 		return b
 	col.add_child(FilasUI.titulo("Tu oposición"))
-	col.add_child(FilasUI.nota("Quedan %s de oposición. Probabilidad de que una negociación resulte: %s." % [Tema.cuantos(int(v["semanas_restantes"]), "semana", "semanas"), Tema.pct(100.0 * float(v["prob_negociar"]))]))
+	col.add_child(FilasUI.nota(Idioma.t("Quedan %s de oposición. Probabilidad de que una negociación resulte: %s.") % [Tema.cuantos(int(v["semanas_restantes"]), "semana", "semanas"), Tema.pct(100.0 * float(v["prob_negociar"]))]))
 	# Postura.
 	var c_post := FilasUI.col(6)
 	c_post.add_child(Tema.etiqueta_corta("POSTURA", 10, Tema.ORO, true))
 	for p in cfg["posturas"]:
 		var es := String(p["id"]) == String(v["postura"])
-		var costo := "" if String(v["postura"]) == "" or es else " · cambiar cuesta %s de capital" % Tema.dec(float(cfg["costo_cambio_postura"]), 0)
+		var costo := "" if String(v["postura"]) == "" or es else Idioma.t(" · cambiar cuesta %s de capital") % Tema.dec(float(cfg["costo_cambio_postura"]), 0)
 		c_post.add_child(boton.call(String(p["nombre"]) + (" (la tuya)" if es else ""), "%s%s" % [texto_mult(p["mult"]), costo], "postura", String(p["id"]), es))
 	col.add_child(FilasUI.tarjeta(c_post))
 	# Duración (solo al principio).
@@ -71,27 +71,27 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		c_dur.add_child(Tema.etiqueta_corta("DURACIÓN", 10, Tema.ORO, true))
 		for id in cfg["duraciones"]:
 			var d: Dictionary = cfg["duraciones"][id]
-			c_dur.add_child(boton.call(String(d["nombre"]), "%d semanas antes de la próxima campaña" % int(d["semanas"]), "duracion", String(id), int(d["semanas"]) == int(v["semanas"])))
+			c_dur.add_child(boton.call(String(d["nombre"]), Idioma.t("%d semanas antes de la próxima campaña") % int(d["semanas"]), "duracion", String(id), int(d["semanas"]) == int(v["semanas"])))
 		col.add_child(FilasUI.tarjeta(c_dur))
 	# Comisiones.
 	var c_com := FilasUI.col(6)
-	c_com.add_child(Tema.etiqueta_corta("COMISIONES (%d DE %d)" % [(v["comisiones"] as Array).size(), int(cfg["max_comisiones"])], 10, Tema.ORO, true))
+	c_com.add_child(Tema.etiqueta_corta(Idioma.t("COMISIONES (%d DE %d)") % [(v["comisiones"] as Array).size(), int(cfg["max_comisiones"])], 10, Tema.ORO, true))
 	for c in cfg["comisiones"]:
 		var tuya := (v["comisiones"] as Array).has(String(c["id"]))
-		c_com.add_child(boton.call(String(c["nombre"]) + (" (la presides)" if tuya else ""), "%s%s" % [String(c["descripcion"]), "" if tuya else " Negociarla cuesta %s de capital." % Tema.dec(float(cfg["costo_comision"]), 0)], "comision", String(c["id"]), tuya))
+		c_com.add_child(boton.call(String(c["nombre"]) + (" (la presides)" if tuya else ""), "%s%s" % [String(c["descripcion"]), "" if tuya else Idioma.t(" Negociarla cuesta %s de capital.") % Tema.dec(float(cfg["costo_comision"]), 0)], "comision", String(c["id"]), tuya))
 	col.add_child(FilasUI.tarjeta(c_com))
 	# Mesa con el gobierno.
 	var c_mesa := FilasUI.col(6)
-	c_mesa.add_child(Tema.etiqueta_corta("MESA CON EL GOBIERNO (QUEDAN %d)" % int(v["mesas_restantes"]), 10, Tema.ORO, true))
+	c_mesa.add_child(Tema.etiqueta_corta(Idioma.t("MESA CON EL GOBIERNO (QUEDAN %d)") % int(v["mesas_restantes"]), 10, Tema.ORO, true))
 	for o in cfg["mesa"]["opciones"]:
 		c_mesa.add_child(boton.call(String(o["nombre"]), texto_efectos(o["efectos"]), "mesa", String(o["id"])))
-	c_mesa.add_child(FilasUI.nota("Si fracasa: %s." % texto_efectos(cfg["mesa"]["mal"])))
+	c_mesa.add_child(FilasUI.nota(Idioma.t("Si fracasa: %s.") % texto_efectos(cfg["mesa"]["mal"])))
 	col.add_child(FilasUI.tarjeta(c_mesa))
 	# Criticar y bancada.
 	var c_cri := FilasUI.col(6)
 	c_cri.add_child(Tema.etiqueta_corta("CRITICAR AL GOBIERNO (UNA VEZ POR SEMANA)", 10, Tema.ORO, true))
 	for t in cfg["criticar"]["temas"]:
-		c_cri.add_child(boton.call(String(t["nombre"]), "%s · %d %% de riesgo" % [texto_efectos(t["efectos"]), roundi(100.0 * float(t["riesgo"]))], "criticar", String(t["id"])))
+		c_cri.add_child(boton.call(String(t["nombre"]), Idioma.t("%s · %d %% de riesgo") % [texto_efectos(t["efectos"]), roundi(100.0 * float(t["riesgo"]))], "criticar", String(t["id"])))
 	if motor.estado.ind("rival") >= float(cfg["criticar"]["rival_fuerte"]):
 		c_cri.add_child(FilasUI.nota("El gobierno está fuerte: criticar ahora tiene el doble de riesgo."))
 	col.add_child(FilasUI.tarjeta(c_cri))
@@ -99,6 +99,6 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	c_ban.add_child(Tema.etiqueta_corta("TU BANCADA (UNA VEZ POR SEMANA)", 10, Tema.ORO, true))
 	for b in cfg["bancada"]:
 		var costo_b := float(b["costo_capital"])
-		c_ban.add_child(boton.call(String(b["nombre"]), "%s%s" % [texto_efectos(b["efectos"]), (" · cuesta %s de capital" % Tema.dec(costo_b, 0)) if costo_b > 0.0 else ""], "bancada", String(b["id"])))
+		c_ban.add_child(boton.call(String(b["nombre"]), "%s%s" % [texto_efectos(b["efectos"]), (Idioma.t(" · cuesta %s de capital") % Tema.dec(costo_b, 0)) if costo_b > 0.0 else ""], "bancada", String(b["id"])))
 	col.add_child(FilasUI.tarjeta(c_ban))
 	return col

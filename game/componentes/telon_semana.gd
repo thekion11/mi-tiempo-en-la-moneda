@@ -213,19 +213,19 @@ func _bloque_encuesta() -> Control:
 	v.add_child(_barra(intencion, margen, float(umbral) if umbral != null else -1.0, float(rival) if rival != null else -1.0))
 	var partes: Array[String] = []
 	if umbral != null:
-		partes.append("umbral %.0f %%" % float(umbral))
+		partes.append(tr("umbral %.0f %%") % float(umbral))
 	if rival != null:
-		partes.append("gobierno rival %s %%" % Tema.dec(float(rival)))
+		partes.append(tr("gobierno rival %s %%") % Tema.dec(float(rival)))
 	if not encuesta_previa.is_empty():
 		var d := intencion - float(encuesta_previa.get("intencion", intencion))
-		partes.append(Tema.dec_signo(d) + " desde la semana pasada")
+		partes.append(Tema.dec_signo(d) + tr(" desde la semana pasada"))
 	if not partes.is_empty():
 		v.add_child(Tema.etiqueta(" · ".join(partes), 12, Tema.TEXTO_SUAVE))
 	var debiles: Array[String] = []
 	for r in encuesta.get("regiones", []):
 		debiles.append("%s %.0f %%" % [String(nombres_region.get(String(r["id"]), String(r["id"]))), float(r["valor"])])
 	if not debiles.is_empty():
-		v.add_child(Tema.etiqueta("Donde más te cuesta: " + ", ".join(debiles), 12, Tema.TEXTO))
+		v.add_child(Tema.etiqueta(tr("Donde más te cuesta: ") + ", ".join(debiles), 12, Tema.TEXTO))
 	return v
 
 

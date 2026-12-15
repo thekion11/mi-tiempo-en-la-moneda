@@ -37,7 +37,7 @@ static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
 			partes.append(String(ministro[k]))
-	return "%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo." % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
+	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
 
 
 static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) -> void:
@@ -238,7 +238,7 @@ class Candidato extends Button:
 		var afin := float(ficha["afinidad"])
 		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
 		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
-		grilla.add_child(_atributo("bolt", "Ahorro " + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
+		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
 		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		fila.add_child(v)

@@ -60,10 +60,10 @@ func _ready() -> void:
 	col.add_theme_constant_override("separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(col)
-	col.add_child(Tema.etiqueta(("%s · CONGRESO PLENO" % fecha).to_upper(), 11, Tema.ORO, true))
+	col.add_child(Tema.etiqueta((tr("%s · CONGRESO PLENO") % fecha).to_upper(), 11, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Asumes la Presidencia de la República", 28, Tema.TEXTO, true))
 	if partido != "":
-		col.add_child(Tema.etiqueta("Comienza el gobierno de %s. Tienes %s." % [partido, "un año (partida corta)" if corta else "cuatro años"], 14, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(tr("Comienza el gobierno de %s. Tienes %s.") % [partido, "un año (partida corta)" if corta else "cuatro años"], 14, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Toca para comenzar", 11, Tema.TEXTO_SUAVE))
 	Movimiento.escalonar(col, 1.1, 0.12)
 	modulate.a = 0.0

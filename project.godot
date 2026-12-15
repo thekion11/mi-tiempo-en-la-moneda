@@ -27,6 +27,12 @@ window/handheld/orientation=1
 window/size/window_width_override.windows=1280
 window/size/window_height_override.windows=720
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://game/i18n/en.po")
+locale/fallback="es"
+locale/test="es"
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

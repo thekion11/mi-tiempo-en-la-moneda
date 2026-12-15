@@ -16,7 +16,7 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 		avisar.call(Razones.texto(res) if not bool(res.get("ok", false)) else ok_txt)
 		al_cambio.call()
 	var nombre_o := String(leyes["ley_presupuestos"]["orientaciones"][String(r["orientacion"])]["nombre"])
-	col.add_child(Tema.etiqueta("En debate en el Congreso · orientación %s. %s: en la última se vota sola." % [nombre_o.to_lower(), ("Queda 1 semana" if semanas == 1 else "Quedan %d semanas" % semanas)], 12, Tema.ORO))
+	col.add_child(Tema.etiqueta(Idioma.t("En debate en el Congreso · orientación %s. %s: en la última se vota sola.") % [nombre_o.to_lower(), ("Queda 1 semana" if semanas == 1 else Idioma.t("Quedan %d semanas") % semanas)], 12, Tema.ORO))
 	for id in c["orden"]:
 		var fila := HBoxContainer.new()
 		fila.name = "Partida_" + String(id)
@@ -34,12 +34,12 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 			fila.add_child(menos)
 		var mas := Tema.boton("+", Tema.PANEL.lightened(0.1), Tema.TEXTO, 15, 44)
 		mas.name = "Mas"
-		mas.pressed.connect(func() -> void: hacer.call("mover", pid, _mayor(r, c, pid), "Más fondos para %s." % String(c["partidas"][pid]["nombre"]).to_lower()))
+		mas.pressed.connect(func() -> void: hacer.call("mover", pid, _mayor(r, c, pid), Idioma.t("Más fondos para %s.") % String(c["partidas"][pid]["nombre"]).to_lower()))
 		fila.add_child(mas)
 		col.add_child(fila)
 	var d := dlp.demanda_pendiente()
 	if not d.is_empty():
-		col.add_child(Tema.etiqueta("Prensa: «%s»" % String(d["titular"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Prensa: «%s»") % String(d["titular"]), 11, Tema.TEXTO_SUAVE))
 		col.add_child(Tema.etiqueta(String(d["texto"]), 12, Tema.TEXTO))
 		var fila_d := HBoxContainer.new()
 		for acc in [["ceder", "Ceder"], ["mantener", "Mantener"]]:
@@ -52,7 +52,7 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 		col.add_child(fila_d)
 	else:
 		col.add_child(Tema.etiqueta("Ya respondiste la demanda de esta semana: la próxima llega en la siguiente.", 11, Tema.TEXTO_SUAVE))
-	col.add_child(Tema.etiqueta("Despacho probable %s" % Tema.pct(dlp.prob_aprobacion() * 100.0), 12, Tema.TEXTO))
+	col.add_child(Tema.etiqueta(Idioma.t("Despacho probable %s") % Tema.pct(dlp.prob_aprobacion() * 100.0), 12, Tema.TEXTO))
 	var bv := Tema.boton("Pedir la votación", Tema.ORO, Tema.OCEANO, 14, 52)
 	bv.name = "PedirVotacion"
 	bv.pressed.connect(func() -> void:

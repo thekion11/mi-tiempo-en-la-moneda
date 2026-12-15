@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 	var dicho := LineasPersonajes.texto(motor, String(p["ministro"]), "consulta")  # lo dice según su ánimo con tu gobierno
 	if dicho != "":
 		v.add_child(Tema.etiqueta("«%s»" % dicho, 12, Tema.TEXTO, true))
-	v.add_child(Tema.etiqueta("%s pide tu decisión sobre un proyecto de su cartera. Si no respondes antes de la semana %d, se da por pospuesto." % [String(mi.get("cartera", "")), int(p["vence"]) + 1], 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("%s pide tu decisión sobre un proyecto de su cartera. Si no respondes antes de la semana %d, se da por pospuesto.") % [String(mi.get("cartera", "")), int(p["vence"]) + 1], 11, Tema.TEXTO_SUAVE))
 	for o in motor.catalogo_leyes["consultas_ministros"]["opciones"]:
 		var id := String(o["id"])
 		var b := Tema.boton("%s\n%s" % [String(o["texto"]), String(o["detalle"])], Color("#0F3150"), Tema.TEXTO, 12, 52)
@@ -26,6 +26,6 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 		b.set_meta("consulta", id)
 		b.pressed.connect(func() -> void:
 			Feedback.sonar("decision")
-			ejecutar.call(mc.responder(id), "Respondiste: %s." % String(o["texto"]).to_lower()))
+			ejecutar.call(mc.responder(id), Idioma.t("Respondiste: %s.") % String(o["texto"]).to_lower()))
 		v.add_child(b)
 	return FilasUI.tarjeta(v)

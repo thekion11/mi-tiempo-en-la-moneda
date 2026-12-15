@@ -51,7 +51,7 @@ func _ready() -> void:
 	v.add_child(cab)
 	var intro := "Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción."
 	if motor.mod.previa.es_semana_partido():
-		intro = "Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. " + intro
+		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. ") + intro
 	v.add_child(Tema.etiqueta(intro, 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"
@@ -92,18 +92,18 @@ static func identidad(p_motor: MotorTurno) -> Control:
 	var col := FilasUI.col(4)
 	col.name = "Identidad"
 	col.add_child(Tema.etiqueta("%s (%s)" % [String(p.get("nombre", "")), String(p.get("sigla", ""))], 16, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Línea: %s" % String(p.get("perfil", "")), 12, Tema.ORO, false, 700))
+	col.add_child(Tema.etiqueta(Idioma.t("Línea: %s") % String(p.get("perfil", "")), 12, Tema.ORO, false, 700))
 	if p.has("lema"):
 		col.add_child(Tema.etiqueta("«%s»" % String(p["lema"]), 11, Tema.TEXTO_SUAVE))
 	var bases: Dictionary = leyes.get("personalizacion_partido", {}).get("bases", {}).get("opciones", {})
 	if p.has("base_social") and bases.has(String(p["base_social"])):
-		col.add_child(Tema.etiqueta("Base social: %s" % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Base social: %s") % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
 	for r in p_motor.regiones.catalogo:
 		if String(r["id"]) == String(p.get("region_bastion", "")):
-			col.add_child(Tema.etiqueta("Región bastión: %s" % NombreRegion.largo(String(r["nombre"])), 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta(Idioma.t("Región bastión: %s") % NombreRegion.largo(String(r["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var hab: Dictionary = leyes.get("habilidades", {}).get("opciones", {})
 	if hab.has(String(p.get("habilidad", ""))):
-		col.add_child(Tema.etiqueta("Tu habilidad: %s" % String(hab[String(p["habilidad"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Tu habilidad: %s") % String(hab[String(p["habilidad"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
 	var caja := FilasUI.col(6)
 	caja.add_child(FilasUI.titulo("Identidad y línea"))
 	caja.add_child(FilasUI.tarjeta(col))
@@ -124,6 +124,6 @@ static func figuras(p_motor: MotorTurno) -> Control:
 		var f: Dictionary = cfg.get(String(id), {})
 		if f.is_empty():
 			continue
-		filas.add_child(Tema.etiqueta("%s · %s · vínculo %s" % [String(f["nombre"]), String(f["papel"]), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE))
+		filas.add_child(Tema.etiqueta(Idioma.t("%s · %s · vínculo %s") % [String(f["nombre"]), String(f["papel"]), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.tarjeta(filas))
 	return col

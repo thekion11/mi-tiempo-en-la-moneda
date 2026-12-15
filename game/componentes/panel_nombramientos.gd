@@ -11,8 +11,8 @@ const PERFILES := {"tecnico": "Técnico", "politico": "Político", "": "Sin camb
 static func texto_cabecera(motor: MotorTurno) -> String:
 	var p := motor.mod.adp.panel()
 	if bool(p["en_plazo"]):
-		return "Nombramiento directo: te quedan %s y %s (Ley 19.882, art. 36 bis)." % [Tema.cuantos(int(p["cupos"]), "cupo", "cupos"), Tema.cuantos(int(p["semanas"]), "semana", "semanas")]
-	return "Pasaron los tres meses del nombramiento directo: para cambiar a un jefe de servicio llama a concurso de Alta Dirección Pública."
+		return Idioma.t("Nombramiento directo: te quedan %s y %s (Ley 19.882, art. 36 bis).") % [Tema.cuantos(int(p["cupos"]), "cupo", "cupos"), Tema.cuantos(int(p["semanas"]), "semana", "semanas")]
+	return Idioma.t("Pasaron los tres meses del nombramiento directo: para cambiar a un jefe de servicio llama a concurso de Alta Dirección Pública.")
 
 
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
@@ -29,29 +29,29 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	for f in motor.mod.adp.panel()["filas"]:  # una sola lectura del motor por hoja
 		var v := FilasUI.col(4)
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["sigla"]), String(f["nombre"])], 13, Tema.TEXTO, false, 600))
-		var estado := "Jefe: %s" % String(PERFILES.get(String(f["perfil"]), f["perfil"]))
+		var estado := Idioma.t("Jefe: %s") % String(PERFILES.get(String(f["perfil"]), f["perfil"]))
 		if bool(f["ratificado"]) and String(f["perfil"]) == "":
 			estado = "Jefe: actual (ratificado)"
 		if int(f["concurso_semanas"]) >= 0:
-			estado = "En concurso: asume en %s" % Tema.cuantos(maxi(1, int(f["concurso_semanas"])), "semana", "semanas")
+			estado = Idioma.t("En concurso: asume en %s") % Tema.cuantos(maxi(1, int(f["concurso_semanas"])), "semana", "semanas")
 		elif bool(f["escandalo"]):
 			estado += " · con escándalo"
 		v.add_child(Tema.etiqueta(estado, 11, Tema.TEXTO_SUAVE))
 		var sid := String(f["id"])
 		if bool(f["puede_directo"]):
 			for pid in ["tecnico", "politico"]:
-				var b := Tema.boton_secundario("Nombrar %s" % String(cfg["perfiles"][pid]["nombre"]).to_lower(), Tema.CREMA, 44)
+				var b := Tema.boton_secundario(Idioma.t("Nombrar %s") % String(cfg["perfiles"][pid]["nombre"]).to_lower(), Tema.CREMA, 44)
 				b.tooltip_text = String(cfg["perfiles"][pid]["detalle"])
-				b.pressed.connect(func() -> void: hecho.call(motor.mod.adp.nombrar(sid, pid), "Nombraste al nuevo jefe del %s." % String(f["sigla"])))
+				b.pressed.connect(func() -> void: hecho.call(motor.mod.adp.nombrar(sid, pid), Idioma.t("Nombraste al nuevo jefe del %s.") % String(f["sigla"])))
 				v.add_child(b)
 		if bool(f["puede_mantener"]):
 			var k := Tema.boton_secundario("Mantener al actual", Tema.CREMA, 44)
 			k.tooltip_text = "Ratifica a la autoridad vigente: no gasta cupo, da continuidad al servicio y cierra el nombramiento directo de este cargo."
-			k.pressed.connect(func() -> void: hecho.call(motor.mod.adp.mantener(sid), "Ratificaste al jefe actual del %s." % String(f["sigla"])))
+			k.pressed.connect(func() -> void: hecho.call(motor.mod.adp.mantener(sid), Idioma.t("Ratificaste al jefe actual del %s.") % String(f["sigla"])))
 			v.add_child(k)
 		if not bool(f["puede_directo"]) and not bool(f["puede_mantener"]) and bool(f["puede_concurso"]):
-			var c := Tema.boton_secundario("Llamar a concurso (%d semanas)" % int(cfg["concurso"]["semanas"]), Tema.CREMA, 44)
-			c.pressed.connect(func() -> void: hecho.call(motor.mod.adp.concursar(sid), "Llamaste a concurso para dirigir el %s." % String(f["sigla"])))
+			var c := Tema.boton_secundario(Idioma.t("Llamar a concurso (%d semanas)") % int(cfg["concurso"]["semanas"]), Tema.CREMA, 44)
+			c.pressed.connect(func() -> void: hecho.call(motor.mod.adp.concursar(sid), Idioma.t("Llamaste a concurso para dirigir el %s.") % String(f["sigla"])))
 			v.add_child(c)
 		col.add_child(FilasUI.tarjeta(v))
 	return FilasUI.scroll(col)

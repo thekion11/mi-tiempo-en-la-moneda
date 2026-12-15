@@ -41,7 +41,7 @@ static func estado(motor: MotorTurno, c: Dictionary) -> Array:
 		return ["Ya jugada en esta partida", Tema.bien()]
 	var mot := BloqueoCarta.motivo(motor, c)
 	if mot != "":
-		return ["Bloqueada · " + mot, FilasUI.ROJO_TEXTO]
+		return [Idioma.t("Bloqueada · ") + mot, FilasUI.ROJO_TEXTO]
 	return ["En tu mazo: puede salir en la mano" if est.mazo.has(id) else "Aún no entra a tu mazo", Tema.TEXTO]
 
 
@@ -74,23 +74,23 @@ static func crear(motor: MotorTurno) -> Control:
 			h.queue_free()
 		var res := buscar(motor, t)
 		if t.strip_edges().length() < MINIMO_LETRAS:
-			lista.add_child(Tema.etiqueta("Escribe al menos %d letras." % MINIMO_LETRAS, 12, Tema.TEXTO_SUAVE))
+			lista.add_child(Tema.etiqueta(Idioma.t("Escribe al menos %d letras.") % MINIMO_LETRAS, 12, Tema.TEXTO_SUAVE))
 			return
 		if res.is_empty():
-			lista.add_child(Tema.etiqueta("Ninguna carta coincide con «%s»." % t.strip_edges(), 12, Tema.TEXTO_SUAVE))
+			lista.add_child(Tema.etiqueta(Idioma.t("Ninguna carta coincide con «%s».") % t.strip_edges(), 12, Tema.TEXTO_SUAVE))
 			return
 		for i in range(mini(res.size(), MAXIMO)):
 			var c: Dictionary = res[i]
 			var col := FilasUI.col(1)
 			col.add_child(Tema.etiqueta(String(c.get("titulo", "")), 13, Tema.TEXTO, true))
-			col.add_child(Tema.etiqueta("%s · cuesta %d" % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta(Idioma.t("%s · cuesta %d") % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
 			var e := estado(motor, c)
 			col.add_child(Tema.etiqueta(String(e[0]), 11, e[1], false, 600))
 			var tj := FilasUI.tarjeta(col)
 			PulsacionLarga.enganchar(tj, c, motor)  # #24: mantener el dedo muestra la ficha completa
 			lista.add_child(tj)
 		if res.size() > MAXIMO:
-			lista.add_child(FilasUI.nota("Hay %d cartas más: escribe algo más preciso." % (res.size() - MAXIMO)))
+			lista.add_child(FilasUI.nota(Idioma.t("Hay %d cartas más: escribe algo más preciso.") % (res.size() - MAXIMO)))
 	campo.text_changed.connect(pintar)
 	pintar.call("")
 	var volver := FilasUI.boton_pie("Volver", 960.0)

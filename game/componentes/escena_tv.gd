@@ -169,7 +169,7 @@ func _entrevista(w: float, h: float) -> void:
 	var cinta := Rect2(0.0, y + 26.0, w, 18.0)
 	draw_rect(cinta, Color(Tema.ROJO, 0.35))
 	var f := Tema.fuente_texto(600)
-	var texto := ("ÚLTIMA HORA · " + titular.to_upper() + " · CAMPAÑA PRESIDENCIAL · ") if titular != "" else "ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · "
+	var texto := (tr("ÚLTIMA HORA · ") + titular.to_upper() + tr(" · CAMPAÑA PRESIDENCIAL · ")) if titular != "" else "ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · "
 	var ancho := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	var x0 := -fmod(_t * 40.0, ancho) if Movimiento.activo() else 0.0
 	var x := x0
@@ -209,7 +209,7 @@ func _cronometro(c: Vector2) -> void:
 	var t := "0:%02d" % int(ceil(seg))
 	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, 7.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Tema.CREMA, 0.9))
 	var fr := Tema.fuente_texto(600)
-	var sub := "Tiempo de respuesta · ronda %d de %d" % [ronda, rondas]
+	var sub := tr("Tiempo de respuesta · ronda %d de %d") % [ronda, rondas]
 	draw_string(fr, c + Vector2(-fr.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, 54.0), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.65))
 
 

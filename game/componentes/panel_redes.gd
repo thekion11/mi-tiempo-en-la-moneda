@@ -25,7 +25,7 @@ static func texto_resultado(r: Dictionary) -> String:
 
 static func texto_cupo(motor: MotorTurno) -> String:
 	var n := motor.redes.restantes()
-	return "Esta semana ya interactuaste. El muro cambia la próxima semana." if n == 0 else "Te queda %s esta semana: responde a una publicación o publica algo tuyo." % Tema.cuantos(n, "interacción", "interacciones")
+	return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.") if n == 0 else Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, "interacción", "interacciones")
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -86,7 +86,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 
 
 static func _boton_accion(a: Dictionary, efectos: Array, al_tocar: Callable) -> Button:
-	var b := Tema.boton("%s\n%s · %d %% de riesgo" % [String(a["texto"]), texto_efectos(efectos), roundi(100.0 * float(a["riesgo"]))], Color("#0F3150"), Tema.TEXTO, 12, 52)
+	var b := Tema.boton(Idioma.t("%s\n%s · %d %% de riesgo") % [String(a["texto"]), texto_efectos(efectos), roundi(100.0 * float(a["riesgo"]))], Color("#0F3150"), Tema.TEXTO, 12, 52)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.set_meta("accion", String(a["id"]))
 	b.pressed.connect(al_tocar)
