@@ -59,6 +59,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(Tema.etiqueta("%s (%s)%s" % [p["nombre"], p["sigla"], " · ALIADO" if aliado else ""], 13, Tema.ORO if aliado else Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("Afinidad ideológica: %d %% · escaños %d sen. / %d dip." % [roundi(motor.coalicion.afinidad(pid) * 100.0), int(p["escanos_senado"]), int(p["escanos_camara"])], 11, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta("Pide: %s, %s y cartas de %s." % [Tema.cuantos(int(pet["ministerios"]), "ministerio", "ministerios"), Tema.cuantos(int(pet["asesores"]), "asesor", "asesores"), BloqueoCarta.nombre_cat(String(pet["categoria_carta"]))], 11, Tema.TEXTO))
+		v.add_child(_jefatura(p, aliado and not motor.mod.tension.amenaza(pid).is_empty()))
 		if aliado:
 			var sat := float(est.coalicion[pid]["satisfaccion"])
 			v.add_child(Tema.etiqueta("Satisfacción %d %% · cumplimiento de cuotas %d %%" % [roundi(sat), roundi(motor.coalicion.cumplimiento(pid) * 100.0)], 11, Tema.TEXTO, false, 600))
@@ -81,8 +82,11 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			fila.add_child(bq)
 			fila.add_child(bs)
 			v.add_child(fila)
+			_tension(motor, pid, v, avisar, cambio)
 			if abierto == pid:
 				v.add_child(_cuotas(motor, pid, avisar, cambio))
+		elif motor.mod.tension.bloquea_union(pid) and est.etapa == "gobierno":
+			_reconciliar(motor, pid, v, avisar, cambio)
 		else:
 			var bu := Tema.boton("Unirse a la coalición", Tema.ROJO, Tema.TEXTO, 13, 44)
 			bu.pressed.connect(func() -> void:
@@ -92,3 +96,69 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			v.add_child(bu)
 		col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if aliado else Color(0, 0, 0, 0)))
 	return FilasUI.scroll(col)
+
+
+static func _jefatura(p: Dictionary, molesto: bool) -> Control:
+	## Cara y nombre de la jefatura de bancada del partido (15-dic-2026).
+	var l: Dictionary = p.get("lider", {})
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	var cara := PersonajePixel.new()
+	cara.id = String(l.get("id", ""))
+	cara.nombre = String(l.get("nombre", ""))
+	cara.encuadre = "cara"
+	cara.escala = 2
+	cara.animado = false
+	cara.emocion("molesto" if molesto else "neutral")
+	h.add_child(cara)
+	var v := VBoxContainer.new()
+	v.add_child(Tema.etiqueta_corta(String(l.get("nombre", "")), 12, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta_corta("Jefatura de bancada", 11, Tema.TEXTO_SUAVE))
+	h.add_child(v)
+	return h
+
+
+static func _tension(motor: MotorTurno, pid: String, v: VBoxContainer, avisar: Callable, cambio: Callable) -> void:
+	## Rumbo y ultimátum de un socio, con las respuestas como botones (sim/coalicion_tension.gd).
+	var t := motor.mod.tension
+	if t.cfg().is_empty():
+		return
+	var c: Dictionary = motor.estado.coalicion[pid]
+	var der := float(c.get("der", 0.0))
+	var umbral := float(t.cfg()["umbral_deriva"])
+	if der >= umbral * 0.5:
+		v.add_child(Tema.etiqueta("Rumbo: te estás alejando de su línea (%s de %s). Juega cartas de lo que pide para acercarte." % [Tema.dec(der), Tema.dec(umbral, 0)], 11, Tema.mal() if der >= umbral else Tema.ORO, false, 600))
+	var am := t.amenaza(pid)
+	if am.is_empty():
+		return
+	var faltan := maxi(0, int(am["vence"]) - motor.eventos.semana_abs())
+	var motivo := String({"rumbo": "el gobierno se aleja de su línea", "cargos": "no tiene los cargos que pide", "malestar": "su gente está molesta"}.get(String(am["mot"]), ""))
+	v.add_child(Tema.etiqueta("Ultimátum: %s. Si no se calma en %s, rompe la coalición." % [motivo, Tema.cuantos(faltan, "semana", "semanas")], 12, Tema.mal(), true))
+	for r in t.respuestas(pid):
+		var rid := String(r["id"])
+		var det := String(r["detalle"]) + (" · resulta con %s de probabilidad" % Tema.pct(float(r["prob"]) * 100.0) if float(r["prob"]) < 1.0 else "")
+		var b := FilasUI.fila_boton([[String(r["titulo"]), 13, Tema.TINTA, true], [det if bool(r["ok"]) else Razones.texto({"razon": r["razon"]}), 11, Tema.GRIS_CLARO]], Tema.CREMA, 60.0)
+		b.name = "Responder_" + rid
+		b.disabled = not bool(r["ok"])
+		b.pressed.connect(func() -> void:
+			var x := t.responder(pid, rid)
+			avisar.call(("Respuesta aceptada: satisfacción %d %%." % roundi(float(x["satisfaccion"]))) if bool(x.get("resulto", false)) else (Razones.texto(x) if not bool(x["ok"]) else "No resultó: siguen molestos."))
+			cambio.call())
+		v.add_child(b)
+
+
+static func _reconciliar(motor: MotorTurno, pid: String, v: VBoxContainer, avisar: Callable, cambio: Callable) -> void:
+	## Ex socio con rencor: cuánto falta y el botón para pedir la reconciliación.
+	var t := motor.mod.tension
+	v.add_child(Tema.etiqueta("Rompió contigo: rencor %s. Su bancada vota más en tu contra." % Tema.pct(t.rencor(pid) * 100.0), 11, Tema.mal(), false, 600))
+	var ver := t.verificar_reconciliar(pid)
+	var b := Tema.boton("Reconciliarse · %s de capital" % Tema.dec(t.costo_reconciliar(pid)), Tema.ROJO, Tema.TEXTO, 13, 44)
+	b.name = "Reconciliar"
+	b.disabled = not bool(ver["ok"])
+	b.pressed.connect(func() -> void:
+		var r := t.reconciliar(pid)
+		avisar.call("%s vuelve a tu coalición." % String(motor.coalicion.partidos[pid]["sigla"]) if bool(r["ok"]) else Razones.texto(r))
+		cambio.call())
+	v.add_child(b)
+	if not bool(ver["ok"]):
+		v.add_child(Tema.etiqueta(Razones.texto(ver), 11, Tema.TEXTO_SUAVE))

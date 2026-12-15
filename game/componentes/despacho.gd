@@ -110,6 +110,7 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 		"congreso":
 			var ag := motor.agenda.estado_agenda()
 			out.append("Tienes %d %s en trámite." % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes"] + (" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras." if int(ag["maximo"]) < 0 else " Sin mayoría propia puedes tener hasta %d a la vez." % int(ag["maximo"])))
+			out.append_array(frases_bancadas(motor))
 		"redes":
 			out.append("Hay %d publicaciones nuevas sobre el gobierno. %s" % [motor.redes.muro().size(), "Puedes responder una o publicar algo propio esta semana." if motor.redes.restantes() > 0 else "Ya usaste la interacción de esta semana."])
 		"empresas":
@@ -127,6 +128,21 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje.")
 		"cadena":
 			out.append(CadenaDebateUI.estado_corto(motor) + " Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes.")
+	return out
+
+
+static func frases_bancadas(motor: MotorTurno) -> Array[String]:
+	## Bancadas, socios que amenazan y plebiscito en curso, en una o dos frases (15-dic-2026).
+	var out: Array[String] = []
+	var n := motor.mod.bancadas.negociables().size()
+	if n > 0:
+		out.append("Hay %s por votar: antes de la votación puedes negociar con las bancadas un cargo, una obra o un cambio." % Tema.cuantos(n, "proyecto", "proyectos"))
+	for id in motor.estado.coalicion:
+		if not motor.mod.tension.amenaza(String(id)).is_empty():
+			out.append("%s amenaza con irse de la coalición: respóndele en Gabinete, pestaña Coalición." % String(motor.coalicion.partidos[id]["sigla"]))
+	if motor.mod.plebiscito.en_campana():
+		var pm := motor.mod.plebiscito.promedio()
+		out.append("Plebiscito en campaña: el Sí va en %s %% en las encuestas." % Tema.dec(pm, 0) if pm >= 0.0 else "Plebiscito en campaña: la primera encuesta sale esta semana.")
 	return out
 
 

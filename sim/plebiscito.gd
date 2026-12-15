@@ -297,7 +297,7 @@ func _votar(p: Dictionary) -> void:
 		nuevo["recargo_extra"] = -float(t["bono_votos"])
 	else:
 		_m.agenda.liberar_rechazada(cid)
-		e.registrar_accion("votacion", {"carta": cid, "aprobada": false, "razon": "plebiscito"}, true)
+		e.registrar_accion("votacion", {"carta": cid, "aprobada": false, "etapa": "plebiscito"}, true)
 	p["res"] = {"si": snappedf(si, 0.1), "gana": gana, "capital": cap if gana else -cap}
 	(p["av"] as Array).append({"t": "resultado"})
 	e.extra.get_or_add("pleb_hist", []).append({"carta": cid, "tipo": p["tipo"], "si": snappedf(si, 0.1), "gana": gana, "sem": _sem()})
