@@ -418,8 +418,15 @@ func cooperacion() -> Dictionary:
 
 
 func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
-	## Paso 2 del turno (al final): a lo más un evento de las voces regionales (ver VozRegionalEventos).
+	## Paso 2 del turno, con el cupo de la semana (sim/ritmo_eventos.gd): a lo más un evento de las voces regionales (VozRegionalEventos).
 	return eventos.semana(ocurridos)
+
+
+func vencer() -> void:
+	## Cada semana de gobierno, aunque no haya cupo: si nadie respondió a tiempo la decisión pendiente, vence (un desaire).
+	var s := st()
+	if not s.is_empty() and not (s["pend"] as Dictionary).is_empty() and (_ref.get_ref() as MotorTurno).eventos.semana_abs() >= int(s["pend"]["vence"]):
+		eventos._vencer(s)
 
 
 func decidir(evento_id: String, idx: int) -> Dictionary:

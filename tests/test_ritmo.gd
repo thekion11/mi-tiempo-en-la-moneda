@@ -1,5 +1,7 @@
 extends SceneTree
 ## Ritmo de eventos (Fase A): pocos eventos por semana, decisiones espaciadas y sin repeticiones cercanas. Mide con bots y falla si se rompe.
+## Desde el 14-dic-2026 las fuentes sin fecha comparten un cupo (sim/ritmo_eventos.gd): las decisiones por mandato cuentan todas ellas
+## (evento al azar, agendas del elenco, arcos de personajes y voces regionales); las de los eventos programados son del calendario y no entran.
 
 var _fallos := 0
 
@@ -48,6 +50,14 @@ func _init() -> void:
 			var evs := m.ultimos_eventos
 			semanas += 1
 			var aleatorios := 0
+			var pantallas := 0
+			var opcionales := 0
+			for ev in evs:
+				if not ev.get("menor", false):
+					pantallas += 1
+					if String(ev["id"]).begins_with("ag_") or String(ev["id"]).begins_with("vrg_"):
+						opcionales += 1
+			_check(opcionales == 0 or pantallas == 1, "agenda o voz regional solo en una semana sin otro evento de pantalla (semana %d)" % semana)
 			for ev in evs:
 				if ev.get("menor", false):
 					continue  # consecuencia de una carta: aviso breve, no cuenta como evento

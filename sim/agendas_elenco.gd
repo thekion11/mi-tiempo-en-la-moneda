@@ -288,14 +288,25 @@ func _reciente(pid: String, ahora: int) -> bool:
 
 
 func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
-	## Paso 2 del turno (después del director): avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura.
+	## Avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura (avanzar + disparar).
+	avanzar()
+	return disparar(ocurridos)
+
+
+func avanzar() -> void:
+	## Cada semana de gobierno (sim/ritmo_eventos.gd la llama aunque esa semana no haya cupo): avanza las agendas aún no disparadas.
+	if not _agendas.is_empty() and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno":
+		_avanzar(_st())
+
+
+func disparar(ocurridos: Array) -> Array[Dictionary]:
+	## Con el cupo de la semana (sim/ritmo_eventos.gd): si hay cupo propio y ninguna otra decisión esta semana, dispara la agenda más madura.
 	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	var cfg := _cfg()
 	if _agendas.is_empty() or _m.estado.etapa != "gobierno":
 		return res
 	var st := _st()
-	_avanzar(st)
 	var ahora := _m.eventos.semana_abs()
 	if _m.estado.turno_actual <= int(cfg["semana_minima"]) or not _cupo(st, ahora):
 		return res

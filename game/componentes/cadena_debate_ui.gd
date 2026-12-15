@@ -19,7 +19,7 @@ const RAZONES := {
 	"cadena_espera": "Los canales no aceptan otra cadena tan pronto: faltan %d semanas.",
 	"capital_insuficiente": "Te falta capital político para pedir los canales.",
 	"mundo_fuera_de_etapa": "La cadena nacional es solo para el gobierno.",
-	"cadena_inactiva": "Esta partida no tiene cadena nacional.",
+	"cadena_inactiva": "Esta partida no tiene cadena nacional: sigue con tus cartas y la vocería.",
 }
 
 

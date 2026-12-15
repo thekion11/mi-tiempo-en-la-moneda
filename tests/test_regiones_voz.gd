@@ -54,6 +54,17 @@ func _semana(m: MotorTurno) -> void:
 	m.terminar_turno()
 
 
+func _solo_voz(m: MotorTurno) -> MotorTurno:
+	## El cupo compartido de la semana (sim/ritmo_eventos.gd) entero para las voces: estas pruebas miran la voz, no el ritmo.
+	if m == null:
+		return null
+	var c: Dictionary = m.catalogo_leyes["director_eventos"]["cupo_compartido"]
+	c["cuotas"] = {"agenda": 0.0, "voz": 1.0, "azar": 0.0}
+	c["fichas_semana"] = float(c["fichas_tope"])
+	c["prob_semana"] = 1.0
+	return m
+
+
 func _st(m: MotorTurno) -> Dictionary:
 	return m.estado.extra.get("voz_regional", {})
 
@@ -132,7 +143,7 @@ func _eventos_de(m: MotorTurno, semanas: int, decidir := -1) -> Array:
 
 
 func _protestas() -> void:
-	var m := _gobierno(100)
+	var m := _solo_voz(_gobierno(100))
 	if m == null:
 		return
 	var s := _st(m)
@@ -144,7 +155,7 @@ func _protestas() -> void:
 	var malos := evs.filter(func(e: Dictionary) -> bool: return String(e["voz"]) in ["protesta", "crisis"])
 	_check(malos.is_empty(), "con buena relación no hay protestas ni crisis (%d)" % malos.size())
 	# el Maule molesto y con la aprobación por el suelo
-	var m2 := _gobierno(100)
+	var m2 := _solo_voz(_gobierno(100))
 	var s2 := _st(m2)
 	var i := m2.mod.voz.ids.find("maule")
 	for k in range((s2["g"] as Array).size()):
@@ -179,7 +190,7 @@ func _protestas() -> void:
 
 
 func _pedido() -> void:
-	var m := _gobierno(100)
+	var m := _solo_voz(_gobierno(100))
 	if m == null:
 		return
 	var s := _st(m)

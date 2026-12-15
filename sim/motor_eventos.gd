@@ -11,6 +11,7 @@ var m: MotorTurno:
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 	director = DirectorEventos.new(p_motor)
+	ritmo = RitmoEventos.new(p_motor)
 
 
 var _por_id: Dictionary = {}  # índice del catálogo (se arma una vez; evita recorrer ~150 eventos en cada consulta)
@@ -97,7 +98,8 @@ func semana_abs() -> int:
 
 
 func procesar_semana() -> Array[Dictionary]:
-	## Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y sortea el aleatorio con el director.
+	## Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y, en gobierno, reparte el ritmo de las fuentes
+	## sin fecha (sim/ritmo_eventos.gd); fuera del gobierno, sortea el aleatorio con el director.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var dia_inicio := _m.estado.dia_actual
 	var dia_fin := _m.estado.dia_actual + _m.estado.dias_por_turno - 1
@@ -117,30 +119,21 @@ func procesar_semana() -> Array[Dictionary]:
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
 	if not lp.is_empty(): ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
-	ocurridos.append_array(_m.mod.personaje.eventos_semana() + _m.mod.profundidad.eventos_semana())  # personaje (V3-17..19) y arcos del elenco
-	ocurridos.append_array(_m.mod.crisis_gab.eventos_semana())  # crisis de gabinete y ex ministros que critican (sim/crisis_gabinete.gd)
+	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # personaje (V3-17..19)
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
-	# Ritmo (14-dic-2026): las agendas del elenco, las voces regionales y el evento al azar del director comparten un solo cupo: salen
-	# solo en una semana que todavía no trae otro evento de pantalla, para no pasar de uno por semana. Las agendas y las voces guardan
-	# su avance y su cola en el estado: lo que no sale esta semana sale después.
-	if _sin_eventos(ocurridos):
-		ocurridos.append_array(_m.mod.agendas.eventos_semana(ocurridos))  # agendas del elenco ampliado
-	if _sin_eventos(ocurridos):
-		ocurridos.append_array(_m.mod.voz.eventos_semana(ocurridos))  # gobernadores y alcaldes
-	if _sin_eventos(ocurridos):
+	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
+		var urgentes := _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # arcos del elenco y crisis de gabinete
+		ocurridos.append_array(urgentes)
+		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
+	else:
+		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
 		if not elegido.is_empty():
 			ocurridos.append(aplicar_evento(elegido))
 	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
+	if _m.estado.etapa == "gobierno":
+		ritmo.cerrar_semana(ocurridos)
 	return ocurridos
-
-
-static func _sin_eventos(ocurridos: Array) -> bool:
-	## ¿La semana todavía no trae ningún evento de pantalla (los avisos «menores» de una carta no cuentan)?
-	for e in ocurridos:
-		if not e.get("menor", false):
-			return false
-	return true
 
 
 func _cumple_requisitos(evt: Dictionary) -> bool:
@@ -198,6 +191,7 @@ func relaciones_memo() -> Array[Dictionary]: return rel.memo()  # Como relacione
 
 
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
+var ritmo: RitmoEventos  # cupo semanal compartido por las fuentes sin fecha (sim/ritmo_eventos.gd)
 
 
 func reconstruir() -> void:

@@ -15,6 +15,7 @@ static var _ampliado_leido := false
 static var _lineas: Dictionary = {}
 static var _cache_de: Variant = null  # catálogo de ministros con que se armó _cache (los datos no cambian en la partida)
 static var _cache: Dictionary = {}
+static var _cache_n := -1  # tamaño del catálogo con que se armó _cache
 
 
 static func ampliado() -> Array:
@@ -64,8 +65,9 @@ static func _de_ampliado(id: String) -> Dictionary:
 static func base(m: MotorTurno, id: String) -> Dictionary:
 	## Ficha base de un personaje: {id, tipo (ministro|asesor|otro), nombre, cargo, grupo, categoria, rasgo, lealtad, ambicion, competencia,
 	## ideologia, perfil}. La lealtad base aún no incluye la afinidad con tu ideología (eso lo suma ProfundidadPersonajes). {} si no existe.
-	if not is_same(_cache_de, m.catalogo_ministros):
-		_cache_de = m.catalogo_ministros
+	if not is_same(_cache_de, m.catalogo_ministros) or _cache_n != m.catalogo_ministros.size():  # una figura del elenco nombrada ministra
+		_cache_de = m.catalogo_ministros  # entra al catálogo: su ficha pasa a ser la de ministro (igual al reproducir y al restaurar)
+		_cache_n = m.catalogo_ministros.size()
 		_cache = {}
 	var c: Variant = _cache.get(id)
 	if c != null:

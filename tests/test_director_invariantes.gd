@@ -52,8 +52,8 @@ func _init() -> void:
 			var alea := 0
 			for ev in m.ultimos_eventos:
 				var def: Dictionary = tipo.get(String(ev["id"]), {})
-				if not def.is_empty() and String(def["tipo"]) == "programado":
-					ult_alea = ahora  # un evento programado también rompe el silencio (el director lo registra y el jugador lo ve)
+				if not ev.get("menor", false):
+					ult_alea = ahora  # cualquier evento de pantalla rompe el silencio: programado, agenda, voz regional, arco o al azar (sim/ritmo_eventos.gd)
 				if def.is_empty() or String(def["tipo"]) != "aleatorio_semilla" or cadena.has(String(ev["id"])):
 					continue
 				alea += 1
@@ -71,10 +71,12 @@ func _init() -> void:
 			_check(alea <= 1, "semilla %d: %d eventos aleatorios en una semana" % [semilla, alea])
 			if alea > 0:
 				ult_alea = ahora
-			_check(ahora - ult_alea <= int(cfg["silencio_max"]) + 1, "semilla %d: %d semanas sin eventos aleatorios" % [semilla, ahora - ult_alea])
+			_check(ahora - ult_alea <= int(cfg["silencio_max"]) + 1, "semilla %d: %d semanas sin eventos de pantalla" % [semilla, ahora - ult_alea])
 			Bots.jugar_turno(m, "humano", rng)
 			m.terminar_turno()
 	_check(gobiernos >= 10, "al menos 10 carreras llegaron al gobierno (%d)" % gobiernos)
-	_check(aleatorios > 500, "se observaron suficientes eventos aleatorios (%d)" % aleatorios)
+	# Desde el 14-dic-2026 el evento al azar comparte el cupo de la semana con las agendas y las voces regionales (sim/ritmo_eventos.gd):
+	# sale menos que antes (unos 9 por mandato, antes unos 39), así que el mínimo para medir las invariantes baja de 500 a 150.
+	_check(aleatorios > 150, "se observaron suficientes eventos aleatorios (%d)" % aleatorios)
 	print("test_director_invariantes: ", "OK (%d gobiernos, %d eventos aleatorios)" % [gobiernos, aleatorios] if _fallos == 0 else "%d fallos" % _fallos)
 	quit(1 if _fallos > 0 else 0)

@@ -9,7 +9,9 @@
 - `personaje(id: String) -> Dictionary` — Ficha de un personaje del elenco ampliado ({} si no existe).
 - `evento_de(evento_id: String) -> Dictionary` — Evento armado de una agenda ({} si el id no es de una agenda).
 - `agendas() -> Array[Dictionary]` — [{evento, pid, tipo, avance, umbral, disparada}] de todas las agendas (para la interfaz y las pruebas).
-- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (después del director): avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura.
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura (avanzar + disparar).
+- `avanzar() -> void` — Cada semana de gobierno (sim/ritmo_eventos.gd la llama aunque esa semana no haya cupo): avanza las agendas aún no disparadas.
+- `disparar(ocurridos: Array) -> Array[Dictionary]` — Con el cupo de la semana (sim/ritmo_eventos.gd): si hay cupo propio y ninguna otra decisión esta semana, dispara la agenda más madura.
 - `linea(pid: String, situacion: String, sal: String = "") -> String` — Una línea del banco `situacion` del personaje, elegida con la semilla y `sal` (misma partida, misma línea). "" si no hay.
 - `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice el personaje tras tu respuesta a su agenda: {quien, cargo, grupo, retrato, texto, emocion, gesto} ({} si no es una agenda).
 
@@ -160,6 +162,7 @@
 - `mes_actual() -> int` — Mes del calendario (1 a 12) de la semana en curso: desde el ciclo 2 hay un solo reloj; en el ciclo 1 la campaña y el gobierno tienen su fecha base.
 - `es_menor(evt: Dictionary) -> bool` — Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
+- `elegir_en_cupo(grupo: Dictionary) -> Dictionary` — En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
 
 ## `EleccionParlamentaria` (`sim/eleccion_parlamentaria.gd`)
@@ -365,6 +368,7 @@
 - `static sha(v: Variant) -> String` — SHA-256 del texto estable de un valor.
 - `static fnv32(texto: String) -> int` — FNV-1a de 32 bits sobre UTF-8: valor fijo en todas las versiones de Godot (hash() no lo garantiza).
 - `static fnv32_mas(h: int, texto: String) -> int` — Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
+- `static mezcla32(x: int) -> int` — Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
 
 ## `IndicesCartas` (`sim/indices_cartas.gd`)
 
@@ -683,7 +687,7 @@
 ## `MotorEventos` (`sim/motor_eventos.gd`)
 
 - `semana_abs() -> int` — Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
-- `procesar_semana() -> Array[Dictionary]` — Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y sortea el aleatorio con el director.
+- `procesar_semana() -> Array[Dictionary]` — Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y, en gobierno, reparte el ritmo de las fuentes
 - `relacion_actor(id: String) -> float` — Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
 - `relaciones_memo() -> Array[Dictionary]` — Como relaciones_actores, memoizada y compartida (no se debe modificar).
 - `reconstruir() -> void` — Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
@@ -1213,6 +1217,14 @@
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
 
+## `RitmoEventos` (`sim/ritmo_eventos.gd`)
+
+- `cfg() -> Dictionary` — Sección director_eventos › cupo_compartido de data/leyes.json.
+- `st() -> Dictionary` — Estado del ritmo del gobierno en curso (se reinicia con cada gobierno).
+- `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
+- `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
+- `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
+
 ## `SectoresCadena` (`sim/sectores_cadena.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — leyes.json › cadena_debates › sectores ({} si no hay sección).
@@ -1279,7 +1291,8 @@
 - `animo(id: String) -> String` — Ánimo de la autoridad: «contento», «molesto», «preocupado» (aprobación de su región baja) o «neutral».
 - `amanecer() -> void` — Amanecer de gobierno: cada `cada_semanas` semanas, el pase (trato, deriva, efectos, declaraciones y candidatos a evento).
 - `cooperacion() -> Dictionary` — {región: fracción de velocidad extra de sus obras} (la lee MotorObras.avanzar; vacío antes del primer pase).
-- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): a lo más un evento de las voces regionales (ver VozRegionalEventos).
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno, con el cupo de la semana (sim/ritmo_eventos.gd): a lo más un evento de las voces regionales (VozRegionalEventos).
+- `vencer() -> void` — Cada semana de gobierno, aunque no haya cupo: si nadie respondió a tiempo la decisión pendiente, vence (un desaire).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a un evento de una autoridad regional (ids «vrg_», desde MotorEventos.decidir).
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «voz».
 - `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice la autoridad tras tu respuesta (mismo formato que AgendasElenco.reaccion; {} si no es un evento suyo).

@@ -99,7 +99,9 @@ func _init() -> void:
 			continue
 		var semanas_ag: Array[int] = []
 		var n := 0
+		var semanas := 0
 		while m.estado.etapa == "gobierno" and m.estado.ciclo == 1:
+			semanas += 1
 			var ahora := m.eventos.semana_abs()
 			var en_semana := 0
 			var otras_decisiones := 0
@@ -136,7 +138,9 @@ func _init() -> void:
 			Bots.jugar_turno(m, "humano", rng)
 			m.terminar_turno()
 		totales.append(n)
-		_check(n >= 10 and n <= 34, "semilla %d: %d eventos de agenda en el mandato (esperado 10 a 34)" % [semilla, n])
+		# Por mandato completo: un gobierno que cae antes (crisis del bot «humano») se mide a la misma tasa, llevada a 208 semanas.
+		var por_mandato := roundi(float(n) * 208.0 / float(maxi(1, semanas)))
+		_check(por_mandato >= 10 and por_mandato <= 34, "semilla %d: %d eventos de agenda en %d semanas (%d por mandato; esperado 10 a 34)" % [semilla, n, semanas, por_mandato])
 		m.cerrar()
 	_check(totales.size() >= 8, "al menos 8 partidas llegaron al gobierno (%d)" % totales.size())
 	_check(probo_replay, "se probó el replay")

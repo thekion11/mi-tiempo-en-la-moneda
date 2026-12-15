@@ -18,7 +18,8 @@ func _init(p_motor: MotorTurno, p_prof: ProfundidadPersonajes) -> void:
 
 
 func _revisar_ideologia(_m: MotorTurno) -> void:
-	var firma := hash([_m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0)])
+	## También se borra si cambia el catálogo de ministros (una figura del elenco nombrada ministra pasa a tener ficha de ministro).
+	var firma := hash([_m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0), _m.catalogo_ministros.size()])
 	if firma != _obj_firma:
 		_obj_firma = firma
 		_obj = {}

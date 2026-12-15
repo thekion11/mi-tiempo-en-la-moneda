@@ -78,9 +78,15 @@ func _sincronizar() -> void:
 
 
 func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
-	(_ref.get_ref() as MotorTurno).eventos._indice()
+	var _m: MotorTurno = _ref.get_ref()
+	_m.eventos._indice()
 	_sincronizar()
-	_cd_decision = ahora - _ult_dec < int(cfg["cooldown_decision"])
+	var ult := _ult_dec
+	if _m.estado.etapa == "gobierno":  # con el cupo compartido el descanso es entre sus propias decisiones (las programadas y las de otras fuentes ya van separadas)
+		ult = -1000
+		for id in _dec_sem:
+			ult = maxi(ult, int(_dec_sem[id]))
+	_cd_decision = ahora - ult < int(cfg["cooldown_decision"])
 
 
 func mes_actual() -> int:
@@ -172,6 +178,22 @@ func _elegir(grupo: Dictionary) -> Dictionary:
 	var forzado := not _m.estado.eventos_ocurridos.is_empty() and _ultima_mayor > -1000 and ahora - _ultima_mayor >= int(cfg["silencio_max"])  # demasiadas semanas sin nada de pantalla completa
 	if silencio < int(cfg["silencio_max"]) and not forzado and _m.rng.randf() >= p:
 		return {}  # la mayoría de las semanas no pasa nada: se sale antes de preparar nada (pasada la espera máxima, el evento es seguro)
+	return _elegir_tipo(grupo, cfg, ahora, forzado)
+
+
+func elegir_en_cupo(grupo: Dictionary) -> Dictionary:
+	## En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
+	## de pantalla completa si hay alguno disponible. {} si no hay candidatos.
+	if grupo.is_empty():
+		return {}
+	var _m: MotorTurno = _ref.get_ref()
+	return _elegir_tipo(grupo, _m.catalogo_leyes["director_eventos"], _m.eventos.semana_abs(), true)  # el cupo es para una pantalla: un aviso breve solo si no hay otra
+
+
+func _elegir_tipo(grupo: Dictionary, cfg: Dictionary, ahora: int, forzado: bool) -> Dictionary:
+	## Decide si el evento es una decisión (ritmo anual) y lo sortea entre los candidatos (si no hay del tipo pedido, prueba el otro).
+	## Con `forzado`, primero solo eventos de pantalla completa.
+	var _m: MotorTurno = _ref.get_ref()
 	_preparar_cooldowns(cfg, ahora)
 	var quiere_decision := _m.rng.randf() < _prob_decision(cfg, ahora)
 	var dec := ["alea_dec", "reg_dec", true]
@@ -189,10 +211,12 @@ func _elegir(grupo: Dictionary) -> Dictionary:
 
 func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 	## Probabilidad de que el evento de la semana sea una decisión: sube a 1 bajo el mínimo anual (en gobierno) y cae a 0 sobre el máximo.
+	## Cuenta solo sus decisiones. En gobierno, bajo el mínimo sube a cupo_compartido › prob_decision (no a 1: las agendas, los arcos y
+	## las voces también traen decisiones y el cupo compartido acota el total).
 	var dec_anio := _decisiones_ultimo_anio(ahora)
 	var p_dec := float(cfg["prob_decision"])
 	if dec_anio < int(cfg["decisiones_min_anio"]):
-		return 1.0 if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else p_dec
+		return float(cfg["cupo_compartido"]["prob_decision"]) if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else p_dec
 	if dec_anio >= int(cfg["decisiones_max_anio"]):
 		return 0.0
 	return p_dec
