@@ -60,7 +60,7 @@ func amanecer() -> void:
 	var enf := int(c["enfriamiento"])
 	for r in c["reglas"]:
 		var rid := String(r["id"])
-		if ahora - int(s["ult"].get(rid, -100000)) < enf or not _cumple(r["cuando"], cuenta):
+		if ahora - int(s["ult"].get(rid, ahora - enf)) < enf or not _cumple(r["cuando"], cuenta):
 			continue
 		if _m.mod.agendas.empujar(String(r["pid"]), String(r["tipo"]), int(r["puntos"])):
 			s["ult"][rid] = ahora
@@ -128,7 +128,7 @@ func vista() -> Array[Dictionary]:
 		var animo := String(f.get("animo", "neutral"))
 		var sit := "apoyo" if animo == "contento" else ("critica" if animo == "molesto" else "saludo")
 		res.append({"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
-			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 50.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
+			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 0.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
 			"competencia": float(f.get("competencia", p["competencia"])), "rasgo": String(f.get("rasgo", "")), "situacion": sit,
 			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())})
 	return res

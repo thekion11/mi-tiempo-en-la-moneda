@@ -11,7 +11,8 @@
 - `agendas() -> Array[Dictionary]` — [{evento, pid, tipo, avance, umbral, disparada}] de todas las agendas (para la interfaz y las pruebas).
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Avanza las agendas y, si hay cupo y ninguna otra decisión esta semana, dispara la más madura (avanzar + disparar).
 - `avanzar() -> void` — Cada semana de gobierno (sim/ritmo_eventos.gd la llama aunque esa semana no haya cupo): avanza las agendas aún no disparadas.
-- `disparar(ocurridos: Array) -> Array[Dictionary]` — Con el cupo de la semana (sim/ritmo_eventos.gd): si hay cupo propio y ninguna otra decisión esta semana, dispara la agenda más madura.
+- `disparar(ocurridos: Array, empuje := false) -> Array[Dictionary]` — Con el cupo de la semana (sim/ritmo_eventos.gd): si hay cupo propio y ninguna otra decisión esta semana, dispara la agenda más madura.
+- `empujar(pid: String, tipo: String, puntos: int) -> bool` — Suma `puntos` al avance de la agenda `tipo` del personaje (tipos con «empuje», avance 0: los mueven AutoridadesEstado y
 - `linea(pid: String, situacion: String, sal: String = "") -> String` — Una línea del banco `situacion` del personaje, elegida con la semilla y `sal` (misma partida, misma línea). "" si no hay.
 - `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice el personaje tras tu respuesta a su agenda: {quien, cargo, grupo, retrato, texto, emocion, gesto} ({} si no es una agenda).
 
@@ -24,6 +25,15 @@
 - `eventos_semana() -> Array[Dictionary]` — Avisos abiertos esta semana; se entregan una vez.
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a un arco abierto: aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un arco.
+
+## `AutoridadesEstado` (`sim/autoridades_estado.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › autoridades_estado ({} si no existe: el módulo queda apagado).
+- `jefes() -> Array[Dictionary]` — Fichas del elenco ampliado de los jefes de instituciones (grupo «instituciones»), en el orden del archivo.
+- `jefe_de(institucion: String) -> Dictionary` — Ficha del jefe de una institución de data/instituciones.json ({} si el elenco no trae uno).
+- `amanecer() -> void` — Cada `cada_semanas` de gobierno, desde `semana_minima`: lee el registro nuevo y empuja las agendas de las reglas que se cumplen.
+- `vista() -> Array[Dictionary]` — Solo salida, para la vista «Instituciones»: [{id, nombre, rol, institucion, retrato, animo, relacion, lealtad, competencia, rasgo,
+- `cifras() -> Dictionary` — Solo salida: la escala real del Estado que modela la partida, contada desde los datos (para la vista «Instituciones» y las
 
 ## `AvisosAsesores` (`sim/avisos_asesores.gd`)
 
@@ -134,6 +144,22 @@
 - `rechazar() -> Dictionary` — Rechaza el debate antes de empezar: {ok, delta} o {ok: false, razon}. Cuesta menos que la silla vacía.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «debate».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): vence el debate que quedó sin terminar (silla vacía o rondas abandonadas) y abre uno nuevo si toca
+
+## `DelegadosPresidenciales` (`sim/delegados.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › delegados ({} si no existe: el módulo queda apagado).
+- `cargar(personajes: Array) -> void` — Lee los delegados del elenco ampliado (grupo «delegados»).
+- `activo() -> bool` — ¿Hay delegados en los datos y sección activa en leyes.json?
+- `delegado(region: String) -> String` — Id del delegado en ejercicio en la región ("" si no hay).
+- `region_de(id: String) -> String` — Región donde ejerce hoy el delegado `id` ("" si no está en ejercicio).
+- `candidatos(region: String) -> Array[String]` — Quienes puedes nombrar en la región: los delegados que no ejercen hoy en ninguna región (en el orden del elenco).
+- `espera(region: String) -> int` — Semanas que faltan para poder cambiar otra vez al delegado de la región (0 = ya se puede).
+- `verificar(region: String, id: String) -> Dictionary` — ¿Se puede nombrar a `id` en `region` ahora? {ok, razon}.
+- `nombrar(region: String, id: String) -> Dictionary` — Nombras a `id` delegado presidencial de `region` (remueves al que estaba). Se guarda como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de un nombramiento.
+- `calidad(id: String) -> float` — Calidad del delegado (−1 a 1): competencia y lealtad vivas respecto de `centro` (50), con los pesos de leyes.json › delegados.
+- `pase(s_voz: Dictionary) -> void` — Lo llama VozRegional al final de su pase (gobierno): aprobación regional, cooperación con las obras, fricción o puente con el
+- `vista(region: String) -> Dictionary` — Solo salida, para la ficha de la región: {delegado: {id, nombre, rol, retrato, perfil_cargo, animo, relacion, lealtad, competencia,
 
 ## `DerivaPersonajes` (`sim/deriva_personajes.gd`)
 
@@ -1281,7 +1307,7 @@
 - `cfg() -> Dictionary` — Sección leyes.json › regiones_voz ({} si no existe: el módulo queda apagado).
 - `activo() -> bool` — ¿Están encendidas las voces regionales (hay datos y sección activa en leyes.json)?
 - `cargar(p_datos: Variant) -> void` — Lee data/regiones_voz.json y arma las fichas por región (después de cargar el elenco ampliado, del que toma cinco alcaldes).
-- `bases(s: Dictionary) -> PackedFloat64Array` — Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 32 alcaldes.
+- `bases(s: Dictionary) -> PackedFloat64Array` — Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 48 alcaldes.
 - `st() -> Dictionary` — Estado guardado del módulo ({} hasta el primer pase de gobierno).
 - `autoridad(id: String) -> Dictionary` — Ficha de datos de una autoridad (gobernador o alcalde) por id; {} si no existe.
 - `gobernador(i: int) -> Dictionary` — Gobernador en ejercicio de la región i (titular o relevo).

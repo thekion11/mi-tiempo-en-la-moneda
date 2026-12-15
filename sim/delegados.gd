@@ -127,13 +127,14 @@ func _aplicar(region: String, id: String) -> Dictionary:
 
 
 func calidad(id: String) -> float:
-	## Calidad del delegado (−1 a 1): competencia y lealtad vivas respecto de 50, con los pesos de leyes.json › delegados.
+	## Calidad del delegado (−1 a 1): competencia y lealtad vivas respecto de `centro` (50), con los pesos de leyes.json › delegados.
 	var _m: MotorTurno = _ref.get_ref()
 	var st := _m.mod.profundidad.estado_de(id) if _m.mod.profundidad.activo() else FichasPersonajes.base(_m, id)
 	if st.is_empty():
 		return 0.0
 	var c := cfg()
-	return clampf((float(st["competencia"]) - 50.0) / 50.0 * float(c["peso_competencia"]) + (float(st["lealtad"]) - 50.0) / 50.0 * float(c["peso_lealtad"]), -1.0, 1.0)
+	var k := float(c["centro"])
+	return clampf((float(st["competencia"]) - k) / k * float(c["peso_competencia"]) + (float(st["lealtad"]) - k) / k * float(c["peso_lealtad"]), -1.0, 1.0)
 
 
 func pase(s_voz: Dictionary) -> void:
