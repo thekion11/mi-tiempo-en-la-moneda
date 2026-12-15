@@ -292,7 +292,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
 			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
-		var pj: Dictionary = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
+		var pj_v: Variant = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
+		var pj: Dictionary = pj_v if pj_v is Dictionary else {}  # los arcos traen solo el id (su cara va en su propia tarjeta)
 		if not pj.is_empty():
 			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
 		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
