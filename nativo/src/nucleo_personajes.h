@@ -105,6 +105,7 @@ protected:
 public:
 	NucleoPersonajes();
 	int64_t version() const;
+	void reiniciar();
 	bool configurar(const Dictionary &cfg, const Dictionary &agendas, const Array &ampliado, const Dictionary &titulos_mocion);
 	void pase(const Dictionary &todos, const Array &elenco, const PackedFloat64Array &k, const PackedFloat64Array &par, bool crisis, bool sin_caja,
 			const Dictionary &acum, int64_t sem, const Dictionary &cartas, Object *prof);

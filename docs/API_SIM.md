@@ -500,6 +500,7 @@
 - `static clave(v: Variant) -> String` — Normaliza un valor de disponibilidad (los enteros float como 3.0 se vuelven «3») para usarlo como clave de índice.
 - `static tipo_real(c: Dictionary) -> bool` — true si la carta corresponde a un proyecto, ley o reforma real (por el tipo en su meta).
 - `static construir(cartas: Array) -> IndicesCartas` — Construye los índices de solo lectura del catálogo de cartas (por id, reales, diseñadas y por condición de disponibilidad).
+- `ids_con(clave_disp: String, valor: Variant, solo_no_reales: bool) -> Array[String]` — = MotorMazo.ids_con_disponibilidad: ids de las cartas ligadas a esa condición (sin las reales si `solo_no_reales`), en el orden
 - `que_abren(prop_id: String, catalogo: Array) -> Array[String]` — Ids de las cartas que abren la propuesta del Comité, en el orden del catálogo. Usa el índice si el catálogo es el indexado
 
 ## `InformeEconomia` (`sim/informe_economia.gd`)
@@ -585,14 +586,15 @@
 
 ## `MazoNativo` (`sim/mazo_nativo.gd`)
 
-- `listo(mz: MotorMazo, _m: MotorTurno) -> bool` — ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices)
+- `listo(mz: MotorMazo, _m: MotorTurno) -> bool` — ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices).
 - `robar(mz: MotorMazo, _m: MotorTurno, n: int) -> void` — = MotorMazo.robar(n) tras _secciones.
 - `refiltrar(mz: MotorMazo, _m: MotorTurno) -> void` — = MotorMazo.refiltrar_mano() tras _secciones.
 - `circula(cat: String) -> bool` — = MotorGabinete.categoria_circula (DisponibilidadMazo._clase).
 - `anio() -> int` — = MotorGabinete.anio_gobierno (DisponibilidadMazo._preparar_disp).
 - `disponible(carta: Dictionary) -> bool` — = MotorGabinete.disponible para una carta fuera del índice (DisponibilidadMazo._disp).
 - `es_real(carta: Dictionary) -> bool` — = MotorCartas.es_real para una carta fuera del índice.
-- `reponer() -> bool` — = MotorMazo._reponer con la disponibilidad de GDScript preparada (baraja con el RNG de la partida).
+- `reponer() -> bool` — = MotorMazo._reponer con la disponibilidad de GDScript preparada (baraja con el RNG de la partida). El núcleo repone en C++ y
+- `rng() -> RandomNumberGenerator` — El RNG de la partida: el núcleo repone el mazo (= MotorMazo._reponer y MotorCartas.reales_para_mazo) y baraja con él.
 - `repetida(id: String) -> bool` — = EmpresasPropiedad.carta_repetida (MotorMazo._robar).
 - `gasto(carta: Dictionary) -> bool` — = ¿es gasto? de MotorMazo._omitir_caja.
 
@@ -1006,6 +1008,7 @@
 - `reponer() -> bool` — Devuelve al mazo las cartas del descarte que vuelven a estar disponibles; true si pudo reponer.
 - `refiltrar_mano() -> void` — Tras cambiar el gabinete, el año, un evento o el fiscal: las cartas que dejaron de estar disponibles vuelven al descarte y entran otras.
 - `incorporar(ids: Array) -> Array[String]` — Desbloqueo (meta, evento o ventana): las cartas disponibles pasan al tope del mazo para robarse pronto.
+- `nativo_listo(_m: MotorTurno) -> bool` — ¿Va el mazo de este motor por la ruta nativa? (con las secciones de leyes al día)
 - `por_hecho(evt: Dictionary) -> String` — §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho sube al tope
 - `ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]` — Cartas ligadas a una condición (evento, año...): índice precalculado con los datos (antes recorría las ~2.000 cartas por cada evento).
 - `reposicion() -> Array[String]` — DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (MazoAuxiliar.reposicion).

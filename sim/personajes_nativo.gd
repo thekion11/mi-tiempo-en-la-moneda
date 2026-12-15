@@ -18,15 +18,36 @@ var _grupos_de: Array = []  # elenco con que se armó _grupos
 var _grupos_n := -1  # tamaño del catálogo de ministros con que se armó _grupos
 
 
+static var _compartido: Array = []  # los dos últimos [sección de leyes, agendas, elenco ampliado, mociones del veto, NucleoPersonajes configurado con ellos]
+
+
 func _nucleo(p: ProfundidadPersonajes, _m: MotorTurno) -> Object:
+	## El núcleo de este motor. Configurarlo cuesta ~2 ms: se comparte entre los motores con la misma configuración (las reproducciones de
+	## guardados) y, cuando pasa de un motor a otro, olvida lo que había preguntado al anterior (titulares y fichas de hacienda).
 	if not _probado:
 		_probado = true
-		var o: Object = Nativo.crear("NucleoPersonajes")
-		var tm := {}  # = HechosPersonajes._veto: título de cada moción de veto
-		for mo in _m.catalogo_leyes.get("veto", {}).get("mociones", []):
-			tm[String(mo["id"])] = String(mo["titulo"])
-		if o != null and bool(o.call("configurar", p.cfg(), FichasPersonajes.agendas(), FichasPersonajes.ampliado(), tm)):
-			_nat = o
+		var cf := p.cfg()
+		var ag := FichasPersonajes.agendas()
+		var am := FichasPersonajes.ampliado()
+		var mos: Variant = _m.catalogo_leyes.get("veto", {}).get("mociones", [])
+		for c in _compartido:
+			if is_same(c[0], cf) and is_same(c[1], ag) and is_same(c[2], am) and is_same(c[3], mos):
+				_nat = c[4]
+				_compartido.erase(c)
+				_compartido.push_front(c)  # el más reciente adelante
+				break
+		if _nat == null:
+			var o: Object = Nativo.crear("NucleoPersonajes")
+			var tm := {}  # = HechosPersonajes._veto: título de cada moción de veto
+			for mo in mos:
+				tm[String(mo["id"])] = String(mo["titulo"])
+			if o != null and bool(o.call("configurar", cf, ag, am, tm)):
+				_nat = o
+				_compartido.push_front([cf, ag, am, mos, o])
+				_compartido.resize(mini(_compartido.size(), 2))  # el de las reproducciones y el del último motor con leyes propias
+	if _nat != null and int(_nat.get_meta("motor", 0)) != p.get_instance_id():
+		_nat.call("reiniciar")
+		_nat.set_meta("motor", p.get_instance_id())
 	return _nat
 
 

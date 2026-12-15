@@ -34,6 +34,7 @@ var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta
 var d_ev := PackedStringArray()
 var d_fmin := PackedFloat64Array()
 var d_meta := PackedStringArray()
+var ids_disp: Dictionary = {}  # caché de MotorMazo.ids_con_disponibilidad: clave -> valor -> [ids, ids sin las cartas reales]
 var fichas: Dictionary = {}  # id -> ficha compilada de la carta (FichasCartas): se comparte entre partidas como el resto de los índices
 
 
@@ -127,6 +128,29 @@ func _precalcular_disp(c: Dictionary, id: String, icat: int) -> void:
 	d_ev.append(String(ev) if ev != null else "")
 	d_fmin.append(float(fmin) if fmin != null else 0.0)
 	d_meta.append(String(meta) if meta != null else "")
+
+
+func ids_con(clave_disp: String, valor: Variant, solo_no_reales: bool) -> Array[String]:
+	## = MotorMazo.ids_con_disponibilidad: ids de las cartas ligadas a esa condición (sin las reales si `solo_no_reales`), en el orden
+	## del catálogo. Se arma una vez por condición: los índices no cambian y se comparten entre partidas.
+	var vk := clave(valor)
+	var por_v: Dictionary = ids_disp.get(clave_disp, _NADA_D)
+	var hecho: Variant = por_v.get(vk)  # [ids, ids sin las reales]
+	if hecho == null:
+		var todos: Array[String] = []
+		var nr: Array[String] = []
+		for c in disp.get(clave_disp, _NADA_D).get(vk, []):
+			todos.append(String(c["id"]))
+			if not (bool(es_real[String(c["id"])]) if es_real.has(String(c["id"])) else tipo_real(c)):  # = MotorCartas.es_real
+				nr.append(String(c["id"]))
+		if not ids_disp.has(clave_disp):
+			ids_disp[clave_disp] = {}
+		hecho = [todos, nr]
+		ids_disp[clave_disp][vk] = hecho
+	return (hecho[1] if solo_no_reales else hecho[0]).duplicate()
+
+
+const _NADA_D := {}
 
 
 func que_abren(prop_id: String, catalogo: Array) -> Array[String]:

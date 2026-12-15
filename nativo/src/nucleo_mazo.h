@@ -7,11 +7,13 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <godot_cpp/classes/object.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/variant/array.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/string_name.hpp>
@@ -36,6 +38,11 @@ class NucleoMazo : public RefCounted {
 	bool listo = false;
 	// Índices del catálogo (IndicesCartas), por posición v de los arreglos d_*
 	std::vector<Dictionary> dcart;
+	struct PorPuntero { // carta del catálogo (por la identidad de su diccionario) -> posición de su id en la tabla
+		int32_t v = -1; // = buscar(carta["id"])
+		bool propia = false; // dcart[v] es esta misma carta (= is_same): su disponibilidad es la precalculada
+	};
+	std::unordered_map<const void *, PorPuntero> pv;
 	std::vector<int32_t> dk, drara;
 	std::vector<uint8_t> esr; // IndicesCartas.es_real del id de esa posición
 	std::vector<uint8_t> crea; // leyes › empresas_estado › propiedad › cartas_crean tiene el id
@@ -74,11 +81,14 @@ class NucleoMazo : public RefCounted {
 
 	StringName sn_mano, sn_mazo, sn_descarte, sn_ejec, sn_extra, sn_ind, sn_eventos, sn_metas, sn_gabinete, sn_etapa, sn_turno, sn_dpt;
 	StringName sn_dias_carrera, sn_semilla, sn_ciclo;
-	StringName sn_circula, sn_anio, sn_disponible, sn_es_real, sn_reponer, sn_repetida, sn_gasto, sn_rng, sn_randi_range;
+	StringName sn_circula, sn_anio, sn_disponible, sn_es_real, sn_reponer, sn_repetida, sn_gasto, sn_rng, sn_randi_range, sn_pid;
 	Variant k_id, k_mano_rec, k_sem, k_fiscal, k_vacio_dict, k_reales_en_mazo, k_efectos, k_ind, k_delta;
 	String s_gobierno, s_oposicion, s_sem, s_fiscal;
 
 	int buscar(const String &id) const;
+	const PorPuntero *de_carta(const Dictionary &carta) const;
+	uint64_t ult_e = 0; // estado (instancia) de la última llamada
+	void de_motor(Ctx &c);
 	void preparar(Ctx &c);
 	uint8_t clase(Ctx &c, int k);
 	bool rara(Ctx &c, int r);
@@ -101,6 +111,9 @@ public:
 	NucleoMazo();
 	int64_t version() const;
 	bool configurar(Object *ix, const Dictionary &p_por_id, const Dictionary &lm, const Dictionary &sc, const Dictionary &p_crean);
+	void usar(Object *e, const Dictionary &p_por_id);
+	Array incorporar(Object *e, Object *cb, const Array &ids);
+	Variant por_hecho(Object *e, Object *cb, const PackedByteArray &ok);
 	int64_t robar(Object *e, Object *cb, int64_t n, int64_t n_catalogo);
 	int64_t refiltrar(Object *e, Object *cb, int64_t n_catalogo);
 	void descartar(Object *e);

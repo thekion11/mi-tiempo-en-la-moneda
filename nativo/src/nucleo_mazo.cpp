@@ -15,7 +15,7 @@
 using namespace godot;
 using namespace nucleo;
 
-static const int64_t VERSION_MAZO = 2; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
+static const int64_t VERSION_MAZO = 3; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
 static const int64_t SIN_LIM = -(int64_t(1) << 62); // robar/refiltrar no fijaron MotorMazo._rec_lim (= sim/mazo_nativo.gd › SIN_LIM)
 
 // Letras (char32, terminadas en 0) de un String sin pasar por la interfaz del motor: String de Godot es un único puntero (CowData)
@@ -42,6 +42,9 @@ static inline uint64_t hash_letras(const char32_t *p) {
 void NucleoMazo::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("version"), &NucleoMazo::version);
 	ClassDB::bind_method(D_METHOD("configurar", "ix", "por_id", "lm", "sc", "crean"), &NucleoMazo::configurar);
+	ClassDB::bind_method(D_METHOD("usar", "e", "por_id"), &NucleoMazo::usar);
+	ClassDB::bind_method(D_METHOD("incorporar", "e", "cb", "ids"), &NucleoMazo::incorporar);
+	ClassDB::bind_method(D_METHOD("por_hecho", "e", "cb", "ok"), &NucleoMazo::por_hecho);
 	ClassDB::bind_method(D_METHOD("robar", "e", "cb", "n", "n_catalogo"), &NucleoMazo::robar);
 	ClassDB::bind_method(D_METHOD("refiltrar", "e", "cb", "n_catalogo"), &NucleoMazo::refiltrar);
 	ClassDB::bind_method(D_METHOD("descartar", "e"), &NucleoMazo::descartar);
@@ -72,6 +75,7 @@ NucleoMazo::NucleoMazo() {
 	sn_repetida = StringName("repetida");
 	sn_gasto = StringName("gasto");
 	sn_rng = StringName("rng");
+	sn_pid = StringName("_pid");
 	sn_randi_range = StringName("randi_range");
 	k_id = String("id");
 	k_mano_rec = String("mano_rec");
@@ -224,7 +228,17 @@ bool NucleoMazo::configurar(Object *ix, const Dictionary &p_por_id, const Dictio
 			crea[v] = 1;
 		}
 	}
+	pv.clear(); // cartas del catálogo por la identidad de su diccionario (dcart las mantiene vivas)
+	pv.reserve(n * 2);
+	for (int64_t v = 0; v < n; v++) {
+		Variant idv = dcart[v].get(k_id, Variant());
+		PorPuntero pp;
+		pp.v = idv.get_type() == Variant::STRING ? buscar(idv) : -1;
+		pp.propia = pp.v == v;
+		pv[*reinterpret_cast<void *const *>(dcart[v]._native_ptr())] = pp;
+	}
 	por_id = p_por_id;
+	ult_e = 0;
 	crean = p_crean;
 	lm_d = lm;
 	configurar_reponer(ix);
@@ -244,6 +258,30 @@ bool NucleoMazo::configurar(Object *ix, const Dictionary &p_por_id, const Dictio
 	danio = 0;
 	listo = true;
 	return true;
+}
+
+void NucleoMazo::de_motor(Ctx &c) {
+	// Un núcleo configurado se comparte entre los motores con los mismos índices y leyes (sim/mazo_nativo.gd): si la llamada es de otro
+	// estado, las cachés de disponibilidad se rehacen y las cartas por id son las de ese motor (MazoNativo._pid).
+	uint64_t id = c.e->get_instance_id();
+	if (id == ult_e) {
+		return;
+	}
+	ult_e = id;
+	disp_inval = true;
+	dturno = -1;
+	Variant p = c.cb->get(sn_pid);
+	if (p.get_type() == Variant::DICTIONARY) {
+		por_id = p;
+	}
+}
+
+void NucleoMazo::usar(Object *e, const Dictionary &p_por_id) {
+	// El motor de `e` usa ahora estas cartas por id (MotorTurno._cartas_por_id cambió): las cachés de disponibilidad se rehacen.
+	ult_e = e != nullptr ? e->get_instance_id() : 0;
+	por_id = p_por_id;
+	disp_inval = true;
+	dturno = -1;
 }
 
 void NucleoMazo::preparar(Ctx &c) {
@@ -327,8 +365,18 @@ bool NucleoMazo::disp(Ctx &c, const Dictionary &carta) {
 	return disp_v(c, v);
 }
 
+const NucleoMazo::PorPuntero *NucleoMazo::de_carta(const Dictionary &carta) const {
+	// Una carta del catálogo se reconoce por la identidad de su diccionario, sin leer su id ni buscarlo (null si no es del catálogo).
+	auto it = pv.find(*reinterpret_cast<void *const *>(carta._native_ptr()));
+	return it == pv.end() ? nullptr : &it->second;
+}
+
 bool NucleoMazo::es_real(Ctx &c, const Dictionary &carta) {
 	// = MotorCartas.es_real (IndicesCartas.es_real por id; una carta suelta se revisa en GDScript)
+	const PorPuntero *pp = de_carta(carta);
+	if (pp != nullptr && pp->v >= 0) {
+		return esr[pp->v] != 0;
+	}
 	Variant idv = carta.get(k_id, Variant());
 	int v = idv.get_type() == Variant::STRING ? buscar(idv) : -1;
 	if (v < 0) {
@@ -550,6 +598,7 @@ int64_t NucleoMazo::robar(Object *e, Object *cb, int64_t n, int64_t n_catalogo) 
 	Ctx c;
 	c.e = e;
 	c.cb = cb;
+	de_motor(c);
 	Array mano = e->get(sn_mano);
 	if (mano.size() >= n) { // = _asegurar_disenadas_m
 		int64_t n_dis = 0;
@@ -577,6 +626,7 @@ int64_t NucleoMazo::refiltrar(Object *e, Object *cb, int64_t n_catalogo) {
 	Ctx c;
 	c.e = e;
 	c.cb = cb;
+	de_motor(c);
 	preparar(c);
 	Array mano = e->get(sn_mano);
 	Array descarte = e->get(sn_descarte);
@@ -584,9 +634,15 @@ int64_t NucleoMazo::refiltrar(Object *e, Object *cb, int64_t n_catalogo) {
 	bool cae = false;
 	for (int64_t i = 0; i < mano.size(); i++) {
 		Dictionary cc = mano[i];
-		Variant idv = cc.get(k_id, Variant());
-		int v = idv.get_type() == Variant::STRING ? buscar(idv) : -1;
-		bool ok = (v < 0 || !mismo(cc, dcart[v])) ? disp(c, cc) : disp_v(c, v);
+		const PorPuntero *pp = de_carta(cc);
+		bool ok;
+		if (pp != nullptr && pp->propia) {
+			ok = disp_v(c, pp->v);
+		} else {
+			Variant idv = cc.get(k_id, Variant());
+			int v = idv.get_type() == Variant::STRING ? buscar(idv) : -1;
+			ok = (v < 0 || !mismo(cc, dcart[v])) ? disp(c, cc) : disp_v(c, v);
+		}
 		if (ok) {
 			if (cae) {
 				quedan.append(cc);
@@ -666,6 +722,7 @@ bool NucleoMazo::disponible(Object *e, Object *cb, const Dictionary &carta) {
 	Ctx c;
 	c.e = e;
 	c.cb = cb;
+	de_motor(c);
 	preparar(c);
 	return disp(c, carta);
 }

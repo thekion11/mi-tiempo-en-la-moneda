@@ -247,3 +247,83 @@ bool NucleoMazo::reponer(Ctx &c) {
 	}
 	return !lista.empty();
 }
+
+Array NucleoMazo::incorporar(Object *e, Object *cb, const Array &ids) {
+	// = MotorMazo.incorporar (_preparar_disp + _incorporar): las cartas disponibles de `ids` que no están en la mano ni fueron
+	// ejecutadas pasan al tope del mazo. Devuelve las que entraron.
+	Ctx c;
+	c.e = e;
+	c.cb = cb;
+	de_motor(c);
+	Array nuevas;
+	if (ids.is_empty()) {
+		return nuevas;
+	}
+	preparar(c);
+	Dictionary ej = e->get(sn_ejec);
+	Array mano = e->get(sn_mano);
+	Array mazo = e->get(sn_mazo);
+	Array descarte = e->get(sn_descarte);
+	for (int64_t i = 0; i < ids.size(); i++) {
+		String sid = ids[i];
+		Variant cv = por_id.get(sid, Variant());
+		if (cv.get_type() != Variant::DICTIONARY || ej.has(sid)) { // = not por_id.has(sid) or ejecutadas.has(sid)
+			continue;
+		}
+		Dictionary carta = cv;
+		int v = buscar(sid);
+		bool ok = (v < 0 || !mismo_d(carta, dcart[v])) ? disp(c, carta) : disp_v(c, v);
+		if (!ok) {
+			continue;
+		}
+		bool en_mano = false;
+		for (int64_t j = 0; j < mano.size(); j++) {
+			if (Dictionary(mano[j]).get(k_id, Variant()) == Variant(sid)) {
+				en_mano = true;
+				break;
+			}
+		}
+		if (en_mano) {
+			continue;
+		}
+		mazo.erase(sid);
+		descarte.erase(sid);
+		mazo.append(sid);
+		nuevas.append(sid);
+	}
+	return nuevas;
+}
+
+Variant NucleoMazo::por_hecho(Object *e, Object *cb, const PackedByteArray &ok) {
+	// = la búsqueda de MazoAuxiliar.por_hecho: desde el tope del mazo, la primera carta disponible cuya categoría (índice en
+	// IndicesCartas.cats) responde al hecho. "" si no hay; null si antes aparece una carta fuera del índice (la busca GDScript).
+	Ctx c;
+	c.e = e;
+	c.cb = cb;
+	de_motor(c);
+	preparar(c);
+	Array mazo = e->get(sn_mazo);
+	for (int64_t i = mazo.size() - 1; i >= 0; i--) {
+		String cid = mazo[i];
+		int v = buscar(cid);
+		if (v >= 0) {
+			int ic = kcat[dk[v]]; // = info[cid] >> 1
+			if (ic < 0 || ic >= ok.size() || ok[ic] == 0) {
+				continue;
+			}
+		}
+		Variant cv = por_id.get(cid, Variant());
+		if (cv.get_type() != Variant::DICTIONARY) {
+			continue;
+		}
+		if (v < 0) { // fuera del índice: su categoría puede no estar en IndicesCartas.cats
+			return Variant();
+		}
+		Dictionary carta = cv;
+		bool okd = mismo_d(carta, dcart[v]) ? disp_v(c, v) : disp(c, carta);
+		if (okd) {
+			return cid;
+		}
+	}
+	return String();
+}

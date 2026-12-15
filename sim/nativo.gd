@@ -7,7 +7,7 @@ extends RefCounted
 ## código espera (un binario viejo se ignora) y no se pidió la ruta GDScript (variable de entorno SIM_SIN_NATIVO=1, o
 ## `Nativo.forzar_gdscript = true` en las pruebas que comparan las dos rutas).
 
-const VERSIONES := {"NucleoPrensa": 1, "NucleoTendencia": 1, "NucleoMazo": 2, "NucleoRegiones": 1, "NucleoEventos": 1, "NucleoPersonajes": 1, "NucleoVoz": 1, "NucleoEconomia": 1, "NucleoExterior": 1}  ## versión de cada clase nativa que este código sabe llamar (la misma que su VERSION_* en C++)
+const VERSIONES := {"NucleoPrensa": 1, "NucleoTendencia": 1, "NucleoMazo": 3, "NucleoRegiones": 1, "NucleoEventos": 1, "NucleoPersonajes": 2, "NucleoVoz": 1, "NucleoEconomia": 1, "NucleoExterior": 1}  ## versión de cada clase nativa que este código sabe llamar (la misma que su VERSION_* en C++)
 
 static var forzar_gdscript := false  ## pruebas: true = usar siempre la ruta GDScript (se lee al crear cada motor)
 static var _hay := {}

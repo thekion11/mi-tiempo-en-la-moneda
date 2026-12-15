@@ -14,13 +14,21 @@ func por_hecho(mz: MotorMazo, _m: MotorTurno, evt: Dictionary) -> String:
 	var cats: Array = _cats_hecho(cfg, eid)
 	if cats.is_empty():
 		return ""
-	mz._preparar_disp(_m, _m.estado)
 	var elegida := ""
 	var mazo := _m.estado.mazo
 	var por_id := _m._cartas_por_id
 	var ix := _m.indices
 	var info: Dictionary = ix.info if por_id.size() == ix.n else {}  # sin cartas sueltas, la categoría de cada carta del catálogo sale del índice
 	var ok := _cats_ok(ix, eid, cats)
+	if not info.is_empty() and mz.nativo_listo(_m):  # la misma búsqueda en C++ (NucleoMazo); null: hay una carta fuera del índice
+		var r: Variant = mz._nv.nat.por_hecho(_m.estado, mz._nv, ok)
+		if r != null:
+			if String(r) == "" or int(cfg.get("max_por_evento", 1)) <= 0:
+				return ""
+			mz.incorporar([String(r)])
+			_m.estado.registrar_accion("carta_por_hecho", {"evento": eid, "titulo_evento": String(evt.get("titulo", "")), "carta": String(r), "titulo": String(_m._cartas_por_id[String(r)]["titulo"])}, true)
+			return String(r)
+	mz._preparar_disp(_m, _m.estado)
 	for i in range(mazo.size() - 1, -1, -1):  # el tope del mazo es el final del arreglo
 		var cid := mazo[i]
 		var inf: Variant = info.get(cid)

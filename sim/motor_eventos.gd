@@ -295,7 +295,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	var rapida := _bono_rapidez(evt, evento_id, idx, ahora)  # §DT-3: crisis resuelta a tiempo (y con ingenio) rinde más
 	_m.estado.decisiones[evento_id] = idx
 	_m.estado.registrar_entrada("decision", {"evento": evento_id, "idx": idx})
-	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal})
+	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal}, true)
 	var renuncia := _m.gabinete.revisar_renuncia(String(evt["actor"]["id"])) if evt.has("actor") else {}
 	return {"ok": true, "renuncia": renuncia, "efectos": op["efectos"] + exito, "salio_mal": salio_mal, "efectos_riesgo": op.get("riesgo", {}).get("efectos", op.get("congreso", {}).get("derrota", [])) if salio_mal else [], "futuro": futuro, "congreso": op.has("congreso"), "rapida": rapida}
 

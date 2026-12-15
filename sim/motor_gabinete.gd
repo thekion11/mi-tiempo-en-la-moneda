@@ -21,11 +21,32 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+static var _defecto: Array = []  # los dos últimos [sección gabinete, ministros del catálogo (los mismos diccionarios, en orden), ejes del partido, resultado]
+
+
 func por_defecto() -> Array[String]:
 	## Gabinete inicial determinista: el relleno automático equilibrado sobre un gabinete vacío (con tamaño 25, todos los ministerios).
+	## Solo depende de los datos y de los ejes del partido: calcularlo cuesta ~2 ms y se reutiliza entre motores con los mismos datos.
+	var _m: MotorTurno = _ref.get_ref()
+	var mins := _m.catalogo_ministros.values()
+	var ejes := [_m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0)]
 	var res: Array[String] = []
+	for c in _defecto:
+		if is_same(c[0], _cfg()) and c[2] == ejes and (c[1] as Array).size() == mins.size():
+			var igual := true
+			for i in range(mins.size()):
+				if not is_same(c[1][i], mins[i]):
+					igual = false
+					break
+			if igual:
+				_defecto.erase(c)
+				_defecto.push_front(c)  # el más reciente adelante
+				res.assign(c[3])
+				return res
 	for n in rellenar([], ""):
 		res.append(String(n["id"]))
+	_defecto.push_front([_cfg(), mins, ejes, res.duplicate()])
+	_defecto.resize(mini(_defecto.size(), 2))  # el de las reproducciones (leyes compartidas) y el del último motor con leyes propias
 	return res
 
 
@@ -357,7 +378,7 @@ func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
 	for evt in _m.catalogo_eventos:  # el nuevo ministro empieza sin historia contigo
 		if evt.has("actor") and String(evt["actor"]["id"]) == actor_id:
 			_m.estado.decisiones.erase(String(evt["id"]))
-	_m.estado.registrar_accion("renuncia", {"ministro": actual, "nuevo": mejor})
+	_m.estado.registrar_accion("renuncia", {"ministro": actual, "nuevo": mejor}, true)
 	return {"ministro": String(_m.catalogo_ministros[actual]["alias"]), "nuevo": String(_m.catalogo_ministros[mejor]["alias"])}
 
 
@@ -410,6 +431,6 @@ func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
 			var esc: Dictionary = _m.catalogo_leyes["escandalo"]
 			_m.fx.delta_aprobacion(-float(esc["penal_aprobacion"]), "")
 			_m.fx.sumar_ind("capital", -float(esc["penal_capital"]))
-			_m.estado.registrar_accion("escandalo_ministro", {"ministro": ministro_id})
+			_m.estado.registrar_accion("escandalo_ministro", {"ministro": ministro_id}, true)
 	return res
 

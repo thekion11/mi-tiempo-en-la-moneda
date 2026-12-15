@@ -382,6 +382,10 @@ func incorporar(ids: Array) -> Array[String]:
 		var vacio: Array[String] = []
 		return vacio
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	if nativo_listo(_m):  # ruta nativa (sim/mazo_nativo.gd): mismo resultado, en C++
+		var r: Array[String] = []
+		r.assign(_nv.nat.incorporar(_m.estado, _nv, ids))
+		return r
 	_preparar_disp(_m, _m.estado)  # incorporar no cambia la disponibilidad: se lee una vez (§EX)
 	return _incorporar(_m, ids)
 
@@ -408,6 +412,13 @@ func _incorporar(_m: MotorTurno, ids: Array) -> Array[String]:  # incorporar con
 	return nuevas
 
 
+func nativo_listo(_m: MotorTurno) -> bool:
+	## ¿Va el mazo de este motor por la ruta nativa? (con las secciones de leyes al día)
+	if not is_same(_m.catalogo_leyes, _cl):
+		_secciones(_m)
+	return _nv.listo(self, _m)
+
+
 func por_hecho(evt: Dictionary) -> String:
 	## §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho sube al tope
 	## (MazoAuxiliar). Devuelve el id de la carta ("" si no hay).
@@ -420,11 +431,7 @@ var _aux := MazoAuxiliar.new()  # por_hecho (con sus cachés) y reposicion, sin 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:
 	## Cartas ligadas a una condición (evento, año...): índice precalculado con los datos (antes recorría las ~2.000 cartas por cada evento).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var res: Array[String] = []
-	for c in _m.indices.disp.get(clave, {}).get(IndicesCartas.clave(valor), []):
-		if not (solo_no_reales and _m.cartas.es_real(c)):
-			res.append(String(c["id"]))
-	return res
+	return _m.indices.ids_con(clave, valor, solo_no_reales)
 
 
 func reposicion() -> Array[String]:

@@ -10,7 +10,7 @@
 using namespace godot;
 using namespace nucleo;
 
-static const int64_t VERSION_PERSONAJES = 1; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
+static const int64_t VERSION_PERSONAJES = 2; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
 
 enum Accion { A_CARTA, A_DELEGACION_ANULADA, A_ESCANDALO_MINISTRO, A_PRESUPUESTO_INCIDENTE, A_VOTACION, A_VETO, A_CONSULTA,
 	A_PRESUPUESTO_ASIGNADO, A_RENUNCIA, A_REMOCION_MINISTRO, A_ASESOR_DESPEDIDO, A_N };
@@ -20,6 +20,7 @@ static const char *NOMBRE_A[A_N] = { "carta", "delegacion_anulada", "escandalo_m
 void NucleoPersonajes::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("version"), &NucleoPersonajes::version);
 	ClassDB::bind_method(D_METHOD("configurar", "cfg", "agendas", "ampliado", "titulos_mocion"), &NucleoPersonajes::configurar);
+	ClassDB::bind_method(D_METHOD("reiniciar"), &NucleoPersonajes::reiniciar);
 	ClassDB::bind_method(D_METHOD("pase", "todos", "elenco", "k", "par", "crisis", "sin_caja", "acum", "sem", "cartas", "prof"), &NucleoPersonajes::pase);
 	ClassDB::bind_method(D_METHOD("leer", "mt", "reg", "todos", "tocados", "sem", "gabinete", "ministros", "cartas", "prof", "gab", "arcos"),
 			&NucleoPersonajes::leer);
@@ -116,6 +117,14 @@ int NucleoPersonajes::tipo_de(const Variant &t) {
 int NucleoPersonajes::rasgo_de(const Variant &r) const {
 	Variant c = cod_rasgo.get(r, Variant());
 	return c.get_type() == Variant::NIL ? (int)vec.size() - 1 : (int)(int64_t)c;
+}
+
+void NucleoPersonajes::reiniciar() {
+	// El núcleo configurado pasa a otro motor (sim/personajes_nativo.gd lo comparte entre motores con la misma configuración): se
+	// olvidan los titulares por gabinete y quién es de hacienda, que se volvieron a preguntar a ese motor.
+	gab_tit = Array();
+	tit = Dictionary();
+	hacienda = Dictionary();
 }
 
 bool NucleoPersonajes::configurar(const Dictionary &cfg, const Dictionary &p_agendas, const Array &ampliado, const Dictionary &p_titulos) {

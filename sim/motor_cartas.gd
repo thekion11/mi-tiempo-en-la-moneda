@@ -232,7 +232,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 		res["prob_fallo"] = d["prob_fallo"]
 		res["anulada"] = d["anulada"]
 		if bool(d["anulada"]):
-			_m.estado.registrar_accion("delegacion_anulada", {"carta": carta["id"], "ministro": ministro_id})
+			_m.estado.registrar_accion("delegacion_anulada", {"carta": carta["id"], "ministro": ministro_id}, true)
 			return res
 	else:
 		var tid := ministro_id if ministro_id != "" or _m.estado.etapa != "gobierno" else _m.gabinete.titular(cat)  # ministro elegido o titular de su área (§EX)
@@ -249,7 +249,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 				var esc: Dictionary = _m.catalogo_leyes["escandalo"]
 				_m.fx.delta_aprobacion(-float(esc["penal_aprobacion"]), "")
 				_m.fx.sumar_ind("capital", -float(esc["penal_capital"]))
-				_m.estado.registrar_accion("escandalo_ministro", {"ministro": tid})
+				_m.estado.registrar_accion("escandalo_ministro", {"ministro": tid}, true)
 	if f[FichasCartas.UNICA]:
 		_m.estado.cartas_ejecutadas[f[FichasCartas.ID]] = true
 	var ley: Variant = f[FichasCartas.LEY]

@@ -17,8 +17,13 @@ var _ix: IndicesCartas = null
 var _pid: Dictionary = {}
 
 
+static var _compartido: Array = []  # los dos últimos [índices, leyes › mano, sin_caja, cartas que crean empresas, NucleoMazo configurado con ellos]
+
+
 func listo(mz: MotorMazo, _m: MotorTurno) -> bool:
-	## ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices)
+	## ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices).
+	## Compilar los índices cuesta ~2 ms: el núcleo configurado se comparte entre los motores con los mismos índices y secciones de leyes
+	## (las reproducciones de guardados), y cada llamada le dice de qué estado es (NucleoMazo rehace sus cachés al cambiar de motor).
 	if not _visto:
 		_visto = true
 		nat = Nativo.crear("NucleoMazo")
@@ -30,9 +35,19 @@ func listo(mz: MotorMazo, _m: MotorTurno) -> bool:
 		_cl = _m.catalogo_leyes
 		_ix = _m.indices
 		_pid = _m._cartas_por_id
-		if not bool(nat.configurar(_ix, _pid, mz._lm, mz._sc, mz._crean)):
+		for c in _compartido:
+			if is_same(c[0], _ix) and is_same(c[1], mz._lm) and is_same(c[2], mz._sc) and is_same(c[3], mz._crean):
+				nat = c[4]
+				nat.usar(_m.estado, _pid)
+				_compartido.erase(c)
+				_compartido.push_front(c)  # el más reciente adelante
+				return true
+		nat = Nativo.crear("NucleoMazo")  # uno nuevo: el compartido puede estar en uso por otro motor
+		if nat == null or not bool(nat.configurar(_ix, _pid, mz._lm, mz._sc, mz._crean)):
 			nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
 			return false
+		_compartido.push_front([_ix, mz._lm, mz._sc, mz._crean, nat])
+		_compartido.resize(mini(_compartido.size(), 2))  # el de las reproducciones y el del último motor con leyes propias
 	return true
 
 
