@@ -14,7 +14,9 @@ const RUTA_ENTORNO := "res://data/figuras_entorno.json"
 
 static var _ampliado: Array = []
 static var _ampliado_leido := false
-static var _ampliado_id: Dictionary = {}  # id -> primer personaje de ampliado() con ese id (se arma al leer el archivo)
+static var _ampliado_id: Dictionary = {}  # id -> primer personaje de ampliado() con ese id
+static var _ampliado_id_de: Array = []  # lista (y su tamaño) con que se armó _ampliado_id
+static var _ampliado_id_n := -1
 static var _otros: Dictionary = {}  # id -> [personaje, cfg, ficha]: ficha de _otro, compartida entre motores mientras sean los mismos datos
 static var _entorno: Dictionary = {}  # id -> figura de data/figuras_entorno.json
 static var _entorno_leido := false
@@ -34,8 +36,6 @@ static func ampliado() -> Array:
 				for p in d["personajes"]:
 					if p is Dictionary and String(p.get("id", "")) != "":
 						_ampliado.append(p)
-						if not _ampliado_id.has(String(p["id"])):
-							_ampliado_id[String(p["id"])] = p
 	return _ampliado
 
 
@@ -79,7 +79,14 @@ static func a_cien(eco: float) -> float:
 
 
 static func _de_ampliado(id: String) -> Dictionary:
-	ampliado()  # índice por id (el primero con ese id, como el recorrido en orden que reemplaza)
+	var a := ampliado()
+	if not is_same(a, _ampliado_id_de) or a.size() != _ampliado_id_n:  # índice por id (el primero con ese id, como el recorrido en orden que reemplaza), rehecho si cambia la lista
+		_ampliado_id = {}
+		_ampliado_id_de = a
+		_ampliado_id_n = a.size()
+		for p in a:
+			if not _ampliado_id.has(String(p["id"])):
+				_ampliado_id[String(p["id"])] = p
 	return _ampliado_id.get(id, {})
 
 
