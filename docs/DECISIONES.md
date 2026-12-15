@@ -1532,3 +1532,11 @@ Mismo encargo del dueño que §R10-CPP («Reescribir en C++», 15-dic-2026; «al
   trato de las cartas, relación de partida y deriva de cada autoridad, cuentas de los efectos). Lo que toca otros módulos (salidas, abrir un
   arco, aplicar aprobación y cohesión, delegados, declaraciones) sigue en GDScript, y la ruta GDScript queda intacta. Instrucciones por
   semana 8,99 M → 8,40 M (−6,7 %; −15,5 % frente a todo en GDScript). Detalle en `docs/RENDIMIENTO.md › Ronda 10: personajes y voces`.
+- **Economía y tensiones con los vecinos en C++** (rama `r10-leyes`, 15-dic-2026; mismo encargo, «Reescribir en C++»): `NucleoEconomia` (paso
+  semanal de los indicadores económicos) y `NucleoExterior` (deriva de las tensiones y su costo), con el patrón de `docs/NATIVO.md`; −2,5 % de instrucciones por
+  semana sobre `r10-cpp` (8,98 → 8,75 M). Resultado idéntico: `test_nativo` compara `estado.economia` y `extra.exterior` byte a byte cada
+  semana; oro y determinismo sin regenerar, con y sin `SIM_SIN_NATIVO=1`. Se probó y se descartó portar la aprobación regional (más lenta por
+  el costo de cada cruce). **CI:** `test_rendimiento` (tope 1,4 ms, sin cambiar) pasa del trabajo «pruebas» (ruta GDScript) al trabajo
+  «nativo» (con la extensión compilada, bloqueante): el tope se mide con lo que corre quien instala el juego; las demás pruebas de «pruebas»
+  siguen probando la ruta GDScript.
+

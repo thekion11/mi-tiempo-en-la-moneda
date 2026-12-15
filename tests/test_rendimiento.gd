@@ -79,6 +79,7 @@ func _init() -> void:
 	var t_peor: float = turnos_ms.max() if not turnos_ms.is_empty() else 0.0
 	var c_peor: float = cargas_ms.max() if not cargas_ms.is_empty() else 0.0
 	var r_peor: float = repro_ms.max() if not repro_ms.is_empty() else 0.0
+	print("ruta nativa: ", "sí" if Nativo.disponible("NucleoPrensa") else "no (SIM_SIN_NATIVO=1 o sin binario: ruta GDScript)")
 	print("%d partidas largas · turno medio %.2f ms, peor %.2f ms · cargar un guardado: medio %.0f ms, peor %.0f ms · reproducir el historial (sin instantánea), peor %.0f ms" % [turnos_ms.size(), t_media, t_peor, c_media, c_peor, r_peor])
 	_check(r_peor < TOPE_REPRODUCIR_MS, "reproducir el historial < %.0f ms (%.0f)" % [TOPE_REPRODUCIR_MS, r_peor])
 	_check(t_media < TOPE_TURNO_MS, "turno medio < %.1f ms (%.2f)" % [TOPE_TURNO_MS, t_media])

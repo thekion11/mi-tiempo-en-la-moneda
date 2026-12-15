@@ -22,6 +22,10 @@ plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 | Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
 | Mazo y mano + aprobación regional (`NucleoMazo`, `NucleoRegiones`; rama `r10-cartas`), instrucciones por semana, callgrind | 9,01 M (con prensa y tendencia en C++) | 8,62 M | **−4,3 %** (−0,39 M) |
 | Eventos de la semana por semana (`eventos.procesar_semana()`, editor, instrumentado; tercer núcleo `NucleoEventos`, rama `r10-eventos`) | ~336–357 µs | ~292–312 µs | −12 % |
+| Economía y tensiones con los vecinos en C++ (`NucleoEconomia`, `NucleoExterior`; rama `r10-leyes`): instrucciones por semana, callgrind, mismas 3 partidas | 9,94 M | 8,98 M (`r10-cpp`) → 8,75 M | −0,23 M (−2,5 %) |
+| Economía por semana (`economia.amanecer()`, editor, perfil instrumentado) | ~45 µs | ~23,5 µs | −48 % |
+| Tensiones con los vecinos por semana (`exterior.amanecer()`, ídem) | ~46,5 µs | ~29,7 µs | −36 % |
+| `test_rendimiento`, turno medio, `r10-cpp` y `r10-leyes`, ambos con la extensión (3 corridas alternadas) | 2,10–2,15 ms (`r10-cpp`) | 1,91–2,10 ms | ~−5 % (ruido ±5 %) |
 
 Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
 `NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
@@ -34,7 +38,7 @@ con GDScript, la misma proporción daría ≈1,37, apenas bajo el tope de 1,4; e
 «nativo» informa la cifra con la extensión). Portar un módulo de ~60 ahorra lo que pesa ese módulo; para bajar de 1 ms hay que portar la mayor parte de `sim/` y mantener
 el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué portar un módulo no basta`). Siguientes candidatos, en orden, en
 `docs/NATIVO.md › Próximos candidatos`. En la plantilla *release* la reproducción completa de 12 partidas varió ±5 % entre corridas (1,73 a
-1,88 ms por semana con y sin la extensión), más que lo que ahorra la prensa (~0,11 ms): para comparar, usar callgrind o la medición por parte.
+1,88 ms por semana con y sin la extensión), más que lo que ahorra la prensa (~0,11 ms): para comparar, usar callgrind o la medición por parte. **Desde `r10-leyes`, `test_rendimiento` corre en el trabajo «nativo» (con la extensión, bloqueante) y ya no en «pruebas».**
 
 **Cartas (rama `r10-cartas`).** Antes de portar se midió con callgrind envolviendo cada función de GDScript en un llamado nativo
 (instrucciones exactas por función, sin el ruido del reloj): jugar una carta cuesta ~415 mil instrucciones (~4,5 cartas y ~1,86 M por
@@ -86,6 +90,30 @@ Próximos candidatos` (líneas de los eventos).
 
 `test_rendimiento` en este equipo, mientras otros agentes compilaban: base 2,04 y 2,25 ms; con los eventos en C++ 2,36 y 2,14 ms. Con
 esa carga la variación entre corridas (±10 %) es mayor que lo que ahorra el puerto (~2,5 % de instrucciones): para comparar vale callgrind.
+### Reparto de la semana fuera de cartas, eventos, prensa, redes y personajes (agente «leyes», rama `r10-leyes`)
+
+Perfil instrumentado (12 partidas reproducidas, 2.405 semanas, editor, con prensa y tendencia nativas; cada cifra incluye lo que llama y
+el costo de la medición, ±15 % por la carga del equipo). Las partes de los otros tres agentes (cartas jugadas ~360, eventos ~310,
+personajes ~190, voces ~85 µs) no se repiten aquí.
+
+| Parte (µs por semana) | GDScript | Qué se hizo |
+|---|---|---|
+| Proyectos de ley que se votan (`cartas.resolver_proyectos`) | ~61 | No: la mayor parte es ejecutar los efectos de la carta aprobada (cartas); `MotorLegal.votar` ~19 y arma el diccionario que leen otros |
+| Empresas del Estado (`empresas.amanecer`) | ~47–53 | No: repartido en cuatro clases (ver `docs/NATIVO.md › Próximos candidatos`) |
+| Aprobación regional (`regiones.aplicar_delta`, ~11 llamadas) | ~45–51 | Se portó y se descartó: más lento (~65) por el costo de cada cruce (`docs/NATIVO.md`) |
+| Economía (`economia.amanecer`) | ~45 | **C++** (`NucleoEconomia`): ~23,5 |
+| Tensiones con los vecinos (`exterior.amanecer`) + cumbres | ~41–46 + 15 | **C++** el recorrido de tensiones (`NucleoExterior`): ~30 |
+| Dinámica del amanecer (ancla, luna de miel, `regiones.revertir`, regeneraciones) | ~43 | No: son llamadas a `fx` (efectos), que siguen en GDScript |
+| Jefes de instituciones (`autoridades.amanecer`) | ~42 | Lector del registro con agendas del elenco: con personajes |
+| Obras (`obras.avanzar`) | ~41 | No: el costo está en las obras que terminan (efectos, metas, líneas de Metro); el avance de cada obra es barato |
+| Logros (`logros.amanecer`) | ~35–40 | No: ya compilado en arreglos; lo que queda son llamadas a otros módulos |
+| Debate televisado (`debate.eventos_semana`) | ~31–37 | No: ~9 es `intermedias.proxima()` (arma fechas ISO cada semana) y ~8 el índice del registro |
+| Cadena nacional (`cadena.eventos_semana`) | ~31–33 | No: la mitad es el índice del registro (`IndiceRegistro.al_dia`, ~15, lo paga el primer lector de la semana) |
+
+Propuestas de diseño (no hechas): (1) **índice del registro en C++** antes que sus lectores, coordinado con personajes y voces, que también lo
+leen; (2) en el debate, guardar el turno de las intermedias mientras no cambia (hoy `proxima()` arma dos fechas ISO por semana; mismo
+resultado, cambio de GDScript); (3) la aprobación regional y `MotorEfectos` juntos en C++, con la aprobación por región guardada en el
+objeto nativo y volcada a `estado.aprobacion_regional` solo al leerla (como ya hace `Regiones` con su arreglo de trabajo).
 
 ## Resultado (15-dic-2026, ronda 9, rama `r9-pF`)
 

@@ -192,6 +192,16 @@ func amanecer() -> void:
 	var cfg := _cfg()
 	var e := _m.estado
 	var v := _asegurar()
+	if not _nat_visto:  # ruta nativa (sim/nativo.gd, docs/NATIVO.md): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoEconomia")
+		if _nat != null and not bool(_nat.configurar(cfg)):
+			_nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
+	if _nat != null:  # = lo de abajo, en C++ (mismo resultado): valores, serie y acumulado; devuelve lo que toca aplicar
+		var r: PackedFloat64Array = _nat.amanecer(e.economia, v, e.semilla, e.etapa == "gobierno")
+		if not r.is_empty():
+			_aplicar_acumulado(r[0], r[1])
+		return
 	var n := _ids.size()
 	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
 	e.economia["semana"] = semana
@@ -249,6 +259,18 @@ func amanecer() -> void:
 	apr = float(ac[0])
 	fis = float(ac[1])
 	e.economia["acum"] = [0.0, 0.0]
+	_aplicar_acumulado(apr, fis)
+
+
+var _nat: Object = null  # NucleoEconomia (C++) o null: ruta GDScript
+var _nat_visto := false
+
+
+func _aplicar_acumulado(apr: float, fis: float) -> void:
+	## Lo acumulado de las últimas `cada_semanas` semanas mueve la aprobación y la caja (compartido por la ruta GDScript y la nativa).
+	var _m: MotorTurno = _ref.get_ref()
+	var cfg := _cfg()
+	var e := _m.estado
 	if not is_zero_approx(apr):
 		var a0 := e.ind("aprobacion")
 		_m.fx.delta_aprobacion(apr, "")

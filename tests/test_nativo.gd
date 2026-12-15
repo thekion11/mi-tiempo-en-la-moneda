@@ -111,6 +111,7 @@ func _init() -> void:
 			if mp.mod.profundidad.arcos._azar(mp, sem, tipo, idp) != float(npj.sorteo(mp.estado.semilla, sem, int(ArcosPersonajes._TIPO_AZAR.get(tipo, 0)), idp)):
 				difs += 1
 		_check(difs == 0, "sorteo de arcos de C++ = ArcosPersonajes._azar (%d diferencias)" % difs)
+	_leyes(datos)
 	print("test_nativo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
 
@@ -133,6 +134,14 @@ func _partida_mazo(datos: Dictionary, sd: int, gdscript: bool, politica: String)
 	var resp: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
 		resp.append(p["opciones"][2])
+# ---------------------------------------------------------------- economía y tensiones con los vecinos (NucleoEconomia, NucleoExterior; 15-dic-2026)
+func _partida_leyes(datos: Dictionary, sd: int, gdscript: bool) -> Array:
+	## Como _partida, pero la foto de cada semana (campaña incluida) es lo que escriben la economía (estado.economia) y el exterior
+	## (extra.exterior) y lo que mueven (la aprobación por región, el piso frenado e indicadores). [huella final, fotos, motor].
+	Nativo.forzar_gdscript = gdscript
+	var resp: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
 	var m := Partida.crear(datos, sd, GeneradorPartido.construir_partido("R", "RRR", "metropolitana", resp, datos["ideologia"]))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = sd
@@ -162,6 +171,14 @@ func _partida_mazo(datos: Dictionary, sd: int, gdscript: bool, politica: String)
 		m.terminar_turno()
 		turnos += 1
 		fotos.append(_foto_mazo(m))
+	var semanas := 0
+	while m.estado.etapa in ["campana", "gobierno"] and semanas < 216:
+		if m.estado.etapa == "campana" and semanas == 8:
+			Bots.elegir(m, datos, "codicioso", rng)
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+		semanas += 1
+		fotos.append(var_to_bytes([m.estado.economia, m.estado.extra.get("exterior", {}), m.estado.aprobacion_regional, m.regiones.piso_frenado, m.estado.indicadores]))
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -178,6 +195,20 @@ func _probar_mazo(datos: Dictionary, hay: bool) -> void:
 		_check((n[2] as MotorTurno).mazo._nv.nat != null and (n[2] as MotorTurno).regiones._nat != null, "semilla %d: sin forzar, el mazo y las regiones van por la ruta nativa" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
+func _leyes(datos: Dictionary) -> void:
+	var hay := Nativo.disponible("NucleoEconomia") and Nativo.disponible("NucleoExterior")
+	_check(hay == Nativo.disponible("NucleoPrensa"), "la economía y el exterior nativos vienen en la misma biblioteca que la prensa")
+	print("ruta nativa de la economía y el exterior: ", "sí" if hay else "no")
+	for sd in [101, 105]:
+		var g: Array = _partida_leyes(datos, sd, true)
+		_check((g[2] as MotorTurno).economia._nat == null and (g[2] as MotorTurno).mod.exterior._nat == null, "semilla %d: con forzar_gdscript la economía y el exterior van por GDScript" % sd)
+		if not hay:
+			continue
+		var n: Array = _partida_leyes(datos, sd, false)
+		_check((n[2] as MotorTurno).economia._nat != null and (n[2] as MotorTurno).mod.exterior._nat != null, "semilla %d: sin forzar, la economía y el exterior van por la ruta nativa" % sd)
+		var fg: Array = g[1]
+		var fn: Array = n[1]
+		_check(fg.size() == fn.size() and fg.size() > 100, "semilla %d: mismas semanas (%d y %d)" % [sd, fg.size(), fn.size()])
 		var primera := -1
 		for i in range(mini(fg.size(), fn.size())):
 			if fg[i] != fn[i]:
@@ -225,3 +256,7 @@ func _eventos_nativo() -> void:
 		if int(ne.mezcla(x)) != Huella.mezcla32(x):
 			malos += 1
 	_check(malos == 0, "mezcla32 de C++ = Huella.mezcla32 (%d diferencias)" % malos)
+		_check(primera < 0, "semilla %d: economía, exterior, aprobación regional, piso frenado e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
+		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin la economía y el exterior nativos" % sd)
+		_check(not Dictionary((n[2] as MotorTurno).estado.extra.get("exterior", {})).get("ten", {}).is_empty(), "semilla %d: hubo tensiones con los vecinos" % sd)
+
