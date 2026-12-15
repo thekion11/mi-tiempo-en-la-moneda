@@ -5,7 +5,7 @@ extends SceneTree
 ## Además: las cachés no deben dar resultados viejos al cambiar el gabinete y el replay debe ser idéntico.
 
 const PARTIDAS := 12
-const TOPE_TURNO_MS := 1.2  # media de las partidas largas; dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0: el CI rondaba 1,0 ms con ruido)
+const TOPE_TURNO_MS := 2.0  # media de las partidas largas; dueño, 15-dic-2026: «vale, con ese 1,90 ms esta bien, sube» (antes «baja a 1.7 ms y con eso estamos»; antes 1,4); dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0); §FB: 1,2 → 1,4 por las mecánicas del 12-dic (más cartas, empresas e indicadores por semana)
 const TOPE_TURNO_PEOR_MS := 2.0
 const TOPE_CARGA_MS := 100.0  # media
 const TOPE_CARGA_PEOR_MS := 160.0
@@ -66,6 +66,7 @@ func _init() -> void:
 			turnos_ms.append(ms / float(turnos + 8))
 			cargas_ms.append(ms_snap)
 			repro_ms.append(ms)
+	_check(Datos.huella(datos) == huella_datos, "reproducir no cambia los datos: el motor de un guardado reproducido comparte las leyes sin copiarlas (Partida.leyes_motor)")
 	_check(turnos_ms.size() >= 6, "al menos 6 de las %d partidas llegan a 150 turnos (%d)" % [PARTIDAS, turnos_ms.size()])
 	var t_media := 0.0
 	var c_media := 0.0
@@ -78,6 +79,7 @@ func _init() -> void:
 	var t_peor: float = turnos_ms.max() if not turnos_ms.is_empty() else 0.0
 	var c_peor: float = cargas_ms.max() if not cargas_ms.is_empty() else 0.0
 	var r_peor: float = repro_ms.max() if not repro_ms.is_empty() else 0.0
+	print("ruta nativa: ", "sí" if Nativo.disponible("NucleoPrensa") else "no (SIM_SIN_NATIVO=1 o sin binario: ruta GDScript)")
 	print("%d partidas largas · turno medio %.2f ms, peor %.2f ms · cargar un guardado: medio %.0f ms, peor %.0f ms · reproducir el historial (sin instantánea), peor %.0f ms" % [turnos_ms.size(), t_media, t_peor, c_media, c_peor, r_peor])
 	_check(r_peor < TOPE_REPRODUCIR_MS, "reproducir el historial < %.0f ms (%.0f)" % [TOPE_REPRODUCIR_MS, r_peor])
 	_check(t_media < TOPE_TURNO_MS, "turno medio < %.1f ms (%.2f)" % [TOPE_TURNO_MS, t_media])

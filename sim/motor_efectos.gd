@@ -52,6 +52,8 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 		else:
 			regiones.aplicar_delta(estado, delta, region, _derrame)
 	else:  # = sumar_ind(nombre, delta) para un indicador que no es la aprobación y sin causa, en línea (§EX)
+		if nombre == "fiscal" and antes + delta > _max:
+			_desborde(antes + delta - maxf(antes, _max))
 		ind[nombre] = clampf(antes + delta, _min, _max_viv if nombre == "viviendas_anio" else _max)
 	if causa_en_curso != "" and motivos_activos:
 		var k := nombre + "|" + causa_en_curso
@@ -77,6 +79,8 @@ func sumar_ind(nombre: String, delta: float, causa: String = "") -> void:
 		if causa != "":
 			anotar(nombre, causa, float(ind[nombre]) - antes)
 		return
+	if nombre == "fiscal" and antes + delta > _max:
+		_desborde(antes + delta - maxf(antes, _max))
 	ind[nombre] = clampf(antes + delta, _min, _max_viv if nombre == "viviendas_anio" else _max)
 	if nombre == "aprobacion" and regiones.proveedor_pisos.is_valid():  # el piso ideológico también frena la aprobación nacional
 		regiones.refrescar_pisos()
@@ -86,6 +90,12 @@ func sumar_ind(nombre: String, delta: float, causa: String = "") -> void:
 	if causa != "" and motivos_activos:
 		var k := nombre + "|" + causa
 		_motivos[k] = float(_motivos.get(k, 0.0)) + float(ind[nombre]) - antes
+
+
+func _desborde(x: float) -> void:
+	## §FB: lo que la caja fiscal recibe por sobre su máximo se guarda para el Fondo de Estabilización (FondoEstabilizacion lo deposita al amanecer).
+	if x > 0.0 and estado.etapa == "gobierno":
+		estado.extra["fees_excedente"] = float(estado.extra.get("fees_excedente", 0.0)) + x
 
 
 func reiniciar_motivos() -> void:

@@ -26,16 +26,16 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("acuerdos", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("acuerdos", {})
 	return _cfg_c
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("acuerdos", {"vig": {}, "caps": {}, "neg": {}, "resp": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("acuerdos", {"vig": {}, "caps": {}, "neg": {}, "resp": {}})
 
 
 func _st_rw() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("acuerdos"):
 		_m.estado.extra["acuerdos"] = {"vig": {}, "caps": {}, "neg": {}, "resp": {}}
 	return _m.estado.extra["acuerdos"]
@@ -67,7 +67,7 @@ func negociacion() -> Dictionary:
 
 func relacion_socios(id: String) -> float:
 	## Relación media de Chile con los socios del acuerdo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var socios: Array = acuerdo(id).get("socios", [])
 	if socios.is_empty():
 		return float(_cfg()["relacion_neutral"])
@@ -105,7 +105,7 @@ func _capitulo_valido(cap: String) -> bool:
 
 func verificar(accion: String, id: String, cap: String = "", sin_costo_pa: bool = false) -> Dictionary:
 	## ¿Se puede negociar (accion «negociar») o modernizar (accion «modernizar», con capítulo) ahora? {ok, costo, costo_capital} o {ok:false, razon}.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var c := _cfg()
 	if c.is_empty() or e.etapa != "gobierno":
 		return {"ok": false, "razon": "acuerdo_fuera_de_etapa"}
@@ -146,12 +146,12 @@ func _empezar(accion: String, id: String, cap: String, bono: float = 0.0) -> Dic
 	if not bool(v["ok"]):
 		return v
 	if bono <= 0.0:
-		m.estado.registrar_entrada("ext", {"modulo": "acuerdos", "accion": accion, "a": id, "b": cap})
+		(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "acuerdos", "accion": accion, "a": id, "b": cap})
 	return _iniciar(accion, id, cap, v, bono)
 
 
 func _iniciar(accion: String, id: String, cap: String, v: Dictionary, bono: float) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	_m.estado.pa_actual -= int(v["costo"])
 	_m.fx.sumar_ind("capital", -float(v["costo_capital"]), String(c["texto_motivo"]))
@@ -163,7 +163,7 @@ func _iniciar(accion: String, id: String, cap: String, v: Dictionary, bono: floa
 
 func propuesta() -> Dictionary:
 	## Propuesta de un país abierta ahora (P07-08): {inicio, id, iso, vence} o {} si no hay.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return {}
@@ -203,14 +203,14 @@ func responder(aceptar: bool) -> Dictionary:
 		var v := verificar("negociar", String(pr["id"]), "", true)
 		if not bool(v["ok"]):
 			return v
-	m.estado.registrar_entrada("ext", {"modulo": "acuerdos", "accion": "aceptar" if aceptar else "rechazar", "a": String(pr["id"]), "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "acuerdos", "accion": "aceptar" if aceptar else "rechazar", "a": String(pr["id"]), "b": ""})
 	return _responder(pr, aceptar, bono)
 
 
 func _responder(pr: Dictionary, aceptar: bool, bono: float) -> Dictionary:
 	var p: Dictionary = _cfg()["propuestas"]
 	_st_rw()["resp"][str(int(pr["inicio"]))] = "aceptar" if aceptar else "rechazar"
-	m.mod.mundo.sumar_relacion(String(pr["iso"]), float(p["relacion_aceptar" if aceptar else "relacion_rechazar"]))
+	(_ref.get_ref() as MotorTurno).mod.mundo.sumar_relacion(String(pr["iso"]), float(p["relacion_aceptar" if aceptar else "relacion_rechazar"]))
 	if aceptar:
 		_iniciar("negociar", String(pr["id"]), "", verificar("negociar", String(pr["id"]), "", true), bono)
 	return {"ok": true, "id": String(pr["id"])}
@@ -233,7 +233,7 @@ func efecto_semanal() -> Dictionary:
 
 func amanecer() -> void:
 	## Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or not _m.estado.extra.has("acuerdos"):
 		return
 	var st := _st_rw()
@@ -249,7 +249,7 @@ func amanecer() -> void:
 
 
 func _cerrar(neg: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var e := _m.estado
 	var st := _st_rw()

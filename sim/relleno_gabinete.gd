@@ -74,3 +74,52 @@ static func amanecer(m: MotorTurno) -> void:
 		m.estado.extra.erase("reembolso_relleno")
 	else:
 		m.estado.extra["reembolso_relleno"] = quedan
+
+
+static func vueltas(m: MotorTurno, claves: Array, base: PackedFloat64Array, cats: PackedStringArray, cargos: PackedStringArray, w_cob: float,
+		actuales: Array[String], slots: Dictionary, cubiertas: Dictionary, tam: int) -> Array[Dictionary]:
+	## Vueltas de MotorGabinete.rellenar: en cada una entra el candidato de mayor puntaje (base + cobertura si su área no tiene ministro) de
+	## un ministerio libre, con desempate por id. Ministerio y categoría van como índices, con banderas de «ocupado» y «cubierta»: el
+	## recorrido no busca textos en diccionarios (por_defecto lo corre en cada partida nueva). Mismo orden, puntajes y desempate que antes.
+	var res: Array[Dictionary] = []
+	var ids := PackedStringArray()
+	var i_slot := PackedInt32Array()
+	var i_cat := PackedInt32Array()
+	var n_slot := {}
+	var n_cat := {}
+	for i in range(claves.size()):
+		ids.append(String(claves[i]))
+		if not n_slot.has(cargos[i]):
+			n_slot[cargos[i]] = n_slot.size()
+		if not n_cat.has(cats[i]):
+			n_cat[cats[i]] = n_cat.size()
+		i_slot.append(int(n_slot[cargos[i]]))
+		i_cat.append(int(n_cat[cats[i]]))
+	var ocupado := PackedByteArray()
+	ocupado.resize(n_slot.size())
+	var cub := PackedByteArray()
+	cub.resize(n_cat.size())
+	for i in range(claves.size()):
+		ocupado[i_slot[i]] = 1 if slots.has(cargos[i]) else 0
+		cub[i_cat[i]] = 1 if cubiertas.has(cats[i]) else 0
+	while actuales.size() < tam:
+		var mejor := ""
+		var mejor_i := -1
+		var mejor_p := -INF
+		for i in range(ids.size()):
+			if ocupado[i_slot[i]] == 1:
+				continue
+			var pts := base[i] + (0.0 if cub[i_cat[i]] == 1 else w_cob)
+			if pts > mejor_p or (is_equal_approx(pts, mejor_p) and ids[i] < mejor):
+				mejor_p = pts
+				mejor = ids[i]
+				mejor_i = i
+		if mejor == "":
+			break
+		var mm: Dictionary = m.catalogo_ministros[mejor]
+		var nueva_cat := cub[i_cat[mejor_i]] == 0
+		actuales.append(mejor)
+		ocupado[i_slot[mejor_i]] = 1
+		cub[i_cat[mejor_i]] = 1
+		res.append({"id": mejor, "motivo": "%s: %s (%s)" % [mm["cartera"], String(mm.get("rasgo", "mejor rendimiento disponible")), "cubre un área sin ministro" if nueva_cat else "mejor puntaje"]})
+	return res

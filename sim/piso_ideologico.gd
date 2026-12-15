@@ -26,19 +26,19 @@ func _init(p_motor: MotorTurno) -> void:
 func inclinacion(id: String) -> float:
 	## Inclinación ilustrativa de la región en el eje económico (-1 izquierda … 1 derecha), determinista por semilla. No representa datos reales.
 	if not _lean.has(id):
-		var h := Huella.fnv32("%d:ideologia:%s" % [m.estado.semilla, id])
+		var h := Huella.fnv32("%d:ideologia:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, id])
 		_lean[id] = float(h % 10001) / 10000.0 * 2.0 - 1.0
 	return float(_lean[id])
 
 
 func afinidad(id: String) -> float:
 	## 0..1: qué tan cerca está la inclinación de la región del eje económico del partido (1 = misma posición).
-	return clampf(1.0 - absf(inclinacion(id) - float(m.estado.partido.get("eje_eco", 0.0))) / 2.0, 0.0, 1.0)
+	return clampf(1.0 - absf(inclinacion(id) - float((_ref.get_ref() as MotorTurno).estado.partido.get("eje_eco", 0.0))) / 2.0, 0.0, 1.0)
 
 
 func _fuerza_coalicion(est: EstadoSimulacion = null) -> float:
 	## Satisfacción media de la coalición (0..1) por la cohesión del gobierno (0..1); sin coalición vale 0.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if est == null:
 		est = _m.estado
 	if est.coalicion.is_empty():
@@ -51,7 +51,7 @@ func _fuerza_coalicion(est: EstadoSimulacion = null) -> float:
 
 func pisos() -> Dictionary:
 	## Piso de aprobación y de voto por región (id -> puntos 0..100); sin partido o sin regiones, todos 0. El diccionario es de solo lectura (se reutiliza mientras no cambien sus entradas).
-	var _m := m  # una sola resolución de la referencia débil (se llama en cada cambio de aprobación)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil (se llama en cada cambio de aprobación)
 	var est := _m.estado
 	var co := est.coalicion
 	var fz := 0.0  # = _fuerza_coalicion(est), en línea y sin copiar los valores (mismo orden de suma: mismo resultado)
@@ -67,9 +67,8 @@ func pisos() -> Dictionary:
 	var bas: Variant = p0.get("region_bastion", "")
 	var npesos := _m.regiones.pesos.size()
 	if _k_ok and fz == _k_fz and npesos == _k_np and est.semilla == _k_sem \
-			and typeof(eco) == typeof(_k_eco) and typeof(inst) == typeof(_k_inst) and typeof(esc) == typeof(_k_esc) and typeof(bas) == typeof(_k_bas) \
-			and eco == _k_eco and inst == _k_inst and esc == _k_esc and bas == _k_bas:
-		return _cache  # mismas entradas que el último cálculo (comparadas sin armar un arreglo en cada llamada)
+			and is_same(eco, _k_eco) and is_same(inst, _k_inst) and is_same(esc, _k_esc) and is_same(bas, _k_bas):
+		return _cache  # mismas entradas que el último cálculo (is_same: mismo tipo y mismo valor; comparadas sin armar un arreglo en cada llamada)
 	var res := _calcular()
 	_k_ok = true
 	_k_fz = fz
@@ -83,8 +82,13 @@ func pisos() -> Dictionary:
 	return res
 
 
+func cota_pisos() -> float:
+	## Cifra que ningún piso regional supera (leyes.json › piso_ideologico.tope_region): Regiones no consulta los pisos mientras todas las regiones estén sobre ella.
+	return float(Dictionary((_ref.get_ref() as MotorTurno).catalogo_leyes.get("piso_ideologico", {})).get("tope_region", INF))
+
+
 func _calcular() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
 	var rg := _m.regiones
 	var est := _m.estado
@@ -120,7 +124,7 @@ func _calcular() -> Dictionary:
 
 func nacional() -> float:
 	## Piso nacional: promedio de los pisos regionales ponderado por población.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var pi := pisos()
 	if is_same(pi, _nac_de):
 		return _nac_val  # mismos pisos que la última vez (la caché de pisos() no cambió): mismo promedio
@@ -139,12 +143,12 @@ var _nac_val: float = 0.0
 
 func umbral_crisis(base: float) -> float:
 	## Umbral de aprobación bajo el cual cuenta una semana de crisis: el de siempre, o `crisis_margen_sobre_piso` puntos sobre el piso nacional si eso es más (con un piso alto la aprobación no baja del piso, así que la crisis se mide sobre lo que hay encima).
-	return maxf(base, nacional() + float(m.catalogo_leyes["piso_ideologico"]["crisis_margen_sobre_piso"]))
+	return maxf(base, nacional() + float((_ref.get_ref() as MotorTurno).catalogo_leyes["piso_ideologico"]["crisis_margen_sobre_piso"]))
 
 
 func resumen() -> Dictionary:
 	## Solo lectura para la interfaz: {nacional, voto_duro (= nacional), por_region: [{id, piso, afinidad}], frenado} (frenado = puntos de aprobación nacional que el piso evitó perder esta semana).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var pi := pisos()
 	var filas: Array[Dictionary] = []
 	var nac := 0.0

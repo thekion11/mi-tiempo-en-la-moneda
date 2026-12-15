@@ -187,7 +187,7 @@ func _correr() -> void:
 		for k in range(mini(chips.size(), regs.size())):
 			orden_ok = orden_ok and String(chips[k].text).begins_with(PanelSectra.nombre_corto(String(regs[k]["nombre"])))
 		_check(orden_ok, "SECTRA lista las regiones de norte a sur")
-		var rm: Array = chips.filter(func(b: Button) -> bool: return b.text.begins_with("Metropolitana"))
+		var rm: Array = chips.filter(func(b: Button) -> bool: return b.text.begins_with("RM "))
 		if not rm.is_empty():
 			(rm[0] as Button).pressed.emit()
 			await process_frame
@@ -221,7 +221,7 @@ func _correr() -> void:
 	root.add_child(col_ok)
 	var v_ok := votos.duplicate()
 	v_ok["senado"] = 30
-	OverlaysDia._pagina_votacion(col_ok, "senado", v_ok, main.motor.catalogo_leyes["congreso"]["nombres"], "")
+	OverlaysDia._pagina_votacion(col_ok, "senado", v_ok, main.motor.catalogo_leyes["congreso"]["nombres"], 0)
 	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.ends_with("· 4 votos de margen")), "una votación aprobada dice su margen")
 	var v_ley := votos.duplicate()  # pendiente rápida 29: al promulgarse, «¿Sabías que…?» con el artículo de la CPR
 	v_ley["senado"] = 30

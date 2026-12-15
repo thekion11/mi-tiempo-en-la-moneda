@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["diplomacia"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["diplomacia"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
 	## Estado (solo lectura; se escribe al actuar). Las membresías ganadas duran toda la partida; las gestiones y la candidatura son de cada gobierno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st: Dictionary = _m.estado.extra.get("dip", {})
 	var limpio := {"ciclo": _m.estado.ciclo, "miembro": st.get("miembro", {}), "gestion": {}, "cs": {"fase": "", "desde": 0, "apoyo": {}, "ultima_gestion": -1, "ultimo_voto": 0, "votos": 0, "resueltas": 0}}
 	if st.is_empty() or int(st["ciclo"]) != _m.estado.ciclo:
@@ -39,7 +39,7 @@ func _st() -> Dictionary:
 
 
 func _ahora() -> int:
-	return m.eventos.semana_abs()
+	return (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 
 
 func _candidato(id: String) -> Dictionary:
@@ -50,7 +50,7 @@ func _candidato(id: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array) -> Array:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var hechos: Array = []
 	for ef in efectos:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
@@ -62,14 +62,14 @@ func _aplicar(efectos: Array) -> Array:
 
 
 func _registrar(accion: String, a: String = "") -> void:
-	m.estado.registrar_entrada("ext", {"modulo": "dip", "accion": accion, "a": a, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "dip", "accion": accion, "a": a, "b": ""})
 
 
 # --- Organismos internacionales ---
 
 func estado_organismo(id: String) -> String:
 	## Situación de Chile en el organismo en esta partida: la real del catálogo, o «miembro» si ya ganó el ingreso. "" si no existe.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for o in _m.mod.mundo.catalogo.get("organismos", []):
 		if String(o["id"]) == id:
 			return "miembro" if bool(_st()["miembro"].get(id, false)) else String(o["estado_chile"])
@@ -78,7 +78,7 @@ func estado_organismo(id: String) -> String:
 
 func prob_ingreso(id: String) -> float:
 	## Probabilidad de que la gestión de ingreso resulte: depende de la relación media con los países clave. 0 si no es un candidato.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _candidato(id)
 	if c.is_empty():
 		return 0.0
@@ -92,7 +92,7 @@ func prob_ingreso(id: String) -> float:
 
 func verificar_ingreso(id: String) -> Dictionary:
 	## ¿Se puede abrir una gestión de ingreso a este organismo? {ok, costo_capital, semanas, prob} o {ok:false, razon}.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var ing: Dictionary = _cfg()["ingresos"]
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "dip_fuera_de_etapa"}
@@ -112,7 +112,7 @@ func semanas_gestion() -> int:
 
 
 func _hacer(accion: String, a: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var cfg := _cfg()
 	var st: Dictionary = _st().duplicate(true)
@@ -237,7 +237,7 @@ func _puntaje(p: Dictionary, cs: Dictionary) -> float:
 
 func votos_estimados() -> int:
 	## Votos que se esperan hoy (valor esperado, sin azar): cada país aporta su probabilidad de votar a favor; incluye el voto de Chile.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["consejo"]
 	var cs: Dictionary = _st()["cs"]
 	var suma := 1.0
@@ -255,7 +255,7 @@ func semanas_para_votacion() -> int:
 
 func verificar_candidatura() -> Dictionary:
 	## ¿Se puede lanzar la candidatura al Consejo de Seguridad? {ok, costo_capital} o {ok:false, razon}.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "dip_fuera_de_etapa"}
 	if fase_consejo() != "":
@@ -266,7 +266,7 @@ func verificar_candidatura() -> Dictionary:
 
 func verificar_gestion(grupo: String) -> Dictionary:
 	## ¿Se puede hacer una gestión de apoyo con este grupo regional esta semana? {ok, costo_capital} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var g: Dictionary = _cfg()["consejo"]["gestion_grupo"]
 	var cs: Dictionary = _st()["cs"]

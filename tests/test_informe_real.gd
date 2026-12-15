@@ -44,7 +44,7 @@ func _init() -> void:
 		_check(rg.size() == (r["horizontes_semanas"] as Array).size(), "%s: un rango por horizonte" % f["id"])
 		var d: Dictionary = (cfg["indicadores"] as Array).filter(func(i: Dictionary) -> bool: return String(i["id"]) == String(f["id"]))[0]
 		for k in range(rg.size()):
-			_check(float(rg[k]["min"]) <= float(rg[k]["max"]) and float(rg[k]["min"]) >= float(d["min"]) and float(rg[k]["max"]) <= float(d["max"]), "%s: rango ordenado y dentro de sus límites" % f["id"])
+			_check(float(rg[k]["min"]) <= float(rg[k]["max"]) and float(rg[k]["min"]) >= float(d.get("min", -INF)) and float(rg[k]["max"]) <= float(d.get("max", INF)), "%s: rango ordenado y dentro de sus límites" % f["id"])
 			if k > 0:
 				_check(float(rg[k]["max"]) - float(rg[k]["min"]) >= float(rg[k - 1]["max"]) - float(rg[k - 1]["min"]) - 0.0001, "%s: más lejos, más incertidumbre" % f["id"])
 	_check(is_equal_approx(float(inf["tabla"][0]["rangos"][0]["min"]), float(m.economia.proyeccion(String(inf["tabla"][0]["id"]))["min"])), "el primer horizonte coincide con la proyección a un año de siempre")
@@ -81,6 +81,15 @@ func _init() -> void:
 	var ui := InformeEconomico.crear(m.economia.informe())
 	for nombre in ["ResumenInforme", "CorredorTasa", "TablaProyecciones", "EscenariosRiesgos"]:
 		_check(ui.find_child(nombre, true, false) != null, "la pantalla tiene la sección %s" % nombre)
+	# 8) #178: exportaciones por sector bajo la fila de exportaciones, rotuladas como ilustrativas, con fuente y sumando 100.
+	_check(ui.find_child("ExportacionesSector", true, false) != null, "la pantalla tiene el desglose de exportaciones por sector")
+	for f in m.economia.informe()["filas"]:
+		if String(f["id"]) == "exportaciones":
+			var sec: Dictionary = f.get("sectores", {})
+			var suma := 0.0
+			for p in sec.get("partes", []):
+				suma += float(p["pct"])
+			_check(is_equal_approx(suma, 100.0) and String(sec.get("titulo", "")).contains("ilustrativo") and String(sec.get("fuente", "")).begins_with("fuentes.json#"), "desglose ilustrativo con fuente que suma 100 (%.1f)" % suma)
 	ui.free()
 	print("OK: informe económico ampliado" if _fallos == 0 else "FALLOS: %d" % _fallos)
 	quit(1 if _fallos > 0 else 0)

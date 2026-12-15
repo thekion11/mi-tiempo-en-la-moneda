@@ -36,7 +36,7 @@ func _init() -> void:
 	# Empresas nuevas: 3 por gobierno, costo creciente, sectores nuevos.
 	var pr: Dictionary = ee["propiedad"]
 	_check(pr["sectores"].has("hidrogeno") and pr["sectores"].has("fondo_inversion") and (pr["orden_sectores"] as Array).size() >= 10, "sectores nuevos creables")
-	_check(m.mod.empresas.prop.limite_creadas() == int(pr["creadas_por_gobierno"]), "en el primer gobierno el límite es el de un gobierno")
+	_check(int(pr["creadas_por_gobierno"]) == 0 and m.mod.empresas.prop.limite_creadas() > 1000, "§FB: sin límite de empresas creadas (creadas_por_gobierno = 0)")
 	var costos: Array = []
 	for s in ["hidrogeno", "fondo_inversion", "telecom"]:
 		costos.append(me.prop.costo_crear("comercial"))
@@ -44,7 +44,7 @@ func _init() -> void:
 		_check(bool(me.actuar("crear", s, "comercial")["ok"]), "crear %s" % s)
 		_check(is_equal_approx(f0 - m.estado.ind("fiscal"), float(costos[-1])), "crear cobra su costo")
 	_check(float(costos[1]) > float(costos[0]) and float(costos[2]) > float(costos[1]), "cada empresa creada cuesta más que la anterior")
-	_check(String(me.actuar("crear", "seguros", "comercial").get("razon", "")) == "empresa_tope", "en un gobierno se crean a lo más creadas_por_gobierno")
+	_check(bool(me.actuar("crear", "seguros", "comercial").get("ok", false)), "§FB: se crea una cuarta empresa en el mismo gobierno")
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 	var rep := Partida.reproducir(datos, g)
 	_check(rep != null and rep.estado.calcular_huella() == m.estado.calcular_huella(), "el replay con empresas creadas es idéntico")
@@ -109,7 +109,7 @@ func datos_tope(m: MotorTurno) -> float:
 	return float(m.catalogo_leyes["puntos_habilidad"]["tope_mod_indicador"])
 
 
-func _carrera(m: MotorTurno, me: MotorEmpresas, pr: Dictionary) -> void:
+func _carrera(m: MotorTurno, me: MotorEmpresas, _pr: Dictionary) -> void:
 	## Las empresas creadas y su capacidad sobreviven al cambio de periodo; el límite de creadas crece con cada gobierno cerrado.
 	var cap := float(me.estado_de("codelco")["cap"])
 	var guard := 0
@@ -120,9 +120,9 @@ func _carrera(m: MotorTurno, me: MotorEmpresas, pr: Dictionary) -> void:
 	_check(bool(m.continuar_carrera()["ok"]), "la carrera sigue")
 	m.iniciar_turno()
 	_check(m.estado.ciclo == 2, "periodo nuevo")
-	_check(not me.buscar("creada_hidrogeno").is_empty() and me.prop.n_creadas() == 3, "las empresas creadas siguen en el periodo siguiente")
+	_check(not me.buscar("creada_hidrogeno").is_empty() and me.prop.n_creadas() == 4, "las empresas creadas siguen en el periodo siguiente")
 	_check(float(me.estado_de("codelco")["cap"]) <= cap and float(me.estado_de("codelco")["cap"]) > 0.0, "la capacidad ganada sigue (menos el desgaste por retiro)")
-	_check(me.prop.limite_creadas() == 2 * int(pr["creadas_por_gobierno"]), "el límite de creadas se acumula por gobierno")
+	_check(me.prop.limite_creadas() > 1000, "§FB: tampoco hay límite en el periodo siguiente")
 	var f0 := m.estado.ind("fiscal")
 	me.amanecer()
 	_check(is_equal_approx(m.estado.ind("fiscal"), f0), "fuera del gobierno las empresas no mueven tu caja")

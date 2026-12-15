@@ -1,0 +1,1739 @@
+{
+  "nota": "Figuras con cara, ficha y voz que viven fuera del elenco ampliado: quien preside cada partido de la coalición (data/coalicion.json), la directiva de tu partido (leyes.json › partido_estructura › cargos › figuras_partido), las figuras de tu entorno (leyes.json › personaje › relaciones › figuras), el rival de la campaña (leyes.json › cadena_debates › debate › rival_campana) y el equipo por omisión de La Moneda (game/componentes/elenco.gd). Todas ficticias. Solo presentación: no entran a los pases semanales de la simulación (ver FichasPersonajes.entorno).",
+  "personajes": [
+    {
+      "id": "coalicion:laborismo_austral",
+      "nombre": "Teresa Cárcamo Villagra",
+      "rol": "Presidenta del MLR",
+      "grupo": "coalicion",
+      "rasgo": "Dirigenta sindical de la salud que llegó a presidir el partido",
+      "lealtad": 55,
+      "ambicion": 61,
+      "competencia": 76,
+      "ideologia": {
+        "eco": -0.5,
+        "inst": 0.2
+      },
+      "retrato": {
+        "edad": "mayor",
+        "pelo": "melena",
+        "canas": true,
+        "fem": true
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "calido",
+        "origen": "Punta Arenas",
+        "profesion": "Técnica en enfermería",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el MLR (Movimiento Laborista Reformista), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "lineas": {
+        "saludo": [
+          "El MLR está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el MLR respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El MLR no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "laborismo_austral"
+    },
+    {
+      "id": "coalicion:convergencia_progresista",
+      "nombre": "Andrés Sotomayor Liberona",
+      "rol": "Presidente del CPC",
+      "grupo": "coalicion",
+      "rasgo": "Abogado de bancada, maestro del acuerdo de pasillo",
+      "lealtad": 55,
+      "ambicion": 77,
+      "competencia": 83,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.35
+      },
+      "retrato": {
+        "edad": "adulto",
+        "lentes": "rectos",
+        "pelo": "raya",
+        "fem": false
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "ironico",
+        "origen": "Santiago",
+        "profesion": "Abogado",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CPC (Convergencia Progresista Cívica), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de politica, educacion.",
+      "lineas": {
+        "saludo": [
+          "El CPC está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CPC respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CPC no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "convergencia_progresista"
+    },
+    {
+      "id": "coalicion:comunidad_solidaria",
+      "nombre": "Marta Echaurren Silva",
+      "rol": "Presidenta del CCC",
+      "grupo": "coalicion",
+      "rasgo": "Exalcaldesa de una comuna rural, de trato amable y voto firme",
+      "lealtad": 55,
+      "ambicion": 75,
+      "competencia": 75,
+      "ideologia": {
+        "eco": -0.1,
+        "inst": 0.45
+      },
+      "retrato": {
+        "edad": "mayor",
+        "pelo": "tomate",
+        "fem": true
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "calido",
+        "origen": "San Javier",
+        "profesion": "Profesora básica",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CCC (Concordia Comunitaria de Centro), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "lineas": {
+        "saludo": [
+          "El CCC está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CCC respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CCC no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "comunidad_solidaria"
+    },
+    {
+      "id": "coalicion:frente_obrero_popular",
+      "nombre": "Luis Alberto Painequeo",
+      "rol": "Presidente del FOP",
+      "grupo": "coalicion",
+      "rasgo": "Dirigente portuario curtido en mil negociaciones",
+      "lealtad": 55,
+      "ambicion": 58,
+      "competencia": 63,
+      "ideologia": {
+        "eco": -0.85,
+        "inst": -0.3
+      },
+      "retrato": {
+        "edad": "mayor",
+        "barba": "bigotazo",
+        "pelo": "corto",
+        "fem": false
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "seco",
+        "origen": "San Antonio",
+        "profesion": "Estibador",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el FOP (Frente Obrero Popular), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "lineas": {
+        "saludo": [
+          "El FOP está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el FOP respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El FOP no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "frente_obrero_popular"
+    },
+    {
+      "id": "coalicion:horizonte_comun",
+      "nombre": "Camila Ferrada Núñez",
+      "rol": "Presidenta del MHC",
+      "grupo": "coalicion",
+      "rasgo": "Exdirigenta universitaria, rápida en redes y en el pleno",
+      "lealtad": 55,
+      "ambicion": 51,
+      "competencia": 65,
+      "ideologia": {
+        "eco": -0.65,
+        "inst": -0.35
+      },
+      "retrato": {
+        "edad": "joven",
+        "pelo": "pixie",
+        "fem": true
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Valparaíso",
+        "profesion": "Socióloga",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el MHC (Movimiento Horizonte Común), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de medioambiente, descentralizacion.",
+      "lineas": {
+        "saludo": [
+          "El MHC está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el MHC respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El MHC no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "horizonte_comun"
+    },
+    {
+      "id": "coalicion:sociedad_abierta",
+      "nombre": "Rodrigo Mendieta Aguayo",
+      "rol": "Presidente del SAC",
+      "grupo": "coalicion",
+      "rasgo": "Economista de centro que se siente cómodo en cualquier mesa",
+      "lealtad": 55,
+      "ambicion": 61,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.0
+      },
+      "retrato": {
+        "edad": "adulto",
+        "lentes": "redondos",
+        "fem": false
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "picaro",
+        "origen": "Concepción",
+        "profesion": "Economista",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el SAC (Sociedad Abierta Ciudadana), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, politica.",
+      "lineas": {
+        "saludo": [
+          "El SAC está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el SAC respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El SAC no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "sociedad_abierta"
+    },
+    {
+      "id": "coalicion:liga_laica",
+      "nombre": "Patricia Lazcano Urzúa",
+      "rol": "Presidenta del LLR",
+      "grupo": "coalicion",
+      "rasgo": "Profesora de filosofía y defensora de la educación pública laica",
+      "lealtad": 55,
+      "ambicion": 55,
+      "competencia": 61,
+      "ideologia": {
+        "eco": -0.25,
+        "inst": 0.4
+      },
+      "retrato": {
+        "edad": "mayor",
+        "lentes": "medialuna",
+        "pelo": "melena",
+        "fem": true
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "serio",
+        "origen": "Talca",
+        "profesion": "Profesora de filosofía",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el LLR (Liga Laica Reformista), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de educacion, politica.",
+      "lineas": {
+        "saludo": [
+          "El LLR está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el LLR respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El LLR no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "liga_laica"
+    },
+    {
+      "id": "coalicion:territorios_verdes",
+      "nombre": "Ignacio Huenchullán Torres",
+      "rol": "Presidente del CTE",
+      "grupo": "coalicion",
+      "rasgo": "Ingeniero forestal que recorre cuencas y comunidades",
+      "lealtad": 55,
+      "ambicion": 55,
+      "competencia": 61,
+      "ideologia": {
+        "eco": -0.35,
+        "inst": -0.55
+      },
+      "retrato": {
+        "edad": "adulto",
+        "barba": "barba",
+        "fem": false
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "calido",
+        "origen": "Temuco",
+        "profesion": "Ingeniero forestal",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CTE (Confederación Territorial Ecosocial), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de descentralizacion, medioambiente.",
+      "lineas": {
+        "saludo": [
+          "El CTE está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CTE respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CTE no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "territorios_verdes"
+    },
+    {
+      "id": "coalicion:compromiso_civico",
+      "nombre": "Francisca Llanos Ortega",
+      "rol": "Presidenta del CCA",
+      "grupo": "coalicion",
+      "rasgo": "Exintendenta ordenada y metódica, de pocas palabras",
+      "lealtad": 55,
+      "ambicion": 71,
+      "competencia": 58,
+      "ideologia": {
+        "eco": 0.4,
+        "inst": 0.6
+      },
+      "retrato": {
+        "edad": "adulta",
+        "pelo": "largo",
+        "fem": true
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "seco",
+        "origen": "Puerto Varas",
+        "profesion": "Ingeniera comercial",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CCA (Compromiso Cívico Austral), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "lineas": {
+        "saludo": [
+          "El CCA está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CCA respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CCA no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "compromiso_civico"
+    },
+    {
+      "id": "coalicion:gremio_solidario",
+      "nombre": "Sergio Valdivia Espinoza",
+      "rol": "Presidente del CGS",
+      "grupo": "coalicion",
+      "rasgo": "Ex dirigente gremial del comercio, pragmático y desconfiado",
+      "lealtad": 55,
+      "ambicion": 68,
+      "competencia": 78,
+      "ideologia": {
+        "eco": 0.65,
+        "inst": 0.65
+      },
+      "retrato": {
+        "edad": "mayor",
+        "pelo": "entradas",
+        "canas": true,
+        "fem": false
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "seco",
+        "origen": "Rancagua",
+        "profesion": "Comerciante",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CGS (Cuerpo Gremial Solidario), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "lineas": {
+        "saludo": [
+          "El CGS está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CGS respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CGS no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "gremio_solidario"
+    },
+    {
+      "id": "coalicion:vanguardia_civica",
+      "nombre": "Valentina Cruz Echenique",
+      "rol": "Presidenta del VCM",
+      "grupo": "coalicion",
+      "rasgo": "Emprendedora tecnológica que llegó a la política por una startup",
+      "lealtad": 55,
+      "ambicion": 74,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.55,
+        "inst": 0.45
+      },
+      "retrato": {
+        "edad": "joven",
+        "pelo": "cola",
+        "fem": true
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "picaro",
+        "origen": "Santiago",
+        "profesion": "Ingeniera en computación",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el VCM (Vanguardia Cívica Moderna), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, medioambiente.",
+      "lineas": {
+        "saludo": [
+          "El VCM está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el VCM respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El VCM no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "vanguardia_civica"
+    },
+    {
+      "id": "coalicion:frente_tradicion",
+      "nombre": "Gonzalo Benavides Prado",
+      "rol": "Presidente del FTO",
+      "grupo": "coalicion",
+      "rasgo": "Ex oficial y abogado, defensor del orden y la tradición",
+      "lealtad": 55,
+      "ambicion": 52,
+      "competencia": 69,
+      "ideologia": {
+        "eco": 0.7,
+        "inst": 0.5
+      },
+      "retrato": {
+        "edad": "mayor",
+        "pelo": "rapado",
+        "barba": "bigote",
+        "fem": false
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "serio",
+        "origen": "Los Ángeles",
+        "profesion": "Abogado",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el FTO (Frente por la Tradición y el Orden), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "lineas": {
+        "saludo": [
+          "El FTO está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el FTO respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El FTO no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "frente_tradicion"
+    },
+    {
+      "id": "coalicion:liga_libertad",
+      "nombre": "Matías Ehrenfeld Cuadra",
+      "rol": "Presidente del LLI",
+      "grupo": "coalicion",
+      "rasgo": "Columnista liberal que discute todo con una calculadora en la mano",
+      "lealtad": 55,
+      "ambicion": 68,
+      "competencia": 59,
+      "ideologia": {
+        "eco": 0.95,
+        "inst": -0.2
+      },
+      "retrato": {
+        "edad": "joven",
+        "lentes": "gruesos",
+        "pelo": "copete",
+        "fem": false
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "ironico",
+        "origen": "Viña del Mar",
+        "profesion": "Economista",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el LLI (Liga de la Libertad Individual), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "lineas": {
+        "saludo": [
+          "El LLI está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el LLI respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El LLI no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "liga_libertad"
+    },
+    {
+      "id": "coalicion:plataforma_voz",
+      "nombre": "Yasna Cofré Bravo",
+      "rol": "Presidenta del PVD",
+      "grupo": "coalicion",
+      "rasgo": "Vocera de las asambleas ciudadanas, desconfía de los partidos",
+      "lealtad": 55,
+      "ambicion": 72,
+      "competencia": 60,
+      "ideologia": {
+        "eco": 0.15,
+        "inst": -0.5
+      },
+      "retrato": {
+        "edad": "adulta",
+        "pelo": "rizado_largo",
+        "fem": true
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "calido",
+        "origen": "Antofagasta",
+        "profesion": "Técnica en párvulos",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el PVD (Plataforma Voz Directa), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, salud.",
+      "lineas": {
+        "saludo": [
+          "El PVD está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el PVD respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El PVD no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "plataforma_voz"
+    },
+    {
+      "id": "coalicion:concilio_familia",
+      "nombre": "Cristián Olea Marín",
+      "rol": "Presidente del CCF",
+      "grupo": "coalicion",
+      "rasgo": "Abogado de familia y padre de seis, moderado en el tono",
+      "lealtad": 55,
+      "ambicion": 70,
+      "competencia": 57,
+      "ideologia": {
+        "eco": 0.45,
+        "inst": 0.4
+      },
+      "retrato": {
+        "edad": "adulto",
+        "pelo": "raya",
+        "lentes": "rectos",
+        "fem": false
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "calido",
+        "origen": "Chillán",
+        "profesion": "Abogado",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Preside el CCF (Concilio Cívico por la Familia), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "lineas": {
+        "saludo": [
+          "El CCF está con usted, pero quiere ser escuchado.",
+          "Vengo de la directiva. Traigo encargos, como siempre."
+        ],
+        "apoyo": [
+          "Buena semana: el CCF respalda esta decisión.",
+          "Así sí, Presidente. Así se gobierna en coalición."
+        ],
+        "critica": [
+          "El CCF no votará a ciegas. Queremos ver el texto.",
+          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+        ]
+      },
+      "partido": "concilio_familia"
+    },
+    {
+      "id": "partido:valdes",
+      "nombre": "Mireya Valdés",
+      "rol": "Figura de tu partido (exalcaldesa, militante histórica)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la presidencia",
+      "lealtad": 75,
+      "ambicion": 40,
+      "competencia": 65,
+      "ideologia": {
+        "eco": -0.1,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "mayor",
+        "canas": true,
+        "pelo": "tomate"
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "calido",
+        "origen": "Quinta Normal",
+        "profesion": "Exalcaldesa",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: exalcaldesa, militante histórica. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la presidencia.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "valdes"
+    },
+    {
+      "id": "partido:leiva",
+      "nombre": "Ximena Leiva",
+      "rol": "Figura de tu partido (exdiputada)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la presidencia",
+      "lealtad": 60,
+      "ambicion": 60,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.1,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "adulta",
+        "lentes": "rectos",
+        "pelo": "melena"
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "serio",
+        "origen": "Curicó",
+        "profesion": "Abogada",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: exdiputada. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la presidencia.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "leiva"
+    },
+    {
+      "id": "partido:carrasco",
+      "nombre": "Joaquín Carrasco",
+      "rol": "Figura de tu partido (dirigente vecinal)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la secretaría general",
+      "lealtad": 70,
+      "ambicion": 35,
+      "competencia": 55,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "adulto",
+        "barba": "bigote",
+        "pelo": "corto"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "picaro",
+        "origen": "La Granja",
+        "profesion": "Dirigente vecinal",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: dirigente vecinal. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la secretaría general.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "carrasco"
+    },
+    {
+      "id": "partido:munoz",
+      "nombre": "Rodrigo Muñoz",
+      "rol": "Figura de tu partido (concejal)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la secretaría general",
+      "lealtad": 55,
+      "ambicion": 70,
+      "competencia": 55,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "joven",
+        "pelo": "copete"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Maipú",
+        "profesion": "Concejal",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: concejal. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la secretaría general.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "munoz"
+    },
+    {
+      "id": "partido:inostroza",
+      "nombre": "Paula Inostroza",
+      "rol": "Figura de tu partido (contadora auditora)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la tesorería",
+      "lealtad": 70,
+      "ambicion": 30,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "adulta",
+        "lentes": "redondos",
+        "pelo": "cola"
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "seco",
+        "origen": "Talca",
+        "profesion": "Contadora auditora",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: contadora auditora. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la tesorería.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "inostroza"
+    },
+    {
+      "id": "partido:aravena",
+      "nombre": "Benjamín Aravena",
+      "rol": "Figura de tu partido (exlocutor de radio)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la vocería",
+      "lealtad": 60,
+      "ambicion": 50,
+      "competencia": 60,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "mayor",
+        "barba": "candado",
+        "pelo": "atras"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "picaro",
+        "origen": "Coquimbo",
+        "profesion": "Locutor de radio",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: exlocutor de radio. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la vocería.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "aravena"
+    },
+    {
+      "id": "partido:quiroz",
+      "nombre": "Daniela Quiroz",
+      "rol": "Figura de tu partido (dirigenta estudiantil)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la vocería",
+      "lealtad": 55,
+      "ambicion": 65,
+      "competencia": 55,
+      "ideologia": {
+        "eco": -0.3,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "joven",
+        "pelo": "flequillo"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Valdivia",
+        "profesion": "Estudiante de derecho",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: dirigenta estudiantil. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la vocería.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "quiroz"
+    },
+    {
+      "id": "entorno:mentor",
+      "nombre": "Abelardo Fuenzalida",
+      "rol": "Tu mentor, ex senador",
+      "grupo": "entorno",
+      "rasgo": "conciliador",
+      "lealtad": 70,
+      "ambicion": 20,
+      "competencia": 75,
+      "ideologia": {
+        "eco": -0.1,
+        "inst": 0.1
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "mayor",
+        "canas": true,
+        "pelo": "entradas",
+        "lentes": "medialuna"
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "calido",
+        "origen": "Linares",
+        "profesion": "Abogado",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "tu"
+      },
+      "bio": "Figura ficticia de tu pasado (tu mentor, ex senador). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "lineas": {
+        "saludo": [
+          "Vengo como siempre: a decirle lo que otros no le dicen.",
+          "Tanto tiempo. ¿Me deja cinco minutos?"
+        ],
+        "apoyo": [
+          "Esto es lo que esperaba de usted.",
+          "Bien jugado. Se lo reconozco en público."
+        ],
+        "critica": [
+          "Usted cambió, y no para mejor.",
+          "Me están preguntando por usted y no sé qué contestar."
+        ]
+      },
+      "figura_relacion": "mentor"
+    },
+    {
+      "id": "entorno:rival",
+      "nombre": "Renata Lepe",
+      "rol": "Tu rival, diputada",
+      "grupo": "entorno",
+      "rasgo": "ambicioso",
+      "lealtad": 15,
+      "ambicion": 85,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.4,
+        "inst": 0.1
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "adulta",
+        "pelo": "largo"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Iquique",
+        "profesion": "Periodista",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Figura ficticia de tu pasado (tu rival, diputada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "lineas": {
+        "saludo": [
+          "Vengo como siempre: a decirle lo que otros no le dicen.",
+          "Tanto tiempo. ¿Me deja cinco minutos?"
+        ],
+        "apoyo": [
+          "Esto es lo que esperaba de usted.",
+          "Bien jugado. Se lo reconozco en público."
+        ],
+        "critica": [
+          "Usted cambió, y no para mejor.",
+          "Me están preguntando por usted y no sé qué contestar."
+        ]
+      },
+      "figura_relacion": "rival"
+    },
+    {
+      "id": "entorno:empresario",
+      "nombre": "Tomás Baeza",
+      "rol": "Amigo empresario",
+      "grupo": "entorno",
+      "rasgo": "conciliador",
+      "lealtad": 55,
+      "ambicion": 60,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.6,
+        "inst": 0.1
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "adulto",
+        "pelo": "atras"
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "picaro",
+        "origen": "Puerto Montt",
+        "profesion": "Empresario salmonero",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Figura ficticia de tu pasado (amigo empresario). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "lineas": {
+        "saludo": [
+          "Vengo como siempre: a decirle lo que otros no le dicen.",
+          "Tanto tiempo. ¿Me deja cinco minutos?"
+        ],
+        "apoyo": [
+          "Esto es lo que esperaba de usted.",
+          "Bien jugado. Se lo reconozco en público."
+        ],
+        "critica": [
+          "Usted cambió, y no para mejor.",
+          "Me están preguntando por usted y no sé qué contestar."
+        ]
+      },
+      "figura_relacion": "empresario"
+    },
+    {
+      "id": "entorno:bancada",
+      "nombre": "Hugo Peñaloza",
+      "rol": "Ex compañero de bancada",
+      "grupo": "entorno",
+      "rasgo": "filtrador",
+      "lealtad": 50,
+      "ambicion": 45,
+      "competencia": 60,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.1
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "mayor",
+        "barba": "barba",
+        "pelo": "calvo"
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "seco",
+        "origen": "Copiapó",
+        "profesion": "Profesor de historia",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "tu"
+      },
+      "bio": "Figura ficticia de tu pasado (ex compañero de bancada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "lineas": {
+        "saludo": [
+          "Vengo como siempre: a decirle lo que otros no le dicen.",
+          "Tanto tiempo. ¿Me deja cinco minutos?"
+        ],
+        "apoyo": [
+          "Esto es lo que esperaba de usted.",
+          "Bien jugado. Se lo reconozco en público."
+        ],
+        "critica": [
+          "Usted cambió, y no para mejor.",
+          "Me están preguntando por usted y no sé qué contestar."
+        ]
+      },
+      "figura_relacion": "bancada"
+    },
+    {
+      "id": "entorno:periodista",
+      "nombre": "Carla Montecinos",
+      "rol": "Periodista estrella",
+      "grupo": "entorno",
+      "rasgo": "polemico",
+      "lealtad": 35,
+      "ambicion": 70,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.1
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "adulta",
+        "pelo": "ondulado",
+        "lentes": "rectos"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Santiago",
+        "profesion": "Periodista",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Figura ficticia de tu pasado (periodista estrella). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "lineas": {
+        "saludo": [
+          "Vengo como siempre: a decirle lo que otros no le dicen.",
+          "Tanto tiempo. ¿Me deja cinco minutos?"
+        ],
+        "apoyo": [
+          "Esto es lo que esperaba de usted.",
+          "Bien jugado. Se lo reconozco en público."
+        ],
+        "critica": [
+          "Usted cambió, y no para mejor.",
+          "Me están preguntando por usted y no sé qué contestar."
+        ]
+      },
+      "figura_relacion": "periodista"
+    },
+    {
+      "id": "campana:rival",
+      "nombre": "Cristóbal Arrau Benítez",
+      "rol": "Candidato presidencial del bloque rival",
+      "grupo": "campana",
+      "rasgo": "ambicioso",
+      "lealtad": 5,
+      "ambicion": 90,
+      "competencia": 70.0,
+      "ideologia": {
+        "eco": 0.3,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "adulto",
+        "pelo": "copete",
+        "barba": ""
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "ironico",
+        "origen": "Santiago",
+        "profesion": "Ingeniero comercial",
+        "muletillas": [
+          "Los chilenos merecen más.",
+          "Yo sí tengo un plan."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Candidato ficticio del bloque rival en la elección presidencial. Ataca en los debates según su rasgo y su competencia.",
+      "lineas": {
+        "saludo": [
+          "Buenas noches. Vengo a hablar de lo que usted calla.",
+          "Qué gusto verlo, aunque sea en un debate."
+        ],
+        "apoyo": [
+          "En esto coincidimos. No se acostumbre.",
+          "Le reconozco el punto. Uno."
+        ],
+        "critica": [
+          "Promesas sin financiamiento: eso es su programa.",
+          "Usted habla de futuro, pero no sabe cuánto cuesta."
+        ]
+      }
+    },
+    {
+      "id": "elenco:asistente",
+      "nombre": "Catalina Fuenzalida",
+      "rol": "Asistente de agenda presidencial",
+      "grupo": "equipo",
+      "rasgo": "leal",
+      "lealtad": 80,
+      "ambicion": 30,
+      "competencia": 75,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": true,
+        "pelo": "cola castaño",
+        "edad": "joven",
+        "lentes": "redondos",
+        "forma": "corazon"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "calido",
+        "origen": "Santiago",
+        "profesion": "Secretaria ejecutiva",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (asistente de agenda presidencial). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "asistente"
+    },
+    {
+      "id": "elenco:jefe_gabinete",
+      "nombre": "Joaquín Bustos Araya",
+      "rol": "Jefe de Gabinete",
+      "grupo": "equipo",
+      "rasgo": "tecnico",
+      "lealtad": 75,
+      "ambicion": 50,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": false,
+        "pelo": "raya negro",
+        "edad": "adulto",
+        "barba": "sombra",
+        "forma": "cuadrada"
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "seco",
+        "origen": "Santiago",
+        "profesion": "Administrador público",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (jefe de gabinete). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "jefe_gabinete"
+    },
+    {
+      "id": "elenco:hacienda",
+      "nombre": "Macarena Lillo Contreras",
+      "rol": "Ministra de Hacienda",
+      "grupo": "equipo",
+      "rasgo": "tecnico",
+      "lealtad": 65,
+      "ambicion": 45,
+      "competencia": 85,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": true,
+        "pelo": "melena oscuro",
+        "edad": "adulta",
+        "forma": "ovalada"
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "seco",
+        "origen": "Valdivia",
+        "profesion": "Economista",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (ministra de hacienda). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "hacienda"
+    },
+    {
+      "id": "elenco:vocera",
+      "nombre": "Daniela Pino Saavedra",
+      "rol": "Ministra Vocera de Gobierno",
+      "grupo": "equipo",
+      "rasgo": "conciliador",
+      "lealtad": 70,
+      "ambicion": 55,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": true,
+        "pelo": "largo castaño",
+        "edad": "joven",
+        "forma": "ovalada"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "calido",
+        "origen": "Concepción",
+        "profesion": "Periodista",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (ministra vocera de gobierno). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "vocera"
+    },
+    {
+      "id": "elenco:redes",
+      "nombre": "Benjamín Tapia",
+      "rol": "Encargado de redes sociales",
+      "grupo": "equipo",
+      "rasgo": "ambicioso",
+      "lealtad": 60,
+      "ambicion": 70,
+      "competencia": 65,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": false,
+        "pelo": "despeinado claro",
+        "edad": "joven",
+        "forma": "alargada"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "picaro",
+        "origen": "Puente Alto",
+        "profesion": "Publicista",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (encargado de redes sociales). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "redes"
+    },
+    {
+      "id": "elenco:empresas",
+      "nombre": "Héctor Gallardo Rojas",
+      "rol": "Presidente del Sistema de Empresas Públicas",
+      "grupo": "equipo",
+      "rasgo": "tecnico",
+      "lealtad": 60,
+      "ambicion": 35,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": false,
+        "pelo": "entradas gris",
+        "edad": "mayor",
+        "barba": "bigotazo",
+        "forma": "mofletuda"
+      },
+      "voz": {
+        "registro": "tecnico",
+        "humor": "seco",
+        "origen": "Rancagua",
+        "profesion": "Ingeniero civil industrial",
+        "muletillas": [
+          "Los números del partido dicen otra cosa.",
+          "Vamos por partes."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (presidente del sistema de empresas públicas). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "empresas"
+    },
+    {
+      "id": "elenco:congreso",
+      "nombre": "Rosa Vergara Molina",
+      "rol": "Jefa de bancada y enlace legislativo",
+      "grupo": "equipo",
+      "rasgo": "conciliador",
+      "lealtad": 70,
+      "ambicion": 40,
+      "competencia": 75,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": true,
+        "pelo": "tomate canoso",
+        "edad": "mayor",
+        "lentes": "medialuna",
+        "forma": "redonda"
+      },
+      "voz": {
+        "registro": "campechano",
+        "humor": "calido",
+        "origen": "Ovalle",
+        "profesion": "Profesora",
+        "muletillas": [
+          "Conversemos, Presidente.",
+          "Mi gente quiere saber."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (jefa de bancada y enlace legislativo). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "congreso"
+    },
+    {
+      "id": "elenco:mundo",
+      "nombre": "Ignacio Cifuentes Lagos",
+      "rol": "Canciller",
+      "grupo": "equipo",
+      "rasgo": "tecnico",
+      "lealtad": 65,
+      "ambicion": 40,
+      "competencia": 80,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.3
+      },
+      "retrato": {
+        "fem": false,
+        "pelo": "atras canoso",
+        "edad": "mayor",
+        "barba": "candado",
+        "forma": "alargada"
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "serio",
+        "origen": "Viña del Mar",
+        "profesion": "Diplomático de carrera",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio del equipo de La Moneda (canciller). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "mundo"
+    },
+    {
+      "id": "elenco:oposicion",
+      "nombre": "Gonzalo Pereira Muñoz",
+      "rol": "Jefe de la oposición",
+      "grupo": "oposicion",
+      "rasgo": "ambicioso",
+      "lealtad": 15,
+      "ambicion": 80,
+      "competencia": 70,
+      "ideologia": {
+        "eco": 0.0,
+        "inst": 0.0
+      },
+      "retrato": {
+        "fem": false,
+        "pelo": "copete castaño",
+        "edad": "adulto",
+        "barba": "barba",
+        "forma": "cuadrada"
+      },
+      "voz": {
+        "registro": "formal",
+        "humor": "ironico",
+        "origen": "Talcahuano",
+        "profesion": "Abogado",
+        "muletillas": [
+          "Lo resolvió la directiva.",
+          "Con todo respeto."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Personaje ficticio: jefe de la oposición. Critica al gobierno en los avisos de la oposición.",
+      "lineas": {
+        "saludo": [
+          "Presidente, ¿tiene un minuto?",
+          "Le dejé todo ordenado sobre el escritorio."
+        ],
+        "apoyo": [
+          "Salió bien, Presidente. Lo vamos a contar.",
+          "Buena decisión. El equipo está contento."
+        ],
+        "critica": [
+          "Le advertí que esto podía pasar.",
+          "Tenemos un problema y quiero que lo sepa por mí."
+        ]
+      },
+      "rol_elenco": "oposicion"
+    }
+  ]
+}

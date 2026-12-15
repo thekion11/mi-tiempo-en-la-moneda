@@ -2,6 +2,8 @@ class_name FilasUI
 extends RefCounted
 
 const ROJO_TEXTO := Color("#F59A87")  # rojo de la paleta aclarado: contraste ≥ 4.5:1 sobre panel para texto pequeño
+const HONDO := Color("#0F3150")  # panel hundido (mezcla de panel y océano): botones de opción y tarjetas secundarias (docs/ESTILO_VISUAL.md)
+const TAM_TITULO_PANTALLA := 22  # título de una pantalla o capa completa con «Volver» o «Cerrar» (docs/ESTILO_VISUAL.md)
 ## Piezas comunes de los paneles de gestión: scroll, tarjetas, títulos y filas táctiles de varias líneas.
 
 
@@ -58,6 +60,7 @@ static func fila_boton(lineas: Array, fondo: Color, alto: float = 72.0) -> Butto
 	for l in lineas:
 		var et := Tema.etiqueta_corta(String(l[0]), int(l[1]), l[2], l.size() > 3 and bool(l[3]))
 		et.clip_text = true
+		et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # si no cabe, que se note el corte («…») en vez de cortar la letra a la mitad
 		v.add_child(et)
 	b.add_child(v)
 	return b
@@ -98,3 +101,21 @@ static func boton_pie(texto: String, ancho_lectura: float = 0.0) -> Button:
 	b.offset_bottom = -53.0
 	Movimiento.halo(b, Tema.ORO, 26)  # halo del botón principal (no cambia su rectángulo)
 	return b
+
+
+static func vacio(texto: String, icono: String = "dot") -> PanelContainer:
+	## Estado vacío: tarjeta tenue con ícono y el porqué (y qué hacer), en vez de una línea suelta en la lista.
+	var v := col(6)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	var ic := Icono.crear(icono, Tema.TEXTO_SUAVE, 24.0)
+	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(ic)
+	var l := Tema.etiqueta(texto, 12, Tema.TEXTO_SUAVE)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	var p := tarjeta(v, Color(Tema.PANEL, 0.35), Color(Tema.PANEL.lightened(0.3), 0.6))
+	p.custom_minimum_size.y = 96.0
+	var sb := p.get_theme_stylebox("panel") as StyleBoxFlat
+	sb.content_margin_top = 16
+	sb.content_margin_bottom = 16
+	return p

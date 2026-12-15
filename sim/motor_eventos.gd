@@ -11,110 +11,91 @@ var m: MotorTurno:
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 	director = DirectorEventos.new(p_motor)
+	ritmo = RitmoEventos.new(p_motor)
 
 
 var _por_id: Dictionary = {}  # índice del catálogo (se arma una vez; evita recorrer ~150 eventos en cada consulta)
 var _por_etapa: Dictionary = {}  # etapa -> {"prog": [...], "alea": [...]}, en el orden del catálogo
 var _decisiones_alea: Array[String] = []  # ids de eventos aleatorios con opciones
 var _con_actor: Array[Dictionary] = []  # eventos que mueven la relación con un actor
+var _ca_ids := PackedStringArray()  # id de cada evento de _con_actor y la relación que da cada opción (se arman con el índice)
+var _ca_rel: Array[PackedFloat64Array] = []
+var _ca_pos: Dictionary = {}  # id -> posición en _ca_ids (vacío si un id se repite: entonces se recorre _ca_ids entero)
 var _con_ventana: Array[Dictionary] = []  # eventos que abren una ventana de oportunidad (PR-07)
 var _ventana_cat: Dictionary = {}  # categoría -> eventos de _con_ventana de esa categoría, en el mismo orden (mult_ventana se consulta por cada carta)
 var _n_catalogo: int = -1
 
 
 func _indice() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if _n_catalogo == _m.catalogo_eventos.size():
 		return
 	_n_catalogo = _m.catalogo_eventos.size()
-	_por_id.clear()
-	_por_etapa.clear()
-	_decisiones_alea.clear()
-	_con_actor.clear()
-	_con_ventana.clear()
-	_ventana_cat.clear()
-	for evt in _m.catalogo_eventos:
-		_por_id[String(evt["id"])] = evt
-		if evt.has("ventana"):
-			_con_ventana.append(evt)
-			var vc := String(evt["ventana"]["categoria"])
-			if not _ventana_cat.has(vc):
-				_ventana_cat[vc] = []
-			_ventana_cat[vc].append(evt)
-		if evt.has("actor"):
-			_con_actor.append(evt)
-		var et := String(evt.get("etapa", "gobierno"))
-		if not _por_etapa.has(et):
-			var prog: Array[Dictionary] = []
-			var con: Array[Dictionary] = []
-			var sin: Array[Dictionary] = []
-			_por_etapa[et] = {"prog": prog, "alea_dec": con, "alea_sin": sin}
-		if evt["tipo"] == "programado":
-			_por_etapa[et]["prog"].append(evt)
-		elif evt["tipo"] == "aleatorio_semilla":
-			if evt.has("opciones"):
-				_por_etapa[et]["alea_dec"].append(evt)
-				_decisiones_alea.append(String(evt["id"]))
-			else:
-				_por_etapa[et]["alea_sin"].append(evt)
-	for et in _por_etapa.keys():
-		var dias := PackedInt32Array()
-		for evt in _por_etapa[et]["prog"]:
-			dias.append(int(evt["dia_objetivo"]))
-		_por_etapa[et]["dias"] = dias
-		_por_etapa[et]["reg_dec"] = _registros(_por_etapa[et]["alea_dec"])
-		_por_etapa[et]["reg_sin"] = _registros(_por_etapa[et]["alea_sin"])
-
-
-func _registros(pool: Array) -> Dictionary:
-	## Datos fijos de cada evento de un pool, en arrays paralelos (se arman una vez con el índice): id, familia, peso y banderas
-	## (1: tiene requisitos; 2: su peso depende de la estación o del contexto).
-	var ids := PackedStringArray()
-	var fams := PackedStringArray()
-	var pesos := PackedFloat64Array()
-	var flags := PackedInt32Array()
-	for evt in pool:
-		ids.append(String(evt["id"]))
-		fams.append(String(evt.get("familia", "?")))
-		pesos.append(float(evt.get("peso_sorteo", 0.0)))
-		flags.append((1 if evt.get("requiere", null) != null else 0) | (2 if (evt.has("meses") or evt.has("contexto")) else 0))
-	return {"ids": ids, "fams": fams, "pesos": pesos, "flags": flags}
+	IndiceEventos.armar(self, _m.catalogo_eventos)  # arma (o comparte con el motor anterior) los índices del catálogo
 
 
 func semana_abs() -> int:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
-	return _m.estado.dias_carrera / _m.estado.dias_por_turno + _m.estado.turno_actual
+	var e := (_ref.get_ref() as MotorTurno).estado  # se consulta ~20 veces por semana: el estado se resuelve una sola vez
+	return e.dias_carrera / e.dias_por_turno + e.turno_actual
 
 
 func procesar_semana() -> Array[Dictionary]:
-	## Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y sortea el aleatorio con el director.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	## Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y, en gobierno, reparte el ritmo de las fuentes
+	## sin fecha (sim/ritmo_eventos.gd); fuera del gobierno, sortea el aleatorio con el director.
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var dia_inicio := _m.estado.dia_actual
 	var dia_fin := _m.estado.dia_actual + _m.estado.dias_por_turno - 1
 	var ocurridos: Array[Dictionary] = _cumplir_pendientes()
 	_indice()
 	var grupo: Dictionary = _por_etapa.get(_m.estado.etapa, {})
 	var dias: PackedInt32Array = grupo.get("dias", PackedInt32Array())
-	for i in range(dias.size()):
-		if dias[i] < dia_inicio or dias[i] > dia_fin:
-			continue
-		var evt: Dictionary = grupo["prog"][i]
-		if _m.estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
-			continue  # los hitos con fecha real ocurren una sola vez (primer periodo)
-		ocurridos.append(aplicar_evento(evt))
-	var elegido := director.elegir_evento(grupo)
-	if not elegido.is_empty():
-		ocurridos.append(aplicar_evento(elegido))
+	if nat != null:  # ruta nativa (docs/NATIVO.md; _cumplir_pendientes ya llamó a nativo()): las posiciones con día en la semana, en orden
+		for i in nat.en_rango(dias, dia_inicio, dia_fin):
+			_programado(grupo["prog"][i], ocurridos)
+	else:
+		for i in range(dias.size()):
+			if dias[i] < dia_inicio or dias[i] > dia_fin:
+				continue
+			_programado(grupo["prog"][i], ocurridos)
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
-	if not inf.is_empty():
-		ocurridos.append(inf)
+	if not inf.is_empty(): ocurridos.append(inf)
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
-	if not lp.is_empty():
-		ocurridos.append(lp)
+	if not lp.is_empty(): ocurridos.append(lp)
 	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
-	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
+	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # personaje (V3-17..19)
+	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
+	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
+	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
+		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete y ultimátums de la coalición
+		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
+		ocurridos.append_array(urgentes)
+		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
+	else:
+		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
+		var elegido := director.elegir_evento(grupo)
+		if not elegido.is_empty():
+			ocurridos.append(aplicar_evento(elegido))
+	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
+	if _m.estado.etapa == "gobierno":
+		ritmo.cerrar_semana(ocurridos)
 	return ocurridos
+
+
+func _programado(evt: Dictionary, ocurridos: Array[Dictionary]) -> void:
+	if (_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
+		return  # los hitos con fecha real ocurren una sola vez (primer periodo)
+	ocurridos.append(aplicar_evento(evt))
+
+
+var nat: Object = null  # NucleoEventos (C++, sim/nativo.gd) o null: ruta GDScript; lo comparten RitmoEventos y AgendasElenco
+var _nat_visto := false
+
+
+func nativo() -> Object:
+	## NucleoEventos (ruta nativa del paso de eventos, docs/NATIVO.md) o null; se decide una vez por motor.
+	if not _nat_visto: _nat_visto = true; nat = Nativo.crear("NucleoEventos")
+	return nat
 
 
 func _cumple_requisitos(evt: Dictionary) -> bool:
@@ -122,7 +103,7 @@ func _cumple_requisitos(evt: Dictionary) -> bool:
 	var rq: Variant = evt.get("requiere", null)
 	if rq == null:
 		return true
-	if rq.has("decision") and int(m.estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
+	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
 		return false
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
@@ -134,11 +115,18 @@ func _cumple_requisitos(evt: Dictionary) -> bool:
 
 
 func _cumplir_pendientes() -> Array[Dictionary]:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Consecuencias programadas por decisiones anteriores: efectos diferidos y eventos en cadena que ya tocan esta semana.
 	var res: Array[Dictionary] = []
-	var quedan: Array[Dictionary] = []
 	var ahora := semana_abs()
+	var vence := false  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
+	if (nat if _nat_visto else nativo()) != null:
+		vence = nat.vence(_m.estado.pendientes, ahora)  # = el recorrido de abajo, en C++
+	else:
+		for p in _m.estado.pendientes:
+			if int(p["semana"]) <= ahora: vence = true; break
+	if not vence: return res
+	var quedan: Array[Dictionary] = []
 	for p in _m.estado.pendientes:
 		if int(p["semana"]) > ahora:
 			quedan.append(p)
@@ -160,36 +148,15 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	return res
 
 
-var _rel_firma: int = -1
-var _rel_mapa: Dictionary = {}  # actor -> relación, válido mientras no cambien las decisiones (se consulta en cada carta jugada)
+var rel := RelacionesActores.new(self)  # marco de actores memoizado (sim/relaciones_actores.gd)
 
 
-func relacion_actor(id: String) -> float:
-	## Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
-	relaciones_memo()
-	return float(_rel_mapa[id]) if _rel_mapa.has(id) else _rel_base
-
-
-var _rel_lista: Array[Dictionary] = []  # última lista de relaciones_actores (solo lectura), válida mientras `_rel_firma` sea la firma de las decisiones
-var _rel_base: float = 0.0
-
-
-func relaciones_memo() -> Array[Dictionary]:
-	## Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
-	## jugada, el gabinete y las consecuencias de los actores; antes cada uno recorría los eventos con actor por su cuenta (§EX).
-	var _m := m
-	var firma := _m.estado.decisiones.hash()
-	if firma != _rel_firma:
-		_rel_firma = firma
-		_rel_mapa.clear()
-		_rel_lista = relaciones_actores()
-		_rel_base = float(_m.catalogo_leyes["actores"]["base"])
-		for a in _rel_lista:
-			_rel_mapa[String(a["id"])] = float(a["relacion"])
-	return _rel_lista
+func relacion_actor(id: String) -> float: return rel.relacion(id)  # Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
+func relaciones_memo() -> Array[Dictionary]: return rel.memo()  # Como relaciones_actores, memoizada y compartida (no se debe modificar).
 
 
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
+var ritmo: RitmoEventos  # cupo semanal compartido por las fuentes sin fecha (sim/ritmo_eventos.gd)
 
 
 func reconstruir() -> void:
@@ -199,7 +166,7 @@ func reconstruir() -> void:
 
 func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
 	_m.economia.choque_evento(String(evt["id"]))
 	if evt.has("opciones") and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
@@ -222,7 +189,14 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["efectos"] = []
 		aplicar = false
 	var v: Variant = evt.get("votacion", null)
-	if v != null:
+	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
+		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
+		aplicar = not bool(ac["culpable"])
+		ac["destituido"] = {} if aplicar else _m.gabinete.revisar_renuncia(String(v["ministerio"]), true)  # culpable: queda destituido (Art. 53 n.º 1)
+		if not aplicar:
+			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Senado acogió una acusación constitucional")
+		res["votacion"] = {"voto": ac, "tc": {"recurso": false, "cae": false}, "aprobada": aplicar, "origen": "camara", "modo": "acusacion"}
+	elif v != null:
 		var voto := _m.legal.votar(_m.estado, String(v["tipo_ley"]), int(v["votos_firmes_base"]) if v.get("votos_firmes_base", null) != null else -1)
 		var tc := _m.legal.resolver_tc(String(v["tipo_ley"]), float(v.get("prob_exito_tc", -1.0)))
 		aplicar = bool(voto["aprobada"]) and not bool(tc["cae"])
@@ -231,18 +205,21 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]))
 		elif bool(tc["cae"]):
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]))
+	if v != null:
+		res["votacion"]["oficialismo"] = _m.legal.oficialismo(_m.estado)  # §FB #65: el hemiciclo marca los asientos del gobierno
 	if aplicar and opciones == null:
 		for ef in evt["efectos_base"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.registrar_accion("evento", {"id": evt["id"], "aplicado": aplicar}, true)
 	director.registrar(evt, semana_abs())  # deja constancia en lo ocurrido y en el historial del director
 	_m.mazo.incorporar(_m.mazo.ids_con_disponibilidad("evento", String(evt["id"])))  # desbloquea cartas ligadas a este evento
+	_m.mazo.por_hecho(evt)  # §FB: el hecho trae al tope del mazo una carta para responderlo
 	return res
 
 
 func relacion_exterior(iso: String, base: float) -> float:
 	## Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rel := base
 	for evt in _m.catalogo_eventos:
 		if String(evt.get("pais", "")) == iso and _m.estado.eventos_ocurridos.has(String(evt["id"])):
@@ -250,13 +227,14 @@ func relacion_exterior(iso: String, base: float) -> float:
 	for g in gestiones_exteriores().get(iso, []):
 		rel += float(g["relacion"])
 	rel += _m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
+	rel += _m.mod.exterior.delta_relacion(iso)  # tensiones, tratados y cumbres con los vecinos (15-dic-2026)
 	return clampf(rel, 0.0, 100.0)
 
 
 func gestiones_exteriores() -> Dictionary:
 	## PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
 	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
 	for a in _m.estado.registro_acciones:
 		if String(a["tipo"]) != "carta":
@@ -272,8 +250,11 @@ func gestiones_exteriores() -> Dictionary:
 
 
 func decidir(evento_id: String, idx: int) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
+	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
+	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
+	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
@@ -314,7 +295,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	var rapida := _bono_rapidez(evt, evento_id, idx, ahora)  # §DT-3: crisis resuelta a tiempo (y con ingenio) rinde más
 	_m.estado.decisiones[evento_id] = idx
 	_m.estado.registrar_entrada("decision", {"evento": evento_id, "idx": idx})
-	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal})
+	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal}, true)
 	var renuncia := _m.gabinete.revisar_renuncia(String(evt["actor"]["id"])) if evt.has("actor") else {}
 	return {"ok": true, "renuncia": renuncia, "efectos": op["efectos"] + exito, "salio_mal": salio_mal, "efectos_riesgo": op.get("riesgo", {}).get("efectos", op.get("congreso", {}).get("derrota", [])) if salio_mal else [], "futuro": futuro, "congreso": op.has("congreso"), "rapida": rapida}
 
@@ -322,20 +303,21 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 func _bono_rapidez(evt: Dictionary, evento_id: String, idx: int, ahora: int) -> Array:
 	## §DT-3: si la opción resuelve una crisis con cuenta regresiva aún abierta y se elige dentro de crisis_rapidas.semanas_rapidas
 	## desde que ocurrió, aplica bono_rapidez (y bono_ingenio si la opción es la ingeniosa). Devuelve los efectos aplicados ([] si no).
+	var _m: MotorTurno = _ref.get_ref()
 	if not evt.has("plazo") or not (evt["plazo"]["resuelven"] as Array).any(func(i: Variant) -> bool: return int(i) == idx):
 		return []
-	var cfg: Dictionary = m.catalogo_leyes["crisis_rapidas"]
-	for p in m.estado.pendientes:
+	var cfg: Dictionary = _m.catalogo_leyes["crisis_rapidas"]
+	for p in _m.estado.pendientes:
 		if String(p["tipo"]) == "plazo" and String(p["origen"]) == evento_id and ahora - (int(p["semana"]) - int(evt["plazo"]["semanas"])) <= int(cfg["semanas_rapidas"]):
 			var efs: Array = (cfg["bono_rapidez"] as Array) + ((cfg["bono_ingenio"] as Array) if bool(evt["opciones"][idx].get("ingenio", false)) else [])
 			for ef in efs:
-				m.fx.aplicar_efecto(ef, 1.0, "")
+				_m.fx.aplicar_efecto(ef, 1.0, "")
 			return efs
 	return []
 
 
 func prob_bloqueo() -> float:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Probabilidad de que tu postura prospere en el Congreso (oposición): bancada propia y aliados del Senado más la cohesión del partido.
 	var c: Dictionary = _m.catalogo_leyes["oposicion"]["congreso"]
 	var ce: Dictionary = _m.estado.extra.get("congreso", {})
@@ -345,36 +327,20 @@ func prob_bloqueo() -> float:
 
 
 func relaciones_actores() -> Array[Dictionary]:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Marco de actores (PR-24): [{id, nombre, relacion}] solo de los actores con quienes ya decidiste algo; derivado de estado.decisiones.
-	var cfg: Dictionary = _m.catalogo_leyes["actores"]
-	var suma := {}
-	var nombres := {}
-	_indice()
-	for evt in _con_actor:
-		var eid := String(evt["id"])
-		if not _m.estado.decisiones.has(eid):
-			continue
-		var a: Dictionary = evt["actor"]
-		suma[a["id"]] = float(suma.get(a["id"], 0.0)) + float(evt["opciones"][int(_m.estado.decisiones[eid])].get("relacion", 0))
-		nombres[a["id"]] = String(a["nombre"])
-	var res: Array[Dictionary] = []
-	for id in suma.keys():
-		res.append({"id": id, "nombre": nombres[id], "relacion": clampf(float(cfg["base"]) + float(cfg["paso"]) * float(suma[id]), 0.0, 100.0)})
-	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["relacion"]) > float(y["relacion"]))
-	return res
+	return rel.calcular()
 
 
 func _resuelta(p: Dictionary) -> bool:
 	## La crisis con cuenta regresiva quedó resuelta si se respondió con una de sus opciones que la resuelven (comparación entera:
 	## tras una instantánea los números vuelven del JSON como float).
-	var idx := int(m.estado.decisiones.get(String(p["origen"]), -1))
+	var idx := int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(p["origen"]), -1))
 	return (p["resuelven"] as Array).any(func(i: Variant) -> bool: return int(i) == idx)
 
 
 func cuentas_regresivas() -> Array[Dictionary]:
 	## Crisis con cuenta regresiva aún abiertas (PR-07): [{id, titulo, semanas}] con las semanas que faltan para que escalen.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	_indice()
 	var res: Array[Dictionary] = []
 	var ahora := semana_abs()
@@ -388,7 +354,7 @@ func cuentas_regresivas() -> Array[Dictionary]:
 func mult_ventana(categoria: String) -> float:
 	## Multiplicador de las cartas de una categoría por las ventanas de oportunidad abiertas (PR-07). Se deriva de lo ocurrido y
 	## de las decisiones (sin estado nuevo): la ventana dura `semanas` desde el evento y, si pide una opción, solo se abre con ella.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	if _n_catalogo != _m.catalogo_eventos.size():  # = _indice() sin volver a resolver el motor (se llama en cada carta jugada, §EX)
 		_indice()
 	var mult := 1.0
@@ -412,7 +378,7 @@ func mult_ventana(categoria: String) -> float:
 
 func ventanas_abiertas() -> Array[Dictionary]:
 	## Ventanas de oportunidad abiertas (PR-07): [{id, titulo, categoria, factor, semanas}] con las semanas que les quedan.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	_indice()
 	var res: Array[Dictionary] = []
 	var ahora := semana_abs()

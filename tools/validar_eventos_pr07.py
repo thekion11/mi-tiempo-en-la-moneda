@@ -1,4 +1,4 @@
-"""PR-07: validación de los eventos con cuenta regresiva (`plazo`) y ventana de oportunidad (`ventana`). La llama validate_data.py."""
+"""PR-07: validación de los eventos con cuenta regresiva (`plazo`) y ventana de oportunidad (`ventana`); §FB #110: acusación constitucional. La llama validate_data.py."""
 
 
 def validar(e: dict, por_id: dict, ctx: str) -> None:
@@ -22,3 +22,10 @@ def validar(e: dict, por_id: dict, ctx: str) -> None:
             raise ValueError(f"{ctx}: ventana con semanas 1..12, factor en (1, 2] y categoría")
         if "opcion" in v and not 0 <= v["opcion"] < len(e.get("opciones", [])):
             raise ValueError(f"{ctx}: ventana.opcion inexistente")
+    ac = e.get("votacion") or {}
+    if ac.get("modo") == "acusacion":  # §FB #110: acusación constitucional (quórums propios de cada cámara y ministerio acusado)
+        for k in ("quorum_camara", "quorum_senado"):
+            if ac.get(k, {}).get("regla") not in ("mayoria", "fraccion") or ac[k].get("base_quorum") not in ("presentes", "en_ejercicio"):
+                raise ValueError(f"{ctx}: acusación sin {k} válido (regla y base_quorum)")
+        if not str(ac.get("ministerio", "")).startswith("min_") or not 0.0 <= float(ac.get("recargo_votos", 0.0)) < 1.0:
+            raise ValueError(f"{ctx}: acusación sin ministerio acusado (min_*) o con recargo_votos fuera de [0, 1)")

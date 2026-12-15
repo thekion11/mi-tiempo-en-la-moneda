@@ -12,11 +12,12 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var p := motor.presupuesto.panel()
 	var col := FilasUI.col(8)
 	if motor.estado.etapa == "gobierno":
+		col.add_child(ResumenPresupuesto.crear(motor, float(p["gastado_anio"])))  # §FB #166, #167 y #169: total en US$, barras por partida y regla fiscal
 		col.add_child(SeccionLeyPresupuestos.crear(motor, avisar, al_cambio))  # Ley de Presupuestos anual (sistemas v3, G)
 		col.add_child(SeccionSubsidios.crear(motor, avisar, al_cambio))  # gasto permanente en subsidios (sistemas v3, E)
 	col.add_child(Tema.etiqueta("Presupuesto extra a ministerios", 15, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda." % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
-	col.add_child(Tema.etiqueta("Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s" % [Tema.dec(float(p["gastado_anio"]), 0), Tema.dec(float(p["tope_anual"]), 0), int(p["simultaneos"]), int(p["max_simultaneos"]), Tema.dec(float(p["piso_fiscal"]), 0)], 11, Tema.ORO, false, 600))
+	col.add_child(Tema.etiqueta(Idioma.t("Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda.") % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s") % [Tema.dec(float(p["gastado_anio"]), 0), Tema.dec(float(p["tope_anual"]), 0), int(p["simultaneos"]), int(p["max_simultaneos"]), Tema.dec(float(p["piso_fiscal"]), 0)], 11, Tema.ORO, false, 600))
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))
 	var filas: Array = p["ministerios"]
 	var orden := func(x: Dictionary) -> int: return 2 if bool(x["activo"]) else (1 if bool(x["puede_asignar"]) else 0)
@@ -38,7 +39,7 @@ static func _alineada(f: float, riesgo: float) -> Control:
 	h.add_child(barra)
 	h.add_child(Tema.etiqueta_corta(Tema.pct(f * 100.0), 11, Tema.TEXTO, false, 700))
 	v.add_child(h)
-	v.add_child(Tema.etiqueta("Riesgo de incidente por semana: %s (pide más, discrepa, filtra, desvía o renuncia)" % Tema.pct(riesgo * 100.0), 11, PanelDelegar.color_riesgo(riesgo * 3.0)))
+	v.add_child(Tema.etiqueta(Idioma.t("Riesgo de incidente por semana: %s (pide más, discrepa, filtra, desvía o renuncia)") % Tema.pct(riesgo * 100.0), 11, PanelDelegar.color_riesgo(riesgo * 3.0)))
 	return v
 
 
@@ -57,7 +58,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, String(m["cartera"])), 12, Tema.TEXTO, false, 700)
+	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"]))), 12, Tema.TEXTO, false, 700)
 	nom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(nom)
 	var sub := Tema.etiqueta_corta(String(m["alias"]), 11, Tema.TEXTO_SUAVE)
@@ -66,7 +67,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(sub)
 	fila.add_child(tx)
-	var estado := "%s · %d sem" % [String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", ""), int(m["semanas_restantes"])] if bool(m["activo"]) else ("Dar extra" if bool(m["puede_asignar"]) else "No ahora")
+	var estado := Idioma.t("%s · %d sem") % [String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", ""), int(m["semanas_restantes"])] if bool(m["activo"]) else (Idioma.t("Dar extra") if bool(m["puede_asignar"]) else Idioma.t("No ahora"))
 	var et := Tema.etiqueta_corta(estado, 11, Tema.ORO if bool(m["activo"]) or bool(m["puede_asignar"]) else Tema.TEXTO_SUAVE, false, 700)
 	et.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(et)
@@ -86,7 +87,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 	v.add_child(_alineada(float(m["fraccion_alineada"]), float(m["riesgo_desvio"])))
 	if bool(m["activo"]):
 		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return String(c["titulo"]))
-		v.add_child(Tema.etiqueta("Prioridades: %s" % (", ".join(nombres) if not nombres.is_empty() else "las del sector, en orden"), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Prioridades: %s") % (", ".join(nombres) if not nombres.is_empty() else Idioma.t("las del sector, en orden")), 11, Tema.TEXTO_SUAVE))
 		return v
 	if not bool(m["puede_asignar"]):
 		v.add_child(Tema.etiqueta(String(m["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
@@ -96,10 +97,11 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 	var elegidas: Array = []
 	var cands: Array = m["candidatos"]
 	if not cands.is_empty():
-		v.add_child(Tema.etiqueta("Marca hasta %d prioridades (sin marcar: las del sector, en orden):" % int(p["max_prioridades"]), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Marca hasta %d prioridades (sin marcar: las del sector, en orden):") % int(p["max_prioridades"]), 11, Tema.TEXTO_SUAVE))
 		for c: Dictionary in cands.slice(0, 6):
 			var chk := CheckButton.new()
-			chk.text = String(c["titulo"])
+			Interruptor.aplicar(chk)
+			chk.text = Idioma.t(String(c["titulo"]))
 			chk.custom_minimum_size = Vector2(0, Tema.TACTIL)
 			chk.add_theme_font_size_override("font_size", 12)
 			chk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -113,26 +115,36 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 					elegidas.erase(String(c["carta_id"])))
 			v.add_child(chk)
 	var respuesta := Tema.etiqueta("", 11, Tema.ORO, false, 600)
+	var confirmar := FilasUI.col(0)  # aquí aparece la confirmación del #173
+	confirmar.name = "ZonaConfirmar"
 	var niveles := HBoxContainer.new()  # pequeño / medio / grande en una fila compacta (revisión del usuario del 30-nov-2026)
 	niveles.add_theme_constant_override("separation", 6)
 	v.add_child(Tema.etiqueta("Elige el refuerzo:", 11, Tema.TEXTO_SUAVE))
 	v.add_child(niveles)
 	for nivel in m["niveles_posibles"]:
 		var n: Dictionary = p["niveles"][nivel]
-		var costo := "fiscal −%s" % Tema.dec(float(n["fiscal"]), 0) + ("" if float(n["capital"]) <= 0.0 else "\ncapital −%s" % Tema.dec(float(n["capital"]), 0))
+		var costo := Idioma.t("fiscal −%s") % Tema.dec(float(n["fiscal"]), 0) + ("" if float(n["capital"]) <= 0.0 else Idioma.t("\ncapital −%s") % Tema.dec(float(n["capital"]), 0))
 		var b := Tema.boton("%s\n%s" % [String(n["nombre"]).replace("Refuerzo ", "").capitalize(), costo], Tema.ROJO if nivel == "medio" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 1.0  # las tres comparten el ancho
-		b.pressed.connect(func() -> void:
+		var asignar := func() -> void:
 			var r := motor.presupuesto.asignar(slot, String(nivel), elegidas)
 			if not bool(r.get("ok", false)):
 				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel."))]  # la alternativa siempre (#174)
 				return
 			Feedback.sonar("decision")
 			_abierto = slot
-			avisar.call("%s: %s por %d semanas; responde a tus prioridades en un %s." % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
-			al_cambio.call())
+			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
+			al_cambio.call()
+		b.pressed.connect(func() -> void:
+			for h in confirmar.get_children():
+				h.queue_free()
+			if ResumenPresupuesto.requiere_confirmar(motor.catalogo_leyes, float(p["fiscal"]), float(n["fiscal"])):  # #173: confirmar con el valor proyectado
+				confirmar.add_child(ResumenPresupuesto.confirmacion(motor.catalogo_leyes, float(p["fiscal"]), float(n["fiscal"]), asignar))
+				return
+			asignar.call())
 		niveles.add_child(b)
+	v.add_child(confirmar)
 	v.add_child(respuesta)
 	return v

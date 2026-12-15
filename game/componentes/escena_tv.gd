@@ -40,8 +40,8 @@ func _ready() -> void:
 	if tipo != "franja" and not _radio():
 		var entrevista := nombre.to_lower().contains("entrevista")
 		var y := 0.72 if entrevista else 0.74
-		_cara("jugador", "politico", "Tú", Vector2(0.3 if entrevista else 0.2, y))
-		_cara("conductora" if entrevista else "rival", "comunicador", "La conductora" if entrevista else "El rival", Vector2(0.7 if entrevista else 0.8, y))
+		_cara("jugador", "politico", tr("Tú"), Vector2(0.3 if entrevista else 0.2, y))
+		_cara("conductora" if entrevista else "rival", "comunicador", tr("La conductora") if entrevista else tr("El rival"), Vector2(0.7 if entrevista else 0.8, y))
 		resized.connect(_ubicar_caras)
 		_ubicar_caras()
 
@@ -99,14 +99,14 @@ func _draw() -> void:
 		_entrevista(w, h)
 	elif not _radio():
 		_debate(w, h)
-	var vivo := "FRANJA ELECTORAL" if tipo == "franja" else ("AL AIRE" if _radio() else "EN VIVO")  # insignia que late
+	var vivo := tr("FRANJA ELECTORAL") if tipo == "franja" else (tr("AL AIRE") if _radio() else tr("EN VIVO"))  # insignia que late
 	var f := Tema.fuente_titulo()
 	var ancho := f.get_string_size(vivo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 26.0
 	var r := Rect2(16.0, Tema.margen_superior() + 14.0, ancho, 22.0)  # bajo la muesca del teléfono, como el texto
 	draw_style_box(Tema.caja(Tema.ROJO, 6), r)
 	var a: float = 0.55 + 0.45 * sin(_t * 4.0) if Movimiento.activo() else 1.0
 	draw_circle(r.position + Vector2(10.0, 11.0), 4.0, Color(Tema.CREMA, a))
-	draw_string(f, r.position + Vector2(18.0, 15.5), vivo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
+	draw_string(f, r.position + Vector2(18.0, 15.5), tr(vivo), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
 	for k in range(rondas):  # puntos de ronda a la derecha
 		var p := Vector2(w - 22.0 - 16.0 * float(rondas - 1 - k), r.get_center().y)
 		if k < ronda:
@@ -142,13 +142,13 @@ func _debate(w: float, h: float) -> void:
 		if _caras.is_empty():
 			_silueta(Vector2(x, y), 1.0, col)
 		draw_colored_polygon(PackedVector2Array([Vector2(x - 26.0, y - 10.0), Vector2(x + 26.0, y - 10.0), Vector2(x + 20.0, y + 36.0), Vector2(x - 20.0, y + 36.0)]), Color(col, 0.4))
-		var rot := "Tú" if lado < 0.0 else "Rival"
+		var rot := tr("Tú") if lado < 0.0 else tr("Rival")
 		var fr := Tema.fuente_texto(600)
-		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
+		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), tr(rot), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	_cronometro(Vector2(w * 0.5, h * 0.46))
 	_reacciones(w, h)
 	var r := Rect2(w * 0.5 - 50.0, y - 30.0, 100.0, 6.0)  # reacción del público, entre los atriles: sube y baja
-	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), "Reacción del público", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.55))
+	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), tr("Reacción del público"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.55))
 	var mov := 0.5 + 0.35 * sin(_t * 1.3) + 0.1 * sin(_t * 3.7) if Movimiento.activo() else 0.6
 	draw_rect(r, Color(Tema.CREMA, 0.12))
 	draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(mov, 0.0, 1.0), r.size.y)), Color(Tema.ORO, 0.45))
@@ -164,17 +164,17 @@ func _entrevista(w: float, h: float) -> void:
 	for k in range(2):  # sillas bajo los retratos, con quién es quién
 		var px := w * (0.3 if k == 0 else 0.7)
 		draw_rect(Rect2(px - 30.0, y - 12.0, 60.0, 8.0), Color(Tema.CREMA, 0.14))
-		var rot := "Tú" if k == 0 else "Conductora"
-		draw_string(fr, Vector2(px - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 10.0), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
+		var rot := tr("Tú") if k == 0 else tr("Conductora")
+		draw_string(fr, Vector2(px - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 10.0), tr(rot), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	var cinta := Rect2(0.0, y + 26.0, w, 18.0)
 	draw_rect(cinta, Color(Tema.ROJO, 0.35))
 	var f := Tema.fuente_texto(600)
-	var texto := ("ÚLTIMA HORA · " + titular.to_upper() + " · CAMPAÑA PRESIDENCIAL · ") if titular != "" else "ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · "
+	var texto := (tr("ÚLTIMA HORA · ") + titular.to_upper() + tr(" · CAMPAÑA PRESIDENCIAL · ")) if titular != "" else tr("ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · ")
 	var ancho := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	var x0 := -fmod(_t * 40.0, ancho) if Movimiento.activo() else 0.0
 	var x := x0
 	while x < w:
-		draw_string(f, Vector2(x, cinta.position.y + 13.0), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.75))
+		draw_string(f, Vector2(x, cinta.position.y + 13.0), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.75))
 		x += ancho
 
 
@@ -187,12 +187,12 @@ func _franja(w: float, h: float) -> void:
 		for i in range(barras.size()):
 			draw_rect(Rect2(bw * float(i), 0.0, bw + 1.0, h * (1.0 - salida)), Color(barras[i], 0.55 * (1.0 - salida)))
 	var r := Rect2(w * 0.5 - 70.0, h * 0.72, 140.0, 6.0)  # reloj del spot, en el espacio libre sobre las opciones
-	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), "Spot al aire", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.6))
+	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), tr("Spot al aire"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.6))
 	var avance := fmod(_t / 6.0, 1.0) if Movimiento.activo() else 0.5
 	draw_rect(r, Color(Tema.CREMA, 0.12))
 	draw_rect(Rect2(r.position, Vector2(r.size.x * avance, r.size.y)), Color(Tema.ROJO, 0.6))
 	var f := Tema.fuente_texto(600)
-	draw_string(f, Vector2(r.end.x + 6.0, r.position.y + 7.0), "0:%02d" % roundi(avance * 30.0), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.7))
+	draw_string(f, Vector2(r.end.x + 6.0, r.position.y + 7.0), tr("0:%02d" % roundi(avance * 30.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.7))
 
 
 
@@ -207,10 +207,10 @@ func _cronometro(c: Vector2) -> void:
 	draw_arc(c, 34.0, -PI * 0.5, -PI * 0.5 + TAU * seg / 60.0, 48, Color(Tema.ORO, 0.75) if seg > 10.0 else Color(Tema.ROJO, 0.85), 4.0, true)
 	var f := Tema.fuente_titulo()
 	var t := "0:%02d" % int(ceil(seg))
-	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, 7.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Tema.CREMA, 0.9))
+	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, 7.0), tr(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Tema.CREMA, 0.9))
 	var fr := Tema.fuente_texto(600)
-	var sub := "Tiempo de respuesta · ronda %d de %d" % [ronda, rondas]
-	draw_string(fr, c + Vector2(-fr.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, 54.0), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.65))
+	var sub := tr("Tiempo de respuesta · ronda %d de %d") % [ronda, rondas]
+	draw_string(fr, c + Vector2(-fr.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, 54.0), tr(sub), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.65))
 
 
 func _reacciones(w: float, h: float) -> void:
@@ -220,10 +220,10 @@ func _reacciones(w: float, h: float) -> void:
 	var fr := Tema.fuente_texto(600)
 	for k in range(3):
 		var fase := fmod(_t * 0.3 + float(k) / 3.0, 1.0)
-		var texto: String = REACCIONES[(int(_t * 0.3 + float(k) / 3.0) * 3 + k) % REACCIONES.size()]
+		var texto: String = tr(String(REACCIONES[(int(_t * 0.3 + float(k) / 3.0) * 3 + k) % REACCIONES.size()]))
 		var x := w * (0.2 if k == 0 else (0.8 if k == 1 else 0.5)) + 10.0 * sin(_t + float(k))
 		var y := h * (0.62 if k < 2 else 0.36) - fase * 70.0
 		var tw := fr.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var a := sin(fase * PI) * 0.6
 		draw_style_box(Tema.caja(Color(Tema.PANEL, a), 10), Rect2(x - tw * 0.5 - 8.0, y - 14.0, tw + 16.0, 20.0))
-		draw_string(fr, Vector2(x - tw * 0.5, y), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, a * 1.4))
+		draw_string(fr, Vector2(x - tw * 0.5, y), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, a * 1.4))

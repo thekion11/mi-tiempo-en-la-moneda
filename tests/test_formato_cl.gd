@@ -34,7 +34,7 @@ func _texto(n: Control) -> String:
 
 
 func _exento(t: String) -> bool:
-	return _re_hex.search(t) != null or t.contains("GeoJSON") or t.contains("OpenStreetMap") or t.contains("Fuente")
+	return _re_hex.search(t) != null or t.contains("GeoJSON") or t.contains("OpenStreetMap") or t.contains("Fuente") or t.contains("License") or t.contains("Godot Engine")  # créditos: versiones de licencias y componentes del motor, tal cual
 
 
 func _auditar(raiz: Node, donde: String) -> void:

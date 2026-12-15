@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("logros", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("logros", {})
 	return _cfg_c
 
 
 func desbloqueados() -> Dictionary:
 	## {id: semana absoluta en que se desbloqueó}.
-	return m.estado.extra.get("logros", {})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("logros", {})
 
 
 func catalogo() -> Array:
@@ -42,7 +42,7 @@ func catalogo() -> Array:
 
 func bono_semanal() -> float:
 	## Aprobación que suman los logros cada semana (0 en una partida con trucos).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.mod.trucos.con_trucos():
 		return 0.0
 	var ya := desbloqueados()
@@ -98,11 +98,11 @@ func _cumple(cond: Dictionary, e: EstadoSimulacion) -> bool:
 func revisar() -> Array[String]:
 	## Desbloquea los logros cuyas condiciones se cumplen ahora. Devuelve los ids nuevos.
 	var nuevos: Array[String] = []
-	if _cfg().is_empty() or m.estado.etapa != "gobierno" or m.mod.trucos.con_trucos():
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.mod.trucos.con_trucos():
 		return nuevos
-	var _m := m  # una sola resolución de la referencia débil
 	var e := _m.estado
-	var ya := desbloqueados()
+	var ya: Dictionary = e.extra.get("logros", {})  # = desbloqueados()
 	var d: Dictionary = {}  # copia solo si algo se desbloquea
 	_n_pend = -1
 	var cat: Array = _cfg()["catalogo"]
@@ -116,9 +116,20 @@ func revisar() -> Array[String]:
 		for i in range(_c_ids.size()):
 			if not ya.has(_c_ids[i]):
 				_c_falta.append(i)
+	var tipos := _c_tipo
+	var vals := _c_val
+	var ind := e.indicadores
 	for i in _c_falta:
 		var id := _c_ids[i]
-		if not ya.has(id) and not d.has(id) and _cumple_i(i, e):
+		var t := tipos[i]
+		var ok := false
+		if t == 2:  # = _cumple_i(i, e) en línea para los dos tipos más comunes (indicador mínimo y semanas de gobierno)
+			ok = float(ind.get(_c_arg[i], 0.0)) >= float(vals[i])
+		elif t == 4:
+			ok = e.turno_actual >= int(vals[i])
+		else:
+			ok = _cumple_i(i, e)
+		if ok and not ya.has(id) and not d.has(id):
 			if d.is_empty():
 				d = ya.duplicate()
 			d[id] = _m.eventos.semana_abs()
@@ -173,7 +184,7 @@ func _cumple_i(i: int, e: EstadoSimulacion) -> bool:
 
 func amanecer() -> void:
 	## Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
 	revisar()

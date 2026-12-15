@@ -1,0 +1,274 @@
+# Rendimiento de la simulación: costo de una semana (turno)
+
+Pedido del dueño (14-dic-2026): «aligera, optimiza mediante codigo hasta que baje de los 1 ms». Es también el punto 9 de
+`fondo-audiovisual/06-cambios-al-juego-para-postular.md` («cerrar la meta de menos de 1 ms por semana y medir en un teléfono real»).
+Regla de esta ronda: **el resultado no cambia**. Las pruebas de oro, `test_determinismo` y las huellas de las 12 partidas reproducidas
+quedan idénticas; el tope `TOPE_TURNO_MS` de `tests/test_rendimiento.gd` no se tocó.
+
+## Ronda 10, «recorte» (15-dic-2026, rama `r10-recorte`): meta de 1,7 ms
+
+Dueño, 15-dic-2026: «baja a 1.7 ms y con eso estamos». `TOPE_TURNO_MS` = 1,7; los demás topes de `tests/test_rendimiento.gd` no cambiaron
+(peor < 2,0 ms, reproducir sin instantánea < 400 ms, cargar un guardado). Sobre `r10-cpp` (todos los núcleos en C++). El resultado no
+cambia: oro (30 días, 4 semanas, completa), `test_determinismo` y `test_nativo` pasan con y sin `SIM_SIN_NATIVO=1`, y las huellas de las
+12 partidas reproducidas del banco son las mismas.
+
+| Medición (mismo equipo y misma sesión; 4 núcleos) | Antes (`r10-cpp`) | Después (`r10-recorte`) |
+|---|---|---|
+| `test_rendimiento` con la extensión: turno medio / peor / reproducir peor | 1,70 / 1,87 / 404 ms | **1,43 / 1,51 / 326**, **1,56 / 1,70 / 366**, **1,49 / 1,68 / 364** (3 corridas seguidas, OK) |
+| `test_rendimiento` sin la extensión (`SIM_SIN_NATIVO=1`) | 2,05 / 2,17 / 468 ms | 1,90 / 2,01 / 435 y 1,91 / 2,07 / 448 (no llega a los topes: son para la extensión) |
+| Instrucciones, 3 partidas reproducidas tras una de calentamiento (524 semanas), con la extensión | 3,898 G (7,44 M por semana) | **3,445 G** (6,57 M; −11,6 %) |
+| Ídem, ruta GDScript | 5,174 G | 4,895 G (−5,4 %) |
+
+El equipo varía mucho entre corridas (en esta sesión el mismo código «antes» dio reproducir peor entre 404 y 563 ms y turno medio entre
+1,62 y 2,07): las cifras valen en la misma sesión y alternadas. Medido así, el turno medio bajó ~12 % con la extensión y ~7 % sin ella.
+
+**Qué se cambió (mismo resultado):**
+
+- Costos fijos de cada partida compartidos entre motores con los mismos datos (las reproducciones usan las secciones de leyes sin copiar,
+  así que la identidad de esas secciones es la clave; cada caché guarda las dos últimas configuraciones: la de las reproducciones y la del
+  último motor con leyes propias): índice del catálogo de eventos (`IndiceEventos`), eventos de las agendas del elenco (`AgendasEventos`),
+  posiciones y adyacencia del grafo de trazado, fichas del elenco ampliado y de figuras del entorno, núcleos configurados de mazo y
+  personajes (`MazoNativo`, `PersonajesNativo`: configurarlos costaba ~2 ms por partida cada uno; al pasar de un motor a otro rehacen sus
+  cachés) y el gabinete inicial (`MotorGabinete.por_defecto`, ~2 ms). Crear un motor bajó de ~6,5 a ~3,3 ms.
+- Mazo en C++ (`NucleoMazo` 3): reponer el mazo con el sorteo de cartas reales y el barajado con el RNG de la partida (antes volvía a
+  GDScript, ~0,9 M instrucciones cada vez), incorporar cartas desbloqueadas, la carta que trae un hecho (`MazoAuxiliar.por_hecho`), el costo
+  fiscal de cada carta y el reconocimiento de cartas del catálogo por la identidad de su diccionario (sin leer su id).
+- Ids por condición de disponibilidad armados una vez en los índices compartidos (`IndicesCartas.ids_con`).
+- `DelegadosPresidenciales.pase` con la configuración leída una vez y calidad, gobernador y aliado en línea; `AgendasElenco.empujar` con un
+  índice por personaje (las dos propuestas de diseño de la sección «personajes y voces» de abajo).
+- `ValidarGuardado`: las claves y tipos de cada entrada se compilan una vez; `RelacionesActores._vector` recorre solo las decisiones
+  tomadas; `RellenoGabinete.vueltas` con índices enteros; `MotorEventos.semana_abs` sin llamadas intermedias.
+- `Huella.fnv32` por C++ cuando hay extensión (`NucleoPrensa.fnv32_mas`; `Huella.fnv32_gd` es la referencia y `test_nativo` las compara).
+- Registros de acciones con diccionarios recién armados sin copia profunda (`registrar_accion(..., true)`).
+
+**Lo que queda** (perfil por función, ruta nativa): la semana es GDScript en ~85 %, repartido en ~70 módulos sin uno dominante. Los más
+caros: jugar una carta (~20 %: efectos, economía, delegación, titular, registro), el paso de eventos (~15 %: cupo, debates, cadena
+nacional, pendientes, cumbres), el cierre (~10 %: proyectos y votaciones, obras) y el amanecer de los módulos (profundidad y prensa ya en
+C++). Crear y liberar diccionarios pesa más que las instrucciones: liberar un motor de mandato completo cuesta ~9 ms, ~5,5 de ellos el
+registro de acciones (~2.800 acciones de dos diccionarios cada una, cuyo formato entra en la huella). Bajar a ~1,5 / 1,8 / 350 con margen
+en cualquier equipo pide portar a C++ el resto de jugar una carta y del paso de eventos con el estado caliente en estructuras nativas
+(ver `docs/NATIVO.md › Por qué portar un módulo no basta`).
+
+## Ronda 10 (15-dic-2026, rama `r10-cpp`): extensión nativa en C++ (prensa y encuestas; tendencia de redes)
+
+Decisión del dueño (15-dic-2026): «Reescribir en C++». Base, reglas y patrón en `docs/NATIVO.md`. El resultado sigue idéntico: las
+mismas partidas con y sin la extensión dan prensa, encuestas, tendencia e indicadores iguales **byte a byte** cada semana (`tests/test_nativo.gd`),
+y las pruebas de oro y `test_determinismo` pasan con y sin ella. Las cifras «sin» son la ruta GDScript (la de web y la de cualquier
+plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
+
+| Medición (este equipo) | Sin extensión (GDScript) | Con extensión (C++) | Cambio |
+|---|---|---|---|
+| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,203 G | 4,703 G | **−9,6 %** |
+| Instrucciones por semana | 9,93 M | 8,98 M | −0,95 M |
+| `test_rendimiento`, turno medio (editor, solo, 2 corridas alternadas) | 2,13 y 2,17 ms | 1,92 y 1,99 ms | −8 a −11 % |
+| Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
+| Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
+| Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
+| Mazo y mano + aprobación regional (`NucleoMazo`, `NucleoRegiones`; rama `r10-cartas`), instrucciones por semana, callgrind | 9,01 M (con prensa y tendencia en C++) | 8,62 M | **−4,3 %** (−0,39 M) |
+| Eventos de la semana por semana (`eventos.procesar_semana()`, editor, instrumentado; tercer núcleo `NucleoEventos`, rama `r10-eventos`) | ~336–357 µs | ~292–312 µs | −12 % |
+| Economía y tensiones con los vecinos en C++ (`NucleoEconomia`, `NucleoExterior`; rama `r10-leyes`): instrucciones por semana, callgrind, mismas 3 partidas | 9,94 M | 8,98 M (`r10-cpp`) → 8,75 M | −0,23 M (−2,5 %) |
+| Economía por semana (`economia.amanecer()`, editor, perfil instrumentado) | ~45 µs | ~23,5 µs | −48 % |
+| Tensiones con los vecinos por semana (`exterior.amanecer()`, ídem) | ~46,5 µs | ~29,7 µs | −36 % |
+| `test_rendimiento`, turno medio, `r10-cpp` y `r10-leyes`, ambos con la extensión (3 corridas alternadas) | 2,10–2,15 ms (`r10-cpp`) | 1,91–2,10 ms | ~−5 % (ruido ±5 %) |
+
+Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
+`NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
+diccionario con clave de texto sigue costando ~450–700 instrucciones (hay que hashear la clave), por eso el código de diccionarios rinde
+~2 veces GDScript y no 10: la ganancia vino de compilar la configuración una vez, no armar diccionarios intermedios (solo los 5 hechos que
+quedan en la edición) y comparar tipos como enteros.
+
+**La meta de 1 ms sigue lejos:** con la prensa y la tendencia en C++ la semana queda en ~1,92–1,99 ms en este equipo (en el CI de GitHub, que medía 1,52 ms
+con GDScript, la misma proporción daría ≈1,37, apenas bajo el tope de 1,4; el trabajo «pruebas» del CI sigue midiendo la ruta GDScript y el trabajo
+«nativo» informa la cifra con la extensión). Portar un módulo de ~60 ahorra lo que pesa ese módulo; para bajar de 1 ms hay que portar la mayor parte de `sim/` y mantener
+el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué portar un módulo no basta`). Siguientes candidatos, en orden, en
+`docs/NATIVO.md › Próximos candidatos`. En la plantilla *release* la reproducción completa de 12 partidas varió ±5 % entre corridas (1,73 a
+1,88 ms por semana con y sin la extensión), más que lo que ahorra la prensa (~0,11 ms): para comparar, usar callgrind o la medición por parte. **Desde `r10-leyes`, `test_rendimiento` corre en el trabajo «nativo» (con la extensión, bloqueante) y ya no en «pruebas».**
+
+**Cartas (rama `r10-cartas`).** Antes de portar se midió con callgrind envolviendo cada función de GDScript en un llamado nativo
+(instrucciones exactas por función, sin el ruido del reloj): jugar una carta cuesta ~415 mil instrucciones (~4,5 cartas y ~1,86 M por
+semana) y votar los proyectos ~0,32 M por semana, repartidas en ~25 funciones. Se portaron las dos piezas concentradas: el mazo
+(robar, revisar la mano, descartar: ~0,4 M por semana en GDScript contando lo que sigue en GDScript, como reponer el mazo con el
+RNG; ~0,18 M menos en C++) y el recorrido de la aprobación por región (~31 mil instrucciones por llamada en GDScript, ~11 llamadas por
+semana entre cartas, eventos y decisiones; en C++ queda el costo de cruzar: ~0,21 M menos). Total: 3 partidas reproducidas (524 semanas) 4,723 G → 4,518 G
+instrucciones (todo en GDScript: 5,222 G). A ~4,6 mil instrucciones por µs (este equipo, editor) son ~85 µs menos por semana; el reloj no lo
+distingue aquí (el equipo compartido varió ±10 % entre corridas: `test_rendimiento` dio 2,02 y 2,03 ms con carga 3 en 4 núcleos).
+
+Para medir con y sin la extensión: `SIM_SIN_NATIVO=1 godot --headless --path . -s tests/test_rendimiento.gd` (sin) y la misma orden sin
+la variable (con; requiere `bash tools/nativo/compilar.sh linux template_debug`).
+
+### Eventos de la semana en C++ (rama `r10-eventos`, 15-dic-2026, `NucleoEventos`)
+
+Medido antes de portar (copia del árbol con `Time.get_ticks_usec()` alrededor de cada parte de `MotorEventos.procesar_semana`, 12 partidas
+reproducidas, 2.405 semanas, µs por semana con la instrumentación incluida; el total del paso era ~330–350):
+
+| Parte del paso de eventos | µs/semana | Dónde está el costo |
+|---|---|---|
+| Cupo compartido (`RitmoEventos.cupo`) | ~100 | avance de las 86 agendas del elenco ~44 (de eso, el mapa de relaciones ~9: `estado.decisiones.hash()`), apertura del cupo ~38 (casi todo `aplicar_evento`), cuentas del cupo ~11 |
+| `aplicar_evento` (0,8 por semana) | ~55 | `mazo.incorporar` ~17 y `mazo.por_hecho` ~14 (módulo de cartas), votación ~5, historial del director ~5 |
+| Debates (`debate.eventos_semana`) y cadena nacional (`cadena.eventos_semana`) | ~31 + ~31 | lectores del registro (otros módulos) |
+| Consecuencias pendientes | ~24 | `fx.aplicar_efecto` al vencer (0,6 por semana); el recorrido para ver si vence algo, ~3 |
+| Cumbres, elecciones vecinas, Ley de Presupuestos, informe económico | ~17 + 11 + 9 + 7 | otros módulos |
+| Índice del catálogo (`_indice`, ~2 ms una vez por motor) y tablas de las agendas (~0,6 ms) | ~10 + ~4 | se arman al crear la partida; en la reproducción se reparten entre sus semanas |
+| Recorrido de los ~114 eventos programados para ver cuáles caen en la semana | ~7 | |
+
+Portado a C++ (`nativo/src/nucleo_eventos.*`), con el resultado idéntico: el avance semanal de las agendas, la elección de la agenda más
+madura cuando se abre el cupo, las cuentas del cupo (fichas, silencio, probabilidad y orden de las fuentes), el recorrido de los
+programados y el de lo pendiente. El sorteo con el RNG de la partida, `aplicar_evento` y las llamadas a otros módulos siguen en GDScript.
+
+| Medición (este equipo) | Antes (`r10-cpp`) | Después (`r10-eventos`) | Cambio |
+|---|---|---|---|
+| Instrucciones, 3 partidas (524 semanas), con la extensión | 4,704 G | 4,585–4,592 G | **−2,4 a −2,5 %** |
+| Instrucciones por semana, con la extensión | 8,98 M | 8,75–8,76 M | −0,22 M |
+| Lo mismo por la ruta GDScript (`SIM_SIN_NATIVO=1`; no debe cambiar) | 5,205–5,211 G | 5,213–5,220 G | +0,1 % (ruido de ±0,1 % entre corridas) |
+| Paso de eventos por semana (instrumentado, 3 corridas alternadas) | ~344 µs (GDScript) | ~302 µs (C++) | −12 % |
+| Avance de las agendas por semana (dentro del anterior) | ~46 µs | ~37 µs | (≈ 4 µs son el `hash()` de las decisiones, que sigue) |
+| Reproducir 12 partidas, mejor de 3, alternando (equipo cargado por otros 3 agentes) | 2,47 y 2,40 ms/sem | 2,37 y 2,15 ms/sem | −4 a −10 % (no concluyente) |
+
+**Por qué no rinde más:** en godot-cpp leer un `Dictionary` con clave de texto cuesta casi lo mismo que en GDScript (la primera versión del
+avance de las agendas, con las mismas lecturas que GDScript, tardaba ~20 µs en C++ contra ~17 en GDScript). Solo rindió **dejar de leer**:
+el avance de cada agenda se guarda en C++ (un espejo que se vuelve a leer cuando cambia el diccionario o cuando `disparar`/`empujar`
+escriben), los indicadores que comparten los tipos de agenda se leen una vez por semana y la relación con cada personaje se vuelve a leer
+solo cuando sube `RelacionesActores.version`. El resto del costo del paso está en lo que hacen los demás módulos (`aplicar_evento`, debates,
+cadena, cumbres, consecuencias) y en leer el estado, que vive en diccionarios de GDScript. Ver la propuesta de diseño en `docs/NATIVO.md ›
+Próximos candidatos` (líneas de los eventos).
+
+`test_rendimiento` en este equipo, mientras otros agentes compilaban: base 2,04 y 2,25 ms; con los eventos en C++ 2,36 y 2,14 ms. Con
+esa carga la variación entre corridas (±10 %) es mayor que lo que ahorra el puerto (~2,5 % de instrucciones): para comparar vale callgrind.
+### Reparto de la semana fuera de cartas, eventos, prensa, redes y personajes (agente «leyes», rama `r10-leyes`)
+
+Perfil instrumentado (12 partidas reproducidas, 2.405 semanas, editor, con prensa y tendencia nativas; cada cifra incluye lo que llama y
+el costo de la medición, ±15 % por la carga del equipo). Las partes de los otros tres agentes (cartas jugadas ~360, eventos ~310,
+personajes ~190, voces ~85 µs) no se repiten aquí.
+
+| Parte (µs por semana) | GDScript | Qué se hizo |
+|---|---|---|
+| Proyectos de ley que se votan (`cartas.resolver_proyectos`) | ~61 | No: la mayor parte es ejecutar los efectos de la carta aprobada (cartas); `MotorLegal.votar` ~19 y arma el diccionario que leen otros |
+| Empresas del Estado (`empresas.amanecer`) | ~47–53 | No: repartido en cuatro clases (ver `docs/NATIVO.md › Próximos candidatos`) |
+| Aprobación regional (`regiones.aplicar_delta`, ~11 llamadas) | ~45–51 | Se portó y se descartó: más lento (~65) por el costo de cada cruce (`docs/NATIVO.md`) |
+| Economía (`economia.amanecer`) | ~45 | **C++** (`NucleoEconomia`): ~23,5 |
+| Tensiones con los vecinos (`exterior.amanecer`) + cumbres | ~41–46 + 15 | **C++** el recorrido de tensiones (`NucleoExterior`): ~30 |
+| Dinámica del amanecer (ancla, luna de miel, `regiones.revertir`, regeneraciones) | ~43 | No: son llamadas a `fx` (efectos), que siguen en GDScript |
+| Jefes de instituciones (`autoridades.amanecer`) | ~42 | Lector del registro con agendas del elenco: con personajes |
+| Obras (`obras.avanzar`) | ~41 | No: el costo está en las obras que terminan (efectos, metas, líneas de Metro); el avance de cada obra es barato |
+| Logros (`logros.amanecer`) | ~35–40 | No: ya compilado en arreglos; lo que queda son llamadas a otros módulos |
+| Debate televisado (`debate.eventos_semana`) | ~31–37 | No: ~9 es `intermedias.proxima()` (arma fechas ISO cada semana) y ~8 el índice del registro |
+| Cadena nacional (`cadena.eventos_semana`) | ~31–33 | No: la mitad es el índice del registro (`IndiceRegistro.al_dia`, ~15, lo paga el primer lector de la semana) |
+
+Propuestas de diseño (no hechas): (1) **índice del registro en C++** antes que sus lectores, coordinado con personajes y voces, que también lo
+leen; (2) en el debate, guardar el turno de las intermedias mientras no cambia (hoy `proxima()` arma dos fechas ISO por semana; mismo
+resultado, cambio de GDScript); (3) la aprobación regional y `MotorEfectos` juntos en C++, con la aprobación por región guardada en el
+objeto nativo y volcada a `estado.aprobacion_regional` solo al leerla (como ya hace `Regiones` con su arreglo de trabajo).
+
+## Resultado (15-dic-2026, ronda 9, rama `r9-pF`)
+
+**No se llegó a 1 ms.** La semana bajó alrededor de un 3 a 4 %. Las cifras en milisegundos dependen mucho de la carga del equipo
+(4 núcleos compartidos con otros 5 agentes): la misma medición varía ±20 % entre una corrida y otra. Por eso la referencia estable
+es el conteo de instrucciones (callgrind), que no depende de la carga.
+
+| Medición | Antes (ee40f95) | Después (r9-pF) | Cambio |
+|---|---|---|---|
+| Instrucciones, 3 partidas reproducidas (546 semanas), callgrind | 5,360 G | 5,192 G | −3,1 % |
+| Instrucciones por semana | 9,82 M | 9,51 M | −3,1 % |
+| Reproducir 12 partidas (2.490 semanas), editor, mejor de 3, alternando antes/después | 4.199 / 4.286 ms | 4.109 / 4.001 ms | −2 % a −7 % |
+| Lo mismo por semana (incluye crear la partida y validar el guardado) | 1,62–1,65 ms | 1,54–1,58 ms | |
+| Lo mismo con la plantilla de exportación *release* de Linux (lo que corre en un equipo del jugador) | 1,38 ms | 1,33 ms | −3 % |
+| `test_rendimiento`, turno medio (tope de la prueba 1,4 ms) | 2,05 ms | 1,93 ms | equipo cargado: no comparable entre corridas |
+| Reproducir un guardado: copiar y liberar `data/leyes.json` | ~5 ms por guardado | ~0,2 ms (solo `tipos_ley`) | |
+
+La plantilla *release* corre la simulación apenas un ~10 % más rápido que el editor: compilar sin depuración no cambia la conclusión.
+En un teléfono de gama media (ARM) cabe esperar entre 2 y 3 veces lo de este equipo, unos 3 a 4 ms por semana. Para el jugador sigue
+siendo instantáneo (la semana se simula una vez al tocar «Terminar semana»), pero la meta de 1 ms no se cumple. Medir en un teléfono
+real queda **pendiente** (requiere el aparato).
+
+## Qué se cambió (resultado idéntico)
+
+- **Encuestadoras y prensa** (`sim/encuestadoras.gd`, `sim/motor_prensa.gd`): la aprobación por tema y la foto de la economía leen los
+  indicadores de una vez (`economia.valores()`) en vez de una llamada por indicador; la medición de cada encuestadora va en línea; la
+  postura de cada medio lee la relación de su periodista directamente del estado vivo.
+- **Líder de cada vecino** (`MotorExterior.lider_clave`): el día y el resultado de su elección solo dependen de los datos y de la semilla;
+  se arman una vez y cada consulta compara con el día de hoy (antes se recorría la lista de elecciones tres veces por semana).
+- **Índice por tipo del registro de acciones** (`sim/indice_registro.gd`, nuevo): los lectores que buscan uno o dos tipos (cadena
+  nacional, debate, crisis de gabinete, jefes de instituciones, voces regionales) visitan solo esas acciones, en el mismo orden.
+- **Leyes compartidas al reproducir** (`Partida.leyes_motor`): reproducir un guardado ya no copia todo `data/leyes.json` (389 KB); el motor
+  comparte las secciones, que la simulación solo lee, y copia `tipos_ley`, la única que `MotorLegal.configurar` completa. Comprobado:
+  tras reproducir 12 partidas completas los datos quedan idénticos, y `test_rendimiento` lo vigila (la huella de los datos no cambia).
+  Las partidas nuevas y las pruebas siguen con su copia completa.
+- **Menos diccionarios y llamadas**: `MotorLegal.corregir` sin corrector devuelve una constante; `EmpresasPropiedad.existe` usa conjuntos de
+  ids y nombres; el motivo de la luna de miel solo se calcula cuando se anotan motivos (al reproducir no).
+
+## Lo que queda: costo por semana de cada parte
+
+Perfil con todas las funciones de `sim/` instrumentadas (12 partidas, 2.490 semanas; se descuenta el costo de la instrumentación). Cifras
+aproximadas en microsegundos por semana en este equipo; el total era ~1.690 µs en esa corrida.
+
+| Parte | µs por semana | Nota |
+|---|---|---|
+| Jugar las cartas (≈4,2 por semana, ~70 µs cada una) | ~300 | efectos, ministro, economía, rellenar la mano |
+| Eventos de la semana (`MotorEventos.procesar_semana`) | ~240 | incluye el cupo compartido: agendas del elenco y voces |
+| Prensa y encuestas (14-dic) | ~165 | lectura del registro, edición, influencia, encuestas |
+| Personajes con profundidad (14-dic) | ~150 | lectura del registro, pase de deriva, arcos |
+| Rellenar y revisar la mano | ~75 | |
+| Voces regionales y delegados (14 y 15-dic) | ~55 | pase cada pocas semanas |
+| Proyectos de ley que se votan | ~50 | |
+| Cadena nacional y debates (14-dic) | ~45 | |
+| Redes y tendencia del día (15-dic) | ~45 + 27 | |
+| Empresas del Estado | ~35 | |
+| Obras, jefes de instituciones, crisis de gabinete, economía | ~30 cada uno | |
+| Exterior, logros, movimientos y coalición | ~25 cada uno | |
+| Otros ~40 módulos | < 20 cada uno | |
+
+El perfil es plano: ninguna parte pasa del 20 % y las funciones más caras rondan el 2 %. Las rondas anteriores ya optimizaron lo
+evidente (arreglos empaquetados, cachés con clave segura, una sola resolución de la referencia al motor por función). Lo que cuesta es la
+cantidad de reglas: cada sistema nuevo de las rondas 5 a 8 sumó entre 20 y 170 µs por semana, y en GDScript cada operación
+(leer un diccionario, llamar una función) cuesta entre 0,1 y 0,25 µs en este equipo.
+
+## Cómo se podría llegar a 1 ms (no se hizo: cambia el resultado o es una reescritura)
+
+1. **Bajar la frecuencia** de los sistemas más caros que no necesitan correr cada semana (prensa, encuestas y lectura de personajes cada
+   dos semanas, por ejemplo): ahorraría unos 150 a 250 µs por semana, pero cambia el resultado. Necesita la autorización del dueño y
+   regenerar las pruebas de oro.
+2. **Pasar a C++ (GDExtension)** los sistemas más pesados: CLAUDE.md lo permite solo para bucles con cuello de botella comprobado, y aquí
+   el costo está repartido en decenas de módulos; sería reescribir buena parte de `sim/`.
+3. **Seguir afinando** módulo por módulo: cada cambio da entre 0,1 y 1 %; con lo que queda sería posible otro 10 a 15 %, no la mitad.
+
+## Cómo medir
+
+- `godot --headless --path . -s tests/test_rendimiento.gd`: turno medio y peor de 12 partidas (tiempo real; depende de la carga).
+- Instrucciones: `valgrind --tool=callgrind --instr-atstart=no` con un script que active el conteo (`callgrind_control -i on`) solo
+  mientras reproduce 3 partidas del bot «codicioso» (semillas 100 a 102) y compare sus huellas con las guardadas.
+- Perfil por función: copiar el proyecto a `/tmp`, envolver cada función de `sim/` con una medición de `Time.get_ticks_usec()` y
+  descontar el costo medio de la envoltura.
+
+## Ronda 10: personajes y voces regionales en C++ (15-dic-2026, rama `r10-personajes`)
+
+Mismo encargo y mismas reglas que la sección de la ronda 10 de arriba: resultado idéntico (`tests/test_nativo.gd` compara además, byte a
+byte cada semana, `estado.extra["personajes"]`, `personajes_arcos`, `voz_regional` y la aprobación por región; oro y `test_determinismo`
+pasan con y sin la extensión). Dos núcleos nuevos con el patrón de `docs/NATIVO.md`: `NucleoPersonajes` y `NucleoVoz`.
+
+| Medición (este equipo, 4 núcleos compartidos con otros agentes) | Todo GDScript | Prensa y tendencia en C++ (antes) | + personajes y voces en C++ |
+|---|---|---|---|
+| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,215 G | 4,713 G | **4,399 G** (−6,7 % y −15,5 %) |
+| Instrucciones por semana | 9,95 M | 8,99 M | 8,40 M |
+| `test_rendimiento`, turno medio (2 corridas alternadas, equipo cargado) | 2,10 y 1,99 ms | — | 1,80 y 1,77 ms |
+| `ProfundidadPersonajes.amanecer` por semana (12 partidas, editor, equipo cargado) | ~230 µs | ~230 µs | ~150–157 µs (−33 %) |
+| `VozRegional.amanecer` por semana (ídem; incluye delegados) | ~100 µs | ~100 µs | ~74–79 µs (−23 %) |
+
+Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equipo libre; en la tabla de la ronda 9 la profundidad figuraba con
+~150 µs y las voces con ~55); la proporción es lo que vale. El tope de `test_rendimiento` (1,4 ms) sigue sin alcanzarse.
+
+**Qué quedó en GDScript y por qué** (medido por parte, ruta nativa, µs por semana con el equipo cargado):
+
+- Lectura del registro de personajes en C++: ~41 (antes ~88). El resto es leer y escribir los diccionarios del estado vivo (cada lectura con
+  clave de texto cuesta ~300–600 instrucciones también en C++: se hashea la clave) y las llamadas de vuelta a GDScript para lo que toca
+  otros módulos (salida de un ministro, sorteo del arco de escándalo, titular de un área la primera vez por gabinete, crear una ficha viva).
+- Pase de deriva: ~17 en C++ (antes ~44) más ~5 de preparación en GDScript (señales, constantes de cada personaje, guardadas por elenco).
+- Arcos: la búsqueda va en C++; abrir y resolver un arco (efectos, textos con `LineasPersonajes`, registro, salida del gabinete) siguen en
+  GDScript: ~10 por semana en promedio, pero solo las semanas en que se abre uno.
+- `elenco` y la creación de fichas vivas (~13): casi todo es la primera semana de cada gobierno, cuando se crean las ~50 fichas.
+- Delegados presidenciales (~40 por semana, dentro de las voces): `DelegadosPresidenciales.calidad` pide `ProfundidadPersonajes.estado_de`
+  de delegados que no tienen ficha viva, y eso arma una ficha nueva (`_nuevo`: ficha base y afinidad) en cada llamada; además
+  `AgendasElenco.empujar` recorre todas las agendas. **Propuesta de diseño** (no hecha: cambia la ruta GDScript): guardar la calidad de
+  cada delegado sin ficha viva por (id, ideología del partido) y un índice pid → agendas en `AgendasElenco`; ambas dan el mismo resultado.
+- Crisis de gabinete (~40) y jefes de instituciones (~45) no se portaron: la mitad de su costo es ponerse al día con el índice del registro
+  (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
+  sin un bucle que leer en C++.

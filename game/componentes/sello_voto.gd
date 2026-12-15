@@ -29,7 +29,7 @@ func _color() -> Color:
 func _ready() -> void:
 	_caja = PanelContainer.new()
 	_caja.add_theme_stylebox_override("panel", Tema.caja(Color(_color(), 0.12), 10, _color(), 3))
-	var texto := Tema.etiqueta_corta("APROBADA" if aprobada else "RECHAZADA", 32, _color(), true)
+	var texto := Tema.etiqueta_corta(tr("APROBADA") if aprobada else tr("RECHAZADA"), 32, _color(), true)
 	var espaciada := FontVariation.new()  # letras separadas, como el sello de la maqueta
 	var titulo := Tema.fuente_titulo() as FontVariation
 	espaciada.base_font = titulo.base_font  # misma Space Grotesk 700: la variación no se hereda de otra FontVariation

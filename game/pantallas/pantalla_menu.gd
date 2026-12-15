@@ -4,12 +4,18 @@ extends Control
 signal nueva
 signal continuar
 signal repetir
+signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
 var hay_guardado: bool = false
+var respaldo: Dictionary = {}  # #244: RespaldoGuardado.ofrecer(): el guardado está dañado y hay un respaldo sano
 var hay_ultima: bool = false  # hay una configuración previa (partido, afiliación y dificultad) para repetir
 var aviso: String = ""  # mensaje para el jugador (p. ej. guardado descartado)
 var datos: Dictionary = {}
 var _creditos: PanelContainer
+
+## Aviso de ficción del menú (ronda 9, punto 8; en inglés por game/i18n/en.po). Empieza como lo busca tests/test_avisos_legales.gd.
+const AVISO_FICCION := "Obra de ficción satírica: los nombres parodiados no representan dichos ni hechos reales de nadie; los demás personajes son ficticios y las cifras, ilustrativas."
 
 
 func _ready() -> void:
@@ -35,6 +41,11 @@ func _ready() -> void:
 	var sup := Tema.etiqueta_corta("SIMULADOR POLÍTICO POR TURNOS", 11, Tema.ORO, true)
 	sup.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	marca.add_child(sup)
+	var ver := VersionJuego.etiqueta()  # Fondo Audiovisual, punto 1: versión a la vista en la pantalla de inicio (arriba: nunca queda fuera del lienzo)
+	ver.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	marca.add_child(ver)
 	col.add_child(marca)
 	col.add_child(Tema.etiqueta_corta("Mis Años\nen La Moneda", 46, Tema.TEXTO, true))  # 46 pt: no necesita crecer con «Texto grande»
 	col.add_child(_cinta())
@@ -51,13 +62,21 @@ func _ready() -> void:
 	n.text = "Nueva partida"
 	n.pressed.connect(func() -> void: nueva.emit())
 	col.add_child(n)
-	if hay_guardado:
+	if hay_guardado and not respaldo.is_empty():  # #244: en vez de «Continuar», la opción manual de restaurar el respaldo
+		col.add_child(Tema.etiqueta("Tu último guardado está dañado. Hay un respaldo del guardado anterior: puedes seguir desde ahí.", 12, Tema.CREMA))
+		var rr := Tema.boton("Restaurar respaldo", Tema.ORO, Tema.TINTA, 15, 50)
+		rr.name = "RestaurarRespaldo"
+		rr.pressed.connect(func() -> void:
+			RespaldoGuardado.restaurar(respaldo)
+			continuar.emit())
+		col.add_child(rr)
+	elif hay_guardado:
 		var c := Tema.boton("Continuar partida", Tema.PANEL, Tema.CREMA, 15, 50)
 		for e in ["normal", "hover"]:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
-	var rp := Tema.boton_secundario("Partida rápida (como la última vez)" if hay_ultima else "Partida rápida")
+	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
@@ -68,25 +87,48 @@ func _ready() -> void:
 	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
+	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
+	ds.name = "DesafioSemana"
+	ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ds.pressed.connect(func() -> void:
+		var pd := PantallaDesafio.new()
+		pd.datos = datos
+		pd.hay_guardado = hay_guardado
+		pd.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))
+		add_child(pd))
+	var fila_ds := HBoxContainer.new()  # el desafío y la partida de muestra comparten fila: el menú cabe en teléfonos bajos con letra grande
+	fila_ds.add_theme_constant_override("separation", 8)
+	fila_ds.add_child(ds)
+	if PartidaMuestra.disponible():  # Fondo Audiovisual, punto 2: el jurado ve el año 3 sin jugar 130 semanas; no toca la partida del jugador
+		var pm := Tema.boton_secundario(tr("Muestra: año 3"), Tema.CREMA)
+		pm.name = "PartidaMuestra"
+		pm.tooltip_text = tr("Partida de muestra (año 3)")
+		pm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pm.pressed.connect(func() -> void: muestra.emit())
+		fila_ds.add_child(pm)
+	col.add_child(fila_ds)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
-		["Cartera de proyectos", Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
-		["Informe de prueba", Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
-		["Ajustes", Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
-		["Créditos", Tema.TEXTO_SUAVE, _mostrar_creditos],
+		[tr("Cartera de proyectos"), Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
+		[tr("Informe de prueba"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
+		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
+		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
 	]
+	if ModoCaptura.activo:  # Fondo Audiovisual, punto 3: el video no muestra herramientas de prueba
+		acciones = acciones.filter(func(a: Array) -> bool: return String(a[0]) != tr("Informe de prueba"))
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
-	col.add_child(Tema.etiqueta("Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas.", 10, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(AVISO_FICCION, 10, Tema.TEXTO_SUAVE))  # siempre visible y pequeño (ronda 9, punto 8)
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
+	PrimeraVez.bienvenida(self, func() -> void: nueva.emit())  # #84: primera apertura: la asistente saluda y dice la meta
 
 
 func _cinta() -> Control:
@@ -114,15 +156,20 @@ func _mostrar_creditos() -> void:
 		_creditos.queue_free()
 		_creditos = null
 		return
-	_creditos = PanelContainer.new()  # P4: hoja inferior que deja visible el título del juego
-	var sb := Tema.caja(Tema.PANEL, 20, Color("#2A6290"), 1)
-	sb.shadow_color = Color(0, 0, 0, 0.5)
-	sb.shadow_size = 18
-	sb.content_margin_left = 18
-	sb.content_margin_right = 18
-	sb.content_margin_top = 16
-	sb.content_margin_bottom = 16
-	_creditos.add_theme_stylebox_override("panel", sb)
+	_creditos = Creditos.crear(_mostrar_creditos)  # P4: hoja inferior que deja visible el título del juego (equipo, aviso y terceros: ronda 9)
+	add_child(_creditos)
+	var arriba := _ubicar_creditos()
+	if Movimiento.activo():
+		_creditos.position.y += 520.0
+		var tw := _creditos.create_tween()
+		tw.tween_property(_creditos, "position:y", arriba, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.finished.connect(func() -> void:
+			if is_instance_valid(_creditos):
+				_ubicar_creditos())  # mover la posición no debe cambiar el alto: «Cerrar» queda siempre a la vista
+
+
+func _ubicar_creditos() -> float:
+	## Anclas y márgenes de la hoja de créditos; devuelve su borde superior.
 	_creditos.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var arriba := 330.0
 	if Disposicion.activa():  # escritorio: la hoja ocupa la zona derecha y deja visibles el título y los botones del menú
@@ -135,32 +182,4 @@ func _mostrar_creditos() -> void:
 		_creditos.offset_right = -Disposicion.lado(12.0, 900.0)
 		_creditos.offset_bottom = -12
 	_creditos.offset_top = arriba
-	_creditos.set_meta("atras", _mostrar_creditos)  # botón Atrás de Android: cierra los créditos
-	add_child(_creditos)
-	if Movimiento.activo():
-		_creditos.position.y += 520.0
-		_creditos.create_tween().tween_property(_creditos, "position:y", arriba, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	_creditos.add_child(v)
-	v.add_child(Tema.etiqueta("Créditos y atribuciones", 18, Tema.ORO, true))
-	var txt := "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n" \
-		+ "Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n" \
-		+ "Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n" \
-		+ "Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n" \
-		+ "Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n" \
-		+ "Ilustraciones de cartas generadas con IA (Gemini y Canva) para este proyecto.\n" \
-		+ "Tipografías: Space Grotesk e Inter (SIL OFL 1.1).\n" \
-		+ "Música y efectos de sonido: sintetizados para este proyecto (tools/audio), sin muestras de terceros.\n" \
-		+ "Motor: Godot Engine (MIT).\n" \
-		+ "Cifras marcadas como ilustrativas no representan datos oficiales."
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var lbl := Tema.etiqueta(txt, 12, Tema.TEXTO)
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(lbl)
-	v.add_child(sc)
-	var cerrar := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 14, 48)
-	cerrar.pressed.connect(_mostrar_creditos)
-	v.add_child(cerrar)
+	return arriba

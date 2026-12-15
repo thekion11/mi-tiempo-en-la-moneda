@@ -24,6 +24,7 @@ static func abrir(desde: Node, motor: MotorTurno) -> Control:
 		(p as PantallaDia)._capa.add_child(vista)
 	else:
 		desde.get_tree().root.add_child(vista)
+	PrimeraVez.panel(vista, "empresas")  # #81: ayuda de primera vez
 	return vista
 
 
@@ -31,7 +32,7 @@ static func usd(motor: MotorTurno, puntos: float) -> String:
 	## «+1,2 pts · US$396 M» (millones ilustrativos según data/leyes.json › unidad_fiscal).
 	var musd := roundi(absf(UnidadFiscal.a_musd(motor.catalogo_leyes, puntos)))
 	var s := "−" if puntos < 0.0 else "+"
-	return "%s%s pts · %sUS$%s M" % [s, Tema.dec(absf(puntos), 2), "−" if puntos < 0.0 else "", Tema.miles(musd)]
+	return Idioma.t("%s%s pts · %sUS$%s M") % [s, Tema.dec(absf(puntos), 2), "−" if puntos < 0.0 else "", Tema.miles(musd)]
 
 
 static func filtrar(motor: MotorTurno, filtro: String) -> Array:
@@ -62,7 +63,7 @@ static func crear(motor: MotorTurno) -> Control:
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
 	tit.add_child(Tema.etiqueta_corta("GOBIERNO › HACIENDA", 10, Tema.TEXTO_SUAVE, false, 700))
-	tit.add_child(Tema.etiqueta_corta("Empresas del Estado", 22, Tema.TEXTO, true))
+	tit.add_child(Tema.etiqueta_corta("Empresas del Estado", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
 	volver.name = "BotonVolverEmpresas"
@@ -70,10 +71,11 @@ static func crear(motor: MotorTurno) -> Control:
 	cab.add_child(volver)
 	col.add_child(cab)
 	var r: Dictionary = motor.mod.empresas.resumen()
-	var res := Tema.etiqueta("%d empresas · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s). Cifras ilustrativas." % [
-			int(r["n"]), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
+	var res := Tema.etiqueta(Idioma.t("%s · %d con utilidad y %d con déficit este año. Resultado del conjunto: %s (base %s).") % [
+			Tema.cuantos(int(r["n"]), "empresa", "empresas"), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196: rótulo legal como nota al pie, fuera de la frase
 	var nueva := Tema.boton("Crear empresa", Tema.ORO, Tema.TINTA, 13, 44)
 	nueva.name = "BotonCrearEmpresa"
 	nueva.pressed.connect(func() -> void: capa.add_child(panel_crear(motor)))
@@ -105,8 +107,13 @@ static func crear(motor: MotorTurno) -> Control:
 				estado["filtro"] = String(f[0])
 				refs["pintar"].call())
 			chips.add_child(b)
-		for e in filtrar(motor, String(estado["filtro"])):
+		var filas := filtrar(motor, String(estado["filtro"]))
+		for e in filas:
 			lista.add_child(_fila(motor, e, capa))
+		if filas.is_empty():  # sin filas: que se diga por qué en vez de dejar la lista en blanco
+			var vacio := FilasUI.vacio(Idioma.t("Aún no creas empresas: usa «Crear empresa».") if String(estado["filtro"]) == "creadas" else Idioma.t("No hay empresas en este grupo."), "building")
+			vacio.name = "ListaEmpresasVacia"
+			lista.add_child(vacio)
 	refs["pintar"].call()
 	return capa
 
@@ -121,15 +128,15 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	var r: float = motor.mod.empresas.resultado_anual(e)
 	var sem := ColorRect.new()  # semáforo: verde con utilidad, rojo con déficit
 	sem.name = "Semaforo"
-	sem.color = Tema.SUBE if r >= 0.0 else Tema.BAJA
+	sem.color = Tema.bien() if r >= 0.0 else Tema.mal()
 	sem.custom_minimum_size = Vector2(8, 0)
 	fila.add_child(sem)
 	var txt := VBoxContainer.new()
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	txt.add_theme_constant_override("separation", 2)
-	txt.add_child(Tema.etiqueta(String(e["nombre"]), 13, Tema.TEXTO, false, 600))
-	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [SECTORES.get(String(e["sector"]), String(e["sector"])), "Control total" if String(e["control"]) == "total" else "Participación", int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
-	txt.add_child(Tema.etiqueta(("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
+	txt.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 13, Tema.TEXTO, false, 600))
+	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), Idioma.t("Control total") if String(e["control"]) == "total" else Idioma.t("Participación"), int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
+	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.bien() if r >= 0.0 else Tema.mal(), false, 600))
 	fila.add_child(txt)
 	var ver := Tema.boton_secundario("Ficha", Tema.CREMA, 44)
 	ver.name = "Ficha_" + String(e["id"])
@@ -143,12 +150,12 @@ static func texto_precio(motor: MotorTurno, e: Dictionary) -> String:
 	## Precio ligado y su efecto de hoy sobre el resultado («ligada a el cobre: hoy +12 % sobre su resultado base»).
 	var liga: Variant = e.get("ligada_a", null)
 	if liga == null:
-		return "No está ligada a un precio internacional."
+		return Idioma.t("No está ligada a un precio internacional.")
 	var f: float = motor.mod.empresas.factor(e)
-	var nombre := String(PRECIOS.get(String(liga), String(liga)))
+	var nombre := Idioma.t(String(PRECIOS.get(String(liga), String(liga))))
 	if is_equal_approx(f, 1.0):
-		return "Ligada al precio de %s: hoy sin efecto sobre su resultado base." % nombre
-	return "Ligada al precio de %s: hoy %s %d %% sobre su resultado base." % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
+		return Idioma.t("Ligada al precio de %s: hoy sin efecto sobre su resultado base.") % nombre
+	return Idioma.t("Ligada al precio de %s: hoy %s %d %% sobre su resultado base.") % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
 
 
 static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Control:
@@ -184,20 +191,20 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 	cuerpo.add_theme_constant_override("separation", 8)
 	sc.add_child(cuerpo)
 	col.add_child(sc)
-	cuerpo.add_child(Tema.etiqueta(String(e["nombre"]), 20, Tema.TEXTO, true))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 20, Tema.TEXTO, true))
 	var r: float = motor.mod.empresas.resultado_anual(e)
 	var mid := String(e.get("ministerio_relacionado", ""))
 	var mins: Dictionary = motor.catalogo_ministros.get(mid, {})
 	var filas := [
-		["Resultado del año", ("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r)],
-		["Resultado base", usd(motor, float(e["resultado_anual_ilustrativo"]))],
-		["Sector", String(SECTORES.get(String(e["sector"]), String(e["sector"])))],
-		["Control del Estado", "%s, %d %% del capital" % ["Total" if String(e["control"]) == "total" else "Parcial", int(e["participacion_estado"])]],
-		["Ministerio", String(mins.get("cartera", "Sin ministerio relacionado"))],
-		["Dotación", "%s personas (aprox.)" % Tema.miles(int(e.get("dotacion", 0)))],
-		["Precio", texto_precio(motor, e)],
-		["Fuente", String(e.get("fuente", "s/d"))],
-		["Modelo de gestión", _nombre_modelo(motor, String(e["id"]))],
+		[Idioma.t("Resultado del año"), (Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r)],
+		[Idioma.t("Resultado base"), usd(motor, float(e["resultado_anual_ilustrativo"]))],
+		[Idioma.t("Sector"), Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"]))))],
+		[Idioma.t("Control del Estado"), Idioma.t("%s, %d %% del capital") % [Idioma.t("Total") if String(e["control"]) == "total" else Idioma.t("Parcial"), int(e["participacion_estado"])]],
+		[Idioma.t("Ministerio"), String(mins.get("cartera", "Sin ministerio relacionado"))],
+		[Idioma.t("Dotación"), Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],
+		[Idioma.t("Precio"), texto_precio(motor, e)],
+		[Idioma.t("Fuente"), String(e.get("fuente", "s/d"))],
+		[Idioma.t("Modelo de gestión"), _nombre_modelo(motor, String(e["id"]))],
 	]
 	for f in filas:
 		var caja := VBoxContainer.new()
@@ -209,7 +216,7 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		_gestion(motor, e, cuerpo, velo, aviso)
 	if bool(e.get("creada", false)):
 		cuerpo.add_child(FilasUI.nota("Empresa creada en la partida."))
-	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas (1 punto fiscal ≈ US$%s M)." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
+	cuerpo.add_child(FilasUI.nota(Idioma.t("Cifras ilustrativas (1 punto fiscal ≈ US$%s M).") % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
 	return velo
 
 
@@ -220,26 +227,26 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var s := me.estado_de(id)
 	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
 	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
-	var est := "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d" % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
-			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"])]
+	var est := Idioma.t("Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d") % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
+			roundi(float(s["dot"]) * 100.0), {"": Idioma.t("de partida"), "tecnico": Idioma.t("técnico"), "operador": Idioma.t("operador político")}.get(String(s["gerente"]), ""), int(s["exp"])]
 	if int(s["mod_lista"]) >= 0:
-		est += " · modernización lista en la semana %d" % int(s["mod_lista"])
+		est += Idioma.t(" · modernización lista en la semana %d") % int(s["mod_lista"])
 	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
 	if aviso != "":
 		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
 		av.name = "AvisoEmpresa"
 		cuerpo.add_child(av)
 	var grupos := [
-		["", [["potenciar", "", "Potenciar"], ["expandir", "", "Expandir"], ["modernizar", "", "Modernizar"]]],
-		["Retiro de utilidades al Fisco", a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
-		["Tarifa del servicio", [["tarifa", "bajar", "Bajar"], ["tarifa", "subir", "Subir"]]],
-		["Dotación", [["dotacion", "menos", "Recortar"], ["dotacion", "mas", "Contratar"]]],
-		["Gerente general", [["nombrar", "tecnico", "Técnico"], ["nombrar", "operador", "Operador"]]],
+		["", [["potenciar", "", Idioma.t("Potenciar")], ["expandir", "", Idioma.t("Expandir")], ["modernizar", "", Idioma.t("Modernizar")]]],
+		[Idioma.t("Retiro de utilidades al Fisco"), a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
+		[Idioma.t("Tarifa del servicio"), [["tarifa", "bajar", Idioma.t("Bajar")], ["tarifa", "subir", Idioma.t("Subir")]]],
+		[Idioma.t("Dotación"), [["dotacion", "menos", Idioma.t("Recortar")], ["dotacion", "mas", Idioma.t("Contratar")]]],
+		[Idioma.t("Gerente general"), [["nombrar", "tecnico", Idioma.t("Técnico")], ["nombrar", "operador", Idioma.t("Operador")]]],
 	]
 	var pr: Dictionary = me.prop.cfg()
 	if not pr.is_empty():
-		grupos.append(["Modelo de gestión (por ley)", pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
-		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", "Vender " + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
+		grupos.append([Idioma.t("Modelo de gestión (por ley)"), pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), Idioma.t(String(pr["modelos"][k]["nombre"]))])])
+		grupos.append([Idioma.t("Propiedad (por ley)"), [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", Idioma.t("Privatizar")], ["cerrar", "", Idioma.t("Cerrar")]]])
 	for g in grupos:
 		if String(g[0]) != "":
 			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))
@@ -251,7 +258,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(func() -> void:
 				var r: Dictionary = me.actuar(String(op[0]), id, String(op[1]))
-				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var txt := Idioma.t(String(r["texto"])) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
 				var padre := velo.get_parent()
 				if padre != null:
 					padre.remove_child(velo)  # fuera ya: la ficha nueva conserva el nombre «FichaEmpresa»
@@ -259,17 +266,17 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 				velo.queue_free())
 			fila.add_child(b)
 		cuerpo.add_child(fila)
-	cuerpo.add_child(Tema.etiqueta("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos." % [
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos.") % [
 			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -me.costo("expandir", id)), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
 	if not pr.is_empty():
-		cuerpo.add_child(Tema.etiqueta("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones." % [
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones.") % [
 				Tema.dec(float(pr["costo_capital_ley"]), 1), usd(motor, me.prop.venta(e, "total")), usd(motor, -me.prop.indemnizacion(e))], 10, Tema.TEXTO_SUAVE))
 
 
 static func _nombre_modelo(motor: MotorTurno, id: String) -> String:
 	var mo: String = motor.mod.empresas.prop.modelo_de(id)
 	if mo == "":
-		return "El de partida (se puede cambiar por ley)"
+		return Idioma.t("El de partida (se puede cambiar por ley)")
 	return String(motor.mod.empresas.prop.cfg()["modelos"][mo]["nombre"])
 
 
@@ -310,7 +317,7 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 	var pr := me.prop.cfg()
 	if pr.is_empty():
 		return velo
-	cuerpo.add_child(Tema.etiqueta("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas)." % [
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas).") % [
 			Tema.dec(float(pr["costo_capital_ley"]), 1), me.prop.n_creadas(), me.prop.limite_creadas()], 12, Tema.TEXTO))
 	if aviso != "":
 		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
@@ -318,19 +325,19 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 		cuerpo.add_child(av)
 	for k in pr["orden_modelos"]:
 		var mo: Dictionary = pr["modelos"][k]
-		cuerpo.add_child(Tema.etiqueta("%s: %s Capital inicial %s." % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s: %s Capital inicial %s.") % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
 	for s in pr["orden_sectores"]:
 		var sec: Dictionary = pr["sectores"][s]
-		cuerpo.add_child(Tema.etiqueta(String(sec["nombre"]).to_upper(), 10, Tema.ORO, false, 700))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(sec["nombre"])).to_upper(), 10, Tema.ORO, false, 700))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
 		for k in pr["orden_modelos"]:
-			var b := Tema.boton(String(pr["modelos"][k]["nombre"]), Tema.PANEL, Tema.TEXTO, 12, 44)
+			var b := Tema.boton(Idioma.t(String(pr["modelos"][k]["nombre"])), Tema.PANEL, Tema.TEXTO, 12, 44)
 			b.name = "Crear_%s_%s" % [String(s), String(k)]
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(func() -> void:
 				var r: Dictionary = me.actuar("crear", String(s), String(k))
-				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var txt := Idioma.t(String(r["texto"])) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
 				var padre := velo.get_parent()
 				if padre != null:
 					padre.remove_child(velo)

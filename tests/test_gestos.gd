@@ -205,7 +205,7 @@ func _correr() -> void:
 	await _cuadros(2)
 	var puestos: Array = tablero.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b is TableroGabinete.Puesto)
 	var cartas: Array = tablero.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b is TableroGabinete.Candidato and not b.is_queued_for_deletion())
-	_check(puestos.size() == 25 and cartas.size() == 3, "el tablero muestra 25 puestos y 3 candidatos del puesto abierto")
+	_check(puestos.size() == 25 and cartas.size() == 4, "el tablero muestra 25 puestos y los 4 candidatos del puesto abierto (%d, %d)" % [puestos.size(), cartas.size()])
 	if not cartas.is_empty():
 		var carta: TableroGabinete.Candidato = cartas.filter(func(c: TableroGabinete.Candidato) -> bool: return not m.estado.gabinete.has(c.id)).front()
 		var datos_arrastre: Variant = carta._get_drag_data(Vector2.ZERO)

@@ -1,0 +1,17 @@
+; Plantilla de nativo/nucleo.gdextension, la extensión nativa OPCIONAL de la simulación (docs/NATIVO.md).
+; tools/nativo/compilar.sh copia este archivo a nativo/nucleo.gdextension SOLO cuando compila alguna biblioteca: sin ese archivo
+; (web, o un equipo donde no se compiló) Godot no intenta cargar nada y sim/ sigue por la ruta GDScript, con el mismo resultado.
+[configuration]
+
+entry_symbol = "nucleo_iniciar"
+compatibility_minimum = "4.7"
+reloadable = false
+
+[libraries]
+
+linux.debug.x86_64 = "res://nativo/bin/libnucleo.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://nativo/bin/libnucleo.linux.template_release.x86_64.so"
+windows.debug.x86_64 = "res://nativo/bin/libnucleo.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://nativo/bin/libnucleo.windows.template_release.x86_64.dll"
+android.debug.arm64 = "res://nativo/bin/libnucleo.android.template_debug.arm64.so"
+android.release.arm64 = "res://nativo/bin/libnucleo.android.template_release.arm64.so"

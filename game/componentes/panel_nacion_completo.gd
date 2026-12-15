@@ -4,6 +4,7 @@ extends RefCounted
 
 const RUTA_VECINOS := "res://data/vecinos.json"
 const RUTA_SUDAMERICA := "res://data/geo/sudamerica.json"
+const VISTAS := ["chile", "continente", "redes", "campana", "mundo"]  # claves de las migas (#17), en el orden de la fila
 const ALTO_FILA := 48.0  # alto de los botones de la fila Chile/Continente/Redes/Campaña/Mundo (lista de bots #41); lo fija tests/test_fila_nacion_48px.gd
 
 # Pendiente rápida #27: los dos JSON del continente se leen y parsean una sola vez por sesión (solo lectura: nadie los modifica).
@@ -40,6 +41,15 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
+	var migas := Migas.crear([["nacion", Idioma.t("Nación")]])  # #17: «Nación › Continente › Perú»
+	vn.set_meta("migas", migas)
+	var mm := MarginContainer.new()
+	mm.add_theme_constant_override("margin_left", 16)
+	mm.add_theme_constant_override("margin_right", 16)
+	mm.add_theme_constant_override("margin_top", 4)
+	mm.visible = not (Tema.pantalla_baja() and Ajustes.escala_texto() > 1.2)  # teléfono bajo con letra muy grande: el renglón es para el evento
+	mm.add_child(migas)
+	vn.add_child(mm)
 	vn.add_child(_selector(pn, motor, al_cambiar, regiones, vista_inicial))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
@@ -94,33 +104,40 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		var gestiones: Dictionary = motor.eventos.gestiones_exteriores()  # PR-06: pines de la política exterior
 		for iso in gestiones.keys():
 			var g: Array = gestiones[iso]
-			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+			cont.pines[iso] = Idioma.t("%s (semana %d)") % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+		for iso in motor.mod.exterior.vecinos():  # tensiones con los vecinos (15-dic-2026): anillo de alerta en el mapa
+			cont.tensiones[iso] = motor.mod.exterior.tension(String(iso))
 		cont.cargar(datos_sudamerica(), vec)
+		if Disposicion.activa():  # escritorio: el mapa más la columna de leyenda, potencias y vecinos (antes la mitad derecha quedaba vacía)
+			cont.poner_lateral(LateralContinente.crear(cont, vec), roundf(Disposicion.lienzo().x * LateralContinente.FRACCION))
 	Diferido.luego(cont, preparar_cont)
-	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
+	var info := Tema.etiqueta(Idioma.t("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores y el signo «!», tensión alta con un vecino."), 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	var fichas := FichasExteriores.crear(motor)  # §EE «3 a»: cartas exteriores de la mano, para soltarlas sobre un país
 	var con_fichas := fichas.visible
 	cont.poner_fichas(fichas)  # dentro del mapa: el selector conserva sus 7 hijos
 	if con_fichas:
-		info.text += " Arrastra una carta exterior sobre un país para jugarla ahí."
+		info.text += Idioma.t(" Arrastra una carta exterior sobre un país para jugarla ahí.")
 	cont.acepta_cartas = true
 	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
-		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
-				(" · Tu gestión: " + String(cont.pines[iso])) if cont.pines.has(iso) else ""])
+		info.text = Idioma.t("%s · relación %d/100 · %s%s%s") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
+				(Idioma.t(" · Tu gestión: ") + String(cont.pines[iso])) if cont.pines.has(iso) else "", _texto_tension(motor, iso)]
+		Migas.avisar(caja, "continente", [["pais", _geo_nombre(cont, iso)]]))
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
 	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
 	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]
-	var armar := [Callable(), Callable(), func() -> Control: return PanelRedes.crear(motor, al_cambiar),
+	var armar := [Callable(), Callable(), func() -> Control: return PanelPrensa.crear_vista(motor, al_cambiar),  # Muro, y en gobierno también Prensa y Encuestas
 			func() -> Control: return PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new(),
 			func() -> Control: return PanelMundo.crear(motor, al_cambiar)]
 	for k in range(2, 5):
 		(vistas[k] as Control).visible = false
 	var botones := [b_chile, b_cont, b_redes, b_camp, b_mundo]
 	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo
+		Migas.avisar(caja, "nacion", [[VISTAS[vista], (botones[vista] as Button).text]])  # #17: antes de armar la vista, que dice lo suyo después
+		UltimoPanel.anotar_vista(vista)  # #20: la vista de Nación también se recuerda entre sesiones
 		if vista == 1:
 			preparar_cont.call()
 		if vista >= 2 and not (vistas[vista] as Control).has_meta("armada"):
@@ -137,9 +154,9 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		info.visible = vista == 1
 		for k in range(2, 5):
 			(vistas[k] as Control).visible = vista == k
+		PrimeraVez.panel(caja, ["", "nacion_continente", "nacion_redes", "nacion_campana", "nacion_mundo"][vista])  # #81: ayuda de primera vez
 		for k in range(botones.size()):
-			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
-			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
+			Tema.colorear(botones[k], Tema.ORO if k == vista else Tema.PANEL, Tema.TINTA if k == vista else Tema.TEXTO)
 	b_chile.pressed.connect(mostrar.bind(0))
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
@@ -153,11 +170,22 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		caja.add_child(vistas[k])
 	if vista_inicial > 0 and vista_inicial < botones.size() and (botones[vista_inicial] as Control).visible:
 		mostrar.call(vista_inicial)
+	else:
+		Migas.avisar(caja, "nacion", [["chile", Idioma.t("Chile")]])
 	return caja
 
 
+static func _texto_tension(motor: MotorTurno, iso: String) -> String:
+	## « · Tensión 62/100 (Tensión) con …, presidente …» para los vecinos con tensión (vacío para los demás).
+	var ex := motor.mod.exterior
+	if ex.cfg().is_empty() or not ex.vecinos().has(iso):
+		return ""
+	var l := ex.lider(iso)
+	return Idioma.t(" · Tensión %d/100 (%s) · %s: %s. Ver Mundo › Vecinos.") % [roundi(ex.tension(iso)), String(ex.cfg()["textos"]["niveles"][ex.nivel(iso)]), String(l["cargo"]), String(l["nombre"])]
+
+
 static func _geo_nombre(cont: MapaContinente, iso: String) -> String:
-	return String(cont._geo["paises"][iso]["nombre"])
+	return LateralContinente.nombre(cont, iso)
 
 
 static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: MapaContinente, fichas: FichasExteriores, info: Label, vec: Dictionary, al_cambiar: Callable) -> void:
@@ -167,11 +195,11 @@ static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: Map
 		cont.relaciones[iso] = motor.eventos.relacion_exterior(iso, float(vec["paises"].get(iso, {}).get("relacion", 50.0)))
 		var g: Array = motor.eventos.gestiones_exteriores().get(iso, [])
 		if not g.is_empty():
-			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+			cont.pines[iso] = Idioma.t("%s (semana %d)") % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.queue_redraw()
 		fichas.pintar(motor)
 		cont.margen_sup = 50.0 if fichas.visible else 0.0
-		info.text = "Jugaste la carta sobre %s: relación %d/100." % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
+		info.text = Idioma.t("Jugaste la carta sobre %s: relación %d/100.") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
 		al_cambiar.call(info.text)
 	else:
 		info.text = Razones.texto(r)

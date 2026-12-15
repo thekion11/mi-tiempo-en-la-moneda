@@ -1,0 +1,37 @@
+{
+ "archivo": "asesores.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "as_economista": {
+   "perfil": "Market economist, defender of the fiscal rule."
+  },
+  "as_sindicalista": {
+   "perfil": "Union leader with a network in the regions."
+  },
+  "as_jurista": {
+   "perfil": "Public law attorney, keeps an eye on deadlines."
+  },
+  "as_comunicador": {
+   "perfil": "Communications strategist, fond of announcements."
+  },
+  "as_urbanista": {
+   "perfil": "Urban planner focused on land and housing."
+  },
+  "as_energetico": {
+   "perfil": "Electrical engineer, pushes transmission and renewables."
+  },
+  "as_ambientalista": {
+   "perfil": "Environmental activist and scientist."
+  },
+  "as_legislativo": {
+   "perfil": "Legislative operator with access to both chambers."
+  },
+  "as_seguridad": {
+   "perfil": "Security and public order expert."
+  },
+  "as_salubrista": {
+   "perfil": "Primary care public health specialist."
+  }
+ }
+}

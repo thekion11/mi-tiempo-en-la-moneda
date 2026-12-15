@@ -4,7 +4,7 @@ extends RefCounted
 ## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo») y en la hoja «Mundo» de Gestión (HojasGestion). Solo presentación: todo lo decide MotorMundo.
 
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
-const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
+const MODOS := [["paises", "Países"], ["vecinos", "Vecinos"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
 
 
 static func color_relacion(v: float) -> Color:
@@ -13,16 +13,16 @@ static func color_relacion(v: float) -> Color:
 
 static func texto_cupo(motor: MotorTurno) -> String:
 	if motor.estado.etapa != "gobierno":
-		return "Las visitas de Estado se hacen desde el gobierno. Aquí puedes ver la relación de Chile con cada país."
+		return Idioma.t("Las visitas de Estado se hacen desde el gobierno. Aquí puedes ver la relación de Chile con cada país.")
 	var s := motor.mod.mundo.semanas_para_visita()
 	var v: Dictionary = motor.catalogo_leyes["mundo"]["visita"]
-	return "Puedes hacer una visita de Estado: cuesta %s y %s de capital. Elige un país." % [Tema.cuantos(int(v["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(v["costo_capital"]))] if s == 0 else "Próxima visita de Estado en %s." % Tema.cuantos(s, "semana", "semanas")
+	return Idioma.t("Puedes hacer una visita de Estado: cuesta %s y %s de capital. Elige un país.") % [Tema.cuantos(int(v["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(v["costo_capital"]))] if s == 0 else Idioma.t("Próxima visita de Estado en %s.") % Tema.cuantos(s, "semana", "semanas")
 
 
 static func texto_resultado(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
-	return "%s %s · relación %d/100." % [String(r["texto"]), PanelRedes.texto_efectos(r["efectos"]), roundi(float(r["relacion"]))]
+	return Idioma.t("%s %s · relación %d/100.") % [String(r["texto"]), PanelRedes.texto_efectos(r["efectos"]), roundi(float(r["relacion"]))]
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -31,8 +31,21 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := FilasUI.scroll(col)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_armar(col, motor, al_cambiar, {"continente": "América", "pais": "", "modo": "paises"})
+	_armar(col, motor, al_cambiar, {"continente": Idioma.t("América"), "pais": "", "modo": "paises"})
 	return sc
+
+
+static func migas(motor: MotorTurno, sel: Dictionary) -> Array:
+	## Tramos de las migas (#17) después de «Mundo»: el modo (si no es la lista de países) o el continente y el país elegido.
+	if String(sel["modo"]) != "paises":
+		for par in MODOS:
+			if String(par[0]) == String(sel["modo"]):
+				return [["modo", String(par[1])]]
+		return []
+	var r: Array = [["continente_mundo", String(sel["continente"])]]
+	if String(sel["pais"]) != "":
+		r.append(["pais", String(motor.mod.mundo.pais(String(sel["pais"])).get("nombre", ""))])
+	return r
 
 
 static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary) -> void:
@@ -43,11 +56,12 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var cupo := Tema.etiqueta(texto_cupo(motor), 12, Tema.ORO if motor.estado.etapa == "gobierno" and motor.mod.mundo.semanas_para_visita() == 0 else Tema.TEXTO_SUAVE, false, 600)
 	cupo.name = "Cupo"
 	col.add_child(cupo)
+	Migas.avisar(col, "mundo", migas(motor, sel))  # #17: «Mundo › América › Perú» o «Mundo › Organismos»
 	if String(sel["pais"]) != "":
 		_ficha(col, motor, al_cambiar, sel, rearmar)
 		return
 	var modos := GridContainer.new()
-	modos.columns = 2
+	modos.columns = 3
 	modos.add_theme_constant_override("h_separation", 6)
 	modos.add_theme_constant_override("v_separation", 6)
 	for par in MODOS:
@@ -67,7 +81,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			if al_cambiar.is_valid():
 				al_cambiar.call(PanelDiplomacia.texto_resultado(motor, accion, r))
 			rearmar.call()
-		if String(sel["modo"]) == "acuerdos":  # V3-13, V3-14, P07-08
+		if String(sel["modo"]) == "vecinos":  # cumbres, tratados y tensiones con los vecinos (15-dic-2026)
+			PanelExterior.crear(col, motor, func(t: String) -> void:
+				Feedback.sonar("decision")
+				if al_cambiar.is_valid():
+					al_cambiar.call(t)
+				rearmar.call())
+		elif String(sel["modo"]) == "acuerdos":  # V3-13, V3-14, P07-08
 			PanelAcuerdos.crear(col, motor, func(t: String) -> void:
 				Feedback.sonar("decision")
 				if al_cambiar.is_valid():
@@ -91,7 +111,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		chips.add_child(b)
 	col.add_child(chips)
 	var lista := motor.mod.mundo.paises(String(sel["continente"]))
-	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), "país", "países")], 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), Idioma.t("país"), Idioma.t("países"))], 11, Tema.TEXTO_SUAVE))
 	var destino: Container = col
 	if Disposicion.activa():  # escritorio: la lista de países en dos columnas (filas de 600 px en vez de 1240)
 		var grilla := GridContainer.new()
@@ -104,7 +124,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var ancho_nombre := (Disposicion.lienzo().x - 40.0) / (2.0 if Disposicion.activa() else 1.0) - 72.0  # fila menos márgenes y la cifra de la derecha
 	for p in lista:
 		var rel := float(p["relacion"])
-		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
+		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
 		b.set_meta("pais", String(p["iso"]))
 		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -135,10 +155,10 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(volver)
 	var cuerpo := FilasUI.col(6)
 	cuerpo.add_child(Tema.etiqueta(String(p.get("nombre_oficial", p["nombre"])), 18, Tema.TEXTO, true))  # nombre oficial largo (§EF punto 9); el título ajusta en varias líneas
-	cuerpo.add_child(Tema.etiqueta("%s · %s · grupo de la ONU: %s" % [String(p["continente"]), String(p["subregion"]), String(p["grupo_onu"]).replace("GRULAC", "América Latina y el Caribe")], 11, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("%s · %s · grupo de la ONU: %s") % [String(p["continente"]), String(p["subregion"]), String(p["grupo_onu"]).replace("GRULAC", "América Latina y el Caribe")], 11, Tema.TEXTO_SUAVE))
 	var barra := FilasUI.chip_barra(rel, color_relacion(rel))
 	cuerpo.add_child(barra)
-	var estado := Tema.etiqueta("Relación con Chile: %d/100 · %s" % [roundi(rel), mundo.tramo(rel)], 13, color_relacion(rel), false, 600)
+	var estado := Tema.etiqueta(Idioma.t("Relación con Chile: %d/100 · %s") % [roundi(rel), mundo.tramo(rel)], 13, color_relacion(rel), false, 600)
 	estado.name = "RelacionPais"
 	cuerpo.add_child(estado)
 	col.add_child(FilasUI.tarjeta(cuerpo))
@@ -147,7 +167,7 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(FilasUI.titulo("Visita de Estado"))
 	for o in motor.catalogo_leyes["mundo"]["visita"]["objetivos"]:
 		var v := mundo.verificar_visita(iso, String(o["id"]))
-		var b := Tema.boton("%s · %d %% de éxito\n%s %s" % [String(o["nombre"]), roundi(100.0 * mundo.prob_exito(iso, String(o["id"]))), String(o["descripcion"]), PanelRedes.texto_efectos(o["exito"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s %s") % [String(o["nombre"]), roundi(100.0 * mundo.prob_exito(iso, String(o["id"]))), String(o["descripcion"]), PanelRedes.texto_efectos(o["exito"])], FilasUI.HONDO, Tema.TEXTO, 12, 64)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("objetivo", String(o["id"]))
 		b.disabled = not bool(v["ok"])
@@ -167,4 +187,4 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 static func nombre_visible(p: Dictionary, ancho: float, tam: int) -> String:
 	var oficial := String(p.get("nombre_oficial", p["nombre"]))
 	var f := Tema.fuente_titulo()
-	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else String(p["nombre"])
+	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else Idioma.t(String(p["nombre"]))

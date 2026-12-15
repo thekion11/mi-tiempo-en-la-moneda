@@ -26,7 +26,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
-		d._mapa.nombres[String(r["id"])] = String(r["nombre"])
+		d._mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	d._mapa.region_tocada.connect(d._on_region)
 	vista.add_child(d._mapa)
 	var col: BoxContainer = vista  # donde van la mano, el Corrector y los botones
@@ -75,7 +75,19 @@ static func construir(d: PantallaDia) -> Control:
 			d._on_region(id)
 			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
 	d._mapa.add_child(d._riel)
-	d._mapa.add_child(_accesos(d))
+	var accesos := _accesos(d)
+	d._mapa.add_child(accesos)
+	var equipo: Control = d._mapa.get_node("AccesosEquipo")
+	var zonas := func() -> void:  # los nombres de ciudad no quedan bajo los botones redondos de las dos columnas
+		var z: Array[Rect2] = []
+		for c: Control in [accesos, equipo]:
+			if c.size.y > 0.0:
+				z.append(Rect2(c.position, c.size).grow(2.0))
+		if z != d._mapa.zonas_rotulos:
+			d._mapa.zonas_rotulos = z
+			d._mapa.queue_redraw()
+	accesos.item_rect_changed.connect(zonas)
+	equipo.item_rect_changed.connect(zonas)
 	d.add_child(DeslizarPestanas.crear(d))  # #27: deslizar sobre la barra o la cabecera cambia de pestaña (nunca sobre el mapa ni la mano)
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()
@@ -199,9 +211,27 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_bu.name = "AccesoBuscar"
 	b_bu.tooltip_text = "Buscar cartas por texto"
 	b_bu.pressed.connect(func() -> void: d._capa.add_child(BuscadorCartas.crear(d.motor)))
+	var b_de := Despacho.boton(d)  # §FB: menús como charla con el equipo
+	var b_re := Barras.boton_redondo("people")  # §FB: «no se encuentra la zona de redes sociales»
+	b_re.name = "AccesoRedes"
+	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
+	b_re.tooltip_text = "Redes sociales: el muro de la semana"
+	b_re.pressed.connect(func() -> void: Despacho.ir_nacion(d, 2))
 	for b: Button in [b_tr, b_co, b_mu, b_bu]:
 		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
 		caja.add_child(b)
+	var equipo := VBoxContainer.new()  # §FB: el equipo y las redes, a la derecha del mapa junto al riel (sobre Argentina, sin tapar Chile)
+	equipo.name = "AccesosEquipo"
+	equipo.add_theme_constant_override("separation", 12)
+	equipo.anchor_left = 1.0
+	equipo.anchor_right = 1.0
+	equipo.offset_left = -242.0  # el riel empieza a 186 px del borde derecho
+	equipo.offset_right = -194.0
+	equipo.offset_top = 8.0
+	for b: Button in [b_de, b_re]:
+		b.custom_minimum_size = Vector2(48, 48)
+		equipo.add_child(b)
+	d._mapa.add_child(equipo)
 	return caja
 
 

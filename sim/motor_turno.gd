@@ -47,7 +47,7 @@ func inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, 
 	rng.seed = estado.semilla
 	catalogo_cartas.assign(p_cartas)
 	catalogo_eventos.assign(p_eventos)
-	catalogo_leyes = p_leyes.duplicate(true)
+	catalogo_leyes = Partida.leyes_motor(p_leyes, bool(p_extra.get("compartir_leyes", false)))  # copia: las pruebas ajustan las leyes de su motor
 	catalogo_ministros.clear()
 	for m in p_ministros:
 		catalogo_ministros[m["id"]] = m
@@ -135,7 +135,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var niv := mandato.nivel()  # dificultad: se lee una vez (mult_gobierno(clave) = niv.gobierno[clave] o 1)
 	var desg := float(d["desgaste_aprobacion_semanal"]) * float(niv["desgaste"])
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
-	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))
+	if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))  # solo salida
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
 	ancla += float(lm["ancla"])
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
@@ -145,7 +145,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
-	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
+	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra())  # §FB: constructoras del Estado
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
 	if float(estado.indicadores.get("riesgo_ejecucion", 0.0)) > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
 	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")

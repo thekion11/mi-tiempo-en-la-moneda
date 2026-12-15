@@ -56,7 +56,9 @@ def main() -> None:
     k = math.cos(math.radians(23))
     x0, x1, y0, y1 = min(xs) * k, max(xs) * k, min(ys), max(ys)
     alto = y1 - y0
-    out = {"fuente": "Natural Earth 1:50m admin-0 (dominio público), simplificado", "ilustrativo": True, "ancho_rel": round((x1 - x0) / alto, 5), "paises": {}}
+    out = {"fuente": "Natural Earth 1:50m admin-0 (dominio público), simplificado", "ilustrativo": True, "ancho_rel": round((x1 - x0) / alto, 5),
+           "proy": {"coslat": k, "x0": x0, "y1": y1, "alto": alto},  # para ubicar puntos reales (capitales, §FB #122)
+           "paises": {}}
     for iso, (nombre, ls) in sorted(crudos.items()):
         out["paises"][iso] = {"nombre": nombre, "contornos": [[[round((p[0] * k - x0) / alto, 4), round((y1 - p[1]) / alto, 4)] for p in l] for l in ls]}
     json.dump(out, open(ROOT / "data" / "geo" / "sudamerica.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

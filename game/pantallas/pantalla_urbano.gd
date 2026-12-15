@@ -127,7 +127,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	vista.pressed.connect(func() -> void:  # alterna entre el mapa de calles y el plano esquemático del Metro
 		mapa.modo_esquema = not mapa.modo_esquema
 		panel.visible = not mapa.modo_esquema  # el esquema usa todo el alto disponible
-		vista.text = "Mapa" if mapa.modo_esquema else "Esquema")
+		vista.text = Idioma.t("Mapa") if mapa.modo_esquema else Idioma.t("Esquema"))
 	mapa.cargar(urbano)
 	refs["f"] = func() -> void:
 		var f: Array = FILTROS[int(estado["filtro"])]
@@ -162,7 +162,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		var sp := Control.new()
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cab2.add_child(sp)
-		cab2.add_child(Tema.etiqueta_corta("%d de %d" % [mini(lista.size(), 3), lista.size()], 11, Tema.GRIS_CLARO))
+		cab2.add_child(Tema.etiqueta_corta(Idioma.t("%d de %d") % [mini(lista.size(), 3), lista.size()], 11, Tema.GRIS_CLARO))
 		hoja.add_child(cab2)
 		if lista.is_empty():
 			hoja.add_child(Tema.etiqueta("No hay obras de este tipo en curso. Juega cartas de esta categoría o aprueba una propuesta del Comité.", 12, Tema.GRIS_CLARO))
@@ -186,7 +186,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 			var v := VBoxContainer.new()
 			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var nom := Tema.etiqueta_corta(String(o["nombre"]), 13, Tema.TINTA, false, 700)
+			var nom := Tema.etiqueta_corta(Idioma.t(String(o["nombre"])), 13, Tema.TINTA, false, 700)
 			nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # el nombre largo termina en «…» según el ancho disponible
 			nom.custom_minimum_size = Vector2(10, 0)
 			nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL

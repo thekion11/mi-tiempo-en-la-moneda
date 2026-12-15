@@ -23,7 +23,7 @@ func _invariantes(m: MotorTurno, ctx: String) -> void:
 	_check(e.pa_actual >= 0, "%s: PA negativos (%d)" % [ctx, e.pa_actual])
 	var ingreso_max: int = e.pa_maximo + int(e.bono_mov.get("aprobacion", 0)) + int(e.bono_mov.get("asesores", 0))
 	_check(e.pa_actual <= maxi(int(m.catalogo_leyes["mano"]["tope_ahorro"]), ingreso_max), "%s: movimientos %d sobre el tope de ahorro (BL)" % [ctx, e.pa_actual])
-	_check(e.agenda.size() <= int(m.catalogo_leyes["agenda"]["max_simultaneos"]), "%s: más proyectos en la agenda (%d) que el máximo" % [ctx, e.agenda.size()])
+	_check(e.agenda.size() <= int(m.catalogo_leyes["agenda"]["max_simultaneos"]) or bool(m.catalogo_leyes["agenda"].get("sin_tope_con_mayoria", false)), "%s: más proyectos en la agenda (%d) que el máximo" % [ctx, e.agenda.size()])
 	for p in e.agenda:
 		_check(["primer_tramite", "segundo_tramite", "comision_mixta", "tc", "promulgacion"].has(String(p["etapa"])) and int(p["dia_etapa_fin"]) >= int(p["dia_ingreso"]), "%s: proyecto de la agenda con etapa o plazo inválido" % ctx)
 	_check(e.delegadas_turno >= 0 and e.internos_actual >= 0, "%s: contadores negativos" % ctx)

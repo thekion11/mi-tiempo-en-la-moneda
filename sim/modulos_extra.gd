@@ -31,6 +31,26 @@ var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
 var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE)
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
+var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
+var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
+var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
+var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
+var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
+var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
+var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
+var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
+var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
+var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
+var delegados: DelegadosPresidenciales  # delegados presidenciales regionales que nombras (15-dic-2026)
+var autoridades: AutoridadesEstado  # jefes de instituciones que reaccionan a tus acciones (15-dic-2026)
+var ejecucion_lp: EjecucionPresupuesto  # consecuencias del reparto de la Ley de Presupuestos en ministros, regiones y el año (15-dic-2026)
+var sala: SalaCrisis  # sala de crisis: las primeras horas de terremotos, incendios, epidemias y estallidos (15-dic-2026)
+var tendencia: TendenciaRedes  # tendencia del día del muro de redes (15-dic-2026)
+var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15-dic-2026)
+var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
+var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
+var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -62,6 +82,27 @@ func _init(p_motor: MotorTurno) -> void:
 	vecinas = EleccionesVecinas.new(p_motor)
 	remocion = MotorRemocion.new(p_motor)
 	partido = PartidoEstructura.new(p_motor)
+	fondo = FondoEstabilizacion.new(p_motor)
+	cola_empresas = ColaEmpresas.new(p_motor)
+	construccion = ConstruccionEstatal.new(p_motor)
+	agendas = AgendasElenco.new(p_motor)
+	profundidad = ProfundidadPersonajes.new(p_motor)
+	crisis_gab = CrisisGabinete.new(p_motor)
+	prensa = MotorPrensa.new(p_motor)
+	voz = VozRegional.new(p_motor)
+	cadena = CadenaNacional.new(p_motor)
+	debate = DebateTelevisado.new(p_motor)
+	delegados = DelegadosPresidenciales.new(p_motor)
+	autoridades = AutoridadesEstado.new(p_motor)
+	ejecucion_lp = EjecucionPresupuesto.new(p_motor)
+	sala = SalaCrisis.new(p_motor)
+	tendencia = TendenciaRedes.new(p_motor)
+	exterior = MotorExterior.new(p_motor)
+	bancadas = Bancadas.new(p_motor)
+	tension = CoalicionTension.new(p_motor)
+	plebiscito = MotorPlebiscito.new(p_motor)
+	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
+	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
 
 func amanecer_gobierno() -> void:
@@ -70,17 +111,30 @@ func amanecer_gobierno() -> void:
 	logros.amanecer()
 	consultas.amanecer()
 	veto.amanecer()
+	cola_empresas.amanecer()  # §FB: antes del aporte del periodo, para que una decisión en cola ya cuente
 	empresas.amanecer()
+	fondo.amanecer()
 	subsidios.amanecer()
 	acuerdos.amanecer()
 	tecnologias.amanecer()
 	debate_lp.amanecer()
+	ejecucion_lp.amanecer()  # año de ejecución de la última Ley de Presupuestos: deriva de los sectores
 	habilidad.amanecer()
 	personaje.amanecer()
 	evolucion.amanecer()
 	actores.amanecer()
 	adp.amanecer()
 	remocion.amanecer()
+	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
+	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
+	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
+	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
+	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
+	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
+	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
+	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
+	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -122,3 +176,32 @@ func reproducir(ent: Dictionary) -> void:
 		acuerdos.reproducir(ent)
 	elif String(ent["modulo"]) == "remocion":
 		remocion.reproducir(ent)
+	elif String(ent["modulo"]) == "personajes":
+		profundidad.reproducir(ent)
+	elif String(ent["modulo"]) == "crisis_gab":
+		crisis_gab.reproducir(ent)
+	elif String(ent["modulo"]) == "voz":
+		voz.reproducir(ent)
+	elif String(ent["modulo"]) == "cadena":
+		cadena.reproducir(ent)
+	elif String(ent["modulo"]) == "debate":
+		debate.reproducir(ent)
+	elif String(ent["modulo"]) == "deleg":
+		delegados.reproducir(ent)
+	elif String(ent["modulo"]) == "sala":
+		sala.reproducir(ent)
+	elif String(ent["modulo"]) == "tendencia":
+		tendencia.reproducir(ent)
+	elif String(ent["modulo"]) == "exterior":
+		exterior.reproducir(ent)
+	elif String(ent["modulo"]) == "bancadas":
+		bancadas.reproducir(ent)
+	elif String(ent["modulo"]) == "coal":
+		tension.reproducir(ent)
+	elif String(ent["modulo"]) == "pleb":
+		plebiscito.reproducir(ent)
+
+
+func eventos_congreso() -> Array[Dictionary]:
+	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
+	return bancadas.eventos_semana() + plebiscito.eventos_semana()

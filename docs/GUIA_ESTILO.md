@@ -19,6 +19,7 @@ Para quien herede el proyecto: cómo mantener la interfaz coherente sin tener qu
 | `FONDO_CLARO` / `BORDE_CLARO` | `#F1EDE4` / `#D9D2C2` | Pantallas claras (hito, mapa urbano) |
 | `SUBE` / `BAJA` | `#4CC38A` / `#E8705A` | Lo que sube o baja. **Úsalos con `Tema.bien()` y `Tema.mal()`**, que cambian a azul y naranja con «Colores para daltonismo» |
 | `ESCALA_APROBACION` | `#E8705A` → `#4CC38A` (5 pasos) | Mapa y barras de aprobación, con `Tema.color_aprobacion(v)` |
+| `FilasUI.HONDO` | `#0F3150` | Panel hundido (mezcla de panel y océano): botones de opción y tarjetas secundarias. No escribirlo a mano (`tests/test_estilo_parejo.gd`) |
 
 Un color nuevo solo puede ser una mezcla de dos colores de la paleta, o de uno con blanco o negro (`lightened`, `darkened`, `lerp`). Lo vigila `tests/test_paleta.gd` (ΔE ≤ 8 en CIELAB). Las cintas de categoría de las cartas están en `CartaUI.COLORES_CATEGORIA`.
 
@@ -29,7 +30,7 @@ Un color nuevo solo puede ser una mezcla de dos colores de la paleta, o de uno c
 | Títulos, cifras, botones | Space Grotesk 700 | `Tema.etiqueta(t, tam, color, true)` y `Tema.boton(...)` |
 | Texto | Inter 400–600 (fuente por defecto del proyecto) | `Tema.etiqueta(t, tam, color, false, peso)` |
 
-Escala en uso, en pt: **10–11** para rótulos en mayúsculas y notas, **12–13** para texto de tarjetas, **14–15** para texto destacado y botones, **18–24** para títulos de pantalla y **26–46** para cifras grandes y la portada. **Mínimo 10 pt.**
+Escala en uso, en pt: **10–11** para rótulos en mayúsculas y notas, **12–13** para texto de tarjetas, **14–15** para texto destacado y botones, **16–17** para subtítulos dentro de una tarjeta, **18–24** para títulos de pantalla (las capas completas con «Volver» o «Cerrar» usan `FilasUI.TAM_TITULO_PANTALLA` = 22) y **26–46** para cifras grandes y la portada. **Mínimo 10 pt.**
 
 - `Tema.etiqueta` crece con «Texto grande» (×1,15) y ajusta líneas.
 - `Tema.etiqueta_corta` no crece ni ajusta líneas. Úsala solo para cifras y rótulos que deben caber en un ancho fijo (chips, cintas, pastillas), y ponle `clip_text` si el texto viene de los datos.

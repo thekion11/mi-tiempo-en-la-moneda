@@ -82,17 +82,52 @@ func _ready() -> void:
 		if bool(l.get("futuro", false)):
 			futuras.append("%s %s (%s)" % [l["id"], "abierta" if UrbanoBase.abierta(l) else String(l["estado"]), String(l["apertura"])])
 	if not futuras.is_empty():
-		destino.add_child(Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600))
+		var detalle := Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
+		if compacta:  # bajo el mapa urbano: una línea corta que se despliega (las tres frases largas ocupaban tres filas)
+			destino.add_child(_nota_plegable(detalle))
+		destino.add_child(detalle)
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
 	for ln in UrbanoBase.propias:
-		propias.append("%s %s" % [ln["id"], "operativa" if ln["estado"] == "operativa" else "en construcción"])
+		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else tr("en construcción")])
 	if not propias.is_empty():
-		var et := Tema.etiqueta_corta("Tus líneas: " + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
+		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true
 		et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		et.custom_minimum_size = Vector2(10, 0)
 		destino.add_child(et)
 	_pintar()
+
+
+func _nota_plegable(detalle: Label) -> Button:
+	## «Punteadas, en obras: L7 (2028), L8 (2032) y L9 (2030) ›»; al tocarla muestra u oculta el detalle con las fechas.
+	var cortas: Array[String] = []
+	for l in UrbanoBase.datos().get("metro", []):
+		if bool(l.get("futuro", false)) and not UrbanoBase.abierta(l):
+			cortas.append("%s (%s)" % [l["id"], String(l["apertura_fecha"]).left(4)])
+	var b := Button.new()
+	b.name = "NotaObrasMetro"
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 44)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.add_theme_font_override("font", Tema.fuente_texto(600))
+	b.add_theme_font_size_override("font_size", 11)
+	for e in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(e, Tema.GRIS_CLARO)
+	for e in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(e, StyleBoxEmpty.new())
+	var resumen := (tr("Punteadas, en obras: %s") % ", ".join(cortas)) if not cortas.is_empty() else tr("Líneas nuevas: fechas de apertura")
+	detalle.visible = false
+	var pintar := func() -> void:
+		b.text = resumen + ("  ‹" if detalle.visible else "  ›")
+		b.tooltip_text = tr("Ocultar las fechas") if detalle.visible else tr("Ver las fechas")
+	pintar.call()
+	b.pressed.connect(func() -> void:
+		detalle.visible = not detalle.visible
+		pintar.call())
+	return b
 
 
 func refrescar() -> void:
@@ -122,7 +157,7 @@ func _pintar() -> void:
 			b.add_theme_stylebox_override(e, Tema.caja(fondo, 12, borde, 3))
 		for e in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(e, tinta)
-		b.tooltip_text = "Línea %s: %s" % [UrbanoBase.nombre_corto(id), "oculta" if oculta else "visible"]
+		b.tooltip_text = tr("Línea %s: %s") % [UrbanoBase.nombre_corto(id), "oculta" if oculta else "visible"]
 		b.text = UrbanoBase.nombre_corto(id) + (" ×" if oculta else "")  # «×» está en Space Grotesk; «✕» no estaba en ninguna fuente embebida
 	var todas_ocultas := UrbanoBase.ocultas.size() >= _fichas.size()
-	_todas.text = "Mostrar todas" if todas_ocultas else "Ocultar todas"
+	_todas.text = tr("Mostrar todas") if todas_ocultas else tr("Ocultar todas")

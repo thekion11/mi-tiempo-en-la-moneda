@@ -44,5 +44,6 @@ static func lanzar(capa: Control, d: Dictionary, mapa: MapaChile, region: String
 	tw.tween_property(c, "modulate", Color(color.lightened(0.4), 0.0), 0.12).set_delay(DURACION - 0.06)
 	tw.chain().tween_callback(func() -> void:
 		mapa.reaccionar(region, color)
+		EfectoCartaMapa.lanzar(capa, mapa, region, d["carta"], color)  # §FB: íconos del tema de la carta sobre el país
 		al_llegar.call(destino)
 		c.queue_free())

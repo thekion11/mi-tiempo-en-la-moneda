@@ -15,9 +15,18 @@ var _min := PackedFloat64Array()
 var _max := PackedFloat64Array()
 var _p_apr := PackedFloat64Array()
 var _p_fis := PackedFloat64Array()
+var _nz_apr := PackedInt32Array()  # índices con peso no nulo en la aprobación y en la caja
+var _nz_fis := PackedInt32Array()
+var _ids_u: Array = []  # _ids sin tipo (se compara con las claves de los valores)
+var _pos := {}  # id -> primera posición en _ids (= _ids.find(id))
 var _defs := {}  # id -> definición del indicador en data/leyes.json (ver _def)
 var _enlaces: Array[Array] = []  # [de, a, peso] con índices
+var _en_de := PackedInt32Array()  # los mismos enlaces en arrays paralelos (el paso semanal los recorre sin leer arreglos genéricos)
+var _en_a := PackedInt32Array()
+var _en_w := PackedFloat64Array()
 var _azar := RandomNumberGenerator.new()  # ruido propio de la economía
+var _pre_sem := 0  # semilla con que se calculó _pre_h = fnv32("semilla:")
+var _pre_h := -1
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -33,19 +42,42 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["economia"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["economia"]
 	return _cfg_c
 
 
 func _asegurar() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
+	var eco := e.economia
+	if is_same(eco, _as_eco):  # mismo estado económico que la última vez: sus valores ya están completos si son el mismo diccionario (§EX)
+		var v0: Variant = eco.get("valores")
+		if is_same(v0, _as_vals) and (v0 as Dictionary).size() == _as_n:
+			return v0
+	var r := _asegurar_lento(e)
+	_as_eco = e.economia
+	_as_vals = r
+	_as_n = r.size()
+	return r
+
+
+var _as_eco: Variant = null  # caché de _asegurar: estado.economia y sus valores ya completados (con su tamaño)
+var _as_vals: Variant = null
+var _as_n := -1
+
+
+func _asegurar_lento(e: EstadoSimulacion) -> Dictionary:
 	if not e.economia.has("valores"):
 		var v := {}
 		for ind in _cfg()["indicadores"]:
 			v[String(ind["id"])] = float(ind["inicial"])
 		e.economia = {"semana": 0, "acum": [0.0, 0.0], "valores": v, "serie": [{"semana": 0, "valores": v.duplicate()}]}
-	return e.economia["valores"]
+	var vals: Dictionary = e.economia["valores"]
+	if vals.size() < (_cfg()["indicadores"] as Array).size():  # §FB: un estado armado con menos indicadores recibe los nuevos en su valor inicial
+		for ind in _cfg()["indicadores"]:
+			if not vals.has(String(ind["id"])):
+				vals[String(ind["id"])] = float(ind["inicial"])
+	return vals
 
 
 func _def(id: String) -> Dictionary:
@@ -61,9 +93,19 @@ func _visible(x: float, decimales: int) -> float:
 	return ("%.*f" % [decimales, x]).to_float()
 
 
+func tiene(id: String) -> bool:
+	## ¿Existe el indicador `id` en los datos? (§FB: los indicadores nuevos pueden faltar en datos viejos).
+	return not _def(id).is_empty()
+
+
 func valor(id: String) -> float:
 	## Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
 	return float(_asegurar().get(id, 0.0))
+
+
+func valores() -> Dictionary:
+	## Todos los valores actuales {id: x} (compartido: no modificar; para leer varios indicadores en un mismo paso).
+	return _asegurar()
 
 
 func media(id: String) -> float:
@@ -77,7 +119,7 @@ func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
 		_preparar()
 	var v := _asegurar()
 	for id in deltas:
-		var i := _ids.find(String(id))
+		var i: int = _pos.get(String(id), -1)  # = _ids.find(id)
 		v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, _min[i], _max[i])
 
 
@@ -96,7 +138,7 @@ func choque_evento(evento_id: String) -> void:
 func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rq: Variant = carta.get("requisitos", null)
 	if rq != null and (rq as Dictionary).get("ley", null) != null:
 		var suma := 0.0
@@ -115,52 +157,92 @@ func _preparar() -> void:
 	var cfg := _cfg()
 	var pos := {}
 	for ind in cfg["indicadores"]:
+		if not _pos.has(String(ind["id"])):
+			_pos[String(ind["id"])] = _ids.size()
 		pos[String(ind["id"])] = _ids.size()
 		_ids.append(String(ind["id"]))
 		_media.append(float(ind["media"]))
 		_rev.append(float(ind["reversion"]))
 		_ruido.append(float(ind["ruido"]))
 		_min.append(float(ind["min"]))
-		_max.append(float(ind["max"]))
+		_max.append(float(ind.get("max", INF)))  # §FB: sin «max» el indicador no tiene techo (dueño: «el crecimiento maximo del pib ... no deberian existir»)
 	for en in cfg["enlaces"]:
 		_enlaces.append([int(pos[String(en["de"])]), int(pos[String(en["a"])]), float(en["peso"])])
+		_en_de.append(int(pos[String(en["de"])]))
+		_en_a.append(int(pos[String(en["a"])]))
+		_en_w.append(float(en["peso"]))
 	_p_apr.resize(_ids.size())
 	_p_fis.resize(_ids.size())
 	for i in range(_ids.size()):
 		_p_apr[i] = float(cfg["efectos"]["aprobacion"].get(_ids[i], 0.0))
 		_p_fis[i] = float(cfg["efectos"]["fiscal"].get(_ids[i], 0.0))
+		if _p_apr[i] != 0.0:
+			_nz_apr.append(i)
+		if _p_fis[i] != 0.0:
+			_nz_fis.append(i)
+	_ids_u = Array(_ids)
 
 
 func amanecer() -> void:
 	## Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 	## cada `semanas_informe` guarda un punto de la serie; en gobierno, la economía mueve la aprobación y la caja fiscal dentro de sus topes.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _ids.is_empty():
 		_preparar()
 	var cfg := _cfg()
 	var e := _m.estado
 	var v := _asegurar()
+	if not _nat_visto:  # ruta nativa (sim/nativo.gd, docs/NATIVO.md): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoEconomia")
+		if _nat != null and not bool(_nat.configurar(cfg)):
+			_nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
+	if _nat != null:  # = lo de abajo, en C++ (mismo resultado): valores, serie y acumulado; devuelve lo que toca aplicar
+		var r: PackedFloat64Array = _nat.amanecer(e.economia, v, e.semilla, e.etapa == "gobierno")
+		if not r.is_empty():
+			_aplicar_acumulado(r[0], r[1])
+		return
 	var n := _ids.size()
 	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
 	e.economia["semana"] = semana
-	_azar.seed = Huella.fnv32("%d:%d:economia" % [e.semilla, semana])  # generador propio, sembrado por semilla y semana: no consume el azar de la partida
-	var antes := PackedFloat64Array()
+	if e.semilla != _pre_sem or _pre_h < 0:
+		_pre_sem = e.semilla
+		_pre_h = Huella.fnv32("%d:" % e.semilla)
+	_azar.seed = Huella.fnv32_mas(_pre_h, "%d:economia" % semana)  # = fnv32("semilla:semana:economia"): generador propio, sembrado por semilla y semana (no consume el azar de la partida)
+	var ids := _ids  # locales: leer un campo del objeto en cada vuelta cuesta más (§EX)
+	var antes: PackedFloat64Array
+	if v.size() == n and v.keys() == _ids_u:  # valores en el orden de los indicadores: se leen de una vez, sin buscar cada id (§EX)
+		antes = PackedFloat64Array(v.values())
+	else:
+		antes.resize(n)
+		for i in range(n):
+			antes[i] = float(v[ids[i]])
 	var ahora := PackedFloat64Array()
-	antes.resize(n)
 	ahora.resize(n)
+	var med := _media
+	var rev := _rev
+	var ru := _ruido
+	var az := _azar
 	for i in range(n):
-		var x := float(v[_ids[i]])
-		antes[i] = x
-		ahora[i] = x + (_media[i] - x) * _rev[i] + _azar.randf_range(-_ruido[i], _ruido[i])
-	for en in _enlaces:  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
-		ahora[en[1]] += float(en[2]) * (antes[en[0]] - _media[en[0]])
+		ahora[i] = antes[i] + (med[i] - antes[i]) * rev[i] + az.randf_range(-ru[i], ru[i])
+	var de := _en_de
+	var a := _en_a
+	var w := _en_w
+	for k in range(de.size()):  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
+		ahora[a[k]] += w[k] * (antes[de[k]] - med[de[k]])
 	var apr := 0.0
 	var fis := 0.0
+	var mn := _min
+	var mx := _max
 	for i in range(n):
-		var x := clampf(ahora[i], _min[i], _max[i])
-		v[_ids[i]] = x
-		apr += (x - _media[i]) * _p_apr[i]
-		fis += (x - _media[i]) * _p_fis[i]
+		ahora[i] = clampf(ahora[i], mn[i], mx[i])
+		v[ids[i]] = ahora[i]
+	var pa := _p_apr
+	var pf := _p_fis
+	for i in _nz_apr:  # solo los indicadores con peso: un término nulo no cambia la suma (mismo orden de suma, §EX)
+		apr += (ahora[i] - med[i]) * pa[i]
+	for i in _nz_fis:
+		fis += (ahora[i] - med[i]) * pf[i]
 	var serie: Array = e.economia["serie"]
 	if semana - int(serie.back()["semana"]) >= int(cfg["semanas_informe"]):
 		serie.append({"semana": semana, "valores": v.duplicate()})
@@ -177,6 +259,18 @@ func amanecer() -> void:
 	apr = float(ac[0])
 	fis = float(ac[1])
 	e.economia["acum"] = [0.0, 0.0]
+	_aplicar_acumulado(apr, fis)
+
+
+var _nat: Object = null  # NucleoEconomia (C++) o null: ruta GDScript
+var _nat_visto := false
+
+
+func _aplicar_acumulado(apr: float, fis: float) -> void:
+	## Lo acumulado de las últimas `cada_semanas` semanas mueve la aprobación y la caja (compartido por la ruta GDScript y la nativa).
+	var _m: MotorTurno = _ref.get_ref()
+	var cfg := _cfg()
+	var e := _m.estado
 	if not is_zero_approx(apr):
 		var a0 := e.ind("aprobacion")
 		_m.fx.delta_aprobacion(apr, "")
@@ -189,7 +283,7 @@ func recaudacion_semanal() -> float:
 	## §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
 	## por la actividad: crecimiento y consumo sobre su media la suben, bajo su media la bajan (economia › recaudacion).
 	var r: Dictionary = _cfg()["recaudacion"]
-	var base := float(m.estado.economia.get("leyes_fiscales", 0.0)) * float(r["fraccion_semanal"])
+	var base := float((_ref.get_ref() as MotorTurno).estado.economia.get("leyes_fiscales", 0.0)) * float(r["fraccion_semanal"])
 	if base <= 0.0:
 		return 0.0
 	var v := _asegurar()
@@ -199,7 +293,7 @@ func recaudacion_semanal() -> float:
 
 func toca_informe() -> bool:
 	## ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	_asegurar()
 	var serie: Array = _m.estado.economia["serie"]
 	return serie.size() > 1 and int(serie.back()["semana"]) == int(_m.estado.economia["semana"])
@@ -216,13 +310,13 @@ static func _proyectar(ind: Dictionary, x: float, base: float, semanas: int) -> 
 	var h := base if semanas <= 0 else float(semanas)
 	var esperado := float(ind["media"]) + (x - float(ind["media"])) * pow(1.0 - float(ind["reversion"]), h)
 	var banda := float(ind["banda"]) * sqrt(h / base)
-	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind["max"]), esperado + banda)}
+	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind.get("max", INF)), esperado + banda)}
 
 
 func informe(diferir: bool = false) -> Dictionary:
 	## Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
 	## proy_max, bueno_si_sube}], tasa: {valor, anterior, decision}, comunicado, serie}. `anterior` es el informe previo (o el inicio).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := _asegurar()
 	var serie: Array = _m.estado.economia["serie"]
 	var previo: Dictionary = serie[serie.size() - 2]["valores"] if toca_informe() else serie.back()["valores"]
@@ -248,6 +342,8 @@ func _informe_base(v: Dictionary, previo: Dictionary, semana: int, serie: Array)
 		filas.append({"id": id, "grupo": String(ind["grupo"]), "nombre": String(ind["nombre"]), "unidad": String(ind["unidad"]), "decimales": int(ind["decimales"]), "valor": ahora,
 				"anterior": antes, "cambio": ahora - antes, "meta": ind.get("meta", null), "proy_min": snappedf(float(p["min"]), grano), "proy_max": snappedf(float(p["max"]), grano),
 				"bueno_si_sube": ind.get("bueno_si_sube", null)})
+		if ind.has("sectores"):  # #178: desglose de referencia (ilustrativo, con fuente) que la interfaz muestra bajo la fila
+			filas.back()["sectores"] = ind["sectores"]
 	var d_tasa := snappedf(float(v["tasa"]), paso) - snappedf(float(previo["tasa"]), paso)
 	var decision := "mantiene" if is_zero_approx(d_tasa) else ("sube" if d_tasa > 0.0 else "baja")
 	var meta_inf: Dictionary = _def("inflacion")["meta"]

@@ -29,11 +29,11 @@ static func datos_region(m: MotorTurno, id: String) -> Dictionary:
 	var hechas: Array[String] = []
 	for o in m.estado.obras_en_curso:
 		if String(o.get("region", "")) == id:
-			curso.append("%s (fase %d de 5)" % [String(o["nombre"]), MotorObras.fase_de(o)])
+			curso.append(Idioma.t("%s (fase %d de 5)") % [String(o["nombre"]), MotorObras.fase_de(o)])
 	for o in m.estado.obras_terminadas:
 		if String(o.get("region", "")) == id:
-			hechas.append(String(o["nombre"]))
-	return {"nombre": String(r.get("nombre", id)), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
+			hechas.append(Idioma.t(String(o["nombre"])))
+	return {"nombre": NombreRegion.largo(String(r.get("nombre", id))), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
 		"aprobacion": float(m.estado.aprobacion_regional.get(id, 0.0)), "nacional": m.estado.ind("aprobacion"), "piso": m.regiones.piso_de(id),
 		"obras_curso": curso, "obras_hechas": hechas}
 
@@ -51,45 +51,56 @@ func _ready() -> void:
 	var d := datos_region(motor, region_id)
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("FICHA DE LA REGIÓN", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(String(d["nombre"]), 18, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("%s mil habitantes · %s %% del país" % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t(String(d["nombre"])), 18, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(tr("%s mil habitantes · %s %% del país") % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
 	var dif := float(d["aprobacion"]) - float(d["nacional"])
-	col.add_child(Tema.etiqueta("Aprobación aquí: %d %% (%s%d frente al país)" % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))
-	col.add_child(Tema.etiqueta("Piso de tu voto duro aquí: " + Tema.pct(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("Aprobación aquí: %d %% (%s%d frente al país)") % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))
+	col.add_child(Tema.etiqueta(tr("Piso de tu voto duro aquí: ") + Tema.pct(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Obras", 13, Tema.TEXTO, true))
 	var curso: Array = d["obras_curso"]
 	var hechas: Array = d["obras_hechas"]
 	if curso.is_empty() and hechas.is_empty():
 		col.add_child(Tema.etiqueta("Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida.", 12, Tema.TEXTO_SUAVE))
 	for o in curso:
-		col.add_child(Tema.etiqueta("En curso: %s" % String(o), 12, Tema.TEXTO))
+		col.add_child(Tema.etiqueta(tr("En curso: %s") % String(o), 12, Tema.TEXTO))
 	for o in hechas:
-		col.add_child(Tema.etiqueta("Terminada: %s" % String(o), 12, Tema.bien()))
+		col.add_child(Tema.etiqueta(tr("Terminada: %s") % String(o), 12, Tema.bien()))
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))
 	var gob := AlcaldiasTexto.gobernador(motor, region_id)  # mejora #137
 	if gob != "":
 		col.add_child(Tema.etiqueta(gob, 12, Tema.TEXTO_SUAVE))
-	var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
-	if nombres != "":
-		col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
+	var voz := VozRegionUI.crear(motor, region_id)  # voces regionales (14-dic-2026): gobernador y alcaldes con cara, ánimo y declaraciones
+	if voz.get_child_count() > 0:
+		col.add_child(voz)
+	else:
+		var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
+		voz.queue_free()
+		if nombres != "":
+			col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
+			col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
+	var pie := FilasUI.col(6)  # los botones quedan fijos al pie: la sección de voces regionales alarga la ficha y se desplaza
 	if al_nacion.is_valid():
-		var nac := Tema.boton("Ver todo el país", Color("#0F3150"), Tema.TEXTO, 13, 48)
+		var nac := Tema.boton("Ver todo el país", FilasUI.HONDO, Tema.TEXTO, 13, 48)
 		nac.pressed.connect(func() -> void:
 			queue_free()
 			al_nacion.call())
-		col.add_child(nac)
+		pie.add_child(nac)
 	var cerrar := Tema.boton("Cerrar", Tema.PANEL, Tema.TEXTO, 13, 48)
 	cerrar.name = "Cerrar"
 	cerrar.pressed.connect(queue_free)
-	col.add_child(cerrar)
+	pie.add_child(cerrar)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(col)
-	var tarjeta := FilasUI.tarjeta(sc)
+	var marco := FilasUI.col(8)
+	marco.add_child(sc)
+	marco.add_child(pie)
+	var tarjeta := FilasUI.tarjeta(marco)
 	tarjeta.anchor_left = 0.0
 	tarjeta.anchor_right = 1.0
 	tarjeta.anchor_top = 0.0

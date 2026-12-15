@@ -27,7 +27,7 @@ static func conectar(refs: Dictionary, capa_de: Callable, motor_de: Callable) ->
 		var ind := String(k)
 		var c := (refs["chips"][k] as Control).get_parent().get_parent() as Control
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
-		c.tooltip_text = String(Barras.EXPLICA_INDICADOR.get(ind, "")) + " Toca para ver por qué cambió esta semana."  # Windows: pista con qué mide cada indicador (§EF punto 8)
+		c.tooltip_text = String(Barras.EXPLICA_INDICADOR.get(ind, "")) + Idioma.t(" Toca para ver por qué cambió esta semana.")  # Windows: pista con qué mide cada indicador (§EF punto 8)
 		c.gui_input.connect(func(ev: InputEvent) -> void:
 			var toque: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
 			var capa: Control = capa_de.call()
@@ -40,7 +40,7 @@ static func lineas(m: MotorTurno, ind: String) -> Array[Dictionary]:
 	var d: Dictionary = m.fx.motivos_de(ind)
 	var res: Array[Dictionary] = []
 	for f in d["filas"]:
-		res.append({"texto": String(f["causa"]), "delta": float(f["delta"])})
+		res.append({"texto": Idioma.t(String(f["causa"])), "delta": float(f["delta"])})
 	if bool(d["conocido"]) and absf(float(d["otros"])) >= float(m.catalogo_leyes["dinamica"]["motivo_delta_minimo"]):
 		res.append({"texto": OTRAS, "delta": float(d["otros"])})
 	return res
@@ -59,11 +59,11 @@ func _ready() -> void:
 	var d: Dictionary = motor.fx.motivos_de(indicador)
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("¿POR QUÉ PASÓ ESTO?", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(String(NOMBRES.get(indicador, indicador)), 18, Tema.TEXTO, true))
-	var ahora := Tema.etiqueta("Ahora: %d" % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
+	col.add_child(Tema.etiqueta(tr(String(NOMBRES.get(indicador, indicador))), 18, Tema.TEXTO, true))
+	var ahora := Tema.etiqueta(tr("Ahora: %d") % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
 	if bool(d["conocido"]):
 		var t := float(d["total"])
-		ahora.text += " · esta semana %s%s" % ["+" if t >= 0.0 else "−", Tema.dec(absf(t))]
+		ahora.text += tr(" · esta semana %s%s") % ["+" if t >= 0.0 else "−", Tema.dec(absf(t))]
 	col.add_child(ahora)
 	var filas := lineas(motor, indicador)
 	if filas.is_empty():
@@ -75,7 +75,7 @@ func _ready() -> void:
 		var num := Tema.etiqueta("%s%s" % ["+" if dl >= 0.0 else "−", Tema.dec(absf(dl))], 15, Tema.bien() if dl >= 0.0 else Tema.mal(), true)
 		num.custom_minimum_size.x = 56.0
 		h.add_child(num)
-		var tx := Tema.etiqueta(String(f["texto"]), 12, Tema.TEXTO)
+		var tx := Tema.etiqueta(Idioma.t(String(f["texto"])), 12, Tema.TEXTO)
 		tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(tx)

@@ -13,6 +13,9 @@ const PREFIJO := "creada_"
 
 var _ref: WeakRef
 var _azar := RandomNumberGenerator.new()
+var _vig_h := -1  # §FB: la lista vigente se arma de nuevo solo si cambió la propiedad (con empresas creadas se pedía varias veces por semana)
+var _vig_base: Array = []
+var _vig: Array = []
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -24,22 +27,27 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## Cifras de propiedad ({} si leyes.json no las trae).
-	return m.catalogo_leyes.get("empresas_estado", {}).get("propiedad", {})
+	if _cfg_c.is_empty():  # caché de la sección (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {}).get("propiedad", {})
+	return _cfg_c
+
+
+var _cfg_c: Dictionary = {}
 
 
 func _st() -> Dictionary:
 	var base := {"creadas": {}, "vendida": {}, "cerradas": {}, "modelos": {}, "retiros": {}}
-	base.merge(m.estado.extra.get("empresas_prop", {}), true)
+	base.merge((_ref.get_ref() as MotorTurno).estado.extra.get("empresas_prop", {}), true)
 	return base
 
 
 func _guardar(st: Dictionary) -> void:
-	m.estado.extra["empresas_prop"] = st
+	(_ref.get_ref() as MotorTurno).estado.extra["empresas_prop"] = st
 
 
 func modelo_de(id: String) -> String:
 	## Modelo de gestión elegido para la empresa ("" si conserva el de partida).
-	return String(m.estado.extra.get("empresas_prop", {}).get("modelos", {}).get(id, ""))  # sin copiar el estado (se llama por empresa en cada periodo)
+	return String((_ref.get_ref() as MotorTurno).estado.extra.get("empresas_prop", {}).get("modelos", {}).get(id, ""))  # sin copiar el estado (se llama por empresa en cada periodo)
 
 
 func resultado_modelo(id: String) -> float:
@@ -50,8 +58,13 @@ func resultado_modelo(id: String) -> float:
 
 func vigentes(base: Array) -> Array:
 	## Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
-	if not m.estado.extra.has("empresas_prop"):
+	## La lista que devuelve es de solo lectura (se reutiliza mientras la propiedad no cambie).
+	var _m: MotorTurno = _ref.get_ref()
+	if not _m.estado.extra.has("empresas_prop"):
 		return base  # sin cambios de propiedad: el catálogo tal cual, sin armar el estado (§EX)
+	var h: int = (_m.estado.extra["empresas_prop"] as Dictionary).hash()
+	if h == _vig_h and is_same(base, _vig_base):
+		return _vig
 	var st := _st()
 	var res: Array = []
 	for e in base:
@@ -62,6 +75,9 @@ func vigentes(base: Array) -> Array:
 		_agregar(res, {"id": String(id), "nombre": String(sec["nombre"]), "sector": String(sec["sector"]), "control": "total", "creada": true,
 				"participacion_estado": int(mo["participacion"]), "ministerio_relacionado": String(sec["ministerio"]), "ligada_a": null,
 				"resultado_anual_ilustrativo": float(sec["resultado"]), "dotacion": int(sec["dotacion"]), "fuente": "empresa creada en la partida"}, st)
+	_vig_h = h
+	_vig_base = base
+	_vig = res
 	return res
 
 
@@ -82,16 +98,41 @@ func _agregar(res: Array, e: Dictionary, st: Dictionary) -> void:
 
 func flujo_perdido_anual(base: Array) -> float:
 	## Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("empresas_prop"):
 		return 0.0
 	var st := _st()
+	if not is_same(base, _fp_base) or base.size() != _fp_n:  # índice id -> posiciones en el catálogo (el catálogo no cambia en la partida)
+		_fp_base = base
+		_fp_n = base.size()
+		_fp_pos = {}
+		for i in range(base.size()):
+			var k := String(base[i]["id"])
+			var pos: PackedInt32Array = _fp_pos.get(k, PackedInt32Array())
+			pos.append(i)  # los Packed*Array son valores: se vuelve a guardar
+			_fp_pos[k] = pos
+	var idx := PackedInt32Array()  # §EX: solo suman las cerradas y las vendidas (las demás aportan 0 × base, que no cambia la suma)
+	for id in st["cerradas"]:
+		idx.append_array(_fp_pos.get(String(id), PackedInt32Array()))
+	for id in st["vendida"]:
+		idx.append_array(_fp_pos.get(String(id), PackedInt32Array()))
+	idx.sort()
 	var s := 0.0
-	for e in base:
+	var prev := -1
+	for i in idx:  # en el orden del catálogo, como el recorrido completo
+		if i == prev:
+			continue
+		prev = i
+		var e: Dictionary = base[i]
 		var id := String(e["id"])
 		var f := 1.0 if st["cerradas"].has(id) else float(st["vendida"].get(id, 0.0))
 		s += f * float(e["resultado_anual_ilustrativo"])
 	return s
+
+
+var _fp_base: Variant = null
+var _fp_n := -1
+var _fp_pos: Dictionary = {}
 
 
 func n_creadas() -> int:
@@ -101,11 +142,12 @@ func n_creadas() -> int:
 
 func limite_creadas() -> int:
 	## Empresas que se pueden crear en la carrera (§DU): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var gob := 1
 	for entrada in _m.estado.carrera:
 		gob += 1 if String(entrada.get("resultado", "")) in ["fin_mandato", "crisis"] else 0
-	return int(cfg()["creadas_por_gobierno"]) * gob
+	var por_gob := int(cfg()["creadas_por_gobierno"])
+	return por_gob * gob if por_gob > 0 else 1 << 30  # §FB: 0 = sin límite (dueño, 12-dic-2026: «existe un limite de empresas estatales, eso no deberia ser»)
 
 
 func costo_crear(modelo: String) -> float:
@@ -116,7 +158,7 @@ func costo_crear(modelo: String) -> float:
 
 func venta(e: Dictionary, b: String) -> float:
 	## Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
-	var r: float = maxf(m.mod.empresas.resultado_anual(e), 0.0)
+	var r: float = maxf((_ref.get_ref() as MotorTurno).mod.empresas.resultado_anual(e), 0.0)
 	var frac := float(cfg()["privatizar"]["parcial"]) if b == "parcial" else 1.0
 	return maxf(float(cfg()["privatizar"]["piso"]), float(cfg()["privatizar"]["multiplo"]) * r) * frac
 
@@ -128,7 +170,7 @@ func indemnizacion(e: Dictionary) -> float:
 
 func verificar(accion: String, a: String, b: String) -> Dictionary:
 	## crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	if c.is_empty() or not (accion in ACCIONES):
 		return {"ok": false, "razon": "empresa_invalida"}
@@ -169,7 +211,7 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 
 func aplicar(accion: String, a: String, b: String) -> String:
 	## Aplica una acción ya verificada (la registra MotorEmpresas). Devuelve el texto para el jugador.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	var motivo := String(c["texto_motivo"])
 	var st := _st()
@@ -210,7 +252,7 @@ func aplicar(accion: String, a: String, b: String) -> String:
 
 func periodo() -> void:
 	## Cada periodo: aprobación de cada modelo y, en el Estado empresario, posibles críticas por competir con privados (azar sembrado).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("empresas_prop"):
 		return
 	var st := _st()
@@ -229,7 +271,7 @@ func periodo() -> void:
 func verificar_retiros(retiros: Variant) -> Dictionary:
 	## ¿Sirve este reparto de retiros {id: porcentaje} para la Ley de Presupuestos? Solo empresas vigentes de control total y
 	## porcentajes de la lista empresas_estado › acciones › retiros. {ok} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not (retiros is Dictionary):
 		return {"ok": false, "razon": "empresa_parametro"}
 	var me: MotorEmpresas = _m.mod.empresas
@@ -248,7 +290,7 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 	## Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
 	## año `anio` y marca ese año como fijado por ley (el directorio ya no lo toca). No registra entrada: la registra la ley y se
 	## reproduce al reproducir la ley. {ok} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_retiros(retiros)
 	if not bool(v["ok"]):
 		return v
@@ -263,11 +305,12 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 func retiro_anual() -> void:
 	## V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
 	## de cada empresa con modelo aplica el retiro de su modelo. Sin empresas con modelo no hace nada (no crea estado).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
-	if not _m.estado.extra.has("empresas_prop") or (_st()["modelos"] as Dictionary).is_empty():
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	var st0: Variant = _m.estado.extra.get("empresas_prop")
+	if st0 == null or ((st0 as Dictionary).get("modelos", {}) as Dictionary).is_empty():  # = _st()["modelos"], sin armar la copia
 		return
 	var v: Dictionary = _m.mod.ley_presupuestos.ventana()
-	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or _st()["retiros"].has(str(int(v["anio"]))):
+	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or ((st0 as Dictionary).get("retiros", {}) as Dictionary).has(str(int(v["anio"]))):
 		return
 	var st := _st()
 	for id in st["modelos"].keys():
@@ -282,3 +325,63 @@ func retiro_anual() -> void:
 func retiro_fijado(anio: int) -> String:
 	## Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
 	return String(_st()["retiros"].get(str(anio), ""))
+
+
+# --- Leyes que crean empresas (§FB) ---
+
+func sector_de_carta(carta_id: String) -> String:
+	## Sector del catálogo que crea esta carta de ley ("" si la carta no crea una empresa).
+	return String(cfg().get("cartas_crean", {}).get(carta_id, ""))
+
+
+func existe(sector: String) -> bool:
+	## ¿Ya hay una empresa vigente de ese sector creada en la partida? (las del catálogo real con el mismo nombre también cuentan)
+	var _m: MotorTurno = _ref.get_ref()
+	var c := cfg()
+	if not c.get("sectores", {}).has(sector):
+		return false
+	var st: Dictionary = _m.estado.extra.get("empresas_prop", {})
+	if st.get("creadas", {}).has(PREFIJO + sector):
+		return not st.get("cerradas", {}).has(PREFIJO + sector) and float(st.get("vendida", {}).get(PREFIJO + sector, 0.0)) < 1.0
+	var lista: Array = _m.mod.empresas.empresas()  # ids y nombres de las vigentes, armados una vez por lista (vigentes() la reutiliza mientras no cambie)
+	if not is_same(lista, _ex_de) or lista.size() != _ex_n:
+		_ex_de = lista
+		_ex_n = lista.size()
+		_ex_ids = {}
+		_ex_nom = {}
+		for e in lista:
+			_ex_ids[String(e["id"])] = true
+			_ex_nom[String(e.get("nombre", ""))] = true
+	return _ex_ids.has(PREFIJO + sector) or _ex_nom.has(String(c["sectores"][sector]["nombre"]))
+
+
+var _ex_de: Variant = null  # caché de existe() (no es estado)
+var _ex_n := -1
+var _ex_ids: Dictionary = {}
+var _ex_nom: Dictionary = {}
+
+
+func carta_repetida(carta_id: String) -> bool:
+	## §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
+	var sec := sector_de_carta(carta_id)
+	return sec != "" and existe(sec)
+
+
+func crear_por_ley(carta_id: String) -> String:
+	## La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
+	## Devuelve el texto para el jugador ("" si la carta no crea empresa).
+	var sec := sector_de_carta(carta_id)
+	if sec == "":
+		return ""
+	var c := cfg()
+	var me: MotorEmpresas = (_ref.get_ref() as MotorTurno).mod.empresas
+	if existe(sec):
+		me.capitalizar(PREFIJO + sec)
+		return "%s ya existía: la ley la capitaliza." % String(c["sectores"][sec]["nombre"])
+	var st := _st()
+	var mo := String(c.get("modelo_por_ley", "servicio"))
+	st["creadas"][PREFIJO + sec] = sec
+	st["modelos"][PREFIJO + sec] = mo
+	_guardar(st)
+	me.fijar_retiro(PREFIJO + sec, float(c["modelos"][mo]["retiro_anual"]) / 100.0)
+	return "Nace %s por ley." % String(c["sectores"][sec]["nombre"])

@@ -13,7 +13,7 @@ func _init(p_motor: MotorTurno) -> void:
 
 func evaluar_legado() -> void:
 	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
 	var toca := false
 	for t in lg["turnos_evaluacion"]:
@@ -31,13 +31,13 @@ func evaluar_legado() -> void:
 
 func es_corta() -> bool:
 	## true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return String(_m.estado.partido.get("duracion", "")) == "corta" and _m.catalogo_leyes.has("partida_corta")
 
 
 func turnos_mandato() -> int:
 	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if es_corta():
 		return int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"])
 	return int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
@@ -45,7 +45,7 @@ func turnos_mandato() -> int:
 
 func evaluar_crisis() -> void:
 	## Cuenta las semanas con aprobación bajo el umbral y termina el gobierno por crisis al completar la racha.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var d: Dictionary = _m.catalogo_leyes["dinamica"]
 	if float(_m.estado.indicadores.get("aprobacion", 0.0)) < _m.piso.umbral_crisis(float(d["umbral_crisis_aprobacion"])):  # con piso alto, la crisis se mide sobre el voto blando
 		_m.estado.semanas_en_crisis += 1
@@ -57,7 +57,7 @@ func evaluar_crisis() -> void:
 
 func calcular_puntaje() -> int:
 	## Puntaje del mandato: aprobación, legado, obras, fiscal y capital con los pesos de leyes.json.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var p: Dictionary = _m.catalogo_leyes["puntaje"]
 	return roundi(_m.estado.ind("aprobacion") * float(p["peso_aprobacion"]) + fraccion_legado() * float(p["peso_legado"])
 			+ float(_m.estado.obras_terminadas.size()) * float(p["peso_obras"])
@@ -66,7 +66,7 @@ func calcular_puntaje() -> int:
 
 func fraccion_legado() -> float:
 	## Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var total := e.promesas_campana.size()
 	if total == 0:
@@ -76,7 +76,7 @@ func fraccion_legado() -> float:
 
 func finalizar(motivo: String) -> void:
 	## Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	_m.estado.etapa = motivo
 	caducar_tramites()  # lo que quedó sin votar no cuenta: ni para el puntaje ni para la reelección
 	_m.estado.resultado_final = {"motivo": motivo, "puntaje": calcular_puntaje(), "turnos": _m.estado.turno_actual,
@@ -88,7 +88,7 @@ func finalizar(motivo: String) -> void:
 
 func hitos(maximo: int = 8) -> Array[Dictionary]:
 	## Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var primera_ley := false
 	for a in _m.estado.registro_acciones:
@@ -115,9 +115,10 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 
 
 func sucesion() -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
-	if _m.estado.etapa != "fin_mandato":
+	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
+	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]
 	var ap := _m.estado.ind("aprobacion")
@@ -125,8 +126,11 @@ func sucesion() -> String:
 
 
 func epilogo() -> Dictionary:
-	## Final variado (solo texto, no toca el estado): primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	## Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
+	## 14-dic-2026); si no, el primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	if Desenlaces.activo(_m.catalogo_leyes):
+		return Desenlaces.calcular(_m)
 	var e := _m.estado
 	var total := e.promesas_campana.size()
 	var legado := fraccion_legado()
@@ -149,6 +153,8 @@ func epilogo() -> Dictionary:
 			continue
 		if f.has("fiscal_max") and e.ind("fiscal") > float(f["fiscal_max"]):
 			continue
+		if f.has("tramo_min") and not LegadoCarrera.alcanza({"resultado": e.etapa, "puntaje": int(e.resultado_final.get("puntaje", calcular_puntaje()))}, String(f["tramo_min"]), _m.catalogo_leyes["legado_carrera"]):
+			continue  # el epílogo no contradice el tramo de legado que la pantalla de fin muestra al lado
 		return f
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
@@ -156,7 +162,7 @@ func epilogo() -> Dictionary:
 func continuar_carrera() -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if not (e.etapa in ["fin_mandato", "crisis", "derrota_electoral"]):
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
@@ -172,7 +178,7 @@ func continuar_carrera() -> Dictionary:
 
 func puede_segundo_mandato() -> bool:
 	## §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var c: Dictionary = _m.catalogo_leyes["segundo_mandato"]
 	return e.etapa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") and e.ind("aprobacion") >= float(c["aprobacion_min"]) \
@@ -182,7 +188,7 @@ func puede_segundo_mandato() -> bool:
 func continuar_segundo_mandato() -> Dictionary:
 	## Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
 	## indicadores. Se registra como entrada «continuar» con «segundo»; el llamador inicia el turno (iniciar_turno).
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if not puede_segundo_mandato():
 		return {"ok": false, "razon": "sin_segundo_mandato"}
 	e.registrar_entrada("continuar", {"segundo": true})
@@ -194,7 +200,7 @@ func continuar_segundo_mandato() -> Dictionary:
 
 
 func amanecer_oposicion() -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
 	var o: Dictionary = _m.catalogo_leyes["oposicion"]
 	var rival := _m.estado.ind("rival")
@@ -214,14 +220,14 @@ func cerrar_oposicion() -> void:
 
 func e_dias_oposicion() -> int:
 	## Días jugados en el periodo actual (turnos jugados por días por turno).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return (_m.estado.turno_actual - 1) * _m.estado.dias_por_turno
 
 
 func caducar_tramites() -> void:
 	## El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
 	## reforma aprobada) y sus consecuencias programadas se anulan; la ley puede volver a presentarse en otro gobierno.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	for p in e.proyectos_ley + e.agenda:
 		_m.agenda.anular_carta(String(p["carta_id"]))
@@ -230,8 +236,9 @@ func caducar_tramites() -> void:
 
 
 func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado
+	var previa := e.etapa
 	e.dias_carrera += dias_cerrados
 	e.ciclo += 1
 	e.etapa = etapa
@@ -262,12 +269,14 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 		_m.regiones.inicializar(e, e.ind("aprobacion"), String(e.partido.get("region_bastion", "")), float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))
 	if etapa == "oposicion":
 		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_inicial"])  # el nuevo gobierno parte con luna de miel
+	elif etapa == "campana" and previa != "oposicion":  # campaña de reelección tras tu propio gobierno: no hay gobierno rival que juzgar (antes valía 0 y daba ~4 puntos de voto gratis)
+		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_neutro"])
 	e.registrar_accion("periodo_nuevo", {"etapa": etapa, "ciclo": e.ciclo})
 
 
 func nivel() -> Dictionary:
 	## Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var d: Dictionary = _m.catalogo_leyes["dificultad"]
 	return d["niveles"].get(String(_m.estado.partido.get("dificultad", d["defecto"])), d["niveles"][d["defecto"]])
 
@@ -278,7 +287,7 @@ func mult_gobierno(clave: String) -> float:
 
 
 func resolver_eleccion() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
 	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])

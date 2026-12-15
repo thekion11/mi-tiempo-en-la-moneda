@@ -17,6 +17,7 @@ var _recargando := false
 
 static func crear(motor: MotorTurno, p_id: String, n: int = 1, elegida: bool = false) -> CartaTecnologia:
 	var c := CartaTecnologia.new()
+	ProcesoVisible.atar(c)  # #228: en la pila oculta no late
 	c.id = p_id
 	c.name = "CartaTec_" + p_id
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -42,7 +43,7 @@ static func crear(motor: MotorTurno, p_id: String, n: int = 1, elegida: bool = f
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nom.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(nom)
-	var pie := "vuelve en %d sem" % falta if c._recargando else "%d mov" % mt.costo_carta()
+	var pie := Idioma.t("vuelve en %d sem") % falta if c._recargando else Idioma.t("%d mov") % mt.costo_carta()
 	if n > 1:
 		pie = "×%d" % n
 	var lp := Tema.etiqueta(pie, 10 if c._recargando else 12, Tema.CELESTE if not c._recargando else Tema.TEXTO_SUAVE, true)

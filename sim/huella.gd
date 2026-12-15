@@ -38,7 +38,33 @@ static func sha(v: Variant) -> String:
 
 static func fnv32(texto: String) -> int:
 	## FNV-1a de 32 bits sobre UTF-8: valor fijo en todas las versiones de Godot (hash() no lo garantiza).
-	var h := 2166136261
-	for b in texto.to_utf8_buffer():
-		h = ((h ^ int(b)) * 16777619) & 0xFFFFFFFF
+	return fnv32_mas(2166136261, texto)
+
+
+static func fnv32_mas(h: int, texto: String) -> int:
+	## Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
+	## Con la extensión nativa, el recorrido byte a byte va en C++ (NucleoPrensa.fnv32_mas, el mismo valor: tests/test_nativo.gd).
+	if not _nf_visto:
+		_nf_visto = true
+		_nf = Nativo.crear("NucleoPrensa")
+	if _nf != null:
+		return _nf.fnv32_mas(h, texto)
+	return fnv32_gd(h, texto)
+
+
+static func fnv32_gd(h: int, texto: String) -> int:
+	## = fnv32_mas en GDScript (la referencia; la única en web o sin binario).
+	for b: int in texto.to_utf8_buffer():
+		h = ((h ^ b) * 16777619) & 0xFFFFFFFF
 	return h
+
+
+static var _nf: Object = null  # NucleoPrensa para el FNV (o null: GDScript)
+static var _nf_visto := false
+
+
+static func mezcla32(x: int) -> int:
+	## Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
+	x = ((x ^ (x >> 16)) * 0x7FEB352D) & 0xFFFFFFFF
+	x = ((x ^ (x >> 15)) * 0x846CA68B) & 0xFFFFFFFF
+	return x ^ (x >> 16)

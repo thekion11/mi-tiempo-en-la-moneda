@@ -17,8 +17,8 @@ static func _cardinal(desde: Array, hasta: Array) -> String:
 	var dx := (float(hasta[0]) - float(desde[0])) * M_ANCHO
 	var dy := (float(hasta[1]) - float(desde[1])) * M_ALTO  # el plano crece hacia el sur
 	if absf(dx) >= absf(dy):
-		return "Oriente" if dx > 0.0 else "Poniente"
-	return "Sur" if dy > 0.0 else "Norte"
+		return Idioma.t("Oriente") if dx > 0.0 else Idioma.t("Poniente")
+	return Idioma.t("Sur") if dy > 0.0 else Idioma.t("Norte")
 
 
 static func sugerir(posiciones: Array) -> Array[String]:
@@ -46,7 +46,7 @@ static func sugerir(posiciones: Array) -> Array[String]:
 					mejor_s = ds
 					base = "%s %s" % [e["n"], _cardinal(e["p"], p)]
 		if base == "":
-			base = "Estación %d" % (k + 1)
+			base = Idioma.t("Estación %d") % (k + 1)
 		base = base.left(22)  # deja sitio para el número que desambigua
 		var nombre := base
 		var n := 2

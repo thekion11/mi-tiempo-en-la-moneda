@@ -99,7 +99,7 @@ func _ready() -> void:
 	if not faltan.is_empty():  # instalación dañada: un mensaje claro en vez de un error de script
 		mostrar_error_datos(faltan)
 		return
-	datos = Datos.cargar_todo()
+	datos = Datos.cargar_todo(); IdiomaDatos.al_cargar_datos(datos)  # inglés: títulos de las cartas generadas por plantilla
 	_huella_datos = Datos.huella_rapida(datos)  # una sola vez por arranque, y en disco por versión de datos: calcularla cada vez costaría ~1-2 s en un teléfono modesto
 	geo = Datos.leer_json("res://data/geo/regiones_mapa.json")
 	var g := Gradient.new()
@@ -117,11 +117,11 @@ func _ready() -> void:
 	fondo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
-	Feedback.iniciar(self); Musica.iniciar(self)
-	Metricas.iniciar(self)  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones
+	Feedback.iniciar(self); Musica.iniciar(self); Voces.iniciar(self); RitmoCuadros.iniciar(self)  # #232: 60 fps en el día y 30 en menús (teléfono)
+	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura del video (Fondo Audiovisual)
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
-		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
+		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
 	mostrar_menu(); ComiteMapa3D.precalentar.call_deferred(self)  # §EV: shaders del Comité 3D mientras se ve el menú
 	SesionApp.al_arrancar.call_deferred(self)  # el SO mató la app en segundo plano: se vuelve a la pantalla en que estaba
@@ -129,7 +129,7 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n)
+		Movimiento.presion(n); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
@@ -160,7 +160,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 	col.add_theme_constant_override("separation", 14)
 	fondo.add_child(col)
 	col.add_child(Tema.etiqueta("No se pudieron cargar los datos del juego", 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play." % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play.") % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
 	var b := Barras.boton_jugar()
 	b.text = "Cerrar el juego"
 	b.pressed.connect(func() -> void: get_tree().quit())
@@ -169,20 +169,20 @@ func mostrar_error_datos(faltan: Array) -> void:
 
 func mostrar_menu(aviso: String = "") -> void:
 	if motor != null:  # sin partida activa, cerrar o pasar a segundo plano no reescribe el guardado (borrar la partida y «Otra vez» resucitaban)
-		var viejo := motor
+		var viejo := motor; ReporteFallo.recordar(viejo)  # un reporte de fallo hecho desde el menú incluye la última partida
 		motor = null
 		viejo.cerrar.call_deferred()
-	Musica.etapa("gobierno")  # el menú suena solemne
+	Musica.etapa("inicio")  # el menú tiene tema propio (Fondo Audiovisual, punto 5)
 	var m := PantallaMenu.new()
 	m.aviso = aviso
 	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
-	m.datos = datos
+	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
 	m.nueva.connect(mostrar_afiliacion)
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
-	m.repetir.connect(_repetir_ultima)
-	m.continuar.connect(continuar_guardado)
+	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
+	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
 	_cambiar(m)
 
 
@@ -214,23 +214,23 @@ func _repetir_ultima() -> void:
 	var resp: Array[Dictionary] = []
 	for q in datos["ideologia"]["preguntas"]:
 		resp.append(q["opciones"][1])
-	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, "Movimiento Cívico Austral", "MCA", "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
+	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, tr("Movimiento Cívico Austral"), tr("MCA"), "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
 	GeneradorPartido.aplicar_habilidad(base, String(datos["leyes"]["habilidades"]["defecto"]), String(datos["leyes"]["habilidades"]["colores"][0]), datos["leyes"]["habilidades"])
 	_iniciar_campana(base, true)
 
 
-func _iniciar_campana(partido: Dictionary, directo: bool = false) -> void:
+func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
-	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE)  # como el guardado: se escribe aparte y se renombra
+	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not partido.has("desafio") else null  # como el guardado: aparte y se renombra (el desafío no es «la última configuración»)
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
 	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
-	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
+	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
-	Desbloqueos.nueva_partida(semilla)  # §DV: entrada gradual de pestañas solo en partidas nuevas
+	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada()  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego
@@ -269,12 +269,12 @@ func continuar_guardado() -> void:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
-		mostrar_menu("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva.")
+		mostrar_menu(tr("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva."))
 		return
 	if not ValidarGuardado.guardado_valido(g):  # misma huella de datos pero otra forma de las entradas: se descarta igual que un guardado dañado
 		push_warning("Guardado con estructura inválida.")
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
-		mostrar_menu("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva.")
+		mostrar_menu(tr("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva."))
 		return
 	var sha := FileAccess.get_sha256(RUTA_GUARDADO)
 	var snap := Instantanea.leer(FileAccess.get_file_as_bytes(RUTA_CACHE)) if FileAccess.file_exists(RUTA_CACHE) else {}
@@ -340,11 +340,11 @@ func guardar() -> void:
 	if motor == null:
 		return
 	if not GuardadoPartida.escribir(motor.estado.exportar_json(_huella_datos), RUTA_GUARDADO, RUTA_RESPALDO):  # se escribe aparte, se comprueba y se renombra
-		_avisar_atras.call_deferred("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo.")
+		_avisar_atras.call_deferred(tr("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo."))
 	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
-			guardar_instantanea()  # al cerrar la semana (~10 ms): continuar después no simula el historial
+			guardar_instantanea(); IndicadorGuardado.mostrar(self)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»
 	RegistroPrueba.anotar("accion", motor, _huella_datos)
 
 
@@ -382,11 +382,11 @@ func atras() -> void:
 			dia._abrir_panel("mapa")
 		elif Disposicion.escritorio:  # Windows: Esc abre el menú de pausa (PanelPausa) en vez de pedir un segundo Atrás
 			_abrir_pausa(dia)
-		elif _confirmar_atras("Pulsa Atrás otra vez para ir al menú. Tu partida se guarda sola."):
+		elif _confirmar_atras(tr("Pulsa Atrás otra vez para ir al menú. Tu partida se guarda sola.")):
 			guardar()
 			mostrar_menu()
 	elif _pantalla is PantallaMenu:
-		if _confirmar_atras("Pulsa Atrás otra vez para salir del juego."):
+		if _confirmar_atras(tr("Pulsa Atrás otra vez para salir del juego.")):
 			get_tree().quit()
 	elif _pantalla != null:
 		mostrar_menu()

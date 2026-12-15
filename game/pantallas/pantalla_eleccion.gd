@@ -15,8 +15,8 @@ static func nota_umbral(umbral: float) -> String:
 	## (la aprobación no es lo mismo que los votos válidos). Se rotula para no enseñar una cifra legal equivocada.
 	var margen := umbral - MAYORIA_ABSOLUTA
 	if absf(margen) < 0.05:
-		return "Regla real: mayoría absoluta, más del 50 % (Art. 26 CPR)."
-	return "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego %s %s %s por dificultad." % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
+		return Idioma.t("Regla real: mayoría absoluta, más del 50 % (Art. 26 CPR).")
+	return Idioma.t("Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego %s %s %s por dificultad.") % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
 
 
 static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
@@ -65,10 +65,10 @@ static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
 static func veredicto(res: Dictionary) -> Array:
 	## [título, color, texto del botón]
 	if res["electo"]:
-		return ["Eres Presidente electo" if int(res["ronda"]) == 1 else "Ganas la segunda vuelta", Tema.bien(), "Asumir el gobierno"]
+		return [Idioma.t("Eres Presidente electo") if int(res["ronda"]) == 1 else Idioma.t("Ganas la segunda vuelta"), Tema.bien(), Idioma.t("Asumir el gobierno")]
 	if res["balotaje"]:
-		return ["Vas a segunda vuelta", Tema.ORO, "Ir a la segunda vuelta"]
-	return ["No alcanzaste la presidencia", FilasUI.ROJO_TEXTO, "Ver resultado final"]
+		return [Idioma.t("Vas a segunda vuelta"), Tema.ORO, Idioma.t("Ir a la segunda vuelta")]
+	return [Idioma.t("No alcanzaste la presidencia"), FilasUI.ROJO_TEXTO, Idioma.t("Ver resultado final")]
 
 
 static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res: Dictionary, al_continuar: Callable, geo: Dictionary = {}) -> Control:
@@ -89,7 +89,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	raiz.add_child(m)
 	var v := FilasUI.col(8)
 	m.add_child(v)
-	v.add_child(Tema.etiqueta("ELECCIÓN PRESIDENCIAL · %s" % ("PRIMERA VUELTA" if ronda == 1 else "SEGUNDA VUELTA"), 10, Tema.ORO, true))
+	v.add_child(Tema.etiqueta(Idioma.t("ELECCIÓN PRESIDENCIAL · %s") % (Idioma.t("PRIMERA VUELTA") if ronda == 1 else Idioma.t("SEGUNDA VUELTA")), 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta(String(ver[0]), 26, ver[1], true))
 	v.add_child(Tema.etiqueta(porque(res, piso), 13, Tema.TEXTO, false, 600))  # el porqué en una lectura de 10 segundos
 	var tarjeta := FilasUI.col(4)
@@ -98,29 +98,29 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		if not res.has(k) and ue.has(k):
 			res[k] = ue[k]
 	var por_region: Array = res.get("regiones", [])
-	tarjeta.add_child(Tema.etiqueta("Voto nacional el día de la elección" if not por_region.is_empty() else "Aprobación el día de la elección", 12, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto nacional el día de la elección") if not por_region.is_empty() else Idioma.t("Aprobación el día de la elección"), 12, Tema.TEXTO_SUAVE))
 	var cifra := Tema.etiqueta("", 22, Tema.TEXTO, true)
-	Movimiento.contar(cifra, valor, func(x: float) -> String: return "%s %% · umbral %.0f %%" % [Tema.dec(x), umbral], 0.0, 1.1, 0.25)
+	Movimiento.contar(cifra, valor, func(x: float) -> String: return Idioma.t("%s %% · umbral %.0f %%") % [Tema.dec(x), umbral], 0.0, 1.1, 0.25)
 	tarjeta.add_child(cifra)
 	tarjeta.add_child(_barra_umbral(valor, umbral, piso))
-	var leyenda := "Marca dorada: umbral de victoria (%.0f %%). %s" % [umbral, nota_umbral(umbral)]
+	var leyenda := Idioma.t("Marca dorada: umbral de victoria (%.0f %%). %s") % [umbral, nota_umbral(umbral)]
 	if ronda == 1:
-		leyenda += " Marca clara: piso para la segunda vuelta (%.0f %%)." % piso
+		leyenda += Idioma.t(" Marca clara: piso para la segunda vuelta (%.0f %%).") % piso
 	leyenda += " " + NOTA_VOTO
 	tarjeta.add_child(Tema.etiqueta(leyenda, 11, Tema.TEXTO_SUAVE))
 	if por_region.is_empty():
-		tarjeta.add_child(Tema.etiqueta("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada." % ruido, 11, Tema.TEXTO_SUAVE))
+		tarjeta.add_child(Tema.etiqueta(Idioma.t("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada.") % ruido, 11, Tema.TEXTO_SUAVE))
 	else:
 		if res.has("voto_duro_nacional"):  # piso ideológico: tu base vota igual; el resto es voto blando
-			tarjeta.add_child(Tema.etiqueta("Voto duro (tu base, el piso ideológico): %s · voto blando: %s" % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
+			tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto duro (tu base, el piso ideológico): %s · voto blando: %s") % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
 		tarjeta.add_child(Tema.etiqueta(texto_poblacion(res, ruido), 11, Tema.TEXTO_SUAVE))
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
 	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	if res["balotaje"]:
-		var av := Tema.etiqueta("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%." % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
+		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
 	elif not res["electo"]:
-		cuerpo.add_child(Tema.etiqueta("La aprobación quedó bajo %.0f %%%s." % [piso if ronda == 1 else umbral, " (piso de segunda vuelta)" if ronda == 1 else ""], 12, FilasUI.ROJO_TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación quedó bajo %.0f %%%s.") % [piso if ronda == 1 else umbral, Idioma.t(" (piso de segunda vuelta)") if ronda == 1 else ""], 12, FilasUI.ROJO_TEXTO, false, 600))
 	var lista := FilasUI.col(5)
 	if por_region.is_empty():
 		cuerpo.add_child(FilasUI.titulo("Aprobación por región"))
@@ -164,16 +164,16 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 
 static func texto_poblacion(res: Dictionary, ruido: float) -> String:
 	## «El voto nacional pesa cada región según sus habitantes. Mayoría por población… Votos estimados: 6,1 millones…» (las regiones ganadas van en porque()).
-	var por := {"ambas": " Mayoría en población y en número de regiones.", "solo_poblacion": " Mayoría por población, aunque no en número de regiones.",
-		"solo_regiones": " Más regiones, pero no la mayoría de la población.", "ninguna": " Ni mayoría de población ni de regiones."}
-	return "El voto nacional pesa cada región según sus habitantes.%s Votos estimados: %s millones (margen de ±%.0f puntos propio de la jornada)." % [
+	var por := {"ambas": Idioma.t(" Mayoría en población y en número de regiones."), "solo_poblacion": Idioma.t(" Mayoría por población, aunque no en número de regiones."),
+		"solo_regiones": Idioma.t(" Más regiones, pero no la mayoría de la población."), "ninguna": Idioma.t(" Ni mayoría de población ni de regiones.")}
+	return Idioma.t("El voto nacional pesa cada región según sus habitantes.%s Votos estimados: %s millones (margen de ±%.0f puntos propio de la jornada).") % [
 		String(por.get(String(res.get("gano_por", "")), "")), Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
 
 
 static func _nombre(regiones: Array, id: String) -> String:
 	for r in regiones:
 		if String(r["id"]) == id:
-			return String(r["nombre"]).replace(" de Santiago", "").replace(" y la Antártica Chilena", "").replace(" Chilena", "")
+			return NombreRegion.largo(String(r["nombre"])).replace(" y la Antártica Chilena", "")  # #252: fila con espacio
 	return id
 
 
@@ -201,7 +201,7 @@ static func _lista_poblacion(lista: VBoxContainer, regiones: Array, por_region: 
 		barra.add_child(marca)
 		barra.resized.connect(func() -> void: marca.position = Vector2(barra.size.x * umbral / 100.0 - 1.0, -2.0))
 		caja.add_child(barra)
-		caja.add_child(Tema.etiqueta_corta("pesa %s · %s mil hab.%s" % [Tema.pct_frac(float(r["peso"])), Tema.miles(roundi(float(r["habitantes_miles"]))), (" · duro " + Tema.pct(float(r["voto_duro"]))) if r.has("voto_duro") else ""], 10, Tema.TEXTO_SUAVE))
+		caja.add_child(Tema.etiqueta_corta(Idioma.t("pesa %s · %s mil hab.%s") % [Tema.pct_frac(float(r["peso"])), Tema.miles(roundi(float(r["habitantes_miles"]))), (Idioma.t(" · duro ") + Tema.pct(float(r["voto_duro"]))) if r.has("voto_duro") else ""], 10, Tema.TEXTO_SUAVE))
 		lista.add_child(caja)
 
 
@@ -227,7 +227,7 @@ static func _lista_aprobacion(lista: VBoxContainer, regiones: Array, regional: D
 
 
 static func _texto_conteo(ganadas: int, total: int, pct: float) -> String:
-	return "Regiones ganadas: %d de %d · %d %% del país" % [ganadas, total, roundi(pct)]
+	return Idioma.t("Regiones ganadas: %d de %d · %d %% del país") % [ganadas, total, roundi(pct)]
 
 
 static func _animar_recuento(raiz: Control, mapa: MapaChile, conteo: Label, por_region: Array, ver: Array) -> void:
@@ -265,7 +265,7 @@ static func _animar_recuento(raiz: Control, mapa: MapaChile, conteo: Label, por_
 			conteo.text = _texto_conteo(int(paso["g"]), orden.size(), float(paso["h"]) / maxf(1.0, total_hab) * 100.0)
 			Feedback.sonar("toque"))
 		tw.tween_interval(0.09)
-	var palabra := "ELECTO" if String(ver[2]) == "Asumir el gobierno" else ("SEGUNDA VUELTA" if String(ver[2]).begins_with("Ir a la segunda") else "DERROTA")
+	var palabra := Idioma.t("ELECTO") if String(ver[2]) == Idioma.t("Asumir el gobierno") else (Idioma.t("SEGUNDA VUELTA") if String(ver[2]) == Idioma.t("Ir a la segunda vuelta") else Idioma.t("DERROTA"))
 	tw.tween_callback(func() -> void: _sello(raiz, mapa, palabra, ver[1]))
 
 
@@ -334,15 +334,15 @@ static func porque(res: Dictionary, piso: float) -> String:
 		var hab := 0.0
 		for r in filas:
 			hab += float(r["habitantes_miles"]) if bool(r["gana_gobierno"]) else 0.0
-		regiones = " Ganas en %d de %d regiones, donde vive el %d %% del país." % [int(res.get("regiones_ganadas", 0)), filas.size(), roundi(hab / maxf(1.0, float(res.get("total_habitantes_miles", 1.0))) * 100.0)]
+		regiones = Idioma.t(" Ganas en %d de %d regiones, donde vive el %d %% del país.") % [int(res.get("regiones_ganadas", 0)), filas.size(), roundi(hab / maxf(1.0, float(res.get("total_habitantes_miles", 1.0))) * 100.0)]
 	if res["electo"]:
-		return "Sacaste %s frente a un umbral de %s: %s de ventaja.%s" % [Tema.pct(voto), Tema.pct(umbral), _puntos(voto - umbral), regiones]
+		return Idioma.t("Sacaste %s frente a un umbral de %s: %s de ventaja.%s") % [Tema.pct(voto), Tema.pct(umbral), _puntos(voto - umbral), regiones]
 	if res["balotaje"]:
-		return "Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segunda vuelta.%s" % [_puntos(umbral - voto), Tema.pct(umbral), Tema.pct(piso), regiones]
+		return Idioma.t("Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segunda vuelta.%s") % [_puntos(umbral - voto), Tema.pct(umbral), Tema.pct(piso), regiones]
 	var meta := piso if int(res["ronda"]) == 1 else umbral
-	return "Sacaste %s y necesitabas %s: te faltaron %s.%s" % [Tema.pct(voto), Tema.pct(meta), _puntos(meta - voto), regiones]
+	return Idioma.t("Sacaste %s y necesitabas %s: te faltaron %s.%s") % [Tema.pct(voto), Tema.pct(meta), _puntos(meta - voto), regiones]
 
 
 static func _puntos(x: float) -> String:
 	var n := maxi(1, roundi(absf(x)))
-	return "%d %s" % [n, "punto" if n == 1 else "puntos"]
+	return Tema.cuantos(n, "punto", "puntos")

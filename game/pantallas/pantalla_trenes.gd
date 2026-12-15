@@ -55,7 +55,7 @@ static func crear(ciudad_inicial: int = 0) -> Control:
 	lista.add_theme_constant_override("separation", 14)
 	scroll.add_child(lista)
 	col.add_child(scroll)
-	var nota := Tema.etiqueta("Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s" % [String(d.get("fuente", "")), String(d.get("corte", "")), String(d.get("pendiente", ""))], 10, Tema.GRIS_CLARO)
+	var nota := Tema.etiqueta(Idioma.t("Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s") % [String(d.get("fuente", "")), String(d.get("corte", "")), String(d.get("pendiente", ""))], 10, Tema.GRIS_CLARO)
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(nota)
 	var ciudades: Array = d.get("ciudades", [])
@@ -65,13 +65,12 @@ static func crear(ciudad_inicial: int = 0) -> Control:
 			h.queue_free()
 		for k in range(botones.size()):
 			var activo := k == i
-			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.TINTA if activo else Color.WHITE, 12, Tema.TINTA, 2))
-			botones[k].add_theme_color_override("font_color", Color.WHITE if activo else Tema.TINTA)
+			Tema.colorear(botones[k], Tema.TINTA if activo else Color.WHITE, Color.WHITE if activo else Tema.TINTA, 12, Tema.TINTA, 2)
 		var compartidas := _compartidas(ciudades[i]["lineas"])
 		for l: Dictionary in ciudades[i]["lineas"]:
 			lista.add_child(_tarjeta(l, compartidas))
 	for i in range(ciudades.size()):
-		var b := Tema.boton(String(ciudades[i]["nombre"]), Color.WHITE, Tema.TINTA, 13, 44)
+		var b := Tema.boton(Idioma.t(String(ciudades[i]["nombre"])), Color.WHITE, Tema.TINTA, 13, 44)
 		b.name = "Ciudad_" + String(ciudades[i]["id"])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostrar.bind(i))
@@ -102,13 +101,13 @@ static func _tarjeta(l: Dictionary, compartidas: Dictionary) -> Control:
 	v.add_theme_constant_override("separation", 6)
 	var est: Array = l["estaciones"]
 	var cab := HBoxContainer.new()
-	var nombre := Tema.etiqueta(String(l["nombre"]), 14, Tema.TINTA, true)
+	var nombre := Tema.etiqueta(Idioma.t(String(l["nombre"])), 14, Tema.TINTA, true)
 	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cab.add_child(nombre)
-	cab.add_child(Tema.etiqueta_corta("%d estaciones" % est.size(), 11, Tema.GRIS_CLARO))
+	cab.add_child(Tema.etiqueta_corta(Idioma.t("%d estaciones") % est.size(), 11, Tema.GRIS_CLARO))
 	v.add_child(cab)
-	v.add_child(Tema.etiqueta_corta("Opera: %s" % String(l.get("operador", "EFE")), 10, Tema.GRIS_CLARO))
+	v.add_child(Tema.etiqueta_corta(Idioma.t("Opera: %s") % String(l.get("operador", "EFE")), 10, Tema.GRIS_CLARO))
 	var esq := EsquemaTren.new()
 	esq.color = Color(String(l["color"]))
 	esq.estaciones = est
@@ -148,4 +147,4 @@ class EsquemaTren extends Control:
 			else:
 				draw_circle(Vector2(x, y), 6.5 if terminal else 4.5, color)
 				draw_circle(Vector2(x, y), 2.0, Color.WHITE)
-			draw_string(fuerte if terminal or combinaciones.has(nombre) else fuente, Vector2(x + 16.0, y + 5.0), nombre, HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 20.0, 12, Tema.TINTA)
+			draw_string(fuerte if terminal or combinaciones.has(nombre) else fuente, Vector2(x + 16.0, y + 5.0), Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 20.0, 12, Tema.TINTA)

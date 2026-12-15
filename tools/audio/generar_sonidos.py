@@ -118,6 +118,14 @@ def main() -> None:
                                     (mezcla(metal(784, 1.1, 0.4, caida=2.2), metal(523, 1.1, 0.3, caida=2.2), metal(392, 1.1, 0.25, caida=2.2)), 0.0)]))
     # Ítem 69: multitud lejana en las giras a terreno y las visitas de Estado
     guardar("multitud", multitud(1.8))
+    # Fondo Audiovisual, punto 5 (15-dic-2026): inicio de una crisis (aviso de «última hora»: dos tonos que bajan sobre un golpe grave y un
+    # roce de ruido que crece) y logro (campanillas que suben a la doble octava, más agudas y breves que exito y ley_aprobada).
+    guardar("crisis", mezcla(secuencia([(tono(740, 0.16, 0.45, decay=7, arm=2.0), 0.03), (tono(554, 0.16, 0.45, decay=7, arm=2.0), 0.03),
+                                        (tono(415, 0.45, 0.45, decay=4.5, arm=2.0), 0.0)]),
+                             tono(73, 0.9, 0.55, decay=4, arm=2.0), ruido(0.9, 0.18, decay=3, lp=0.08)))
+    guardar("logro", mezcla(secuencia([(tono(784, 0.08, 0.35, decay=14, arm=2.76), 0.0), (tono(988, 0.08, 0.35, decay=14, arm=2.76), 0.0),
+                                       (tono(1175, 0.08, 0.35, decay=14, arm=2.76), 0.0), (tono(1568, 0.55, 0.4, decay=5, arm=2.76), 0.0)]),
+                            secuencia([(tono(392, 0.24, 0.0), 0.0), (tono(784, 0.55, 0.22, decay=4), 0.0)])))
 
 
 if __name__ == "__main__":

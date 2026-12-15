@@ -10,13 +10,13 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var col := FilasUI.col(6)
 	col.name = "SeccionCiencia"
 	col.add_child(Tema.etiqueta("Ciencia e innovación", 15, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado." % mt.cupos(), 11, Tema.TEXTO_SUAVE))
-	var cupo := Tema.etiqueta("En curso: %d de %d programas" % [mt.activos().size(), mt.cupos()], 12, Tema.ORO, true)
+	col.add_child(Tema.etiqueta(Idioma.t("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado.") % mt.cupos(), 11, Tema.TEXTO_SUAVE))
+	var cupo := Tema.etiqueta(Idioma.t("En curso: %d de %s") % [mt.activos().size(), Tema.cuantos(mt.cupos(), "programa", "programas")], 12, Tema.ORO, true)
 	cupo.name = "CuposCiencia"
 	col.add_child(cupo)
 	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})
 	if not hab.is_empty() and not motor.mod.habilidad.comprados().has("ges_ciencia"):
-		col.add_child(Tema.etiqueta("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez." % String(hab["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % Idioma.t(String(hab["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var ramas: Dictionary = cfg["ramas"]
 	for rama in ramas:
 		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))
@@ -31,17 +31,17 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 	var mt := motor.mod.tecnologias
 	var id := String(t["id"])
 	var est := mt.estado_de(id)
-	var costo := "≈ US$%d M" % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))
+	var costo := Idioma.t("≈ US$%d M") % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))
 	var linea := ""
 	match est:
 		"completa":
-			linea = "Completada"
+			linea = Idioma.t("Completada")
 		"activa":
-			linea = "En curso · faltan %s · tocar para cancelar" % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
+			linea = Idioma.t("En curso · faltan %s · tocar para cancelar") % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
 		"bloqueada":
-			linea = "Requiere otra tecnología primero"
+			linea = Idioma.t("Requiere otra tecnología primero")
 		_:
-			linea = "%s · %s por semana" % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
+			linea = Idioma.t("%s · %s por semana") % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
 	var b := Tema.boton("%s\n%s" % [String(t["nombre"]), linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 52)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.name = "Tec_" + id

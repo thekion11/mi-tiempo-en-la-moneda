@@ -16,7 +16,7 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var cfg: Dictionary = datos["leyes"]["economia"]
 	var ids: Array = (cfg["indicadores"] as Array).map(func(i: Dictionary) -> String: return String(i["id"]))
-	_check(ids.slice(0, 6) == ["crecimiento", "inflacion", "tasa", "desempleo", "dolar", "cobre"] and ids.size() == 13, "trece indicadores; los seis primeros son los que mueven el juego")
+	_check(ids.slice(0, 6) == ["crecimiento", "inflacion", "tasa", "desempleo", "dolar", "cobre"] and ids.size() == 23, "veintitrés indicadores (§FB: diez nuevos de cuentas fiscales, educación y calidad de vida); los seis primeros son los que mueven el juego")
 	var grupos: Array = (cfg["grupos"] as Array).map(func(g: Dictionary) -> String: return String(g["id"]))
 	for ind in cfg["indicadores"]:
 		_check(grupos.has(String(ind["grupo"])), "%s está en una sección del informe" % ind["id"])
@@ -29,7 +29,7 @@ func _init() -> void:
 			for id in grupo[k]:
 				_check(ids.has(String(id)), "%s mueve un indicador que existe (%s)" % [k, id])
 	for ind in cfg["indicadores"]:
-		_check(float(ind["min"]) <= float(ind["inicial"]) and float(ind["inicial"]) <= float(ind["max"]) and float(ind["min"]) < float(ind["media"]) and float(ind["media"]) < float(ind["max"]), "%s: inicial y media dentro de sus límites" % ind["id"])
+		_check(float(ind["min"]) <= float(ind["inicial"]) and float(ind["inicial"]) <= float(ind.get("max", INF)) and float(ind["min"]) < float(ind["media"]) and float(ind["media"]) < float(ind.get("max", INF)), "%s (sin «max»: sin techo, §FB): inicial y media dentro de sus límites" % ind["id"])
 	var por_evento := {}
 	for e in datos["eventos"]:
 		por_evento[String(e["id"])] = true
@@ -47,7 +47,7 @@ func _init() -> void:
 	for i in range(p.size()):
 		var ind0: Dictionary = cfg["indicadores"][i]
 		_check(absf(float(p[i]["valor"]) - float(ind0["inicial"])) <= float(ind0["banda"]) and is_equal_approx(float(p[i]["anterior"]), float(ind0["inicial"])) and is_equal_approx(float(p[i]["valor"]) - float(p[i]["cambio"]), float(p[i]["anterior"])), "%s: al empezar está cerca de su valor inicial y el informe dice cuánto cambió" % ind0["id"])
-		_check(float(p[i]["proy_min"]) <= float(p[i]["proy_max"]) and float(p[i]["proy_min"]) >= float(ind0["min"]) and float(p[i]["proy_max"]) <= float(ind0["max"]), "%s: la proyección es un rango dentro de sus límites" % ind0["id"])
+		_check(float(p[i]["proy_min"]) <= float(p[i]["proy_max"]) and float(p[i]["proy_min"]) >= float(ind0["min"]) and float(p[i]["proy_max"]) <= float(ind0.get("max", INF)), "%s: la proyección es un rango dentro de sus límites" % ind0["id"])
 	# 2) No consume el azar de la partida y es determinista.
 	var estado_rng := m.rng.state
 	m.economia.amanecer()
@@ -72,7 +72,7 @@ func _init() -> void:
 		m.economia.choque_evento("evt_ext_cobre")
 	for ind in cfg["indicadores"]:
 		var x := m.economia.valor(String(ind["id"]))
-		_check(x >= float(ind["min"]) and x <= float(ind["max"]), "%s dentro de sus límites tras 100 choques (%.2f)" % [ind["id"], x])
+		_check(x >= float(ind["min"]) and x <= float(ind.get("max", INF)), "%s dentro de sus límites tras 100 choques (%.2f)" % [ind["id"], x])
 	# 5) Efecto sobre el gobierno: se acumula por semana (acotado) y se aplica cada `cada_semanas`; con economía muy mala bajan la aprobación y la caja.
 	var cada := int(cfg["efectos"]["cada_semanas"])
 	m.estado.indicadores["fiscal"] = 50.0
@@ -130,7 +130,7 @@ func _init() -> void:
 		var media := float(suma[String(ind["id"])]) / 208.0
 		_check(absf(media - float(ind["media"])) < 2.0 * float(ind["banda"]), "%s: el promedio de 208 semanas queda cerca de su media (%.2f frente a %.2f)" % [ind["id"], media, float(ind["media"])])
 		var x := m.economia.valor(String(ind["id"]))
-		_check(x >= float(ind["min"]) and x <= float(ind["max"]), "%s dentro de sus límites al final" % ind["id"])
+		_check(x >= float(ind["min"]) and x <= float(ind.get("max", INF)), "%s dentro de sus límites al final" % ind["id"])
 	m.cerrar()
 	# 7b) Las cartas tienen costo: ninguna categoría mejora todo, y el gasto presiona la inflación.
 	_check(float(cfg["cartas"]["obras"]["inflacion"]) > 0.0 and float(cfg["cartas"]["hacienda"]["crecimiento"]) < 0.0, "obras presiona la inflación y el ajuste de hacienda frena el crecimiento")

@@ -26,6 +26,8 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var h := Datos.huella(datos)
 	var tope := int(datos["leyes"]["agenda"]["max_simultaneos"])
+	if bool(datos["leyes"]["agenda"].get("sin_tope_con_mayoria", false)):
+		tope = 40  # §FB: con mayoría no hay tope; la agenda puede quedar sobre el máximo si después se pierde la mayoría (solo se revisa que no se desborde)
 	var gobiernos := 0
 	var presentadas := 0
 	for semilla in range(1, 7):

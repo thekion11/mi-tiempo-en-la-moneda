@@ -32,7 +32,7 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("empresas_estado", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", {})
 	return _cfg_c
 
 
@@ -43,7 +43,7 @@ func empresas() -> Array:
 
 func factor(e: Dictionary) -> float:
 	## Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var liga: Variant = e.get("ligada_a", null)
 	var el: Dictionary = _cfg().get("elasticidad", {})
 	if liga == null or not el.has(String(liga)):
@@ -69,35 +69,16 @@ func desvio_semanal() -> float:
 
 func _partes() -> Dictionary:
 	## {precio, gestion} por semana: desvío por precio del cobre o el petróleo (base × (factor − 1)) y el resto (gestión, modelos, creadas,
-	## vendidas o cerradas). Mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez (recorre las 36 empresas cada periodo).
-	var _m := m
-	var precio := 0.0
-	var s := -prop.flujo_perdido_anual(catalogo.get("empresas", []))
-	var cfg := _cfg()
-	var el: Dictionary = cfg.get("elasticidad", {})
-	var eco := _m.economia
-	var acciones: Dictionary = _m.estado.extra.get("empresas", {})
-	var modelos: Dictionary = _m.estado.extra.get("empresas_prop", {}).get("modelos", {})
-	for e in empresas():
-		var id := String(e["id"])
-		var base := float(e["resultado_anual_ilustrativo"])
-		var f := 1.0
-		var liga: Variant = e.get("ligada_a", null)
-		if liga != null and el.has(String(liga)):
-			var media := eco.media(String(liga))
-			if media > 0.0:
-				f = 1.0 + float(el[String(liga)]) * (eco.valor(String(liga)) / media - 1.0)
-		var mult := multiplicador(id) if acciones.has(id) else 1.0
-		var rm := prop.resultado_modelo(id) if String(modelos.get(id, "")) != "" else 0.0
-		precio += base * (f - 1.0)
-		s += base + absf(base) * (mult - 1.0 + rm) - (0.0 if bool(e.get("creada", false)) else base)
-	var sem := float(cfg["semanas_por_anio"])
-	return {"precio": precio / sem, "gestion": s / sem}
+	## vendidas o cerradas). Mismo cálculo que resultado_anual por empresa (ver EmpresasPartes, que lo hace con tablas, §EX).
+	return _tablas_partes.partes(self, _ref.get_ref() as MotorTurno)
+
+
+var _tablas_partes := EmpresasPartes.new()
 
 
 func rendimiento() -> float:
 	## Bono sobre la parte positiva del aporte de gestión: tecnologías (bono.recurrente.rendimiento_empresas) más habilidades, con tope_rendimiento.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg().get("curva", {})
 	var r := _m.mod.tecnologias.recurrente("rendimiento_empresas") + _m.mod.habilidad.mod("rendimiento_empresas")
 	return clampf(r, 0.0, float(c.get("tope_rendimiento", 0.0)))
@@ -146,7 +127,7 @@ func resumen() -> Dictionary:
 
 func amanecer() -> void:
 	## En gobierno, cada `cada_semanas` semanas suma a la caja el aporte de esas semanas (precio acotado, gestión con la curva).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty() or empresas().is_empty() or _m.estado.etapa != "gobierno":
 		return
@@ -170,35 +151,52 @@ func estado_de(id: String) -> Dictionary:
 	## Estado de gestión de una empresa (copia con valores por defecto si aún no hay acciones; no crea la clave).
 	var a := _acc()
 	var base := {"cap": 0.0, "retiro": float(a.get("retiro_defecto", 0.0)), "tarifa": 0, "dot": 1.0, "gerente": "", "exp": 0, "mod_lista": -1, "mod_cap": 0.0, "ult": -1}
-	var guardado: Dictionary = m.estado.extra.get("empresas", {}).get(id, {})
+	var guardado: Dictionary = (_ref.get_ref() as MotorTurno).estado.extra.get("empresas", {}).get(id, {})
 	base.merge(guardado, true)
 	return base
 
 
 func multiplicador(id: String) -> float:
 	## 1 + capacidad ganada + efecto de la tarifa + efecto de la dotación + eficiencia del gerente (1 si no hubo acciones).
-	if not m.estado.extra.get("empresas", {}).has(id):
+	var g: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get("empresas", _VACIO).get(id)
+	if g == null:
 		return 1.0
 	var a := _acc()
-	var s := estado_de(id)
-	var mult := 1.0 + float(s["cap"]) + float(s["tarifa"]) * float(a["tarifa"]["resultado"])
-	mult += (1.0 - float(s["dot"])) / float(a["dotacion"]["paso"]) * float(a["dotacion"]["resultado_por_paso"])
-	if String(s["gerente"]) != "":
-		mult += float(a["nombrar"][String(s["gerente"])]["eficiencia"])
+	var s: Dictionary = g  # = estado_de(id), sin armar la copia: los campos que faltan valen lo mismo que en estado_de
+	var mult := 1.0 + float(s.get("cap", 0.0)) + float(s.get("tarifa", 0)) * float(a["tarifa"]["resultado"])
+	mult += (1.0 - float(s.get("dot", 1.0))) / float(a["dotacion"]["paso"]) * float(a["dotacion"]["resultado_por_paso"])
+	var ger := String(s.get("gerente", ""))
+	if ger != "":
+		mult += float(a["nombrar"][ger]["eficiencia"])
 	return mult
+
+
+const _VACIO := {}
 
 
 func buscar(id: String) -> Dictionary:
 	## Registro del catálogo con ese id ({} si no existe).
-	for e in empresas():
-		if String(e["id"]) == id:
-			return e
-	return {}
+	var lista := empresas()
+	if not is_same(lista, _bx_lista) or lista.size() != _bx_n:  # índice por id de la lista vigente (la misma mientras la propiedad no cambie)
+		_bx_lista = lista
+		_bx_n = lista.size()
+		_bx = {}
+		for e in lista:
+			var k := String(e["id"])
+			if not _bx.has(k):
+				_bx[k] = e  # la primera con ese id, como el recorrido
+	var r: Variant = _bx.get(id)
+	return r if r != null else {}
+
+
+var _bx_lista: Variant = null
+var _bx_n := -1
+var _bx: Dictionary = {}
 
 
 func verificar(accion: String, id: String, b: String) -> Dictionary:
 	## ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if accion in EmpresasPropiedad.ACCIONES:
 		return prop.verificar(accion, id, b)
 	var a := _acc()
@@ -241,12 +239,14 @@ func actuar(accion: String, id: String, b: String = "") -> Dictionary:
 	var v := verificar(accion, id, b)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "empresas", "accion": accion, "a": id, "b": b})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "empresas", "accion": accion, "a": id, "b": b})
 	return {"ok": true, "texto": _ejecutar(accion, id, b)}
 
 
 func reproducir(ent: Dictionary) -> void:
-	## Replay de una entrada «ext» del módulo empresas.
+	## Replay de una entrada «ext» del módulo empresas (la cola de decisiones, §FB, tiene sus propias entradas).
+	if (_ref.get_ref() as MotorTurno).mod.cola_empresas.reproducir(ent):
+		return
 	if bool(verificar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))["ok"]):
 		_ejecutar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))
 
@@ -254,9 +254,21 @@ func reproducir(ent: Dictionary) -> void:
 func _ejecutar(accion: String, id: String, b: String) -> String:
 	if accion in EmpresasPropiedad.ACCIONES:
 		var t := prop.aplicar(accion, id, b)
-		m.estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
+		(_ref.get_ref() as MotorTurno).estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
 		return t
 	return _aplicar(accion, id, b)
+
+
+func ejecutar_desde_cola(accion: String, id: String, b: String) -> String:
+	## Ejecuta una decisión ya verificada que estaba en la cola (§FB): no es una entrada del guardado, la reproduce el amanecer.
+	return _ejecutar(accion, id, b)
+
+
+func capitalizar(id: String) -> void:
+	## Una ley que crearía una empresa que ya existe la capitaliza (§FB): suma la capacidad de un aporte de capital, sin cobrar caja.
+	var s := estado_de(id)
+	s["cap"] = _crecer(float(s["cap"]), float(_acc()["potenciar"]["capacidad"]))
+	_guardar(id, s)
 
 
 func fijar_retiro(id: String, frac: float) -> void:
@@ -269,7 +281,7 @@ func fijar_retiro(id: String, frac: float) -> void:
 func marcar_semana(id: String) -> void:
 	## Anota que la empresa ya tuvo su decisión de esta semana.
 	var s := estado_de(id)
-	s["ult"] = m.estado.turno_actual
+	s["ult"] = (_ref.get_ref() as MotorTurno).estado.turno_actual
 	_guardar(id, s)
 
 
@@ -279,7 +291,7 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 
 
 func _aplicar(accion: String, id: String, b: String) -> String:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var a := _acc()
 	var cfg: Dictionary = a[accion]
 	var motivo := String(a["texto_motivo"])
@@ -350,7 +362,7 @@ func costo(accion: String, id: String) -> float:
 
 
 func _guardar(id: String, s: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("empresas"):
 		_m.estado.extra["empresas"] = {}
 	_m.estado.extra["empresas"][id] = s
@@ -359,7 +371,7 @@ func _guardar(id: String, s: Dictionary) -> void:
 func _periodo_acciones() -> float:
 	## Cada periodo: retiro distinto del de partida mueve caja y capacidad, obras listas suman capacidad y el operador puede dar escándalo.
 	## Devuelve lo que el retiro agrega a la caja en el periodo.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var todos: Dictionary = _m.estado.extra.get("empresas", {})
 	if todos.is_empty():
 		return 0.0

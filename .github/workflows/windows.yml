@@ -4,9 +4,9 @@ on:
   push:
     tags: ['v*']          # una etiqueta vX.Y.Z publica una versión en GitHub Releases
     branches: [main]
-    paths: ['game/**', 'sim/**', 'data/**', 'project.godot', 'export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
+    paths: ['game/**', 'sim/**', 'data/**', 'nativo/**', 'tools/nativo/**', 'project.godot', 'export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
   pull_request:
-    paths: ['export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
+    paths: ['export_presets.cfg', 'nativo/**', 'tools/nativo/**', 'tools/windows/**', '.github/workflows/windows.yml']
 
 concurrency:
   group: windows-${{ github.ref }}
@@ -69,12 +69,28 @@ jobs:
           if [ ! -f "$es" ]; then printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > "$es"; fi
           echo "export/windows/rcedit = \"$(cygpath -m "$PWD/rcedit.exe")\"" >> "$es"
 
-      - name: Exportar (un solo .exe con icono, versión y datos adentro)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            nativo/godot-cpp
+            nativo/.sconsign*.dblite
+          key: nativo-windows-release-${{ hashFiles('tools/nativo/obtener_godot_cpp.sh', 'nativo/SConstruct') }}
+      - name: Extensión nativa para Windows (opcional; docs/NATIVO.md)
+        # MSVC del ejecutor. Si no compila, el juego sale igual con la ruta GDScript (mismo resultado): este paso nunca bloquea.
+        continue-on-error: true
+        run: |
+          pip install scons
+          bash tools/nativo/compilar.sh windows template_release
+
+      - name: Exportar (un .exe con icono, versión y datos adentro, y la DLL de la extensión nativa al lado si se compiló)
         run: |
           mkdir -p build/windows
           python tools/generar_version.py
           "$GODOT" --headless --import --path . || true
-          "$GODOT" --headless --path . --export-release "Windows" build/windows/mi-tiempo-en-la-moneda.exe
+          "$GODOT" --headless --path . --export-release "Windows" build/windows/mi-tiempo-en-la-moneda.exe || {
+            echo "::warning::La exportación con la extensión nativa falló: se exporta sin ella"
+            rm -f nativo/nucleo.gdextension build/windows/*.dll; "$GODOT" --headless --import --path . || true
+            "$GODOT" --headless --path . --export-release "Windows" build/windows/mi-tiempo-en-la-moneda.exe; }
           ls -l build/windows
           test -s build/windows/mi-tiempo-en-la-moneda.exe
 
@@ -146,7 +162,7 @@ jobs:
         run: |
           mkdir -p dist
           cp "build/Mi-Tiempo-en-La-Moneda-Setup-${VERSION}.exe" dist/
-          (cd build/windows && 7z a -tzip "../../dist/Mi-Tiempo-en-La-Moneda-${VERSION}-portable.zip" mi-tiempo-en-la-moneda.exe > /dev/null)
+          (cd build/windows && 7z a -tzip "../../dist/Mi-Tiempo-en-La-Moneda-${VERSION}-portable.zip" mi-tiempo-en-la-moneda.exe $(ls *.dll 2>/dev/null) > /dev/null)
           (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v4

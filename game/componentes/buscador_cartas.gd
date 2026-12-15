@@ -36,13 +36,13 @@ static func estado(motor: MotorTurno, c: Dictionary) -> Array:
 	var est := motor.estado
 	var id := String(c["id"])
 	if est.mano.any(func(m: Dictionary) -> bool: return String(m["id"]) == id):
-		return ["En tu mano ahora", Tema.ORO]
+		return [Idioma.t("En tu mano ahora"), Tema.ORO]
 	if est.cartas_ejecutadas.has(id):
-		return ["Ya jugada en esta partida", Tema.bien()]
+		return [Idioma.t("Ya jugada en esta partida"), Tema.bien()]
 	var mot := BloqueoCarta.motivo(motor, c)
 	if mot != "":
-		return ["Bloqueada · " + mot, FilasUI.ROJO_TEXTO]
-	return ["En tu mazo: puede salir en la mano" if est.mazo.has(id) else "Aún no entra a tu mazo", Tema.TEXTO]
+		return [Idioma.t("Bloqueada · ") + mot, FilasUI.ROJO_TEXTO]
+	return [Idioma.t("En tu mazo: puede salir en la mano") if est.mazo.has(id) else Idioma.t("Aún no entra a tu mazo"), Tema.TEXTO]
 
 
 static func crear(motor: MotorTurno) -> Control:
@@ -60,8 +60,8 @@ static func crear(motor: MotorTurno) -> Control:
 	var v := FilasUI.col(8)
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("BUSCAR CARTAS", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Escribe parte del nombre o del tema. Mirar no gasta movimientos.", 11, Tema.TEXTO_SUAVE))
-	var campo := Tema.campo("Buscar (ej. metro, salud, pensiones)", 40)
+	v.add_child(Tema.etiqueta("Escribe parte del nombre o del tema. Mantén presionada una carta para ver su ficha. Mirar no gasta movimientos.", 11, Tema.TEXTO_SUAVE))
+	var campo := Tema.campo(Idioma.t("Buscar (ej. metro, salud, pensiones)"), 40)
 	campo.name = "CampoBuscar"
 	v.add_child(campo)
 	var lista := FilasUI.col(6)
@@ -74,24 +74,26 @@ static func crear(motor: MotorTurno) -> Control:
 			h.queue_free()
 		var res := buscar(motor, t)
 		if t.strip_edges().length() < MINIMO_LETRAS:
-			lista.add_child(Tema.etiqueta("Escribe al menos %d letras." % MINIMO_LETRAS, 12, Tema.TEXTO_SUAVE))
+			lista.add_child(Tema.etiqueta(Idioma.t("Escribe al menos %d letras.") % MINIMO_LETRAS, 12, Tema.TEXTO_SUAVE))
 			return
 		if res.is_empty():
-			lista.add_child(Tema.etiqueta("Ninguna carta coincide con «%s»." % t.strip_edges(), 12, Tema.TEXTO_SUAVE))
+			lista.add_child(Tema.etiqueta(Idioma.t("Ninguna carta coincide con «%s».") % t.strip_edges(), 12, Tema.TEXTO_SUAVE))
 			return
 		for i in range(mini(res.size(), MAXIMO)):
 			var c: Dictionary = res[i]
 			var col := FilasUI.col(1)
 			col.add_child(Tema.etiqueta(String(c.get("titulo", "")), 13, Tema.TEXTO, true))
-			col.add_child(Tema.etiqueta("%s · cuesta %d" % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta(Idioma.t("%s · cuesta %d") % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
 			var e := estado(motor, c)
 			col.add_child(Tema.etiqueta(String(e[0]), 11, e[1], false, 600))
-			lista.add_child(FilasUI.tarjeta(col))
+			var tj := FilasUI.tarjeta(col)
+			PulsacionLarga.enganchar(tj, c, motor)  # #24: mantener el dedo muestra la ficha completa
+			lista.add_child(tj)
 		if res.size() > MAXIMO:
-			lista.add_child(FilasUI.nota("Hay %d cartas más: escribe algo más preciso." % (res.size() - MAXIMO)))
+			lista.add_child(FilasUI.nota(Idioma.t("Hay %d cartas más: escribe algo más preciso.") % (res.size() - MAXIMO)))
 	campo.text_changed.connect(pintar)
 	pintar.call("")
-	var volver := FilasUI.boton_pie("Volver", 960.0)
+	var volver := FilasUI.boton_pie(Idioma.t("Volver"), 960.0)
 	volver.pressed.connect(cerrar)
 	raiz.add_child(volver)
 	return raiz

@@ -21,8 +21,18 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
+	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, 12, 44)  # §FB: la charla con el equipo también desde Gestión
+	hab.name = "HablarEquipo"
+	hab.tooltip_text = "Despacho: cada área te dice lo suyo y te lleva a su menú"
+	hab.pressed.connect(func() -> void:
+		var p: Node = f
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			Despacho.abrir(p as PantallaDia))
+	f.add_child(hab)
 	for h in disponibles(motor):
-		var b := Tema.boton("%s  ›" % h[1], Tema.PANEL, Tema.ORO, 12, 44)
+		var b := Tema.boton("%s  ›" % Idioma.t(String(h[1])), Tema.PANEL, Tema.ORO, 12, 44)
 		b.name = "Hoja_" + String(h[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0
@@ -48,7 +58,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 
 
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	var titulos := {"hacienda": ["GOBIERNO › HACIENDA", "Hacienda"], "mundo": ["GOBIERNO › MUNDO", "Mundo"], "partido": ["CARRERA › PARTIDO", "Partido y personaje"]}
+	var titulos := {"hacienda": [[["gobierno", Idioma.t("Gobierno")], ["hacienda", Idioma.t("Hacienda")]], Idioma.t("Hacienda")], "mundo": [[["gobierno", Idioma.t("Gobierno")], ["mundo", Idioma.t("Mundo")]], Idioma.t("Mundo")],
+			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -66,8 +77,10 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	var tit := VBoxContainer.new()
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
-	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][0]), 10, Tema.TEXTO_SUAVE, false, 700))
-	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), 22, Tema.TEXTO, true))
+	var migas := Migas.crear(titulos[cual][0])  # #17: «Gobierno › Mundo › América › Perú» (PanelMundo agrega lo suyo)
+	capa.set_meta("migas", migas)
+	tit.add_child(migas)
+	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
 	volver.name = "BotonVolverHoja"
@@ -79,6 +92,7 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	col.add_child(cuerpo)
 	_armar(cuerpo, cual, capa, motor, avisar, cambio)
 	Movimiento.aparecer(col)
+	PrimeraVez.panel(capa, "hoja_" + cual, Despacho.nombre_ministro(motor, "hacienda") if cual == "hacienda" else "")  # #81: ayuda de primera vez
 	return capa
 
 
@@ -117,19 +131,30 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	var inf := Tema.boton_secundario("Informe económico  ›", Tema.CREMA, 44)  # el último informe trimestral (§CL), a pedido
 	inf.name = "BotonInformeEconomico"
 	inf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada 13 semanas: antes no hay informe
+	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada economia › semanas_informe semanas: antes no hay informe
+	var sem_inf := int(motor.catalogo_leyes["economia"]["semanas_informe"])  # auditoría 14-dic: la cifra sale de los datos, no del texto
 	inf.disabled = not hay
-	inf.tooltip_text = "" if hay else "El primer informe trimestral llega a las 13 semanas."
+	inf.tooltip_text = "" if hay else Idioma.t("El primer informe trimestral llega a las %d semanas.") % sem_inf
 	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
 	accesos.add_child(inf)
 	c.add_child(accesos)
+	var hito := Hitos.texto(motor)  # #37: próximo hito del calendario (Cuenta Pública, Ley de Presupuestos, elecciones…)
+	if hito != "":
+		var lh := Tema.etiqueta(hito, 11, Tema.ORO, false, 600)
+		lh.name = "ProximoHito"
+		c.add_child(lh)
 	if not hay:
-		c.add_child(FilasUI.nota("El informe económico sale cada trimestre; el primero llega a las 13 semanas."))
+		c.add_child(FilasUI.nota(Idioma.t("El informe económico sale cada trimestre; el primero llega a las %d semanas.") % sem_inf))
 	if motor.estado.etapa != "gobierno":
 		var n := Tema.etiqueta("Los impuestos, la Ley de Presupuestos, los subsidios y los fondos a ministerios se manejan al gobernar.", 12, Tema.TEXTO_SUAVE)
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		c.add_child(n)
 		return c
+	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
+	if bool(fees.get("activo", false)):
+		var nf := FilasUI.nota(Idioma.t("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
+		nf.name = "NotaFEES"
+		c.add_child(nf)
 	c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo
 	var pp := PanelPresupuesto.crear(motor, avisar, tras)  # Ley de Presupuestos, subsidios y presupuesto extra a ministerios
 	pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -164,16 +189,16 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	if String(p.get("nombre", "")) != "":
 		lineas.append("%s (%s)" % [String(p["nombre"]), String(p.get("sigla", ""))])
 	if String(p.get("lema", "")) != "":
-		lineas.append("Lema: «%s»" % String(p["lema"]))
+		lineas.append(Idioma.t("Lema: «%s»") % String(p["lema"]))
 	if String(p.get("base_social", "")) != "":
-		lineas.append("Base social: %s" % String(p["base_social"]))
+		lineas.append(Idioma.t("Base social: %s") % String(p["base_social"]))
 	if not lineas.is_empty():
 		var l := Tema.etiqueta("\n".join(lineas), 13, Tema.TEXTO)
 		l.name = "FichaPartido"
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(FilasUI.tarjeta(l))
 	var leg := PantallaFin.lineas_legado(motor)
-	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else "Legado de la carrera: todavía no cierras ningún gobierno.", 12, Tema.TEXTO_SUAVE)
+	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else Idioma.t("Legado de la carrera: todavía no cierras ningún gobierno."), 12, Tema.TEXTO_SUAVE)
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tl)
@@ -182,6 +207,10 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 		bp.name = "AbrirFichaPersonaje"
 		bp.pressed.connect(func() -> void: capa.add_child(FichaPersonaje.crear(motor, avisar, cambio)))
 		col.add_child(bp)
+	var glo := Tema.boton_secundario("Glosario  ›", Tema.CREMA, 44)  # §FB #80 y #256: en el teléfono no hay menú de pausa
+	glo.name = "AbrirGlosario"
+	glo.pressed.connect(func() -> void: Glosario.abrir(capa, motor.catalogo_leyes))
+	col.add_child(glo)
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: árbol de habilidades; se compra entre gobiernos (pantalla final)
 		col.add_child(SeccionHabilidades.crear(motor, false))
 	return FilasUI.scroll(col)

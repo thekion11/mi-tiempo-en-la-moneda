@@ -11,7 +11,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1] / "data"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF️‍]")
 # límites en caracteres: la ficha de 390 px muestra ~34 caracteres por línea a 12 pt; las descripciones largas se parten en líneas
-LIMITES = {"titulo": 60, "descripcion": 260, "texto": 80, "rasgo": 80, "alias": 40, "nombre": 70, "descripcion_larga": 600}
+LIMITES = {"titulo": 60, "descripcion": 260, "texto": 80, "rasgo": 80, "alias": 40, "nombre": 70, "descripcion_larga": 600, "dato_real": 170}
 # formas sin tilde que casi siempre son errores en textos de este juego (palabra completa, en minúsculas)
 SIN_TILDE = {"accion": "acción", "politica": "política", "economia": "economía", "region": "región", "educacion": "educación", "eleccion": "elección", "camara": "cámara",
              "pais": "país", "gobierno ": None, "proyecto de ley ": None, "aprobacion": "aprobación", "reforma tributaria ": None, "seguridad ": None, "salud ": None,
@@ -23,7 +23,7 @@ REALES = re.compile(r"\b(Kast|Boric|Matthei|Kaiser|Parisi|Bachelet|Piñera|Jadue
 # insultos y etiquetas de bando: la sátira es del juego (alias), no un lenguaje que tome partido por o contra un sector (CLAUDE.md §2)
 SESGO = re.compile(r"\b(corrupt[oa]s?|ladr[oó]n(es)?|fascistas?|comunistas?|facha[s]?|zurd[oa]s?|terroristas?|golpistas?|traidor(es)?|mentiros[oa]s?|inept[oa]s?)\b", re.I)
 PALABRAS = {k: v for k, v in SIN_TILDE.items() if v}
-CAMPOS = ("titulo", "descripcion", "texto", "rasgo", "alias", "nombre", "descripcion_larga")
+CAMPOS = ("titulo", "descripcion", "texto", "rasgo", "alias", "nombre", "descripcion_larga", "dato_real")
 
 
 def textos(obj, ruta=""):
@@ -63,10 +63,32 @@ def revisar(nombre: str, datos) -> list:
     return errores
 
 
+def revisar_lineas(obj, ruta="lineas_personajes.json") -> list:
+    """Bancos de líneas de los personajes: cada frase (cualquier texto del archivo salvo la nota) con las mismas reglas que los demás textos."""
+    if isinstance(obj, dict):
+        return [e for k, v in obj.items() if k != "nota" for e in revisar_lineas(v, f"{ruta}/{k}")]
+    if isinstance(obj, list):
+        return [e for i, v in enumerate(obj) for e in revisar_lineas(v, f"{ruta}[{i}]")]
+    return revisar("lineas", {"id": ruta, "descripcion": obj}) if isinstance(obj, str) else []
+
+
+def sin_marcas(obj):
+    """Copia sin las marcas {campo} que el juego llena (data/desenlaces.json): sus nombres no son palabras del texto."""
+    if isinstance(obj, dict):
+        return {k: sin_marcas(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sin_marcas(v) for v in obj]
+    return re.sub(r"\{[a-z_]+\}", "0", obj) if isinstance(obj, str) else obj
+
+
 def main() -> int:
     errores = []
     for arch in ("cartas.json", "cartas_curadas.json", "eventos.json", "juego_eventos_reales.json", "ministros.json", "metas.json", "asesores.json", "coalicion.json"):
         errores += revisar(arch, json.loads((DATA / arch).read_text(encoding="utf-8")))
+    errores += revisar_lineas(json.loads((DATA / "lineas_personajes.json").read_text(encoding="utf-8")))
+    errores += revisar_lineas(sin_marcas(json.loads((DATA / "desenlaces.json").read_text(encoding="utf-8"))), "desenlaces.json")  # finales y logros para rejugar (14-dic-2026)
+    errores += revisar_lineas(json.loads((DATA / "prensa.json").read_text(encoding="utf-8")), "prensa.json")  # titulares y encuestas (14-dic-2026)
+    errores += revisar_lineas(sin_marcas(json.loads((DATA / "voces_escritas.json").read_text(encoding="utf-8"))), "voces_escritas.json")  # voz escrita de cada personaje (15-dic-2026)
     razones = (Path(__file__).resolve().parents[1] / "game" / "componentes" / "razones.gd").read_text(encoding="utf-8")
     for clave, texto in re.findall(r'"([a-z_]+)":\s*"([^"]*)"', razones):
         if len(texto) > 140:

@@ -1,0 +1,330 @@
+class_name SalaCrisis
+extends RefCounted
+## Sala de crisis: las primeras horas (idea 3 del dueño, 15-dic-2026: «crisis inspiradas en hechos reales —terremotos, incendios, pandemia,
+## estallido social— donde las primeras horas pesan mucho»). Cuatro tipos novelizados (leyes.json › sala_crisis › tipos; hechos reales con
+## fuente en data/fuentes.json, nombres y cifras del juego ficticios). Cada semana de gobierno, desde primera_semana, pasado el enfriamiento y
+## bajo max_por_gobierno, una crisis estalla con prob_semana (sorteo con la semilla y la semana, sin el azar del motor) entre los tipos posibles
+## (meses y condición). Al estallar: golpe inmediato, choque económico y una carta para responder sube al mazo (hechos_cartas); el aviso va
+## como evento urgente del ritmo compartido (gasta fichas). Luego, cuatro decisiones en horas (H+1, H+6, H+24, H+72): los efectos de cada
+## opción se multiplican por peso_hora de su etapa (las primeras pesan más), algunas dejan un eco semanal, marcas que abren otras opciones
+## (requiere), cambios en la relación del gobernador de la zona y hechos en el ministro a cargo (crisis_bien o crisis_mal). Lo que no se
+## decide esa semana se resuelve solo al amanecer siguiente con la opción por defecto y el costo sin_conduccion. balance_semanas después llega
+## un aviso con el balance según el puntaje (suma de calidad × peso). Cada decisión es una entrada «ext» (módulo «sala»).
+## Estado: estado.extra["sala"] = {c: ciclo, n: crisis del gobierno, ult: semana de la última, act: {tipo, sem, etapa, dec: [índices],
+## marcas: {marca: true}, pts, auto}, eco: [[indicador, delta, hasta]], bal: {tipo, sem, pts}, hist: [{tipo, sem, pts, auto}]}.
+
+const MODULO := "sala"
+const _NADA := {}
+const _SIN_EVENTOS: Array[Dictionary] = []
+
+var _ref: WeakRef
+var _cfg_c: Dictionary = {}
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func cfg() -> Dictionary:
+	## Sección leyes.json › sala_crisis ({} si no existe: el módulo queda apagado).
+	if _cfg_c.is_empty():
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("sala_crisis", _NADA)
+	return _cfg_c
+
+
+func activo() -> bool:
+	## ¿Hay sala de crisis en esta partida (sección presente y activa)?
+	return bool(cfg().get("activo", false))
+
+
+func _st() -> Dictionary:
+	var _m: MotorTurno = _ref.get_ref()
+	var s: Variant = _m.estado.extra.get(MODULO)
+	if s == null or int(s["c"]) != _m.estado.ciclo:
+		var hist: Array = s["hist"] if s != null else []
+		s = {"c": _m.estado.ciclo, "n": 0, "ult": -1000, "act": {}, "eco": [], "bal": {}, "hist": hist}
+		_m.estado.extra[MODULO] = s
+	return s
+
+
+func estado() -> Dictionary:
+	## Estado del módulo (solo lectura; {} si nunca hubo crisis).
+	return (_ref.get_ref() as MotorTurno).estado.extra.get(MODULO, _NADA)
+
+
+func tipo(id: String) -> Dictionary:
+	## Datos de un tipo de crisis ({} si no existe).
+	return cfg().get("tipos", _NADA).get(id, _NADA)
+
+
+func pendiente() -> Dictionary:
+	## Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
+	var s := estado()
+	if s.is_empty() or (s["act"] as Dictionary).is_empty():
+		return _NADA
+	return s["act"]
+
+
+func ultima() -> Dictionary:
+	## Última crisis cerrada: {tipo, sem, pts, auto, dec} o {}.
+	var s := estado()
+	if s.is_empty() or (s["hist"] as Array).is_empty():
+		return _NADA
+	return (s["hist"] as Array)[-1]
+
+
+func region_de(t: String) -> String:
+	## Región principal de un tipo de crisis (la del gobernador que habla).
+	return String(tipo(t).get("region", ""))
+
+
+func opciones_etapa(t: String, etapa: int, marcas: Dictionary) -> Array[Dictionary]:
+	## Opciones de una etapa con su índice en los datos (`idx`) y si están disponibles (las que piden una marca que no tienes no lo están).
+	var res: Array[Dictionary] = []
+	var ops: Array = tipo(t)["etapas"][etapa]["opciones"]
+	for i in range(ops.size()):
+		var o: Dictionary = ops[i]
+		var x := o.duplicate()
+		x["idx"] = i
+		x["disponible"] = not o.has("requiere") or marcas.has(String(o["requiere"]))
+		res.append(x)
+	return res
+
+
+func peso(etapa: int) -> float:
+	## Cuánto pesan los efectos de una decisión en esa etapa (peso_hora: las primeras horas pesan más).
+	var p: Array = cfg()["peso_hora"]
+	return float(p[clampi(etapa, 0, p.size() - 1)])
+
+
+# ---------------------------------------------------------------- acciones del jugador
+func verificar(accion: String, a: String, b: String) -> Dictionary:
+	## ¿Se puede? «decidir» (a = etapa en curso, b = índice de la opción) o «forzar» (a = tipo: abre una crisis ya, para pruebas y trucos).
+	var _m: MotorTurno = _ref.get_ref()
+	if not activo() or _m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "sala_fuera_de_etapa"}
+	if accion == "forzar":
+		if tipo(a).is_empty():
+			return {"ok": false, "razon": "sala_tipo_invalido"}
+		return {"ok": true} if pendiente().is_empty() else {"ok": false, "razon": "sala_en_curso"}
+	if accion != "decidir":
+		return {"ok": false, "razon": "sala_accion_invalida"}
+	var act := pendiente()
+	if act.is_empty():
+		return {"ok": false, "razon": "sala_sin_crisis"}
+	if not a.is_valid_int() or int(a) != int(act["etapa"]) or not b.is_valid_int():
+		return {"ok": false, "razon": "sala_etapa_invalida"}
+	var ops: Array = tipo(String(act["tipo"]))["etapas"][int(act["etapa"])]["opciones"]
+	var i := int(b)
+	if i < 0 or i >= ops.size():
+		return {"ok": false, "razon": "opcion_invalida"}
+	if (ops[i] as Dictionary).has("requiere") and not (act["marcas"] as Dictionary).has(String(ops[i]["requiere"])):
+		return {"ok": false, "razon": "sala_requiere"}
+	return {"ok": true}
+
+
+func decidir(idx: int) -> Dictionary:
+	## Decide la etapa en curso con la opción `idx` (índice en los datos). {ok, etapa, opcion, efectos, reaccion, cerrada} o {ok:false, razon}.
+	var act := pendiente()
+	var e := str(int(act.get("etapa", -1)))
+	var v := verificar("decidir", e, str(idx))
+	if not bool(v["ok"]):
+		return v
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "decidir", "a": e, "b": str(idx)})
+	return _decidir(idx, false)
+
+
+func forzar(t: String) -> Dictionary:
+	## Abre ya una crisis del tipo `t` (consola de trucos y pruebas); queda en el guardado como entrada «ext».
+	var v := verificar("forzar", t, "")
+	if not bool(v["ok"]):
+		return v
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "forzar", "a": t, "b": ""})
+	_abrir(t)
+	_st()["act"]["anunciada"] = true  # se abre ahora mismo en pantalla: no vuelve como aviso
+	return {"ok": true, "tipo": t}
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del módulo sala.
+	var acc := String(ent["accion"])
+	if not bool(verificar(acc, String(ent["a"]), String(ent["b"]))["ok"]):
+		return
+	if acc == "forzar":
+		_abrir(String(ent["a"]))
+		_st()["act"]["anunciada"] = true
+	else:
+		_decidir(int(ent["b"]), false)
+
+
+# ---------------------------------------------------------------- motor
+func _abrir(t: String) -> void:
+	var _m: MotorTurno = _ref.get_ref()
+	var s := _st()
+	var c := tipo(t)
+	var sem := _m.eventos.semana_abs()
+	s["act"] = {"tipo": t, "sem": sem, "etapa": 0, "dec": [], "marcas": {}, "pts": 0.0, "anunciada": false}
+	s["n"] = int(s["n"]) + 1
+	s["ult"] = sem
+	_m.fx.causa_en_curso = String(c["titulo"])
+	for ef in c["inmediato"]:
+		_m.fx.aplicar_efecto({"ind": ef["ind"], "delta": float(ef["delta"]), "alcance": "nacional"} if String(ef["ind"]) == "aprobacion" else ef, 1.0, "")
+	_m.economia.ajustar(c.get("economia", _NADA))
+	_m.estado.registrar_accion("sala_crisis", {"tipo": t, "fase": "inicio"}, true)
+
+
+func _decidir(idx: int, auto: bool) -> Dictionary:
+	var _m: MotorTurno = _ref.get_ref()
+	var s := _st()
+	var act: Dictionary = s["act"]
+	var t := String(act["tipo"])
+	var c := tipo(t)
+	var etapa := int(act["etapa"])
+	var o: Dictionary = c["etapas"][etapa]["opciones"][idx]
+	var w := peso(etapa)
+	var reg := region_de(t)
+	_m.fx.causa_en_curso = "tu decisión en la sala de crisis (%s)" % String(cfg()["horas"][etapa])
+	var hechos: Array = []
+	for ef in o["efectos"]:
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * w}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		_m.fx.aplicar_efecto(e2, 1.0, reg)
+		hechos.append(e2)
+	if o.has("eco"):
+		(s["eco"] as Array).append([String(o["eco"]["ind"]), float(o["eco"]["delta"]), _m.eventos.semana_abs() + int(o["eco"]["semanas"])])
+	if o.has("marca"):
+		act["marcas"][String(o["marca"])] = true
+	var cal := int(o.get("calidad", 0))
+	act["pts"] = float(act["pts"]) + float(cal) * w
+	(act["dec"] as Array).append(idx)
+	if o.has("ministro") and cal != 0:
+		var mid := _m.gabinete.de_ministerio(String(o["ministro"]))
+		if mid != "":
+			_m.mod.profundidad.hecho(mid, String(cfg()["hecho_bien"] if cal > 0 else cfg()["hecho_mal"]), String(c["nombre"]))
+	if o.has("gob"):
+		_gobernador(reg, float(o["gob"]))
+	_m.estado.registrar_accion("sala_crisis", {"tipo": t, "fase": "decision", "etapa": etapa, "opcion": String(o["id"]), "auto": auto}, true)
+	act["etapa"] = etapa + 1
+	var cerrada := int(act["etapa"]) >= (c["etapas"] as Array).size()
+	if cerrada:
+		_cerrar(auto)
+	return {"ok": true, "etapa": etapa, "opcion": String(o["id"]), "efectos": hechos, "reaccion": o.get("reaccion", _NADA), "cerrada": cerrada}
+
+
+func _gobernador(reg: String, delta: float) -> void:
+	## Cambia la relación del gobernador de la región (y la declara si el cambio es grande). Sin voces regionales no hace nada.
+	var _m: MotorTurno = _ref.get_ref()
+	var voz := _m.mod.voz
+	var vs := voz.st()
+	var i: int = voz.idx.get(reg, -1)
+	if vs.is_empty() or i < 0:
+		return
+	vs["g"][i] = clampf(float(vs["g"][i]) + delta, 0.0, 100.0)
+	if absf(delta) >= float(cfg()["declaracion_min"]):
+		vs["rd"][i] = vs["g"][i]
+		voz.eventos.anotar(vs, i, String(voz.gobernador(i)["id"]), "apoyo" if delta > 0.0 else "critica", _m.eventos.semana_abs())
+
+
+func _cerrar(auto: bool) -> void:
+	var _m: MotorTurno = _ref.get_ref()
+	var s := _st()
+	var act: Dictionary = s["act"]
+	var pts := float(act["pts"])
+	var b: Dictionary = cfg()["balance"]
+	if auto:
+		for ef in cfg()["sin_conduccion"]:
+			_m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]), String(cfg()["sin_respuesta"]))
+	var interior := _m.gabinete.de_ministerio("min_interior")
+	if interior != "" and (pts >= float(b["bueno"]) or pts <= float(b["malo"])):
+		_m.mod.profundidad.hecho(interior, String(cfg()["hecho_bien"] if pts >= float(b["bueno"]) else cfg()["hecho_mal"]), String(tipo(String(act["tipo"]))["nombre"]))
+	var fila := {"tipo": act["tipo"], "sem": act["sem"], "pts": pts, "auto": auto, "dec": act["dec"]}
+	(s["hist"] as Array).append(fila)
+	s["bal"] = {"tipo": act["tipo"], "sem": _m.eventos.semana_abs() + int(cfg()["balance_semanas"]), "pts": pts}
+	s["act"] = {}
+	_m.estado.registrar_accion("sala_crisis", {"tipo": fila["tipo"], "fase": "cierre", "pts": pts, "auto": auto}, true)
+
+
+func amanecer() -> void:
+	## Paso semanal (gobierno): resuelve sola la crisis de la semana pasada si quedó a medias, aplica los ecos y sortea si estalla una nueva.
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.estado.etapa != "gobierno" or not activo():
+		return
+	var sem := _m.eventos.semana_abs()
+	var s: Variant = _m.estado.extra.get(MODULO)
+	if s != null and int(s["c"]) == _m.estado.ciclo:
+		if not (s["act"] as Dictionary).is_empty() and int(s["act"]["sem"]) < sem:
+			while not (s["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto
+				var t := String(s["act"]["tipo"])
+				_decidir(int(tipo(t)["etapas"][int(s["act"]["etapa"])]["defecto"]), true)
+		var eco: Array = s["eco"]
+		if not eco.is_empty():
+			for i in range(eco.size() - 1, -1, -1):
+				var x: Array = eco[i]
+				if sem > int(x[2]):
+					eco.remove_at(i)
+				else:
+					_m.fx.sumar_ind(String(x[0]), float(x[1]))
+		if not (s["act"] as Dictionary).is_empty() or sem - int(s["ult"]) < int(cfg()["enfriamiento_semanas"]) or int(s["n"]) >= int(cfg()["max_por_gobierno"]):
+			return
+	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
+		return
+	var h := Huella.mezcla32(Huella.mezcla32(_m.estado.semilla) ^ sem)  # la semana absoluta ya distingue los gobiernos de la carrera
+	if float(h % 10000) / 10000.0 >= float(cfg()["prob_semana"]):
+		return
+	var t2 := _elegir(h >> 16)
+	if t2 != "":
+		_abrir(t2)
+
+
+func _elegir(h: int) -> String:
+	## Tipo de crisis entre los posibles hoy (meses y condición), con su peso.
+	var _m: MotorTurno = _ref.get_ref()
+	var mes := int(Time.get_datetime_dict_from_unix_time(_m.mod.ley_presupuestos.dia_semana())["month"])
+	var cands: Array = []
+	var total := 0.0
+	for t in cfg()["orden"]:
+		var c := tipo(String(t))
+		var meses: Array = c.get("meses", [])
+		if not meses.is_empty() and not meses.has(mes):
+			continue
+		var cond: Dictionary = c.get("condicion", _NADA)
+		if cond.has("aprobacion_max") and _m.estado.ind("aprobacion") > float(cond["aprobacion_max"]):
+			continue
+		cands.append(t)
+		total += float(c["peso"])
+	if cands.is_empty():
+		return ""
+	var x := float(h % 10000) / 10000.0 * total
+	for t in cands:
+		x -= float(tipo(String(t))["peso"])
+		if x < 0.0:
+			return String(t)
+	return String(cands[-1])
+
+
+func eventos_semana() -> Array[Dictionary]:
+	## Aviso de la crisis que estalló esta semana (urgente, de pantalla) y, a su tiempo, el aviso breve del balance.
+	var s := estado()
+	if s.is_empty() or ((s["act"] as Dictionary).is_empty() and (s["bal"] as Dictionary).is_empty()):
+		return _SIN_EVENTOS  # la gran mayoría de las semanas: sin armar arreglos nuevos
+	var res: Array[Dictionary] = []
+	var _m: MotorTurno = _ref.get_ref()
+	var act: Dictionary = s["act"]
+	if not act.is_empty() and not bool(act.get("anunciada", true)):
+		act["anunciada"] = true
+		var c := tipo(String(act["tipo"]))
+		var ev := {"id": "sala_%s_%d" % [String(act["tipo"]), int(act["sem"])], "titulo": String(c["titulo"]), "descripcion": String(c["descripcion"]),
+			"hora": String(c["hora_inicio"]), "votacion": null, "efectos": c["inmediato"], "menor": false, "sala_crisis": String(act["tipo"]), "region": region_de(String(act["tipo"]))}
+		_m.mazo.por_hecho(ev)  # una carta para responder sube al mazo (leyes.json › hechos_cartas)
+		res.append(ev)
+	var bal: Dictionary = s["bal"]
+	if not bal.is_empty() and int(bal["sem"]) <= _m.eventos.semana_abs():
+		s["bal"] = {}
+		var tb: Dictionary = cfg()["textos_balance"]
+		var b: Dictionary = cfg()["balance"]
+		var pts := float(bal["pts"])
+		var clave := "bueno" if pts >= float(b["bueno"]) else ("malo" if pts <= float(b["malo"]) else "medio")
+		res.append({"id": "sala_balance_%s_%d" % [String(bal["tipo"]), int(bal["sem"])], "titulo": String(tb["titulo"]) % String(tipo(String(bal["tipo"]))["nombre"]),
+			"descripcion": String(tb[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
+	return res

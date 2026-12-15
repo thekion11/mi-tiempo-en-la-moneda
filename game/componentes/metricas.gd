@@ -114,7 +114,7 @@ static func leer() -> Dictionary:
 	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta)) if FileAccess.file_exists(ruta) else null
 	if v is Dictionary and (v as Dictionary).get("sesiones") is Array:
 		return v
-	return {"formato": 1, "nota": "Métricas anónimas de prueba: solo en este teléfono, sin datos personales.", "sesiones": []}
+	return {"formato": 1, "nota": Idioma.t("Métricas anónimas de prueba: solo en este teléfono, sin datos personales."), "sesiones": []}
 
 
 static func texto() -> String:
@@ -134,7 +134,7 @@ static func filas(avisar: Callable) -> VBoxContainer:
 	v.add_theme_constant_override("separation", 8)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(Tema.etiqueta("Métricas de prueba: si las activas, el juego anota en este teléfono cuánto dura cada sesión, hasta qué semana llegas, qué pantallas abres, cuántas cartas juegas, dónde dejas o pierdes la partida y si vuelves a jugar al día siguiente y a la semana (retención D1 y D7). No se envía nada por internet ni guarda tu nombre: tú decides si copias el archivo y lo mandas.", 11, Tema.TEXTO_SUAVE))
-	var arch := Tema.etiqueta("Archivo: " + ProjectSettings.globalize_path(ruta), 11, Tema.TEXTO_SUAVE)
+	var arch := Tema.etiqueta(Idioma.t("Archivo: ") + ProjectSettings.globalize_path(ruta), 11, Tema.TEXTO_SUAVE)
 	arch.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY  # ruta sin espacios: se corta en cualquier letra para no ensanchar Opciones
 	arch.custom_minimum_size.x = 0.0
 	v.add_child(arch)
@@ -144,11 +144,11 @@ static func filas(avisar: Callable) -> VBoxContainer:
 	copiar.pressed.connect(func() -> void:
 		var t := texto()
 		DisplayServer.clipboard_set(t)
-		avisar.call("Métricas copiadas: pégalas en un mensaje para enviarlas." if t != "" else "Aún no hay métricas: actívalas y juega un rato."))
+		avisar.call(Idioma.t("Métricas copiadas: pégalas en un mensaje para enviarlas.") if t != "" else Idioma.t("Aún no hay métricas: actívalas y juega un rato.")))
 	var borrar_b := Tema.boton("Borrar métricas", Tema.PANEL, Tema.TEXTO, 14, 52)
 	borrar_b.pressed.connect(func() -> void:
 		borrar()
-		avisar.call("Métricas borradas."))
+		avisar.call(Idioma.t("Métricas borradas.")))
 	for b in [copiar, borrar_b]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0

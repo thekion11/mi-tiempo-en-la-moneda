@@ -27,18 +27,18 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("trucos", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("trucos", {})
 	return _cfg_c
 
 
 func con_trucos() -> bool:
 	## ¿Se usó algún truco en esta partida? (No se puede quitar.)
-	return int(m.estado.extra.get("trucos", {}).get("usos", 0)) > 0
+	return int((_ref.get_ref() as MotorTurno).estado.extra.get("trucos", {}).get("usos", 0)) > 0
 
 
 func usos() -> int:
 	## Cuántos trucos se han aplicado en la partida.
-	return int(m.estado.extra.get("trucos", {}).get("usos", 0))
+	return int((_ref.get_ref() as MotorTurno).estado.extra.get("trucos", {}).get("usos", 0))
 
 
 func paso(clave: String) -> float:
@@ -49,7 +49,7 @@ func paso(clave: String) -> float:
 	if clave.begins_with("aliado:"):
 		return float(c["paso_satisfaccion"])
 	if clave.begins_with("empresa:"):
-		return float(m.catalogo_leyes["empresas_estado"]["acciones"]["potenciar"]["capacidad"])  # un aporte de capital, sin costo
+		return float((_ref.get_ref() as MotorTurno).catalogo_leyes["empresas_estado"]["acciones"]["potenciar"]["capacidad"])  # un aporte de capital, sin costo
 	if clave == "movimientos" or clave == "internos":
 		return float(c["paso_movimientos"])
 	return float(c["paso_indicador"])
@@ -57,7 +57,7 @@ func paso(clave: String) -> float:
 
 func estadisticas() -> Array[Dictionary]:
 	## Lista de lo que se puede tocar ahora: [{clave, nombre, valor}].
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var res: Array[Dictionary] = []
 	var nombres := {"aprobacion": "Aprobación nacional", "capital": "Capital político", "cohesion": "Cohesión", "fiscal": "Caja fiscal"}
@@ -98,7 +98,7 @@ func aplicar(clave: String, delta: float) -> Dictionary:
 	## Suma `delta` a la estadística `clave`. {ok, valor} o {ok:false, razon} sin cambiar nada.
 	if not valido(clave) or delta == 0.0:
 		return {"ok": false, "razon": "truco_invalido"}
-	m.estado.registrar_entrada("ext", {"modulo": "trucos", "accion": clave, "a": str(delta), "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "trucos", "accion": clave, "a": str(delta), "b": ""})
 	_ejecutar(clave, delta)
 	return {"ok": true, "valor": _valor(clave)}
 
@@ -111,7 +111,7 @@ func _valor(clave: String) -> float:
 
 
 func _ejecutar(clave: String, delta: float) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var st: Dictionary = e.extra.get("trucos", {"usos": 0}).duplicate()
 	st["usos"] = int(st["usos"]) + 1

@@ -19,8 +19,27 @@ func _correr() -> void:
 	# Carpeta real sin imágenes propias: todo vacío y el diseño de siempre
 	ArtePropio.olvidar()
 	_check(ArtePropio.carta({"id": "viv_acelerar"}) == "", "sin imagen propia, la carta usa su arte por categoría")
-	_check(ArtePropio.evento({"id": "x", "familia": "politica"}) == "", "sin imagen propia, el evento queda igual")
-	_check(ArtePropio.pantalla("derrota", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	_check(ArtePropio.evento({"id": "x", "familia": "sin_familia"}) == "", "sin imagen propia, el evento queda igual")
+	_check(ArtePropio.pantalla("sin_pantalla", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	# Ilustraciones vectoriales de Claude (14-dic-2026): un fondo por cada familia de data/eventos.json y las 3 pantallas
+	for fam in ["politica", "ministerio", "institucion", "externo", "economia", "cadena", "naturaleza", "vecino", "medios", "comision", "oposicion", "memoria", "partido"]:
+		_check(ArtePropio.evento({"id": "x", "familia": fam}) == "res://game/arte/eventos/%s.jpg" % fam, "fondo de la familia %s" % fam)
+	for p in ["cambio_mando", "fin_mandato", "derrota"]:
+		_check(ArtePropio.pantalla(p, "z") == "res://game/arte/pantallas/%s.jpg" % p, "fondo de la pantalla %s" % p)
+	# Eventos insignia (14-dic-2026): comparten una ilustración por tema, antes que la de su familia
+	for par in [["evt_acusacion_interior", "acusacion"], ["evt_interpelacion_salud", "interpelacion"], ["evt_ext_terremoto", "terremoto"],
+			["evt_cri_incendio", "incendio"], ["evt_cuenta_publica_a3", "cuenta_publica"], ["evt_elecciones_a4", "eleccion"]]:
+		_check(ArtePropio.evento({"id": par[0], "familia": "politica"}) == "res://game/arte/eventos/%s.jpg" % par[1], "evento insignia %s" % par[0])
+	_check(ArtePropio.evento({"id": "evt_vecino_per_elecciones", "familia": "vecino"}) == "res://game/arte/eventos/vecino.jpg", "elecciones de un vecino: fondo de su familia")
+	for id in ["plan_refinacion_cobre", "plan_litio_baterias", "plan_hidrogeno_enap", "plan_desaladoras", "plan_carretera_hidrica",
+			"plan_exportar_agua", "plan_empresa_ia", "plan_fondo_soberano"]:  # cartas del plan del dueño con ilustración propia (ronda 4)
+		_check(ArtePropio.carta({"id": id}) == "res://game/arte/cartas_id/%s.jpg" % id, "carta con ilustración propia: %s" % id)
+	# Formato horizontal: la franja baja se recorta alrededor del sujeto (FOCO), no por el centro
+	var reg := ArtePropio.region_foco(Vector2(1080, 1440), Vector2(1080, 450), 0.36)
+	_check(is_equal_approx(reg.size.y, 450.0) and is_equal_approx(reg.position.y, 1440 * 0.36 - 225.0), "recorte de escritorio centrado en el foco")
+	_check(ArtePropio.region_foco(Vector2(1080, 1440), Vector2(300, 844), 0.36) == Rect2(0, 0, 1080, 1440), "área más alta que la imagen: se usa entera (el recorte lateral lo hace el estiramiento)")
+	_check(ArtePropio.region_foco(Vector2(1080, 1440), Vector2(1080, 100), 0.0).position.y == 0.0, "el recorte no sale de la imagen")
+	_check(ArtePropio.foco_de("res://game/arte/eventos/politica.jpg") > 0.0 and ArtePropio.foco_de("res://game/arte/cartas/salud.jpg") < 0.0, "foco solo en las ilustraciones con sujeto arriba")
 	_check(ArtePropio.pantalla("menu") == "res://game/arte/pantallas/menu.jpg", "portada del menú del 8-dic (elección del dueño, §EQ)")
 	_check(ResourceLoader.exists("res://game/arte/marca/emblema.png"), "emblema decorativo (§EQ)")
 	# §EQ: los eventos sociales rotan entre eventos/social y las ilustraciones sociales de siempre, fijo por id

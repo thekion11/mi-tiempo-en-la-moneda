@@ -88,11 +88,11 @@ func _init() -> void:
 	main._iniciar_campana(partido, true)
 	await process_frame
 	_check(main._pantalla is PantallaDia, "la partida rápida va directo al juego")
-	# 7) tutorial: en orden y con todo lo nuevo
+	# 7) tutorial de la primera semana (ronda 9): corto, en el orden del juego y diciendo qué tocar
 	var titulos := " | ".join(Tutorial.PASOS.map(func(x: Array) -> String: return String(x[0]) + " " + String(x[1])))
-	for clave in ["partido", "semana del partido", "presidencia", "secretaría", "tesorería", "vocerías", "promesa", "Movimientos", "Campaña", "planes nacionales", "cuenta regresiva", "Cerrar la semana", "delegación", "Internos"]:
+	for clave in ["partido", "cargos", "promesa", "Movimientos", "Campaña", "cuenta regresiva", "Terminar semana", "gabinete"]:
 		_check(titulos.to_lower().contains(clave.to_lower()), "el tutorial debe explicar «%s»" % clave)
-	_check(titulos.find("partido") < titulos.find("promesa") and titulos.find("promesa") < titulos.find("Cerrar la semana") and titulos.find("Cerrar la semana") < titulos.find("Al ganar"), "el tutorial va en el orden del juego")
+	_check(titulos.find("partido") < titulos.find("promesa") and titulos.find("promesa") < titulos.find("Terminar semana") and titulos.find("Terminar semana") < titulos.find("La meta"), "el tutorial va en el orden del juego")
 	for i in range(Tutorial.PASOS.size()):
 		_check(String(Tutorial.PASOS[i][0]).begins_with("%d." % (i + 1)), "el paso %d está numerado" % (i + 1))
 	var gob := " | ".join(Tutorial.PASOS_GOBIERNO.map(func(x: Array) -> String: return String(x[0]) + " " + String(x[1])))

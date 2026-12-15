@@ -13920,5 +13920,183 @@
         ]
       }
     ]
+  },
+  {
+    "id": "evt_interpelacion_seguridad",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:30",
+    "peso_sorteo": 0.03,
+    "titulo": "La Cámara interpela a Seguridad",
+    "descripcion": "Un tercio de los diputados en ejercicio cita a tu titular de Seguridad Pública a responder preguntas en la Sala (Art. 52 n.º 1 letra b de la Constitución). Hecho ficticio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Respaldar en la Sala con todo el gobierno",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Acordar con la oposición el temario",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Dejar que responda sin respaldo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_seguridad",
+      "nombre": "Ministerio: Seguridad"
+    },
+    "familia": "ministerio",
+    "contexto": [
+      {
+        "ind": "aprobacion",
+        "bajo": 40,
+        "mult": 1.5
+      }
+    ]
+  },
+  {
+    "id": "evt_interpelacion_salud",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Interpelación por las listas de espera",
+    "descripcion": "La oposición reúne un tercio de la Cámara y cita a tu titular de Salud por las listas de espera (Art. 52 n.º 1 letra b de la Constitución). Hecho ficticio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Preparar la defensa con cifras",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Pactar una mesa técnica con la oposición",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Desmarcarte de la gestión del ministerio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_salud",
+      "nombre": "Ministerio: Salud"
+    },
+    "familia": "ministerio",
+    "contexto": [
+      {
+        "ind": "aprobacion",
+        "bajo": 40,
+        "mult": 1.5
+      }
+    ]
+  },
+  {
+    "id": "evt_acusacion_interior",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 0.01,
+    "titulo": "Acusación constitucional contra Interior",
+    "descripcion": "Diez diputados de oposición acusan a tu titular de Interior de dejar leyes sin ejecución. La Cámara vota si ha lugar; si lo declara, el Senado resuelve como jurado y la culpa trae la destitución (Art. 52 y Art. 53 de la Constitución). Hecho ficticio.",
+    "votacion": {
+      "modo": "acusacion",
+      "ministerio": "min_interior",
+      "origen": "camara",
+      "quorum_camara": {
+        "regla": "mayoria",
+        "base_quorum": "presentes"
+      },
+      "quorum_senado": {
+        "regla": "mayoria",
+        "base_quorum": "en_ejercicio"
+      },
+      "recargo_votos": 0.25,
+      "nota": "ILUSTRATIVO (§FB #110): en una acusación la oposición vota más unida que en una ley; recargo_votos es la fracción de cada cámara que deja de apoyar al gobierno frente a una votación de ley. Cifra de balance, no un dato oficial."
+    },
+    "efectos_base": [
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "politica",
+    "contexto": [
+      {
+        "ind": "aprobacion",
+        "bajo": 35,
+        "mult": 3.0
+      }
+    ]
   }
 ]

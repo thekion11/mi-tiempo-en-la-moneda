@@ -78,16 +78,17 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
 
 
-func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0) -> Dictionary:
+func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
 	## Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+	## `bono`: votos negociados con las bancadas ({camara, senado}; Bancadas).
 	var t := tipo(tipo_id)
 	if t.is_empty():
 		return {"senado": 0.0, "camara": 0.0}
 	if not bool(t.get("requiere_votacion", true)):
 		return {"senado": 1.0, "camara": 1.0}
 	var b := _bases(estado)
-	return {"senado": _p_quorum(int(b["sen"]) - roundi(float(b["n_sen"]) * recargo), int(b["ruido"]), int(t["votos_minimos"]), int(b["n_sen"])),
-			"camara": _p_quorum(int(b["dip"]) - roundi(float(b["n_dip"]) * recargo), int(b["ruido"]) * 3, int(t["votos_minimos_camara"]), int(b["n_dip"]))}
+	return {"senado": _p_quorum(int(b["sen"]) - roundi(float(b["n_sen"]) * recargo) + int(bono.get("senado", 0)), int(b["ruido"]), int(t["votos_minimos"]), int(b["n_sen"])),
+			"camara": _p_quorum(int(b["dip"]) - roundi(float(b["n_dip"]) * recargo) + int(bono.get("camara", 0)), int(b["ruido"]) * 3, int(t["votos_minimos_camara"]), int(b["n_dip"]))}
 
 
 func _p_quorum(base: int, ruido: int, minimo: int, total: int) -> float:
@@ -113,9 +114,10 @@ func acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0)
 	return {"aprobada": sen >= minimo, "senado": sen, "min_senado": minimo, "total_senado": n}
 
 
-func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0) -> Dictionary:
+func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
 	## Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
-	## `recargo` (0 a 1): fracción de cada cámara que se pierde por tramitar con urgencia (agenda legislativa).
+	## `recargo` (0 a 1): fracción de cada cámara que se pierde por tramitar con urgencia (agenda legislativa). `bono`: votos negociados
+	## con las bancadas ({camara, senado}; Bancadas), que se suman antes de topar en el tamaño de la cámara (no cambian la tirada).
 	var t := tipo(tipo_id)
 	if t.is_empty():
 		return {"aprobada": false, "razon": "tipo_desconocido"}
@@ -133,8 +135,8 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 	if votos_firmes_senado >= 0:
 		sen = votos_firmes_senado
 	else:
-		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo), 0, n_sen)
-	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo), 0, n_dip)
+		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo) + int(bono.get("senado", 0)), 0, n_sen)
+	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo) + int(bono.get("camara", 0)), 0, n_dip)
 	var fr := float(c["fraccion_abstencion"])  # presentación: parte de los no-favorables se abstiene
 	var abst_sen := roundi(fr * float(n_sen - sen))
 	var abst_dip := roundi(fr * float(n_dip - dip))
@@ -146,6 +148,27 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 		"contra_senado": n_sen - sen - abst_sen, "contra_camara": n_dip - dip - abst_dip,
 		"en_contra_senado": n_sen - sen, "sin_votacion": false
 	}
+
+
+func acusacion(estado: EstadoSimulacion, quorum_camara: Dictionary, quorum_senado: Dictionary, recargo: float = 0.0) -> Dictionary:
+	## §FB #110: acusación constitucional contra un ministro (Art. 52 n.º 2 letra b y Art. 53 n.º 1 CPR; usa el azar como votar()). Acusan
+	## quienes no apoyan al gobierno, salvo las abstenciones. Ha lugar si en la Cámara llegan a `quorum_camara` (mayoría de presentes) y
+	## el acusado es culpable si además en el Senado llegan a `quorum_senado` (mayoría en ejercicio). camara/senado = votos que acusan.
+	## `recargo` (0 a 1): fracción de cada cámara que en una acusación deja de apoyar al gobierno (la oposición vota más unida que en una ley).
+	var b := _bases(estado)
+	var fr := float(leyes["congreso"]["fraccion_abstencion"])
+	var n_sen := int(b["n_sen"])
+	var n_dip := int(b["n_dip"])
+	var ruido := int(b["ruido"])
+	var sen := clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo), 0, n_sen)
+	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo), 0, n_dip)
+	var abst_sen := roundi(fr * float(n_sen - sen))
+	var abst_dip := roundi(fr * float(n_dip - dip))
+	var res := {"camara": n_dip - dip - abst_dip, "senado": n_sen - sen - abst_sen, "min_camara": umbral(quorum_camara, n_dip), "min_senado": umbral(quorum_senado, n_sen),
+		"abst_camara": abst_dip, "abst_senado": abst_sen, "contra_camara": dip, "contra_senado": sen, "total_camara": n_dip, "total_senado": n_sen}
+	res["ha_lugar"] = int(res["camara"]) >= int(res["min_camara"])
+	res["culpable"] = bool(res["ha_lugar"]) and int(res["senado"]) >= int(res["min_senado"])
+	return res
 
 
 func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
@@ -163,6 +186,13 @@ func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 	var coalicion := int(estado.apoyo_coalicion["camara" if camara else "senado"])
 	var aliados := roundi(float(maxi(0, total - propios - coalicion)) * apoyo) + coalicion  # como votar(): los escaños de la coalición salen del resto antes de aplicar el apoyo
 	return {"total": total, "propios": propios, "aliados": aliados, "oposicion": maxi(0, total - propios - aliados)}
+
+
+func oficialismo(estado: EstadoSimulacion) -> Dictionary:
+	## §FB #65: asientos que se cuentan con el gobierno en cada cámara (bancada propia + aliados que suelen apoyar): {camara, senado}. Solo lectura.
+	var cam := composicion(estado, true)
+	var sen := composicion(estado, false)
+	return {"camara": int(cam["propios"]) + int(cam["aliados"]), "senado": int(sen["propios"]) + int(sen["aliados"])}
 
 
 func resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary:
@@ -201,13 +231,13 @@ func corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
 	## Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
 	var corr: Variant = carta.get("corrector", null)
 	if corr == null:
-		return {"aplica": false, "ratio": 1.0, "mensaje": ""}
+		return _SIN_CORRECTOR
 	var meta := float(corr["meta"])
 	var cap := float(corr["capacidad"])
 	if corr.has("capacidad_ind"):
 		cap = estado.ind(String(corr["capacidad_ind"]))
 	if cap >= meta:
-		return {"aplica": false, "ratio": 1.0, "mensaje": ""}
+		return _SIN_CORRECTOR
 	var ratio := clampf(cap / meta, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
 	var u := String(corr.get("unidad", ""))
 	var msg := "La meta pide %s y la capacidad actual es ~%s. " % [fmt_cifra(meta, u), fmt_cifra(cap, u)]
@@ -216,6 +246,15 @@ func corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
 	else:
 		msg += "Te propongo una versión viable (%d %% de la meta)." % roundi(ratio * 100.0)
 	return {"aplica": true, "ratio": ratio, "mensaje": msg, "modo": corr["modo"]}
+
+
+func mayoria(estado: EstadoSimulacion) -> bool:
+	## §FB: ¿la bancada propia más los aliados que suelen apoyar superan la mitad en ambas cámaras?
+	for camara in [true, false]:
+		var c := composicion(estado, camara)
+		if (int(c["propios"]) + int(c["aliados"])) * 2 <= int(c["total"]):
+			return false
+	return true
 
 
 static func costo_fiscal(efectos: Array) -> float:
@@ -227,14 +266,39 @@ static func costo_fiscal(efectos: Array) -> float:
 	return c
 
 
+const _VACIO := {}  # resultado vacío de solo lectura (sin armar un diccionario en cada carta)
+const _SIN_CORRECTOR := {"aplica": false, "ratio": 1.0, "mensaje": ""}  # corregir() sin corrector que aplicar (solo lectura: se arma una vez, no en cada carta)
+var _cf_cartas: Dictionary = {}  # id de carta -> [sus efectos, costo_fiscal] (caché: vale mientras la carta tenga el mismo arreglo de efectos)
+
+
+func costo_fiscal_carta(carta: Dictionary) -> float:
+	## costo_fiscal(carta["efectos"]) con caché por carta (se consulta al robar y al jugar cada carta; los efectos del catálogo no cambian).
+	var efs: Array = carta["efectos"]
+	var id: Variant = carta.get("id")
+	var c: Variant = _cf_cartas.get(id)
+	if c != null and is_same(c[0], efs):
+		return c[1]
+	var v := costo_fiscal(efs)
+	_cf_cartas[id] = [efs, v]
+	return v
+
+
 func presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary:
 	## Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
 	## (nunca un «no» seco: dice cuánto falta y qué hacer). Vacío si alcanza. Dueño, 7-dic-2026: «cuando el fiscal llega a 0
 	## nos sigue permitiendo usar cartas con fisco y eso está mal».
-	var c := costo_fiscal(efectos)
+	return _presupuesto(costo_fiscal(efectos), estado)
+
+
+func presupuesto_carta(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
+	## presupuesto(carta["efectos"], estado) con el costo fiscal de la carta en caché.
+	return _presupuesto(costo_fiscal_carta(carta), estado)
+
+
+func _presupuesto(c: float, estado: EstadoSimulacion) -> Dictionary:
 	var caja := float(estado.indicadores.get("fiscal", 0.0))
 	if c <= 0.0 or c <= caja:
-		return {}
+		return _VACIO
 	var msg := "La caja fiscal tiene %s puntos y esta acción pide %s." % [_coma(caja), _coma(c)]
 	var alt := "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
 	var ratio := caja / c

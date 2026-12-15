@@ -37,7 +37,7 @@ static func texto_mods(mods: Dictionary) -> String:
 	## «aprobación +3 %, capital -4 %» (fracciones del indicador).
 	var partes: Array = []
 	for k in mods:
-		partes.append("%s %s%d %%" % [IND.get(k, String(k)), "+" if float(mods[k]) >= 0.0 else "-", absi(roundi(float(mods[k]) * 100.0))])
+		partes.append("%s %s%d %%" % [Idioma.t(String(IND.get(k, String(k)))), "+" if float(mods[k]) >= 0.0 else "-", absi(roundi(float(mods[k]) * 100.0))])
 	return ", ".join(partes)
 
 
@@ -51,32 +51,32 @@ func _construir() -> void:
 	var col := FilasUI.col(8)
 	add_child(FilasUI.scroll(col))
 	col.add_child(Tema.etiqueta("Tu nombre", 12, Tema.TEXTO_SUAVE))
-	_nombre = Tema.campo("Nombre del candidato", int(_cfg()["largo_nombre_max"]))
+	_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
 	_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
 	col.add_child(_nombre)
 	for et in ETAPAS:
 		var ops := {}
 		for id in _cfg()["etapas"][et[0]]:
 			var o: Dictionary = _cfg()["etapas"][et[0]][id]
-			ops[id] = "%s · %s" % [o["nombre"], o["etiqueta"]]
+			ops[id] = "%s · %s" % [Idioma.t(String(o["nombre"])), Idioma.t(String(o["etiqueta"]))]
 		_grupo(col, et[0], String(et[1]), ops)
 	var rasgos := {}
 	for id in _cfg()["rasgos"]:
 		var r: Dictionary = _cfg()["rasgos"][id]
-		rasgos[id] = "%s\n%s" % [r["nombre"], texto_mods((r["pro"] as Dictionary).merged(r["contra"]))]
-	_grupo(col, "rasgos", "Rasgos (de %d a %d, cada uno con su costo)" % [int(_cfg()["rasgos_min"]), int(_cfg()["rasgos_max"])], rasgos, 60)
+		rasgos[id] = "%s\n%s" % [Idioma.t(String(r["nombre"])), texto_mods((r["pro"] as Dictionary).merged(r["contra"]))]
+	_grupo(col, "rasgos", tr("Rasgos (de %d a %d, cada uno con su costo)") % [int(_cfg()["rasgos_min"]), int(_cfg()["rasgos_max"])], rasgos, 60)
 	var estilos := {}
 	for id in _cfg()["estilos"]:
 		estilos[id] = String(_cfg()["estilos"][id]["nombre"])
-	_grupo(col, "estilo", "Estilo de liderazgo", estilos)
+	_grupo(col, "estilo", tr("Estilo de liderazgo"), estilos)
 	_propuesta = Tema.etiqueta("", 12, Tema.ORO)
 	_propuesta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_propuesta)
 	var habs := {}
 	var hcfg: Dictionary = leyes["habilidades"]["opciones"]
 	for id in hcfg:
-		habs[id] = "%s\n%s" % [hcfg[id]["nombre"], hcfg[id]["descripcion"]]
-	_grupo(col, "habilidad", "Habilidad personal (puedes cambiarla; los bonos no se suman)", habs, 60)
+		habs[id] = "%s\n%s" % [Idioma.t(String(hcfg[id]["nombre"])), Idioma.t(String(hcfg[id]["descripcion"]))]
+	_grupo(col, "habilidad", tr("Habilidad personal (puedes cambiarla; los bonos no se suman)"), habs, 60)
 	_aviso = Tema.etiqueta("", 11, FilasUI.ROJO_TEXTO)
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_aviso)
@@ -150,7 +150,7 @@ func _refrescar() -> void:
 				_:
 					on = String(pj["etapas"].get(g, "")) == String(id)
 			_marcar(_botones[g][id], on)
-	_propuesta.text = "Tu trayectoria propone: %s" % leyes["habilidades"]["opciones"][propuesta()]["nombre"]
+	_propuesta.text = tr("Tu trayectoria propone: %s") % leyes["habilidades"]["opciones"][propuesta()]["nombre"]
 	var v := MotorPersonaje.validar(pj, _cfg())
 	_aviso.text = "" if bool(v["ok"]) else Razones.texto(v)
 	_continuar.disabled = not bool(v["ok"])

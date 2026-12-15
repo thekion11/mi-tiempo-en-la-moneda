@@ -20,7 +20,7 @@ func pintar(motor: MotorTurno) -> void:
 	for i in range(motor.estado.mano.size()):
 		var c: Dictionary = motor.estado.mano[i]
 		if c.has("exterior"):
-			add_child(Ficha.nueva(i, String(c["titulo"]), int(c.get("costo_pa", 1))))
+			add_child(Ficha.nueva(i, Idioma.t(String(c["titulo"])), int(c.get("costo_pa", 1))))
 			n += 1
 	visible = n > 0
 

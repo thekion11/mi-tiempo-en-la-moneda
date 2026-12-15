@@ -20,6 +20,8 @@ var trazo: float = 1.0:
 		trazo = v
 		queue_redraw()
 var _estacion: Dictionary = {}  # estación tocada (burbuja con nombre y líneas)
+var ultimas_etiquetas: Array[Rect2] = []  # cajas de los nombres y de las fichas del último dibujo (las pruebas revisan que
+var ultimas_fichas: Array[Rect2] = []  # no se pisen entre sí ni con las líneas: tests/test_mapa_urbano_legible.gd)
 
 
 func _init() -> void:
@@ -80,7 +82,7 @@ func _draw() -> void:
 		UrbanoEsquema.dibujar(self, size, MARGEN, zoom, pan, UrbanoBase.propias, not _en_movimiento)
 		if not _estacion.is_empty():
 			_dibujar_burbuja()
-		draw_string(Tema.fuente_texto(400), Vector2(10, size.y - 8), "Esquema: posiciones relativas, no a escala", HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
+		draw_string(Tema.fuente_texto(400), Vector2(10, size.y - 8), tr("Esquema: posiciones relativas, no a escala"), HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
 		return
 	var esc := (1.0 + 0.35 * (zoom - 1.0)) / zoom  # el grosor crece menos que el mapa: las líneas no se vuelven brochazos
 	_dibujar_base(mostrar_metro, esc, 1.0 if mostrar_metro else 0.0, 16)  # textura en reposo, en vivo al moverse (UrbanoVista)
@@ -94,14 +96,19 @@ func _draw() -> void:
 		UrbanoTrazo.trazo(self, vis, Color.WHITE, 6.6 * esc)
 		UrbanoTrazo.discontinua(self, vis, Tema.TINTA, 4.2 * esc, 10.0 * esc, 7.0 * esc)  # tinta oscura: no se confunde con ninguna línea
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	var reservados: Array[Rect2] = []
+	var controles: Array[Rect2] = [Rect2(4, 4, 52, 100), _caja_atribucion()]  # botones «+» y «−», y la atribución
+	if propuesta.size() >= 2:
+		controles.append(Rect2(10, size.y - 56, 96, 24))  # recuadro «Propuesta», sobre la atribución
+	var reservados: Array[Rect2] = controles.duplicate()
 	if mostrar_metro:
-		reservados.append_array(UrbanoRotulos.fichas(self, size, MARGEN, zoom, pan))
+		ultimas_fichas = UrbanoRotulos.fichas(self, size, MARGEN, zoom, pan, controles)
+		reservados.append_array(ultimas_fichas)
 	var mk: Array = datos["marcadores"]
 	for i in range(mini(mk.size(), marcadores.size())):
 		var c := UrbanoBase.a_px(mk[i], size, MARGEN) * zoom + pan
 		reservados.append(Rect2(c - Vector2(18, 18), Vector2(36, 36)))
-	UrbanoRotulos.etiquetas(self, size, MARGEN, zoom, pan, reservados)
+	if not _en_movimiento:  # al arrastrar o acercar los nombres se omiten (menos detalle, más fluidez) y vuelven al soltar
+		ultimas_etiquetas = UrbanoRotulos.etiquetas(self, size, MARGEN, zoom, pan, reservados)
 	for i in range(mini(mk.size(), marcadores.size())):
 		var c2 := UrbanoBase.a_px(mk[i], size, MARGEN) * zoom + pan
 		var m: Dictionary = marcadores[i]
@@ -111,11 +118,18 @@ func _draw() -> void:
 	if not _estacion.is_empty():
 		_dibujar_burbuja()
 	if propuesta.size() >= 2:
-		var leyenda := Rect2(10, size.y - 34, 96, 24)
+		var leyenda := Rect2(10, size.y - 56, 96, 24)
 		draw_style_box(Tema.caja(Color("#FBF7EC"), 8, Tema.BORDE_CLARO, 1), leyenda)
 		draw_dashed_line(leyenda.position + Vector2(8, 12), leyenda.position + Vector2(28, 12), Tema.TINTA, 4.0, 6.0)
-		draw_string(Tema.fuente_texto(500), leyenda.position + Vector2(33, 16), "Propuesta", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
-	draw_string(Tema.fuente_texto(400), Vector2(size.x - 262, size.y - 14), "© colaboradores de OpenStreetMap (ODbL)", HORIZONTAL_ALIGNMENT_RIGHT, 252, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
+		draw_string(Tema.fuente_texto(500), leyenda.position + Vector2(33, 16), tr("Propuesta"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
+	var atr := _caja_atribucion()  # sobre una franja clara: no se mezcla con las líneas ni las fichas de abajo
+	draw_style_box(Tema.caja(Color(0.98, 0.97, 0.93, 0.88), 6), atr)
+	draw_string(Tema.fuente_texto(400), Vector2(atr.position.x + 5.0, atr.end.y - 5.0), tr("© colaboradores de OpenStreetMap (ODbL)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
+
+
+func _caja_atribucion() -> Rect2:
+	var ancho := Tema.fuente_texto(400).get_string_size(tr("© colaboradores de OpenStreetMap (ODbL)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 10.0
+	return Rect2(8.0, size.y - 24.0, ancho, 18.0)  # abajo a la izquierda: abajo a la derecha tapaba la ficha de la L8
 
 
 func _dibujar_burbuja() -> void:
@@ -130,10 +144,10 @@ func _dibujar_burbuja() -> void:
 	draw_circle(p, 9.0, Color(1, 1, 1, 0.95))
 	draw_circle(p, 6.5, Tema.TINTA)
 	draw_style_box(Tema.caja(Color("#FBF7EC"), 10, Tema.TINTA, 2), caja)
-	draw_string(f, caja.position + Vector2(10, 17), nombre, HORIZONTAL_ALIGNMENT_LEFT, ancho - 16.0, 12, Tema.TINTA)
+	draw_string(f, caja.position + Vector2(10, 17), tr(nombre), HORIZONTAL_ALIGNMENT_LEFT, ancho - 16.0, 12, Tema.TINTA)
 	var x := caja.position.x + 10.0
 	for lid in _estacion["l"]:
 		var col := UrbanoBase.color_linea(String(lid))
 		draw_circle(Vector2(x + 9.0, caja.position.y + 31.0), 9.0, col)
-		draw_string(f, Vector2(x + 1.0, caja.position.y + 35.0), UrbanoBase.nombre_corto(String(lid)), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, UrbanoBase.tinta_sobre(String(lid)))
+		draw_string(f, Vector2(x + 1.0, caja.position.y + 35.0), tr(UrbanoBase.nombre_corto(String(lid))), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, UrbanoBase.tinta_sobre(String(lid)))
 		x += 24.0

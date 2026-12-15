@@ -14,11 +14,17 @@ const CORTOS := {"min_interior": "Interior", "min_exteriores": "Exteriores", "mi
 const ESTILOS := {"tecnico": "Técnico", "politico": "Político", "comunicador": "Comunicador", "negociador": "Negociador"}
 const AREAS := {"economia": "Economía", "educacion": "Educación", "energia": "Energía", "hacienda": "Hacienda", "medioambiente": "Ambiente",
 	"obras": "Obras", "politica": "Política", "salud": "Salud", "seguridad": "Seguridad", "social": "Social", "transportes": "Transportes", "vivienda": "Vivienda"}
+const EFECTO_ESTILO := {"tecnico": "baja el riesgo de ejecución", "politico": "suma capital", "comunicador": "suma aprobación", "negociador": "suma cohesión"}
 const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo"}
 
 
+const CORTOS_EN := {"min_exteriores": "Foreign", "min_obras": "Works", "min_bienes": "Assets", "min_ambiente": "Environ."}  # i18n: no
+
+
 static func corto(slot: String, cartera: String) -> String:
-	return String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", "")))
+	if Idioma.ingles() and CORTOS_EN.has(slot):
+		return String(CORTOS_EN[slot])  # en inglés el nombre largo no cabe en la ficha
+	return Idioma.t(String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", ""))))
 
 
 static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
@@ -27,17 +33,65 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 	for k in ef.keys():
 		var d := float(ef[k])
 		if absf(d) >= 0.005:
-			partes.append("%s %s%s%s" % [String(NOMBRES_IND.get(k, k)), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
+			partes.append("%s %s%s%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), Idioma.t(sufijo)])
 	return " · ".join(partes)
+
+
+static func vitrina(ficha: Dictionary, cfg: Dictionary, siglas: Dictionary = {}) -> Dictionary:
+	## Fortalezas y riesgos de un candidato en palabras, para elegir de un vistazo (r7, 15-dic-2026): salen de sus cifras con los umbrales
+	## de leyes.json › gabinete › vitrina. {fuertes: [..], riesgos: [..], partido: «Independiente» o la sigla de su partido}. Solo presentación.
+	var f: Array[String] = []
+	var r: Array[String] = []
+	var bono := float(ficha.get("bono_ejecucion", 0.0))
+	var pol := float(ficha.get("riesgo_escandalo", 0.0))
+	var afin := float(ficha.get("afinidad", 0.5))
+	if bono >= float(cfg.get("ejecucion_alta", 0.18)):
+		f.append(Idioma.t("ejecuta rápido"))
+	elif bono <= float(cfg.get("ejecucion_baja", 0.08)):
+		r.append(Idioma.t("ejecución lenta"))
+	if int(ficha.get("reduccion_costo_pa", 0)) > 0:
+		f.append(Idioma.t("ahorra movimientos"))
+	if pol <= float(cfg.get("polemica_baja", 0.04)):
+		f.append(Idioma.t("poca polémica"))
+	elif pol >= float(cfg.get("polemica_alta", 0.1)):
+		r.append(Idioma.t("polémico"))
+	if afin >= float(cfg.get("afinidad_alta", 0.7)):
+		f.append(Idioma.t("piensa como tu partido"))
+	elif afin <= float(cfg.get("afinidad_baja", 0.35)):
+		r.append(Idioma.t("lejos de tu línea"))
+	f.append(String(EFECTO_ESTILO.get(String(ficha.get("estilo", "")), "")))
+	var pid := String(ficha.get("partido", "independiente"))
+	var sigla := Idioma.t("Independiente") if pid in ["", "independiente"] else String(siglas.get(pid, pid))
+	r.append(Idioma.t("sin partido que lo respalde") if pid in ["", "independiente"] else Idioma.t("responde a su partido"))
+	return {"fuertes": f.filter(func(x: String) -> bool: return x != ""), "riesgos": r, "partido": sigla}
+
+
+const FILTROS := [["todos", "Todos"], ["afines", "Afines"], ["eficaces", "Eficaces"], ["ahorran", "Ahorran"], ["sin_polemica", "Sin polémica"], ["independientes", "Independientes"]]
+
+
+static func pasa_filtro(filtro: String, ficha: Dictionary, cfg: Dictionary) -> bool:
+	## ¿Muestra la ficha del puesto a este candidato con el filtro elegido? (escala a muchos candidatos por cargo).
+	match filtro:
+		"afines":
+			return float(ficha.get("afinidad", 0.0)) >= float(cfg.get("afinidad_alta", 0.7))
+		"eficaces":
+			return float(ficha.get("bono_ejecucion", 0.0)) >= float(cfg.get("ejecucion_alta", 0.18))
+		"ahorran":
+			return int(ficha.get("reduccion_costo_pa", 0)) > 0
+		"sin_polemica":
+			return float(ficha.get("riesgo_escandalo", 1.0)) <= float(cfg.get("polemica_baja", 0.04))
+		"independientes":
+			return String(ficha.get("partido", "independiente")) in ["", "independiente"]
+	return true
 
 
 static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	## Pie de la ficha del candidato elegido: rasgo, su frase y su biografía (ficticias, ministros.json) y qué cambia si lo nombras (V1).
-	var partes: Array[String] = ["«%s»." % String(ministro.get("rasgo", ""))]
+	var partes: Array[String] = ["«%s»." % Idioma.t(String(ministro.get("rasgo", "")))]
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
-			partes.append(String(ministro[k]))
-	return "%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo." % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
+			partes.append(Idioma.t(String(ministro[k])))
+	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else Idioma.t("el efecto semanal no cambia")]
 
 
 static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) -> void:
@@ -73,10 +127,11 @@ class Puesto extends Button:
 	var al_soltar: Callable  # func(id_ministro)
 	var _nombre: Label
 	var _estado: Label
+	var _cara: PersonajePixel
 
 	func _init(p_slot: String, titulo: String) -> void:
 		slot = p_slot
-		custom_minimum_size = Vector2(Tema.TACTIL, 52)
+		custom_minimum_size = Vector2(Tema.TACTIL, 72)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var v := VBoxContainer.new()
@@ -84,6 +139,13 @@ class Puesto extends Button:
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.add_theme_constant_override("separation", 0)
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cara = PersonajePixel.new()  # la cabeza de quien ocupa el puesto (24 × 24 px), con su ánimo en la partida
+		_cara.encuadre = "cara"
+		_cara.escala = 1
+		_cara.animado = false
+		_cara.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_cara.visible = false
+		v.add_child(_cara)
 		_nombre = Tema.etiqueta_corta(titulo, 10, Tema.TEXTO, false, 700)
 		_estado = Tema.etiqueta_corta("", 10, Tema.TEXTO_SUAVE)
 		for l: Label in [_nombre, _estado]:
@@ -92,9 +154,18 @@ class Puesto extends Button:
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			v.add_child(l)
 		add_child(v)
+		resized.connect(func() -> void:  # en pantallas anchas la cara crece a 48 px
+			var e := 2 if size.x >= 110.0 else 1
+			if _cara.escala != e:
+				_cara.escala = e
+				custom_minimum_size.y = 72.0 + 24.0 * (e - 1))
 
-	func pintar(estado: String, activo: bool) -> void:
-		## estado: "elegido" | "auto" | "vacio"
+	func pintar(estado: String, activo: bool, id_ministro: String = "") -> void:
+		## estado: "elegido" | "auto" | "vacio"; `id_ministro`: quien ocupa el puesto (su cara arriba del nombre).
+		_cara.visible = id_ministro != ""
+		if id_ministro != "" and _cara.id != id_ministro:
+			_cara.id = id_ministro
+			_cara.emocion_de_estado()
 		var fondo := Tema.ORO if estado == "elegido" else Color(Tema.PANEL, 0.6)
 		var borde := Tema.ORO if activo else (Color("#8FA6BA") if estado == "auto" else Color("#2A6290"))
 		var caja := Tema.caja(fondo, 10, borde, 3 if activo else 1)
@@ -102,7 +173,7 @@ class Puesto extends Button:
 			add_theme_stylebox_override(e, caja)
 		_nombre.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO)
 		_estado.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO_SUAVE)
-		_estado.text = {"elegido": "elegido", "auto": "automático", "vacio": "vacío"}[estado]
+		_estado.text = {"elegido": "elegido", "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[estado]
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()
@@ -112,55 +183,44 @@ class Puesto extends Button:
 
 
 class Retrato extends Control:
-	## Retrato ilustrado del candidato (personaje ficticio): busto dibujado, tono y peinado fijos según su id; traje por estilo.
-	const PIELES := [Color("#F1C9A5"), Color("#D9A77E"), Color("#B57E57"), Color("#8A5A3C")]
-	const PELOS := [Color("#2B1B12"), Color("#5A3A22"), Color("#8C8C8C"), Color("#1A1A1A"), Color("#7A4A1E")]
-	const TRAJES := {"tecnico": Color("#1F5C46"), "politico": Color("#7A2A22"), "comunicador": Color("#2A6290"), "negociador": Color("#8A5A12")}  # negociador: oro oscuro
-	var semilla := 0
-	var estilo := ""
-	var femenino := false
-	var canas := false
+	## Retrato del candidato: su cara de pixel art (PersonajePixel con su id: la misma que en los diálogos y avisos, caricatura,
+	## nunca una foto), con la expresión que dice la partida (Animo). Si existe game/arte/retratos/<id> (§DX), se usa esa imagen.
 	var propio: Texture2D = null  # §DX: retrato propio en game/arte/retratos/<id>, si existe
+	var cara: PersonajePixel = null
 
 	func _init(id: String, p_estilo: String, alias: String, rasgos: Dictionary = {}) -> void:
-		## `rasgos` (ministros.json › retrato, opcional): recreación ilustrada que evoca a la figura del alias; nunca una foto.
-		semilla = absi(hash(id))
-		estilo = p_estilo
-		femenino = alias.begins_with("La ")
-		canas = bool(rasgos.get("canas", false))
+		## `rasgos` (ministros.json › retrato, opcional): pistas de la caricatura (canas, pelo, piel, lentes, barba, edad).
 		propio = ArtePropio.textura(ArtePropio.retrato(id))
 		custom_minimum_size = Vector2(60, 64)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip_contents = true
+		if propio == null:
+			cara = PersonajePixel.new()
+			cara.name = "Cara"
+			cara.id = id
+			cara.pistas = {"alias": alias, "estilo": p_estilo, "retrato": rasgos}
+			cara.encuadre = "medio"
+			cara.animado = false
+			cara.emocion_de_estado()
+			add_child(cara)
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED or what == NOTIFICATION_READY:
+			_ubicar()
+
+	func _ubicar() -> void:
+		if cara == null or size.x <= 0.0:
+			return
+		var rc: Rect2i = PersonajePixel.ENCUADRES["medio"]
+		cara.escala = maxi(1, floori(minf((size.x - 2.0) / rc.size.x, (size.y - 2.0) / rc.size.y)))
+		cara.size = cara.custom_minimum_size
+		cara.position = Vector2(roundf((size.x - cara.size.x) * 0.5), size.y - 1.0 - cara.size.y)
 
 	func _draw() -> void:
-		var w := size.x
-		var h := size.y
 		draw_style_box(Tema.caja(Color("#0E2A42"), 8, Color("#2A6290"), 1), Rect2(Vector2.ZERO, size))
 		if propio != null:  # cuadrado centrado dentro del marco
-			var lado := minf(w, h) - 4.0
-			draw_texture_rect(propio, Rect2((w - lado) * 0.5, (h - lado) * 0.5, lado, lado), false)
-			return
-		var piel: Color = PIELES[semilla % PIELES.size()]
-		var pelo: Color = Color("#C9C9C9") if canas else PELOS[(semilla / 7) % PELOS.size()]
-		var traje: Color = TRAJES.get(estilo, Tema.PANEL)
-		var c := Vector2(w * 0.5, h * 0.40)
-		var r := w * 0.19
-		if femenino:  # melena detrás de la cara
-			draw_circle(c + Vector2(0, r * 0.1), r * 1.22, pelo)
-			draw_rect(Rect2(c.x - r * 1.22, c.y + r * 0.1, r * 2.44, r * 1.3), pelo)
-		draw_colored_polygon(PackedVector2Array([Vector2(w * 0.08, h), Vector2(w * 0.16, h * 0.74), Vector2(w * 0.5, h * 0.64), Vector2(w * 0.84, h * 0.74), Vector2(w * 0.92, h)]), traje)
-		draw_colored_polygon(PackedVector2Array([Vector2(w * 0.42, h * 0.66), Vector2(w * 0.58, h * 0.66), Vector2(w * 0.5, h * 0.86)]), Tema.CREMA)
-		draw_rect(Rect2(c.x - r * 0.35, c.y + r * 0.7, r * 0.7, r * 0.8), piel)
-		draw_circle(c, r, piel)
-		draw_arc(c, r, PI * 1.05, PI * 1.95, 12, pelo, r * 0.7)  # pelo sobre la frente
-		draw_circle(c + Vector2(-r * 0.38, r * 0.05), r * 0.09, Tema.TINTA)
-		draw_circle(c + Vector2(r * 0.38, r * 0.05), r * 0.09, Tema.TINTA)
-		if semilla % 3 == 0:
-			draw_line(c + Vector2(-r * 0.35, r * 0.5), c + Vector2(r * 0.35, r * 0.5), Tema.TINTA, 1.4, true)
-		else:
-			draw_arc(c + Vector2(0, r * 0.25), r * 0.35, PI * 0.2, PI * 0.8, 8, Tema.TINTA, 1.4, true)
-		if (semilla / 3) % 4 == 0:  # corbata o pañuelo dorado en algunos
-			draw_colored_polygon(PackedVector2Array([Vector2(w * 0.47, h * 0.68), Vector2(w * 0.53, h * 0.68), Vector2(w * 0.5, h * 0.82)]), Tema.ORO)
+			var lado := minf(size.x, size.y) - 4.0
+			draw_texture_rect(propio, Rect2((size.x - lado) * 0.5, (size.y - lado) * 0.5, lado, lado), false)
 
 
 class Candidato extends Button:
@@ -187,11 +247,12 @@ class Candidato extends Button:
 			(h as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return f
 
-	func _init(ficha: Dictionary, nombrado: bool, previsto: bool, rasgos: Dictionary = {}) -> void:
+	func _init(ficha: Dictionary, nombrado: bool, previsto: bool, rasgos: Dictionary = {}, vit: Dictionary = {}) -> void:
+		## `vit`: TableroGabinete.vitrina (partido, fortalezas y riesgos en palabras); sin ella la carta muestra solo las cifras.
 		id = String(ficha["id"])
 		slot = String(ficha["ministerio"])
 		alias = String(ficha["alias"])
-		custom_minimum_size = Vector2(Tema.TACTIL, 78)
+		custom_minimum_size = Vector2(Tema.TACTIL, 78 if vit.is_empty() else 116)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var caja := Tema.caja(Color("#123552") if not previsto else Tema.PANEL, 10, Tema.ORO if (previsto or nombrado) else Color("#2A6290"), 2 if previsto else 1)
 		for e in ["normal", "hover", "pressed", "focus"]:
@@ -217,7 +278,7 @@ class Candidato extends Button:
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(nombre)
-		var etiqueta_estilo := String(ESTILOS.get(ficha["estilo"], ficha["estilo"])) + (" · en el cargo" if nombrado else "")
+		var etiqueta_estilo := Idioma.t(String(ESTILOS.get(ficha["estilo"], ficha["estilo"]))) + (" · " + String(vit["partido"]) if vit.has("partido") else "") + (Idioma.t(" · en el cargo") if nombrado else "")
 		var est := Tema.etiqueta_corta(etiqueta_estilo, 10, Tema.ORO, false, 600)
 		est.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(est)
@@ -230,14 +291,21 @@ class Candidato extends Button:
 		grilla.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ahorro := int(ficha["reduccion_costo_pa"])
 		var afin := float(ficha["afinidad"])
-		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
-		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
-		grilla.add_child(_atributo("bolt", "Ahorro " + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
-		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
+		grilla.add_child(_atributo("building", Idioma.t("Ejecución"), "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
+		grilla.add_child(_atributo("down", Idioma.t("Polémica"), Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
+		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + Idioma.t(String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"]))) if ahorro > 0 else Idioma.t("Ahorro"), ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
+		grilla.add_child(_atributo("people", Idioma.t("Afinidad"), Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
+		if not vit.is_empty():
+			for par in [[Idioma.t("Fuerte: "), vit["fuertes"], Tema.bien()], [Idioma.t("Ojo: "), vit["riesgos"], FilasUI.ROJO_TEXTO]]:
+				var l := Tema.etiqueta_corta(String(par[0]) + ", ".join(par[1] as Array), 10, par[2] as Color)
+				l.clip_text = true
+				l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				v.add_child(l)
 		fila.add_child(v)
 		add_child(fila)
-		tooltip_text = String(ficha["rasgo"])
+		tooltip_text = Idioma.t(String(ficha["rasgo"]))
 
 	func _get_drag_data(_pos: Vector2) -> Variant:
 		if get_viewport().gui_is_dragging():

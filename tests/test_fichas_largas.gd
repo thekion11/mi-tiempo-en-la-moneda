@@ -35,6 +35,15 @@ func _evento_ui(evt: Dictionary) -> Dictionary:
 	return res
 
 
+func _desplazable(ctl: Control) -> ScrollContainer:
+	var n := ctl.get_parent()
+	while n != null:
+		if n is ScrollContainer:
+			return n
+		n = n.get_parent()
+	return null
+
+
 func _correr() -> void:
 	Movimiento.forzado = 0
 	var datos := Datos.cargar_todo()
@@ -80,10 +89,13 @@ func _correr() -> void:
 					if not ctl.is_visible_in_tree():
 						continue
 					var r := ctl.get_global_rect()
+					var desliz := _desplazable(ctl)  # §FB: las cartas de decisión van dentro del cuerpo que se desplaza; basta con que el cuerpo quepa
+					if desliz != null:
+						r = Rect2(r.position.x, desliz.get_global_rect().position.y, r.size.x, desliz.get_global_rect().size.y)
 					if (ctl is Label or ctl is Button) and String(ctl.get("text")).strip_edges() != "":
 						_check(r.end.y <= alto + 0.5 and r.position.x >= -0.5 and r.end.x <= Tema.ANCHO + 0.5, String(e["id"]), "%s evento «%s»: «%s» se sale de la pantalla (%s)" % [tag, String(e["titulo"]).left(40), String(ctl.get("text")).left(30), r])
 					if ctl is BaseButton:
-						_check(r.size.y >= Tema.TACTIL - 0.5, String(e["id"]), "%s evento «%s»: botón de %d px" % [tag, String(e["titulo"]).left(40), r.size.y])
+						_check(ctl.get_global_rect().size.y >= Tema.TACTIL - 0.5, String(e["id"]), "%s evento «%s»: botón de %d px" % [tag, String(e["titulo"]).left(40), r.size.y])
 				capa.free()
 	Ajustes.escala_prueba = 0.0
 	root.content_scale_size = Vector2i(390, 844)

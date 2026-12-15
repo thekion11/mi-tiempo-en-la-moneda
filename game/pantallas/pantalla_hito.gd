@@ -29,13 +29,13 @@ static func _recorrido(linea: Dictionary) -> Control:
 	caja.add_theme_stylebox_override("panel", Tema.caja(Color.WHITE, 14, Tema.BORDE_CLARO, 1))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
-	var estado := "operativa" if String(linea["estado"]) == "operativa" else "en construcción"
-	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], String(linea["nombre"]), estado], 11, Tema.GRIS_CLARO, false, 700))
+	var estado := Idioma.t("operativa") if String(linea["estado"]) == "operativa" else Idioma.t("en construcción")
+	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], Idioma.t(String(linea["nombre"])), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, 40)
-	sc.get_h_scroll_bar().modulate.a = 0.0
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # se desliza sin barra (la barra invisible quitaba alto a la tira)
 	var fila := HBoxContainer.new()
+	fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	fila.add_theme_constant_override("separation", 0)
 	var nombres: Array = linea.get("nombres_estaciones", [])
 	for i in range(nombres.size()):
@@ -56,9 +56,41 @@ static func _recorrido(linea: Dictionary) -> Control:
 		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(punto)
 		var l := Tema.etiqueta_corta(" " + String(nombres[i]) + " ", 11, Tema.TINTA, false, 600)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # a la altura de los puntos y de la flecha del borde
 		fila.add_child(l)
 	sc.add_child(fila)
-	v.add_child(sc)
+	var marco := Control.new()  # la tira y, encima, un desvanecido al borde derecho que avisa que sigue (se desliza con el dedo)
+	marco.custom_minimum_size = Vector2(0, 40)
+	marco.clip_contents = true
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marco.add_child(sc)
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 48
+	gt.height = 4
+	var borde := TextureRect.new()
+	borde.name = "DesvanecidoRecorrido"
+	borde.texture = gt
+	borde.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	borde.stretch_mode = TextureRect.STRETCH_SCALE
+	borde.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	borde.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	borde.offset_left = -48.0
+	marco.add_child(borde)
+	var flecha := Tema.etiqueta_corta("›", 18, UrbanoBase.COLOR_PROPIA, true)
+	flecha.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	flecha.offset_left = -14.0
+	flecha.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	borde.add_child(flecha)
+	var al_mover := func(_x: Variant = null) -> void:  # visible solo mientras queda recorrido a la derecha
+		var falta := fila.size.x - sc.size.x - float(sc.scroll_horizontal)
+		borde.modulate.a = clampf(falta / 24.0, 0.0, 1.0)
+	sc.get_h_scroll_bar().value_changed.connect(al_mover)
+	sc.resized.connect(al_mover)
+	fila.resized.connect(al_mover)
+	v.add_child(marco)
 	caja.add_child(v)
 	return caja
 
@@ -68,7 +100,7 @@ static func texto_gobernador(ajuste: float) -> String:
 	if is_zero_approx(ajuste):
 		return ""
 	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
-	return "Gobernador regional %s: Riesgo de ejecución %s%s en esta obra." % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
 
 
 static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:
@@ -84,10 +116,10 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
 	var variante := String(obra.get("variante", ""))
-	col.add_child(Tema.etiqueta("OBRA APROBADA%s" % ((" · VARIANTE " + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
+	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
-	var titulo := Tema.etiqueta(String(obra["nombre"]), 24, Tema.TINTA, true)
+	var titulo := Tema.etiqueta(Idioma.t(String(obra["nombre"])), 24, Tema.TINTA, true)
 	titulo.name = "TituloHito"
 	caja_titulo.add_child(titulo)
 	col.add_child(caja_titulo)
@@ -105,7 +137,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	pila.custom_minimum_size = Vector2(0, 250)
 	tarjeta.add_child(pila)
 	pila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dia := _pildora("Día %d de %d" % [int(obra["dias_avanzados"]), int(obra["dias_totales"])], Color.WHITE, Tema.TINTA)
+	var dia := _pildora(Idioma.t("Día %d de %d") % [int(obra["dias_avanzados"]), int(obra["dias_totales"])], Color.WHITE, Tema.TINTA)
 	dia.position = Vector2(12, 10)
 	pila.add_child(dia)
 	var fase_pill := _pildora("", Tema.TINTA, Tema.TEXTO)
@@ -119,14 +151,16 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
-			izq.add_child(_recorrido(ln))
+			var rec := _recorrido(ln)
+			rec.name = "RecorridoLinea"
+			izq.add_child(rec)
 	var info := Tema.etiqueta("", 12, Color("#3C4A5A"))
 	var nom := Tema.etiqueta("", 16, Tema.TINTA, true)
 	var botones: Array[Button] = []
 	var actualizar := func(f: int) -> void:
-		nom.text = String(fases[f - 1]["titulo"])
-		info.text = String(fases[f - 1]["descripcion"])
-		fase_pill.text = CORTAS[f - 1]
+		nom.text = Idioma.t(String(fases[f - 1]["titulo"]))
+		info.text = Idioma.t(String(fases[f - 1]["descripcion"]))
+		fase_pill.text = Idioma.t(String(CORTAS[f - 1]))
 		for i in range(5):
 			var sel := i == f - 1
 			var fondo := Tema.TINTA if sel else Color.WHITE
@@ -146,7 +180,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 			actualizar.call(i + 1))
 		botones.append(b)
 		v.add_child(b)
-		var l := Tema.etiqueta_corta(CORTAS[i], 10, Tema.GRIS_CLARO)
+		var l := Tema.etiqueta_corta(Idioma.t(String(CORTAS[i])), 10, Tema.GRIS_CLARO)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)
 		fila.add_child(v)
@@ -172,7 +206,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	chips.add_theme_constant_override("separation", 8)
 	chips.add_child(_chip("Empleo estimado", "+" + Tema.miles(roundi(float(obra["dias_totales"]) * 1.6 / 10.0) * 10), Color("#DDEFE6"), Color("#1F6B4A")))
 	chips.add_child(_chip("Aprobación local", Tema.signo(ap), Color("#F7E7C4"), Color("#6F500C")))
-	chips.add_child(_chip("Riesgo de retraso", "Bajo" if int(obra["retrasos"]) == 0 else "Medio", Color("#F7D9D5"), Color("#9A3026")))
+	chips.add_child(_chip("Riesgo de retraso", Idioma.t("Bajo") if int(obra["retrasos"]) == 0 else Idioma.t("Medio"), Color("#F7D9D5"), Color("#9A3026")))
 	tv.add_child(chips)
 	var gob := texto_gobernador(ajuste_gobernador)
 	if gob != "":
@@ -183,6 +217,9 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	ficha.add_child(tv)
 	medio.add_child(ficha)
 	if horizontal:
+		var rec_h := izq.get_node_or_null("RecorridoLinea")
+		if rec_h != null:  # escritorio: el recorrido va con la ficha, a la derecha (la obra usa todo el alto y la columna no queda vacía)
+			rec_h.reparent(medio)
 		var dos := HBoxContainer.new()
 		dos.add_theme_constant_override("separation", 16)
 		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL

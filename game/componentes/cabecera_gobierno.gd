@@ -35,7 +35,7 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 	var est := motor.estado
 	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
 	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
-	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
+	refs["luna"].text = Idioma.t("Luna de miel · %d sem") % int(luna["semanas_restantes"])
 	var apagado := Tema.TEXTO_SUAVE.lerp(Tema.ORO, clampf(float(luna["intensidad"]), 0.0, 1.0))  # la luna de miel se va apagando: el fondo pasa de oro a gris azulado, siempre opaco (con transparencia el texto caía bajo 4,5:1)
 	var elec := IntermediasUI.aviso(motor)  # sin luna de miel, la misma píldora avisa las elecciones de mitad de mandato
 	if elec != "" and not refs["luna"].visible:
@@ -63,7 +63,7 @@ static func conectar_pildora(refs: Dictionary, motor: MotorTurno, avisar: Callab
 	(refs["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			if String(refs["luna"].text).begins_with("Elecciones"):
-				avisar.call("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías.")
+				avisar.call(Idioma.t("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías."))
 				return
 			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
-			avisar.call("%s. %s: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), ("Queda 1 semana" if int(lv["semanas_restantes"]) == 1 else "Quedan %d semanas" % int(lv["semanas_restantes"]))]))
+			avisar.call(Idioma.t("%s. %s: frena la caída de tu aprobación y se desvanece de a poco.") % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), (Idioma.t("Queda 1 semana") if int(lv["semanas_restantes"]) == 1 else Idioma.t("Quedan %d semanas") % int(lv["semanas_restantes"]))]))

@@ -23,7 +23,11 @@ static var rapidas: bool = false  # animaciones rápidas: el telón y el noticie
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
 static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Ciencia, Fondos e Instituciones (§EG, solo presentación)
+static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
+static var voces: bool = true  # voces cortas de los personajes (Voces, 14-dic-2026)
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
+static var compartir_estadisticas: bool = false  # enviar los conteos anónimos (Estadisticas): APAGADO; se enciende solo con consentimiento explícito
+static var idioma: String = ""  # "es" o "en" (Idioma); vacío = aún sin elegir: se toma del sistema
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
 
@@ -43,6 +47,7 @@ static func musica_por_defecto(so: String) -> bool:
 
 static func cargar() -> void:
 	if not FileAccess.file_exists(RUTA):
+		_aplicar_idioma()
 		return
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA))
 	if d is Dictionary:
@@ -61,6 +66,11 @@ static func cargar() -> void:
 		mostrar_todo = bool(d.get("mostrar_todo", false))
 		modo_simple = bool(d.get("modo_simple", false))
 		metricas = bool(d.get("metricas", false))
+		compartir_estadisticas = bool(d.get("compartir_estadisticas", false))
+		asistente = bool(d.get("asistente", true))
+		voces = bool(d.get("voces", true))
+		idioma = str(d.get("idioma", ""))
+	_aplicar_idioma()
 	aplicar_ahorro()
 	if dislexia:
 		Tema.reiniciar_fuentes()  # el tema raíz usa la letra para dislexia desde el primer cuadro
@@ -70,15 +80,22 @@ static func aplicar_ahorro() -> void:
 	## Ahorro de batería: tope de cuadros y modo de bajo consumo (Godot solo repinta cuando algo cambia). En headless no se toca.
 	if DisplayServer.get_name() == "headless":
 		return
-	Engine.max_fps = FPS_AHORRO if ahorro else 0
+	Engine.max_fps = RitmoCuadros.tope_actual()  # FPS_AHORRO con ahorro; si no, el tope de la pantalla (#232)
 	OS.low_processor_usage_mode = ahorro
 
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas,
-			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura}))
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces,
+			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
+
+
+static func _aplicar_idioma() -> void:
+	## Sin idioma guardado se usa el del sistema (Idioma.por_defecto); las pruebas headless parten en español.
+	if not idioma in Idioma.CODIGOS:
+		idioma = Idioma.por_defecto(OS.get_locale_language(), DisplayServer.get_name() == "headless")
+	Idioma.aplicar(idioma)
 
 
 static func leer(clave: String) -> bool:
@@ -94,6 +111,9 @@ static func leer(clave: String) -> bool:
 		"mostrar_todo": return mostrar_todo
 		"modo_simple": return modo_simple
 		"metricas": return metricas
+		"compartir_estadisticas": return compartir_estadisticas
+		"asistente": return asistente
+		"voces": return voces
 		"dislexia": return dislexia
 		"ahorro": return ahorro
 		_: return animaciones
@@ -101,7 +121,10 @@ static func leer(clave: String) -> bool:
 
 static func poner(clave: String, valor: bool) -> void:
 	match clave:
-		"sonido": sonido = valor
+		"sonido":
+			sonido = valor
+			if not valor:
+				Voces.callar()
 		"vibracion": vibracion = valor
 		"texto_grande": texto_grande = valor
 		"daltonico": daltonico = valor
@@ -114,6 +137,12 @@ static func poner(clave: String, valor: bool) -> void:
 		"mostrar_todo": mostrar_todo = valor
 		"modo_simple": modo_simple = valor
 		"metricas": metricas = valor
+		"compartir_estadisticas": compartir_estadisticas = valor
+		"asistente": asistente = valor
+		"voces":
+			voces = valor
+			if not valor:
+				Voces.callar()
 		"dislexia":
 			dislexia = valor
 			Tema.reiniciar_fuentes()

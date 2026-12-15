@@ -1,0 +1,1135 @@
+{
+ "nota": "Bancos de líneas de los personajes (dueño, 14-dic-2026: sus textos y su personalidad deben cambiar con lo que hacen en el juego). Personajes ficticios; textos solo de presentación (no entran en la huella). Placeholders: {nombre}, {cargo}, {carta}, {ley}, {ref}. Primera persona sin marcar género; al jugador se le trata de usted.",
+ "situaciones": {
+  "saludo": {
+   "neutral": [
+    "Buenos días. Mi equipo está trabajando; cuando quiera, le cuento en qué vamos.",
+    "Aquí estamos, avanzando paso a paso. Nada urgente que reportar por ahora.",
+    "Le traigo las minutas de la semana. Sin sobresaltos, por suerte.",
+    "Si necesita algo de mi área, me avisa. Tengo la agenda bastante despejada.",
+    "Seguimos con lo nuestro. La semana viene tranquila, pero no me confío.",
+    "Tengo un par de ideas para mi cartera. Se las presento cuando tenga un rato.",
+    "Todo en orden por mi lado. Eso sí, la calle está atenta a lo que haga el gobierno.",
+    "Revisé los números de la semana. Ni para celebrar ni para preocuparse."
+   ],
+   "contento": [
+    "¡Qué buena semana! Se nota que el equipo está tirando para el mismo lado.",
+    "Le confieso que da gusto trabajar así. Cuente conmigo para lo que venga.",
+    "Vengo con buen ánimo: las cosas en mi área salen mejor de lo que esperaba.",
+    "Gracias por la confianza. Me dan ganas de hacer mucho más.",
+    "Hoy hasta el café de La Moneda me supo mejor. Vamos bien.",
+    "Mi equipo anda motivado, y eso en este trabajo vale oro.",
+    "Si seguimos así, este gobierno va a dejar huella. Cuente conmigo.",
+    "Qué gusto saludarle. Traigo buenas noticias y más ganas que nunca."
+   ],
+   "molesto": [
+    "Le hablo con franqueza: en este gabinete no se escucha a nadie.",
+    "Vengo porque me citó. Pero sepa que hay cosas que me incomodan bastante.",
+    "Prefiero ir al grano: así no se puede trabajar.",
+    "Hago mi pega, pero cada semana me cuesta más defender lo que hace este gobierno.",
+    "No quiero insistir de más, pero mis advertencias siguen sin respuesta.",
+    "Se lo digo con respeto: mi paciencia tiene un límite.",
+    "Mi equipo pregunta para qué trabajamos si al final se decide en otra parte.",
+    "Si me necesita, aquí estoy. Pero no espere que aplauda."
+   ],
+   "preocupado": [
+    "Me preocupa cómo viene la semana; hay señales que no me gustan.",
+    "Le traigo más preguntas que respuestas. Esto puede complicarse.",
+    "Tengo un mal presentimiento. Prefiero que nos adelantemos.",
+    "Las cifras de mi área vienen raras. Quiero revisarlas antes de que estallen.",
+    "Me cuesta dormir con lo que está pasando. Necesitamos un plan.",
+    "Ojo con lo que viene, que no está el horno para bollos.",
+    "Mi equipo anda con los nervios de punta. Cualquier error ahora se paga caro.",
+    "Le pido que mire esto con atención: si se nos escapa, después no hay vuelta."
+   ]
+  },
+  "delegacion_bien": {
+   "neutral": [
+    "Listo: «{carta}» ya está en marcha.",
+    "Hecho. «{carta}» quedó andando y sin problemas.",
+    "Cumplimos con «{carta}». Le mando el informe en la tarde.",
+    "«{carta}» salió como estaba previsto.",
+    "Tarea cumplida con «{carta}». ¿Qué sigue?",
+    "Todo en orden con «{carta}». Mi equipo lo hizo bien.",
+    "«{carta}» está hecha. Seguimos con lo demás.",
+    "Sin sorpresas: «{carta}» ya corre."
+   ],
+   "contento": [
+    "¡Salió impecable! «{carta}» ya está funcionando.",
+    "Gracias por confiarme «{carta}». Le dije que no le iba a fallar.",
+    "«{carta}» quedó redonda. Mi equipo está feliz.",
+    "Esto es lo que me gusta hacer: «{carta}» ya es una realidad.",
+    "Misión cumplida con «{carta}». Cuando quiera, me pasa otra.",
+    "«{carta}» salió mejor de lo esperado. Vamos con todo.",
+    "Le cuento con orgullo: «{carta}» ya está en la calle.",
+    "Así da gusto: «{carta}» lista y con aplausos."
+   ],
+   "molesto": [
+    "Hice «{carta}», como me pidió. Ojalá esta vez se note.",
+    "«{carta}» está lista. Para la próxima, me gustaría opinar antes.",
+    "Cumplí con «{carta}». No me pida que lo celebre.",
+    "«{carta}» en marcha. Aunque usted sabe lo que pienso de cómo se decidió.",
+    "Ahí tiene «{carta}». Espero que ahora sí me escuche.",
+    "Hecho lo de «{carta}». Profesionalismo ante todo, aunque no esté de acuerdo.",
+    "«{carta}» quedó andando. Mi equipo trabajó el doble con lo poco que nos dieron.",
+    "Salió «{carta}». Lo hice por el país, no por esta forma de trabajar."
+   ],
+   "preocupado": [
+    "«{carta}» salió, pero quedaron cabos sueltos que quiero revisar.",
+    "Listo «{carta}». Le pido que estemos atentos a cómo reacciona la gente.",
+    "Se hizo «{carta}», aunque con el ambiente que hay, nada está asegurado.",
+    "«{carta}» en marcha. Ojalá el contexto no nos la eche abajo.",
+    "Cumplimos con «{carta}». Ahora toca cuidar que no se desarme.",
+    "«{carta}» quedó lista a tiempo. Con la tormenta que hay, eso ya es mucho.",
+    "Salió «{carta}», pero la inquietud no se me quita.",
+    "«{carta}» funcionando. Igual le pido un ojo encima las próximas semanas."
+   ]
+  },
+  "delegacion_mal": {
+   "neutral": [
+    "No pude sacar adelante «{carta}». Lo siento.",
+    "«{carta}» salió a medias. Asumo mi parte.",
+    "Se me complicó «{carta}». Ya estoy viendo qué falló.",
+    "«{carta}» no resultó como esperábamos. Le debo una explicación.",
+    "Tuvimos problemas con «{carta}». Mi equipo ya está corrigiendo.",
+    "Con «{carta}» nos fue mal. No hay excusas.",
+    "«{carta}» rindió menos de lo previsto. Aprendemos y seguimos.",
+    "Me enredé con «{carta}». Fue un error de mi equipo y mío."
+   ],
+   "contento": [
+    "Esta vez «{carta}» no salió, pero no voy a bajar los brazos.",
+    "Fallamos con «{carta}». Con la confianza que me tiene, lo vamos a corregir.",
+    "«{carta}» se nos cayó. Un tropiezo no cambia el buen momento del equipo.",
+    "Le fallé con «{carta}», y me duele. Deme otra oportunidad y verá.",
+    "«{carta}» no resultó, pero ya tengo un plan para enmendarlo.",
+    "Mala suerte con «{carta}». Mañana volvemos con más fuerza.",
+    "«{carta}» quedó coja. Lo asumo y lo arreglo, cuente con eso.",
+    "No todo sale: «{carta}» fue una lección. La próxima será distinta."
+   ],
+   "molesto": [
+    "«{carta}» no salió. Y con lo poco que me escuchan, no me sorprende.",
+    "Se cayó «{carta}». Le advertí que así no iba a funcionar.",
+    "«{carta}» fracasó. Revisemos también las decisiones de arriba, no solo las mías.",
+    "No resultó «{carta}». Sin respaldo, esto era previsible.",
+    "Lo de «{carta}» salió mal. Pero no me cargue a mí toda la cuenta.",
+    "«{carta}» se enredó. Quizás la próxima vez me consulte antes.",
+    "Fallamos con «{carta}». Con estas condiciones de trabajo, era cosa de tiempo.",
+    "«{carta}» no prosperó. Me la encargó tarde y sin recursos."
+   ],
+   "preocupado": [
+    "«{carta}» salió mal y temo que esto escale. Hay que actuar rápido.",
+    "Se nos cayó «{carta}». Me preocupa lo que va a decir la prensa.",
+    "«{carta}» no resultó. Si no lo contenemos, esto nos va a pasar la cuenta.",
+    "Tengo malas noticias: «{carta}» se complicó y no sé cuánto nos va a costar.",
+    "Lo de «{carta}» se nos fue de las manos. Necesito su apoyo.",
+    "«{carta}» quedó a medias y el ambiente está pesado. Cuidado con lo que viene.",
+    "Fallé con «{carta}». Me preocupa más el daño que el error.",
+    "«{carta}» salió torcida. Expliquémosla antes de que la expliquen otros."
+   ]
+  },
+  "consulta": {
+   "neutral": [
+    "Tengo un proyecto listo para mi cartera y necesito su decisión.",
+    "Le traigo una propuesta. Usted dirá si la aprobamos, la financiamos o esperamos.",
+    "Necesito que me diga qué hacemos con este proyecto. Mi equipo espera su señal.",
+    "Quería consultarle algo antes de moverme. Es importante para mi área.",
+    "Hay una decisión que me supera. Prefiero que la tome usted.",
+    "Le dejo esta carpeta. Si me da luz verde, partimos mañana.",
+    "Me gustaría su opinión sobre una iniciativa que venimos preparando.",
+    "Tengo una idea madura y quiero su respaldo antes de presentarla."
+   ],
+   "contento": [
+    "Vengo con un proyecto que me entusiasma de verdad. ¿Lo vemos?",
+    "Con lo bien que venimos, es el momento de dar un paso más. ¿Me acompaña?",
+    "Mi equipo armó algo muy bueno. Solo falta su firma.",
+    "Le traigo una propuesta con la que podemos lucirnos. ¿Qué me dice?",
+    "Tengo un proyecto listo y con viento a favor. Aprovechemos.",
+    "Sé que confía en mi trabajo. Esta propuesta lo va a confirmar.",
+    "Hay una oportunidad que no quiero dejar pasar. ¿La conversamos?",
+    "Tengo energía para algo grande. Le presento el proyecto."
+   ],
+   "molesto": [
+    "Le traigo otra propuesta. Ojalá esta vez no termine en un cajón.",
+    "Necesito una respuesta, no otra postergación.",
+    "Vengo a consultarle, aunque la última vez no sirvió de mucho.",
+    "Este proyecto lleva semanas esperando. Decida, por favor.",
+    "Le pido algo simple: que lo lea antes de decir que no.",
+    "Mi equipo ya no sabe qué contestar cuando preguntan por nuestros proyectos.",
+    "Si no me apoya en esto, dígamelo de frente.",
+    "Una vez más, le pido su decisión. Y espero que sea pronto."
+   ],
+   "preocupado": [
+    "Necesito su decisión ya: si esperamos, este problema crece.",
+    "Le traigo algo urgente. Con el escenario que tenemos, no podemos dudar.",
+    "Hay un tema en mi área que me quita el sueño. ¿Lo vemos ahora?",
+    "Esta propuesta puede evitarnos un dolor de cabeza mayor. Por favor, revísela.",
+    "No es el mejor momento, lo sé, pero esto no aguanta otra semana.",
+    "Si no actuamos ahora, después va a ser mucho más caro.",
+    "Le pido que me ayude a resolver esto antes de que se nos escape.",
+    "Tengo una alerta y una propuesta. Usted decide cuál escuchamos primero."
+   ]
+  },
+  "crisis": {
+   "neutral": [
+    "El gobierno está en crisis. Mi área sigue funcionando, pero hay que cerrar filas.",
+    "Con la crisis encima, propongo que nos concentremos en lo esencial.",
+    "Estamos en un momento difícil. Mi equipo está a disposición.",
+    "La crisis nos obliga a priorizar. Dígame qué es lo primero.",
+    "Cada semana de crisis nos cuesta. Busquemos una salida concreta.",
+    "Esto no se arregla con discursos. Necesitamos resultados rápidos.",
+    "Hay que salir de esta. Tengo un par de ideas si las quiere oír.",
+    "En crisis, el orden es lo primero. Mi cartera no va a fallar."
+   ],
+   "contento": [
+    "Aunque estemos en crisis, confío en que salimos. Ya lo hemos hecho antes.",
+    "La crisis aprieta, pero este equipo tiene cuero duro.",
+    "No todo es malo: la gente valora a quien da la cara. Hagámoslo.",
+    "Con la confianza que hay en este gabinete, la crisis es superable.",
+    "Calma: tengo un plan y ganas de sobra.",
+    "De las crisis también se sale con más fuerza. Pongámonos a trabajar.",
+    "Mi equipo está firme. Usted dígame dónde empujar.",
+    "Esto se pone difícil, pero tengo fe en lo que estamos haciendo."
+   ],
+   "molesto": [
+    "Esta crisis se veía venir. Lo advertí más de una vez.",
+    "Ahora todos corren, pero cuando avisé nadie me escuchó.",
+    "No me pida que apague incendios que otros encendieron.",
+    "La crisis tiene responsables, y no están precisamente en mi área.",
+    "Le ayudo a salir de esta, pero después conversamos en serio.",
+    "Si hubiéramos hecho caso a tiempo, no estaríamos así.",
+    "Sigo en mi puesto, pero la paciencia del equipo se está acabando.",
+    "Ojalá esta crisis sirva para que se escuche más al gabinete."
+   ],
+   "preocupado": [
+    "La crisis se está profundizando. Esto me tiene con el alma en un hilo.",
+    "No sé cuánto más aguantamos así. Hay que hacer algo ya.",
+    "Cada día de crisis es un golpe a la confianza. Me preocupa mucho.",
+    "La calle está tensa y los números no ayudan. Necesitamos una salida.",
+    "Si esto sigue, vamos a perder lo poco que hemos ganado.",
+    "Le pido una reunión de urgencia con el comité político.",
+    "Me preocupa que la crisis se coma todo lo que hemos construido.",
+    "Estamos al borde. Un paso en falso y no hay vuelta atrás."
+   ]
+  },
+  "sin_caja": {
+   "neutral": [
+    "La caja está en rojo. Cualquier gasto nuevo tiene que esperar.",
+    "Sin plata no hay proyectos. Hay que ordenar las cuentas primero.",
+    "Los números fiscales mandan: por ahora, prudencia.",
+    "Mi área puede esperar. Primero recuperemos la caja.",
+    "Propongo revisar gastos antes de comprometer más recursos.",
+    "Hacienda tiene razón esta vez: sin caja, hay que frenar.",
+    "Con el fisco así, cada peso cuenta. Prioricemos.",
+    "No es el momento de grandes anuncios. Ajustémonos."
+   ],
+   "contento": [
+    "La caja está baja, pero con creatividad se pueden hacer cosas sin gastar.",
+    "Sin plata, más ingenio. Mi equipo ya tiene ideas.",
+    "Las cuentas aprietan, pero confío en que repunten pronto.",
+    "Podemos avanzar con gestión, que no cuesta nada. Déjemelo a mí.",
+    "La caja vacía no nos va a detener. Trabajemos con lo que hay.",
+    "Me gusta el desafío: hacer más con menos.",
+    "Ajustemos el cinturón con buena cara. Esto pasa.",
+    "Hay formas de avanzar sin gastar. Le propongo un par."
+   ],
+   "molesto": [
+    "Nos quedamos sin caja y ahora todos miran a mi área para recortar.",
+    "Le advertí que este ritmo de gasto no era sostenible.",
+    "Sin plata y sin respaldo: así me pide resultados.",
+    "Los recortes siempre caen en los mismos. Esta vez no voy a guardar silencio.",
+    "Se gastó a manos llenas y ahora nos piden milagros.",
+    "Si hubieran escuchado a tiempo, la caja no estaría así.",
+    "No voy a cargar con los errores de otros en las cuentas.",
+    "La caja vacía tiene nombre y apellido. No es el mío."
+   ],
+   "preocupado": [
+    "La caja está bajo la zona crítica. Cada semana así nos cuesta aprobación.",
+    "Me preocupan las cuentas: si no hacemos algo, vamos a tener que pedir prestado.",
+    "Sin caja no hay margen para emergencias. Eso me quita el sueño.",
+    "Los números fiscales están en rojo. Necesitamos ingresos o recortes, ya.",
+    "Si llega una crisis con la caja así, no vamos a tener cómo responder.",
+    "Le pido que revisemos impuestos, subsidios y empresas. Algo hay que mover.",
+    "La caja no aguanta más gasto. Frenemos antes de chocar.",
+    "Hago números toda la noche y no cuadran."
+   ]
+  },
+  "ley_aprobada": {
+   "neutral": [
+    "Se aprobó «{ley}». Buen trabajo de todos.",
+    "«{ley}» ya es ley. Ahora viene lo difícil: implementarla.",
+    "Pasó «{ley}». Le preparo el calendario de puesta en marcha.",
+    "«{ley}» salió del Congreso. Cumplimos.",
+    "Tenemos ley: «{ley}». Mi equipo ya trabaja en el reglamento.",
+    "Aprobada «{ley}». Un paso más en el programa.",
+    "«{ley}» superó la votación. Toca contarla bien.",
+    "Se despachó «{ley}». Sigamos con la agenda."
+   ],
+   "contento": [
+    "¡Se aprobó «{ley}»! Esto es lo que vinimos a hacer.",
+    "«{ley}» ya es ley y no puedo estar más feliz.",
+    "¡Lo logramos! «{ley}» pasó, y con votos de sobra.",
+    "Gracias por empujar «{ley}». Este triunfo es de todo el equipo.",
+    "«{ley}» aprobada. Hoy celebramos; mañana, a trabajar.",
+    "Valió cada reunión: «{ley}» ya es una realidad.",
+    "Con «{ley}» aprobada, mi área entra en otra etapa. Vamos con todo.",
+    "Qué alegría: «{ley}» salió del Congreso. La gente lo va a notar."
+   ],
+   "molesto": [
+    "Se aprobó «{ley}», pero no gracias a cómo se manejó el gabinete.",
+    "«{ley}» pasó, aunque costó más de lo necesario.",
+    "Bien por «{ley}». Ojalá ahora se reconozca a quienes la sacaron adelante.",
+    "Ya es ley «{ley}». Sacarla adelante costó más dentro del gobierno que en el Congreso.",
+    "«{ley}» aprobada. No crea que se me olvidan las trabas del camino.",
+    "Salió «{ley}». Mi equipo hizo el trabajo pesado, para que conste.",
+    "Se aprobó «{ley}», a pesar de todo.",
+    "«{ley}» es ley. Ahora espero un poco más de respaldo para lo que viene."
+   ],
+   "preocupado": [
+    "Se aprobó «{ley}», pero implementarla con estas condiciones me preocupa.",
+    "«{ley}» pasó. Ahora el riesgo es que se quede en el papel.",
+    "Tenemos «{ley}», pero la caja y el ambiente no ayudan a aplicarla.",
+    "Aprobada «{ley}». Me preocupa que la oposición la lleve al Tribunal Constitucional.",
+    "«{ley}» salió, pero no puedo celebrar con lo que está pasando.",
+    "Ya es ley «{ley}». Hay que cuidar que no se desarme en la implementación.",
+    "«{ley}» aprobada. Ojalá alcance el tiempo para que dé frutos.",
+    "Pasó «{ley}». Mi preocupación ahora es cómo la financiamos."
+   ]
+  },
+  "ley_rechazada": {
+   "neutral": [
+    "Se cayó «{ley}» en el Congreso. Habrá que reformularla.",
+    "«{ley}» no pasó. Revisemos qué votos nos faltaron.",
+    "Perdimos la votación de «{ley}». No es el fin del mundo.",
+    "El Congreso rechazó «{ley}». Mi equipo ya analiza los motivos.",
+    "«{ley}» no prosperó. Toca negociar mejor la próxima vez.",
+    "Rechazada «{ley}». Podemos reingresarla con cambios.",
+    "No salió «{ley}». Aprendamos de esta derrota.",
+    "Se cayó «{ley}». Hay que contar los votos antes de votar."
+   ],
+   "contento": [
+    "Se cayó «{ley}», pero el equipo está firme. La volvemos a presentar.",
+    "Perdimos «{ley}», pero ganamos aliados en el camino.",
+    "«{ley}» no pasó esta vez. Con el ánimo que tenemos, la sacamos después.",
+    "Una derrota con «{ley}» no nos va a frenar.",
+    "Rechazaron «{ley}», pero la gente sabe quién la empujó.",
+    "Calma: «{ley}» vuelve, y con más fuerza.",
+    "No salió «{ley}», pero el debate nos dejó bien parados.",
+    "Se cayó «{ley}». Ya tengo en mente cómo destrabarla."
+   ],
+   "molesto": [
+    "Se cayó «{ley}». Le pedí más apoyo y no llegó.",
+    "«{ley}» se perdió por falta de conducción política.",
+    "Rechazaron «{ley}». Ahora pregúntese por qué.",
+    "Otra vez el Congreso nos tumba «{ley}». No fue por falta de trabajo de mi equipo.",
+    "«{ley}» se cayó y me toca dar la cara sin respaldo.",
+    "Si hubiéramos negociado a tiempo, «{ley}» habría pasado.",
+    "Se perdió «{ley}». No me pida que finja que no me importa.",
+    "Rechazada «{ley}». Lo vi venir y lo dije."
+   ],
+   "preocupado": [
+    "Se cayó «{ley}». Me preocupa el mensaje que eso da.",
+    "Perder «{ley}» nos deja en una posición complicada.",
+    "Rechazaron «{ley}» y la oposición huele sangre.",
+    "«{ley}» no pasó. Si seguimos así, el programa se nos desarma.",
+    "Se cayó «{ley}». Tenemos que reordenar la agenda antes de que sea tarde.",
+    "El rechazo de «{ley}» me inquieta: perdimos votos que creíamos seguros.",
+    "«{ley}» se perdió. ¿Qué le decimos ahora a la gente?",
+    "Rechazada «{ley}». Esto puede arrastrar otras leyes que vienen."
+   ]
+  }
+ },
+ "rasgo": {
+  "leal": [
+   "Usted sabe que conmigo puede contar, en las buenas y en las malas.",
+   "Mi lealtad no se negocia. Estoy aquí por usted y por el programa.",
+   "Puede que no siempre esté de acuerdo, pero nunca le voy a dar la espalda.",
+   "Lo que se conversa en este despacho, se queda en este despacho.",
+   "Si hay que poner la cara por el gobierno, la pongo.",
+   "Me comprometí con este proyecto y lo voy a cumplir hasta el final."
+  ],
+  "ambicioso": [
+   "Mi área se me hace chica. Podría aportar mucho más en otro lado.",
+   "No vine a calentar el asiento. Quiero dejar mi marca.",
+   "Algún día me gustaría tener más responsabilidades. Se lo digo con franqueza.",
+   "Los cargos son prestados, pero la trayectoria es de uno.",
+   "Si me da más espacio, le prometo resultados que se van a notar.",
+   "La política premia a quien se atreve. Y yo me atrevo."
+  ],
+  "tecnico": [
+   "Antes de opinar, prefiero mirar los datos.",
+   "Una buena política pública se mide, no se anuncia.",
+   "Le traje los números, no las encuestas. Son más confiables.",
+   "Esto tiene solución técnica, si la política nos deja trabajar.",
+   "Mi recomendación sale de la evidencia, no de lo que suena bien.",
+   "Primero el diagnóstico, después el anuncio. En ese orden."
+  ],
+  "polemico": [
+   "A mí no me gusta morderme la lengua, y la prensa lo sabe.",
+   "Si hay que decir algo incómodo, alguien lo tiene que decir.",
+   "Ya sé que mi última entrevista dio que hablar. No me arrepiento.",
+   "Lo políticamente correcto aburre. La gente agradece la franqueza.",
+   "Me critican por hablar fuerte, pero así me escuchan.",
+   "Prefiero un titular incómodo que un silencio cómplice."
+  ],
+  "conciliador": [
+   "Siempre hay un punto de encuentro. Solo hay que buscarlo con paciencia.",
+   "Hablé con la oposición: hay más disposición de lo que parece.",
+   "Los acuerdos amplios duran más que las victorias estrechas.",
+   "Bajemos el tono. Así ganamos todos.",
+   "Mi trabajo es tender puentes, incluso con quien no quiere cruzarlos.",
+   "Una buena conversación evita una mala votación."
+  ],
+  "filtrador": [
+   "Me enteré de algo que todavía no sale en la prensa. Le conviene saberlo.",
+   "En los pasillos se dicen muchas cosas. Yo solo las escucho.",
+   "Tengo buenos contactos en los medios. Pueden servir, si se usan con cuidado.",
+   "Las paredes de La Moneda son delgadas, ¿sabía?",
+   "Hay periodistas que me llaman antes que a la vocería.",
+   "Digamos que tengo mis fuentes. Y ellas me tienen a mí."
+  ]
+ },
+ "memoria": {
+  "veto": [
+   "Todavía recuerdo cuando vetó «{ref}». No fue fácil de digerir.",
+   "No olvido el veto a «{ref}». Mi equipo había puesto todo en esa ley.",
+   "Desde que vetó «{ref}», me cuesta creer en las promesas de este gobierno.",
+   "El veto a «{ref}» todavía duele en mi equipo.",
+   "Usted vetó «{ref}». Lo acepté, pero no lo comparto."
+  ],
+  "promulgo": [
+   "Le agradezco que promulgara «{ref}». Mi gente lo valoró.",
+   "Cuando promulgó «{ref}» sentí que me escuchaba.",
+   "«{ref}» se promulgó con su firma. Eso no se olvida.",
+   "Promulgar «{ref}» fue una buena señal para mi área.",
+   "Recuerdo bien que no vetó «{ref}». Gracias por eso."
+  ],
+  "ley_aprobada": [
+   "Todavía me acuerdo de la votación de «{ref}». Qué día.",
+   "Desde que aprobamos «{ref}», mi equipo trabaja con otro ánimo.",
+   "«{ref}» fue un triunfo de los dos. No lo olvido.",
+   "Gracias a su apoyo salió «{ref}». Eso cuenta.",
+   "Cada vez que veo los efectos de «{ref}», me acuerdo de por qué estoy aquí."
+  ],
+  "ley_rechazada": [
+   "Todavía me pesa que se cayera «{ref}».",
+   "No olvido cómo perdimos «{ref}» en el Congreso.",
+   "Lo de «{ref}» me dejó una lección: sin votos amarrados, no se vota.",
+   "La derrota de «{ref}» sigue rondando en mi equipo.",
+   "Recuerdo «{ref}». Merecía otro final."
+  ],
+  "carta": [
+   "Me gustó que impulsara «{ref}». Era una deuda de mi área.",
+   "Cuando jugó «{ref}» se notó en terreno.",
+   "«{ref}» fue una buena decisión. Mi equipo la sintió como propia.",
+   "Desde «{ref}», la gente de mi sector nos mira distinto.",
+   "Le agradezco «{ref}». Era lo que estábamos esperando."
+  ],
+  "delegacion": [
+   "Usted me confió «{ref}» y cumplí. Eso no se olvida.",
+   "Desde que me encargó «{ref}», siento que confía en mi trabajo.",
+   "«{ref}» salió bien porque me dejó trabajar.",
+   "Me acuerdo de «{ref}». Fue un gusto sacarla adelante.",
+   "Me encargó «{ref}» y salió bien. Cuando quiera, otra."
+  ],
+  "delegacion_fallida": [
+   "Todavía me pesa lo de «{ref}». Quiero revancha.",
+   "No olvido que le fallé con «{ref}».",
+   "Lo de «{ref}» me enseñó a no prometer de más.",
+   "Después de «{ref}», entiendo si duda de mí.",
+   "«{ref}» fue mi peor semana en el cargo."
+  ],
+  "consejo_aceptado": [
+   "Usted aprobó mi proyecto cuando nadie más creía. Se lo agradezco.",
+   "Desde que me dio luz verde, mi equipo trabaja con otra energía.",
+   "Recuerdo que me escuchó en la consulta. Eso vale mucho.",
+   "Aprobó lo que le propuse. Le voy a responder con resultados.",
+   "No olvido que confió en mi propuesta para el {ref}."
+  ],
+  "presupuesto": [
+   "Gracias a los recursos que me dio, mi área está avanzando.",
+   "Recuerdo cuando me dio presupuesto extra. Lo estamos aprovechando.",
+   "Ese presupuesto marcó la diferencia en el {ref}.",
+   "Usted puso plata donde estaba mi proyecto. Eso dice más que mil discursos.",
+   "Con los fondos que me asignó, cumplimos varias metas."
+  ],
+  "consejo_ignorado": [
+   "Todavía recuerdo cuando dejó mi proyecto en un cajón.",
+   "Le propuse algo y prefirió posponerlo. No lo olvido.",
+   "Mi consulta quedó sin respuesta. Desde entonces, cuesta motivar al equipo.",
+   "Recuerdo que ignoró mi consejo. El tiempo dirá quién tenía razón.",
+   "Cuando pospuso mi propuesta, entendí cuál era mi lugar en este gabinete."
+  ],
+  "escandalo": [
+   "Sé que lo que pasó en el {ref} le trajo problemas. No volverá a ocurrir.",
+   "Todavía me avergüenza el escándalo. Estoy trabajando para enmendarlo.",
+   "El escándalo me dejó una marca. Sigo aquí para repararlo.",
+   "Desde el escándalo, cuido cada palabra y cada firma.",
+   "Lo que pasó me enseñó que en este cargo no hay errores pequeños."
+  ],
+  "aliado_despedido": [
+   "Todavía recuerdo cuando sacó a «{ref}» del gabinete. Era alguien a quien respetaba.",
+   "La salida de «{ref}» me dolió. Pensábamos parecido.",
+   "Desde que despidió a «{ref}», me pregunto si me toca después.",
+   "No olvido la salida de «{ref}». Fue una mala señal para muchos.",
+   "«{ref}» merecía otro trato. Se lo digo con franqueza."
+  ],
+  "promesa": [
+   "Cumplir «{ref}» fue un orgullo para mi equipo.",
+   "Cuando cumplimos la promesa de «{ref}», sentí que valía la pena.",
+   "La gente recuerda que prometimos «{ref}» y cumplimos.",
+   "«{ref}» era una promesa de campaña y la sacamos. No es poco.",
+   "Recuerdo el día en que cumplimos «{ref}». Así se gobierna."
+  ],
+  "respaldo": [
+   "Usted me respaldó cuando todos pedían mi salida. Nunca lo voy a olvidar.",
+   "Le debo una: me sostuvo en el peor momento.",
+   "Cuando estalló el escándalo, usted no me soltó la mano.",
+   "Su respaldo en aquella crisis me cambió la forma de ver este gobierno.",
+   "Recuerdo quién estuvo conmigo cuando llovía. Usted estuvo."
+  ],
+  "abandono": [
+   "No olvido que me pidió la renuncia en el peor momento.",
+   "Cuando más lo necesitaba, me dejó caer.",
+   "Usted eligió soltarme. Lo entiendo, pero no lo olvido.",
+   "Recuerdo bien quién me dio la espalda.",
+   "Me sacrificó para calmar a la prensa. Así es la política, supongo."
+  ],
+  "ascenso": [
+   "Gracias por darme más protagonismo. No lo voy a desaprovechar.",
+   "Desde que me dio más espacio, siento que puedo aportar de verdad.",
+   "Recuerdo cuando me puso al frente. Fue un voto de confianza enorme.",
+   "Ese gesto de darme más peso en el gobierno lo tengo presente.",
+   "Me dio una oportunidad grande y la estoy aprovechando."
+  ],
+  "frenado": [
+   "Recuerdo cuando me pidió paciencia. Todavía la estoy ejerciendo.",
+   "Me dijo que esperara mi turno. Sigo esperando.",
+   "No olvido que frenó mis aspiraciones.",
+   "Me pidió paciencia, y la tengo. Pero no es infinita.",
+   "Cuando me cerró la puerta, entendí que tenía que buscar mi propio camino."
+  ],
+  "retenido": [
+   "Usted me pidió que me quedara cuando estaba por irme. Eso pesa.",
+   "No me fui porque usted me lo pidió. No me haga arrepentirme.",
+   "Recuerdo cuando rechazó mi renuncia. Decidí darle otra oportunidad.",
+   "Me convenció de quedarme. Ahora quiero que valga la pena.",
+   "Sigo aquí porque usted insistió. Eso cuenta."
+  ],
+  "encarado": [
+   "Recuerdo la conversación que tuvimos a puertas cerradas. Fue dura, pero justa.",
+   "Me encaró de frente. Pocos lo hacen. Lo respeto.",
+   "Desde aquella conversación, mido mejor mis pasos.",
+   "No me gustó que me pusiera contra la pared, pero aprendí.",
+   "Usted me habló claro. Yo también quiero hablarle claro."
+  ],
+  "perdonado": [
+   "Usted me dio una segunda oportunidad. No la voy a desperdiciar.",
+   "Recuerdo cuando aceptó mis disculpas. Eso me devolvió las ganas.",
+   "Me perdonó cuando no tenía por qué. Gracias.",
+   "Desde que hicimos las paces, trabajo con otra disposición.",
+   "Volvimos a confiar. Eso no lo voy a romper."
+  ],
+  "distancia": [
+   "Desde aquello, siento que nos tratamos con distancia.",
+   "Usted prefirió no hablar del tema. Yo tampoco lo he olvidado.",
+   "Recuerdo su silencio. A veces dice más que las palabras.",
+   "Mantuvo la distancia, y lo noto en cada reunión.",
+   "Nuestra relación no volvió a ser la misma."
+  ],
+  "agenda_a_favor": [
+   "Me gustó que impulsara «{ref}». Es lo que veníamos pidiendo.",
+   "Con «{ref}» demostró que nos escucha.",
+   "«{ref}» fue una buena señal para los míos.",
+   "Recuerdo «{ref}». Ahí sí estuvimos del mismo lado.",
+   "Lo de «{ref}» se agradece. Que no sea la única vez."
+  ],
+  "agenda_en_contra": [
+   "Todavía recuerdo «{ref}». Fue un golpe para los míos.",
+   "Con «{ref}» se olvidó de quienes lo apoyamos.",
+   "No olvido «{ref}». Ahí nos dio la espalda.",
+   "«{ref}» fue exactamente lo contrario de lo que pedimos.",
+   "Recuerdo «{ref}» cada vez que me pide apoyo."
+  ],
+  "nombramiento": [
+   "Recuerdo cuando me llamó para asumir en «{ref}». No lo voy a defraudar.",
+   "Usted me eligió en plena crisis. Eso no se olvida.",
+   "Llegué a «{ref}» por su decisión y aquí sigo, trabajando.",
+   "No me olvido de quién confió en mí cuando el gobierno estaba contra las cuerdas."
+  ],
+  "charla_reconocer": [
+   "Todavía me acuerdo de cuando me agradeció el trabajo. Se nota cuando alguien mira.",
+   "Me quedó grabado el reconocimiento de la otra vez.",
+   "Usted me dijo que íbamos bien. Me lo tomé en serio.",
+   "No es común que en este cargo le den las gracias a uno. Usted lo hizo."
+  ],
+  "charla_exigir": [
+   "La última vez me apretó harto. Tomé nota.",
+   "Usted me pidió más, y le traje más. Ahora le pido yo.",
+   "Me acuerdo de la exigencia de la otra vez. No se me olvida.",
+   "Me exigió resultados. Aquí van, aunque costaron."
+  ],
+  "charla_escuchar": [
+   "La otra vez me escuchó, y eso cambió el ánimo de mi equipo.",
+   "Gracias por la conversación de la otra semana. Me hizo bien.",
+   "Me acuerdo de que me escuchó cuando nadie más lo hacía.",
+   "Desde que conversamos, mi equipo trabaja con otra cara."
+  ],
+  "presupuesto_alza": [
+   "En la Ley de Presupuestos subió la partida de {ref}. Eso se nota en terreno.",
+   "Usted defendió más recursos para {ref} frente a Hacienda. Lo tengo presente.",
+   "Con el alza de {ref} este año podemos cumplir lo que prometimos.",
+   "No todos los ministros consiguen más presupuesto. Gracias por confiar en {ref}."
+  ],
+  "presupuesto_recorte": [
+   "Todavía me duele el recorte a {ref} en la Ley de Presupuestos.",
+   "Con menos plata para {ref} me pide los mismos resultados. No es justo.",
+   "El recorte a {ref} lo voy a tener que explicar yo en las regiones.",
+   "Le aviso: con este presupuesto, {ref} no llega a fin de año."
+  ],
+  "marco_excedido": [
+   "Le advertí que el reparto se pasaba del marco fiscal. Ahora hay que pagarlo.",
+   "Firmé un presupuesto sobre el marco que no recomendé. Que quede claro.",
+   "Cada punto sobre el marco es deuda que alguien va a pagar después.",
+   "El Consejo Fiscal ya preguntó por qué nos pasamos del marco."
+  ],
+  "crisis_bien": [
+   "En la emergencia de {ref} usted me respaldó en la decisión correcta.",
+   "Lo que hicimos en las primeras horas de {ref} salvó vidas. No lo olvido.",
+   "En {ref} trabajamos como equipo. Así se gobierna.",
+   "Cuando vino {ref}, usted no dudó. Eso me dio confianza."
+  ],
+  "crisis_mal": [
+   "En {ref} me tocó dar la cara por una decisión que no compartía.",
+   "Todavía pienso en las primeras horas de {ref}. Llegamos tarde.",
+   "Lo de {ref} nos dejó mal parados. Espero que hayamos aprendido.",
+   "En {ref} se decidió sin escucharnos, y se notó."
+  ]
+ },
+ "arcos": {
+  "renuncia": {
+   "nombre": "la renuncia",
+   "titulo": [
+    "{nombre} presenta su renuncia",
+    "{nombre} deja una carta de renuncia en su escritorio",
+    "Renuncia en el gabinete: {nombre}"
+   ],
+   "descripcion": [
+    "Su lealtad tocó fondo y pide dejar el cargo ({cargo}). Si aceptas, asume el mejor candidato disponible; pedirle que se quede cuesta capital político.",
+    "Después de semanas de roces, {nombre} quiere irse. Aceptar abre el cargo al mejor candidato disponible; retenerle exige un gesto caro en capital.",
+    "{nombre} ya no se siente parte del gobierno y presenta su renuncia. Puedes aceptarla o jugarte por retenerle."
+   ],
+   "linea": [
+    "No puedo seguir defendiendo decisiones que no comparto.",
+    "Me voy con la frente en alto. Usted sabrá por qué.",
+    "Le agradezco la oportunidad, pero mi ciclo aquí terminó.",
+    "Ya no tengo nada que aportar si no me escuchan."
+   ],
+   "opciones": {
+    "aceptar": "Aceptar la renuncia",
+    "retener": "Pedirle que se quede"
+   }
+  },
+  "escandalo": {
+   "nombre": "el escándalo",
+   "titulo": [
+    "Escándalo en el {cargo}",
+    "{nombre}, en el centro de un escándalo",
+    "La prensa apunta a {nombre}"
+   ],
+   "descripcion": [
+    "La prensa revela irregularidades en el entorno de {nombre}. La oposición pide su salida y todos esperan tu reacción.",
+    "Un reportaje compromete al equipo de {nombre} en el {cargo}. Respaldarle cuesta aprobación ahora; pedirle la renuncia calma la tormenta pero deja heridas en el gabinete.",
+    "Estalla un escándalo en torno a {nombre}. Tu silencio también es una respuesta."
+   ],
+   "linea": [
+    "Le juro que no sabía nada. Deme la oportunidad de aclararlo.",
+    "Esto es un montaje, pero entiendo que daña al gobierno.",
+    "Cometí un error y quiero repararlo.",
+    "Haré lo que usted decida. Solo le pido que me escuche primero."
+   ],
+   "opciones": {
+    "respaldar": "Darle tu respaldo en público",
+    "renuncia": "Pedirle la renuncia",
+    "silencio": "Guardar silencio"
+   }
+  },
+  "traicion": {
+   "nombre": "la filtración",
+   "titulo": [
+    "Filtración desde el gabinete",
+    "{nombre} habla de más con la prensa",
+    "Alguien del gobierno filtra una reunión"
+   ],
+   "descripcion": [
+    "Una conversación reservada del comité político apareció en la prensa, y todo apunta a {nombre}. Su lealtad está en el suelo y su ambición, intacta.",
+    "{nombre} entregó a la prensa detalles de una discusión interna. El daño ya está hecho; queda decidir qué haces con quien filtró.",
+    "Los diarios publican lo que se habló a puertas cerradas. Las fuentes señalan a {nombre}."
+   ],
+   "titulo_otro": [
+    "{nombre} se acerca a la oposición",
+    "{nombre} rompe con el gobierno",
+    "{nombre} cambia de vereda"
+   ],
+   "descripcion_otro": [
+    "{nombre} se reunió con la oposición y ya no oculta su distancia con el gobierno. Sus críticas llegan a la prensa.",
+    "Después de varios desencuentros, {nombre} se suma a las críticas de la oposición. Puedes buscarle para conversar o dejarle ir.",
+    "{nombre} anuncia que ya no apoya al gobierno y lo dice en todos los medios."
+   ],
+   "linea": [
+    "Yo solo dije lo que otros piensan y no se atreven a decir.",
+    "Si me hubieran escuchado adentro, no tendría que hablar afuera.",
+    "No me arrepiento. La gente tiene derecho a saber.",
+    "Cada quien cuida su futuro. Yo cuido el mío."
+   ],
+   "opciones": {
+    "encarar": "Hablarle a puertas cerradas",
+    "remover": "Pedirle que deje el cargo",
+    "ignorar": "Dejar pasar la filtración"
+   }
+  },
+  "reconciliacion": {
+   "nombre": "la reconciliación",
+   "titulo": [
+    "{nombre} pide una conversación",
+    "{nombre} quiere dar vuelta la página",
+    "Una tregua con {nombre}"
+   ],
+   "descripcion": [
+    "Después de lo que pasó, {nombre} reconoce que las cosas mejoraron y quiere empezar de nuevo contigo.",
+    "Las heridas sanaron más rápido de lo esperado. {nombre} viene a ofrecer una tregua.",
+    "{nombre} siente que la relación volvió a buen puerto y quiere dejarlo claro."
+   ],
+   "linea": [
+    "Creo que los dos aprendimos algo. ¿Partimos de nuevo?",
+    "Le debo una disculpa, y quizás usted a mí también.",
+    "Lo pasado, pisado. Tenemos un gobierno que sacar adelante.",
+    "Prefiero que seamos aliados antes que un mal recuerdo."
+   ],
+   "opciones": {
+    "perdonar": "Aceptar sus disculpas",
+    "distancia": "Mantener la distancia"
+   }
+  },
+  "ascenso": {
+   "nombre": "el ascenso",
+   "titulo": [
+    "{nombre} pide más protagonismo",
+    "{nombre} quiere liderar más",
+    "Una figura que crece en el gabinete"
+   ],
+   "descripcion": [
+    "Con varios éxitos a cuestas, {nombre} quiere más peso en el gobierno. Dárselo cuesta capital y trae una carta de su área al tope del mazo; frenarle alimenta su ambición.",
+    "{nombre} ({cargo}) viene de buenas semanas y pide liderar la agenda de su sector. ¿Le abres espacio?",
+    "Los resultados de {nombre} se notan y su ambición también. Te pide la primera línea en su tema."
+   ],
+   "linea": [
+    "Creo que me he ganado un lugar en la primera línea.",
+    "Tengo más para dar. Déjeme demostrarlo.",
+    "Si me da la vocería de este tema, le garantizo resultados.",
+    "Mi área ya da frutos. Es hora de ir por más."
+   ],
+   "opciones": {
+    "protagonismo": "Darle más protagonismo",
+    "paciencia": "Pedirle paciencia"
+   }
+  }
+ },
+ "grupos": {
+  "oposicion": {
+   "neutral": [
+    "Aquí estamos, fiscalizando. Es nuestro trabajo.",
+    "Le reconozco que algunas cosas van bien. Otras, ni hablar.",
+    "Nuestra puerta está abierta, si trae una propuesta seria."
+   ],
+   "contento": [
+    "Esta semana nos dio más de un argumento. Gracias.",
+    "La gente empieza a ver lo que venimos diciendo.",
+    "Cuando el gobierno tropieza, nosotros crecemos."
+   ],
+   "molesto": [
+    "Su gobierno no escucha a nadie. Y lo vamos a decir fuerte.",
+    "No cuente con nuestros votos si sigue por este camino.",
+    "Lo que hizo esta semana no tiene defensa."
+   ],
+   "preocupado": [
+    "El país no aguanta más improvisación.",
+    "Me preocupa hacia dónde nos lleva este gobierno.",
+    "Hay que cuidar las instituciones, y usted no está ayudando."
+   ]
+  },
+  "prensa": {
+   "neutral": [
+    "¿Tiene un minuto para una pregunta?",
+    "Mis lectores quieren saber qué viene ahora.",
+    "La conferencia de hoy dejó dudas. ¿Las aclaramos?"
+   ],
+   "contento": [
+    "Esta semana hubo noticias de sobra. Gracias por eso.",
+    "Su gobierno siempre da para un buen titular.",
+    "La gente está leyendo de política como nunca."
+   ],
+   "molesto": [
+    "Se nos negó información otra vez. Eso también es noticia.",
+    "La vocería no contesta. Publicaremos igual.",
+    "Gobernar sin dar explicaciones no es buena idea."
+   ],
+   "preocupado": [
+    "Hay rumores fuertes en los pasillos. ¿Algún comentario?",
+    "Las fuentes hablan de problemas en el gabinete.",
+    "Esto huele a crisis. ¿Lo confirma?"
+   ]
+  },
+  "sindicatos": {
+   "neutral": [
+    "Los trabajadores están atentos a lo que haga el gobierno.",
+    "Queremos una mesa de diálogo, no anuncios.",
+    "Traemos el petitorio de siempre. Ojalá esta vez se lea."
+   ],
+   "contento": [
+    "Lo de esta semana fue un paso en la dirección correcta.",
+    "Nuestras bases valoran que nos escuchen.",
+    "Así sí se puede conversar."
+   ],
+   "molesto": [
+    "Si no hay respuestas, la calle va a hablar.",
+    "Otra vez los trabajadores pagan la cuenta.",
+    "Estamos evaluando movilizaciones."
+   ],
+   "preocupado": [
+    "Los empleos están en riesgo y nadie responde.",
+    "Las familias no llegan a fin de mes.",
+    "Nos preocupa que el ajuste caiga sobre los de siempre."
+   ]
+  },
+  "empresarios": {
+   "neutral": [
+    "Seguimos invirtiendo, pero mirando con atención.",
+    "Lo que necesitamos son reglas claras.",
+    "La economía agradece las señales de estabilidad."
+   ],
+   "contento": [
+    "Hay buenas señales para invertir. Se agradece.",
+    "Así se genera confianza.",
+    "Vemos un clima más favorable para emprender."
+   ],
+   "molesto": [
+    "Con estas reglas, cuesta invertir en Chile.",
+    "La incertidumbre sale cara.",
+    "Nos sentimos fuera de la conversación."
+   ],
+   "preocupado": [
+    "Los indicadores no son buenos. Hay que actuar.",
+    "La inversión está en pausa hasta que se aclare el panorama.",
+    "Nos preocupa la caja fiscal y lo que viene."
+   ]
+  },
+  "alcaldes": {
+   "neutral": [
+    "Mi comuna necesita más recursos y menos trámites.",
+    "Desde el territorio las cosas se ven distintas.",
+    "Los vecinos preguntan por las obras prometidas."
+   ],
+   "contento": [
+    "Las obras se están notando en los barrios. Gracias.",
+    "Por fin llegan recursos a regiones.",
+    "En mi comuna se habla bien del gobierno."
+   ],
+   "molesto": [
+    "Santiago decide y las comunas pagan.",
+    "Las promesas a regiones siguen en el papel.",
+    "No me pida apoyo si no mira a mi comuna."
+   ],
+   "preocupado": [
+    "La seguridad en los barrios es mi principal preocupación.",
+    "Las listas de espera en mi comuna no paran de crecer.",
+    "Si no llegan los recursos, no podemos responder."
+   ]
+  },
+  "partido": {
+   "neutral": [
+    "El partido está con usted, pero pide más participación.",
+    "Las bases quieren saber cuál es el plan para la próxima elección.",
+    "La directiva se reúne esta semana. ¿Algún mensaje?"
+   ],
+   "contento": [
+    "La militancia está motivada. Buenas semanas para el partido.",
+    "Se nota el trabajo del gobierno en terreno.",
+    "El partido está orgulloso de lo que estamos logrando."
+   ],
+   "molesto": [
+    "Las bases sienten que el gobierno se olvidó del partido.",
+    "Nos piden votos pero no nos consultan.",
+    "Hay malestar en la directiva. Mejor que lo sepa por mí."
+   ],
+   "preocupado": [
+    "Las encuestas inquietan a la militancia.",
+    "Si seguimos así, la próxima elección será cuesta arriba.",
+    "Hay voces que piden un cambio de rumbo."
+   ]
+  },
+  "asesores": {
+   "neutral": [
+    "Le preparé un resumen con lo esencial.",
+    "Revisé su agenda: hay espacio para lo importante.",
+    "Tengo un par de sugerencias para esta semana."
+   ],
+   "contento": [
+    "Vamos bien. Mis recomendaciones están dando resultado.",
+    "Da gusto asesorar a alguien que escucha.",
+    "Esta semana fue de las buenas."
+   ],
+   "molesto": [
+    "Le recomendé otra cosa, pero usted decide.",
+    "Si no me va a escuchar, quizás no me necesita.",
+    "Mis informes se acumulan sin leer."
+   ],
+   "preocupado": [
+    "Veo riesgos que no estamos mirando.",
+    "Mi recomendación es actuar antes de que sea tarde.",
+    "Los datos de esta semana no me gustan."
+   ]
+  },
+  "coalicion": {
+   "neutral": [
+    "La directiva quiere saber qué viene para su área.",
+    "El partido cumple, pero pide que se cumpla con él.",
+    "Traigo la lista de lo que la bancada necesita esta semana."
+   ],
+   "contento": [
+    "La coalición está firme. Se nota cuando se escucha a todos.",
+    "El partido respalda la agenda: buen momento para votar.",
+    "Así se gobierna en coalición, Presidente."
+   ],
+   "molesto": [
+    "Nos piden votos y no nos dan espacio. Eso tiene un límite.",
+    "Si el gobierno sigue decidiendo solo, la directiva revisará el pacto.",
+    "El partido no es un buzón: queremos participar."
+   ],
+   "preocupado": [
+    "La militancia pregunta si seguimos en el gobierno.",
+    "Las encuestas asustan a mis parlamentarios.",
+    "Necesito algo que mostrar a mis bases."
+   ]
+  },
+  "entorno": {
+   "neutral": [
+    "Pasaba por aquí y quise saludar.",
+    "Tanto tiempo. Usted sigue igual, pero con más canas.",
+    "¿Se acuerda de cuando empezamos?"
+   ],
+   "contento": [
+    "Estoy orgulloso de lo que está haciendo.",
+    "Me lo comentan en todas partes: va bien.",
+    "Cuente conmigo para lo que necesite."
+   ],
+   "molesto": [
+    "Me cuesta reconocerlo, la verdad.",
+    "No es lo que conversamos tantas veces.",
+    "Me están preguntando por usted y no sé qué decir."
+   ],
+   "preocupado": [
+    "Lo veo cansado. Cuídese.",
+    "Hay ruido alrededor suyo. Tenga cuidado.",
+    "Esto se puede poner difícil."
+   ]
+  },
+  "campana": {
+   "neutral": [
+    "Nos vemos en el debate.",
+    "El país decidirá, no las encuestas.",
+    "Tengo un plan; usted, un eslogan."
+   ],
+   "contento": [
+    "Hoy la gente nos escuchó a nosotros.",
+    "Las encuestas empiezan a moverse.",
+    "Buen día para la campaña, para la mía."
+   ],
+   "molesto": [
+    "Usted promete lo que no puede pagar.",
+    "Que el país lo vea: no tiene cómo financiarlo.",
+    "Su campaña vive de anuncios."
+   ],
+   "preocupado": [
+    "Todavía queda campaña, no cante victoria.",
+    "La elección no se gana en la tele.",
+    "Veremos qué dicen las urnas."
+   ]
+  },
+  "equipo": {
+   "neutral": [
+    "Presidente, le dejé la agenda del día.",
+    "Tengo dos temas rápidos y uno largo.",
+    "Todo en orden por acá. Por ahora."
+   ],
+   "contento": [
+    "Buena semana para el equipo.",
+    "Lo que hicimos se está notando.",
+    "El equipo está con ánimo, Presidente."
+   ],
+   "molesto": [
+    "Nos están llegando reclamos de todos lados.",
+    "No es fácil defender esto, Presidente.",
+    "Necesito que me escuche cinco minutos."
+   ],
+   "preocupado": [
+    "Hay algo que quiero que sepa antes que la prensa.",
+    "Las cifras de esta semana no son buenas.",
+    "Tenemos que hablar de lo que viene."
+   ]
+  }
+ },
+ "entrevista": {
+  "nota": "Entrevistas del cambio de gabinete (sim/entrevistas_gabinete.gd): la respuesta del candidato y la fortaleza o el riesgo que deja ver, por pregunta y nivel. Placeholders: {partido}, {aliado}, {cargo}. Personajes ficticios.",
+  "preguntas": {
+   "prioridades": "¿Cuáles serían sus prioridades?",
+   "lealtad": "¿Puedo contar con usted cuando las cosas se pongan difíciles?",
+   "experiencia": "¿Qué ha gestionado antes?",
+   "polemicas": "¿Hay algo de su pasado que yo deba saber?"
+  },
+  "respuestas": {
+   "prioridades": {
+    "alta": [
+     "Lo mismo que usted prometió en campaña. Vengo a cumplir ese programa, no otro.",
+     "Mis prioridades son las de {partido}. Pensamos igual en lo grande.",
+     "Haría lo que firmamos en el programa, en el orden que usted diga."
+    ],
+    "media": [
+     "Comparto lo central del programa, aunque en algunas cosas tengo mi propia mirada.",
+     "Estoy de acuerdo en el qué; en el cómo tendremos que conversar.",
+     "Hay puntos del programa que haría distinto, pero no son los más importantes."
+    ],
+    "baja": [
+     "Le voy a ser franco: tengo ideas propias y no todas calzan con {partido}.",
+     "Yo haría un giro. Sé que a su partido no le va a gustar.",
+     "Mi agenda es otra. Si me nombra, que sea sabiendo eso."
+    ]
+   },
+   "lealtad": {
+    "alta": [
+     "Cuente conmigo. Si hay que poner la cara, la pongo yo.",
+     "No vengo por el cargo: vengo a acompañarlo hasta el final.",
+     "En las malas se conoce a la gente. Yo me quedo."
+    ],
+    "media": [
+     "Voy a ser leal mientras sigamos el mismo camino.",
+     "Puede contar conmigo, pero le voy a decir las cosas como son.",
+     "Soy leal al proyecto. Al cargo, no tanto."
+    ],
+    "baja": [
+     "Tengo mis propios planes a futuro y no los voy a esconder.",
+     "Lealtad sí, pero no a ciegas. Tengo una carrera que cuidar.",
+     "Digamos que este ministerio es una etapa, no el destino final."
+    ],
+    "rota": [
+     "No olvido cómo terminó lo anterior entre nosotros. Pero vengo a trabajar.",
+     "Usted ya me sacó una vez. Esta vez espero otro trato.",
+     "Volver no es fácil. Lo hago por el país, no por usted."
+    ]
+   },
+   "experiencia": {
+    "alta": [
+     "Dirigí equipos grandes y entregué a tiempo. Tengo los números para mostrarlo.",
+     "Conozco el área por dentro: presupuestos, licitaciones y la letra chica.",
+     "Vengo de gestionar crisis de verdad. Sé dónde están las palancas."
+    ],
+    "media": [
+     "Tengo algo de experiencia en el área y un buen equipo detrás.",
+     "No soy especialista, pero aprendo rápido y sé rodearme bien.",
+     "He estado cerca de la gestión, aunque nunca a cargo de todo."
+    ],
+    "baja": [
+     "Gestión directa, poca. Pero tengo convicción y llegada con la gente.",
+     "Lo mío ha sido más la calle que la oficina.",
+     "Sería mi primer cargo de esta envergadura, no le voy a mentir."
+    ]
+   },
+   "polemicas": {
+    "alta": [
+     "Nada. Mi hoja está limpia y la pueden revisar.",
+     "Pregúntele a quien quiera. No hay nada que esconder.",
+     "Llevo años en esto sin un solo sumario."
+    ],
+    "media": [
+     "Alguna declaración que se malinterpretó, nada más.",
+     "Hubo una nota de prensa hace años. Se aclaró.",
+     "Lo normal de alguien con años en la vida pública."
+    ],
+    "baja": [
+     "Prefiero no entrar en eso. La prensa siempre exagera.",
+     "Hay gente que habla de más sobre mí. No les crea todo.",
+     "Tengo algunos asuntos pendientes, pero nada que no se pueda manejar."
+    ]
+   }
+  },
+  "fortalezas": {
+   "prioridades": {
+    "alta": "Piensa como tu partido"
+   },
+   "lealtad": {
+    "alta": "Leal: no te va a mover el piso"
+   },
+   "experiencia": {
+    "alta": "Técnica sólida"
+   },
+   "polemicas": {
+    "alta": "Hoja limpia"
+   }
+  },
+  "riesgos": {
+   "prioridades": {
+    "baja": "Choca con el partido",
+    "aliado": "Choca con {aliado}, que tiene la cuota de ese ministerio"
+   },
+   "lealtad": {
+    "baja": "Agenda propia: puede ir por su cuenta",
+    "rota": "Resentido: no olvida que lo sacaste"
+   },
+   "experiencia": {
+    "baja": "Poca experiencia de gestión"
+   },
+   "polemicas": {
+    "baja": "Propenso a escándalos"
+   }
+  },
+  "revela": {
+   "prioridades": "Afinidad con tu partido: {valor} %",
+   "lealtad": "Lealtad {valor} · ambición {valor2}",
+   "experiencia": "Competencia {valor}",
+   "polemicas": "Riesgo de escándalo: {valor}"
+  },
+  "riesgo_nivel": {
+   "alta": "bajo",
+   "media": "medio",
+   "baja": "alto"
+  },
+  "crisis": {
+   "aprobacion": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "Con la aprobación por el suelo, tu partido y la coalición piden caras nuevas. Tienes {semanas} para hacer un cambio de gabinete en Gestión, pestaña «Cambio»; si no, la presión te pasará la cuenta."
+   },
+   "escandalos": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "Escándalos y salidas seguidas dejaron al equipo tocado. La prensa habla de crisis. Tienes {semanas} para un cambio de gabinete (Gestión, pestaña «Cambio»)."
+   },
+   "intermedias": {
+    "titulo": "Crisis de gabinete",
+    "descripcion": "La derrota en las elecciones de mitad de mandato se lee como castigo al gobierno. Tu sector exige un cambio de gabinete: tienes {semanas} (Gestión, pestaña «Cambio»)."
+   },
+   "linea": "Presidente, hay que cambiar el equipo. Así no llegamos.",
+   "ignorada": {
+    "titulo": "La crisis de gabinete pasó sin cambios",
+    "descripcion": "No hiciste el cambio de gabinete que pedían. La coalición lo toma como un desaire y el gobierno paga el costo."
+   }
+  },
+  "salientes": {
+   "oposicion": {
+    "titulo": "{nombre} se pasa a la vereda del frente",
+    "descripcion": "Tras dejar {cargo}, {nombre} se suma a la oposición y promete fiscalizar al gobierno."
+   },
+   "critico": {
+    "titulo": "{nombre} critica al gobierno",
+    "descripcion": "Tras su salida de {cargo}, {nombre} dice en entrevistas que el gobierno perdió el rumbo."
+   }
+  }
+ }
+}

@@ -22,13 +22,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["instituciones"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["instituciones"]
 	return _cfg_c
 
 
 func _st() -> Dictionary:
 	## Estado (solo lectura; se escribe al actuar).
-	return m.estado.extra.get("inst", {"vigentes": {}, "rechazadas": {}, "ultima": -1000})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("inst", {"vigentes": {}, "rechazadas": {}, "ultima": -1000})
 
 
 func institucion(id: String) -> Dictionary:
@@ -49,7 +49,7 @@ func reforma(id: String) -> Dictionary:
 
 func reformas_de(institucion_id: String) -> Array[Dictionary]:
 	## Reformas posibles de una institución, con su situación: [{…definición, vigente, prob_senado, prob_camara}].
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var lista: Array[Dictionary] = []
 	for r in _cfg()["reformas"]:
@@ -92,13 +92,13 @@ func modernizacion() -> Dictionary:
 
 func semanas_para_reforma() -> int:
 	## Semanas que faltan para poder proponer otra reforma institucional (0 = ya se puede).
-	var pasadas := m.eventos.semana_abs() - int(_st()["ultima"])
+	var pasadas := (_ref.get_ref() as MotorTurno).eventos.semana_abs() - int(_st()["ultima"])
 	return 0 if pasadas < 0 else maxi(0, int(_cfg()["semanas_entre_reformas"]) - pasadas)  # si el contador de semanas retrocediera, la espera se da por cumplida
 
 
 func verificar(id: String) -> Dictionary:
 	## ¿Se puede proponer esta reforma ahora? {ok, costo, costo_capital, tipo_ley} o {ok:false, razon}.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var cfg := _cfg()
 	var r := reforma(id)
 	if e.etapa != "gobierno":
@@ -122,7 +122,7 @@ func proponer(id: String) -> Dictionary:
 	## Propone la reforma: gasta movimientos y capital y se vota en el Senado y la Cámara con el quórum de su tipo de norma. Si se aprueba queda
 	## vigente y aplica sus efectos; si se rechaza cuesta capital. Se registra en el guardado.
 	## {ok, aprobada, voto, efectos} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(id)
 	if not bool(v["ok"]):
 		return v
@@ -157,4 +157,4 @@ func reproducir(ent: Dictionary) -> void:
 	if String(ent["accion"]) == "reforma":
 		proponer(String(ent["a"]))
 	elif String(ent["accion"]) == "jefe":  # §EF punto 4: nombramiento de jefes de instituciones (Jefaturas)
-		Jefaturas.proponer(m, String(ent["a"]), String(ent["b"]))
+		Jefaturas.proponer((_ref.get_ref() as MotorTurno), String(ent["a"]), String(ent["b"]))

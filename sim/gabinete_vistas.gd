@@ -35,11 +35,13 @@ static func efecto_semanal_de(g: MotorGabinete, ids: Array) -> Dictionary:
 
 
 static func ficha_candidato(g: MotorGabinete, id: String) -> Dictionary:
-	## Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo de escándalo).
+	## Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo
+	## de escándalo y partido: id de data/coalicion.json o «independiente»).
 	var mi: Dictionary = g.m.catalogo_ministros[id]
 	return {"id": id, "alias": mi["alias"], "cartera": mi["cartera"], "ministerio": mi["ministerio"], "estilo": mi.get("estilo", ""), "rasgo": mi.get("rasgo", ""),
 			"categoria_afin": mi["categoria_afin"], "afinidad": g.afinidad(id), "reduccion_costo_pa": int(mi["reduccion_costo_pa"]),
-			"bono_ejecucion": float(mi["bono_ejecucion"]), "riesgo_escandalo": float(mi["riesgo_escandalo"])}
+			"bono_ejecucion": float(mi["bono_ejecucion"]), "riesgo_escandalo": float(mi["riesgo_escandalo"]),
+			"partido": String(mi.get("partido", "independiente"))}
 
 
 static func efecto_de_nombrar(g: MotorGabinete, id: String) -> Dictionary:
@@ -57,3 +59,31 @@ static func efecto_de_nombrar(g: MotorGabinete, id: String) -> Dictionary:
 		if not is_zero_approx(d):
 			dif[k] = d
 	return dif
+
+
+static func bloqueo(g: MotorGabinete, carta: Dictionary) -> Dictionary:
+	## Única regla de disponibilidad: {} si la carta circula; si no, {"codigo": gabinete|anio_desde|anio_hasta|evento|fiscal|meta, "valor": ...}.
+	var _m: MotorTurno = g._ref.get_ref()
+	var cat := String(carta["categoria"])
+	var oposicion := _m.estado.etapa == "oposicion"
+	if oposicion != (cat == "oposicion"):  # en oposición solo circulan sus cartas; en campaña y gobierno, nunca
+		return {"codigo": "etapa", "valor": "oposicion" if cat == "oposicion" else "gobierno"}
+	if oposicion:
+		return {}
+	if not g.categoria_activa(cat):
+		return {"codigo": "gabinete", "valor": cat}
+	var d: Variant = carta.get("disponibilidad", null)
+	if d == null:
+		return {}
+	var anio := g.anio_gobierno()
+	if d.get("anio_desde", null) != null and anio < int(d["anio_desde"]):
+		return {"codigo": "anio_desde", "valor": int(d["anio_desde"])}
+	if d.get("anio_hasta", null) != null and anio > int(d["anio_hasta"]):
+		return {"codigo": "anio_hasta", "valor": int(d["anio_hasta"])}
+	if d.get("evento", null) != null and not _m.estado.eventos_ocurridos.has(String(d["evento"])):
+		return {"codigo": "evento", "valor": String(d["evento"])}
+	if d.get("fiscal_min", null) != null and _m.estado.ind("fiscal") < float(d["fiscal_min"]):
+		return {"codigo": "fiscal", "valor": float(d["fiscal_min"])}
+	if d.get("meta", null) != null and not _m.estado.metas_cumplidas.has(String(d["meta"])):
+		return {"codigo": "meta", "valor": String(d["meta"])}
+	return {}

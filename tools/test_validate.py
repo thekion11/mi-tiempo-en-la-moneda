@@ -114,7 +114,7 @@ def rotos():
     @f("meta que requiere una meta inexistente", "meta inexistente")
     def _(d): d["metas"][0]["requiere"] = "meta_fantasma"
 
-    @f("ministerio con menos de 3 candidatos", "debe tener 3 candidatos")
+    @f("ministerio con menos de 4 candidatos", "debe tener al menos 4 candidatos")
     def _(d): d["ministros"].pop()
 
     @f("riesgo de escándalo fuera de rango", "riesgo_escandalo")

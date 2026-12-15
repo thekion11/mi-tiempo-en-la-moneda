@@ -80,6 +80,9 @@ jobs:
             n=$i; i=$((i+1))
             [ $((n % 4)) -eq ${{ matrix.tramo }} ] || continue
             t=$(basename "$f" .gd)
+            # test_rendimiento mide el turno con la extensión nativa compilada (la que llevan los paquetes de escritorio y Android): corre en el
+            # trabajo «nativo». Las demás pruebas de este trabajo siguen corriendo sin la extensión (la ruta GDScript, la de web).
+            [ "$t" = "test_rendimiento" ] && { echo "== $t: en el trabajo «nativo» (con la extensión)"; continue; }
             echo "== $t"
             # una prueba que no compila sale con código 0 y seguía colgada hasta el límite: tools/correr_prueba.sh la corta al ver el error de script (o a los 480 s)
             XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 "/tmp/$t.log" godot --headless --path . -s "$f" || { echo "FALLO: $t"; exit 1; }
@@ -113,6 +116,49 @@ jobs:
             echo "== $linea"
             fz $linea || { echo "FALLO: $linea"; exit 1; }
           done < tools/fuzz_lista.txt
+
+  nativo:
+    # Extensión nativa opcional (nativo/, docs/NATIVO.md): se compila para Linux y las mismas partidas deben dar exactamente lo mismo
+    # con y sin la ruta C++. Los trabajos «pruebas» y «fuzz» corren sin la extensión (la ruta GDScript, la de web), así se prueban las dos.
+    # test_rendimiento corre aquí y no en «pruebas»: su tope (1,4 ms por turno) se mide con la extensión, como lo juega quien instala el juego.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Godot y SCons
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          pip install scons
+      - uses: actions/cache@v4
+        with:
+          path: |
+            nativo/godot-cpp
+            nativo/.sconsign*.dblite
+          key: nativo-linux-debug-${{ hashFiles('tools/nativo/obtener_godot_cpp.sh', 'nativo/SConstruct') }}
+      - name: Compilar la extensión (Linux, template_debug)
+        run: bash tools/nativo/compilar.sh linux template_debug
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: "Ruta nativa = ruta GDScript (byte a byte), pruebas de oro y determinismo con la extensión"
+        run: |
+          for t in test_nativo test_prensa_encuestas test_determinismo test_prueba_oro_30_dias test_prueba_oro_4_semanas test_prueba_oro_completa test_instantanea; do
+            echo "== $t"
+            XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 "/tmp/$t.log" godot --headless --path . -s "tests/$t.gd" || { echo "FALLO: $t"; exit 1; }
+          done
+          grep -q "ruta nativa de la prensa: sí" /tmp/test_nativo.log || { echo "La extensión no se cargó: test_nativo no comparó las dos rutas"; exit 1; }
+      - name: "Rendimiento con la extensión (test_rendimiento: tope de 1,4 ms por turno; no corre en «pruebas»)"
+        run: |
+          XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 /tmp/test_rendimiento.log godot --headless --path . -s tests/test_rendimiento.gd || { echo "FALLO: test_rendimiento"; exit 1; }
+          grep -q "ruta nativa: sí" /tmp/test_rendimiento.log || { echo "test_rendimiento no usó la extensión"; exit 1; }
 
   regresion_visual:
     runs-on: ubuntu-latest

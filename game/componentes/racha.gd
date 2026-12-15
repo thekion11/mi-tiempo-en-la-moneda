@@ -27,7 +27,7 @@ static func semanas(registro: Array) -> int:
 
 
 static func texto(n: int) -> String:
-	return "Racha %d sem" % n  # corto: comparte la línea de la fecha con la luna de miel y el evento
+	return Idioma.t("Racha %d sem") % n  # corto: comparte la línea de la fecha con la luna de miel y el evento
 
 
 ## Crea (la primera vez) y pinta la píldora junto a la fecha. `refs["luna"]` está en la misma línea de la cabecera.

@@ -15,11 +15,11 @@ static func linea(motor: MotorTurno, region_id: String) -> String:
 	for f in res.get("regiones", []):
 		if String(f.get("id", "")) == region_id and f.has("alcaldias_oficialismo"):
 			var afines := int(f["alcaldias_oficialismo"])
-			return "Alcaldías: %d de %d %s" % [afines, int(f.get("alcaldias_total", total)), "afín" if afines == 1 else "afines"]
+			return Idioma.t("Alcaldías: %d de %d %s") % [afines, int(f.get("alcaldias_total", total)), Idioma.t("afín") if afines == 1 else Idioma.t("afines")]
 	var prox: Dictionary = motor.intermedias.proxima()
 	var comunas := Tema.cuantos(total, "comuna", "comunas")
 	if motor.estado.etapa == "gobierno" and prox.has("semanas_restantes") and int(prox["semanas_restantes"]) > 0:
-		return "%s · municipales en %s" % [comunas, Tema.cuantos(int(prox["semanas_restantes"]), "semana", "semanas")]
+		return Idioma.t("%s · municipales en %s") % [comunas, Tema.cuantos(int(prox["semanas_restantes"]), "semana", "semanas")]
 	return comunas
 
 
@@ -31,35 +31,38 @@ static func gobernador(motor: MotorTurno, region_id: String) -> String:
 	for f in res.get("regiones", []):
 		if String(f.get("id", "")) == region_id and f.has("gobernador"):
 			var g := String(f["gobernador"])
-			var txt := {"oficialismo": "la gana el oficialismo", "oposicion": "la gana la oposición", "segunda_vuelta": "se define en segunda vuelta"}
-			return "Gobernación regional: " + String(txt.get(g, g))
+			var txt := {"oficialismo": Idioma.t("la gana el oficialismo"), "oposicion": Idioma.t("la gana la oposición"), "segunda_vuelta": Idioma.t("se define en segunda vuelta")}
+			return Idioma.t("Gobernación regional: ") + String(txt.get(g, g))
 	return ""
 
-## Lista de bots #8: alcaldes visibles sin pantalla nueva. Dos comunas reales por región (la capital regional y otra grande)
-## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo» y no afecta la simulación.
-const ALCALDES := {
-	"arica": [["Arica", "Marta Quispe"], ["Putre", "Óscar Mamani"]],
-	"tarapaca": [["Iquique", "Renato Ugarte"], ["Alto Hospicio", "Gloria Cayo"]],
-	"antofagasta": [["Antofagasta", "Lidia Barraza"], ["Calama", "Hernán Tapia"]],
-	"atacama": [["Copiapó", "Sergio Callejas"], ["Vallenar", "Inés Araya"]],
-	"coquimbo": [["La Serena", "Paula Rojo"], ["Coquimbo", "Julio Pizarro"]],
-	"valparaiso": [["Valparaíso", "Camila Orrego"], ["Viña del Mar", "Tomás Lagarrigue"]],
-	"metropolitana": [["Santiago", "Elena Valdivieso"], ["Puente Alto", "Mario Cifuentes"]],
-	"ohiggins": [["Rancagua", "Andrés Moraga"], ["San Fernando", "Teresa Lizana"]],
-	"maule": [["Talca", "Rodrigo Vergara"], ["Curicó", "Ana Mella"]],
-	"nuble": [["Chillán", "Patricia Sepúlveda"], ["San Carlos", "Luis Venegas"]],
-	"biobio": [["Concepción", "Felipe Jara"], ["Los Ángeles", "Carmen Sandoval"]],
-	"araucania": [["Temuco", "Rosa Painemal"], ["Villarrica", "Diego Henríquez"]],
-	"losrios": [["Valdivia", "Isabel Klein"], ["La Unión", "Pedro Asenjo"]],
-	"loslagos": [["Puerto Montt", "Jorge Oyarzo"], ["Osorno", "Verónica Schulz"]],
-	"aysen": [["Coyhaique", "Daniela Millar"], ["Aysén", "Raúl Cárcamo"]],
-	"magallanes": [["Punta Arenas", "Claudio Ivelic"], ["Puerto Natales", "Sofía Vukasovic"]],
-}
+## Lista de bots #8: alcaldes visibles sin pantalla nueva. Una sola fuente: los alcaldes ficticios de data/regiones_voz.json (tres
+## comunas reales por región, la capital primero; los del elenco toman su nombre de data/elenco_ampliado.json, sin el segundo apellido).
+static var _alcaldes: Dictionary = {}  # región -> [[comuna, nombre]] (se lee una vez)
+
+
+static func _leer() -> Dictionary:
+	if not _alcaldes.is_empty():
+		return _alcaldes
+	var voz: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/regiones_voz.json"))
+	var el: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/elenco_ampliado.json"))
+	var nombres := {}
+	if el is Dictionary:
+		for p in el.get("personajes", []):
+			nombres[String(p["id"])] = " ".join(String(p["nombre"]).split(" ").slice(0, -1))
+	if voz is Dictionary:
+		for a in voz.get("alcaldes", []):
+			var r := String(a["region"])
+			if not _alcaldes.has(r):
+				_alcaldes[r] = []
+			var n := String(nombres.get(String(a["id"]), "")) if bool(a.get("elenco", false)) else String(a.get("nombre", ""))
+			(_alcaldes[r] as Array).append([String(a["comuna"]), n])
+	return _alcaldes
 
 
 static func alcaldes(region_id: String) -> String:
-	## «Alcaldes (ilustrativo): Temuco, Rosa Painemal · Villarrica, Diego Henríquez»; vacío si la región no está.
+	## «Alcaldes: Temuco, Ana María Catrileo · Villarrica, Diego Henríquez»; vacío si la región no está. Los nombres son ficticios:
+	## quien lo muestra agrega la nota al pie (FilasUI.nota, #196).
 	var partes: PackedStringArray = []
-	for par in ALCALDES.get(region_id, []):
+	for par in _leer().get(region_id, []):
 		partes.append("%s, %s" % [par[0], par[1]])
-	return "" if partes.is_empty() else "Alcaldes (ilustrativo): " + " · ".join(partes)
+	return "" if partes.is_empty() else Idioma.t("Alcaldes: ") + " · ".join(partes)

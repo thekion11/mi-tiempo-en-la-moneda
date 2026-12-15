@@ -94,7 +94,7 @@ func _abrir_ficha_en(pos: Vector2) -> bool:
 	hijos.reverse()
 	for c in hijos:
 		if c is CartaUI and not c.is_queued_for_deletion() and (c as CartaUI).get_global_rect().has_point(pos):
-			_ficha = FichaAmpliada.crear((c as CartaUI).carta, (c as CartaUI).costo, _motor.catalogo_leyes)
+			_ficha = FichaAmpliada.crear((c as CartaUI).carta, (c as CartaUI).costo, _motor.catalogo_leyes, RegistroLeyes.aviso_espera(_motor, String((c as CartaUI).carta.get("id", ""))))
 			get_tree().root.add_child(_ficha)
 			Feedback.vibrar(15)
 			return true
@@ -105,11 +105,11 @@ static func texto_movimientos(est: EstadoSimulacion) -> String:
 	## "5 mov base · aprob. +1 · asesor +1": origen de los movimientos del turno (el bono de asesores rige desde el siguiente amanecer).
 	var ap := int(est.bono_mov.get("aprobacion", 0))
 	var ase := int(est.bono_mov.get("asesores", 0))
-	var s := "%d por semana" % est.pa_maximo
+	var s := Idioma.t("%d por semana") % est.pa_maximo
 	if ap > 0:
-		s += " · aprob. +%d" % ap
+		s += Idioma.t(" · aprob. +%d") % ap
 	if ase > 0:
-		s += " · asesor +%d" % ase
+		s += Idioma.t(" · asesor +%d") % ase
 	return s
 
 
@@ -119,7 +119,7 @@ const AYUDA_MOVIMIENTOS := "Movimientos disponibles (el rayo): cada carta cuesta
 static func texto_pastilla(est: EstadoSimulacion, tope: int = 0) -> String:
 	## Solo los movimientos disponibles, junto al rayo (pedido del usuario del 27-nov: se acumulan, así que «x/5» confunde,
 	## y la palabra «movimientos» se cortaba). Con tope de ahorro, al llegar se avisa discreto: «10 · tope».
-	return ("%d · tope" % est.pa_actual) if tope > 0 and est.pa_actual >= tope else str(est.pa_actual)
+	return (Idioma.t("%d · tope") % est.pa_actual) if tope > 0 and est.pa_actual >= tope else str(est.pa_actual)
 
 
 func _al_cambiar_tamano() -> void:
@@ -191,11 +191,16 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	var lugar := lugares_agrupados(est.mano)  # #158: el abanico agrupa por color de ministerio (solo el dibujo; el índice en la mano no cambia)
 	var previas := _pos_prev
 	_pos_prev = {}
+	var prom := ManoUI.promesas_pendientes(motor)
+	var cintas := PrimeraVez.cartas_nuevas(motor)  # #70: cinta «¡Nueva!» en las cartas que ves por primera vez
+	var sugerida := SugerenciaCarta.sugerida(motor)  # #79: primera semana guiada, carta sugerida con contorno verde
 	var k := 0
 	for i in orden:
 		var id := String(est.mano[i]["id"])
 		var c := CartaUI.new()
 		var costo := motor.costo_carta(est.mano[i], ministro)
+		c.promesa = prom.has(id)  # §FB: estrella de promesa de campaña
+		c.nueva = cintas.has(id)
 		c.configurar(est.mano[i], costo)
 		c.elegida = i == sel
 		c.atenuada = i != sel or costo > est.pa_actual
@@ -212,6 +217,8 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		_pos_prev[id] = destino
 		c.tocada.connect(func(_c: CartaUI) -> void: tocada.emit(i))
 		add_child(c)
+		if i == sugerida:
+			SugerenciaCarta.marcar(c)
 		if not Movimiento.activo():  # «Animaciones» apagado (o headless): cada carta queda en su lugar, sin vuelo ni rebote
 			c.position = destino
 			c.rotation_degrees = rot
@@ -244,3 +251,12 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 			tw.tween_property(c, "position", destino, 0.25)
 		if i == sel:
 			Movimiento.mecer(c, destino.y, 3.0, 0.8)  # la elegida se mece suave tras posarse; el resto queda quieta
+
+
+static func promesas_pendientes(p_motor: MotorTurno) -> Dictionary:
+	## Ids de cartas que cumplen una promesa de campaña aún pendiente (solo gobernando): {id: true}.
+	var r := {}
+	if p_motor.estado.etapa == "gobierno":
+		for p in p_motor.estado.promesas_pendientes():
+			r[String(p["carta_id"])] = true
+	return r

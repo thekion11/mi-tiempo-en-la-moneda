@@ -92,9 +92,9 @@ static func texto_aviso(claves: Array[String]) -> String:
 		nombres.append(String(TEXTOS[k][0]))
 	var otras: Array[String] = []
 	for k in claves.slice(1):
-		otras.append("%s, en %s" % [String(TEXTOS[k][0]), donde(k)])
-	var tambien := (" También: %s." % "; ".join(otras)) if not otras.is_empty() else ""
-	return "Nuevo: %s. %s%s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), tambien, PISTA]
+		otras.append(Idioma.t("%s, en %s") % [String(TEXTOS[k][0]), donde(k)])
+	var tambien := (Idioma.t(" También: %s.") % "; ".join(otras)) if not otras.is_empty() else ""
+	return Idioma.t("Nuevo: %s. %s%s %s") % [", ".join(nombres), String(TEXTOS[claves[0]][1]), tambien, PISTA]
 
 
 static func donde(clave: String) -> String:

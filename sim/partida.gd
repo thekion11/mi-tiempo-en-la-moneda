@@ -3,25 +3,42 @@ extends RefCounted
 ## Fachada: crea una partida lista para jugar y la reproduce desde un guardado por eventos.
 
 
-static func armar(datos: Dictionary, semilla: int) -> MotorTurno:
-	## Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno).
+static func armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno:
+	## Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
+	## de `datos` sin copiarlo (solo la reproducción de un guardado: la simulación no escribe en las leyes; ver docs/RENDIMIENTO.md).
 	var estado := EstadoSimulacion.new()
 	estado.configurar(semilla, int(datos["leyes"]["hemiciclo"]["dias_por_turno"]), datos["leyes"])
 	var motor := MotorTurno.new()
 	motor.inicializar(estado, datos["cartas"], datos["eventos"], datos["leyes"], datos["ministros"],
-			{"regiones": datos["regiones"], "propuestas": datos["propuestas"], "grafo": datos.get("grafo", {}), "sectra": datos.get("sectra", {}), "metas": datos.get("metas", []), "asesores": datos.get("asesores", []), "coalicion": datos.get("coalicion", []), "indices_cartas": datos.get("indices_cartas", null)})
+			{"regiones": datos["regiones"], "propuestas": datos["propuestas"], "grafo": datos.get("grafo", {}), "sectra": datos.get("sectra", {}), "metas": datos.get("metas", []), "asesores": datos.get("asesores", []), "coalicion": datos.get("coalicion", []), "indices_cartas": datos.get("indices_cartas", null), "compartir_leyes": compartir_leyes})
 	motor.mod.mundo.catalogo = datos.get("mundo", {})
 	motor.mod.instituciones.catalogo = datos.get("instituciones", [])
 	motor.mod.empresas.catalogo = datos.get("empresas_estado", {})
 	motor.mod.subsidios.catalogo = datos.get("subsidios", [])
 	motor.mod.acuerdos.catalogo = datos.get("acuerdos", {})
+	motor.mod.agendas.cargar(datos.get("elenco_ampliado", {}))  # suma al catálogo un evento por agenda del elenco ampliado
+	motor.mod.delegados.cargar(motor.mod.agendas.personajes)  # delegados presidenciales regionales del elenco ampliado
+	motor.mod.voz.cargar(datos.get("regiones_voz", {}))  # gobernadores y alcaldes con voz propia (después del elenco: toma cinco alcaldes)
 	return motor
 
 
-static func crear(datos: Dictionary, semilla: int, partido: Dictionary) -> MotorTurno:
-	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado.
-	var motor := armar(datos, semilla)
+static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
+	## Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
+	## primer nivel que comparte las secciones, que la simulación solo lee, salvo tipos_ley, a la que MotorLegal.configurar suma los votos
+	## mínimos. Copiar todo data/leyes.json y liberarlo costaba ~5 ms por guardado reproducido (14-dic-2026, docs/RENDIMIENTO.md).
+	if not compartir:
+		return leyes.duplicate(true)
+	var c := leyes.duplicate()
+	if c.has("tipos_ley"):
+		c["tipos_ley"] = (leyes["tipos_ley"] as Array).duplicate(true)
+	return c
+
+
+static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
+	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
+	var motor := armar(datos, semilla, compartir_leyes)
 	motor.aplicar_partido_inicial(partido)
+	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	motor.iniciar_turno()
 	return motor
 
@@ -46,7 +63,7 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	if int(guardado["version"]) < ValidarGuardado.VERSION_SEMANA_PARTIDO and partido.has("semana_partido"):
 		partido = partido.duplicate(true)
 		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
-	var motor := crear(datos, int(guardado["semilla"]), partido)
+	var motor := crear(datos, int(guardado["semilla"]), partido, true)  # sin copiar las leyes: copiarlas (y liberarlas) costaba ~5 ms por guardado
 	motor.economia.diferir_informe = true  # los informes de las semanas que se reproducen no se muestran: solo el de la última se completa (§EX)
 	var entradas: Array = guardado["entradas"]
 	var ultimo_cierre := entradas.size() - 1
@@ -57,6 +74,7 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 		var e: Dictionary = entradas[i]
 		if i == ultimo_cierre:
 			motor.fx.motivos_activos = true
+		var n_ent := motor.estado.entradas.size()
 		match String(e["tipo"]):
 			"jugar":
 				motor.cartas.jugar_carta(int(e["idx"]), String(e["ministro"]), String(e["region"]), bool(e.get("delegada", false)))
@@ -135,6 +153,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
+		if motor.estado.entradas.size() == n_ent:  # las réplicas de los módulos («ext», «camp»…) no vuelven a anotar su entrada:
+			motor.estado.registrar_entrada(String(e["tipo"]), e)  # se anota tal cual, así guardar después de cargar no la pierde
 	motor.economia.diferir_informe = false
 	motor.fx.motivos_activos = true
 	for ev in motor.ultimos_eventos:

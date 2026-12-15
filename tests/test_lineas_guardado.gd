@@ -58,10 +58,12 @@ func _init() -> void:
 		var h := Datos.huella(datos)
 		var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(h)))
 		var rep := Partida.reproducir(datos, g)
-		chk(rep.estado.lineas_jugador.size() == m.estado.lineas_jugador.size() and m.estado.lineas_jugador.size() == 1, "la línea no sobrevive al reproducir el guardado")
-		chk(rep.estado.lineas_jugador[0]["nombre"] == "Línea Prueba" and rep.estado.lineas_jugador[0]["nombres_estaciones"][0] == "Uno" and rep.estado.lineas_jugador[0]["nombres_estaciones"][1] == "Dos", "los nombres no sobreviven al reproducir")
+		var mia := func(e: EstadoSimulacion) -> Array: return e.lineas_jugador.filter(func(l: Dictionary) -> bool: return l["nombre"] == "Línea Prueba")
+		chk(rep.estado.lineas_jugador.size() == m.estado.lineas_jugador.size() and mia.call(m.estado).size() == 1 and mia.call(rep.estado).size() == 1, "la línea no sobrevive al reproducir el guardado")  # el bot puede abrir otras líneas (§FB)
+		var lr: Dictionary = mia.call(rep.estado)[0] if mia.call(rep.estado).size() == 1 else {"nombre": "", "estado": "", "nombres_estaciones": ["", ""]}
+		chk(lr["nombres_estaciones"][0] == "Uno" and lr["nombres_estaciones"][1] == "Dos", "los nombres no sobreviven al reproducir")
 		chk(rep.estado.calcular_huella() == m.estado.calcular_huella(), "la huella difiere tras reproducir")
-		print("semilla %d: línea %s estado %s (turno %d) -> reproducción OK=%s" % [semilla, rep.estado.lineas_jugador[0]["nombre"], rep.estado.lineas_jugador[0]["estado"], m.estado.turno_actual, str(rep.estado.calcular_huella() == m.estado.calcular_huella())])
+		print("semilla %d: línea %s estado %s (turno %d) -> reproducción OK=%s" % [semilla, lr["nombre"], lr["estado"], m.estado.turno_actual, str(rep.estado.calcular_huella() == m.estado.calcular_huella())])
 		break
 	chk(abierta, "ninguna semilla abrió una propuesta del Comité en el recorrido del bot")
 	print("LINEAS GUARDADO ", "OK" if fallos == 0 else "CON FALLOS")

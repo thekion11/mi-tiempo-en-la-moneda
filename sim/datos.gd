@@ -2,7 +2,7 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
-const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos"]
+const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz"]
 
 
 static func leer_json(ruta: String) -> Variant:
@@ -46,15 +46,19 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 static func huella(d: Dictionary) -> String:
 	## SHA-256 de los datos que afectan al resultado de la simulación. Un guardado solo es reproducible con la misma huella.
 	var partes := {}
-	for n in ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "sectra", "grafo", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos"]:
+	for n in ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "sectra", "grafo", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz"]:
 		partes[n] = d.get(n, {})
-	if partes["leyes"] is Dictionary and (partes["leyes"] as Dictionary).has(SOLO_PRESENTACION):
+	if partes["leyes"] is Dictionary and SOLO_PRESENTACION.any(func(k: String) -> bool: return (partes["leyes"] as Dictionary).has(k)):
 		partes["leyes"] = (partes["leyes"] as Dictionary).duplicate()
-		(partes["leyes"] as Dictionary).erase(SOLO_PRESENTACION)
+		for k in SOLO_PRESENTACION:
+			(partes["leyes"] as Dictionary).erase(k)
 	return Huella.sha(partes)
 
 
-const SOLO_PRESENTACION := "tutorial_progresivo"  # §DW: clave de leyes.json que solo usa la interfaz; no entra en la huella (los guardados siguen valiendo)
+## Claves de leyes.json que solo usa la interfaz; no entran en la huella (los guardados siguen valiendo): §DW tutorial progresivo;
+## 14-dic-2026 finales del periodo (desenlaces) y logros para rejugar (logros_carrera), que se calculan al ver la pantalla de fin;
+## 15-dic-2026 desafío de la semana (sus condiciones quedan escritas en el partido del guardado) e imagen para compartir.
+const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final"]
 
 
 const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json"]

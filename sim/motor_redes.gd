@@ -23,18 +23,18 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["redes"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["redes"]
 	return _cfg_c
 
 
 func activa() -> bool:
 	## ¿Hay redes en esta etapa? (campaña, gobierno y oposición, si los datos las tienen encendidas).
-	return bool(_cfg()["activo"]) and MotorTurno.ETAPAS_JUEGO.has(m.estado.etapa)
+	return bool(_cfg()["activo"]) and MotorTurno.ETAPAS_JUEGO.has((_ref.get_ref() as MotorTurno).estado.etapa)
 
 
 func foto(eventos: Array) -> void:
 	## Al empezar la semana (ya con sus eventos): guarda la situación que verán las publicaciones y reinicia las interacciones de la semana.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa():
 		return
 	var f := {"titular": ""}
@@ -46,15 +46,16 @@ func foto(eventos: Array) -> void:
 			f["titular"] = String(ev["titulo"])
 			break
 	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
+	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
 
 
 func _foto() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return _m.estado.redes.get("foto", {}) if int(_m.estado.redes.get("semana", -1)) == _m.eventos.semana_abs() else {}
 
 
 func _cumple(cuando: Dictionary, f: Dictionary) -> bool:
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if cuando.has("etapas") and not (cuando["etapas"] as Array).has(e.etapa):
 		return false
 	if cuando.has("ind"):
@@ -71,13 +72,14 @@ func _cumple(cuando: Dictionary, f: Dictionary) -> bool:
 func muro() -> Array[Dictionary]:
 	## Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida}]. Las mismas para la misma semilla, semana y
 	## situación; sin repetir plantilla ni autor dentro de la semana.
+	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	var f := _foto()
 	if not activa() or f.is_empty():
 		return res
 	var cfg := _cfg()
-	var e := m.estado
-	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, m.eventos.semana_abs()])
+	var e := _m.estado
+	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, _m.eventos.semana_abs()])
 	var candidatas: Array = (cfg["plantillas"] as Array).filter(func(p: Dictionary) -> bool: return _cumple(p.get("cuando", {}), f))
 	var autores: Array = (cfg["autores"] as Array).duplicate()
 	var hechas: Array = e.redes.get("hechas", [])
@@ -95,7 +97,7 @@ func muro() -> Array[Dictionary]:
 
 func usadas_semana() -> int:
 	## Interacciones hechas en la semana en curso.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	return int(_m.estado.redes.get("usadas", 0)) if int(_m.estado.redes.get("semana", -1)) == _m.eventos.semana_abs() else 0
 
 
@@ -133,7 +135,7 @@ func verificar(idx: int, accion_id: String) -> Dictionary:
 func interactuar(idx: int, accion_id: String) -> Dictionary:
 	## Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
 	## mal y aplica `mal` en su lugar. Se registra en el guardado. {ok, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(idx, accion_id)
 	if not bool(v["ok"]):
 		return v

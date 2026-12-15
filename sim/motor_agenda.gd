@@ -1,8 +1,7 @@
 class_name MotorAgenda
 extends RefCounted
 ## Agenda legislativa (BM): el gobierno presenta un proyecto de ley por su cuenta (mensaje del Ejecutivo) y se tramita por etapas con semanas reales:
-## primer trámite, segundo trámite, comisión mixta (si hay diferencias), Tribunal Constitucional (si hay recurso) y promulgación.
-## Las cifras (urgencias, límites, plazos) viven en data/leyes.json › agenda. Las cartas jugadas desde la mano siguen con su votación única (MotorCartas).
+## primer trámite, segundo trámite, comisión mixta (si hay diferencias), Tribunal Constitucional (si hay recurso) y promulgación. Las cifras (urgencias, límites, plazos) viven en data/leyes.json › agenda. Las cartas jugadas desde la mano siguen con su votación única (MotorCartas).
 
 const ETAPAS_VOTO := ["primer_tramite", "segundo_tramite"]
 const NOMBRES_ETAPA := {"primer_tramite": "Primer trámite", "segundo_tramite": "Segundo trámite", "comision_mixta": "Comisión mixta",
@@ -23,7 +22,7 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["agenda"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["agenda"]
 	return _cfg_c
 
 
@@ -36,22 +35,22 @@ func urgencia(id: String) -> Dictionary:
 
 
 func _en_agenda(carta_id: String) -> bool:
-	return m.estado.agenda.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == carta_id)
+	return (_ref.get_ref() as MotorTurno).estado.agenda.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == carta_id)
 
 
 func _semana_rechazo(carta_id: String) -> int:
-	return int(m.estado.agenda_rechazos.get(carta_id, 0))
+	return int((_ref.get_ref() as MotorTurno).estado.agenda_rechazos.get(carta_id, 0))
 
 
 func _bloqueo_carta(carta: Dictionary) -> String:
 	## Motivo por el que esta carta de ley no puede presentarse ahora ('' si puede): gabinete, ventana, ya promulgada, en trámite o en espera tras un rechazo.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	if carta["requisitos"]["ley"] == null:
 		return "no_es_ley"
 	if _en_agenda(String(carta["id"])) or _m.estado.proyectos_ley.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == String(carta["id"])):
 		return "ya_en_tramite"
-	if _m.estado.cartas_ejecutadas.has(String(carta["id"])):
-		return "ya_ejecutada"
+	if _m.estado.cartas_ejecutadas.has(String(carta["id"])): return "ya_ejecutada"
+	if _m.mod.empresas.prop.carta_repetida(String(carta["id"])): return "empresa_ya_existe"  # §FB
 	if _semana_rechazo(String(carta["id"])) > _m.eventos.semana_abs():
 		return "en_espera_tras_rechazo"
 	if not _m.carta_disponible(carta):
@@ -59,19 +58,20 @@ func _bloqueo_carta(carta: Dictionary) -> String:
 	return ""
 
 
-func _lleno() -> bool:
-	return m.estado.agenda.size() >= int(_cfg()["max_simultaneos"])  # solo la agenda cuenta: las leyes de la mano tienen su régimen y no deben anular el pedido «presentar leyes desde mi gobierno»
+func _lleno(_m: MotorTurno = _ref.get_ref()) -> bool:
+	return _m.estado.agenda.size() >= int(_cfg()["max_simultaneos"]) and not (bool(_cfg().get("sin_tope_con_mayoria", false)) and _m.legal.mayoria(_m.estado))  # solo la agenda cuenta: las leyes de la mano tienen su régimen; con mayoría no hay tope (§FB)
+
 
 
 func estado_agenda() -> Dictionary:
 	## Salida para la UI: {en_tramite, maximo, puede_presentar, razon}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var razon := ""
 	if _m.estado.etapa != "gobierno":
 		razon = "solo_en_gobierno"
 	elif _lleno():
 		razon = "agenda_llena"
-	return {"en_tramite": _m.estado.agenda.size(), "maximo": int(_cfg()["max_simultaneos"]), "puede_presentar": razon == "", "razon": razon}
+	return {"en_tramite": _m.estado.agenda.size(), "maximo": -1 if bool(_cfg().get("sin_tope_con_mayoria", false)) and _m.legal.mayoria(_m.estado) else int(_cfg()["max_simultaneos"]), "puede_presentar": razon == "", "razon": razon}
 
 
 func _recargo(urg: Dictionary) -> float:
@@ -79,7 +79,7 @@ func _recargo(urg: Dictionary) -> float:
 
 
 func _prob_tc(tipo_id: String) -> float:
-	var t := m.legal.tipo(tipo_id)
+	var t := (_ref.get_ref() as MotorTurno).legal.tipo(tipo_id)
 	if t.is_empty() or not bool(t.get("puede_ir_tc", false)):
 		return 1.0
 	var pr := float(t["prob_recurso_tc"])
@@ -88,13 +88,13 @@ func _prob_tc(tipo_id: String) -> float:
 	return 1.0 - pr * (1.0 - float(t["prob_exito_tc"]))
 
 
-func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite") -> float:
-	## Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy (sin usar el azar). Salida de solo lectura para la UI.
-	var _m := m
+func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite", bono: Dictionary = {}) -> float:
+	## Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy y los votos negociados (`bono`; sin usar el azar). Solo lectura.
+	var _m: MotorTurno = _ref.get_ref()
 	var t := _m.legal.tipo(tipo_id)
 	if t.is_empty():
 		return 0.0
-	var pr := _m.legal.prob_aprobacion(_m.estado, tipo_id, _recargo(urg))
+	var pr := _m.legal.prob_aprobacion(_m.estado, tipo_id, _recargo(urg), bono)
 	var p := 1.0
 	if desde == "primer_tramite":
 		p *= float(pr["senado"]) * float(pr["camara"]) if bool(t.get("requiere_votacion", true)) else 1.0
@@ -116,7 +116,7 @@ func _dias_etapa(etapa: String, p: Dictionary) -> int:
 			return maxi(1, roundi(float(u["dias"]) * float(_cfg()["dias_mixta_frac"])))
 		"tc":
 			return int(_cfg()["dias_tc"])
-	var t := m.legal.tipo(String(p["tipo_ley"]))
+	var t := (_ref.get_ref() as MotorTurno).legal.tipo(String(p["tipo_ley"]))
 	return int(_cfg()["dias_promulgacion"]) if bool(t.get("requiere_votacion", true)) else int(t["dias_tramitacion_base"])
 
 
@@ -135,7 +135,7 @@ func _camara_de(p: Dictionary) -> String:
 
 func abrir(carta: Dictionary, escala: float, region_id: String, urgencia_id: String, delegada: bool) -> Dictionary:
 	## Ingresa el proyecto a la agenda (lo llama MotorCartas al ejecutar una presentación) y lo deja en su primera etapa.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var ley := String(carta["requisitos"]["ley"])
 	var p := {"carta_id": carta["id"], "tipo_ley": ley, "escala": escala, "region": region_id, "origen": String(carta.get("camara_origen", "camara")),
 			"urgencia": urgencia_id, "dia_ingreso": _m.estado.dia_actual, "dia_etapa_fin": 0, "etapa": "", "delegada": delegada, "tc_cae": false, "tc_recurso": false}
@@ -146,7 +146,7 @@ func abrir(carta: Dictionary, escala: float, region_id: String, urgencia_id: Str
 
 func _corrector(carta: Dictionary, urg_id: String, motivo: String, probs: Dictionary = {}) -> Dictionary:
 	## Nunca un «no» seco: otra urgencia, versión por tramos o esperar a tener más apoyo. `probs`: «ley|urgencia» -> prob ya calculada (agenda_catalogo).
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var ley := String(carta["requisitos"]["ley"])
 	var ops: Array[Dictionary] = []
 	for u in _cfg()["urgencias"]:
@@ -165,7 +165,7 @@ func agenda_catalogo(categoria: String = "") -> Array[Dictionary]:
 	## Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano.
 	## Cada entrada: {carta_id, titulo, categoria, tipo_ley, costo_mov, urgencias:[{id, nombre, dias, costo_capital, prob, semanas, alcanza}], corrector}. Solo lectura.
 	## Recorre ~1.100 leyes del catálogo: la misma regla que _bloqueo_carta, con lo que no cambia entre cartas calculado una vez (antes ~28 ms por llamada).
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	if _m.estado.etapa != "gobierno":
 		return res
@@ -213,7 +213,7 @@ func agenda_catalogo(categoria: String = "") -> Array[Dictionary]:
 
 func en_tramite() -> Array[Dictionary]:
 	## Proyectos de la agenda en trámite: {carta_id, titulo, categoria, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	for p in _m.estado.agenda:
 		var dias := maxi(0, int(p["dia_etapa_fin"]) - _m.estado.dia_actual)
@@ -226,14 +226,14 @@ func en_tramite() -> Array[Dictionary]:
 				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
-				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]))})
+				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}))})
 	return res
 
 
 func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary:
 	## Mensaje del Ejecutivo: presenta una ley del catálogo (aunque no esté en la mano) con una urgencia. Cuesta los movimientos de la carta
 	## (nada si se delega en un ministro, con su riesgo de fallo) más el capital de la urgencia. Devuelve {ok, razon, corrector, ...}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	if not _m._cartas_por_id.has(carta_id):
 		return {"ok": false, "razon": "carta_inexistente"}
 	var carta: Dictionary = _m._cartas_por_id[carta_id]
@@ -245,7 +245,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		return {"ok": false, "razon": est["razon"]}
 	var bloqueo := _bloqueo_carta(carta)
 	if bloqueo != "":
-		return {"ok": false, "razon": bloqueo}
+		return {"ok": false, "razon": bloqueo, "semanas": RegistroLeyes.semanas_espera(_m, carta_id)}
 	if ministro_id != "" and (not _m.catalogo_ministros.has(ministro_id) or not _m.estado.gabinete.has(ministro_id)):
 		return {"ok": false, "razon": "ministro_fuera_del_gabinete"}
 	if region_id != "" and not _m.regiones.existe(region_id):
@@ -259,7 +259,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.ind("capital") < float(urg["costo_capital"]):
 		return {"ok": false, "razon": "capital_insuficiente", "corrector": _corrector(carta, urgencia_id, "capital")}
-	var sin_caja := _m.legal.presupuesto(carta["efectos"], _m.estado)  # Legal -> Presupuesto
+	var sin_caja := _m.legal.presupuesto_carta(carta, _m.estado)  # Legal -> Presupuesto
 	if not sin_caja.is_empty():
 		return sin_caja
 	var prob := prob_estimada(String(carta["requisitos"]["ley"]), urg)
@@ -281,7 +281,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 func poner_en_discusion_inmediata(carta_id: String) -> Dictionary:
 	## Sube un proyecto en trámite a discusión inmediata sin cobrar capital ni movimientos (lo cobra quien lo llama, p. ej. una bala): acorta el plazo de la etapa
 	## en curso y respeta la etapa; no cuenta contra el máximo de proyectos. Devuelve {ok, razon, dia_etapa_fin}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	for p in _m.estado.agenda:
 		if String(p["carta_id"]) != carta_id:
 			continue
@@ -298,7 +298,7 @@ func poner_en_discusion_inmediata(carta_id: String) -> Dictionary:
 
 func avanzar() -> Array[Dictionary]:
 	## Cierre de semana: resuelve las etapas cuyo plazo venció (puede ser más de una por semana con urgencia alta) y devuelve los resultados finales.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
 	var finales: Array[Dictionary] = []
 	var vivos: Array[Dictionary] = []
@@ -315,11 +315,11 @@ func avanzar() -> Array[Dictionary]:
 
 
 func _resolver_etapa(p: Dictionary) -> Dictionary:
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var etapa := String(p["etapa"])
 	match etapa:
 		"primer_tramite", "segundo_tramite", "comision_mixta":
-			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)))
+			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)), p.get("neg", {}))
 			var cam := _camara_de(p) if etapa != "comision_mixta" else ""
 			var ok: bool = bool(voto["aprobada"]) if cam == "" else (int(voto[cam]) >= int(voto["min_" + cam]))
 			_m.estado.registrar_accion("tramite", {"carta": p["carta_id"], "etapa": etapa, "ok": ok, "senado": voto["senado"], "camara": voto["camara"]})
@@ -353,32 +353,32 @@ func _final(p: Dictionary, aprobada: bool, voto: Dictionary, tc: Dictionary) -> 
 	return {"carta_id": p["carta_id"], "aprobada": aprobada, "voto": voto, "tc": tc, "origen": String(p["origen"]), "agenda": true, "etapa": p["etapa"], "urgencia": p["urgencia"]}
 
 
-func liberar_rechazada(carta_id: String) -> void:
+func liberar_rechazada(carta_id: String, en_origen: bool = false) -> void:
 	## Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
-	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
-	_m.estado.agenda_rechazos[carta_id] = _m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
+	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`, o de `semanas_art68_origen` si la desechó la cámara de origen (Art. 68 CPR, §FB #112).
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	_m.estado.agenda_rechazos[carta_id] = _m.eventos.semana_abs() + int(_cfg()["semanas_art68_origen" if en_origen else "cooldown_rechazo_semanas"])
 	anular_carta(carta_id)
 
 
 func en_espera(carta_id: String) -> bool:
 	## true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
-	return _semana_rechazo(carta_id) > m.eventos.semana_abs()
+	return _semana_rechazo(carta_id) > (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 
 
 func anular_carta(carta_id: String) -> void:
 	## La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	e.cartas_ejecutadas.erase(carta_id)
 	e.pendientes.assign(e.pendientes.filter(func(p: Dictionary) -> bool: return not (bool(p.get("carta", false)) and String(p["origen"]) == carta_id)))
 
 
 func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = true) -> Dictionary:
 	## El proyecto cae: pierde capital (si lo rechazó el Congreso), queda en espera unas semanas y la carta puede volver a presentarse después.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	if penal:
 		_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
-	liberar_rechazada(String(p["carta_id"]))
+	liberar_rechazada(String(p["carta_id"]), p["etapa"] == "primer_tramite")  # Art. 68: desechado en la cámara de origen
 	_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": false, "agenda": true, "etapa": p["etapa"], "tc": bool(tc["recurso"])})
 	return _final(p, false, voto, tc)
 
@@ -386,7 +386,7 @@ func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = tr
 func puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dictionary:
 	## D14 b (dueño, 9-dic-2026): tras un rechazo, la ley puede volver de inmediato como «versión reducida» (menos efecto, menos costo,
 	## algo más de apoyo), una sola vez por carta en el mandato. Solo lectura: {ok, razon, costo, capital, prob, escala}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var c: Dictionary = _cfg().get("reingreso_reducido", {})
 	if c.is_empty() or not _m._cartas_por_id.has(carta_id):
 		return {"ok": false, "razon": "carta_inexistente"}
@@ -418,7 +418,7 @@ func puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dicti
 
 func reingresables() -> Array[Dictionary]:
 	## Leyes rechazadas que hoy admiten la versión reducida (urgencia simple): [{carta_id, titulo, costo, prob, escala}]. Solo lectura.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	for cid in _m.estado.agenda_rechazos:
 		var v := puede_reingresar(String(cid))
@@ -430,7 +430,7 @@ func reingresables() -> Array[Dictionary]:
 func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Dictionary:
 	## Presenta de nuevo, sin esperar, una ley recién rechazada en su versión reducida (ver puede_reingresar). Entra a la agenda como un mensaje
 	## del Ejecutivo con sus efectos escalados y un bono de votos en cada trámite. Devuelve {ok, razon, ...}.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var v := puede_reingresar(carta_id, urgencia_id)
 	if not bool(v["ok"]):
 		return v

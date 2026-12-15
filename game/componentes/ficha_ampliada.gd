@@ -7,8 +7,12 @@ extends Control
 var carta: Dictionary = {}
 var costo: int = 0
 var leyes: Dictionary = {}
+var aviso: String = ""  # §FB #112: «Puedes volver a presentarla en N semanas» si la ley fue rechazada hace poco
 var _arte: Control
 var _sabor: Label
+var _dato: Label  # #148: línea «Dato real» con su fuente
+var _titulo: Label
+var _resumen: Label
 
 const ALTO_ARTE := 150.0
 const ALTO_ARTE_MIN := 56.0  # con letra grande la ilustración cede alto antes que el texto
@@ -17,8 +21,9 @@ const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital político", "
 	"riesgo_ejecucion": "Riesgo de ejecución", "viviendas_anio": "Viviendas al año", "rival": "Rival"}
 
 
-static func crear(p_carta: Dictionary, p_costo: int, p_leyes: Dictionary) -> FichaAmpliada:
+static func crear(p_carta: Dictionary, p_costo: int, p_leyes: Dictionary, p_aviso: String = "") -> FichaAmpliada:
 	var f := FichaAmpliada.new()
+	f.aviso = p_aviso
 	f.set_meta("atras", f.queue_free)  # botón Atrás de Android
 	f.carta = p_carta
 	f.costo = p_costo
@@ -65,28 +70,45 @@ func _ready() -> void:
 		CartaUI.COLORES_CATEGORIA.get(carta.get("categoria", ""), Tema.PANEL).darkened(0.25), true)
 	cat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(cat)
-	cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
-	cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
+	if costo >= 0:  # una facultad presidencial (baúl, #24) no cuesta movimientos: sin rayo
+		cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
+		cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
 	v.add_child(cab)
-	v.add_child(Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true))
+	_titulo = Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true)
+	v.add_child(_titulo)
 	if String(carta.get("sabor", "")) != "":  # texto propio de las cartas curadas (antes no se mostraba en ninguna parte)
 		_sabor = Tema.etiqueta(String(carta["sabor"]), 12, Tema.TINTA)
 		v.add_child(_sabor)
 	if not leyes.is_empty():
-		v.add_child(Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600))
-	if FichaCarta.etiquetas(carta) != "":  # ítems 151 y 157: alcance de la aprobación y origen de la carta
-		v.add_child(Tema.etiqueta(FichaCarta.etiquetas(carta), 12, Tema.GRIS_CLARO, false, 600))
+		_resumen = Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600)
+		v.add_child(_resumen)
+	var marcas := FichaCarta.etiquetas(carta)  # ítems 151 y 157: alcance de la aprobación y origen de la carta; #152: etapa en que se juega
+	if FichaCarta.iniciativa_exclusiva(carta, leyes):  # §FB #111: ley con gasto público (en la misma línea: no suma un renglón aparte)
+		marcas = ("%s\n" % marcas if marcas != "" else "") + tr("Iniciativa exclusiva del Presidente (Art. 65)")
+	if marcas != "":
+		v.add_child(Tema.etiqueta(marcas, 12, Tema.GRIS_CLARO, false, 600))
+	if aviso != "":  # §FB #112: ley rechazada hace poco (Art. 68 si cayó en la cámara de origen)
+		v.add_child(Tema.etiqueta(aviso, 12, Tema.mal_tinta(), false, 600))
 	var efectos := VBoxContainer.new()
 	efectos.add_theme_constant_override("separation", 4)
 	for ef in carta.get("efectos", []):
 		var d := float(ef["delta"])
 		var bueno := d >= 0.0 if String(ef["ind"]) != "riesgo_ejecucion" else d <= 0.0
-		var txt := "%s  %s" % [String(NOMBRES.get(ef["ind"], ef["ind"])), _cifra(d)]
+		var txt := "%s  %s" % [tr(String(NOMBRES.get(ef["ind"], ef["ind"]))), _cifra(d)]
 		efectos.add_child(Tema.etiqueta(txt, 14, Tema.bien_tinta() if bueno else Tema.mal_tinta(), false, 600))
 	v.add_child(efectos)
 	for extra in _lineas_extra(carta):  # efecto a futuro y riesgo: lo que la carta hará después, con cifras
 		v.add_child(Tema.etiqueta(extra, 12, Tema.GRIS_CLARO, false, 600))
-	v.add_child(Tema.etiqueta(("Cifras ilustrativas · " if bool(carta.get("cifras_ilustrativas", false)) else "") + "Suelta para cerrar", 11, Tema.GRIS_CLARO))  # CLAUDE.md: cifras ilustrativas rotuladas
+	var dato := FichaCarta.dato_real(carta)
+	if dato != "":
+		_dato = Tema.etiqueta(dato, 11, Tema.GRIS_CLARO)
+		_dato.name = "DatoReal"
+		v.add_child(_dato)
+	if FichaCarta.cifras_ilustrativas(carta):  # CLAUDE.md: cifras ilustrativas rotuladas, como nota al pie (#196, test_avisos_legales)
+		var nota := FilasUI.nota("Cifras ilustrativas")
+		nota.add_theme_color_override("font_color", Tema.GRIS_CLARO)  # la ficha es crema: el gris claro mantiene el contraste
+		v.add_child(nota)
+	v.add_child(Tema.etiqueta("Suelta para cerrar", 11, Tema.GRIS_CLARO))
 	_ajustar_alto.call_deferred(marco, hoja)
 	if Movimiento.activo():
 		marco.scale = Vector2.ONE * 0.6
@@ -114,6 +136,18 @@ func _ajustar_alto(marco: Control, hoja: Control) -> void:
 	if necesita > piso - tope and _sabor != null:  # último recurso: se va el texto de ambientación, nunca un efecto ni el riesgo
 		_sabor.visible = false
 		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _dato != null:  # después, la línea del dato real (#148)
+		_dato.visible = false
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _titulo != null:  # ni así: el título largo baja de tamaño (sigue sobre el mínimo de 10 pt)
+		_titulo.add_theme_font_size_override("font_size", roundi(16.0 * Ajustes.escala_texto()))
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and _resumen != null:  # y al final el resumen «impacto · Congreso · riesgo»: el riesgo y el efecto a futuro siguen abajo con cifras
+		_resumen.visible = false
+		necesita = hoja.get_combined_minimum_size().y
+	if necesita > piso - tope and hoja.get_child_count() > 0:  # y los renglones se juntan un poco
+		(hoja.get_child(0) as VBoxContainer).add_theme_constant_override("separation", 4)
+		necesita = hoja.get_combined_minimum_size().y
 	var alto := maxf(necesita, 300.0)
 	marco.position.y = minf(maxf(tope, base - alto), maxf(tope, piso - alto))
 	marco.size.y = alto
@@ -123,12 +157,12 @@ func _ajustar_alto(marco: Control, hoja: Control) -> void:
 static func _lineas_extra(c: Dictionary) -> Array[String]:
 	## «En 8 semanas: Cohesión +2 · Aprobación +1» y «Puede salir mal (30 %): Aprobación −1», desde los datos de la carta.
 	var res: Array[String] = []
-	var lista := func(efs: Array) -> String: return " · ".join(efs.map(func(ef: Dictionary) -> String: return "%s %s" % [String(NOMBRES.get(ef["ind"], ef["ind"])), _cifra(float(ef["delta"]))]))
+	var lista := func(efs: Array) -> String: return " · ".join(efs.map(func(ef: Dictionary) -> String: return "%s %s" % [Idioma.t(String(NOMBRES.get(ef["ind"], ef["ind"]))), _cifra(float(ef["delta"]))]))
 	if c.has("diferido"):
-		var desde := " desde que se apruebe" if c.get("requisitos", {}).get("ley", null) != null else ""  # una ley lo programa al aprobarse
-		res.append("En %s%s: %s" % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
+		var desde := Idioma.t(" desde que se apruebe") if c.get("requisitos", {}).get("ley", null) != null else ""  # una ley lo programa al aprobarse
+		res.append(Idioma.t("En %s%s: %s") % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
 	if c.has("riesgo"):
-		res.append("Puede salir mal (%d %%): %s" % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
+		res.append(Idioma.t("Puede salir mal (%d %%): %s") % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
 	return res
 
 

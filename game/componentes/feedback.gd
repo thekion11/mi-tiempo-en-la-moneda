@@ -6,7 +6,10 @@ static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
 static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita el mismo sonido doble encadenado)
 const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
 const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo",
-	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54; multitud: 69
+	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud", "crisis", "logro"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
+	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5 (tools/audio/generar_sonidos.py)
+static var _ultimo_cualquiera := -1000  # ms del último sonido de cualquier tipo (el toque genérico de botón no se encima a otro)
+const TOQUE_LIBRE_MS := 60  # el toque genérico solo suena si en este lapso no sonó nada (el botón ya tenía su propio sonido)
 
 
 static func iniciar(raiz: Node) -> void:
@@ -29,10 +32,25 @@ static func sonar(nombre: String) -> void:
 		if ahora - int(_ultimo.get(nombre, -ANTIRREBOTE_MS)) < ANTIRREBOTE_MS:
 			return  # p. ej. el noticiero y el primer evento que llega justo detrás
 		_ultimo[nombre] = ahora
+		_ultimo_cualquiera = ahora
 		var p := _jugadores[nombre] as AudioStreamPlayer
 		if nombre == "toque":  # ítem 209: tono ±5 % para que el toque repetido no canse (solo presentación, fuera de la simulación)
 			p.pitch_scale = randf_range(0.95, 1.05)
 		p.play()
+
+
+static func enganchar(b: BaseButton) -> void:
+	## Toque genérico para todo botón (main.gd lo engancha al crearse): suena al soltar, en diferido, y solo si el propio botón no hizo
+	## sonar nada (decision, exito, …). Un botón con el metadato «sin_sonido» queda en silencio.
+	if b.has_meta("_toque") or b.has_meta("sin_sonido"):
+		return
+	b.set_meta("_toque", true)
+	b.pressed.connect(func() -> void: _toque_generico.call_deferred())
+
+
+static func _toque_generico() -> void:
+	if Time.get_ticks_msec() - _ultimo_cualquiera >= TOQUE_LIBRE_MS:
+		sonar("toque")
 
 
 static func vibrar(ms: int = 30) -> void:
@@ -45,7 +63,10 @@ static func flotante(padre: Control, texto: String, pos: Vector2, color: Color =
 	if not Movimiento.activo() or texto == "":  # mismo criterio que el resto (Ajustes, headless y pruebas forzadas)
 		return
 	var l := Tema.etiqueta(texto, 14, color, true)
-	l.position = pos
+	l.custom_minimum_size.x = minf(260.0, maxf(120.0, padre.size.x - pos.x - 12.0))  # sin ancho, el texto se partía letra por letra (auditoría 13-dic-2026)
+	l.add_theme_color_override("font_outline_color", Tema.OCEANO)
+	l.add_theme_constant_override("outline_size", 4)
+	l.position = Vector2(clampf(pos.x, 8.0, maxf(8.0, padre.size.x - l.custom_minimum_size.x - 8.0)), pos.y)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	padre.add_child(l)
 	var tw := l.create_tween().set_parallel(true)
@@ -86,3 +107,20 @@ static func sello(capa: Control, texto: String, color: Color = Tema.ORO) -> void
 	tw.chain().tween_property(l, "modulate:a", 0.0, 0.35)
 	tw.chain().tween_callback(l.queue_free)
 	vibrar(25)
+
+
+static func texto_delegacion(r: Dictionary) -> String:
+	## §FB (dueño, 12-dic-2026: «se deben mejorar las notificaciones, ser mas especificas»): aviso de una carta delegada con quién la ejecutó,
+	## qué carta era, cómo salió y cuántas delegaciones quedan esta semana.
+	var quien := String(r.get("ministro_alias", ""))
+	quien = quien if quien != "" else Idioma.t("El ministro")
+	var carta := " «%s»" % String(r["titulo_carta"]) if String(r.get("titulo_carta", "")) != "" else ""
+	var n := int(r.get("quedan_delegaciones", -1))
+	var quedan := "" if n < 0 else (Idioma.t(" No te quedan delegaciones esta semana.") if n == 0 else (Idioma.t(" Te queda 1 delegación esta semana.") if n == 1 else Idioma.t(" Te quedan %d delegaciones esta semana.") % n))
+	if bool(r.get("escandalo", false)):
+		return Idioma.t("Polémica ministerial: %s se enredó con%s. Pierdes aprobación y capital.%s") % [quien, carta, quedan]
+	if bool(r.get("anulada", false)):
+		return Idioma.t("%s no ejecutó%s: la carta se perdió.%s") % [quien, carta, quedan]
+	if bool(r.get("fallo", false)):
+		return Idioma.t("%s ejecutó%s a medias: efecto reducido.%s") % [quien, carta, quedan]
+	return Idioma.t("%s ejecutó%s sin gastar tus movimientos.%s") % [quien, carta, quedan]

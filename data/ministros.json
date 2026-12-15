@@ -9,13 +9,28 @@
     "riesgo_escandalo": 0.06,
     "ministerio": "min_interior",
     "estilo": "tecnico",
-    "rasgo": "Técnico de carrera: ordena, mide y cumple",
+    "rasgo": "Técnica de carrera: ordena, mide y cumple",
     "perfil": {
       "eco": 0.32,
       "inst": 1.0
     },
     "frase": "Duerme con el teléfono en la almohada.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Cientista política",
+      "muletillas": [
+        "Eso hay que medirlo.",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_exteriores",
@@ -33,7 +48,22 @@
       "inst": -0.53
     },
     "frase": "Tiene más millas que discursos.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Abogada internacionalista",
+      "muletillas": [
+        "Yo hablo con ellos.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_defensa",
@@ -51,7 +81,22 @@
       "inst": -0.74
     },
     "frase": "Pasa revista también al presupuesto.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Valparaíso",
+      "profesion": "Economista",
+      "muletillas": [
+        "Hay que salir a contarlo.",
+        "Al tiro, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_hacienda",
@@ -69,7 +114,22 @@
       "inst": 0.78
     },
     "frase": "Dice que no antes de oír la pregunta.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "gremio_solidario",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Lo conversé con la bancada.",
+        "En honor a la verdad..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segegob",
@@ -87,7 +147,22 @@
       "inst": 0.42
     },
     "frase": "Tiene una cuña lista para cada día.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Puerto Montt",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Esto se arregla con un café.",
+        "Paso a paso, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_economia",
@@ -105,7 +180,22 @@
       "inst": 0.54
     },
     "frase": "Pregunta por las pymes en cada reunión.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Tranquilo, que esto sale.",
+        "Hay que sentarse a la mesa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_social",
@@ -123,7 +213,22 @@
       "inst": -0.18
     },
     "frase": "Revisa que la ayuda llegue a la puerta.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Confía más en el mercado y la inversión y es pragmático con las reglas."
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Coquimbo",
+      "profesion": "Economista",
+      "muletillas": [
+        "Con evidencia, Presidente.",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_educacion",
@@ -141,10 +246,23 @@
       "inst": 0.73
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Todavía corrige con lápiz rojo.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "partido": "gremio_solidario",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Profesor de matemáticas",
+      "muletillas": [
+        "Al tiro, Presidente.",
+        "Mire, Presidente..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_justicia",
@@ -162,7 +280,22 @@
       "inst": 0.76
     },
     "frase": "Lee los fallos completos.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Concepción",
+      "profesion": "Cientista política",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "Permítame una precisión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_trabajo",
@@ -180,7 +313,22 @@
       "inst": -0.1
     },
     "frase": "Se sienta entre sindicatos y empresas.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "Lo conversé con la bancada."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_obras",
@@ -198,10 +346,23 @@
       "inst": 0.41
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Mide el éxito en kilómetros pavimentados.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Ingeniero civil",
+      "muletillas": [
+        "Ojo con la cuña.",
+        "Al tiro, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_salud",
@@ -213,13 +374,28 @@
     "riesgo_escandalo": 0.09,
     "ministerio": "min_salud",
     "estilo": "tecnico",
-    "rasgo": "Técnico de carrera: ordena, mide y cumple",
+    "rasgo": "Técnica de carrera: ordena, mide y cumple",
     "perfil": {
       "eco": -0.82,
       "inst": -0.19
     },
     "frase": "Se sabe las listas de espera de memoria.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Médica pediatra",
+      "muletillas": [
+        "Le traigo el dato, no la opinión.",
+        "Primero el diagnóstico."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_vivienda",
@@ -237,7 +413,22 @@
       "inst": 0.24
     },
     "frase": "Cuenta las llaves que entrega.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y es pragmático con las reglas."
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Primero el diagnóstico.",
+        "Le dejo la minuta."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_agricultura",
@@ -255,7 +446,22 @@
       "inst": 0.96
     },
     "frase": "Mira el cielo antes que la agenda.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Rancagua",
+      "profesion": "Agrónomo",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "Yo hablo con ellos."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mineria",
@@ -273,7 +479,22 @@
       "inst": -0.16
     },
     "frase": "Sigue el precio del cobre cada mañana.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "campechano",
+      "humor": "seco",
+      "origen": "Copiapó",
+      "profesion": "Ingeniera en minas",
+      "muletillas": [
+        "Paso a paso, Presidente.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_transportes",
@@ -291,7 +512,22 @@
       "inst": 0.86
     },
     "frase": "Llega a las reuniones en transporte público.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Ingeniero en transporte",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "Permítame una precisión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_bienes",
@@ -309,7 +545,22 @@
       "inst": 0.11
     },
     "frase": "Tiene el mapa del suelo fiscal en la cabeza.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "formal",
+      "humor": "serio",
+      "origen": "Quillota",
+      "profesion": "Asistente social",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "Le hablo con franqueza."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_energia",
@@ -327,7 +578,22 @@
       "inst": 0.48
     },
     "frase": "Revisa la cuenta de la luz como todos.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Ingeniero eléctrico",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "En honor a la verdad..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ambiente",
@@ -345,7 +611,22 @@
       "inst": 0.81
     },
     "frase": "Lee cada estudio de impacto completo.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "gremio_solidario",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Ingeniera ambiental",
+      "muletillas": [
+        "Le cuento lo que dicen en la calle.",
+        "La gente lo va a entender."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segpres",
@@ -363,10 +644,23 @@
       "inst": 0.35
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Cuenta los votos antes de dormir.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Esto se arregla con un café.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_deporte",
@@ -384,7 +678,22 @@
       "inst": 0.16
     },
     "frase": "Quiere una cancha en cada barrio.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "campechano",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Futbolista profesional en retiro",
+      "muletillas": [
+        "Yo hablo con ellos.",
+        "Hay que sentarse a la mesa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mujer",
@@ -402,7 +711,22 @@
       "inst": 0.82
     },
     "frase": "Pone los cuidados en cada tabla.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Arquitecta",
+      "muletillas": [
+        "Al tiro, Presidente.",
+        "Eso no se ve bien en la tele."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_cultura",
@@ -414,13 +738,28 @@
     "riesgo_escandalo": 0.08,
     "ministerio": "min_cultura",
     "estilo": "tecnico",
-    "rasgo": "Técnico de carrera: ordena, mide y cumple",
+    "rasgo": "Técnica de carrera: ordena, mide y cumple",
     "perfil": {
       "eco": -0.43,
       "inst": -0.43
     },
     "frase": "Va al teatro también los lunes.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Actriz",
+      "muletillas": [
+        "Eso hay que medirlo.",
+        "Según el último informe..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ciencia",
@@ -438,10 +777,23 @@
       "inst": 0.44
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Pide la evidencia antes de la decisión.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "calido",
+      "origen": "Santiago",
+      "profesion": "Médico inmunólogo",
+      "muletillas": [
+        "Primero el diagnóstico.",
+        "Según el último informe..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_seguridad",
@@ -459,7 +811,22 @@
       "inst": 0.32
     },
     "frase": "Revisa las cifras de delitos cada mañana.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "formal",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Abogado administrativista",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "Con todo respeto, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_interior_b",
@@ -477,7 +844,22 @@
       "inst": -0.39
     },
     "frase": "Sabe qué alcalde llama antes de que suene.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Iquique",
+      "profesion": "Médica cirujana",
+      "muletillas": [
+        "Permítame una precisión.",
+        "Hay que cuidar los votos."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_interior_c",
@@ -495,7 +877,22 @@
       "inst": 0.38
     },
     "frase": "Apaga incendios que todavía no empiezan.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "concilio_familia",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Estación Central",
+      "profesion": "Ingeniero comercial",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "Hay que ordenar la casa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_exteriores_b",
@@ -513,10 +910,23 @@
       "inst": -0.37
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Sonríe en cuatro idiomas.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "formal",
+      "humor": "serio",
+      "origen": "Viña del Mar",
+      "profesion": "Diplomático de carrera",
+      "muletillas": [
+        "Le hablo con franqueza.",
+        "Hay que ordenar la casa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_exteriores_c",
@@ -534,10 +944,23 @@
       "inst": -0.46
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Lee los tratados hasta la letra chica.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Calama",
+      "profesion": "Geógrafo",
+      "muletillas": [
+        "Según el último informe...",
+        "Primero el diagnóstico."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_defensa_b",
@@ -555,10 +978,23 @@
       "inst": 0.34
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Habla poco y anota todo.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Talca",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Esto pasa por el Congreso.",
+        "Lo conversé con la bancada."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_defensa_c",
@@ -570,13 +1006,28 @@
     "bono_ejecucion": 0.09,
     "riesgo_escandalo": 0.05,
     "estilo": "negociador",
-    "rasgo": "Respetada en los cuarteles, cauta en la prensa",
+    "rasgo": "Respetado en los cuarteles, cauto en la prensa",
     "perfil": {
       "eco": -0.22,
       "inst": 0.54
     },
     "frase": "Conoce la frontera kilómetro a kilómetro.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "liga_laica",
+    "voz": {
+      "registro": "campechano",
+      "humor": "seco",
+      "origen": "Punta Arenas",
+      "profesion": "Oficial de Ejército en retiro",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "No hay que pelear por todo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_hacienda_b",
@@ -594,10 +1045,23 @@
       "inst": 0.02
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Cuenta cada peso dos veces.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Valdivia",
+      "profesion": "Economista",
+      "muletillas": [
+        "Yo hablo con ellos.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_hacienda_c",
@@ -615,7 +1079,22 @@
       "inst": 0.56
     },
     "frase": "Sueña con planillas que cuadran.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Las Condes",
+      "profesion": "Ingeniero comercial",
+      "muletillas": [
+        "Eso no se ve bien en la tele.",
+        "Mire, Presidente..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segegob_b",
@@ -633,10 +1112,23 @@
       "inst": -0.37
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Lee las encuestas antes del desayuno.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Según el último informe...",
+        "Con evidencia, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segegob_c",
@@ -654,7 +1146,22 @@
       "inst": 0.63
     },
     "frase": "Nunca deja un micrófono solo.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "La Serena",
+      "profesion": "Relacionadora pública",
+      "muletillas": [
+        "Yo hablo con ellos.",
+        "Démosle una vuelta más."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_economia_b",
@@ -672,10 +1179,23 @@
       "inst": 0.54
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Celebra cada décima de crecimiento.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Antofagasta",
+      "profesion": "Ingeniero comercial",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "Hay que sentarse a la mesa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_economia_c",
@@ -693,7 +1213,22 @@
       "inst": -0.44
     },
     "frase": "Odia los trámites tanto como tú.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Ingeniero civil industrial",
+      "muletillas": [
+        "Tranquilo, que esto sale.",
+        "Paso a paso, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_social_b",
@@ -711,7 +1246,22 @@
       "inst": 0.82
     },
     "frase": "Conoce las ferias mejor que los salones.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Le cuento lo que dicen en la calle.",
+        "Esto prende, se lo digo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_social_c",
@@ -729,7 +1279,22 @@
       "inst": 0.67
     },
     "frase": "Ordena las filas con paciencia.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "compromiso_civico",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "Talca",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Ojo con la cuña.",
+        "Al tiro, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_educacion_b",
@@ -741,13 +1306,28 @@
     "bono_ejecucion": 0.27,
     "riesgo_escandalo": 0.1,
     "estilo": "politico",
-    "rasgo": "Cercana con docentes, dura con las cifras",
+    "rasgo": "Cercano con docentes, duro con las cifras",
     "perfil": {
       "eco": 0.24,
       "inst": 0.04
     },
     "frase": "Sabe cuánto cuesta abrir una sala.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Temuco",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "Le hablo con franqueza."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_educacion_c",
@@ -765,7 +1345,22 @@
       "inst": 0.12
     },
     "frase": "Escucha a los profesores hasta el timbre.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Valparaíso",
+      "profesion": "Profesor normalista",
+      "muletillas": [
+        "No hay que pelear por todo.",
+        "Paso a paso, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_justicia_b",
@@ -783,10 +1378,23 @@
       "inst": -0.16
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Cuenta las plazas de cada cárcel.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Linares",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Le hablo con franqueza.",
+        "Hay que ordenar la casa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_justicia_c",
@@ -804,7 +1412,22 @@
       "inst": 0.96
     },
     "frase": "No firma nada sin leerlo tres veces.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Santiago",
+      "profesion": "Abogado constitucionalista",
+      "muletillas": [
+        "Eso no se ve bien en la tele.",
+        "Mire, Presidente..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_trabajo_b",
@@ -822,7 +1445,22 @@
       "inst": -0.74
     },
     "frase": "Calcula pensiones de memoria.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Confía más en el mercado y la inversión y le gusta romper moldes."
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Ingeniero comercial",
+      "muletillas": [
+        "Le traigo el dato, no la opinión.",
+        "Con evidencia, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_trabajo_c",
@@ -840,10 +1478,23 @@
       "inst": -0.68
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Cierra la mesa cuando todos están cansados.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "San Miguel",
+      "profesion": "Abogado laboralista",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "Paso a paso, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_obras_b",
@@ -861,7 +1512,22 @@
       "inst": -0.74
     },
     "frase": "Visita las obras con casco propio.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "serio",
+      "origen": "Ovalle",
+      "profesion": "Ingeniera hidráulica",
+      "muletillas": [
+        "Según el último informe...",
+        "Los números no mienten."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_obras_c",
@@ -879,7 +1545,22 @@
       "inst": -0.81
     },
     "frase": "Prefiere la obra lenta a la obra mal hecha.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Confía más en el mercado y la inversión y le gusta romper moldes."
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Concepción",
+      "profesion": "Ingeniero civil",
+      "muletillas": [
+        "Mire, Presidente...",
+        "Le cuento lo que dicen en la calle."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_salud_b",
@@ -897,10 +1578,23 @@
       "inst": -0.04
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Recorre los hospitales sin avisar.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Confía más en el mercado y la inversión y es pragmático con las reglas."
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Médico internista",
+      "muletillas": [
+        "La gente lo va a entender.",
+        "Mire, Presidente..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_salud_c",
@@ -918,7 +1612,22 @@
       "inst": -0.29
     },
     "frase": "Prefiere prevenir antes que inaugurar.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "calido",
+      "origen": "Valdivia",
+      "profesion": "Médica salubrista",
+      "muletillas": [
+        "Según el último informe...",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_vivienda_b",
@@ -936,10 +1645,23 @@
       "inst": -0.22
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Quiere barrios, no solo casas.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "partido": "frente_obrero_popular",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "La Florida",
+      "profesion": "Arquitecto",
+      "muletillas": [
+        "Lo conversé con la bancada.",
+        "Permítame una precisión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_vivienda_c",
@@ -957,7 +1679,22 @@
       "inst": 0.58
     },
     "frase": "Camina los campamentos antes de opinar.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Maipú",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Vamos por partes.",
+        "Con evidencia, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_agricultura_b",
@@ -975,7 +1712,22 @@
       "inst": -0.51
     },
     "frase": "Sabe cuánto vale la fruta en el puerto.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Curicó",
+      "profesion": "Ingeniera agrónoma",
+      "muletillas": [
+        "Al tiro, Presidente.",
+        "Esto prende, se lo digo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_agricultura_c",
@@ -993,10 +1745,23 @@
       "inst": 0.69
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Defiende el riego gota a gota.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "serio",
+      "origen": "San Fernando",
+      "profesion": "Diplomático",
+      "muletillas": [
+        "Le dejo la minuta.",
+        "Eso hay que medirlo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mineria_b",
@@ -1014,7 +1779,22 @@
       "inst": -0.15
     },
     "frase": "Baja a la mina antes de hablar de ella.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Antofagasta",
+      "profesion": "Médica",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "Yo hablo con ellos."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mineria_c",
@@ -1032,7 +1812,22 @@
       "inst": 0.53
     },
     "frase": "Pide el estudio antes que el titular.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Copiapó",
+      "profesion": "Ingeniero en minas",
+      "muletillas": [
+        "Paso a paso, Presidente.",
+        "Yo hablo con ellos."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_transportes_b",
@@ -1050,7 +1845,22 @@
       "inst": -0.67
     },
     "frase": "Sabe a qué hora pasa cada recorrido.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Confía más en el mercado y la inversión y le gusta romper moldes."
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Providencia",
+      "profesion": "Ingeniera en transporte",
+      "muletillas": [
+        "Esto prende, se lo digo.",
+        "Ojo con la cuña."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_transportes_c",
@@ -1068,7 +1878,22 @@
       "inst": -0.2
     },
     "frase": "Piensa la ciudad a veinte años.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "frente_obrero_popular",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Economista",
+      "muletillas": [
+        "Esto pasa por el Congreso.",
+        "Lo conversé con la bancada."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_bienes_b",
@@ -1086,7 +1911,22 @@
       "inst": 0.32
     },
     "frase": "Recupera terrenos que nadie recordaba.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "formal",
+      "humor": "serio",
+      "origen": "Santiago",
+      "profesion": "Abogada",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "Esto pasa por el Congreso."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_bienes_c",
@@ -1104,10 +1944,23 @@
       "inst": 0.07
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Abre al público las playas cerradas.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "partido": "frente_obrero_popular",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Viña del Mar",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Hay que sentarse a la mesa.",
+        "Yo hablo con ellos."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_energia_b",
@@ -1125,7 +1978,22 @@
       "inst": 0.27
     },
     "frase": "Apuesta por el sol y el viento.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "concilio_familia",
+    "voz": {
+      "registro": "formal",
+      "humor": "picaro",
+      "origen": "Mejillones",
+      "profesion": "Ingeniero químico",
+      "muletillas": [
+        "Esto pasa por el Congreso.",
+        "Hay que ordenar la casa."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_energia_c",
@@ -1137,16 +2005,29 @@
     "bono_ejecucion": 0.12,
     "riesgo_escandalo": 0.02,
     "estilo": "politico",
-    "rasgo": "Apuesta fuerte por renovables, algo temeraria",
+    "rasgo": "Apuesta fuerte por renovables, algo temerario",
     "perfil": {
       "eco": 0.02,
       "inst": 0.38
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "No deja que se apague una ciudad.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "formal",
+      "humor": "picaro",
+      "origen": "Santiago",
+      "profesion": "Ingeniero comercial",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "En honor a la verdad..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ambiente_b",
@@ -1164,7 +2045,22 @@
       "inst": 0.74
     },
     "frase": "Planta árboles y también plazos.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Valdivia",
+      "profesion": "Biólogo",
+      "muletillas": [
+        "Le traigo el dato, no la opinión.",
+        "Vamos por partes."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ambiente_c",
@@ -1182,7 +2078,22 @@
       "inst": -0.62
     },
     "frase": "Busca que la industria firme el acuerdo.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Se inclina por un Estado más presente y le gusta romper moldes."
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "campechano",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Climatóloga",
+      "muletillas": [
+        "Hay que sentarse a la mesa.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segpres_b",
@@ -1200,7 +2111,22 @@
       "inst": -0.12
     },
     "frase": "Sabe en qué comisión se traba cada ley.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Abogada",
+      "muletillas": [
+        "Le hablo con franqueza.",
+        "Permítame una precisión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_segpres_c",
@@ -1218,7 +2144,22 @@
       "inst": -0.15
     },
     "frase": "Maneja las urgencias con calendario en mano.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Valparaíso",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Le dejo la minuta.",
+        "Según el último informe..."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_deporte_b",
@@ -1236,7 +2177,22 @@
       "inst": -0.74
     },
     "frase": "Celebra los goles y cuida el presupuesto.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "formal",
+      "humor": "serio",
+      "origen": "Santiago",
+      "profesion": "Futbolista profesional en retiro",
+      "muletillas": [
+        "Esto pasa por el Congreso.",
+        "Permítame una precisión."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_deporte_c",
@@ -1254,7 +2210,22 @@
       "inst": -0.56
     },
     "frase": "Ordena las federaciones sin pitar faltas.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Confía más en el mercado y la inversión y le gusta romper moldes."
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Tenista profesional en retiro",
+      "muletillas": [
+        "Le cuento lo que dicen en la calle.",
+        "Al tiro, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mujer_b",
@@ -1272,7 +2243,22 @@
       "inst": 0.12
     },
     "frase": "Convoca primero y discute después.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Confía más en el mercado y la inversión y es pragmático con las reglas."
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "liga_libertad",
+    "voz": {
+      "registro": "campechano",
+      "humor": "serio",
+      "origen": "Concepción",
+      "profesion": "Periodista",
+      "muletillas": [
+        "Conversando se entiende la gente.",
+        "Tranquilo, que esto sale."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_mujer_c",
@@ -1290,7 +2276,22 @@
       "inst": -0.84
     },
     "frase": "Avanza con acuerdos, paso a paso.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "retrato": {
+      "edad": "joven"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Valparaíso",
+      "profesion": "Socióloga",
+      "muletillas": [
+        "Yo hablo con ellos.",
+        "Esto se arregla con un café."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_cultura_b",
@@ -1308,10 +2309,23 @@
       "inst": 0.83
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Defiende el patrimonio con presupuesto en mano.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Viña del Mar",
+      "profesion": "Productor de espectáculos",
+      "muletillas": [
+        "Hay que salir a contarlo.",
+        "La gente lo va a entender."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_cultura_c",
@@ -1329,7 +2343,22 @@
       "inst": -0.74
     },
     "frase": "Llena las salas y pide más fondos.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Confía más en el mercado y la inversión y le gusta romper moldes."
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "independiente",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Educadora de museos",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "Lo conversé con la bancada."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ciencia_b",
@@ -1341,13 +2370,28 @@
     "bono_ejecucion": 0.25,
     "riesgo_escandalo": 0.08,
     "estilo": "comunicador",
-    "rasgo": "Académico de nota, poco práctico",
+    "rasgo": "Académica de nota, poco práctica",
     "perfil": {
       "eco": -0.52,
       "inst": 0.29
     },
     "frase": "Explica lo difícil en palabras simples.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y es pragmático con las reglas."
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulta"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Santiago",
+      "profesion": "Abogada",
+      "muletillas": [
+        "Esto prende, se lo digo.",
+        "Hay que salir a contarlo."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_ciencia_c",
@@ -1365,7 +2409,22 @@
       "inst": 0.31
     },
     "frase": "Junta laboratorios con empresas.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "serio",
+      "origen": "Valparaíso",
+      "profesion": "Biólogo",
+      "muletillas": [
+        "Según el último informe...",
+        "Vamos por partes."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_seguridad_b",
@@ -1383,10 +2442,23 @@
       "inst": 0.1
     },
     "retrato": {
-      "canas": true
+      "canas": true,
+      "edad": "mayor"
     },
     "frase": "Coordina a las policías sin levantar la voz.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y es pragmático con las reglas."
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "partido": "independiente",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Los Ángeles",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Le dejo la minuta.",
+        "Con evidencia, Presidente."
+      ],
+      "trato": "usted"
+    }
   },
   {
     "id": "min_seguridad_c",
@@ -1404,6 +2476,881 @@
       "inst": 0.47
     },
     "frase": "Prefiere prevenir antes que perseguir.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "retrato": {
+      "edad": "adulto"
+    },
+    "partido": "vanguardia_civica",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Ingeniero civil",
+      "muletillas": [
+        "Al tiro, Presidente.",
+        "Ojo con la cuña."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_interior_d",
+    "ministerio": "min_interior",
+    "cartera": "Ministerio del Interior",
+    "alias": "El Gobernador de Ñuble",
+    "categoria_afin": "politica",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "negociador",
+    "rasgo": "Regionalista de oficio: llega con los alcaldes amarrados",
+    "perfil": {
+      "eco": 0.05,
+      "inst": 0.62
+    },
+    "frase": "Conoce a cada alcalde por su apodo.",
+    "bio": "Viene de gobernar una región joven y sabe pedirle a Santiago sin pelear. Ahorra trámites con los municipios; su gestión es más lenta que brillante.",
+    "retrato": {
+      "edad": "adulto",
+      "pelo": "entradas"
+    },
+    "partido": "comunidad_solidaria",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Chillán",
+      "profesion": "Profesor de historia",
+      "muletillas": [
+        "No hay que pelear por todo.",
+        "Yo hablo con ellos."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_exteriores_d",
+    "ministerio": "min_exteriores",
+    "cartera": "Ministerio de Relaciones Exteriores",
+    "alias": "La Negociadora de los Tratados",
+    "categoria_afin": "politica",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "tecnico",
+    "rasgo": "Técnica del comercio exterior: cierra capítulos, no titulares",
+    "perfil": {
+      "eco": 0.6,
+      "inst": 0.55
+    },
+    "frase": "Se sabe de memoria los aranceles del vino.",
+    "bio": "Pasó veinte años en mesas de libre comercio. Mueve la agenda con poco gasto político, pero en una crisis diplomática le falta calle.",
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "rectos",
+      "pelo": "tomate"
+    },
+    "partido": "vanguardia_civica",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Concepción",
+      "profesion": "Economista",
+      "muletillas": [
+        "Vamos por partes.",
+        "Primero el diagnóstico."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_defensa_d",
+    "ministerio": "min_defensa",
+    "cartera": "Ministerio de Defensa Nacional",
+    "alias": "El Almirante en Retiro",
+    "categoria_afin": "seguridad",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "tecnico",
+    "rasgo": "Disciplina de mando: ordena la cadena, choca con la prensa",
+    "perfil": {
+      "eco": 0.55,
+      "inst": 0.85
+    },
+    "frase": "Saluda a todos con la mano firme.",
+    "bio": "Pasó su vida en la Armada y conoce cada contrato de compras. Ordena sin gastar capital, pero su tono marcial le cuesta en la televisión.",
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "pelo": "rapado"
+    },
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Talcahuano",
+      "profesion": "Oficial de Marina en retiro",
+      "muletillas": [
+        "Le traigo el dato, no la opinión.",
+        "Según el último informe..."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_hacienda_d",
+    "ministerio": "min_hacienda",
+    "cartera": "Ministerio de Hacienda",
+    "alias": "La Directora de Presupuestos",
+    "categoria_afin": "hacienda",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.11,
+    "estilo": "tecnico",
+    "rasgo": "Guardiana de la glosa: ahorra en cada partida",
+    "perfil": {
+      "eco": 0.2,
+      "inst": 0.7
+    },
+    "frase": "Encuentra la plata escondida en cada glosa.",
+    "bio": "Hizo carrera en la oficina que arma la Ley de Presupuestos. Te ahorra trámites con el Congreso, pero no tiene peso propio en el mercado.",
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "medialuna"
+    },
+    "partido": "convergencia_progresista",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Rancagua",
+      "profesion": "Ingeniera comercial",
+      "muletillas": [
+        "Primero el diagnóstico.",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_segegob_d",
+    "ministerio": "min_segegob",
+    "cartera": "Ministerio Secretaría General de Gobierno",
+    "alias": "El Locutor de la Radio Regional",
+    "categoria_afin": "politica",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "comunicador",
+    "rasgo": "Voz cercana: llega a las regiones, se le escapan frases",
+    "perfil": {
+      "eco": -0.3,
+      "inst": -0.2
+    },
+    "frase": "Saluda a los auditores de cada región por su nombre.",
+    "bio": "Animó durante años el programa de la mañana en una radio del sur. Conecta con la gente sin gastar capital, pero improvisa demasiado.",
+    "retrato": {
+      "edad": "adulto",
+      "barba": "bigote"
+    },
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "picaro",
+      "origen": "Osorno",
+      "profesion": "Locutor de radio",
+      "muletillas": [
+        "Hay que salir a contarlo.",
+        "La gente lo va a entender."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_economia_d",
+    "ministerio": "min_economia",
+    "cartera": "Ministerio de Economía, Fomento y Turismo",
+    "alias": "La Dirigenta de las Pymes",
+    "categoria_afin": "economia",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "comunicador",
+    "rasgo": "Voz del comercio de barrio: destraba lo chico, no lo grande",
+    "perfil": {
+      "eco": 0.35,
+      "inst": -0.3
+    },
+    "frase": "Cuenta los locales cerrados de cada calle.",
+    "bio": "Fundó una asociación de almaceneros y conoce el pago a 30 días en carne propia. Ahorra trámites, pero los grandes inversionistas no la toman en serio.",
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "rizado_largo"
+    },
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Quilicura",
+      "profesion": "Comerciante",
+      "muletillas": [
+        "Le cuento lo que dicen en la calle.",
+        "La gente lo va a entender."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_social_d",
+    "ministerio": "min_social",
+    "cartera": "Ministerio de Desarrollo Social y Familia",
+    "alias": "La Asistente Social de La Pintana",
+    "categoria_afin": "social",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "negociador",
+    "rasgo": "Trabajo de terreno: conoce cada ficha, pide más presupuesto",
+    "perfil": {
+      "eco": -0.6,
+      "inst": 0.3
+    },
+    "frase": "Tiene el registro social en la cabeza.",
+    "bio": "Trabajó treinta años en la oficina municipal de ayudas sociales. Barata en trámites y querida en las poblaciones, aunque pocas veces da una cifra grande.",
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "pelo": "melena"
+    },
+    "partido": "laborismo_austral",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "La Pintana",
+      "profesion": "Trabajadora social",
+      "muletillas": [
+        "No hay que pelear por todo.",
+        "Démosle una vuelta más."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_educacion_d",
+    "ministerio": "min_educacion",
+    "cartera": "Ministerio de Educación",
+    "alias": "El Sostenedor Subvencionado",
+    "categoria_afin": "educacion",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.11,
+    "estilo": "politico",
+    "rasgo": "Administrador de colegios: sabe de matrículas, choca con los gremios",
+    "perfil": {
+      "eco": 0.6,
+      "inst": 0.35
+    },
+    "frase": "Habla de libertad de elegir en cada reunión.",
+    "bio": "Maneja una red de colegios en el norte. Ahorra movimientos con los apoderados, pero el gremio docente lo ve como adversario.",
+    "retrato": {
+      "edad": "adulto",
+      "pelo": "raya"
+    },
+    "partido": "concilio_familia",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Arica",
+      "profesion": "Administrador educacional",
+      "muletillas": [
+        "En honor a la verdad...",
+        "Esto pasa por el Congreso."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_justicia_d",
+    "ministerio": "min_justicia",
+    "cartera": "Ministerio de Justicia y Derechos Humanos",
+    "alias": "La Fiscal Regional en Retiro",
+    "categoria_afin": "seguridad",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "tecnico",
+    "rasgo": "Rigor de fiscal: ordena los tribunales, no negocia",
+    "perfil": {
+      "eco": 0.3,
+      "inst": 0.8
+    },
+    "frase": "Llega con el expediente subrayado.",
+    "bio": "Dirigió una fiscalía regional y conoce cada cárcel del país. Ahorra trámites con el sistema judicial, pero en el Congreso negocia poco.",
+    "retrato": {
+      "edad": "mayor",
+      "lentes": "rectos",
+      "pelo": "pixie"
+    },
+    "partido": "compromiso_civico",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "serio",
+      "origen": "Rancagua",
+      "profesion": "Abogada penalista",
+      "muletillas": [
+        "Según el último informe...",
+        "Vamos por partes."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_trabajo_d",
+    "ministerio": "min_trabajo",
+    "cartera": "Ministerio del Trabajo y Previsión Social",
+    "alias": "El Dirigente del Cobre",
+    "categoria_afin": "social",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "negociador",
+    "rasgo": "Sindicalista histórico: calma las huelgas, asusta a los gremios",
+    "perfil": {
+      "eco": -0.8,
+      "inst": -0.4
+    },
+    "frase": "Llega a las mesas con casco y carpeta.",
+    "bio": "Fue dirigente de los trabajadores de una mina estatal. Ahorra mesas de negociación, pero el empresariado desconfía de cada anuncio.",
+    "retrato": {
+      "edad": "mayor",
+      "barba": "bigotazo"
+    },
+    "partido": "frente_obrero_popular",
+    "voz": {
+      "registro": "campechano",
+      "humor": "picaro",
+      "origen": "Rancagua",
+      "profesion": "Operador de planta",
+      "muletillas": [
+        "Paso a paso, Presidente.",
+        "Démosle una vuelta más."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_obras_d",
+    "ministerio": "min_obras",
+    "cartera": "Ministerio de Obras Públicas",
+    "alias": "La Ingeniera Vial de Aysén",
+    "categoria_afin": "obras",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "tecnico",
+    "rasgo": "Obras en zonas extremas: ahorra en logística, avanza lento",
+    "perfil": {
+      "eco": -0.2,
+      "inst": 0.55
+    },
+    "frase": "Sabe cuándo cierra cada paso cordillerano.",
+    "bio": "Construyó caminos en la Carretera Austral con lluvia y sin señal. Ahorra movimientos en obras regionales, pero su ritmo es lento para la capital.",
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "cola"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Coyhaique",
+      "profesion": "Ingeniera civil",
+      "muletillas": [
+        "Vamos por partes.",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_salud_d",
+    "ministerio": "min_salud",
+    "cartera": "Ministerio de Salud",
+    "alias": "El Director del Hospital Regional",
+    "categoria_afin": "salud",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "politico",
+    "rasgo": "Gestor hospitalario: conoce las camas, no la política",
+    "perfil": {
+      "eco": 0.1,
+      "inst": 0.4
+    },
+    "frase": "Pasa visita a la urgencia los domingos.",
+    "bio": "Dirigió un hospital de regiones durante una pandemia. Ahorra trámites con los servicios de salud, pero en el Congreso es un desconocido.",
+    "retrato": {
+      "edad": "adulto",
+      "lentes": "redondos"
+    },
+    "partido": "compromiso_civico",
+    "voz": {
+      "registro": "formal",
+      "humor": "picaro",
+      "origen": "Los Ángeles",
+      "profesion": "Médico cirujano",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "En honor a la verdad..."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_vivienda_d",
+    "ministerio": "min_vivienda",
+    "cartera": "Ministerio de Vivienda y Urbanismo",
+    "alias": "La Pobladora de los Comités",
+    "categoria_afin": "vivienda",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.1,
+    "estilo": "comunicador",
+    "rasgo": "Dirigenta de campamento: moviliza, desordena las cifras",
+    "perfil": {
+      "eco": -0.7,
+      "inst": -0.55
+    },
+    "frase": "Conoce cada comité de vivienda por su nombre.",
+    "bio": "Llegó a la política desde un comité de allegados. Mueve a las familias sin gastar capital, pero promete más llaves de las que caben en el presupuesto.",
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "tomate"
+    },
+    "partido": "horizonte_comun",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "serio",
+      "origen": "Bajos de Mena",
+      "profesion": "Dirigenta vecinal",
+      "muletillas": [
+        "La gente lo va a entender.",
+        "Al tiro, Presidente."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_agricultura_d",
+    "ministerio": "min_agricultura",
+    "cartera": "Ministerio de Agricultura",
+    "alias": "El Viñatero del Maule",
+    "categoria_afin": "economia",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "negociador",
+    "rasgo": "Agricultor de familia: habla con el campo, olvida la ciudad",
+    "perfil": {
+      "eco": 0.7,
+      "inst": 0.3
+    },
+    "frase": "Mira el precio del vino antes que el diario.",
+    "bio": "Su familia cultiva viñas en el secano desde hace cuatro generaciones. Ahorra trámites con los gremios agrícolas, pero la agenda urbana le es ajena.",
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "pelo": "atras"
+    },
+    "partido": "gremio_solidario",
+    "voz": {
+      "registro": "campechano",
+      "humor": "serio",
+      "origen": "Cauquenes",
+      "profesion": "Enólogo",
+      "muletillas": [
+        "Tranquilo, que esto sale.",
+        "Conversando se entiende la gente."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_mineria_d",
+    "ministerio": "min_mineria",
+    "cartera": "Ministerio de Minería",
+    "alias": "La Pirquinera de Atacama",
+    "categoria_afin": "economia",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "comunicador",
+    "rasgo": "Minería chica: defiende al pirquinero, choca con las grandes",
+    "perfil": {
+      "eco": -0.45,
+      "inst": -0.1
+    },
+    "frase": "Trae piedras de muestra a cada reunión.",
+    "bio": "Trabajó con su padre en un pique de Tierra Amarilla. Ahorra trámites con la pequeña minería, pero la gran minería la mira con recelo.",
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "largo"
+    },
+    "partido": "plataforma_voz",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "ironico",
+      "origen": "Tierra Amarilla",
+      "profesion": "Pirquinera",
+      "muletillas": [
+        "Mire, Presidente...",
+        "Hay que salir a contarlo."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_transportes_d",
+    "ministerio": "min_transportes",
+    "cartera": "Ministerio de Transportes y Telecomunicaciones",
+    "alias": "El Camionero Gremial",
+    "categoria_afin": "transportes",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "politico",
+    "rasgo": "Hombre de ruta: destraba el transporte de carga, amenaza con paros",
+    "perfil": {
+      "eco": 0.65,
+      "inst": -0.35
+    },
+    "frase": "Cuenta los peajes de memoria.",
+    "bio": "Fue dirigente de los dueños de camiones y sabe parar una carretera. Ahorra movimientos con el transporte de carga, pero su estilo asusta al resto.",
+    "retrato": {
+      "edad": "adulto",
+      "barba": "barba",
+      "pelo": "rapado"
+    },
+    "partido": "liga_libertad",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "San Bernardo",
+      "profesion": "Transportista",
+      "muletillas": [
+        "Hay que ordenar la casa.",
+        "En honor a la verdad..."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_bienes_d",
+    "ministerio": "min_bienes",
+    "cartera": "Ministerio de Bienes Nacionales",
+    "alias": "El Topógrafo de Magallanes",
+    "categoria_afin": "obras",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.12,
+    "estilo": "tecnico",
+    "rasgo": "Catastro al día: ordena el suelo fiscal, sin brillo",
+    "perfil": {
+      "eco": 0.4,
+      "inst": 0.6
+    },
+    "frase": "Lleva un plano doblado en el bolsillo.",
+    "bio": "Midió terrenos fiscales desde Porvenir hasta Puerto Williams. Ahorra trámites de catastro, pero nadie lo conoce fuera de su servicio.",
+    "retrato": {
+      "edad": "mayor",
+      "lentes": "gruesos"
+    },
+    "partido": "compromiso_civico",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "picaro",
+      "origen": "Punta Arenas",
+      "profesion": "Topógrafo",
+      "muletillas": [
+        "Primero el diagnóstico.",
+        "Le traigo el dato, no la opinión."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_energia_d",
+    "ministerio": "min_energia",
+    "cartera": "Ministerio de Energía",
+    "alias": "La Ingeniera Solar del Norte",
+    "categoria_afin": "energia",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.09,
+    "estilo": "negociador",
+    "rasgo": "Emprendedora solar: acerca inversiones, choca con los reguladores",
+    "perfil": {
+      "eco": 0.45,
+      "inst": -0.25
+    },
+    "frase": "Mide la radiación del desierto en su teléfono.",
+    "bio": "Armó una empresa de paneles en Calama y conoce cada concesión. Ahorra trámites con las empresas de energía, pero los reguladores la ven como parte interesada.",
+    "retrato": {
+      "edad": "joven",
+      "pelo": "cola"
+    },
+    "partido": "vanguardia_civica",
+    "voz": {
+      "registro": "campechano",
+      "humor": "seco",
+      "origen": "Calama",
+      "profesion": "Ingeniera eléctrica",
+      "muletillas": [
+        "Paso a paso, Presidente.",
+        "Tranquilo, que esto sale."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_ambiente_d",
+    "ministerio": "min_ambiente",
+    "cartera": "Ministerio del Medio Ambiente",
+    "alias": "El Guardaparques de la Patagonia",
+    "categoria_afin": "medioambiente",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "comunicador",
+    "rasgo": "Hombre de terreno: defiende los parques, desconfía de la industria",
+    "perfil": {
+      "eco": -0.5,
+      "inst": 0.1
+    },
+    "frase": "Llega a La Moneda con botas de trekking.",
+    "bio": "Pasó años cuidando senderos en un parque nacional del sur. Ahorra trámites con las comunidades, pero las empresas lo sienten un adversario.",
+    "retrato": {
+      "edad": "adulto",
+      "barba": "barba"
+    },
+    "partido": "territorios_verdes",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "picaro",
+      "origen": "Puerto Natales",
+      "profesion": "Guardaparques",
+      "muletillas": [
+        "Al tiro, Presidente.",
+        "Eso no se ve bien en la tele."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_segpres_d",
+    "ministerio": "min_segpres",
+    "cartera": "Ministerio Secretaría General de la Presidencia",
+    "alias": "El Abogado de los Quórum",
+    "categoria_afin": "politica",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "politico",
+    "rasgo": "Operador legislativo: cuenta votos de partido, no de la gente",
+    "perfil": {
+      "eco": 0.25,
+      "inst": 0.75
+    },
+    "frase": "Lleva el reglamento del Senado con separadores de colores.",
+    "bio": "Fue asesor de bancada por tres periodos. Ahorra movimientos en el Congreso, pero su lealtad está primero con su partido.",
+    "retrato": {
+      "edad": "adulto",
+      "lentes": "rectos"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Talca",
+      "profesion": "Abogado",
+      "muletillas": [
+        "Permítame una precisión.",
+        "Hay que cuidar los votos."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_deporte_d",
+    "ministerio": "min_deporte",
+    "cartera": "Ministerio del Deporte",
+    "alias": "La Maratonista de Santiago",
+    "categoria_afin": "social",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "comunicador",
+    "rasgo": "Deportista popular: llena canchas, no conoce el Estado",
+    "perfil": {
+      "eco": 0.2,
+      "inst": -0.45
+    },
+    "frase": "Llega trotando a las reuniones.",
+    "bio": "Ganó la maratón de la capital y luego entrenó a escolares en su comuna. Moviliza sin gastar capital, pero los reglamentos de las federaciones la superan.",
+    "retrato": {
+      "edad": "joven",
+      "pelo": "cola"
+    },
+    "partido": "sociedad_abierta",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "seco",
+      "origen": "Puente Alto",
+      "profesion": "Atleta y entrenadora",
+      "muletillas": [
+        "Esto prende, se lo digo.",
+        "Le cuento lo que dicen en la calle."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_mujer_d",
+    "ministerio": "min_mujer",
+    "cartera": "Ministerio de la Mujer y la Equidad de Género",
+    "alias": "La Abogada de Familia",
+    "categoria_afin": "social",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.13,
+    "estilo": "tecnico",
+    "rasgo": "Litigante de tribunales de familia: concreta, poco militante",
+    "perfil": {
+      "eco": 0.35,
+      "inst": 0.65
+    },
+    "frase": "Conoce cada causa de pensión de alimentos.",
+    "bio": "Litigó por años en tribunales de familia de regiones. Ahorra trámites con el Poder Judicial, pero las organizaciones de mujeres la sienten lejana.",
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "redondos",
+      "pelo": "melena"
+    },
+    "partido": "concilio_familia",
+    "voz": {
+      "registro": "tecnico",
+      "humor": "serio",
+      "origen": "Temuco",
+      "profesion": "Abogada de familia",
+      "muletillas": [
+        "Primero el diagnóstico.",
+        "Vamos por partes."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_cultura_d",
+    "ministerio": "min_cultura",
+    "cartera": "Ministerio de las Culturas, las Artes y el Patrimonio",
+    "alias": "El Cantautor de la Nueva Canción",
+    "categoria_afin": "social",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "politico",
+    "rasgo": "Artista de peñas: convoca a los artistas, divide al público",
+    "perfil": {
+      "eco": -0.85,
+      "inst": -0.2
+    },
+    "frase": "Afina la guitarra antes de cada reunión.",
+    "bio": "Lleva cuarenta años cantando en peñas y festivales. Ahorra trámites con el mundo artístico, pero sus opiniones encienden a la otra mitad del país.",
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "barba": "barba",
+      "pelo": "despeinado"
+    },
+    "partido": "frente_obrero_popular",
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Chillán",
+      "profesion": "Cantautor",
+      "muletillas": [
+        "Le hablo con franqueza.",
+        "Esto pasa por el Congreso."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_ciencia_d",
+    "ministerio": "min_ciencia",
+    "cartera": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+    "alias": "La Astrónoma de Atacama",
+    "categoria_afin": "economia",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.14,
+    "estilo": "comunicador",
+    "rasgo": "Científica con llegada: explica el cielo, pide fondos",
+    "perfil": {
+      "eco": -0.25,
+      "inst": 0.65
+    },
+    "frase": "Habla de galaxias como quien habla del clima.",
+    "bio": "Dirigió un observatorio del norte y llena auditorios hablando de estrellas. Ahorra trámites con las universidades, pero pide más fondos de los que hay.",
+    "retrato": {
+      "edad": "mayor",
+      "lentes": "redondos"
+    },
+    "partido": "liga_laica",
+    "voz": {
+      "registro": "coloquial",
+      "humor": "calido",
+      "origen": "La Serena",
+      "profesion": "Astrónoma",
+      "muletillas": [
+        "Eso no se ve bien en la tele.",
+        "Mire, Presidente..."
+      ],
+      "trato": "usted"
+    }
+  },
+  {
+    "id": "min_seguridad_d",
+    "ministerio": "min_seguridad",
+    "cartera": "Ministerio de Seguridad Pública",
+    "alias": "El Ex General de Carabineros",
+    "categoria_afin": "seguridad",
+    "reduccion_costo_pa": 1,
+    "bono_ejecucion": 0.07,
+    "riesgo_escandalo": 0.11,
+    "estilo": "politico",
+    "rasgo": "Mando policial: conoce las comisarías, choca con los derechos humanos",
+    "perfil": {
+      "eco": 0.75,
+      "inst": 0.2
+    },
+    "frase": "Revisa el parte policial antes que el diario.",
+    "bio": "Fue jefe de zona en la región más compleja del país. Ahorra trámites con las policías, pero cada declaración suya abre una polémica.",
+    "retrato": {
+      "edad": "mayor",
+      "pelo": "rapado",
+      "barba": "bigote"
+    },
+    "partido": "frente_tradicion",
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Temuco",
+      "profesion": "Oficial de Carabineros en retiro",
+      "muletillas": [
+        "Permítame una precisión.",
+        "Le hablo con franqueza."
+      ],
+      "trato": "usted"
+    }
   }
 ]

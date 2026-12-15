@@ -27,7 +27,8 @@
       "unidad": "viviendas/año"
     },
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#minvu_2026"
+    "fuente": "fuentes.json#minvu_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "com_metro_suroriente",
@@ -58,7 +59,8 @@
       "unidad": "US$ M"
     },
     "abre_propuesta_comite": "prop_metro_suroriente",
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "ene_reforma_quorum",
@@ -82,7 +84,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#cpr_chile_2026"
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "hac_regla_fiscal",
@@ -108,7 +111,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "dato_real": "La Ley 20.128 de Responsabilidad Fiscal obliga a cada gobierno a fijar las bases de su política fiscal dentro de los 90 días de asumir.",
+    "dato_fuente": "fuentes.json#ley_20128_responsabilidad_fiscal",
+    "cifras_ilustrativas": true
   },
   {
     "id": "hac_ajuste_gasto",
@@ -148,7 +154,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "sal_urgencias",
@@ -178,7 +185,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "edu_alimentacion",
@@ -214,7 +222,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "seg_plan_calles",
@@ -240,7 +249,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "seg_reforma_policias",
@@ -266,7 +276,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "tra_tren_valpo",
@@ -297,7 +308,8 @@
       "unidad": "US$ M"
     },
     "abre_propuesta_comite": "prop_tren_valparaiso",
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "obr_hospital_regional",
@@ -327,7 +339,8 @@
     "obra": {
       "nombre": "Hospital regional",
       "dias_totales": 420
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "soc_pension_basica",
@@ -353,7 +366,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Pensión Garantizada Universal (PGU) la creó la Ley 21.419.",
+    "dato_fuente": "fuentes.json#bcn_leyes_subsidios_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "eco_pyme_credito",
@@ -383,7 +399,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "ene_solar_norte",
@@ -413,7 +430,8 @@
     "obra": {
       "nombre": "Parque solar",
       "dias_totales": 350
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "amb_humedales",
@@ -439,7 +457,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Ley 21.202 (2020) protege los humedales urbanos que declara el Ministerio del Medio Ambiente.",
+    "dato_fuente": "fuentes.json#ley_21202_humedales",
+    "cifras_ilustrativas": true
   },
   {
     "id": "des_traspaso",
@@ -470,7 +491,10 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#cpr_chile_2026",
-    "camara_origen": "senado"
+    "camara_origen": "senado",
+    "dato_real": "El Presidente puede transferir a los gobiernos regionales competencias de ministerios y servicios públicos (art. 114 de la Constitución).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_dialogo",
@@ -500,7 +524,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_cadena",
@@ -536,7 +561,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "viv_campamentos",
@@ -572,7 +598,8 @@
       "unidad": "viviendas/año"
     },
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#minvu_2026"
+    "fuente": "fuentes.json#minvu_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "tra_buses_electricos",
@@ -602,7 +629,8 @@
     "obra": {
       "nombre": "Flota de buses eléctricos",
       "dias_totales": 280
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_gabinete",
@@ -632,7 +660,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "obr_puentes_rurales",
@@ -662,7 +691,8 @@
       "nombre": "Puentes rurales",
       "dias_totales": 210
     },
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "viv_subsidio_arriendo",
@@ -692,7 +722,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#minvu_2026"
+    "fuente": "fuentes.json#minvu_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "viv_regeneracion",
@@ -722,7 +753,8 @@
     "obra": {
       "nombre": "Regeneración de barrios",
       "dias_totales": 380
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "viv_suelo_publico",
@@ -752,7 +784,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#minvu_2026"
+    "fuente": "fuentes.json#minvu_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "sal_listas_espera",
@@ -792,7 +825,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "sal_atencion_primaria",
@@ -828,7 +862,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "sal_reforma_isapres",
@@ -858,7 +893,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#cpr_chile_2026"
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "edu_salas_cuna",
@@ -884,7 +920,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "edu_infra_escolar",
@@ -914,7 +951,8 @@
     "obra": {
       "nombre": "Reposición de escuelas",
       "dias_totales": 300
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "edu_becas",
@@ -958,7 +996,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "seg_inteligencia",
@@ -998,7 +1037,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "seg_carceles",
@@ -1032,7 +1072,8 @@
     "obra": {
       "nombre": "Recinto penitenciario modular",
       "dias_totales": 420
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "seg_frontera",
@@ -1062,7 +1103,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "tra_licitacion_buses",
@@ -1092,7 +1134,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "tra_ciclovias",
@@ -1118,7 +1161,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "ene_litio",
@@ -1148,7 +1192,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#cpr_chile_2026"
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "ene_eficiencia",
@@ -1184,7 +1229,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "ene_hidrogeno",
@@ -1224,7 +1270,8 @@
     "obra": {
       "nombre": "Polo de hidrógeno verde",
       "dias_totales": 400
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "hac_reforma_tributaria",
@@ -1254,7 +1301,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "hac_fondo_soberano",
@@ -1284,7 +1332,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "dato_real": "El Fondo de Estabilización Económica y Social (FEES) se creó en 2007 para financiar déficits fiscales y amortizar deuda pública.",
+    "dato_fuente": "fuentes.json#hacienda_fees",
+    "cifras_ilustrativas": true
   },
   {
     "id": "hac_evasion",
@@ -1324,7 +1375,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#dipres_2026"
+    "fuente": "fuentes.json#dipres_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "eco_exportaciones",
@@ -1360,7 +1412,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "eco_riego",
@@ -1390,7 +1443,8 @@
     "obra": {
       "nombre": "Embalses de riego",
       "dias_totales": 360
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "eco_ciencia",
@@ -1434,7 +1488,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "soc_cultura",
@@ -1470,7 +1525,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "soc_deporte",
@@ -1496,7 +1552,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "soc_mujer_empleo",
@@ -1522,7 +1579,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "soc_adulto_mayor",
@@ -1548,7 +1606,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "amb_incendios",
@@ -1588,7 +1647,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "amb_glaciares",
@@ -1618,7 +1678,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_acuerdo",
@@ -1648,7 +1709,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_gira",
@@ -1678,7 +1740,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "des_gobernadores",
@@ -1709,7 +1772,10 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
-    "camara_origen": "senado"
+    "camara_origen": "senado",
+    "dato_real": "Los gobernadores regionales se eligen por voto popular desde 2021 (Ley 21.073); antes, el intendente lo designaba el Presidente.",
+    "dato_fuente": "fuentes.json#ley_21073_gobernadores",
+    "cifras_ilustrativas": true
   },
   {
     "id": "com_buses_maipu",
@@ -1740,7 +1806,8 @@
       "unidad": "US$ M"
     },
     "abre_propuesta_comite": "prop_buses_maipu",
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "com_metro_norte",
@@ -1771,7 +1838,8 @@
       "unidad": "US$ M"
     },
     "abre_propuesta_comite": "prop_metro_norte",
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "com_tranvia_oriente",
@@ -1802,7 +1870,8 @@
       "unidad": "US$ M"
     },
     "abre_propuesta_comite": "prop_tranvia_oriente",
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_empresa_litio",
@@ -1859,7 +1928,10 @@
           "delta": 2.0
         }
       ]
-    }
+    },
+    "dato_real": "El Estado solo puede desarrollar actividades empresariales si una ley de quórum calificado lo autoriza (art. 19 n.º 21 de la Constitución).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_empresa_farmacias",
@@ -1908,7 +1980,10 @@
           "delta": 2.0
         }
       ]
-    }
+    },
+    "dato_real": "El Estado solo puede desarrollar actividades empresariales si una ley de quórum calificado lo autoriza (art. 19 n.º 21 de la Constitución).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_empresa_conectividad",
@@ -1965,7 +2040,10 @@
           "delta": 1.0
         }
       ]
-    }
+    },
+    "dato_real": "El Estado solo puede desarrollar actividades empresariales si una ley de quórum calificado lo autoriza (art. 19 n.º 21 de la Constitución).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_priv_sanitarias",
@@ -2027,7 +2105,8 @@
           "delta": -1.0
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_priv_energia",
@@ -2089,7 +2168,8 @@
           "delta": -1.0
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_priv_terrenos",
@@ -2146,7 +2226,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_expro_ferrocarril",
@@ -2189,7 +2270,10 @@
       "tipo": "estado_empresario",
       "subtipo": "expropiacion",
       "cifras_ilustrativas": true
-    }
+    },
+    "dato_real": "Solo una ley general o especial puede autorizar una expropiación, por utilidad pública o interés nacional y con indemnización (art. 19 n.º 24).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_expro_suelo_vivienda",
@@ -2236,7 +2320,10 @@
       "tipo": "estado_empresario",
       "subtipo": "expropiacion",
       "cifras_ilustrativas": true
-    }
+    },
+    "dato_real": "Solo una ley general o especial puede autorizar una expropiación, por utilidad pública o interés nacional y con indemnización (art. 19 n.º 24).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "estado_expro_activos",
@@ -2279,7 +2366,10 @@
       "tipo": "estado_empresario",
       "subtipo": "expropiacion",
       "cifras_ilustrativas": true
-    }
+    },
+    "dato_real": "Solo una ley general o especial puede autorizar una expropiación, por utilidad pública o interés nacional y con indemnización (art. 19 n.º 24).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_ley_interpretativa",
@@ -2318,7 +2408,8 @@
       "tipo": "ilustrativa",
       "cifras_ilustrativas": true,
       "nota": "Carta de diseño (ninguna carta real exige este tipo). Quórum 4/7 de los en ejercicio según la cita de normas.json; sin verificar contra el texto consolidado."
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "reforma_reeleccion",
@@ -2356,7 +2447,10 @@
       "fiscal_min": null,
       "meta": null
     },
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "El Presidente dura cuatro años y no puede ser reelegido para el período siguiente (art. 25 de la Constitución).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_fiscalizar",
@@ -2386,7 +2480,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_acusacion",
@@ -2420,7 +2515,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Una acusación constitucional la presentan entre 10 y 20 diputados; la Cámara declara si ha lugar y el Senado resuelve como jurado (arts. 52 y 53).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_bloquear",
@@ -2454,7 +2552,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_negociar",
@@ -2488,7 +2587,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_recorrer",
@@ -2514,7 +2614,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_entrevista",
@@ -2540,7 +2641,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_debate",
@@ -2570,7 +2672,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_congreso_partido",
@@ -2600,7 +2703,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_alianza",
@@ -2630,7 +2734,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_alternativa",
@@ -2660,7 +2765,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_comision",
@@ -2694,7 +2800,10 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Dos quintos de los diputados en ejercicio pueden crear una comisión especial investigadora sobre actos del Gobierno (art. 52).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_vocero",
@@ -2716,7 +2825,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_territorio",
@@ -2742,7 +2852,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_financiamiento",
@@ -2768,7 +2879,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_experticia",
@@ -2798,7 +2910,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_votar_a_favor",
@@ -2832,7 +2945,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_denuncia_contraloria",
@@ -2875,7 +2989,8 @@
           "delta": -1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_primarias",
@@ -2915,7 +3030,10 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "dato_real": "La Ley 20.640 regula las primarias que los partidos pueden usar para nominar candidatos a Presidente, parlamentarios y alcaldes.",
+    "dato_fuente": "fuentes.json#ley_20640_primarias",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_gira",
@@ -2955,7 +3073,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_libro",
@@ -2991,7 +3110,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_afiliacion",
@@ -3030,7 +3150,8 @@
           "delta": -1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_franja_opo",
@@ -3060,7 +3181,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_think_tank",
@@ -3104,7 +3226,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_pacto_ley",
@@ -3148,7 +3271,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_filtrar",
@@ -3187,7 +3311,8 @@
           "delta": -1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_movilizar",
@@ -3230,7 +3355,8 @@
           "delta": -2
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "pol_gira_presidencial",
@@ -3266,7 +3392,10 @@
           "delta": 0.3
         }
       ]
-    }
+    },
+    "dato_real": "En cada región, el delegado presidencial regional lo nombra y remueve el Presidente (art. 115 bis); el gobernador regional se elige por voto directo (art. 111).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "des_alcalde_fondos",
@@ -3292,7 +3421,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "des_alcalde_coalicion",
@@ -3322,7 +3452,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_interpelacion",
@@ -3361,7 +3492,10 @@
           "delta": -1.0
         }
       ]
-    }
+    },
+    "dato_real": "Un tercio de los diputados en ejercicio puede citar a un ministro a responder preguntas; no más de tres veces al año sin acuerdo de la mayoría (art. 52).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_investigar_contratos",
@@ -3405,7 +3539,8 @@
           "delta": 1.0
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_presupuesto_alternativo",
@@ -3445,7 +3580,8 @@
           "delta": 1.0
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_escuela_dirigentes",
@@ -3489,7 +3625,8 @@
           "delta": 1
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_requerimiento_tc",
@@ -3532,7 +3669,10 @@
           "delta": -1
         }
       ]
-    }
+    },
+    "dato_real": "Una cuarta parte de los miembros en ejercicio de una Cámara puede requerir al Tribunal Constitucional por un proyecto de ley antes de su promulgación (art. 93).",
+    "dato_fuente": "fuentes.json#cpr_leychile_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_cabildo_regional",
@@ -3558,7 +3698,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_acuerdo_seguridad",
@@ -3588,7 +3729,8 @@
     },
     "corrector": null,
     "abre_propuesta_comite": null,
-    "fuente": "fuentes.json#ficticio_2026"
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true
   },
   {
     "id": "opo_renovar_directiva",
@@ -3623,7 +3765,8 @@
           "delta": -2
         }
       ]
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "ext_corredor_argentina",
@@ -3662,7 +3805,8 @@
       "tipo": "ilustrativa",
       "cifras_ilustrativas": true,
       "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "ext_mesa_bolivia",
@@ -3701,7 +3845,8 @@
       "tipo": "ilustrativa",
       "cifras_ilustrativas": true,
       "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "ext_frontera_peru",
@@ -3740,7 +3885,8 @@
       "tipo": "ilustrativa",
       "cifras_ilustrativas": true,
       "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
-    }
+    },
+    "cifras_ilustrativas": true
   },
   {
     "id": "ext_alianza_pacifico",
@@ -3779,6 +3925,9 @@
       "tipo": "ilustrativa",
       "cifras_ilustrativas": true,
       "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
-    }
+    },
+    "dato_real": "Chile es país miembro de la Alianza del Pacífico.",
+    "dato_fuente": "fuentes.json#org_alianza_pacifico",
+    "cifras_ilustrativas": true
   }
 ]

@@ -29,7 +29,7 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 			g.puntos.append({"etapa": et, "turno": tu, "aprobacion": float(a["detalle"].get("aprobacion", 0.0)), "anio": int(iso.left(4))})
 	for i in range(1, g.puntos.size()):
 		if g.puntos[i - 1]["etapa"] == "campana" and g.puntos[i]["etapa"] != "campana":
-			g.elecciones.append([i - 1, "Elección"])  # la última semana de campaña es la de la votación
+			g.elecciones.append([i - 1, Idioma.t("Elección")])  # la última semana de campaña es la de la votación
 	for h in motor.mandato.hitos(12):
 		g.hitos_turnos.append(int(h["turno"]))
 	g.umbral = float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"])
@@ -61,7 +61,7 @@ func _draw() -> void:
 	var yu := _y(umbral, r)
 	draw_dashed_line(Vector2(r.position.x, yu), Vector2(r.end.x, yu), Color(Tema.ORO, 0.8), 1.5, 5.0)
 	if puntos.size() < 2:
-		draw_string(f, r.position + Vector2(0, r.size.y * 0.69), "Sin semanas registradas en este periodo.", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 11, Tema.TEXTO_SUAVE)  # centrado entre las guías del 50 y el 25 %: antes tachaba la línea del umbral
+		draw_string(f, r.position + Vector2(0, r.size.y * 0.69), tr("Sin semanas registradas en este periodo."), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 11, Tema.TEXTO_SUAVE)  # centrado entre las guías del 50 y el 25 %: antes tachaba la línea del umbral
 		return
 	var n := puntos.size()
 	var paso := r.size.x / float(n - 1)
@@ -72,10 +72,10 @@ func _draw() -> void:
 	if corte > 0:
 		var x := r.position.x + paso * float(corte)
 		draw_line(Vector2(x, r.position.y), Vector2(x, r.end.y), Color(1, 1, 1, 0.18), 1.0)
-		var camp := "Campaña %d" % int(puntos[0]["anio"])  # el año de la campaña va aquí: en la fila de años se encima con el siguiente
-		draw_string(f, Vector2(r.position.x + 2, r.end.y + 30), camp, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+		var camp := tr("Campaña %d") % int(puntos[0]["anio"])  # el año de la campaña va aquí: en la fila de años se encima con el siguiente
+		draw_string(f, Vector2(r.position.x + 2, r.end.y + 30), tr(camp), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		var w_camp := f.get_string_size(camp, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		draw_string(f, Vector2(maxf(x + 4.0, r.position.x + w_camp + 12.0), r.end.y + 30), "Gobierno", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+		draw_string(f, Vector2(maxf(x + 4.0, r.position.x + w_camp + 12.0), r.end.y + 30), tr("Gobierno"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 	_anios(f, r, paso)
 	for el in elecciones:  # marca dorada en la semana de cada elección
 		var xe := r.position.x + paso * float(el[0])
@@ -109,5 +109,5 @@ func _anios(f: Font, r: Rect2, paso: float) -> void:
 			draw_line(Vector2(x, r.end.y), Vector2(x, r.end.y + 4), Color(1, 1, 1, 0.35), 1.0)
 		if x0 + w > inicio_siguiente - 6.0:
 			continue
-		draw_string(f, Vector2(x0, r.end.y + 16), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+		draw_string(f, Vector2(x0, r.end.y + 16), tr(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		inicio_siguiente = x0

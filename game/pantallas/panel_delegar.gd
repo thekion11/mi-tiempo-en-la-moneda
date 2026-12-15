@@ -67,8 +67,10 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		cuerpo.add_child(izq)
 		cuerpo.add_child(der)
 		v.add_child(cuerpo)
-	izq.add_child(Tema.etiqueta("DELEGAR EN UN MINISTRO · %d de %d hoy" % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
-	izq.add_child(Tema.etiqueta(String(carta["titulo"]), 20 if h else 16, Tema.TEXTO, true))
+	izq.add_child(Tema.etiqueta(Idioma.t("DELEGAR EN UN MINISTRO · %d de %d hoy") % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
+	var tit_carta := Tema.etiqueta(Idioma.t(String(carta["titulo"])), 20 if h else 16, Tema.TEXTO, true)
+	PulsacionLarga.enganchar(tit_carta, carta, motor)  # #24: mantener el dedo sobre el nombre muestra la ficha completa
+	izq.add_child(tit_carta)
 	if h:  # la carta que se delega, a la vista
 		var marco := Control.new()
 		marco.custom_minimum_size = Vector2(146.0, 238.0)
@@ -88,7 +90,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			al_cerrar.call()
 	var motivo := ""
 	if est.etapa != "gobierno":
-		motivo = "Solo se puede delegar en gobierno."
+		motivo = Idioma.t("Solo se puede delegar en gobierno.")
 	elif est.delegadas_turno >= maximo:
 		motivo = Razones.texto({"razon": "limite_delegaciones"})
 	var lista := FilasUI.col(6)
@@ -100,10 +102,10 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		elegido[0] = id
 		var p := motor.prob_fallo_delegacion(idx, id)
 		var mi: Dictionary = motor.catalogo_ministros[id]
-		detalle.text = "%s: %d %% de fallar. %s" % [mi["alias"], roundi(p * 100.0),
-				"Es de su área: ejecuta mejor." if mi["categoria_afin"] == carta["categoria"] else "Fuera de su área: más riesgo."]
+		detalle.text = Idioma.t("%s: %d %% de fallar. %s") % [mi["alias"], roundi(p * 100.0),
+				Idioma.t("Es de su área: ejecuta mejor.") if mi["categoria_afin"] == carta["categoria"] else Idioma.t("Fuera de su área: más riesgo.")]
 		detalle.add_theme_color_override("font_color", color_riesgo(p))
-		confirmar.text = "Delegar con %s de riesgo" % Tema.pct_frac(p)
+		confirmar.text = Idioma.t("Delegar con %s de riesgo") % Tema.pct_frac(p)
 		confirmar.disabled = motivo != ""
 		for k in botones.keys():
 			var on: bool = k == id
@@ -120,8 +122,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			mejor_p = p
 			mejor = id
 		var afin: bool = mi["categoria_afin"] == carta["categoria"]
-		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], " · de su área" if afin else ""], 13, Tema.TEXTO, true],
-				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %s" % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
+		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], Idioma.t(" · de su área") if afin else ""], 13, Tema.TEXTO, true],
+				[mi["cartera"], 11, Tema.TEXTO_SUAVE], [Idioma.t("Probabilidad de fallo: %s") % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
 		b.pressed.connect(elegir.bind(id))
 		lista.add_child(b)
@@ -133,11 +135,18 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		izq.add_child(Tema.etiqueta(motivo, 12, Tema.ORO, true))
 	izq.add_child(detalle)
 	confirmar.pressed.connect(func() -> void:
+		var tit := String(motor.estado.mano[idx].get("titulo", "")) if idx < motor.estado.mano.size() else ""
 		var r := motor.delegar_carta(idx, String(elegido[0]), region)
+		r["titulo_carta"] = tit  # §FB: avisos más específicos (quién, qué y cuántas delegaciones quedan)
+		r["ministro_id"] = String(elegido[0])  # su cara en el aviso (PersonajePixel)
+		r["ministro_alias"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("alias", ""))
+		r["ministro_cartera"] = String(motor.catalogo_ministros.get(String(elegido[0]), {}).get("cartera", ""))  # #68: cargo en el aviso del ministro
+		r["quedan_delegaciones"] = maxi(0, int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) - motor.estado.delegadas_turno)
+		r["linea_personaje"] = VozEscrita.linea(motor, String(elegido[0]), "delegacion_bien" if AvisoPersonaje.delegacion_bien(r) else "delegacion_mal", {"carta": Idioma.t(tit)})
 		var capa := raiz.get_parent() as Control
 		cerrar.call()
 		if capa != null and bool(r.get("ok", false)):  # mejora #61: un sello marca la carta delegada
-			Feedback.sello(capa, "FALLÓ" if bool(r.get("fallo", false)) or bool(r.get("escandalo", false)) else "DELEGADA", Tema.ROJO if bool(r.get("escandalo", false)) else Tema.ORO)
+			Feedback.sello(capa, Idioma.t("FALLÓ") if bool(r.get("fallo", false)) or bool(r.get("escandalo", false)) else Idioma.t("DELEGADA"), Tema.ROJO if bool(r.get("escandalo", false)) else Tema.ORO)
 		al_terminar.call(r))
 	var cancelar := Tema.boton("Cancelar", Tema.PANEL, Tema.TEXTO, 14, 44)
 	cancelar.pressed.connect(cerrar)
@@ -155,5 +164,5 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	if mejor != "":
 		elegir.call(mejor)
 	raiz.set_meta("atras", cerrar)  # botón Atrás de Android: cierra la hoja
-	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", "Toca fuera otra vez para cerrar sin delegar.")  # #30: hay un ministro elegido sin confirmar
+	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", Idioma.t("Toca fuera otra vez para cerrar sin delegar."))  # #30: hay un ministro elegido sin confirmar
 	return raiz

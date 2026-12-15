@@ -1,0 +1,1684 @@
+{
+ "archivo": "eventos.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "evt_senado_energia_d36": {
+   "titulo": "Senate votes on the qualified-quorum energy law",
+   "descripcion": "Key vote in the chamber, with a risk of going to the Constitutional Court."
+  },
+  "evt_sequia_norte": {
+   "titulo": "Water shortage in the transverse valleys",
+   "descripcion": "Regional pressure for irrigation and drinking-water subsidies."
+  },
+  "evt_terremoto": {
+   "titulo": "Earthquake in the central zone",
+   "descripcion": "National emergency: reconstruction puts the government to the test."
+  },
+  "evt_paro_transporte": {
+   "titulo": "Truckers' strike",
+   "descripcion": "Trucks on the highways and pressure over fuel prices."
+  },
+  "evt_alza_cobre": {
+   "titulo": "Copper prices rise",
+   "descripcion": "Extra fiscal revenue from mining."
+  },
+  "evt_protesta_estudiantil": {
+   "titulo": "Student marches",
+   "descripcion": "Demands for education funding."
+  },
+  "evt_cuenta_publica_a1": {
+   "titulo": "State of the Nation: first year",
+   "descripcion": "The speech before Congress sets the course for the term."
+  },
+  "evt_presupuesto_a1": {
+   "titulo": "The Budget Law is presented",
+   "descripcion": "The yearly debate on public spending begins."
+  },
+  "evt_cuenta_publica_a2": {
+   "titulo": "State of the Nation: second year",
+   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
+   "opciones.0.texto": "Conciliatory speech with modest announcements",
+   "opciones.1.texto": "Confrontational speech against Congress",
+   "opciones.2.texto": "Big announcements with a fiscal cost"
+  },
+  "evt_presupuesto_a2": {
+   "titulo": "The Budget Law is presented",
+   "descripcion": "The yearly debate on public spending begins."
+  },
+  "evt_cuenta_publica_a3": {
+   "titulo": "State of the Nation: third year",
+   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
+   "opciones.0.texto": "Conciliatory speech with modest announcements",
+   "opciones.1.texto": "Confrontational speech against Congress",
+   "opciones.2.texto": "Big announcements with a fiscal cost"
+  },
+  "evt_presupuesto_a3": {
+   "titulo": "The Budget Law is presented",
+   "descripcion": "The yearly debate on public spending begins."
+  },
+  "evt_presupuesto_a4": {
+   "titulo": "The Budget Law is presented",
+   "descripcion": "The yearly debate on public spending begins."
+  },
+  "evt_cuenta_publica_a4": {
+   "titulo": "State of the Nation: final year",
+   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
+   "opciones.0.texto": "Conciliatory speech with modest announcements",
+   "opciones.1.texto": "Confrontational speech against Congress",
+   "opciones.2.texto": "Big announcements with a fiscal cost"
+  },
+  "evt_franja": {
+   "titulo": "The electoral TV slot begins",
+   "descripcion": "The parties take to television."
+  },
+  "evt_debate": {
+   "titulo": "Televised presidential debate",
+   "descripcion": "Your performance in front of the cameras moves the polls."
+  },
+  "evt_polemica_rival": {
+   "titulo": "Scandal in the rival campaign",
+   "descripcion": "A slip by the competition works in your favor."
+  },
+  "evt_gaffe": {
+   "titulo": "Unfortunate campaign remark",
+   "descripcion": "A quote taken out of context goes viral."
+  },
+  "evt_ola_calor": {
+   "titulo": "Extreme heat wave",
+   "descripcion": "Health alert and pressure on the health system."
+  },
+  "evt_marejadas": {
+   "titulo": "Storm swells on the coast",
+   "descripcion": "Damage to fishing coves and the waterfront."
+  },
+  "evt_paro_salud": {
+   "titulo": "Health workers' strike",
+   "descripcion": "Hospital care takes a hit."
+  },
+  "evt_huelga_mineria": {
+   "titulo": "Strike at a major mine",
+   "descripcion": "Copper output drops for a few weeks."
+  },
+  "evt_inflacion_baja": {
+   "titulo": "Inflation surprises on the downside",
+   "descripcion": "Expectations improve for households and markets."
+  },
+  "evt_dolar_alto": {
+   "titulo": "The dollar soars",
+   "descripcion": "Imports and fuel get more expensive."
+  },
+  "evt_inversion_privada": {
+   "titulo": "Private investment announcement",
+   "descripcion": "A large company announces a project in the regions."
+  },
+  "evt_acusacion": {
+   "titulo": "Constitutional accusation against a minister",
+   "descripcion": "The opposition puts pressure on the cabinet."
+  },
+  "evt_cumbre": {
+   "titulo": "Regional summit of presidents",
+   "descripcion": "Chile gains international visibility."
+  },
+  "evt_lluvias": {
+   "titulo": "Frontal system with heavy rain",
+   "descripcion": "Flooding and road closures in the south."
+  },
+  "evt_fiestas_patrias_a1": {
+   "titulo": "Fiestas Patrias",
+   "descripcion": "September 18 and 19: Te Deum, Military Parade and fondas across the country. How does the government celebrate?",
+   "opciones.0.texto": "Low-key celebration: Te Deum and Military Parade",
+   "opciones.1.texto": "Back fondas and folk festivals in the regions (illustrative fiscal contribution)"
+  },
+  "evt_fiestas_patrias_a2": {
+   "titulo": "Fiestas Patrias",
+   "descripcion": "September 18 and 19: Te Deum, Military Parade and fondas across the country. How does the government celebrate?",
+   "opciones.0.texto": "Low-key celebration: Te Deum and Military Parade",
+   "opciones.1.texto": "Back fondas and folk festivals in the regions (illustrative fiscal contribution)"
+  },
+  "evt_fiestas_patrias_a3": {
+   "titulo": "Fiestas Patrias",
+   "descripcion": "September 18 and 19: Te Deum, Military Parade and fondas across the country. How does the government celebrate?",
+   "opciones.0.texto": "Low-key celebration: Te Deum and Military Parade",
+   "opciones.1.texto": "Back fondas and folk festivals in the regions (illustrative fiscal contribution)"
+  },
+  "evt_fiestas_patrias_a4": {
+   "titulo": "Fiestas Patrias",
+   "descripcion": "September 18 and 19: Te Deum, Military Parade and fondas across the country. How does the government celebrate?",
+   "opciones.0.texto": "Low-key celebration: Te Deum and Military Parade",
+   "opciones.1.texto": "Back fondas and folk festivals in the regions (illustrative fiscal contribution)"
+  },
+  "evt_vota_presupuesto_a1": {
+   "titulo": "The Budget Law goes to a vote",
+   "descripcion": "Vote on next year's public spending."
+  },
+  "evt_vota_presupuesto_a2": {
+   "titulo": "The Budget Law goes to a vote",
+   "descripcion": "Vote on next year's public spending."
+  },
+  "evt_vota_presupuesto_a3": {
+   "titulo": "The Budget Law goes to a vote",
+   "descripcion": "Vote on next year's public spending."
+  },
+  "evt_vota_presupuesto_a4": {
+   "titulo": "The Budget Law goes to a vote",
+   "descripcion": "Vote on next year's public spending."
+  },
+  "evt_encuesta_camp": {
+   "titulo": "New presidential poll",
+   "descripcion": "A survey shifts the mood at campaign headquarters."
+  },
+  "evt_apoyo_gremio": {
+   "titulo": "A trade association backs your candidacy",
+   "descripcion": "It adds credibility in the regions."
+  },
+  "evt_cadena_falsa": {
+   "titulo": "Fake news about your campaign is going around",
+   "descripcion": "It has to be debunked fast."
+  },
+  "evt_vecino_arg_crisis": {
+   "titulo": "Currency crisis in Argentina",
+   "descripcion": "The Argentine peso falls: trade pressure and tourism toward Chile."
+  },
+  "evt_vecino_arg_acuerdo": {
+   "titulo": "Energy agreement with Argentina",
+   "descripcion": "A gas and electricity agreement is signed with the neighboring country."
+  },
+  "evt_vecino_bol_gas": {
+   "titulo": "Tension with Bolivia over gas",
+   "descripcion": "The sea-access agenda is back on the table and diplomatic tension rises."
+  },
+  "evt_vecino_per_elecciones": {
+   "titulo": "Elections in Peru",
+   "descripcion": "A new Peruvian government opens a round of border cooperation."
+  },
+  "evt_vecino_ven_migracion": {
+   "titulo": "Migration wave from Venezuela",
+   "descripcion": "Arrivals through the north rise, and so does pressure on local services."
+  },
+  "evt_vecino_bra_comercio": {
+   "titulo": "Trade boom with Brazil",
+   "descripcion": "Exports to Brazil rise with demand for copper and food."
+  },
+  "evt_vecino_col_pacifico": {
+   "titulo": "Pacific Alliance summit",
+   "descripcion": "Colombia and Chile push a summit with investment announcements."
+  },
+  "evt_vecino_ury_mercosur": {
+   "titulo": "Chile and Uruguay close a trade agreement",
+   "descripcion": "A simple treaty opens markets for exporting small businesses."
+  },
+  "evt_ext_terremoto": {
+   "titulo": "Earthquake in the central zone",
+   "descripcion": "A strong quake damages homes and roads. You must decide how to respond.",
+   "opciones.0.texto": "Declare a disaster and rebuild now",
+   "opciones.1.texto": "Targeted aid and subsidies",
+   "opciones.2.texto": "Wait for the technical reports",
+   "opciones.3.texto": "National broadcast and a visit to the disaster zone"
+  },
+  "evt_ext_cobre": {
+   "titulo": "Copper prices fall",
+   "descripcion": "Copper drops and fiscal revenue takes a hit.",
+   "opciones.0.texto": "Use the stabilization fund",
+   "opciones.1.texto": "Cut ministry spending",
+   "opciones.2.texto": "Do nothing for now",
+   "opciones.0.diferido.texto": "The stabilization fund ended up lower than expected."
+  },
+  "evt_ext_incendio": {
+   "titulo": "Wildfires in the south",
+   "descripcion": "There are evacuations and losses of native forest.",
+   "opciones.0.texto": "Mobilize brigades and the Armed Forces",
+   "opciones.1.texto": "Help only with regional resources",
+   "opciones.2.texto": "Blame the previous administration",
+   "opciones.3.texto": "National broadcast and a visit to the disaster zone",
+   "opciones.0.diferido.texto": "Rebuilding in the affected areas is starting to show."
+  },
+  "evt_ext_paro": {
+   "titulo": "National truckers' strike",
+   "descripcion": "The highways are blocked and prices are rising.",
+   "opciones.0.texto": "Negotiate with the unions",
+   "opciones.1.texto": "Enforce the law firmly",
+   "opciones.2.texto": "Let them wear themselves out"
+  },
+  "evt_min_hacienda": {
+   "titulo": "Finance asks for an adjustment",
+   "descripcion": "Your Finance minister proposes cutting spending to protect the fiscal coffers.",
+   "opciones.0.texto": "Back the adjustment",
+   "opciones.1.texto": "Ask for a smaller adjustment",
+   "opciones.2.texto": "Reject it"
+  },
+  "evt_min_salud": {
+   "titulo": "Health asks for a bigger budget",
+   "descripcion": "The Health Ministry warns about waiting lists.",
+   "opciones.0.texto": "Approve the boost",
+   "opciones.1.texto": "Reallocate within the ministry",
+   "opciones.2.texto": "Put off the request",
+   "opciones.0.diferido.texto": "Waiting lists start to shrink after the boost."
+  },
+  "evt_min_educacion": {
+   "titulo": "Education asks for backing in a teachers' strike",
+   "descripcion": "The ministry wants your public support in the conflict.",
+   "opciones.0.texto": "Back it publicly",
+   "opciones.1.texto": "Mediate with the teachers",
+   "opciones.2.texto": "Keep your distance"
+  },
+  "evt_min_seguridad": {
+   "titulo": "Security asks for special powers",
+   "descripcion": "The Security Ministry proposes tougher measures after a crime wave.",
+   "opciones.0.texto": "Back the measures",
+   "opciones.1.texto": "Back only part of them",
+   "opciones.2.texto": "Stop the proposal",
+   "opciones.0.diferido.texto": "The sense of insecurity goes down."
+  },
+  "evt_min_obras": {
+   "titulo": "Public Works asks to speed up a tender",
+   "descripcion": "The ministry proposes skipping steps to open before winter.",
+   "opciones.0.texto": "Speed up the tender",
+   "opciones.1.texto": "Keep the schedule",
+   "opciones.2.texto": "Review the proposal with the Comptroller's Office"
+  },
+  "evt_min_energia": {
+   "titulo": "Energy asks to approve a new transmission line",
+   "descripcion": "The ministry wants political support for a sensitive project.",
+   "opciones.0.texto": "Back it strongly",
+   "opciones.1.texto": "Ask for more public consultation",
+   "opciones.2.texto": "Freeze the project",
+   "opciones.0.diferido.texto": "The new transmission line starts to pay off."
+  },
+  "evt_presup_decision_a1": {
+   "titulo": "Budget Law, year 1: what do you prioritize?",
+   "descripcion": "You must decide how to split next year's spending. Congress can only cut it.",
+   "opciones.0.texto": "Prioritize health and education",
+   "opciones.1.texto": "Prioritize investment in public works",
+   "opciones.2.texto": "Austerity budget"
+  },
+  "evt_presup_decision_a2": {
+   "titulo": "Budget Law, year 2: what do you prioritize?",
+   "descripcion": "You must decide how to split next year's spending. Congress can only cut it.",
+   "opciones.0.texto": "Prioritize health and education",
+   "opciones.1.texto": "Prioritize investment in public works",
+   "opciones.2.texto": "Austerity budget"
+  },
+  "evt_presup_decision_a3": {
+   "titulo": "Budget Law, year 3: what do you prioritize?",
+   "descripcion": "You must decide how to split next year's spending. Congress can only cut it.",
+   "opciones.0.texto": "Prioritize health and education",
+   "opciones.1.texto": "Prioritize investment in public works",
+   "opciones.2.texto": "Austerity budget"
+  },
+  "evt_presup_decision_a4": {
+   "titulo": "Budget Law, year 4: what do you prioritize?",
+   "descripcion": "You must decide how to split next year's spending. Congress can only cut it.",
+   "opciones.0.texto": "Prioritize health and education",
+   "opciones.1.texto": "Prioritize investment in public works",
+   "opciones.2.texto": "Austerity budget"
+  },
+  "evt_elecciones_a2": {
+   "titulo": "Regional and municipal elections: how you take part",
+   "descripcion": "In four weeks governors and mayors are elected, and your party asks you to set its strategy.",
+   "opciones.0.texto": "Campaign actively for your candidates",
+   "opciones.1.texto": "Keep an institutional distance",
+   "opciones.2.texto": "Focus on governing"
+  },
+  "evt_elecciones_a4": {
+   "titulo": "Presidential election: how your side takes part",
+   "descripcion": "In four weeks your successor is elected, and your party asks you to set its strategy.",
+   "opciones.0.texto": "Campaign actively for your candidates",
+   "opciones.1.texto": "Keep an institutional distance",
+   "opciones.2.texto": "Focus on governing"
+  },
+  "evt_comision_hacienda": {
+   "titulo": "The chair of the Finance Committee wants to negotiate",
+   "descripcion": "Makes their vote conditional on changes to your bill.",
+   "opciones.0.texto": "Accept their changes",
+   "opciones.1.texto": "Meet halfway",
+   "opciones.2.texto": "Refuse and push back"
+  },
+  "evt_comision_salud": {
+   "titulo": "The Health Committee summons your minister",
+   "descripcion": "They want explanations about the waiting lists.",
+   "opciones.0.texto": "Send the minister with the numbers",
+   "opciones.1.texto": "Go yourself with a plan",
+   "opciones.2.texto": "Postpone the session"
+  },
+  "evt_contraloria_objeta": {
+   "titulo": "The Comptroller's Office objects to a decree",
+   "descripcion": "It says the decree exceeds the Executive's powers.",
+   "opciones.0.texto": "Comply and rework it",
+   "opciones.1.texto": "Insist, with every minister signing",
+   "opciones.2.texto": "Ask for a clarifying ruling"
+  },
+  "evt_contraloria_auditoria": {
+   "titulo": "The Comptroller's Office announces an audit",
+   "descripcion": "It will review the contracts of a project under way.",
+   "opciones.0.texto": "Cooperate with full transparency",
+   "opciones.1.texto": "Defend your management",
+   "opciones.2.texto": "Keep the records confidential"
+  },
+  "evt_bcentral_tasa": {
+   "titulo": "The Central Bank raises interest rates",
+   "descripcion": "The decision cools the economy and squeezes small businesses.",
+   "opciones.0.texto": "Respect its autonomy",
+   "opciones.1.texto": "Publicly ask for a pause",
+   "opciones.2.texto": "Announce a subsidy for small businesses",
+   "opciones.2.diferido.texto": "The subsidy reaches small businesses and it shows."
+  },
+  "evt_tc_fallo": {
+   "titulo": "The Constitutional Court blocks a provision",
+   "descripcion": "A narrow ruling strikes down part of your reform.",
+   "opciones.0.texto": "Comply and rework it",
+   "opciones.1.texto": "Criticize the ruling",
+   "opciones.2.texto": "Submit a new version"
+  },
+  "evt_fiscalia_caso": {
+   "titulo": "The Prosecutor's Office opens an investigation that brushes your coalition",
+   "descripcion": "An allied party ends up at the center of the scandal.",
+   "opciones.0.texto": "Call for transparency",
+   "opciones.1.texto": "Stand by your ally",
+   "opciones.2.texto": "Decline to comment"
+  },
+  "evt_medios_reportaje": {
+   "titulo": "A news report criticizes your government",
+   "descripcion": "A major outlet publishes a harsh report on your administration.",
+   "opciones.0.texto": "Answer with data",
+   "opciones.1.texto": "Go on a live show",
+   "opciones.2.texto": "Ignore it"
+  },
+  "evt_medios_entrevista": {
+   "titulo": "You're asked for a year-end interview",
+   "descripcion": "It's a chance to explain where you're headed.",
+   "opciones.0.texto": "Accept and prepare an announcement",
+   "opciones.1.texto": "Give only a written statement",
+   "opciones.2.texto": "Turn it down"
+  },
+  "evt_camp_entrevista1": {
+   "titulo": "Morning show interview",
+   "descripcion": "A popular host asks about your platform and your finances.",
+   "opciones.0.texto": "Show concrete proposals",
+   "opciones.1.texto": "Talk about your personal story",
+   "opciones.2.texto": "Dodge the questions"
+  },
+  "evt_camp_cabildo": {
+   "titulo": "Open town hall in the regions",
+   "descripcion": "Residents and community leaders are waiting to bring you their demands.",
+   "opciones.0.texto": "Promise a local project",
+   "opciones.1.texto": "Listen and commit to a working group",
+   "opciones.2.texto": "Arrive late and leave early"
+  },
+  "evt_camp_entrevista2": {
+   "titulo": "In-depth newspaper interview",
+   "descripcion": "They ask about your alliances and who funds your campaign.",
+   "opciones.0.texto": "Disclose the donations",
+   "opciones.1.texto": "Defend your funding",
+   "opciones.2.texto": "Attack your rivals"
+  },
+  "evt_camp_cierre": {
+   "titulo": "Campaign closing",
+   "descripcion": "Final week: you decide how to close.",
+   "opciones.0.texto": "Big mass rally",
+   "opciones.1.texto": "Door-to-door tour",
+   "opciones.2.texto": "A message on social media"
+  },
+  "evt_min_interior": {
+   "titulo": "Interior asks for backing during a mass protest",
+   "descripcion": "The ministry warns of unrest in several cities.",
+   "opciones.0.texto": "Authorize talks with the leaders",
+   "opciones.1.texto": "Step up public order control",
+   "opciones.2.texto": "Wait for tensions to ease"
+  },
+  "evt_min_exteriores": {
+   "titulo": "Foreign Affairs asks for a stance on a regional crisis",
+   "descripcion": "A conflict in the region calls for an official statement.",
+   "opciones.0.texto": "Condemn it and offer mediation",
+   "opciones.1.texto": "Cautious, neutral statement",
+   "opciones.2.texto": "Say nothing"
+  },
+  "evt_min_defensa": {
+   "titulo": "Defense asks to renew Armed Forces equipment",
+   "descripcion": "Some equipment is past its service life.",
+   "opciones.0.texto": "Approve the full purchase",
+   "opciones.1.texto": "Approve a partial renewal",
+   "opciones.2.texto": "Postpone the decision"
+  },
+  "evt_min_segegob": {
+   "titulo": "The Government Spokesperson's Office proposes a new communications strategy",
+   "descripcion": "It suggests a national broadcast and a new spokesperson.",
+   "opciones.0.texto": "Do the national broadcast",
+   "opciones.1.texto": "Boost social media only",
+   "opciones.2.texto": "Keep the strategy"
+  },
+  "evt_min_economia": {
+   "titulo": "Economy asks for a support plan for small businesses",
+   "descripcion": "Small businesses are suffering from the cost of credit.",
+   "opciones.0.texto": "Broad subsidy",
+   "opciones.1.texto": "Targeted plan",
+   "opciones.2.texto": "Leave it to the market"
+  },
+  "evt_min_social": {
+   "titulo": "Social Development asks to expand a family bonus",
+   "descripcion": "Some families were left out of the aid.",
+   "opciones.0.texto": "Expand the bonus",
+   "opciones.1.texto": "Expand it with oversight",
+   "opciones.2.texto": "Keep the current bonus"
+  },
+  "evt_min_justicia": {
+   "titulo": "Justice asks for a prison system reform",
+   "descripcion": "There is overcrowding and complaints from human rights bodies.",
+   "opciones.0.texto": "Push the reform",
+   "opciones.1.texto": "Plan of gradual improvements",
+   "opciones.2.texto": "Postpone"
+  },
+  "evt_min_trabajo": {
+   "titulo": "Labor asks to mediate in a strike in a key sector",
+   "descripcion": "A long strike is hitting supplies.",
+   "opciones.0.texto": "Mediate personally",
+   "opciones.1.texto": "Let the technical mediation work",
+   "opciones.2.texto": "Don't intervene"
+  },
+  "evt_min_vivienda": {
+   "titulo": "Housing asks to expand a rent subsidy",
+   "descripcion": "Rental demand rose with internal migration.",
+   "opciones.0.texto": "Expand the subsidy",
+   "opciones.1.texto": "Expand it with targeting",
+   "opciones.2.texto": "Keep it the same"
+  },
+  "evt_min_agricultura": {
+   "titulo": "Agriculture asks for drought relief",
+   "descripcion": "Farmers in the south ask for urgent support.",
+   "opciones.0.texto": "Emergency plan",
+   "opciones.1.texto": "Support with loans only",
+   "opciones.2.texto": "Wait for the rain"
+  },
+  "evt_min_mineria": {
+   "titulo": "Mining asks to fast-track permits for a lithium project",
+   "descripcion": "A large investment awaits approval.",
+   "opciones.0.texto": "Fast-track the permits",
+   "opciones.1.texto": "Require more environmental studies",
+   "opciones.2.texto": "Halt the project"
+  },
+  "evt_min_transportes": {
+   "titulo": "Transportation asks for a public transit subsidy",
+   "descripcion": "Costs are up and bus frequency is down.",
+   "opciones.0.texto": "Subsidize with no conditions",
+   "opciones.1.texto": "Subsidize with quality targets",
+   "opciones.2.texto": "Don't subsidize"
+  },
+  "evt_min_bienes": {
+   "titulo": "National Assets asks to decide the use of state land",
+   "descripcion": "Some plots could be used for housing or parks.",
+   "opciones.0.texto": "Use them for housing",
+   "opciones.1.texto": "Use them for a park",
+   "opciones.2.texto": "Leave them unused"
+  },
+  "evt_min_ambiente": {
+   "titulo": "Environment asks to declare a protected area",
+   "descripcion": "A wetland is under pressure from real estate.",
+   "opciones.0.texto": "Declare the protection",
+   "opciones.1.texto": "Partial protection",
+   "opciones.2.texto": "Postpone"
+  },
+  "evt_min_segpres": {
+   "titulo": "The General Secretariat of the Presidency asks to prioritize the legislative agenda",
+   "descripcion": "There are too many bills and too little time.",
+   "opciones.0.texto": "Prioritize three key bills",
+   "opciones.1.texto": "Keep the whole agenda",
+   "opciones.2.texto": "Let Congress decide"
+  },
+  "evt_min_deporte": {
+   "titulo": "Sports asks for support for an international bid",
+   "descripcion": "It's a chance for prestige, at a fiscal cost.",
+   "opciones.0.texto": "Back the bid",
+   "opciones.1.texto": "Support with a spending cap",
+   "opciones.2.texto": "Decline"
+  },
+  "evt_min_mujer": {
+   "titulo": "Women and Gender Equity asks for backing for its agenda",
+   "descripcion": "It is pushing a controversial bill in Congress.",
+   "opciones.0.texto": "Back it strongly",
+   "opciones.1.texto": "Negotiate the content",
+   "opciones.2.texto": "Keep your distance"
+  },
+  "evt_min_cultura": {
+   "titulo": "Culture asks to fund a national festival",
+   "descripcion": "Arts groups are applying pressure.",
+   "opciones.0.texto": "Fund it fully",
+   "opciones.1.texto": "Co-fund with private partners",
+   "opciones.2.texto": "Refuse"
+  },
+  "evt_min_ciencia": {
+   "titulo": "Science asks for more research funding",
+   "descripcion": "Researchers warn they are leaving the country.",
+   "opciones.0.texto": "Increase the funding",
+   "opciones.1.texto": "Open a new grant competition",
+   "opciones.2.texto": "Keep the budget"
+  },
+  "evt_camp_franja1": {
+   "titulo": "TV slot: your first ad",
+   "descripcion": "You have free minutes on television. What will you show?",
+   "opciones.0.texto": "An emotional ad with your story",
+   "opciones.1.texto": "An ad with proposals and figures",
+   "opciones.2.texto": "An attack ad against your rivals"
+  },
+  "evt_camp_debate_radio": {
+   "titulo": "First question",
+   "descripcion": "The host opens the show: what sets you apart from your rivals?",
+   "opciones.0.texto": "Attack with data",
+   "opciones.1.texto": "Strike a conciliatory note",
+   "opciones.2.texto": "Tell your personal story"
+  },
+  "evt_camp_debate_radio_r2": {
+   "titulo": "Rebuttal",
+   "descripcion": "A listener calls in and challenges you on a promise that's hard to keep.",
+   "opciones.0.texto": "Answer frankly, with deadlines",
+   "opciones.1.texto": "Deflect toward the current government",
+   "opciones.2.texto": "Cut the call short with a joke"
+  },
+  "evt_camp_entrevista_tv": {
+   "titulo": "Introduction",
+   "descripcion": "The host asks you to introduce yourself in one sentence, no jargon.",
+   "opciones.0.texto": "Answer with humor and warmth",
+   "opciones.1.texto": "Answer with jargon",
+   "opciones.2.texto": "Ask for the questions in advance"
+  },
+  "evt_camp_entrevista_tv_r2": {
+   "titulo": "Awkward question",
+   "descripcion": "Now the host asks about the latest controversy in your campaign.",
+   "opciones.0.texto": "Own it and explain",
+   "opciones.1.texto": "Answer with another question",
+   "opciones.2.texto": "Point to your team and your platform"
+  },
+  "evt_camp_franja2": {
+   "titulo": "TV slot: your second ad",
+   "descripcion": "It's the last week of the TV slot. How do you close?",
+   "opciones.0.texto": "A hopeful call to vote",
+   "opciones.1.texto": "A warning about the rival",
+   "opciones.2.texto": "Rerun the first ad"
+  },
+  "evt_camp_debate_final": {
+   "titulo": "Economy",
+   "descripcion": "The moderator asks: how will you grow without wrecking the public finances?",
+   "opciones.0.texto": "Attack the front-runner's record",
+   "opciones.1.texto": "Propose a broad fiscal agreement",
+   "opciones.2.texto": "Lay out your platform with figures"
+  },
+  "evt_camp_debate_final_r2": {
+   "titulo": "Security",
+   "descripcion": "Second round: what will you do in your first year against organized crime?",
+   "opciones.0.texto": "Promise an immediate crackdown",
+   "opciones.1.texto": "Offer an alliance with the police and the regions",
+   "opciones.2.texto": "Acknowledge the limits and prioritize"
+  },
+  "evt_camp_debate_final_r3": {
+   "titulo": "Closing",
+   "descripcion": "Final round: one minute to ask for votes.",
+   "opciones.0.texto": "Appeal to national unity",
+   "opciones.1.texto": "Contrast yourself bluntly with the front-runner",
+   "opciones.2.texto": "Speak calmly to the undecided"
+  },
+  "evt_opo_debate_parlamentario": {
+   "titulo": "Opening argument",
+   "descripcion": "The government presents its flagship bill and you have to take a position.",
+   "opciones.0.texto": "Present a counterproposal",
+   "opciones.1.texto": "Vote against it with a harsh speech",
+   "opciones.2.texto": "Abstain to negotiate"
+  },
+  "evt_opo_debate_parlamentario_r2": {
+   "titulo": "Rebuttal",
+   "descripcion": "The government defends the bill and accuses you of blocking it for political gain.",
+   "opciones.0.texto": "Answer with alternative figures",
+   "opciones.1.texto": "Offer a deal with conditions",
+   "opciones.2.texto": "Denounce a backroom deal"
+  },
+  "evt_opo_entrevista": {
+   "titulo": "In-depth interview about your role in the opposition",
+   "descripcion": "They ask whether you are constructive or obstructionist.",
+   "opciones.0.texto": "Draw clear differences",
+   "opciones.1.texto": "Show willingness to make deals",
+   "opciones.2.texto": "Dodge the question"
+  },
+  "evt_opo_acusacion": {
+   "titulo": "Your caucus proposes a constitutional accusation",
+   "descripcion": "The grassroots are pushing to impeach a minister.",
+   "opciones.0.texto": "Lead the accusation",
+   "opciones.1.texto": "Ask for more evidence",
+   "opciones.2.texto": "Don't back it"
+  },
+  "evt_opo_presupuesto": {
+   "titulo": "Budget debate from the opposition",
+   "descripcion": "You can propose cuts or reallocations.",
+   "opciones.0.texto": "Propose shifting spending to health and education",
+   "opciones.1.texto": "Approve with reservations",
+   "opciones.2.texto": "Reject it wholesale"
+  },
+  "evt_opo_congreso_partido": {
+   "titulo": "Your party asks you to set its course",
+   "descripcion": "The platform for the next election has to be decided.",
+   "opciones.0.texto": "Renew the leadership and the platform",
+   "opciones.1.texto": "Keep the current leadership",
+   "opciones.2.texto": "Call primaries"
+  },
+  "evt_opo_encuesta": {
+   "titulo": "A poll shows you stalled",
+   "descripcion": "The media are questioning your leadership.",
+   "opciones.0.texto": "Step up your presence in the regions",
+   "opciones.1.texto": "Replace your spokesperson",
+   "opciones.2.texto": "Ignore the poll"
+  },
+  "evt_opo_filtracion": {
+   "titulo": "An internal party conversation leaks",
+   "descripcion": "The media publish disagreements among your leaders.",
+   "opciones.0.texto": "Apologize and get the party in order",
+   "opciones.1.texto": "Blame it on a political setup",
+   "opciones.2.texto": "Punish whoever leaked it"
+  },
+  "evt_opo_comision": {
+   "titulo": "An investigative committee is set up",
+   "descripcion": "You can lead it or let it go.",
+   "opciones.0.texto": "Lead it with a firm hand",
+   "opciones.1.texto": "Take part with restraint",
+   "opciones.2.texto": "Stay out of it"
+  },
+  "evt_cad_reconstruccion": {
+   "titulo": "Reconstruction progress report",
+   "descripcion": "Weeks have passed since the earthquake and families are waiting for results.",
+   "opciones.0.texto": "Open the first homes with a ceremony",
+   "opciones.1.texto": "Audit the use of the funds before speaking",
+   "opciones.2.texto": "Let the process run without stepping in"
+  },
+  "evt_cad_reclamos": {
+   "titulo": "Disaster victims protest",
+   "descripcion": "Fed up with waiting, residents block a road and demand answers.",
+   "opciones.0.texto": "Go in person to talk",
+   "opciones.1.texto": "Send a minister with a plan",
+   "opciones.2.texto": "Ask them to clear the road"
+  },
+  "evt_cad_recorte_protesta": {
+   "titulo": "Protests over the cuts",
+   "descripcion": "Public-sector unions reject the adjustment and call a strike.",
+   "opciones.0.texto": "Open a negotiating table",
+   "opciones.1.texto": "Keep the cuts",
+   "opciones.2.texto": "Reverse part of the cuts"
+  },
+  "evt_cad_ajuste_regiones": {
+   "titulo": "The adjustment reaches the regions",
+   "descripcion": "Regional governors say the adjustment is stalling local projects.",
+   "opciones.0.texto": "Prioritize key regional projects",
+   "opciones.1.texto": "Explain that the adjustment is temporary",
+   "opciones.2.texto": "Ask for patience"
+  },
+  "evt_cad_salud_crisis": {
+   "titulo": "Crisis at a regional hospital",
+   "descripcion": "The lack of resources that had been flagged becomes visible at a hospital.",
+   "opciones.0.texto": "Inject emergency resources",
+   "opciones.1.texto": "Replace the hospital's management",
+   "opciones.2.texto": "Deny the problem"
+  },
+  "evt_cad_contraloria_dictamen": {
+   "titulo": "The Comptroller's Office issues its ruling",
+   "descripcion": "The oversight body answers your insistence.",
+   "opciones.0.texto": "Accept the ruling without complaint",
+   "opciones.1.texto": "Appeal to the Constitutional Court",
+   "opciones.2.texto": "Change the decree"
+  },
+  "evt_cad_fiscalia_formaliza": {
+   "titulo": "Prosecutors charge an allied party leader",
+   "descripcion": "The case your government stood behind escalates.",
+   "opciones.0.texto": "Ask them to resign their post",
+   "opciones.1.texto": "Stand by them until something is proven",
+   "opciones.2.texto": "Freeze their involvement"
+  },
+  "evt_cad_reportaje_segundo": {
+   "titulo": "The outlet publishes a second installment",
+   "descripcion": "Since you ignored the first report, the outlet comes back with new evidence.",
+   "opciones.0.texto": "Hold a press conference",
+   "opciones.1.texto": "Reply in writing",
+   "opciones.2.texto": "Sue the outlet"
+  },
+  "evt_cad_franja_rival": {
+   "titulo": "Your rival answers on the TV slot",
+   "descripcion": "Your rival hits back in their television minutes.",
+   "opciones.0.texto": "Answer with a positive ad",
+   "opciones.1.texto": "Answer by attacking back",
+   "opciones.2.texto": "Ignore the attack"
+  },
+  "evt_cad_acusacion_resultado": {
+   "titulo": "The constitutional accusation goes to a vote",
+   "descripcion": "Voting day in the Chamber has arrived.",
+   "opciones.0.texto": "Close ranks with your caucus",
+   "opciones.1.texto": "Allow a free vote",
+   "opciones.2.texto": "Look for a last-minute deal"
+  },
+  "evt_cad_ministro_conflicto": {
+   "titulo": "One minister clashes with another",
+   "descripcion": "The conflict between two ministries goes public.",
+   "opciones.0.texto": "Mediate personally",
+   "opciones.1.texto": "Side with one of them",
+   "opciones.2.texto": "Let them sort it out"
+  },
+  "evt_mem_oposicion_caso": {
+   "titulo": "The opposition uses the Prosecutor's case against you",
+   "descripcion": "Since you stood by your ally, the opposition accuses you of protecting your own.",
+   "opciones.0.texto": "Answer with full transparency",
+   "opciones.1.texto": "Counterattack the opposition",
+   "opciones.2.texto": "Don't respond"
+  },
+  "evt_mem_agradecen_salud": {
+   "titulo": "Health unions praise your funding boost",
+   "descripcion": "Because you approved the boost, the sector publicly recognizes your work.",
+   "opciones.0.texto": "Use the moment to announce phase two",
+   "opciones.1.texto": "Say thanks and keep the plan",
+   "opciones.2.texto": "No comment"
+  },
+  "evt_mem_hacienda_tensiona": {
+   "titulo": "Finance threatens to resign",
+   "descripcion": "Your relationship with Finance has badly deteriorated.",
+   "opciones.0.texto": "Meet and give some ground",
+   "opciones.1.texto": "Accept the resignation",
+   "opciones.2.texto": "Ignore the threat"
+  },
+  "evt_mem_contraloria_exige": {
+   "titulo": "The Comptroller's Office tightens its oversight",
+   "descripcion": "Your relationship with the oversight body is tense and it starts demanding more records.",
+   "opciones.0.texto": "Strengthen your legal team",
+   "opciones.1.texto": "Cooperate unconditionally",
+   "opciones.2.texto": "Complain publicly"
+  },
+  "evt_mem_medios_aliados": {
+   "titulo": "An outlet gives you a platform",
+   "descripcion": "Thanks to your good relations with the press, you're offered a weekly column.",
+   "opciones.0.texto": "Take the platform",
+   "opciones.1.texto": "Decline to avoid suspicion",
+   "opciones.2.texto": "Hand it to a spokesperson"
+  },
+  "evt_opo_reforma_tributaria": {
+   "titulo": "The government presents a tax reform",
+   "descripcion": "The ruling majority demands support to pass it unchanged.",
+   "opciones.0.texto": "Block it in the Senate",
+   "opciones.1.texto": "Negotiate changes in exchange for support",
+   "opciones.2.texto": "Support it unconditionally"
+  },
+  "evt_opo_escandalo_gobierno": {
+   "titulo": "Scandal in the government",
+   "descripcion": "A minister of the rival government ends up at the center of a controversy.",
+   "opciones.0.texto": "Loudly demand their resignation",
+   "opciones.1.texto": "Keep a cautious tone",
+   "opciones.2.texto": "Say nothing"
+  },
+  "evt_opo_acuerdo_gobierno": {
+   "titulo": "The government secures a major agreement",
+   "descripcion": "The ruling coalition announces a pact with parts of the opposition.",
+   "opciones.0.texto": "Congratulate them and mark your differences",
+   "opciones.1.texto": "Dismiss the agreement",
+   "opciones.2.texto": "Join the agreement"
+  },
+  "evt_opo_ley_seguridad": {
+   "titulo": "The government's security law",
+   "descripcion": "A tough security law comes up for a vote.",
+   "opciones.0.texto": "Vote in favor with reservations",
+   "opciones.1.texto": "Vote against and propose an alternative",
+   "opciones.2.texto": "Call for a plebiscite"
+  },
+  "evt_opo_reajuste": {
+   "titulo": "Debate on the public-sector pay adjustment",
+   "descripcion": "The unions want more than the government offered.",
+   "opciones.0.texto": "Back the unions",
+   "opciones.1.texto": "Propose a middle-ground deal",
+   "opciones.2.texto": "Support the government"
+  },
+  "evt_opo_encuesta_rival": {
+   "titulo": "A poll shows the government rising",
+   "descripcion": "The rival government regains support after an announcement.",
+   "opciones.0.texto": "Double down on your presence in the regions",
+   "opciones.1.texto": "Change the communications strategy",
+   "opciones.2.texto": "Wait for the enthusiasm to fade"
+  },
+  "evt_opo_liderazgo": {
+   "titulo": "A young leader emerges on your side",
+   "descripcion": "A new leader is gaining attention and competing with you.",
+   "opciones.0.texto": "Bring them onto your team",
+   "opciones.1.texto": "Assert your leadership",
+   "opciones.2.texto": "Ignore them"
+  },
+  "evt_opo_coalicion": {
+   "titulo": "Your allies want a single candidate decided",
+   "descripcion": "The opposition parties demand just one candidate.",
+   "opciones.0.texto": "Put yourself forward as the candidate",
+   "opciones.1.texto": "Push for primaries",
+   "opciones.2.texto": "Postpone the decision"
+  },
+  "evt_opo_crisis_gobierno": {
+   "titulo": "The government faces a climate crisis",
+   "descripcion": "An emergency puts the rival government to the test.",
+   "opciones.0.texto": "Offer to help with the emergency",
+   "opciones.1.texto": "Scrutinize its response",
+   "opciones.2.texto": "Exploit it politically"
+  },
+  "evt_opo_debate_tv": {
+   "titulo": "You're invited to a TV debate on the country's direction",
+   "descripcion": "A channel brings together the leading opposition figures.",
+   "opciones.0.texto": "Go and attack the government",
+   "opciones.1.texto": "Go with proposals",
+   "opciones.2.texto": "Don't attend"
+  },
+  "evt_opo_congreso_presupuesto": {
+   "titulo": "Vote: the government's Budget Law",
+   "descripcion": "The rival government takes its budget to Congress and needs opposition votes.",
+   "opciones.0.texto": "Reject it and try to block it",
+   "opciones.1.texto": "Negotiate amendments",
+   "opciones.2.texto": "Support it out of responsibility"
+  },
+  "evt_opo_congreso_pensiones": {
+   "titulo": "Vote: the government's pension reform",
+   "descripcion": "The ruling coalition wants to pass its pension reform, with your caucus holding the balance.",
+   "opciones.0.texto": "Reject it and try to block it",
+   "opciones.1.texto": "Negotiate amendments",
+   "opciones.2.texto": "Support it out of responsibility"
+  },
+  "evt_opo_congreso_tributaria": {
+   "titulo": "Vote: the government's tax reform",
+   "descripcion": "The tax reform reaches the floor and the government counts the votes one by one.",
+   "opciones.0.texto": "Reject it and try to block it",
+   "opciones.1.texto": "Negotiate amendments",
+   "opciones.2.texto": "Support it out of responsibility"
+  },
+  "evt_opo_congreso_seguridad": {
+   "titulo": "Vote: the government's security law",
+   "descripcion": "The government asks for urgency on its security law before the recess.",
+   "opciones.0.texto": "Reject it and try to block it",
+   "opciones.1.texto": "Negotiate amendments",
+   "opciones.2.texto": "Support it out of responsibility"
+  },
+  "evt_soc_paro_portuario": {
+   "titulo": "Port strike",
+   "descripcion": "Port workers halt cargo and ask for talks with the government.",
+   "opciones.0.texto": "Open a dialogue table",
+   "opciones.1.texto": "Enforce the law and clear the access roads",
+   "opciones.2.texto": "Wait for the strike to run out of steam"
+  },
+  "evt_soc_toma_terrenos": {
+   "titulo": "A land occupation grows on the outskirts",
+   "descripcion": "Hundreds of families settle on state land and ask for a housing solution.",
+   "opciones.0.texto": "Emergency housing plan",
+   "opciones.1.texto": "Eviction with a court order",
+   "opciones.2.texto": "Leave it to the municipality"
+  },
+  "evt_soc_deudores_educacion": {
+   "titulo": "Student debtors ask for forgiveness",
+   "descripcion": "Thousands of graduates march to ask the State to take on their student debt.",
+   "opciones.0.texto": "Forgive it in brackets",
+   "opciones.1.texto": "Reschedule without forgiving",
+   "opciones.2.texto": "Refuse on grounds of fiscal responsibility"
+  },
+  "evt_soc_pensionados": {
+   "titulo": "Pensioners' march",
+   "descripcion": "Senior citizens' groups fill the Alameda and call for higher pensions.",
+   "opciones.0.texto": "Hand out a winter bonus",
+   "opciones.1.texto": "Technical working group with deadlines",
+   "opciones.2.texto": "Ask for patience"
+  },
+  "evt_soc_corte_agua": {
+   "titulo": "Residents block a road over a lack of water",
+   "descripcion": "A rural district has been supplied by water trucks for weeks and blocks the highway.",
+   "opciones.0.texto": "Emergency works",
+   "opciones.1.texto": "Send more water trucks",
+   "opciones.2.texto": "Clear the road"
+  },
+  "evt_comision_educacion": {
+   "titulo": "The Education Committee asks for changes to your agenda",
+   "descripcion": "Its chair makes support conditional on adding opposition amendments.",
+   "opciones.0.texto": "Accept the amendments",
+   "opciones.1.texto": "Negotiate a middle ground",
+   "opciones.2.texto": "Insist on your text"
+  },
+  "evt_comision_seguridad": {
+   "titulo": "The Security Committee demands a confidential report",
+   "descripcion": "They want to see the plan against organized crime before voting more funds.",
+   "opciones.0.texto": "Hand over the full report",
+   "opciones.1.texto": "Hand over a summary version",
+   "opciones.2.texto": "Refuse, citing confidentiality"
+  },
+  "evt_comision_obras": {
+   "titulo": "The Public Works Committee looks into the delays",
+   "descripcion": "Your government is summoned to explain why projects aren't moving at the promised pace.",
+   "opciones.0.texto": "Go with a public timetable",
+   "opciones.1.texto": "Send the minister with figures",
+   "opciones.2.texto": "Ask for more time to respond"
+  },
+  "evt_bcentral_advertencia": {
+   "titulo": "The Central Bank warns about fiscal spending",
+   "descripcion": "Its report says the pace of spending is pushing up inflation.",
+   "opciones.0.texto": "Announce a gradual adjustment",
+   "opciones.1.texto": "Thank them for the report, change nothing",
+   "opciones.2.texto": "Question the Bank in public"
+  },
+  "evt_tc_requerimiento": {
+   "titulo": "Lawmakers take your bill to the Constitutional Court",
+   "descripcion": "A group from the opposition asks to declare unconstitutional a bill Congress already passed.",
+   "opciones.0.texto": "Defend it with a legal team",
+   "opciones.1.texto": "Offer a short bill that adjusts it",
+   "opciones.2.texto": "Accuse the Court of blocking change"
+  },
+  "evt_medios_filtracion": {
+   "titulo": "A government draft leaks",
+   "descripcion": "An internal document shows up in the press before it's finished.",
+   "opciones.0.texto": "Publish the full document",
+   "opciones.1.texto": "Explain that it's only a draft",
+   "opciones.2.texto": "Hunt down whoever leaked it"
+  },
+  "evt_eco_combustibles": {
+   "titulo": "Fuel prices rise",
+   "descripcion": "The international price hike reaches the gas pumps and the electricity bills.",
+   "opciones.0.texto": "Inject resources into the stabilization fund",
+   "opciones.1.texto": "Subsidy for public transit only",
+   "opciones.2.texto": "Don't intervene"
+  },
+  "evt_ext_cumbre_regional": {
+   "titulo": "Regional summit in Santiago",
+   "descripcion": "The region's presidents arrive for a summit and expect a host with a proposal.",
+   "opciones.0.texto": "Propose a common trade agenda",
+   "opciones.1.texto": "Center the summit on border security",
+   "opciones.2.texto": "Be a low-key host with no announcements"
+  },
+  "evt_ext_arancel_sorpresa": {
+   "titulo": "A trading partner raises tariffs",
+   "descripcion": "A big buyer announces a tariff on products the country exports.",
+   "opciones.0.texto": "Negotiate quietly",
+   "opciones.1.texto": "File a complaint with the trade body",
+   "opciones.2.texto": "Compensate the affected exporters"
+  },
+  "evt_ext_refugiados": {
+   "titulo": "Displaced families arrive",
+   "descripcion": "A crisis in another country pushes hundreds of families toward the northern border.",
+   "opciones.0.texto": "Open an orderly reception plan",
+   "opciones.1.texto": "Tighten border control",
+   "opciones.2.texto": "Ask international organizations for help"
+  },
+  "evt_ext_voto_asamblea": {
+   "titulo": "Awkward vote at the General Assembly",
+   "descripcion": "Two powers ask for Chile's vote on a resolution that pits them against each other.",
+   "opciones.0.texto": "Vote according to the country's diplomatic tradition",
+   "opciones.1.texto": "Abstain",
+   "opciones.2.texto": "Trade the vote for cooperation"
+  },
+  "evt_inst_contraloria_informe": {
+   "titulo": "Harsh report from the Comptroller's Office",
+   "descripcion": "An audit finds disorder in a public service's purchasing.",
+   "opciones.0.texto": "Ask the service's director to resign",
+   "opciones.1.texto": "Announce a correction plan with deadlines",
+   "opciones.2.texto": "Defend the management and wait for the response"
+  },
+  "evt_inst_fiscalia_recursos": {
+   "titulo": "The Prosecutor's Office asks for more resources",
+   "descripcion": "The Public Prosecutor's Office says it can't keep up with organized crime cases.",
+   "opciones.0.texto": "Provide an emergency boost",
+   "opciones.1.texto": "Reallocate funds from other programs",
+   "opciones.2.texto": "Ask for performance targets first"
+  },
+  "evt_inst_tc_requerimiento": {
+   "titulo": "Challenge before the Constitutional Court",
+   "descripcion": "The opposition takes a government decree to the Court.",
+   "opciones.0.texto": "Defend the decree with the whole legal team",
+   "opciones.1.texto": "Fix the decree before the ruling",
+   "opciones.2.texto": "Turn it into a bill"
+  },
+  "evt_inst_banco_central_aviso": {
+   "titulo": "Warning from the Central Bank",
+   "descripcion": "The Board warns that public spending complicates inflation control.",
+   "opciones.0.texto": "Announce a moderate spending adjustment",
+   "opciones.1.texto": "Reply that each institution has its role",
+   "opciones.2.texto": "Set up a technical meeting and lower the tone"
+  },
+  "evt_inst_gobernadores_carta": {
+   "titulo": "Letter from the regional governors",
+   "descripcion": "The governors ask for more powers and resources in a public letter.",
+   "opciones.0.texto": "Speed up the transfer of powers",
+   "opciones.1.texto": "Open a working group with a timetable",
+   "opciones.2.texto": "Point out the limits of the budget"
+  },
+  "evt_eco_remate_cobre": {
+   "titulo": "Copper price jumps",
+   "descripcion": "Copper climbs sharply and everyone has an idea for spending the extra money.",
+   "opciones.0.texto": "Save the surplus",
+   "opciones.1.texto": "Fund a bonus for families",
+   "opciones.2.texto": "Put it into public investment"
+  },
+  "evt_eco_cierre_planta": {
+   "titulo": "A large industrial plant closes",
+   "descripcion": "A company announces it is closing its plant, with hundreds of layoffs in a mid-sized city.",
+   "opciones.0.texto": "Job retraining plan",
+   "opciones.1.texto": "Look for a buyer with state support",
+   "opciones.2.texto": "Let unemployment insurance do its job"
+  },
+  "evt_eco_deuda_hogares": {
+   "titulo": "Report on household debt",
+   "descripcion": "A report shows family debt has hit a record high.",
+   "opciones.0.texto": "Cap interest on consumer loans",
+   "opciones.1.texto": "Financial education and debt renegotiation program",
+   "opciones.2.texto": "Don't intervene in the credit market"
+  },
+  "evt_eco_paro_camioneros": {
+   "titulo": "Truckers' strike",
+   "descripcion": "Truckers block highways over the price of diesel and tolls.",
+   "opciones.0.texto": "Mediate until a deal is reached",
+   "opciones.1.texto": "Enforce the law to clear the highways",
+   "opciones.2.texto": "Offer improvements paid for by the State"
+  },
+  "evt_soc_listas_espera": {
+   "titulo": "Waiting lists grow",
+   "descripcion": "Waiting times at public hospitals get worse and make the evening news.",
+   "opciones.0.texto": "Buy care from the private sector",
+   "opciones.1.texto": "Weekend surgery drives in hospitals",
+   "opciones.2.texto": "Publish the figures and ask for patience"
+  },
+  "evt_soc_toma_liceos": {
+   "titulo": "Occupations at flagship high schools",
+   "descripcion": "Students occupy several high schools and demand infrastructure and safety.",
+   "opciones.0.texto": "Talk and commit to a repair plan",
+   "opciones.1.texto": "Ask the school operators to evict them",
+   "opciones.2.texto": "Leave the conflict to the municipalities"
+  },
+  "evt_soc_campamentos": {
+   "titulo": "Informal settlements grow",
+   "descripcion": "A survey shows more families living in informal settlements than a year ago.",
+   "opciones.0.texto": "Protected rental plan",
+   "opciones.1.texto": "Upgrade the existing settlements",
+   "opciones.2.texto": "Prioritize those already on the lists"
+  },
+  "evt_soc_cuidadoras": {
+   "titulo": "Caregivers ask for recognition",
+   "descripcion": "People who care for dependent relatives ask for state support in a national day of action.",
+   "opciones.0.texto": "Create a monthly payment for caregivers",
+   "opciones.1.texto": "Expand respite centers",
+   "opciones.2.texto": "Meet with them and commit to a study"
+  },
+  "evt_med_filtracion_minuta": {
+   "titulo": "An internal memo leaks",
+   "descripcion": "An outlet publishes a La Moneda memo with the strategy for the next vote.",
+   "opciones.0.texto": "Own it and explain the strategy",
+   "opciones.1.texto": "Investigate who leaked it",
+   "opciones.2.texto": "Play it down"
+  },
+  "evt_med_entrevista_dificil": {
+   "titulo": "Prime-time interview",
+   "descripcion": "A political show offers you an hour live, with no pre-agreed questions.",
+   "opciones.0.texto": "Go and answer everything",
+   "opciones.1.texto": "Send a minister",
+   "opciones.2.texto": "Decline and speak on social media"
+  },
+  "evt_med_noticia_falsa": {
+   "titulo": "A fake news story goes viral",
+   "descripcion": "A doctored video circulates, putting words you never said in your mouth.",
+   "opciones.0.texto": "Debunk it with the original recording",
+   "opciones.1.texto": "Ignore it so as not to amplify it",
+   "opciones.2.texto": "Take the case to court"
+  },
+  "evt_nat_sequia_larga": {
+   "titulo": "Another year of drought",
+   "descripcion": "Reservoirs are below normal and several districts depend on water trucks.",
+   "opciones.0.texto": "Declare a water emergency and ration",
+   "opciones.1.texto": "Subsidize wells and efficient irrigation",
+   "opciones.2.texto": "Speed up desalination plants"
+  },
+  "evt_nat_incendios_verano": {
+   "titulo": "A rough wildfire season",
+   "descripcion": "Wildfires threaten populated areas in three regions.",
+   "opciones.0.texto": "Deploy every resource and ask for outside help",
+   "opciones.1.texto": "Evacuate preventively",
+   "opciones.2.texto": "Keep the usual plan"
+  },
+  "evt_nat_marejadas": {
+   "titulo": "Storm swells damage the waterfront",
+   "descripcion": "The waves destroy fishing coves and part of a tourist promenade.",
+   "opciones.0.texto": "Rebuild to a higher standard",
+   "opciones.1.texto": "Direct aid to fishers and shopkeepers",
+   "opciones.2.texto": "Fix the urgent and assess later"
+  },
+  "evt_pol_encuesta_sorpresa": {
+   "titulo": "Unexpected poll",
+   "descripcion": "A poll shows a sudden shift in what worries people most.",
+   "opciones.0.texto": "Reorder the government's priorities",
+   "opciones.1.texto": "Stay the course and explain it better",
+   "opciones.2.texto": "Call the parties to review the agenda"
+  },
+  "evt_ext_derrame": {
+   "titulo": "Oil spill off the coast",
+   "descripcion": "A ship leaks fuel near a bay with fishing coves.",
+   "opciones.0.texto": "Contain it with the Navy and bill the shipping company",
+   "opciones.1.texto": "Emergency fund for the fishing coves",
+   "opciones.2.texto": "Wait for the maritime authority's report"
+  },
+  "evt_cad_marea_negra": {
+   "titulo": "The oil slick reaches the fishing coves",
+   "descripcion": "No one contained the spill in time and oil covers beaches and boats.",
+   "opciones.0.texto": "Disaster zone and a bonus for fishers",
+   "opciones.1.texto": "Sue the shipping company"
+  },
+  "evt_ext_puente_caido": {
+   "titulo": "A key bridge is put out of service",
+   "descripcion": "A flood damages a bridge on the main highway and several towns are left with a single access road.",
+   "opciones.0.texto": "Temporary Army bridge in two weeks",
+   "opciones.1.texto": "Detour and a temporary ferry",
+   "opciones.2.texto": "Tender a new bridge, no rush"
+  },
+  "evt_cad_pueblos_aislados": {
+   "titulo": "Towns cut off by the fallen bridge",
+   "descripcion": "The detour wasn't enough: food is running short and the mayors claim they've been abandoned.",
+   "opciones.0.texto": "Airlift food and medicine",
+   "opciones.1.texto": "Visit the area and ask for patience"
+  },
+  "evt_ext_gripe_aviar": {
+   "titulo": "Bird flu outbreak at poultry farms",
+   "descripcion": "The agricultural service confirms the virus on farms in central Chile.",
+   "opciones.0.texto": "Cull with compensation",
+   "opciones.1.texto": "Partial quarantine of the farms"
+  },
+  "evt_cad_precio_huevos": {
+   "titulo": "Egg prices rise",
+   "descripcion": "Supply dropped after the outbreak and egg prices soar at markets and supermarkets.",
+   "opciones.0.texto": "Import tariff-free for three months",
+   "opciones.1.texto": "Let the market adjust"
+  },
+  "evt_cad_bioseguridad": {
+   "titulo": "Health review of the outbreak",
+   "descripcion": "With the virus under control, the industry asks for rules so it doesn't happen again.",
+   "opciones.0.texto": "Poultry biosecurity bill",
+   "opciones.1.texto": "Consider the case closed",
+   "opciones.0.diferido.texto": "The new biosecurity rules prevent another outbreak."
+  },
+  "evt_ext_alza_litio": {
+   "titulo": "Lithium prices soar",
+   "descripcion": "Battery demand pushes lithium prices to high levels. Energy cards yield more while it lasts."
+  },
+  "evt_ext_credito_multilateral": {
+   "titulo": "A multilateral bank offers credit for public works",
+   "descripcion": "Cheap funds are available for public works for a few weeks.",
+   "opciones.0.texto": "Take the loan now",
+   "opciones.1.texto": "Decline and protect the debt"
+  },
+  "evt_ext_gremio_vivienda": {
+   "titulo": "Builders offer to speed up housing",
+   "descripcion": "With projects stalled, the industry offers crews and low prices for a few weeks.",
+   "opciones.0.texto": "Sign the deal with the industry",
+   "opciones.1.texto": "Don't commit the State"
+  },
+  "evt_salario_minimo_a1": {
+   "titulo": "Minimum wage adjustment",
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+  },
+  "evt_dia_trabajador_a1": {
+   "titulo": "May Day with the CUT",
+   "descripcion": "Mandatory holiday (Law 19.973). The CUT union federation marches down the Alameda and asks the government for a signal on wages and jobs.",
+   "opciones.0.texto": "Host the CUT at La Moneda",
+   "opciones.1.texto": "Propose a three-way table with the CUT and business",
+   "opciones.2.texto": "Brief greeting, no meetings"
+  },
+  "evt_pueblos_indigenas_a1": {
+   "titulo": "Indigenous Peoples' Day",
+   "descripcion": "Winter solstice holiday, around June 20 (Law 21.357): We Tripantu, Inti Raymi and other celebrations. Communities expect a gesture from the government.",
+   "opciones.0.texto": "Ceremony with communities in the regions",
+   "opciones.1.texto": "Announce a land and water working group",
+   "opciones.2.texto": "Official greeting, no announcements"
+  },
+  "evt_navidad_a1": {
+   "titulo": "Christmas and the year-end bonus",
+   "descripcion": "The public-sector pay adjustment law grants a Christmas bonus (Laws 21.724 and 21.806). The unions want more; the amount in the game is illustrative.",
+   "opciones.0.texto": "Pay the bonus set by law",
+   "opciones.1.texto": "Bigger bonus for low salaries",
+   "opciones.2.texto": "Austerity: nothing extra"
+  },
+  "evt_salario_minimo_a2": {
+   "titulo": "Minimum wage adjustment",
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+  },
+  "evt_dia_trabajador_a2": {
+   "titulo": "May Day with the CUT",
+   "descripcion": "Mandatory holiday (Law 19.973). The CUT union federation marches down the Alameda and asks the government for a signal on wages and jobs.",
+   "opciones.0.texto": "Host the CUT at La Moneda",
+   "opciones.1.texto": "Propose a three-way table with the CUT and business",
+   "opciones.2.texto": "Brief greeting, no meetings"
+  },
+  "evt_pueblos_indigenas_a2": {
+   "titulo": "Indigenous Peoples' Day",
+   "descripcion": "Winter solstice holiday, around June 20 (Law 21.357): We Tripantu, Inti Raymi and other celebrations. Communities expect a gesture from the government.",
+   "opciones.0.texto": "Ceremony with communities in the regions",
+   "opciones.1.texto": "Announce a land and water working group",
+   "opciones.2.texto": "Official greeting, no announcements"
+  },
+  "evt_navidad_a2": {
+   "titulo": "Christmas and the year-end bonus",
+   "descripcion": "The public-sector pay adjustment law grants a Christmas bonus (Laws 21.724 and 21.806). The unions want more; the amount in the game is illustrative.",
+   "opciones.0.texto": "Pay the bonus set by law",
+   "opciones.1.texto": "Bigger bonus for low salaries",
+   "opciones.2.texto": "Austerity: nothing extra"
+  },
+  "evt_salario_minimo_a3": {
+   "titulo": "Minimum wage adjustment",
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+  },
+  "evt_dia_trabajador_a3": {
+   "titulo": "May Day with the CUT",
+   "descripcion": "Mandatory holiday (Law 19.973). The CUT union federation marches down the Alameda and asks the government for a signal on wages and jobs.",
+   "opciones.0.texto": "Host the CUT at La Moneda",
+   "opciones.1.texto": "Propose a three-way table with the CUT and business",
+   "opciones.2.texto": "Brief greeting, no meetings"
+  },
+  "evt_pueblos_indigenas_a3": {
+   "titulo": "Indigenous Peoples' Day",
+   "descripcion": "Winter solstice holiday, around June 20 (Law 21.357): We Tripantu, Inti Raymi and other celebrations. Communities expect a gesture from the government.",
+   "opciones.0.texto": "Ceremony with communities in the regions",
+   "opciones.1.texto": "Announce a land and water working group",
+   "opciones.2.texto": "Official greeting, no announcements"
+  },
+  "evt_navidad_a3": {
+   "titulo": "Christmas and the year-end bonus",
+   "descripcion": "The public-sector pay adjustment law grants a Christmas bonus (Laws 21.724 and 21.806). The unions want more; the amount in the game is illustrative.",
+   "opciones.0.texto": "Pay the bonus set by law",
+   "opciones.1.texto": "Bigger bonus for low salaries",
+   "opciones.2.texto": "Austerity: nothing extra"
+  },
+  "evt_salario_minimo_a4": {
+   "titulo": "Minimum wage adjustment",
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+  },
+  "evt_dia_trabajador_a4": {
+   "titulo": "May Day with the CUT",
+   "descripcion": "Mandatory holiday (Law 19.973). The CUT union federation marches down the Alameda and asks the government for a signal on wages and jobs.",
+   "opciones.0.texto": "Host the CUT at La Moneda",
+   "opciones.1.texto": "Propose a three-way table with the CUT and business",
+   "opciones.2.texto": "Brief greeting, no meetings"
+  },
+  "evt_pueblos_indigenas_a4": {
+   "titulo": "Indigenous Peoples' Day",
+   "descripcion": "Winter solstice holiday, around June 20 (Law 21.357): We Tripantu, Inti Raymi and other celebrations. Communities expect a gesture from the government.",
+   "opciones.0.texto": "Ceremony with communities in the regions",
+   "opciones.1.texto": "Announce a land and water working group",
+   "opciones.2.texto": "Official greeting, no announcements"
+  },
+  "evt_navidad_a4": {
+   "titulo": "Christmas and the year-end bonus",
+   "descripcion": "The public-sector pay adjustment law grants a Christmas bonus (Laws 21.724 and 21.806). The unions want more; the amount in the game is illustrative.",
+   "opciones.0.texto": "Pay the bonus set by law",
+   "opciones.1.texto": "Bigger bonus for low salaries",
+   "opciones.2.texto": "Austerity: nothing extra"
+  },
+  "evt_censo_2024": {
+   "titulo": "The INE releases the 2024 Census data",
+   "descripcion": "The 2024 Census counted 18,480,432 people and shows an aging country. What does the government do with the demographic data?",
+   "opciones.0.texto": "Care plan for older people",
+   "opciones.1.texto": "Distribute regional funds according to the Census",
+   "opciones.2.texto": "Commission more studies from the INE"
+  },
+  "evt_buses_electricos": {
+   "titulo": "Electric buses arrive for Red Movilidad",
+   "descripcion": "A new fleet of electric buses arrives in Santiago for the Red system (illustrative number). How does the government roll it out?",
+   "opciones.0.texto": "Launch it with a presidential ride",
+   "opciones.1.texto": "Send part of the fleet to the regions",
+   "opciones.2.texto": "Tender more electric buses"
+  },
+  "evt_cri_apagon": {
+   "titulo": "Blackout in the Norte Grande",
+   "descripcion": "A substation failure leaves three northern regions without power; hospitals and mining sites run on generators.",
+   "opciones.0.texto": "Ingenuity: ask the mining companies to feed their backup generation into the grid",
+   "opciones.1.texto": "Rolling blackouts by sector during repairs",
+   "opciones.2.texto": "Wait for the transmission company's report"
+  },
+  "evt_cad_apagon_largo": {
+   "titulo": "The blackout drags on another week",
+   "descripcion": "With no timely response, refrigerated food spoils and mining sites shut down.",
+   "opciones.0.texto": "Compensation for households and businesses",
+   "opciones.1.texto": "Blame the company and fine it"
+  },
+  "evt_cri_ciberataque": {
+   "titulo": "Cyberattack on state services",
+   "descripcion": "A ransomware attack blocks online services and threatens to publish citizens' data.",
+   "opciones.0.texto": "Ingenuity: call in university cybersecurity teams",
+   "opciones.1.texto": "Hire a foreign incident-response firm",
+   "opciones.2.texto": "Deny that any data was compromised"
+  },
+  "evt_cad_datos_filtrados": {
+   "titulo": "Citizens' data is published",
+   "descripcion": "The attackers carry out their threat and the press goes through the leaked files.",
+   "opciones.0.texto": "Apologize and notify each person affected",
+   "opciones.1.texto": "Play down the leak"
+  },
+  "evt_cri_incendio": {
+   "titulo": "Wildfire out of control",
+   "descripcion": "The wind drives a fire toward the homes of a rural district and the brigades can't cope.",
+   "opciones.0.texto": "Ingenuity: firebreaks using the neighbors' farm machinery",
+   "opciones.1.texto": "Lease tanker planes",
+   "opciones.2.texto": "Leave the emergency to the existing brigades"
+  },
+  "evt_cad_incendio_urbano": {
+   "titulo": "The fire reaches the houses",
+   "descripcion": "The fire reaches a populated area and dozens of families lose their homes.",
+   "opciones.0.texto": "Disaster zone and emergency housing",
+   "opciones.1.texto": "Visit the area and call for calm"
+  },
+  "evt_inf26_ajuste_fiscal": {
+   "titulo": "Finance asks to cut every budget line",
+   "descripcion": "The books don't balance: Finance proposes an across-the-board cut for every ministry. Illustrative figures.",
+   "opciones.0.texto": "Across-the-board cut on every line",
+   "opciones.1.texto": "Cut only non-priority spending",
+   "opciones.2.texto": "Postpone the adjustment"
+  },
+  "evt_inf26_cotizacion_empleador": {
+   "titulo": "Employers start paying into pensions",
+   "descripcion": "Under the pension reform in force, employers start contributing an extra percentage. Small businesses complain.",
+   "opciones.0.texto": "Temporary support for small businesses",
+   "opciones.1.texto": "Keep the schedule unchanged",
+   "opciones.2.texto": "Ask Congress to postpone it"
+  },
+  "evt_inf26_desempleo": {
+   "titulo": "Unemployment hits its highest level in years",
+   "descripcion": "The jobs survey brings bad news and informal work isn't letting up.",
+   "opciones.0.texto": "Hiring subsidy",
+   "opciones.1.texto": "Public works jobs plan",
+   "opciones.2.texto": "Trust the recovery"
+  },
+  "evt_inf26_codelco_produccion": {
+   "titulo": "Output falls at the state copper company",
+   "descripcion": "The country's largest underground mine produces far less after an accident and the company posts losses.",
+   "opciones.0.texto": "Recapitalize the company",
+   "opciones.1.texto": "Demand a management plan from the board",
+   "opciones.2.texto": "Open the door to private partners"
+  },
+  "evt_inf26_hidrogeno_retiro": {
+   "titulo": "An oil company pulls its green hydrogen megaproject",
+   "descripcion": "The Magallanes project never reaches an investment decision and the region loses its big bet.",
+   "opciones.0.texto": "Offer incentives to keep the others",
+   "opciones.1.texto": "Speed up permits for the remaining projects",
+   "opciones.2.texto": "Accept it and look at other industries"
+  },
+  "evt_incendios_temporada_a2": {
+   "titulo": "Wildfire season plan",
+   "descripcion": "Peak wildfire season begins. CONAF and Senapred ask you to decide the summer deployment.",
+   "opciones.0.texto": "Reinforce brigades and aircraft starting now",
+   "opciones.1.texto": "Usual plan with early warning",
+   "opciones.2.texto": "Delegate to the regional governments"
+  },
+  "evt_receso_legislativo_a2": {
+   "titulo": "February legislative recess",
+   "descripcion": "Congress begins its long February district week. The agenda stops until March.",
+   "opciones.0.texto": "Use it to tour the regions",
+   "opciones.1.texto": "Quietly prepare the March agenda",
+   "opciones.2.texto": "Ask the coalition not to go on vacation"
+  },
+  "evt_vuelta_clases_a2": {
+   "titulo": "Back to school",
+   "descripcion": "The school year begins: the Education Ministry checks school transport, meals and enrollment.",
+   "opciones.0.texto": "Open the school year at a public school",
+   "opciones.1.texto": "Send the Education minister"
+  },
+  "evt_aniversario_fach_a2": {
+   "titulo": "Air Force anniversary",
+   "descripcion": "The Air Force celebrates its anniversary with a ceremony at its academy.",
+   "opciones.0.texto": "Attend the ceremony",
+   "opciones.1.texto": "Send the Defense minister"
+  },
+  "evt_aniversario_carabineros_a2": {
+   "titulo": "Carabineros anniversary",
+   "descripcion": "Carabineros, the national police, marks another anniversary and expects a speech on security.",
+   "opciones.0.texto": "Speech backing the institution",
+   "opciones.1.texto": "Speech backing the institution with a call for police reform",
+   "opciones.2.texto": "Send the Security minister"
+  },
+  "evt_glorias_navales_a2": {
+   "titulo": "Navy Day",
+   "descripcion": "May 21: tribute to the heroes of Iquique in Valparaíso, before the Navy.",
+   "opciones.0.texto": "Conciliatory speech",
+   "opciones.1.texto": "Confrontational speech against the opposition"
+  },
+  "evt_temporal_invierno_a2": {
+   "titulo": "Frontal system in the south-central zone",
+   "descripcion": "Rain and wind cause power cuts and flooding. Mayors ask for support.",
+   "opciones.0.texto": "Visit the affected area",
+   "opciones.1.texto": "Coordinate from Senapred without traveling",
+   "opciones.2.texto": "National broadcast urging prevention"
+  },
+  "evt_te_deum_evangelico_a2": {
+   "titulo": "Evangelical Te Deum",
+   "descripcion": "The evangelical churches hold their Te Deum for Fiestas Patrias and invite the government.",
+   "opciones.0.texto": "Attend with the cabinet",
+   "opciones.1.texto": "Attend and defend the government's agenda",
+   "opciones.2.texto": "Send a minister"
+  },
+  "evt_asamblea_onu_a2": {
+   "titulo": "UN General Assembly",
+   "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
+   "opciones.0.texto": "Travel and talk about climate change",
+   "opciones.1.texto": "Travel and talk about trade and lithium",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_licenciaturas_a2": {
+   "titulo": "Graduations at the military and police academies",
+   "descripcion": "The academies of the Armed Forces and police graduate their new officers.",
+   "opciones.0.texto": "Preside over the graduations",
+   "opciones.1.texto": "Preside only over the Carabineros one",
+   "opciones.2.texto": "Delegate to the Defense ministry"
+  },
+  "evt_teleton_a2": {
+   "titulo": "Teletón",
+   "descripcion": "The charity telethon wraps up at the Estadio Nacional and the country watches the final total.",
+   "opciones.0.texto": "Go to the finale and donate personally",
+   "opciones.1.texto": "Send greetings by video",
+   "opciones.2.texto": "Don't take part"
+  },
+  "evt_anio_nuevo_a2": {
+   "titulo": "New Year's message",
+   "descripcion": "Last day of the year: the country expects a greeting and a review of the government's year.",
+   "opciones.0.texto": "Conciliatory message on national broadcast",
+   "opciones.1.texto": "Message on achievements and goals",
+   "opciones.2.texto": "Brief greeting on social media"
+  },
+  "evt_cumbre_apec_a2": {
+   "titulo": "APEC Summit",
+   "descripcion": "Asia-Pacific leaders meet and Chile seeks trade agreements.",
+   "opciones.0.texto": "Attend and sign agreements",
+   "opciones.1.texto": "Attend with a speech on integration",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_incendios_temporada_a3": {
+   "titulo": "Wildfire season plan",
+   "descripcion": "Peak wildfire season begins. CONAF and Senapred ask you to decide the summer deployment.",
+   "opciones.0.texto": "Reinforce brigades and aircraft starting now",
+   "opciones.1.texto": "Usual plan with early warning",
+   "opciones.2.texto": "Delegate to the regional governments"
+  },
+  "evt_receso_legislativo_a3": {
+   "titulo": "February legislative recess",
+   "descripcion": "Congress begins its long February district week. The agenda stops until March.",
+   "opciones.0.texto": "Use it to tour the regions",
+   "opciones.1.texto": "Quietly prepare the March agenda",
+   "opciones.2.texto": "Ask the coalition not to go on vacation"
+  },
+  "evt_vuelta_clases_a3": {
+   "titulo": "Back to school",
+   "descripcion": "The school year begins: the Education Ministry checks school transport, meals and enrollment.",
+   "opciones.0.texto": "Open the school year at a public school",
+   "opciones.1.texto": "Send the Education minister"
+  },
+  "evt_aniversario_fach_a3": {
+   "titulo": "Air Force anniversary",
+   "descripcion": "The Air Force celebrates its anniversary with a ceremony at its academy.",
+   "opciones.0.texto": "Attend the ceremony",
+   "opciones.1.texto": "Send the Defense minister"
+  },
+  "evt_aniversario_carabineros_a3": {
+   "titulo": "Carabineros anniversary",
+   "descripcion": "Carabineros, the national police, marks another anniversary and expects a speech on security.",
+   "opciones.0.texto": "Speech backing the institution",
+   "opciones.1.texto": "Speech backing the institution with a call for police reform",
+   "opciones.2.texto": "Send the Security minister"
+  },
+  "evt_glorias_navales_a3": {
+   "titulo": "Navy Day",
+   "descripcion": "May 21: tribute to the heroes of Iquique in Valparaíso, before the Navy.",
+   "opciones.0.texto": "Conciliatory speech",
+   "opciones.1.texto": "Confrontational speech against the opposition"
+  },
+  "evt_temporal_invierno_a3": {
+   "titulo": "Frontal system in the south-central zone",
+   "descripcion": "Rain and wind cause power cuts and flooding. Mayors ask for support.",
+   "opciones.0.texto": "Visit the affected area",
+   "opciones.1.texto": "Coordinate from Senapred without traveling",
+   "opciones.2.texto": "National broadcast urging prevention"
+  },
+  "evt_te_deum_evangelico_a3": {
+   "titulo": "Evangelical Te Deum",
+   "descripcion": "The evangelical churches hold their Te Deum for Fiestas Patrias and invite the government.",
+   "opciones.0.texto": "Attend with the cabinet",
+   "opciones.1.texto": "Attend and defend the government's agenda",
+   "opciones.2.texto": "Send a minister"
+  },
+  "evt_asamblea_onu_a3": {
+   "titulo": "UN General Assembly",
+   "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
+   "opciones.0.texto": "Travel and talk about climate change",
+   "opciones.1.texto": "Travel and talk about trade and lithium",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_licenciaturas_a3": {
+   "titulo": "Graduations at the military and police academies",
+   "descripcion": "The academies of the Armed Forces and police graduate their new officers.",
+   "opciones.0.texto": "Preside over the graduations",
+   "opciones.1.texto": "Preside only over the Carabineros one",
+   "opciones.2.texto": "Delegate to the Defense ministry"
+  },
+  "evt_teleton_a3": {
+   "titulo": "Teletón",
+   "descripcion": "The charity telethon wraps up at the Estadio Nacional and the country watches the final total.",
+   "opciones.0.texto": "Go to the finale and donate personally",
+   "opciones.1.texto": "Send greetings by video",
+   "opciones.2.texto": "Don't take part"
+  },
+  "evt_anio_nuevo_a3": {
+   "titulo": "New Year's message",
+   "descripcion": "Last day of the year: the country expects a greeting and a review of the government's year.",
+   "opciones.0.texto": "Conciliatory message on national broadcast",
+   "opciones.1.texto": "Message on achievements and goals",
+   "opciones.2.texto": "Brief greeting on social media"
+  },
+  "evt_cumbre_celac_a3": {
+   "titulo": "CELAC Summit",
+   "descripcion": "Latin America and the Caribbean meet and Chile must set out its regional stance.",
+   "opciones.0.texto": "Attend and sign agreements",
+   "opciones.1.texto": "Attend with a speech on integration",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_incendios_temporada_a4": {
+   "titulo": "Wildfire season plan",
+   "descripcion": "Peak wildfire season begins. CONAF and Senapred ask you to decide the summer deployment.",
+   "opciones.0.texto": "Reinforce brigades and aircraft starting now",
+   "opciones.1.texto": "Usual plan with early warning",
+   "opciones.2.texto": "Delegate to the regional governments"
+  },
+  "evt_receso_legislativo_a4": {
+   "titulo": "February legislative recess",
+   "descripcion": "Congress begins its long February district week. The agenda stops until March.",
+   "opciones.0.texto": "Use it to tour the regions",
+   "opciones.1.texto": "Quietly prepare the March agenda",
+   "opciones.2.texto": "Ask the coalition not to go on vacation"
+  },
+  "evt_aniversario_fach_a4": {
+   "titulo": "Air Force anniversary",
+   "descripcion": "The Air Force celebrates its anniversary with a ceremony at its academy.",
+   "opciones.0.texto": "Attend the ceremony",
+   "opciones.1.texto": "Send the Defense minister"
+  },
+  "evt_aniversario_carabineros_a4": {
+   "titulo": "Carabineros anniversary",
+   "descripcion": "Carabineros, the national police, marks another anniversary and expects a speech on security.",
+   "opciones.0.texto": "Speech backing the institution",
+   "opciones.1.texto": "Speech backing the institution with a call for police reform",
+   "opciones.2.texto": "Send the Security minister"
+  },
+  "evt_glorias_navales_a4": {
+   "titulo": "Navy Day",
+   "descripcion": "May 21: tribute to the heroes of Iquique in Valparaíso, before the Navy.",
+   "opciones.0.texto": "Conciliatory speech",
+   "opciones.1.texto": "Confrontational speech against the opposition"
+  },
+  "evt_temporal_invierno_a4": {
+   "titulo": "Frontal system in the south-central zone",
+   "descripcion": "Rain and wind cause power cuts and flooding. Mayors ask for support.",
+   "opciones.0.texto": "Visit the affected area",
+   "opciones.1.texto": "Coordinate from Senapred without traveling",
+   "opciones.2.texto": "National broadcast urging prevention"
+  },
+  "evt_te_deum_evangelico_a4": {
+   "titulo": "Evangelical Te Deum",
+   "descripcion": "The evangelical churches hold their Te Deum for Fiestas Patrias and invite the government.",
+   "opciones.0.texto": "Attend with the cabinet",
+   "opciones.1.texto": "Attend and defend the government's agenda",
+   "opciones.2.texto": "Send a minister"
+  },
+  "evt_asamblea_onu_a4": {
+   "titulo": "UN General Assembly",
+   "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
+   "opciones.0.texto": "Travel and talk about climate change",
+   "opciones.1.texto": "Travel and talk about trade and lithium",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_licenciaturas_a4": {
+   "titulo": "Graduations at the military and police academies",
+   "descripcion": "The academies of the Armed Forces and police graduate their new officers.",
+   "opciones.0.texto": "Preside over the graduations",
+   "opciones.1.texto": "Preside only over the Carabineros one",
+   "opciones.2.texto": "Delegate to the Defense ministry"
+  },
+  "evt_teleton_a4": {
+   "titulo": "Teletón",
+   "descripcion": "The charity telethon wraps up at the Estadio Nacional and the country watches the final total.",
+   "opciones.0.texto": "Go to the finale and donate personally",
+   "opciones.1.texto": "Send greetings by video",
+   "opciones.2.texto": "Don't take part"
+  },
+  "evt_anio_nuevo_a4": {
+   "titulo": "New Year's message",
+   "descripcion": "Last day of the year: the country expects a greeting and a review of the government's year.",
+   "opciones.0.texto": "Conciliatory message on national broadcast",
+   "opciones.1.texto": "Message on achievements and goals",
+   "opciones.2.texto": "Brief greeting on social media"
+  },
+  "evt_cumbre_mercosur_a4": {
+   "titulo": "Mercosur Summit",
+   "descripcion": "Chile attends Mercosur's twice-yearly summit as an associate state.",
+   "opciones.0.texto": "Attend and sign agreements",
+   "opciones.1.texto": "Attend with a speech on integration",
+   "opciones.2.texto": "Send the Foreign minister"
+  },
+  "evt_mitad_mandato_a3": {
+   "titulo": "Midterm",
+   "descripcion": "Two years in office. The media take stock and the coalition asks for a fresh push.",
+   "opciones.0.texto": "Symbolic cabinet reshuffle",
+   "opciones.1.texto": "Defend what's been done and carry on",
+   "opciones.2.texto": "Announce the priorities for the second half"
+  },
+  "evt_eco_litio_record": {
+   "titulo": "Lithium hits a record price",
+   "descripcion": "The international price of lithium soars and fiscal royalty revenue rises (illustrative).",
+   "opciones.0.texto": "Save the surplus in the stabilization fund",
+   "opciones.1.texto": "Spend it in the producing regions",
+   "opciones.2.texto": "Announce it as a government achievement"
+  },
+  "evt_interpelacion_seguridad": {
+   "titulo": "The Chamber calls Security in for questioning",
+   "descripcion": "A third of the sitting deputies summon your Public Security minister to answer questions on the floor (Constitution, Art. 52 No. 1 letter b). Fictional event.",
+   "opciones.0.texto": "Back them on the floor with the whole government",
+   "opciones.1.texto": "Agree on the topics with the opposition",
+   "opciones.2.texto": "Let them answer without backing"
+  },
+  "evt_interpelacion_salud": {
+   "titulo": "Questioning over the waiting lists",
+   "descripcion": "The opposition gathers a third of the Chamber and summons your Health minister over the waiting lists (Constitution, Art. 52 No. 1 letter b). Fictional event.",
+   "opciones.0.texto": "Prepare the defense with figures",
+   "opciones.1.texto": "Agree on a technical working group with the opposition",
+   "opciones.2.texto": "Distance yourself from the ministry's management"
+  },
+  "evt_acusacion_interior": {
+   "titulo": "Constitutional accusation against Interior",
+   "descripcion": "Ten opposition deputies accuse your Interior minister of leaving laws unenforced. The Chamber votes on whether it proceeds; if so, the Senate rules as a jury and a guilty verdict means removal from office (Constitution, Art. 52 and Art. 53). Fictional event.",
+   "votacion.nota": "ILLUSTRATIVE (§FB #110): in an accusation the opposition votes more unitedly than on a bill; recargo_votos is the fraction of each chamber that stops backing the government compared with a vote on a bill. A balance figure, not official data."
+  }
+ }
+}

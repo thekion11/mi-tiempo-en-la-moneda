@@ -7,7 +7,7 @@ Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.jso
 from datetime import date, timedelta
 import json, math, os, re, sys
 from pathlib import Path
-import validar_empresas, validar_mundo, validar_eventos_pr07
+import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -25,8 +25,7 @@ def cargar_json(nombre: str):
     ruta = DATA_DIR / nombre
     if not ruta.exists():
         raise FileNotFoundError(f"Archivo faltante: {ruta}")
-    with ruta.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+    return json_estricto.cargar(ruta)  # falla con una clave repetida en un objeto
 
 
 def validar_schema(nombre: str, datos) -> None:
@@ -173,6 +172,7 @@ def validar_cartas(cartas: list, ids_fuentes: set, tipos: set, props: set) -> No
         if c["abre_propuesta_comite"] and c["abre_propuesta_comite"] not in props:
             raise ValueError(f"{ctx}: propuesta inexistente")
         validar_disponibilidad(c, ctx)
+        if c["categoria"] != "oposicion" and any(ef["ind"] == "rival" for ef in c["efectos"] + c.get("riesgo", {}).get("efectos", []) + c.get("diferido", {}).get("efectos", [])): raise ValueError(f"{ctx}: el indicador 'rival' (gobierno rival) solo existe en la oposición")  # auditoría 14-dic-2026
         corr = c["corrector"]
         if corr and corr["meta"] <= 0:
             raise ValueError(f"{ctx}: meta del corrector debe ser positiva")
@@ -189,7 +189,7 @@ def validar_eventos(eventos: list, ids_fuentes: set, tipos: set, dias_mandato: i
             limite = {"gobierno": dias_mandato, "oposicion": 26 * 7}.get(e.get("etapa", "gobierno"), 56)  # oposición: leyes.json oposicion.semanas x 7
             if d is None or not 1 <= d <= limite:
                 raise ValueError(f"{ctx}: dia_objetivo fuera del período")
-        if e["votacion"] and e["votacion"]["tipo_ley"] not in tipos:
+        if e["votacion"] and e["votacion"].get("modo") != "acusacion" and e["votacion"]["tipo_ley"] not in tipos:  # la acusación (§FB #110) la valida validar_eventos_pr07
             raise ValueError(f"{ctx}: tipo_ley desconocido")
     por_id = {e["id"]: e for e in eventos}
     for e in eventos:  # decisiones: opciones, riesgos, efectos a futuro, cadenas y memoria
@@ -366,6 +366,7 @@ def main() -> int:
     validar_mundo.validar(cargar_json("mundo.json"), ids_fuentes, datos["leyes"], validar_schema)
     validar_mundo.validar_instituciones(cargar_json("instituciones.json"), ids_fuentes, datos["leyes"], validar_schema)
     validar_empresas.validar(cargar_json("empresas_estado.json"), ids_fuentes, {m.get("ministerio", m["id"]) for m in datos["ministros"]})
+    validar_elenco.validar(cargar_json("elenco_ampliado.json"), datos["leyes"], validar_schema); validar_regiones_voz.validar_todo()  # elenco con agenda y voces regionales (14-dic-2026)
     tipos = validar_leyes(datos["leyes"], ids_fuentes)
     props = unicos(datos["propuestas"], "propuestas")
     reales = json.loads((DATA_DIR / "cartas_reales.json").read_text(encoding="utf-8"))
@@ -418,10 +419,9 @@ def main() -> int:
         datos["cartas"] = datos["cartas"] + curadas
         print(f"[INFO] Cartas curadas: {len(curadas)}")
     validar_cartas(datos["cartas"], ids_fuentes, tipos, props)
-    from validate_v2 import validar_v2
+    from validate_v2 import validar_v2, validar_disponibilidad_cartas
     validar_v2(datos, ids_fuentes)
     datos["eventos"] = datos["eventos"] + json.loads((DATA_DIR / "juego_eventos_reales.json").read_text(encoding="utf-8"))
-    from validate_v2 import validar_disponibilidad_cartas
     validar_disponibilidad_cartas(datos["cartas"], {e["id"] for e in datos["eventos"]}, {c["categoria"] for c in datos["cartas"]})
     validar_eventos(datos["eventos"], ids_fuentes, tipos, datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
     validar_ideologia(datos["ideologia"])

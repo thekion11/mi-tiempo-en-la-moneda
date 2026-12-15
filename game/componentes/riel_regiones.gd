@@ -47,7 +47,7 @@ func construir(regiones: Array) -> void:
 	for r in regiones:
 		var id := String(r["id"])
 		_norte_sur.append(id)
-		_nombres[id] = PanelSectra.nombre_corto(String(r["nombre"]))
+		_nombres[id] = NombreRegion.corto(String(r["nombre"]))
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(48.0, 48.0)  # #222: 48×48 dp en el riel (sobre el mínimo general de 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -57,7 +57,7 @@ func construir(regiones: Array) -> void:
 		fila.offset_left = 10.0
 		fila.offset_right = -10.0
 		fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var nombre := Tema.etiqueta_corta(PanelSectra.nombre_corto(String(r["nombre"])), 12, Tema.TEXTO, false, 600)
+		var nombre := Tema.etiqueta_corta(NombreRegion.corto(String(r["nombre"])), 12, Tema.TEXTO, false, 600)
 		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nombre.clip_text = true
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -152,7 +152,7 @@ func orden_visible() -> Array[String]:
 func _ordenar() -> void:
 	if _col == null:
 		return
-	cabecera.text = String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"]))
+	cabecera.text = tr(String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
 	var i := 1  # la cabecera va siempre primero
 	for id in ordenar_ids(_norte_sur, orden, _aprob, _nombres):
 		_col.move_child(_botones[id], i)

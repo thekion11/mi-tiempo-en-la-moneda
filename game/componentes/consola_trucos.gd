@@ -11,7 +11,7 @@ var _aviso: Label
 
 static func vigilar(cabecera: Label) -> void:
 	## Deja la cabecera escuchando el gesto secreto. No cambia su aspecto.
-	if not OS.is_debug_build():
+	if not OS.is_debug_build() or ModoCaptura.activo:  # el modo captura del video (Fondo Audiovisual, punto 3) tampoco la ofrece
 		return  # la consola es solo de pruebas: en el APK y el .exe de lanzamiento no existe (P07-01, «oculta en release»)
 	cabecera.mouse_filter = Control.MOUSE_FILTER_STOP
 	cabecera.set_meta("trucos_toques", [])
@@ -53,7 +53,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 100  # por encima de las capas de la pantalla del día, que dibujaban encima del fondo
 	var fondo := ColorRect.new()
-	fondo.color = Color(0.03, 0.09, 0.15, 1.0)  # opaco: con 0,97 se leía la pantalla de abajo entre las filas
+	fondo.color = Tema.OCEANO  # opaco: con 0,97 se leía la pantalla de abajo entre las filas
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	var mc := MarginContainer.new()
@@ -86,7 +86,7 @@ func _ready() -> void:
 
 func _pintar() -> void:
 	var tr := motor.mod.trucos
-	_aviso.text = ("Partida con trucos (%d cambios): no cuenta para logros." % tr.usos()) if tr.con_trucos() else "Solo para pruebas. Al primer cambio la partida queda marcada «con trucos»."
+	_aviso.text = (tr("Partida con trucos (%d cambios): no cuenta para logros.") % tr.usos()) if tr.con_trucos() else tr("Solo para pruebas. Al primer cambio la partida queda marcada «con trucos».")
 	for h in _lista.get_children():
 		h.queue_free()
 	for s in tr.estadisticas():

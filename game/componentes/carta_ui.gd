@@ -17,6 +17,8 @@ var carta: Dictionary = {}
 var costo: int = 0
 var elegida: bool = false
 var atenuada: bool = false
+var promesa: bool = false  # §FB: la carta cumple una promesa de campaña pendiente (estrella negra y plateada en el borde)
+var nueva: bool = false  # mejora #70: primera vez que la ves en tu mano (cinta roja «¡Nueva!» sobre la ilustración; PrimeraVez.cartas_nuevas)
 static var _shader: Shader
 var _arte: TextureRect
 var _sup: Control  # capa superior: gema y cinta por encima de la ilustración
@@ -52,7 +54,7 @@ func configurar(p_carta: Dictionary, p_costo: int) -> void:
 	accessibility_name = nombre_accesible(carta, costo)  # lector de pantalla: la carta es un dibujo sin texto propio
 	if Disposicion.escritorio:  # Windows: cursor de mano y una pista al pasar el ratón; el clic derecho abre la ficha completa (ManoUI)
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tooltip_text = "%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa" % [String(carta.get("titulo", "")), costo]
+		tooltip_text = tr("%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa") % [String(carta.get("titulo", "")), costo]
 	_preparar_arte()
 	queue_redraw()
 
@@ -114,11 +116,13 @@ func _preparar_arte() -> void:
 func _dibujar_sup() -> void:
 	## Cinta de categoría y gema de PA, sobre la ilustración.
 	var base: Color = COLORES_CATEGORIA.get(String(carta["categoria"]), Tema.PANEL)
-	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
+	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
 	var cinta := Rect2(size.x - 68.0, 9, 62, 16)
 	_sup.draw_style_box(CajasCompartidas.degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
-	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
+	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 	_gema_en(_sup, Vector2(21, 21), 14.0)
+	if nueva:
+		cinta_nueva(_sup, size)
 
 
 var _t0: int = -1  # pulsación sobre la carta elegida: su «segundo toque» cuenta al soltar (P10: mantener abre la ficha)
@@ -147,7 +151,7 @@ func _fondo_sin_arte(ci: CanvasItem, arte: Rect2, base: Color) -> void:
 	## se vea vacía o rota (todas las categorías tienen arte: tests/test_claridad.gd lo comprueba).
 	ci.draw_style_box(CajasCompartidas.degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
 	var nom: String = NOMBRES_CAT.get(String(carta.get("categoria", "")), String(carta.get("categoria", "")).to_upper())
-	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), nom, HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
+	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), tr(nom), HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
 
 
 func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
@@ -168,7 +172,7 @@ func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
 	else:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
-	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), texto, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
+	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
 
 
 func _draw() -> void:
@@ -237,15 +241,17 @@ func _pintar(ci: CanvasItem) -> void:
 	var arte := Rect2(5, 5, w - 10, h * 0.50)
 	if _arte == null:
 		_fondo_sin_arte(ci, arte, base)
-	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
+	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
 	if _arte == null:
 		var cinta := Rect2(w - 68.0, 9, 62, 16)
 		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
-		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
+		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 		_gema_en(ci, Vector2(21, 21), 14.0)
+		if nueva:
+			cinta_nueva(ci, size)
 	var tam_tit := 12 if elegida else 11
-	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, tam_tit)
-	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tit[0],
+	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit)
+	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
 	var y := h - 40.0
 	var n := 0
@@ -256,8 +262,36 @@ func _pintar(ci: CanvasItem) -> void:
 		var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
 		_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
 		n += 1
+	if promesa:
+		estrella_promesa(ci, Vector2(w - 11.0, h * 0.5 + 6.0), 10.0)
 	if atenuada:
 		ci.draw_style_box(CajasCompartidas.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
+
+
+static func cinta_nueva(ci: CanvasItem, tam: Vector2) -> void:
+	## Mejora #70: cinta roja «¡Nueva!» al pie izquierdo de la ilustración (no tapa la gema, la categoría ni la estrella de promesa).
+	var r := Rect2(5.0, 5.0 + tam.y * 0.5 - 19.0, 52.0, 16.0)
+	ci.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(Color.BLACK, 0.3))
+	ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 4), r)
+	ci.draw_rect(Rect2(r.position.x, r.position.y, 3.0, r.size.y), Tema.ORO)
+	ci.draw_string(Tema.fuente_texto(800), r.position + Vector2(3, 12.0), Idioma.t("¡Nueva!"), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 3.0, 10, Tema.CREMA)
+
+
+static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:
+	## §FB (dueño, 12-dic-2026: «las cartas que salgan en el mazo y sirvan para cumplir una promesa de campaña tenga una estrellita negra y plateada
+	## en el borde de la carta»): estrella de cinco puntas negra con contorno plateado, montada sobre el borde derecho.
+	var plata := Color.WHITE.lerp(Tema.TEXTO_SUAVE, 0.55)
+	var pts := PackedVector2Array()
+	for k in range(10):
+		var ang := -PI * 0.5 + float(k) * PI / 5.0
+		pts.append(c + Vector2(cos(ang), sin(ang)) * (r if k % 2 == 0 else r * 0.45))
+	var aro := PackedVector2Array()
+	for k in range(10):
+		aro.append(c + (pts[k] - c) * 1.28)
+	ci.draw_colored_polygon(aro, plata)
+	ci.draw_colored_polygon(pts, Color.BLACK)
+	pts.append(pts[0])
+	ci.draw_polyline(pts, plata.lerp(Color.WHITE, 0.4), 1.0, true)
 
 
 static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
@@ -281,11 +315,11 @@ static func _lineas(f: Font, texto: String, ancho: float, tam: int) -> int:
 
 
 static func _nombre_ind(ind: String) -> String:
-	return {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal",
-			"riesgo_ejecucion": "Riesgo", "viviendas_anio": "viv./año", "rival": "Rival"}.get(ind, ind)
+	return {"aprobacion": Idioma.t("Aprob."), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal"),
+			"riesgo_ejecucion": Idioma.t("Riesgo"), "viviendas_anio": Idioma.t("viv./año"), "rival": Idioma.t("Rival")}.get(ind, ind)
 
 
 static func nombre_accesible(c: Dictionary, n: int) -> String:
 	## Texto que lee un lector de pantalla para la carta: título, costo en movimientos y categoría (no solo el color).
 	var cat := String(NOMBRES_CAT.get(String(c.get("categoria", "")), String(c.get("categoria", "")))).capitalize()
-	return "Carta %s. Cuesta %s.%s" % [String(c.get("titulo", "")), Tema.cuantos(n, "movimiento", "movimientos"), (" Categoría: %s." % cat) if cat != "" else ""]
+	return Idioma.t("Carta %s. Cuesta %s.%s") % [String(c.get("titulo", "")), Tema.cuantos(n, "movimiento", "movimientos"), (Idioma.t(" Categoría: %s.") % cat) if cat != "" else ""]

@@ -29,14 +29,14 @@ static func cache(n: int) -> String:
 static func resumen(n: int) -> String:
 	var ruta := guardado(n)
 	if not FileAccess.file_exists(ruta):
-		return "Vacía"
+		return Idioma.t("Vacía")
 	var g: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta))
 	if not (g is Dictionary) or not (g.get("entradas") is Array):
-		return "Guardado dañado"
+		return Idioma.t("Guardado dañado")
 	var semanas := 0
 	for e in g["entradas"]:
 		if e is Dictionary and String(e.get("tipo", "")) == "cerrar":
 			semanas += 1
 	var partido: Variant = g.get("partido")
 	var sigla := String(partido.get("sigla", "")) if partido is Dictionary else ""
-	return "%s · %d %s" % [sigla if sigla != "" else "Partida", semanas, "semana" if semanas == 1 else "semanas"]
+	return "%s · %d %s" % [sigla if sigla != "" else Idioma.t("Partida"), semanas, "semana" if semanas == 1 else "semanas"]

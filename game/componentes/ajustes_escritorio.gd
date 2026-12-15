@@ -1,8 +1,8 @@
 class_name AjustesEscritorio
 extends RefCounted
-## Preferencias de la versión de escritorio (solo Windows; en Android no existen ni cambian nada): modo de ventana y volumen de la música y de los
-## efectos. Se guardan en user://ajustes_escritorio.json (aparte de Ajustes, para no tocar el formato de las preferencias del teléfono).
-## E3 de docs/PENDIENTES_USUARIO.md (aprobado por el usuario, 1-dic-2026).
+## Preferencias de la versión de escritorio: modo de ventana y volumen de la música y de los efectos. Se guardan en user://ajustes_escritorio.json
+## (aparte de Ajustes, para no tocar el formato de las preferencias del teléfono). E3 de docs/PENDIENTES_USUARIO.md (aprobado por el usuario, 1-dic-2026).
+## §FB #203: los dos volúmenes valen también en Android (deslizadores en Ajustes); el modo de ventana y el tamaño de la interfaz, solo en Windows.
 
 const RUTA := "user://ajustes_escritorio.json"
 const BUS_EFECTOS := "Efectos"
@@ -14,6 +14,7 @@ const NOMBRES_MODO := ["En ventana", "Pantalla completa", "Sin bordes"]
 static var modo: int = MODO_VENTANA
 static var musica: float = 1.0  # volumen de la música, 0 a 1
 static var efectos: float = 1.0  # volumen de los efectos de sonido, 0 a 1
+static var voces: float = 1.0  # volumen de las voces de los personajes, 0 a 1 (Voces, 14-dic-2026)
 const NOMBRES_TAMANO_UI := ["Chica", "Normal", "Grande"]
 const FACTORES_TAMANO_UI: Array[float] = [0.85, 1.0, 1.2]  # escala de la interfaz del formato horizontal (dueño, 8-dic-2026, §EF punto 7)
 static var tamano_ui: int = 1  # 0 chica, 1 normal, 2 grande
@@ -38,13 +39,14 @@ static func cargar() -> void:
 		modo = clampi(int(d.get("modo", MODO_VENTANA)), MODO_VENTANA, MODO_SIN_BORDES)
 		musica = clampf(float(d.get("musica", 1.0)), 0.0, 1.0)
 		efectos = clampf(float(d.get("efectos", 1.0)), 0.0, 1.0)
+		voces = clampf(float(d.get("voces", 1.0)), 0.0, 1.0)
 		tamano_ui = clampi(int(d.get("tamano_ui", 1)), 0, FACTORES_TAMANO_UI.size() - 1)
 
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos, "tamano_ui": tamano_ui}))
+		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos, "voces": voces, "tamano_ui": tamano_ui}))
 
 
 ## Crea el bus de los efectos si no existe (la música ya tiene el suyo, Musica.BUS). Solo en escritorio.
@@ -52,17 +54,20 @@ static func asegurar_bus_efectos() -> void:
 	if AudioServer.get_bus_index(BUS_EFECTOS) < 0:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS_EFECTOS)
-		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, Idioma.t("Master"))
 
 
 ## Aplica los volúmenes guardados a los buses (si aún no existen, no hace nada: se llama otra vez al crearlos).
 static func aplicar_volumenes() -> void:
 	var i := AudioServer.get_bus_index(Musica.BUS)
 	if i >= 0:
-		AudioServer.set_bus_volume_db(i, db(musica) + (Musica.ATENUACION if Musica.atenuada else 0.0))
+		AudioServer.set_bus_volume_db(i, db(musica) + (Musica.ATENUACION if Musica.atenuada else 0.0) + (Voces.AGACHE_DB if Voces.agachada else 0.0))
 	var j := AudioServer.get_bus_index(BUS_EFECTOS)
 	if j >= 0:
 		AudioServer.set_bus_volume_db(j, db(efectos))
+	var k := AudioServer.get_bus_index(Voces.BUS)
+	if k >= 0:
+		AudioServer.set_bus_volume_db(k, db(voces))
 
 
 ## Modo de ventana actual según el sistema (para mostrarlo en el selector aunque se haya cambiado con F11).
@@ -93,14 +98,12 @@ static func poner_modo(nuevo: int) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
-## Al arrancar: carga lo guardado y lo aplica. Solo en Windows.
+## Al arrancar: carga lo guardado y lo aplica. Los volúmenes, en todas las plataformas (#203); el modo de ventana, solo en Windows.
 static func iniciar() -> void:
-	if not Disposicion.escritorio:
-		return
 	cargar()
 	asegurar_bus_efectos()
 	aplicar_volumenes()
-	if modo != MODO_VENTANA:
+	if Disposicion.escritorio and modo != MODO_VENTANA:
 		poner_modo(modo)
 
 

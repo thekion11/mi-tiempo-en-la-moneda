@@ -19,13 +19,13 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes["intermedias"]
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes["intermedias"]
 	return _cfg_c
 
 
 func _entrada() -> Dictionary:
 	## Fila de fechas del ciclo en curso ({} si no hay elección de mitad de mandato en este periodo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
 		return {}
 	var filas: Array = _cfg()["elecciones"]
@@ -39,7 +39,7 @@ func _entrada() -> Dictionary:
 
 func _iso(f: Dictionary, clave: String) -> String:
 	## Fecha de la votación en el calendario del periodo: la de los datos en su ciclo; en los gobiernos siguientes, la misma semana del mandato en curso.
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	if int(f["ciclo"]) == e.ciclo:
 		return String(f[clave])
 	return Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(String(f[clave]) + "T00:00:00") + e.dias_carrera * 86400)
@@ -51,7 +51,7 @@ var _turnos_dpt: int = -1
 
 func turno_de(iso: String) -> int:
 	## Semana de gobierno (1 = primera) que contiene esa fecha ISO.
-	var _m := m
+	var _m: MotorTurno = _ref.get_ref()
 	var dpt := _m.estado.dias_por_turno
 	if dpt != _turnos_dpt:
 		_turnos.clear()
@@ -70,7 +70,7 @@ func proxima() -> Dictionary:
 	var f := _entrada()
 	if f.is_empty():
 		return {}
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var t1 := turno_de(String(f["fecha"]))
 	var t2 := turno_de(String(f["fecha_segunda"]))
 	var vuelta := int(e.intermedias.get("vuelta", 0))
@@ -83,7 +83,7 @@ func proxima() -> Dictionary:
 
 func resultado() -> Dictionary:
 	## Para la UI (solo lectura): {} hasta la semana de la elección; después el resultado completo (ver docs/ELECCIONES_INTERMEDIAS.md §3).
-	return m.estado.intermedias.duplicate(true)
+	return (_ref.get_ref() as MotorTurno).estado.intermedias.duplicate(true)
 
 
 func avanzar() -> void:
@@ -91,7 +91,7 @@ func avanzar() -> void:
 	var f := _entrada()
 	if f.is_empty():
 		return
-	var e := m.estado
+	var e := (_ref.get_ref() as MotorTurno).estado
 	var vuelta := int(e.intermedias.get("vuelta", 0))
 	if vuelta == 0 and e.turno_actual >= turno_de(String(f["fecha"])):
 		_primera(f)
@@ -100,7 +100,7 @@ func avanzar() -> void:
 
 
 func _ofi(id: String, ronda: int, ruido: float) -> float:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var c := _cfg()
 	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
@@ -110,7 +110,7 @@ func _ofi(id: String, ronda: int, ruido: float) -> float:
 
 
 func _primera(f: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var e := _m.estado
 	_m.regiones.refrescar_pisos()
@@ -159,7 +159,7 @@ func _contar(res: Dictionary) -> void:
 
 
 func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var e := _m.estado
 	var ef: Dictionary = c["efectos"][String(res["veredicto"])]
@@ -188,7 +188,7 @@ func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
 
 func _efecto_gobernadores(res: Dictionary) -> void:
 	## La ejecución de obras sube o baja con la diferencia entre gobernadores del oficialismo y los demás (se aplica al resolverse la última votación).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var ofi := 0
 	for fila in res["regiones"]:
@@ -199,7 +199,7 @@ func _efecto_gobernadores(res: Dictionary) -> void:
 
 
 func _segunda(f: Dictionary) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var res: Dictionary = _m.estado.intermedias
 	_m.regiones.refrescar_pisos()

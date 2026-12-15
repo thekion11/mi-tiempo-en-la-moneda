@@ -134,7 +134,7 @@ func _correr() -> void:
 	await _cuadros(2)
 	var tit: Array = dr._capa.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == String(evd["titulo"]))
 	_check(not tit.is_empty(), "una decisión que quedó abierta vuelve a mostrarse al continuar («%s»)" % String(evd["titulo"]))
-	var ops: Array = dr._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and b.text.begins_with(String(evd["opciones"][0]["texto"])))
+	var ops: Array = dr._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and (b.text + b.tooltip_text).begins_with(String(evd["opciones"][0]["texto"])))  # §FB: la opción es una carta; su botón lleva el texto en la ayuda
 	if not ops.is_empty():
 		(ops[0] as Button).pressed.emit()
 		await _cuadros(2)

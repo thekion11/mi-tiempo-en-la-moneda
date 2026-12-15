@@ -25,15 +25,15 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes.get("remocion", {})
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("remocion", {})
 
 
 func _st() -> Dictionary:
-	return m.estado.extra.get("remocion", {"proc": {}, "vacantes": []})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("remocion", {"proc": {}, "vacantes": []})
 
 
 func _cobrar(ef: Dictionary, motivo: String) -> void:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	for k in ef:
 		_m.fx.sumar_ind(String(k), float(ef[k]), motivo)
 
@@ -48,7 +48,7 @@ func cargo(cid: String) -> Dictionary:
 
 func verificar(accion: String, a: String, b: String) -> Dictionary:
 	## accion «ministro» (a = saliente, b = entrante), «adp» (a = servicio) o «legal» (a = cargo autónomo). {ok} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "remocion_fuera_de_etapa"}
 	if accion == "ministro":
@@ -94,12 +94,12 @@ func _actuar(accion: String, a: String, b: String) -> Dictionary:
 	var v := verificar(accion, a, b)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "remocion", "accion": accion, "a": a, "b": b})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "remocion", "accion": accion, "a": a, "b": b})
 	return _ejecutar(accion, a, b)
 
 
 func _ejecutar(accion: String, a: String, b: String) -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var cfg := _cfg()
 	if accion == "ministro":
 		_m.estado.gabinete[_m.estado.gabinete.find(a)] = b
@@ -124,7 +124,7 @@ func _ejecutar(accion: String, a: String, b: String) -> Dictionary:
 
 func amanecer() -> void:
 	## Cierra los procesos legales vencidos: prosperan (vacante y gancho) o fracasan (costo extra). Azar propio sembrado.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("remocion"):
 		return
 	var st := _st()
@@ -149,7 +149,7 @@ func amanecer() -> void:
 
 func panel() -> Dictionary:
 	## Solo lectura para la interfaz: {autonomos: [{id, nombre, via, semanas_restantes, vacante, puede}], adp_jefes: [sid]}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var sem := _m.eventos.semana_abs()
 	var filas: Array = []

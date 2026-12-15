@@ -100,6 +100,29 @@
       },
       "exige_cargos": {
         "type": "boolean"
+      },
+      "region_fuerte": {
+        "type": "string"
+      },
+      "lider": {
+        "type": "object",
+        "required": [
+          "id",
+          "nombre",
+          "retrato"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "retrato": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "additionalProperties": false

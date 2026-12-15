@@ -1,0 +1,23 @@
+#!/usr/bin/env python
+# Extensión nativa opcional (GDExtension) de la simulación: ver docs/NATIVO.md.
+# Uso (desde nativo/): scons platform=linux target=template_debug   (y template_release; también windows, android arch=arm64, web)
+# Antes: bash ../tools/nativo/obtener_godot_cpp.sh
+import os
+
+env = SConscript("godot-cpp/SConstruct", {"api_version": "4.7"})
+
+# Resultados idénticos bit a bit a GDScript (que calcula en double, una operación a la vez): sin contracción a FMA
+# (clang la activa por omisión en ARM/Android) y sin matemática rápida. MSVC: /fp:precise ya es el valor por omisión y no contrae.
+if env.get("is_msvc", False):
+    env.Append(CCFLAGS=["/fp:precise"])
+else:
+    env.Append(CCFLAGS=["-ffp-contract=off", "-fno-fast-math"])
+
+env.Append(CPPPATH=["src/"])
+fuentes = Glob("src/*.cpp")
+destino = "bin/libnucleo{}{}".format(env["suffix"], env["SHLIBSUFFIX"])
+if env["platform"] == "macos":
+    destino = "bin/libnucleo.{}.{}.framework/libnucleo.{}.{}".format(env["platform"], env["target"], env["platform"], env["target"])
+biblioteca = env.SharedLibrary(destino, source=fuentes)
+env.NoCache(biblioteca)
+Default(biblioteca)

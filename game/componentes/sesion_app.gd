@@ -78,7 +78,7 @@ static func retomar(main: Node, s: Dictionary) -> bool:
 			main.call("continuar_guardado")
 			var dia: Variant = main.get("_pantalla")
 			var panel := String(s.get("panel", "mapa"))
-			if dia is PantallaDia and panel != "mapa":
+			if dia is PantallaDia and panel != (dia as PantallaDia)._panel_actual:  # continuar_guardado pudo reabrir el último panel (#20): manda la sesión
 				(dia as PantallaDia)._abrir_panel(panel)  # la pestaña que estaba abierta (Congreso, Gabinete…)
 			return true
 		"afiliacion":

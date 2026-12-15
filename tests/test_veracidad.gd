@@ -196,6 +196,10 @@ func _correr() -> void:
 		if nb.size() == 1:
 			(nb[0] as Button).pressed.emit()
 			await _cuadros(2)
+			var igual := hoja.find_child("AsignarIgual", true, false) as Button  # con la caja cerca del umbral crítico pide confirmar (#173)
+			if igual != null:
+				igual.pressed.emit()
+				await _cuadros(2)
 			var tras: Array = (motor.presupuesto.panel()["ministerios"] as Array).filter(func(x: Dictionary) -> bool: return String(x["slot"]) == String(libre[0]["slot"]))
 			_check(not tras.is_empty() and bool(tras[0]["activo"]) and String(tras[0]["nivel"]) == "pequeno", "fondos: asignar desde la pantalla deja el extra activo en el motor")
 		_sin_punto_decimal(hoja, "fondos")
@@ -209,7 +213,7 @@ func _correr() -> void:
 	var ley_mano := motor.estado.mano.filter(func(c: Dictionary) -> bool: return ids_cat.has(String(c["id"])))
 	var chip_mano: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "En tu mano")
 	_check(chip_mano.size() == (1 if bool(ea["puede_presentar"]) and not ley_mano.is_empty() else 0), "agenda: el chip «En tu mano» aparece solo si hay leyes presentables en la mano")
-	_check(_hay(dia._zona_panel, "Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])]), "agenda: el contador coincide con el motor")
+	_check(_hay(dia._zona_panel, PanelAgenda.texto_contador(ea)), "agenda: el contador coincide con el motor")
 	var cat := motor.agenda.agenda_catalogo()
 	if bool(ea["puede_presentar"]) and not cat.is_empty():
 		var titulo := String(ley_mano[0]["titulo"]) if not ley_mano.is_empty() else String(cat[0]["titulo"])  # con leyes en la mano la lista abre filtrada en «Mano»: se ve primero lo que hay en ella
@@ -246,7 +250,7 @@ func _correr() -> void:
 	else:
 		_check(linea_ahorro.is_empty(), "telón: sin movimientos guardados no hay línea de ahorro")
 	var ea2 := motor.agenda.estado_agenda()
-	_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, "Agenda del gobierno · %d de %d en trámite" % [int(ea2["en_tramite"]), int(ea2["maximo"])]), "agenda: tras terminar la semana el contador sigue igual al motor")
+	_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, PanelAgenda.texto_contador(ea2)), "agenda: tras terminar la semana el contador sigue igual al motor")
 	for h in dia._capa.get_children():
 		if h is Control and h != dia._toast:
 			h.queue_free()

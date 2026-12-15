@@ -7,6 +7,9 @@ extends RefCounted
 ## Tope de acercamiento 8x (issue #103, pendiente rápida #1 del 4-dic-2026); lo fija tests/test_zoom_maximo_8x.gd.
 
 const MAX := 8.0
+## Tope adaptativo por región (§FB, mejora #115): Aysén y Magallanes son anchas y llenas de fiordos e islas, y a 8x
+## aún no se distinguen; al acercar sobre ellas el tope sube. Es interfaz (no balance): vive aquí, junto a MAX.
+const MAX_REGION := {"aysen": 10.0, "magallanes": 10.0}
 const DOBLE := 2.5  # acercamiento del doble toque
 const UMBRAL_ARRASTRE := 10.0
 const DOBLE_MS := 320
@@ -22,6 +25,19 @@ var _origen := Vector2.ZERO
 var _ultimo_toque_ms := -10000
 var _ultimo_toque := Vector2.ZERO
 var _tween: Tween
+var region_en: Callable  # punto del mapa sin zoom -> id de región (lo pone MapaChile); sin él, el tope es MAX
+
+
+func techo() -> float:
+	## El mayor acercamiento posible en todo el mapa (MAX sin regiones; el mayor de MAX_REGION con ellas).
+	return maxf(MAX, float(MAX_REGION.values().max())) if region_en.is_valid() else MAX
+
+
+func tope_en(punto: Vector2) -> float:
+	## Tope de acercamiento sobre ese punto de la pantalla: el de su región (MAX_REGION) o MAX.
+	if not region_en.is_valid():
+		return MAX
+	return float(MAX_REGION.get(String(region_en.call(vista().affine_inverse() * punto)), MAX))
 
 
 func vista() -> Transform2D:
@@ -35,7 +51,7 @@ func acercado() -> bool:
 func limitar(tam: Vector2) -> void:
 	## La vista nunca deja ver fuera del mapa: el contenido acercado cubre siempre el control.
 	_tam = tam
-	zoom = clampf(zoom, 1.0, MAX)
+	zoom = clampf(zoom, 1.0, techo())
 	pan.x = clampf(pan.x, tam.x * (1.0 - zoom), 0.0)
 	pan.y = clampf(pan.y, tam.y * (1.0 - zoom), 0.0)
 
@@ -43,7 +59,7 @@ func limitar(tam: Vector2) -> void:
 func acercar_en(factor: float, punto: Vector2, tam: Vector2) -> void:
 	## Acerca o aleja manteniendo fijo el punto bajo el dedo.
 	var antes := zoom
-	zoom = clampf(zoom * factor, 1.0, MAX)
+	zoom = clampf(zoom * factor, 1.0, maxf(tope_en(punto), antes))  # sobre otra región con tope menor no acerca más, pero tampoco salta hacia atrás
 	pan = punto - (punto - pan) * (zoom / antes)
 	limitar(tam)
 
@@ -53,6 +69,7 @@ func ir_a(nuevo_zoom: float, punto: Vector2, tam: Vector2, nodo: Node, al_cambia
 	var z0 := zoom
 	var p0 := pan
 	var destino := MapaZoom.new()
+	destino.region_en = region_en
 	destino.zoom = z0
 	destino.pan = p0
 	destino.acercar_en(nuevo_zoom / maxf(z0, 0.001), punto, tam)
@@ -171,6 +188,6 @@ static func rotular(ci: CanvasItem, nombres: Dictionary, ids: Array, zoom: float
 			continue
 		puestos.append(r)
 		ci.draw_style_box(Tema.caja(Color(0.04, 0.13, 0.21, 0.82), 8), r)
-		ci.draw_string(f, r.position + Vector2(6.0, 14.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
+		ci.draw_string(f, r.position + Vector2(6.0, 14.5), Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
 		tocables.append([String(id), Rect2(r.position.x, r.get_center().y - 22.0, maxf(r.size.x, 44.0), 44.0)])
 	return tocables

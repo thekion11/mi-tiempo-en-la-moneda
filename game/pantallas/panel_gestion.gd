@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -24,16 +24,15 @@ static func crear(p_motor: MotorTurno, p_avisar: Callable, p_cambio: Callable) -
 
 
 func construir() -> void:
-	var fila := GridContainer.new()  # siete pestañas no caben en una fila de 358 px: filas de tres
-	fila.add_theme_constant_override("h_separation", 4)
-	fila.add_theme_constant_override("v_separation", 4)
+	var fila := HBoxContainer.new()  # §FB: pestañas como botones chicos en una sola fila que se desliza (antes una grilla de tres filas)
+	fila.add_theme_constant_override("separation", 6)
 	var tabs: Array = TABS
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
-		tabs = [["coalicion", "Coalición"]]
+		tabs = [["coalicion", tr("Coalición")]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos"].has(t[0]))  # §EP: los internos solo gobernando
-		if ["ciencia", "nombramientos", "remocion", "internos"].has(pestana):
+		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
+		if ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(pestana):
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
@@ -43,28 +42,40 @@ func construir() -> void:
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 	if not motor.catalogo_leyes.has("remocion"):  # §EG
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "remocion")
+	if not motor.catalogo_leyes.has("crisis_gabinete"):  # cambio de gabinete con entrevistas (14-dic-2026)
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "cambio")
 	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
-	fila.columns = mini(tabs.size(), 3)
+	var migas := Migas.crear([["gestion", tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete")]])  # #17: el mismo nombre que su botón de la barra
+	for t in tabs:
+		if t[0] == pestana:
+			migas.despues_de("gestion", [[t[0], t[1]]])
+	set_meta("migas", migas)
+	add_child(migas)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0.0
+		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(String(t[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 28.0)
 		b.pressed.connect(func() -> void:
 			pestana = t[0]
+			UltimoPanel.anotar_pestana(pestana)  # #20
 			reconstruir())
 		fila.add_child(b)
 	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios
-	add_child(fila)
+	var desliz := ScrollContainer.new()
+	desliz.name = "PestanasGestion"
+	desliz.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	desliz.custom_minimum_size.y = 48.0
+	desliz.add_child(fila)
+	add_child(desliz)
 	if Desbloqueos.quedan_ocultas(motor):  # §DW: el dueño quiere sacar el tutorial progresivo con un botón
 		var todo := Tema.boton("Mostrar todo", Tema.PANEL, Tema.TEXTO, 12, 44)
 		todo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		todo.tooltip_text = "Apaga la entrada gradual: todas las pestañas a la vista. Se puede volver a activar en Opciones."
 		todo.pressed.connect(func() -> void:
 			Desbloqueos.apagar()
-			avisar.call("Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual.")
+			avisar.call(tr("Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual."))
 			cambio.call()
 			reconstruir())
 		add_child(todo)
@@ -98,19 +109,29 @@ func _pintar() -> void:
 			c = PanelNombramientos.crear(motor, avisar, _accion)
 		"remocion":
 			c = PanelRemocion.crear(motor, avisar, _accion)
+		"cambio":
+			c = PanelCambioGabinete.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:
 			c = _gabinete()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_zona.add_child(c)
+	PrimeraVez.panel(self, pestana)  # #81: la primera vez en cada pestaña, su personaje dice para qué sirve
 
 
 func _gabinete() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
-	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
-		avisar.call("Gabinete actualizado: tu mano se ajustó a las nuevas áreas.")
+	if motor.estado.etapa == "gobierno" and not motor.mod.crisis_gab.crisis().is_empty():  # crisis de gabinete: un toque lleva a la pestaña «Cambio»
+		var b := Tema.boton("Crisis de gabinete: haz el cambio", Tema.ROJO, Tema.TEXTO, 13, 44)
+		b.name = "IrCambioGabinete"
+		b.pressed.connect(func() -> void:
+			pestana = "cambio"
+			reconstruir())
+		col.add_child(b)
+	var sel := PanelGabinete.crear(motor, tr("Confirmar gabinete"), func() -> void:
+		avisar.call(tr("Gabinete actualizado: tu mano se ajustó a las nuevas áreas."))
 		_accion(), avisar, true)
 	sel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(sel)
@@ -140,13 +161,13 @@ static func texto_relaciones(p_motor: MotorTurno) -> String:
 		var t := "%s %d" % [String(a["nombre"]).replace("Ministerio: ", ""), roundi(r)]
 		if p_motor.gabinete.de_ministerio(String(a["id"])) != "":
 			if r - paso <= float(ident["renuncia_bajo"]):
-				t += " (otro desaire y renuncia)"
+				t += Idioma.t(" (otro desaire y renuncia)")
 			elif r >= float(ident["estrella_sobre"]):
-				t += " (rinde más)"
+				t += Idioma.t(" (rinde más)")
 		else:  # PR-24: instituciones aliadas u hostiles ayudan o estorban cada semana
 			var est := p_motor.mod.actores.estado_de(String(a["id"]))
 			if est != "neutral":
 				t += " (%s)" % est
 		partes.append(t)
 	var resto := actores.size() - partes.size()
-	return "Tu relación con los actores (0 a 100): %s%s." % [" · ".join(partes), (" y %d más" % resto) if resto > 0 else ""]
+	return Idioma.t("Tu relación con los actores (0 a 100): %s%s.") % [" · ".join(partes), (Idioma.t(" y %d más") % resto) if resto > 0 else ""]

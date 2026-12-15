@@ -16,7 +16,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	var figs := po.figuras_partido()
 	col.add_child(FilasUI.titulo("Cargos del partido"))
 	var mult := float(po.cfg()["cargos"].get("multiplicador_oficio", 1.0))
-	col.add_child(Tema.etiqueta(("Solo esta semana: elige quién ocupa cada cargo. Si su oficio coincide con el cargo, el efecto rinde x%s (cifras ilustrativas)." % Tema.dec(mult, 1)) if abierta else "Los cargos se asignaron en la semana del partido.", 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta((Idioma.t("Solo esta semana: elige quién ocupa cada cargo. Si su oficio coincide con el cargo, el efecto rinde x%s.") % Tema.dec(mult, 1)) if abierta else Idioma.t("Los cargos se asignaron en la semana del partido."), 12, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	for k in puestos:
 		var puesto := String(k)
 		var p: Dictionary = puestos[puesto]
@@ -27,7 +28,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		var quien: Array[String] = []
 		for id in ocupan:
 			quien.append(String(figs.get(String(id), {}).get("nombre", id)))
-		tarjeta.add_child(Tema.etiqueta(("Ocupa: " + ", ".join(quien)) if not quien.is_empty() else "Sin asignar", 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE))
+		var ocupa := Tema.etiqueta((Idioma.t("Ocupa: ") + ", ".join(quien)) if not quien.is_empty() else Idioma.t("Sin asignar"), 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE)
+		tarjeta.add_child(FichaPersonaje.con_figura("partido:" + String(ocupan[0]), ocupa, 1) if not ocupan.is_empty() else ocupa)  # r7: con su cara
 		if abierta and ocupan.size() < int(p.get("cupos", 1)):
 			for fid in figs:
 				var id := String(fid)
@@ -35,14 +37,15 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 					continue
 				var f: Dictionary = figs[id]
 				var oficio := String(f.get("oficio", "")) == puesto
-				var b := Tema.boton("%s · %s%s" % [String(f["nombre"]), String(f["papel"]), " ★" if oficio else ""], Tema.ORO if oficio else Color("#0F3150"), Tema.TINTA if oficio else Tema.TEXTO, 12, 44)
+				var b := Tema.boton("%s · %s%s" % [String(f["nombre"]), String(f["papel"]), " ★" if oficio else ""], Tema.ORO if oficio else FilasUI.HONDO, Tema.TINTA if oficio else Tema.TEXTO, 12, 44)
 				b.name = "Cargo_%s_%s" % [puesto, id]
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.pressed.connect(func() -> void:
 					var r := po.actuar("cargo", puesto, id)
 					Feedback.sonar("decision")
 					if al_cambiar.is_valid():
-						al_cambiar.call(("%s asume la %s." % [String(f["nombre"]), String(p["nombre"]).to_lower()]) if bool(r.get("ok", false)) else Razones.texto(r)))
-				tarjeta.add_child(b)
+						al_cambiar.call((Idioma.t("%s asume la %s.") % [String(f["nombre"]), String(p["nombre"]).to_lower()]) if bool(r.get("ok", false)) else Razones.texto(r)))
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				tarjeta.add_child(FichaPersonaje.con_figura("partido:" + id, b, 1))  # r7: cada figura con su cara
 		col.add_child(FilasUI.tarjeta(tarjeta))
 	return col

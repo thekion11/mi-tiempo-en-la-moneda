@@ -23,16 +23,16 @@ var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se r
 
 func _cfg() -> Dictionary:
 	if _cfg_c.is_empty():
-		_cfg_c = m.catalogo_leyes.get("puntos_habilidad", {})
+		_cfg_c = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("puntos_habilidad", {})
 	return _cfg_c
 
 
 func _ext() -> Dictionary:
-	return m.estado.extra.get("habilidad", {"nodos": [], "hitos": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("habilidad", {"nodos": [], "hitos": {}})
 
 
 func _asegurar() -> Dictionary:
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _m.estado.extra.has("habilidad"):
 		_m.estado.extra["habilidad"] = {"nodos": [], "hitos": {}}
 	return _m.estado.extra["habilidad"]
@@ -45,7 +45,7 @@ func comprados() -> Array:
 
 func puntos_legado() -> int:
 	## Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty():
 		return 0
@@ -60,7 +60,7 @@ func puntos_legado() -> int:
 
 func hitos_actuales() -> int:
 	## Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var total := _m.estado.promesas_campana.size()
 	if c.is_empty() or _m.estado.etapa != "gobierno" or total == 0:
@@ -118,7 +118,7 @@ func mod(clave: String) -> float:
 
 func verificar(id: String) -> Dictionary:
 	## ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty() or not c["nodos"].has(id):
 		return {"ok": false, "razon": "hab_invalida"}
@@ -139,19 +139,19 @@ func comprar(id: String) -> Dictionary:
 	var v := verificar(id)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "comprar", "a": id, "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "comprar", "a": id, "b": ""})
 	_comprar(id)
 	return {"ok": true}
 
 
 func _comprar(id: String) -> void:
 	(_asegurar()["nodos"] as Array).append(id)
-	m.estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
+	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
 
 
 func verificar_olvidar() -> Dictionary:
 	## ¿Se puede «olvidar» (devolver todos los puntos)? Solo entre gobiernos.
-	if m.estado.etapa == "gobierno":
+	if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno":
 		return {"ok": false, "razon": "hab_olvidar_en_gobierno"}
 	if comprados().is_empty():
 		return {"ok": false, "razon": "hab_nada_que_olvidar"}
@@ -163,14 +163,14 @@ func olvidar() -> Dictionary:
 	var v := verificar_olvidar()
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "olvidar", "a": "", "b": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "olvidar", "a": "", "b": ""})
 	_olvidar()
 	return {"ok": true}
 
 
 func _olvidar() -> void:
 	(_asegurar()["nodos"] as Array).clear()
-	m.estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
+	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
 
 
 func arbol() -> Array[Dictionary]:
@@ -189,7 +189,7 @@ func arbol() -> Array[Dictionary]:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
-	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return

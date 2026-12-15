@@ -39,23 +39,23 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 	var espacio := Control.new()
 	espacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(espacio)
-	fila.add_child(Tema.etiqueta_corta("%d miembros" % int(comp["total"]), 11, Tema.TEXTO_SUAVE))
+	fila.add_child(Tema.etiqueta_corta(Idioma.t("%d miembros") % int(comp["total"]), 11, Tema.TEXTO_SUAVE))
 	col.add_child(fila)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 150 if not camara else 170)
-	h.configurar_bloques(int(comp["total"]), [[comp["propios"], Tema.ORO], [comp["aliados"], Tema.bien()], [comp["oposicion"], Tema.mal()]], int(comp["propios"]) + int(comp["aliados"]), "apoyo esperado")
+	h.configurar_bloques(int(comp["total"]), [[comp["propios"], Tema.ORO], [comp["aliados"], Tema.bien()], [comp["oposicion"], Tema.mal()]], int(comp["propios"]) + int(comp["aliados"]), Idioma.t("apoyo esperado"))
 	col.add_child(h)
 	h.animar(0.9)
 	var minimo := int(motor.legal.tipo("quorum_calificado").get("votos_minimos_camara" if camara else "votos_minimos", 0))
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 10)
-	for par in [[Tema.ORO, "Tu bancada %d" % int(comp["propios"])], [Tema.bien(), "Aliados %d" % int(comp["aliados"])], [Tema.mal(), "Oposición %d" % int(comp["oposicion"])]]:
+	for par in [[Tema.ORO, Idioma.t("Tu bancada %d") % int(comp["propios"])], [Tema.bien(), Idioma.t("Aliados %d") % int(comp["aliados"])], [Tema.mal(), (Idioma.t("Gobierno y otros %d") if motor.estado.etapa == "oposicion" else Idioma.t("Oposición %d")) % int(comp["oposicion"])]]:  # en la oposición, el resto es el gobierno
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
-	col.add_child(Tema.etiqueta("Mayoría necesaria para leyes de quórum calificado: %d votos." % minimo, 11, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.nota("Asistencia a las votaciones: %s de presentes (supuesto ilustrativo)." % Tema.pct(float(motor.catalogo_leyes["congreso"]["asistencia_presentes"]) * 100.0)))  # #106
+	col.add_child(Tema.etiqueta(Idioma.t("Mayoría necesaria para leyes de quórum calificado: %d votos.") % minimo, 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota(Idioma.t("Asistencia a las votaciones: %s de presentes (supuesto ilustrativo).") % Tema.pct(float(motor.catalogo_leyes["congreso"]["asistencia_presentes"]) * 100.0)))  # #106
 
 
 static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable()) -> Control:
@@ -90,11 +90,17 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		dos.add_child(der)
 		raiz = dos
 	col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
+	var pres := SeccionMisLeyes.presidencias(motor)  # §FB #100: presidencias de cada cámara (nombres ficticios)
+	if pres != null:
+		col.add_child(pres)
 	_camara_bloques(motor, true, String(nombres["camara"]), col)
 	_camara_bloques(motor, false, String(nombres["senado"]), col)
 	var electo := PantallaCongresoElecto.vista(motor, true)  # §DR: resultado de la elección parlamentaria, regiones tocables
 	if electo != null:
 		col.add_child(_tarjeta(electo))
+	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() else null  # bancadas y negociación de votos (15-dic-2026)
+	if bancadas != null:
+		col.add_child(bancadas)
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
@@ -113,22 +119,29 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 3))
 		barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ORO, 3))
 		var v := VBoxContainer.new()
-		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [c["titulo"], t["nombre"], nombres[origen], nombres[revisora]], 12, Tema.TEXTO))
+		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
 		v.add_child(barra)
-		v.add_child(Tema.etiqueta("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados" % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
 		der.add_child(_tarjeta(v))
+	var mis := SeccionMisLeyes.crear(motor)  # §FB #113 y #96: «Mis leyes» y los proyectos que cayeron, con su razón
+	if mis != null:
+		der.add_child(mis)
 	if est.etapa == "gobierno" and al_presentar.is_valid():  # agenda legislativa del gobierno (docs/DECISIONES.md §BM)
 		var agenda := FilasUI.col(10)  # bajo las cámaras (fuera de la vista al abrir en el teléfono): se arma en el cuadro siguiente
 		der.add_child(agenda)
 		Diferido.luego(agenda, func(a: Control) -> void:
 			a.add_child(PanelAgenda.tramite(motor))
 			a.add_child(PanelAgenda.presentar(motor, al_presentar, abierto)))
+	var pleb := SeccionPlebiscito.crear(motor, al_presentar) if al_presentar.is_valid() else null  # plebiscito con campaña y encuestas (15-dic-2026)
+	if pleb != null:
+		der.add_child(pleb)
 	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
 	if est.obras_en_curso.is_empty():
 		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
 	for o in est.obras_en_curso:
 		var fase := MotorObras.fase_de(o)
-		var bo := Tema.boton("%s\nFase %d de 5: %s · %d %% · ver hito" % [o["nombre"], fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
+		var bo := Tema.boton(Idioma.t("%s\nFase %d de 5: %s · %d %% · ver hito") % [Idioma.t(String(o["nombre"])), fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
+		bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # nombres de obra largos: el botón crece en alto, no ensancha el panel
 		bo.pressed.connect(func() -> void:
 			if al_abrir_obra.is_valid():
 				al_abrir_obra.call(o))
@@ -137,13 +150,14 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
 		if not corte.is_empty():
-			der.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
+			der.add_child(Tema.etiqueta(Idioma.t(String(corte["texto"])), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
 		for pr in est.promesas_campana:
 			if pr["cumplida"] or not al_promesa.is_valid():
-				der.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+				der.add_child(Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + Idioma.t(String(pr["titulo"])), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
 				continue
-			var bp := Tema.boton("Pendiente · %s  ›" % String(pr["titulo"]), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
+			var bp := Tema.boton(Idioma.t("Pendiente · %s  ›") % Idioma.t(String(pr["titulo"])), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
 			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo ensanchaba todo el panel del Congreso más allá de la pantalla
 			bp.pressed.connect(al_promesa.bind(String(pr["carta_id"])))
 			der.add_child(bp)
 	if al_cartera.is_valid():
@@ -161,13 +175,13 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	if _region == "" or not est.aprobacion_regional.has(_region):
 		_r["rg_nombre"].text = "Elige una región"
 		_r["rg_valor"].text = ""
-		_r["rg_sub"].text = "Toca el mapa para %s." % ("dirigir tu promesa de campaña" if est.etapa == "campana" else "ver su aprobación")
+		_r["rg_sub"].text = Idioma.t("Toca el mapa para %s.") % (Idioma.t("dirigir tu promesa de campaña") if est.etapa == "campana" else Idioma.t("ver su aprobación"))
 		_r["rg_barra"].value = 0
 		return
 	var nombre := _region
 	for r in datos["regiones"]:
 		if r["id"] == _region:
-			nombre = String(r["nombre"]).replace(" de Santiago", "").replace(" y la Antártica Chilena", "")  # cabe en la tarjeta
+			nombre = NombreRegion.corto(String(r["nombre"]))  # cabe en la tarjeta estrecha sobre el mapa (#252: «RM»)
 	var n_obras := 0
 	for o in est.obras_en_curso:
 		if o["region"] == _region:
@@ -176,7 +190,7 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	_r["rg_nombre"].text = nombre
 	_r["rg_valor"].text = Tema.pct(v)
 	_r["rg_valor"].add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
-	_r["rg_sub"].text = "%d %s en curso%s" % [n_obras, "obra" if n_obras == 1 else "obras", _propuestas_texto(motor, _region)]
+	_r["rg_sub"].text = Idioma.t("%d %s en curso%s") % [n_obras, "obra" if n_obras == 1 else "obras", _propuestas_texto(motor, _region)]
 	var alc := AlcaldiasTexto.linea(motor, _region)  # issue #111: alcaldías visibles en la ficha regional
 	if alc != "":
 		_r["rg_sub"].text += "\n" + alc
@@ -192,11 +206,11 @@ static func _propuestas_texto(motor: MotorTurno, region: String) -> String:
 			n += 1
 	if n == 0:
 		return ""
-	return " · %d %s" % [n, "propuesta nueva" if n == 1 else "propuestas nuevas"]
+	return " · %d %s" % [n, Idioma.t("propuesta nueva") if n == 1 else Idioma.t("propuestas nuevas")]
 
 
 static func _boton_facultades(motor: MotorTurno) -> Control:
-	var b := Tema.boton_secundario("Facultades presidenciales (%d de %d)  ›" % [motor.balas.usos_restantes(), int(motor.balas.baul()["usos_habilitados"])], Tema.ORO, 44)
+	var b := Tema.boton_secundario(Idioma.t("Facultades presidenciales (%d de %d)  ›") % [motor.balas.usos_restantes(), int(motor.balas.baul()["usos_habilitados"])], Tema.ORO, 44)
 	b.name = "BotonFacultadesCongreso"
 	b.pressed.connect(func() -> void:
 		var p: Node = b

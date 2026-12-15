@@ -21,6 +21,9 @@ var seleccion: String = "":
 			seleccion = v
 			queue_redraw()
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
+var obra_tipo: Dictionary = {}  # id -> ícono de la obra de la región (CapasMapa.tipo_obra, §FB #128)
+var invierno: bool = false  # junio a agosto: nieve en la cordillera (MapaDecor.capa_base, §FB #130)
+var islas: Dictionary = {}  # Rapa Nui y Juan Fernández (data/geo/regiones_mapa.json › islas): recuadros (#124)
 var bastion: String = ""
 var _ciudades: Array = []
 var _proy: Dictionary = {}  # proyección de tools/geo/simplificar_regiones.py (coslat, x0, y1, alto): ubica puntos reales (puertos, #129)
@@ -34,6 +37,7 @@ var x_centro_rel: float = 0.5
 var leyenda: bool = true
 var margen_leyenda: float = 0.0  # px libres a la derecha de la leyenda (p. ej. el riel de regiones)
 var ciudades_visibles: bool = true
+var zonas_rotulos: Array[Rect2] = []  # botones sobre el mapa (AccesosMapa, AccesosEquipo): ningún nombre de ciudad queda debajo
 var _camara := Transform2D.IDENTITY  # golpe de cámara al recibir una carta (dirección visual v4); el fondo no se mueve
 var _onda: Dictionary = {}  # {pos, t, color}: ondas del último impacto
 var _destello_id: String = ""
@@ -66,6 +70,8 @@ func cargar_geo(geo: Dictionary) -> void:
 	_ancho_rel = float(geo["ancho_rel"])
 	_ciudades = geo.get("ciudades", [])
 	_proy = geo.get("proy", {})
+	islas = geo.get("islas", {})
+	_zoom.region_en = func(p: Vector2) -> String: return MapaGeometria.region_en(_banda_y, (p.y - 8.0) / maxf(1.0, size.y - 16.0))  # tope de zoom por región (#115)
 	var ruta_relieve := "res://data/geo/relieve.png"
 	if Disposicion.escritorio and ResourceLoader.exists(RELIEVE_ALTA):  # Windows: relieve al doble de resolución (E1); Android conserva la imagen de siempre
 		ruta_relieve = RELIEVE_ALTA
@@ -88,6 +94,7 @@ func cargar_geo(geo: Dictionary) -> void:
 		_vivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_vivo.draw.connect(_dibujar_vivo)
 		add_child(_vivo)
+		ProcesoVisible.atar(self)  # #228: bajo un panel o el mapa urbano no procesa
 	if animar and _decor == null:
 		_decor = MapaDecor.new()
 		_decor.mapa = self
@@ -171,11 +178,7 @@ func _draw() -> void:
 			draw_dashed_line(desde + (hasta - desde).normalized() * 7.0, hasta, Color(Tema.ORO, 0.85), 1.5, 5.0)
 			draw_circle(desde, 3.0, Tema.ORO)
 	if leyenda:
-		var r := Rect2(size.x - 178.0 - margen_leyenda, size.y - 34.0, 168.0, 26.0)
-		draw_style_box(CajasCompartidas.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
-		draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), "Aprobación", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
-		for k in range(60):
-			draw_rect(Rect2(r.position.x + 74.0 + float(k) * 1.4, r.position.y + 9.0, 1.6, 8.0), Tema.color_aprobacion(30.0 + float(k) / 59.0 * 30.0))
+		MapaDecor.leyenda(self, self)
 	var ids: Array = _banda_y.keys()
 	if ids.has(seleccion):  # el nombre de la región elegida va primero: nunca lo tapa otro
 		ids.erase(seleccion)
@@ -250,19 +253,9 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 	if not cerros.is_empty():
 		var idx := PackedInt32Array(range(cerros.size()))
 		RenderingServer.canvas_item_add_triangle_array(ci.get_canvas_item(), idx, cerros, tonos)
-	var fuente := Tema.fuente_texto(600)
+	MapaDecor.capa_base(ci, self, base)  # nieve de invierno y recuadros de las islas: en la caché, sin costo por cuadro
 	ci.draw_set_transform_matrix(base)  # ciudades: posición con zoom, pero letra y punto a tamaño fijo (nítidos a cualquier zoom)
-	for c in (_ciudades if ciudades_visibles else []):
-		if c["nombre"] == "Santiago":
-			continue
-		var pc := cam * _transformar(Vector2(float(c["x"]), float(c["y"])))
-		ci.draw_circle(pc, 3.6, Tema.CREMA)
-		ci.draw_circle(pc, 2.0, Tema.OCEANO)
-		var nombre := String(c["nombre"])
-		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		if fino:  # halo oscuro: el nombre se lee nítido sobre cualquier color de región
-			ci.draw_string_outline(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
-		ci.draw_string(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
+	MapaDecor.rotulos_ciudades(ci, self, cam, fino)
 
 
 var _textura_base: UrbanoCache
@@ -274,7 +267,7 @@ func _base_en_cache() -> void:
 		_textura_base = UrbanoCache.new()
 		add_child(_textura_base)
 	var s := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0)  # escala real de la pantalla: nítido en el teléfono
-	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s" % [hash(valores), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round()]
+	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s|%s|%s" % [hash(valores), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round(), invierno, zonas_rotulos]
 	var vista := _zoom.vista()  # la caché se repinta solo cuando cambian el zoom o el encuadre
 	_vista_cache = vista
 	_textura_base.pintar = func(ci: CanvasItem) -> void: _pintar_base(ci, Transform2D(0.0, Vector2(s, s), 0.0, Vector2.ZERO), vista)
@@ -321,6 +314,11 @@ func poner_fiesta(f: String) -> void:
 	## Feriado de la semana para la capa decorada (Feriados.fiesta_semana, issue #112).
 	if _decor != null:
 		(_decor as MapaDecor).fiesta = f
+
+
+func ids_regiones() -> Array:
+	## Ids de las regiones dibujadas (para efectos que recorren el país, §FB).
+	return _banda_y.keys()
 
 
 func posicion_global(id: String) -> Vector2:

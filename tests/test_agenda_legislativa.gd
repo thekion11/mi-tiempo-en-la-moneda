@@ -101,7 +101,10 @@ func _init() -> void:
 		ag.presentar(ids[1], "simple")
 	var rl := ag.presentar(ids[2], "simple")
 	_check(bool(rl["ok"]) and est.agenda.size() == 3, "tres proyectos simultáneos")
-	_check(String(ag.presentar(ids[3])["razon"]) == "agenda_llena" and not bool(ag.estado_agenda()["puede_presentar"]), "el cuarto choca con el máximo de la agenda")
+	if m.legal.mayoria(est):  # §FB: con mayoría propia en ambas cámaras no hay tope de proyectos simultáneos
+		_check(bool(ag.estado_agenda()["puede_presentar"]) and int(ag.estado_agenda()["maximo"]) < 0, "con mayoría no hay tope de agenda")
+	else:
+		_check(String(ag.presentar(ids[3]).get("razon", "")) == "agenda_llena" and not bool(ag.estado_agenda()["puede_presentar"]), "el cuarto choca con el máximo de la agenda")
 	# --- etapas con semanas reales: la urgencia inmediata es mucho más corta que la simple
 	var semanas := {}
 	for p in est.agenda.duplicate():
