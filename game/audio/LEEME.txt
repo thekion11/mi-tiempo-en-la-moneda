@@ -5,3 +5,19 @@ Musica ambiente (musica_campana, musica_gobierno, musica_oposicion, musica_tensi
 Efectos agregados el 9-dic-2026 (ley_aprobada, ley_rechazada, fanfarria, multitud): sintetizados con tools/audio/generar_sonidos.py, igual que los demas.
 
 Mas musica (13-dic-2026: musica_gobierno_2, musica_gobierno_3, musica_previa, musica_fiestas, musica_crisis_fiscal, musica_oposicion_2 .ogg): sintetizada para este proyecto con tools/audio/generar_musica_2.py (cuerda pulsada Karplus-Strong, marimba, flauta suave, palmas y maraca de ruido filtrado, mas los colchones y golpes de generar_musica.py; bucles sin costura de 43 a 52 s). Variantes de gobierno y de oposicion que rotan, etapa previa, aire de cueca en 6/8 para Fiestas Patrias y pista de crisis fiscal. Sin muestras de terceros: sin licencias externas.
+
+Fondo de Fomento Audiovisual, punto 5 (15-dic-2026): musica_inicio (menu y configuracion), musica_campana_2 (variante de campana que rota con musica_campana), musica_crisis (crisis activa) y musica_plebiscito (campana de un plebiscito o consulta) .ogg, sintetizadas con tools/audio/generar_musica_3.py (reusa los timbres de generar_musica.py y generar_musica_2.py y suma un bronce suave y una escobilla; bucles sin costura de 45 a 50 s; codificacion bit a bit reproducible). Efectos crisis.wav (inicio de una crisis) y logro.wav (logro desbloqueado) con tools/audio/generar_sonidos.py crisis logro.
+
+COMO SE GENERAN (requiere python3 con numpy y ffmpeg con libvorbis; nada se descarga de internet):
+  python3 tools/audio/generar_sonidos.py [nombre ...]   efectos .wav (sin nombres, todos)
+  python3 tools/audio/generar_musica.py [nombre ...]    campana, gobierno, oposicion, tension, eleccion, fin
+  python3 tools/audio/generar_musica_2.py [nombre ...]  gobierno_2, gobierno_3, previa, fiestas, crisis_fiscal, oposicion_2
+  python3 tools/audio/generar_musica_3.py [nombre ...]  inicio, campana_2, crisis, plebiscito
+Nivel: la musica queda en torno a -18 dBFS de sonoridad media (RMS) y los efectos con pico de -2 dBFS; en el juego la musica suena a -17 dB bajo los efectos (-6 dB), en su propio bus, con el volumen y el silencio de Ajustes. Peso total de la musica: unos 1,3 MB (meta: menos de 3 MB para web y Android).
+
+QUE SUENA EN CADA ETAPA (game/componentes/musica.gd y ambiente.gd; tests/test_banda_sonora.gd lo verifica):
+  menu y configuracion -> inicio | etapa previa -> previa | campana -> campana / campana_2 | noche electoral -> eleccion
+  gobierno (semana normal) -> gobierno / gobierno_2 / gobierno_3 | oposicion -> oposicion / oposicion_2 | final -> fin
+  capas sobre la etapa, por prioridad: votacion en pantalla (tension) > crisis activa (crisis) > Fiestas Patrias (fiestas) > campana de plebiscito (plebiscito) > caja fiscal en zona critica (crisis_fiscal)
+
+PROVISORIO: toda la musica y los efectos son provisorios hasta tener compositor y disenador de sonido. Basta reemplazar los .ogg y .wav con el mismo nombre (Ogg Vorbis en bucle; WAV corto) para que el juego use los definitivos.

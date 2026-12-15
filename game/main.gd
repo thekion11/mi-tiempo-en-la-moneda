@@ -129,7 +129,7 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n)
+		Movimiento.presion(n); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
@@ -172,7 +172,7 @@ func mostrar_menu(aviso: String = "") -> void:
 		var viejo := motor; ReporteFallo.recordar(viejo)  # un reporte de fallo hecho desde el menú incluye la última partida
 		motor = null
 		viejo.cerrar.call_deferred()
-	Musica.etapa("gobierno")  # el menú suena solemne
+	Musica.etapa("inicio")  # el menú tiene tema propio (Fondo Audiovisual, punto 5)
 	var m := PantallaMenu.new()
 	m.aviso = aviso
 	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)

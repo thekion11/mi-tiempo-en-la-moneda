@@ -6,7 +6,10 @@ static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
 static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita el mismo sonido doble encadenado)
 const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
 const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo",
-	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54; multitud: 69
+	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud", "crisis", "logro"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
+	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5 (tools/audio/generar_sonidos.py)
+static var _ultimo_cualquiera := -1000  # ms del último sonido de cualquier tipo (el toque genérico de botón no se encima a otro)
+const TOQUE_LIBRE_MS := 60  # el toque genérico solo suena si en este lapso no sonó nada (el botón ya tenía su propio sonido)
 
 
 static func iniciar(raiz: Node) -> void:
@@ -29,10 +32,25 @@ static func sonar(nombre: String) -> void:
 		if ahora - int(_ultimo.get(nombre, -ANTIRREBOTE_MS)) < ANTIRREBOTE_MS:
 			return  # p. ej. el noticiero y el primer evento que llega justo detrás
 		_ultimo[nombre] = ahora
+		_ultimo_cualquiera = ahora
 		var p := _jugadores[nombre] as AudioStreamPlayer
 		if nombre == "toque":  # ítem 209: tono ±5 % para que el toque repetido no canse (solo presentación, fuera de la simulación)
 			p.pitch_scale = randf_range(0.95, 1.05)
 		p.play()
+
+
+static func enganchar(b: BaseButton) -> void:
+	## Toque genérico para todo botón (main.gd lo engancha al crearse): suena al soltar, en diferido, y solo si el propio botón no hizo
+	## sonar nada (decision, exito, …). Un botón con el metadato «sin_sonido» queda en silencio.
+	if b.has_meta("_toque") or b.has_meta("sin_sonido"):
+		return
+	b.set_meta("_toque", true)
+	b.pressed.connect(func() -> void: _toque_generico.call_deferred())
+
+
+static func _toque_generico() -> void:
+	if Time.get_ticks_msec() - _ultimo_cualquiera >= TOQUE_LIBRE_MS:
+		sonar("toque")
 
 
 static func vibrar(ms: int = 30) -> void:
