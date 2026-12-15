@@ -157,7 +157,16 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"hacienda":
 			return [{"texto": "Abrir Hacienda", "detalle": "Impuestos, presupuesto, subsidios y el informe económico.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "hacienda", motor, avisar, cambio)}]
 		"congreso":
-			return [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
+			var ops_c: Array = [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
+			var neg := motor.mod.bancadas.negociables()
+			if not neg.is_empty():  # bancadas (15-dic-2026): directo a la negociación del primer proyecto por votar
+				var cid := String(neg[0]["carta_id"])
+				ops_c.append({"texto": "Negociar votos", "detalle": "Bancadas que aún pueden votar «%s»." % String(neg[0]["titulo"]), "accion": func() -> void:
+					SeccionBancadas.abierto = cid
+					d._abrir_panel("congreso")})
+			if motor.mod.plebiscito.en_campana():
+				ops_c.append({"texto": "Campaña del plebiscito", "detalle": "Encuestas y la acción de campaña de la semana.", "accion": func() -> void: d._abrir_panel("congreso")})
+			return ops_c
 		"redes":
 			var ops_r: Array = [{"texto": "Abrir las redes", "detalle": "El muro de la semana: responde o publica.", "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
 			if motor.mod.prensa.activa():  # prensa y encuestas viven junto al muro (14-dic-2026)

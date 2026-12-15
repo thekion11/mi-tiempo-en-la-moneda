@@ -348,8 +348,56 @@ func _costo(datos: Dictionary) -> void:
 	m.cerrar()
 
 
+func _revisar_ui(n: Node, donde: String, ancho: float) -> void:
+	## Textos de 10 pt o más, botones de 44 px o más y nada más ancho que el teléfono.
+	if n is Label:
+		_check((n as Label).get_theme_font_size("font_size") >= 10, "%s: texto bajo 10 pt «%s»" % [donde, (n as Label).text.left(30)])
+	if n is Button and (n as Button).visible:
+		_check((n as Button).get_combined_minimum_size().y >= 44.0, "%s: botón %s bajo 44 px" % [donde, n.name])
+	if n is Control and n.get_parent() is Control:
+		_check((n as Control).get_combined_minimum_size().x <= ancho, "%s: %s más ancho que la pantalla (%d)" % [donde, n.name, roundi((n as Control).get_combined_minimum_size().x)])
+	for h in n.get_children():
+		_revisar_ui(h, donde, ancho)
+
+
+func _ui(datos: Dictionary) -> void:
+	var m := AyudaV2.gobierno(datos, 38)
+	var e := m.estado
+	e.indicadores["capital"] = 80.0
+	m.unirse_coalicion("compromiso_civico")
+	var c1 := _carta(datos, "ley_simple")
+	m.agenda.abrir(c1, 1.0, "", "simple", false)
+	var c2 := _carta(datos, "reforma_constitucional")
+	m.agenda.abrir(c2, 1.0, "", "simple", false)
+	SeccionBancadas.abierto = String(c1["id"])
+	var nada := func(_t: String) -> void: pass
+	var sb := SeccionBancadas.crear(m, nada)
+	_check(sb != null and sb.find_child("CarasBancadas", true, false) != null and sb.find_children("Negociar", "Button", true, false).size() > 0, "la sección de bancadas muestra caras y botones de negociar")
+	var sp := SeccionPlebiscito.crear(m, nada)
+	_check(sp != null and sp.find_children("Convocar", "Button", true, false).size() >= 1, "la sección del plebiscito ofrece convocar")
+	m.mod.plebiscito.convocar("reforma", String(c2["id"]))
+	m.terminar_turno()
+	var sp2 := SeccionPlebiscito.crear(m, nada)
+	_check(sp2.find_child("GraficoPlebiscito", true, false) != null and sp2.find_children("Campana_*", "Button", true, false).size() == (datos["leyes"]["plebiscito"]["acciones"] as Array).size(), "en campaña: gráfico y acciones")
+	var cc: Dictionary = e.coalicion["compromiso_civico"]
+	for _i in range(5):
+		m.mod.tension.carta_jugada(cc, false)
+	m.mod.tension.amanecer()
+	var pc := PanelCoalicion.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
+	_check(pc.find_children("Responder_*", "Button", true, false).size() == 3, "el ultimátum ofrece tres respuestas")
+	for par in [[sb, "bancadas"], [sp, "plebiscito"], [sp2, "campaña"], [pc, "coalición"]]:
+		var marco := Control.new()
+		marco.size = Vector2(358, 800)
+		marco.add_child(par[0])
+		_revisar_ui(par[0], par[1], 390.0)
+		marco.free()
+	SeccionBancadas.abierto = ""
+	m.cerrar()
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
+	_ui(datos)
 	_datos(datos)
 	_bancadas(datos)
 	_tension(datos)
