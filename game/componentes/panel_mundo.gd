@@ -4,7 +4,7 @@ extends RefCounted
 ## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo») y en la hoja «Mundo» de Gestión (HojasGestion). Solo presentación: todo lo decide MotorMundo.
 
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
-const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
+const MODOS := [["paises", "Países"], ["vecinos", "Vecinos"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
 
 
 static func color_relacion(v: float) -> Color:
@@ -61,7 +61,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		_ficha(col, motor, al_cambiar, sel, rearmar)
 		return
 	var modos := GridContainer.new()
-	modos.columns = 2
+	modos.columns = 3
 	modos.add_theme_constant_override("h_separation", 6)
 	modos.add_theme_constant_override("v_separation", 6)
 	for par in MODOS:
@@ -81,7 +81,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			if al_cambiar.is_valid():
 				al_cambiar.call(PanelDiplomacia.texto_resultado(motor, accion, r))
 			rearmar.call()
-		if String(sel["modo"]) == "acuerdos":  # V3-13, V3-14, P07-08
+		if String(sel["modo"]) == "vecinos":  # cumbres, tratados y tensiones con los vecinos (15-dic-2026)
+			PanelExterior.crear(col, motor, func(t: String) -> void:
+				Feedback.sonar("decision")
+				if al_cambiar.is_valid():
+					al_cambiar.call(t)
+				rearmar.call())
+		elif String(sel["modo"]) == "acuerdos":  # V3-13, V3-14, P07-08
 			PanelAcuerdos.crear(col, motor, func(t: String) -> void:
 				Feedback.sonar("decision")
 				if al_cambiar.is_valid():

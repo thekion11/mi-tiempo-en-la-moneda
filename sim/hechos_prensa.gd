@@ -8,7 +8,7 @@ extends RefCounted
 const _NADA := {}
 const _TIPOS := {"carta": true, "votacion": true, "presentar": true, "veto": true, "escandalo_ministro": true, "renuncia": true, "remocion_ministro": true,
 	"coalicion_ruptura": true, "evento": true, "decision": true, "voceria": true, "red_social": true, "obra_terminada": true, "visita_estado": true,
-	"impuestos": true, "bala": true, "delegacion_anulada": true, "cadena_nacional": true}  # acciones que pueden ser noticia (las demás se saltan)
+	"impuestos": true, "bala": true, "delegacion_anulada": true, "cadena_nacional": true, "tendencia_viral": true, "tratado_cierre": true}  # acciones que pueden ser noticia (las demás se saltan)
 
 
 static func _hecho(tipo: String, ref: String = "", cat: String = "", cifra: float = 0.0) -> Dictionary:
@@ -100,6 +100,11 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 				h = _hecho("bala", "@bala")
 			"delegacion_anulada":
 				h = _hecho("delegacion_fallida", _ministro(m, String(d["ministro"])))
+			"tendencia_viral":  # la tendencia del día que se volvió viral (sim/tendencia_redes.gd)
+				h = _hecho("viral", String(d["ref"]))
+			"tratado_cierre":  # tratado con un vecino ratificado o rechazado por el Congreso (sim/tratados_exterior.gd)
+				if String(d["resultado"]) != "fracaso":
+					h = _hecho("ley_aprobada" if String(d["resultado"]) == "vigente" else "ley_rechazada", String(m.catalogo_leyes["exterior"]["textos"]["tratados"].get(String(d["id"]), _NADA).get("nombre", "")), "politica")
 			"cadena_nacional":  # si existe la cadena nacional (otro módulo), también es noticia
 				h = _hecho("cadena_nacional", "@cadena_nacional")
 		if not h.is_empty() and String(h["ref"]) != "":

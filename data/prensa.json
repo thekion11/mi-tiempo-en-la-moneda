@@ -70,7 +70,8 @@
   "crisis",
   "evento",
   "evento_bueno",
-  "respuesta_fallida"
+  "respuesta_fallida",
+  "viral"
  ],
  "refs": {
   "asume": "el nuevo gobierno",
@@ -484,6 +485,20 @@
      "Semana perdida para el gobierno",
      "La Moneda sin agenda"
     ]
+   },
+   "viral": {
+    "favorable": [
+     "La Moneda sale a aclarar la polémica por {ref} que explotó en redes",
+     "Ruido en redes por {ref}: el gobierno pide calma"
+    ],
+    "neutral": [
+     "Se viraliza la polémica por {ref}",
+     "Las redes no hablan de otra cosa: {ref}"
+    ],
+    "hostil": [
+     "Furia en redes por {ref} golpea al gobierno",
+     "Lo de {ref} se volvió viral y La Moneda no sabe cómo apagarlo"
+    ]
    }
   },
   "sobrio": {
@@ -753,6 +768,17 @@
     ],
     "hostil": [
      "¡{ref}! ¿Y con qué plata?"
+    ]
+   },
+   "viral": {
+    "favorable": [
+     "¡Ardieron las redes! Pero La Moneda dice que no es para tanto"
+    ],
+    "neutral": [
+     "¡Medio escándalo en redes por {ref}!"
+    ],
+    "hostil": [
+     "¡Se les quemó el arroz en redes con {ref}!"
     ]
    }
   },
@@ -1050,5 +1076,161 @@
   "1": "semanal",
   "2": "quincenal",
   "4": "mensual"
+ },
+ "tendencia": {
+  "nota": "Tendencia del día del muro de redes (sim/tendencia_redes.gd; números en data/leyes.json › redes › tendencia). Solo presentación. Marcas: {ref} lo que originó la tendencia (carta, ministerio, región, país, evento). Etiquetas, cuentas y publicaciones ficticias.",
+  "tipos": {
+   "escandalo": {
+    "etiquetas": [
+     "#Renuncia{ref}",
+     "#EscándaloEn{ref}",
+     "#Fuera{ref}"
+    ],
+    "origen": "Nació del escándalo en {ref} y ya se comparte por miles."
+   },
+   "traspie": {
+    "etiquetas": [
+     "#LaFraseDeLaSemana",
+     "#DijoQuéCosa",
+     "#OtroCondoro"
+    ],
+    "origen": "Nació de un traspié en {ref}: el video recortado corre por todas partes."
+   },
+   "respuesta_fallida": {
+    "etiquetas": [
+     "#{ref}MalManejado",
+     "#ManejoDe{ref}",
+     "#Improvisación"
+    ],
+    "origen": "Nació de cómo el gobierno manejó «{ref}»."
+   },
+   "protesta_regional": {
+    "etiquetas": [
+     "#{ref}Exige",
+     "#{ref}SeLevanta",
+     "#{ref}NoSeOlvida"
+    ],
+    "origen": "Nació de la protesta en {ref} y la región se suma desde el teléfono."
+   },
+   "incidente_exterior": {
+    "etiquetas": [
+     "#ChileY{ref}",
+     "#Tensión{ref}",
+     "#FronteraCon{ref}"
+    ],
+    "origen": "Nació del roce con {ref}: memes de ambos lados de la frontera."
+   },
+   "carta_impopular": {
+    "etiquetas": [
+     "#No{ref}",
+     "#{ref}NoVa",
+     "#Basta{ref}"
+    ],
+    "origen": "Nació de «{ref}»: los que salen perdiendo se hacen oír."
+   },
+   "crisis": {
+    "etiquetas": [
+     "#{ref}",
+     "#Crisis{ref}",
+     "#Y{ref}Qué"
+    ],
+    "origen": "Nació de «{ref}» y crece con cada hora sin respuesta."
+   },
+   "ley_rechazada": {
+    "etiquetas": [
+     "#SeCayó{ref}",
+     "#{ref}AlTacho"
+    ],
+    "origen": "Nació del rechazo de «{ref}» en el Congreso."
+   },
+   "ley_aprobada": {
+    "etiquetas": [
+     "#{ref}EsLey",
+     "#Por{ref}"
+    ],
+    "origen": "Nació de la aprobación de «{ref}»: buena semana en redes."
+   },
+   "obra_terminada": {
+    "etiquetas": [
+     "#PorFin{ref}",
+     "#{ref}Inaugurada"
+    ],
+    "origen": "Nació de la inauguración de {ref}: fotos de vecinos estrenándola."
+   },
+   "bulo": {
+    "etiquetas": [
+     "#ElRumorDeLaSemana",
+     "#LoQueNoTeDicen",
+     "#FiltradoDeLaMoneda"
+    ],
+    "origen": "Un rumor falso sobre La Moneda: nadie sabe quién lo inventó, pero corre."
+   },
+   "tema_libre": {
+    "etiquetas": [
+     "#ClásicoDelDomingo",
+     "#OlaDeCalor",
+     "#FinDeSemanaLargo",
+     "#LaRojaJuega",
+     "#LluviaEnSantiago"
+    ],
+    "origen": "Hoy las redes hablan de otra cosa: tema sin riesgo para el gobierno."
+   }
+  },
+  "refs": {
+   "@traspie_voceria": "la vocería",
+   "@traspie_redes": "las redes del gobierno"
+  },
+  "respuestas": {
+   "desmentir": {
+    "texto": "Desmentir",
+    "descripcion": "La vocería niega la versión. Sirve contra un rumor falso; contra un error real, lo agranda."
+   },
+   "disculpas": {
+    "texto": "Pedir disculpas",
+    "descripcion": "Asumir el error. Cuesta capital, pero desinfla un error real."
+   },
+   "contraatacar": {
+    "texto": "Contraatacar",
+    "descripcion": "Responder con dureza. Une a los tuyos, pero los medios lo castigan."
+   },
+   "ignorar": {
+    "texto": "Ignorar",
+    "descripcion": "No decir nada y esperar que pase. Gratis, sin cambiar el riesgo."
+   }
+  },
+  "clases": {
+   "error": "Error propio",
+   "crisis": "Crisis",
+   "bulo": "Rumor falso",
+   "positivo": "A favor",
+   "neutro": "Sin riesgo"
+  },
+  "reacciones": {
+   "favorable": [
+    "Bien que La Moneda dé la cara; así se apaga un incendio.",
+    "Respuesta rápida y sensata: el tema debería bajar.",
+    "Hay que reconocer el reflejo: esta vez reaccionaron a tiempo."
+   ],
+   "neutral": [
+    "Habrá que ver si la respuesta alcanza; las redes no olvidan rápido.",
+    "El gobierno ya respondió; ahora manda el algoritmo.",
+    "Ni bien ni mal: veremos el lunes qué queda."
+   ],
+   "hostil": [
+    "Peor el remedio que la enfermedad: así solo se agranda.",
+    "Otra semana apagando incendios que ellos mismos prendieron.",
+    "La Moneda no entiende las redes y se nota."
+   ],
+   "sin_respuesta": [
+    "Silencio en La Moneda mientras la etiqueta sigue arriba.",
+    "Nadie del gobierno ha dicho nada todavía.",
+    "La vocería guarda silencio; las redes no."
+   ]
+  },
+  "resultado": {
+   "viral": "La semana pasada {etiqueta} se volvió viral: {efectos}.",
+   "viral_favor": "La semana pasada {etiqueta} se volvió viral a tu favor: {efectos}.",
+   "apagada": "La semana pasada {etiqueta} no pasó a mayores."
+  }
  }
 }

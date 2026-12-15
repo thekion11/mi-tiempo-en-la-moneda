@@ -102,6 +102,8 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.agendas.disparar(ocurridos)
 		"voz":
 			res = _m.mod.voz.eventos_semana(ocurridos)
+		"exterior":
+			res = _m.mod.exterior.incidente(ocurridos)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():

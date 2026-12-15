@@ -35,6 +35,8 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 				var re := d.motor.mod.agendas.reaccion(String(ev["id"]), i)  # el personaje del elenco reacciona a tu respuesta
 				if re.is_empty():
 					re = d.motor.mod.voz.reaccion(String(ev["id"]), i)  # o el gobernador o alcalde que encabezó el evento
+				if re.is_empty():
+					re = d.motor.mod.exterior.reaccion(String(ev["id"]), i)  # o el líder del país vecino (incidentes y cumbres)
 				AvisoPersonaje.mostrar(d._capa, CabeceraPersonaje.linea_aviso(re), String(re.get("gesto", "")))
 				d._refrescar(), ir, nombre))
 

@@ -10,6 +10,7 @@ var _vec: Dictionary = {}
 var seleccion: String = ""
 var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la partida)
 var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
+var tensiones: Dictionary = {}  # iso -> tensión con el vecino (MotorExterior, 15-dic-2026): anillo rojo desde «Tensión»
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
 var margen_sup: float = 0.0  # alto de la franja de fichas exteriores (§EE), si hay
 var ancho_lateral: float = 0.0  # formato horizontal: ancho del panel lateral (las potencias van ahí, no dibujadas)
@@ -94,6 +95,11 @@ func _draw() -> void:
 			draw_polyline(pts, Color(0.04, 0.13, 0.21) if iso != seleccion else Tema.CREMA, 1.2 if iso != seleccion else 2.2, true)
 	var f := Tema.fuente_texto(600)
 	_capitales(r, f)
+	for iso in tensiones.keys():  # tensión alta con un vecino: anillo de alerta sobre el país (más grueso en crisis)
+		if _tri.has(iso) and float(tensiones[iso]) >= 55.0:
+			var c := _centro(String(iso), r)
+			draw_arc(c, 13.0, 0.0, TAU, 28, Tema.ROJO, 3.0 if float(tensiones[iso]) >= 75.0 else 2.0, true)
+			draw_string(f, c + Vector2(-3.0, 5.0), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.CREMA)
 	for iso in pines.keys():  # pines internacionales: un alfiler oro sobre cada país con una gestión tuya
 		if _tri.has(iso):
 			_pin(_centro(String(iso), r))
