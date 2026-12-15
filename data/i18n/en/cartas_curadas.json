@@ -1,0 +1,1075 @@
+{
+ "archivo": "cartas_curadas.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "cur_politica_mesa_oposicion": {
+   "titulo": "Dialogue table with opposition caucuses",
+   "sabor": "Coffee, cookies and a three-point agenda nobody wants to leak."
+  },
+  "cur_politica_cadena_balance": {
+   "titulo": "National broadcast on the government's record",
+   "sabor": "Fifteen minutes of achievements, with charts almost everyone understands."
+  },
+  "cur_politica_ronda_alcaldes": {
+   "titulo": "Meetings with mayors of every color",
+   "sabor": "Each mayor arrives with a to-do list and a souvenir photo."
+  },
+  "cur_politica_protocolo_comites": {
+   "titulo": "Protocol for deals between parliamentary groups",
+   "sabor": "A two-page document that saves three weeks of corridor talks."
+  },
+  "cur_politica_agenda_audiencias": {
+   "titulo": "Public schedule of cabinet meetings",
+   "sabor": "If everything is scheduled and published, it can also be checked.",
+   "diferido.texto": "Transparency builds trust in official meetings."
+  },
+  "cur_politica_gira_rezago": {
+   "titulo": "Tour of the lagging areas",
+   "sabor": "Three regions in four days and a thermos that never goes cold.",
+   "diferido.texto": "The communities visited remember that the government showed up.",
+   "dato_real": "In each region, the regional presidential delegate is appointed and removed by the President (art. 115 bis); the regional governor is directly elected (art. 111)."
+  },
+  "cur_politica_pacto_centro": {
+   "titulo": "Governability pact with the center",
+   "sabor": "A deal the center signs and the left and right read with a magnifying glass."
+  },
+  "cur_politica_reforma_partidos": {
+   "titulo": "Party threshold and funding law",
+   "sabor": "Fewer parties on the ballot and more complaints on the floor.",
+   "diferido.texto": "Congress negotiates with fewer, more stable caucuses."
+  },
+  "cur_politica_comision_probidad": {
+   "titulo": "Commission on probity and ethics in the State",
+   "sabor": "Four experts, twelve reports and one email that leaks.",
+   "diferido.texto": "The first reports reduce public distrust."
+  },
+  "cur_politica_voto_asistido": {
+   "titulo": "Voluntary voting with assisted registration",
+   "sabor": "Less red tape to vote, more debate about who votes.",
+   "dato_real": "Since Law 21.524 (2023) voting is mandatory (art. 15 of the Constitution)."
+  },
+  "cur_politica_ley_lobby": {
+   "titulo": "Stronger lobbying law",
+   "sabor": "Every meeting is logged. Some will be shorter.",
+   "dato_real": "Law 20.730 requires authorities to publish their lobbying meetings and hearings in public agenda registers."
+  },
+  "cur_politica_agenda_senado": {
+   "titulo": "Legislative agenda shared with the Senate",
+   "sabor": "A shared whiteboard where nobody likes having their handwriting corrected."
+  },
+  "cur_politica_participacion_digital": {
+   "titulo": "Digital citizen participation platform",
+   "sabor": "A thousand proposals a day and a team of six to read them."
+  },
+  "cur_politica_reforma_regimen": {
+   "titulo": "Constitutional reform of the political system",
+   "sabor": "Changing the rules of the game while it's being played.",
+   "diferido.texto": "The new system settles more stable majorities.",
+   "dato_real": "A constitutional reform passes with four sevenths of sitting deputies and senators (art. 127, since Law 21.481)."
+  },
+  "cur_politica_acuerdo_legislatura": {
+   "titulo": "Grand national legislative agreement",
+   "sabor": "Thirty commitments for four years. Thirty signatures still missing.",
+   "diferido.texto": "Mutual commitments give the legislature certainty."
+  },
+  "cur_hacienda_auditoria_gasto": {
+   "titulo": "Express audit of current spending",
+   "sabor": "They find duplicate sick leaves and a contract with a sea view.",
+   "diferido.texto": "The savings identified reach the public coffers."
+  },
+  "cur_hacienda_congelar_honorarios": {
+   "titulo": "Freeze new fee-based hires",
+   "sabor": "The line item saves money, but the programs run short of hands."
+  },
+  "cur_hacienda_licitacion_unificada": {
+   "titulo": "Unified public procurement tender",
+   "sabor": "One form for a thousand agencies. A bureaucratic milestone."
+  },
+  "cur_hacienda_bono_invierno": {
+   "titulo": "Targeted winter bonus",
+   "sabor": "It arrives before the cold, but the list needs checking."
+  },
+  "cur_hacienda_subasta_inmuebles": {
+   "titulo": "Auction of idle public property",
+   "sabor": "State land nobody had visited in decades."
+  },
+  "cur_hacienda_fondo_catastrofes": {
+   "titulo": "Disaster contingency fund",
+   "sabor": "Nobody celebrates it until the day it rains too much.",
+   "diferido.texto": "The fund allows a fast response to an emergency."
+  },
+  "cur_hacienda_royalty_escalonado": {
+   "titulo": "Tiered mining royalty",
+   "sabor": "More revenue when copper goes up. No longer news.",
+   "dato_real": "The current mining royalty is set by Law 21.591, the Mining Royalty Law."
+  },
+  "cur_hacienda_reforma_primera_categoria": {
+   "titulo": "Adjustment to the corporate income tax",
+   "sabor": "More revenue today; investment looks on warily."
+  },
+  "cur_hacienda_regla_fiscal": {
+   "titulo": "Stronger structural fiscal rule",
+   "sabor": "An anchor that reassures markets and draws complaints from the regions.",
+   "diferido.texto": "Fiscal discipline lowers the cost of debt.",
+   "dato_real": "Fiscal Responsibility Law 20.128 requires each government to set the bases of its fiscal policy within 90 days of taking office."
+  },
+  "cur_hacienda_cobro_morosos": {
+   "titulo": "Collect from delinquent debtors to the treasury",
+   "sabor": "A few big players owe more than many small ones."
+  },
+  "cur_hacienda_recorte_franquicias": {
+   "titulo": "Cut tax breaks",
+   "sabor": "Every tax break has a lobby. Make a list and count."
+  },
+  "cur_hacienda_garantia_pymes": {
+   "titulo": "State guarantee for small business loans",
+   "sabor": "If the loan is repaid, everyone wins. If not, the treasury pays.",
+   "diferido.texto": "Credit flows and small businesses sustain jobs."
+  },
+  "cur_hacienda_reforma_integral": {
+   "titulo": "Comprehensive tax reform",
+   "sabor": "One bill, a hundred articles and a thousand nuanced criticisms.",
+   "diferido.texto": "The higher revenue funds social programs."
+  },
+  "cur_hacienda_austeridad": {
+   "titulo": "Fiscal austerity package",
+   "sabor": "The State tightens its belt and the unions clench their fists.",
+   "diferido.texto": "The adjustment shows its political cost in the streets."
+  },
+  "cur_hacienda_inversion_contraciclica": {
+   "titulo": "Countercyclical public investment plan",
+   "sabor": "Works under way when the market slows down.",
+   "diferido.texto": "The works revive the economy and recover part of the spending."
+  },
+  "cur_economia_ventanilla_unica": {
+   "titulo": "Single window for investment permits",
+   "sabor": "One stamp for all permits. Now the stamp just has to get used."
+  },
+  "cur_economia_feria_emprendimiento": {
+   "titulo": "National entrepreneurship fair",
+   "sabor": "A thousand stands, five hundred business cards and one brilliant idea lost in between."
+  },
+  "cur_economia_mesa_salario": {
+   "titulo": "Three-way minimum wage table",
+   "sabor": "Government, business and workers at one table, in one deal, on time.",
+   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+  },
+  "cur_economia_capital_semilla": {
+   "titulo": "Seed capital for tech startups",
+   "sabor": "Few companies will make the difference. You have to fund many.",
+   "diferido.texto": "The first funded companies pay taxes and create jobs."
+  },
+  "cur_economia_comercio_ilegal": {
+   "titulo": "Crusade against illegal trade",
+   "sabor": "Visible operations, measurable results and a debate on the street."
+  },
+  "cur_economia_acuerdos_asia": {
+   "titulo": "Update trade agreements with Asia",
+   "sabor": "Tariffs fall for everyone and farm groups ask for guarantees.",
+   "diferido.texto": "New markets open for exports."
+  },
+  "cur_economia_hidrogeno_verde": {
+   "titulo": "Green hydrogen plan in the north",
+   "sabor": "An energy promise that depends on water, ports and patience.",
+   "diferido.texto": "The first plants export and create skilled jobs."
+  },
+  "cur_economia_litio_socios": {
+   "titulo": "Lithium strategy with private partners",
+   "sabor": "A strategic resource: whoever extracts it must look after it and be overseen.",
+   "diferido.texto": "The contracts deliver rising royalties."
+  },
+  "cur_economia_empleo_joven": {
+   "titulo": "Job subsidy for young people and women",
+   "sabor": "Hiring costs less; giving up the subsidy, more.",
+   "diferido.texto": "More formal contracts sustain approval."
+  },
+  "cur_economia_seguro_cesantia": {
+   "titulo": "Law expanding unemployment insurance",
+   "sabor": "A cushion that lasts longer when jobs fall."
+  },
+  "cur_economia_pago_30_dias": {
+   "titulo": "30-day payment law for small suppliers",
+   "sabor": "Invoices paid within a month. Appreciated, and enforced.",
+   "dato_real": "Law 21.131 set the payment deadline at 30 calendar days from receipt of the invoice."
+  },
+  "cur_economia_reconversion_carbon": {
+   "titulo": "Job retraining in coal regions",
+   "sabor": "Closing a power plant without closing a town.",
+   "diferido.texto": "New industries absorb retrained workers."
+  },
+  "cur_economia_cabotaje": {
+   "titulo": "Open up coastal shipping",
+   "sabor": "More shipping lines, more competition and a long line of complaints."
+  },
+  "cur_economia_permisos_sectoriales": {
+   "titulo": "Reform of environmental and sector permits",
+   "sabor": "Less red tape without fewer controls is the promise. The debate is about how."
+  },
+  "cur_economia_plan_crecimiento": {
+   "titulo": "Big growth and jobs plan",
+   "sabor": "A bold bet on growing faster than forecast.",
+   "diferido.texto": "The economy grows and returns part of the spending."
+  },
+  "cur_descentralizacion_oficina_regional": {
+   "titulo": "Regional citizen service office",
+   "sabor": "Fewer trips to the capital and more paperwork done locally."
+  },
+  "cur_descentralizacion_competencias_turismo": {
+   "titulo": "Transfer tourism powers",
+   "sabor": "The region chooses its routes and its own promotion.",
+   "dato_real": "The President can transfer powers of ministries and public agencies to regional governments (art. 114 of the Constitution)."
+  },
+  "cur_descentralizacion_cabildo_provincias": {
+   "titulo": "Open town hall in isolated provinces",
+   "sabor": "A room with a map, a microphone and all of the year's complaints.",
+   "diferido.texto": "Communities feel heard and cooperate more."
+  },
+  "cur_descentralizacion_convenio_programacion": {
+   "titulo": "Programming agreement with a regional government",
+   "sabor": "Two signatures, one plan and a timetable worth keeping."
+  },
+  "cur_descentralizacion_capacitacion_municipal": {
+   "titulo": "Train municipal teams in project design",
+   "sabor": "Ten municipalities learn to submit projects that don't get sent back."
+  },
+  "cur_descentralizacion_fondo_comunas_chicas": {
+   "titulo": "Equity fund for small municipalities",
+   "sabor": "Fewer residents, the same problems and a smaller budget."
+  },
+  "cur_descentralizacion_competencias_fomento": {
+   "titulo": "Transfer economic development powers",
+   "sabor": "Each region supports its own businesses, but with its own teams.",
+   "dato_real": "The President can transfer powers of ministries and public agencies to regional governments (art. 114 of the Constitution)."
+  },
+  "cur_descentralizacion_rentas_regionales": {
+   "titulo": "Regional revenue law",
+   "sabor": "The regions collect and spend their own money, with their own headaches.",
+   "diferido.texto": "Regional governments execute with more autonomy."
+  },
+  "cur_descentralizacion_gobernadores_atribuciones": {
+   "titulo": "Stronger powers for regional governors",
+   "sabor": "More power in the regions and less control from the center.",
+   "diferido.texto": "The governors consolidate their leadership.",
+   "dato_real": "Regional governors have been elected by popular vote since 2021 (Law 21.073); before that, the President appointed the intendant."
+  },
+  "cur_descentralizacion_zonas_extremas": {
+   "titulo": "Remote zones plan",
+   "sabor": "Reaching further takes more funding.",
+   "diferido.texto": "Connectivity improves and remote towns feel part of the country."
+  },
+  "cur_descentralizacion_apr_regiones": {
+   "titulo": "Delegate the rural drinking water program",
+   "sabor": "One less water truck and one more tank along the road."
+  },
+  "cur_descentralizacion_conectividad_digital": {
+   "titulo": "Interregional digital connectivity agreement",
+   "sabor": "Fiber optics link the regions; one cut leaves whole communities isolated.",
+   "diferido.texto": "Rural internet enables remote services and improves approval."
+  },
+  "cur_descentralizacion_sedes_regionales": {
+   "titulo": "Regional offices for public agencies",
+   "sabor": "Agencies that move so the region can decide too."
+  },
+  "cur_descentralizacion_reforma_gobiernos_regionales": {
+   "titulo": "Constitutional reform of regional governments",
+   "sabor": "A new distribution of territorial power, with support and suspicion.",
+   "diferido.texto": "The regions consolidate their autonomy and capabilities.",
+   "dato_real": "Regional governors have been elected by popular vote since 2021 (Law 21.073); before that, the President appointed the intendant."
+  },
+  "cur_descentralizacion_polos_desarrollo": {
+   "titulo": "Regional development hubs plan",
+   "sabor": "Each region with its specialty and its own development plan.",
+   "diferido.texto": "The hubs create local jobs and return part of the investment."
+  },
+  "cur_salud_teleconsulta_rural": {
+   "titulo": "National rural teleconsultation plan",
+   "sabor": "A doctor on the screen, four hours from the nearest road.",
+   "diferido.texto": "Rural connectivity improves and teleconsultations spread."
+  },
+  "cur_salud_listas_espera_pabellon": {
+   "titulo": "Extra operating rooms to cut waiting lists",
+   "sabor": "On weekends, the operating room works too.",
+   "diferido.texto": "The oldest surgical waiting list goes down."
+  },
+  "cur_salud_turnos_extendidos": {
+   "titulo": "Extended hours at local clinics",
+   "sabor": "Open until eight in the evening, when people get off work."
+  },
+  "cur_salud_farmacia_comunal": {
+   "titulo": "Municipal pharmacies at cost price",
+   "sabor": "A cheaper medicine is worth more than a hundred speeches."
+  },
+  "cur_salud_reforma_seguro": {
+   "titulo": "Health insurance reform: common fund",
+   "sabor": "Those who pay in most help those who need most, and not everyone celebrates.",
+   "diferido.texto": "The common fund narrows the gaps between regions."
+  },
+  "cur_salud_atencion_primaria": {
+   "titulo": "Primary care with family doctor teams",
+   "sabor": "Let every family know its doctor's name.",
+   "diferido.texto": "Fewer overwhelmed ERs, sustained savings."
+  },
+  "cur_salud_vacunacion_escolar": {
+   "titulo": "School vaccination campaign",
+   "sabor": "A tracksuit, a line and a jab that prevents a winter of sick days."
+  },
+  "cur_salud_cupos_convenio": {
+   "titulo": "Buy beds from private clinics by agreement",
+   "sabor": "It solves the wait fast, but raises doubts about the public network."
+  },
+  "cur_salud_salud_mental": {
+   "titulo": "Community mental health law",
+   "sabor": "A psychologist at the local clinic, not six months away.",
+   "dato_real": "Law 21.331 (2021) recognizes and protects the rights of people in mental health care."
+  },
+  "cur_salud_medicos_zonas_extremas": {
+   "titulo": "Doctors for remote zones",
+   "sabor": "An incentive so Putre and Puerto Williams aren't left without a doctor.",
+   "diferido.texto": "The doctors who arrived stay and serve more towns."
+  },
+  "cur_salud_hospital_digital": {
+   "titulo": "Digital hospital and national medical record",
+   "sabor": "A single record for each patient, from Arica to Punta Arenas.",
+   "diferido.texto": "The single record saves repeated tests."
+  },
+  "cur_salud_auditoria_licencias": {
+   "titulo": "Audit of medical sick leaves",
+   "sabor": "Tackle abuse without punishing those who are truly sick."
+  },
+  "cur_salud_medicamentos_alto_costo": {
+   "titulo": "Coverage for high-cost medicines",
+   "sabor": "No family should have to sell the house for a treatment."
+  },
+  "cur_salud_samu_regional": {
+   "titulo": "Ambulances and SAMU for every region",
+   "sabor": "Arrive in twenty minutes, not two hours."
+  },
+  "cur_salud_copago_tope": {
+   "titulo": "Single copay with an annual cap",
+   "sabor": "A bill that never goes over a certain amount changes a household's peace of mind."
+  },
+  "cur_educacion_tutorias_lectura": {
+   "titulo": "Reading tutoring in first grade",
+   "sabor": "Reading at six means getting there on time.",
+   "diferido.texto": "Fourth-grade reading results improve."
+  },
+  "cur_educacion_traspaso_slep": {
+   "titulo": "Fast-track transfer of schools to the SLEP",
+   "sabor": "Less municipal bureaucracy, but the change makes schools nervous.",
+   "diferido.texto": "The local services already manage with more autonomy.",
+   "dato_real": "Law 21.040 (2017) created the Public Education System and the Local Public Education Services (SLEP)."
+  },
+  "cur_educacion_alimentacion_escolar": {
+   "titulo": "More meals: expanded school feeding",
+   "sabor": "Nobody learns well on an empty stomach."
+  },
+  "cur_educacion_reforma_universidades": {
+   "titulo": "University funding reform",
+   "sabor": "Sorting out who pays and who benefits, assemblies included.",
+   "diferido.texto": "The new scheme gives universities certainty."
+  },
+  "cur_educacion_gratuidad_tecnica": {
+   "titulo": "Free tuition for technical degrees",
+   "sabor": "A technical degree, debt-free, for those who want to work right away.",
+   "diferido.texto": "Technical enrollment and the skilled workforce go up.",
+   "dato_real": "Free higher education is regulated by Law 21.091."
+  },
+  "cur_educacion_conectividad_rural": {
+   "titulo": "Connectivity for rural schools",
+   "sabor": "An antenna on the hill and a computer room that actually works."
+  },
+  "cur_educacion_evaluacion_docente": {
+   "titulo": "Teacher evaluation with incentives",
+   "sabor": "Reward good teaching and support those who need help.",
+   "diferido.texto": "The best-rated teachers lead the schools."
+  },
+  "cur_educacion_ausentismo_escolar": {
+   "titulo": "Plan against school absenteeism",
+   "sabor": "Call home before a child stops coming."
+  },
+  "cur_educacion_jornada_extendida": {
+   "titulo": "Extended school day with workshops",
+   "sabor": "More hours at school, less time on the street, and a debate with the parents."
+  },
+  "cur_educacion_subvencion_preferencial": {
+   "titulo": "Raise the preferential school subsidy",
+   "sabor": "More resources for those who need them most, with accountability."
+  },
+  "cur_educacion_convivencia_escolar": {
+   "titulo": "Mediation and coexistence in schools",
+   "sabor": "Learning to resolve conflicts without coming to blows."
+  },
+  "cur_educacion_bono_zonas_aisladas": {
+   "titulo": "Teacher retention bonus in isolated areas",
+   "sabor": "The teacher stays if the road and the salary help."
+  },
+  "cur_educacion_infraestructura_escolar": {
+   "titulo": "National school infrastructure plan",
+   "sabor": "New classrooms, roofs without leaks and real heating.",
+   "diferido.texto": "Renovated schools attract and keep enrollment."
+  },
+  "cur_educacion_ley_tecnico_profesional": {
+   "titulo": "Technical education recognition law",
+   "sabor": "A technical high school that opens doors, not closes them."
+  },
+  "cur_educacion_nivelacion_matematica": {
+   "titulo": "Math catch-up scholarships",
+   "sabor": "A second chance to understand fractions.",
+   "diferido.texto": "High school math results go up."
+  },
+  "cur_social_subsidio_electrico": {
+   "titulo": "Targeted electricity subsidy",
+   "sabor": "Lower electricity bills in winter for the most vulnerable families."
+  },
+  "cur_social_pensiones_aporte": {
+   "titulo": "Pension reform: employer contribution",
+   "sabor": "One more contribution per worker, with debate in both chambers.",
+   "diferido.texto": "Future pensions improve steadily."
+  },
+  "cur_social_pension_garantizada": {
+   "titulo": "Raised guaranteed pension",
+   "sabor": "A higher floor for older people with fewer resources.",
+   "dato_real": "The Universal Guaranteed Pension (PGU) was created by Law 21.419."
+  },
+  "cur_social_red_cuidadoras": {
+   "titulo": "Local support network for carers",
+   "sabor": "Those who care for others deserve rest too."
+  },
+  "cur_social_empleo_mayores_50": {
+   "titulo": "Jobs program for people over 50",
+   "sabor": "Experience gets hired too."
+  },
+  "cur_social_registro_social": {
+   "titulo": "Clean-up of the Social Household Registry",
+   "sabor": "Putting the data in order so help reaches the right people."
+  },
+  "cur_social_ingreso_minimo": {
+   "titulo": "Guaranteed minimum income",
+   "sabor": "A cushion for hard times, at a big cost.",
+   "diferido.texto": "The cushion sustains consumption during the crisis.",
+   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+  },
+  "cur_social_abandono_mayores": {
+   "titulo": "Campaign against abandonment of older people",
+   "sabor": "A timely visit prevents a lot of loneliness."
+  },
+  "cur_social_sala_cuna": {
+   "titulo": "Universal daycare",
+   "sabor": "A daycare place for every working woman and man.",
+   "diferido.texto": "More mothers return to work with peace of mind."
+  },
+  "cur_social_bono_invierno": {
+   "titulo": "Winter bonus for older people",
+   "sabor": "A breather when the cold arrives."
+  },
+  "cur_social_primera_infancia_ong": {
+   "titulo": "Alliance with NGOs for early childhood",
+   "sabor": "Community nurseries reach where the State doesn't yet."
+  },
+  "cur_social_fiscalizar_beneficios": {
+   "titulo": "Crackdown on wrongly claimed benefits",
+   "sabor": "Return what isn't owed and look after those who really need it."
+  },
+  "cur_social_reinsercion_jovenes": {
+   "titulo": "Job reintegration for young people out of school",
+   "sabor": "A trade and a second chance.",
+   "diferido.texto": "Trained young people find jobs and pay taxes."
+  },
+  "cur_social_seguro_cesantia": {
+   "titulo": "Unemployment insurance with reintegration tiers",
+   "sabor": "So that those who lose their job don't also lose their peace of mind."
+  },
+  "cur_social_inclusion_discapacidad": {
+   "titulo": "Inclusion program for people with disabilities",
+   "sabor": "Accessibility is also economic policy."
+  },
+  "cur_vivienda_campamentos_sitios": {
+   "titulo": "Urbanizing plots in the camps",
+   "sabor": "Water, electricity and sewage for hundreds of families.",
+   "diferido.texto": "Families consolidate their neighborhoods and get their papers in order."
+  },
+  "cur_vivienda_arriendo_joven": {
+   "titulo": "Youth rent subsidy",
+   "sabor": "Renting without drowning, for those just starting out."
+  },
+  "cur_vivienda_emergencia_habitacional": {
+   "titulo": "Expanded housing emergency plan",
+   "sabor": "Thousands of homes, with works that must be finished on time."
+  },
+  "cur_vivienda_integracion_urbana": {
+   "titulo": "Urban social integration law",
+   "sabor": "Neighborhoods where households of all incomes live together.",
+   "diferido.texto": "The new neighborhoods integrate and transport costs fall."
+  },
+  "cur_vivienda_banco_suelo": {
+   "titulo": "Public land bank for housing",
+   "sabor": "Public land available to build where it's needed."
+  },
+  "cur_vivienda_reparacion_antiguas": {
+   "titulo": "Repair of old social housing",
+   "sabor": "Roofs, windows and seals that have been pending for twenty years."
+  },
+  "cur_vivienda_ventanilla_permisos": {
+   "titulo": "Single window for building permits",
+   "sabor": "One procedure, not twelve, to build."
+  },
+  "cur_vivienda_cooperativas": {
+   "titulo": "Housing cooperatives",
+   "sabor": "Families who organize and build together.",
+   "diferido.texto": "The first cooperatives hand over their homes."
+  },
+  "cur_vivienda_titulos_dominio": {
+   "titulo": "Property title regularization",
+   "sabor": "A deed is worth more than a promise."
+  },
+  "cur_vivienda_densificar_metro": {
+   "titulo": "Densification around the metro",
+   "sabor": "More housing near transport, with neighbors who object."
+  },
+  "cur_vivienda_barrios_reconstruccion": {
+   "titulo": "Neighborhood rebuilding program",
+   "sabor": "Restoring whole neighborhoods, not just houses.",
+   "diferido.texto": "Restored neighborhoods attract shops and services."
+  },
+  "cur_vivienda_mesa_inmobiliarias": {
+   "titulo": "Table with developers on prices",
+   "sabor": "A voluntary deal, with more trust than guarantees."
+  },
+  "cur_vivienda_subsidio_pie": {
+   "titulo": "Down-payment subsidy for the middle class",
+   "sabor": "It helps with the down payment, but it can push prices up.",
+   "diferido.texto": "Prices rise and part of the benefit gets diluted."
+  },
+  "cur_vivienda_mejoramiento_condominios": {
+   "titulo": "Apartment block improvement fund",
+   "sabor": "Elevators, facades and common areas in the housing blocks."
+  },
+  "cur_vivienda_dialogo_tomas": {
+   "titulo": "Enforcement on land occupations and a dialogue table",
+   "sabor": "Uphold the law and look for a housing solution."
+  },
+  "cur_seguridad_patrullaje_municipal": {
+   "titulo": "Patrol agreement with municipalities",
+   "sabor": "A mayor lends the pickups; the police provide the plan."
+  },
+  "cur_seguridad_fiscalia_crimen_organizado": {
+   "titulo": "Prosecutor's office specialized in organized crime",
+   "sabor": "More prosecutors, more experts and a room with boards full of names.",
+   "diferido.texto": "The first big cases reach trial."
+  },
+  "cur_seguridad_modernizar_carceles": {
+   "titulo": "Prison modernization plan",
+   "sabor": "Cells meant for two that now hold six.",
+   "diferido.texto": "Escapes and riots fall in the prisons that were overhauled."
+  },
+  "cur_seguridad_camaras_barrios": {
+   "titulo": "CCTV cameras in neighborhoods",
+   "sabor": "A thousand new lenses, and the debate over who watches the screens."
+  },
+  "cur_seguridad_unidad_inteligencia_financiera": {
+   "titulo": "Stronger financial intelligence unit",
+   "sabor": "Following the money pays off more than following the suspect."
+  },
+  "cur_seguridad_control_pasos_fronterizos": {
+   "titulo": "Integrated control of border crossings",
+   "sabor": "Sensors, drones and full shifts on the high plateau."
+  },
+  "cur_seguridad_barrios_prioritarios": {
+   "titulo": "Priority neighborhoods program",
+   "sabor": "A pitch, streetlights and a social team that stays more than a year.",
+   "diferido.texto": "Reports of brawls fall and shops reopen at night."
+  },
+  "cur_seguridad_carrera_policial": {
+   "titulo": "Police career reform",
+   "sabor": "Merit-based promotions and an academy with a new curriculum.",
+   "diferido.texto": "Turnover falls and crime investigation improves."
+  },
+  "cur_seguridad_centro_ciberseguridad": {
+   "titulo": "National cybersecurity center",
+   "sabor": "A team on call against the next hack of a public service.",
+   "dato_real": "The Cybersecurity Framework Law (Law 21.663, 2024) created the National Cybersecurity Agency (ANCI)."
+  },
+  "cur_seguridad_ofensiva_barrios_criticos": {
+   "titulo": "Tough-on-crime offensive in critical neighborhoods",
+   "sabor": "Dawn raids; residents applaud and complain too."
+  },
+  "cur_seguridad_reinsercion_laboral": {
+   "titulo": "Job reintegration for prisoners",
+   "sabor": "A welding workshop inside the prison and a contract outside.",
+   "diferido.texto": "Lower reoffending cuts prison spending."
+  },
+  "cur_seguridad_sistema_emergencias_unico": {
+   "titulo": "Single emergency system",
+   "sabor": "One number, one map and an ambulance that actually arrives."
+  },
+  "cur_energia_corredor_hidrogeno_verde": {
+   "titulo": "Green hydrogen corridor",
+   "sabor": "Electrolyzers in the pampa and the promise of exporting wind.",
+   "diferido.texto": "The first export contracts bring in cash."
+  },
+  "cur_energia_litio_socios_privados": {
+   "titulo": "Public-private alliance for lithium",
+   "sabor": "Half State, half partner, and brine at the center of the debate.",
+   "diferido.texto": "The extraction contracts contribute royalties."
+  },
+  "cur_energia_linea_transmision_troncal": {
+   "titulo": "North-south trunk transmission line",
+   "sabor": "Towers kilometer by kilometer to carry the sun to the cities.",
+   "diferido.texto": "Clean energy stops being curtailed and the spot price falls."
+  },
+  "cur_energia_paneles_solares_techos": {
+   "titulo": "Rooftop solar panel subsidy",
+   "sabor": "The neighbor installs, the bill goes down and the meter runs backwards.",
+   "diferido.texto": "Electricity bills fall in the households that benefit."
+  },
+  "cur_energia_baterias_almacenamiento": {
+   "titulo": "Battery storage tender",
+   "sabor": "Saving noon to use at eight in the evening."
+  },
+  "cur_energia_cierre_carbon": {
+   "titulo": "Coal plant closure schedule",
+   "sabor": "A fixed date, a retraining plan and a town watching uneasily.",
+   "diferido.texto": "The air improves and retrained towns attract new businesses."
+  },
+  "cur_energia_congelar_tarifas": {
+   "titulo": "Partial freeze of electricity rates",
+   "sabor": "Immediate relief on the bill; the tab comes later.",
+   "diferido.texto": "The debt built up with generators pushes rates up."
+  },
+  "cur_energia_eficiencia_hogares": {
+   "titulo": "Household energy efficiency program",
+   "sabor": "Light bulbs, insulation and a technician knocking at the door."
+  },
+  "cur_energia_ventanilla_permisos": {
+   "titulo": "Single window for energy permits",
+   "sabor": "One stamp for projects that now wait in seven offices."
+  },
+  "cur_energia_exploracion_geotermica": {
+   "titulo": "Geothermal exploration on the high plateau",
+   "sabor": "Drilling three thousand meters to see if the volcano works as a boiler.",
+   "diferido.texto": "A first profitable well opens a new baseload source."
+  },
+  "cur_energia_lena_seca_certificada": {
+   "titulo": "Certified dry firewood for heating",
+   "sabor": "Less smoke in the southern winter without turning off the stove."
+  },
+  "cur_energia_eolico_costa_afuera": {
+   "titulo": "Offshore wind pilots",
+   "sabor": "Turbines out at sea; fishermen ask for a seat at the table."
+  },
+  "cur_medioambiente_descontaminacion_zonas_sacrificio": {
+   "titulo": "Clean-up plan for “sacrifice zones”",
+   "sabor": "Tougher standards for chimneys that have been burning for decades.",
+   "diferido.texto": "Air quality improves and asthma visits fall."
+  },
+  "cur_medioambiente_ampliar_apr": {
+   "titulo": "Expansion of rural drinking water (APR)",
+   "sabor": "One less water truck and one more tap in the countryside.",
+   "diferido.texto": "Connected towns stop depending on the truck."
+  },
+  "cur_medioambiente_plantas_desaladoras": {
+   "titulo": "Desalination plants for the north",
+   "sabor": "Seawater for mining and for the desert's residents.",
+   "diferido.texto": "Supply stabilizes in the coastal cities."
+  },
+  "cur_medioambiente_proteccion_glaciares": {
+   "titulo": "Glacier and watershed protection law",
+   "sabor": "Ice that feeds rivers, and a mining company reading the fine print."
+  },
+  "cur_medioambiente_reciclaje_envases": {
+   "titulo": "Packaging recycling law",
+   "sabor": "Whoever sells the packaging is responsible for recovering it.",
+   "dato_real": "Law 20.920 created extended producer responsibility: those who sell priority products, such as packaging, fund the management of their waste."
+  },
+  "cur_medioambiente_humedales_urbanos": {
+   "titulo": "Urban wetlands conservation plan",
+   "sabor": "Ducks splashing between two highways.",
+   "dato_real": "Law 21.202 (2020) protects the urban wetlands declared by the Ministry of the Environment."
+  },
+  "cur_medioambiente_brigadas_forestales": {
+   "titulo": "Forest fire brigades and firebreaks",
+   "sabor": "More hands with chainsaws before January arrives."
+  },
+  "cur_medioambiente_fiscalizadores_ambientales": {
+   "titulo": "More environmental inspectors",
+   "sabor": "Fewer meetings and more surprise inspections."
+  },
+  "cur_medioambiente_plastico_un_uso": {
+   "titulo": "Ban on single-use plastics",
+   "sabor": "The paper straw divides more than many bills.",
+   "dato_real": "Law 21.368 bans single-use plastic straws, stirrers and cutlery in food service."
+  },
+  "cur_medioambiente_reforma_codigo_aguas": {
+   "titulo": "Water Code reform",
+   "sabor": "Water for human consumption first, and old rights under debate.",
+   "diferido.texto": "More water security for small farmers' irrigation.",
+   "dato_real": "The Water Code was reformed by Law 21.435 in 2022."
+  },
+  "cur_medioambiente_impuesto_verde_ampliado": {
+   "titulo": "Expanded green tax",
+   "sabor": "The polluter pays, and pays by the ton."
+  },
+  "cur_medioambiente_areas_marinas_protegidas": {
+   "titulo": "New marine protected areas",
+   "sabor": "A sanctuary for whales and rules for the neighboring fishing coves.",
+   "diferido.texto": "Fisheries recover and nature tourism grows."
+  },
+  "cur_transportes_extension_metro": {
+   "titulo": "Metro line extensions",
+   "sabor": "Five new stations and three years of dug-up streets.",
+   "diferido.texto": "Thousands of daily trips swap the car for the train."
+  },
+  "cur_transportes_buses_electricos": {
+   "titulo": "Electric bus renewal",
+   "sabor": "Silence when pulling away and less smoke at the bus stop.",
+   "diferido.texto": "Fuel savings offset part of the investment."
+  },
+  "cur_transportes_pase_adulto_mayor": {
+   "titulo": "Free pass for older people",
+   "sabor": "Grandpa rides free and the system's books take note."
+  },
+  "cur_transportes_red_ciclovias": {
+   "titulo": "Intercity bike lane network",
+   "sabor": "A painted lane linking two municipalities without needing a car."
+  },
+  "cur_transportes_tren_cercanias": {
+   "titulo": "Regional commuter train",
+   "sabor": "Old rails that have a timetable again.",
+   "diferido.texto": "The train builds ridership and relieves the parallel highway."
+  },
+  "cur_transportes_rebaja_peajes": {
+   "titulo": "Lower tolls at rush hour",
+   "sabor": "Paying less to still get home late."
+  },
+  "cur_transportes_tarifa_congestion": {
+   "titulo": "Downtown congestion charge",
+   "sabor": "Driving downtown costs money, and the free bus only half makes up for it.",
+   "diferido.texto": "Travel times fall and the new rules are accepted."
+  },
+  "cur_transportes_terminal_aereo_regional": {
+   "titulo": "Regional airport terminal expansion",
+   "sabor": "A longer runway and a tourism sector dreaming of direct flights."
+  },
+  "cur_transportes_fiscalizacion_evasion": {
+   "titulo": "Fare evasion enforcement on public transport",
+   "sabor": "An inspector at the turnstile and a thousand complaints online."
+  },
+  "cur_transportes_corredores_buses": {
+   "titulo": "Dedicated bus corridors",
+   "sabor": "A lane for the bus, complaints from drivers."
+  },
+  "cur_transportes_puerto_ferroviario": {
+   "titulo": "Cargo port with rail access",
+   "sabor": "Fewer trucks on the waterfront and more containers on the tracks.",
+   "diferido.texto": "The port gains cargo and pays back into the treasury."
+  },
+  "cur_transportes_semaforos_inteligentes": {
+   "titulo": "Smart traffic lights on main roads",
+   "sabor": "The green wave, for real this time."
+  },
+  "cur_obras_puente_rio_grande": {
+   "titulo": "New bridge over the big river",
+   "sabor": "A city split in two by a 1960 bridge with a weight limit.",
+   "diferido.texto": "The bridge joins both sides and cuts travel times."
+  },
+  "cur_obras_ruta_longitudinal": {
+   "titulo": "Upgrade of the longitudinal highway",
+   "sabor": "Dual carriageway, wide shoulder and fewer cars stuck behind tractors."
+  },
+  "cur_obras_operativo_bacheo": {
+   "titulo": "National pothole-repair operation",
+   "sabor": "One less pothole is worth more than a thousand speeches."
+  },
+  "cur_obras_embalse_riego": {
+   "titulo": "Irrigation reservoir in the valley",
+   "sabor": "A concrete wall to store the winter snow.",
+   "diferido.texto": "Guaranteed irrigation improves farm output."
+  },
+  "cur_obras_caletas_pesqueras": {
+   "titulo": "Upgrade of fishing coves",
+   "sabor": "A new pier and ice to keep the catch fresh."
+  },
+  "cur_obras_ruta_costera_austral": {
+   "titulo": "Southern coastal road and ferries",
+   "sabor": "Connecting fjords without depending on the week's weather."
+  },
+  "cur_obras_colectores_aguas_lluvia": {
+   "titulo": "Storm drains",
+   "sabor": "So the first rain isn't a flood at the street corner."
+  },
+  "cur_obras_programa_concesiones": {
+   "titulo": "Public works concession program",
+   "sabor": "The private firm builds and charges; the State saves and supervises.",
+   "diferido.texto": "The concession works open on schedule."
+  },
+  "cur_obras_auditoria_grandes_obras": {
+   "titulo": "External audit of major works",
+   "sabor": "Someone who checks the cost overruns before they appear."
+  },
+  "cur_obras_caminos_rurales": {
+   "titulo": "Rural road maintenance plan",
+   "sabor": "The rain stops cutting off the town every winter."
+  },
+  "cur_obras_defensas_fluviales": {
+   "titulo": "River defenses against floods",
+   "sabor": "Retaining walls before the next heavy rain."
+  },
+  "cur_obras_parques_barrios": {
+   "titulo": "Parks and public spaces in neighborhoods",
+   "sabor": "A lit square is the best patrol."
+  },
+  "plan_afp_estatal": {
+   "titulo": "Autonomous state pension fund manager (constitutional reform)",
+   "sabor": "A public pension manager with the Central Bank's autonomy: Congress scrutinizes it closely.",
+   "diferido.texto": "The new pension manager starts signing up members."
+  },
+  "plan_afp_comision": {
+   "titulo": "0.1 % fee for pension funds",
+   "sabor": "Illustrative figure: the market charges between 0.46 and 1.45 %; returns, on the other hand, aren't promised.",
+   "diferido.texto": "Take-home pay goes up; fund returns follow the stock market."
+  },
+  "plan_fondo_soberano": {
+   "titulo": "Public sovereign fund (Norway model)",
+   "sabor": "Only part of the real return is spent; the base capital isn't touched.",
+   "diferido.texto": "If real returns hold up, the State funds itself without debt.",
+   "dato_real": "The Economic and Social Stabilization Fund (FEES) was created in 2007 to finance fiscal deficits and pay down public debt."
+  },
+  "plan_fondo_regla": {
+   "titulo": "Autonomous Fiscal Council with binding powers",
+   "sabor": "Handing the last fiscal word to a technical council: nobody gives it up without a fight.",
+   "diferido.texto": "Spending follows the rule and execution risk falls.",
+   "dato_real": "The Autonomous Fiscal Council was created by Law 21.148 (2019) and oversees the structural balance target."
+  },
+  "plan_refinacion_cobre": {
+   "titulo": "Clean copper refining with long-term contracts",
+   "sabor": "First the ironclad contract and the technology transfer; then the plant.",
+   "diferido.texto": "The refinery operates and exports with added value."
+  },
+  "plan_litio_baterias": {
+   "titulo": "Battery-grade lithium in alliance with buyers",
+   "sabor": "From carbonate to battery: nobody buys the dream without a contract.",
+   "diferido.texto": "The cathode plant delivers its first batches."
+  },
+  "plan_hidrogeno_enap": {
+   "titulo": "Green hydrogen and ammonia at ENAP refineries",
+   "sabor": "Converting the refineries instead of closing them.",
+   "diferido.texto": "The first ammonia shipments leave with a purchase contract."
+  },
+  "plan_empresa_ia": {
+   "titulo": "State technology, AI and automation company",
+   "sabor": "Less red tape and fewer duplicate jobs, but the State doesn't lay people off with a smile.",
+   "diferido.texto": "Single platforms eliminate procedures and save permanent spending."
+  },
+  "plan_construccion_prefab": {
+   "titulo": "State industrialized construction company",
+   "sabor": "Steel and cross-laminated timber modules: the goal is building in half the time; the promise of half the cost remains to be seen.",
+   "diferido.texto": "The first modular works are delivered earlier than usual."
+  },
+  "plan_coeva": {
+   "titulo": "Environmental assessment reform with fixed deadlines",
+   "sabor": "Approval in 30 to 60 business days in exchange for zero traditional tailings and open digital oversight.",
+   "diferido.texto": "Projects that meet the standard are approved without waiting years."
+  },
+  "plan_desaladoras": {
+   "titulo": "Solar desalination plants in the north and center",
+   "sabor": "So that water for cities and farms stops coming from the rivers.",
+   "diferido.texto": "The plants deliver water and relieve the aquifers."
+  },
+  "plan_carretera_hidrica": {
+   "titulo": "National water highway",
+   "sabor": "An aqueduct from end to end: ambitious, expensive and full of permits.",
+   "diferido.texto": "Water reaches areas that depended on water trucks."
+  },
+  "plan_exportar_agua": {
+   "titulo": "Certified fresh water exports from the south",
+   "sabor": "Selling the south's surplus, if it exists and if anyone buys it.",
+   "diferido.texto": "If buyers show up, the terminal earns foreign currency."
+  },
+  "plan_red_ferroviaria": {
+   "titulo": "National freight and passenger rail network",
+   "sabor": "Rails from Arica to Puerto Montt with bonds backed by fares.",
+   "diferido.texto": "Freight trains take trucks off Route 5."
+  },
+  "plan_megapuertos": {
+   "titulo": "Automated mega-ports",
+   "sabor": "Driverless cranes and lines without trucks.",
+   "diferido.texto": "The port moves more containers with less waiting time."
+  },
+  "plan_metro_regiones": {
+   "titulo": "New Metro lines in Santiago and the regions",
+   "sabor": "Infrastructure bonds backed by passenger fares.",
+   "diferido.texto": "The new lines open and travel times fall."
+  },
+  "inf26_megarreforma_reconstruccion": {
+   "titulo": "Reconstruction mega-reform",
+   "sabor": "Lower corporate tax, paid for with spending cuts.",
+   "diferido.texto": "Private investment picks up, but revenue is slow to return."
+  },
+  "inf26_ley_desalinizacion": {
+   "titulo": "Desalination framework law",
+   "sabor": "Rules for using seawater: concessions, priority for human consumption and environmental control.",
+   "diferido.texto": "The first applications for plants with clear rules come in."
+  },
+  "inf26_limite_gratuidad_cae": {
+   "titulo": "Cap on free tuition and CAE repayment agreements",
+   "sabor": "The promised single fund is dropped and student debt is put in order. Illustrative figures.",
+   "diferido.texto": "Thousands of debtors sign agreements and the delinquent portfolio shrinks."
+  },
+  "inf26_ingreso_clandestino": {
+   "titulo": "Clandestine entry made a crime",
+   "sabor": "Entering the country by evading border control becomes a crime. Courts and prisons look at the bill."
+  },
+  "inf26_alerta_oncologica": {
+   "titulo": "Cancer alert: shock plan",
+   "sabor": "Cancer waiting lists can't wait for next year's budget.",
+   "diferido.texto": "Waiting times for first treatment fall."
+  },
+  "inf26_carretera_austral": {
+   "titulo": "Pave the Carretera Austral",
+   "sabor": "The south has been asking for asphalt for decades. Illustrative amount and works in stages.",
+   "diferido.texto": "The paved stretches open and travel times fall."
+  },
+  "pnac_orbital_oriente": {
+   "titulo": "Santiago Eastern Ring Road",
+   "sabor": "PNIM stretch g2: 69 km along the foothills so through traffic doesn't cross the city.",
+   "diferido.texto": "The ring road opens and through traffic leaves the avenues."
+  },
+  "pnac_aeropuerto_macrozona_central": {
+   "titulo": "New Central Macrozone airport",
+   "sabor": "The PNIM estimates that Arturo Merino Benítez, in Pudahuel, reaches its limit between 2030 and 2040.",
+   "diferido.texto": "The second airport receives its first flights."
+  },
+  "pnac_ffcc_carga_san_antonio": {
+   "titulo": "San Antonio–Santiago freight rail corridor",
+   "sabor": "A PNIM freight priority, with an intermodal hub near Santiago.",
+   "diferido.texto": "Containers go onto trains and trucks on Route 78 decrease."
+  },
+  "pnac_paso_cristo_redentor": {
+   "titulo": "Upgrade of the Cristo Redentor pass",
+   "sabor": "Los Andes–Cristo Redentor: shorter truck lines when it snows in the mountains.",
+   "diferido.texto": "The pass closes fewer days in winter."
+  },
+  "pnac_tunel_agua_negra": {
+   "titulo": "Agua Negra binational tunnel",
+   "sabor": "A strategic PNIM initiative with Argentina: it depends on two treasuries and a mountain range.",
+   "diferido.texto": "The tunnel links Coquimbo with San Juan all year round."
+  },
+  "pnac_tunel_las_lenas": {
+   "titulo": "Las Leñas binational tunnel",
+   "sabor": "The PNIM's second strategic tunnel, at the end of the Alhué–Las Leñas route.",
+   "diferido.texto": "O'Higgins gets its own pass to Mendoza."
+  },
+  "pnac_bypass_capitales": {
+   "titulo": "Bypass studies for regional capitals",
+   "sabor": "The PNIM asks each regional capital to study its bypass before the city builds over the route.",
+   "diferido.texto": "The routes are protected in the zoning plans."
+  },
+  "pnac_circunvalacion_la_serena": {
+   "titulo": "La Serena–Coquimbo ring road",
+   "sabor": "Route 5 crosses the conurbation toll-free: the PNIM proposes moving it out of the center.",
+   "diferido.texto": "Avenida del Mar breathes in summer."
+  },
+  "pnac_orbital_valparaiso": {
+   "titulo": "Valparaíso ring road via La Pólvora",
+   "sabor": "Upgrading Las Palmas so trucks reach the port without going down into the old town.",
+   "diferido.texto": "Fewer trucks on Avenida España."
+  },
+  "pnac_orbital_concepcion": {
+   "titulo": "Greater Concepción ring road",
+   "sabor": "One of the PNIM's three metropolitan ring roads, along with Santiago and Valparaíso.",
+   "diferido.texto": "Talcahuano and San Pedro connect without going through downtown."
+  },
+  "pnac_circunvalacion_rancagua": {
+   "titulo": "Rancagua northern ring road",
+   "sabor": "A short PNIM work that gives continuity to the route toward Las Leñas."
+  },
+  "pnac_tren_rancagua_chimbarongo": {
+   "titulo": "Rancagua–Chimbarongo commuter rail",
+   "sabor": "An EFE proposal included in the PNIM: commuter rail continues south of Rancagua.",
+   "diferido.texto": "San Fernando and Chimbarongo are a train ride from Rancagua."
+  },
+  "pnac_tren_teno_linares": {
+   "titulo": "Teno–Linares commuter rail",
+   "sabor": "Maule commuter service in the PNIM rail portfolio.",
+   "diferido.texto": "Curicó, Talca and Linares share a train timetable."
+  },
+  "pnac_costanera_central": {
+   "titulo": "Costanera Central highway",
+   "sabor": "About 20 km along Isabel Riquelme, the Zanjón de la Aguada and Avenida La Florida, with an exclusive bus lane; postponed.",
+   "diferido.texto": "The highway opens and southeastern buses get their corridor."
+  },
+  "pnac_ley_ferrocarriles": {
+   "titulo": "New General Railways Law",
+   "sabor": "The current law dates from 1931; the proposal calls for a new framework within 3 years at most.",
+   "diferido.texto": "Rail projects stop being processed case by case."
+  },
+  "pnac_autoridad_ferroviaria": {
+   "titulo": "National Railway Authority",
+   "sabor": "A regulator for public and private trains, with service contracts and published timetables."
+  },
+  "pnac_ministerio_movilidad": {
+   "titulo": "Ministry of Mobility, Infrastructure and Territory",
+   "sabor": "Merging the planning of public works and transport into one portfolio: nobody gives up their department without a fight.",
+   "diferido.texto": "One plan for roads, trains and ports."
+  },
+  "pnac_tren_santiago_concepcion": {
+   "titulo": "Santiago–Concepción passenger train",
+   "sabor": "Suspended since 2007; the 2016 pre-feasibility study gave a social return of 16.5 %.",
+   "diferido.texto": "The train reaches Concepción again."
+  },
+  "pnac_estudio_alta_velocidad": {
+   "titulo": "Study of a fast Valparaíso–Concepción train",
+   "sabor": "600 km where 75 % of the population lives: first the study, then the promise."
+  },
+  "pnac_tren_antofagasta_calama": {
+   "titulo": "Antofagasta–Calama passenger train",
+   "sabor": "An idea with possible private co-funding in the north; the track already exists for freight.",
+   "diferido.texto": "Mine shift workers travel by train."
+  },
+  "pnac_ascensores_valparaiso": {
+   "titulo": "Valparaíso funiculars as public transport",
+   "sabor": "Funiculars treated as a tourist attraction when they're part of transport up the hills."
+  },
+  "pnac_plan_movilidad_santiago": {
+   "titulo": "Santiago 2030 Metropolitan Mobility Plan",
+   "sabor": "A table of MTT, Minvu, MOP, Dipres, EFE, Metro and the regional government for a single portfolio."
+  },
+  "pnac_zonas_calmas": {
+   "titulo": "Traffic-calmed zones and priority pedestrian areas",
+   "sabor": "A plan management measure: 30 km/h streets and pedestrian priority near stations."
+  },
+  "pnac_meta_renovable": {
+   "titulo": "Target of 60 % renewable electricity by 2035",
+   "sabor": "Energía 2050 sets 60 % by 2035 and at least 70 % by 2050.",
+   "diferido.texto": "The tenders bring energy prices down."
+  },
+  "pnac_interconexion_vecinos": {
+   "titulo": "Power interconnection with neighboring countries",
+   "sabor": "Energía 2050 aims to interconnect the grid with the region's countries by 2035.",
+   "diferido.texto": "Chile exports surplus solar power during sunny hours."
+  },
+  "pnac_presupuestos_carbono": {
+   "titulo": "Carbon budgets by sector",
+   "sabor": "The strategy allocates a budget of 1,100 million tonnes for 2020-2030.",
+   "diferido.texto": "Each ministry reports on its emissions."
+  },
+  "pnac_planes_adaptacion": {
+   "titulo": "Regional climate adaptation plans",
+   "sabor": "Drought, storm surges and wildfires: each region prepares its own plan."
+  },
+  "pnac_zonas_interes_social": {
+   "titulo": "Social-interest zones in zoning plans",
+   "sabor": "PNDU goal 1.5: land reserved for social housing within the city."
+  },
+  "pnac_captura_plusvalias": {
+   "titulo": "Capturing land value from public investment",
+   "sabor": "If the metro raises land values, part of it returns to the city.",
+   "diferido.texto": "The revenue funds housing and public space."
+  },
+  "pnac_planificacion_integrada": {
+   "titulo": "Integrated urban and territorial planning system",
+   "sabor": "PNDU axis 5: city, transport and investment plans that talk to each other."
+  }
+ }
+}

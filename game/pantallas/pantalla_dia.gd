@@ -54,7 +54,7 @@ func _ready() -> void:
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
 	Barras.conectar_ayudas(_r, _avisar); PanelPorQue.conectar(_r, func() -> Control: return _capa, func() -> MotorTurno: return motor)  # rayo: movimientos; chips: «¿Por qué pasó esto?»
 	_raiz = raiz
-	_nav = Barras.nav(_abrir_panel, false, "", Callable(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete")
+	_nav = Barras.nav(_abrir_panel, false, "", Callable(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete"))
 	raiz.add_child(_nav)
 	_capa = Control.new()
 	_capa.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -87,15 +87,15 @@ func _refrescar() -> void:
 	var est := motor.estado
 	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"]); var pv := motor.mod.previa  # la semana del partido (§ER) va antes de las electorales
 	if est.etapa in ["campana", "previa"]:
-		_r["dia"].text = ("Semana del partido" if pv.es_semana_partido() else "Etapa previa · Sem. %d/%d" % [est.turno_actual, pv.semanas()]) if est.etapa == "previa" else "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
+		_r["dia"].text = (tr("Semana del partido") if pv.es_semana_partido() else tr("Etapa previa · Sem. %d/%d") % [est.turno_actual, pv.semanas()]) if est.etapa == "previa" else tr("Campaña · Sem. %d/%d") % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
-		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
+		_r["dia"].text = tr("Oposición · Sem. %d/%d") % [est.turno_actual, motor.oposicion.semanas()]
 	else:
-		_r["dia"].text = "Semana %d" % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
+		_r["dia"].text = tr("Semana %d") % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
 	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():
-		_r["fecha"].text = String(cri["corto"])
+		_r["fecha"].text = Idioma.t(String(cri["corto"]))
 	_r["fecha"].add_theme_color_override("font_color", Tema.mal() if not cri.is_empty() else Tema.TEXTO_SUAVE); Barras.distintivos(_nav, motor)
 	var pa_txt := ManoUI.texto_pastilla(est, int(motor.movimientos.ahorro_movimientos()["tope_efectivo"]))
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
@@ -137,7 +137,7 @@ func _actualizar_botones() -> void:
 	var est := motor.estado
 	var n := est.mano.size()
 	var elec := est.eleccion_pendiente(int(datos["leyes"]["hemiciclo"]["semanas_campana"]))
-	_btn_jugar.text = "Ir a las urnas" if elec else ("Terminar semana" if est.pa_actual > 0 else "Siguiente semana")  # los disponibles se ven en la pastilla
+	_btn_jugar.text = tr("Ir a las urnas") if elec else (tr("Terminar semana") if est.pa_actual > 0 else tr("Siguiente semana"))  # los disponibles se ven en la pastilla
 	_btn_jugar.disabled = false
 	var max_deleg := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 	_btn_deleg.disabled = est.etapa != "gobierno" or n == 0 or est.delegadas_turno >= max_deleg
@@ -164,12 +164,12 @@ func _avanzar() -> void:
 	var pend := "" if urnas or int(ah["se_pierden"]) > 0 else Pendientes.resumen(motor)  # lo que quedó sin hacer (dueño, 8-dic-2026)
 	if not _confirmar_fin and ((urnas and est.promesas_campana.size() < minimo) or (not urnas and int(ah["se_pierden"]) > 0) or pend != ""):
 		_confirmar_fin = true
-		_avisar("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual." % minimo if urnas else pend if pend != "" else "Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana." % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
+		_avisar(tr("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual.") % minimo if urnas else pend if pend != "" else tr("Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana.") % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
 		return
 	_confirmar_fin = false
 	_terminar_turno()
 	if not urnas and int(ah["se_guardan"]) > 0 and not Movimiento.activo():  # con animaciones lo dice el telón
-		_avisar("Se guardan %d %s para la próxima semana." % [int(ah["se_guardan"]), "movimiento" if int(ah["se_guardan"]) == 1 else "movimientos"])
+		_avisar(tr("Se guardan %d %s para la próxima semana.") % [int(ah["se_guardan"]), "movimiento" if int(ah["se_guardan"]) == 1 else "movimientos"])
 
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -203,22 +203,22 @@ func _jugar() -> void:
 		_avisar(Razones.texto(r))
 		return
 	_leer_reposicion(n_reg)
-	var msg := ("«%s» en marcha." % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else "Carta jugada.") if not r.get("previa", false) else "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)." % Tema.dec(float(r["sube"]))
+	var msg := (tr("«%s» en marcha.") % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else tr("Carta jugada.")) if not r.get("previa", false) else tr("Lista de candidaturas preparada: +%s de voto en la región (etapa previa).") % Tema.dec(float(r["sube"]))
 	if r.get("promesa", false):
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
 			if rg["id"] == _region:
-				donde = "en " + String(rg["nombre"])
-		msg = "Promesa %s: +%s de aprobación%s" % [donde, Tema.dec(float(r["delta_aprobacion"])), ". Toca el mapa para dirigir la próxima" if donde == "nacional" else ""]
+				donde = tr("en ") + Idioma.t(String(rg["nombre"]))
+		msg = tr("Promesa %s: +%s de aprobación%s") % [donde, Tema.dec(float(r["delta_aprobacion"])), tr(". Toca el mapa para dirigir la próxima") if donde == "nacional" else ""]
 	elif r.get("escandalo", false):
-		msg = "Polémica ministerial: pierdes aprobación y capital."
+		msg = tr("Polémica ministerial: pierdes aprobación y capital.")
 	elif r.get("propuesta") != null:
-		msg = "Propuesta abierta en el Comité de Planificación."
+		msg = tr("Propuesta abierta en el Comité de Planificación.")
 		_abrir_panel("comite")
 	elif r.get("proyecto") != null:
-		msg = "«%s» ingresó al Congreso: mira la votación en la pestaña Congreso." % String(vuelo.get("carta", {}).get("titulo", "El proyecto"))
+		msg = tr("«%s» ingresó al Congreso: mira la votación en la pestaña Congreso.") % String(vuelo.get("carta", {}).get("titulo", "El proyecto"))
 	elif r.get("corrector", {}).get("aplica", false):
-		msg = "Versión viable aplicada (%s)." % Tema.pct_frac(float(r["corrector"]["ratio"]))
+		msg = tr("Versión viable aplicada (%s).") % Tema.pct_frac(float(r["corrector"]["ratio"]))
 	var cambios := BarrasConsecuencia.mostrar(_capa, antes, motor.estado.indicadores)  # consecuencia visible de la carta: barras grandes un momento (estilo Reigns) y resumen corto
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))
 	var color := Tema.mal() if bool(r.get("salio_mal", false)) or bool(r.get("escandalo", false)) else Tema.bien()
@@ -271,7 +271,7 @@ func _terminar_turno() -> void:
 	if _panel_actual != "mapa":
 		_abrir_panel(_panel_actual)  # la pestaña abierta (Congreso, Comité…) se rehace con el estado de la semana nueva
 	if est.etapa == "gobierno" and bool(LunaDeMiel.vista(est, motor.catalogo_leyes)["termina_ahora"]):
-		_avisar(String(motor.catalogo_leyes["luna_de_miel"]["texto_fin"]) + ": desde ahora tu aprobación ya no tiene ese impulso.")
+		_avisar(String(motor.catalogo_leyes["luna_de_miel"]["texto_fin"]) + tr(": desde ahora tu aprobación ya no tiene ese impulso."))
 	if est.eleccion_pendiente(sem):
 		_avisar("Termina la campaña: toca el botón de avanzar para ir a las urnas.")
 	elif not MotorTurno.ETAPAS_JUEGO.has(est.etapa):
@@ -283,13 +283,13 @@ func _terminar_turno() -> void:
 	if not cri.is_empty():
 		_avisar(String(cri["largo"]))
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
-		_avisar(String(corte["texto"]))
+		_avisar(Idioma.t(String(corte["texto"])))
 	elif PistasDia.pista(est) != "":  # mejoras #85 y #86: sin cartas 2 semanas o aprobación cayendo 3
 		_avisar(PistasDia.pista(est))
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	var telon := func() -> void: TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", func() -> void: Noticiero.mostrar(_capa, _cola_eventos, _siguiente_evento), est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
-			"Guardaste %d %s: esta semana tienes %d." % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
+			tr("Guardaste %d %s: esta semana tienes %d.") % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
 	var ri := IntermediasUI.recien_resuelta(motor, t0)  # elecciones de mitad de mandato: primero la noche electoral, después el resumen de la semana
 	if ri.is_empty(): telon.call()
 	else: _capa.add_child(PantallaIntermedias.crear(motor, datos["regiones"], ri, telon, geo))
@@ -343,7 +343,7 @@ func retomar_decisiones() -> void:
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	var nuevo := Barras.nav(_abrir_panel, nacion, TextoAvance.texto(motor), func() -> void:
 		_abrir_panel("mapa")
-		_terminar_turno(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete", activo)
+		_terminar_turno(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete"), activo)
 	var i := _nav.get_index()
 	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
@@ -414,7 +414,7 @@ func _abrir_panel(cual: String) -> void:
 func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: Dictionary = {}) -> void:
 	var r := motor.aprobar_propuesta(pid, variante, _region, custom, nombres)
 	if bool(r["ok"]):
-		_avisar("Obra aprobada: %d días de construcción." % int(r["dias"]))
+		_avisar(tr("Obra aprobada: %d días de construcción.") % int(r["dias"]))
 		accion_hecha.emit()
 		_refrescar()
 		_abrir_panel("congreso")

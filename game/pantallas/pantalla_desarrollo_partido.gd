@@ -35,7 +35,7 @@ func _ready() -> void:
 	var cab := HBoxContainer.new()  # cabecera con el emblema de la banda a la derecha (dueño, 8-dic-2026, §EQ)
 	var tit := FilasUI.col(2)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tit.add_child(Tema.etiqueta("SEMANA DEL PARTIDO" if motor.mod.previa.es_semana_partido() else "ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
+	tit.add_child(Tema.etiqueta(tr("SEMANA DEL PARTIDO") if motor.mod.previa.es_semana_partido() else tr("ANTES DE LA CAMPAÑA"), 10, Tema.ORO, true))
 	tit.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
 	cab.add_child(tit)
 	if ResourceLoader.exists(EMBLEMA):
@@ -49,9 +49,9 @@ func _ready() -> void:
 		em.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cab.add_child(em)
 	v.add_child(cab)
-	var intro := "Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción."
+	var intro := tr("Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción.")
 	if motor.mod.previa.es_semana_partido():
-		intro = "Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. " + intro
+		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. ") + intro
 	v.add_child(Tema.etiqueta(intro, 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"
@@ -61,7 +61,7 @@ func _ready() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sc)
 	_pintar()
-	var ir := FilasUI.boton_pie("Jugar la semana del partido" if motor.mod.previa.es_semana_partido() else "Ir a la etapa previa")
+	var ir := FilasUI.boton_pie(tr("Jugar la semana del partido") if motor.mod.previa.es_semana_partido() else tr("Ir a la etapa previa"))
 	ir.name = "Continuar"
 	ir.pressed.connect(func() -> void: listo.emit())
 	add_child(ir)
@@ -92,18 +92,18 @@ static func identidad(p_motor: MotorTurno) -> Control:
 	var col := FilasUI.col(4)
 	col.name = "Identidad"
 	col.add_child(Tema.etiqueta("%s (%s)" % [String(p.get("nombre", "")), String(p.get("sigla", ""))], 16, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Línea: %s" % String(p.get("perfil", "")), 12, Tema.ORO, false, 700))
+	col.add_child(Tema.etiqueta(Idioma.t("Línea: %s") % String(p.get("perfil", "")), 12, Tema.ORO, false, 700))
 	if p.has("lema"):
 		col.add_child(Tema.etiqueta("«%s»" % String(p["lema"]), 11, Tema.TEXTO_SUAVE))
 	var bases: Dictionary = leyes.get("personalizacion_partido", {}).get("bases", {}).get("opciones", {})
 	if p.has("base_social") and bases.has(String(p["base_social"])):
-		col.add_child(Tema.etiqueta("Base social: %s" % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Base social: %s") % String(bases[String(p["base_social"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
 	for r in p_motor.regiones.catalogo:
 		if String(r["id"]) == String(p.get("region_bastion", "")):
-			col.add_child(Tema.etiqueta("Región bastión: %s" % NombreRegion.largo(String(r["nombre"])), 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta(Idioma.t("Región bastión: %s") % NombreRegion.largo(String(r["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var hab: Dictionary = leyes.get("habilidades", {}).get("opciones", {})
 	if hab.has(String(p.get("habilidad", ""))):
-		col.add_child(Tema.etiqueta("Tu habilidad: %s" % String(hab[String(p["habilidad"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("Tu habilidad: %s") % String(hab[String(p["habilidad"])]["nombre"]), 11, Tema.TEXTO_SUAVE))
 	var caja := FilasUI.col(6)
 	caja.add_child(FilasUI.titulo("Identidad y línea"))
 	caja.add_child(FilasUI.tarjeta(col))

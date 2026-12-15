@@ -85,31 +85,31 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	var pj := mp.personaje()
 	var yo := FilasUI.col(2)
 	yo.add_child(Tema.etiqueta("Nombre", 11, Tema.TEXTO_SUAVE))
-	var nom := Tema.etiqueta(String(pj.get("nombre", "")) if String(pj.get("nombre", "")) != "" else "Tú", 16, Tema.TEXTO, true)
+	var nom := Tema.etiqueta(String(pj.get("nombre", "")) if String(pj.get("nombre", "")) != "" else Idioma.t("Tú"), 16, Tema.TEXTO, true)
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	yo.add_child(nom)
 	var gob := motor.estado.etapa == "gobierno"
-	yo.add_child(Tema.etiqueta("Presidencia de la República" if gob else "Candidatura presidencial", 12, Tema.TEXTO_SUAVE))
+	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", String(pj.get("nombre", "")), "presidente" if gob else "", 3, "busto"))))
 	var bio: Array = []
 	for et in PasoPersonaje.ETAPAS:
 		var o: Dictionary = cfg["etapas"][et[0]].get(String(pj.get("etapas", {}).get(et[0], "")), {})
 		if not o.is_empty():
-			bio.append("%s: %s (%s)" % [et[1], o["nombre"], o["etiqueta"]])
-	_linea(col, "Biografía" + (" (derivada de tu habilidad)" if pj.get("derivado", false) else ""), "\n".join(bio))
+			bio.append("%s: %s (%s)" % [et[1], Idioma.t(String(o["nombre"])), Idioma.t(String(o["etiqueta"]))])
+	_linea(col, Idioma.t("Biografía") + (Idioma.t(" (derivada de tu habilidad)") if pj.get("derivado", false) else ""), "\n".join(bio))
 	var hab: Dictionary = motor.catalogo_leyes["habilidades"]["opciones"].get(String(motor.estado.partido.get("habilidad", "")), {})
 	if not hab.is_empty():
-		_linea(col, "Habilidad personal", "%s. %s" % [hab["nombre"], hab["descripcion"]])
+		_linea(col, Idioma.t("Habilidad personal"), "%s. %s" % [Idioma.t(String(hab["nombre"])), Idioma.t(String(hab["descripcion"]))])
 	var rs: Array = []
 	for id in pj.get("rasgos", []):
 		var r: Dictionary = cfg["rasgos"].get(String(id), {})
 		if not r.is_empty():
-			rs.append("%s: %s" % [r["nombre"], PasoPersonaje.texto_mods((r["pro"] as Dictionary).merged(r["contra"]))])
+			rs.append("%s: %s" % [Idioma.t(String(r["nombre"])), PasoPersonaje.texto_mods((r["pro"] as Dictionary).merged(r["contra"]))])
 	if not rs.is_empty():
-		_linea(col, "Rasgos", "\n".join(rs))
+		_linea(col, Idioma.t("Rasgos"), "\n".join(rs))
 	var est := mp.estilo()
 	if cfg["estilos"].has(est):
-		_linea(col, "Estilo de liderazgo", "%s. %s" % [cfg["estilos"][est]["nombre"], cfg["estilos"][est].get("reaccion", "")])
+		_linea(col, Idioma.t("Estilo de liderazgo"), "%s. %s" % [Idioma.t(String(cfg["estilos"][est]["nombre"])), cfg["estilos"][est].get("reaccion", "")])
 	if not mp.activo():
 		return
 	_pasado(col, mp, cfg)
@@ -117,11 +117,11 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	_evolucion(col, motor, cfg, avisar, tras_cambio)
 	if motor.estado.etapa != "gobierno":
 		return
-	col.add_child(Tema.etiqueta("Cambiar de estilo (una vez por gobierno, cuesta %d de capital)" % roundi(float(cfg["costo_cambio_estilo"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Cambiar de estilo (una vez por gobierno, cuesta %d de capital)") % roundi(float(cfg["costo_cambio_estilo"])), 12, Tema.TEXTO_SUAVE))
 	for id in cfg["estilos"]:
 		if String(id) == est:
 			continue
-		var b := Tema.boton(String(cfg["estilos"][id]["nombre"]), Tema.PANEL, Tema.TEXTO, 14, 48)
+		var b := Tema.boton(Idioma.t(String(cfg["estilos"][id]["nombre"])), Tema.PANEL, Tema.TEXTO, 14, 48)
 		b.name = "EstiloPersonaje_%s" % id
 		var ver := mp.verificar_cambio(String(id))
 		b.disabled = not bool(ver["ok"])
@@ -129,7 +129,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		b.pressed.connect(func() -> void:
 			var r := mp.cambiar_estilo(String(id))
 			if bool(r["ok"]):
-				avisar.call("Ahora tu estilo es %s." % String(cfg["estilos"][id]["nombre"]).to_lower())
+				avisar.call(Idioma.t("Ahora tu estilo es %s.") % String(cfg["estilos"][id]["nombre"]).to_lower())
 				tras_cambio.call()
 			else:
 				avisar.call(Razones.texto(r)))
@@ -138,18 +138,18 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 
 static func _pasado(col: VBoxContainer, mp: MotorPersonaje, cfg: Dictionary) -> void:
 	var rep := mp.reputacion()
-	var lin: Array = ["Reputación: %d de 100 (%s)" % [roundi(rep), "limpia" if rep >= 60.0 else ("dañada" if rep >= 30.0 else "quemada")]]
+	var lin: Array = [Idioma.t("Reputación: %d de 100 (%s)") % [roundi(rep), Idioma.t("limpia") if rep >= 60.0 else (Idioma.t("dañada") if rep >= 30.0 else Idioma.t("quemada"))]]
 	for id in mp.pasado():
-		lin.append("%s: %s" % [cfg["pasado"]["esqueletos"][id]["nombre"], "salió a la luz" if mp.revelados().has(id) else "aún oculto"])
+		lin.append("%s: %s" % [Idioma.t(String(cfg["pasado"]["esqueletos"][id]["nombre"])), Idioma.t("salió a la luz") if mp.revelados().has(id) else Idioma.t("aún oculto")])
 	if mp.pasado().is_empty():
-		lin.append("Sin esqueletos en el clóset.")
-	_linea(col, "Pasado y reputación", "\n".join(lin))
+		lin.append(Idioma.t("Sin esqueletos en el clóset."))
+	_linea(col, Idioma.t("Pasado y reputación"), "\n".join(lin))
 	col.add_child(FilasUI.nota("Hechos ficticios. Un esqueleto puede salir a la luz cualquier semana de gobierno."))
 
 
 static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaje, cfg: Dictionary, avisar: Callable, tras: Callable) -> void:
 	var rc: Dictionary = cfg["relaciones"]
-	col.add_child(Tema.etiqueta("Relaciones (al llegar a ±%d dan su evento)" % roundi(float(rc["umbral"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Relaciones (al llegar a ±%d dan su evento)") % roundi(float(rc["umbral"])), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Personajes ficticios. Cifras ilustrativas."))
 	for id in mp.figuras():
 		var f: Dictionary = rc["figuras"][id]
@@ -166,7 +166,7 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 			continue
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 8)
-		for tipo in [["acercar", "Acercarte (%d de capital)" % roundi(float(rc["gesto_costo_capital"]))], ["enfrentar", "Enfrentar"]]:
+		for tipo in [["acercar", Idioma.t("Acercarte (%d de capital)") % roundi(float(rc["gesto_costo_capital"]))], ["enfrentar", Idioma.t("Enfrentar")]]:
 			var b := Tema.boton(String(tipo[1]), Tema.PANEL, Tema.TEXTO, 13, 48)
 			b.name = "Gesto_%s_%s" % [id, tipo[0]]
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -175,7 +175,7 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 			b.tooltip_text = "" if bool(ver["ok"]) else Razones.texto(ver)
 			b.pressed.connect(func() -> void:
 				var r := mp.gesto(String(id), String(tipo[0]))
-				avisar.call("Tu vínculo con %s ahora es %+d." % [f["nombre"], roundi(mp.relacion(String(id)))] if bool(r["ok"]) else Razones.texto(r))
+				avisar.call(Idioma.t("Tu vínculo con %s ahora es %+d.") % [Idioma.t(String(f["nombre"])), roundi(mp.relacion(String(id)))] if bool(r["ok"]) else Razones.texto(r))
 				if bool(r["ok"]):
 					tras.call())
 			fila.add_child(b)
@@ -186,24 +186,24 @@ static func _evolucion(col: VBoxContainer, motor: MotorTurno, cfg: Dictionary, a
 	## Evolución en la carrera (V3-23): experiencia, rasgos maduros y, entre gobiernos, cambio de estilo pagando experiencia.
 	var ev := motor.mod.evolucion
 	var ce: Dictionary = motor.catalogo_leyes["evolucion_personaje"]
-	var lin: Array = ["Experiencia: %d (puedes gastar %d)" % [ev.experiencia(), ev.disponible()]]
-	lin.append("Tus rasgos maduraron: sus defectos pesan menos." if ev.madurado() else "Tus rasgos maduran tras %d semanas sin escándalos (llevas %d)." % [int(ce["semanas_madurar_rasgo"]), ev.semanas_sin_tropiezo()])
-	_linea(col, "Evolución en la carrera", "\n".join(lin))
+	var lin: Array = [Idioma.t("Experiencia: %d (puedes gastar %d)") % [ev.experiencia(), ev.disponible()]]
+	lin.append(Idioma.t("Tus rasgos maduraron: sus defectos pesan menos.") if ev.madurado() else Idioma.t("Tus rasgos maduran tras %d semanas sin escándalos (llevas %d).") % [int(ce["semanas_madurar_rasgo"]), ev.semanas_sin_tropiezo()])
+	_linea(col, Idioma.t("Evolución en la carrera"), "\n".join(lin))
 	col.add_child(FilasUI.nota("Ganas experiencia al cumplir promesas, superar crisis, sobrevivir escándalos y terminar gobiernos."))
 	if motor.estado.etapa == "gobierno":
 		return
-	col.add_child(Tema.etiqueta("Cambiar de estilo antes del próximo gobierno (cuesta %d de experiencia)" % int(ce["costo_cambio_estilo_exp"]), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Cambiar de estilo antes del próximo gobierno (cuesta %d de experiencia)") % int(ce["costo_cambio_estilo_exp"]), 12, Tema.TEXTO_SUAVE))
 	for id in cfg["estilos"]:
 		if String(id) == motor.mod.personaje.estilo():
 			continue
-		var b := Tema.boton(String(cfg["estilos"][id]["nombre"]), Tema.PANEL, Tema.TEXTO, 14, 48)
+		var b := Tema.boton(Idioma.t(String(cfg["estilos"][id]["nombre"])), Tema.PANEL, Tema.TEXTO, 14, 48)
 		b.name = "EstiloEntre_%s" % id
 		var ver := ev.verificar_cambio(String(id))
 		b.disabled = not bool(ver["ok"])
 		b.tooltip_text = "" if bool(ver["ok"]) else Razones.texto(ver)
 		b.pressed.connect(func() -> void:
 			var r := ev.cambiar_estilo(String(id))
-			avisar.call("Ahora tu estilo es %s." % String(cfg["estilos"][id]["nombre"]).to_lower() if bool(r["ok"]) else Razones.texto(r))
+			avisar.call(Idioma.t("Ahora tu estilo es %s.") % String(cfg["estilos"][id]["nombre"]).to_lower() if bool(r["ok"]) else Razones.texto(r))
 			if bool(r["ok"]):
 				tras.call())
 		col.add_child(b)

@@ -32,7 +32,7 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 			Despacho.abrir(p as PantallaDia))
 	f.add_child(hab)
 	for h in disponibles(motor):
-		var b := Tema.boton("%s  ›" % h[1], Tema.PANEL, Tema.ORO, 12, 44)
+		var b := Tema.boton("%s  ›" % Idioma.t(String(h[1])), Tema.PANEL, Tema.ORO, 12, 44)
 		b.name = "Hoja_" + String(h[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0
@@ -58,8 +58,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 
 
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	var titulos := {"hacienda": [[["gobierno", "Gobierno"], ["hacienda", "Hacienda"]], "Hacienda"], "mundo": [[["gobierno", "Gobierno"], ["mundo", "Mundo"]], "Mundo"],
-			"partido": [[["carrera", "Carrera"], ["partido", "Partido"]], "Partido y personaje"]}
+	var titulos := {"hacienda": [[["gobierno", Idioma.t("Gobierno")], ["hacienda", Idioma.t("Hacienda")]], Idioma.t("Hacienda")], "mundo": [[["gobierno", Idioma.t("Gobierno")], ["mundo", Idioma.t("Mundo")]], Idioma.t("Mundo")],
+			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -134,7 +134,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada economia › semanas_informe semanas: antes no hay informe
 	var sem_inf := int(motor.catalogo_leyes["economia"]["semanas_informe"])  # auditoría 14-dic: la cifra sale de los datos, no del texto
 	inf.disabled = not hay
-	inf.tooltip_text = "" if hay else "El primer informe trimestral llega a las %d semanas." % sem_inf
+	inf.tooltip_text = "" if hay else Idioma.t("El primer informe trimestral llega a las %d semanas.") % sem_inf
 	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
 	accesos.add_child(inf)
 	c.add_child(accesos)
@@ -144,7 +144,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		lh.name = "ProximoHito"
 		c.add_child(lh)
 	if not hay:
-		c.add_child(FilasUI.nota("El informe económico sale cada trimestre; el primero llega a las %d semanas." % sem_inf))
+		c.add_child(FilasUI.nota(Idioma.t("El informe económico sale cada trimestre; el primero llega a las %d semanas.") % sem_inf))
 	if motor.estado.etapa != "gobierno":
 		var n := Tema.etiqueta("Los impuestos, la Ley de Presupuestos, los subsidios y los fondos a ministerios se manejan al gobernar.", 12, Tema.TEXTO_SUAVE)
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -152,7 +152,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		return c
 	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
 	if bool(fees.get("activo", false)):
-		var nf := FilasUI.nota("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola." % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
+		var nf := FilasUI.nota(Idioma.t("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
 		nf.name = "NotaFEES"
 		c.add_child(nf)
 	c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo
@@ -189,16 +189,16 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	if String(p.get("nombre", "")) != "":
 		lineas.append("%s (%s)" % [String(p["nombre"]), String(p.get("sigla", ""))])
 	if String(p.get("lema", "")) != "":
-		lineas.append("Lema: «%s»" % String(p["lema"]))
+		lineas.append(Idioma.t("Lema: «%s»") % String(p["lema"]))
 	if String(p.get("base_social", "")) != "":
-		lineas.append("Base social: %s" % String(p["base_social"]))
+		lineas.append(Idioma.t("Base social: %s") % String(p["base_social"]))
 	if not lineas.is_empty():
 		var l := Tema.etiqueta("\n".join(lineas), 13, Tema.TEXTO)
 		l.name = "FichaPartido"
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(FilasUI.tarjeta(l))
 	var leg := PantallaFin.lineas_legado(motor)
-	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else "Legado de la carrera: todavía no cierras ningún gobierno.", 12, Tema.TEXTO_SUAVE)
+	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else Idioma.t("Legado de la carrera: todavía no cierras ningún gobierno."), 12, Tema.TEXTO_SUAVE)
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tl)

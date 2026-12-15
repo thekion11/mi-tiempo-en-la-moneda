@@ -10,8 +10,8 @@ signal reintentar  # solo tras una derrota electoral: nueva partida directa
 ## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
 ## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
 static func nota_mandato(con_reforma: bool) -> String:
-	var base := "En Chile el mandato dura 4 años y no hay reelección inmediata (Art. 25 CPR)"
-	return base + ("; en esta partida tu reforma la habilitó." if con_reforma else ".")
+	var base := Idioma.t("En Chile el mandato dura 4 años y no hay reelección inmediata (Art. 25 CPR)")
+	return base + (Idioma.t("; en esta partida tu reforma la habilitó.") if con_reforma else ".")
 
 
 var motor: MotorTurno
@@ -33,7 +33,7 @@ func _fuente_texto(id_ref: String) -> String:
 	var id := id_ref.get_slice("#", 1) if "#" in id_ref else id_ref
 	for f in datos.get("fuentes", []):
 		if String(f["id"]) == id:
-			return "%s (corte %s)" % [f["institucion"], f["fecha_corte"]]
+			return tr("%s (corte %s)") % [f["institucion"], f["fecha_corte"]]
 	return id_ref
 
 
@@ -58,8 +58,8 @@ func eventos_reales() -> Array[Dictionary]:
 func _dato(titulo: String, valor: String) -> Control:
 	var v := FilasUI.col(0)
 	var cifra := Tema.etiqueta(valor, 22, Tema.ORO, true)
-	if valor.replace(".", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
-		Movimiento.contar(cifra, float(valor.replace(".", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
+	if valor.replace(".", "").replace(",", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
+		Movimiento.contar(cifra, float(valor.replace(".", "").replace(",", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
 	v.add_child(cifra)
 	v.add_child(Tema.etiqueta(titulo, 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v)
@@ -85,43 +85,43 @@ func _ready() -> void:
 		col.offset_top = 150  # la ilustración se ve arriba; el titular empieza en su tercio inferior
 	col.add_theme_constant_override("separation", 8)
 	add_child(col)
-	var titulos := {"fin_mandato": "Fin del mandato", "crisis": "Caída del gobierno", "derrota_electoral": "Derrota electoral"}
+	var titulos := {"fin_mandato": tr("Fin del mandato"), "crisis": tr("Caída del gobierno"), "derrota_electoral": tr("Derrota electoral")}
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
 	var epi := motor.mandato.epilogo()
 	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
 	if String(epi["id"]) != "":
-		col.add_child(Tema.etiqueta(String(epi["titulo"]), 16, Tema.ORO, true))
+		col.add_child(Tema.etiqueta(Idioma.t(String(epi["titulo"])), 16, Tema.ORO, true))
 	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":
 		col.add_child(Tema.etiqueta(Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))), 12, Tema.CREMA, false, 600))
 	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
 	var detalle := ""
 	match est.etapa:
 		"derrota_electoral":
-			detalle = "Tu aprobación el día de la elección fue %s %%, bajo el umbral de %.0f %%. No alcanzaste la presidencia. %s" % [Tema.dec(float(r.get("voto_final", 0.0))), umbral, PantallaEleccion.nota_umbral(umbral)]
+			detalle = tr("Tu aprobación el día de la elección fue %s %%, bajo el umbral de %.0f %%. No alcanzaste la presidencia. %s") % [Tema.dec(float(r.get("voto_final", 0.0))), umbral, PantallaEleccion.nota_umbral(umbral)]
 			var ue: Dictionary = est.ultima_eleccion  # por qué, por población y por regiones (cada región pesa según sus habitantes)
 			if not (ue.get("regiones", []) as Array).is_empty():
 				var hab := 0.0
 				for f in ue["regiones"]:
 					hab += float(f["habitantes_miles"]) if bool(f["gana_gobierno"]) else 0.0
-				detalle += " Ganaste en %d de %d regiones, donde vive el %d %% del país." % [int(ue.get("regiones_ganadas", 0)), (ue["regiones"] as Array).size(), roundi(hab / maxf(1.0, float(ue.get("total_habitantes_miles", 1.0))) * 100.0)]
+				detalle += tr(" Ganaste en %d de %d regiones, donde vive el %d %% del país.") % [int(ue.get("regiones_ganadas", 0)), (ue["regiones"] as Array).size(), roundi(hab / maxf(1.0, float(ue.get("total_habitantes_miles", 1.0))) * 100.0)]
 		"crisis":
-			detalle = "Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d." % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
+			detalle = tr("Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d.") % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_:
-			detalle = "Completaste %s con %s %% de aprobación." % ["tu año de gobierno (partida corta)" if motor.mandato.es_corta() else "los 4 años", Tema.dec(float(r.get("aprobacion", 0.0)))]
+			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else tr("los 4 años"), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "":
-		var su := Tema.etiqueta("Sucesión: " + motor.mandato.sucesion(), 12, Tema.ORO)
+		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
 	if String(epi["texto"]) != "":
-		var et := Tema.etiqueta(String(epi["texto"]), 12, Tema.TEXTO)
+		var et := Tema.etiqueta(Idioma.t(String(epi["texto"])), 12, Tema.TEXTO)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(et)
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
-	var bo := Tema.boton("Postularte a la reelección" if reelige else "Seguir tu carrera: pasar a la oposición", Tema.ROJO, Tema.TEXTO, 14, 48)
+	var bo := Tema.boton(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ROJO, Tema.TEXTO, 14, 48)
 	bo.pressed.connect(func() -> void: continuar.emit())
 	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
@@ -147,7 +147,7 @@ func _ready() -> void:
 	if not est.carrera.is_empty():
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
-			lista.add_child(Tema.etiqueta("· Periodo %d: %s (aprobación %.0f %%)" % [int(c["ciclo"]), String({"fin_mandato": "mandato completo", "crisis": "gobierno caído", "derrota_electoral": "derrota electoral"}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
+			lista.add_child(Tema.etiqueta(tr("· Periodo %d: %s (aprobación %.0f %%)") % [int(c["ciclo"]), String({"fin_mandato": tr("mandato completo"), "crisis": tr("gobierno caído"), "derrota_electoral": tr("derrota electoral")}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
 	for linea in lineas_legado(motor):
 		lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
@@ -157,7 +157,7 @@ func _ready() -> void:
 	var fila1 := HBoxContainer.new()
 	fila1.add_theme_constant_override("separation", 8)
 	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
-	fila1.add_child(_dato("Promesas cumplidas", "%d de %d" % [total_prom - est.promesas_pendientes().size(), total_prom]))
+	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
@@ -169,13 +169,13 @@ func _ready() -> void:
 		for t in leyes.slice(0, 8):
 			lista.add_child(Tema.etiqueta("· " + t, 12, Tema.TEXTO))
 		if leyes.size() > 8:
-			lista.add_child(Tema.etiqueta("y %d más." % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
+			lista.add_child(Tema.etiqueta(tr("y %d más.") % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
 	if not est.lineas_jugador.is_empty():
 		lista.add_child(FilasUI.titulo("Líneas de Metro que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)
-			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], String(ln["nombre"])], 12, Tema.TEXTO, false, 600))
-			v2.add_child(Tema.etiqueta("%d estaciones · %s" % [(ln["nombres_estaciones"] as Array).size(), "operativa" if ln["estado"] == "operativa" else "en construcción al terminar el mandato"], 10, Tema.TEXTO_SUAVE))
+			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
+			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
 	lista.add_child(FilasUI.titulo("Tu aprobación, semana a semana"))
 	lista.add_child(GraficoMandato.crear(motor))
@@ -184,7 +184,7 @@ func _ready() -> void:
 	if not hitos.is_empty():
 		lista.add_child(FilasUI.titulo("Hitos de tu mandato"))
 		for h in hitos:
-			lista.add_child(Tema.etiqueta("· Semana %d: %s" % [int(h["turno"]), String(h["texto"])], 12, Tema.TEXTO))
+			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"]))], 12, Tema.TEXTO))
 	var actores := motor.eventos.relaciones_actores()
 	if not actores.is_empty():
 		lista.add_child(FilasUI.titulo("Tu relación con los actores"))
@@ -196,10 +196,10 @@ func _ready() -> void:
 		lista.add_child(Tema.etiqueta("No viviste eventos con fecha real en esta partida.", 12, Tema.TEXTO_SUAVE))
 	for e in evs:
 		var v := FilasUI.col(1)
-		v.add_child(Tema.etiqueta("%s · %s" % [fecha_corta(String(e["meta"]["fecha_real"])), String(e["titulo"]) if String(e["titulo"]).length() <= 70 else String(e["titulo"]).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
-		v.add_child(Tema.etiqueta("Fuente: " + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta("%s · %s" % [fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta(tr("Fuente: ") + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
 		lista.add_child(FilasUI.tarjeta(v, Tema.PANEL))
-	lista.add_child(Tema.etiqueta("Huella de la partida (para reproducirla): " + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
+	lista.add_child(Tema.etiqueta(tr("Huella de la partida (para reproducirla): ") + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
 	if horizontal:
 		var der := PanelContainer.new()  # el resumen va en un panel translúcido: se lee sobre la ilustración, que ahora cubre la pantalla
 		der.add_theme_stylebox_override("panel", Tema.caja(Color(Tema.OCEANO, 0.84), 18, Color(Tema.PANEL, 0.9), 1))
@@ -217,7 +217,7 @@ func _ready() -> void:
 	Movimiento.escalonar(col, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.3, 0.04, 10)
 	var derrota := est.etapa == "derrota_electoral"
-	var b := FilasUI.boton_pie("Intentar de nuevo" if derrota else "Volver al inicio")
+	var b := FilasUI.boton_pie(tr("Intentar de nuevo") if derrota else tr("Volver al inicio"))
 	b.pressed.connect(func() -> void: (reintentar if derrota else otra_vez).emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
@@ -288,8 +288,8 @@ static func lineas_legado(motor: MotorTurno) -> Array[String]:
 	if int(r["gobiernos"]) == 0:
 		return []
 	var ultimo: Dictionary = r["filas"][int(r["gobiernos"]) - 1]
-	var res: Array[String] = ["%s. Legado acumulado: %s puntos en %s · %s" % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
+	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
 	var b := float(r["bono"])
 	if not is_zero_approx(b):
-		res.append("Tu próxima campaña parte con %s%s de aprobación por tu legado." % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])
+		res.append(Idioma.t("Tu próxima campaña parte con %s%s de aprobación por tu legado.") % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])
 	return res

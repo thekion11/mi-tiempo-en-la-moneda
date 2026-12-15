@@ -8,23 +8,23 @@ static var _SIN_BOLETIN := RegEx.create_from_string("\\s*\\(\\d{4,6}(-\\d{1,2})?
 
 
 static func titulo(c: Dictionary) -> String:
-	return _SIN_BOLETIN.sub(String(c["titulo"]), "")
+	return _SIN_BOLETIN.sub(Idioma.t(String(c["titulo"])), "")
 
 
 static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var est := motor.estado
 	if est.mano.is_empty():
-		return "[b]Sin cartas:[/b] antes de terminar la semana puedes revisar el Comité, el Congreso o tu gabinete."
+		return Idioma.t("[b]Sin cartas:[/b] antes de terminar la semana puedes revisar el Comité, el Congreso o tu gabinete.")
 	var v := motor.vista_carta(sel, "")
 	var c: Dictionary = est.mano[sel]
 	var tit := titulo(c)
 	var costo := motor.costo_carta(c, "")
-	var cabeza := "[b]%s[/b] · cuesta %d · %s\n" % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", costo, FichaCarta.linea(c, leyes)]
+	var cabeza := Idioma.t("[b]%s[/b] · cuesta %d · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", costo, FichaCarta.linea(c, leyes)]
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
 		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-		return cabeza + "[b]Sin movimientos:[/b] " + ("delega esta carta en un ministro (no gasta movimientos) o termina la semana." if delega else "termina la semana; se renuevan al empezar la próxima.")
+		return cabeza + Idioma.t("[b]Sin movimientos:[/b] ") + (Idioma.t("delega esta carta en un ministro (no gasta movimientos) o termina la semana.") if delega else Idioma.t("termina la semana; se renuevan al empezar la próxima."))
 	if est.etapa == "campana":
-		return cabeza + "[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado."
+		return cabeza + Idioma.t("[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado.")
 	if v["corrector"]["aplica"]:
-		return cabeza + "[b]Corrector:[/b] " + FichaCarta.caber(String(v["corrector"]["mensaje"]))
-	return "[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha." % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", costo, FichaCarta.linea(c, leyes)]
+		return cabeza + Idioma.t("[b]Corrector:[/b] ") + FichaCarta.caber(String(v["corrector"]["mensaje"]))
+	return Idioma.t("[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha.") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", costo, FichaCarta.linea(c, leyes)]

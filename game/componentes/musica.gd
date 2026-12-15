@@ -43,7 +43,7 @@ static func iniciar(raiz: Node) -> void:
 	if AudioServer.get_bus_index(BUS) < 0:  # bus propio: atenuar la música no toca los efectos de sonido
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS)
-		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, Idioma.t("Master"))
 	for i in range(2):
 		var p := AudioStreamPlayer.new()
 		p.bus = BUS

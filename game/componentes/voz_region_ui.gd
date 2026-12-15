@@ -50,7 +50,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 			if String(d["texto"]) == "":
 				continue
 			var hace := maxi(0, int(v["semana"]) - int(d["semana"]))
-			var cuando := "esta semana" if hace == 0 else "hace %s" % Tema.cuantos(hace, "semana", "semanas")
+			var cuando := Idioma.t("esta semana") if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
 			var l := Tema.etiqueta("«%s» — %s, %s" % [String(d["texto"]), String(d["quien"]), cuando], 11,
 				Tema.bien() if String(d["situacion"]) == "apoyo" else (Tema.mal() if String(d["situacion"]) in ["critica", "amenaza"] else Tema.TEXTO_SUAVE))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -133,7 +133,7 @@ static func _fila(motor: MotorTurno, a: Dictionary, rol: String) -> Control:
 	h.add_child(cara)
 	var t := FilasUI.col(1)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_child(Tema.etiqueta(String(a["nombre"]), 12, Tema.TEXTO, true))
+	t.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])), 12, Tema.TEXTO, true))
 	var cargo := String(a["rol"])
 	if String(a.get("sigla", "")) != "":
 		cargo += " · " + String(a["sigla"])
@@ -157,7 +157,7 @@ static func _fila(motor: MotorTurno, a: Dictionary, rol: String) -> Control:
 		lx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(lx)
 	if String(a.get("pide", "")) != "":
-		var lp := Tema.etiqueta("Pide: " + String(a["pide"]), 11, Tema.ORO)
+		var lp := Tema.etiqueta(Idioma.t("Pide: ") + String(a["pide"]), 11, Tema.ORO)
 		lp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(lp)
 	h.add_child(t)

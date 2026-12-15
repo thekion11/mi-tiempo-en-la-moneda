@@ -25,16 +25,16 @@ const TERMINOS := [
 static func texto(t: Array, leyes: Dictionary) -> String:
 	## Definición con las cifras del juego (desde data/leyes.json, nunca fijas).
 	var mano: Dictionary = leyes.get("mano", {})
-	return String(t[1]).format({"pa": int(mano.get("pa_por_turno", 5)), "tope": int(mano.get("tope_ahorro", 10)), "critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30))})
+	return Idioma.t(String(t[1])).format({"pa": int(mano.get("pa_por_turno", 5)), "tope": int(mano.get("tope_ahorro", 10)), "critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30))})
 
 
 static func nombre_fuente(id: String, lista: Array) -> String:
 	## «Fuente: institución» para el término real; «Término del juego» si no tiene fuente.
 	if id == "":
-		return "Término del juego"
+		return Idioma.t("Término del juego")
 	for f in lista:
 		if f is Dictionary and String(f.get("id", "")) == id:
-			return "Fuente: %s" % String(f["institucion"])
+			return Idioma.t("Fuente: %s") % String(f["institucion"])
 	return ""
 
 

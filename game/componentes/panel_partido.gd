@@ -19,7 +19,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		if al_cambiar.is_valid():
 			al_cambiar.call(hecho if bool(r.get("ok", false)) else Razones.texto(r))
 	col.add_child(FilasUI.titulo("Tu partido"))
-	var mil := Tema.etiqueta("%s militantes; crecen cada semana con tu aprobación hasta la elección y suman algo de voto a tus listas. Tras la elección, el Estado aporta por cada voto (en capital)." % Tema.miles(int(v["militantes"])), 11, Tema.TEXTO_SUAVE)
+	var mil := Tema.etiqueta(Idioma.t("%s militantes; crecen cada semana con tu aprobación hasta la elección y suman algo de voto a tus listas. Tras la elección, el Estado aporta por cada voto (en capital).") % Tema.miles(int(v["militantes"])), 11, Tema.TEXTO_SUAVE)
 	mil.name = "Militancia"
 	col.add_child(mil)
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
@@ -32,7 +32,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			var b := Tema.boton("%s · %s" % [String(dirs[k]["nombre"]), String(dirs[k]["detalle"])], Color("#0F3150"), Tema.TEXTO, 12, 48)
 			b.name = "Directiva_" + String(k)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.pressed.connect(func() -> void: hacer.call("directiva", "", String(k), "Elegiste la %s." % String(dirs[k]["nombre"]).to_lower()))
+			b.pressed.connect(func() -> void: hacer.call("directiva", "", String(k), Idioma.t("Elegiste la %s.") % String(dirs[k]["nombre"]).to_lower()))
 			col.add_child(b)
 	var figs: Dictionary = cfg["figuras"]
 	var nombres := {}
@@ -49,21 +49,21 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		fila.add_theme_constant_override("separation", 4)
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for et in [Tema.etiqueta_corta(String(nombres.get(id, id)), 13, Tema.TEXTO, true), Tema.etiqueta_corta(String(figs[actual]["nombre"]) if actual != "" else "sin cabeza de lista", 11, Tema.TEXTO_SUAVE)]:
+		for et in [Tema.etiqueta_corta(String(nombres.get(id, id)), 13, Tema.TEXTO, true), Tema.etiqueta_corta(String(figs[actual]["nombre"]) if actual != "" else Idioma.t("sin cabeza de lista"), 11, Tema.TEXTO_SUAVE)]:
 			et.clip_text = true
 			et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			info.add_child(et)
 		fila.add_child(info)
 		if abierta:
-			for par in [["local", "Local"], ["nacional", "Rostro"], ["dirigente", "Dirig."]]:
+			for par in [["local", Idioma.t("Local")], ["nacional", Idioma.t("Rostro")], ["dirigente", Idioma.t("Dirig.")]]:
 				var tipo := String(par[0])
 				var b := Tema.boton(String(par[1]), Tema.ORO if actual == tipo else Color("#0F3150"), Tema.TINTA if actual == tipo else Tema.TEXTO, 12, 44)
 				b.custom_minimum_size.x = 62
 				b.disabled = actual == tipo
-				b.pressed.connect(func() -> void: hacer.call("figura", id, tipo, "%s encabeza la lista de %s." % [String(figs[tipo]["nombre"]), String(nombres.get(id, id))]))
+				b.pressed.connect(func() -> void: hacer.call("figura", id, tipo, Idioma.t("%s encabeza la lista de %s.") % [String(figs[tipo]["nombre"]), String(nombres.get(id, id))]))
 				fila.add_child(b)
 		filas.add_child(fila)
 	if filas.get_child_count() > 0:
-		col.add_child(Tema.etiqueta("Cabeza de lista por región (rostros nacionales: hasta %d, cuestan capital):" % int(cfg["max_rostros_nacionales"]), 12, Tema.TEXTO))
+		col.add_child(Tema.etiqueta(Idioma.t("Cabeza de lista por región (rostros nacionales: hasta %d, cuestan capital):") % int(cfg["max_rostros_nacionales"]), 12, Tema.TEXTO))
 		col.add_child(FilasUI.tarjeta(filas))
 	return col

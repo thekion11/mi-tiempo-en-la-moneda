@@ -26,7 +26,7 @@ func _ready() -> void:
 	v.add_child(Tema.etiqueta("Ganaste. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así.", 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, FilasUI.ROJO_TEXTO, true)
 	v.add_child(_aviso)
-	var sel := PanelGabinete.crear(motor, "Confirmar gabinete y asumir", _foto_y_listo, func(t: String) -> void: _aviso.text = t)
+	var sel := PanelGabinete.crear(motor, tr("Confirmar gabinete y asumir"), _foto_y_listo, func(t: String) -> void: _aviso.text = t)
 	sel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sel)
 	Movimiento.escalonar(v, 0.05, 0.05)

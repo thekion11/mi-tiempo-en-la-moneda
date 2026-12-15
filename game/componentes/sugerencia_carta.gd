@@ -87,12 +87,12 @@ static func texto(motor: MotorTurno) -> String:
 	var titulo := String(c.get("titulo", ""))
 	var por_que := ""
 	if ManoUI.promesas_pendientes(motor).has(String(c.get("id", ""))):
-		por_que = "cumple una promesa de campaña"
+		por_que = Idioma.t("cumple una promesa de campaña")
 	elif aprobacion(c) > 0.0:
-		por_que = "sube la aprobación (%s) y cuesta %s" % [Tema.signo(aprobacion(c)), Tema.cuantos(costo, "movimiento", "movimientos")]
+		por_que = Idioma.t("sube la aprobación (%s) y cuesta %s") % [Tema.signo(aprobacion(c)), Tema.cuantos(costo, "movimiento", "movimientos")]
 	else:
-		por_que = "es la más barata (%s) y te deja movimientos para otra" % Tema.cuantos(costo, "movimiento", "movimientos")
-	return "Para partir, te sugiero «%s»: %s. La marqué en verde en tu mano." % [titulo, por_que]
+		por_que = Idioma.t("es la más barata (%s) y te deja movimientos para otra") % Tema.cuantos(costo, "movimiento", "movimientos")
+	return Idioma.t("Para partir, te sugiero «%s»: %s. La marqué en verde en tu mano.") % [titulo, por_que]
 
 
 ## Contorno verde que late sobre la carta sugerida (encima de la carta, sin tapar los toques). Late con self_modulate, no con

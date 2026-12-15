@@ -12,7 +12,7 @@ static func texto_efectos(efectos: Array) -> String:
 	var partes: Array[String] = []
 	for ef in efectos:
 		var d := float(ef["delta"])
-		partes.append("%s %s%s" % [String(NOMBRES_IND.get(ef["ind"], ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
+		partes.append("%s %s%s" % [Idioma.t(String(NOMBRES_IND.get(ef["ind"], ef["ind"]))), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
 	return " · ".join(partes)
 
 
@@ -20,12 +20,12 @@ static func texto_resultado(r: Dictionary) -> String:
 	## Aviso tras una interacción: qué pasó y qué movió.
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
-	return "%s %s." % ["Salió mal:" if bool(r["salio_mal"]) else "Funcionó:", texto_efectos(r["efectos"])]
+	return "%s %s." % [Idioma.t("Salió mal:") if bool(r["salio_mal"]) else Idioma.t("Funcionó:"), texto_efectos(r["efectos"])]
 
 
 static func texto_cupo(motor: MotorTurno) -> String:
 	var n := motor.redes.restantes()
-	return "Esta semana ya interactuaste. El muro cambia la próxima semana." if n == 0 else "Te queda %s esta semana: responde a una publicación o publica algo tuyo." % Tema.cuantos(n, "interacción", "interacciones")
+	return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.") if n == 0 else Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, Idioma.t("interacción"), "interacciones")
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -70,9 +70,9 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 		quien.add_child(Tema.etiqueta_corta(String(p["autor"]), 13, Tema.TEXTO, false, 600))
 		quien.add_child(Tema.etiqueta_corta(String(p["usuario"]), 11, Tema.TEXTO_SUAVE))
 		cab.add_child(quien)
-		cab.add_child(_chip(String(TONOS.get(p["tono"], p["tono"])), Tema.bien() if p["tono"] == "apoyo" else (Tema.mal() if p["tono"] == "critica" else Tema.ORO)))
+		cab.add_child(_chip(Idioma.t(String(TONOS.get(p["tono"], p["tono"]))), Tema.bien() if p["tono"] == "apoyo" else (Tema.mal() if p["tono"] == "critica" else Tema.ORO)))
 		cuerpo.add_child(cab)
-		cuerpo.add_child(Tema.etiqueta(String(p["texto"]), 13, Tema.TEXTO))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(p["texto"])), 13, Tema.TEXTO))
 		if bool(p["respondida"]):
 			cuerpo.add_child(Tema.etiqueta("Ya respondiste a esta publicación.", 11, Tema.TEXTO_SUAVE))
 		elif puede:
@@ -88,7 +88,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 
 
 static func _boton_accion(a: Dictionary, efectos: Array, al_tocar: Callable) -> Button:
-	var b := Tema.boton("%s\n%s · %d %% de riesgo" % [String(a["texto"]), texto_efectos(efectos), roundi(100.0 * float(a["riesgo"]))], Color("#0F3150"), Tema.TEXTO, 12, 52)
+	var b := Tema.boton(Idioma.t("%s\n%s · %d %% de riesgo") % [String(a["texto"]), texto_efectos(efectos), roundi(100.0 * float(a["riesgo"]))], Color("#0F3150"), Tema.TEXTO, 12, 52)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.set_meta("accion", String(a["id"]))
 	b.pressed.connect(al_tocar)
@@ -116,10 +116,10 @@ static func _avatar(nombre: String, tipo: String) -> Control:
 	c.custom_minimum_size = Vector2(36, 36)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fuente := Tema.fuente_titulo()
-	var inicial := nombre.trim_prefix("El ").trim_prefix("La ").left(1).to_upper()
+	var inicial := nombre.trim_prefix(Idioma.t("El ")).trim_prefix(Idioma.t("La ")).left(1).to_upper()
 	c.draw.connect(func() -> void:
 		c.draw_circle(Vector2(18, 18), 18.0, Color(Tema.TEXTO, 0.25))
 		c.draw_circle(Vector2(18, 18), 16.5, fondo)
 		var tinta := Tema.TINTA if fondo in [Tema.CREMA, Tema.ORO, Tema.SUBE] else Tema.TEXTO
-		c.draw_string(fuente, Vector2(0, 24), inicial, HORIZONTAL_ALIGNMENT_CENTER, 36, 18, tinta))
+		c.draw_string(fuente, Vector2(0, 24), Idioma.t(inicial), HORIZONTAL_ALIGNMENT_CENTER, 36, 18, tinta))
 	return c

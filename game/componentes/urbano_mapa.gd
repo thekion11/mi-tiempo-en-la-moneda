@@ -80,7 +80,7 @@ func _draw() -> void:
 		UrbanoEsquema.dibujar(self, size, MARGEN, zoom, pan, UrbanoBase.propias, not _en_movimiento)
 		if not _estacion.is_empty():
 			_dibujar_burbuja()
-		draw_string(Tema.fuente_texto(400), Vector2(10, size.y - 8), "Esquema: posiciones relativas, no a escala", HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
+		draw_string(Tema.fuente_texto(400), Vector2(10, size.y - 8), tr("Esquema: posiciones relativas, no a escala"), HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
 		return
 	var esc := (1.0 + 0.35 * (zoom - 1.0)) / zoom  # el grosor crece menos que el mapa: las líneas no se vuelven brochazos
 	_dibujar_base(mostrar_metro, esc, 1.0 if mostrar_metro else 0.0, 16)  # textura en reposo, en vivo al moverse (UrbanoVista)
@@ -114,8 +114,8 @@ func _draw() -> void:
 		var leyenda := Rect2(10, size.y - 34, 96, 24)
 		draw_style_box(Tema.caja(Color("#FBF7EC"), 8, Tema.BORDE_CLARO, 1), leyenda)
 		draw_dashed_line(leyenda.position + Vector2(8, 12), leyenda.position + Vector2(28, 12), Tema.TINTA, 4.0, 6.0)
-		draw_string(Tema.fuente_texto(500), leyenda.position + Vector2(33, 16), "Propuesta", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
-	draw_string(Tema.fuente_texto(400), Vector2(size.x - 262, size.y - 14), "© colaboradores de OpenStreetMap (ODbL)", HORIZONTAL_ALIGNMENT_RIGHT, 252, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
+		draw_string(Tema.fuente_texto(500), leyenda.position + Vector2(33, 16), tr("Propuesta"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
+	draw_string(Tema.fuente_texto(400), Vector2(size.x - 262, size.y - 14), tr("© colaboradores de OpenStreetMap (ODbL)"), HORIZONTAL_ALIGNMENT_RIGHT, 252, 10, Tema.GRIS_CLARO)  # mínimo 10 pt
 
 
 func _dibujar_burbuja() -> void:
@@ -130,10 +130,10 @@ func _dibujar_burbuja() -> void:
 	draw_circle(p, 9.0, Color(1, 1, 1, 0.95))
 	draw_circle(p, 6.5, Tema.TINTA)
 	draw_style_box(Tema.caja(Color("#FBF7EC"), 10, Tema.TINTA, 2), caja)
-	draw_string(f, caja.position + Vector2(10, 17), nombre, HORIZONTAL_ALIGNMENT_LEFT, ancho - 16.0, 12, Tema.TINTA)
+	draw_string(f, caja.position + Vector2(10, 17), tr(nombre), HORIZONTAL_ALIGNMENT_LEFT, ancho - 16.0, 12, Tema.TINTA)
 	var x := caja.position.x + 10.0
 	for lid in _estacion["l"]:
 		var col := UrbanoBase.color_linea(String(lid))
 		draw_circle(Vector2(x + 9.0, caja.position.y + 31.0), 9.0, col)
-		draw_string(f, Vector2(x + 1.0, caja.position.y + 35.0), UrbanoBase.nombre_corto(String(lid)), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, UrbanoBase.tinta_sobre(String(lid)))
+		draw_string(f, Vector2(x + 1.0, caja.position.y + 35.0), tr(UrbanoBase.nombre_corto(String(lid))), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, UrbanoBase.tinta_sobre(String(lid)))
 		x += 24.0

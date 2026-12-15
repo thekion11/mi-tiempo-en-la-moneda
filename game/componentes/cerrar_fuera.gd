@@ -8,7 +8,7 @@ const VENTANA_MS := 3000  # tiempo para confirmar con el segundo toque
 
 
 ## Conecta el velo (fondo que rodea la tarjeta) para cerrar al tocarlo. `aviso` es el texto de la confirmación.
-static func conectar(velo: Control, cerrar: Callable, pierde: Callable = Callable(), aviso: String = "Toca fuera otra vez para cerrar sin decidir.") -> void:
+static func conectar(velo: Control, cerrar: Callable, pierde: Callable = Callable(), aviso: String = Idioma.t("Toca fuera otra vez para cerrar sin decidir.")) -> void:
 	velo.mouse_filter = Control.MOUSE_FILTER_STOP
 	velo.set_meta("cerrar_fuera", true)
 	velo.gui_input.connect(func(ev: InputEvent) -> void:

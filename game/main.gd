@@ -99,7 +99,7 @@ func _ready() -> void:
 	if not faltan.is_empty():  # instalación dañada: un mensaje claro en vez de un error de script
 		mostrar_error_datos(faltan)
 		return
-	datos = Datos.cargar_todo()
+	datos = Datos.cargar_todo(); IdiomaDatos.al_cargar_datos(datos)  # inglés: títulos de las cartas generadas por plantilla
 	_huella_datos = Datos.huella_rapida(datos)  # una sola vez por arranque, y en disco por versión de datos: calcularla cada vez costaría ~1-2 s en un teléfono modesto
 	geo = Datos.leer_json("res://data/geo/regiones_mapa.json")
 	var g := Gradient.new()
@@ -121,7 +121,7 @@ func _ready() -> void:
 	Metricas.iniciar(self)  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
-		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
+		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
 	mostrar_menu(); ComiteMapa3D.precalentar.call_deferred(self)  # §EV: shaders del Comité 3D mientras se ve el menú
 	SesionApp.al_arrancar.call_deferred(self)  # el SO mató la app en segundo plano: se vuelve a la pantalla en que estaba
@@ -160,7 +160,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 	col.add_theme_constant_override("separation", 14)
 	fondo.add_child(col)
 	col.add_child(Tema.etiqueta("No se pudieron cargar los datos del juego", 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play." % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(tr("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play.") % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
 	var b := Barras.boton_jugar()
 	b.text = "Cerrar el juego"
 	b.pressed.connect(func() -> void: get_tree().quit())
@@ -214,7 +214,7 @@ func _repetir_ultima() -> void:
 	var resp: Array[Dictionary] = []
 	for q in datos["ideologia"]["preguntas"]:
 		resp.append(q["opciones"][1])
-	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, "Movimiento Cívico Austral", "MCA", "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
+	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, tr("Movimiento Cívico Austral"), tr("MCA"), "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
 	GeneradorPartido.aplicar_habilidad(base, String(datos["leyes"]["habilidades"]["defecto"]), String(datos["leyes"]["habilidades"]["colores"][0]), datos["leyes"]["habilidades"])
 	_iniciar_campana(base, true)
 
@@ -269,12 +269,12 @@ func continuar_guardado() -> void:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
-		mostrar_menu("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva.")
+		mostrar_menu(tr("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva."))
 		return
 	if not ValidarGuardado.guardado_valido(g):  # misma huella de datos pero otra forma de las entradas: se descarta igual que un guardado dañado
 		push_warning("Guardado con estructura inválida.")
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
-		mostrar_menu("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva.")
+		mostrar_menu(tr("No se pudo continuar: el guardado estaba dañado o es de otra versión del juego. Empieza una partida nueva."))
 		return
 	var sha := FileAccess.get_sha256(RUTA_GUARDADO)
 	var snap := Instantanea.leer(FileAccess.get_file_as_bytes(RUTA_CACHE)) if FileAccess.file_exists(RUTA_CACHE) else {}
@@ -340,7 +340,7 @@ func guardar() -> void:
 	if motor == null:
 		return
 	if not GuardadoPartida.escribir(motor.estado.exportar_json(_huella_datos), RUTA_GUARDADO, RUTA_RESPALDO):  # se escribe aparte, se comprueba y se renombra
-		_avisar_atras.call_deferred("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo.")
+		_avisar_atras.call_deferred(tr("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo."))
 	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
@@ -382,11 +382,11 @@ func atras() -> void:
 			dia._abrir_panel("mapa")
 		elif Disposicion.escritorio:  # Windows: Esc abre el menú de pausa (PanelPausa) en vez de pedir un segundo Atrás
 			_abrir_pausa(dia)
-		elif _confirmar_atras("Pulsa Atrás otra vez para ir al menú. Tu partida se guarda sola."):
+		elif _confirmar_atras(tr("Pulsa Atrás otra vez para ir al menú. Tu partida se guarda sola.")):
 			guardar()
 			mostrar_menu()
 	elif _pantalla is PantallaMenu:
-		if _confirmar_atras("Pulsa Atrás otra vez para salir del juego."):
+		if _confirmar_atras(tr("Pulsa Atrás otra vez para salir del juego.")):
 			get_tree().quit()
 	elif _pantalla != null:
 		mostrar_menu()

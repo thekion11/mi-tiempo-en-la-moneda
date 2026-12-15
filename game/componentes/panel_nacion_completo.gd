@@ -41,7 +41,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
-	var migas := Migas.crear([["nacion", "Nación"]])  # #17: «Nación › Continente › Perú»
+	var migas := Migas.crear([["nacion", Idioma.t("Nación")]])  # #17: «Nación › Continente › Perú»
 	vn.set_meta("migas", migas)
 	var mm := MarginContainer.new()
 	mm.add_theme_constant_override("margin_left", 16)
@@ -118,7 +118,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var con_fichas := fichas.visible
 	cont.poner_fichas(fichas)  # dentro del mapa: el selector conserva sus 7 hijos
 	if con_fichas:
-		info.text += " Arrastra una carta exterior sobre un país para jugarla ahí."
+		info.text += Idioma.t(" Arrastra una carta exterior sobre un país para jugarla ahí.")
 	cont.acepta_cartas = true
 	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
@@ -171,7 +171,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	if vista_inicial > 0 and vista_inicial < botones.size() and (botones[vista_inicial] as Control).visible:
 		mostrar.call(vista_inicial)
 	else:
-		Migas.avisar(caja, "nacion", [["chile", "Chile"]])
+		Migas.avisar(caja, "nacion", [["chile", Idioma.t("Chile")]])
 	return caja
 
 
@@ -195,11 +195,11 @@ static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: Map
 		cont.relaciones[iso] = motor.eventos.relacion_exterior(iso, float(vec["paises"].get(iso, {}).get("relacion", 50.0)))
 		var g: Array = motor.eventos.gestiones_exteriores().get(iso, [])
 		if not g.is_empty():
-			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+			cont.pines[iso] = Idioma.t("%s (semana %d)") % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.queue_redraw()
 		fichas.pintar(motor)
 		cont.margen_sup = 50.0 if fichas.visible else 0.0
-		info.text = "Jugaste la carta sobre %s: relación %d/100." % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
+		info.text = Idioma.t("Jugaste la carta sobre %s: relación %d/100.") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
 		al_cambiar.call(info.text)
 	else:
 		info.text = Razones.texto(r)

@@ -32,12 +32,12 @@ static func pista(est: EstadoSimulacion) -> String:
 			break
 		sin_cartas += 1
 	if sin_cartas == SEMANAS_SIN_CARTAS:
-		return "Llevas %d semanas sin jugar cartas: deslízalas hacia arriba para gobernar; lo que no gastes se guarda solo hasta el tope." % SEMANAS_SIN_CARTAS
+		return Idioma.t("Llevas %d semanas sin jugar cartas: deslízalas hacia arriba para gobernar; lo que no gastes se guarda solo hasta el tope.") % SEMANAS_SIN_CARTAS
 	var cayendo := 0
 	for i in range(s.size() - 1, 0, -1):
 		if float(s[i]["aprobacion"]) >= float(s[i - 1]["aprobacion"]):
 			break
 		cayendo += 1
 	if cayendo == SEMANAS_CAYENDO and est.etapa == "gobierno":
-		return "Tu aprobación cae hace %d semanas: prueba con cartas regionales donde estás más bajo." % SEMANAS_CAYENDO
+		return Idioma.t("Tu aprobación cae hace %d semanas: prueba con cartas regionales donde estás más bajo.") % SEMANAS_CAYENDO
 	return ""

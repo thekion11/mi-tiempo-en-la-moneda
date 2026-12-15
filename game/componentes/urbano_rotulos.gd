@@ -59,7 +59,7 @@ static func etiquetas(ci: CanvasItem, tam: Vector2, margen: Vector2, zoom: float
 				ci.draw_circle(p, 3.0, Tema.ROJO)
 			var o := Vector2(p.x + desp.x, p.y + desp.y + 3.5)
 			ci.draw_string_outline(f, o, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 4, Color(0.94, 0.92, 0.87, 0.95))
-			ci.draw_string(f, o, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
+			ci.draw_string(f, o, Idioma.t(txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TINTA)
 			colocada = true
 			break
 		if not colocada and bool(k[3]):
@@ -89,7 +89,7 @@ static func fichas(ci: CanvasItem, tam: Vector2, margen: Vector2, zoom: float, p
 			else:  # terminal dentro del mapa: ficha con el número de la línea
 				ci.draw_circle(p, 10.0, Color.WHITE)
 				ci.draw_circle(p, 8.4, l["color"])
-				ci.draw_string(f, p + Vector2(-8, 4.2), UrbanoBase.nombre_corto(l["id"]), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, tinta)
+				ci.draw_string(f, p + Vector2(-8, 4.2), Idioma.t(UrbanoBase.nombre_corto(l["id"])), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, tinta)
 				usados.append(Rect2(p - Vector2(11, 11), Vector2(22, 22)))
 	for pl in UrbanoBase._propias_px(c):
 		var pts2: PackedVector2Array = pl["pts"]
@@ -99,6 +99,6 @@ static func fichas(ci: CanvasItem, tam: Vector2, margen: Vector2, zoom: float, p
 				continue
 			ci.draw_circle(p2, 10.0, Color.WHITE)
 			ci.draw_circle(p2, 8.4, UrbanoBase.COLOR_PROPIA)
-			ci.draw_string(f, p2 + Vector2(-8, 4.2), String(pl["id"]), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, Color.WHITE)
+			ci.draw_string(f, p2 + Vector2(-8, 4.2), Idioma.t(String(pl["id"])), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, Color.WHITE)
 			usados.append(Rect2(p2 - Vector2(11, 11), Vector2(22, 22)))
 	return usados

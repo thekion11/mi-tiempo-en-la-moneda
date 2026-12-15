@@ -25,8 +25,8 @@ const RAZONES := {
 
 static func _yo(motor: MotorTurno, texto: String, emocion: String = "") -> Dictionary:
 	var n := Animo.nombre_jugador()
-	var l := {"quien": n if n != "" else "Tú", "id": "jugador", "rol": "presidente" if motor.estado.etapa == "gobierno" else "",
-		"cargo": "Presidencia de la República" if motor.estado.etapa == "gobierno" else "Candidatura presidencial", "texto": texto}
+	var l := {"quien": n if n != "" else Idioma.t("Tú"), "id": "jugador", "rol": "presidente" if motor.estado.etapa == "gobierno" else "",
+		"cargo": Idioma.t("Presidencia de la República") if motor.estado.etapa == "gobierno" else Idioma.t("Candidatura presidencial"), "texto": texto}
 	if emocion != "":
 		l["emocion"] = emocion
 	return l
@@ -69,9 +69,9 @@ static func _sectores_texto(motor: MotorTurno, acc: Dictionary) -> String:
 	neg.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var partes: Array[String] = []
 	if not pos.is_empty():
-		partes.append("Gana: " + ", ".join(pos.slice(0, 2).map(func(x: Array) -> String: return SectoresCadena.nombre(motor, String(x[1])))))
+		partes.append(Idioma.t("Gana: ") + ", ".join(pos.slice(0, 2).map(func(x: Array) -> String: return SectoresCadena.nombre(motor, String(x[1])))))
 	if not neg.is_empty():
-		partes.append("Pierde: " + ", ".join(neg.slice(0, 2).map(func(x: Array) -> String: return SectoresCadena.nombre(motor, String(x[1])))))
+		partes.append(Idioma.t("Pierde: ") + ", ".join(neg.slice(0, 2).map(func(x: Array) -> String: return SectoresCadena.nombre(motor, String(x[1])))))
 	return " · ".join(partes)
 
 
@@ -115,31 +115,31 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 		if motor.mod.debate.pendiente().is_empty():
 			fin.call()
 			return
-		var ops: Array = [{"texto": "Aceptar el debate", "detalle": "Tres rondas en vivo. Lee cada ataque y elige cómo responder.", "accion": func() -> void: debate(d, fin)},
-			{"texto": "Más tarde", "detalle": "Queda pendiente en el Despacho hasta que venza el plazo. Si no vas, es silla vacía.", "abre": false, "accion": func() -> void: pass}]
+		var ops: Array = [{"texto": Idioma.t("Aceptar el debate"), "detalle": Idioma.t("Tres rondas en vivo. Lee cada ataque y elige cómo responder."), "accion": func() -> void: debate(d, fin)},
+			{"texto": Idioma.t("Más tarde"), "detalle": Idioma.t("Queda pendiente en el Despacho hasta que venza el plazo. Si no vas, es silla vacía."), "abre": false, "accion": func() -> void: pass}]
 		if String(ev["debate"]["motivo"]) != "campana":
-			ops.append({"texto": "Rechazar la invitación", "detalle": "Cuesta un poco de aprobación y molesta a la prensa, menos que no llegar.", "abre": false,
+			ops.append({"texto": Idioma.t("Rechazar la invitación"), "detalle": Idioma.t("Cuesta un poco de aprobación y molesta a la prensa, menos que no llegar."), "abre": false,
 				"accion": func() -> void: _rechazar(d)})
-		_paso(d, [_moderadora(motor, String(ev["descripcion"]))], ops, fin)
+		_paso(d, [_moderadora(motor, Idioma.t(String(ev["descripcion"])))], ops, fin)
 		return
-	var ops2: Array = [{"texto": "Preparar el discurso", "detalle": "Eliges tema, tono y cierre con la vocera.", "accion": func() -> void: cadena(d, fin)},
-		{"texto": "Ahora no", "detalle": "La oferta sigue unos días: está en el Despacho.", "abre": false, "accion": func() -> void: pass}]
-	_paso(d, [_vocera(String(ev["descripcion"]))], ops2, fin)
+	var ops2: Array = [{"texto": Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
+		{"texto": Idioma.t("Ahora no"), "detalle": Idioma.t("La oferta sigue unos días: está en el Despacho."), "abre": false, "accion": func() -> void: pass}]
+	_paso(d, [_vocera(Idioma.t(String(ev["descripcion"])))], ops2, fin)
 
 
 static func estado_corto(motor: MotorTurno) -> String:
 	## Línea de estado para la carta del Despacho.
 	if not motor.mod.debate.pendiente().is_empty():
-		return "Tienes un debate pendiente con %s." % AgendasElenco.nombre_corto(String(motor.mod.debate.rival()["nombre"]))
+		return Idioma.t("Tienes un debate pendiente con %s.") % AgendasElenco.nombre_corto(String(motor.mod.debate.rival()["nombre"]))
 	var v := motor.mod.cadena.verificar()
 	if bool(v["ok"]):
-		return "El país espera tu mensaje: la cadena es gratis." if bool(v["gratis"]) else "Puedes pedir una cadena nacional (%s de capital)." % Tema.dec(float(v["costo"]), 0)
+		return Idioma.t("El país espera tu mensaje: la cadena es gratis.") if bool(v["gratis"]) else Idioma.t("Puedes pedir una cadena nacional (%s de capital).") % Tema.dec(float(v["costo"]), 0)
 	return razon(v)
 
 
 static func razon(v: Dictionary) -> String:
 	## Texto de una razón de CadenaNacional.verificar.
-	var t := String(RAZONES.get(String(v.get("razon", "")), "Ahora no se puede."))
+	var t := String(RAZONES.get(String(v.get("razon", "")), Idioma.t("Ahora no se puede.")))
 	return t % int(v["semanas"]) if t.contains("%d") else t
 
 
@@ -153,10 +153,10 @@ static func opciones_despacho(d: PantallaDia) -> Array:
 	var motor := d.motor
 	var ops: Array = []
 	if not motor.mod.debate.pendiente().is_empty():
-		ops.append({"texto": "Ir al debate", "detalle": estado_corto(motor), "accion": func() -> void: debate(d, Callable())})
+		ops.append({"texto": Idioma.t("Ir al debate"), "detalle": estado_corto(motor), "accion": func() -> void: debate(d, Callable())})
 	if motor.estado.etapa == "gobierno":
 		var v := motor.mod.cadena.verificar()
-		ops.append({"texto": "Pedir cadena nacional" if bool(v["ok"]) else "Cadena nacional", "detalle": ("Sin costo: el país espera que hables." if bool(v.get("gratis", false)) else "Cuesta %s de capital y luego hay que esperar %d semanas." % [Tema.dec(float(v.get("costo", 0.0)), 0), int(motor.catalogo_leyes["cadena_debates"]["cadena"]["semanas_espera"])]) if bool(v["ok"]) else razon(v),
+		ops.append({"texto": Idioma.t("Pedir cadena nacional") if bool(v["ok"]) else Idioma.t("Cadena nacional"), "detalle": (Idioma.t("Sin costo: el país espera que hables.") if bool(v.get("gratis", false)) else Idioma.t("Cuesta %s de capital y luego hay que esperar %d semanas.") % [Tema.dec(float(v.get("costo", 0.0)), 0), int(motor.catalogo_leyes["cadena_debates"]["cadena"]["semanas_espera"])]) if bool(v["ok"]) else razon(v),
 			"accion": func() -> void:
 				if bool(motor.mod.cadena.verificar()["ok"]):
 					cadena(d, Callable())
@@ -179,10 +179,10 @@ static func cadena(d: PantallaDia, fin: Callable) -> void:
 	for t in motor.mod.cadena.temas():
 		var tid := String(t["id"])
 		var vi := motor.mod.cadena.vista(tid, String(t["afines"][0]), "breve")
-		ops.append({"texto": String(t["texto"]), "detalle": "%s Con el tono justo, aprobación %s." % [String(t["detalle"]), _signo(float(vi["aprob"]))],
+		ops.append({"texto": String(t["texto"]), "detalle": Idioma.t("%s Con el tono justo, aprobación %s.") % [String(t["detalle"]), _signo(float(vi["aprob"]))],
 			"accion": func() -> void: _tono(d, tid, fin)})
-	var costo := "Esta vez no gasta capital." if bool(v["gratis"]) else "Te costará %s de capital." % Tema.dec(float(v["costo"]), 0)
-	_paso(d, [_vocera("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?" % costo)], ops, fin)
+	var costo := Idioma.t("Esta vez no gasta capital.") if bool(v["gratis"]) else Idioma.t("Te costará %s de capital.") % Tema.dec(float(v["costo"]), 0)
+	_paso(d, [_vocera(Idioma.t("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?") % costo)], ops, fin)
 
 
 static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
@@ -193,10 +193,10 @@ static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
 	for to in motor.catalogo_leyes["cadena_debates"]["cadena"]["tonos"]:
 		var tid := String(to["id"])
 		var vi := motor.mod.cadena.vista(tema_id, tid, "breve")
-		var extra := " Va con el tema." if afines.has(tid) else ""
-		ops.append({"texto": String(to["texto"]), "detalle": "%s%s Aprobación %s, %d %% de riesgo. %s" % [String(to["detalle"]), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
+		var extra := Idioma.t(" Va con el tema.") if afines.has(tid) else ""
+		ops.append({"texto": String(to["texto"]), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo. %s") % [String(to["detalle"]), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
 			"accion": func() -> void: _cierre(d, tema_id, tid, fin)})
-	_paso(d, [_vocera("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto.")], ops, fin)
+	_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin)
 
 
 static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Callable) -> void:
@@ -206,9 +206,9 @@ static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Calla
 	for ci in motor.catalogo_leyes["cadena_debates"]["cadena"]["cierres"]:
 		var cid := String(ci["id"])
 		var vi := motor.mod.cadena.vista(tema_id, tono_id, cid)
-		ops.append({"texto": String(ci["texto"]), "detalle": "%s Total: aprobación %s, %d %% de riesgo." % [String(ci["detalle"]), _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
+		ops.append({"texto": String(ci["texto"]), "detalle": Idioma.t("%s Total: aprobación %s, %d %% de riesgo.") % [String(ci["detalle"]), _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
 			"accion": func() -> void: _emitir(d, tema_id, tono_id, cid, fin)})
-	_paso(d, [_vocera("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros.")], ops, fin)
+	_paso(d, [_vocera(Idioma.t("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros."))], ops, fin)
 
 
 static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id: String, fin: Callable) -> void:
@@ -221,9 +221,9 @@ static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id:
 			fin.call()
 		return
 	Feedback.sonar("multitud" if not bool(r["salio_mal"]) else "error")
-	var lineas: Array = [_yo(motor, String(APERTURAS.get(tono_id, "%s")) % String(t["texto"]).to_lower(), "contento" if tono_id != "combativo" else "molesto")]
+	var lineas: Array = [_yo(motor, Idioma.t(String(APERTURAS.get(tono_id, "%s"))) % String(t["texto"]).to_lower(), "contento" if tono_id != "combativo" else "molesto")]
 	for re in r["reacciones"]:
-		lineas.append(_del_elenco(motor, String(re["id"]), String(re["texto"]), String(re["emocion"])))
+		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	lineas.append(_vocera(resumen_cadena(motor, r)))
 	_paso(d, lineas, [], func() -> void:
 		_hecho(d, resumen_cadena(motor, r))
@@ -236,12 +236,12 @@ static func resumen_cadena(_motor: MotorTurno, r: Dictionary) -> String:
 	var mejor: Array[String] = []
 	var peor: Array[String] = []
 	for c in r["cambios"]:
-		(mejor if float(c["delta"]) > 0.0 else peor).append(String(c["nombre"]))
-	var txt := "%s aprobación %s." % ["Salió mal:" if bool(r["salio_mal"]) else "Salió bien:", _signo(float(r["delta"]))]
+		(mejor if float(c["delta"]) > 0.0 else peor).append(Idioma.t(String(c["nombre"])))
+	var txt := Idioma.t("%s aprobación %s.") % [Idioma.t("Salió mal:") if bool(r["salio_mal"]) else Idioma.t("Salió bien:"), _signo(float(r["delta"]))]
 	if not mejor.is_empty():
-		txt += " Mejoró con %s" % ", ".join(mejor.slice(0, 3))
+		txt += Idioma.t(" Mejoró con %s") % ", ".join(mejor.slice(0, 3))
 	if not peor.is_empty():
-		txt += ("; empeoró con %s" if not mejor.is_empty() else " Empeoró con %s") % ", ".join(peor.slice(0, 3))
+		txt += (Idioma.t("; empeoró con %s") if not mejor.is_empty() else Idioma.t(" Empeoró con %s")) % ", ".join(peor.slice(0, 3))
 	return txt + ("." if not mejor.is_empty() or not peor.is_empty() else "")
 
 
@@ -260,16 +260,16 @@ static func debate(d: PantallaDia, fin: Callable) -> void:
 		if fin.is_valid():
 			fin.call()
 		return
-	var lineas: Array = [_moderadora(motor, "Ronda %d de %d, %s. %s" % [int(r["ronda"]), int(r["rondas"]), String(r["titulo"]).to_lower(), String(r["pregunta"])]),
+	var lineas: Array = [_moderadora(motor, Idioma.t("Ronda %d de %d, %s. %s") % [int(r["ronda"]), int(r["rondas"]), Idioma.t(String(r["titulo"])).to_lower(), String(r["pregunta"])]),
 		_rival_linea(motor, String(r["ataque"]), "molesto")]
 	if String(r["pista"]) != "":
 		lineas.append(_del_elenco(motor, String(motor.catalogo_leyes["cadena_debates"]["debate"]["asesor_pista"]), String(r["pista"]), "preocupado"))
 	var ops: Array = []
 	for o in r["opciones"]:
 		var op: Dictionary = o
-		ops.append({"texto": String(op["texto"]), "detalle": "«%s»" % String(op["respuesta"]), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
+		ops.append({"texto": Idioma.t(String(op["texto"])), "detalle": "«%s»" % String(op["respuesta"]), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
 			"accion": func() -> void: _responder(d, String(op["tono"]), String(op["respuesta"]), fin)})
-	var escena := _escena(d, "Debate televisado", int(r["ronda"]), int(r["rondas"]))  # antes de la charla: queda detrás del velo
+	var escena := _escena(d, Idioma.t("Debate televisado"), int(r["ronda"]), int(r["rondas"]))  # antes de la charla: queda detrás del velo
 	_paso(d, lineas, ops, fin).cerrado.connect(escena.queue_free)
 
 
@@ -284,9 +284,9 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 	Feedback.sonar("decision")
 	var ver := String(x["veredicto"])
 	var lineas: Array = [_yo(motor, respuesta, "contento" if ver == "bien" else ("preocupado" if ver == "mal" else "neutral")), _moderadora(motor, String(reac[ver]))]
-	var escena := _escena(d, "Debate televisado", int(x["ronda"]), int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"]))
+	var escena := _escena(d, Idioma.t("Debate televisado"), int(x["ronda"]), int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"]))
 	if not bool(x["fin"]):
-		_paso(d, lineas, [{"texto": "Siguiente ronda", "detalle": "La moderadora pasa al tema siguiente.", "accion": func() -> void: debate(d, fin)}], fin).cerrado.connect(escena.queue_free)
+		_paso(d, lineas, [{"texto": Idioma.t("Siguiente ronda"), "detalle": Idioma.t("La moderadora pasa al tema siguiente."), "accion": func() -> void: debate(d, fin)}], fin).cerrado.connect(escena.queue_free)
 		return
 	var res: Dictionary = x["resultado"]
 	Feedback.sonar("exito" if String(res["resultado"]) == "ganado" else ("error" if String(res["resultado"]) == "perdido" else "decision"))
@@ -298,7 +298,7 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		if txt != "":
 			lineas.append(_rival_linea(motor, txt, "molesto" if bajo else "neutral", riv))
 	for re in res["reacciones"]:
-		lineas.append(_del_elenco(motor, String(re["id"]), String(re["texto"]), String(re["emocion"])))
+		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	var resumen := resumen_debate(motor, res)
 	lineas.append(_moderadora(motor, resumen))
 	_paso(d, lineas, [], func() -> void:
@@ -311,10 +311,10 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 static func resumen_debate(motor: MotorTurno, res: Dictionary) -> String:
 	## «Ganaste el debate: aprobación +1,8. Mejoró con Prensa y Tu partido; empeoró con Oposición.»
 	var r := {"salio_mal": false, "delta": res["delta"], "cambios": res["cambios"]}
-	return resumen_cadena(motor, r).replace("Salió bien:", String(res["texto"]) + ":")
+	return resumen_cadena(motor, r).replace("Salió bien:", Idioma.t(String(res["texto"])) + ":")
 
 
 static func _rechazar(d: PantallaDia) -> void:
 	var x := d.motor.mod.debate.rechazar()
 	if bool(x.get("ok", false)):
-		_hecho(d, "Rechazaste el debate: aprobación %s y la prensa lo anota." % _signo(float(x["delta"])))
+		_hecho(d, Idioma.t("Rechazaste el debate: aprobación %s y la prensa lo anota.") % _signo(float(x["delta"])))

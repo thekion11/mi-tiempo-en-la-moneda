@@ -105,7 +105,7 @@ static func texto_nuevos(nuevos: Dictionary, titulo_final: String) -> String:
 	## «Nuevo en tu colección: final «…» y 2 logros» ("" si nada es nuevo).
 	var partes: Array[String] = []
 	if not (nuevos["finales"] as Array).is_empty():
-		partes.append("final «%s»" % titulo_final)
+		partes.append(Idioma.t("final «%s»") % titulo_final)
 	if not (nuevos["logros"] as Array).is_empty():
 		partes.append(Tema.cuantos((nuevos["logros"] as Array).size(), "logro", "logros"))
-	return "" if partes.is_empty() else "Nuevo en tu colección: " + " y ".join(partes)
+	return "" if partes.is_empty() else Idioma.t("Nuevo en tu colección: ") + Idioma.t(" y ").join(partes)

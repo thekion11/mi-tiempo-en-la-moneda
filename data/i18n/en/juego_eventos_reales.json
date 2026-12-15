@@ -1,0 +1,159 @@
+{
+ "archivo": "juego_eventos_reales.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "evt_real_20250929_037": {
+   "titulo": "Law No. 21.770 is published",
+   "descripcion": "Law No. 21.770 is published: Establishes a Framework Law on Sectoral Authorizations and introduces amendments to…"
+  },
+  "evt_real_20251001_038": {
+   "titulo": "Law No. 21.771 is published",
+   "descripcion": "Law No. 21.771 is published: Adds the Supraterritorial Prosecutor's Office to Law No. 19.640, the constitutional organic law of the…"
+  },
+  "evt_real_20251007_039": {
+   "titulo": "Law No. 21.773 is published",
+   "descripcion": "Law No. 21.773 is published: Amends the Constitution regarding the voting rights of foreign nationals…"
+  },
+  "evt_real_20251007_040": {
+   "titulo": "Constitutional reform law No. 21.773 is published…",
+   "descripcion": "Constitutional reform law No. 21.773 is published (it appears in the notes to the official text of the Constitution)."
+  },
+  "evt_real_20251017_041": {
+   "titulo": "Law No. 21.769 is published",
+   "descripcion": "Law No. 21.769 is published: Creates the Government Internal Audit Service (bulletin 16316-05)."
+  },
+  "evt_real_20251030_042": {
+   "titulo": "Law No. 21.776 is published",
+   "descripcion": "Law No. 21.776 is published: Recognizes the work of household waste collectors and establishes…"
+  },
+  "evt_real_20260313_062": {
+   "titulo": "Law No. 21.808 is published",
+   "descripcion": "Law No. 21.808 is published: Creates a new unified employment subsidy system (bulletin 17641-13)."
+  },
+  "evt_real_20260326_064": {
+   "titulo": "Law No. 21.811 is published",
+   "descripcion": "Law No. 21.811 is published: Adopts temporary measures to contain the price of household kerosene in the context…"
+  },
+  "evt_real_20260401_065": {
+   "titulo": "Law No. 21.809 is published",
+   "descripcion": "Law No. 21.809 is published: Sets rules on coexistence, good treatment and well-being of school staff, with…"
+  },
+  "evt_real_20260401_066": {
+   "titulo": "Law No. 21.812 is published",
+   "descripcion": "Law No. 21.812 is published: Amends several laws to strengthen the Public Prosecutor's Office…"
+  },
+  "evt_real_20260416_067": {
+   "titulo": "Law No. 21.810 is published",
+   "descripcion": "Law No. 21.810 is published: Amends the Constitution to include Gendarmería de Chile, the prison service, within the Forces…"
+  },
+  "evt_real_20260525_070": {
+   "titulo": "Law No. 21.819 is published",
+   "descripcion": "Law No. 21.819 is published: Amends Law No. 21.040 and other laws, strengthening school management and…"
+  },
+  "evt_real_20260528_071": {
+   "titulo": "Law No. 21.825 is published",
+   "descripcion": "Law No. 21.825 is published: Amends Law No. 21.659 on private security to extend the deadline for submitting…"
+  },
+  "evt_real_20260602_072": {
+   "titulo": "Law No. 21.816 is published",
+   "descripcion": "Law No. 21.816 is published: Establishes measures and new mechanisms to tackle fare evasion on…"
+  },
+  "evt_real_20260605_073": {
+   "titulo": "Law No. 21.823 is published",
+   "descripcion": "Law No. 21.823 is published: Establishes, for Gendarmería de Chile staff, the obligation to carry out…"
+  },
+  "evt_real_20260617_074": {
+   "titulo": "Law No. 21.815 is published",
+   "descripcion": "Law No. 21.815 is published: Recognizes and strengthens street markets (ferias libres) as a pillar of food supply and development…"
+  },
+  "evt_real_20260617_075": {
+   "titulo": "Law No. 21.818 is published",
+   "descripcion": "Law No. 21.818 is published: Replaces Article 5 bis of Decree Law No. 3.500 of 1980 (bulletin 17724-34)."
+  },
+  "evt_real_20260622_076": {
+   "titulo": "Law No. 21.830 is published",
+   "descripcion": "Law No. 21.830 is published: Adjusts the monthly minimum wage, as well as the family allowance and…"
+  },
+  "evt_real_20260710_077": {
+   "titulo": "Law No. 21.831 is published",
+   "descripcion": "Law No. 21.831 is published: Authorizes greater central government borrowing during 2026 (bulletin 18296-05)."
+  },
+  "evt_real_20260731_078": {
+   "titulo": "Law No. 21.833 is published",
+   "descripcion": "Law No. 21.833 is published: Electricity rate protection law (bulletin 18384-08)."
+  },
+  "evt_real_20260812_079": {
+   "titulo": "Law No. 21.827 is published",
+   "descripcion": "Law No. 21.827 is published: Establishes safety, order and respect measures for the school community (bulletin…"
+  },
+  "evt_real_20260814_080": {
+   "titulo": "Law No. 21.835 is published",
+   "descripcion": "Law No. 21.835 is published: Amends Law No. 21.805, which recognizes the right to care and creates the National System…"
+  },
+  "evt_real_20260817_081": {
+   "titulo": "Law No. 21.836 is published",
+   "descripcion": "Law No. 21.836 is published: Extends the term and coverage of Law No. 21.748 and amends the rules it indicates…"
+  },
+  "evt_real_20260820_082": {
+   "titulo": "Law No. 21.834 is published",
+   "descripcion": "Law No. 21.834 is published: Broadens the penalty set out in Article 304 bis of the Penal Code, to strengthen…"
+  },
+  "evt_real_20260904_083": {
+   "titulo": "Law No. 21.840 is published",
+   "descripcion": "Law No. 21.840 is published: Grants an extraordinary child support bonus (bulletin 18401-31)."
+  },
+  "evt_real_20260914_084": {
+   "titulo": "Law No. 21.839 is published",
+   "descripcion": "Law No. 21.839 is published: Creates a new Labor Court in Santiago and strengthens the courts…"
+  },
+  "evt_real_20260917_085": {
+   "titulo": "Law No. 21.838 is published",
+   "descripcion": "Law No. 21.838 is published: Sets rules on technology and knowledge transfer (bulletin 16686-19)."
+  },
+  "evt_real_20260923_086": {
+   "titulo": "Law No. 21.842 is published",
+   "descripcion": "Law No. 21.842 is published: Amends Law No. 21.442, which approves the New Condominium Property Law, in order to…"
+  },
+  "evt_real_20261009_087": {
+   "titulo": "Law No. 21.841 is published",
+   "descripcion": "Law No. 21.841 is published: Extends the deadline set in the second transitory article of Law No. 21.435, which…"
+  },
+  "evt_real_20261009_088": {
+   "titulo": "Law No. 21.841 is published",
+   "descripcion": "Law No. 21.841 is published: Extends the deadline for regularizing and registering water use rights…"
+  },
+  "evt_real_20261017_090": {
+   "titulo": "Law No. 21.848 is published",
+   "descripcion": "Law No. 21.848 is published: Extends the bonuses established in Law No. 21.811, grants a bonus to…"
+  },
+  "evt_real_20261017_091": {
+   "titulo": "Law No. 21.850 is published",
+   "descripcion": "Law No. 21.850 is published: For national reconstruction and economic and social development (bulletin 18216-05)."
+  },
+  "evt_real_20261105_092": {
+   "titulo": "Law No. 21.846 is published",
+   "descripcion": "Law No. 21.846 is published: Establishes National Teletón Day and National Family Gathering Day (bulletin…"
+  },
+  "evt_real_20261105_093": {
+   "titulo": "Law No. 21.853 is published",
+   "descripcion": "Law No. 21.853 is published: Amends the Mining Code and Laws 21.420 and 21.649 regarding the protection of…"
+  },
+  "evt_real_20261109_094": {
+   "titulo": "Law No. 21.847 is published",
+   "descripcion": "Law No. 21.847 is published: Amends Law No. 21.368 in order to postpone the entry into force of its…"
+  },
+  "evt_real_20261113_095": {
+   "titulo": "Law No. 21.854 is published",
+   "descripcion": "Law No. 21.854 is published: Amends Law No. 21.780, which creates the National Access to Justice Service and the…"
+  },
+  "evt_real_20261117_096": {
+   "titulo": "Law No. 21.857 is published",
+   "descripcion": "Law No. 21.857 is published: Establishes measures to contain rises in the price of automotive gasoline and…"
+  },
+  "evt_real_20261123_097": {
+   "titulo": "Law No. 21.855 is published",
+   "descripcion": "Law No. 21.855 is published: Amends Law No. 21.719, which regulates the protection and processing of personal data…"
+  }
+ }
+}

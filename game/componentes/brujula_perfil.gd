@@ -58,10 +58,10 @@ func _draw() -> void:
 	draw_line(Vector2(c.x, r.position.y), Vector2(c.x, r.end.y), Color(1, 1, 1, 0.25), 1.0)
 	var f := Tema.fuente_texto(600)
 	var fs := 10
-	draw_string(f, Vector2(r.position.x - 56.0, c.y + 4.0), "Estado", HORIZONTAL_ALIGNMENT_RIGHT, 50.0, fs, Tema.TEXTO_SUAVE)
-	draw_string(f, Vector2(r.end.x + 6.0, c.y + 4.0), "Mercado", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Tema.TEXTO_SUAVE)
-	draw_string(f, Vector2(c.x - 70.0, r.position.y - 0.0 + 12.0), "Vía institucional", HORIZONTAL_ALIGNMENT_CENTER, 140.0, fs, Tema.TEXTO_SUAVE)
-	draw_string(f, Vector2(c.x - 70.0, r.end.y - 4.0), "Movilización", HORIZONTAL_ALIGNMENT_CENTER, 140.0, fs, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(r.position.x - 56.0, c.y + 4.0), tr("Estado"), HORIZONTAL_ALIGNMENT_RIGHT, 50.0, fs, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(r.end.x + 6.0, c.y + 4.0), tr("Mercado"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(c.x - 70.0, r.position.y - 0.0 + 12.0), tr("Vía institucional"), HORIZONTAL_ALIGNMENT_CENTER, 140.0, fs, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(c.x - 70.0, r.end.y - 4.0), tr("Movilización"), HORIZONTAL_ALIGNMENT_CENTER, 140.0, fs, Tema.TEXTO_SUAVE)
 	if not vacio:
 		var p0 := _a_px(r, desde)
 		var p1 := _a_px(r, desde.lerp(hasta, _t))
@@ -69,5 +69,5 @@ func _draw() -> void:
 		draw_circle(p1, 9.0, Color(Tema.ORO, 0.25))
 		draw_circle(p1, 5.5, Tema.ORO)
 		draw_arc(p1, 5.5, 0.0, TAU, 20, Tema.OCEANO, 1.5, true)
-	var leyenda := "Cada respuesta mueve tu punto. Tu perfil es la zona dorada." if not vacio else "Responde y verás dónde queda tu partido en estos dos ejes."
-	draw_string(Tema.fuente_texto(500), Vector2(0.0, size.y - 8.0), leyenda, HORIZONTAL_ALIGNMENT_CENTER, size.x, 11, Tema.TEXTO_SUAVE)
+	var leyenda := tr("Cada respuesta mueve tu punto. Tu perfil es la zona dorada.") if not vacio else tr("Responde y verás dónde queda tu partido en estos dos ejes.")
+	draw_string(Tema.fuente_texto(500), Vector2(0.0, size.y - 8.0), tr(leyenda), HORIZONTAL_ALIGNMENT_CENTER, size.x, 11, Tema.TEXTO_SUAVE)

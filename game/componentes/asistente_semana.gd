@@ -31,13 +31,13 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	var ops: Array = []
 	for p in Pendientes.lista(motor).slice(0, 2):
 		var pe := String(p["pestana"])
-		ops.append({"texto": "Ir: " + String(p["texto"]), "detalle": "Lo dejaste pendiente esta semana.", "accion": func() -> void:
+		ops.append({"texto": Idioma.t("Ir: ") + Idioma.t(String(p["texto"])), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
 			if pe == "nacion":
 				Despacho.ir_nacion(d, 2)
 			else:
 				d._abrir_panel(pe)})
-	ops.append({"texto": "Hablar con el equipo", "detalle": "Despacho: cada área te dice lo suyo y te lleva a su menú.", "accion": func() -> void: Despacho.abrir(d)})
-	ops.append({"texto": "A trabajar", "detalle": "Cierra el resumen y vuelve al mapa.", "accion": func() -> void: pass})
+	ops.append({"texto": Idioma.t("Hablar con el equipo"), "detalle": Idioma.t("Despacho: cada área te dice lo suyo y te lleva a su menú."), "accion": func() -> void: Despacho.abrir(d)})
+	ops.append({"texto": Idioma.t("A trabajar"), "detalle": Idioma.t("Cierra el resumen y vuelve al mapa."), "accion": func() -> void: pass})
 	return DialogoPersonaje.abrir(d._capa, lineas(motor), ops)
 
 
@@ -60,8 +60,8 @@ static func lineas(motor: MotorTurno) -> Array:
 	if not pend.is_empty():
 		var t: Array[String] = []
 		for p in pend.slice(0, 3):
-			t.append(String(p["texto"]))
-		out.append(Elenco.linea("asistente", "Te queda por hacer: %s." % ", ".join(t)))
+			t.append(Idioma.t(String(p["texto"])))
+		out.append(Elenco.linea("asistente", Idioma.t("Te queda por hacer: %s.") % ", ".join(t)))
 	out.append_array(Hitos.linea_asistente(motor))  # #37: «Próximo hito: faltan N semanas para…»
 	var hecho := carta_por_hecho(motor)
 	if hecho != "":
@@ -78,7 +78,7 @@ static func lineas(motor: MotorTurno) -> Array:
 			out.append(Elenco.linea("hacienda", fondo, Despacho.nombre_ministro(motor, "hacienda")))
 		var cola: Array[String] = motor.mod.cola_empresas.ultimos
 		if not cola.is_empty():
-			out.append(Elenco.linea("empresas", "De la cola de empresas: %s" % " ".join(cola.slice(0, 2))))
+			out.append(Elenco.linea("empresas", Idioma.t("De la cola de empresas: %s") % " ".join(cola.slice(0, 2))))
 	return out.slice(0, MAX_LINEAS)
 
 
@@ -101,16 +101,16 @@ static func consecuencias(motor: MotorTurno) -> String:
 	for f in motor.motivos_semana():
 		var causa := String(f["causa"])
 		if causa.begins_with("carta") or causa.contains("ley") or causa.contains("subsidio"):
-			partes.append("%s %s por %s" % [CartaUI._nombre_ind(String(f["ind"])).to_lower(), Tema.dec_signo(float(f["delta"])), causa])
+			partes.append(Idioma.t("%s %s por %s") % [CartaUI._nombre_ind(String(f["ind"])).to_lower(), Tema.dec_signo(float(f["delta"])), causa])
 	var rec: float = motor.economia.recaudacion_semanal() if e.etapa == "gobierno" else 0.0
 	if rec > 0.0:
-		partes.append("tus leyes de recaudación suman %s a la caja cada semana" % Tema.dec_signo(rec, 2))
+		partes.append(Idioma.t("tus leyes de recaudación suman %s a la caja cada semana") % Tema.dec_signo(rec, 2))
 	var prox := proximo_efecto(motor)
 	if prox != "":
 		partes.append(prox)
 	if partes.is_empty():
 		return ""
-	return "Lo que hicieron tus decisiones: %s." % "; ".join(partes.slice(0, 3))
+	return Idioma.t("Lo que hicieron tus decisiones: %s.") % "; ".join(partes.slice(0, 3))
 
 
 static func proximo_efecto(motor: MotorTurno) -> String:
@@ -124,7 +124,7 @@ static func proximo_efecto(motor: MotorTurno) -> String:
 		return ""
 	var c: Dictionary = motor._cartas_por_id.get(String(mejor["origen"]), {})
 	var faltan := maxi(0, int(mejor["semana"]) - ahora)
-	return "en %s llega el efecto de «%s»" % [Tema.cuantos(faltan, "semana", "semanas"), String(c.get("titulo", mejor["origen"]))]
+	return Idioma.t("en %s llega el efecto de «%s»") % [Tema.cuantos(faltan, "semana", "semanas"), String(c.get("titulo", mejor["origen"]))]
 
 
 static func fondo_semana(motor: MotorTurno) -> String:
@@ -133,9 +133,9 @@ static func fondo_semana(motor: MotorTurno) -> String:
 	if not bool(f.get("activo", false)):
 		return ""
 	if float(f["ultimo_rescate"]) > 0.0:
-		return "El FEES repuso %s a la caja para sacarla de la crisis. Le quedan %s." % [Tema.dec(float(f["ultimo_rescate"]), 1), Tema.dec(float(f["monto"]), 1)]
+		return Idioma.t("El FEES repuso %s a la caja para sacarla de la crisis. Le quedan %s.") % [Tema.dec(float(f["ultimo_rescate"]), 1), Tema.dec(float(f["monto"]), 1)]
 	if float(f["ultimo_deposito"]) > 0.0:
-		return "La caja llegó al máximo: guardamos %s de superávit en el FEES, que ya tiene %s y rinde cada semana." % [Tema.dec(float(f["ultimo_deposito"]), 1), Tema.dec(float(f["monto"]), 1)]
+		return Idioma.t("La caja llegó al máximo: guardamos %s de superávit en el FEES, que ya tiene %s y rinde cada semana.") % [Tema.dec(float(f["ultimo_deposito"]), 1), Tema.dec(float(f["monto"]), 1)]
 	return ""
 
 
@@ -144,10 +144,10 @@ static func sin_caja(motor: MotorTurno) -> String:
 	var f := motor.mod.fondo.resumen()
 	var opciones: Array[String] = []
 	if float(f.get("monto", 0.0)) > 0.0:
-		opciones.append("el FEES repone la caja solo si baja de %s" % Tema.dec(float(f["rescate_bajo"]), 0))
-	opciones.append("subir un impuesto en Hacienda")
-	opciones.append("retirar más utilidades de las empresas del Estado")
-	opciones.append("recortar un subsidio flexible")
+		opciones.append(Idioma.t("el FEES repone la caja solo si baja de %s") % Tema.dec(float(f["rescate_bajo"]), 0))
+	opciones.append(Idioma.t("subir un impuesto en Hacienda"))
+	opciones.append(Idioma.t("retirar más utilidades de las empresas del Estado"))
+	opciones.append(Idioma.t("recortar un subsidio flexible"))
 	var sc: Dictionary = motor.catalogo_leyes["mano"].get("sin_caja", {})
-	var menos := " Mientras tanto te llegarán menos cartas de gasto." if not sc.is_empty() else ""
-	return "No hay plata para gastar. Opciones: %s.%s" % [", ".join(opciones), menos]
+	var menos := Idioma.t(" Mientras tanto te llegarán menos cartas de gasto.") if not sc.is_empty() else ""
+	return Idioma.t("No hay plata para gastar. Opciones: %s.%s") % [", ".join(opciones), menos]

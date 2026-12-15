@@ -21,11 +21,11 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		col.add_child(Tema.etiqueta("El proyecto se presenta cada año desde la semana del 30 de septiembre, con 60 días para que el Congreso lo despache (Art. 67 CPR).", 11, Tema.TEXTO_SUAVE))
 		return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
 	var anio := int(v["anio"])
-	col.add_child(Tema.etiqueta("Ley de Presupuestos %d" % (anio + 1), 15, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Ley de Presupuestos %d") % (anio + 1), 15, Tema.TEXTO, true))
 	if bool(v["presentada"]):
 		var r := lp.registro(anio)
 		var nombre := String(leyes["ley_presupuestos"]["orientaciones"][String(r["orientacion"])]["nombre"])
-		col.add_child(Tema.etiqueta("Orientación %s. %s" % [nombre.to_lower(), "Despachada por el Congreso." if bool(r["aprobada"]) else "El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital."], 12, Tema.ORO))
+		col.add_child(Tema.etiqueta(Idioma.t("Orientación %s. %s") % [nombre.to_lower(), Idioma.t("Despachada por el Congreso.") if bool(r["aprobada"]) else Idioma.t("El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital.")], 12, Tema.ORO))
 		return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
 	var br := Tema.boton("Abrir el reparto por ministerio", Tema.ORO, Tema.TINTA, 14, 48)
 	br.name = "AbrirReparto"
@@ -34,13 +34,13 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	if not motor.mod.debate_lp.actual().is_empty():
 		SeccionDebatePresupuestos.llenar(col, motor, avisar, al_cambio, int(v["semanas_restantes"]))
 		return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)
-	col.add_child(Tema.etiqueta("Elige la orientación del gasto del próximo año y cómo repartirlo por partidas. %s de plazo; si el Congreso la rechaza rige igual, pero cuesta capital." % ("Queda 1 semana" if int(v["semanas_restantes"]) == 1 else "Quedan %d semanas" % int(v["semanas_restantes"])), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Elige la orientación del gasto del próximo año y cómo repartirlo por partidas. %s de plazo; si el Congreso la rechaza rige igual, pero cuesta capital.") % (Idioma.t("Queda 1 semana") if int(v["semanas_restantes"]) == 1 else Idioma.t("Quedan %d semanas") % int(v["semanas_restantes"])), 11, Tema.TEXTO_SUAVE))
 	for o: Dictionary in lp.opciones():
 		var fis := 0.0
 		for ef in o["efectos"]:
 			if String(ef["ind"]) == "fiscal":
 				fis += float(ef["delta"])
-		var detalle := "%s\n%s · aprobación probable %s" % [String(o["texto"]), UnidadFiscal.texto(leyes, fis) if fis != 0.0 else "sin cambio fiscal", Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)]
+		var detalle := Idioma.t("%s\n%s · aprobación probable %s") % [String(o["texto"]), UnidadFiscal.texto(leyes, fis) if fis != 0.0 else Idioma.t("sin cambio fiscal"), Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)]
 		var b := Tema.boton("%s%s\n%s" % ["» " if String(o["id"]) == _elegida else "", String(o["nombre"]), detalle], Tema.PANEL.lightened(0.2 if String(o["id"]) == _elegida else 0.08), Tema.TEXTO, 12, 72)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.name = "Orientacion_" + String(o["id"])
@@ -57,7 +57,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 			var r := motor.mod.debate_lp.decidir("abrir", _elegida, modo)
 			if bool(r.get("ok", false)):
 				_elegida = "neutro"
-			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Proyecto ingresado al Congreso: empieza el debate presupuestario.")
+			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("Proyecto ingresado al Congreso: empieza el debate presupuestario."))
 			al_cambio.call())
 		col.add_child(bm)
 	var bd := Tema.boton("Presentar sin debate (votación inmediata)", Tema.PANEL.lightened(0.04), Tema.TEXTO_SUAVE, 12, 48)
@@ -68,7 +68,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 			avisar.call(Razones.texto(r))
 			return
 		_elegida = "neutro"
-		avisar.call("Ley de Presupuestos %d: %s." % [int(r["anio"]) + 1, "despachada" if bool(r["aprobada"]) else "rechazada, rige la del Ejecutivo con costo de capital"])
+		avisar.call(Idioma.t("Ley de Presupuestos %d: %s.") % [int(r["anio"]) + 1, Idioma.t("despachada") if bool(r["aprobada"]) else Idioma.t("rechazada, rige la del Ejecutivo con costo de capital")])
 		al_cambio.call())
 	col.add_child(bd)
 	col.add_child(FilasUI.nota(UnidadFiscal.rotulo(leyes).capitalize()))

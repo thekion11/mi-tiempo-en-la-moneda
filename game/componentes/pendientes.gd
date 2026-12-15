@@ -11,22 +11,22 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if est.etapa == "gobierno":
 		if est.internos_actual > 0:
-			out.append({"pestana": "gabinete", "texto": "%d %s de la coalición sin usar (se pierden)" % [est.internos_actual, "movimiento interno" if est.internos_actual == 1 else "movimientos internos"]})
+			out.append({"pestana": "gabinete", "texto": Idioma.t("%d %s de la coalición sin usar (se pierden)") % [est.internos_actual, Idioma.t("movimiento interno") if est.internos_actual == 1 else Idioma.t("movimientos internos")]})
 		if not est.propuestas_abiertas.is_empty():
-			out.append({"pestana": "comite", "texto": "%d %s del Comité por aprobar" % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
+			out.append({"pestana": "comite", "texto": Idioma.t("%d %s del Comité por aprobar") % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
 		if investigacion_libre(motor):
-			out.append({"pestana": "gabinete", "texto": "un cupo de investigación libre en Ciencia"})
+			out.append({"pestana": "gabinete", "texto": Idioma.t("un cupo de investigación libre en Ciencia")})
 	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
 		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
 		if sin > 0:
-			out.append({"pestana": "congreso", "texto": "%d %s sin candidaturas inscritas (cierra el 18 de agosto)" % [sin, "región" if sin == 1 else "regiones"]})
+			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (cierra el 18 de agosto)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones")]})
 		if not bool(motor.mod.previa.cuota()["ok"]):
-			out.append({"pestana": "congreso", "texto": "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"})
+			out.append({"pestana": "congreso", "texto": Idioma.t("la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)")})
 		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley
 		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:
-			out.append({"pestana": "gabinete", "texto": "%d nombramientos directos de la ADP (quedan %d semanas)" % [adp.cupos_restantes(), adp.semanas_restantes()]})
+			out.append({"pestana": "gabinete", "texto": Idioma.t("%d nombramientos directos de la ADP (quedan %d semanas)") % [adp.cupos_restantes(), adp.semanas_restantes()]})
 	if motor.redes.restantes() > 0:
-		out.append({"pestana": "nacion", "texto": "la interacción de la semana en redes sociales"})
+		out.append({"pestana": "nacion", "texto": Idioma.t("la interacción de la semana en redes sociales")})
 	return out
 
 
@@ -57,5 +57,5 @@ static func resumen(motor: MotorTurno) -> String:
 		return ""
 	var partes: Array[String] = []
 	for p in l.slice(0, 3):
-		partes.append(String(p["texto"]))
-	return "Te queda: %s%s. Pulsa de nuevo para terminar la semana igual." % [", ".join(partes), " y más" if l.size() > 3 else ""]
+		partes.append(Idioma.t(String(p["texto"])))
+	return Idioma.t("Te queda: %s%s. Pulsa de nuevo para terminar la semana igual.") % [", ".join(partes), Idioma.t(" y más") if l.size() > 3 else ""]

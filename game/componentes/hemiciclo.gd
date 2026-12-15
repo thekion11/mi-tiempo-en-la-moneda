@@ -24,7 +24,7 @@ func configurar_votos(p_total: int, favor: int, abst: int, contra: int, mostrar_
 	total = p_total
 	bloques = [[favor, Tema.bien()], [abst, Color("#9AA9C0")], [contra, Tema.mal()]]
 	numero = favor if mostrar_numero else -1
-	texto_central = "votos a favor"
+	texto_central = tr("votos a favor")
 	_sucio = true
 	queue_redraw()
 
@@ -139,7 +139,7 @@ func _draw() -> void:
 		draw_circle(_puntos[i], _radio_punto, _colores[i] if i < _colores.size() else Color("#9AA9C0"))
 	if numero >= 0:
 		draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _centro.y - 20.0), str(roundi(float(numero) * progreso)), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), Tema.TEXTO)
-		draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), texto_central, HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
+		draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
 
 
 func _dibujar_votacion() -> void:
@@ -169,9 +169,9 @@ func _dibujar_votacion() -> void:
 			draw_line(p0, p1, Color(Tema.ORO, 0.25), 9.0, true)
 		draw_line(p0, p1, Color(Tema.ORO, 1.0 if cruzo else 0.5), 3.0 if cruzo else 2.0, true)
 		var f := Tema.fuente_texto(600)
-		var et := "mín. %d" % minimo
+		var et := tr("mín. %d") % minimo
 		var w := f.get_string_size(et, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var pe := _centro + dir * (_r_ext + _radio_punto + 16.0)
-		draw_string(f, pe - Vector2(w * 0.5, -4.0), et, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.ORO if cruzo else Tema.TEXTO_SUAVE)
+		draw_string(f, pe - Vector2(w * 0.5, -4.0), tr(et), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.ORO if cruzo else Tema.TEXTO_SUAVE)
 	draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _centro.y - 20.0), str(cuenta), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), (Tema.mal() if cruce_malo else Tema.bien()) if cruzo else Tema.TEXTO)
-	draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), texto_central, HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
+	draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)

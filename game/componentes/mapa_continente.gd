@@ -108,15 +108,15 @@ func _draw() -> void:
 		return
 	var x := r.end.x + 14.0
 	var y := 40.0
-	draw_string(f, Vector2(x, y - 14.0), "Potencias", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(x, y - 14.0), tr("Potencias"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)
 	for pt in _vec["potencias"]:
 		draw_circle(Vector2(x + 14.0, y + 12.0), 14.0, Tema.color_aprobacion(float(pt["relacion"])).darkened(0.1))
-		var nom := String(pt["nombre"])
+		var nom := Idioma.t(String(pt["nombre"]))
 		var w := size.x - x - 36.0
 		if f.get_string_size(nom, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x <= w:
-			draw_string(f, Vector2(x + 34.0, y + 17.0), nom, HORIZONTAL_ALIGNMENT_LEFT, w, 11, Tema.TEXTO)
+			draw_string(f, Vector2(x + 34.0, y + 17.0), tr(nom), HORIZONTAL_ALIGNMENT_LEFT, w, 11, Tema.TEXTO)
 		else:  # «Unión Europea» no cabe en una línea junto al círculo: va en dos en vez de cortarse
-			draw_multiline_string(f, Vector2(x + 34.0, y + 10.0), nom, HORIZONTAL_ALIGNMENT_LEFT, w, 11, 2, Tema.TEXTO)
+			draw_multiline_string(f, Vector2(x + 34.0, y + 10.0), tr(nom), HORIZONTAL_ALIGNMENT_LEFT, w, 11, 2, Tema.TEXTO)
 		y += 56.0
 
 
@@ -200,4 +200,4 @@ func _capitales(r: Rect2, f: Font) -> void:
 		var w := f.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var en := Vector2(p.x + 6.0 if int(c[3]) > 0 else p.x - 6.0 - w, p.y + 3.5 + (float(c[4]) if c.size() > 4 else 0.0))
 		draw_string_outline(f, en, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
-		draw_string(f, en, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.CREMA)
+		draw_string(f, en, tr(nombre), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.CREMA)

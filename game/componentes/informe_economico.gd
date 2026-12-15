@@ -50,18 +50,18 @@ static func crear(informe: Dictionary) -> Control:
 	tit.add_theme_constant_override("separation", 10)
 	var t: Dictionary = informe["tasa"]
 	var ft: Dictionary = por_id["tasa"]
-	tit.add_child(_titular("TASA DE POLÍTICA", "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
+	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
 			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE))
 	var fi: Dictionary = por_id["inflacion"]
-	tit.add_child(_titular("INFLACIÓN ANUAL", "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
+	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
 	col.add_child(tit)
 	col.add_child(InformeSecciones.resumen(informe))  # §CW: como un informe de política monetaria, parte por el resumen
 	# Gráfico de la inflación con su meta, su rango de tolerancia y la proyección a un año.
 	var tarjeta := _tarjeta()
 	var m: Dictionary = fi["meta"]
-	tarjeta.get_child(0).add_child(_encabezado("Inflación y proyección a un año"))
+	tarjeta.get_child(0).add_child(_encabezado(Idioma.t("Inflación y proyección a un año")))
 	tarjeta.get_child(0).add_child(_grafico(informe["serie"], fi))
-	var nota := Tema.etiqueta("Meta %s %% · tolerancia %s a %s · proyección %s" % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
+	var nota := Tema.etiqueta(Idioma.t("Meta %s %% · tolerancia %s a %s · proyección %s") % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
 	tarjeta.get_child(0).add_child(nota)
 	col.add_child(tarjeta)
 	col.add_child(InformeSecciones.corredor(informe))
@@ -69,7 +69,7 @@ static func crear(informe: Dictionary) -> Control:
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
 		var cc: VBoxContainer = caja.get_child(0)
-		cc.add_child(_encabezado(String(g["nombre"])))
+		cc.add_child(_encabezado(Idioma.t(String(g["nombre"]))))
 		for f in filas:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
@@ -142,10 +142,10 @@ static func _fila(f: Dictionary, serie: Array) -> Control:
 	var nom := VBoxContainer.new()
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nom.add_theme_constant_override("separation", 0)
-	var n := Tema.etiqueta_corta(String(f["nombre"]), 12, Tema.TEXTO, false, 600)
+	var n := Tema.etiqueta_corta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600)
 	n.clip_text = true
 	nom.add_child(n)
-	var sub := Tema.etiqueta_corta("%s · a un año %s" % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("%s · a un año %s") % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
 	sub.clip_text = true
 	nom.add_child(sub)
 	h.add_child(nom)
@@ -215,7 +215,7 @@ static func _grafico(serie: Array, f: Dictionary) -> Control:
 		var y := func(x: float) -> float: return h - (x - lo) / (hi - lo) * h
 		g.draw_rect(Rect2(eje, y.call(float(meta["max"])), w, y.call(float(meta["min"])) - y.call(float(meta["max"]))), Color(Tema.bien(), 0.14))
 		for marca in [float(meta["min"]), float(meta["centro"]), float(meta["max"])]:
-			g.draw_string(fuente, Vector2(0, y.call(marca) + 4.0), _num(marca, 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+			g.draw_string(fuente, Vector2(0, y.call(marca) + 4.0), Idioma.t(_num(marca, 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		g.draw_dashed_line(Vector2(eje, y.call(float(meta["centro"]))), Vector2(eje + w, y.call(float(meta["centro"]))), Color(Tema.bien(), 0.75), 1.0, 4.0)
 		var corte := eje + w * 0.72  # a la derecha del corte, la proyección
 		var n := pts.size()

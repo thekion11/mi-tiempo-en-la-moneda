@@ -29,7 +29,7 @@ static func filas(p_leyes: Dictionary, col: Dictionary) -> Dictionary:
 		vistos[f["id"]] = true
 		var ok: bool = (col["finales"] as Dictionary).has(String(f["id"]))
 		res["n_finales"] += 1 if ok else 0
-		var texto := String(f["pista"]) if nuevos else (String(f["texto"]) if ok else "Final por descubrir.")
+		var texto := String(f["pista"]) if nuevos else (Idioma.t(String(f["texto"])) if ok else Idioma.t("Final por descubrir."))
 		res["finales"].append({"id": f["id"], "titulo": f["titulo"] if ok else "???", "texto": texto, "logrado": ok})
 	var pr: Dictionary = col.get("progreso", {})
 	res["carrera"] = LogrosCarrera.filas(p_leyes, col["logros"], pr.get("mejores", {}))
@@ -58,14 +58,14 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("TU COLECCIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Finales y logros", 20, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Se guardan entre partidas. Las partidas con trucos no suman.", 11, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.titulo("Finales: %d de %d" % [d["n_finales"], d["finales"].size()]))
+	col.add_child(FilasUI.titulo(tr("Finales: %d de %d") % [d["n_finales"], d["finales"].size()]))
 	for f in d["finales"]:
 		col.add_child(_ficha(f))
-	col.add_child(FilasUI.titulo("Logros del gobierno: %d de %d" % [d["n_logros"], d["logros"].size()]))
+	col.add_child(FilasUI.titulo(tr("Logros del gobierno: %d de %d") % [d["n_logros"], d["logros"].size()]))
 	for l in d["logros"]:
 		col.add_child(_ficha(l))
 	if not (d["carrera"] as Array).is_empty():
-		col.add_child(FilasUI.titulo("Logros para rejugar: %d de %d" % [d["n_carrera"], d["carrera"].size()]))
+		col.add_child(FilasUI.titulo(tr("Logros para rejugar: %d de %d") % [d["n_carrera"], d["carrera"].size()]))
 		for l in d["carrera"]:
 			col.add_child(_ficha({"id": l["id"], "titulo": l["nombre"], "texto": l["texto"], "logrado": l["logrado"], "progreso": l["progreso"], "meta": l["meta"]}))
 	var sc := ScrollContainer.new()
@@ -91,8 +91,8 @@ func _ficha(f: Dictionary) -> Control:
 	var v := FilasUI.col(2)
 	v.name = "Ficha_" + String(f["id"])
 	var ok := bool(f["logrado"])
-	v.add_child(Tema.etiqueta(String(f["titulo"]), 14, Tema.ORO if ok else Tema.TEXTO_SUAVE, true))
-	var t := Tema.etiqueta(String(f["texto"]), 11, Tema.TEXTO if ok else Tema.TEXTO_SUAVE)
+	v.add_child(Tema.etiqueta(Idioma.t(String(f["titulo"])), 14, Tema.ORO if ok else Tema.TEXTO_SUAVE, true))
+	var t := Tema.etiqueta(Idioma.t(String(f["texto"])), 11, Tema.TEXTO if ok else Tema.TEXTO_SUAVE)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	if float(f.get("meta", -1.0)) > 0.0:  # progreso hacia la cifra que pide el logro (mejor marca guardada)
@@ -104,6 +104,6 @@ func _ficha(f: Dictionary) -> Control:
 		barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(barra)
-		fila.add_child(Tema.etiqueta_corta("%s de %s" % [RelatoDesenlace.cifra(snappedf(pr, 1.0 if meta >= 10.0 else 0.1)), RelatoDesenlace.cifra(meta)], 11, Tema.TEXTO_SUAVE))
+		fila.add_child(Tema.etiqueta_corta(tr("%s de %s") % [RelatoDesenlace.cifra(snappedf(pr, 1.0 if meta >= 10.0 else 0.1)), RelatoDesenlace.cifra(meta)], 11, Tema.TEXTO_SUAVE))
 		v.add_child(fila)
 	return FilasUI.tarjeta(v, Color("#0F3150") if ok else Tema.OCEANO, Tema.ORO if ok else Color(0, 0, 0, 0))

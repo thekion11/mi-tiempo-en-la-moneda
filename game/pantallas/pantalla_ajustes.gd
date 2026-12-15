@@ -11,6 +11,7 @@ const AVISO_REPETIR := "El tutorial se mostrará de nuevo en tu próxima semana"
 
 var _aviso: Toast
 var _ranura_cambiada := false  # al cerrar, el menú se vuelve a armar para ofrecer «Continuar» de la ranura nueva
+var idioma_cambiado := false  # al cerrar, la pantalla de abajo se vuelve a armar en el idioma nuevo (FilaIdioma)
 
 
 func _ready() -> void:
@@ -52,7 +53,8 @@ func _ready() -> void:
 		dos.add_child(der)
 	else:
 		sc.add_child(filas)
-	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Voces de los personajes", "voces"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Asistente de la semana", "asistente"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"], ["Mostrar todo desde el inicio", "mostrar_todo"], ["Modo simple", "modo_simple"], ["Métricas de prueba", "metricas"]]:
+	filas.add_child(FilaIdioma.crear(_al_cambiar_idioma))
+	for fila in [[tr("Sonido"), "sonido"], [tr("Música"), "musica"], [tr("Voces de los personajes"), "voces"], [tr("Vibración"), "vibracion"], [tr("Animaciones y movimiento"), "animaciones"], [tr("Animaciones rápidas"), "rapidas"], [tr("Reducir movimiento"), "reducir"], [tr("Avisos más largos"), "avisos_largos"], [tr("Asistente de la semana"), "asistente"], [tr("Ahorro de batería"), "ahorro"], [tr("Letra para dislexia"), "dislexia"], [tr("Colores para daltonismo"), "daltonico"], [tr("Mostrar todo desde el inicio"), "mostrar_todo"], [tr("Modo simple"), "modo_simple"], [tr("Métricas de prueba"), "metricas"]]:
 		var cb := CheckButton.new()
 		Interruptor.aplicar(cb)
 		cb.text = fila[0]
@@ -87,7 +89,9 @@ func _ready() -> void:
 		var principal := get_tree().current_scene
 		cerrada.emit()
 		queue_free()
-		if _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
+		if idioma_cambiado:
+			FilaIdioma.rehacer(principal)
+		elif _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
 			principal.mostrar_menu.call_deferred())
 	if Disposicion.activa():  # escritorio: un botón de ancho cómodo, centrado, en vez de una franja de 840 px
 		b.custom_minimum_size.x = 360.0

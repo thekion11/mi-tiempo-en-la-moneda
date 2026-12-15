@@ -1,0 +1,232 @@
+{
+ "archivo": "metas.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "meta_vivienda_1": {
+   "nombre": "Public land survey",
+   "descripcion": "Inventory state-owned land suitable for social housing.",
+   "sector_nombre": "Housing"
+  },
+  "meta_vivienda_2": {
+   "nombre": "Settlements working group",
+   "descripcion": "Coordinate municipalities and organizations to tackle informal settlements.",
+   "sector_nombre": "Housing"
+  },
+  "meta_vivienda_3": {
+   "nombre": "Compact cities plan",
+   "descripcion": "Densification agreement with regional governments.",
+   "sector_nombre": "Housing"
+  },
+  "meta_energia_1": {
+   "nombre": "Transmission roadmap",
+   "descripcion": "Finalize the priority route for transmission lines.",
+   "sector_nombre": "Energy"
+  },
+  "meta_energia_2": {
+   "nombre": "Agreement with power generators",
+   "descripcion": "Align private investment with the decarbonization goal.",
+   "sector_nombre": "Energy"
+  },
+  "meta_energia_3": {
+   "nombre": "Energy storage pact",
+   "descripcion": "Framework for batteries and backup for the power grid.",
+   "sector_nombre": "Energy"
+  },
+  "meta_hacienda_1": {
+   "nombre": "Spending review",
+   "descripcion": "Rapid audit of programs with low execution.",
+   "sector_nombre": "Finance"
+  },
+  "meta_hacienda_2": {
+   "nombre": "Stronger fiscal rule",
+   "descripcion": "Put the debt path in order with the Fiscal Council.",
+   "sector_nombre": "Finance"
+  },
+  "meta_hacienda_3": {
+   "nombre": "Framework tax agreement",
+   "descripcion": "Technical working group with the opposition to broaden the tax base.",
+   "sector_nombre": "Finance"
+  },
+  "meta_salud_1": {
+   "nombre": "Waiting list diagnosis",
+   "descripcion": "Map the waiting list by hospital and specialty.",
+   "sector_nombre": "Health"
+  },
+  "meta_salud_2": {
+   "nombre": "Integrated emergency network",
+   "descripcion": "Coordinate primary emergency clinics and hospitals in each health service.",
+   "sector_nombre": "Health"
+  },
+  "meta_salud_3": {
+   "nombre": "Specialists plan",
+   "descripcion": "Training and retention agreements for specialist doctors.",
+   "sector_nombre": "Health"
+  },
+  "meta_seguridad_1": {
+   "nombre": "Crime map",
+   "descripcion": "Cross-reference Carabineros, PDI and Prosecutor's data by district.",
+   "sector_nombre": "Security"
+  },
+  "meta_seguridad_2": {
+   "nombre": "Police coordination",
+   "descripcion": "A single protocol between the police forces and municipalities.",
+   "sector_nombre": "Security"
+  },
+  "meta_seguridad_3": {
+   "nombre": "Border control plan",
+   "descripcion": "Joint deployment at unauthorized crossings.",
+   "sector_nombre": "Security"
+  },
+  "meta_social_1": {
+   "nombre": "Updated social registry",
+   "descripcion": "Clean up the Social Household Registry.",
+   "sector_nombre": "Social development"
+  },
+  "meta_social_2": {
+   "nombre": "Alliance with organizations",
+   "descripcion": "Agreement with NGOs and neighborhood councils to deliver benefits.",
+   "sector_nombre": "Social development"
+  },
+  "meta_social_3": {
+   "nombre": "Pact for children",
+   "descripcion": "Cross-party agreement on child protection.",
+   "sector_nombre": "Social development"
+  },
+  "meta_politica_1": {
+   "nombre": "Table with party chairs",
+   "descripcion": "Weekly coalition coordination meeting.",
+   "sector_nombre": "Politics"
+  },
+  "meta_politica_2": {
+   "nombre": "Legislative protocol",
+   "descripcion": "Agreement on priorities with the Senate and the Chamber.",
+   "sector_nombre": "Politics"
+  },
+  "meta_politica_3": {
+   "nombre": "Governability pact",
+   "descripcion": "Formal commitment from the broader coalition.",
+   "sector_nombre": "Politics"
+  },
+  "meta_comite_1": {
+   "nombre": "Prioritized portfolio",
+   "descripcion": "Rank the Master Plan projects by return.",
+   "sector_nombre": "Planning Committee"
+  },
+  "meta_comite_2": {
+   "nombre": "Social evaluation of projects",
+   "descripcion": "Strengthen prior evaluation of transportation projects.",
+   "sector_nombre": "Planning Committee"
+  },
+  "meta_comite_3": {
+   "nombre": "Integrated project bank",
+   "descripcion": "A single project bank across ministries.",
+   "sector_nombre": "Planning Committee"
+  },
+  "meta_educacion_1": {
+   "nombre": "Learning diagnosis",
+   "descripcion": "Common learning assessment by region.",
+   "sector_nombre": "Education"
+  },
+  "meta_educacion_2": {
+   "nombre": "Attendance plan",
+   "descripcion": "Program against chronic school absenteeism.",
+   "sector_nombre": "Education"
+  },
+  "meta_educacion_3": {
+   "nombre": "Expanded teaching career",
+   "descripcion": "Agreement with unions on career path and evaluation.",
+   "sector_nombre": "Education"
+  },
+  "meta_transportes_1": {
+   "nombre": "Road project survey",
+   "descripcion": "Update the project survey with SECTRA.",
+   "sector_nombre": "Transportation"
+  },
+  "meta_transportes_2": {
+   "nombre": "Electric bus plan",
+   "descripcion": "Fleet renewal agreement with operators.",
+   "sector_nombre": "Transportation"
+  },
+  "meta_transportes_3": {
+   "nombre": "Fare integration",
+   "descripcion": "Integrate public transit modes under one fare.",
+   "sector_nombre": "Transportation"
+  },
+  "meta_economia_1": {
+   "nombre": "Productivity table",
+   "descripcion": "Dialogue with business groups to unlock investment.",
+   "sector_nombre": "Economy"
+  },
+  "meta_economia_2": {
+   "nombre": "One-stop shop",
+   "descripcion": "Simplify permits for small businesses.",
+   "sector_nombre": "Economy"
+  },
+  "meta_economia_3": {
+   "nombre": "Jobs plan",
+   "descripcion": "Targeted subsidies for formal employment.",
+   "sector_nombre": "Economy"
+  },
+  "meta_medioambiente_1": {
+   "nombre": "Environmental baseline",
+   "descripcion": "Gather environmental data for priority areas.",
+   "sector_nombre": "Environment"
+  },
+  "meta_medioambiente_2": {
+   "nombre": "Faster assessment",
+   "descripcion": "Put the environmental assessment system's deadlines in order.",
+   "sector_nombre": "Environment"
+  },
+  "meta_medioambiente_3": {
+   "nombre": "Biodiversity pact",
+   "descripcion": "Agreement to protect wild areas.",
+   "sector_nombre": "Environment"
+  },
+  "meta_descentralizacion_1": {
+   "nombre": "Agreements with governors",
+   "descripcion": "Programming agreements with regional governments.",
+   "sector_nombre": "Decentralization"
+  },
+  "meta_descentralizacion_2": {
+   "nombre": "Transfer of powers",
+   "descripcion": "Timetable for transferring powers.",
+   "sector_nombre": "Decentralization"
+  },
+  "meta_descentralizacion_3": {
+   "nombre": "Regional convergence fund",
+   "descripcion": "Rules for sharing the fund among regions.",
+   "sector_nombre": "Decentralization"
+  },
+  "meta_obras_1": {
+   "nombre": "Prioritized works portfolio",
+   "descripcion": "Rank tenders by impact and timelines.",
+   "sector_nombre": "Public works"
+  },
+  "meta_obras_2": {
+   "nombre": "Fiscal inspection table",
+   "descripcion": "Strengthen inspection of works under way.",
+   "sector_nombre": "Public works"
+  },
+  "meta_obras_3": {
+   "nombre": "Concessions plan",
+   "descripcion": "Concessions schedule with private participation.",
+   "sector_nombre": "Public works"
+  },
+  "meta_estado_1": {
+   "nombre": "Public companies survey",
+   "descripcion": "Inventory of the State's business holdings.",
+   "sector_nombre": "State enterprise"
+  },
+  "meta_estado_2": {
+   "nombre": "Corporate governance",
+   "descripcion": "Professional boards for state companies.",
+   "sector_nombre": "State enterprise"
+  },
+  "meta_estado_3": {
+   "nombre": "State ownership policy",
+   "descripcion": "Public criteria for creating, selling or expropriating.",
+   "sector_nombre": "State enterprise"
+  }
+ }
+}

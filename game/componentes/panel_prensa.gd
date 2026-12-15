@@ -34,7 +34,7 @@ static func crear_vista(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		for j in range(botones.size()):
 			Tema.colorear(botones[j], Tema.ORO if j == k else Tema.PANEL, Tema.TINTA if j == k else Tema.TEXTO)
 	for k in range(PESTANAS.size()):
-		var b := Tema.boton(PESTANAS[k], Tema.PANEL, Tema.TEXTO, 13, 44)
+		var b := Tema.boton(Idioma.t(String(PESTANAS[k])), Tema.PANEL, Tema.TEXTO, 13, 44)
 		b.name = "Pestana" + PESTANAS[k]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostrar.bind(k))
@@ -65,7 +65,7 @@ static func crear(motor: MotorTurno) -> Control:
 	col.name = "PanelPrensa"
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
-		col.add_child(FilasUI.vacio("La prensa publica su primera edición al empezar la semana de gobierno.", "people"))
+		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
 	else:
 		var tits: Array = motor.mod.prensa.titulares(ed)
 		col.add_child(_portada(motor, ed, tits[0]))
@@ -83,7 +83,7 @@ static func crear(motor: MotorTurno) -> Control:
 		if not (ed["columna"] as Dictionary).is_empty():
 			col.add_child(_columna(motor, ed["columna"]))
 		if float(ed["efecto"]) < 0.0:
-			var inf := Tema.etiqueta("Los medios críticos amplificaron las malas noticias: aprobación %s esta semana." % Tema.dec_signo(float(ed["efecto"]), 2), 12, FilasUI.ROJO_TEXTO, false, 600)
+			var inf := Tema.etiqueta(Idioma.t("Los medios críticos amplificaron las malas noticias: aprobación %s esta semana.") % Tema.dec_signo(float(ed["efecto"]), 2), 12, FilasUI.ROJO_TEXTO, false, 600)
 			inf.name = "InfluenciaPrensa"
 			col.add_child(inf)
 		col.add_child(Tema.etiqueta("La relación con cada periodista (sus charlas y las decisiones de su agenda) cambia cómo te trata su medio.", 11, Tema.TEXTO_SUAVE))
@@ -94,7 +94,7 @@ static func crear(motor: MotorTurno) -> Control:
 				var pe: Dictionary = previas[k]
 				var t0: Dictionary = motor.mod.prensa.titulares(pe)[0]
 				var fila := FilasUI.col(2)
-				fila.add_child(Tema.etiqueta_corta("Semana %d · %s" % [int(pe["turno"]), TextosPrensa.nombre_medio(String(t0["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
+				fila.add_child(Tema.etiqueta_corta(Idioma.t("Semana %d · %s") % [int(pe["turno"]), TextosPrensa.nombre_medio(String(t0["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
 				fila.add_child(Tema.etiqueta(texto_titular(motor, t0), 13, Tema.TEXTO))
 				col.add_child(FilasUI.tarjeta(fila, Color(Tema.PANEL, 0.55)))
 	col.add_child(FilasUI.nota("Medios, periodistas y titulares ficticios."))
@@ -117,7 +117,7 @@ static func _portada(motor: MotorTurno, ed: Dictionary, t: Dictionary) -> Contro
 	v.add_child(cab)
 	v.add_child(_regla(2.0))
 	var info := HBoxContainer.new()
-	var ed_l := _etq("SEMANA %d · EDICIÓN DEL LUNES" % int(ed["turno"]), TitularDiario.fuente_cabecera(), 10, Tema.ROJO)
+	var ed_l := _etq(Idioma.t("SEMANA %d · EDICIÓN DEL LUNES") % int(ed["turno"]), TitularDiario.fuente_cabecera(), 10, Tema.ROJO)
 	ed_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_child(ed_l)
 	info.add_child(_chip(TextosPrensa.tono(String(t["tono"])), color_tono(String(t["tono"])), true))
@@ -140,7 +140,7 @@ static func _periodista(motor: MotorTurno, medio: String) -> String:
 	if per == "":
 		return ""
 	var nombre := String(motor.mod.profundidad.ficha(per).get("nombre", ""))
-	return "" if nombre == "" else "%s, relación %d/100." % [nombre, roundi(motor.mod.prensa.relacion(per))]
+	return "" if nombre == "" else Idioma.t("%s, relación %d/100.") % [nombre, roundi(motor.mod.prensa.relacion(per))]
 
 
 static func _tarjeta_medio(motor: MotorTurno, t: Dictionary) -> Control:
@@ -169,11 +169,11 @@ static func _columna(motor: MotorTurno, c: Dictionary) -> Control:
 	var tx := TextosPrensa.columna(c)
 	var v := FilasUI.col(4)
 	v.add_child(Tema.etiqueta_corta("COLUMNA DE OPINIÓN", 11, Tema.ORO, true))
-	var tit := Tema.etiqueta(String(tx["titulo"]), 17, Tema.TEXTO, true)
+	var tit := Tema.etiqueta(Idioma.t(String(tx["titulo"])), 17, Tema.TEXTO, true)
 	tit.name = "TituloColumna"
 	v.add_child(tit)
 	var autor := String(motor.mod.profundidad.ficha(String(c["autor"])).get("nombre", ""))
-	v.add_child(Tema.etiqueta("Por %s, en %s" % [autor, TextosPrensa.nombre_medio(String(c["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t("Por %s, en %s") % [autor, TextosPrensa.nombre_medio(String(c["medio"]))], 11, Tema.TEXTO_SUAVE, false, 600))
 	v.add_child(Tema.etiqueta(String(tx["cuerpo"]), 13, Tema.TEXTO))
 	return FilasUI.tarjeta(v, Color("#0F3150"), Color(Tema.ORO, 0.5))
 

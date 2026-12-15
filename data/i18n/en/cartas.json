@@ -1,0 +1,492 @@
+{
+ "archivo": "cartas.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "viv_acelerar": {
+   "titulo": "Speed up housing",
+   "sabor": "More cranes in the city, more pressure on the treasury."
+  },
+  "com_metro_suroriente": {
+   "titulo": "New southeast–downtown Metro line",
+   "sabor": "A new line reshapes a city's map for fifty years."
+  },
+  "ene_reforma_quorum": {
+   "titulo": "Clean power transmission law",
+   "sabor": "Clean energy also needs cables to carry it."
+  },
+  "hac_regla_fiscal": {
+   "titulo": "Fiscal rule with clear targets",
+   "sabor": "Spending by clear rules costs applause today and avoids crises tomorrow.",
+   "dato_real": "Fiscal Responsibility Law 20.128 requires each government to set the bases of its fiscal policy within 90 days of taking office."
+  },
+  "hac_ajuste_gasto": {
+   "titulo": "Cut current spending",
+   "sabor": "Cuts are easy to announce and hard to explain.",
+   "diferido.texto": "Public services feel the cut."
+  },
+  "sal_urgencias": {
+   "titulo": "Hospital emergency plan",
+   "sabor": "Every hour less waiting in the ER is counted in lives."
+  },
+  "edu_alimentacion": {
+   "titulo": "Stronger school meals",
+   "sabor": "A child who eats a good lunch learns better.",
+   "diferido.texto": "Families notice the difference in school lunches."
+  },
+  "seg_plan_calles": {
+   "titulo": "Patrols and safe streets plan",
+   "sabor": "Safety is felt on the street corner, not in the figures."
+  },
+  "seg_reforma_policias": {
+   "titulo": "Police career reform",
+   "sabor": "A serious police career takes years to build."
+  },
+  "tra_tren_valpo": {
+   "titulo": "Santiago–Valparaíso fast train",
+   "sabor": "One hour between the capital and the port would change two cities."
+  },
+  "obr_hospital_regional": {
+   "titulo": "New regional hospital",
+   "sabor": "A hospital close to home saves trips of hundreds of kilometers."
+  },
+  "soc_pension_basica": {
+   "titulo": "Better basic pension",
+   "sabor": "For many older people, every peso of the pension counts.",
+   "dato_real": "The Universal Guaranteed Pension (PGU) was created by Law 21.419."
+  },
+  "eco_pyme_credito": {
+   "titulo": "Credit for small businesses",
+   "sabor": "Small businesses provide most jobs and ask for little: timely credit."
+  },
+  "ene_solar_norte": {
+   "titulo": "Solar park in the north",
+   "sabor": "The sunniest desert in the world can also provide jobs."
+  },
+  "amb_humedales": {
+   "titulo": "Urban wetlands protection",
+   "sabor": "An urban wetland is sponge, refuge and park all at once.",
+   "dato_real": "Law 21.202 (2020) protects the urban wetlands declared by the Ministry of the Environment."
+  },
+  "des_traspaso": {
+   "titulo": "Transfer powers to the regions",
+   "sabor": "The regions want to decide their own affairs; Santiago is slow to let go.",
+   "dato_real": "The President can transfer powers of ministries and public agencies to regional governments (art. 114 of the Constitution)."
+  },
+  "pol_dialogo": {
+   "titulo": "Dialogue table with the opposition",
+   "sabor": "Sitting down with your opponent isn't surrender."
+  },
+  "pol_cadena": {
+   "titulo": "National government broadcast",
+   "sabor": "Speaking to the whole country is powerful, and wearing if repeated.",
+   "diferido.texto": "Another national broadcast tires the audience."
+  },
+  "viv_campamentos": {
+   "titulo": "Camps plan",
+   "sabor": "Behind every camp there are families who have waited for years."
+  },
+  "tra_buses_electricos": {
+   "titulo": "Electric buses for the regions",
+   "sabor": "Quiet, clean buses, if the power grid keeps up."
+  },
+  "pol_gabinete": {
+   "titulo": "Expanded cabinet meeting",
+   "sabor": "An aligned cabinet makes fewer mistakes."
+  },
+  "obr_puentes_rurales": {
+   "titulo": "Rural bridges and roads",
+   "sabor": "A rural bridge shortens the way to school and to market."
+  },
+  "viv_subsidio_arriendo": {
+   "titulo": "Expanded rent subsidy",
+   "sabor": "Renting with help is the first step to not living in someone else's house."
+  },
+  "viv_regeneracion": {
+   "titulo": "Renewal of run-down neighborhoods",
+   "sabor": "Forgotten neighborhoods get their square, lights and neighbors back."
+  },
+  "viv_suelo_publico": {
+   "titulo": "Public land for housing law",
+   "sabor": "No land, no housing: the State has idle land."
+  },
+  "sal_listas_espera": {
+   "titulo": "Plan against waiting lists",
+   "sabor": "Waiting lists are the system's most painful debt.",
+   "diferido.texto": "Patients who got their operations tell their neighbors."
+  },
+  "sal_atencion_primaria": {
+   "titulo": "Boost primary care",
+   "sabor": "The local clinic is almost everyone's front door.",
+   "diferido.texto": "Stronger clinics take pressure off the hospitals."
+  },
+  "sal_reforma_isapres": {
+   "titulo": "Health system reform",
+   "sabor": "Reforming health divides the coalition and the country."
+  },
+  "edu_salas_cuna": {
+   "titulo": "Universal daycare law",
+   "sabor": "Daycare for all: jobs for mothers, care for children."
+  },
+  "edu_infra_escolar": {
+   "titulo": "Rebuild schools",
+   "sabor": "Schools without leaks or cold also teach."
+  },
+  "edu_becas": {
+   "titulo": "Scholarships to stay in school",
+   "sabor": "A timely scholarship keeps someone from dropping out.",
+   "diferido.texto": "Scholarship holders finish their degrees."
+  },
+  "seg_inteligencia": {
+   "titulo": "Police intelligence coordination",
+   "sabor": "Coordinating the police pays off more than adding patrols.",
+   "diferido.texto": "The first gangs fall thanks to coordination."
+  },
+  "seg_carceles": {
+   "titulo": "Modular prisons",
+   "sabor": "New prisons ease overcrowding, but no neighbor wants one nearby."
+  },
+  "seg_frontera": {
+   "titulo": "Smart border control",
+   "sabor": "Control the border with data, not just walls."
+  },
+  "tra_licitacion_buses": {
+   "titulo": "New urban bus tender",
+   "sabor": "A good tender shows in how often the bus comes."
+  },
+  "tra_ciclovias": {
+   "titulo": "Regional bike lane network",
+   "sabor": "Connected bike lanes take cars off the street."
+  },
+  "ene_litio": {
+   "titulo": "National lithium strategy",
+   "sabor": "Lithium can be an opportunity or a dispute for decades."
+  },
+  "ene_eficiencia": {
+   "titulo": "Energy efficiency in public buildings",
+   "sabor": "The cheapest energy is the energy you don't use.",
+   "diferido.texto": "The State's electricity bills go down."
+  },
+  "ene_hidrogeno": {
+   "titulo": "Green hydrogen hub",
+   "sabor": "Green hydrogen is a fifteen-year bet.",
+   "diferido.texto": "The first export contracts arrive."
+  },
+  "hac_reforma_tributaria": {
+   "titulo": "Gradual tax reform",
+   "sabor": "Raising more revenue always has opponents with good lawyers."
+  },
+  "hac_fondo_soberano": {
+   "titulo": "Boost the sovereign fund",
+   "sabor": "Saving in good times gives a cushion in bad ones.",
+   "dato_real": "The Economic and Social Stabilization Fund (FEES) was created in 2007 to finance fiscal deficits and pay down public debt."
+  },
+  "hac_evasion": {
+   "titulo": "Plan against tax evasion",
+   "sabor": "Every peso evaded is paid by another taxpayer.",
+   "diferido.texto": "Enforcement starts bringing in revenue."
+  },
+  "eco_exportaciones": {
+   "titulo": "Support for exporters",
+   "sabor": "Opening markets is slow, quiet work.",
+   "diferido.texto": "The new markets pay for their first shipments."
+  },
+  "eco_riego": {
+   "titulo": "Reservoirs and irrigation for farming",
+   "sabor": "No water, no farming, and the drought doesn't wait."
+  },
+  "eco_ciencia": {
+   "titulo": "Science and innovation fund",
+   "sabor": "Science pays off late, but it pays off.",
+   "diferido.texto": "A Chilean patent opens a new market."
+  },
+  "soc_cultura": {
+   "titulo": "Culture and heritage program",
+   "sabor": "Culture unites those whom politics divides.",
+   "diferido.texto": "Regional festivals fill their squares."
+  },
+  "soc_deporte": {
+   "titulo": "Neighborhood sports facilities",
+   "sabor": "A lit-up pitch changes a neighborhood's nights."
+  },
+  "soc_mujer_empleo": {
+   "titulo": "Jobs and shared-care plan",
+   "sabor": "Sharing care work opens the door to jobs."
+  },
+  "soc_adulto_mayor": {
+   "titulo": "Care for older people",
+   "sabor": "The country is aging and care can't wait."
+  },
+  "amb_incendios": {
+   "titulo": "National wildfire prevention plan",
+   "sabor": "Wildfires are fought in winter, by clearing firebreaks.",
+   "diferido.texto": "Fire season arrives with firebreaks ready."
+  },
+  "amb_glaciares": {
+   "titulo": "Glacier protection law",
+   "sabor": "Glaciers are the water reserve no one sees."
+  },
+  "pol_acuerdo": {
+   "titulo": "Broad legislative agreement",
+   "sabor": "A broad agreement lasts longer than a narrow victory."
+  },
+  "pol_gira": {
+   "titulo": "International investment tour",
+   "sabor": "Selling the country abroad is also governing."
+  },
+  "des_gobernadores": {
+   "titulo": "Law giving regional governors more powers",
+   "sabor": "Elected governors with little power: the pending reform.",
+   "dato_real": "Regional governors have been elected by popular vote since 2021 (Law 21.073); before that, the President appointed the intendant."
+  },
+  "com_buses_maipu": {
+   "titulo": "Bus corridor to Maipú",
+   "sabor": "A well-built corridor saves thousands half an hour a day."
+  },
+  "com_metro_norte": {
+   "titulo": "Downtown–North Metro line",
+   "sabor": "The north of the city has been waiting for its Metro for decades."
+  },
+  "com_tranvia_oriente": {
+   "titulo": "Providencia–Las Condes tram",
+   "sabor": "The tram returns to the city that retired it."
+  },
+  "estado_empresa_litio": {
+   "titulo": "Public lithium company",
+   "sabor": "A public company is born with enthusiasm and with debts.",
+   "diferido.texto": "The public lithium company starts selling and brings in cash (illustrative).",
+   "dato_real": "The State can only engage in business activities if a qualified-quorum law authorizes it (art. 19 no. 21 of the Constitution)."
+  },
+  "estado_empresa_farmacias": {
+   "titulo": "State pharmacy network",
+   "sabor": "Cheaper medicines, if management keeps up.",
+   "diferido.texto": "State pharmacies bring prices down in the neighborhoods (illustrative).",
+   "dato_real": "The State can only engage in business activities if a qualified-quorum law authorizes it (art. 19 no. 21 of the Constitution)."
+  },
+  "estado_empresa_conectividad": {
+   "titulo": "State connectivity company",
+   "sabor": "Internet in every corner: the market doesn't get there on its own.",
+   "diferido.texto": "The state network reaches isolated towns.",
+   "dato_real": "The State can only engage in business activities if a qualified-quorum law authorizes it (art. 19 no. 21 of the Constitution)."
+  },
+  "estado_priv_sanitarias": {
+   "titulo": "Sell stake in water utilities",
+   "sabor": "Selling brings cash today and debate for years.",
+   "diferido.texto": "The committed investment in drinking water starts to show."
+  },
+  "estado_priv_energia": {
+   "titulo": "Sell stake in state power company",
+   "sabor": "Privatizing eases the treasury, but the street protests.",
+   "diferido.texto": "New generation brings power bills down (illustrative)."
+  },
+  "estado_priv_terrenos": {
+   "titulo": "Sell idle public land",
+   "sabor": "Idle land to sell or use: the age-old debate.",
+   "diferido.texto": "The land sold turns into projects and jobs."
+  },
+  "estado_expro_ferrocarril": {
+   "titulo": "Expropriation for a rail corridor",
+   "sabor": "Expropriating for the train: public interest against angry owners.",
+   "dato_real": "Only a general or special law can authorize an expropriation, for public use or national interest and with compensation (art. 19 no. 24)."
+  },
+  "estado_expro_suelo_vivienda": {
+   "titulo": "Expropriate land for social housing",
+   "sabor": "Expropriating land for housing divides the jurists.",
+   "dato_real": "Only a general or special law can authorize an expropriation, for public use or national interest and with compensation (art. 19 no. 24)."
+  },
+  "estado_expro_activos": {
+   "titulo": "Expropriate strategic assets",
+   "sabor": "Expropriating strategic assets scares investors.",
+   "dato_real": "Only a general or special law can authorize an expropriation, for public use or national interest and with compensation (art. 19 no. 24)."
+  },
+  "pol_ley_interpretativa": {
+   "titulo": "Law interpreting the Constitution",
+   "sabor": "Interpreting the Constitution by statute is slippery ground."
+  },
+  "reforma_reeleccion": {
+   "titulo": "Constitutional reform: presidential re-election",
+   "sabor": "Changing the rules to stay on always has a cost.",
+   "dato_real": "The President serves four years and cannot be re-elected for the following term (art. 25 of the Constitution)."
+  },
+  "opo_fiscalizar": {
+   "titulo": "Hold the government to account",
+   "sabor": "Oversight is the opposition's daily trade."
+  },
+  "opo_acusacion": {
+   "titulo": "Constitutional accusation against a minister",
+   "sabor": "A poorly founded accusation backfires on whoever files it.",
+   "dato_real": "A constitutional accusation is filed by 10 to 20 deputies; the Chamber decides whether it's admissible and the Senate rules as a jury (arts. 52 and 53)."
+  },
+  "opo_bloquear": {
+   "titulo": "Block a government bill",
+   "sabor": "Blocking unites your side, but tires everyone else."
+  },
+  "opo_negociar": {
+   "titulo": "Negotiate a legislative deal",
+   "sabor": "Negotiating is winning something without winning everything."
+  },
+  "opo_recorrer": {
+   "titulo": "Tour the country with your platform",
+   "sabor": "You get to know the country on the road, not in the office."
+  },
+  "opo_entrevista": {
+   "titulo": "Interview with a national outlet",
+   "sabor": "A good interview is worth more than ten press releases."
+  },
+  "opo_debate": {
+   "titulo": "Battle of ideas in Congress",
+   "sabor": "Ideas are also won on the chamber floor."
+  },
+  "opo_congreso_partido": {
+   "titulo": "Party congress",
+   "sabor": "A party that debates openly comes out more united."
+  },
+  "opo_alianza": {
+   "titulo": "Build an opposition alliance",
+   "sabor": "Alone, the opposition doesn't win; together, it can."
+  },
+  "opo_alternativa": {
+   "titulo": "Present an alternative bill",
+   "sabor": "Criticizing is easy; proposing convinces."
+  },
+  "opo_comision": {
+   "titulo": "Investigative committee",
+   "sabor": "An investigative committee makes the government explain itself.",
+   "dato_real": "Two fifths of sitting deputies can create a special committee to investigate acts of the Government (art. 52)."
+  },
+  "opo_vocero": {
+   "titulo": "Strengthen your social media voice",
+   "sabor": "The day's conversation is won on social media."
+  },
+  "opo_territorio": {
+   "titulo": "Grassroots work with local leaders",
+   "sabor": "Grassroots leaders are the party's memory."
+  },
+  "opo_financiamiento": {
+   "titulo": "Raise transparent funding",
+   "sabor": "Clean, declared money: without it there's no campaign."
+  },
+  "opo_experticia": {
+   "titulo": "Build a policy team",
+   "sabor": "A good policy team makes the alternative credible."
+  },
+  "opo_votar_a_favor": {
+   "titulo": "Vote for a good government law",
+   "sabor": "Backing a good law also adds credibility."
+  },
+  "opo_denuncia_contraloria": {
+   "titulo": "Report the government to the Comptroller",
+   "sabor": "The Comptroller doesn't answer to headlines."
+  },
+  "opo_primarias": {
+   "titulo": "Open primaries for your side",
+   "sabor": "Open primaries: the candidate comes out stronger.",
+   "diferido.texto": "Primaries bring order to your side and generate enthusiasm.",
+   "dato_real": "Law 20.640 regulates the primaries parties can use to nominate candidates for President, Congress and mayor."
+  },
+  "opo_gira": {
+   "titulo": "Regional tour with your team",
+   "sabor": "Touring the regions with the team puts down roots.",
+   "diferido.texto": "Local leaders remember you and add support."
+  },
+  "opo_libro": {
+   "titulo": "Launch your policy book",
+   "sabor": "A written platform forces you to be specific.",
+   "diferido.texto": "Your platform gets quoted in public debate."
+  },
+  "opo_afiliacion": {
+   "titulo": "Party membership drive",
+   "sabor": "More members, more volunteers for the next campaign."
+  },
+  "opo_franja_opo": {
+   "titulo": "Opposition TV airtime",
+   "sabor": "Thirty seconds on TV can fix an idea in people's minds."
+  },
+  "opo_think_tank": {
+   "titulo": "Create an allied think tank",
+   "sabor": "Today's ideas are tomorrow's bills.",
+   "diferido.texto": "The think tank publishes proposals that get debated."
+  },
+  "opo_pacto_ley": {
+   "titulo": "Agree on a consensus law with the government",
+   "sabor": "A pact with the government is paid for in credibility, for or against.",
+   "diferido.texto": "The deal shows a responsible opposition."
+  },
+  "opo_filtrar": {
+   "titulo": "Leak an awkward fact about the government",
+   "sabor": "A leak embarrasses the government, if the source isn't found out."
+  },
+  "opo_movilizar": {
+   "titulo": "Call a social mobilization",
+   "sabor": "The street is easy to call out and hard to control."
+  },
+  "pol_gira_presidencial": {
+   "titulo": "Presidential tour of the region",
+   "sabor": "A presidential visit leaves photos and commitments.",
+   "diferido.texto": "The regional press highlights your visit and local leaders ask you to come back.",
+   "dato_real": "In each region, the regional presidential delegate is appointed and removed by the President (art. 115 bis); the regional governor is directly elected (art. 111)."
+  },
+  "des_alcalde_fondos": {
+   "titulo": "Mayors ask for funds for their municipality",
+   "sabor": "Mayors know better than anyone what's missing."
+  },
+  "des_alcalde_coalicion": {
+   "titulo": "A mayor joins your coalition",
+   "sabor": "An allied mayor opens doors in their municipality."
+  },
+  "opo_interpelacion": {
+   "titulo": "Question a minister in Congress",
+   "sabor": "A well-prepared questioning puts the government on the defensive.",
+   "dato_real": "A third of sitting deputies can summon a minister to answer questions; no more than three times a year without majority agreement (art. 52)."
+  },
+  "opo_investigar_contratos": {
+   "titulo": "Review government contracts",
+   "sabor": "A contract's fine print can become a scandal weeks later.",
+   "diferido.texto": "The contract review uncovers irregularities."
+  },
+  "opo_presupuesto_alternativo": {
+   "titulo": "Present an alternative budget",
+   "sabor": "Showing what you'd spend on forces you to say what you'd cut.",
+   "diferido.texto": "Experts cite your alternative budget."
+  },
+  "opo_escuela_dirigentes": {
+   "titulo": "Training school for party leaders",
+   "sabor": "The cadres you train today will be candidates tomorrow.",
+   "diferido.texto": "Your school's graduates lead in their municipalities."
+  },
+  "opo_requerimiento_tc": {
+   "titulo": "Petition to the Constitutional Court",
+   "sabor": "Taking a law to the Court is a gamble: you win or lose in public.",
+   "dato_real": "A quarter of a Chamber's sitting members can petition the Constitutional Court over a bill before it's enacted (art. 93)."
+  },
+  "opo_cabildo_regional": {
+   "titulo": "Open town hall in a region",
+   "sabor": "Listening without your own microphone is also politics."
+  },
+  "opo_acuerdo_seguridad": {
+   "titulo": "Cross-party security agreement",
+   "sabor": "On security, people reward those who cooperate."
+  },
+  "opo_renovar_directiva": {
+   "titulo": "Renew the party leadership",
+   "sabor": "New faces at the front, if the old ones agree to step aside."
+  },
+  "ext_corredor_argentina": {
+   "titulo": "Bioceanic corridor with Argentina",
+   "sabor": "An ocean-to-ocean road links ports, trucks and regions."
+  },
+  "ext_mesa_bolivia": {
+   "titulo": "Bilateral table with Bolivia",
+   "sabor": "Sitting down with La Paz always costs something in Santiago."
+  },
+  "ext_frontera_peru": {
+   "titulo": "Northern border agreement with Peru",
+   "sabor": "An orderly border is worth more than any speech in the north."
+  },
+  "ext_alianza_pacifico": {
+   "titulo": "Pacific Alliance summit",
+   "sabor": "A photo with the Pacific partners opens doors for exporters.",
+   "dato_real": "Chile is a member country of the Pacific Alliance."
+  }
+ }
+}

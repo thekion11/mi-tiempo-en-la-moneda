@@ -13,17 +13,17 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.name = "GastoPermanente"
 	col.add_child(Tema.etiqueta("Gasto permanente", 15, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Subsidios vigentes: cuestan cada semana. Los fijados por ley solo cambian con una ley que modifique su ley base; los de glosa presupuestaria se ajustan una vez al año o se derogan.", 11, Tema.TEXTO_SUAVE))
-	col.add_child(Tema.etiqueta("Costo semanal: %s" % UnidadFiscal.texto(leyes, -float(p["costo_total"])).replace("; " + UnidadFiscal.rotulo(leyes), ""), 11, Tema.ORO, false, 600))
+	col.add_child(Tema.etiqueta(Idioma.t("Costo semanal: %s") % UnidadFiscal.texto(leyes, -float(p["costo_total"])).replace("; " + UnidadFiscal.rotulo(leyes), ""), 11, Tema.ORO, false, 600))
 	for f: Dictionary in p["filas"]:
 		var v := FilasUI.col(2)
-		var estado := "derogado" if bool(f["derogado"]) else ("fijado por ley" if not bool(f["flexible"]) else "ajustable · %s del monto" % Tema.pct(float(f["factor"]) * 100.0))
+		var estado := Idioma.t("derogado") if bool(f["derogado"]) else (Idioma.t("fijado por ley") if not bool(f["flexible"]) else Idioma.t("ajustable · %s del monto") % Tema.pct(float(f["factor"]) * 100.0))
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["nombre"]), estado], 12, Tema.TEXTO if not bool(f["derogado"]) else Tema.TEXTO_SUAVE, false, 700))
 		v.add_child(Tema.etiqueta(String(f["base_legal"]), 11, Tema.TEXTO_SUAVE))
 		if bool(f["flexible"]) and not bool(f["derogado"]):
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 6)
 			var id := String(f["id"])
-			for par in [["Bajar", "bajar", f["puede_bajar"]], ["Subir", "subir", f["puede_subir"]], ["Derogar", "derogar", f["puede_derogar"]]]:
+			for par in [[Idioma.t("Bajar"), "bajar", f["puede_bajar"]], [Idioma.t("Subir"), "subir", f["puede_subir"]], [Idioma.t("Derogar"), "derogar", f["puede_derogar"]]]:
 				var b := Tema.boton(String(par[0]), Tema.PANEL.lightened(0.08), Tema.TEXTO, 12, Tema.TACTIL)
 				b.name = "Subsidio_%s_%s" % [id, String(par[1])]
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -34,7 +34,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 					if not bool(r.get("ok", false)):
 						avisar.call(Razones.texto(r))
 						return
-					avisar.call("Gasto permanente actualizado.")
+					avisar.call(Idioma.t("Gasto permanente actualizado."))
 					al_cambio.call())
 				h.add_child(b)
 			v.add_child(h)

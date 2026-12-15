@@ -18,8 +18,13 @@ const EFECTO_ESTILO := {"tecnico": "baja el riesgo de ejecución", "politico": "
 const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo"}
 
 
+const CORTOS_EN := {"min_exteriores": "Foreign", "min_obras": "Works", "min_bienes": "Assets", "min_ambiente": "Environ."}  # i18n: no
+
+
 static func corto(slot: String, cartera: String) -> String:
-	return String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", "")))
+	if Idioma.ingles() and CORTOS_EN.has(slot):
+		return String(CORTOS_EN[slot])  # en inglés el nombre largo no cabe en la ficha
+	return Idioma.t(String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", ""))))
 
 
 static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
@@ -28,7 +33,7 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 	for k in ef.keys():
 		var d := float(ef[k])
 		if absf(d) >= 0.005:
-			partes.append("%s %s%s%s" % [String(NOMBRES_IND.get(k, k)), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
+			partes.append("%s %s%s%s" % [Idioma.t(String(NOMBRES_IND.get(k, k))), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), Idioma.t(sufijo)])
 	return " · ".join(partes)
 
 
@@ -82,11 +87,11 @@ static func pasa_filtro(filtro: String, ficha: Dictionary, cfg: Dictionary) -> b
 
 static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	## Pie de la ficha del candidato elegido: rasgo, su frase y su biografía (ficticias, ministros.json) y qué cambia si lo nombras (V1).
-	var partes: Array[String] = ["«%s»." % String(ministro.get("rasgo", ""))]
+	var partes: Array[String] = ["«%s»." % Idioma.t(String(ministro.get("rasgo", "")))]
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
-			partes.append(String(ministro[k]))
-	return "%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo." % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
+			partes.append(Idioma.t(String(ministro[k])))
+	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else Idioma.t("el efecto semanal no cambia")]
 
 
 static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) -> void:
@@ -168,7 +173,7 @@ class Puesto extends Button:
 			add_theme_stylebox_override(e, caja)
 		_nombre.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO)
 		_estado.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO_SUAVE)
-		_estado.text = {"elegido": "elegido", "auto": "automático", "vacio": "vacío"}[estado]
+		_estado.text = {"elegido": "elegido", "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[estado]
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()
@@ -286,10 +291,10 @@ class Candidato extends Button:
 		grilla.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ahorro := int(ficha["reduccion_costo_pa"])
 		var afin := float(ficha["afinidad"])
-		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
-		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
-		grilla.add_child(_atributo("bolt", "Ahorro " + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
-		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
+		grilla.add_child(_atributo("building", Idioma.t("Ejecución"), "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
+		grilla.add_child(_atributo("down", Idioma.t("Polémica"), Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
+		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + Idioma.t(String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"]))) if ahorro > 0 else Idioma.t("Ahorro"), ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
+		grilla.add_child(_atributo("people", Idioma.t("Afinidad"), Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		if not vit.is_empty():
 			for par in [["Fuerte: ", vit["fuertes"], Tema.bien()], ["Ojo: ", vit["riesgos"], FilasUI.ROJO_TEXTO]]:
@@ -300,7 +305,7 @@ class Candidato extends Button:
 				v.add_child(l)
 		fila.add_child(v)
 		add_child(fila)
-		tooltip_text = String(ficha["rasgo"])
+		tooltip_text = Idioma.t(String(ficha["rasgo"]))
 
 	func _get_drag_data(_pos: Vector2) -> Variant:
 		if get_viewport().gui_is_dragging():

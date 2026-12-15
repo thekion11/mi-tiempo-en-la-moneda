@@ -270,7 +270,7 @@ func _actualizar_pista() -> void:
 		_pista.text = "Toca para cerrar"
 	else:
 		_pista.text = "Toca para seguir"
-	_saltar.text = "Cerrar" if _con_opciones or (ultima and opciones.is_empty()) else "Saltar"
+	_saltar.text = tr("Cerrar") if _con_opciones or (ultima and opciones.is_empty()) else tr("Saltar")
 
 
 func _process(delta: float) -> void:

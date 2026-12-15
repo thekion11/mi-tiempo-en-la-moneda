@@ -50,40 +50,40 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	var ini := _unix(inicio_semana(motor))
 	var sem := func(u: int) -> int: return floori(float(u - ini) / float(DIA * dpt))
 	var fp := _anual(ini, FIESTAS_PATRIAS)
-	out.append(_hito("fiestas_patrias", "Fiestas Patrias", sem.call(fp), _iso(fp)))
+	out.append(_hito("fiestas_patrias", Idioma.t("Fiestas Patrias"), sem.call(fp), _iso(fp)))
 	match e.etapa:
 		"previa":
 			var pv := motor.mod.previa
 			if pv.inscripcion_abierta():
-				out.append(_hito("inscripcion", "el cierre de la inscripción de candidaturas", pv.ultima_semana_inscripcion() - e.turno_actual, String(pv.cfg()["fecha_limite_inscripcion"])))
+				out.append(_hito("inscripcion", Idioma.t("el cierre de la inscripción de candidaturas"), pv.ultima_semana_inscripcion() - e.turno_actual, String(pv.cfg()["fecha_limite_inscripcion"])))
 			var falta := pv.semanas() + 1 - e.turno_actual
-			out.append(_hito("campana", "el comienzo de la campaña", falta, _iso(ini + falta * dpt * DIA)))
+			out.append(_hito("campana", Idioma.t("el comienzo de la campaña"), falta, _iso(ini + falta * dpt * DIA)))
 		"campana":
 			var ronda2 := e.ronda_electoral == 2
 			var total := int(leyes["hemiciclo"]["semanas_campana"]) + (e.semanas_balotaje if ronda2 else 0)
 			var f := Barras.fecha_iso(leyes, "campana", total + 1, e.dia_actual, e.ciclo, e.dias_carrera)
-			out.append(_hito("eleccion", "la segunda vuelta presidencial" if ronda2 else "la elección presidencial", total - e.turno_actual, f))
+			out.append(_hito("eleccion", Idioma.t("la segunda vuelta presidencial") if ronda2 else Idioma.t("la elección presidencial"), total - e.turno_actual, f))
 		"gobierno":
 			var cp := _anual(ini, CUENTA_PUBLICA)
-			out.append(_hito("cuenta_publica", "la Cuenta Pública", sem.call(cp), _iso(cp)))
+			out.append(_hito("cuenta_publica", Idioma.t("la Cuenta Pública"), sem.call(cp), _iso(cp)))
 			var v := motor.mod.ley_presupuestos.ventana()
 			var lp: Dictionary = leyes["ley_presupuestos"]
 			if bool(v["abierta"]) and not bool(v["presentada"]):
 				var fin := _unix("%04d-%s" % [int(v["anio"]), String(lp["fecha_ingreso"])]) + int(lp["plazo_dias"]) * DIA
-				out.append(_hito("presupuestos_plazo", "el fin del plazo de la Ley de Presupuestos", int(v["semanas_restantes"]), _iso(fin)))
+				out.append(_hito("presupuestos_plazo", Idioma.t("el fin del plazo de la Ley de Presupuestos"), int(v["semanas_restantes"]), _iso(fin)))
 			else:
 				var desde := ini + (int(lp["plazo_dias"]) * DIA if bool(v["abierta"]) else 0)  # con la ley del año ya presentada, la del próximo
 				var ing := _anual(desde, String(lp["fecha_ingreso"]))
-				out.append(_hito("presupuestos", "el ingreso de la Ley de Presupuestos", sem.call(ing), _iso(ing)))
+				out.append(_hito("presupuestos", Idioma.t("el ingreso de la Ley de Presupuestos"), sem.call(ing), _iso(ing)))
 			var im := motor.intermedias.proxima()
 			if not im.is_empty():
 				var segunda := String(im["fecha_iso"]) == String(im["segunda_iso"])
-				out.append(_hito("intermedias", "la segunda vuelta de gobernadores" if segunda else "las elecciones regionales y municipales", int(im["semanas_restantes"]), String(im["fecha_iso"])))
+				out.append(_hito("intermedias", Idioma.t("la segunda vuelta de gobernadores") if segunda else Idioma.t("las elecciones regionales y municipales"), int(im["semanas_restantes"]), String(im["fecha_iso"])))
 			var fm := motor.turnos_mandato() - e.turno_actual
-			out.append(_hito("fin_mandato", "el fin del mandato", fm, _iso(ini + (fm + 1) * dpt * DIA)))
+			out.append(_hito("fin_mandato", Idioma.t("el fin del mandato"), fm, _iso(ini + (fm + 1) * dpt * DIA)))
 		"oposicion":
 			var cp2 := _anual(ini, CUENTA_PUBLICA)
-			out.append(_hito("cuenta_publica", "la Cuenta Pública del gobierno", sem.call(cp2), _iso(cp2)))
+			out.append(_hito("cuenta_publica", Idioma.t("la Cuenta Pública del gobierno"), sem.call(cp2), _iso(cp2)))
 	out = out.filter(func(h: Dictionary) -> bool: return int(h["semanas"]) >= 0)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["semanas"]) < int(b["semanas"]))
 	return out
@@ -107,13 +107,13 @@ static func texto(motor: MotorTurno) -> String:
 	if h.is_empty():
 		return ""
 	var n := int(h["semanas"])
-	var nombre := String(h["nombre"])
+	var nombre := Idioma.t(String(h["nombre"]))
 	if n == 0:
-		return "Esta semana: %s (%s)" % [nombre, fecha_corta(String(h["fecha_iso"]))]
-	return "%s %s para %s (%s)" % ["Falta" if n == 1 else "Faltan", Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]
+		return Idioma.t("Esta semana: %s (%s)") % [nombre, fecha_corta(String(h["fecha_iso"]))]
+	return Idioma.t("%s %s para %s (%s)") % [Idioma.t("Falta") if n == 1 else Idioma.t("Faltan"), Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]
 
 
 static func linea_asistente(motor: MotorTurno) -> Array:
 	## Para el asistente de la semana: [] o una frase con el próximo hito.
 	var t := texto(motor)
-	return [] if t == "" else [Elenco.linea("asistente", "Próximo hito: %s." % (t.left(1).to_lower() + t.substr(1)))]
+	return [] if t == "" else [Elenco.linea("asistente", Idioma.t("Próximo hito: %s.") % (t.left(1).to_lower() + t.substr(1)))]

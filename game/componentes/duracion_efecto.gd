@@ -15,13 +15,13 @@ static func linea_evento(evt: Dictionary) -> String:
 	var v: Variant = evt.get("ventana", null)
 	if v is Dictionary:
 		var vd: Dictionary = v
-		var t := "Dura %s: las cartas de %s rinden más" % [Tema.cuantos(int(vd["semanas"]), "semana", "semanas"), BloqueoCarta.nombre_cat(String(vd.get("categoria", ""))).to_lower()]
+		var t := Idioma.t("Dura %s: las cartas de %s rinden más") % [Tema.cuantos(int(vd["semanas"]), "semana", "semanas"), BloqueoCarta.nombre_cat(String(vd.get("categoria", ""))).to_lower()]
 		if vd.has("opcion"):
-			t += " si eliges la opción %d" % (int(vd["opcion"]) + 1)
+			t += Idioma.t(" si eliges la opción %d") % (int(vd["opcion"]) + 1)
 		partes.append(t)
 	var pz: Variant = evt.get("plazo", null)
 	if pz is Dictionary:
-		partes.append("Escala en %s si no la resuelves" % Tema.cuantos(int((pz as Dictionary)["semanas"]), "semana", "semanas"))
+		partes.append(Idioma.t("Escala en %s si no la resuelves") % Tema.cuantos(int((pz as Dictionary)["semanas"]), "semana", "semanas"))
 	return ". ".join(partes) + ("." if not partes.is_empty() else "")
 
 
@@ -29,10 +29,10 @@ static func marca_opcion(op: Dictionary) -> String:
 	## Marca corta para una opción con efecto a futuro: «EFECTO EN 12 SEMANAS», «SIGUE EN 6 SEMANAS»; vacía si no tiene.
 	var d: Variant = op.get("diferido", null)
 	if d is Dictionary:
-		return "efecto en %s" % Tema.cuantos(int((d as Dictionary)["semanas"]), "semana", "semanas")
+		return Idioma.t("efecto en %s") % Tema.cuantos(int((d as Dictionary)["semanas"]), "semana", "semanas")
 	var c: Variant = op.get("cadena", null)
 	if c is Dictionary:
-		return "sigue en %s" % Tema.cuantos(int((c as Dictionary)["semanas"]), "semana", "semanas")
+		return Idioma.t("sigue en %s") % Tema.cuantos(int((c as Dictionary)["semanas"]), "semana", "semanas")
 	return ""
 
 

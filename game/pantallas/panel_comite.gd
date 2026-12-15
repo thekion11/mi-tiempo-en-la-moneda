@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
-		col.add_child(FilasUI.vacio("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes.", "train"))
+		col.add_child(FilasUI.vacio(Idioma.t("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes."), "train"))
 	for pid in abiertas:
 		_propuesta(col, motor, String(pid), al_aprobar)
 	if al_impulsar.is_valid():
@@ -28,13 +28,13 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:
 	var prop: Dictionary = motor.catalogo_propuestas[pid]
-	col.add_child(Tema.etiqueta(String(prop["titulo"]), 20, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t(String(prop["titulo"])), 20, Tema.TEXTO, true))
 	var quien := String(prop["presenta"]).replace(" (personaje ficticio)", "")
 	var titular := motor.gabinete.titular("transportes") if motor.estado.etapa == "gobierno" else ""
 	var fila_q := HBoxContainer.new()  # cara de quien presenta: la ministra o el ministro de Transportes en el cargo, si lo hay
 	fila_q.add_theme_constant_override("separation", 8)
-	fila_q.add_child(FichaPersonaje.cara(titular, "" if titular != "" else quien, "ministro", 2, "cara", {"alias": "La " + quien}))
-	var et := Tema.etiqueta("Presenta " + (String(motor.catalogo_ministros[titular]["alias"]) if titular != "" else "la " + quien), 11, Tema.TEXTO_SUAVE)
+	fila_q.add_child(FichaPersonaje.cara(titular, "" if titular != "" else quien, "ministro", 2, "cara", {"alias": Idioma.t("La ") + quien}))
+	var et := Tema.etiqueta(Idioma.t("Presenta ") + (String(motor.catalogo_ministros[titular]["alias"]) if titular != "" else Idioma.t("la ") + quien), 11, Tema.TEXTO_SUAVE)
 	et.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	et.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	fila_q.add_child(et)
@@ -115,7 +115,7 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 	edicion.visible = false
 	var fila_v := HBoxContainer.new()
 	for v in prop["variantes"]:
-		var b := Tema.boton("Variante " + String(v["id"]), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 13, 44)
+		var b := Tema.boton(Idioma.t("Variante ") + String(v["id"]), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 13, 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			mapa.terminar_edicion()
@@ -175,7 +175,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])
 			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop))
 			_ficha(detalle, pid, vm, prop, motor, al_aprobar, custom, Callable(), estado)
-	for par in [["ritmo", "Ritmo de construcción", "más lento y barato", "más rápido y caro"], ["cobertura", "Cobertura", "menos población y conflicto", "más población y expropiaciones"]]:
+	for par in [["ritmo", Idioma.t("Ritmo de construcción"), Idioma.t("más lento y barato"), Idioma.t("más rápido y caro")], ["cobertura", Idioma.t("Cobertura"), Idioma.t("menos población y conflicto"), Idioma.t("más población y expropiaciones")]]:
 		var cab := HBoxContainer.new()
 		var tit := Tema.etiqueta_corta(String(par[1]), 12, Tema.TEXTO, false, 700)
 		tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -218,26 +218,26 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	for h in detalle.get_children():
 		h.queue_free()
 	detalle.add_theme_constant_override("separation", 8)
-	detalle.add_child(Tema.etiqueta("Variante %s · %s" % [v["id"], v["nombre"]], 16, Tema.TEXTO, true))
+	detalle.add_child(Tema.etiqueta(Idioma.t("Variante %s · %s") % [v["id"], Idioma.t(String(v["nombre"]))], 16, Tema.TEXTO, true))
 	var cifras := HBoxContainer.new()
-	cifras.add_child(PanelesDia._chip("Costo", "US$%s M" % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
-	cifras.add_child(PanelesDia._chip("Plazo", "%s años" % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))
-	cifras.add_child(PanelesDia._chip("Población servida", "%d mil" % int(v["poblacion_miles"]), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Costo", Idioma.t("US$%s M") % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Plazo", Idioma.t("%s años") % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Población servida", Idioma.t("%d mil") % int(v["poblacion_miles"]), Tema.CREMA))
 	detalle.add_child(cifras)
 	var efectos := HBoxContainer.new()
-	var nombres := {"aprobacion": "Aprobación regional", "fiscal": "Credibilidad fiscal", "riesgo_ejecucion": "Riesgo de ejecución"}
+	var nombres := {"aprobacion": Idioma.t("Aprobación regional"), "fiscal": Idioma.t("Credibilidad fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución")}
 	var fondos := {"aprobacion": Color("#DDF1E6"), "fiscal": Color("#FBEFD2"), "riesgo_ejecucion": Color("#F7D9D5")}
 	for ef in v["efectos"]:
 		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.signo(float(ef["delta"])), fondos[ef["ind"]]))
 	detalle.add_child(efectos)
-	detalle.add_child(Tema.etiqueta("Expropiaciones: %d predios · Rechazo vecinal: %s" % [int(v["expropiaciones"]), v["rechazo_vecinal"]], 12, Tema.TEXTO_SUAVE))
+	detalle.add_child(Tema.etiqueta(Idioma.t("Expropiaciones: %d predios · Rechazo vecinal: %s") % [int(v["expropiaciones"]), v["rechazo_vecinal"]], 12, Tema.TEXTO_SUAVE))
 	var corr := PanelContainer.new()
 	corr.add_theme_stylebox_override("panel", Tema.caja(Color("#FBEFD2"), 10))
 	var txt := String(v["corrector_texto"])
 	var ratio := float(prop["capacidad_musd"]) / float(v["costo_musd"])
 	if custom.is_empty() and ratio < 1.0:
-		txt += " (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)" % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(ratio * 100.0)]
-	corr.add_child(Tema.etiqueta("Corrector de realismo: " + txt, 12, Tema.TINTA))
+		txt += Idioma.t(" (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(ratio * 100.0)]
+	corr.add_child(Tema.etiqueta(Idioma.t("Corrector de realismo: ") + txt, 12, Tema.TINTA))
 	detalle.add_child(corr)
 	var n_est := 0
 	if not custom.is_empty():
@@ -262,7 +262,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 		mod.pressed.connect(al_modificar)
 		fila.add_child(mod)
 	var ok := Barras.boton_jugar()
-	ok.text = "Aprobar · cuesta %d" % int(prop["costo_pa"])
+	ok.text = Idioma.t("Aprobar · cuesta %d") % int(prop["costo_pa"])
 	ok.add_theme_font_size_override("font_size", 14)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ok.disabled = int(prop["costo_pa"]) > motor.estado.pa_actual
@@ -303,7 +303,7 @@ static func _nombrar(estado: Dictionary, prop: Dictionary, n_est: int, posicione
 	var sug := NombresEstacion.sugerir(posiciones)
 	var campos: Array[LineEdit] = []
 	for i in range(n_est):
-		var c := Tema.campo(sug[i] if i < sug.size() else "Estación %d" % (i + 1), 26, String(est[i]))
+		var c := Tema.campo(sug[i] if i < sug.size() else Idioma.t("Estación %d") % (i + 1), 26, String(est[i]))
 		c.text_changed.connect(func(t: String) -> void: est[i] = t)
 		cuerpo.add_child(c)
 		campos.append(c)

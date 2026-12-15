@@ -9,7 +9,7 @@ const NOMBRES := {"BRA": "Brasil", "PER": "Perú", "SUR": "Surinam"}  # la geome
 
 
 static func nombre(cont: MapaContinente, iso: String) -> String:
-	return String(NOMBRES.get(iso, cont._geo["paises"][iso]["nombre"]))
+	return Idioma.t(String(NOMBRES.get(iso, cont._geo["paises"][iso]["nombre"])))
 
 
 static func crear(cont: MapaContinente, vec: Dictionary) -> Control:
@@ -25,10 +25,10 @@ static func crear(cont: MapaContinente, vec: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta("SUDAMÉRICA", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Relación de cada país con Chile, de 0 a 100. Toca un país en el mapa o en la lista.", 11, Tema.TEXTO_SUAVE))
 	v.add_child(_leyenda())
-	v.add_child(_seccion("Potencias"))
+	v.add_child(_seccion(Idioma.t("Potencias")))
 	for p in vec.get("potencias", []):
-		v.add_child(_ficha(String(p["nombre"]), float(p["relacion"]), String(p.get("tema", "")), Callable()))
-	v.add_child(_seccion("Vecinos y región"))
+		v.add_child(_ficha(Idioma.t(String(p["nombre"])), float(p["relacion"]), String(p.get("tema", "")), Callable()))
+	v.add_child(_seccion(Idioma.t("Vecinos y región")))
 	var isos: Array = (vec["paises"] as Dictionary).keys().filter(func(i: String) -> bool: return i != "CHL" and cont._geo.get("paises", {}).has(i))
 	var rel := func(i: String) -> float: return float(cont.relaciones.get(i, vec["paises"][i]["relacion"]))
 	isos.sort_custom(func(a: String, b: String) -> bool: return rel.call(a) > rel.call(b))
@@ -110,7 +110,7 @@ static func _ficha(nombre: String, relacion: float, tema: String, al_tocar: Call
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, Tema.TACTIL)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.tooltip_text = "Ver %s en el mapa" % nombre
+	b.tooltip_text = Idioma.t("Ver %s en el mapa") % nombre
 	b.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL, 12))
 	b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.08), 12, Tema.PANEL.lightened(0.25), 1))
 	b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL.darkened(0.15), 12, Tema.ORO, 1))

@@ -26,7 +26,7 @@ static func titulares_de(eventos: Array) -> Array[String]:
 	var res: Array[String] = []
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and res.size() < MAX_TITULARES:
-			res.append(String(ev["titulo"]))
+			res.append(Idioma.t(String(ev["titulo"])))
 	return res
 
 
@@ -60,7 +60,7 @@ static func mostrar(capa: Control, eventos: Array, fin: Callable) -> void:
 
 
 func _ready() -> void:
-	name = "Noticiero"
+	name = tr("Noticiero")
 	set_meta("atras", _salir)  # botón Atrás de Android: se salta como al tocarlo
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -166,7 +166,7 @@ func _ready() -> void:
 
 
 func _poner_titular(i: int) -> void:
-	_cuenta.text = "TITULAR %d DE %d" % [i + 1, titulares.size()] if titulares.size() > 1 else "TITULAR DE LA SEMANA"
+	_cuenta.text = tr("TITULAR %d DE %d") % [i + 1, titulares.size()] if titulares.size() > 1 else tr("TITULAR DE LA SEMANA")
 	_titular.text = titulares[i]
 	_tercio.modulate.a = 0.0
 	_tercio.position.x = -40.0

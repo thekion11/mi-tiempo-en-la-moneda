@@ -28,7 +28,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			avisar.call(ok_txt)
 		cambio.call()
 	if cg.cfg().is_empty():
-		col.add_child(FilasUI.vacio("El cambio de gabinete no está disponible en esta partida."))
+		col.add_child(FilasUI.vacio(Idioma.t("El cambio de gabinete no está disponible en esta partida.")))
 		return FilasUI.scroll(col)
 	_aviso_crisis(col, motor)
 	if cg.cambio().is_empty():
@@ -49,8 +49,8 @@ static func _aviso_crisis(col: VBoxContainer, motor: MotorTurno) -> void:
 	var v := FilasUI.col(4)
 	v.add_child(Tema.etiqueta("CRISIS DE GABINETE", 11, Tema.ORO, true))
 	var n := maxi(1, cg.semanas_restantes())
-	var t := Tema.etiqueta("Te piden caras nuevas %s. Tienes %s para hacer un cambio; si no, la coalición te pasará la cuenta. Con crisis, el cambio sube la aprobación." % [
-		String(MOTIVOS.get(String(cr["motivo"]), "")), Tema.cuantos(n, "semana", "semanas")], 12, Tema.TEXTO)
+	var t := Tema.etiqueta(Idioma.t("Te piden caras nuevas %s. Tienes %s para hacer un cambio; si no, la coalición te pasará la cuenta. Con crisis, el cambio sube la aprobación.") % [
+		Idioma.t(String(MOTIVOS.get(String(cr["motivo"]), ""))), Tema.cuantos(n, "semana", "semanas")], 12, Tema.TEXTO)
 	v.add_child(t)
 	col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ROJO))
 
@@ -59,12 +59,12 @@ static func _elegir_carteras(col: VBoxContainer, motor: MotorTurno, hecho: Calla
 	var cg := motor.mod.crisis_gab
 	var tope := int(cg.cfg()["max_carteras"])
 	col.add_child(Tema.etiqueta("CAMBIO DE GABINETE", 11, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Marca hasta %d ministerios. Para cada uno verás una terna de candidatos y podrás entrevistarlos antes de elegir." % tope, 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Marca hasta %d ministerios. Para cada uno verás una terna de candidatos y podrás entrevistarlos antes de elegir.") % tope, 12, Tema.TEXTO_SUAVE))
 	var validos: Array[String] = []
 	for mid in motor.estado.gabinete:
 		validos.append(motor.gabinete.slot_de(mid))
 	marcados.assign(marcados.filter(func(s: String) -> bool: return validos.has(s)))
-	var abrir := Tema.boton("Entrevistar candidatos (%d)" % marcados.size(), Tema.ORO, Tema.TINTA, 14, 48)
+	var abrir := Tema.boton(Idioma.t("Entrevistar candidatos (%d)") % marcados.size(), Tema.ORO, Tema.TINTA, 14, 48)
 	abrir.name = "AbrirCambio"
 	abrir.disabled = marcados.is_empty()
 	abrir.pressed.connect(func() -> void:
@@ -102,10 +102,10 @@ static func _fila_ministro(motor: MotorTurno, mid: String, tope: int, abrir: But
 	v.add_child(Tema.etiqueta(TableroGabinete.corto(slot, String(mi.get("cartera", ""))), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(String(mi.get("alias", mid)), 13, Tema.TEXTO, false, 600))
 	if not f.is_empty():
-		v.add_child(Tema.etiqueta("Lealtad %d · %s" % [roundi(float(f["lealtad"])), String(f.get("animo", "neutral"))], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Lealtad %d · %s") % [roundi(float(f["lealtad"])), String(f.get("animo", "neutral"))], 11, Tema.TEXTO_SUAVE))
 	h.add_child(v)
 	var marcado := marcados.has(slot)
-	var b := Tema.boton("Quitar" if marcado else "Cambiar", Tema.ORO if marcado else Tema.PANEL.lightened(0.1), Tema.TINTA if marcado else Tema.TEXTO, 12, 44)
+	var b := Tema.boton(Idioma.t("Quitar") if marcado else Idioma.t("Cambiar"), Tema.ORO if marcado else Tema.PANEL.lightened(0.1), Tema.TINTA if marcado else Tema.TEXTO, 12, 44)
 	b.custom_minimum_size.x = 92.0
 	b.name = "Marcar_" + slot
 	b.pressed.connect(func() -> void:
@@ -114,9 +114,9 @@ static func _fila_ministro(motor: MotorTurno, mid: String, tope: int, abrir: But
 		elif marcados.size() < tope:
 			marcados.append(slot)
 		var sigue := marcados.has(slot)
-		b.text = "Quitar" if sigue else "Cambiar"
+		b.text = Idioma.t("Quitar") if sigue else Idioma.t("Cambiar")
 		Tema.colorear(b, Tema.ORO if sigue else Tema.PANEL.lightened(0.1), Tema.TINTA if sigue else Tema.TEXTO, 18)
-		abrir.text = "Entrevistar candidatos (%d)" % marcados.size()
+		abrir.text = Idioma.t("Entrevistar candidatos (%d)") % marcados.size()
 		abrir.disabled = marcados.is_empty())
 	h.add_child(b)
 	var t := FilasUI.tarjeta(h)
@@ -130,10 +130,10 @@ static func _entrevistas(col: VBoxContainer, motor: MotorTurno, hecho: Callable)
 	var cb := cg.cambio()
 	var pv := cg.previa()
 	var cab := FilasUI.col(6)
-	cab.add_child(Tema.etiqueta("CAMBIO DE GABINETE · %s" % Tema.cuantos((cb["slots"] as Array).size(), "MINISTERIO", "MINISTERIOS"), 11, Tema.ORO, true))
-	var ef := "Elige a un candidato por ministerio. Al confirmar: capital %s · aprobación %s · cohesión %s." % [
+	cab.add_child(Tema.etiqueta(Idioma.t("CAMBIO DE GABINETE · %s") % Tema.cuantos((cb["slots"] as Array).size(), Idioma.t("MINISTERIO"), Idioma.t("MINISTERIOS")), 11, Tema.ORO, true))
+	var ef := Idioma.t("Elige a un candidato por ministerio. Al confirmar: capital %s · aprobación %s · cohesión %s.") % [
 		_num(float(pv["capital"])), _num(float(pv["aprobacion"])), _num(float(pv["cohesion"]))] if int(pv["n"]) > 0 \
-		else "Aún no eliges a nadie. Pregunta, compara y elige a un candidato por ministerio."
+		else Idioma.t("Aún no eliges a nadie. Pregunta, compara y elige a un candidato por ministerio.")
 	cab.add_child(Tema.etiqueta(ef, 12, Tema.TEXTO))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
@@ -147,7 +147,7 @@ static func _entrevistas(col: VBoxContainer, motor: MotorTurno, hecho: Callable)
 	var no := Tema.boton_secundario("Cancelar", Tema.CREMA, 48)
 	no.name = "CancelarCambio"
 	no.custom_minimum_size.x = 110.0
-	no.pressed.connect(func() -> void: hecho.call(cg.cancelar(), "Cambio cancelado: el gabinete sigue igual."))
+	no.pressed.connect(func() -> void: hecho.call(cg.cancelar(), Idioma.t("Cambio cancelado: el gabinete sigue igual.")))
 	fila.add_child(ok)
 	fila.add_child(no)
 	cab.add_child(fila)
@@ -167,7 +167,7 @@ static func _ministerio(col: VBoxContainer, motor: MotorTurno, slot: String, hec
 	var v := FilasUI.col(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(Tema.etiqueta(String(motor.catalogo_ministros.get(slot, {}).get("cartera", slot)).to_upper(), 12, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Sale: %s" % String(mi.get("alias", "nadie")), 12, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Sale: %s") % String(mi.get("alias", "nadie")), 12, Tema.TEXTO_SUAVE))
 	h.add_child(v)
 	col.add_child(h)
 	var flujo := HFlowContainer.new()
@@ -191,8 +191,8 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 	cabeza.add_child(cara)
 	var dv := FilasUI.col(2)
 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dv.add_child(Tema.etiqueta(String(d["nombre"]), 13, Tema.TEXTO, true))
-	var origen := "Figura conocida" if bool(d["elenco"]) else String(ESTILOS.get(String(d["estilo"]), "Candidato"))
+	dv.add_child(Tema.etiqueta(Idioma.t(String(d["nombre"])), 13, Tema.TEXTO, true))
+	var origen := Idioma.t("Figura conocida") if bool(d["elenco"]) else Idioma.t(String(ESTILOS.get(String(d["estilo"]), Idioma.t("Candidato"))))
 	dv.add_child(Tema.etiqueta(origen, 11, Tema.ORO, false, 600))
 	dv.add_child(Tema.etiqueta(String(d["publico"]), 11, Tema.TEXTO_SUAVE))
 	cabeza.add_child(dv)
@@ -209,7 +209,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 			v.add_child(Tema.etiqueta(res, 12, Tema.CREMA, false, 600))
 	var quedan := cg.quedan_preguntas(id)
 	if quedan > 0:
-		v.add_child(Tema.etiqueta("Puedes hacerle %s:" % Tema.cuantos(quedan, "pregunta más", "preguntas más") if not respuestas.is_empty() else "Hazle hasta dos preguntas:", 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Puedes hacerle %s:") % Tema.cuantos(quedan, Idioma.t("pregunta más"), Idioma.t("preguntas más")) if not respuestas.is_empty() else Idioma.t("Hazle hasta dos preguntas:"), 11, Tema.TEXTO_SUAVE))
 		var g := GridContainer.new()
 		g.columns = 2
 		g.add_theme_constant_override("h_separation", 6)
@@ -218,7 +218,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 		for p in EntrevistasGabinete.PREGUNTAS:
 			if hechas.has(p):
 				continue
-			var bp := Tema.boton_secundario(String(ETIQUETAS[p]), Tema.CREMA, 44)
+			var bp := Tema.boton_secundario(Idioma.t(String(ETIQUETAS[p])), Tema.CREMA, 44)
 			bp.name = "Preguntar_%s_%s" % [id, p]
 			bp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bp.custom_minimum_size.x = 0.0
@@ -226,7 +226,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 			bp.pressed.connect(func() -> void: hecho.call(cg.preguntar(slot, id, pp), ""))
 			g.add_child(bp)
 		v.add_child(g)
-	var be := Tema.boton("Elegido" if elegido else "Elegir", Tema.ORO if elegido else Tema.PANEL.lightened(0.12), Tema.TINTA if elegido else Tema.TEXTO, 13, 44)
+	var be := Tema.boton(Idioma.t("Elegido") if elegido else Idioma.t("Elegir"), Tema.ORO if elegido else Tema.PANEL.lightened(0.12), Tema.TINTA if elegido else Tema.TEXTO, 13, 44)
 	be.name = "Elegir_%s" % id
 	be.pressed.connect(func() -> void: hecho.call(cg.elegir(slot, "" if elegido else id), ""))
 	v.add_child(be)
@@ -241,9 +241,9 @@ static func _respuesta(r: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta(String(r["texto_pregunta"]), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta("«%s»" % String(r["respuesta"]), 12, Tema.TEXTO))
 	if String(r["fortaleza"]) != "":
-		v.add_child(Tema.etiqueta("A favor: %s" % String(r["fortaleza"]), 11, Tema.SUBE, false, 600))
+		v.add_child(Tema.etiqueta(Idioma.t("A favor: %s") % String(r["fortaleza"]), 11, Tema.SUBE, false, 600))
 	if String(r["riesgo"]) != "":
-		v.add_child(Tema.etiqueta("Riesgo: %s" % String(r["riesgo"]), 11, FilasUI.ROJO_TEXTO, false, 600))
+		v.add_child(Tema.etiqueta(Idioma.t("Riesgo: %s") % String(r["riesgo"]), 11, FilasUI.ROJO_TEXTO, false, 600))
 	if String(r["revela"]) != "":
 		v.add_child(Tema.etiqueta(String(r["revela"]), 11, Tema.ORO))
 	return v
@@ -257,4 +257,4 @@ static func _texto_confirmado(motor: MotorTurno, r: Dictionary) -> String:
 	var nombres: Array[String] = []
 	for c in r["cambios"]:
 		nombres.append(String(motor.catalogo_ministros.get(String(c["entra"]), {}).get("alias", c["entra"])))
-	return "Cambio de gabinete: asumen %s." % ", ".join(nombres) if not nombres.is_empty() else "El gabinete sigue igual."
+	return Idioma.t("Cambio de gabinete: asumen %s.") % ", ".join(nombres) if not nombres.is_empty() else Idioma.t("El gabinete sigue igual.")

@@ -19,12 +19,12 @@ static func crear(motor: MotorTurno) -> Control:
 	var cfg: Dictionary = motor.catalogo_leyes["prensa"]
 	var ult := enc.ultimas()
 	if ult.is_empty():
-		col.add_child(FilasUI.vacio("Las encuestadoras publican desde la primera semana de gobierno.", "chart"))
+		col.add_child(FilasUI.vacio(Idioma.t("Las encuestadoras publican desde la primera semana de gobierno."), "chart"))
 		return FilasUI.scroll(col)
 	var suma := 0.0
 	for k in ult:
 		suma += float(ult[k]["aprob"])
-	var prom := Tema.etiqueta("Promedio de las últimas encuestas: %s %%" % Tema.dec(suma / float(ult.size())), 15, Tema.TEXTO, true)
+	var prom := Tema.etiqueta(Idioma.t("Promedio de las últimas encuestas: %s %%") % Tema.dec(suma / float(ult.size())), 15, Tema.TEXTO, true)
 	prom.name = "PromedioEncuestas"
 	col.add_child(prom)
 	var g := Grafico.new()
@@ -85,7 +85,7 @@ static func _tarjeta(motor: MotorTurno, e: Dictionary, x: Dictionary, color: Col
 	var nom := FilasUI.col(0)
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nom.add_child(Tema.etiqueta(String(tx.get("nombre", id)), 14, Tema.TEXTO, true))
-	nom.add_child(Tema.etiqueta("%s · %s · semana %d" % [String(tx.get("metodo", "")), TextosPrensa.cadencia(int(e["cadencia"])), int(x["turno"])], 11, Tema.TEXTO_SUAVE))
+	nom.add_child(Tema.etiqueta(Idioma.t("%s · %s · semana %d") % [String(tx.get("metodo", "")), TextosPrensa.cadencia(int(e["cadencia"])), int(x["turno"])], 11, Tema.TEXTO_SUAVE))
 	cab.add_child(nom)
 	var cifra := Tema.etiqueta_corta("%s %%" % Tema.dec(float(x["aprob"])), 22, Tema.color_aprobacion(float(x["aprob"])), true)
 	cifra.name = "Aprobacion_" + id
@@ -93,7 +93,7 @@ static func _tarjeta(motor: MotorTurno, e: Dictionary, x: Dictionary, color: Col
 	v.add_child(cab)
 	if not previa.is_empty():
 		var d := float(x["aprob"]) - float(previa["aprob"])
-		var tend := "Sin cambios desde la medición anterior" if absf(d) < 0.05 else "%s %s puntos desde la medición anterior" % ["Sube" if d > 0.0 else "Baja", Tema.dec(absf(d))]
+		var tend := Idioma.t("Sin cambios desde la medición anterior") if absf(d) < 0.05 else Idioma.t("%s %s puntos desde la medición anterior") % [Idioma.t("Sube") if d > 0.0 else Idioma.t("Baja"), Tema.dec(absf(d))]
 		v.add_child(Tema.etiqueta(tend, 12, Tema.bien() if d >= 0.05 else (Tema.mal() if d <= -0.05 else Tema.TEXTO_SUAVE), false, 600))
 	for t in motor.catalogo_leyes["prensa"]["temas"]:
 		var tid := String(t["id"])
@@ -113,7 +113,7 @@ static func _tarjeta(motor: MotorTurno, e: Dictionary, x: Dictionary, color: Col
 		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		fila.add_child(num)
 		v.add_child(fila)
-	v.add_child(FilasUI.nota("Ficha técnica: %s a %s personas, error de ±%s puntos, %s. Encuestadora ficticia; cifras ilustrativas." % [String(tx.get("metodo", "")).to_lower(), Tema.miles(int(e["muestra"])), Tema.dec(float(e["margen"])), TextosPrensa.cadencia(int(e["cadencia"]))]))
+	v.add_child(FilasUI.nota(Idioma.t("Ficha técnica: %s a %s personas, error de ±%s puntos, %s. Encuestadora ficticia; cifras ilustrativas.") % [String(tx.get("metodo", "")).to_lower(), Tema.miles(int(e["muestra"])), Tema.dec(float(e["margen"])), TextosPrensa.cadencia(int(e["cadencia"]))]))
 	return FilasUI.tarjeta(v)
 
 
@@ -168,10 +168,10 @@ class Grafico:
 		while v <= hi + 0.01:
 			var y: float = y_de.call(v)
 			draw_line(Vector2(area.position.x, y), Vector2(area.end.x, y), Color(Tema.TEXTO_SUAVE, 0.18), 1.0)
-			draw_string(f, Vector2(0.0, y + 4.0), Tema.pct(v), HORIZONTAL_ALIGNMENT_RIGHT, 30.0, 10, Tema.TEXTO_SUAVE)
+			draw_string(f, Vector2(0.0, y + 4.0), Idioma.t(Tema.pct(v)), HORIZONTAL_ALIGNMENT_RIGHT, 30.0, 10, Tema.TEXTO_SUAVE)
 			v += paso
-		draw_string(f, Vector2(area.position.x, size.y - 6.0), "semana %d" % maxi(1, desde - desfase), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
-		draw_string(f, Vector2(area.end.x - 90.0, size.y - 6.0), "semana %d" % (hasta - desfase), HORIZONTAL_ALIGNMENT_RIGHT, 90.0, 10, Tema.TEXTO_SUAVE)
+		draw_string(f, Vector2(area.position.x, size.y - 6.0), Idioma.t("semana %d") % maxi(1, desde - desfase), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+		draw_string(f, Vector2(area.end.x - 90.0, size.y - 6.0), Idioma.t("semana %d") % (hasta - desfase), HORIZONTAL_ALIGNMENT_RIGHT, 90.0, 10, Tema.TEXTO_SUAVE)
 		for s in series:
 			var pts := PackedVector2Array()
 			for p in s["puntos"]:

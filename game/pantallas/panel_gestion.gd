@@ -28,7 +28,7 @@ func construir() -> void:
 	fila.add_theme_constant_override("separation", 6)
 	var tabs: Array = TABS
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
-		tabs = [["coalicion", "Coalición"]]
+		tabs = [["coalicion", tr("Coalición")]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
 		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
@@ -48,7 +48,7 @@ func construir() -> void:
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
-	var migas := Migas.crear([["gestion", "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete"]])  # #17: el mismo nombre que su botón de la barra
+	var migas := Migas.crear([["gestion", tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete")]])  # #17: el mismo nombre que su botón de la barra
 	for t in tabs:
 		if t[0] == pestana:
 			migas.despues_de("gestion", [[t[0], t[1]]])
@@ -75,7 +75,7 @@ func construir() -> void:
 		todo.tooltip_text = "Apaga la entrada gradual: todas las pestañas a la vista. Se puede volver a activar en Opciones."
 		todo.pressed.connect(func() -> void:
 			Desbloqueos.apagar()
-			avisar.call("Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual.")
+			avisar.call(tr("Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual."))
 			cambio.call()
 			reconstruir())
 		add_child(todo)
@@ -130,8 +130,8 @@ func _gabinete() -> Control:
 			pestana = "cambio"
 			reconstruir())
 		col.add_child(b)
-	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
-		avisar.call("Gabinete actualizado: tu mano se ajustó a las nuevas áreas.")
+	var sel := PanelGabinete.crear(motor, tr("Confirmar gabinete"), func() -> void:
+		avisar.call(tr("Gabinete actualizado: tu mano se ajustó a las nuevas áreas."))
 		_accion(), avisar, true)
 	sel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(sel)
@@ -161,13 +161,13 @@ static func texto_relaciones(p_motor: MotorTurno) -> String:
 		var t := "%s %d" % [String(a["nombre"]).replace("Ministerio: ", ""), roundi(r)]
 		if p_motor.gabinete.de_ministerio(String(a["id"])) != "":
 			if r - paso <= float(ident["renuncia_bajo"]):
-				t += " (otro desaire y renuncia)"
+				t += Idioma.t(" (otro desaire y renuncia)")
 			elif r >= float(ident["estrella_sobre"]):
-				t += " (rinde más)"
+				t += Idioma.t(" (rinde más)")
 		else:  # PR-24: instituciones aliadas u hostiles ayudan o estorban cada semana
 			var est := p_motor.mod.actores.estado_de(String(a["id"]))
 			if est != "neutral":
 				t += " (%s)" % est
 		partes.append(t)
 	var resto := actores.size() - partes.size()
-	return "Tu relación con los actores (0 a 100): %s%s." % [" · ".join(partes), (" y %d más" % resto) if resto > 0 else ""]
+	return Idioma.t("Tu relación con los actores (0 a 100): %s%s.") % [" · ".join(partes), (Idioma.t(" y %d más") % resto) if resto > 0 else ""]

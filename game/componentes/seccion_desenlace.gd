@@ -44,12 +44,12 @@ static func _destino(d: Dictionary) -> Control:
 	h.add_child(cara)
 	var t := FilasUI.col(1)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_child(Tema.etiqueta(String(d["nombre"]), 13, Tema.ORO, true, 600))
+	t.add_child(Tema.etiqueta(Idioma.t(String(d["nombre"])), 13, Tema.ORO, true, 600))
 	if String(d["cargo"]) != "":
 		var c := Tema.etiqueta(String(d["cargo"]), 10, Tema.TEXTO_SUAVE)
 		c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_child(c)
-	var x := Tema.etiqueta(String(d["texto"]), 12, Tema.TEXTO)
+	var x := Tema.etiqueta(Idioma.t(String(d["texto"])), 12, Tema.TEXTO)
 	x.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.add_child(x)
 	h.add_child(t)
@@ -83,7 +83,7 @@ static func logros(motor: MotorTurno, nuevos: Dictionary) -> Control:
 	var lg := motor.mod.logros.catalogo()
 	if not lg.is_empty():
 		var hechos := lg.filter(func(x: Dictionary) -> bool: return bool(x["logrado"])).size()
-		v.add_child(Tema.etiqueta("Logros del gobierno: %d de %d" % [hechos, lg.size()], 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Logros del gobierno: %d de %d") % [hechos, lg.size()], 12, Tema.TEXTO_SUAVE))
 	return v
 
 
@@ -91,6 +91,6 @@ static func _chip(nombre: String, nuevo: bool) -> Control:
 	var p := PanelContainer.new()
 	p.name = "Logro"
 	p.add_theme_stylebox_override("panel", Tema.caja(Color("#0F3150") if nuevo else Tema.PANEL, 12, Tema.ORO if nuevo else Color(0, 0, 0, 0), 1))
-	var l := Tema.etiqueta_corta(("Nuevo · " if nuevo else "") + nombre, 12, Tema.ORO if nuevo else Tema.TEXTO, nuevo)
+	var l := Tema.etiqueta_corta((Idioma.t("Nuevo · ") if nuevo else "") + nombre, 12, Tema.ORO if nuevo else Tema.TEXTO, nuevo)
 	p.add_child(l)
 	return p

@@ -22,7 +22,7 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 		Feedback.sonar("toque"))
 	fila_modo.add_child(sel)
 	filas.add_child(fila_modo)
-	filas.add_child(_selector("Tamaño de la interfaz", AjustesEscritorio.NOMBRES_TAMANO_UI, AjustesEscritorio.tamano_ui, func(i: int) -> void:
+	filas.add_child(_selector(Idioma.t("Tamaño de la interfaz"), AjustesEscritorio.NOMBRES_TAMANO_UI, AjustesEscritorio.tamano_ui, func(i: int) -> void:
 		AjustesEscritorio.tamano_ui = i
 		AjustesEscritorio.guardar()
 		reescalar(filas.get_tree())
@@ -47,7 +47,7 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 			return
 		var n := AjustesEscritorio.borrar_partida()
 		armado[0] = false
-		borrar.text = "Partida borrada" if n > 0 else "No había partida guardada"
+		borrar.text = Idioma.t("Partida borrada") if n > 0 else Idioma.t("No había partida guardada")
 		if al_borrar.is_valid():
 			al_borrar.call())
 	filas.add_child(borrar)
@@ -55,16 +55,16 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 
 ## Deslizadores de volumen de la música, de los efectos y de las voces (Windows y, desde §FB #203, Android). Guardan al moverse.
 static func volumenes(filas: VBoxContainer) -> void:
-	filas.add_child(_deslizador("Volumen de la música", AjustesEscritorio.musica, func(v: float) -> void:
+	filas.add_child(_deslizador(Idioma.t("Volumen de la música"), AjustesEscritorio.musica, func(v: float) -> void:
 		AjustesEscritorio.musica = v
 		AjustesEscritorio.aplicar_volumenes()
 		AjustesEscritorio.guardar()))
-	filas.add_child(_deslizador("Volumen de los efectos", AjustesEscritorio.efectos, func(v: float) -> void:
+	filas.add_child(_deslizador(Idioma.t("Volumen de los efectos"), AjustesEscritorio.efectos, func(v: float) -> void:
 		AjustesEscritorio.efectos = v
 		AjustesEscritorio.aplicar_volumenes()
 		AjustesEscritorio.guardar()
 		Feedback.sonar("toque")))
-	filas.add_child(_deslizador("Volumen de las voces", AjustesEscritorio.voces, func(v: float) -> void:  # Voces (14-dic-2026)
+	filas.add_child(_deslizador(Idioma.t("Volumen de las voces"), AjustesEscritorio.voces, func(v: float) -> void:  # Voces (14-dic-2026)
 		AjustesEscritorio.voces = v
 		AjustesEscritorio.aplicar_volumenes()
 		AjustesEscritorio.guardar()))

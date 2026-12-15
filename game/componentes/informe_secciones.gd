@@ -21,9 +21,9 @@ static func resumen(informe: Dictionary) -> Control:
 	var caja := InformeEconomico._tarjeta()
 	caja.name = "ResumenInforme"
 	var v: VBoxContainer = caja.get_child(0)
-	v.add_child(InformeEconomico._encabezado("Resumen"))
+	v.add_child(InformeEconomico._encabezado(Idioma.t("Resumen")))
 	for p in informe["resumen"]:
-		v.add_child(Tema.etiqueta_corta(String(p["titulo"]), 11, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta_corta(Idioma.t(String(p["titulo"])), 11, Tema.TEXTO, false, 600))
 		var parrafo := Tema.etiqueta(texto_resumen(p), 12, Tema.TEXTO_SUAVE)
 		parrafo.set_meta("tema", String(p["tema"]))
 		v.add_child(parrafo)
@@ -35,7 +35,7 @@ static func corredor(informe: Dictionary) -> Control:
 	var caja := InformeEconomico._tarjeta()
 	caja.name = "CorredorTasa"
 	var v: VBoxContainer = caja.get_child(0)
-	v.add_child(InformeEconomico._encabezado("Corredor de la tasa a dos años"))
+	v.add_child(InformeEconomico._encabezado(Idioma.t("Corredor de la tasa a dos años")))
 	var pts: Array = informe["corredor"]
 	var hoy := float(informe["tasa"]["valor"])
 	var lo := hoy
@@ -72,10 +72,10 @@ static func corredor(informe: Dictionary) -> Control:
 		g.draw_polyline(centro, Tema.ORO, 2.5, true)
 		g.draw_circle(centro[0], 3.5, Tema.ORO)
 		for marca in [lo + 0.25, hi - 0.25]:
-			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), InformeEconomico._num(marca, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
+			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), Idioma.t(InformeEconomico._num(marca, 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
 	v.add_child(g)
 	var fin: Dictionary = pts.back()
-	v.add_child(Tema.etiqueta("Hoy %s %% · en dos años %s %% (entre %s y %s)" % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Hoy %s %% · en dos años %s %% (entre %s y %s)") % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
 	return caja
 
 
@@ -83,7 +83,7 @@ static func tabla(informe: Dictionary) -> Control:
 	var caja := InformeEconomico._tarjeta()
 	caja.name = "TablaProyecciones"
 	var v: VBoxContainer = caja.get_child(0)
-	v.add_child(InformeEconomico._encabezado("Proyecciones"))
+	v.add_child(InformeEconomico._encabezado(Idioma.t("Proyecciones")))
 	var rej := GridContainer.new()
 	rej.columns = 1 + (informe["horizontes"] as Array).size()
 	rej.add_theme_constant_override("h_separation", 6)
@@ -92,7 +92,7 @@ static func tabla(informe: Dictionary) -> Control:
 	vacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rej.add_child(vacio)
 	for i in range((informe["horizontes"] as Array).size()):
-		rej.add_child(_celda("A %s" % Tema.cuantos(i + 1, "año", "años"), Tema.ORO))
+		rej.add_child(_celda("A %s" % Tema.cuantos(i + 1, Idioma.t("año"), Idioma.t("años")), Tema.ORO))
 	for f in informe["tabla"]:
 		var nombre := Tema.etiqueta("%s\n%s" % [String(f["nombre"]), String(f["unidad"])], 10, Tema.TEXTO)
 		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -115,10 +115,10 @@ static func escenarios(informe: Dictionary) -> Control:
 	var caja := InformeEconomico._tarjeta()
 	caja.name = "EscenariosRiesgos"
 	var v: VBoxContainer = caja.get_child(0)
-	v.add_child(InformeEconomico._encabezado("Escenarios y riesgos"))
+	v.add_child(InformeEconomico._encabezado(Idioma.t("Escenarios y riesgos")))
 	for es in informe["escenarios"]:
-		v.add_child(Tema.etiqueta_corta(String(es["nombre"]), 11, Tema.TEXTO, false, 600))
-		v.add_child(Tema.etiqueta("%s Tasa en dos años: %s %% · inflación: %s %%." % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta_corta(Idioma.t(String(es["nombre"])), 11, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta(Idioma.t("%s Tasa en dos años: %s %% · inflación: %s %%.") % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
 	var sesgo := String(informe["riesgos"]["sesgo"])
 	var riesgo := Tema.etiqueta(String(informe["riesgos"]["texto"]), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
 	riesgo.name = "BalanceRiesgos"
@@ -131,11 +131,11 @@ static func sectores(s: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.name = "ExportacionesSector"
 	v.add_theme_constant_override("separation", 3)
-	v.add_child(Tema.etiqueta_corta(String(s["titulo"]), 10, Tema.TEXTO_SUAVE, false, 600))
+	v.add_child(Tema.etiqueta_corta(Idioma.t(String(s["titulo"])), 10, Tema.TEXTO_SUAVE, false, 600))
 	for p in s["partes"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 8)
-		var n := Tema.etiqueta_corta(String(p["nombre"]), 10, Tema.TEXTO)
+		var n := Tema.etiqueta_corta(Idioma.t(String(p["nombre"])), 10, Tema.TEXTO)
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		n.clip_text = true
 		h.add_child(n)

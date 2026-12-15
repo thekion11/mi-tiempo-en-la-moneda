@@ -40,7 +40,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 	var modos: Dictionary = motor.catalogo_leyes["gabinete"]["relleno"]["modos"]
 	for modo in modos.keys():
 		var costo := RellenoGabinete.costo(motor, String(modo))  # la «máxima eficacia» cuesta capital político (dueño, 7-dic-2026)
-		var b := Tema.boton(String(modos[modo]["nombre"]) + ("" if costo <= 0.0 else " (−%d de capital)" % roundi(costo)), Tema.PANEL, Tema.TEXTO, 12, 44)
+		var b := Tema.boton(Idioma.t(String(modos[modo]["nombre"])) + ("" if costo <= 0.0 else Idioma.t(" (−%d de capital)") % roundi(costo)), Tema.PANEL, Tema.TEXTO, 12, 44)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # en el panel del día es más angosto: dos líneas antes que cortar el texto
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
@@ -48,14 +48,14 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 		b.pressed.connect(func() -> void:
 			var cobro := RellenoGabinete.cobrar(motor, String(modo))
 			if not bool(cobro["ok"]):
-				motivos.text = "Te falta capital político: este relleno cuesta %d." % roundi(float(cobro["costo"]))
+				motivos.text = Idioma.t("Te falta capital político: este relleno cuesta %d.") % roundi(float(cobro["costo"]))
 				return
 			previo.assign(elegidos)
 			var nuevos := motor.gabinete.rellenar(elegidos, String(modo))
 			motivos.text = "\n".join(nuevos.map(func(n: Dictionary) -> String: return String(n["motivo"])))
 			pagado[0] = String(modo) if float(cobro["costo"]) > 0.0 else ""
 			if not pagado[0].is_empty():  # dueño, 7-dic-2026: se devuelve, pero no de golpe
-				motivos.text += "\nSi deshaces, el capital se devuelve en %d cuotas semanales." % RellenoGabinete.semanas_reembolso(motor, pagado[0])
+				motivos.text += Idioma.t("\nSi deshaces, el capital se devuelve en %d cuotas semanales.") % RellenoGabinete.semanas_reembolso(motor, pagado[0])
 			for n in nuevos:
 				elegidos.append(String(n["id"]))
 				auto[String(n["id"])] = true  # en el tablero se ven punteados: los puso el relleno, no tú
@@ -72,7 +72,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 			if not String(pagado[0]).is_empty():
 				var dev := RellenoGabinete.devolver(motor, String(pagado[0]))
 				pagado[0] = ""
-				motivos.text = "Se devolverán %d de capital en %d cuotas semanales." % [roundi(float(dev["costo"])), int(dev["semanas"])]
+				motivos.text = Idioma.t("Se devolverán %d de capital en %d cuotas semanales.") % [roundi(float(dev["costo"])), int(dev["semanas"])]
 			refrescar.call())
 	fila.add_child(deshacer)
 	raiz.add_child(Tema.etiqueta("Rellenar los cargos vacíos (no cambia lo que elegiste):", 11, Tema.TEXTO_SUAVE))
@@ -149,7 +149,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		for k in despues.keys() + antes.keys():
 			dif[k] = float(despues.get(k, 0.0)) - float(antes.get(k, 0.0))
 		var ef := TableroGabinete.texto_efecto(dif)
-		reaccion.text = "Nombraste a %s. %s" % [motor.catalogo_ministros[id]["alias"], ef if ef != "" else "El efecto semanal no cambia."]
+		reaccion.text = Idioma.t("Nombraste a %s. %s") % [motor.catalogo_ministros[id]["alias"], ef if ef != "" else Idioma.t("El efecto semanal no cambia.")]
 		estado["previsto"] = ""
 		Feedback.sonar("decision")
 		acciones["refrescar"].call()
@@ -158,12 +158,12 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		if Movimiento.activo() and puestos.has(slot):
 			TableroGabinete.volar(raiz, origen, puestos[slot], String(motor.catalogo_ministros[id]["alias"]))  # la ficha vuela al puesto y este late
 	acciones["refrescar"] = func() -> void:
-		contador.text = "Gabinete: %d de %d ministros" % [elegidos.size(), tam]
+		contador.text = Idioma.t("Gabinete: %d de %d ministros") % [elegidos.size(), tam]
 		barra.value = 100.0 * float(elegidos.size()) / float(tam)
 		reaccion.visible = reaccion.text != ""
 		previa.visible = previa.text != ""
 		var ef := TableroGabinete.texto_efecto(motor.gabinete.efecto_semanal_de(elegidos))
-		resumen.text = "Efecto semanal del equipo: %s" % (ef if ef != "" else "neutro")
+		resumen.text = Idioma.t("Efecto semanal del equipo: %s") % (ef if ef != "" else "neutro")
 		boton.disabled = elegidos.size() != tam
 		boton.visible = editable
 		for slot in puestos.keys():
@@ -295,13 +295,13 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	if editable:
 		_agregar_relleno(contenido, motor, elegidos, acciones["refrescar"], auto)
 	else:
-		contenido.add_child(Tema.etiqueta("En campaña trabaja el equipo automático. Eliges tu gabinete al ganar la elección y puedes cambiarlo en tu primera semana de gobierno." if motor.estado.etapa == "campana" else "El gabinete quedó cerrado: solo se cambia en la primera semana de gobierno.", 11, Tema.ORO))
+		contenido.add_child(Tema.etiqueta(Idioma.t("En campaña trabaja el equipo automático. Eliges tu gabinete al ganar la elección y puedes cambiarlo en tu primera semana de gobierno.") if motor.estado.etapa == "campana" else Idioma.t("El gabinete quedó cerrado: solo se cambia en la primera semana de gobierno."), 11, Tema.ORO))
 	if con_bloqueadas:  # bajo el tablero (fuera de la vista al abrir): se arma en los cuadros siguientes (Diferido)
 		contenido.add_child(Tema.etiqueta("Cartas bloqueadas con tu gabinete actual", 14, Tema.TEXTO, true))
 		Diferido.por_partes(contenido, func() -> Array: return BloqueoCarta.bloqueadas(motor, 30), func(e: Dictionary) -> Control:  # solo se muestran 30: no hace falta redactar las ~1.500 restantes
 			var v := FilasUI.col(0)
-			v.add_child(Tema.etiqueta(String(e["carta"]["titulo"]), 12, Tema.TEXTO, false, 600))
-			v.add_child(Tema.etiqueta("Bloqueada: " + String(e["motivo"]), 11, FilasUI.ROJO_TEXTO))
+			v.add_child(Tema.etiqueta(Idioma.t(String(e["carta"]["titulo"])), 12, Tema.TEXTO, false, 600))
+			v.add_child(Tema.etiqueta(Idioma.t("Bloqueada: ") + String(e["motivo"]), 11, FilasUI.ROJO_TEXTO))
 			return FilasUI.tarjeta(v, Tema.OCEANO.lightened(0.06)))
 	var sc := FilasUI.scroll(contenido)
 	raiz.add_child(sc)

@@ -1,0 +1,10 @@
+{
+ "nota": "Partes que pone tools/generar_cartas.py en los títulos de las cartas de proyectos reales; el nombre propio de la obra queda en español.",
+ "plantillas": {
+  "prefijos": {
+   "Inaugurar: ": "Inaugurate: ",
+   "Acelerar: ": "Fast-track: ",
+   "Nueva Constitución: propuesta ": "New Constitution: proposal "
+  }
+ }
+}

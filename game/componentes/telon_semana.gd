@@ -27,7 +27,7 @@ var _saliendo: bool = false
 
 static func lineas_motivos(lista: Array) -> Array[String]:
 	## «Cohesión −1,9: desgaste del gobierno» por cada fila de motor.motivos_semana() (ya viene ordenada y con 3 como máximo).
-	var nombres := {"cohesion": "Cohesión", "riesgo_ejecucion": "Riesgo de ejecución", "capital": "Capital", "fiscal": "Fiscal", "aprobacion": "Aprobación"}
+	var nombres := {"cohesion": Idioma.t("Cohesión"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "capital": Idioma.t("Capital"), "fiscal": Idioma.t("Fiscal"), "aprobacion": Idioma.t("Aprobación")}
 	var res: Array[String] = []
 	for m in lista:
 		var d := float(m["delta"])
@@ -124,7 +124,7 @@ func _ready() -> void:
 	col.add_child(filas)
 	for par in IND:
 		var k: String = "rival" if oposicion and par[0] == "fiscal" else String(par[0])
-		filas.add_child(_fila("Rival" if k == "rival" else String(par[1]), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
+		filas.add_child(_fila(tr("Rival") if k == "rival" else String(par[1]), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
 	var porque := lineas_motivos(motivos)
 	if not porque.is_empty():  # la causa de cada cambio, en una línea («Cohesión −1,9: desgaste del gobierno»)
 		var pv := VBoxContainer.new()
@@ -195,7 +195,7 @@ func _bloque_encuesta() -> Control:
 	sep.color = Color(Tema.ORO, 0.5)
 	sep.custom_minimum_size = Vector2(0, 2)
 	v.add_child(sep)
-	v.add_child(Tema.etiqueta("ÚLTIMA ENCUESTA ANTES DE LA ELECCIÓN" if ultima_de_campana else "ENCUESTA DE LA SEMANA", 11, Tema.ORO, true))
+	v.add_child(Tema.etiqueta(tr("ÚLTIMA ENCUESTA ANTES DE LA ELECCIÓN") if ultima_de_campana else tr("ENCUESTA DE LA SEMANA"), 11, Tema.ORO, true))
 	v.add_child(FilasUI.nota("Encuesta ilustrativa"))  # #196: rótulo legal al pie
 	var intencion := float(encuesta.get("intencion", 0.0))
 	var margen := float(encuesta.get("margen", 0.0))
@@ -204,7 +204,7 @@ func _bloque_encuesta() -> Control:
 	var cifra := Tema.etiqueta_corta("", 26, Tema.TEXTO, true)
 	Movimiento.contar(cifra, intencion, func(x: float) -> String: return "%s %%" % Tema.dec(x), 0.0, 0.9, 0.5)
 	fila.add_child(cifra)
-	var lado := Tema.etiqueta_corta("± %s · %s" % [Tema.dec(margen), "intención de voto" if not oposicion else "tu aprobación"], 12, Tema.TEXTO_SUAVE)
+	var lado := Tema.etiqueta_corta("± %s · %s" % [Tema.dec(margen), tr("intención de voto") if not oposicion else tr("tu aprobación")], 12, Tema.TEXTO_SUAVE)
 	lado.size_flags_vertical = Control.SIZE_SHRINK_END
 	fila.add_child(lado)
 	v.add_child(fila)
@@ -213,19 +213,19 @@ func _bloque_encuesta() -> Control:
 	v.add_child(_barra(intencion, margen, float(umbral) if umbral != null else -1.0, float(rival) if rival != null else -1.0))
 	var partes: Array[String] = []
 	if umbral != null:
-		partes.append("umbral %.0f %%" % float(umbral))
+		partes.append(tr("umbral %.0f %%") % float(umbral))
 	if rival != null:
-		partes.append("gobierno rival %s %%" % Tema.dec(float(rival)))
+		partes.append(tr("gobierno rival %s %%") % Tema.dec(float(rival)))
 	if not encuesta_previa.is_empty():
 		var d := intencion - float(encuesta_previa.get("intencion", intencion))
-		partes.append(Tema.dec_signo(d) + " desde la semana pasada")
+		partes.append(Tema.dec_signo(d) + tr(" desde la semana pasada"))
 	if not partes.is_empty():
 		v.add_child(Tema.etiqueta(" · ".join(partes), 12, Tema.TEXTO_SUAVE))
 	var debiles: Array[String] = []
 	for r in encuesta.get("regiones", []):
 		debiles.append("%s %.0f %%" % [String(nombres_region.get(String(r["id"]), String(r["id"]))), float(r["valor"])])
 	if not debiles.is_empty():
-		v.add_child(Tema.etiqueta("Donde más te cuesta: " + ", ".join(debiles), 12, Tema.TEXTO))
+		v.add_child(Tema.etiqueta(tr("Donde más te cuesta: ") + ", ".join(debiles), 12, Tema.TEXTO))
 	return v
 
 

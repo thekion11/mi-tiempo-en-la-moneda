@@ -155,14 +155,14 @@ static func rotulos_ciudades(ci: CanvasItem, m: MapaChile, cam: Transform2D, fin
 		var pc := cam * m._transformar(Vector2(float(c["x"]), float(c["y"])))
 		ci.draw_circle(pc, 3.6, Tema.CREMA)
 		ci.draw_circle(pc, 2.0, Tema.OCEANO)
-		var nombre := String(c["nombre"])
+		var nombre := Idioma.t(String(c["nombre"]))
 		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var pos := _lugar(m, pc, ancho_txt)
 		if pos == Vector2.INF:  # ningún lugar libre de botones: solo el punto
 			continue
 		if fino:  # halo oscuro: el nombre se lee nítido sobre cualquier color de región
 			ci.draw_string_outline(fuente, pos, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
-		ci.draw_string(fuente, pos, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
+		ci.draw_string(fuente, pos, Idioma.t(nombre), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
 
 
 static func _lugar(m: MapaChile, pc: Vector2, ancho: float) -> Vector2:
@@ -241,7 +241,7 @@ static func sitio_recuadros(m: MapaChile) -> Dictionary:
 	for c in (m._ciudades if m.ciudades_visibles else []):  # el rótulo de cada ciudad, como lo dibuja MapaChile (Santiago no se rotula)
 		if c["nombre"] != "Santiago":
 			var pc := m._transformar(Vector2(float(c["x"]), float(c["y"])))
-			var w := fuente.get_string_size(String(c["nombre"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+			var w := fuente.get_string_size(Idioma.t(String(c["nombre"])), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 			obst.append(Rect2(pc.x - 8.0 - w, pc.y - 7.0, w + 12.0, 14.0))
 	for h in m.get_children():
 		if h is Control and (h as Control).visible and (h as Control).size.x < m.size.x * 0.9:
@@ -316,13 +316,13 @@ static func _recuadro(ci: CanvasItem, r: Rect2, isla: Dictionary, color: Color) 
 	poly.append(poly[0])
 	ci.draw_polyline(poly, Color(Tema.CREMA, 0.7), 1.0, true)
 	var f := Tema.fuente_texto(600)
-	ci.draw_string(f, Vector2(r.position.x + 6.0, r.end.y - 5.0), String(isla.get("corto", isla["nombre"])), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 12.0, 10, Tema.TEXTO)
+	ci.draw_string(f, Vector2(r.position.x + 6.0, r.end.y - 5.0), Idioma.t(String(isla.get("corto", isla["nombre"]))), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 12.0, 10, Tema.TEXTO)
 
 
 static func leyenda(ci: CanvasItem, m: MapaChile) -> void:
 	## Escala de color de la aprobación (abajo a la derecha del mapa), movida aquí desde MapaChile para hacerle sitio.
 	var r := Rect2(m.size.x - 178.0 - m.margen_leyenda, m.size.y - 34.0, 168.0, 26.0)
 	ci.draw_style_box(CajasCompartidas.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
-	ci.draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), "Aprobación", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+	ci.draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), Idioma.t("Aprobación"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 	for k in range(60):
 		ci.draw_rect(Rect2(r.position.x + 74.0 + float(k) * 1.4, r.position.y + 9.0, 1.6, 8.0), Tema.color_aprobacion(30.0 + float(k) / 59.0 * 30.0))

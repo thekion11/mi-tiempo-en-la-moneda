@@ -367,7 +367,7 @@ static func estacion_en(pos: Vector2, tam: Vector2, margen: Vector2, umbral: flo
 			var d2 := (pl["est"][i] as Vector2).distance_to(pos)
 			if d2 < mejor:
 				mejor = d2
-				res = {"n": String(pl["nombres"][i]) if i < pl["nombres"].size() else "Estación %d" % (i + 1), "l": [pl["id"]], "p": pl["est"][i]}
+				res = {"n": String(pl["nombres"][i]) if i < pl["nombres"].size() else Idioma.t("Estación %d") % (i + 1), "l": [pl["id"]], "p": pl["est"][i]}
 	return res
 
 

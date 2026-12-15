@@ -112,12 +112,12 @@ func _actualizar_franja() -> void:
 		_franja_perfil.text = "Perfil: sin definir"
 		_franja_escanos.text = "Responde para proyectar tu bancada inicial."
 		return
-	_franja_perfil.text = "Perfil: " + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
+	_franja_perfil.text = tr("Perfil: ") + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
 	var op: Dictionary = datos["leyes"]["afiliacion"]["opciones"].get(afiliacion, {})
 	if op.has("escanos_fijos"):  # #83: propio e independiente parten con los escaños fijos de data (hoy 0), no con la proyección ideológica
-		_franja_escanos.text = "Parte con %d escaños propios" % int(op["escanos_fijos"])
+		_franja_escanos.text = tr("Parte con %d escaños propios") % int(op["escanos_fijos"])
 		return
-	_franja_escanos.text = "Proyección: %d de %d escaños en el Senado" % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
+	_franja_escanos.text = tr("Proyección: %d de %d escaños en el Senado") % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
 
 
 func _avance(fraccion: float) -> void:
@@ -136,7 +136,7 @@ func _limpiar() -> void:
 func _mostrar_pregunta() -> void:
 	_limpiar()
 	var total := _preguntas().size()
-	_titulo.text = "%s · Pregunta %d de %d" % ["Confirma tus posturas" if afiliacion == "existente" else "Fundación de Partido", _paso + 1, total]
+	_titulo.text = tr("%s · Pregunta %d de %d") % [tr("Confirma tus posturas") if afiliacion == "existente" else tr("Fundación de Partido"), _paso + 1, total]
 	_avance(float(_paso) / float(total + 1))
 	_actualizar_franja()
 	var p: Dictionary = _preguntas()[_paso]
@@ -157,11 +157,11 @@ func _mostrar_pregunta() -> void:
 	Movimiento.aparecer(img)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Color("#2E6490"), 1))
-	tarjeta.add_child(Tema.etiqueta(String(p["texto"]), 17, Tema.TEXTO, true))
+	tarjeta.add_child(Tema.etiqueta(Idioma.t(String(p["texto"])), 17, Tema.TEXTO, true))
 	izq.add_child(tarjeta)
 	var i := 0
 	for op in p["opciones"]:
-		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], String(op["etiqueta"]))
+		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], Idioma.t(String(op["etiqueta"])))
 		b.pressed.connect(_responder.bind(op))
 		der.add_child(b)
 		Movimiento.aparecer(b, 0.12 + 0.07 * float(i))
@@ -170,7 +170,7 @@ func _mostrar_pregunta() -> void:
 	var n_todas: int = (datos["ideologia"]["preguntas"] as Array).size()
 	if afiliacion != "existente" and _paso == 0 and n_rapido < n_todas:  # solo si los datos traen un test corto además del completo
 		var alt := Button.new()
-		alt.text = ("Hacer el test completo (%d preguntas)" % n_todas) if _rapido else ("Volver al test rápido (%d preguntas)" % n_rapido)
+		alt.text = (tr("Hacer el test completo (%d preguntas)") % n_todas) if _rapido else (tr("Volver al test rápido (%d preguntas)") % n_rapido)
 		alt.flat = true
 		alt.custom_minimum_size = Vector2(0, 44)
 		alt.add_theme_font_size_override("font_size", 12)
@@ -228,7 +228,7 @@ func _responder(op: Dictionary) -> void:
 
 func _mostrar_fundacion() -> void:
 	_limpiar()
-	_titulo.text = "Tu candidatura · Identidad" if afiliacion != "propio" else "Fundación de Partido · Identidad"
+	_titulo.text = tr("Tu candidatura · Identidad") if afiliacion != "propio" else tr("Fundación de Partido · Identidad")
 	_avance(float(_preguntas().size()) / float(_preguntas().size() + 1))
 	_actualizar_franja()
 	var ficha := PanelContainer.new()
@@ -303,7 +303,7 @@ func _mostrar_fundacion() -> void:
 	_habilidad = OptionButton.new()
 	_habilidad.custom_minimum_size = Vector2(0, 48)
 	for k in hab["opciones"]:
-		_habilidad.add_item(String(hab["opciones"][k]["nombre"]))
+		_habilidad.add_item(Idioma.t(String(hab["opciones"][k]["nombre"])))
 		_habilidad.set_item_metadata(_habilidad.item_count - 1, String(k))
 		if k == String(personaje.get("habilidad", hab["defecto"])):
 			_habilidad.select(_habilidad.item_count - 1)
@@ -338,7 +338,7 @@ func _mostrar_fundacion() -> void:
 	_dificultad.custom_minimum_size = Vector2(0, 48)
 	var niveles: Dictionary = datos["leyes"]["dificultad"]["niveles"]
 	for k in niveles:
-		_dificultad.add_item(String(niveles[k]["nombre"]))
+		_dificultad.add_item(Idioma.t(String(niveles[k]["nombre"])))
 		_dificultad.set_item_metadata(_dificultad.item_count - 1, String(k))
 		if k == datos["leyes"]["dificultad"]["defecto"]:
 			_dificultad.select(_dificultad.item_count - 1)
@@ -350,7 +350,7 @@ func _mostrar_fundacion() -> void:
 	_mostrar.call()
 	form.add_child(desc)
 	_duracion = SelectorDuracion.agregar(form, datos["leyes"])
-	var ir := Tema.boton("Iniciar Campaña · %d Semanas" % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
+	var ir := Tema.boton(tr("Iniciar Campaña · %d Semanas") % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
 	Movimiento.escalonar(_contenido, 0.0, 0.06)
@@ -359,14 +359,14 @@ func _mostrar_fundacion() -> void:
 static func texto_dificultad(nivel: Dictionary, umbral_base: float) -> String:
 	## Mejora #82: la descripción del nivel con cifras concretas (desde data/leyes.json): votos para ganar y aprobación de partida.
 	var ap := float(nivel["aprobacion_inicial"])
-	return "%s Para ganar: %s de los votos; aprobación de partida %s." % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), "sin cambio" if is_zero_approx(ap) else Tema.dec_signo(ap) + " puntos"]
+	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), Idioma.t("sin cambio") if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
 
 
 func _fundar() -> void:
 	var nombre := _nombre.text.strip_edges()
 	var sigla := _sigla.text.strip_edges().to_upper()
 	if nombre == "":
-		nombre = "Partido Independiente"
+		nombre = tr("Partido Independiente")
 	if sigla == "":
 		sigla = nombre.substr(0, 3)
 	var region := String(_region.get_item_metadata(_region.selected))
@@ -397,7 +397,7 @@ func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> voi
 	for s in cfg["simbolos"]:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(44, 44)
-		b.tooltip_text = String(s["nombre"])
+		b.tooltip_text = Idioma.t(String(s["nombre"]))
 		b.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL, 12))
 		b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.1), 12))
 		b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL, 12, Tema.ORO, 2))
@@ -438,7 +438,7 @@ func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> voi
 	_base_social.custom_minimum_size = Vector2(0, 48)
 	var bases: Dictionary = cfg["bases"]["opciones"]
 	for k in bases:
-		_base_social.add_item(String(bases[k]["nombre"]))
+		_base_social.add_item(Idioma.t(String(bases[k]["nombre"])))
 		_base_social.set_item_metadata(_base_social.item_count - 1, String(k))
 		if k == cfg["bases"]["defecto"]:
 			_base_social.select(_base_social.item_count - 1)

@@ -8,12 +8,12 @@ static var abierto: String = ""  # partido con las cuotas desplegadas
 
 static func _aviso(sat: float, cfg: Dictionary) -> Array:
 	if sat < float(cfg["umbral_ruptura"]) + 10.0:
-		return ["Riesgo de ruptura: bajo %d %% rompe el pacto y cuesta cohesión y capital." % roundi(float(cfg["umbral_ruptura"])), FilasUI.ROJO_TEXTO]
+		return [Idioma.t("Riesgo de ruptura: bajo %d %% rompe el pacto y cuesta cohesión y capital.") % roundi(float(cfg["umbral_ruptura"])), FilasUI.ROJO_TEXTO]
 	if sat < float(cfg["umbral_malestar"]):
-		return ["Malestar: quita %d movimiento interno por semana." % int(cfg["penal_internos_malestar"]), FilasUI.ROJO_TEXTO]
+		return [Idioma.t("Malestar: quita %d movimiento interno por semana.") % int(cfg["penal_internos_malestar"]), FilasUI.ROJO_TEXTO]
 	if sat >= float(cfg["umbral_satisfechos"]):
-		return ["Satisfecho: aporta movimientos internos si todos tus aliados lo están.", Tema.bien()]
-	return ["Conforme por ahora.", Tema.TEXTO_SUAVE]
+		return [Idioma.t("Satisfecho: aporta movimientos internos si todos tus aliados lo están."), Tema.bien()]
+	return [Idioma.t("Conforme por ahora."), Tema.TEXTO_SUAVE]
 
 
 static func _cuotas(motor: MotorTurno, pid: String, avisar: Callable, cambio: Callable) -> Control:
@@ -25,8 +25,8 @@ static func _cuotas(motor: MotorTurno, pid: String, avisar: Callable, cambio: Ca
 			if est.coalicion[otro]["ministros" if tipo == "ministerio" else "asesores"].has(motor.gabinete.slot_de(valor) if tipo == "ministerio" else valor):
 				dueno = String(otro)
 		var propio := dueno == pid
-		var estado_txt := "Asignado a este partido" if propio else ("Asignado a %s" % motor.coalicion.partidos[dueno]["sigla"] if dueno != "" else "Libre")
-		var b := FilasUI.fila_boton([[nombre, 12, Tema.TINTA if propio else Tema.TEXTO, true], [("Ministerio · " if tipo == "ministerio" else "Asesor · ") + estado_txt, 11, Tema.TINTA if propio else Tema.TEXTO_SUAVE]],
+		var estado_txt := Idioma.t("Asignado a este partido") if propio else (Idioma.t("Asignado a %s") % motor.coalicion.partidos[dueno]["sigla"] if dueno != "" else Idioma.t("Libre"))
+		var b := FilasUI.fila_boton([[nombre, 12, Tema.TINTA if propio else Tema.TEXTO, true], [(Idioma.t("Ministerio · ") if tipo == "ministerio" else Idioma.t("Asesor · ")) + estado_txt, 11, Tema.TINTA if propio else Tema.TEXTO_SUAVE]],
 				Tema.ORO if propio else Tema.OCEANO.lightened(0.1), 52.0)
 		b.disabled = dueno != "" and not propio
 		b.pressed.connect(func() -> void:
@@ -48,9 +48,9 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var est := motor.estado
 	var cfg: Dictionary = motor.catalogo_leyes["coalicion"]
 	var col := FilasUI.col(8)
-	col.add_child(Tema.etiqueta("COALICIÓN · %d DE %d ALIADOS" % [est.coalicion.size(), int(cfg["max_aliados"])], 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Apoyo en el Congreso: %d senadores y %d diputados votan contigo." % [int(est.apoyo_coalicion["senado"]), int(est.apoyo_coalicion["camara"])], 12, Tema.TEXTO))
-	col.add_child(Tema.etiqueta("Los aliados piden ministerios y asesores. Si no los atiendes, bajan su satisfacción, tu cohesión y tus movimientos internos. Con %d o más, potencian un %d %% las cartas de lo que piden." % [int(cfg["umbral_satisfechos"]), roundi(100.0 * float(cfg["bono_efecto_afin"]))], 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("COALICIÓN · %d DE %d ALIADOS") % [est.coalicion.size(), int(cfg["max_aliados"])], 10, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Apoyo en el Congreso: %d senadores y %d diputados votan contigo.") % [int(est.apoyo_coalicion["senado"]), int(est.apoyo_coalicion["camara"])], 12, Tema.TEXTO))
+	col.add_child(Tema.etiqueta(Idioma.t("Los aliados piden ministerios y asesores. Si no los atiendes, bajan su satisfacción, tu cohesión y tus movimientos internos. Con %d o más, potencian un %d %% las cartas de lo que piden.") % [int(cfg["umbral_satisfechos"]), roundi(100.0 * float(cfg["bono_efecto_afin"]))], 11, Tema.TEXTO_SUAVE))
 	for pid in motor.coalicion.partidos.keys():
 		var p: Dictionary = motor.coalicion.partidos[pid]
 		var aliado := est.coalicion.has(pid)
@@ -67,11 +67,11 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(_jefatura(p, aliado and not motor.mod.tension.amenaza(pid).is_empty()))
 		if aliado:
 			var sat := float(est.coalicion[pid]["satisfaccion"])
-			v.add_child(Tema.etiqueta("Satisfacción %d %% · cumplimiento de cuotas %d %%" % [roundi(sat), roundi(motor.coalicion.cumplimiento(pid) * 100.0)], 11, Tema.TEXTO, false, 600))
+			v.add_child(Tema.etiqueta(Idioma.t("Satisfacción %d %% · cumplimiento de cuotas %d %%") % [roundi(sat), roundi(motor.coalicion.cumplimiento(pid) * 100.0)], 11, Tema.TEXTO, false, 600))
 			v.add_child(FilasUI.chip_barra(sat, Tema.color_aprobacion(sat + 12.0)))
 			var av := _aviso(sat, cfg)
 			v.add_child(Tema.etiqueta(String(av[0]), 11, av[1], false, 600))
-			var bq := Tema.boton("Cuotas" if abierto != pid else "Ocultar", Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 44)
+			var bq := Tema.boton(Idioma.t("Cuotas") if abierto != pid else Idioma.t("Ocultar"), Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 44)
 			bq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bq.pressed.connect(func() -> void:
 				abierto = "" if abierto == pid else pid
@@ -80,7 +80,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			bs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bs.pressed.connect(func() -> void:
 				var r := motor.salir_coalicion(pid)
-				avisar.call(("Pacto roto" + (": −%d cohesión y −%d capital." % [roundi(float(cfg["penal_ruptura_cohesion"])), roundi(float(cfg["penal_ruptura_capital"]))] if est.etapa == "gobierno" else ".")) if bool(r["ok"]) else Razones.texto(r))
+				avisar.call((Idioma.t("Pacto roto") + (Idioma.t(": −%d cohesión y −%d capital.") % [roundi(float(cfg["penal_ruptura_cohesion"])), roundi(float(cfg["penal_ruptura_capital"]))] if est.etapa == "gobierno" else ".")) if bool(r["ok"]) else Razones.texto(r))
 				cambio.call())
 			var fila := HBoxContainer.new()  # solo los aliados llevan esta fila; creada antes del «if», quedaba huérfana una por partido no aliado
 			fila.add_theme_constant_override("separation", 8)
@@ -96,7 +96,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			var bu := Tema.boton("Unirse a la coalición", Tema.ROJO, Tema.TEXTO, 13, 44)
 			bu.pressed.connect(func() -> void:
 				var r := motor.unirse_coalicion(pid)
-				avisar.call(("%s se une a tu coalición." % p["sigla"]) if bool(r["ok"]) else Razones.texto(r))
+				avisar.call((Idioma.t("%s se une a tu coalición.") % p["sigla"]) if bool(r["ok"]) else Razones.texto(r))
 				cambio.call())
 			v.add_child(bu)
 		col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if aliado else Color(0, 0, 0, 0)))

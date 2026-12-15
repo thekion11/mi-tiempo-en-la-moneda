@@ -95,20 +95,20 @@ static func linea_delegacion(r: Dictionary) -> Dictionary:
 		return r["linea_personaje"]  # la línea del ministro según su ánimo (LineasPersonajes, desde el panel de delegar)
 	var quien := String(r.get("ministro_alias", "")).strip_edges()
 	var carta := String(r.get("titulo_carta", ""))
-	var cual := "«%s»" % carta if carta != "" else "la carta"
-	var texto := "Listo: %s ya está en marcha." % cual
+	var cual := "«%s»" % carta if carta != "" else Idioma.t("la carta")
+	var texto := Idioma.t("Listo: %s ya está en marcha.") % cual
 	if bool(r.get("escandalo", false)):
-		texto = "Me enredé con %s. Fue un error mío." % cual
+		texto = Idioma.t("Me enredé con %s. Fue un error mío.") % cual
 	elif bool(r.get("anulada", false)):
-		texto = "No pude sacar adelante %s. Lo siento." % cual
+		texto = Idioma.t("No pude sacar adelante %s. Lo siento.") % cual
 	elif bool(r.get("fallo", false)):
-		texto = "Salió a medias: %s rindió menos." % cual
+		texto = Idioma.t("Salió a medias: %s rindió menos.") % cual
 	var l := Elenco.linea("ministro", texto, quien)
 	l["id"] = String(r.get("ministro_id", ""))
 	if quien == "":
-		l["quien"] = "Tu ministro"
+		l["quien"] = Idioma.t("Tu ministro")
 	var cartera := String(r.get("ministro_cartera", ""))
-	l["cargo"] = cartera if cartera != "" else "Gabinete"
+	l["cargo"] = cartera if cartera != "" else Idioma.t("Gabinete")
 	l["emocion"] = "contento" if delegacion_bien(r) else "preocupado"
 	return l
 

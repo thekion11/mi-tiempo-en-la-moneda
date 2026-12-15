@@ -69,7 +69,7 @@ static func _inicial(motor: MotorTurno, ids: Array) -> String:
 static func _nombre_region(motor: MotorTurno, rid: String) -> String:
 	for r in motor.regiones.catalogo:
 		if r["id"] == rid:
-			return String(r["nombre"])
+			return Idioma.t(String(r["nombre"]))
 	return rid
 
 
@@ -77,11 +77,11 @@ static func _llenar(lista: VBoxContainer, motor: MotorTurno, rid: String, al_imp
 	for h in lista.get_children():
 		h.queue_free()
 	if _cantidad(motor, rid) == 0:  # nunca una lista vacía: qué pasa con esa región y dónde se trabaja
-		var nota := "SECTRA no publica proyectos de su Plan Maestro de Transporte para esta región."
+		var nota := Idioma.t("SECTRA no publica proyectos de su Plan Maestro de Transporte para esta región.")
 		if rid == "metropolitana":
-			nota += " Santiago: trabaja las líneas de Metro y tren en las propuestas del Comité (arriba)."
+			nota += Idioma.t(" Santiago: trabaja las líneas de Metro y tren en las propuestas del Comité (arriba).")
 		elif rid == "aysen":
-			nota += " Aysén no tiene un plan maestro publicado; sus obras llegan por las cartas de transporte."
+			nota += Idioma.t(" Aysén no tiene un plan maestro publicado; sus obras llegan por las cartas de transporte.")
 		var pc := PanelContainer.new()
 		pc.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 12))
 		pc.add_child(Tema.etiqueta(nota, 12, Tema.TEXTO))
@@ -101,16 +101,16 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	pc.add_child(v)
-	v.add_child(Tema.etiqueta(String(p["nombre"]), 14, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t(String(p["nombre"])), 14, Tema.TEXTO, true))
 	var st: Dictionary = motor.sectra.estado_de(String(p["id"]))
 	var etapa := int(st["etapa"])
 	var fila := HBoxContainer.new()
 	var mm := motor.sectra.musd(p)
-	fila.add_child(PanelesDia._chip("Inversión", ("US$%s M" % Tema.miles(roundi(mm))) if mm > 0.0 else "s/d", Tema.CREMA))
+	fila.add_child(PanelesDia._chip("Inversión", (Idioma.t("US$%s M") % Tema.miles(roundi(mm))) if mm > 0.0 else "s/d", Tema.CREMA))
 	fila.add_child(PanelesDia._chip("TIR", ("%s %%" % Tema.dec(float(p["tir"]))) if bool(p["tiene_tir"]) else "s/d", Tema.CREMA))
-	fila.add_child(PanelesDia._chip("Etapa", ETAPAS[mini(etapa, 3)], Tema.CREMA))
+	fila.add_child(PanelesDia._chip("Etapa", Idioma.t(String(ETAPAS[mini(etapa, 3)])), Tema.CREMA))
 	v.add_child(fila)
-	v.add_child(Tema.etiqueta("Mandante: %s · Estado SECTRA: %s" % [p["mandante"], p["estado"]], 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t("Mandante: %s · Estado SECTRA: %s") % [p["mandante"], p["estado"]], 11, Tema.TEXTO_SUAVE))
 	var btn := Barras.boton_jugar()
 	btn.add_theme_font_size_override("font_size", 13)
 	btn.custom_minimum_size = Vector2(0, 48)
@@ -119,10 +119,10 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 		btn.text = "En ejecución como obra"
 		btn.disabled = true
 	elif int(st["hasta"]) > 0:
-		btn.text = "En trámite hasta el día %d" % int(st["hasta"])
+		btn.text = Idioma.t("En trámite hasta el día %d") % int(st["hasta"])
 		btn.disabled = true
 	else:
-		btn.text = "Impulsar a %s · cuesta %d" % [ETAPAS[etapa + 1].to_lower(), costo]
+		btn.text = Idioma.t("Impulsar a %s · cuesta %d") % [Idioma.t(String(ETAPAS[etapa + 1])).to_lower(), costo]
 		btn.disabled = motor.estado.etapa != "gobierno" or costo > motor.estado.pa_actual or motor.sectra.en_curso() >= int(motor.catalogo_leyes["sectra"]["max_simultaneos"])
 		btn.pressed.connect(func() -> void: al_impulsar.call(String(p["id"])))
 	v.add_child(btn)

@@ -15,11 +15,11 @@ static func linea(motor: MotorTurno, region_id: String) -> String:
 	for f in res.get("regiones", []):
 		if String(f.get("id", "")) == region_id and f.has("alcaldias_oficialismo"):
 			var afines := int(f["alcaldias_oficialismo"])
-			return "Alcaldías: %d de %d %s" % [afines, int(f.get("alcaldias_total", total)), "afín" if afines == 1 else "afines"]
+			return Idioma.t("Alcaldías: %d de %d %s") % [afines, int(f.get("alcaldias_total", total)), Idioma.t("afín") if afines == 1 else Idioma.t("afines")]
 	var prox: Dictionary = motor.intermedias.proxima()
 	var comunas := Tema.cuantos(total, "comuna", "comunas")
 	if motor.estado.etapa == "gobierno" and prox.has("semanas_restantes") and int(prox["semanas_restantes"]) > 0:
-		return "%s · municipales en %s" % [comunas, Tema.cuantos(int(prox["semanas_restantes"]), "semana", "semanas")]
+		return Idioma.t("%s · municipales en %s") % [comunas, Tema.cuantos(int(prox["semanas_restantes"]), "semana", "semanas")]
 	return comunas
 
 
@@ -31,8 +31,8 @@ static func gobernador(motor: MotorTurno, region_id: String) -> String:
 	for f in res.get("regiones", []):
 		if String(f.get("id", "")) == region_id and f.has("gobernador"):
 			var g := String(f["gobernador"])
-			var txt := {"oficialismo": "la gana el oficialismo", "oposicion": "la gana la oposición", "segunda_vuelta": "se define en segunda vuelta"}
-			return "Gobernación regional: " + String(txt.get(g, g))
+			var txt := {"oficialismo": Idioma.t("la gana el oficialismo"), "oposicion": Idioma.t("la gana la oposición"), "segunda_vuelta": Idioma.t("se define en segunda vuelta")}
+			return Idioma.t("Gobernación regional: ") + String(txt.get(g, g))
 	return ""
 
 ## Lista de bots #8: alcaldes visibles sin pantalla nueva. Una sola fuente: los alcaldes ficticios de data/regiones_voz.json (tres
@@ -65,4 +65,4 @@ static func alcaldes(region_id: String) -> String:
 	var partes: PackedStringArray = []
 	for par in _leer().get(region_id, []):
 		partes.append("%s, %s" % [par[0], par[1]])
-	return "" if partes.is_empty() else "Alcaldes: " + " · ".join(partes)
+	return "" if partes.is_empty() else Idioma.t("Alcaldes: ") + " · ".join(partes)
