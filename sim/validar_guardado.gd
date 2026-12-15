@@ -50,7 +50,15 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
 		if p.has(k) and not (p[k] is String):
 			return false
-	return true
+	return not p.has("desafio") or _desafio_valido(p["desafio"])
+
+
+static func _desafio_valido(d: Variant) -> bool:
+	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos.
+	if not (d is Dictionary) or not (d.get("semana") is String) or not (d.get("modificador") is String):
+		return false
+	var eco: Variant = d.get("economia", {})
+	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
 
 
 static func entrada_valida(e: Variant) -> bool:

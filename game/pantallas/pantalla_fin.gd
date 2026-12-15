@@ -16,6 +16,7 @@ static func nota_mandato(con_reforma: bool) -> String:
 
 var motor: MotorTurno
 var datos: Dictionary = {}
+var _aviso: Toast
 var segundo: bool = false  # §EF punto 1: el jugador eligió seguir un segundo mandato (Main lo lee al recibir «continuar»)
 
 const MESES := ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -138,6 +139,7 @@ func _ready() -> void:
 		col.add_child(bo)
 	else:
 		lista.add_child(bo)
+	lista.add_child(_compartir())  # ideas 8 y 11 del dueño: resultado del desafío de la semana e imagen para compartir
 	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
 	if relato != null:
 		lista.add_child(relato)
@@ -241,6 +243,38 @@ func _ready() -> void:
 			sec.offset_right = -12.0
 		sec.pressed.connect(func() -> void: otra_vez.emit())
 		add_child(sec)
+
+
+func _avisar(t: String) -> void:
+	if _aviso == null:
+		_aviso = Toast.new()
+		add_child(_aviso)
+	move_child(_aviso, get_child_count() - 1)
+	_aviso.mostrar(t)
+
+
+func _compartir() -> Control:
+	## Idea 8: si la partida es el desafío de la semana, el intento entra al ranking local y se ofrece el texto para itch.io.
+	## Idea 11: «Guardar imagen para compartir» (ImagenFinal, 1080 × 1350).
+	var v := FilasUI.col(8)
+	if RankingDesafio.es_desafio(motor):
+		v.add_child(FilasUI.titulo("Desafío de la semana"))
+		var r := RankingDesafio.registrar(motor, int(datos["leyes"]["desafio_semanal"]["ranking_max"]))
+		if r.is_empty():
+			v.add_child(Tema.etiqueta("Esta partida no entra a tu ranking (tiene trucos o no es el primer periodo).", 12, Tema.TEXTO_SUAVE))
+		else:
+			v.add_child(Tema.etiqueta("Quedó en el lugar %d de tus intentos de esta semana." % int(r.get("lugar", 1)), 13, Tema.TEXTO))
+			var t := RankingDesafio.texto_compartir(r, datos["leyes"])
+			v.add_child(FilasUI.tarjeta(Tema.etiqueta(t, 12, Tema.CREMA)))
+			var cp := Tema.boton("Copiar resultado", Tema.PANEL, Tema.TEXTO, 14, 48)
+			cp.name = "CopiarResultado"
+			cp.pressed.connect(func() -> void:
+				ReporteFallo.copiar(t)
+				_avisar("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar."))
+			v.add_child(cp)
+			v.add_child(FilasUI.nota("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte."))
+	v.add_child(ImagenFinal.boton(self, motor, datos, _avisar))
+	return v
 
 
 static func lineas_legado(motor: MotorTurno) -> Array[String]:

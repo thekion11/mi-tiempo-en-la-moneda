@@ -56,8 +56,9 @@ static func huella(d: Dictionary) -> String:
 
 
 ## Claves de leyes.json que solo usa la interfaz; no entran en la huella (los guardados siguen valiendo): §DW tutorial progresivo;
-## 14-dic-2026 finales del periodo (desenlaces) y logros para rejugar (logros_carrera), que se calculan al ver la pantalla de fin.
-const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera"]
+## 14-dic-2026 finales del periodo (desenlaces) y logros para rejugar (logros_carrera), que se calculan al ver la pantalla de fin;
+## 15-dic-2026 desafío de la semana (sus condiciones quedan escritas en el partido del guardado) e imagen para compartir.
+const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final"]
 
 
 const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json"]

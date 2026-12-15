@@ -25,6 +25,7 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary) -> Motor
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado.
 	var motor := armar(datos, semilla)
 	motor.aplicar_partido_inicial(partido)
+	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	motor.iniciar_turno()
 	return motor
 

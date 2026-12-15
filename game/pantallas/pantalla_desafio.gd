@@ -1,0 +1,107 @@
+class_name PantallaDesafio
+extends Control
+## «Desafío de la semana» (idea 8 del dueño, 15-dic-2026), capa sobre el menú: las condiciones de la semana (iguales para
+## todos: semilla, partido, dificultad, región y un modificador), el botón para jugarlo y tu ranking local de intentos.
+## No hay servidor: el ranking vive solo en este dispositivo y se compara pegando el código del resultado en itch.io.
+
+signal jugar(partido: Dictionary, semilla: int)
+
+var datos: Dictionary = {}
+var hay_guardado: bool = false
+var semana: Dictionary = {}  # DesafioSemanal.semana_iso; vacío = la de hoy (las pruebas fijan otra)
+
+
+func _ready() -> void:
+	set_meta("atras", queue_free)  # botón Atrás de Android y Esc
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var fondo := ColorRect.new()
+	fondo.color = Color(0.03, 0.09, 0.15, 1.0)
+	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fondo)
+	Tapa.cubrir(self, false)
+	if semana.is_empty():
+		semana = DesafioSemanal.semana_de_hoy()
+	var cond := DesafioSemanal.condiciones(String(semana["clave"]), datos["leyes"], datos["regiones"], datos["ideologia"])
+	var mc := MarginContainer.new()
+	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for lado in ["left", "right"]:
+		mc.add_theme_constant_override("margin_" + lado, roundi(Disposicion.lado(20.0, 760.0)))
+	mc.add_theme_constant_override("margin_top", roundi(maxf(40.0, Tema.margen_superior() + 8.0)))
+	mc.add_theme_constant_override("margin_bottom", 24)
+	add_child(mc)
+	var col := FilasUI.col(10)
+	mc.add_child(col)
+	col.add_child(Tema.etiqueta("DESAFÍO DE LA SEMANA", 11, Tema.ORO, true))
+	col.add_child(Tema.etiqueta("Semana %d de %d" % [int(semana["semana"]), int(semana["anio"])], 24, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC)." % DesafioSemanal.texto_rango(semana), 12, Tema.TEXTO_SUAVE))
+	var lista := FilasUI.col(10)
+	col.add_child(FilasUI.scroll(lista))
+	var mod: Dictionary = cond["modificador"]
+	var mv := FilasUI.col(4)
+	mv.add_child(Tema.etiqueta("Modificador: " + String(mod["nombre"]), 16, Tema.ORO, true))
+	mv.add_child(Tema.etiqueta(String(mod["descripcion"]), 13, Tema.TEXTO))
+	lista.add_child(FilasUI.tarjeta(mv, Tema.PANEL, Tema.ORO))
+	lista.add_child(_condiciones(cond))
+	lista.add_child(Tema.etiqueta("Puntaje: el del legado de tu mandato (aprobación, promesas cumplidas, obras, caja y capital). Una derrota en la elección vale 0.", 12, Tema.TEXTO_SUAVE))
+	if hay_guardado:
+		lista.add_child(Tema.etiqueta("Jugar el desafío reemplaza la partida guardada en esta ranura.", 12, Tema.CREMA))
+	var b := Barras.boton_jugar()
+	b.text = "Jugar el desafío"
+	b.name = "JugarDesafio"
+	b.pressed.connect(func() -> void: jugar.emit(DesafioSemanal.partido(cond, datos), int(cond["semilla"])))
+	lista.add_child(b)
+	lista.add_child(_ranking(String(semana["clave"])))
+	lista.add_child(FilasUI.nota("El ranking es local: se guarda solo en este dispositivo y no se envía a ninguna parte. Para comparar, al terminar copia el texto de tu resultado y pégalo en los comentarios del juego en itch.io."))
+	var cerrar := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 15, 50)
+	if Disposicion.activa():
+		cerrar.custom_minimum_size.x = 360.0
+		cerrar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	cerrar.pressed.connect(queue_free)
+	col.add_child(cerrar)
+	Movimiento.escalonar(lista, 0.0, 0.04)
+
+
+func _condiciones(cond: Dictionary) -> Control:
+	var leyes: Dictionary = datos["leyes"]
+	var region := String(cond["region"])
+	for r in datos["regiones"]:
+		if String(r["id"]) == region:
+			region = String(r["nombre"])
+	var filas := [["Partido", "%s (%s)" % [cond["nombre"], cond["sigla"]]], ["Bastión", region],
+		["Dificultad", String(leyes["dificultad"]["niveles"][cond["dificultad"]]["nombre"])],
+		["Habilidad", String(leyes["habilidades"]["opciones"][cond["habilidad"]].get("nombre", cond["habilidad"]))],
+		["Duración", String(leyes["partida_corta"]["nombre_corta"]) if String(cond["duracion"]) == "corta" else String(leyes["partida_corta"]["nombre_completa"])]]
+	var v := FilasUI.col(6)
+	v.add_child(Tema.etiqueta("CONDICIONES", 10, Tema.ORO, true))
+	for f in filas:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var k := Tema.etiqueta(String(f[0]), 12, Tema.TEXTO_SUAVE)
+		k.custom_minimum_size.x = 88.0
+		k.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		h.add_child(k)
+		var val := Tema.etiqueta(String(f[1]), 13, Tema.TEXTO, false, 600)
+		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(val)
+		v.add_child(h)
+	return FilasUI.tarjeta(v)
+
+
+func _ranking(clave: String) -> Control:
+	## Tus intentos de esta semana (los 10 mejores) y tu mejor resultado de las semanas anteriores.
+	var v := FilasUI.col(6)
+	v.add_child(FilasUI.titulo("Tu ranking de esta semana"))
+	var intentos := RankingDesafio.de_semana(clave)
+	if intentos.is_empty():
+		v.add_child(Tema.etiqueta("Todavía no juegas el desafío de esta semana.", 12, Tema.TEXTO_SUAVE))
+	for i in range(intentos.size()):
+		var x: Dictionary = intentos[i]
+		v.add_child(Tema.etiqueta("%d. %s puntos · %s · %s %% · %s" % [i + 1, Tema.miles(int(x["puntaje"])),
+			String(RankingDesafio.RESULTADOS.get(String(x["resultado"]), x["resultado"])), Tema.dec(float(x["aprobacion"])), String(x["fecha"])], 13, Tema.TEXTO if i > 0 else Tema.ORO))
+	var antes := RankingDesafio.mejores_semanas(clave)
+	if not antes.is_empty():
+		v.add_child(FilasUI.titulo("Tus semanas anteriores"))
+		for x in antes:
+			var mod := DesafioSemanal.modificador(datos["leyes"], String(x["modificador"]))
+			v.add_child(Tema.etiqueta("%s · %s: %s puntos" % [String(x["semana"]), String(mod.get("nombre", x["modificador"])), Tema.miles(int(x["puntaje"]))], 12, Tema.TEXTO))
+	return v
