@@ -118,15 +118,6 @@ static func a_px(p: Array, tam: Vector2, margen: Vector2) -> Vector2:
 	return r.position + Vector2(float(p[0]) * r.size.x, float(p[1]) * r.size.y)
 
 
-static func _segmentos(lista: Array, tam: Vector2, margen: Vector2) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for pl in lista:
-		for i in range(pl.size() - 1):
-			out.append(a_px(pl[i], tam, margen))
-			out.append(a_px(pl[i + 1], tam, margen))
-	return out
-
-
 static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
 	var clave := "%d,%d,%d,%d,%s" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), fecha_iso]  # «abierta» de las líneas futuras depende de la fecha
 	if clave == _cache_clave:
@@ -142,54 +133,26 @@ static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
 	var c: Dictionary = {"calles": [], "metro": [], "rio": PackedVector2Array(), "parques": [], "estaciones": PackedVector2Array(), "est_lineas": []}
 	if d.is_empty():
 		return c
-	var por_clase: Array = [[], [], [], [], []]
-	for k in d["calles"]:
-		por_clase[int(k["c"])].append(k["p"])
+	var r := area(tam, margen)  # la cartografía normalizada (0..1) se lleva a píxeles con una sola transformación nativa por capa:
+	var xf := Transform2D(Vector2(r.size.x, 0.0), Vector2(0.0, r.size.y), r.position)  # antes ~44.000 a_px por apertura (~50 ms)
+	var nz: Dictionary = UrbanoDatos.normalizada(d)
 	for cl in range(5):
-		c["calles"].append(_segmentos(por_clase[cl], tam, margen))
-	c["rio"] = _segmentos(d["rio"], tam, margen)
-	for l in d["metro"]:
+		c["calles"].append(xf * (nz["calles"][cl] as PackedVector2Array))
+	c["rio"] = xf * (nz["rio"] as PackedVector2Array)
+	var xr := Transform2D(Vector2(r.size.y, 0.0), Vector2(0.0, r.size.y), r.position)  # plano isótropo (x·aspecto, y) -> px
+	for l in nz["metro"]:  # trazados ya redondeados y estaciones ya ajustadas a su línea (UrbanoDatos.normalizada)
 		var cabos: Array = []
-		for cb in l.get("cabos", []):
-			cabos.append({"p": a_px(cb["p"], tam, margen), "d": Vector2(float(cb["d"][0]), float(cb["d"][1])), "sigue": bool(cb["sigue"])})
+		for cb in l["cabos"]:
+			cabos.append({"p": xr * Vector2(cb["p"]), "d": cb["d"], "sigue": cb["sigue"]})
 		var vias_px: Array = []
-		var seg := PackedVector2Array()
 		for via in l["vias"]:
-			var pv := PackedVector2Array()
-			for q in via:
-				pv.append(a_px(q, tam, margen))
-			pv = UrbanoTrazo.redondear(pv, UrbanoTrazo.metros_a_px(220.0, tam, margen))
-			vias_px.append(pv)
-			for k in range(pv.size() - 1):
-				seg.append(pv[k])
-				seg.append(pv[k + 1])
-		c["metro"].append({"id": String(l["id"]), "color": Color(String(l["color"])), "seg": seg, "vias": vias_px, "cabos": cabos, "abierta": abierta(l)})
-	for pk in d["parques"]:
-		var poly := PackedVector2Array()
-		for p in pk:
-			poly.append(a_px(p, tam, margen))
-		var tri := Geometry2D.triangulate_polygon(poly)
-		if not tri.is_empty():
-			c["parques"].append({"poly": poly, "tri": tri})
-	c["est_lineas"] = []
-	c["est_nombres"] = []
-	for e in d["estaciones"]:
-		c["estaciones"].append(a_px(e["p"], tam, margen))
-		c["est_lineas"].append(e.get("l", []))
-		c["est_nombres"].append(String(e["n"]))
-	for i in range(c["estaciones"].size()):  # cada estación se ajusta al trazado suavizado de sus líneas (queda exactamente sobre la línea)
-		var mejor_p: Vector2 = c["estaciones"][i]
-		var mejor_d := 14.0
-		for lid in c["est_lineas"][i]:
-			for l2 in c["metro"]:
-				if l2["id"] != lid:
-					continue
-				for via2 in l2["vias"]:
-					var q2 := UrbanoTrazo.mas_cercano(c["estaciones"][i], via2)
-					if q2.distance_to(c["estaciones"][i]) < mejor_d:
-						mejor_d = q2.distance_to(c["estaciones"][i])
-						mejor_p = q2
-		c["estaciones"][i] = mejor_p
+			vias_px.append(xr * (via as PackedVector2Array))
+		c["metro"].append({"id": l["id"], "color": l["color"], "seg": xr * (l["seg"] as PackedVector2Array), "vias": vias_px, "cabos": cabos, "abierta": abierta(l["linea"])})
+	for pk in nz["parques"]:  # la triangulación se hizo una vez en el plano normalizado (no cambia con la escala)
+		c["parques"].append({"poly": xf * (pk["poly"] as PackedVector2Array), "tri": pk["tri"]})
+	c["estaciones"] = xr * (nz["estaciones"] as PackedVector2Array)
+	c["est_lineas"] = nz["est_lineas"]
+	c["est_nombres"] = nz["est_nombres"]
 	c["_tam"] = tam
 	c["_margen"] = margen
 	if _cache_clave != "":
@@ -200,8 +163,9 @@ static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
 	return c
 
 
-static func dibujar(ci: CanvasItem, tam: Vector2, margen: Vector2 = Vector2(8, 8), con_metro: bool = true, escala_linea: float = 1.0, suave: float = 0.0, detalle: bool = true) -> void:
+static func dibujar(ci: CanvasItem, tam: Vector2, margen: Vector2 = Vector2(8, 8), con_metro: bool = true, escala_linea: float = 1.0, suave: float = 0.0, detalle: bool = true, zoom: float = 1.0) -> void:
 	## `suave` (0..1) atenúa el mapa base (relieve, calles, parques) para que el Metro y la propuesta destaquen.
+	## `zoom` decide si caben las estaciones intermedias (ver intermedias_visibles).
 	var c := preparar(tam, margen)
 	if c["calles"].is_empty():
 		return
@@ -221,7 +185,12 @@ static func dibujar(ci: CanvasItem, tam: Vector2, margen: Vector2 = Vector2(8, 8
 		if c["calles"][cl].size() > 1:
 			ci.draw_multiline(c["calles"][cl], COLORES_CALLE[cl].lerp(fondo, suave * (0.62 if limpio else 0.6)), ANCHOS_CALLE[cl] * escala_linea * (0.8 if limpio else 1.0), cl <= 1)  # suavizado solo en avenidas: las ~18.600 calles menores con suavizado costaban ~150 MB de RAM (tests/medir_memoria.gd)
 	if con_metro:
-		_dibujar_metro(ci, c, escala_linea)
+		_dibujar_metro(ci, c, escala_linea, intermedias_visibles(tam, margen, zoom))
+
+
+static func dibujar_metro(ci: CanvasItem, tam: Vector2, margen: Vector2, escala_linea: float, zoom: float) -> void:
+	## Solo las líneas y estaciones de Metro (primer cuadro de la apertura, antes de la capa base completa).
+	_dibujar_metro(ci, preparar(tam, margen), escala_linea, intermedias_visibles(tam, margen, zoom))
 
 
 static func reiniciar() -> void:
@@ -276,7 +245,16 @@ static func _propias_px(c: Dictionary) -> Array:
 	return res
 
 
-static func _dibujar_metro(ci: CanvasItem, c: Dictionary, esc: float) -> void:
+const ANCHO_INTERMEDIAS := 440.0  # px de ancho del plano (con zoom) desde los que se dibujan las estaciones de una sola línea
+
+
+static func intermedias_visibles(tam: Vector2, margen: Vector2, zoom: float) -> bool:
+	## En el plano alejado (teléfono sin zoom: ~330-360 px de ancho; escritorio ~465) las ~130 estaciones intermedias quedan a 5-8 px y se
+	## funden en una cadena de puntos sobre las líneas: solo se dibujan las combinaciones. Con zoom o en escritorio, todas.
+	return area(tam, margen).size.x * zoom >= ANCHO_INTERMEDIAS
+
+
+static func _dibujar_metro(ci: CanvasItem, c: Dictionary, esc: float, intermedias: bool = true) -> void:
 	for l in c["metro"]:
 		if ocultas.has(l["id"]):
 			continue
@@ -314,7 +292,7 @@ static func _dibujar_metro(ci: CanvasItem, c: Dictionary, esc: float) -> void:
 		var p: Vector2 = c["estaciones"][i]
 		if lineas.size() > 1:  # combinación: círculo más grande con anillo oscuro
 			puntos.append_array([[p, 5.4 * esc, Tema.TINTA], [p, 3.8 * esc, Color.WHITE]])
-		else:
+		elif intermedias:
 			puntos.append_array([[p, 3.4 * esc, Tema.TINTA], [p, 2.2 * esc, Color.WHITE]])
 	UrbanoTrazo.circulos(ci, puntos)
 
