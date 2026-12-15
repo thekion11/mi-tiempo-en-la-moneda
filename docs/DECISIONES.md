@@ -1500,3 +1500,8 @@ pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de 
   con la ruta GDScript** (necesitaría las plantillas web con soporte de extensiones, distintas de las que se suben a itch.io); el preset
   «Web» excluye `nativo/*` y su exportación queda igual que antes.
 - **Patrón para portar los demás módulos en paralelo:** `docs/NATIVO.md`.
+- **Personajes con profundidad y voces regionales en C++** (rama `r10-personajes`, mismo encargo «Reescribir en C++»): `NucleoPersonajes`
+  (lectura del registro, pase de deriva, ánimo y búsqueda de arcos de `ProfundidadPersonajes`) y `NucleoVoz` (pase de `VozRegional`:
+  trato de las cartas, relación de partida y deriva de cada autoridad, cuentas de los efectos). Lo que toca otros módulos (salidas, abrir un
+  arco, aplicar aprobación y cohesión, delegados, declaraciones) sigue en GDScript, y la ruta GDScript queda intacta. Instrucciones por
+  semana 8,99 M → 8,40 M (−6,7 %; −15,5 % frente a todo en GDScript). Detalle en `docs/RENDIMIENTO.md › Ronda 10: personajes y voces`.
