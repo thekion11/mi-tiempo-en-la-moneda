@@ -2,7 +2,7 @@ class_name PantallaAjustes
 extends Control
 ## Ajustes (Opciones): sonido, vibración, animaciones y accesibilidad (tamaño de letra, letra para dislexia, ahorro de
 ## batería y ranura de guardado: decisión 11 del 7-dic-2026). Se abre como capa sobre el menú y guarda al cambiar.
-## También «Repetir tutorial» (pendiente rápida #18): borra las ayudas vistas para que vuelvan a mostrarse.
+## También «Repetir tutorial» (pendiente rápida #18): borra las ayudas vistas para que vuelvan a mostrarse, y «Créditos» (Creditos).
 
 signal cerrada
 
@@ -78,6 +78,10 @@ func _ready() -> void:
 	glo.name = "AjustesGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(self))
 	filas.add_child(glo)
+	var cre := Tema.boton("Créditos", Tema.PANEL, Tema.TEXTO, 14, 52)  # ronda 9, punto 13: equipo, aviso de ficción y recursos de terceros
+	cre.name = "AjustesCreditos"
+	cre.pressed.connect(func() -> void: Creditos.abrir(self))
+	filas.add_child(cre)
 	filas.add_child(ReporteFallo.filas(func(t: String) -> void: _aviso.mostrar(t), _motor_abierto))  # idea 10 del dueño: reporte para itch.io
 	filas.add_child(Metricas.filas(func(t: String) -> void: _aviso.mostrar(t)))  # §DY: explicación, copiar y borrar
 	filas.add_child(PanelEstadisticas.filas_ajustes(self, func(t: String) -> void: _aviso.mostrar(t)))  # contador anónimo y consentimiento para enviarlo

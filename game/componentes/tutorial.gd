@@ -1,7 +1,7 @@
 class_name Tutorial
 extends Control
-## Tutorial de la primera partida: 8 pasos en el orden del juego (partido, promesas, movimientos, campaña, planes nacionales,
-## crisis rápidas, cierre de semana y lo que se abre al ganar). Saltable. Y una ayuda el primer día de gobierno (promesas,
+## Tutorial de la primera partida: 6 pasos cortos de la primera semana (partido, cartas, movimientos, campaña, terminar la
+## semana y la meta). Saltable. Y una ayuda el primer día de gobierno (promesas,
 ## delegación, internos, agenda, ahorro, crisis y caja, mundo y transporte).
 ## Solo se guarda una preferencia local (user://preferencias.json) para no repetirlos; Ajustes › «Repetir tutorial» la borra.
 
@@ -9,17 +9,18 @@ static var ruta: String = "user://preferencias.json"
 
 const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 
-## Paso 1 (§ER): la semana del partido y sus cargos. Orden (dueño, 8-dic-2026, §EP: «el tutorial debe de actualizarse y explicarle al jugador lo que debe hacer»): lo que el jugador hace,
-## en el orden en que lo hace, desde la etapa previa hasta asumir. Cada paso resalta su botón (objetivos de PantallaDia).
+## Recorrido de la primera semana (ronda 9, Fondo Audiovisual, punto 7: «que alguien que nunca lo jugó entienda la primera semana
+## en menos de 2 minutos»): 6 pasos, una frase corta cada uno que dice qué tocar y para qué. Antes eran 8 pasos más largos (§EP);
+## lo que solo sirve al gobernar quedó en PASOS_GOBIERNO y lo de cada panel en PrimeraVez. Cada paso resalta su botón (objetivos de
+## PantallaDia). Se salta con «Saltar tutorial» y se repite desde Ajustes › «Repetir tutorial». Cuenta de palabras y tiempo de
+## lectura: tests/test_tutorial_primera_semana.gd (≈200 palabras por minuto).
 const PASOS := [
-	["1. Tu partido", "Empiezas en la semana del partido: reparte presidencia, secretaría, tesorería y vocerías. Listas y pactos, hasta el 18 de agosto."],
-	["2. Tus promesas", "Cada carta que juegas antes de la elección queda como promesa: al gobernar debes cumplirla. Elige las que puedas cumplir."],
-	["3. Movimientos", "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."],
-	["4. Tu campaña", "En Mapa › Campaña arma el spot de la franja (apertura, mensaje y cierre) y sal a terreno por región con tu presupuesto."],
-	["5. Planes nacionales", "En el mazo hay cartas de los planes nacionales (movilidad, ferrocarriles, energía, clima y ciudad): obras grandes con beneficio diferido."],
-	["6. Crisis rápidas", "Algunos eventos traen cuenta regresiva: si respondes la misma semana ganas +{rap_ap} de aprobación y +{rap_cap} de capital; la respuesta ingeniosa suma más."],
-	["7. Cerrar la semana", "Termina tus jugadas con el botón del centro. En la {sem}.ª semana de campaña se vota: hacen falta unos {umbral} %."],
-	["8. Al ganar", "Nombras tu gabinete y se abren la delegación (hasta {deleg} cartas por semana) y los movimientos internos de Gabinete › Internos."],
+	["1. Tu partido", "Toca Congreso para armar tu partido: cargos de la directiva, listas al Congreso y pactos."],
+	["2. Juega cartas", "Toca una carta dos veces o deslízala hacia arriba. Cada carta de campaña queda como promesa para tu gobierno."],
+	["3. Movimientos", "Mira el rayo: cada carta cuesta de 1 a 3 movimientos. Lo que no gastes se guarda, hasta {tope}."],
+	["4. Tu campaña", "Toca Mapa › Campaña para armar tu spot de televisión y salir a terreno por región."],
+	["5. Terminar semana", "Toca «Terminar semana» al acabar. Si llega una crisis con cuenta regresiva, respóndela esa misma semana: suma aprobación."],
+	["6. La meta", "Mira la semana: en la {sem}.ª de campaña se vota y necesitas cerca del {umbral} %. Si ganas, nombras tu gabinete y gobiernas."],
 ]
 const PASOS_GOBIERNO := [
 	["Ya gobiernas", "Cumple tus promesas: están en Congreso y en tu mano. Lo que no cumplas pesa en tu legado."],
