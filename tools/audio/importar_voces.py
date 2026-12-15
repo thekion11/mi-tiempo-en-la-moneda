@@ -15,7 +15,7 @@ Usos (desde la raíz del repositorio):
       una lista [["frase", inicio, fin], ...] como las de «generado» en el guion.
   python3 tools/audio/importar_voces.py --toma toma.mp3 --rol jefe_gabinete --guardadas 1   # usa «generado» del guion
   python3 tools/audio/importar_voces.py --toma toma.mp3 --rol baeza --auto [--n 2]   # corta por los silencios largos
-  python3 tools/audio/importar_voces.py --carpeta descargas/          # todas: <rol o id>_<n>.mp3 (p. ej. hacienda_1.mp3), --auto
+  python3 tools/audio/importar_voces.py --carpeta descargas/          # tomas <rol o id>_<n>.mp3 (p. ej. hacienda_1.mp3, se cortan) o frases sueltas <rol o id>__<categoria>.mp3
   python3 tools/audio/importar_voces.py --clip frase.mp3 --rol vocera --categoria contento [--n 2]
   python3 tools/audio/importar_voces.py --revisar                      # duración y tamaño de lo importado (tope 3 MB)
 """
@@ -161,6 +161,11 @@ def main() -> int:
     if o.carpeta:
         malos = 0
         for f in sorted(o.carpeta.iterdir()):
+            if "__" in f.stem and f.suffix.lower() in (".mp3", ".wav", ".ogg", ".m4a"):  # una frase por archivo: <rol o id>__<categoria>.mp3
+                clave, _, cat = f.stem.partition("__")
+                if clave in todos and cat in g["orden"]:
+                    convertir(f, DESTINO / clave / f"{cat}_1.ogg")
+                    continue
             base, _, num = f.stem.rpartition("_")
             if f.suffix.lower() not in (".mp3", ".wav", ".ogg", ".m4a") or base not in todos or not num.isdigit():
                 print(f"(se salta {f.name}: el nombre debe ser <rol o id>_<n>, p. ej. hacienda_1.mp3)")
