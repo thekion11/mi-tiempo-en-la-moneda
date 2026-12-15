@@ -1540,3 +1540,9 @@ Mismo encargo del dueño que §R10-CPP («Reescribir en C++», 15-dic-2026; «al
   «nativo» (con la extensión compilada, bloqueante): el tope se mide con lo que corre quien instala el juego; las demás pruebas de «pruebas»
   siguen probando la ruta GDScript.
 
+
+## Meta de velocidad por semana: 2,0 ms (15-dic-2026)
+- El dueño eligió «Reescribir en C++» para bajar la semana de unos 2 ms; luego fijó la meta en 1,7 ms («baja a 1.7 ms y con eso estamos») y, con la semana medida en 1,90 ms, decidió: «vale, con ese 1,90 ms esta bien, sube».
+- `tests/test_rendimiento.gd › TOPE_TURNO_MS` queda en 2,0 ms (turno medio). Los otros topes (turno peor 2,0 ms, reproducir el historial 400 ms, cargar un guardado) no cambian.
+- Con la extensión en C++ (Windows, Linux y Android) la semana mide 1,4 a 1,6 ms en este equipo; la web va sin extensión (ruta GDScript, unos 1,9 ms). El recorte que quedaba se detiene aquí.
+- Idea guardada para más adelante: `docs/IDEA_ROBLOX_TYCOON.md` (pedido del dueño: «guarda la idea y la regla en el repostorio»).
