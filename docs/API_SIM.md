@@ -763,6 +763,31 @@
 - `mult_ventana(categoria: String) -> float` — Multiplicador de las cartas de una categoría por las ventanas de oportunidad abiertas (PR-07). Se deriva de lo ocurrido y
 - `ventanas_abiertas() -> Array[Dictionary]` — Ventanas de oportunidad abiertas (PR-07): [{id, titulo, categoria, factor, semanas}] con las semanas que les quedan.
 
+## `MotorExterior` (`sim/motor_exterior.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › exterior ({} si no existe: todo apagado).
+- `activo() -> bool` — ¿Hay política exterior con los vecinos? (datos encendidos y etapa de gobierno).
+- `vecinos() -> Array` — Isos de los vecinos con tensión, en el orden de los datos.
+- `st() -> Dictionary` — Estado (se crea con las tensiones en su base la primera vez).
+- `lider_clave(iso: String) -> String` — «actual», o «afin»/«distante» si ya votó la elección que cambia al líder (resultado ficticio de EleccionesVecinas).
+- `lider(iso: String) -> Dictionary` — Líder ficticio vigente del vecino: {nombre, cargo, retrato, clave}.
+- `base(iso: String) -> float` — Tensión de equilibrio con el vecino: la de los datos, corrida por el gobierno que eligió (afín baja, distante sube).
+- `tension(iso: String) -> float` — Tensión actual con el vecino (0 a 100); la base si aún no hay estado.
+- `nivel(iso: String) -> String` — «calma», «roce», «tension» o «crisis».
+- `sumar_tension(iso: String, delta: float) -> void` — Sube o baja la tensión con un vecino (0 a 100). Ignora países sin tensión.
+- `sumar_relacion(iso: String, delta: float) -> void` — Relación ganada o perdida por tratados y cumbres (se suma en MotorEventos.relacion_exterior).
+- `delta_relacion(iso: String) -> float` — Lo que la política exterior suma a la relación: lo ganado en tratados y cumbres menos la tensión sobre la base. O(1).
+- `amanecer() -> void` — Cada semana de gobierno: la tensión deriva hacia su base, cobra lo que cuesta una tensión alta, vencen las decisiones sin respuesta
+- `semanas_para_gesto(iso: String) -> int` — Semanas que faltan para el próximo gesto con ese vecino (0 = ya).
+- `verificar_gesto(iso: String, gesto: String) -> Dictionary` — ¿Se puede hacer el gesto (llamar o endurecer) con el vecino ahora? {ok} o {ok:false, razon}.
+- `gesto(iso: String, id: String) -> Dictionary` — Llama al líder vecino (baja la tensión) o endurece el tono (la sube y gusta a los tuyos). {ok, tension} o {ok:false, razon}.
+- `incidente(_ocurridos: Array) -> Array[Dictionary]` — Fuente «exterior» del cupo compartido (RitmoEventos): a lo más un incidente con el vecino más tenso, si toca.
+- `cumbres_semana() -> Array[Dictionary]` — Cumbres que caen en la semana (eventos con fecha: no gastan fichas del cupo). Una por cumbre y año.
+- `pendiente(evid: String) -> Dictionary` — Decisión pendiente de un incidente o una cumbre ({} si no).
+- `decidir(evid: String, idx: int) -> Dictionary` — Tu respuesta a un incidente o una cumbre (ids «exg_», desde MotorEventos.decidir). Mismo formato que MotorEventos.decidir.
+- `reaccion(evid: String, idx: int) -> Dictionary` — Lo que dice el líder vecino tras tu respuesta (formato de AgendasElenco.reaccion); {} si no es un evento suyo.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «exterior».
+
 ## `MotorGabinete` (`sim/motor_gabinete.gd`)
 
 - `por_defecto() -> Array[String]` — Gabinete inicial determinista: el relleno automático equilibrado sobre un gabinete vacío (con tamaño 25, todos los ministerios).
@@ -1326,6 +1351,27 @@
 - `efecto() -> float` — Puntos de aprobación nacional que suma (o resta) la sintonía esta semana.
 - `amanecer() -> void` — Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
 
+## `TendenciaRedes` (`sim/tendencia_redes.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › redes › tendencia ({} si no existe: sin tendencia).
+- `activa() -> bool` — ¿Hay tendencia? (datos encendidos, redes activas y etapa de gobierno).
+- `st() -> Dictionary` — Estado de la tendencia (solo lectura; {} antes de la primera).
+- `actual() -> Dictionary` — Tendencia de esta semana: {tipo, ref, cat, iso, reg, h, a} o {} si no hay.
+- `respuesta() -> String` — Respuesta dada esta semana («» si aún no respondes).
+- `anterior() -> Dictionary` — Cómo terminó la tendencia de la semana pasada: {tipo, ref, h, viral, resp, efectos} o {}.
+- `tipo_cfg(tipo: String) -> Dictionary` — Ficha numérica de un tipo de tendencia ({} si no existe).
+- `clase() -> String` — Clase de la tendencia actual: error, crisis, bulo, positivo o neutro («» sin tendencia).
+- `prob_viral(resp: String = "-") -> float` — Probabilidad de volverse viral de la tendencia actual con la respuesta `resp` («-» = la que ya diste o ninguna).
+- `efectos_viral(resp: String = "-") -> Array` — Efectos si se vuelve viral con la respuesta `resp`, ya con su tope: [{ind, delta[, alcance]}] (vista y resolución usan lo mismo).
+- `verificar(resp: String) -> Dictionary` — ¿Se puede responder ahora? {ok} o {ok:false, razon}.
+- `responder(resp: String) -> Dictionary` — Responde a la tendencia: aplica el costo inmediato de la respuesta y cambia su riesgo. {ok, prob, efectos} o {ok:false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «tendencia».
+- `amanecer() -> void` — Al amanecer de gobierno: resuelve la tendencia de la semana anterior (¿se volvió viral?) y aplica sus efectos.
+- `semana(_eventos: Array) -> void` — Arma la tendencia de la semana (llamada desde MotorRedes.foto, ya con los eventos de la semana en el registro).
+- `sentimiento() -> int` — Ánimo de la conversación de −100 (furia) a 100 (celebración): el del tipo, corrido por la aprobación y por tu respuesta.
+- `volumen() -> int` — Publicaciones de la tendencia en miles (ilustrativo; varía con la semana).
+- `reacciones(n: int = 3) -> Array` — Cómo reaccionan los medios con periodista a la tendencia y a tu respuesta: [{medio, personaje, tono}] (el más crítico, el más afín y
+
 ## `TextosPrensa` (`sim/textos_prensa.gd`)
 
 - `static datos() -> Dictionary` — Contenido de data/prensa.json ({} si falta).
@@ -1339,6 +1385,19 @@
 - `static encuestadora(id: String) -> Dictionary` — {nombre, metodo} de la encuestadora.
 - `static tema(id: String) -> String` — Nombre del tema de las encuestas («Seguridad»).
 - `static cadencia(n: int) -> String` — «semanal», «quincenal» o «mensual».
+
+## `TratadosExterior` (`sim/tratados_exterior.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › exterior › tratado (reglas comunes).
+- `tratado(id: String) -> Dictionary` — Ficha de un tratado ({} si no existe).
+- `lista(iso: String = "") -> Array` — Tratados (de un vecino, o todos) con su situación: [{…ficha, estado: "libre"|"negociando"|"vigente"|"fracaso"|"rechazado"}].
+- `negociacion() -> Dictionary` — Negociación en curso ({id, ronda, fin, post, fallos}) o {}.
+- `prob_ronda(post: String = "") -> float` — Probabilidad de cerrar la ronda en curso con la postura `post` («» = la elegida).
+- `verificar(id: String) -> Dictionary` — ¿Se puede empezar a negociar el tratado? {ok} o {ok:false, razon}.
+- `negociar(id: String) -> Dictionary` — Abre la negociación (primera ronda, postura «equilibrio»). {ok, fin} o {ok:false, razon} sin cambiar nada.
+- `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
+- `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
+- `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 

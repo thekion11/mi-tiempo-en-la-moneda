@@ -46,6 +46,7 @@ func foto(eventos: Array) -> void:
 			f["titular"] = String(ev["titulo"])
 			break
 	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
+	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
 
 
 func _foto() -> Dictionary:

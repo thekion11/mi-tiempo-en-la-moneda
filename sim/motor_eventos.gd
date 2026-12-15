@@ -123,6 +123,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
 		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
+		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
 	else:
@@ -262,6 +263,7 @@ func relacion_exterior(iso: String, base: float) -> float:
 	for g in gestiones_exteriores().get(iso, []):
 		rel += float(g["relacion"])
 	rel += _m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
+	rel += _m.mod.exterior.delta_relacion(iso)  # tensiones, tratados y cumbres con los vecinos (15-dic-2026)
 	return clampf(rel, 0.0, 100.0)
 
 
@@ -288,6 +290,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
+	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):

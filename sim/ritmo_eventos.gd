@@ -104,6 +104,8 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.voz.eventos_semana(ocurridos)
 		"estado":  # jefes de instituciones y delegados (agendas con «empuje»: AutoridadesEstado, DelegadosPresidenciales)
 			res = _m.mod.agendas.disparar(ocurridos, true)
+		"exterior":
+			res = _m.mod.exterior.incidente(ocurridos)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():

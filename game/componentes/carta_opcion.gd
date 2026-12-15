@@ -8,7 +8,7 @@ extends PanelContainer
 
 signal pressed
 
-const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "viviendas_anio": "Viviendas"}
+const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "viviendas_anio": "Viviendas", "tension": "Tensión con el vecino"}
 
 
 static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcion:
@@ -76,7 +76,7 @@ static func efectos_resumidos(efectos: Array) -> Array:
 			continue
 		var ind := String(e["ind"])
 		var flecha := ("↑" if d > 0.0 else "↓").repeat(2 if absf(d) >= 3.0 else 1)
-		var bueno := d > 0.0 if ind != "riesgo_ejecucion" else d < 0.0
+		var bueno := d > 0.0 if not ind in ["riesgo_ejecucion", "tension"] else d < 0.0
 		out.append(["%s %s" % [String(NOMBRES.get(ind, TableroGabinete.NOMBRES_IND.get(ind, ind))), flecha], bueno])
 	return out
 

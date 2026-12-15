@@ -4,7 +4,7 @@ extends RefCounted
 ## a una o publicar algo tuyo—. Vive dentro del panel «Nación» (tercera vista del selector). Solo presentación: todo lo decide MotorRedes.
 
 const TONOS := {"critica": "Crítica", "apoyo": "Apoyo", "pregunta": "Pregunta", "humor": "Humor"}
-const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo"}
+const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "tension": "Tensión"}
 
 
 static func texto_efectos(efectos: Array) -> String:
@@ -42,6 +42,8 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 	for h in col.get_children():
 		col.remove_child(h)
 		h.queue_free()
+	if motor.mod.tendencia.activa() and not motor.mod.tendencia.actual().is_empty():  # tendencia del día (15-dic-2026): arriba de todo
+		col.add_child(TarjetaTendencia.crear(motor, al_cambiar, func() -> void: _armar(col, motor, al_cambiar)))
 	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("voceria"):  # P07-03: la vocería va sobre el muro
 		col.add_child(SeccionVoceria.crear(motor, func(txt: String) -> void:
 			if al_cambiar.is_valid():

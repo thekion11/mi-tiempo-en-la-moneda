@@ -10,7 +10,7 @@ const ESCALA := 3  # px por pixel del busto: 60 × 72 px
 ## Accesorio de PersonajePixel según el grupo del personaje.
 const ROL_DE_GRUPO := {"oposicion": "oposicion", "prensa": "vocera", "empresarios": "ministro", "sindicatos": "oposicion",
 	"alcaldes": "congreso", "asesores": "asistente", "partido": "jefe_gabinete", "estudiantes": "redes",
-	"iglesia_sociedad_civil": "mundo", "academia": "hacienda"}
+	"iglesia_sociedad_civil": "mundo", "academia": "hacienda", "exterior": "presidente"}
 ## Peinado de PersonajePixel (índice de PEINADOS) según retrato.pelo.
 const PEINADO := {"corto": 0, "largo": 1, "ondulado": 1, "tomado": 2, "rizado": 3, "calvo": 4, "rapado": 0}
 
