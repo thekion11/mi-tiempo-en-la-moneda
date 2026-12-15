@@ -64,10 +64,7 @@ func lider_clave(iso: String) -> String:
 	## solo compara con el día de hoy (la última elección ya votada manda, como al recorrer la lista).
 	var _m: MotorTurno = _ref.get_ref()
 	var vc := _m.mod.vecinas
-	if not is_same(_lc_de, _m.catalogo_leyes) or _lc_sd != _m.estado.semilla:
-		_lc_de = _m.catalogo_leyes
-		_lc_sd = _m.estado.semilla
-		_lc = {}
+	_lc_al_dia(_m)
 	var tab: Variant = _lc.get(iso)
 	if tab == null:
 		tab = []
@@ -83,6 +80,13 @@ func lider_clave(iso: String) -> String:
 			if int(x[0]) < hoy:
 				res = x[1]
 	return res
+
+
+func _lc_al_dia(_m: MotorTurno) -> void:
+	if not is_same(_lc_de, _m.catalogo_leyes) or _lc_sd != _m.estado.semilla:
+		_lc_de = _m.catalogo_leyes
+		_lc_sd = _m.estado.semilla
+		_lc = {}
 
 
 func lider(iso: String) -> Dictionary:
@@ -155,12 +159,17 @@ func amanecer() -> void:
 	var ten: Dictionary = s["ten"]
 	var cap := 0.0
 	var inv := 0.0
-	for iso in ten:
-		var t := float(ten[iso])
-		ten[iso] = t + (base(String(iso)) - t) * float(c["deriva"])
-		var ef: Dictionary = c["efectos_nivel"].get(nivel(String(iso)), _NADA)
-		cap += float(ef.get("capital", 0.0))
-		inv += float(ef.get("inversion", 0.0))
+	var r := _tensiones_nativas(_m, ten)
+	if not r.is_empty():  # = el recorrido de abajo, en C++ (mismo resultado)
+		cap = r[0]
+		inv = r[1]
+	else:
+		for iso in ten:
+			var t := float(ten[iso])
+			ten[iso] = t + (base(String(iso)) - t) * float(c["deriva"])
+			var ef: Dictionary = c["efectos_nivel"].get(nivel(String(iso)), _NADA)
+			cap += float(ef.get("capital", 0.0))
+			inv += float(ef.get("inversion", 0.0))
 	if cap != 0.0:
 		_m.fx.sumar_ind("capital", cap, String(c["texto_motivo"]))
 	if inv != 0.0:
@@ -171,6 +180,27 @@ func amanecer() -> void:
 		if ahora >= int(pend[evid]["vence"]):
 			_vencer(String(evid))
 	tratados.amanecer()
+
+
+var _nat: Object = null  # NucleoExterior (C++) o null: ruta GDScript
+var _nat_visto := false
+
+
+func _tensiones_nativas(_m: MotorTurno, ten: Dictionary) -> PackedFloat64Array:
+	## Ruta nativa del recorrido de amanecer() (NucleoExterior, docs/NATIVO.md): mueve las tensiones y devuelve [capital, inversión];
+	## [] si no hay ruta nativa (sigue la de GDScript). La caché del líder de cada vecino (_lc) se arma aquí, como la arma lider_clave.
+	if not _nat_visto:  # se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoExterior")
+		if _nat != null and not bool(_nat.configurar(cfg())):
+			_nat = null  # datos que la ruta nativa no conoce
+	if _nat == null:
+		return PackedFloat64Array()
+	_lc_al_dia(_m)
+	for iso in ten:
+		if not _lc.has(iso):
+			lider_clave(String(iso))
+	return _nat.tensiones(ten, _lc, _m.mod.vecinas._hoy())
 
 
 # ---------------------------------------------------------------- Gestos

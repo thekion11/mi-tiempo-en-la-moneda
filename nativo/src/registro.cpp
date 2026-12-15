@@ -7,6 +7,7 @@
 #include "nucleo_prensa.h"
 #include "nucleo_tendencia.h"
 #include "nucleo_economia.h"
+#include "nucleo_exterior.h"
 
 using namespace godot;
 
@@ -17,6 +18,7 @@ static void iniciar_modulo(ModuleInitializationLevel p_nivel) {
 	GDREGISTER_CLASS(NucleoPrensa);
 	GDREGISTER_CLASS(NucleoTendencia);
 	GDREGISTER_CLASS(NucleoEconomia);
+	GDREGISTER_CLASS(NucleoExterior);
 }
 
 static void terminar_modulo(ModuleInitializationLevel p_nivel) {
