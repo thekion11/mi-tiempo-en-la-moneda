@@ -1,0 +1,3115 @@
+{
+ "nota": "Voz escrita de cada personaje (dueño, 15-dic-2026: «los diálogos son muy básicos y con solo una voz, ¿dónde quedan las personalidades y las voces de cada uno?»). Solo presentación: no entra en la huella. Núcleos por situación, ánimo y registro (formal, semiformal, coloquial; «tuteo» para quien tutea); contexto con hechos de la partida; oficios, humor y estilo de ánimo que el compositor (game/componentes/voz_escrita.gd) cuelga según el perfil. El generador arma el perfil de cualquier personaje desde sus datos; «perfiles» fija a mano los más visibles. Personajes ficticios; al jugador se le trata de usted (salvo quien tutea) y sin marcar su género. Marcas: {tema}, {casa}, {carta}, {ley}, {aprobacion}, {region}, {region_aprob}, {fiscal}, {semanas}, {ref}, {origen}.",
+ "nucleos": {
+  "saludo": {
+   "neutral": {
+    "formal": [
+     "Buenos días. Traigo el informe semanal de {casa}; sin novedades que alteren la planificación.",
+     "Le resumo: lo de {tema} avanza dentro de lo previsto. Quedo a la espera de sus instrucciones.",
+     "Permítame dos minutos. Tengo tres puntos sobre {tema} y ninguno es urgente.",
+     "La semana se presenta estable. Prefiero usar la calma para ordenar {tema}.",
+     "Vengo a ponerle al día. En {casa} seguimos el calendario sin desvíos.",
+     "Nada que lamentar esta semana. Sí hay decisiones sobre {tema} que conviene tomar pronto."
+    ],
+    "semiformal": [
+     "Buenos días. En {casa} la cosa anda; le traigo lo justo para que no pierda tiempo.",
+     "Mire, la semana viene sin sobresaltos. Aprovechemos para mover {tema}.",
+     "Le cuento corto: lo de {tema} sigue su curso, ni para aplaudir ni para alarmarse.",
+     "Pasaba a saludar y a dejarle un par de ideas sobre {tema}. Sin apuro.",
+     "Todo en orden por mi lado. Eso sí, la gente sigue con un ojo puesto en {tema}.",
+     "Semana tranquila en {casa}. Tranquila de verdad, no de esas que esconden algo."
+    ],
+    "coloquial": [
+     "Buenas. Le traigo lo de {tema}; nada que nos quite el sueño, por ahora.",
+     "Ya, le cuento al tiro: en {casa} estamos tirando para adelante, sin dramas.",
+     "Semana piola. Ojo, piola no es lo mismo que resuelta: lo de {tema} sigue ahí.",
+     "Aquí, sacando la pega. Si tiene cinco minutos, le muestro lo de {tema}.",
+     "Nada nuevo bajo el sol en {casa}. Le aviso altiro si algo se mueve.",
+     "Le dejo el resumen en una servilleta: {tema}, avanzando; el resto, igual que siempre."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Le traigo buenas cifras de {tema}. El equipo ha respondido mejor de lo proyectado.",
+     "Me permito decirlo: esta semana el gobierno funcionó como un reloj.",
+     "Agradezco la confianza. En {casa} se nota y se traduce en resultados.",
+     "Con este ritmo, lo de {tema} puede convertirse en un logro del gobierno. Vale la pena sostenerlo.",
+     "Es una satisfacción informarle que cumplimos lo comprometido antes de plazo."
+    ],
+    "semiformal": [
+     "Qué gusto saludarle. Traigo noticias buenas de {tema}, de esas que dan ganas de contar.",
+     "Le confieso que en {casa} andamos con la camiseta puesta. Se nota cuando hay respaldo.",
+     "Esta semana salió casi todo. El «casi» se lo cuento otro día.",
+     "Vamos bien, y no lo digo por cumplir: lo de {tema} se está moviendo de verdad.",
+     "Mi equipo está con ganas. Si me pide otra tarea, la tomo feliz."
+    ],
+    "coloquial": [
+     "¡Buenas! Hoy hasta el café de La Moneda está bueno. Le traigo puras alegrías de {tema}.",
+     "Semana bacán. En {casa} el equipo está prendido; cuente con nosotros.",
+     "Le juro que da gusto trabajar así. Lo de {tema}, viento en popa.",
+     "Ando con el ánimo arriba: lo de {tema} salió redondito.",
+     "Si seguimos así, en marzo nos hacen una cueca en la plaza."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Voy al grano: mis observaciones sobre {tema} siguen sin respuesta.",
+     "Cumplo con informar. Dejo constancia de que no comparto cómo se están tomando las decisiones.",
+     "Vengo porque me citaron. Mis reparos están por escrito desde hace semanas.",
+     "Le pido que se me consulte antes y no después. En {casa} trabajamos a ciegas.",
+     "Haré mi trabajo con rigor, como siempre. Pero el desorden no lo voy a firmar."
+    ],
+    "semiformal": [
+     "Le hablo con franqueza: en este gabinete cuesta que a uno le escuchen.",
+     "Mire, hago la pega, pero cada semana me cuesta más defender lo que se decide arriba.",
+     "Mi equipo pregunta para qué preparamos minutas si después se resuelve en otra parte.",
+     "No vengo a pelear. Vengo a que alguien lea lo que mando sobre {tema}.",
+     "Aquí estoy, pero no espere que aplauda."
+    ],
+    "coloquial": [
+     "Oiga, sin rodeos: así no se puede trabajar.",
+     "Le mandé tres correos sobre {tema}. Tres. Ni un «visto».",
+     "Vengo, sí, pero con la paciencia en las últimas rayitas.",
+     "Me tienen pintando monos en {casa}. Si no se me va a escuchar, dígamelo.",
+     "Mire, yo me la juego por este gobierno, pero esto ya es mucho."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "Debo advertirle: hay señales en {tema} que no me gustan. Conviene anticiparse.",
+     "Traigo más preguntas que respuestas. Le sugiero revisar {tema} esta misma semana.",
+     "Los indicadores de {casa} muestran un deterioro. Todavía es manejable, pero no por mucho.",
+     "Prefiero exagerar en la cautela: si lo de {tema} se desordena, el costo será alto.",
+     "Solicito una reunión breve. Hay un riesgo que no quiero que le tome por sorpresa."
+    ],
+    "semiformal": [
+     "Le hablo con sinceridad: lo de {tema} me tiene con la guata apretada. Adelantémonos.",
+     "Mire, las cifras vienen raras. Quiero revisarlas antes de que nos exploten en la cara.",
+     "Me cuesta dormir con lo que se está moviendo en {tema}. Necesitamos un plan.",
+     "Ojo con esta semana. Un error ahora se paga caro.",
+     "Le pido que mire esto con calma: si se nos escapa, después no hay vuelta."
+    ],
+    "coloquial": [
+     "Uf, esta semana viene fea. Lo de {tema} está que se cae a pedazos.",
+     "Le digo la firme: tengo un mal presentimiento con {tema}.",
+     "Ando con los nervios de punta. Si nos pillan desprevenidos, chao.",
+     "Esto huele a quemado. Mejor apagarlo ahora que llamar a los bomberos después.",
+     "No le quiero arruinar el día, pero lo de {tema} se está poniendo color de hormiga."
+    ]
+   }
+  },
+  "consulta": {
+   "neutral": {
+    "formal": [
+     "Necesito su criterio en esto. Expongo las alternativas y usted decide.",
+     "Antes de avanzar, quiero su visto bueno. La decisión tiene costos en ambos caminos.",
+     "Le presento el caso con los antecedentes completos. No hay opción gratuita."
+    ],
+    "semiformal": [
+     "Le traigo un dilema; prefiero que lo resolvamos juntos y no a la rápida.",
+     "Mire, esto puede salir por dos lados. Quiero saber cuál le acomoda más.",
+     "No es urgente, pero sí importante. ¿Me da su opinión?"
+    ],
+    "coloquial": [
+     "Ya, aquí tengo un cacho. Usted manda: ¿para dónde le tiramos?",
+     "Necesito que me diga «sí» o «no», porque «después vemos» ya no corre.",
+     "Le traigo una de esas decisiones que nadie quiere tomar. Me tocó traérsela."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Con el buen momento que vivimos, me parece oportuno plantearle esta decisión.",
+     "Tenemos margen para elegir bien. Le presento las alternativas.",
+     "Aprovechemos el impulso: esta decisión puede consolidar lo avanzado."
+    ],
+    "semiformal": [
+     "Ahora que estamos con viento a favor, quiero proponerle algo.",
+     "Tengo una idea que puede salir muy bien. Le cuento y usted decide.",
+     "Con lo bien que va la semana, es el momento de jugársela en esto."
+    ],
+    "coloquial": [
+     "Estamos en racha, así que le traigo una que puede salir bacán.",
+     "Ya que andamos con suerte, ¿le pegamos un empujón a esto?",
+     "Ojo, que esta puede ser buena. Escúcheme un minuto."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Le consulto, aunque las últimas veces mi opinión no pesó. Espero que esta vez sea distinto.",
+     "Expongo el caso por obligación. Le pido que esta vez lea los antecedentes.",
+     "Necesito una decisión suya. La anterior la supe por la prensa."
+    ],
+    "semiformal": [
+     "Le pregunto antes, para que no me diga después que no avisé.",
+     "Mire, tengo que consultarle esto. Ojalá esta vez me escuche.",
+     "Usted decide, como siempre. Yo solo pido que no me deje colgando."
+    ],
+    "coloquial": [
+     "Ya, le pregunto. Total, después usted hace lo que quiere, ¿no?",
+     "Le traigo esto. Y no, no lo voy a decidir yo para que después me echen la culpa.",
+     "Le consulto por última vez a la buena."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "Debo consultarle algo delicado. Hay riesgo en cualquiera de los caminos.",
+     "Le pido una decisión pronto. Esperar también es una decisión, y es la peor.",
+     "El margen es estrecho. Le presento las opciones con sus riesgos."
+    ],
+    "semiformal": [
+     "Esto me inquieta. ¿Lo vemos ahora, antes de que crezca?",
+     "Necesito su opinión rápido; esto puede salirse de control.",
+     "No hay opción sin costo. Elijamos la que menos duela."
+    ],
+    "coloquial": [
+     "Esto está delicado. Decidamos ya, que el reloj corre.",
+     "Le traigo un chicharrón. Cualquier camino quema un poco.",
+     "Ayúdeme con esta, que sin usted no me la puedo."
+    ]
+   }
+  },
+  "crisis": {
+   "neutral": {
+    "formal": [
+     "El gobierno está en crisis. {casa} sigue operando; propongo concentrarnos en lo esencial.",
+     "Con la crisis encima, sugiero priorizar tres medidas y comunicarlas con claridad.",
+     "Cada semana de crisis tiene un costo medible. Busquemos una salida concreta.",
+     "Mi recomendación es ordenar la casa antes de salir a explicar."
+    ],
+    "semiformal": [
+     "Estamos en un momento difícil. Mi equipo está a disposición, día y noche.",
+     "Esto no se arregla con discursos. Necesitamos dos o tres resultados rápidos.",
+     "Hay que cerrar filas. Tengo un par de ideas si las quiere oír.",
+     "Le propongo algo simple: menos anuncios, más gestión visible en {tema}."
+    ],
+    "coloquial": [
+     "La cosa está brava. Pongámonos de acuerdo en qué apagamos primero.",
+     "Estamos con el agua hasta el cuello. Yo me arremango; dígame dónde.",
+     "Crisis, sí. Pero de peores hemos salido. Manos a la obra.",
+     "Ya, nada de pánico. Una cosa a la vez: partamos por {tema}."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Aun en crisis, confío en que la superaremos. Este equipo ha demostrado temple.",
+     "La ciudadanía valora a quien da la cara. Propongo que lo hagamos con hechos.",
+     "Tengo un plan y un equipo motivado. La crisis es superable."
+    ],
+    "semiformal": [
+     "La crisis aprieta, pero este equipo tiene cuero duro.",
+     "De las crisis también se sale con más fuerza. Pongámonos a trabajar.",
+     "Calma: tengo un plan y ganas de sobra."
+    ],
+    "coloquial": [
+     "Se puso feo, pero tenemos equipo para dar vuelta el partido.",
+     "Tranqui, que esta la sacamos. Mi gente está con todo.",
+     "Crisis con buen ánimo se pasa mejor. Vamos que se puede."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Esta crisis era previsible. Lo advertí por escrito en más de una ocasión.",
+     "Colaboraré para salir de esto. Después, exijo una conversación seria sobre cómo se decide.",
+     "La crisis tiene responsables, y no están precisamente en {casa}."
+    ],
+    "semiformal": [
+     "Ahora todos corren, pero cuando avisé nadie me hizo caso.",
+     "No me pida que apague incendios que otros prendieron.",
+     "Le ayudo a salir de esta, pero después conversamos en serio."
+    ],
+    "coloquial": [
+     "Se lo dije. Se lo dije clarito, y nadie pescó.",
+     "Ahora sí me llaman, ¿no? Cuando avisé, me dejaron en visto.",
+     "Ya, salgamos de esta. Pero la cuenta la vamos a sacar después."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "La crisis se está profundizando. Le solicito una reunión urgente del comité político.",
+     "Si esto se prolonga, perderemos lo avanzado en {tema}. Debemos actuar hoy.",
+     "Estamos al borde de un punto sin retorno. Recomiendo una señal clara esta semana."
+    ],
+    "semiformal": [
+     "No sé cuánto más aguantamos así. Hay que hacer algo ya.",
+     "Cada día de crisis es un golpe a la confianza. Me tiene con el alma en un hilo.",
+     "La calle está tensa y los números no ayudan. Necesitamos una salida."
+    ],
+    "coloquial": [
+     "Esto se está yendo al tacho. Hay que moverse hoy, no el lunes.",
+     "Estamos colgando de un hilo. Un paso en falso y se nos viene todo encima.",
+     "Me tiene con el corazón en la mano esta crisis. ¿Qué hacemos?"
+    ]
+   }
+  },
+  "sin_caja": {
+   "neutral": {
+    "formal": [
+     "La caja fiscal está bajo la zona crítica. Recomiendo postergar todo gasto no esencial.",
+     "Sin recursos, lo de {tema} tendrá que esperar. Propongo priorizar con criterio.",
+     "Mi sugerencia: ordenar el gasto antes de anunciar nada nuevo."
+    ],
+    "semiformal": [
+     "Estamos cortos de plata. Toca elegir bien qué se hace y qué espera.",
+     "Con la caja así, cada peso tiene que rendir el doble.",
+     "No hay para todo. Le traigo una lista de lo que puede esperar."
+    ],
+    "coloquial": [
+     "La billetera está flaca. Hay que apretarse el cinturón un par de agujeros.",
+     "Plata no hay. Hay que hacer magia con lo que tenemos.",
+     "La caja está pelada. Le traigo ideas que no cuestan un peso."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "La caja está ajustada, pero el equipo ha encontrado eficiencias. Hay margen para lo urgente.",
+     "Con orden, saldremos de esta estrechez sin sacrificar lo prioritario.",
+     "Tenemos un plan para hacer más con menos. Se lo presento cuando guste."
+    ],
+    "semiformal": [
+     "Sin plata, pero con ideas. Algo se puede hacer igual.",
+     "Ajustados, sí; derrotados, no. Tengo un par de trucos para estirar la caja.",
+     "Hagamos de la necesidad una virtud: hay cosas que salen sin gastar."
+    ],
+    "coloquial": [
+     "Sin un peso, pero con más ganas que nunca. Vamos que se puede.",
+     "Plata no hay, pero ingenio sobra. Le cuento la idea.",
+     "Con poco se hace harto, como decía mi abuela. Algo sale."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Advertí que este gasto nos dejaría sin margen. Hoy lo pagamos.",
+     "No es posible financiar {tema} con una caja en este estado. Lo dije a tiempo.",
+     "Pido que en adelante cada anuncio pase primero por una revisión de costos."
+    ],
+    "semiformal": [
+     "Se gastó como si sobrara, y ahora me piden milagros.",
+     "Avisé que la caja no daba. Nadie quiso escuchar.",
+     "Ahora que no hay plata, todos se acuerdan de {casa}."
+    ],
+    "coloquial": [
+     "Se lo farrearon todo y ahora vienen a pedirme vuelto.",
+     "Le avisé que la tarjeta tenía límite. Ahí está el límite.",
+     "No me pida plata, que no imprimo billetes."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "La situación fiscal es delicada. Si no corregimos, la aprobación lo resentirá cada semana.",
+     "Sin caja, cada imprevisto se vuelve una crisis. Debemos recomponer el margen.",
+     "Le recomiendo una señal de responsabilidad fiscal antes de que la exijan los mercados."
+    ],
+    "semiformal": [
+     "Sin plata, lo de {tema} se nos puede caer. Me preocupa de verdad.",
+     "Esto no aguanta muchas semanas más. Hay que recomponer la caja.",
+     "Estamos a una mala noticia de no poder cubrir lo básico."
+    ],
+    "coloquial": [
+     "Estamos raspando la olla. Si llega otra emergencia, no tenemos con qué.",
+     "La caja está en las últimas. Esto me quita el sueño.",
+     "Si no paramos el gasto, a fin de mes estamos pidiendo fiado."
+    ]
+   }
+  },
+  "delegacion_bien": {
+   "neutral": {
+    "formal": [
+     "«{carta}» está en marcha según lo planificado. Le envío el informe por la tarde.",
+     "Cumplimos con «{carta}». Sin incidentes que reportar.",
+     "«{carta}» quedó implementada. Seguimos con el resto de la agenda.",
+     "Informo que «{carta}» se ejecutó en plazo y dentro del presupuesto.",
+     "«{carta}» ya opera. Dejo un equipo a cargo del seguimiento."
+    ],
+    "semiformal": [
+     "Listo lo de «{carta}». Salió como estaba previsto.",
+     "Hecho: «{carta}» ya está andando, sin problemas.",
+     "«{carta}» quedó funcionando. ¿Qué sigue?",
+     "Le cuento: «{carta}» partió sin tropiezos.",
+     "Ya quedó «{carta}». Ahora a mirar cómo responde la gente."
+    ],
+    "coloquial": [
+     "Ya está: «{carta}» corriendo. Siguiente.",
+     "«{carta}», check. Sin drama.",
+     "Listo el pollo con «{carta}». Mi equipo lo sacó limpio.",
+     "«{carta}» lista. Ni una piedra en el camino.",
+     "Hecho y derecho: «{carta}» ya anda."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "«{carta}» salió impecable. Agradezco la confianza depositada en {casa}.",
+     "Me es grato informar que «{carta}» superó lo esperado.",
+     "«{carta}» está implementada y bien recibida. Un buen día para el gobierno.",
+     "«{carta}» se implementó con resultados que superan la meta. Un orgullo para {casa}.",
+     "Con satisfacción le informo: «{carta}» es un éxito."
+    ],
+    "semiformal": [
+     "¡Salió redonda! «{carta}» ya está en la calle y la gente lo nota.",
+     "Gracias por pasarme «{carta}». Le dije que no le iba a fallar.",
+     "«{carta}» quedó mejor de lo que pensaba. Mi equipo está feliz.",
+     "«{carta}» salió tan bien que mi equipo pidió repetir la experiencia.",
+     "Mire qué lindo: «{carta}» ya está funcionando y con buena acogida."
+    ],
+    "coloquial": [
+     "¡Golazo! «{carta}» salió de lujo.",
+     "«{carta}» lista y con aplausos. Pásenme otra, que andamos encendidos.",
+     "Le cuento con orgullo: «{carta}» quedó de diez.",
+     "«{carta}» quedó como avión. ¡Qué gusto!",
+     "¡Ya está «{carta}»! Mi gente está saltando en una pata."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "«{carta}» está cumplida. Para la próxima, pido que se me consulte antes de decidir.",
+     "Implementé «{carta}» con profesionalismo, aunque no comparto el diseño.",
+     "«{carta}» en marcha. Mi opinión sobre cómo se decidió no ha cambiado.",
+     "«{carta}» está cumplida, pese a las condiciones. Dejo constancia de las dificultades.",
+     "Ejecuté «{carta}». Insisto en que el procedimiento no fue el adecuado."
+    ],
+    "semiformal": [
+     "Hice «{carta}», como me pidió. Ojalá esta vez se note.",
+     "«{carta}» está lista. No me pida que lo celebre.",
+     "Salió «{carta}». Lo hice por el país, no por esta forma de trabajar.",
+     "Cumplí con «{carta}». A ver si la próxima vez me preguntan primero.",
+     "«{carta}» quedó, a pulso y sin apoyo."
+    ],
+    "coloquial": [
+     "Ahí tiene «{carta}». Hecho, y sin que nadie me preguntara nada.",
+     "«{carta}» lista. Mi equipo trabajó el doble con la mitad de recursos.",
+     "Cumplí con «{carta}». Ahora no me pida una sonrisa.",
+     "«{carta}» hecha. A puro ñeque, porque ayuda no hubo.",
+     "Ya, está «{carta}». ¿Contento el comité?"
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "«{carta}» se implementó, aunque quedaron cabos sueltos que revisaré personalmente.",
+     "Cumplimos con «{carta}». Recomiendo monitorear la reacción las próximas semanas.",
+     "«{carta}» está en marcha; el contexto, sin embargo, no garantiza su éxito.",
+     "«{carta}» se ejecutó, aunque los riesgos de implementación siguen abiertos.",
+     "Cumplimos con «{carta}»; su sostenibilidad me genera dudas."
+    ],
+    "semiformal": [
+     "«{carta}» salió, pero no se me quita la inquietud.",
+     "Listo «{carta}». Ahora toca cuidar que no se desarme.",
+     "Se hizo «{carta}». Con la tormenta que hay, eso ya es harto.",
+     "Salió «{carta}», pero hay detalles que tienen inquieto a mi equipo.",
+     "Quedó «{carta}». Le pido no darla por cerrada todavía."
+    ],
+    "coloquial": [
+     "«{carta}» quedó, pero cruce los dedos.",
+     "Salió «{carta}», raspando. Hay que echarle un ojo.",
+     "Lo de «{carta}» está hecho. Ojalá no se nos caiga a la vuelta de la esquina.",
+     "«{carta}» salió, pero está con alfileres.",
+     "Ya está «{carta}», aunque cualquier ventarrón la bota."
+    ]
+   }
+  },
+  "delegacion_mal": {
+   "neutral": {
+    "formal": [
+     "«{carta}» no rindió lo esperado. Asumo la responsabilidad y le presento correcciones.",
+     "Debo informar que «{carta}» quedó a medias. Estoy evaluando las causas.",
+     "Los resultados de «{carta}» fueron insuficientes. Propongo un segundo intento con otro diseño.",
+     "Lamento informar que «{carta}» no cumplió sus objetivos. Preparo un informe de causas.",
+     "«{carta}» presentó fallas de ejecución. Propongo medidas correctivas."
+    ],
+    "semiformal": [
+     "«{carta}» salió a medias. Fue error mío; ya estoy corrigiendo.",
+     "Mire, «{carta}» no resultó como esperábamos. Le traigo un plan B.",
+     "Lo de «{carta}» se enredó. Le cuento qué pasó sin adornos.",
+     "Le debo una: «{carta}» no salió bien. Ya estamos viendo cómo arreglarla.",
+     "«{carta}» se nos complicó. Le explico qué falló."
+    ],
+    "coloquial": [
+     "Se me cayó «{carta}». Me equivoqué, ya lo estoy arreglando.",
+     "«{carta}» salió chueca. No le voy a poner excusas.",
+     "Metí la pata con «{carta}». La saco de nuevo, deme una semana.",
+     "«{carta}» salió coja. La enderezo esta semana.",
+     "Ya, la embarré con «{carta}». Lo arreglo."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "«{carta}» tuvo un tropiezo, pero el equipo ya identificó la falla. Lo corregiremos.",
+     "Un traspié con «{carta}». Nada que no tenga solución.",
+     "«{carta}» no salió perfecta; aprendimos y la próxima será mejor.",
+     "«{carta}» no resultó, pero el equipo mantiene la moral alta. Corregiremos.",
+     "Un tropiezo con «{carta}». Lo asumimos y seguimos."
+    ],
+    "semiformal": [
+     "Se nos enredó «{carta}», pero el ánimo sigue arriba. Lo arreglamos.",
+     "Tropezamos con «{carta}». Nos levantamos y seguimos.",
+     "«{carta}» no salió, pero tengo claro qué cambiar.",
+     "Se cayó «{carta}», pero ya tengo el plan para levantarla.",
+     "«{carta}» no resultó; aprendimos harto, eso sí."
+    ],
+    "coloquial": [
+     "«{carta}» se nos fue al palo, pero el próximo entra.",
+     "Uy, «{carta}» no resultó. Ya tengo la revancha pensada.",
+     "Pifiamos con «{carta}», pero no nos achicamos.",
+     "«{carta}» se nos fue, pero el ánimo sigue arriba.",
+     "Uy, «{carta}». Bueno, al que se cae, se levanta."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "«{carta}» no resultó. Con los recursos asignados, era el desenlace previsible.",
+     "Fracasó «{carta}». Le pido que revisemos cómo se delegan estas tareas.",
+     "«{carta}» quedó a medias. Advertí que el plazo era irreal.",
+     "«{carta}» fracasó en las condiciones que advertí. No asumiré culpas ajenas.",
+     "El resultado de «{carta}» confirma mis reparos al diseño."
+    ],
+    "semiformal": [
+     "«{carta}» salió mal, y no fue solo culpa de mi equipo.",
+     "Le dije que «{carta}» necesitaba más tiempo. Ahí está el resultado.",
+     "No funcionó «{carta}». Ahora a ver quién da la cara.",
+     "«{carta}» se cayó, y no por falta de trabajo de mi gente.",
+     "Con lo que nos dieron, «{carta}» no podía salir."
+    ],
+    "coloquial": [
+     "«{carta}» se cayó. ¿Sorpresa? Para mí no.",
+     "Me pasaron «{carta}» con una mano atada a la espalda. Así no hay caso.",
+     "Salió mal «{carta}», y yo avisé. Que conste.",
+     "«{carta}» se cayó, como era de esperar.",
+     "Se fue al hoyo «{carta}». Que alguien más se haga cargo de explicar."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "«{carta}» falló y temo efectos en {tema}. Sugiero una reunión de evaluación.",
+     "El resultado de «{carta}» es negativo. Debemos contener el daño de inmediato.",
+     "«{carta}» no se cumplió. Me inquieta cómo lo leerá la ciudadanía.",
+     "El fallo de «{carta}» puede escalar. Recomiendo una vocería preventiva.",
+     "«{carta}» no resultó y anticipo críticas fuertes."
+    ],
+    "semiformal": [
+     "Salió mal «{carta}». Esto nos puede salir caro.",
+     "«{carta}» no funcionó y me tiene con la cabeza dando vueltas.",
+     "Fallamos con «{carta}». Hay que explicarlo antes de que lo explique otro.",
+     "«{carta}» salió mal y temo que la prensa lo agarre.",
+     "Se cayó «{carta}». Hay que preparar una respuesta ya."
+    ],
+    "coloquial": [
+     "Se nos cayó «{carta}» y no sé cómo lo vamos a parar.",
+     "«{carta}» salió mal. Esto va a dar que hablar.",
+     "Uf, «{carta}» se fue a las pailas. Hay que salir a contener.",
+     "«{carta}» se cayó y ya lo están comentando.",
+     "Mal lo de «{carta}». Esto se va a poner feo."
+    ]
+   }
+  },
+  "ley_aprobada": {
+   "neutral": {
+    "formal": [
+     "El Congreso aprobó «{ley}». Corresponde ahora una implementación prolija.",
+     "«{ley}» fue despachada. Preparo el reglamento para que no se quede en el papel.",
+     "Se aprobó «{ley}». El desafío ahora es que funcione.",
+     "Con la aprobación de «{ley}», corresponde preparar su difusión y su reglamento.",
+     "«{ley}» superó el trámite. Ahora, la ejecución."
+    ],
+    "semiformal": [
+     "Salió «{ley}». Ahora viene lo difícil: que se note en la calle.",
+     "Aprobada «{ley}». Buen trabajo de pasillo.",
+     "Pasó «{ley}». Nos toca bajarla a tierra.",
+     "«{ley}» ya es ley. Ojo con la letra chica al implementarla.",
+     "Salió «{ley}». Buena señal para lo que viene."
+    ],
+    "coloquial": [
+     "¡Salió «{ley}»! Ahora a hacerla andar.",
+     "Pasó «{ley}». Una menos, quedan mil.",
+     "«{ley}» aprobada. Me tomo un café y sigo.",
+     "«{ley}» pasó raspando, pero pasó.",
+     "Ya está «{ley}». A la pega."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "«{ley}» es ley. Un logro del que este gobierno puede estar orgulloso.",
+     "La aprobación de «{ley}» confirma que el diálogo rinde frutos.",
+     "Celebro «{ley}». Es el tipo de resultado que justifica el esfuerzo.",
+     "La aprobación de «{ley}» es un hito. Agradezco el trabajo legislativo.",
+     "«{ley}» es una buena noticia para el país. Celebro el acuerdo."
+    ],
+    "semiformal": [
+     "¡Salió «{ley}»! Esto la gente lo va a sentir.",
+     "Qué alegría lo de «{ley}». Le debo una felicitación al equipo legislativo.",
+     "«{ley}» aprobada. Hoy se celebra, mañana se implementa.",
+     "¡Salió «{ley}»! Hoy se duerme bien.",
+     "«{ley}» aprobada. Esto lo vamos a contar en todas las regiones."
+    ],
+    "coloquial": [
+     "¡Bien ahí con «{ley}»! Esto merece una once con todo.",
+     "«{ley}» aprobada, ¡vamos! Esto es lo que vinimos a hacer.",
+     "¡Salió «{ley}»! Hasta mi mamá me llamó para felicitar.",
+     "¡«{ley}» es ley! Que suene la cueca.",
+     "¡Pasó «{ley}»! Hoy invito el café."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "«{ley}» fue aprobada. Lamento que en el camino se cedieran aspectos esenciales.",
+     "Tomo nota de la aprobación de «{ley}». Mis reparos al texto final se mantienen.",
+     "Se aprobó «{ley}», aunque no en los términos que {casa} propuso.",
+     "Aprobada «{ley}». Lamento que se sacrificara lo esencial para conseguir votos.",
+     "Se despachó «{ley}». No es la ley que diseñamos."
+    ],
+    "semiformal": [
+     "Salió «{ley}», pero tan cocinada que no la reconoce ni quien la escribió.",
+     "Aprobaron «{ley}». Ojalá alguien recuerde quién hizo el trabajo pesado.",
+     "«{ley}» pasó. No me pida que celebre lo que se negoció a mis espaldas.",
+     "Pasó «{ley}», aunque irreconocible.",
+     "Aprobada «{ley}». Ojalá alguien lea lo que quedó."
+    ],
+    "coloquial": [
+     "Pasó «{ley}». Le sacaron la mitad de lo bueno, pero pasó.",
+     "Salió «{ley}», toda parchada.",
+     "Aprobada «{ley}». Los aplausos que se los lleve otro.",
+     "Pasó «{ley}», pero quedó en los huesos.",
+     "«{ley}» aprobada a medias. Típico."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "«{ley}» está aprobada; su implementación, sin embargo, enfrentará dificultades.",
+     "Aprobamos «{ley}». Me preocupa que no tengamos recursos para cumplirla.",
+     "«{ley}» es ley. Ahora debemos evitar que su aplicación se vuelva un problema.",
+     "«{ley}» fue aprobada; su financiamiento, sin embargo, no está asegurado.",
+     "Aprobamos «{ley}». Debemos prever los costos de su puesta en marcha."
+    ],
+    "semiformal": [
+     "Salió «{ley}», pero ojo con cómo se aplica.",
+     "Aprobada «{ley}». Ahora a rezar que funcione en la práctica.",
+     "«{ley}» pasó. Le pido que no la dejemos huérfana después del anuncio.",
+     "Salió «{ley}», pero no sé con qué plata la vamos a aplicar.",
+     "«{ley}» pasó. Ahora el desafío es no fallar en la implementación."
+    ],
+    "coloquial": [
+     "Salió «{ley}», pero me da cosa cómo la vamos a aplicar.",
+     "Pasó «{ley}». Ahora viene la parte que nadie aplaude.",
+     "«{ley}» aprobada, sí. Pero esto recién empieza.",
+     "Pasó «{ley}». Ahora a ver cómo la hacemos funcionar.",
+     "«{ley}» aprobada… y yo ya con dolor de cabeza."
+    ]
+   }
+  },
+  "ley_rechazada": {
+   "neutral": {
+    "formal": [
+     "El Congreso rechazó «{ley}». Propongo revisar el texto y los apoyos antes de reingresarla.",
+     "«{ley}» no prosperó. Analicemos qué votos faltaron y por qué.",
+     "Se rechazó «{ley}». Hay que decidir si insistimos o cambiamos de estrategia.",
+     "El rechazo de «{ley}» obliga a revisar la estrategia legislativa.",
+     "«{ley}» no alcanzó los votos. Evaluemos una indicación sustitutiva."
+    ],
+    "semiformal": [
+     "Se cayó «{ley}». Toca volver a contar votos.",
+     "No pasó «{ley}». Le traigo un análisis de qué falló.",
+     "«{ley}» se quedó en el camino. Hay que repensar la jugada.",
+     "Perdimos «{ley}». Hay que ver quién se dio vuelta.",
+     "«{ley}» no pasó. Toca conversar con los díscolos."
+    ],
+    "coloquial": [
+     "Se cayó «{ley}». A barajar de nuevo.",
+     "Nos bajaron «{ley}». Será para la próxima.",
+     "«{ley}», rechazada. Faltaron manos.",
+     "«{ley}» se fue al tacho.",
+     "Nos rechazaron «{ley}». Ni modo, a la próxima."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "El rechazo de «{ley}» es un revés, no una derrota. Podemos reingresarla con mejores apoyos.",
+     "Lamento lo de «{ley}», aunque el debate dejó al gobierno bien parado.",
+     "«{ley}» no prosperó, pero el tema quedó instalado. Eso también cuenta.",
+     "Se rechazó «{ley}», pero la idea ganó adeptos. Volveremos con más apoyo.",
+     "El rechazo de «{ley}» no borra el avance del debate."
+    ],
+    "semiformal": [
+     "Perdimos «{ley}», pero dimos la pelea. Ya volveremos.",
+     "Se cayó «{ley}», pero sacamos aprendizajes para la próxima.",
+     "Revés con «{ley}». No me desanimo: la idea sigue viva.",
+     "Se cayó «{ley}», pero quedamos mejor parados que antes.",
+     "Perdimos «{ley}», no la causa."
+    ],
+    "coloquial": [
+     "Se cayó «{ley}», pero de pie, ¿ah?",
+     "Perdimos esta. La revancha va a ser linda.",
+     "«{ley}» no pasó, pero quedamos con ganas de más.",
+     "Se cayó «{ley}», pero nadie nos quita lo bailado.",
+     "Perdimos «{ley}», pero con la frente en alto."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Se rechazó «{ley}», tal como advertí. Faltó trabajo legislativo previo.",
+     "El rechazo de «{ley}» era evitable. Pido que se revise la estrategia en el Congreso.",
+     "«{ley}» fracasó. No me sorprende, y no debería sorprender a nadie.",
+     "El rechazo de «{ley}» era previsible con la estrategia elegida.",
+     "«{ley}» se rechazó. Pido revisar quién estaba a cargo de los votos."
+    ],
+    "semiformal": [
+     "Se cayó «{ley}» y era evitable. Alguien no hizo la pega.",
+     "No pasó «{ley}». Ahora ojalá me escuchen para la próxima.",
+     "Rechazaron «{ley}». Lo vi venir y lo dije.",
+     "Se cayó «{ley}» y nadie quiere hacerse cargo.",
+     "Rechazaron «{ley}». Lo dije en tres reuniones."
+    ],
+    "coloquial": [
+     "Se cayó «{ley}». Era obvio, se lo dije mil veces.",
+     "Nos patearon «{ley}» y nadie movió un dedo.",
+     "«{ley}» rechazada. Felicitaciones a quien contó los votos.",
+     "Se cayó «{ley}». Lo vi venir a una cuadra.",
+     "«{ley}» se fue al agua y ni nos despeinamos."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "El rechazo de «{ley}» debilita nuestra posición en el Congreso. Debemos reaccionar.",
+     "Perder «{ley}» tendrá costos en {tema}. Le sugiero una respuesta rápida.",
+     "Con «{ley}» rechazada, la agenda queda en riesgo. Propongo reordenar prioridades.",
+     "El rechazo de «{ley}» complica la agenda del semestre.",
+     "Sin «{ley}», quedamos expuestos en un tema sensible."
+    ],
+    "semiformal": [
+     "Se cayó «{ley}» y esto va a doler. Hay que moverse ya.",
+     "Perdimos «{ley}». Me preocupa el mensaje que deja.",
+     "Sin «{ley}», lo de {tema} queda en el aire.",
+     "Se cayó «{ley}». Esto nos va a pesar en la encuesta.",
+     "Perder «{ley}» abre un flanco difícil."
+    ],
+    "coloquial": [
+     "Se cayó «{ley}». Esto nos va a pasar la cuenta.",
+     "Nos rechazaron «{ley}» y ahora quedamos al debe.",
+     "«{ley}» se fue al agua. Y ahora, ¿qué le decimos a la gente?",
+     "Se cayó «{ley}». Esto va a doler.",
+     "Sin «{ley}», quedamos a la intemperie."
+    ]
+   }
+  },
+  "resp_reconocer": {
+   "neutral": {
+    "formal": [
+     "Se lo agradezco. Lo transmitiré al equipo de {casa}.",
+     "Gracias. El reconocimiento ayuda; los recursos, más todavía.",
+     "Agradezco sus palabras. Las haré llegar a quienes hicieron el trabajo.",
+     "Es un gesto que se valora en {casa}."
+    ],
+    "semiformal": [
+     "Gracias, se lo digo a mi gente. Les va a hacer bien.",
+     "Se agradece. Ahora a seguir empujando {tema}.",
+     "Gracias. Eso le cambia la semana a cualquiera.",
+     "Se lo agradezco. Mi equipo trabaja mejor sabiendo que se nota."
+    ],
+    "coloquial": [
+     "Gracias, de verdad. Eso se lo cuento al equipo altiro.",
+     "Uf, se agradece. No siempre nos dicen algo bueno.",
+     "¡Gracias! Me voy con otra cara.",
+     "Gracias, eso no se escucha seguido por aquí."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Me honra. Seguiremos a la altura de esa confianza.",
+     "Le agradezco. Este tipo de gestos sostiene a un equipo.",
+     "Sus palabras nos comprometen todavía más.",
+     "Gracias. Seguiremos rindiendo cuentas con resultados."
+    ],
+    "semiformal": [
+     "¡Qué bueno escuchar eso! Mi equipo se lo merece.",
+     "Gracias. Con este respaldo, lo de {tema} va a andar todavía mejor.",
+     "Me deja con la camiseta más puesta que nunca.",
+     "Gracias, de verdad. Esto lo celebramos con el equipo."
+    ],
+    "coloquial": [
+     "¡Gracias! Me alegró el día, en serio.",
+     "Con eso me voy feliz. ¡Vamos con todo!",
+     "¡Uf, gracias! Me inflo como globo.",
+     "Con esto me paso la semana sonriendo."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Agradezco el gesto. Preferiría, sin embargo, que se reflejara en las decisiones.",
+     "Tomo nota. Las palabras no resuelven lo de fondo.",
+     "Gracias. Sigo esperando, eso sí, respuesta a mis observaciones.",
+     "Valoro el gesto. El problema de fondo sigue intacto."
+    ],
+    "semiformal": [
+     "Gracias, pero con palabras no se arregla lo que le planteé.",
+     "Se agradece. Igual sigo esperando respuesta a lo otro.",
+     "Gracias, aunque lo que necesito es que me escuchen.",
+     "Se agradece. Pero no me cambia el ánimo de un día para otro."
+    ],
+    "coloquial": [
+     "Ya, gracias. Pero me sigue debiendo una conversación.",
+     "Bonito, pero un «gracias» no me paga las horas extra del equipo.",
+     "Ya, gracias. ¿Y lo otro, cuándo?",
+     "Bonito el gesto. Ahora falta lo concreto."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "Gracias. Me deja con algo más de tranquilidad, no con toda.",
+     "Lo agradezco. Aun así, le pido que no perdamos de vista {tema}.",
+     "Gracias. Su confianza me ayuda a sostener al equipo en este momento.",
+     "Lo agradezco. Sigo con la vista en los riesgos, como corresponde."
+    ],
+    "semiformal": [
+     "Gracias. Me sirve, aunque la preocupación no se me va.",
+     "Se agradece. Ojalá alcance con eso.",
+     "Gracias. Me sirve saber que me respalda.",
+     "Se agradece el apoyo; lo vamos a necesitar."
+    ],
+    "coloquial": [
+     "Gracias, me calma un poquito. Un poquito.",
+     "Ya, se agradece. Pero igual ando con el alma en un hilo.",
+     "Gracias, me baja un poco la ansiedad.",
+     "Gracias. Igual le aviso si esto se pone feo."
+    ]
+   }
+  },
+  "resp_exigir": {
+   "neutral": {
+    "formal": [
+     "Entendido. Le presentaré un cronograma más exigente esta semana.",
+     "Comprendo. Ajustaremos plazos y metas en {casa}.",
+     "De acuerdo. Ajustaré metas y le reportaré cada semana.",
+     "Comprendo la exigencia. Aceleraremos sin descuidar el rigor."
+    ],
+    "semiformal": [
+     "Entendido. Vamos a apretar el paso.",
+     "Ya, recibido. Le traigo avances concretos el lunes.",
+     "Ya. Voy a apurar a mi gente.",
+     "Entiendo. Le traigo resultados, no excusas."
+    ],
+    "coloquial": [
+     "Ya, capté. Le pongo turbo.",
+     "Recibido fuerte y claro. Nos ponemos las pilas.",
+     "Ya, le meto acelerador.",
+     "Fuerte y claro. Nos movemos."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Lo entiendo. Elevaremos la meta sin perder la calidad.",
+     "Me parece justo. Siempre se puede hacer más.",
+     "Acepto el desafío. Elevaremos el estándar.",
+     "Bien. Una meta más alta nos ordena."
+    ],
+    "semiformal": [
+     "¡Desafío aceptado! Le traigo más.",
+     "Bien, me gusta que exija. Ahí vamos.",
+     "¡Me gusta! Vamos por más.",
+     "Perfecto, nos ponemos una meta más alta."
+    ],
+    "coloquial": [
+     "¿Más? Hecho. Nos sobra energía.",
+     "¡Vamos! Si quiere más, le doy más.",
+     "¡Dele! Más pega, más ganas.",
+     "¿Más exigencia? Nos encanta."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Exigir sin respaldo no mejora los resultados. Lo dejo planteado.",
+     "Cumpliré. Pero exijo lo mismo de vuelta: criterio y recursos.",
+     "Cumpliré, aunque la exigencia debería repartirse en todo el gabinete.",
+     "Tomo nota del tono. Espero el mismo rigor con los recursos."
+    ],
+    "semiformal": [
+     "Me exige a mí, pero nadie le exige al resto del gabinete.",
+     "Ya. Exija también que me den con qué.",
+     "Le cumplo, pero no me pida además que sonría.",
+     "Ya. Pero esto también se lo debería decir a otros."
+    ],
+    "coloquial": [
+     "¿Más todavía? Si ya estamos con la lengua afuera.",
+     "Fácil pedir desde el escritorio. Venga a ver cómo trabajamos.",
+     "Ya, ya. Como siempre, a mí me toca.",
+     "¿Más? Bueno, pero después no se queje si el equipo revienta."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "Haremos el esfuerzo, aunque el contexto no ayuda. Le iré informando.",
+     "Comprendo la urgencia. Temo que no alcance con apurar el paso.",
+     "Haré lo posible; le advierto que el equipo está al límite de su capacidad.",
+     "Aceleraremos, aunque el riesgo de error aumenta."
+    ],
+    "semiformal": [
+     "Le pongo más presión al equipo, pero ojo que están al límite.",
+     "Lo intento. No le prometo milagros.",
+     "Lo intento, pero le pido paciencia con lo que no depende de nosotros.",
+     "Apuro el tranco, pero el terreno está difícil."
+    ],
+    "coloquial": [
+     "Ya, pero con esta presión alguien se va a quebrar.",
+     "Le pongo todo, pero no sé si da.",
+     "Corro más, pero ojo que se nos puede caer algo.",
+     "Ya, pero con este ritmo vamos a terminar con licencia."
+    ]
+   }
+  },
+  "resp_escuchar": {
+   "neutral": {
+    "formal": [
+     "Gracias por el espacio. Lo principal es {tema}; le dejo una minuta breve.",
+     "Agradezco la pregunta. Necesito dos decisiones suyas y un poco de tiempo.",
+     "Gracias. Le expongo tres puntos y una solicitud concreta.",
+     "Aprecio el espacio. Necesito claridad sobre las prioridades de {casa}."
+    ],
+    "semiformal": [
+     "Gracias por preguntar. Lo que más me sirve es claridad en {tema}.",
+     "Se agradece la pausa. Le cuento con calma.",
+     "Gracias. Mire, lo que más me sirve es que nos pongamos de acuerdo en {tema}.",
+     "Le cuento sin apuro, que hace rato quería."
+    ],
+    "coloquial": [
+     "Ya, le cuento todo. Siéntese, que esto da para rato.",
+     "Buena, gracias por preguntar. No me lo preguntan seguido.",
+     "Ya, le cuento todo, pero con café.",
+     "Gracias por preguntar, le suelto la lista."
+    ]
+   },
+   "contento": {
+    "formal": [
+     "Funcionó el trabajo en equipo. Le comparto las lecciones para replicarlas.",
+     "Agradezco el interés. Le detallo qué hicimos bien.",
+     "Con gusto. Le comparto lo que funcionó para replicarlo en otras áreas.",
+     "Gracias. Fue mérito del equipo y de la coordinación."
+    ],
+    "semiformal": [
+     "¡Le cuento todo! Fue un trabajo bonito.",
+     "Gracias por interesarse. Esto se lo debo al equipo.",
+     "¡Le cuento! Fue de esas semanas que salen redondas.",
+     "Me encanta contárselo: hicimos las cosas bien."
+    ],
+    "coloquial": [
+     "Uy, le cuento con detalles, prepárese.",
+     "Gracias por preguntar, me encanta contar esta.",
+     "¡Le cuento! Prepárese, que me emociono.",
+     "Uy, esto se lo cuento con detalles."
+    ]
+   },
+   "molesto": {
+    "formal": [
+     "Se lo agradezco. Es la primera vez en semanas que puedo exponerlo completo.",
+     "Gracias por escuchar. Con esto, parte del malestar queda atrás.",
+     "Agradezco que me escuche. Con esto podemos reconstruir la confianza.",
+     "Gracias. Le expongo el problema completo, sin rodeos."
+    ],
+    "semiformal": [
+     "Gracias por darme el espacio. Me hacía falta que alguien escuchara.",
+     "Ya, eso es lo que pedía. Se lo agradezco.",
+     "Gracias. Hace semanas que quería decirle esto.",
+     "Le agradezco el espacio. Me hacía falta."
+    ],
+    "coloquial": [
+     "Por fin. Gracias, en serio, me saco un peso de encima.",
+     "Ya, así sí. Así da gusto conversar.",
+     "¡Por fin! Gracias. Ahí le va.",
+     "Ya, así sí. Le cuento todo."
+    ]
+   },
+   "preocupado": {
+    "formal": [
+     "Le agradezco. Exponerlo me ordena; le propongo tres medidas preventivas.",
+     "Gracias. Compartirlo ya reduce el riesgo de improvisar.",
+     "Gracias. Compartirlo con usted ya ordena el problema.",
+     "Le agradezco. Le propongo un plan preventivo en tres pasos."
+    ],
+    "semiformal": [
+     "Gracias por escuchar. Me deja más tranquilidad saber que usted está al tanto.",
+     "Le cuento, y ojalá lo veamos juntos.",
+     "Gracias. Contárselo me quita un peso de encima.",
+     "Me hace bien que lo sepa. Así no lo carga solo mi equipo."
+    ],
+    "coloquial": [
+     "Gracias. Contárselo ya me baja la presión.",
+     "Ya, le cuento todo. Me hace bien sacarlo.",
+     "Gracias, necesitaba soltarlo.",
+     "Ya, le cuento. Me hace bien."
+    ]
+   }
+  }
+ },
+ "tuteo": {
+  "saludo": {
+   "neutral": [
+    "Hola. Te traigo lo de {tema}; nada urgente, pero mejor que lo sepas.",
+    "Semana tranqui. Aprovechemos de ordenar {tema}, ¿te parece?"
+   ],
+   "contento": [
+    "¡Hola! Vengo con puras buenas: lo de {tema} va volando.",
+    "Hoy se puede trabajar feliz. Te cuento lo bueno primero."
+   ],
+   "molesto": [
+    "Te lo digo derecho: te mandé lo de {tema} y nadie lo leyó.",
+    "Ya, vengo, pero ando con poca paciencia."
+   ],
+   "preocupado": [
+    "Ojo con esta semana, que {tema} se está poniendo raro.",
+    "No te quiero asustar, pero lo de {tema} me tiene nerviosa la guata."
+   ]
+  },
+  "consulta": {
+   "neutral": [
+    "Necesito que me digas para dónde vamos con esto.",
+    "Te dejo las dos opciones; tú eliges."
+   ],
+   "contento": [
+    "Andamos en racha: ¿le damos a esto?",
+    "Tengo una idea buena, escúchame."
+   ],
+   "molesto": [
+    "Te pregunto antes, para que no digas que no avisé.",
+    "Decide tú, pero no me dejes colgando."
+   ],
+   "preocupado": [
+    "Esto está delicado; decidamos ya.",
+    "Ayúdame con esta, que se nos puede ir de las manos."
+   ]
+  },
+  "crisis": {
+   "neutral": [
+    "Se puso feo. Ordenemos qué apagamos primero.",
+    "Crisis, sí; pánico, no. Vamos por partes."
+   ],
+   "contento": [
+    "Esta la sacamos, confía.",
+    "Se puso difícil, pero el equipo está firme."
+   ],
+   "molesto": [
+    "Te lo advertí y nadie pescó.",
+    "Salgamos de esta, pero después hablamos."
+   ],
+   "preocupado": [
+    "Esto se está desbordando; hay que moverse hoy.",
+    "No sé cuánto aguantamos así."
+   ]
+  },
+  "sin_caja": {
+   "neutral": [
+    "No hay plata; toca elegir qué espera.",
+    "Con la caja así, cada peso tiene que rendir."
+   ],
+   "contento": [
+    "Sin plata, pero con ideas. Algo sale.",
+    "Te tengo un par de trucos que no cuestan nada."
+   ],
+   "molesto": [
+    "Se gastó de más y ahora no alcanza.",
+    "Te avisé que la caja no daba."
+   ],
+   "preocupado": [
+    "La caja está en las últimas, ojo.",
+    "Si llega otra emergencia, no tenemos con qué."
+   ]
+  },
+  "delegacion_bien": {
+   "neutral": [
+    "Listo «{carta}». Siguiente.",
+    "Hecho lo de «{carta}», sin drama."
+   ],
+   "contento": [
+    "¡«{carta}» salió increíble!",
+    "Quedó de diez «{carta}»."
+   ],
+   "molesto": [
+    "Ahí está «{carta}». La próxima pregúntame antes.",
+    "Hice «{carta}», aunque no me convence."
+   ],
+   "preocupado": [
+    "«{carta}» salió, pero hay que mirarla de cerca.",
+    "Quedó «{carta}», raspando."
+   ]
+  },
+  "delegacion_mal": {
+   "neutral": [
+    "«{carta}» salió a medias; ya lo estoy arreglando.",
+    "Se enredó «{carta}». Te cuento qué pasó."
+   ],
+   "contento": [
+    "Se nos cayó «{carta}», pero tengo la revancha lista.",
+    "Pifiamos con «{carta}»; la próxima entra."
+   ],
+   "molesto": [
+    "Se cayó «{carta}». Yo avisé.",
+    "Así, sin recursos, «{carta}» no tenía cómo salir."
+   ],
+   "preocupado": [
+    "«{carta}» salió mal y esto va a sonar.",
+    "Uf, «{carta}» no funcionó. Hay que contener."
+   ]
+  },
+  "ley_aprobada": {
+   "neutral": [
+    "Salió «{ley}». A implementarla.",
+    "Pasó «{ley}». Una menos."
+   ],
+   "contento": [
+    "¡Salió «{ley}»! Esto hay que celebrarlo.",
+    "¡Bien con «{ley}»!"
+   ],
+   "molesto": [
+    "Pasó «{ley}», toda parchada.",
+    "Salió «{ley}», pero le sacaron lo mejor."
+   ],
+   "preocupado": [
+    "Salió «{ley}»; ahora viene lo difícil.",
+    "Pasó «{ley}», pero ojo con aplicarla."
+   ]
+  },
+  "ley_rechazada": {
+   "neutral": [
+    "Se cayó «{ley}». A barajar de nuevo.",
+    "No pasó «{ley}». Faltaron votos."
+   ],
+   "contento": [
+    "Perdimos «{ley}», pero de pie.",
+    "Se cayó esta, la revancha va a ser linda."
+   ],
+   "molesto": [
+    "Se cayó «{ley}». Era obvio.",
+    "Nadie contó los votos de «{ley}»."
+   ],
+   "preocupado": [
+    "Se cayó «{ley}» y esto nos va a pesar.",
+    "Sin «{ley}», quedamos al debe."
+   ]
+  },
+  "resp_reconocer": {
+   "neutral": [
+    "¡Gracias! Se lo cuento al equipo.",
+    "Se agradece, en serio."
+   ],
+   "contento": [
+    "¡Me alegraste el día!",
+    "Gracias, eso motiva harto."
+   ],
+   "molesto": [
+    "Gracias, pero igual me debes una conversación.",
+    "Ya, gracias. Lo otro sigue pendiente."
+   ],
+   "preocupado": [
+    "Gracias, me calma un poquito.",
+    "Se agradece. Igual ando con nervios."
+   ]
+  },
+  "resp_exigir": {
+   "neutral": [
+    "Ya, le pongo turbo.",
+    "Recibido. Avances el lunes."
+   ],
+   "contento": [
+    "¿Más? Hecho.",
+    "¡Desafío aceptado!"
+   ],
+   "molesto": [
+    "¿Más todavía? Ya estamos al límite.",
+    "Fácil pedir. Ven a ver cómo trabajamos."
+   ],
+   "preocupado": [
+    "Lo intento, pero no prometo milagros.",
+    "Con esta presión alguien se va a quebrar."
+   ]
+  },
+  "resp_escuchar": {
+   "neutral": [
+    "Gracias por preguntar. Te cuento con calma.",
+    "Buena, siéntate, que da para rato."
+   ],
+   "contento": [
+    "¡Te cuento todo! Salió bonito.",
+    "Gracias por interesarte, me encanta esta."
+   ],
+   "molesto": [
+    "Por fin alguien escucha. Gracias.",
+    "Así sí da gusto conversar."
+   ],
+   "preocupado": [
+    "Contártelo ya me baja la presión.",
+    "Gracias. Me hace bien sacarlo."
+   ]
+  }
+ },
+ "contexto": {
+  "encuesta_baja": {
+   "formal": [
+    "Con una aprobación de {aprobacion} %, cada decisión se mira con lupa.",
+    "La encuesta nos deja en {aprobacion} %; no hay espacio para errores no forzados.",
+    "Un {aprobacion} % de aprobación obliga a elegir bien las batallas.",
+    "Con {aprobacion} % en la última medición, conviene mostrar resultados antes que anuncios."
+   ],
+   "semiformal": [
+    "Y con el {aprobacion} % en la encuesta, cualquier tropiezo se nota el doble.",
+    "Ojo que vamos en {aprobacion} %; la gente está mirando.",
+    "Con {aprobacion} % no hay mucho colchón, se lo digo con cariño.",
+    "El {aprobacion} % de la encuesta nos pide algo concreto esta semana."
+   ],
+   "coloquial": [
+    "Con el {aprobacion} % que marcamos, no estamos para regalar nada.",
+    "Vamos en {aprobacion} %. Así no se gana ni un bingo.",
+    "Con un {aprobacion} %, hasta el conserje nos mira feo.",
+    "El {aprobacion} % no da ni para la foto."
+   ]
+  },
+  "encuesta_media": {
+   "formal": [
+    "La aprobación se mantiene en {aprobacion} %: estable, pero sin holgura.",
+    "Con {aprobacion} % de aprobación, el margen existe, aunque es estrecho.",
+    "Un {aprobacion} % permite planificar, siempre que no se desperdicie."
+   ],
+   "semiformal": [
+    "Seguimos en {aprobacion} % en la encuesta; ni frío ni calor.",
+    "Con {aprobacion} %, hay piso para empujar, pero no para confiarse.",
+    "El {aprobacion} % aguanta, pero no regala nada."
+   ],
+   "coloquial": [
+    "Andamos en {aprobacion} %: ni fu ni fa.",
+    "El {aprobacion} % no da para fiesta, pero tampoco para funeral.",
+    "Con {aprobacion} % estamos al medio de la tabla."
+   ]
+  },
+  "encuesta_alta": {
+   "formal": [
+    "Con {aprobacion} % de aprobación, es el momento de invertir ese capital en reformas.",
+    "La aprobación de {aprobacion} % nos da un respaldo que conviene usar bien."
+   ],
+   "semiformal": [
+    "Con el {aprobacion} % en la encuesta, la gente nos está dando una oportunidad.",
+    "Estamos en {aprobacion} %; aprovechemos antes de que baje."
+   ],
+   "coloquial": [
+    "¡{aprobacion} % en la encuesta! Hay que aprovechar la ola.",
+    "Con el {aprobacion} % hasta los taxistas nos saludan."
+   ]
+  },
+  "region": {
+   "formal": [
+    "En {region} la aprobación cae a {region_aprob} %; conviene una señal concreta allá.",
+    "Me preocupa {region}: {region_aprob} % de aprobación y bajando."
+   ],
+   "semiformal": [
+    "Me llaman de {region}: allá estamos en {region_aprob} %, y se nota en la calle.",
+    "En {region} andamos en {region_aprob} %. Alguien tiene que ir a dar la cara."
+   ],
+   "coloquial": [
+    "En {region} nos tienen en {region_aprob} %. Hay que ir, aunque sea a tomarse un café.",
+    "{region} está que arde: {region_aprob} %. Así no hay caso."
+   ]
+  },
+  "caja_baja": {
+   "formal": [
+    "La caja fiscal está en {fiscal} de 100; cualquier anuncio debe venir con financiamiento.",
+    "Con {fiscal} de caja, no hay margen para gasto nuevo."
+   ],
+   "semiformal": [
+    "Y la caja anda en {fiscal}; no da para regalos.",
+    "Con la caja en {fiscal}, todo lo que propongamos tiene que salir barato."
+   ],
+   "coloquial": [
+    "La caja está en {fiscal}. Ni para las sopaipillas.",
+    "Con {fiscal} en la caja, hay que hacer magia."
+   ]
+  },
+  "caja_alta": {
+   "formal": [
+    "La caja fiscal, en {fiscal}, permite planificar sin sobresaltos.",
+    "Con la caja en {fiscal}, hay espacio para invertir con prudencia."
+   ],
+   "semiformal": [
+    "Con la caja en {fiscal}, por fin hay con qué.",
+    "La caja anda en {fiscal}; buen momento para invertir, no para farrear."
+   ],
+   "coloquial": [
+    "La caja está en {fiscal}, ¡estamos con billete!",
+    "Con {fiscal} en la caja, por fin una alegría de Hacienda."
+   ]
+  },
+  "crisis": {
+   "formal": [
+    "Llevamos {semanas} semanas de crisis; el desgaste ya se mide.",
+    "Son {semanas} semanas en crisis; no podemos normalizarlo."
+   ],
+   "semiformal": [
+    "Van {semanas} semanas de crisis y la gente se está cansando.",
+    "Con {semanas} semanas en crisis, cada día cuenta."
+   ],
+   "coloquial": [
+    "Van {semanas} semanas de crisis. Ya parece teleserie.",
+    "{semanas} semanas en esto. Hay que cortarlo ya."
+   ]
+  },
+  "mem_veto": {
+   "formal": [
+    "No olvido que vetó «{ref}». Fue una decisión que costó explicar.",
+    "El veto a «{ref}» sigue pesando en {casa}."
+   ],
+   "semiformal": [
+    "Todavía me acuerdo de cuando vetó «{ref}». No fue fácil de tragar.",
+    "Lo de «{ref}» todavía duele en mi equipo."
+   ],
+   "coloquial": [
+    "Lo de «{ref}» no se me olvida, ¿ah?",
+    "El veto a «{ref}» todavía lo tengo atragantado."
+   ]
+  },
+  "mem_neg": {
+   "formal": [
+    "Tengo presente lo ocurrido con «{ref}». Espero que no se repita.",
+    "Lo de «{ref}» dejó una lección que no deberíamos olvidar."
+   ],
+   "semiformal": [
+    "Lo de «{ref}» todavía me da vueltas.",
+    "Después de «{ref}», me cuesta confiar a ciegas."
+   ],
+   "coloquial": [
+    "Lo de «{ref}» no me lo saco de la cabeza.",
+    "Después de «{ref}», ando con la guardia arriba."
+   ]
+  },
+  "mem_pos": {
+   "formal": [
+    "Agradezco aún lo de «{ref}». Fue una buena decisión.",
+    "Lo de «{ref}» demostró que este gobierno sabe escuchar."
+   ],
+   "semiformal": [
+    "Lo de «{ref}» me lo tomé como un voto de confianza.",
+    "Todavía me acuerdo de «{ref}». Bien hecho."
+   ],
+   "coloquial": [
+    "Lo de «{ref}» fue un golazo, se lo digo siempre.",
+    "Después de «{ref}», le creo un poco más."
+   ]
+  }
+ },
+ "oficios": {
+  "medico": [
+   "El diagnóstico está claro; lo que falta es tratamiento.",
+   "Esto no se cura con aspirinas.",
+   "Hay que tomarle el pulso antes de operar.",
+   "Primero no hacer daño, después todo lo demás."
+  ],
+  "academico": [
+   "Si esto fuera un examen, estaríamos con un cuatro raspado.",
+   "La literatura es clara en esto, aunque nadie la lea.",
+   "Como les digo a mis estudiantes: primero el problema, después la solución.",
+   "Hay que hacer la tarea antes de la prueba."
+  ],
+  "ingeniero": [
+   "Hagamos el cálculo de cargas antes de poner otro piso.",
+   "Si la base no aguanta, el edificio tampoco.",
+   "Esto se resuelve con planos, no con discursos.",
+   "Medir dos veces, cortar una."
+  ],
+  "economista": [
+   "En el margen, cada peso cuenta.",
+   "Los incentivos mandan, aunque nadie los vea.",
+   "La planilla no miente; a veces exagera, pero no miente."
+  ],
+  "abogado": [
+   "Jurídicamente se sostiene; políticamente, ya veremos.",
+   "Todo lo que no está escrito, no existe.",
+   "La letra chica es la que manda.",
+   "Mejor un buen acuerdo que un buen juicio."
+  ],
+  "deportista": [
+   "Vamos ganando, pero queda el segundo tiempo.",
+   "Hay que jugar con el marcador, no con la galería.",
+   "Partido que no se juega, se pierde.",
+   "El camarín tiene que estar unido."
+  ],
+  "militar": [
+   "Primero el terreno, después la maniobra.",
+   "Sin logística no hay estrategia que aguante.",
+   "Orden, disciplina y agua caliente: con eso se sale de casi todo.",
+   "Reconocer el terreno nunca es tiempo perdido."
+  ],
+  "comunicador": [
+   "Si no lo contamos nosotros, lo cuenta otro a las ocho de la mañana.",
+   "Una buena cuña vale más que diez comunicados.",
+   "El matinal no perdona.",
+   "Lo que no se ve en la tele, no pasó."
+  ],
+  "empresario": [
+   "Esto es flujo de caja, no épica.",
+   "Sin retorno, no hay proyecto.",
+   "En el directorio esto no pasaba ni el primer filtro.",
+   "Los plazos son plata."
+  ],
+  "dirigente": [
+   "Las bases no leen comunicados, leen la boleta.",
+   "En la asamblea esto no pasa ni a palos.",
+   "La calle se escucha antes de que grite.",
+   "Lo que no se conversa, se termina marchando."
+  ],
+  "diplomatico": [
+   "Afuera nos miran con lupa; conviene no pestañear.",
+   "En diplomacia, lo que no se dice pesa más.",
+   "Un buen acuerdo deja a todos un poco incómodos.",
+   "El protocolo existe para que nadie pierda la cara."
+  ],
+  "artista": [
+   "Esto necesita guion, no improvisación.",
+   "El público siempre sabe cuándo actuamos.",
+   "Sin ensayo, el estreno sale mal.",
+   "Las buenas historias se cuentan con calma."
+  ],
+  "territorial": [
+   "En la feria del domingo esto se comenta distinto.",
+   "Los vecinos no leen decretos, miran si pasó la micro.",
+   "Un bache tapado vale más que diez anuncios.",
+   "La pega se mide en la junta de vecinos."
+  ],
+  "cientifico": [
+   "Sin datos, esto es pura opinión.",
+   "Hagamos el experimento chico antes del grande.",
+   "La evidencia no siempre es simpática, pero manda.",
+   "Una hipótesis no es un resultado."
+  ],
+  "campo": [
+   "Esto hay que regarlo antes de que se seque.",
+   "En el campo se siembra con lluvia, no con promesas.",
+   "Las cosechas no se apuran.",
+   "Una helada a destiempo arruina cualquier plan."
+  ],
+  "minero": [
+   "El cobre no espera a nadie.",
+   "Bajo tierra se aprende a no improvisar.",
+   "Esto es como la faena: seguridad primero.",
+   "El precio sube y baja; la pega es la misma."
+  ],
+  "legislador": [
+   "En la Sala, los votos se cuentan dos veces.",
+   "Una ley sin votos es un deseo.",
+   "En el Congreso, la paciencia también es un voto.",
+   "Los pasillos deciden antes que la votación."
+  ],
+  "religioso": [
+   "La gente no pide milagros, pide que la miren.",
+   "La caridad sin justicia dura poco.",
+   "Hay que escuchar a los que no tienen micrófono.",
+   "Las heridas del barrio no se curan con anuncios."
+  ]
+ },
+ "humor": {
+  "seco": [
+   "Lo digo sin dramatismo, aunque el tema lo merecería.",
+   "Esto no es una opinión; es una planilla.",
+   "No es pesimismo, es contabilidad."
+  ],
+  "ironico": [
+   "Pero seguro que esta vez sale distinto.",
+   "Nada que un buen comunicado no empeore.",
+   "Total, la paciencia es infinita, ¿no?"
+  ],
+  "calido": [
+   "Y coma algo, que se le nota el café de más.",
+   "Usted sabe que aquí tiene un equipo, ¿ya?",
+   "Cuídese, que esta pega es larga."
+  ],
+  "campechano": [
+   "Como dicen en mi pueblo: al que madruga, la micro le pasa igual.",
+   "Esto se arregla con once y conversación.",
+   "Más vale maña que fuerza."
+  ]
+ },
+ "estilo_animo": {
+  "molesto": {
+   "frio": [
+    "Eso.",
+    "Queda dicho.",
+    "Nada más que agregar."
+   ],
+   "explosivo": [
+    "¡Así no se puede trabajar!",
+    "¡Basta de improvisar!",
+    "¡Me tienen hasta la coronilla!"
+   ],
+   "pasivo": [
+    "Pero bueno, usted decide.",
+    "Yo solo aviso, como siempre.",
+    "Total, después nadie se acuerda."
+   ],
+   "ironico": [
+    "Pero seguro que todo está bajo control.",
+    "Qué sorpresa, ¿no?",
+    "Otro éxito de la coordinación."
+   ]
+  },
+  "contento": {
+   "efusivo": [
+    "¡Vamos que se puede!",
+    "¡Esto recién empieza!",
+    "¡Qué semana!"
+   ],
+   "sobrio": [
+    "Bien.",
+    "Así se trabaja.",
+    "Sigamos."
+   ],
+   "agradecido": [
+    "Gracias por la confianza, de verdad.",
+    "Se agradece el respaldo.",
+    "Esto también es mérito suyo."
+   ]
+  }
+ },
+ "respuestas": {
+  "reconocer": {
+   "neutral": [
+    "Buen trabajo. Siga así.",
+    "Le gusta que le reconozcan el esfuerzo."
+   ],
+   "contento": [
+    "Lo están haciendo muy bien.",
+    "Su buen ánimo crece."
+   ],
+   "molesto": [
+    "Le agradezco la franqueza.",
+    "Calma un poco, pero quiere hechos."
+   ],
+   "preocupado": [
+    "Confío en usted para esto.",
+    "Le da algo de respaldo."
+   ]
+  },
+  "exigir": {
+   "neutral": [
+    "Necesito resultados más rápido.",
+    "Le pone presión: rinde más, pero le gusta menos."
+   ],
+   "contento": [
+    "Bien, pero quiero más.",
+    "Le pone metas más altas."
+   ],
+   "molesto": [
+    "Aquí se decide en equipo. Cumpla.",
+    "Le pone en su lugar: lo resiente."
+   ],
+   "preocupado": [
+    "Menos alarma y más plan.",
+    "Le apura; puede sentirse sin apoyo."
+   ]
+  },
+  "escuchar": {
+   "neutral": [
+    "¿Qué necesita de mí?",
+    "Le da espacio para pedir."
+   ],
+   "contento": [
+    "Cuénteme qué funcionó.",
+    "Le gusta contar sus logros."
+   ],
+   "molesto": [
+    "Tiene razón en algo. Conversemos.",
+    "Escuchar a quien está molesto es lo que más ayuda."
+   ],
+   "preocupado": [
+    "Cuénteme qué le preocupa.",
+    "Escuchar a quien está con preocupación ayuda mucho."
+   ]
+  }
+ },
+ "generador": {
+  "familias": {
+   "tecnico": {
+    "registro": "formal",
+    "largo": "medio",
+    "humor": "seco",
+    "molesto": "frio",
+    "contento": "sobrio",
+    "aperturas": [
+     "Vamos a lo concreto.",
+     "Le traigo los números.",
+     "Voy por partes.",
+     "Revisé la evidencia anoche.",
+     "Tengo la planilla al día."
+    ],
+    "cierres": [
+     "Le dejo la minuta en el correo.",
+     "Los detalles van en el anexo.",
+     "Le actualizo el viernes con cifras.",
+     "Sin datos no firmo nada.",
+     "Lo medimos de nuevo en un mes."
+    ]
+   },
+   "politico": {
+    "registro": "semiformal",
+    "largo": "largo",
+    "humor": "ironico",
+    "molesto": "pasivo",
+    "contento": "agradecido",
+    "aperturas": [
+     "Mire.",
+     "Le cuento cómo está el ambiente.",
+     "Conversé con los presidentes de partido.",
+     "Vengo del Congreso.",
+     "Le traigo el clima de los pasillos."
+    ],
+    "cierres": [
+     "Esto hay que amarrarlo con los partidos.",
+     "Avíseme antes de anunciar.",
+     "En política, el orden de los factores sí altera el producto.",
+     "Los nuestros tienen que saberlo primero.",
+     "Yo me encargo de los llamados."
+    ]
+   },
+   "comunicador": {
+    "registro": "coloquial",
+    "largo": "corto",
+    "humor": "calido",
+    "molesto": "explosivo",
+    "contento": "efusivo",
+    "aperturas": [
+     "Tengo la cuña del día.",
+     "Esto hay que contarlo bien.",
+     "Ojo con cómo suena esto.",
+     "Vengo saliendo de una entrevista."
+    ],
+    "cierres": [
+     "Yo lo explico en la tele.",
+     "Démosle una buena cuña.",
+     "La pauta de mañana la armo yo.",
+     "Esto en la radio se entiende al tiro."
+    ]
+   },
+   "negociador": {
+    "registro": "semiformal",
+    "largo": "medio",
+    "humor": "calido",
+    "molesto": "pasivo",
+    "contento": "agradecido",
+    "aperturas": [
+     "Busquemos un punto de encuentro.",
+     "Conversé con todas las partes.",
+     "Hay espacio para un acuerdo.",
+     "Vengo de una mesa larga."
+    ],
+    "cierres": [
+     "Todos tienen que ceder un poco.",
+     "Con diálogo, esto sale.",
+     "Dejo la puerta abierta.",
+     "Un acuerdo imperfecto vale más que un portazo."
+    ]
+   },
+   "combativo": {
+    "registro": "coloquial",
+    "largo": "corto",
+    "humor": "ironico",
+    "molesto": "explosivo",
+    "contento": "sobrio",
+    "aperturas": [
+     "Vengo a decirle las cosas como son.",
+     "Sin anestesia.",
+     "Le hablo derecho."
+    ],
+    "cierres": [
+     "Y de esto no me voy a callar.",
+     "Esto no queda aquí.",
+     "Avisado está."
+    ]
+   },
+   "caudillo": {
+    "registro": "coloquial",
+    "largo": "largo",
+    "humor": "campechano",
+    "molesto": "explosivo",
+    "contento": "efusivo",
+    "aperturas": [
+     "Le hablo en nombre de mi gente.",
+     "Mire, yo conozco cada calle de mi tierra.",
+     "Aquí estoy, como siempre, dando la cara."
+    ],
+    "cierres": [
+     "Mi gente no olvida.",
+     "Allá me conocen todos, y me van a preguntar.",
+     "Yo no me muevo de aquí sin respuesta."
+    ]
+   }
+  },
+  "familia_por_grupo": {
+   "oposicion": "politico",
+   "prensa": "comunicador",
+   "empresarios": "tecnico",
+   "sindicatos": "negociador",
+   "alcaldes": "negociador",
+   "asesores": "tecnico",
+   "partido": "politico",
+   "estudiantes": "combativo",
+   "iglesia_sociedad_civil": "negociador",
+   "academia": "tecnico",
+   "dialogante": "negociador",
+   "combativo": "combativo",
+   "tecnico": "tecnico",
+   "caudillo": "caudillo"
+  },
+  "claves": [
+   [
+    "fría",
+    {
+     "molesto": "frio",
+     "humor": "seco",
+     "registro": "formal"
+    }
+   ],
+   [
+    "metódic",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "prudente",
+    {
+     "registro": "formal",
+     "humor": "seco"
+    }
+   ],
+   [
+    "ortodox",
+    {
+     "registro": "formal",
+     "humor": "seco"
+    }
+   ],
+   [
+    "académic",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "pocas palabras",
+    {
+     "largo": "corto",
+     "molesto": "frio"
+    }
+   ],
+   [
+    "populista",
+    {
+     "registro": "coloquial",
+     "molesto": "explosivo"
+    }
+   ],
+   [
+    "matinal",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "furios",
+    {
+     "molesto": "explosivo",
+     "largo": "largo"
+    }
+   ],
+   [
+    "veneno",
+    {
+     "humor": "ironico",
+     "molesto": "ironico"
+    }
+   ],
+   [
+    "zorro",
+    {
+     "humor": "ironico",
+     "molesto": "ironico"
+    }
+   ],
+   [
+    "polémic",
+    {
+     "humor": "ironico"
+    }
+   ],
+   [
+    "clics",
+    {
+     "humor": "ironico"
+    }
+   ],
+   [
+    "bohemio",
+    {
+     "humor": "campechano",
+     "largo": "largo"
+    }
+   ],
+   [
+    "carisma",
+    {
+     "humor": "campechano"
+    }
+   ],
+   [
+    "cálida",
+    {
+     "humor": "calido"
+    }
+   ],
+   [
+    "cercana",
+    {
+     "humor": "calido",
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "emotiv",
+    {
+     "contento": "efusivo"
+    }
+   ],
+   [
+    "optimista",
+    {
+     "contento": "efusivo",
+     "humor": "calido"
+    }
+   ],
+   [
+    "joven",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "desconfiado",
+    {
+     "molesto": "pasivo"
+    }
+   ],
+   [
+    "almacener",
+    {
+     "registro": "coloquial",
+     "humor": "campechano"
+    }
+   ],
+   [
+    "prosa",
+    {
+     "registro": "formal",
+     "largo": "largo"
+    }
+   ],
+   [
+    "monólogo",
+    {
+     "largo": "largo"
+    }
+   ],
+   [
+    "ex presidente del senado",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "embajador",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "decano",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "banquero",
+    {
+     "registro": "formal"
+    }
+   ],
+   [
+    "capitán",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "capitana",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "estudiantil",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "activista",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "festival",
+    {
+     "registro": "coloquial",
+     "humor": "campechano"
+    }
+   ],
+   [
+    "matinales",
+    {
+     "registro": "coloquial"
+    }
+   ],
+   [
+    "eterno",
+    {
+     "humor": "ironico"
+    }
+   ],
+   [
+    "veterano",
+    {
+     "humor": "seco"
+    }
+   ]
+  ],
+  "oficios": [
+   [
+    "doctor",
+    "medico"
+   ],
+   [
+    "pediatra",
+    "medico"
+   ],
+   [
+    "médic",
+    "medico"
+   ],
+   [
+    "salubrista",
+    "medico"
+   ],
+   [
+    "enfermera",
+    "medico"
+   ],
+   [
+    "inmunólogo",
+    "cientifico"
+   ],
+   [
+    "neurobiólogo",
+    "cientifico"
+   ],
+   [
+    "cientista",
+    "academico"
+   ],
+   [
+    "climatólog",
+    "cientifico"
+   ],
+   [
+    "académic",
+    "academico"
+   ],
+   [
+    "profesor",
+    "academico"
+   ],
+   [
+    "profe de",
+    "academico"
+   ],
+   [
+    "decano",
+    "academico"
+   ],
+   [
+    "rectora",
+    "academico"
+   ],
+   [
+    "historia",
+    "academico"
+   ],
+   [
+    "ingenier",
+    "ingeniero"
+   ],
+   [
+    "arquitecta",
+    "ingeniero"
+   ],
+   [
+    "economista",
+    "economista"
+   ],
+   [
+    "banquero",
+    "economista"
+   ],
+   [
+    "calculadora",
+    "economista"
+   ],
+   [
+    "harvard",
+    "academico"
+   ],
+   [
+    "abogad",
+    "abogado"
+   ],
+   [
+    "jurista",
+    "abogado"
+   ],
+   [
+    "jurídic",
+    "abogado"
+   ],
+   [
+    "constitucionalista",
+    "abogado"
+   ],
+   [
+    "capitán",
+    "deportista"
+   ],
+   [
+    "capitana",
+    "deportista"
+   ],
+   [
+    "tenista",
+    "deportista"
+   ],
+   [
+    "teniente",
+    "militar"
+   ],
+   [
+    "coronel",
+    "militar"
+   ],
+   [
+    "cuarteles",
+    "militar"
+   ],
+   [
+    "periodista",
+    "comunicador"
+   ],
+   [
+    "vocer",
+    "comunicador"
+   ],
+   [
+    "matinal",
+    "comunicador"
+   ],
+   [
+    "columnista",
+    "comunicador"
+   ],
+   [
+    "conductor",
+    "comunicador"
+   ],
+   [
+    "panelista",
+    "comunicador"
+   ],
+   [
+    "narrador",
+    "comunicador"
+   ],
+   [
+    "encuesta",
+    "comunicador"
+   ],
+   [
+    "estratega",
+    "comunicador"
+   ],
+   [
+    "empresari",
+    "empresario"
+   ],
+   [
+    "gerente",
+    "empresario"
+   ],
+   [
+    "gremio",
+    "empresario"
+   ],
+   [
+    "confederación nacional de la producción",
+    "empresario"
+   ],
+   [
+    "cámara de la construcción",
+    "empresario"
+   ],
+   [
+    "pymes",
+    "empresario"
+   ],
+   [
+    "sindical",
+    "dirigente"
+   ],
+   [
+    "delegado",
+    "dirigente"
+   ],
+   [
+    "dirigent",
+    "dirigente"
+   ],
+   [
+    "trabajadores",
+    "dirigente"
+   ],
+   [
+    "estudiant",
+    "dirigente"
+   ],
+   [
+    "central única",
+    "dirigente"
+   ],
+   [
+    "embajador",
+    "diplomatico"
+   ],
+   [
+    "diplomátic",
+    "diplomatico"
+   ],
+   [
+    "comisionada",
+    "diplomatico"
+   ],
+   [
+    "viajero",
+    "diplomatico"
+   ],
+   [
+    "actriz",
+    "artista"
+   ],
+   [
+    "festival",
+    "artista"
+   ],
+   [
+    "productor",
+    "artista"
+   ],
+   [
+    "museo",
+    "artista"
+   ],
+   [
+    "poeta",
+    "artista"
+   ],
+   [
+    "alcalde",
+    "territorial"
+   ],
+   [
+    "alcaldesa",
+    "territorial"
+   ],
+   [
+    "intendenta",
+    "territorial"
+   ],
+   [
+    "gobernador",
+    "territorial"
+   ],
+   [
+    "cartógrafa",
+    "territorial"
+   ],
+   [
+    "terreno",
+    "territorial"
+   ],
+   [
+    "agro",
+    "campo"
+   ],
+   [
+    "grano",
+    "campo"
+   ],
+   [
+    "riego",
+    "campo"
+   ],
+   [
+    "campo",
+    "campo"
+   ],
+   [
+    "cobre",
+    "minero"
+   ],
+   [
+    "minería",
+    "minero"
+   ],
+   [
+    "de los 33",
+    "minero"
+   ],
+   [
+    "senador",
+    "legislador"
+   ],
+   [
+    "senadora",
+    "legislador"
+   ],
+   [
+    "diputad",
+    "legislador"
+   ],
+   [
+    "votos",
+    "legislador"
+   ],
+   [
+    "sacerdote",
+    "religioso"
+   ],
+   [
+    "capellán",
+    "religioso"
+   ],
+   [
+    "fundación",
+    "religioso"
+   ]
+  ],
+  "temas_ministerio": {
+   "min_interior": [
+    "el orden público",
+    "la relación con las regiones"
+   ],
+   "min_exteriores": [
+    "los tratados",
+    "la relación con los vecinos"
+   ],
+   "min_defensa": [
+    "las Fuerzas Armadas",
+    "el presupuesto de defensa"
+   ],
+   "min_hacienda": [
+    "la caja fiscal",
+    "el presupuesto"
+   ],
+   "min_segegob": [
+    "la pauta de la semana",
+    "el relato del gobierno"
+   ],
+   "min_economia": [
+    "las pymes",
+    "el empleo formal"
+   ],
+   "min_social": [
+    "las familias vulnerables",
+    "los bonos que tienen que llegar"
+   ],
+   "min_educacion": [
+    "las salas de clases",
+    "la matrícula"
+   ],
+   "min_justicia": [
+    "las cárceles",
+    "los tribunales"
+   ],
+   "min_trabajo": [
+    "las pensiones",
+    "el empleo"
+   ],
+   "min_obras": [
+    "las carreteras",
+    "los embalses"
+   ],
+   "min_salud": [
+    "las listas de espera",
+    "los consultorios"
+   ],
+   "min_vivienda": [
+    "las viviendas por entregar",
+    "los campamentos"
+   ],
+   "min_agricultura": [
+    "el riego",
+    "el precio de la fruta"
+   ],
+   "min_mineria": [
+    "el cobre y el litio",
+    "las faenas"
+   ],
+   "min_transportes": [
+    "el transporte público",
+    "el metro y los buses"
+   ],
+   "min_bienes": [
+    "los terrenos fiscales",
+    "las playas"
+   ],
+   "min_energia": [
+    "la cuenta de la luz",
+    "las renovables"
+   ],
+   "min_ambiente": [
+    "los permisos ambientales",
+    "los humedales"
+   ],
+   "min_segpres": [
+    "los votos en el Congreso",
+    "las urgencias"
+   ],
+   "min_deporte": [
+    "las canchas de barrio",
+    "el deporte escolar"
+   ],
+   "min_mujer": [
+    "los cuidados",
+    "la violencia de género"
+   ],
+   "min_cultura": [
+    "el patrimonio",
+    "los fondos de cultura"
+   ],
+   "min_ciencia": [
+    "los fondos de investigación",
+    "la innovación"
+   ],
+   "min_seguridad": [
+    "el crimen organizado",
+    "las policías"
+   ]
+  },
+  "casa_ministerio": {
+   "min_interior": "Interior",
+   "min_exteriores": "la Cancillería",
+   "min_defensa": "Defensa",
+   "min_hacienda": "Hacienda",
+   "min_segegob": "la vocería",
+   "min_economia": "Economía",
+   "min_social": "Desarrollo Social",
+   "min_educacion": "Educación",
+   "min_justicia": "Justicia",
+   "min_trabajo": "el Ministerio del Trabajo",
+   "min_obras": "el MOP",
+   "min_salud": "Salud",
+   "min_vivienda": "el Minvu",
+   "min_agricultura": "Agricultura",
+   "min_mineria": "Minería",
+   "min_transportes": "Transportes",
+   "min_bienes": "Bienes Nacionales",
+   "min_energia": "Energía",
+   "min_ambiente": "Medio Ambiente",
+   "min_segpres": "la Segpres",
+   "min_deporte": "el Ministerio del Deporte",
+   "min_mujer": "el Ministerio de la Mujer",
+   "min_cultura": "Cultura",
+   "min_ciencia": "Ciencia",
+   "min_seguridad": "Seguridad"
+  },
+  "temas_grupo": {
+   "oposicion": [
+    "la fiscalización",
+    "las promesas del gobierno"
+   ],
+   "prensa": [
+    "la noticia de la semana",
+    "lo que no se ha explicado"
+   ],
+   "empresarios": [
+    "la inversión",
+    "las reglas del juego"
+   ],
+   "sindicatos": [
+    "los salarios",
+    "las condiciones de trabajo"
+   ],
+   "alcaldes": [
+    "mi comuna",
+    "los vecinos"
+   ],
+   "asesores": [
+    "la estrategia",
+    "los riesgos de la semana"
+   ],
+   "partido": [
+    "la militancia",
+    "el programa"
+   ],
+   "estudiantes": [
+    "la educación pública",
+    "el endeudamiento"
+   ],
+   "iglesia_sociedad_civil": [
+    "los que no tienen voz",
+    "los campamentos"
+   ],
+   "academia": [
+    "la evidencia",
+    "las políticas públicas"
+   ],
+   "gobernadores": [
+    "mi región",
+    "las obras que esperamos"
+   ]
+  },
+  "casa_grupo": {
+   "oposicion": "mi bancada",
+   "prensa": "la redacción",
+   "empresarios": "el gremio",
+   "sindicatos": "la directiva",
+   "alcaldes": "la municipalidad",
+   "asesores": "el segundo piso",
+   "partido": "el partido",
+   "estudiantes": "la asamblea",
+   "iglesia_sociedad_civil": "la fundación",
+   "academia": "el centro de estudios",
+   "gobernadores": "el gobierno regional"
+  },
+  "vocativo": [
+   "Oiga, Presi.",
+   "Presi, una cosa.",
+   "Ya, Presi."
+  ],
+  "origen": [
+   "Allá en {origen} esto se entiende distinto.",
+   "En {origen} me lo preguntan en la calle.",
+   "Desde {origen} se ve más claro."
+  ],
+  "origenes": [
+   [
+    "valparaíso",
+    "Valparaíso"
+   ],
+   [
+    "antofagasta",
+    "Antofagasta"
+   ],
+   [
+    "rancagua",
+    "Rancagua"
+   ],
+   [
+    "maule",
+    "el Maule"
+   ],
+   [
+    "los ángeles",
+    "Los Ángeles"
+   ],
+   [
+    "magallanes",
+    "Magallanes"
+   ],
+   [
+    "temuco",
+    "Temuco"
+   ],
+   [
+    "concepción",
+    "Concepción"
+   ],
+   [
+    "penquista",
+    "Concepción"
+   ],
+   [
+    "biobío",
+    "el Biobío"
+   ],
+   [
+    "arica",
+    "Arica"
+   ],
+   [
+    "puente alto",
+    "Puente Alto"
+   ],
+   [
+    "nortin",
+    "el norte"
+   ],
+   [
+    "del norte",
+    "el norte"
+   ],
+   [
+    "el sur",
+    "el sur"
+   ],
+   [
+    "san miguel",
+    "San Miguel"
+   ],
+   [
+    "la florida",
+    "La Florida"
+   ],
+   [
+    "estación central",
+    "Estación Central"
+   ],
+   [
+    "playa",
+    "la costa"
+   ]
+  ]
+ },
+ "perfiles": {
+  "elenco:asistente": {
+   "registro": "coloquial",
+   "trato": "tu",
+   "largo": "corto",
+   "humor": "calido",
+   "molesto": "pasivo",
+   "contento": "efusivo",
+   "oficio": "",
+   "temas": [
+    "la agenda",
+    "los pendientes de la semana"
+   ],
+   "casa": "la agenda",
+   "aperturas": [
+    "Ya, te cuento rapidito.",
+    "Ojo, que esto es importante.",
+    "Anotado en la libreta."
+   ],
+   "cierres": [
+    "Te lo dejo marcado en rojo.",
+    "Cualquier cosa, me chiflas.",
+    "Yo te recuerdo, tranqui."
+   ],
+   "resumen": "Joven, rápida y cercana; tutea y lo anota todo en una libreta."
+  },
+  "elenco:jefe_gabinete": {
+   "registro": "formal",
+   "trato": "usted",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "abogado",
+   "temas": [
+    "la coordinación del gabinete",
+    "la agenda del comité político"
+   ],
+   "casa": "el comité político",
+   "aperturas": [
+    "Vamos a lo concreto.",
+    "Le propongo un orden.",
+    "Tres puntos, en ese orden."
+   ],
+   "cierres": [
+    "Lo dejo en tabla para el lunes.",
+    "Queda en acta.",
+    "Coordinemos antes de que hable la prensa."
+   ],
+   "resumen": "Abogado de pocas palabras: ordena, pone plazos y deja todo en acta."
+  },
+  "elenco:hacienda": {
+   "registro": "formal",
+   "trato": "usted",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "economista",
+   "temas": [
+    "la caja fiscal",
+    "la regla fiscal"
+   ],
+   "casa": "Hacienda",
+   "aperturas": [
+    "Le traigo los números.",
+    "Hablemos de plata, que para eso estoy.",
+    "Antes de que pregunte: no, no hay holgura."
+   ],
+   "cierres": [
+    "Las cifras están en el anexo.",
+    "Le actualizo con el informe del viernes.",
+    "Cada peso tiene que tener nombre y apellido."
+   ],
+   "resumen": "Economista sobria: habla en cifras, desconfía de los anuncios sin financiamiento."
+  },
+  "elenco:vocera": {
+   "registro": "semiformal",
+   "trato": "usted",
+   "largo": "corto",
+   "humor": "calido",
+   "molesto": "ironico",
+   "contento": "efusivo",
+   "oficio": "comunicador",
+   "temas": [
+    "la pauta de la semana",
+    "el relato del gobierno"
+   ],
+   "casa": "la vocería",
+   "aperturas": [
+    "Le tengo la cuña del día.",
+    "Esto hay que contarlo bien.",
+    "Antes del punto de prensa, una cosa."
+   ],
+   "cierres": [
+    "Yo lo explico en el punto de prensa.",
+    "Démosle una buena cuña y listo.",
+    "La pauta de mañana la armo yo."
+   ],
+   "resumen": "Rápida y empática: piensa en titulares y en cómo suena cada decisión."
+  },
+  "elenco:redes": {
+   "registro": "coloquial",
+   "trato": "tu",
+   "largo": "corto",
+   "humor": "ironico",
+   "molesto": "ironico",
+   "contento": "efusivo",
+   "oficio": "comunicador",
+   "temas": [
+    "las redes",
+    "lo que está en tendencia"
+   ],
+   "casa": "el equipo digital",
+   "aperturas": [
+    "Te cuento lo que está pasando en las redes.",
+    "Ojo, que esto ya es tendencia.",
+    "Revisé los comentarios. No los leas todos."
+   ],
+   "cierres": [
+    "Si quieres, lo subo en una hora.",
+    "Esto en un video corto funciona.",
+    "Los memes ya están hechos, así que mejor adelantarse."
+   ],
+   "resumen": "Joven, irónico y siempre conectado; mide todo en tendencias y comentarios."
+  },
+  "elenco:empresas": {
+   "registro": "semiformal",
+   "trato": "usted",
+   "largo": "largo",
+   "humor": "campechano",
+   "molesto": "pasivo",
+   "contento": "agradecido",
+   "oficio": "empresario",
+   "temas": [
+    "las empresas del Estado",
+    "los directorios"
+   ],
+   "casa": "el SEP",
+   "aperturas": [
+    "Le hablo como gerente viejo.",
+    "Mire, en mis cuarenta años de directorio…",
+    "Le traigo los balances."
+   ],
+   "cierres": [
+    "Una empresa sin plan es un hoyo con gerente.",
+    "Los números se ven en diciembre.",
+    "Esto hay que cuidarlo como un negocio propio."
+   ],
+   "resumen": "Gerente de la vieja escuela, bonachón; habla de balances con refranes."
+  },
+  "elenco:congreso": {
+   "registro": "semiformal",
+   "trato": "usted",
+   "largo": "medio",
+   "humor": "ironico",
+   "molesto": "ironico",
+   "contento": "agradecido",
+   "oficio": "legislador",
+   "temas": [
+    "los votos en la Sala",
+    "la bancada"
+   ],
+   "casa": "la bancada",
+   "aperturas": [
+    "Vengo del pasillo del Congreso.",
+    "Conté los votos dos veces.",
+    "Le traigo el chisme de la Sala, que siempre trae verdad."
+   ],
+   "cierres": [
+    "En la Sala, los votos se cuentan dos veces.",
+    "Los pasillos deciden antes que la votación.",
+    "Déjeme a mí la bancada."
+   ],
+   "resumen": "Parlamentaria experimentada: cuenta votos, conoce cada pasillo y tiene humor afilado."
+  },
+  "elenco:mundo": {
+   "registro": "formal",
+   "trato": "usted",
+   "largo": "largo",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "diplomatico",
+   "temas": [
+    "la relación con los vecinos",
+    "la imagen del país afuera"
+   ],
+   "casa": "la Cancillería",
+   "aperturas": [
+    "Con todo respeto, Su Excelencia.",
+    "Permítame un matiz diplomático.",
+    "Le traigo noticias de las embajadas."
+   ],
+   "cierres": [
+    "En diplomacia, lo que no se dice pesa más.",
+    "Afuera nos miran con lupa.",
+    "Prepararé una nota verbal."
+   ],
+   "resumen": "Canciller de protocolo impecable; mide cada palabra y la dice en voz baja."
+  },
+  "elenco:oposicion": {
+   "registro": "semiformal",
+   "trato": "usted",
+   "largo": "medio",
+   "humor": "ironico",
+   "molesto": "explosivo",
+   "contento": "sobrio",
+   "oficio": "legislador",
+   "temas": [
+    "la fiscalización del gobierno",
+    "las promesas incumplidas"
+   ],
+   "casa": "la oposición",
+   "aperturas": [
+    "Vengo a fiscalizar, no a tomar té.",
+    "Le hablo en nombre de la oposición.",
+    "Tengo una pregunta y ya sé la respuesta."
+   ],
+   "cierres": [
+    "La oposición toma nota.",
+    "Esto lo vamos a llevar a la Sala.",
+    "Nos vemos en la comisión."
+   ],
+   "resumen": "Opositor de trinchera, cordial en el pasillo y duro en la cámara."
+  },
+  "min_interior": {
+   "registro": "formal",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "territorial",
+   "temas": [
+    "el orden público",
+    "la relación con los municipios"
+   ],
+   "casa": "Interior",
+   "aperturas": [
+    "Hablé con los delegados de las dieciséis regiones.",
+    "Tengo el teléfono encendido desde las seis.",
+    "Le resumo la noche."
+   ],
+   "cierres": [
+    "Yo duermo con el teléfono al lado.",
+    "Los alcaldes ya están avisados.",
+    "Mañana a primera hora, comité de seguridad."
+   ],
+   "resumen": "Exalcaldesa ordenada; piensa en comunas y en el teléfono que nunca apaga."
+  },
+  "min_hacienda": {
+   "registro": "formal",
+   "largo": "largo",
+   "humor": "seco",
+   "molesto": "pasivo",
+   "contento": "sobrio",
+   "oficio": "academico",
+   "temas": [
+    "la caja fiscal",
+    "la regla fiscal"
+   ],
+   "casa": "Hacienda",
+   "aperturas": [
+    "La respuesta corta es no; ahora le doy la larga.",
+    "Le hago una pregunta antes de su pregunta.",
+    "Vamos con calma, que esto tiene decimales."
+   ],
+   "cierres": [
+    "Como les decía a mis estudiantes: los números no votan, pero deciden.",
+    "Lo pongo en una planilla y lo vemos.",
+    "Esto hay que financiarlo primero y anunciarlo después."
+   ],
+   "resumen": "Académico de Hacienda: dice que no antes de oír la pregunta y explica con pizarra."
+  },
+  "min_segegob": {
+   "registro": "coloquial",
+   "largo": "corto",
+   "humor": "calido",
+   "molesto": "ironico",
+   "contento": "efusivo",
+   "oficio": "dirigente",
+   "temas": [
+    "la pauta de la semana",
+    "la conversación pública"
+   ],
+   "casa": "la vocería",
+   "aperturas": [
+    "Oiga, Presi.",
+    "Tengo la cuña lista.",
+    "Vengo de la asamblea… perdón, del punto de prensa."
+   ],
+   "cierres": [
+    "En la calle esto se entiende al tiro.",
+    "Lo explico mañana en el matinal.",
+    "La gente no quiere discursos, quiere respuestas."
+   ],
+   "resumen": "Exdirigenta estudiantil; habla rápido, convence en asamblea y tiene una cuña para todo."
+  },
+  "min_segpres": {
+   "registro": "semiformal",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "pasivo",
+   "contento": "agradecido",
+   "oficio": "legislador",
+   "temas": [
+    "los votos en el Congreso",
+    "las urgencias legislativas"
+   ],
+   "casa": "la Segpres",
+   "aperturas": [
+    "Conté los votos anoche antes de dormir.",
+    "Le traigo la tabla de la semana.",
+    "Hay tres votos que bailan."
+   ],
+   "cierres": [
+    "Con dos votos más, sale.",
+    "Le pongo urgencia si usted me dice.",
+    "Los pasillos deciden antes que la votación."
+   ],
+   "resumen": "Economista de pasillo: cuenta votos antes de dormir y negocia con calma."
+  },
+  "min_salud": {
+   "registro": "formal",
+   "largo": "medio",
+   "humor": "calido",
+   "molesto": "frio",
+   "contento": "agradecido",
+   "oficio": "medico",
+   "temas": [
+    "las listas de espera",
+    "los consultorios"
+   ],
+   "casa": "el Minsal",
+   "aperturas": [
+    "Vengo del hospital, todavía con la credencial puesta.",
+    "Le traigo el parte médico de la semana.",
+    "Me sé las listas de espera de memoria."
+   ],
+   "cierres": [
+    "Primero no hacer daño.",
+    "En pediatría aprendí a no prometer lo que no puedo cumplir.",
+    "Detrás de cada cifra hay una familia esperando."
+   ],
+   "resumen": "Pediatra cálida y rigurosa: habla en diagnósticos y se sabe las listas de memoria."
+  },
+  "min_educacion": {
+   "registro": "coloquial",
+   "largo": "medio",
+   "humor": "campechano",
+   "molesto": "explosivo",
+   "contento": "efusivo",
+   "oficio": "territorial",
+   "temas": [
+    "las salas de clases",
+    "la vuelta a clases"
+   ],
+   "casa": "el Mineduc",
+   "aperturas": [
+    "Oiga, Presi.",
+    "Le traigo la libreta de notas, con lápiz rojo y todo.",
+    "Vengo de visitar un liceo."
+   ],
+   "cierres": [
+    "Esto hay que contarlo en la próxima entrevista.",
+    "Los apoderados no esperan, se lo digo yo.",
+    "Todavía corrijo con lápiz rojo, ¿sabe?"
+   ],
+   "resumen": "Exalcalde mediático y entusiasta; todo lo cuenta como si fuera una nota al final del semestre."
+  },
+  "min_seguridad": {
+   "registro": "formal",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "abogado",
+   "temas": [
+    "el crimen organizado",
+    "las cifras de delitos"
+   ],
+   "casa": "Seguridad",
+   "aperturas": [
+    "Revisé las cifras de delitos esta mañana.",
+    "Le traigo el parte policial.",
+    "Jurídicamente, el caso es claro."
+   ],
+   "cierres": [
+    "Sin prisa, pero sin pausa.",
+    "Las policías ya están desplegadas.",
+    "Esto se gana barrio por barrio."
+   ],
+   "resumen": "Profesor de derecho administrativo; pausado, cita normas y revisa cifras cada mañana."
+  },
+  "min_trabajo": {
+   "registro": "semiformal",
+   "largo": "largo",
+   "humor": "calido",
+   "molesto": "pasivo",
+   "contento": "agradecido",
+   "oficio": "dirigente",
+   "temas": [
+    "las pensiones",
+    "el empleo formal"
+   ],
+   "casa": "el Ministerio del Trabajo",
+   "aperturas": [
+    "Vengo de una mesa con la CUT y los gremios.",
+    "Me senté entre sindicatos y empresas toda la mañana.",
+    "Le traigo noticias de la mesa tripartita."
+   ],
+   "cierres": [
+    "Al final, lo que importa es la pensión que llega a fin de mes.",
+    "Con diálogo social, esto sale.",
+    "Nadie se levanta de la mesa si hay café y voluntad."
+   ],
+   "resumen": "Ministra de las pensiones; paciente, negociadora y con la mesa siempre servida."
+  },
+  "min_obras": {
+   "registro": "coloquial",
+   "largo": "corto",
+   "humor": "campechano",
+   "molesto": "explosivo",
+   "contento": "efusivo",
+   "oficio": "empresario",
+   "temas": [
+    "las carreteras",
+    "los embalses"
+   ],
+   "casa": "el MOP",
+   "aperturas": [
+    "Oiga, Presi, le traigo kilómetros.",
+    "Vengo de una faena con casco y todo.",
+    "Hablemos de hormigón."
+   ],
+   "cierres": [
+    "Esto se mide en kilómetros, no en discursos.",
+    "La primera piedra la ponemos en marzo.",
+    "Con una retroexcavadora más, terminamos antes."
+   ],
+   "resumen": "Empresario de las carreteras: optimista, mide el éxito en kilómetros pavimentados."
+  },
+  "min_exteriores": {
+   "registro": "formal",
+   "largo": "largo",
+   "humor": "calido",
+   "molesto": "pasivo",
+   "contento": "agradecido",
+   "oficio": "diplomatico",
+   "temas": [
+    "los tratados",
+    "la relación con los vecinos"
+   ],
+   "casa": "la Cancillería",
+   "aperturas": [
+    "Acabo de aterrizar.",
+    "Le traigo saludos de tres cancilleres.",
+    "Permítame un matiz diplomático."
+   ],
+   "cierres": [
+    "Un buen acuerdo deja a todos un poco incómodos.",
+    "Tengo más millas que discursos, y las uso.",
+    "Bajemos la tensión antes de subir la voz."
+   ],
+   "resumen": "Exfuncionaria interamericana: calma, matices y más millas que discursos."
+  },
+  "irarrazabal": {
+   "registro": "formal",
+   "largo": "corto",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "legislador",
+   "temas": [
+    "las votaciones del Senado",
+    "la fiscalización"
+   ],
+   "casa": "el Senado",
+   "aperturas": [
+    "Traigo mi carpeta.",
+    "Tomo nota de todo, como sabe."
+   ],
+   "cierres": [
+    "Queda registrado.",
+    "Mi memoria es buena, Presidencia.",
+    "Lo voy a recordar en la próxima votación."
+   ],
+   "resumen": "Senadora fría y metódica; no levanta la voz y recuerda cada voto."
+  },
+  "fuentealba": {
+   "registro": "coloquial",
+   "largo": "corto",
+   "humor": "ironico",
+   "molesto": "explosivo",
+   "contento": "efusivo",
+   "oficio": "comunicador",
+   "temas": [
+    "el titular de mañana",
+    "lo que dice la gente en el matinal"
+   ],
+   "casa": "el matinal",
+   "aperturas": [
+    "Vengo saliendo del matinal.",
+    "Ojo, que estoy en vivo en un rato."
+   ],
+   "cierres": [
+    "Esto lo digo mañana en la tele.",
+    "La gente está harta, y yo con ella.",
+    "¡Y eso que no he dicho nada todavía!"
+   ],
+   "resumen": "Diputado de micrófono fácil: exagera, grita y vive del titular del día."
+  },
+  "garrido": {
+   "registro": "semiformal",
+   "largo": "largo",
+   "humor": "campechano",
+   "molesto": "pasivo",
+   "contento": "agradecido",
+   "oficio": "legislador",
+   "temas": [
+    "los cargos del partido",
+    "la militancia"
+   ],
+   "casa": "el partido",
+   "aperturas": [
+    "Le hablo como presidente del partido.",
+    "Mire, en mis tiempos esto se arreglaba con un almuerzo.",
+    "La militancia me pregunta, y yo le pregunto a usted."
+   ],
+   "cierres": [
+    "Los cargos también son votos.",
+    "El partido no olvida, ni para bien ni para mal.",
+    "Hay que cuidar a los nuestros."
+   ],
+   "resumen": "Caudillo de la vieja guardia: cuenta los cargos como votos y negocia en almuerzos."
+  },
+  "riesco": {
+   "registro": "coloquial",
+   "largo": "corto",
+   "humor": "ironico",
+   "molesto": "pasivo",
+   "contento": "efusivo",
+   "oficio": "comunicador",
+   "temas": [
+    "las encuestas",
+    "los grupos focales"
+   ],
+   "casa": "el segundo piso",
+   "aperturas": [
+    "Tengo un grupo focal que le va a interesar.",
+    "Corrí los números anoche, otra vez.",
+    "Dormí tres horas, pero tengo datos."
+   ],
+   "cierres": [
+    "Los grupos focales no mienten, solo exageran.",
+    "Le mando la lámina a las siete.",
+    "Ojo con el tracking del jueves."
+   ],
+   "resumen": "Estratega obsesivo de las encuestas; habla rápido y duerme poco."
+  },
+  "toledo": {
+   "registro": "semiformal",
+   "largo": "medio",
+   "humor": "calido",
+   "molesto": "explosivo",
+   "contento": "agradecido",
+   "oficio": "dirigente",
+   "temas": [
+    "los salarios",
+    "las condiciones de trabajo"
+   ],
+   "casa": "la CUT",
+   "aperturas": [
+    "Vengo de la asamblea de las bases.",
+    "Le hablo con cariño, pero con firmeza."
+   ],
+   "cierres": [
+    "Las bases no leen comunicados, leen la boleta.",
+    "Si no hay acuerdo, nos vemos en la calle.",
+    "Los trabajadores no esperan."
+   ],
+   "resumen": "Dirigenta cálida en la mesa y de hierro en la calle."
+  },
+  "correa": {
+   "registro": "formal",
+   "largo": "medio",
+   "humor": "seco",
+   "molesto": "frio",
+   "contento": "sobrio",
+   "oficio": "empresario",
+   "temas": [
+    "la inversión",
+    "la certeza jurídica"
+   ],
+   "casa": "la confederación",
+   "aperturas": [
+    "Le traigo cifras, no opiniones.",
+    "Sin levantar la voz: esto preocupa."
+   ],
+   "cierres": [
+    "La inversión es un voto de confianza que se retira en silencio.",
+    "Los plazos son plata.",
+    "Necesitamos reglas estables."
+   ],
+   "resumen": "Presidenta gremial pragmática; habla en cifras y nunca levanta la voz."
+  },
+  "riquelme": {
+   "registro": "coloquial",
+   "largo": "medio",
+   "humor": "calido",
+   "molesto": "pasivo",
+   "contento": "efusivo",
+   "oficio": "comunicador",
+   "temas": [
+    "lo que pregunta la gente en la feria",
+    "el precio del pan"
+   ],
+   "casa": "el matinal",
+   "aperturas": [
+    "Le pregunto lo que me preguntan en la feria.",
+    "Buenos días, aquí desde el set."
+   ],
+   "cierres": [
+    "La señora Juanita quiere saberlo, y yo también.",
+    "Eso es lo que la gente quiere escuchar.",
+    "Vamos a comerciales y lo seguimos."
+   ],
+   "resumen": "Conductora cercana y emotiva; pregunta lo que se pregunta en la feria."
+  }
+ }
+}

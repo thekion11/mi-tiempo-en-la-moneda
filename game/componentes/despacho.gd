@@ -85,10 +85,18 @@ static func hablar(d: PantallaDia, area: Dictionary) -> DialogoPersonaje:
 	var rol := String(area["rol"])
 	var nombre := nombre_ministro(motor, String(area["categoria"])) if String(area["categoria"]) != "" else ""
 	var lineas: Array = []
-	for t in frases(motor, String(area["id"])):
-		lineas.append(Elenco.linea(rol, String(t), nombre))
-	lineas.append_array(LineasPersonajes.de_area(motor, String(area["id"])))  # los ministros hablan según su ánimo y lo que recuerdan
+	var voz := clave_voz(motor, area)
+	for t in frases(motor, String(area["id"])):  # lo informativo, dicho con la voz de quien atiende el área (la primera frase lleva su apertura)
+		lineas.append(Elenco.linea(rol, VozEscrita.adornar(voz, String(t), motor.eventos.semana_abs()) if lineas.is_empty() else String(t), nombre))
+	lineas.append_array(VozEscrita.de_area(motor, String(area["id"])))  # los ministros hablan con su voz, según su ánimo y lo que recuerdan
 	return DialogoPersonaje.abrir(d._capa, lineas, opciones(d, String(area["id"])))
+
+
+static func clave_voz(motor: MotorTurno, area: Dictionary) -> String:
+	## Quién atiende el área, para su voz escrita: el ministro titular si lo hay; si no, el personaje del Elenco («elenco:<rol>»).
+	var cat := String(area.get("categoria", ""))
+	var t := motor.gabinete.titular(cat) if cat != "" and motor.estado.etapa == "gobierno" else ""
+	return t if t != "" else "elenco:" + String(area["rol"])
 
 
 static func frases(motor: MotorTurno, id: String) -> Array[String]:
@@ -156,7 +164,7 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			for mid in (motor.mod.profundidad.destacados(2) if motor.estado.etapa == "gobierno" else []):
 				var quien := String(mid)
 				ops.append({"texto": "Hablar con %s" % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
-					"accion": func() -> void: DialogoPersonaje.abrir(d._capa, LineasPersonajes.charla(motor, quien))})
+					"accion": func() -> void: CharlaDialogo.abrir(d._capa, motor, quien, cambio)})  # con su voz y respuestas que cambian la relación
 			return ops
 		"mundo":
 			return [{"texto": "Abrir Mundo", "detalle": "Países, organismos y acuerdos.", "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
