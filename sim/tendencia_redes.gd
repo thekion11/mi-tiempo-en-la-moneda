@@ -212,12 +212,23 @@ func semana(_eventos: Array) -> void:
 	var cur := int(s["cur"])
 	if cur > reg.size():
 		cur = 0  # el registro se reinició (periodo nuevo)
-	var tipos: Dictionary = cfg()["tipos"]
-	var mejor := {}
-	var peso := 0.0
 	if not is_same(_imp_de, _m._cartas_por_id):
 		_imp_de = _m._cartas_por_id
 		_imp = {}
+	if not _nat_visto:  # ruta nativa (sim/nativo.gd, docs/NATIVO.md): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoTendencia")
+		if _nat != null and not bool(_nat.configurar(cfg(), _m.catalogo_leyes, _m.regiones.catalogo)):
+			_nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
+	if _nat != null:  # = lo de abajo, en C++ (mismo resultado)
+		var mundo := _m.mod.mundo
+		if mundo._por_iso.is_empty():
+			mundo.pais("")  # arma su índice por código (solo caché)
+		_nat.semana(s, reg, cur, sem, e.semilla, e.ind("aprobacion"), _imp, [_m._cartas_por_id, _m.catalogo_ministros, _m.eventos._por_id, mundo._por_iso])
+		return
+	var tipos: Dictionary = cfg()["tipos"]
+	var mejor := {}
+	var peso := 0.0
 	var p_imp := float(tipos["carta_impopular"]["peso"])
 	for i in range(cur, reg.size()):
 		var a: Dictionary = reg[i]
@@ -252,7 +263,9 @@ func semana(_eventos: Array) -> void:
 
 const _CAND := {"red_social": true, "voceria": true, "carta": true, "escandalo_ministro": true, "decision": true, "votacion": true,
 	"obra_terminada": true, "voz_regional": true, "exterior_incidente": true, "evento": true}  # tipos de acción con caso en _candidato
-var _imp: Dictionary = {}  # carta -> ¿resta aprobación? (caché del catálogo; no es estado)
+var _imp: Dictionary = {}  # carta -> ¿resta aprobación? (caché del catálogo; no es estado; la comparten las dos rutas)
+var _nat: Object = null  # NucleoTendencia (C++) o null: ruta GDScript
+var _nat_visto := false
 var _imp_de: Variant = null
 
 

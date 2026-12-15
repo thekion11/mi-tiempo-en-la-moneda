@@ -1490,7 +1490,8 @@ pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de 
   es **opcional**: `sim/nativo.gd` la detecta una vez (clase y versión); sin binario, con un binario de otra versión o con
   `SIM_SIN_NATIVO=1`, todo corre por GDScript con el mismo resultado. Los binarios no se suben: los compila el CI.
 - **Primer núcleo portado: prensa y encuestas** (`NucleoPrensa`: hechos de la semana, edición, columna, influencia de la prensa hostil y
-  encuestas). `tests/test_nativo.gd` compara cada semana, byte a byte, prensa, encuestas e indicadores con y sin la ruta nativa.
+  encuestas) y, con el mismo patrón, la **tendencia del día de las redes** (`NucleoTendencia`). `tests/test_nativo.gd` compara cada
+  semana, byte a byte, prensa, encuestas, tendencia e indicadores con y sin la ruta nativa.
 - **Cuánto bajó:** −8,6 % de instrucciones por semana (9,93 M → 9,07 M); turno medio de `test_rendimiento` 2,12–2,17 → 1,94–2,02 ms en este
   equipo; la prensa de ~245 a ~120 µs por semana. **La meta de 1 ms no se alcanza con un módulo:** el costo está repartido en ~60 módulos;
   tabla y camino en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.

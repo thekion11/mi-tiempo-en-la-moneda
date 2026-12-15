@@ -1,7 +1,8 @@
 extends SceneTree
 ## Extensión nativa opcional (nativo/, sim/nativo.gd, docs/NATIVO.md; dueño, 15-dic-2026: «Reescribir en C++»).
 ## Las mismas partidas con la ruta nativa y con la ruta GDScript deben dar EXACTAMENTE lo mismo: cada semana se comparan, byte a byte
-## (var_to_bytes: los double sin redondear), la prensa, las encuestas y los indicadores, y al final la huella completa.
+## (var_to_bytes: los double sin redondear), lo que escriben los núcleos portados (prensa, encuestas y tendencia de redes) y los
+## indicadores, y al final la huella completa.
 ## Sin binario para esta plataforma (web, o un equipo donde no se compiló) la prueba comprueba que todo corre por GDScript y pasa.
 
 const SEMILLAS := [100, 103, 107]
@@ -34,7 +35,8 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 		turnos += 1
-		fotos.append(var_to_bytes([m.estado.extra.get("prensa", {}), m.estado.extra.get("encuestas_prensa", []), m.estado.indicadores]))
+		var x := m.estado.extra
+		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores]))
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -42,6 +44,7 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var hay := Nativo.disponible("NucleoPrensa")
+	_check(hay == Nativo.disponible("NucleoTendencia"), "las clases nativas vienen juntas (misma biblioteca)")
 	print("ruta nativa de la prensa: ", "sí" if hay else "no (sin binario para esta plataforma o SIM_SIN_NATIVO=1): solo se prueba la ruta GDScript")
 	Nativo.forzar_gdscript = true
 	_check(not Nativo.disponible("NucleoPrensa") and Nativo.crear("NucleoPrensa") == null, "forzar_gdscript apaga la ruta nativa")
@@ -49,12 +52,12 @@ func _init() -> void:
 	_check(not Nativo.disponible("ClaseQueNoExiste"), "una clase nativa desconocida no está disponible")
 	for sd in SEMILLAS:
 		var g: Array = _partida(datos, sd, true)
-		_check((g[2] as MotorTurno).mod.prensa._nat == null, "semilla %d: con forzar_gdscript la prensa va por GDScript" % sd)
+		_check((g[2] as MotorTurno).mod.prensa._nat == null and (g[2] as MotorTurno).mod.tendencia._nat == null, "semilla %d: con forzar_gdscript la prensa y la tendencia van por GDScript" % sd)
 		_check(not (g[1] as Array).is_empty() and not (g[2] as MotorTurno).mod.prensa.ediciones().is_empty(), "semilla %d: hubo semanas de gobierno con prensa" % sd)
 		if not hay:
 			continue
 		var n: Array = _partida(datos, sd, false)
-		_check((n[2] as MotorTurno).mod.prensa._nat != null, "semilla %d: sin forzar, la prensa va por la ruta nativa" % sd)
+		_check((n[2] as MotorTurno).mod.prensa._nat != null and (n[2] as MotorTurno).mod.tendencia._nat != null, "semilla %d: sin forzar, la prensa y la tendencia van por la ruta nativa" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		_check(fg.size() == fn.size(), "semilla %d: mismas semanas de gobierno (%d y %d)" % [sd, fg.size(), fn.size()])
@@ -63,7 +66,7 @@ func _init() -> void:
 			if fg[i] != fn[i]:
 				primera = i
 				break
-		_check(primera < 0, "semilla %d: prensa, encuestas e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
+		_check(primera < 0, "semilla %d: prensa, encuestas, tendencia e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
 		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin la ruta nativa" % sd)
 	if hay:
 		# aritmética y hash: la de C++ debe dar los mismos bits que la de GDScript

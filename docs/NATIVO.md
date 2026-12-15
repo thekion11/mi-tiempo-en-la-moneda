@@ -15,9 +15,10 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `nativo/SConstruct` | Compila `nativo/src/*.cpp` con godot-cpp (API de Godot 4.7), `-ffp-contract=off` y sin `-ffast-math` |
 | `nativo/src/aritmetica.h` | `clampf`, `minf`, `absf`, `snappedf`, `posmod` y FNV-1a idénticos a los de GDScript / `sim/huella.gd` |
 | `nativo/src/nucleo_prensa.*` | Clase `NucleoPrensa`: prensa y encuestas (primer núcleo portado) |
+| `nativo/src/nucleo_tendencia.*` | Clase `NucleoTendencia`: tendencia del día de las redes (segundo núcleo, mismo patrón) |
 | `nativo/nucleo.gdextension.plantilla` | Se copia a `nativo/nucleo.gdextension` solo cuando se compila alguna biblioteca |
 | `sim/nativo.gd` | `Nativo.disponible(clase)` / `Nativo.crear(clase)`: se decide una vez por proceso |
-| `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas e indicadores iguales byte a byte cada semana |
+| `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas, tendencia e indicadores iguales byte a byte cada semana |
 | `tools/nativo/obtener_godot_cpp.sh` | Descarga godot-cpp fijado por etiqueta **y** commit |
 | `tools/nativo/compilar.sh` | Compila y deja la biblioteca en `nativo/bin/` (donde la busca Godot) |
 
@@ -124,7 +125,7 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 
 | Módulo | µs/semana (GDScript) | Comentario |
 |---|---|---|
-| Tendencia de redes (`sim/tendencia_redes.gd › semana`) | ~45 | Mismo patrón que la prensa: lee el registro, elige un candidato, un hash. Pocas llamadas afuera |
+| ~~Tendencia de redes~~ (`sim/tendencia_redes.gd › semana`) | ~45 → ~30 | **Hecho** (`NucleoTendencia`): sirve de ejemplo corto del patrón |
 | Voces regionales (`sim/voz_regional*.gd`) | ~55 | Pase cada pocas semanas; mucho texto (bancos) que conviene dejar en GDScript |
 | Personajes con profundidad (`hechos_personajes.gd`, `deriva_personajes.gd`) | ~150 | Lee el registro, pero llama a `salida()`, `hechos()`, arcos y gabinete: hay que devolver una lista de hechos y aplicarlos en GDScript |
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |

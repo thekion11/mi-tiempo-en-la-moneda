@@ -5,6 +5,7 @@
 #include <godot_cpp/godot.hpp>
 
 #include "nucleo_prensa.h"
+#include "nucleo_tendencia.h"
 
 using namespace godot;
 
@@ -13,6 +14,7 @@ static void iniciar_modulo(ModuleInitializationLevel p_nivel) {
 		return;
 	}
 	GDREGISTER_CLASS(NucleoPrensa);
+	GDREGISTER_CLASS(NucleoTendencia);
 }
 
 static void terminar_modulo(ModuleInitializationLevel p_nivel) {

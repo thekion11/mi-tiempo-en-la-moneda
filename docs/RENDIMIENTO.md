@@ -5,10 +5,10 @@ Pedido del dueño (14-dic-2026): «aligera, optimiza mediante codigo hasta que b
 Regla de esta ronda: **el resultado no cambia**. Las pruebas de oro, `test_determinismo` y las huellas de las 12 partidas reproducidas
 quedan idénticas; el tope `TOPE_TURNO_MS` de `tests/test_rendimiento.gd` no se tocó.
 
-## Ronda 10 (15-dic-2026, rama `r10-cpp`): extensión nativa en C++, primer núcleo (prensa y encuestas)
+## Ronda 10 (15-dic-2026, rama `r10-cpp`): extensión nativa en C++ (prensa y encuestas; tendencia de redes)
 
 Decisión del dueño (15-dic-2026): «Reescribir en C++». Base, reglas y patrón en `docs/NATIVO.md`. El resultado sigue idéntico: las
-mismas partidas con y sin la extensión dan prensa, encuestas e indicadores iguales **byte a byte** cada semana (`tests/test_nativo.gd`),
+mismas partidas con y sin la extensión dan prensa, encuestas, tendencia e indicadores iguales **byte a byte** cada semana (`tests/test_nativo.gd`),
 y las pruebas de oro y `test_determinismo` pasan con y sin ella. Las cifras «sin» son la ruta GDScript (la de web y la de cualquier
 plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 
@@ -19,6 +19,7 @@ plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 | `test_rendimiento`, turno medio (editor, solo, 2 corridas alternadas) | 2,12 y 2,17 ms | 1,94 y 2,02 ms | −7 a −9 % |
 | Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
 | Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
+| Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
 
 Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
 `NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
