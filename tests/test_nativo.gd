@@ -85,5 +85,54 @@ func _init() -> void:
 		var textos := ["", "a", "123:termometro:encuesta", "ñandú – «prensa»", "%d:%d:columna" % [-5, 42]]
 		for t in textos:
 			_check(int(np.fnv32_mas(2166136261, t)) == Huella.fnv32(t), "fnv32 de C++ = Huella.fnv32 para «%s»" % t)
+	_leyes(datos)
 	print("test_nativo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
+
+
+# ---------------------------------------------------------------- economía (NucleoEconomia; 15-dic-2026)
+func _partida_leyes(datos: Dictionary, sd: int, gdscript: bool) -> Array:
+	## Como _partida, pero la foto de cada semana (campaña incluida) es lo que escribe la economía (estado.economia) y lo que mueve (la
+	## aprobación por región, el piso frenado e indicadores). [huella final, fotos, motor].
+	Nativo.forzar_gdscript = gdscript
+	var resp: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	var m := Partida.crear(datos, sd, GeneradorPartido.construir_partido("R", "RRR", "metropolitana", resp, datos["ideologia"]))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = sd
+	var fotos: Array[PackedByteArray] = []
+	var semanas := 0
+	while m.estado.etapa in ["campana", "gobierno"] and semanas < 216:
+		if m.estado.etapa == "campana" and semanas == 8:
+			Bots.elegir(m, datos, "codicioso", rng)
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+		semanas += 1
+		fotos.append(var_to_bytes([m.estado.economia, m.estado.aprobacion_regional, m.regiones.piso_frenado, m.estado.indicadores]))
+	Nativo.forzar_gdscript = false
+	return [m.estado.calcular_huella(), fotos, m]
+
+
+func _leyes(datos: Dictionary) -> void:
+	var hay := Nativo.disponible("NucleoEconomia")
+	_check(hay == Nativo.disponible("NucleoPrensa"), "la economía nativa viene en la misma biblioteca que la prensa")
+	print("ruta nativa de la economía: ", "sí" if hay else "no")
+	for sd in [101, 105]:
+		var g: Array = _partida_leyes(datos, sd, true)
+		_check((g[2] as MotorTurno).economia._nat == null, "semilla %d: con forzar_gdscript la economía va por GDScript" % sd)
+		if not hay:
+			continue
+		var n: Array = _partida_leyes(datos, sd, false)
+		_check((n[2] as MotorTurno).economia._nat != null, "semilla %d: sin forzar, la economía va por la ruta nativa" % sd)
+		var fg: Array = g[1]
+		var fn: Array = n[1]
+		_check(fg.size() == fn.size() and fg.size() > 100, "semilla %d: mismas semanas (%d y %d)" % [sd, fg.size(), fn.size()])
+		var primera := -1
+		for i in range(mini(fg.size(), fn.size())):
+			if fg[i] != fn[i]:
+				primera = i
+				break
+		_check(primera < 0, "semilla %d: economía, aprobación regional, piso frenado e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
+		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin la economía nativa" % sd)
+
