@@ -1,6 +1,6 @@
 {
  "motivo": {
-  "redondeos": "0.1, 0.01, 0.0001, 100000000.0, 1000000.0, 10001, 10000: precisión de presentación, huellas estables y ruido determinista de encuestas (no es balance)",
+  "redondeos": "0.1, 0.01, 0.0001, 100000000.0, 1000000.0, 10001, 10000: precisión de presentación, huellas estables y ruido determinista de encuestas y sorteo semanal de la sala de crisis con Huella.mezcla32 (10000 y 16, sala_crisis.gd; no es balance)",
   "algoritmos": "2166136261/16777619 (FNV-1a; 16777619 también en motor_mazo.gd, el sorteo sin caja con los bytes ya convertidos), -2147483648/2147483647 (enteros extremos de 32 bits: año sin tope en la disponibilidad precalculada de IndicesCartas), 365.0 y 86400 (días y segundos), 32/127 (caracteres de control), 40 (pruebas por carta real que se necesitan), 64 (largo de un SHA-256), 26/30 (largo máximo de nombres de estación y línea), 64 << 20 (tope de 64 MB del tamaño declarado en la cabecera de la instantánea, contra cabeceras dañadas); 15 y 16 (desplazamientos de bits de la mezcla entera de los sorteos de los arcos de personajes, arcos_personajes.gd, y de Huella.mezcla32); 1023 y 10 (tres errores de 10 bits por cada hash de 32 bits de las encuestadoras, encuestadoras.gd); 16 (tope de la caché de titulares derivados, motor_prensa.gd)",
   "valores_por_defecto": "estado_simulacion.gd: indicadores, semilla, duración y movimientos que existen antes de cargar el partido y data/leyes.json (se reemplazan al configurar); grafo_trazado.gd: valores por defecto de parámetros que el JSON siempre trae",
   "constantes_de_forma": "50.0: punto neutro de una escala 0-100 (satisfacción de un aliado, indicadores, aprobación del rival); 5.0 en motor_obras.gd: las 5 fases de una obra; 155 y 50 en motor_legal.gd: tamaño de las cámaras si el dato falta (data/leyes.json siempre lo trae); 1.0e6 y 1000.0: unidades (millones, miles)",
@@ -175,6 +175,11 @@
   "motor_prensa.gd": [
    "0.01",
    "0.1",
+   "16"
+  ],
+  "sala_crisis.gd": [
+   "10000",
+   "10000.0",
    "16"
   ]
  }

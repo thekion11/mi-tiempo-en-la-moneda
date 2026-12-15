@@ -122,7 +122,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # personaje (V3-17..19)
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
-		var urgentes := _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # arcos del elenco y crisis de gabinete
+		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
 	else:

@@ -41,6 +41,8 @@ var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y 
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
 var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
+var ejecucion_lp: EjecucionPresupuesto  # consecuencias del reparto de la Ley de Presupuestos en ministros, regiones y el año (15-dic-2026)
+var sala: SalaCrisis  # sala de crisis: las primeras horas de terremotos, incendios, epidemias y estallidos (15-dic-2026)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -82,6 +84,8 @@ func _init(p_motor: MotorTurno) -> void:
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
 	debate = DebateTelevisado.new(p_motor)
+	ejecucion_lp = EjecucionPresupuesto.new(p_motor)
+	sala = SalaCrisis.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -99,12 +103,14 @@ func amanecer_gobierno() -> void:
 	acuerdos.amanecer()
 	tecnologias.amanecer()
 	debate_lp.amanecer()
+	ejecucion_lp.amanecer()  # año de ejecución de la última Ley de Presupuestos: deriva de los sectores
 	habilidad.amanecer()
 	personaje.amanecer()
 	evolucion.amanecer()
 	actores.amanecer()
 	adp.amanecer()
 	remocion.amanecer()
+	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos y cola de eventos)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
@@ -160,3 +166,5 @@ func reproducir(ent: Dictionary) -> void:
 		cadena.reproducir(ent)
 	elif String(ent["modulo"]) == "debate":
 		debate.reproducir(ent)
+	elif String(ent["modulo"]) == "sala":
+		sala.reproducir(ent)

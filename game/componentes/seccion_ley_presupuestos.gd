@@ -27,6 +27,10 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		var nombre := String(leyes["ley_presupuestos"]["orientaciones"][String(r["orientacion"])]["nombre"])
 		col.add_child(Tema.etiqueta("Orientación %s. %s" % [nombre.to_lower(), "Despachada por el Congreso." if bool(r["aprobada"]) else "El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital."], 12, Tema.ORO))
 		return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
+	var br := Tema.boton("Abrir el reparto por ministerio", Tema.ORO, Tema.TINTA, 14, 48)
+	br.name = "AbrirReparto"
+	br.pressed.connect(func() -> void: PantallaReparto.abrir(br, motor, al_cambio))
+	col.add_child(br)
 	if not motor.mod.debate_lp.actual().is_empty():
 		SeccionDebatePresupuestos.llenar(col, motor, avisar, al_cambio, int(v["semanas_restantes"]))
 		return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)

@@ -111,13 +111,16 @@
 - `registro(anio: int) -> Dictionary` — Debate de ese año ({orientacion, modo, reparto, apoyo, semana_ini, resp, votada}) o {} si no se abrió.
 - `abierto(anio: int) -> bool` — true si el proyecto de ese año está en debate (ingresado y aún sin votar).
 - `actual() -> Dictionary` — Debate abierto de la ventana en curso, o {}.
+- `minimo(id: String) -> float` — Piso de una partida: la mayor entre minimo_partida y piso_fraccion de su base (gasto comprometido por ley, ilustrativo).
+- `static total(reparto: Dictionary) -> int` — Suma del reparto en puntos (100 = justo en el marco fiscal de la orientación).
 - `reparto_de(modo: String, orientacion: String) -> Dictionary` — Reparto inicial (partida -> % del gasto, suma 100) de un modo: «automatico» sigue la orientación; «recomendado» parte de la base y suma
 - `demanda(anio: int, semana: int) -> Dictionary` — Demanda del debate de esa semana: {id, partida, nombre, texto, titular, ceder, mantener}.
 - `demanda_pendiente() -> Dictionary` — Demanda de esta semana aún sin responder, o {}.
 - `prob_aprobacion() -> float` — Probabilidad de despacho (la cámara más difícil) con el apoyo ganado hasta ahora (para la interfaz).
-- `verificar(accion: String, a: String, b: String) -> Dictionary` — ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ceder, mantener, votar.
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ajustar (a = partida,
 - `decidir(accion: String, a: String = "", b: String = "") -> Dictionary` — Ejecuta una acción del debate y la registra («ext», módulo «lpd»). {ok, ...} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo lpd.
+- `recortes_congreso(r: Dictionary, prob: float) -> Dictionary` — Art. 67 CPR: el Congreso solo puede reducir gastos. Con el despacho probable bajo el umbral, la comisión mixta recorta puntos (de a «paso»)
 - `amanecer() -> void` — Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
 
 ## `DebateTelevisado` (`sim/debate_televisado.gd`)
@@ -164,6 +167,12 @@
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
 - `elegir_en_cupo(grupo: Dictionary) -> Dictionary` — En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
+
+## `EjecucionPresupuesto` (`sim/ejecucion_presupuesto.gd`)
+
+- `vigente() -> Dictionary` — Ejecución del presupuesto en curso o por empezar: {anio, desde, hasta, eco} o {} si no hay.
+- `aplicar_ley(anio: int, r: Dictionary) -> Dictionary` — Aplica las consecuencias del reparto final `r` (con los recortes del Congreso ya descontados) y deja programada la ejecución del año.
+- `amanecer() -> void` — Paso semanal (gobierno): durante el año de vigencia, cada deriva_cada_semanas semanas, empuja los indicadores de cada sector.
 
 ## `EleccionParlamentaria` (`sim/eleccion_parlamentaria.gd`)
 
@@ -792,6 +801,8 @@
 ## `MotorLeyPresupuestos` (`sim/motor_ley_presupuestos.gd`)
 
 - `ventana() -> Dictionary` — Plazo de la ley en la semana actual (solo lectura): {abierta, anio, primera_semana, semanas_restantes, presentada}. `anio` es el año de
+- `dia_semana() -> int` — Primer día de la semana de gobierno en curso, en segundos Unix (el reloj de la cabecera).
+- `semanas_hasta_vigencia(anio: int) -> int` — Semanas desde la semana en curso hasta el 1 de enero en que empieza a regir la ley ingresada en `anio` (0 si ya rige).
 - `pendiente() -> bool` — true si el plazo está abierto y la ley de este año aún no se presenta.
 - `registro(anio: int) -> Dictionary` — Ley presentada ese año ({orientacion, aprobada, semana, meta, evaluada}) o {} si no hubo.
 - `opciones() -> Array[Dictionary]` — Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
@@ -1224,6 +1235,24 @@
 - `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
+
+## `SalaCrisis` (`sim/sala_crisis.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › sala_crisis ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay sala de crisis en esta partida (sección presente y activa)?
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si nunca hubo crisis).
+- `tipo(id: String) -> Dictionary` — Datos de un tipo de crisis ({} si no existe).
+- `pendiente() -> Dictionary` — Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
+- `ultima() -> Dictionary` — Última crisis cerrada: {tipo, sem, pts, auto, dec} o {}.
+- `region_de(t: String) -> String` — Región principal de un tipo de crisis (la del gobernador que habla).
+- `opciones_etapa(t: String, etapa: int, marcas: Dictionary) -> Array[Dictionary]` — Opciones de una etapa con su índice en los datos (`idx`) y si están disponibles (las que piden una marca que no tienes no lo están).
+- `peso(etapa: int) -> float` — Cuánto pesan los efectos de una decisión en esa etapa (peso_hora: las primeras horas pesan más).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — ¿Se puede? «decidir» (a = etapa en curso, b = índice de la opción) o «forzar» (a = tipo: abre una crisis ya, para pruebas y trucos).
+- `decidir(idx: int) -> Dictionary` — Decide la etapa en curso con la opción `idx` (índice en los datos). {ok, etapa, opcion, efectos, reaccion, cerrada} o {ok:false, razon}.
+- `forzar(t: String) -> Dictionary` — Abre ya una crisis del tipo `t` (consola de trucos y pruebas); queda en el guardado como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo sala.
+- `amanecer() -> void` — Paso semanal (gobierno): resuelve sola la crisis de la semana pasada si quedó a medias, aplica los ecos y sortea si estalla una nueva.
+- `eventos_semana() -> Array[Dictionary]` — Aviso de la crisis que estalló esta semana (urgente, de pantalla) y, a su tiempo, el aviso breve del balance.
 
 ## `SectoresCadena` (`sim/sectores_cadena.gd`)
 

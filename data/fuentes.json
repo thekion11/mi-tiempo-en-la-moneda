@@ -1598,5 +1598,104 @@
   {"id": "ley_21040_educacion_publica", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 21.040 (publicada el 24-nov-2017): crea el Sistema de Educación Pública y los Servicios Locales de Educación Pública", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237", "fecha_corte": "2026-12-14", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-14"},
   {"id": "ley_21591_royalty", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 21.591: Ley sobre Royalty a la Minería", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1194982", "fecha_corte": "2026-12-14", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-14"},
   {"id": "ley_20640_primarias", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 20.640: establece el sistema de elecciones primarias para la nominación de candidatos a Presidente de la República, parlamentarios y alcaldes", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1046533", "fecha_corte": "2026-12-14", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-14"},
-  {"id": "ley_21331_salud_mental", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 21.331 (publicada el 11-may-2021): del reconocimiento y protección de los derechos de las personas en la atención de salud mental", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1159383", "fecha_corte": "2026-12-14", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-14"}
+  {"id": "ley_21331_salud_mental", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 21.331 (publicada el 11-may-2021): del reconocimiento y protección de los derechos de las personas en la atención de salud mental", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1159383", "fecha_corte": "2026-12-14", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-14"},
+  {
+    "id": "bcn_presupuesto_2026",
+    "institucion": "Biblioteca del Congreso Nacional (Presupuesto de la Nación)",
+    "titulo": "Presupuesto Nacional año 2026: monto asignado por partida en la Ley de Presupuestos (valores de la DIPRES; sin el Tesoro Público)",
+    "url": "https://www.bcn.cl/presupuesto/periodo/2026",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "cpr_art67_presupuestos",
+    "institucion": "Constitución Política de la República, Art. 67 (texto vigente)",
+    "titulo": "Art. 67: el proyecto se presenta con 3 meses de anticipación, rige el del Presidente si no se despacha en 60 días y el Congreso solo puede reducir los gastos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=242302",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "bcn_estado_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Asesoría Técnica Parlamentaria)",
+    "titulo": "Estado de excepción constitucional de catástrofe (Art. 41 CPR y Ley 18.415): lo declara el Presidente, designa un Jefe de la Defensa Nacional e informa al Congreso",
+    "url": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/28260/4/BCN_estado%20de%20catastrofe_vf%20marzo2020.pdf",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "mineduc_27f",
+    "institucion": "Ministerio de Educación (Emergencias y Desastres)",
+    "titulo": "Terremoto 27F: sismo del sábado 27 de febrero de 2010 a las 03:34, magnitud 8,8, seguido de tsunami",
+    "url": "https://emergenciaydesastres.mineduc.cl/terremoto-27f/",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds152_2010_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 152 de 2010 (Interior): declara estado de excepción constitucional de catástrofe en la Región del Maule por 30 días tras el sismo del 27-feb-2010",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1011399",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds83_2024_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 83 (03-feb-2024, Interior y Seguridad Pública): estado de excepción constitucional de catástrofe en las provincias de Marga Marga y Valparaíso por los incendios",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1200724",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "minsal_primer_caso_2020",
+    "institucion": "Ministerio de Salud",
+    "titulo": "Ministerio de Salud confirma primer caso de coronavirus en Chile (3-mar-2020)",
+    "url": "https://www.minsal.cl/ministerio-de-salud-confirma-primer-caso-de-coronavirus-en-chile/",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds104_2020_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 104 (18-mar-2020, Interior y Seguridad Pública): estado de excepción constitucional de catástrofe, por calamidad pública, en el territorio de Chile",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1143580",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds472_2019_emergencia",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 472 (19-oct-2019, Interior y Seguridad Pública): estado de excepción constitucional de emergencia en las provincias de Santiago y Chacabuco",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1137840",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  }
 ]
