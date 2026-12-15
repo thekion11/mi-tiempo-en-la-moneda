@@ -109,7 +109,6 @@ func rellenar(elegidos: Array, modo: String = "") -> Array[Dictionary]:
 			actuales.append(String(id))
 			slots[slot_de(String(id))] = true
 			cubiertas[String(_m.catalogo_ministros[String(id)]["categoria_afin"])] = true
-	var res: Array[Dictionary] = []
 	# El puntaje de cada candidato (sin el término de cobertura) no cambia durante el relleno: se calcula una vez, no en cada vuelta.
 	var claves: Array = _m.catalogo_ministros.keys()
 	var base := PackedFloat64Array()
@@ -122,25 +121,7 @@ func rellenar(elegidos: Array, modo: String = "") -> Array[Dictionary]:
 				- float(w["escandalo"]) * float(mi["riesgo_escandalo"]) + float(w.get("afinidad", 0.0)) * afinidad(String(id)))
 		cats.append(String(mi["categoria_afin"]))
 		cargos.append(slot_de(String(id)))
-	while actuales.size() < tam:
-		var mejor := ""
-		var mejor_p := -INF
-		for i in range(claves.size()):
-			if slots.has(cargos[i]):
-				continue
-			var pts := base[i] + (0.0 if cubiertas.has(cats[i]) else w_cob)
-			if pts > mejor_p or (is_equal_approx(pts, mejor_p) and String(claves[i]) < mejor):
-				mejor_p = pts
-				mejor = String(claves[i])
-		if mejor == "":
-			break
-		var mm: Dictionary = _m.catalogo_ministros[mejor]
-		var nueva_cat := not cubiertas.has(String(mm["categoria_afin"]))
-		actuales.append(mejor)
-		slots[slot_de(mejor)] = true
-		cubiertas[String(mm["categoria_afin"])] = true
-		res.append({"id": mejor, "motivo": "%s: %s (%s)" % [mm["cartera"], String(mm.get("rasgo", "mejor rendimiento disponible")), "cubre un área sin ministro" if nueva_cat else "mejor puntaje"]})
-	return res
+	return RellenoGabinete.vueltas(_m, claves, base, cats, cargos, w_cob, actuales, slots, cubiertas, tam)
 
 
 func elegir(ids: Array) -> Dictionary:

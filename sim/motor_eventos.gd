@@ -20,6 +20,7 @@ var _decisiones_alea: Array[String] = []  # ids de eventos aleatorios con opcion
 var _con_actor: Array[Dictionary] = []  # eventos que mueven la relación con un actor
 var _ca_ids := PackedStringArray()  # id de cada evento de _con_actor y la relación que da cada opción (se arman con el índice)
 var _ca_rel: Array[PackedFloat64Array] = []
+var _ca_pos: Dictionary = {}  # id -> posición en _ca_ids (vacío si un id se repite: entonces se recorre _ca_ids entero)
 var _con_ventana: Array[Dictionary] = []  # eventos que abren una ventana de oportunidad (PR-07)
 var _ventana_cat: Dictionary = {}  # categoría -> eventos de _con_ventana de esa categoría, en el mismo orden (mult_ventana se consulta por cada carta)
 var _n_catalogo: int = -1
@@ -30,71 +31,13 @@ func _indice() -> void:
 	if _n_catalogo == _m.catalogo_eventos.size():
 		return
 	_n_catalogo = _m.catalogo_eventos.size()
-	_por_id.clear()
-	_por_etapa.clear()
-	_decisiones_alea.clear()
-	_con_actor.clear()
-	_ca_ids = PackedStringArray()
-	_ca_rel.clear()
-	_con_ventana.clear()
-	_ventana_cat.clear()
-	for evt in _m.catalogo_eventos:
-		_por_id[String(evt["id"])] = evt
-		if evt.has("ventana"):
-			_con_ventana.append(evt)
-			var vc := String(evt["ventana"]["categoria"])
-			if not _ventana_cat.has(vc):
-				_ventana_cat[vc] = []
-			_ventana_cat[vc].append(evt)
-		if evt.has("actor"):
-			_con_actor.append(evt)
-			_ca_ids.append(String(evt["id"]))
-			var rels := PackedFloat64Array()
-			for op in evt.get("opciones", []):
-				rels.append(float(op.get("relacion", 0)))
-			_ca_rel.append(rels)
-		var et := String(evt.get("etapa", "gobierno"))
-		if not _por_etapa.has(et):
-			var prog: Array[Dictionary] = []
-			var con: Array[Dictionary] = []
-			var sin: Array[Dictionary] = []
-			_por_etapa[et] = {"prog": prog, "alea_dec": con, "alea_sin": sin}
-		if evt["tipo"] == "programado":
-			_por_etapa[et]["prog"].append(evt)
-		elif evt["tipo"] == "aleatorio_semilla":
-			if evt.has("opciones"):
-				_por_etapa[et]["alea_dec"].append(evt)
-				_decisiones_alea.append(String(evt["id"]))
-			else:
-				_por_etapa[et]["alea_sin"].append(evt)
-	for et in _por_etapa.keys():
-		var dias := PackedInt32Array()
-		for evt in _por_etapa[et]["prog"]:
-			dias.append(int(evt["dia_objetivo"]))
-		_por_etapa[et]["dias"] = dias
-		_por_etapa[et]["reg_dec"] = _registros(_por_etapa[et]["alea_dec"])
-		_por_etapa[et]["reg_sin"] = _registros(_por_etapa[et]["alea_sin"])
-
-
-func _registros(pool: Array) -> Dictionary:
-	## Datos fijos de cada evento de un pool, en arrays paralelos (se arman una vez con el índice): id, familia, peso y banderas
-	## (1: tiene requisitos; 2: su peso depende de la estación o del contexto).
-	var ids := PackedStringArray()
-	var fams := PackedStringArray()
-	var pesos := PackedFloat64Array()
-	var flags := PackedInt32Array()
-	for evt in pool:
-		ids.append(String(evt["id"]))
-		fams.append(String(evt.get("familia", "?")))
-		pesos.append(float(evt.get("peso_sorteo", 0.0)))
-		flags.append((1 if evt.get("requiere", null) != null else 0) | (2 if (evt.has("meses") or evt.has("contexto")) else 0))
-	return {"ids": ids, "fams": fams, "pesos": pesos, "flags": flags}
+	IndiceEventos.armar(self, _m.catalogo_eventos)  # arma (o comparte con el motor anterior) los índices del catálogo
 
 
 func semana_abs() -> int:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
-	return _m.estado.dias_carrera / _m.estado.dias_por_turno + _m.estado.turno_actual
+	var e := (_ref.get_ref() as MotorTurno).estado  # se consulta ~20 veces por semana: el estado se resuelve una sola vez
+	return e.dias_carrera / e.dias_por_turno + e.turno_actual
 
 
 func procesar_semana() -> Array[Dictionary]:

@@ -69,17 +69,23 @@ static func entrada_valida(e: Variant) -> bool:
 	var tipo: Variant = e.get("tipo")
 	if not (tipo is String):
 		return false
-	var req: Variant = ENTRADAS.get(tipo)
+	if _req.is_empty():
+		_compilar()
+	var req: Variant = _req.get(tipo)  # [claves, tipos] de ENTRADAS, en el mismo orden
 	if req == null:
 		return false
-	for k in req:
-		var v: Variant = e.get(k)  # clave ausente = null, que no es de ningún tipo pedido (igual que exigir e.has(k))
-		var t: int = req[k]
+	var claves: PackedStringArray = req[0]
+	var tipos: PackedInt32Array = req[1]
+	for j in range(claves.size()):
+		var v: Variant = e.get(claves[j])  # clave ausente = null, que no es de ningún tipo pedido (igual que exigir e.has(k))
+		var t := tipos[j]
 		if t == I:
 			if not ((v is int) or ((v is float) and v == floorf(v))):
 				return false
 		elif typeof(v) != t:
 			return false
+	if not req[2]:
+		return true  # solo cuatro tipos tienen reglas propias
 	match String(tipo):
 		"jugar":
 			return not (e.has("delegada") and not (e["delegada"] is bool))
@@ -90,6 +96,19 @@ static func entrada_valida(e: Variant) -> bool:
 		"presupuesto":
 			return (e["prio"] as Array).all(func(x: Variant) -> bool: return x is String)
 	return true
+
+
+static var _req: Dictionary = {}  # tipo -> [claves, tipos, ¿reglas propias?]: ENTRADAS compilada (se revisa cada entrada de cada guardado)
+
+
+static func _compilar() -> void:
+	for tipo in ENTRADAS:
+		var claves := PackedStringArray()
+		var tipos := PackedInt32Array()
+		for k in ENTRADAS[tipo]:
+			claves.append(String(k))
+			tipos.append(int(ENTRADAS[tipo][k]))
+		_req[tipo] = [claves, tipos, tipo in ["jugar", "gabinete", "aprobar_propuesta", "presupuesto"]]
 
 
 static func guardado_valido(g: Variant) -> bool:

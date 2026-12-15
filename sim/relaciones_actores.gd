@@ -69,6 +69,15 @@ func _vector(ev: MotorEventos, dec: Dictionary) -> PackedInt32Array:
 	var ids := ev._ca_ids
 	var v := PackedInt32Array()
 	v.resize(ids.size())
+	v.fill(SIN)
+	var pos := ev._ca_pos
+	if not pos.is_empty() and dec.size() < ids.size():  # se recorren las decisiones (pocas) y no todos los eventos con actor: mismo vector
+		for k in dec:
+			var i: Variant = pos.get(k)
+			if i != null:
+				var d: Variant = dec[k]
+				v[i] = SIN if d == null else int(d)
+		return v
 	for i in range(ids.size()):  # arrays paralelos de los eventos con actor: mismo orden que el catálogo
 		var d: Variant = dec.get(ids[i])
 		v[i] = SIN if d == null else int(d)

@@ -16,6 +16,10 @@
 - `linea(pid: String, situacion: String, sal: String = "") -> String` — Una línea del banco `situacion` del personaje, elegida con la semilla y `sal` (misma partida, misma línea). "" si no hay.
 - `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice el personaje tras tu respuesta a su agenda: {quien, cargo, grupo, retrato, texto, emocion, gesto} ({} si no es una agenda).
 
+## `AgendasEventos` (`sim/agendas_eventos.gd`)
+
+- `static armar(_ag: AgendasElenco, personajes: Array, cfg: Dictionary) -> Array` — [eventos (en el orden del archivo), agendas [{evento, pid, tipo}]] del elenco `personajes` con la sección `cfg`.
+
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
 
 - `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
@@ -479,6 +483,10 @@
 - `static fnv32(texto: String) -> int` — FNV-1a de 32 bits sobre UTF-8: valor fijo en todas las versiones de Godot (hash() no lo garantiza).
 - `static fnv32_mas(h: int, texto: String) -> int` — Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
 - `static mezcla32(x: int) -> int` — Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
+
+## `IndiceEventos` (`sim/indice_eventos.gd`)
+
+- `static armar(ev: MotorEventos, cat: Array[Dictionary]) -> void` — Deja en `ev` los índices de `cat` (el catálogo del motor), armados o compartidos con el último motor que los armó.
 
 ## `IndiceRegistro` (`sim/indice_registro.gd`)
 
@@ -1402,6 +1410,7 @@
 - `static aplicar_devolucion(m: MotorTurno, modo: String) -> void` — Agenda las cuotas sin registrar la entrada (también lo usa el replay).
 - `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de la entrada «ext» del módulo «relleno»: cobro o devolución agendada.
 - `static amanecer(m: MotorTurno) -> void` — Paga una cuota de cada devolución pendiente; las terminadas salen de la lista.
+- `static vueltas(m: MotorTurno, claves: Array, base: PackedFloat64Array, cats: PackedStringArray, cargos: PackedStringArray, w_cob: float, actuales: Array[String], slots: Dictionary, cubiertas: Dictionary, tam: int) -> Array[Dictionary]` — Vueltas de MotorGabinete.rellenar: en cada una entra el candidato de mayor puntaje (base + cobertura si su área no tiene ministro) de
 
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 

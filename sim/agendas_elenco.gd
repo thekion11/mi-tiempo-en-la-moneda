@@ -47,16 +47,11 @@ func cargar(elenco: Variant) -> void:
 	var cfg := _cfg()
 	if cfg.is_empty() or not bool(cfg.get("activo", false)):
 		return
-	for p in personajes:
-		var ag: Array = p["agenda"]
-		for k in range(ag.size()):
-			var t: Dictionary = cfg["tipos"].get(String(ag[k]["tipo"]), {})
-			if t.is_empty():
-				continue
-			var evt := _evento(p, ag[k], t, "ag_%s_%d" % [String(p["id"]), k])
-			_m.catalogo_eventos.append(evt)
-			_por_evento[String(evt["id"])] = evt
-			_agendas.append({"evento": String(evt["id"]), "pid": String(p["id"]), "tipo": String(ag[k]["tipo"])})
+	var r := AgendasEventos.armar(self, personajes, cfg)  # [eventos, agendas]: compartidos entre motores con los mismos datos
+	for evt in r[0]:
+		_m.catalogo_eventos.append(evt)
+		_por_evento[String(evt["id"])] = evt
+	_agendas.assign(r[1])
 
 
 static func nombre_corto(nombre: String) -> String:
@@ -65,32 +60,6 @@ static func nombre_corto(nombre: String) -> String:
 	if pal.size() >= 4 or (pal.size() == 3 and not ["Don", "Doña", "Padre", "Madre"].has(pal[0])):
 		pal.remove_at(pal.size() - 1)
 	return " ".join(pal)
-
-
-func _evento(p: Dictionary, a: Dictionary, t: Dictionary, id: String) -> Dictionary:
-	var cfg := _cfg()
-	var esc := float(cfg["escala_competencia"]["base"]) + float(cfg["escala_competencia"]["por_punto"]) * float(p["competencia"])
-	var ops: Array = []
-	for o in t["opciones"]:
-		var c: Dictionary = (o as Dictionary).duplicate(true)
-		_escalar(c["efectos"], esc)
-		if c.has("riesgo"):
-			_escalar(c["riesgo"]["efectos"], esc)
-		if c.has("diferido"):
-			_escalar(c["diferido"]["efectos"], esc)
-		ops.append(c)
-	var ficha := {"id": String(p["id"]), "nombre": String(p["nombre"]), "rol": String(p["rol"]), "grupo": String(p["grupo"]), "retrato": p["retrato"]}
-	return {"id": id, "tipo": "agenda", "dia_objetivo": null, "hora_etiqueta": String(cfg["hora"]), "peso_sorteo": 0.0,
-			"titulo": String(t["titulo"]).replace("{nombre}", nombre_corto(String(p["nombre"]))),
-			"descripcion": "%s. %s." % [String(p["rol"]), String(a["texto"]).trim_suffix(".")], "votacion": null, "efectos_base": [],
-			"etapa": "gobierno", "fuente": "fuentes.json#ficticio_2026", "familia": "elenco", "fuera_ritmo": true, "opciones": ops,
-			"actor": {"id": "el_" + String(p["id"]), "nombre": String(p["nombre"])}, "personaje": ficha, "situacion": String(t["situacion"])}
-
-
-func _escalar(efectos: Array, esc: float) -> void:
-	var r := float(_cfg()["redondeo_efectos"])
-	for ef in efectos:
-		ef["delta"] = snappedf(float(ef["delta"]) * esc, r)
 
 
 func personaje(id: String) -> Dictionary:

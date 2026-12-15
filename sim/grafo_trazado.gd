@@ -37,17 +37,26 @@ func cargar(d: Dictionary) -> void:
 	_con_ady = false
 
 
+static var _compartido: Array = []  # [datos crudos, _pos, _orden, _ady o null]: tablas de solo lectura del último grafo armado; un motor
+# nuevo con los mismos datos (cada guardado que se reproduce) las reutiliza en vez de volver a armarlas (~3 ms los nodos, ~20 ms las aristas)
+
+
 func _armar_pos() -> void:
 	if _con_pos:
 		return
 	_con_pos = true
-	_pos.clear()
-	_orden.clear()
 	_params = _crudo.get("parametros", {})
+	if not _compartido.is_empty() and is_same(_compartido[0], _crudo):
+		_pos = _compartido[1]
+		_orden = _compartido[2]
+		return
+	_pos = {}  # objetos nuevos (no clear): los anteriores pueden estar compartidos con otro motor
+	_orden = []
 	for n in _crudo.get("nodos", []):
 		var id := String(n["id"])
 		_pos[id] = Vector2(float(n["x"]), float(n["y"]))
 		_orden.append(id)
+	_compartido = [_crudo, _pos, _orden, null]
 
 
 func _armar_ady() -> void:
@@ -55,7 +64,11 @@ func _armar_ady() -> void:
 		return
 	_armar_pos()
 	_con_ady = true
-	_ady.clear()
+	var comp := not _compartido.is_empty() and is_same(_compartido[0], _crudo) and is_same(_compartido[1], _pos)
+	if comp and _compartido[3] != null:
+		_ady = _compartido[3]
+		return
+	_ady = {}
 	for id in _orden:
 		_ady[id] = []
 	var pe := float(_params.get("peso_expropiacion", 0.15))
@@ -67,6 +80,8 @@ func _armar_ady() -> void:
 		for par in [[a["a"], a["b"], poly], [a["b"], a["a"], inversa]]:
 			_ady[String(par[0])].append({"a": String(par[1]), "peso": peso, "longitud": float(a["longitud"]),
 					"costo_mult": float(a["costo_mult"]), "expropiaciones": int(a["expropiaciones"]), "rio": bool(a["rio"]), "poly": par[2]})
+	if comp:
+		_compartido[3] = _ady
 
 
 func listo() -> bool:

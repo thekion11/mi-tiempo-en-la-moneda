@@ -14,6 +14,8 @@ const RUTA_ENTORNO := "res://data/figuras_entorno.json"
 
 static var _ampliado: Array = []
 static var _ampliado_leido := false
+static var _ampliado_id: Dictionary = {}  # id -> primer personaje de ampliado() con ese id (se arma al leer el archivo)
+static var _otros: Dictionary = {}  # id -> [personaje, cfg, ficha]: ficha de _otro, compartida entre motores mientras sean los mismos datos
 static var _entorno: Dictionary = {}  # id -> figura de data/figuras_entorno.json
 static var _entorno_leido := false
 static var _lineas: Dictionary = {}
@@ -32,6 +34,8 @@ static func ampliado() -> Array:
 				for p in d["personajes"]:
 					if p is Dictionary and String(p.get("id", "")) != "":
 						_ampliado.append(p)
+						if not _ampliado_id.has(String(p["id"])):
+							_ampliado_id[String(p["id"])] = p
 	return _ampliado
 
 
@@ -75,10 +79,8 @@ static func a_cien(eco: float) -> float:
 
 
 static func _de_ampliado(id: String) -> Dictionary:
-	for p in ampliado():
-		if String(p["id"]) == id:
-			return p
-	return {}
+	ampliado()  # índice por id (el primero con ese id, como el recorrido en orden que reemplaza)
+	return _ampliado_id.get(id, {})
 
 
 static func base(m: MotorTurno, id: String) -> Dictionary:
@@ -105,7 +107,15 @@ static func base(m: MotorTurno, id: String) -> Dictionary:
 		if p.is_empty():
 			p = entorno().get(id, {})
 		if not p.is_empty():
+			var o: Variant = _otros.get(id)  # la ficha de _otro solo depende del personaje y de cfg: la reutiliza cada motor nuevo
+			if o != null and is_same(o[0], p) and is_same(o[1], cfg):
+				_cache[id] = o[2]
+				return o[2]
 			res = _otro(p, cfg)
+			res["id"] = id
+			_cache[id] = res
+			_otros[id] = [p, cfg, res]
+			return res
 		else:
 			res = _autoridad(m, m.mod.voz.autoridad(id), cfg)
 	if not res.is_empty():
