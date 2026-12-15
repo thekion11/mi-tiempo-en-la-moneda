@@ -575,6 +575,19 @@
 - `por_hecho(mz: MotorMazo, _m: MotorTurno, evt: Dictionary) -> String` — §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho (leyes.json ›
 - `reposicion(mz: MotorMazo, _m: MotorTurno) -> Array[String]` — DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (incluidas las que
 
+## `MazoNativo` (`sim/mazo_nativo.gd`)
+
+- `listo(mz: MotorMazo, _m: MotorTurno) -> bool` — ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices)
+- `robar(mz: MotorMazo, _m: MotorTurno, n: int) -> void` — = MotorMazo.robar(n) tras _secciones.
+- `refiltrar(mz: MotorMazo, _m: MotorTurno) -> void` — = MotorMazo.refiltrar_mano() tras _secciones.
+- `circula(cat: String) -> bool` — = MotorGabinete.categoria_circula (DisponibilidadMazo._clase).
+- `anio() -> int` — = MotorGabinete.anio_gobierno (DisponibilidadMazo._preparar_disp).
+- `disponible(carta: Dictionary) -> bool` — = MotorGabinete.disponible para una carta fuera del índice (DisponibilidadMazo._disp).
+- `es_real(carta: Dictionary) -> bool` — = MotorCartas.es_real para una carta fuera del índice.
+- `reponer() -> bool` — = MotorMazo._reponer con la disponibilidad de GDScript preparada (baraja con el RNG de la partida).
+- `repetida(id: String) -> bool` — = EmpresasPropiedad.carta_repetida (MotorMazo._robar).
+- `gasto(carta: Dictionary) -> bool` — = ¿es gasto? de MotorMazo._omitir_caja.
+
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
 - `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.

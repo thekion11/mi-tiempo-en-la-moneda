@@ -10,6 +10,7 @@ var _oc_turno := 0
 var _oc_h := -1
 var _gasto: Dictionary = {}  # id -> [efectos, ¿es gasto?, bytes] (caché de _omitir_caja; se vacía con las secciones; no es estado de la partida)
 var _rec_lim := 0  # #154: semana mínima de una anotación vigente (lo fija _recientes; no es estado de la partida)
+var _nv := MazoNativo.new()  # ruta nativa de robar, refiltrar_mano y descartar_fin_semana (NucleoMazo, C++), si la hay
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -24,6 +25,9 @@ func robar(n: int) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	if not is_same(_m.catalogo_leyes, _cl):
 		_secciones(_m)
+	if _nv.listo(self, _m):  # ruta nativa (NucleoMazo, sim/mazo_nativo.gd): mismo resultado, en C++
+		_nv.robar(self, _m, n)
+		return
 	var e := _m.estado
 	if e.mano.size() >= n:  # mano llena: no se roba nada (no hace falta preparar la disponibilidad)
 		_asegurar_disenadas_m(_m)
@@ -159,6 +163,9 @@ func descartar_fin_semana() -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	if not is_same(_m.catalogo_leyes, _cl):
 		_secciones(_m)
+	if _nv.listo(self, _m):  # ruta nativa (sim/mazo_nativo.gd)
+		_nv.nat.descartar(_m.estado)
+		return
 	var e := _m.estado
 	var mano := e.mano
 	var n := mini(_desc_k, mano.size())
@@ -327,6 +334,9 @@ func refiltrar_mano() -> void:
 	var e := _m.estado
 	if not is_same(_m.catalogo_leyes, _cl):
 		_secciones(_m)
+	if _nv.listo(self, _m):  # ruta nativa (sim/mazo_nativo.gd)
+		_nv.refiltrar(self, _m)
+		return
 	_preparar_disp(_m, e)  # la disponibilidad no cambia mientras se revisa la mano y se roba: se lee una vez
 	var mano := e.mano
 	var quedan: Array[Dictionary]  # la mano se rearma solo si sale alguna carta (si no, queda el mismo arreglo con las mismas cartas)

@@ -85,5 +85,88 @@ func _init() -> void:
 		var textos := ["", "a", "123:termometro:encuesta", "ñandú – «prensa»", "%d:%d:columna" % [-5, 42]]
 		for t in textos:
 			_check(int(np.fnv32_mas(2166136261, t)) == Huella.fnv32(t), "fnv32 de C++ = Huella.fnv32 para «%s»" % t)
+	_probar_mazo(datos, hay)  # mazo y mano (NucleoMazo, ronda 10 «cartas»)
 	print("test_nativo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
+
+
+# ---------------------------------------------------------------- Mazo y mano (NucleoMazo, sim/mazo_nativo.gd; ronda 10 «cartas»)
+func _foto_mazo(m: MotorTurno) -> PackedByteArray:
+	## Lo que escriben robar, refiltrar_mano y descartar_fin_semana: mano (ids, en orden), mazo, descarte, anotaciones #154 y ejecutadas.
+	var e := m.estado
+	var mano: Array[String] = []
+	for c in e.mano:
+		mano.append(String(c["id"]))
+	return var_to_bytes([mano, e.mazo, e.descarte, e.extra.get("mano_rec"), e.cartas_ejecutadas, e.indicadores])
+
+
+func _partida_mazo(datos: Dictionary, sd: int, gdscript: bool, politica: String) -> Array:
+	## [huella final, fotos del mazo después de cada turno, motor]. En la semana 30 una carta del mazo pasa a ser una copia (carta
+	## suelta: la ruta nativa debe preguntarle a GDScript) y a veces se juega con la caja fiscal bajo el umbral de «sin caja».
+	Nativo.forzar_gdscript = gdscript
+	var resp: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][2])
+	var m := Partida.crear(datos, sd, GeneradorPartido.construir_partido("R", "RRR", "metropolitana", resp, datos["ideologia"]))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = sd
+	var fotos: Array[PackedByteArray] = []
+	for _i in range(8):
+		Bots.jugar_turno(m, politica, rng)
+		m.terminar_turno()
+		fotos.append(_foto_mazo(m))
+	Bots.elegir(m, datos, politica, rng)
+	var turnos := 0
+	while m.estado.etapa == "gobierno" and turnos < 160:
+		if turnos == 30 and not m.estado.mazo.is_empty():
+			var id := m.estado.mazo[m.estado.mazo.size() - 1]
+			m._cartas_por_id[id] = (m._cartas_por_id[id] as Dictionary).duplicate()
+		if turnos % 20 == 10:
+			m.estado.indicadores["fiscal"] = 12.0  # bajo leyes › mano › sin_caja › umbral: robar omite cartas de gasto
+		if turnos % 10 == 5:  # #154: las recién descartadas, al tope del mazo (robar las aplaza y entran solo si faltan cartas)
+			var rec: Dictionary = m.estado.extra.get("mano_rec", {})
+			for id in rec:
+				if m.estado.descarte.has(id):
+					m.estado.descarte.erase(id)
+					m.estado.mazo.append(id)
+			if turnos % 20 == 15:
+				m.estado.mazo.resize(clampi(rec.size() - 1, 0, m.estado.mazo.size()))  # mazo casi vacío: se repone con el descarte
+		Bots.jugar_turno(m, politica, rng)
+		fotos.append(_foto_mazo(m))
+		m.terminar_turno()
+		turnos += 1
+		fotos.append(_foto_mazo(m))
+	Nativo.forzar_gdscript = false
+	return [m.estado.calcular_huella(), fotos, m]
+
+
+func _probar_mazo(datos: Dictionary, hay: bool) -> void:
+	_check(Nativo.disponible("NucleoMazo") == hay, "NucleoMazo viene en la misma biblioteca que los otros núcleos")
+	for caso in [[101, "codicioso"], [105, "azar"]]:
+		var sd: int = caso[0]
+		var g: Array = _partida_mazo(datos, sd, true, caso[1])
+		_check((g[2] as MotorTurno).mazo._nv.nat == null, "semilla %d: con forzar_gdscript el mazo va por GDScript" % sd)
+		if not hay:
+			continue
+		var n: Array = _partida_mazo(datos, sd, false, caso[1])
+		_check((n[2] as MotorTurno).mazo._nv.nat != null, "semilla %d: sin forzar, el mazo va por la ruta nativa" % sd)
+		var fg: Array = g[1]
+		var fn: Array = n[1]
+		var primera := -1
+		for i in range(mini(fg.size(), fn.size())):
+			if fg[i] != fn[i]:
+				primera = i
+				break
+		_check(fg.size() == fn.size() and primera < 0, "semilla %d: mano, mazo, descarte, anotaciones e indicadores idénticos tras cada turno (primera diferencia: %d)" % [sd, primera])
+		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin el mazo nativo" % sd)
+		# disponibilidad de cada carta del catálogo (cartas de evento, fiscal mínimo, meta y años): C++ = DisponibilidadMazo._disp
+		var m: MotorTurno = n[2]
+		var malas := 0
+		for opo in [false, true]:
+			if opo:
+				m.estado.etapa = "oposicion"
+			for c in m.catalogo_cartas:
+				m.mazo._preparar_disp(m, m.estado)
+				if bool(m.mazo._nv.nat.disponible(m.estado, m.mazo._nv, c)) != m.mazo._disp(c):
+					malas += 1
+		_check(malas == 0, "semilla %d: disponibilidad de C++ = la de GDScript en todo el catálogo (%d diferencias)" % [sd, malas])
