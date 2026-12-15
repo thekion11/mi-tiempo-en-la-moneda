@@ -231,8 +231,13 @@ def traducciones(archivo: str) -> dict[str, dict[str, str]]:
     return {"": c.get("textos", {})} if FUENTES[archivo][1] == "" else c.get("textos", {})
 
 
-def marcas_rotas(orig: str, trad: str) -> bool:
-    return sorted(MARCAS.findall(orig)) != sorted(MARCAS.findall(trad)) or sorted(BBCODE.findall(orig)) != sorted(BBCODE.findall(trad))
+LLAVES = re.compile(r"\{[a-z_0-9]+\}")
+
+
+def marcas_rotas(orig: str, trad: str, datos: bool = False) -> bool:
+    ## La interfaz usa marcas de formato (%s, %d…); los datos, plantillas {campo}. Ambos pueden traer BBCode.
+    pares = [LLAVES, BBCODE] if datos else [MARCAS, BBCODE, LLAVES]
+    return any(sorted(r.findall(orig)) != sorted(r.findall(trad)) for r in pares)
 
 
 def huella(t: str) -> str:
@@ -286,7 +291,7 @@ def main() -> int:
                     sello[clave] = huella(t)
                     if clave in origen and origen[clave] != huella(t):
                         viejos += 1
-                    if marcas_rotas(t, tr):
+                    if marcas_rotas(t, tr, True):
                         print(f"  MARCAS DISTINTAS {archivo} {id_}.{campo}")
                         errores += 1
                 elif faltan and (not filtro or filtro == archivo):
