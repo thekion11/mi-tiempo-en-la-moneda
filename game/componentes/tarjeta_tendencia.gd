@@ -20,7 +20,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	var cl := td.clase()
 	cab.add_child(PanelRedes._chip(TextosTendencia.clase(cl), COLORES_CLASE.get(cl, Tema.TEXTO_SUAVE)))
 	v.add_child(cab)
-	var et := Tema.etiqueta(TextosTendencia.etiqueta(t), 24, Tema.CREMA, true)
+	var txt_et := TextosTendencia.etiqueta(t)
+	var et := Tema.etiqueta(txt_et, 24 if txt_et.length() <= 20 else (20 if txt_et.length() <= 25 else 17), Tema.CREMA, true)  # una etiqueta no tiene espacios: mejor achicarla que cortarla
 	et.name = "EtiquetaTendencia"
 	et.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	v.add_child(et)
@@ -44,7 +45,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		for r in motor.catalogo_leyes["redes"]["tendencia"]["respuestas"]:
 			var id := String(r["id"])
 			var costo := PanelRedes.texto_efectos(r["inmediato"])
-			var b := Tema.boton("%s\nViral %d %%%s" % [TextosTendencia.respuesta(id), roundi(100.0 * td.prob_viral(id)), "" if costo == "" else " · " + costo], Color("#0F3150"), Tema.TEXTO, 12, 56)
+			var b := Tema.boton("%s\nViral %d %%%s" % [TextosTendencia.respuesta(id), roundi(100.0 * td.prob_viral(id)), "" if costo == "" else " · " + costo], Tema.PANEL, Tema.TEXTO, 12, 56)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.tooltip_text = TextosTendencia.respuesta_desc(id)
@@ -72,7 +73,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 			for x in reac:
 				v.add_child(_reaccion(motor, x, int(t["h"])))
 	var ant := td.anterior()
-	if not ant.is_empty():
+	if not ant.is_empty() and String(td.tipo_cfg(String(ant["tipo"])).get("clase", "")) != "neutro":
 		var fin := Tema.etiqueta(TextosTendencia.resultado(ant, PanelRedes.texto_efectos(ant.get("efectos", []))), 11, Tema.TEXTO_SUAVE)
 		fin.name = "TendenciaAnterior"
 		v.add_child(fin)

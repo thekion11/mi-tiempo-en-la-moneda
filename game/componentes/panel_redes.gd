@@ -4,7 +4,7 @@ extends RefCounted
 ## a una o publicar algo tuyo—. Vive dentro del panel «Nación» (tercera vista del selector). Solo presentación: todo lo decide MotorRedes.
 
 const TONOS := {"critica": "Crítica", "apoyo": "Apoyo", "pregunta": "Pregunta", "humor": "Humor"}
-const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "tension": "Tensión con el vecino"}
+const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "tension": "Tensión"}
 
 
 static func texto_efectos(efectos: Array) -> String:

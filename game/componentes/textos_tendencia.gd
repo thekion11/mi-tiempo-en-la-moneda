@@ -5,7 +5,7 @@ extends RefCounted
 ## presentación: TendenciaRedes guarda claves y referencias. La plantilla se elige con el hash de la semana (se lee igual cada vez).
 
 const _NADA := {}
-const _VACIAS := ["de", "del", "la", "el", "los", "las", "y", "en", "a", "para", "por", "con", "un", "una", "al", "e", "o"]
+const _VACIAS := ["de", "del", "la", "el", "los", "las", "y", "en", "a", "para", "por", "con", "un", "una", "al", "e", "o", "ministerio", "ministra", "ministro", "región", "regional"]
 
 
 static func datos() -> Dictionary:

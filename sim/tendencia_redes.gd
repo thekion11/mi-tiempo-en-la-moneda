@@ -220,7 +220,7 @@ func semana(_eventos: Array) -> void:
 		if a["etapa"] != "gobierno":
 			continue
 		var c := _candidato(_m, String(a["tipo"]), a["detalle"])
-		if not c.is_empty() and float(tipos[c["tipo"]]["peso"]) >= peso:
+		if not c.is_empty() and String(c["ref"]) != "" and float(tipos[c["tipo"]]["peso"]) >= peso:
 			peso = float(tipos[c["tipo"]]["peso"])
 			mejor = c
 	var h := Huella.fnv32("%d:%d:tendencia" % [e.semilla, sem])

@@ -111,7 +111,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		if Disposicion.activa():  # escritorio: el mapa más la columna de leyenda, potencias y vecinos (antes la mitad derecha quedaba vacía)
 			cont.poner_lateral(LateralContinente.crear(cont, vec), roundf(Disposicion.lienzo().x * LateralContinente.FRACCION))
 	Diferido.luego(cont, preparar_cont)
-	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
+	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores y el signo «!», tensión alta con un vecino.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	var fichas := FichasExteriores.crear(motor)  # §EE «3 a»: cartas exteriores de la mano, para soltarlas sobre un país

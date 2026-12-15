@@ -97,9 +97,10 @@ func _draw() -> void:
 	_capitales(r, f)
 	for iso in tensiones.keys():  # tensión alta con un vecino: anillo de alerta sobre el país (más grueso en crisis)
 		if _tri.has(iso) and float(tensiones[iso]) >= 55.0:
-			var c := _centro(String(iso), r)
-			draw_arc(c, 13.0, 0.0, TAU, 28, Tema.ROJO, 3.0 if float(tensiones[iso]) >= 75.0 else 2.0, true)
-			draw_string(f, c + Vector2(-3.0, 5.0), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.CREMA)
+			var c := _centro(String(iso), r) + Vector2(14.0, -16.0)  # al costado del centro: no tapa la capital
+			draw_circle(c, 9.0, Tema.ROJO)
+			draw_arc(c, 9.0, 0.0, TAU, 24, Tema.CREMA, 2.0 if float(tensiones[iso]) >= 75.0 else 1.0, true)
+			draw_string(f, c + Vector2(-2.5, 4.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Tema.CREMA)
 	for iso in pines.keys():  # pines internacionales: un alfiler oro sobre cada país con una gestión tuya
 		if _tri.has(iso):
 			_pin(_centro(String(iso), r))

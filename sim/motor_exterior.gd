@@ -53,17 +53,28 @@ func st() -> Dictionary:
 	return _m.estado.extra["exterior"]
 
 
+var _lc: Dictionary = {}  # iso -> clave del líder, válida para el día de _lc_dia (caché: no es estado)
+var _lc_dia := -1
+
+
 func lider_clave(iso: String) -> String:
 	## «actual», o «afin»/«distante» si ya votó la elección que cambia al líder (resultado ficticio de EleccionesVecinas).
 	var _m: MotorTurno = _ref.get_ref()
-	var id := String(cfg()["vecinos"].get(iso, _NADA).get("eleccion", ""))
-	if id == "":
-		return "actual"
 	var vc := _m.mod.vecinas
-	for el in _m.catalogo_leyes["elecciones_vecinas"]["lista"]:
-		if String(el["id"]) == id:
-			return ("afin" if vc.afin(el) else "distante") if vc._dia(el) < vc._hoy() else "actual"
-	return "actual"
+	var hoy := vc._hoy()  # cambia el día: se recalcula
+	if hoy != _lc_dia:
+		_lc_dia = hoy
+		_lc = {}
+	var k: Variant = _lc.get(iso)
+	if k != null:
+		return k
+	var res := "actual"
+	var id := String(cfg()["vecinos"].get(iso, _NADA).get("eleccion", ""))
+	for el in _m.catalogo_leyes["elecciones_vecinas"]["lista"] if id != "" else []:
+		if String(el["id"]) == id and vc._dia(el) < hoy:
+			res = "afin" if vc.afin(el) else "distante"
+	_lc[iso] = res
+	return res
 
 
 func lider(iso: String) -> Dictionary:

@@ -50,7 +50,9 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	quien.add_child(Tema.etiqueta(String(motor.mod.mundo.pais(iso).get("nombre", iso)).to_upper(), 11, Tema.ORO, true))
 	quien.add_child(Tema.etiqueta(String(l["nombre"]), 15, Tema.TEXTO, true))
 	quien.add_child(Tema.etiqueta(String(l["cargo"]), 11, Tema.TEXTO_SUAVE))
-	quien.add_child(PanelRedes._chip(String(tx["niveles"][nv]), COLOR_NIVEL[nv]))
+	var chip := PanelRedes._chip(String(tx["niveles"][nv]), COLOR_NIVEL[nv])
+	chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	quien.add_child(chip)
 	cab.add_child(quien)
 	v.add_child(cab)
 	var lineas: Array = tx["lineas"][iso][nv]
@@ -119,7 +121,7 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 		fila.add_theme_constant_override("separation", 6)
 		for p in c["posturas"]:
 			var elegida := String(neg["post"]) == String(p)
-			var b := Tema.boton("%s\n%d %%" % [String(tx["posturas"][p]), roundi(100.0 * ex.tratados.prob_ronda(String(p)))], Tema.CREMA if elegida else Color("#0F3150"),
+			var b := Tema.boton("%s\n%d %%" % [String(tx["posturas"][p]), roundi(100.0 * ex.tratados.prob_ronda(String(p)))], Tema.CREMA if elegida else Tema.PANEL,
 					Tema.TINTA if elegida else Tema.TEXTO, 12, 52)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.tooltip_text = String(tx["posturas_desc"][p])
@@ -129,9 +131,11 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 				avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Postura en la negociación: %s. %s" % [String(tx["posturas"][p]).to_lower(), String(tx["posturas_desc"][p])]))
 			fila.add_child(b)
 		v.add_child(fila)
+	elif est != "vigente" and gob and not ex.tratados.negociacion().is_empty():
+		v.add_child(Tema.etiqueta("Hay otra negociación en curso: termina esas rondas antes de abrir esta.", 11, Tema.TEXTO_SUAVE))
 	elif est != "vigente" and gob:
 		var b := Tema.boton("Negociar: %s, capital −%s · %d rondas de %d semanas y luego el Congreso" % [Tema.cuantos(int(c["costo_movimientos"]), "movimiento", "movimientos"),
-				Tema.dec(float(c["costo_capital"])), int(tr["rondas"]), int(c["semanas_ronda"])], Color("#0F3150"), Tema.TEXTO, 11, 52)
+				Tema.dec(float(c["costo_capital"])), int(tr["rondas"]), int(c["semanas_ronda"])], Tema.PANEL, Tema.TEXTO, 11, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("negociar", id)
 		b.pressed.connect(func() -> void:
