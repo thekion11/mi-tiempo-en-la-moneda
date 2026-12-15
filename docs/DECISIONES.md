@@ -1471,3 +1471,9 @@ de los ganadores ya que queremos ganar» y «cuando las revises, comparas y pues
   es la cantidad de sistemas. Tabla por módulo y caminos posibles (bajar la frecuencia de prensa, encuestas y personajes, que cambia el
   resultado y necesita autorización; o C++) en `docs/RENDIMIENTO.md`.
 - **Pendiente:** medir en un teléfono real (requiere el aparato).
+
+## Integración de la ronda 9 (15-dic-2026)
+- Se juntaron las ramas r8-i18n, r8-pE y r9-{sonido, estilo, steam, build, narrativa, pF} y las 95 voces (`game/audio/voces`).
+- Pruebas ajustadas a lo que creció en la ronda 7: 3 alcaldes por región, 4 candidatos por ministerio, elenco de 71 (se exige que el 90 % tenga evento en 11 partidas), voces regionales 5 a 60 por mandato (el exterior comparte el cupo; subir la cuota de voz de 0,18 a 0,24 solo llevaba de 5 a 7 y quitaba agendas, así que no se cambió), eventos al azar mínimo 100 en la prueba de invariantes, veto con el bot «completo».
+- Error real corregido: el juego abortaba al cerrar porque la traducción de plantillas (con script) seguía registrada (`IdiomaDatos.soltar`).
+- Pendiente: `test_rendimiento` sigue en rojo (turno medio ≈2,0 ms aquí; tope 1,4 sin cambiar). Por eso PR #253 no se junta a main hasta resolverlo.
