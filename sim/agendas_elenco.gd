@@ -40,6 +40,7 @@ func cargar(elenco: Variant) -> void:
 	personajes = (elenco as Dictionary).get("personajes", []) if elenco is Dictionary else []
 	_por_id.clear()
 	_agendas.clear()
+	_pid_de = null  # el índice de empujar se rehace
 	_por_evento.clear()
 	_t_cfg = null
 	for p in personajes:
@@ -369,13 +370,27 @@ func disparar(ocurridos: Array, empuje := false) -> Array[Dictionary]:
 	return res
 
 
+var _por_pid: Dictionary = {}
+var _pid_de: Variant = null
+var _pid_n := -1
+const _SIN: Array = []
+
+
 func empujar(pid: String, tipo: String, puntos: int) -> bool:
 	## Suma `puntos` al avance de la agenda `tipo` del personaje (tipos con «empuje», avance 0: los mueven AutoridadesEstado y
 	## DelegadosPresidenciales según lo que pasa en la partida). false si no la tiene o ya disparó en este gobierno.
 	var _m: MotorTurno = _ref.get_ref()
 	var e := _m.estado
-	for a in _agendas:
-		if a["pid"] == pid and a["tipo"] == tipo:
+	if not is_same(_pid_de, _agendas) or _pid_n != _agendas.size():  # índice personaje -> sus agendas, en el orden de _agendas
+		_pid_de = _agendas
+		_pid_n = _agendas.size()
+		_por_pid = {}
+		for a in _agendas:
+			if not _por_pid.has(a["pid"]):
+				_por_pid[a["pid"]] = []
+			_por_pid[a["pid"]].append(a)
+	for a in _por_pid.get(pid, _SIN):  # solo las agendas del personaje, en el mismo orden (antes se recorrían todas)
+		if a["tipo"] == tipo:
 			var id := String(a["evento"])
 			if e.eventos_ocurridos.has(id) or e.etapa != "gobierno":
 				return false

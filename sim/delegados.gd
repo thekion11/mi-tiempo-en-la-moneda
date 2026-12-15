@@ -140,6 +140,9 @@ func calidad(id: String) -> float:
 func pase(s_voz: Dictionary) -> void:
 	## Lo llama VozRegional al final de su pase (gobierno): aprobación regional, cooperación con las obras, fricción o puente con el
 	## gobernador de la oposición y el pedido de refuerzo si la región se enfría.
+	## Rendimiento (dueño, 15-dic-2026: «baja a 1.7 ms y con eso estamos»): las cifras de leyes.json, el delegado de cada región, el
+	## gobernador y la calidad (= calidad(id)) se leen en línea, y la ficha viva del delegado se busca una vez por región (la calidad y el
+	## rasgo salen de la misma; nada la cambia entre ambas lecturas). Mismas operaciones en el mismo orden: mismo resultado.
 	var _m: MotorTurno = _ref.get_ref()
 	if not activo():
 		return
@@ -153,20 +156,35 @@ func pase(s_voz: Dictionary) -> void:
 	var aprob := _m.regiones.aprobaciones(_m.estado)
 	var fr: Array = c["rasgos_friccion"]
 	var pu: Array = c["rasgos_puente"]
+	var prof := _m.mod.profundidad
+	var vivo := prof.activo()
+	var dd: Dictionary = _st().get("d", _NADA)
+	var k := float(c["centro"])
+	var p_comp := float(c["peso_competencia"])
+	var p_leal := float(c["peso_lealtad"])
+	var ak := float(c["aprobacion_k"])
+	var a_min := float(c["aprobacion_min"])
+	var ck := float(c["coop_k"])
+	var gis: Variant = voz.st().get("gi")
+	var e := _m.estado
+	var base := String(e.partido.get("partido_base", ""))
 	for i in range(n):
 		var rid := voz.ids[i]
-		var id := delegado(rid)
+		var id := String(dd.get(rid, iniciales.get(rid, "")))  # = delegado(rid)
 		if id == "":
 			continue
-		var q := calidad(id)
-		var da := float(c["aprobacion_k"]) * q
-		if absf(da) >= float(c["aprobacion_min"]):
+		var st := prof.estado_de(id) if vivo else FichasPersonajes.base(_m, id)
+		var q := 0.0 if st.is_empty() else clampf((float(st["competencia"]) - k) / k * p_comp + (float(st["lealtad"]) - k) / k * p_leal, -1.0, 1.0)
+		var da := ak * q
+		if absf(da) >= a_min:
 			deltas[i] = da
 			hay = true
-		coop[rid] = float(coop.get(rid, 0.0)) + float(c["coop_k"]) * q
-		var g := voz.gobernador(i)
-		if not voz.aliado(String(g.get("partido", ""))):
-			var rasgo := String(_m.mod.profundidad.estado_de(id).get("rasgo", "")) if _m.mod.profundidad.activo() else ""
+		coop[rid] = float(coop.get(rid, 0.0)) + ck * q
+		var gs: Array = voz.gob[i]  # = voz.gobernador(i)
+		var g: Dictionary = gs[clampi(int(gis[i]) if gis != null else 0, 0, gs.size() - 1)]
+		var pg := String(g.get("partido", ""))
+		if not (pg != "" and (e.coalicion.has(pg) or pg == base)):  # = not voz.aliado(pg)
+			var rasgo := String(st.get("rasgo", "")) if vivo else ""
 			var dr := float(c["friccion"]) if fr.has(rasgo) else (float(c["puente"]) if pu.has(rasgo) else 0.0)
 			if dr != 0.0:
 				s_voz["g"][i] = clampf(float(s_voz["g"][i]) + dr, 0.0, 100.0)
