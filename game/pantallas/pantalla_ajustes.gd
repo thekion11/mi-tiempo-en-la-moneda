@@ -80,6 +80,7 @@ func _ready() -> void:
 	filas.add_child(glo)
 	filas.add_child(ReporteFallo.filas(func(t: String) -> void: _aviso.mostrar(t), _motor_abierto))  # idea 10 del dueño: reporte para itch.io
 	filas.add_child(Metricas.filas(func(t: String) -> void: _aviso.mostrar(t)))  # §DY: explicación, copiar y borrar
+	filas.add_child(PanelEstadisticas.filas_ajustes(self, func(t: String) -> void: _aviso.mostrar(t)))  # contador anónimo y consentimiento para enviarlo
 	filas.add_child(FilasOpciones.ranuras(func() -> void: _ranura_cambiada = true))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
 		FilasEscritorio.agregar(der, _al_borrar_partida)

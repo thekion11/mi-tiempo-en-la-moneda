@@ -74,10 +74,19 @@ func _ready() -> void:
 	sc.add_child(col)
 	var v := FilasUI.col(8)
 	v.add_child(sc)
+	var botones := HBoxContainer.new()  # «Estadísticas»: el contador anónimo de partidas, finales y logros (PanelEstadisticas)
+	botones.add_theme_constant_override("separation", 8)
+	var est := Tema.boton_secundario("Estadísticas", Tema.ORO, 48.0)
+	est.name = "Estadisticas"
+	est.pressed.connect(func() -> void: add_child(PanelEstadisticas.crear(leyes)))
 	var cerrar := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 14, 48)
 	cerrar.name = "Cerrar"
 	cerrar.pressed.connect(queue_free)
-	v.add_child(cerrar)
+	for b in [est, cerrar]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.x = 0.0
+		botones.add_child(b)
+	v.add_child(botones)
 	var tarjeta := FilasUI.tarjeta(v)
 	tarjeta.set_anchors_preset(Control.PRESET_FULL_RECT)
 	tarjeta.offset_left = Disposicion.lado(12.0, 900.0)
