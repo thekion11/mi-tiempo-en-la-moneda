@@ -26,6 +26,7 @@ static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Cie
 static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
 static var voces: bool = true  # voces cortas de los personajes (Voces, 14-dic-2026)
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
+static var compartir_estadisticas: bool = false  # enviar los conteos anónimos (Estadisticas): APAGADO; se enciende solo con consentimiento explícito
 static var idioma: String = ""  # "es" o "en" (Idioma); vacío = aún sin elegir: se toma del sistema
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
@@ -65,6 +66,7 @@ static func cargar() -> void:
 		mostrar_todo = bool(d.get("mostrar_todo", false))
 		modo_simple = bool(d.get("modo_simple", false))
 		metricas = bool(d.get("metricas", false))
+		compartir_estadisticas = bool(d.get("compartir_estadisticas", false))
 		asistente = bool(d.get("asistente", true))
 		voces = bool(d.get("voces", true))
 		idioma = str(d.get("idioma", ""))
@@ -85,7 +87,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "asistente": asistente, "voces": voces,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
 
 
@@ -109,6 +111,7 @@ static func leer(clave: String) -> bool:
 		"mostrar_todo": return mostrar_todo
 		"modo_simple": return modo_simple
 		"metricas": return metricas
+		"compartir_estadisticas": return compartir_estadisticas
 		"asistente": return asistente
 		"voces": return voces
 		"dislexia": return dislexia
@@ -134,6 +137,7 @@ static func poner(clave: String, valor: bool) -> void:
 		"mostrar_todo": mostrar_todo = valor
 		"modo_simple": modo_simple = valor
 		"metricas": metricas = valor
+		"compartir_estadisticas": compartir_estadisticas = valor
 		"asistente": asistente = valor
 		"voces":
 			voces = valor

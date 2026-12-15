@@ -73,9 +73,10 @@ const MAX_CONTADOS := 300  # fines de periodo recordados para no contarlos dos v
 
 static func registrar_partida(motor: MotorTurno) -> Dictionary:
 	## Al ver la pantalla de fin: el final alcanzado, los logros del gobierno y los logros para rejugar que cumple el periodo (nada si
-	## hubo trucos). Devuelve {finales: [nuevos], logros: [nuevos], carrera: [ids de logros para rejugar que cumple este periodo]}.
+	## hubo trucos). Devuelve {finales: [nuevos], logros: [nuevos], carrera: [ids de logros para rejugar que cumple este periodo],
+	## periodo_nuevo: true si es la primera vez que se cuenta este fin de periodo}.
 	if motor.mod.trucos.con_trucos():
-		return {"finales": [], "logros": [], "carrera": []}
+		return {"finales": [], "logros": [], "carrera": [], "periodo_nuevo": false}
 	var fin := motor.mandato.epilogo()
 	var final_id := String(fin.get("id", ""))
 	var leyes := motor.catalogo_leyes
@@ -84,7 +85,8 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 	var e := motor.estado
 	var clave := "%d:%d:%s" % [e.semilla, e.ciclo, e.etapa]
 	var r: Dictionary = fin.get("resumen", Desenlaces.resumen(motor)) if Desenlaces.activo(leyes) else {}
-	if not (pr["contados"] as Dictionary).has(clave):
+	var periodo_nuevo := not (pr["contados"] as Dictionary).has(clave)
+	if periodo_nuevo:
 		pr["contados"][clave] = true
 		pr["partidas"] = int(pr["partidas"]) + 1
 		pr["mandatos"] = int(pr["mandatos"]) + (1 if e.etapa == "fin_mandato" else 0)
@@ -98,6 +100,7 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 		carrera = LogrosCarrera.cumplidos(rc, leyes)
 	var res := registrar(final_id, Array(motor.mod.logros.desbloqueados().keys()) + Array(carrera), "", c)
 	res["carrera"] = carrera
+	res["periodo_nuevo"] = periodo_nuevo  # Estadisticas cuenta cada fin de periodo una sola vez
 	return res
 
 

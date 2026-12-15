@@ -90,6 +90,7 @@ func _ready() -> void:
 	var epi := motor.mandato.epilogo()
 	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
+	Estadisticas.al_terminar(motor, nuevos, self)  # contador anónimo (y envío solo con permiso y URL configurada)
 	if String(epi["id"]) != "":
 		col.add_child(Tema.etiqueta(Idioma.t(String(epi["titulo"])), 16, Tema.ORO, true))
 	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":

@@ -118,7 +118,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Feedback.iniciar(self); Musica.iniciar(self); Voces.iniciar(self); RitmoCuadros.iniciar(self)  # #232: 60 fps en el día y 30 en menús (teléfono)
-	Metricas.iniciar(self)  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones
+	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"])  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones; logros de Steam solo si existe GodotSteam
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
@@ -230,7 +230,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
-	Desbloqueos.nueva_partida(semilla)  # §DV: entrada gradual de pestañas solo en partidas nuevas
+	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada()  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego

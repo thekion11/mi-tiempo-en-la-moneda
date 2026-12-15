@@ -10996,3 +10996,84 @@ msgstr "votes"
 
 msgid "Óscar Mamani"
 msgstr "Óscar Mamani"
+
+msgid "Acepto compartir"
+msgstr "I agree to share"
+
+msgid "Compartir estadísticas anónimas"
+msgstr "Share anonymous statistics"
+
+msgid "Compartir estadísticas anónimas: %s"
+msgstr "Share anonymous statistics: %s"
+
+msgid "Estadísticas"
+msgstr "Statistics"
+
+msgid "Estadísticas copiadas al portapapeles."
+msgstr "Statistics copied to the clipboard."
+
+msgid "Estadísticas copiadas y guardadas en: "
+msgstr "Statistics copied and saved to: "
+
+msgid "Estadísticas: el juego cuenta en este equipo las partidas que empiezas y terminas y los finales y logros que alcanzas. Solo conteos, sin datos personales. Puedes verlos y exportarlos."
+msgstr "Statistics: the game counts, on this device, the games you start and finish and the endings and achievements you reach. Counts only, no personal data. You can view and export them."
+
+msgid "Exportar (JSON)"
+msgstr "Export (JSON)"
+
+msgid "Finales alcanzados: %d de %d"
+msgstr "Endings reached: %d of %d"
+
+msgid "Gracias. Se enviarán solo los conteos al terminar cada partida."
+msgstr "Thank you. Only the counts will be sent at the end of each game."
+
+msgid "Gracias. Sin un servidor configurado no se envía nada."
+msgstr "Thank you. With no server configured, nothing is sent."
+
+msgid "Mandatos completos"
+msgstr "Full terms"
+
+msgid "No se envía tu nombre, tu partido, tus partidas guardadas, la semilla, la fecha ni ningún identificador de tu equipo. Puedes desactivarlo cuando quieras en Ajustes."
+msgstr "Your name, your party, your saved games, the seed, the date and any identifier of your device are never sent. You can turn this off at any time in Settings."
+
+msgid "No, gracias"
+msgstr "No, thanks"
+
+msgid "Partidas empezadas"
+msgstr "Games started"
+
+msgid "Partidas terminadas"
+msgstr "Games finished"
+
+msgid "Por ahora esta versión no tiene un servidor configurado: aunque aceptes, no se envía nada."
+msgstr "For now this version has no server configured: even if you agree, nothing is sent."
+
+msgid "Si aceptas, al terminar cada partida el juego enviaría solo estos conteos: partidas empezadas y terminadas, mandatos completos, y cuántas veces viste cada final y cumpliste cada logro, con la versión del juego."
+msgstr "If you agree, at the end of each game the game would send only these counts: games started and finished, full terms, and how many times you saw each ending and earned each achievement, with the game version."
+
+msgid "Solo conteos, guardados en este equipo: sin nombres ni datos personales. Las partidas con trucos no suman."
+msgstr "Counts only, stored on this device: no names or personal data. Games with cheats do not count."
+
+msgid "TU ACTIVIDAD"
+msgstr "YOUR ACTIVITY"
+
+msgid "Todavía ninguno."
+msgstr "None yet."
+
+msgid "Ver estadísticas"
+msgstr "View statistics"
+
+msgid "activado"
+msgstr "on"
+
+msgid "desactivado"
+msgstr "off"
+
+msgid "¿Compartir estadísticas anónimas?"
+msgstr "Share anonymous statistics?"
+
+msgid "vez"
+msgstr "time"
+
+msgid "veces"
+msgstr "times"

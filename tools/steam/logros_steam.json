@@ -1,0 +1,399 @@
+{
+  "nota": "Generado por tools/steam/generar_logros_steam.py desde data/. Cargar en Steamworks › App Admin › Stats & Achievements: un logro por fila con su API Name, Display Name y Description (español e inglés en la pestaña de idiomas), Hidden según «oculto» y los íconos de tools/steam/iconos/. No editar a mano.",
+  "prefijo_api": "ACH_",
+  "total": 28,
+  "logros": [
+    {
+      "orden": 1,
+      "id_juego": "planilla_impecable",
+      "api_name": "ACH_PLANILLA_IMPECABLE",
+      "oculto": false,
+      "es": {
+        "nombre": "Planilla impecable",
+        "descripcion": "Termina con la caja sobre 70 y 5 escándalos o menos."
+      },
+      "en": {
+        "nombre": "Spotless books",
+        "descripcion": "Finish with the treasury above 70 and 5 scandals or fewer."
+      }
+    },
+    {
+      "orden": 2,
+      "id_juego": "caja_de_acero",
+      "api_name": "ACH_CAJA_DE_ACERO",
+      "oculto": false,
+      "es": {
+        "nombre": "Caja de acero",
+        "descripcion": "Termina un mandato con la caja fiscal sobre 85."
+      },
+      "en": {
+        "nombre": "Iron treasury",
+        "descripcion": "Finish a term with the treasury above 85."
+      }
+    },
+    {
+      "orden": 3,
+      "id_juego": "idolo",
+      "api_name": "ACH_IDOLO",
+      "oculto": false,
+      "es": {
+        "nombre": "Ídolo de multitudes",
+        "descripcion": "Termina un mandato con 70 % de aprobación o más."
+      },
+      "en": {
+        "nombre": "Idol of the masses",
+        "descripcion": "Finish a term with 70 % approval or more."
+      }
+    },
+    {
+      "orden": 4,
+      "id_juego": "cuadratura_del_circulo",
+      "api_name": "ACH_CUADRATURA_DEL_CIRCULO",
+      "oculto": false,
+      "es": {
+        "nombre": "La cuadratura del círculo",
+        "descripcion": "Termina con la caja sobre 70 y la aprobación sobre 60 %."
+      },
+      "en": {
+        "nombre": "Squaring the circle",
+        "descripcion": "Finish with the treasury above 70 and approval above 60 %."
+      }
+    },
+    {
+      "orden": 5,
+      "id_juego": "palabra_de_honor",
+      "api_name": "ACH_PALABRA_DE_HONOR",
+      "oculto": false,
+      "es": {
+        "nombre": "Palabra de honor",
+        "descripcion": "Cumple todas tus promesas, con 6 o más."
+      },
+      "en": {
+        "nombre": "Word of honor",
+        "descripcion": "Keep all your promises, with 6 or more."
+      }
+    },
+    {
+      "orden": 6,
+      "id_juego": "chile_en_obra",
+      "api_name": "ACH_CHILE_EN_OBRA",
+      "oculto": false,
+      "es": {
+        "nombre": "Chile en obra",
+        "descripcion": "Termina un mandato con 30 obras terminadas."
+      },
+      "en": {
+        "nombre": "Chile under construction",
+        "descripcion": "Finish a term with 30 public works completed."
+      }
+    },
+    {
+      "orden": 7,
+      "id_juego": "red_de_metro",
+      "api_name": "ACH_RED_DE_METRO",
+      "oculto": false,
+      "es": {
+        "nombre": "Red de Metro",
+        "descripcion": "Crea 2 líneas de Metro."
+      },
+      "en": {
+        "nombre": "Metro network",
+        "descripcion": "Create 2 Metro lines."
+      }
+    },
+    {
+      "orden": 8,
+      "id_juego": "fabrica_de_leyes",
+      "api_name": "ACH_FABRICA_DE_LEYES",
+      "oculto": false,
+      "es": {
+        "nombre": "Fábrica de leyes",
+        "descripcion": "Aprueba 200 leyes en un solo periodo."
+      },
+      "en": {
+        "nombre": "Law factory",
+        "descripcion": "Pass 200 laws in a single term."
+      }
+    },
+    {
+      "orden": 9,
+      "id_juego": "congreso_a_tus_pies",
+      "api_name": "ACH_CONGRESO_A_TUS_PIES",
+      "oculto": false,
+      "es": {
+        "nombre": "Congreso a tus pies",
+        "descripcion": "Aprueba 40 leyes o más sin un solo rechazo."
+      },
+      "en": {
+        "nombre": "Congress at your feet",
+        "descripcion": "Pass 40 laws or more without a single rejection."
+      }
+    },
+    {
+      "orden": 10,
+      "id_juego": "holding_estatal",
+      "api_name": "ACH_HOLDING_ESTATAL",
+      "oculto": false,
+      "es": {
+        "nombre": "Holding estatal",
+        "descripcion": "Crea 5 empresas del Estado."
+      },
+      "en": {
+        "nombre": "State holding",
+        "descripcion": "Create 5 state companies."
+      }
+    },
+    {
+      "orden": 11,
+      "id_juego": "capitan_de_tormentas",
+      "api_name": "ACH_CAPITAN_DE_TORMENTAS",
+      "oculto": false,
+      "es": {
+        "nombre": "Capitán de tormentas",
+        "descripcion": "Termina un mandato después de 24 emergencias o más."
+      },
+      "en": {
+        "nombre": "Storm captain",
+        "descripcion": "Finish a term after 24 emergencies or more."
+      }
+    },
+    {
+      "orden": 12,
+      "id_juego": "coalicion_de_hierro",
+      "api_name": "ACH_COALICION_DE_HIERRO",
+      "oculto": false,
+      "es": {
+        "nombre": "Coalición de hierro",
+        "descripcion": "Termina sin rupturas y con la cohesión sobre 80."
+      },
+      "en": {
+        "nombre": "Iron coalition",
+        "descripcion": "Finish with no ruptures and cohesion above 80."
+      }
+    },
+    {
+      "orden": 13,
+      "id_juego": "gabinete_leal",
+      "api_name": "ACH_GABINETE_LEAL",
+      "oculto": false,
+      "es": {
+        "nombre": "Gabinete leal",
+        "descripcion": "Termina sin portazos ni renuncias y con 5 escándalos o menos."
+      },
+      "en": {
+        "nombre": "Loyal cabinet",
+        "descripcion": "Finish with no slammed doors or resignations and 5 scandals or fewer."
+      }
+    },
+    {
+      "orden": 14,
+      "id_juego": "bastion",
+      "api_name": "ACH_BASTION",
+      "oculto": false,
+      "es": {
+        "nombre": "Bastión",
+        "descripcion": "Deja una región con 85 % de aprobación o más."
+      },
+      "en": {
+        "nombre": "Stronghold",
+        "descripcion": "Leave a region with 85 % approval or more."
+      }
+    },
+    {
+      "orden": 15,
+      "id_juego": "de_arica_a_magallanes",
+      "api_name": "ACH_DE_ARICA_A_MAGALLANES",
+      "oculto": false,
+      "es": {
+        "nombre": "De Arica a Magallanes",
+        "descripcion": "Termina con todas las regiones sobre 50 %."
+      },
+      "en": {
+        "nombre": "From Arica to Magallanes",
+        "descripcion": "Finish with every region above 50 %."
+      }
+    },
+    {
+      "orden": 16,
+      "id_juego": "contra_todo_pronostico",
+      "api_name": "ACH_CONTRA_TODO_PRONOSTICO",
+      "oculto": false,
+      "es": {
+        "nombre": "Contra todo pronóstico",
+        "descripcion": "Completa un mandato en dificultad difícil."
+      },
+      "en": {
+        "nombre": "Against all odds",
+        "descripcion": "Complete a term on hard difficulty."
+      }
+    },
+    {
+      "orden": 17,
+      "id_juego": "para_los_libros",
+      "api_name": "ACH_PARA_LOS_LIBROS",
+      "oculto": false,
+      "es": {
+        "nombre": "Para los libros",
+        "descripcion": "Deja un gobierno en el tramo «Gobierno recordado»."
+      },
+      "en": {
+        "nombre": "For the history books",
+        "descripcion": "Leave a government in the “Remembered government” tier."
+      }
+    },
+    {
+      "orden": 18,
+      "id_juego": "coleccionista",
+      "api_name": "ACH_COLECCIONISTA",
+      "oculto": false,
+      "es": {
+        "nombre": "Coleccionista de finales",
+        "descripcion": "Descubre 5 finales distintos."
+      },
+      "en": {
+        "nombre": "Collector of endings",
+        "descripcion": "Discover 5 different endings."
+      }
+    },
+    {
+      "orden": 19,
+      "id_juego": "archivo_presidencial",
+      "api_name": "ACH_ARCHIVO_PRESIDENCIAL",
+      "oculto": false,
+      "es": {
+        "nombre": "Archivo presidencial",
+        "descripcion": "Descubre 12 finales distintos."
+      },
+      "en": {
+        "nombre": "Presidential archive",
+        "descripcion": "Discover 12 different endings."
+      }
+    },
+    {
+      "orden": 20,
+      "id_juego": "oficio_de_gobernar",
+      "api_name": "ACH_OFICIO_DE_GOBERNAR",
+      "oculto": false,
+      "es": {
+        "nombre": "Oficio de gobernar",
+        "descripcion": "Completa 3 mandatos, sumando todas tus partidas."
+      },
+      "en": {
+        "nombre": "The craft of governing",
+        "descripcion": "Complete 3 terms, across all your games."
+      }
+    },
+    {
+      "orden": 21,
+      "id_juego": "estadista_de_carrera",
+      "api_name": "ACH_ESTADISTA_DE_CARRERA",
+      "oculto": false,
+      "es": {
+        "nombre": "Estadista de carrera",
+        "descripcion": "Suma 9.000 puntos de legado en una carrera."
+      },
+      "en": {
+        "nombre": "Career statesman",
+        "descripcion": "Earn 9,000 legacy points in one career."
+      }
+    },
+    {
+      "orden": 22,
+      "id_juego": "las_reglas_del_juego",
+      "api_name": "ACH_LAS_REGLAS_DEL_JUEGO",
+      "oculto": true,
+      "es": {
+        "nombre": "Las reglas del juego",
+        "descripcion": "Aprobaste la reforma de reelección."
+      },
+      "en": {
+        "nombre": "The rules of the game",
+        "descripcion": "You passed the re-election reform."
+      }
+    },
+    {
+      "orden": 23,
+      "id_juego": "al_filo",
+      "api_name": "ACH_AL_FILO",
+      "oculto": true,
+      "es": {
+        "nombre": "Al filo",
+        "descripcion": "Llegaste al final del mandato con 30 % o menos."
+      },
+      "en": {
+        "nombre": "On the edge",
+        "descripcion": "You reached the end of your term with 30 % or less."
+      }
+    },
+    {
+      "orden": 24,
+      "id_juego": "cria_cuervos",
+      "api_name": "ACH_CRIA_CUERVOS",
+      "oculto": true,
+      "es": {
+        "nombre": "Cría cuervos",
+        "descripcion": "Dos personas de tu equipo te dieron la espalda en un gobierno."
+      },
+      "en": {
+        "nombre": "Raise crows",
+        "descripcion": "Two people on your team turned their back on you in one government."
+      }
+    },
+    {
+      "orden": 25,
+      "id_juego": "una_decada",
+      "api_name": "ACH_UNA_DECADA",
+      "oculto": true,
+      "es": {
+        "nombre": "Una década",
+        "descripcion": "Completaste un segundo mandato seguido."
+      },
+      "en": {
+        "nombre": "A decade",
+        "descripcion": "You completed a second consecutive term."
+      }
+    },
+    {
+      "orden": 26,
+      "id_juego": "el_regreso",
+      "api_name": "ACH_EL_REGRESO",
+      "oculto": true,
+      "es": {
+        "nombre": "El regreso",
+        "descripcion": "Terminaste un mandato después de una caída o una derrota."
+      },
+      "en": {
+        "nombre": "The comeback",
+        "descripcion": "You finished a term after a fall or a defeat."
+      }
+    },
+    {
+      "orden": 27,
+      "id_juego": "record_de_brevedad",
+      "api_name": "ACH_RECORD_DE_BREVEDAD",
+      "oculto": true,
+      "es": {
+        "nombre": "Récord de brevedad",
+        "descripcion": "Tu gobierno cayó antes de cumplir un año."
+      },
+      "en": {
+        "nombre": "Brevity record",
+        "descripcion": "Your government fell before completing a year."
+      }
+    },
+    {
+      "orden": 28,
+      "id_juego": "por_un_pelo",
+      "api_name": "ACH_POR_UN_PELO",
+      "oculto": true,
+      "es": {
+        "nombre": "Por un pelo",
+        "descripcion": "Perdiste una elección por menos de 1 punto."
+      },
+      "en": {
+        "nombre": "By a hair",
+        "descripcion": "You lost an election by less than 1 point."
+      }
+    }
+  ]
+}
