@@ -124,7 +124,7 @@ static func figuras(p_motor: MotorTurno) -> Control:
 		var f: Dictionary = cfg.get(String(id), {})
 		if f.is_empty():
 			continue
-		var et := Tema.etiqueta("%s · %s · vínculo %s" % [String(f["nombre"]), String(f["papel"]), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE)
+		var et := Tema.etiqueta(Idioma.t("%s · %s · vínculo %s") % [String(f["nombre"]), String(f["papel"]), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		filas.add_child(FichaPersonaje.con_figura("entorno:" + String(id), et, 1))  # r7: con su cara
 	col.add_child(FilasUI.tarjeta(filas))

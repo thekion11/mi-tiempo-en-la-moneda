@@ -42,5 +42,5 @@ static func responder(capa: Control, m: MotorTurno, id: String, tono: String, al
 static func yo(m: MotorTurno, texto: String) -> Dictionary:
 	## Línea dicha por el jugador (su cara sale de su nombre, como en la cadena nacional).
 	var n := Animo.nombre_jugador()
-	return {"quien": n if n != "" else "Tú", "id": "jugador", "rol": "presidente" if m.estado.etapa == "gobierno" else "",
-		"cargo": "Presidencia de la República", "texto": texto}
+	return {"quien": n if n != "" else Idioma.t("Tú"), "id": "jugador", "rol": "presidente" if m.estado.etapa == "gobierno" else "",
+		"cargo": Idioma.t("Presidencia de la República"), "texto": texto}

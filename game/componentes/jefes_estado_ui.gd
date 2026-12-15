@@ -17,26 +17,26 @@ static func crear(motor: MotorTurno) -> Control:
 	col.name = "JefesEstado"
 	var au := motor.mod.autoridades
 	var c := au.cifras()
-	col.add_child(Tema.etiqueta("EL ESTADO DE CHILE EN CIFRAS", 10, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("EL ESTADO DE CHILE EN CIFRAS"), 10, Tema.ORO, true))
 	for t in lineas_cifras(c):
 		var l := Tema.etiqueta(t, 12, Tema.TEXTO)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(l)
 	var jefes := au.vista()
 	if not jefes.is_empty():
-		col.add_child(Tema.etiqueta("QUIÉN ENCABEZA CADA INSTITUCIÓN", 10, Tema.ORO, true))
+		col.add_child(Tema.etiqueta(Idioma.t("QUIÉN ENCABEZA CADA INSTITUCIÓN"), 10, Tema.ORO, true))
 		for j in jefes:
 			col.add_child(_fila(j))
-	col.add_child(FilasUI.nota("Cifras: BCN, Servel, Ley 20.990 y Ley 20.840 (consulta 15-dic-2026). Jefes de institución: personajes ficticios"))
+	col.add_child(FilasUI.nota(Idioma.t("Cifras: BCN, Servel, Ley 20.990 y Ley 20.840 (consulta 15-dic-2026). Jefes de institución: personajes ficticios")))
 	return col
 
 
 static func lineas_cifras(c: Dictionary) -> PackedStringArray:
 	## Tres líneas con las cifras de AutoridadesEstado.cifras().
 	return PackedStringArray([
-		"%d regiones · %d provincias · %d comunas · %d municipios" % [int(c["regiones"]), int(c["provincias"]), int(c["comunas"]), int(c["municipios"])],
-		"%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales" % [int(c["gobernadores"]), int(c["delegados"]), int(c["delegados_provinciales"])],
-		"Congreso: %d diputados en %d distritos y %d senadores en %d circunscripciones" % [int(c["diputados"]), int(c["distritos"]), int(c["senadores"]), int(c["circunscripciones"])]])
+		Idioma.t("%d regiones · %d provincias · %d comunas · %d municipios") % [int(c["regiones"]), int(c["provincias"]), int(c["comunas"]), int(c["municipios"])],
+		Idioma.t("%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales") % [int(c["gobernadores"]), int(c["delegados"]), int(c["delegados_provinciales"])],
+		Idioma.t("Congreso: %d diputados en %d distritos y %d senadores en %d circunscripciones") % [int(c["diputados"]), int(c["distritos"]), int(c["senadores"]), int(c["circunscripciones"])]])
 
 
 static func _fila(j: Dictionary) -> Control:
@@ -61,9 +61,9 @@ static func _fila(j: Dictionary) -> Control:
 	lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.add_child(lr)
 	var animo := String(j["animo"])
-	t.add_child(Tema.etiqueta("%s · relación %d de 100" % [String(ANIMOS.get(animo, animo)), roundi(float(j["relacion"]))], 11,
+	t.add_child(Tema.etiqueta(Idioma.t("%s · relación %d de 100") % [Idioma.t(String(ANIMOS.get(animo, animo))), roundi(float(j["relacion"]))], 11,
 		Tema.bien() if animo == "contento" else (Tema.mal() if animo in ["molesto", "preocupado"] else Tema.TEXTO_SUAVE)))
-	t.add_child(Tema.etiqueta("Competencia %d · lealtad %d · %s" % [roundi(float(j["competencia"])), roundi(float(j["lealtad"])), String(RASGOS.get(j["rasgo"], j["rasgo"]))], 11, Tema.TEXTO_SUAVE))
+	t.add_child(Tema.etiqueta(Idioma.t("Competencia %d · lealtad %d · %s") % [roundi(float(j["competencia"])), roundi(float(j["lealtad"])), Idioma.t(String(RASGOS.get(j["rasgo"], j["rasgo"])))], 11, Tema.TEXTO_SUAVE))
 	if String(j["linea"]) != "":
 		var ll := Tema.etiqueta("«%s»" % String(j["linea"]), 11, Tema.TEXTO)
 		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

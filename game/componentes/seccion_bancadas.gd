@@ -17,19 +17,19 @@ static func crear(motor: MotorTurno, cambio: Callable) -> Control:
 		return null
 	var col := FilasUI.col(8)
 	col.name = "SeccionBancadas"
-	col.add_child(Tema.etiqueta("BANCADAS DEL CONGRESO", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Cada bancada vota según su línea, lo que pide y lo que recuerda de ti. Antes de una votación puedes negociar con su jefatura.", 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("BANCADAS DEL CONGRESO"), 10, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Cada bancada vota según su línea, lo que pide y lo que recuerda de ti. Antes de una votación puedes negociar con su jefatura."), 12, Tema.TEXTO_SUAVE))
 	col.add_child(_caras(motor))
 	var lista := bc.negociables()
 	if lista.is_empty():
-		col.add_child(Tema.etiqueta("No hay proyectos por votar: cuando presentes uno podrás negociar sus votos aquí.", 12, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta(Idioma.t("No hay proyectos por votar: cuando presentes uno podrás negociar sus votos aquí."), 12, Tema.TEXTO_SUAVE))
 	for x in lista:
 		col.add_child(_proyecto(motor, x, cambio))
 	var prom := bc.promesas()
 	if not prom.is_empty():
-		col.add_child(Tema.etiqueta("Obras prometidas: %s" % ", ".join(prom.map(func(p: Dictionary) -> String:
-			return "%s en %s (vence en %d sem.)" % [String(motor.coalicion.partidos[p["b"]]["sigla"]), Bancadas.nombre_region(motor, String(p["region"])), maxi(0, int(p["vence"]) - motor.eventos.semana_abs())])), 11, Tema.ORO, false, 600))
-	col.add_child(FilasUI.nota("Partidos y jefaturas de bancada ficticios; votos, cargos y costos ilustrativos."))
+		col.add_child(Tema.etiqueta(Idioma.t("Obras prometidas: %s") % ", ".join(prom.map(func(p: Dictionary) -> String:
+			return Idioma.t("%s en %s (vence en %d sem.)") % [String(motor.coalicion.partidos[p["b"]]["sigla"]), Bancadas.nombre_region(motor, String(p["region"])), maxi(0, int(p["vence"]) - motor.eventos.semana_abs())])), 11, Tema.ORO, false, 600))
+	col.add_child(FilasUI.nota(Idioma.t("Partidos y jefaturas de bancada ficticios; votos, cargos y costos ilustrativos.")))
 	return FilasUI.tarjeta(col, Tema.PANEL)
 
 
@@ -41,7 +41,7 @@ static func _caras(motor: MotorTurno) -> Control:
 	flujo.add_theme_constant_override("v_separation", 6)
 	var cam := motor.legal.composicion(motor.estado, true)
 	var sen := motor.legal.composicion(motor.estado, false)
-	flujo.add_child(_chip(Elenco.de("congreso")["nombre"], "", "congreso", "TU BANCADA", "%d dip. · %d sen." % [int(cam["propios"]), int(sen["propios"])], Tema.ORO))
+	flujo.add_child(_chip(Elenco.de("congreso")["nombre"], "", "congreso", Idioma.t("TU BANCADA"), Idioma.t("%d dip. · %d sen.") % [int(cam["propios"]), int(sen["propios"])], Tema.ORO))
 	var bs := motor.mod.bancadas.lista()
 	var dip := motor.mod.bancadas.asientos_de(bs, true, int(cam["total"]) - int(cam["propios"]))  # los mismos escaños de la proyección
 	var sena := motor.mod.bancadas.asientos_de(bs, false, int(sen["total"]) - int(sen["propios"]))
@@ -49,7 +49,7 @@ static func _caras(motor: MotorTurno) -> Control:
 		var b: Dictionary = bs[i]
 		var mem := motor.mod.bancadas.memoria(String(b["id"]))
 		var color := Tema.mal() if int(mem["rotas"]) > 0 or float(b["rencor"]) > 0.0 else (Tema.bien() if bool(b["aliado"]) else Tema.TEXTO_SUAVE)
-		flujo.add_child(_chip(String(b["lider"].get("nombre", "")), String(b["lider"].get("id", "")), "", String(b["sigla"]), "%d dip. · %d sen." % [dip[i], sena[i]], color))
+		flujo.add_child(_chip(String(b["lider"].get("nombre", "")), String(b["lider"].get("id", "")), "", String(b["sigla"]), Idioma.t("%d dip. · %d sen.") % [dip[i], sena[i]], color))
 	return flujo
 
 
@@ -93,13 +93,13 @@ static func _proyecto(motor: MotorTurno, x: Dictionary, cambio: Callable) -> Con
 	var minimo := int(pr.get("minimo", 0))
 	var ok := si >= minimo
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
-	v.add_child(Tema.etiqueta("%s: %d votos esperados de %d necesarios · %s" % [String(nombres["camara" if camara else "senado"]), si, minimo,
-		("sobran %d" % (si - minimo)) if ok else ("faltan %d" % (minimo - si))], 12, Tema.bien() if ok else Tema.mal(), false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t("%s: %d votos esperados de %d necesarios · %s") % [String(nombres["camara" if camara else "senado"]), si, minimo,
+		(Idioma.t("sobran %d") % (si - minimo)) if ok else (Idioma.t("faltan %d") % (minimo - si))], 12, Tema.bien() if ok else Tema.mal(), false, 600))
 	v.add_child(FilasUI.chip_barra(100.0 * float(si) / float(maxi(1, int(pr.get("total", 1)))), Tema.bien() if ok else Tema.mal()))
 	var neg: Dictionary = bc.proyecto(cid).get("neg", {})
 	if not neg.is_empty():
-		v.add_child(Tema.etiqueta("Negociado: +%d diputados y +%d senadores · %s" % [int(neg["camara"]), int(neg["senado"]), Tema.cuantos((neg["ofertas"] as Array).size(), "oferta", "ofertas")], 11, Tema.ORO, false, 600))
-	var b := Tema.boton("Ocultar bancadas" if abierto == cid else "Ver bancadas y negociar", Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 44)
+		v.add_child(Tema.etiqueta(Idioma.t("Negociado: +%d diputados y +%d senadores · %s") % [int(neg["camara"]), int(neg["senado"]), Tema.cuantos((neg["ofertas"] as Array).size(), "oferta", "ofertas")], 11, Tema.ORO, false, 600))
+	var b := Tema.boton(Idioma.t("Ocultar bancadas") if abierto == cid else Idioma.t("Ver bancadas y negociar"), Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 44)
 	b.name = "NegociarProyecto"
 	b.pressed.connect(func() -> void:
 		abierto = "" if abierto == cid else cid
@@ -111,7 +111,7 @@ static func _proyecto(motor: MotorTurno, x: Dictionary, cambio: Callable) -> Con
 		for f in filas.slice(0, FILAS_MAX):
 			v.add_child(_fila_bancada(motor, cid, f, cambio))
 		if filas.is_empty():
-			v.add_child(Tema.etiqueta("Todas las bancadas que podían sumarse ya votan contigo.", 11, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.etiqueta(Idioma.t("Todas las bancadas que podían sumarse ya votan contigo."), 11, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(v, Tema.OCEANO.lightened(0.06), Tema.ORO if abierto == cid else Color(0, 0, 0, 0))
 
 
@@ -135,10 +135,10 @@ static func _fila_bancada(motor: MotorTurno, cid: String, f: Dictionary, cambio:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(Tema.etiqueta("%s · %s" % [String(p["sigla"]), String(l.get("nombre", ""))], 12, Tema.TEXTO, false, 600))
 	var mem := motor.mod.bancadas.memoria(bid)
-	var extra := " · recuerda una promesa rota" if int(mem["rotas"]) > 0 else (" · negociado +%d" % int(f["neg"]) if int(f["neg"]) > 0 else "")
-	v.add_child(Tema.etiqueta("%d de %d a favor%s" % [int(f["si"]), int(f["escanos"]), extra], 11, Tema.mal() if int(mem["rotas"]) > 0 else Tema.TEXTO_SUAVE))
+	var extra := Idioma.t(" · recuerda una promesa rota") if int(mem["rotas"]) > 0 else (Idioma.t(" · negociado +%d") % int(f["neg"]) if int(f["neg"]) > 0 else "")
+	v.add_child(Tema.etiqueta(Idioma.t("%d de %d a favor%s") % [int(f["si"]), int(f["escanos"]), extra], 11, Tema.mal() if int(mem["rotas"]) > 0 else Tema.TEXTO_SUAVE))
 	h.add_child(v)
-	var b := Tema.boton("Negociar", Tema.ROJO, Tema.TEXTO, 13, 44)
+	var b := Tema.boton(Idioma.t("Negociar"), Tema.ROJO, Tema.TEXTO, 13, 44)
 	b.name = "Negociar"
 	b.disabled = int(f["neg"]) > 0
 	b.pressed.connect(func() -> void: charla(b, motor, cid, bid, cambio))
@@ -151,12 +151,12 @@ static func linea_jefatura(motor: MotorTurno, bid: String, cid: String) -> Strin
 	var mem := motor.mod.bancadas.memoria(bid)
 	var cat := String(motor._cartas_por_id[cid].get("categoria", ""))
 	var p: Dictionary = motor.coalicion.partidos[bid]
-	var base := "Este proyecto es justo lo que pedimos, pero los votos no salen gratis." if p["categorias_pedidas"].has(cat) else \
-		("A mi bancada este proyecto no le gusta nada. Para moverla, necesito algo concreto." if p["categorias_rechazadas"].has(cat) else "Mi bancada todavía no decide. ¿Qué nos ofrece?")
+	var base := Idioma.t("Este proyecto es justo lo que pedimos, pero los votos no salen gratis.") if p["categorias_pedidas"].has(cat) else \
+		(Idioma.t("A mi bancada este proyecto no le gusta nada. Para moverla, necesito algo concreto.") if p["categorias_rechazadas"].has(cat) else Idioma.t("Mi bancada todavía no decide. ¿Qué nos ofrece?"))
 	if int(mem["rotas"]) > 0:
-		base = "La última vez nos prometió una obra y no cumplió. " + base
+		base = Idioma.t("La última vez nos prometió una obra y no cumplió. ") + base
 	elif int(mem["ap"]) > 1:
-		base += " Ya le hemos ayudado antes: esta vez sale más caro."
+		base += Idioma.t(" Ya le hemos ayudado antes: esta vez sale más caro.")
 	return base
 
 
@@ -167,7 +167,7 @@ static func charla(desde: Node, motor: MotorTurno, cid: String, bid: String, cam
 	var l: Dictionary = p.get("lider", {})
 	var quien := String(l.get("nombre", ""))
 	var mem := bc.memoria(bid)
-	var linea := {"quien": quien, "id": String(l.get("id", "")), "rol": "", "cargo": "Jefatura de bancada · %s" % String(p["sigla"]),
+	var linea := {"quien": quien, "id": String(l.get("id", "")), "rol": "", "cargo": Idioma.t("Jefatura de bancada · %s") % String(p["sigla"]),
 		"texto": linea_jefatura(motor, bid, cid), "emocion": "molesto" if int(mem["rotas"]) > 0 else "neutral"}
 	var ops: Array = []
 	for o in bc.cfg()["ofertas"]:
@@ -175,24 +175,24 @@ static func charla(desde: Node, motor: MotorTurno, cid: String, bid: String, cam
 		var v := bc.verificar(cid, bid, oid)
 		var g := bc.ganancia(cid, bid, oid)
 		var cs := bc.costos(oid, bid)
-		var detalle := ("+%d diputados y +%d senadores · %s" % [g[0], g[1], _costo_texto(cs, o)]) if bool(v["ok"]) else Razones.texto(v)
+		var detalle := (Idioma.t("+%d diputados y +%d senadores · %s") % [g[0], g[1], _costo_texto(cs, o)]) if bool(v["ok"]) else Razones.texto(v)
 		ops.append({"texto": String(o["titulo"]), "detalle": detalle, "accion": func() -> void:
 			var r := bc.negociar(cid, bid, oid)
-			cambio.call(("%s acepta: ganas %d diputados y %d senadores." % [String(p["sigla"]), int(r["ganancia"][0]), int(r["ganancia"][1])]) if bool(r["ok"]) else Razones.texto(r))})
-	ops.append({"texto": "Dejarlo para otra vez", "detalle": "No ofreces nada y la bancada vota como iba a votar.", "accion": func() -> void: pass})
+			cambio.call((Idioma.t("%s acepta: ganas %d diputados y %d senadores.") % [String(p["sigla"]), int(r["ganancia"][0]), int(r["ganancia"][1])]) if bool(r["ok"]) else Razones.texto(r))})
+	ops.append({"texto": Idioma.t("Dejarlo para otra vez"), "detalle": Idioma.t("No ofreces nada y la bancada vota como iba a votar."), "accion": func() -> void: pass})
 	return DialogoPersonaje.abrir(PrimeraVez.capa_de(desde), [linea], ops)
 
 
 static func _costo_texto(cs: Dictionary, o: Dictionary) -> String:
 	var partes: Array[String] = []
 	if float(cs["capital"]) > 0.0:
-		partes.append("%s de capital" % Tema.dec(float(cs["capital"])))
+		partes.append(Idioma.t("%s de capital") % Tema.dec(float(cs["capital"])))
 	if float(cs["cohesion"]) > 0.0:
-		partes.append("%s de cohesión" % Tema.dec(float(cs["cohesion"])))
+		partes.append(Idioma.t("%s de cohesión") % Tema.dec(float(cs["cohesion"])))
 	if float(cs["aprobacion"]) > 0.0:
-		partes.append("%s de aprobación" % Tema.dec(float(cs["aprobacion"])))
+		partes.append(Idioma.t("%s de aprobación") % Tema.dec(float(cs["aprobacion"])))
 	if float(cs["fiscal"]) > 0.0:
-		partes.append("%s de caja en %d semanas" % [Tema.dec(float(cs["fiscal"])), int(o.get("semanas", 0))])
+		partes.append(Idioma.t("%s de caja en %d semanas") % [Tema.dec(float(cs["fiscal"])), int(o.get("semanas", 0))])
 	if o.has("recorte"):
-		partes.append("el proyecto rinde %s menos" % Tema.pct(float(o["recorte"]) * 100.0))
-	return "cuesta " + (", ".join(partes) if not partes.is_empty() else "nada")
+		partes.append(Idioma.t("el proyecto rinde %s menos") % Tema.pct(float(o["recorte"]) * 100.0))
+	return Idioma.t("cuesta ") + (", ".join(partes) if not partes.is_empty() else Idioma.t("nada"))

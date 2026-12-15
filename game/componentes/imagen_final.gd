@@ -40,20 +40,20 @@ static func contenido(motor: MotorTurno, datos: Dictionary) -> Dictionary:
 	var leyes := Desenlaces.leyes_del_periodo(motor).size()
 	var lista: Array = cfg["titulares"][categoria(est.etapa, aprob, cfg)]
 	var huella := est.calcular_huella()
-	var titular := String(lista[DesafioSemanal.fnv32(huella) % lista.size()]).format({"region_mejor": String(nombres.get(mejor, mejor)),
+	var titular := Idioma.t(String(lista[DesafioSemanal.fnv32(huella) % lista.size()])).format({"region_mejor": String(nombres.get(mejor, mejor)),
 		"region_peor": String(nombres.get(peor, peor)), "aprobacion": Tema.pct(aprob), "leyes": str(leyes), "obras": str(est.obras_terminadas.size())})
 	var epi := motor.mandato.epilogo()
 	var total := est.promesas_campana.size()
-	var c := {"diario": String(cfg["diario"]), "titular": titular, "final": String(TITULOS.get(est.etapa, "Fin de partida")),
-		"epilogo": String(epi.get("titulo", "")), "valores": valores, "nombres": nombres, "mejor": mejor, "peor": peor,
-		"cifras": [[Tema.pct(aprob), "aprobación final"], [Tema.miles(int(r.get("puntaje", 0))), "puntaje del legado"],
-			[str(leyes), "leyes aprobadas"], [str(est.obras_terminadas.size()), "obras terminadas"],
-			["%d de %d" % [total - est.promesas_pendientes().size(), total], "promesas cumplidas"], [str(int(r.get("turnos", est.turno_actual))), "semanas de gobierno"]],
+	var c := {"diario": String(cfg["diario"]), "titular": titular, "final": Idioma.t(String(TITULOS.get(est.etapa, "Fin de partida"))),
+		"epilogo": Idioma.t(String(epi.get("titulo", ""))), "valores": valores, "nombres": nombres, "mejor": mejor, "peor": peor,
+		"cifras": [[Tema.pct(aprob), Idioma.t("aprobación final")], [Tema.miles(int(r.get("puntaje", 0))), Idioma.t("puntaje del legado")],
+			[str(leyes), Idioma.t("leyes aprobadas")], [str(est.obras_terminadas.size()), Idioma.t("obras terminadas")],
+			[Idioma.t("%d de %d") % [total - est.promesas_pendientes().size(), total], Idioma.t("promesas cumplidas")], [str(int(r.get("turnos", est.turno_actual))), Idioma.t("semanas de gobierno")]],
 		"desafio": ""}
 	if est.partido.get("desafio") is Dictionary:
 		var d: Dictionary = est.partido["desafio"]
 		var mod := DesafioSemanal.modificador(datos["leyes"], String(d["modificador"]))
-		c["desafio"] = "Desafío de la semana %s · %s · código %s" % [String(d["semana"]), String(mod.get("nombre", d["modificador"])),
+		c["desafio"] = Idioma.t("Desafío de la semana %s · %s · código %s") % [String(d["semana"]), String(mod.get("nombre", d["modificador"])),
 			DesafioSemanal.verificador(String(d["semana"]), int(r.get("puntaje", 0)), huella.substr(0, 16))]
 	return c
 
@@ -79,8 +79,8 @@ static func armar(c: Dictionary) -> Control:
 	mapa.draw.connect(func() -> void: _dibujar(mapa, c))
 	raiz.add_child(mapa)
 	var tit := Tema.fuente_titulo()
-	raiz.add_child(_texto("MIS AÑOS EN LA MONEDA", 52, Tema.ORO, tit, Vector2(48, 34), 984))
-	raiz.add_child(_texto("SIMULADOR POLÍTICO POR TURNOS · CHILE", 20, Tema.TEXTO_SUAVE, tit, Vector2(50, 102), 900))
+	raiz.add_child(_texto(Idioma.t("MIS AÑOS EN LA MONEDA"), 52, Tema.ORO, tit, Vector2(48, 34), 984))
+	raiz.add_child(_texto(Idioma.t("SIMULADOR POLÍTICO POR TURNOS · CHILE"), 20, Tema.TEXTO_SUAVE, tit, Vector2(50, 102), 900))
 	var col := VBoxContainer.new()  # columna derecha: el diario, el final y las cifras
 	col.position = Vector2(470, 176)
 	col.size = Vector2(566, 1040)
@@ -101,7 +101,7 @@ static func armar(c: Dictionary) -> Control:
 	regla.color = Tema.TINTA
 	regla.custom_minimum_size = Vector2(0, 3)
 	dv.add_child(regla)
-	dv.add_child(_texto(String(c["titular"]).to_upper(), 46, Tema.TINTA, TitularDiario.fuente_titular(), Vector2.ZERO, 0))
+	dv.add_child(_texto(Idioma.t(String(c["titular"])).to_upper(), 46, Tema.TINTA, TitularDiario.fuente_titular(), Vector2.ZERO, 0))
 	var baj := String(c["final"]) + ((": " + String(c["epilogo"])) if String(c["epilogo"]) != "" else "")
 	dv.add_child(_texto(baj, 24, Tema.ROJO, TitularDiario.fuente_bajada(), Vector2.ZERO, 0))
 	col.add_child(diario)
@@ -120,12 +120,12 @@ static func armar(c: Dictionary) -> Control:
 	var nombres: Dictionary = c["nombres"]
 	var valores: Dictionary = c["valores"]
 	if String(c["mejor"]) != "":
-		var reg := "Donde más te quieren: %s (%s)\nDonde menos: %s (%s)" % [String(nombres.get(c["mejor"], c["mejor"])), Tema.pct(float(valores[c["mejor"]])),
+		var reg := Idioma.t("Donde más te quieren: %s (%s)\nDonde menos: %s (%s)") % [String(nombres.get(c["mejor"], c["mejor"])), Tema.pct(float(valores[c["mejor"]])),
 			String(nombres.get(c["peor"], c["peor"])), Tema.pct(float(valores[c["peor"]]))]
 		col.add_child(_texto(reg, 24, Tema.TEXTO, Tema.fuente_texto(500), Vector2.ZERO, 0))
 	if String(c["desafio"]) != "":
 		col.add_child(_texto(String(c["desafio"]), 22, Tema.CREMA, tit, Vector2.ZERO, 0))
-	raiz.add_child(_texto("Obra de ficción satírica: diario, titular y personajes ficticios; cifras ilustrativas de una partida.", 18, Tema.TEXTO_SUAVE, Tema.fuente_texto(400), Vector2(48, 1262), 984))
+	raiz.add_child(_texto(Idioma.t("Obra de ficción satírica: diario, titular y personajes ficticios; cifras ilustrativas de una partida."), 18, Tema.TEXTO_SUAVE, Tema.fuente_texto(400), Vector2(48, 1262), 984))
 	raiz.add_child(_texto(ReporteFallo.URL_ITCH.trim_prefix("https://"), 20, Tema.ORO, tit, Vector2(48, 1296), 984))
 	return raiz
 
@@ -176,7 +176,7 @@ static func _dibujar(ci: Control, c: Dictionary) -> void:
 	for k in range(60):
 		ci.draw_rect(Rect2(60 + k * 6, y, 6, 14), Tema.color_aprobacion(30.0 + 30.0 * float(k) / 59.0))
 	var f := Tema.fuente_texto(500)
-	ci.draw_string(f, Vector2(60, y - 8), "Aprobación por región", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Tema.TEXTO_SUAVE)
+	ci.draw_string(f, Vector2(60, y - 8), Idioma.t("Aprobación por región"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Tema.TEXTO_SUAVE)
 	ci.draw_string(f, Vector2(60, y + 34), "30 %", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Tema.TEXTO_SUAVE)
 	ci.draw_string(f, Vector2(340, y + 34), "60 %", HORIZONTAL_ALIGNMENT_RIGHT, 80, 16, Tema.TEXTO_SUAVE)
 
@@ -224,24 +224,24 @@ static func guardar(img: Image, avisar: Callable) -> void:
 	var nombre := nombre_archivo()
 	if OS.has_feature("web"):
 		JavaScriptBridge.download_buffer(img.save_png_to_buffer(), nombre, "image/png")
-		avisar.call("Imagen descargada: búscala en las descargas del navegador.")
+		avisar.call(Idioma.t("Imagen descargada: búscala en las descargas del navegador."))
 		return
 	if OS.has_feature("pc") and DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
-		DisplayServer.file_dialog_show("Guardar imagen", OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), nombre, false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE,
-			PackedStringArray(["*.png ; Imagen PNG"]), func(ok: bool, rutas: PackedStringArray, _filtro: int) -> void:
+		DisplayServer.file_dialog_show(Idioma.t("Guardar imagen"), OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), nombre, false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE,
+			PackedStringArray([Idioma.t("*.png ; Imagen PNG")]), func(ok: bool, rutas: PackedStringArray, _filtro: int) -> void:
 				if ok and not rutas.is_empty():
 					var r := rutas[0] if rutas[0].ends_with(".png") else rutas[0] + ".png"
-					avisar.call("Imagen guardada." if img.save_png(r) == OK else "No se pudo guardar la imagen ahí. Prueba otra carpeta."))
+					avisar.call(Idioma.t("Imagen guardada.") if img.save_png(r) == OK else Idioma.t("No se pudo guardar la imagen ahí. Prueba otra carpeta.")))
 		return
 	var ruta := guardar_en(img, OS.get_system_dir(OS.SYSTEM_DIR_PICTURES).path_join("Mis Años en La Moneda") if OS.get_system_dir(OS.SYSTEM_DIR_PICTURES) != "" else "", nombre)
 	if ruta == "":
 		ruta = guardar_en(img, "user://imagenes", nombre)
-	avisar.call(("Imagen guardada en " + ProjectSettings.globalize_path(ruta)) if ruta != "" else "No se pudo guardar la imagen.")
+	avisar.call((Idioma.t("Imagen guardada en ") + ProjectSettings.globalize_path(ruta)) if ruta != "" else Idioma.t("No se pudo guardar la imagen."))
 
 
 static func boton(padre: Node, motor: MotorTurno, datos: Dictionary, avisar: Callable) -> Button:
 	## Botón «Guardar imagen» de la pantalla de fin: genera la imagen y la guarda.
-	var b := Tema.boton("Guardar imagen para compartir", Tema.ORO, Tema.TINTA, 14, 48)
+	var b := Tema.boton(Idioma.t("Guardar imagen para compartir"), Tema.ORO, Tema.TINTA, 14, 48)
 	b.name = "GuardarImagen"
 	b.pressed.connect(func() -> void:
 		b.disabled = true

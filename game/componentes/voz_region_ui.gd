@@ -41,7 +41,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 		col.add_child(_fila(motor, a, "congreso"))
 	var coop := float(v["cooperacion"])
 	if absf(coop) >= 0.01:
-		var txt := "Gobernación y delegación %s tus obras aquí: %s %d %% de avance por semana" % ["aceleran" if coop > 0.0 else "frenan", "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
+		var txt := Idioma.t("Gobernación y delegación %s tus obras aquí: %s %d %% de avance por semana") % [Idioma.t("aceleran") if coop > 0.0 else Idioma.t("frenan"), "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
 		col.add_child(Tema.etiqueta(txt, 11, Tema.bien() if coop > 0.0 else Tema.mal()))
 	var decl: Array = v["declaraciones"]
 	if not decl.is_empty():
@@ -51,11 +51,11 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 				continue
 			var hace := maxi(0, int(v["semana"]) - int(d["semana"]))
 			var cuando := Idioma.t("esta semana") if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
-			var l := Tema.etiqueta("«%s» — %s, %s" % [String(d["texto"]), String(d["quien"]), cuando], 11,
+			var l := Tema.etiqueta("«%s» — %s, %s" % [Idioma.t(String(d["texto"])), String(d["quien"]), cuando], 11,
 				Tema.bien() if String(d["situacion"]) == "apoyo" else (Tema.mal() if String(d["situacion"]) in ["critica", "amenaza"] else Tema.TEXTO_SUAVE))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			col.add_child(l)
-	col.add_child(FilasUI.nota("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN"))
+	col.add_child(FilasUI.nota(Idioma.t("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN")))
 
 
 static func estructura(motor: MotorTurno, region: String) -> String:
@@ -66,7 +66,7 @@ static func estructura(motor: MotorTurno, region: String) -> String:
 		return ""
 	var prov := int(r["provincias"])
 	var mun := int(motor.catalogo_leyes.get("intermedias", {}).get("alcaldias", {}).get(region, r["comunas"]))
-	var t := "Capital: %s · %s · %s · %s" % [String(r["capital"]), Tema.cuantos(prov, "provincia", "provincias"), Tema.cuantos(int(r["comunas"]), "comuna", "comunas"),
+	var t := Idioma.t("Capital: %s · %s · %s · %s") % [String(r["capital"]), Tema.cuantos(prov, "provincia", "provincias"), Tema.cuantos(int(r["comunas"]), "comuna", "comunas"),
 		Tema.cuantos(mun, "municipio", "municipios")]
 	if prov > 1:  # en la provincia de la capital ejerce el delegado regional (art. 116 CPR)
 		t += " · " + Tema.cuantos(prov - 1, "delegación provincial", "delegaciones provinciales")
@@ -79,11 +79,11 @@ static func _delegado(col: VBoxContainer, motor: MotorTurno, region: String, sel
 		return
 	var d: Dictionary = dv["delegado"]
 	var f := _fila(motor, {"id": d["id"], "nombre": d["nombre"], "rol": d["rol"], "retrato": d["retrato"], "animo": d["animo"],
-		"relacion": d["relacion"], "temperamento": "", "perfil": String(PERFILES.get(d["perfil_cargo"], "")), "pide": ""}, "asistente")
+		"relacion": d["relacion"], "temperamento": "", "perfil": Idioma.t(String(PERFILES.get(d["perfil_cargo"], ""))), "pide": ""}, "asistente")
 	f.name = "Delegado_" + String(d["id"])
 	col.add_child(f)
 	var q := float(d["calidad"])
-	col.add_child(Tema.etiqueta("Su gestión %s la aprobación y las obras de la región" % ("ayuda a" if q > 0.05 else ("resta a" if q < -0.05 else "no mueve")), 11,
+	col.add_child(Tema.etiqueta(Idioma.t("Su gestión %s la aprobación y las obras de la región") % (Idioma.t("ayuda a") if q > 0.05 else (Idioma.t("resta a") if q < -0.05 else Idioma.t("no mueve"))), 11,
 		Tema.bien() if q > 0.05 else (Tema.mal() if q < -0.05 else Tema.TEXTO_SUAVE)))
 	if String(sel["aviso"]) != "":
 		var la := Tema.etiqueta(String(sel["aviso"]), 11, Tema.ORO)
@@ -92,7 +92,7 @@ static func _delegado(col: VBoxContainer, motor: MotorTurno, region: String, sel
 	if not bool(dv["puede"]):
 		return
 	var esp := int(dv["espera"])
-	var b := Tema.boton("Cambiar delegado" if esp == 0 else "Cambio posible en %s" % Tema.cuantos(esp, "semana", "semanas"), Color("#0F3150"), Tema.TEXTO, 12, 44)
+	var b := Tema.boton(Idioma.t("Cambiar delegado") if esp == 0 else Idioma.t("Cambio posible en %s") % Tema.cuantos(esp, "semana", "semanas"), Color("#0F3150"), Tema.TEXTO, 12, 44)
 	b.name = "CambiarDelegado"
 	b.disabled = esp > 0
 	b.pressed.connect(func() -> void:
@@ -101,9 +101,9 @@ static func _delegado(col: VBoxContainer, motor: MotorTurno, region: String, sel
 	col.add_child(b)
 	if not bool(sel["cambiar"]) or esp > 0:
 		return
-	col.add_child(Tema.etiqueta("Nombrar cuesta %s de capital político. Quien sale lo recuerda." % Tema.dec(float(dv["costo"])), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Nombrar cuesta %s de capital político. Quien sale lo recuerda.") % Tema.dec(float(dv["costo"])), 11, Tema.TEXTO_SUAVE))
 	for c in dv["candidatos"]:
-		var t := "Nombrar a %s\n%s · competencia %d · lealtad %d" % [String(c["nombre"]), String(PERFILES.get(c["perfil_cargo"], "")), roundi(float(c["competencia"])), roundi(float(c["lealtad"]))]
+		var t := Idioma.t("Nombrar a %s\n%s · competencia %d · lealtad %d") % [String(c["nombre"]), Idioma.t(String(PERFILES.get(c["perfil_cargo"], ""))), roundi(float(c["competencia"])), roundi(float(c["lealtad"]))]
 		var bc := Tema.boton(t, Tema.PANEL, Tema.TEXTO, 12, 52)
 		bc.name = "Nombrar_" + String(c["id"])
 		bc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -111,7 +111,7 @@ static func _delegado(col: VBoxContainer, motor: MotorTurno, region: String, sel
 			var r := motor.mod.delegados.nombrar(region, String(c["id"]))
 			Feedback.sonar("decision")
 			sel["cambiar"] = false
-			sel["aviso"] = ("%s asume la delegación." % String(c["nombre"])) if bool(r["ok"]) else Razones.texto(r)
+			sel["aviso"] = (Idioma.t("%s asume la delegación.") % String(c["nombre"])) if bool(r["ok"]) else Razones.texto(r)
 			_armar(col, motor, region, sel))
 		col.add_child(bc)
 
@@ -143,15 +143,15 @@ static func _fila(motor: MotorTurno, a: Dictionary, rol: String) -> Control:
 	var rel := roundi(float(a["relacion"]))
 	var animo := String(a["animo"])
 	var col_animo := Tema.bien() if animo == "contento" else (Tema.mal() if animo in ["molesto", "preocupado"] else Tema.TEXTO_SUAVE)
-	t.add_child(Tema.etiqueta("%s · relación %d de 100" % [String(ANIMOS.get(animo, animo)), rel], 11, col_animo))
+	t.add_child(Tema.etiqueta(Idioma.t("%s · relación %d de 100") % [Idioma.t(String(ANIMOS.get(animo, animo))), rel], 11, col_animo))
 	var fi := FichasPersonajes.base(motor, String(a["id"]))
 	var partes := PackedStringArray()
 	if String(a.get("temperamento", "")) != "":
-		partes.append("Temperamento " + String(a["temperamento"]).to_lower())
+		partes.append(Idioma.t("Temperamento ") + Idioma.t(String(a["temperamento"])).to_lower())
 	if String(a.get("perfil", "")) != "":
 		partes.append(String(a["perfil"]))
 	if not fi.is_empty():
-		partes.append("competencia %d · lealtad %d · %s" % [roundi(float(fi["competencia"])), roundi(float(fi["lealtad"])), String(RASGOS.get(fi["rasgo"], fi["rasgo"]))])
+		partes.append(Idioma.t("competencia %d · lealtad %d · %s") % [roundi(float(fi["competencia"])), roundi(float(fi["lealtad"])), Idioma.t(String(RASGOS.get(fi["rasgo"], fi["rasgo"])))])
 	if not partes.is_empty():
 		var lx := Tema.etiqueta(" · ".join(partes), 11, Tema.TEXTO_SUAVE)
 		lx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

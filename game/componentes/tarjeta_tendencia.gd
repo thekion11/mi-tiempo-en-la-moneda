@@ -14,7 +14,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	var v := FilasUI.col(8)
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 8)
-	var sobre := Tema.etiqueta_corta("TENDENCIA DEL DÍA", 11, Tema.ORO, true)
+	var sobre := Tema.etiqueta_corta(Idioma.t("TENDENCIA DEL DÍA"), 11, Tema.ORO, true)
 	sobre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(sobre)
 	var cl := td.clase()
@@ -26,17 +26,17 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	et.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	v.add_child(et)
 	v.add_child(Tema.etiqueta(TextosTendencia.origen(t), 13, Tema.TEXTO_SUAVE))
-	v.add_child(_medidor("Ánimo de la conversación", td.sentimiento()))
+	v.add_child(_medidor(Idioma.t("Ánimo de la conversación"), td.sentimiento()))
 	var p := td.prob_viral()
-	var cifras := Tema.etiqueta("%s mil publicaciones · riesgo de volverse viral: %d %%" % [Tema.dec(float(td.volumen()), 0), roundi(100.0 * p)], 12,
+	var cifras := Tema.etiqueta(Idioma.t("%s mil publicaciones · riesgo de volverse viral: %d %%") % [Tema.dec(float(td.volumen()), 0), roundi(100.0 * p)], 12,
 			FilasUI.ROJO_TEXTO if p >= 0.5 else Tema.TEXTO, false, 600)
 	cifras.name = "RiesgoViral"
 	v.add_child(cifras)
 	v.add_child(_barra(p))
 	if cl in ["positivo", "neutro"]:
-		v.add_child(Tema.etiqueta("Tendencia a favor: no hace falta responder." if cl == "positivo" else "Hoy las redes hablan de otra cosa: no hace falta responder.", 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Tendencia a favor: no hace falta responder.") if cl == "positivo" else Idioma.t("Hoy las redes hablan de otra cosa: no hace falta responder."), 12, Tema.TEXTO_SUAVE))
 	elif td.respuesta() == "":
-		v.add_child(Tema.etiqueta("¿Cómo respondes? Se resuelve al empezar la próxima semana.", 12, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta(Idioma.t("¿Cómo respondes? Se resuelve al empezar la próxima semana."), 12, Tema.TEXTO, false, 600))
 		var g := GridContainer.new()
 		g.name = "RespuestasTendencia"
 		g.columns = 2
@@ -45,7 +45,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		for r in motor.catalogo_leyes["redes"]["tendencia"]["respuestas"]:
 			var id := String(r["id"])
 			var costo := PanelRedes.texto_efectos(r["inmediato"])
-			var b := Tema.boton("%s\nViral %d %%%s" % [TextosTendencia.respuesta(id), roundi(100.0 * td.prob_viral(id)), "" if costo == "" else " · " + costo], Tema.PANEL, Tema.TEXTO, 12, 56)
+			var b := Tema.boton(Idioma.t("%s\nViral %d %%%s") % [TextosTendencia.respuesta(id), roundi(100.0 * td.prob_viral(id)), "" if costo == "" else " · " + costo], Tema.PANEL, Tema.TEXTO, 12, 56)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.tooltip_text = TextosTendencia.respuesta_desc(id)
@@ -54,22 +54,22 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 				var res := td.responder(id)
 				Feedback.sonar("decision")
 				if al_cambiar.is_valid():
-					al_cambiar.call(Razones.texto(res) if not bool(res.get("ok", false)) else "Respondiste a %s: %s. Riesgo de volverse viral: %d %%." % [TextosTendencia.etiqueta(t), TextosTendencia.respuesta(id).to_lower(), roundi(100.0 * td.prob_viral())])
+					al_cambiar.call(Razones.texto(res) if not bool(res.get("ok", false)) else Idioma.t("Respondiste a %s: %s. Riesgo de volverse viral: %d %%.") % [TextosTendencia.etiqueta(t), TextosTendencia.respuesta(id).to_lower(), roundi(100.0 * td.prob_viral())])
 				rearmar.call())
 			g.add_child(b)
 		v.add_child(g)
 	else:
 		var r := td.respuesta()
-		var resp := Tema.etiqueta("Respondiste: %s. %s" % [TextosTendencia.respuesta(r), TextosTendencia.respuesta_desc(r)], 12, Tema.TEXTO, false, 600)
+		var resp := Tema.etiqueta(Idioma.t("Respondiste: %s. %s") % [TextosTendencia.respuesta(r), TextosTendencia.respuesta_desc(r)], 12, Tema.TEXTO, false, 600)
 		resp.name = "RespuestaDada"
 		v.add_child(resp)
 	if not cl in ["positivo", "neutro"]:
 		var ef := PanelRedes.texto_efectos(td.efectos_viral())
 		if ef != "":
-			v.add_child(Tema.etiqueta("Si se vuelve viral: %s." % ef, 12, FilasUI.ROJO_TEXTO))
+			v.add_child(Tema.etiqueta(Idioma.t("Si se vuelve viral: %s.") % ef, 12, FilasUI.ROJO_TEXTO))
 		var reac := td.reacciones()
 		if not reac.is_empty():
-			v.add_child(Tema.etiqueta_corta("QUÉ DICEN LOS PERIODISTAS", 10, Tema.ORO, true))
+			v.add_child(Tema.etiqueta_corta(Idioma.t("QUÉ DICEN LOS PERIODISTAS"), 10, Tema.ORO, true))
 			for x in reac:
 				v.add_child(_reaccion(motor, x, int(t["h"])))
 	var ant := td.anterior()
@@ -89,7 +89,7 @@ static func _medidor(titulo: String, valor: int) -> Control:
 	var t := Tema.etiqueta_corta(titulo, 11, Tema.TEXTO_SUAVE)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(t)
-	var palabra := "furia" if valor <= -50 else ("molestia" if valor < -10 else ("tibia" if valor <= 10 else ("simpatía" if valor < 50 else "celebración")))
+	var palabra := Idioma.t("furia") if valor <= -50 else (Idioma.t("molestia") if valor < -10 else (Idioma.t("tibia") if valor <= 10 else (Idioma.t("simpatía") if valor < 50 else Idioma.t("celebración"))))
 	fila.add_child(Tema.etiqueta_corta(palabra, 11, Tema.BAJA if valor < -10 else (Tema.SUBE if valor > 10 else Tema.TEXTO_SUAVE), false, 600))
 	col.add_child(fila)
 	var c := Control.new()

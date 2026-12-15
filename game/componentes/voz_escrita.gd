@@ -62,7 +62,7 @@ static func _fresca(lista: Array, h: int) -> String:
 
 static func _llenar(t: String, p: Dictionary, ctx: Dictionary, h: int) -> String:
 	var temas: Array = p.get("temas", [])
-	var r := t.replace("{tema}", _pieza(temas, h >> 3) if not temas.is_empty() else "lo nuestro").replace("{casa}", String(p.get("casa", "mi equipo")))
+	var r := t.replace("{tema}", _pieza(temas, h >> 3) if not temas.is_empty() else Idioma.t("lo nuestro")).replace("{casa}", String(p.get("casa", Idioma.t("mi equipo"))))
 	r = r.replace("{origen}", String(p.get("origen", "")))
 	for k in ctx:
 		if ctx[k] is String or ctx[k] is int or ctx[k] is float:
@@ -219,7 +219,8 @@ static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Diction
 	return t if t.length() <= LARGO_MAX else nucleo.left(LARGO_MAX)  # solo si el núcleo mismo es enorme
 
 
-const SALUDOS: Array[String] = ["Buenos días", "Buenas", "¡Buenas", "Hola", "¡Hola", "Qué gusto", "¡Qué gusto"]
+const SALUDOS: Array[String] = ["Buenos días", "Buenas", "¡Buenas", "Hola", "¡Hola", "Qué gusto", "¡Qué gusto",  # i18n: no
+	"Good morning", "Good afternoon", "Morning", "Hello", "Hi,", "Hi ", "Hey", "Great to", "Good to"]  # i18n: no
 
 
 static func _saluda(t: String) -> bool:
@@ -349,7 +350,7 @@ static func respuestas(m: MotorTurno, id: String) -> Array:
 		var par: Array = VozPerfiles.datos().get("respuestas", {}).get(tono, {}).get(animo, ["", ""])
 		var ef := CharlaPersonajes.efecto(m, id, tono)
 		var rel := float(ef["relacion"])
-		res.append({"tono": tono, "texto": String(par[0]), "detalle": "%s Relación %s%s." % [String(par[1]), "+" if rel >= 0.0 else "−", Tema.dec(absf(rel), 1)]})
+		res.append({"tono": tono, "texto": String(par[0]), "detalle": Idioma.t("%s Relación %s%s.") % [String(par[1]), "+" if rel >= 0.0 else "−", Tema.dec(absf(rel), 1)]})
 	return res
 
 

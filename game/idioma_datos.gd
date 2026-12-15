@@ -14,6 +14,7 @@ const RAIZ_DATOS := "res://data/"
 static var _cargados: Dictionary = {}  # idioma -> Translation registrada
 static var _presentacion: Dictionary = {}  # idioma -> {archivo: copia traducida} de los textos que sim/ arma con plantillas
 static var _datos: Dictionary = {}  # los datos de la partida (Main), para las plantillas de las cartas generadas
+static var _huecos: Dictionary = {}  # idioma -> TraduccionPlantillas (textos que sim/ arma llenando {marcas})
 
 
 static func cargar(idioma: String) -> void:
@@ -24,6 +25,9 @@ static func cargar(idioma: String) -> void:
 		return
 	var tr := Translation.new()
 	tr.locale = idioma
+	var huecos := TraduccionPlantillas.new()
+	huecos.locale = idioma
+	_huecos[idioma] = huecos
 	var plantillas: Dictionary = {}
 	for nombre in DirAccess.get_files_at(RAIZ + idioma):
 		if not nombre.ends_with(".json") or nombre.begins_with("_"):
@@ -40,13 +44,14 @@ static func cargar(idioma: String) -> void:
 	_cargados[idioma] = tr
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
+	TranslationServer.add_translation(huecos)  # después de la exacta: solo se consulta cuando el texto no está tal cual
 	_poner_presentacion(idioma)
 
 
 ## Textos de solo presentación que sim/ arma con plantillas ({ref}, {tema}, {n}…) desde su propia copia en memoria: la
 ## traducción tiene que entrar antes de llenar la plantilla, así que se cambia esa copia (no la huella: ninguno de estos
 ## archivos entra en Datos.huella, y nada de la simulación lee su contenido).
-const PRESENTACION: Array[String] = ["prensa.json", "desenlaces.json", "lineas_personajes.json"]
+const PRESENTACION: Array[String] = ["prensa.json", "desenlaces.json", "lineas_personajes.json", "voces_escritas.json"]
 
 
 static func _poner_presentacion(idioma: String) -> void:
@@ -54,6 +59,7 @@ static func _poner_presentacion(idioma: String) -> void:
 	TextosPrensa._datos = copias.get("prensa.json", {})  # {} = se vuelve a leer el original
 	Desenlaces._textos = copias.get("desenlaces.json", {})
 	FichasPersonajes._lineas = copias.get("lineas_personajes.json", {})
+	VozPerfiles.usar(copias.get("voces_escritas.json", {}))  # piezas de la voz escrita en el idioma (perfiles y líneas se rearman)
 
 
 static func copia_traducida(capa: Dictionary) -> Variant:
@@ -98,6 +104,8 @@ static func _par(tr: Translation, original: Variant, traduccion: Variant) -> int
 	if not original is String or not traduccion is String or String(traduccion).is_empty() or String(original).is_empty():
 		return 0
 	tr.add_message(String(original), String(traduccion))
+	if String(original).contains("{") and _huecos.has(tr.locale):
+		(_huecos[tr.locale] as TraduccionPlantillas).agregar(String(original), String(traduccion))
 	return 1
 
 

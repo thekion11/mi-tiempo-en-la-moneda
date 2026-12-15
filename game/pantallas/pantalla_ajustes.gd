@@ -101,6 +101,15 @@ func _ready() -> void:
 	add_child(_aviso)
 
 
+func _al_cambiar_idioma() -> void:
+	## La misma pantalla se vuelve a abrir en el idioma nuevo (con las filas armadas con formato ya traducidas).
+	var nueva := PantallaAjustes.new()
+	nueva.idioma_cambiado = true
+	nueva._ranura_cambiada = _ranura_cambiada
+	get_parent().add_child(nueva)
+	queue_free()
+
+
 func _motor_abierto() -> MotorTurno:
 	## La partida abierta (Ajustes desde la pausa) o null (desde el menú: el reporte usa la última que se cerró).
 	var principal := get_tree().current_scene if is_inside_tree() else null

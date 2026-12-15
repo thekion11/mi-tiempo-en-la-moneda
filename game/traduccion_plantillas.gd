@@ -1,0 +1,123 @@
+class_name TraduccionPlantillas
+extends Translation
+## Traducción de los textos de data/ que sim/ arma llenando marcas ({lugar}, {nombre}, {obra}, {region}…): «Paro regional en el
+## Maule» no está tal cual en ninguna capa, pero sí su plantilla «Paro regional en {lugar}». Cada plantilla traducida de las capas
+## data/i18n/<idioma>/ se guarda aquí como expresión regular; cuando Godot no encuentra un texto exacto, prueba las plantillas que
+## empiezan igual, saca los valores de las marcas, los traduce (sin el artículo en minúscula de las frases hechas: «el Maule» ->
+## «Maule») y llena la plantilla traducida. Solo presentación: los datos y la simulación siguen en español.
+
+const PREFIJO := 3  # letras del comienzo fijo de la plantilla que la indexan
+const ARTICULOS: Array[String] = ["el ", "la ", "los ", "las "]
+
+var _por_prefijo: Dictionary = {}  # comienzo fijo (PREFIJO letras) -> [plantilla]
+var _abiertas: Array = []  # plantillas que empiezan con una marca: se prueban por su final fijo
+var _vistas: Dictionary = {}  # texto en español de la plantilla -> true (no repetir)
+var _marca := RegEx.create_from_string("\\{([a-z_0-9]+)\\}")
+
+
+func agregar(es: String, en: String) -> void:
+	## Registra una plantilla con marcas y su traducción (ignora textos sin marcas o ya registrados).
+	if en == "" or _vistas.has(es) or _marca.search(es) == null or _marca.sub(es, "", true).strip_edges().length() < 5:
+		return  # sin marcas, o casi solo marcas («{nombre}: {texto}» calzaría con cualquier cosa)
+	var p := {"en": en, "es": es, "re": null, "grupos": []}
+	var fijo := es.get_slice("{", 0)
+	if fijo.length() >= PREFIJO:
+		(_por_prefijo.get_or_add(fijo.left(PREFIJO), []) as Array).append(p)
+	else:
+		p["fin"] = es.substr(es.rfind("}") + 1)
+		if String(p["fin"]).length() < 4:
+			return
+		_abiertas.append(p)
+	_vistas[es] = true
+
+
+func cantidad() -> int:
+	return _vistas.size()
+
+
+func _get_message(src_message: StringName, _context: StringName) -> StringName:
+	var s := String(src_message)
+	if s.length() < 6:
+		return &""
+	for p in _por_prefijo.get(s.left(PREFIJO), []):
+		if s.begins_with(String(p["es"]).get_slice("{", 0)):
+			var r := _llenar(p, s)
+			if r != "":
+				return StringName(r)
+	for p in _abiertas:
+		if s.ends_with(String(p["fin"])):
+			var r := _llenar(p, s)
+			if r != "":
+				return StringName(r)
+	return &""
+
+
+func _llenar(p: Dictionary, s: String) -> String:
+	if p["re"] == null:
+		_compilar(p)
+	var m: RegExMatch = (p["re"] as RegEx).search(s)
+	if m == null:
+		return ""
+	var out := String(p["en"])
+	var contraido := false
+	var g := 1
+	for spec in p["grupos"]:  # en el orden del patrón: [«c», _] contracción o [«v», nombre] valor
+		var txt := m.get_string(g)
+		g += 1
+		if spec[0] == "c":
+			contraido = txt.ends_with("l ")  # «del Maule», «al Biobío»: la contracción se comió el artículo
+			continue
+		out = out.replace("{%s}" % String(spec[1]), valor(("el " if contraido else "") + txt))
+		contraido = false
+	return out
+
+
+static func valor(v: String) -> String:
+	## El valor de una marca en el idioma actual: sin el artículo en minúscula de las frases hechas («el Maule» -> «Maule») y
+	## traducido si es un texto de datos (una obra, una ley, la Región Metropolitana).
+	var t := v
+	for a in ARTICULOS:
+		if t.begins_with(a):
+			t = t.substr(a.length())
+			break
+	var tr := String(TranslationServer.translate(t))
+	if tr != t:
+		return tr
+	tr = String(TranslationServer.translate(v))
+	return tr if tr != v else t
+
+
+func _compilar(p: Dictionary) -> void:
+	## Patrón anclado: el texto fijo escapado y «(.+?)» por marca. Un « de » o « a » justo antes de una marca también acepta « del » o
+	## « al » (sim/ contrae «de el» y «a el»), con su propio grupo.
+	var grupos: Array = []
+	var patron := "^"
+	var resto := String(p["es"])
+	while true:
+		var m := _marca.search(resto)
+		if m == null:
+			patron += _escapar(resto)
+			break
+		var fijo := resto.substr(0, m.get_start())
+		var con := ""
+		for prep in ["de ", "a "]:
+			if fijo == prep or fijo.ends_with(" " + prep) or fijo.ends_with("«" + prep):
+				fijo = fijo.left(fijo.length() - prep.length())
+				con = "(%s|%sl )" % [prep, prep.strip_edges()]
+				break
+		patron += _escapar(fijo)
+		if con != "":
+			patron += con
+			grupos.append(["c", ""])
+		patron += "(.+?)"
+		grupos.append(["v", m.get_string(1)])
+		resto = resto.substr(m.get_end())
+	p["re"] = RegEx.create_from_string(patron + "$")
+	p["grupos"] = grupos
+
+
+static func _escapar(t: String) -> String:
+	var r := ""
+	for ch in t:
+		r += ("\\" + ch) if "\\.^$|?*+()[]{}/".contains(ch) else ch
+	return r

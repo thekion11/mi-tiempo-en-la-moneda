@@ -29,6 +29,14 @@ static func datos() -> Dictionary:
 	return _datos
 
 
+static func usar(d: Dictionary) -> void:
+	## Piezas en otro idioma (IdiomaDatos: copia traducida de voces_escritas.json; {} = el original). Los perfiles y las líneas ya
+	## armados se olvidan para rearmarse con las piezas nuevas; el registro, el humor y el resto del perfil no cambian.
+	_datos = d
+	_cache.clear()
+	VozEscrita.olvidar()
+
+
 static func datos_de(id: String) -> Dictionary:
 	## Datos de un personaje conocido por id (ministro, asesor, elenco ampliado, autoridad regional o «elenco:<rol>»); {} si no está.
 	_preparar()
@@ -152,8 +160,8 @@ static func generar(id: String, d: Dictionary) -> Dictionary:
 			break
 	var slot := String(d.get("ministerio", ""))
 	var grupo := String(d.get("grupo", ""))
-	p["temas"] = g.get("temas_ministerio", {}).get(slot, g.get("temas_grupo", {}).get(grupo, ["lo nuestro", "la pega de todos los días"]))
-	p["casa"] = String(g.get("casa_ministerio", {}).get(slot, g.get("casa_grupo", {}).get(grupo, "mi equipo")))
+	p["temas"] = g.get("temas_ministerio", {}).get(slot, g.get("temas_grupo", {}).get(grupo, [Idioma.t("lo nuestro"), Idioma.t("la pega de todos los días")]))
+	p["casa"] = String(g.get("casa_ministerio", {}).get(slot, g.get("casa_grupo", {}).get(grupo, Idioma.t("mi equipo"))))
 	var h := Huella.fnv32("voz:" + id)
 	p["aperturas"] = _dos(f.get("aperturas", []), h)
 	p["cierres"] = _dos(f.get("cierres", []), h >> 7)
@@ -182,8 +190,9 @@ const NOMBRE_MOLESTO := {"frio": "se enfría", "explosivo": "explota", "pasivo":
 
 static func resumen(p: Dictionary) -> String:
 	## Descripción corta del perfil para la ficha: «Habla formal, frases medianas, humor seco; si se molesta, se enfría» (sin marcar género).
-	var r := "%s, %s, %s; si se molesta, %s" % [String(NOMBRE_REGISTRO.get(p["registro"], p["registro"])), String(NOMBRE_LARGO.get(p["largo"], p["largo"])),
-		String(NOMBRE_HUMOR.get(p["humor"], p["humor"])), String(NOMBRE_MOLESTO.get(p["molesto"], p["molesto"]))]
+	var r := Idioma.t("%s, %s, %s; si se molesta, %s") % [Idioma.t(String(NOMBRE_REGISTRO.get(p["registro"], p["registro"]))),
+		Idioma.t(String(NOMBRE_LARGO.get(p["largo"], p["largo"]))), Idioma.t(String(NOMBRE_HUMOR.get(p["humor"], p["humor"]))),
+		Idioma.t(String(NOMBRE_MOLESTO.get(p["molesto"], p["molesto"])))]
 	if String(p.get("trato", "usted")) == "tu":
-		r += "; tutea"
+		r += Idioma.t("; tutea")
 	return r.left(1).to_upper() + r.substr(1)

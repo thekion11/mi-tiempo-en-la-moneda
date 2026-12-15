@@ -155,8 +155,8 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 		var f: Dictionary = rc["figuras"][id]
 		var vin := mp.relacion(String(id))
 		var fila_f := FilasUI.col(2)
-		fila_f.add_child(Tema.etiqueta("%s, %s" % [f["nombre"], f["papel"]], 11, Tema.TEXTO_SUAVE))
-		fila_f.add_child(Tema.etiqueta("Vínculo: %+d" % roundi(vin), 13, Tema.TEXTO))
+		fila_f.add_child(Tema.etiqueta("%s, %s" % [Idioma.t(String(f["nombre"])), f["papel"]], 11, Tema.TEXTO_SUAVE))
+		fila_f.add_child(Tema.etiqueta(Idioma.t("Vínculo: %+d") % roundi(vin), 13, Tema.TEXTO))
 		var fe: Dictionary = FichasPersonajes.entorno().get("entorno:" + String(id), {})  # r7: su cara registrada (data/figuras_entorno.json)
 		var c := cara("entorno:" + String(id), String(f["nombre"]), "", 2, "cara", {"alias": String(f["papel"]), "retrato": fe.get("retrato", f.get("retrato", {}))})
 		if Animo.de(["entorno:" + String(id), String(id)]) == "neutral":  # sin ánimo en la partida, la cara sigue el vínculo

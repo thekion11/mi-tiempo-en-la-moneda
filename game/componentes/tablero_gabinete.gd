@@ -46,23 +46,23 @@ static func vitrina(ficha: Dictionary, cfg: Dictionary, siglas: Dictionary = {})
 	var pol := float(ficha.get("riesgo_escandalo", 0.0))
 	var afin := float(ficha.get("afinidad", 0.5))
 	if bono >= float(cfg.get("ejecucion_alta", 0.18)):
-		f.append("ejecuta rápido")
+		f.append(Idioma.t("ejecuta rápido"))
 	elif bono <= float(cfg.get("ejecucion_baja", 0.08)):
-		r.append("ejecución lenta")
+		r.append(Idioma.t("ejecución lenta"))
 	if int(ficha.get("reduccion_costo_pa", 0)) > 0:
-		f.append("ahorra movimientos")
+		f.append(Idioma.t("ahorra movimientos"))
 	if pol <= float(cfg.get("polemica_baja", 0.04)):
-		f.append("poca polémica")
+		f.append(Idioma.t("poca polémica"))
 	elif pol >= float(cfg.get("polemica_alta", 0.1)):
-		r.append("polémico")
+		r.append(Idioma.t("polémico"))
 	if afin >= float(cfg.get("afinidad_alta", 0.7)):
-		f.append("piensa como tu partido")
+		f.append(Idioma.t("piensa como tu partido"))
 	elif afin <= float(cfg.get("afinidad_baja", 0.35)):
-		r.append("lejos de tu línea")
+		r.append(Idioma.t("lejos de tu línea"))
 	f.append(String(EFECTO_ESTILO.get(String(ficha.get("estilo", "")), "")))
 	var pid := String(ficha.get("partido", "independiente"))
-	var sigla := "Independiente" if pid in ["", "independiente"] else String(siglas.get(pid, pid))
-	r.append("sin partido que lo respalde" if sigla == "Independiente" else "responde a su partido")
+	var sigla := Idioma.t("Independiente") if pid in ["", "independiente"] else String(siglas.get(pid, pid))
+	r.append(Idioma.t("sin partido que lo respalde") if pid in ["", "independiente"] else Idioma.t("responde a su partido"))
 	return {"fuertes": f.filter(func(x: String) -> bool: return x != ""), "riesgos": r, "partido": sigla}
 
 
@@ -278,7 +278,7 @@ class Candidato extends Button:
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(nombre)
-		var etiqueta_estilo := String(ESTILOS.get(ficha["estilo"], ficha["estilo"])) + (" · " + String(vit["partido"]) if vit.has("partido") else "") + (" · en el cargo" if nombrado else "")
+		var etiqueta_estilo := Idioma.t(String(ESTILOS.get(ficha["estilo"], ficha["estilo"]))) + (" · " + String(vit["partido"]) if vit.has("partido") else "") + (Idioma.t(" · en el cargo") if nombrado else "")
 		var est := Tema.etiqueta_corta(etiqueta_estilo, 10, Tema.ORO, false, 600)
 		est.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(est)
@@ -297,7 +297,7 @@ class Candidato extends Button:
 		grilla.add_child(_atributo("people", Idioma.t("Afinidad"), Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		if not vit.is_empty():
-			for par in [["Fuerte: ", vit["fuertes"], Tema.bien()], ["Ojo: ", vit["riesgos"], FilasUI.ROJO_TEXTO]]:
+			for par in [[Idioma.t("Fuerte: "), vit["fuertes"], Tema.bien()], [Idioma.t("Ojo: "), vit["riesgos"], FilasUI.ROJO_TEXTO]]:
 				var l := Tema.etiqueta_corta(String(par[0]) + ", ".join(par[1] as Array), 10, par[2] as Color)
 				l.clip_text = true
 				l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

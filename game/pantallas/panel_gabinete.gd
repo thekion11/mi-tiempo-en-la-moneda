@@ -199,7 +199,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 				acciones["refrescar"].call())
 			baraja.add_child(c)
 		if por_cargo.has(s_slot):
-			titulo_baraja.text += " · %d de %d candidatos" % [n_vistos, (por_cargo[s_slot] as Array).size()]
+			titulo_baraja.text += Idioma.t(" · %d de %d candidatos") % [n_vistos, (por_cargo[s_slot] as Array).size()]
 		for b in filtros.get_children():
 			var activo := String(b.get_meta("filtro", "")) == String(estado["filtro"])
 			(b as Button).add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if activo else Color("#123552"), 14, Tema.ORO if activo else Color("#2A6290"), 1))
@@ -291,7 +291,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			acciones["cerrar_ficha"].call())  # tocar fuera de la ficha la cierra
 	var contenido := FilasUI.col(8)
 	contenido.add_child(grilla)
-	contenido.add_child(Tema.etiqueta("Dorado: lo elegiste tú · azul: relleno automático. Toca un puesto para abrir su ficha con sus candidatos.", 11, Tema.TEXTO_SUAVE))
+	contenido.add_child(Tema.etiqueta(Idioma.t("Dorado: lo elegiste tú · azul: relleno automático. Toca un puesto para abrir su ficha con sus candidatos."), 11, Tema.TEXTO_SUAVE))
 	if editable:
 		_agregar_relleno(contenido, motor, elegidos, acciones["refrescar"], auto)
 	else:

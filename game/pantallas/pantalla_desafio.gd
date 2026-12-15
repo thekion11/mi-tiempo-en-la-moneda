@@ -31,28 +31,28 @@ func _ready() -> void:
 	add_child(mc)
 	var col := FilasUI.col(10)
 	mc.add_child(col)
-	col.add_child(Tema.etiqueta("DESAFÍO DE LA SEMANA", 11, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Semana %d de %d" % [int(semana["semana"]), int(semana["anio"])], 24, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC)." % DesafioSemanal.texto_rango(semana), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("DESAFÍO DE LA SEMANA"), 11, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Semana %d de %d") % [int(semana["semana"]), int(semana["anio"])], 24, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC).") % DesafioSemanal.texto_rango(semana), 12, Tema.TEXTO_SUAVE))
 	var lista := FilasUI.col(10)
 	col.add_child(FilasUI.scroll(lista))
 	var mod: Dictionary = cond["modificador"]
 	var mv := FilasUI.col(4)
-	mv.add_child(Tema.etiqueta("Modificador: " + String(mod["nombre"]), 16, Tema.ORO, true))
+	mv.add_child(Tema.etiqueta(Idioma.t("Modificador: ") + Idioma.t(String(mod["nombre"])), 16, Tema.ORO, true))
 	mv.add_child(Tema.etiqueta(String(mod["descripcion"]), 13, Tema.TEXTO))
 	lista.add_child(FilasUI.tarjeta(mv, Tema.PANEL, Tema.ORO))
 	lista.add_child(_condiciones(cond))
-	lista.add_child(Tema.etiqueta("Puntaje: el del legado de tu mandato (aprobación, promesas cumplidas, obras, caja y capital). Una derrota en la elección vale 0.", 12, Tema.TEXTO_SUAVE))
+	lista.add_child(Tema.etiqueta(Idioma.t("Puntaje: el del legado de tu mandato (aprobación, promesas cumplidas, obras, caja y capital). Una derrota en la elección vale 0."), 12, Tema.TEXTO_SUAVE))
 	if hay_guardado:
-		lista.add_child(Tema.etiqueta("Jugar el desafío reemplaza la partida guardada en esta ranura.", 12, Tema.CREMA))
+		lista.add_child(Tema.etiqueta(Idioma.t("Jugar el desafío reemplaza la partida guardada en esta ranura."), 12, Tema.CREMA))
 	var b := Barras.boton_jugar()
-	b.text = "Jugar el desafío"
+	b.text = Idioma.t("Jugar el desafío")
 	b.name = "JugarDesafio"
 	b.pressed.connect(func() -> void: jugar.emit(DesafioSemanal.partido(cond, datos), int(cond["semilla"])))
 	lista.add_child(b)
 	lista.add_child(_ranking(String(semana["clave"])))
-	lista.add_child(FilasUI.nota("El ranking es local: se guarda solo en este dispositivo y no se envía a ninguna parte. Para comparar, al terminar copia el texto de tu resultado y pégalo en los comentarios del juego en itch.io."))
-	var cerrar := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 15, 50)
+	lista.add_child(FilasUI.nota(Idioma.t("El ranking es local: se guarda solo en este dispositivo y no se envía a ninguna parte. Para comparar, al terminar copia el texto de tu resultado y pégalo en los comentarios del juego en itch.io.")))
+	var cerrar := Tema.boton(Idioma.t("Cerrar"), Tema.ROJO, Tema.TEXTO, 15, 50)
 	if Disposicion.activa():
 		cerrar.custom_minimum_size.x = 360.0
 		cerrar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -67,12 +67,12 @@ func _condiciones(cond: Dictionary) -> Control:
 	for r in datos["regiones"]:
 		if String(r["id"]) == region:
 			region = String(r["nombre"])
-	var filas := [["Partido", "%s (%s)" % [cond["nombre"], cond["sigla"]]], ["Bastión", region],
-		["Dificultad", String(leyes["dificultad"]["niveles"][cond["dificultad"]]["nombre"])],
-		["Habilidad", String(leyes["habilidades"]["opciones"][cond["habilidad"]].get("nombre", cond["habilidad"]))],
-		["Duración", String(leyes["partida_corta"]["nombre_corta"]) if String(cond["duracion"]) == "corta" else String(leyes["partida_corta"]["nombre_completa"])]]
+	var filas := [[Idioma.t("Partido"), "%s (%s)" % [cond["nombre"], cond["sigla"]]], [Idioma.t("Bastión"), region],
+		[Idioma.t("Dificultad"), String(leyes["dificultad"]["niveles"][cond["dificultad"]]["nombre"])],
+		[Idioma.t("Habilidad"), String(leyes["habilidades"]["opciones"][cond["habilidad"]].get("nombre", cond["habilidad"]))],
+		[Idioma.t("Duración"), String(leyes["partida_corta"]["nombre_corta"]) if String(cond["duracion"]) == "corta" else String(leyes["partida_corta"]["nombre_completa"])]]
 	var v := FilasUI.col(6)
-	v.add_child(Tema.etiqueta("CONDICIONES", 10, Tema.ORO, true))
+	v.add_child(Tema.etiqueta(Idioma.t("CONDICIONES"), 10, Tema.ORO, true))
 	for f in filas:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 8)
@@ -90,18 +90,18 @@ func _condiciones(cond: Dictionary) -> Control:
 func _ranking(clave: String) -> Control:
 	## Tus intentos de esta semana (los 10 mejores) y tu mejor resultado de las semanas anteriores.
 	var v := FilasUI.col(6)
-	v.add_child(FilasUI.titulo("Tu ranking de esta semana"))
+	v.add_child(FilasUI.titulo(Idioma.t("Tu ranking de esta semana")))
 	var intentos := RankingDesafio.de_semana(clave)
 	if intentos.is_empty():
-		v.add_child(Tema.etiqueta("Todavía no juegas el desafío de esta semana.", 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Todavía no juegas el desafío de esta semana."), 12, Tema.TEXTO_SUAVE))
 	for i in range(intentos.size()):
 		var x: Dictionary = intentos[i]
-		v.add_child(Tema.etiqueta("%d. %s puntos · %s · %s %% · %s" % [i + 1, Tema.miles(int(x["puntaje"])),
+		v.add_child(Tema.etiqueta(Idioma.t("%d. %s puntos · %s · %s %% · %s") % [i + 1, Tema.miles(int(x["puntaje"])),
 			String(RankingDesafio.RESULTADOS.get(String(x["resultado"]), x["resultado"])), Tema.dec(float(x["aprobacion"])), String(x["fecha"])], 13, Tema.TEXTO if i > 0 else Tema.ORO))
 	var antes := RankingDesafio.mejores_semanas(clave)
 	if not antes.is_empty():
-		v.add_child(FilasUI.titulo("Tus semanas anteriores"))
+		v.add_child(FilasUI.titulo(Idioma.t("Tus semanas anteriores")))
 		for x in antes:
 			var mod := DesafioSemanal.modificador(datos["leyes"], String(x["modificador"]))
-			v.add_child(Tema.etiqueta("%s · %s: %s puntos" % [String(x["semana"]), String(mod.get("nombre", x["modificador"])), Tema.miles(int(x["puntaje"]))], 12, Tema.TEXTO))
+			v.add_child(Tema.etiqueta(Idioma.t("%s · %s: %s puntos") % [String(x["semana"]), String(mod.get("nombre", x["modificador"])), Tema.miles(int(x["puntaje"]))], 12, Tema.TEXTO))
 	return v

@@ -45,25 +45,25 @@ static func version() -> String:
 static func plataforma() -> String:
 	## Sistema, motor, renderizador y tamaño de ventana (sin modelo del aparato ni nombre de usuario).
 	var tam := DisplayServer.window_get_size() if DisplayServer.get_name() != "headless" else Vector2i.ZERO
-	return "%s · Godot %s · %s · ventana %dx%d" % [OS.get_name(), String(Engine.get_version_info().get("string", "?")),
+	return Idioma.t("%s · Godot %s · %s · ventana %dx%d") % [OS.get_name(), String(Engine.get_version_info().get("string", "?")),
 		String(ProjectSettings.get_setting("rendering/renderer/rendering_method", "?")), tam.x, tam.y]
 
 
 static func texto(motor: MotorTurno) -> String:
 	## Reporte listo para pegar. Con `motor` usa la partida abierta; sin él, la última que se cerró en esta sesión (si la hay).
 	var r := resumen(motor) if motor != null else _ultimo
-	var lineas: Array[String] = ["Reporte de fallo · Mis Años en La Moneda", "Versión: " + version(), "Plataforma: " + plataforma()]
+	var lineas: Array[String] = [Idioma.t("Reporte de fallo · Mis Años en La Moneda"), Idioma.t("Versión: ") + version(), Idioma.t("Plataforma: ") + plataforma()]
 	if r.is_empty():
-		lineas.append("Partida: no había una partida abierta en esta sesión.")
+		lineas.append(Idioma.t("Partida: no había una partida abierta en esta sesión."))
 	else:
-		lineas.append("Etapa: %s · semana %d · periodo %d" % [String(ETAPAS.get(String(r["etapa"]), r["etapa"])), int(r["semana"]), int(r["ciclo"])])
+		lineas.append(Idioma.t("Etapa: %s · semana %d · periodo %d") % [Idioma.t(String(ETAPAS.get(String(r["etapa"]), r["etapa"]))), int(r["semana"]), int(r["ciclo"])])
 		var partes: Array[String] = []
 		for par in INDICADORES:
 			partes.append("%s %s" % [par[1], Tema.dec(float(r["indicadores"][par[0]]))])
-		lineas.append("Indicadores: " + ", ".join(partes))
-		lineas.append("Dificultad: %s · duración: %s%s" % [String(r["dificultad"]), String(r["duracion"]), (" · desafío " + String(r["desafio"])) if String(r["desafio"]) != "" else ""])
-		lineas.append("Semilla: %d · huella: %s · decisiones: %d%s" % [int(r["semilla"]), String(r["huella"]), int(r["decisiones"]), " · con trucos" if bool(r["trucos"]) else ""])
-	lineas.append("Qué pasó (escríbelo aquí): ")
+		lineas.append(Idioma.t("Indicadores: ") + ", ".join(partes))
+		lineas.append(Idioma.t("Dificultad: %s · duración: %s%s") % [String(r["dificultad"]), String(r["duracion"]), (Idioma.t(" · desafío ") + String(r["desafio"])) if String(r["desafio"]) != "" else ""])
+		lineas.append(Idioma.t("Semilla: %d · huella: %s · decisiones: %d%s") % [int(r["semilla"]), String(r["huella"]), int(r["decisiones"]), Idioma.t(" · con trucos") if bool(r["trucos"]) else ""])
+	lineas.append(Idioma.t("Qué pasó (escríbelo aquí): "))
 	return "\n".join(lineas)
 
 
@@ -71,13 +71,13 @@ static func copiar(t: String) -> void:
 	## Copia al portapapeles; en la versión web usa además la API del navegador (el portapapeles de Godot no siempre llega allí).
 	DisplayServer.clipboard_set(t)
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("navigator.clipboard && navigator.clipboard.writeText(%s)" % JSON.stringify(t), true)
+		JavaScriptBridge.eval("navigator.clipboard && navigator.clipboard.writeText(%s)" % JSON.stringify(t), true)  # i18n: no
 
 
 static func abrir(url: String) -> void:
 	## Abre una página en el navegador; en la versión web, en una pestaña nueva (el juego sigue abierto).
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.open(%s, '_blank')" % JSON.stringify(url), true)
+		JavaScriptBridge.eval("window.open(%s, '_blank')" % JSON.stringify(url), true)  # i18n: no
 	elif DisplayServer.get_name() != "headless":
 		OS.shell_open(url)
 
@@ -88,7 +88,7 @@ static func enviar(motor: MotorTurno, avisar: Callable) -> String:
 	copiar(t)
 	abrir(URL_COMENTARIOS)
 	Feedback.sonar("toque")
-	avisar.call("Reporte copiado. Se abrió la página del juego en itch.io: pégalo en los comentarios y cuenta qué pasó.")
+	avisar.call(Idioma.t("Reporte copiado. Se abrió la página del juego en itch.io: pégalo en los comentarios y cuenta qué pasó."))
 	return t
 
 
@@ -96,8 +96,8 @@ static func filas(avisar: Callable, motor_de: Callable) -> VBoxContainer:
 	## Ajustes: explicación y botón «Reportar un fallo». `motor_de` devuelve la partida abierta (o null).
 	var v := FilasUI.col(8)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(Tema.etiqueta("¿Encontraste un fallo? El botón copia un reporte corto (versión, semana e indicadores de tu partida, sin datos personales) y abre la página del juego en itch.io para que lo pegues en los comentarios.", 11, Tema.TEXTO_SUAVE))
-	var b := Tema.boton("Reportar un fallo", Tema.PANEL, Tema.TEXTO, 14, 52)
+	v.add_child(Tema.etiqueta(Idioma.t("¿Encontraste un fallo? El botón copia un reporte corto (versión, semana e indicadores de tu partida, sin datos personales) y abre la página del juego en itch.io para que lo pegues en los comentarios."), 11, Tema.TEXTO_SUAVE))
+	var b := Tema.boton(Idioma.t("Reportar un fallo"), Tema.PANEL, Tema.TEXTO, 14, 52)
 	b.name = "ReportarFallo"
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func() -> void: enviar(motor_de.call(), avisar))

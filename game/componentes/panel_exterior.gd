@@ -14,18 +14,18 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		return
 	var tx: Dictionary = ex.cfg()["textos"]
 	var gob := ex.activo()
-	col.add_child(Tema.etiqueta("Tensión con los vecinos, de 0 (calma) a 100 (crisis). Cada punto sobre lo normal resta relación; la tensión alta cuesta capital e inversión cada semana."
-			if gob else "La política exterior se maneja desde el gobierno: aquí ves a los vecinos y sus líderes.", 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Tensión con los vecinos, de 0 (calma) a 100 (crisis). Cada punto sobre lo normal resta relación; la tensión alta cuesta capital e inversión cada semana.")
+			if gob else Idioma.t("La política exterior se maneja desde el gobierno: aquí ves a los vecinos y sus líderes."), 12, Tema.TEXTO_SUAVE))
 	for iso in ex.vecinos():
 		col.add_child(_vecino(motor, String(iso), tx, gob, avisar))
-	col.add_child(FilasUI.titulo("Cumbres del año"))
+	col.add_child(FilasUI.titulo(Idioma.t("Cumbres del año")))
 	for cu in ex.cfg()["cumbres"]:
 		var t: Dictionary = tx["cumbres"][String(cu["id"])]
 		var v := FilasUI.col(2)
-		v.add_child(Tema.etiqueta("%s · %s" % [String(t["nombre"]), MESES[mini(11, int(float(cu["dia_anio"]) / 30.5))]], 13, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(t["nombre"])), Idioma.t(MESES[mini(11, int(float(cu["dia_anio"]) / 30.5))])], 13, Tema.TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(String(t["descripcion"]), 11, Tema.TEXTO_SUAVE))
 		col.add_child(FilasUI.tarjeta(v, Color(Tema.PANEL, 0.55)))
-	col.add_child(FilasUI.nota("Líderes, incidentes y tratados ficticios; tensiones ilustrativas. Membresías de Chile según fuentes oficiales."))
+	col.add_child(FilasUI.nota(Idioma.t("Líderes, incidentes y tratados ficticios; tensiones ilustrativas. Membresías de Chile según fuentes oficiales.")))
 
 
 static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, avisar: Callable) -> Control:
@@ -59,14 +59,14 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	v.add_child(Tema.etiqueta("«%s»" % String(lineas[Huella.fnv32(iso + nv) % lineas.size()]), 13, Tema.CREMA, false, 600))
 	var t := ex.tension(iso)
 	var rel := motor.eventos.relacion_exterior(iso, float(motor.catalogo_leyes["mundo"]["relaciones_iniciales"].get(iso, 50.0)))
-	var med := Tema.etiqueta("Tensión %d/100 · relación %d/100" % [roundi(t), roundi(rel)], 12, Tema.TEXTO, false, 600)
+	var med := Tema.etiqueta(Idioma.t("Tensión %d/100 · relación %d/100") % [roundi(t), roundi(rel)], 12, Tema.TEXTO, false, 600)
 	med.name = "Tension_" + iso
 	v.add_child(med)
 	v.add_child(_barra(t, COLOR_NIVEL[nv]))
 	if gob:
 		var falta := ex.semanas_para_gesto(iso)
 		if falta > 0:
-			v.add_child(Tema.etiqueta("Próximo gesto con %s en %s." % [String(motor.mod.mundo.pais(iso).get("nombre", iso)), Tema.cuantos(falta, "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.etiqueta(Idioma.t("Próximo gesto con %s en %s.") % [String(motor.mod.mundo.pais(iso).get("nombre", iso)), Tema.cuantos(falta, "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
 		else:
 			var fila := HBoxContainer.new()
 			fila.add_theme_constant_override("separation", 6)
@@ -80,7 +80,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 					efs.append({"ind": "capital", "delta": -float(g["costo_capital"])})
 				efs.append({"ind": "tension", "delta": float(g["tension"])})
 				partes.append(PanelRedes.texto_efectos(efs))
-				var titulo := String(tx["gestos"][id]).replace("{nombre}", AgendasElenco.nombre_corto(String(l["nombre"]))).replace("{pais}", String(motor.mod.mundo.pais(iso).get("nombre", iso)))
+				var titulo := Idioma.t(String(tx["gestos"][id])).replace("{nombre}", AgendasElenco.nombre_corto(String(l["nombre"]))).replace("{pais}", String(motor.mod.mundo.pais(iso).get("nombre", iso)))
 				var b := Tema.boton("%s\n%s" % [titulo, " · ".join(partes)], Color("#0F3150"), Tema.TEXTO, 11, 64)
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -88,7 +88,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 				b.tooltip_text = String(tx["gestos_desc"][id])
 				b.pressed.connect(func() -> void:
 					var r := ex.gesto(iso, id)
-					avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "%s: tensión con %s %d/100." % [titulo, String(motor.mod.mundo.pais(iso).get("nombre", iso)), roundi(float(r["tension"]))]))
+					avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("%s: tensión con %s %d/100.") % [titulo, String(motor.mod.mundo.pais(iso).get("nombre", iso)), roundi(float(r["tension"]))]))
 				fila.add_child(b)
 			v.add_child(fila)
 	for tra in ex.tratados.lista(iso):
@@ -103,11 +103,11 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 	var v := FilasUI.col(4)
 	v.name = "Tratado_" + id
 	var cab := HBoxContainer.new()
-	var nom := Tema.etiqueta("%s · %s" % [String(tx["tipos_tratado"][String(tr["tipo"])]), String(t["nombre"])], 12, Tema.TEXTO, false, 600)
+	var nom := Tema.etiqueta("%s · %s" % [Idioma.t(String(tx["tipos_tratado"][String(tr["tipo"])])), Idioma.t(String(t["nombre"]))], 12, Tema.TEXTO, false, 600)
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(nom)
 	var est := String(tr["estado"])
-	var chips := {"libre": ["Sin negociar", Tema.TEXTO_SUAVE], "negociando": ["Negociando", Tema.ORO], "vigente": ["Vigente", Tema.SUBE], "fracaso": ["Se cayó", Tema.BAJA], "rechazado": ["Rechazado", Tema.BAJA]}
+	var chips := {"libre": [Idioma.t("Sin negociar"), Tema.TEXTO_SUAVE], "negociando": [Idioma.t("Negociando"), Tema.ORO], "vigente": [Idioma.t("Vigente"), Tema.SUBE], "fracaso": [Idioma.t("Se cayó"), Tema.BAJA], "rechazado": [Idioma.t("Rechazado"), Tema.BAJA]}
 	cab.add_child(PanelRedes._chip(String(chips[est][0]), chips[est][1]))
 	v.add_child(cab)
 	v.add_child(Tema.etiqueta(String(t["descripcion"]), 11, Tema.TEXTO_SUAVE))
@@ -115,7 +115,7 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 	if est == "negociando":
 		var neg := ex.tratados.negociacion()
 		var faltan := maxi(0, int(neg["fin"]) - motor.eventos.semana_abs())
-		v.add_child(Tema.etiqueta("Ronda %d de %d · cierra en %s · %d %% de cerrarla con acuerdo" % [int(neg["ronda"]), int(tr["rondas"]), Tema.cuantos(faltan, "semana", "semanas"),
+		v.add_child(Tema.etiqueta(Idioma.t("Ronda %d de %d · cierra en %s · %d %% de cerrarla con acuerdo") % [int(neg["ronda"]), int(tr["rondas"]), Tema.cuantos(faltan, "semana", "semanas"),
 				roundi(100.0 * ex.tratados.prob_ronda())], 12, Tema.ORO, false, 600))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
@@ -128,19 +128,19 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 			b.set_meta("postura", String(p))
 			b.pressed.connect(func() -> void:
 				var r := ex.tratados.postura(String(p))
-				avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Postura en la negociación: %s. %s" % [String(tx["posturas"][p]).to_lower(), String(tx["posturas_desc"][p])]))
+				avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("Postura en la negociación: %s. %s") % [Idioma.t(String(tx["posturas"][p])).to_lower(), Idioma.t(String(tx["posturas_desc"][p]))]))
 			fila.add_child(b)
 		v.add_child(fila)
 	elif est != "vigente" and gob and not ex.tratados.negociacion().is_empty():
-		v.add_child(Tema.etiqueta("Hay otra negociación en curso: termina esas rondas antes de abrir esta.", 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Hay otra negociación en curso: termina esas rondas antes de abrir esta."), 11, Tema.TEXTO_SUAVE))
 	elif est != "vigente" and gob:
-		var b := Tema.boton("Negociar: %s, capital −%s · %d rondas de %d semanas y luego el Congreso" % [Tema.cuantos(int(c["costo_movimientos"]), "movimiento", "movimientos"),
+		var b := Tema.boton(Idioma.t("Negociar: %s, capital −%s · %d rondas de %d semanas y luego el Congreso") % [Tema.cuantos(int(c["costo_movimientos"]), "movimiento", "movimientos"),
 				Tema.dec(float(c["costo_capital"])), int(tr["rondas"]), int(c["semanas_ronda"])], Tema.PANEL, Tema.TEXTO, 11, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("negociar", id)
 		b.pressed.connect(func() -> void:
 			var r := ex.tratados.negociar(id)
-			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Empezó la negociación de «%s»: primera ronda en %s." % [String(t["nombre"]), Tema.cuantos(int(c["semanas_ronda"]), "semana", "semanas")]))
+			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("Empezó la negociación de «%s»: primera ronda en %s.") % [Idioma.t(String(t["nombre"])), Tema.cuantos(int(c["semanas_ronda"]), "semana", "semanas")]))
 		v.add_child(b)
 	return FilasUI.tarjeta(v, Color("#0F3150"))
 

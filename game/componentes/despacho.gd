@@ -56,10 +56,10 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "empresas", "rol": "empresas", "categoria": "", "titulo": Idioma.t("Empresas del Estado"),
 			"estado": "%s%s." % [Tema.cuantos(n_emp, "empresa", "empresas"), Idioma.t(" · %d %s en cola") % [cola, Idioma.t("decisión") if cola == 1 else Idioma.t("decisiones")] if cola > 0 else ""]})
 		var max_d := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": "Gabinete y equipo",
-			"estado": "Puedes delegar %d de %d cartas esta semana." % [maxi(0, max_d - e.delegadas_turno), max_d]})
+		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Gabinete y equipo"),
+			"estado": Idioma.t("Puedes delegar %d de %d cartas esta semana.") % [maxi(0, max_d - e.delegadas_turno), max_d]})
 	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
-		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": "Sala de crisis", "estado": "Hay decisiones pendientes: si no decides esta semana, se resuelven solas."})
+		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Sala de crisis"), "estado": Idioma.t("Hay decisiones pendientes: si no decides esta semana, se resuelven solas.")})
 	if CadenaDebateUI.visible(motor):
 		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena nacional y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -119,7 +119,7 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 				out.append(Idioma.t("La deuda pública va en %s %% del PIB y el crecimiento en %s %%.") % [Tema.dec(motor.economia.valor("deuda")), Tema.dec(motor.economia.valor("crecimiento"))])
 		"congreso":
 			var ag := motor.agenda.estado_agenda()
-			out.append("Tienes %d %s en trámite." % [int(ag["en_tramite"]), "ley" if int(ag["en_tramite"]) == 1 else "leyes"] + (" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras." if int(ag["maximo"]) < 0 else " Sin mayoría propia puedes tener hasta %d a la vez." % int(ag["maximo"])))
+			out.append(Idioma.t("Tienes %d %s en trámite.") % [int(ag["en_tramite"]), Idioma.t("ley") if int(ag["en_tramite"]) == 1 else Idioma.t("leyes")] + (Idioma.t(" Con tu mayoría en ambas cámaras puedes presentar todas las que quieras.") if int(ag["maximo"]) < 0 else Idioma.t(" Sin mayoría propia puedes tener hasta %d a la vez.") % int(ag["maximo"])))
 			out.append_array(frases_bancadas(motor))
 		"redes":
 			out.append(Idioma.t("Hay %d publicaciones nuevas sobre el gobierno. %s") % [motor.redes.muro().size(), Idioma.t("Puedes responder una o publicar algo propio esta semana.") if motor.redes.restantes() > 0 else Idioma.t("Ya usaste la interacción de esta semana.")])
@@ -135,9 +135,9 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 		"mundo":
 			out.append(Idioma.t("Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación."))
 		"partido":
-			out.append("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje.")
+			out.append(Idioma.t("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje."))
 		"crisis":
-			out.append("La emergencia sigue en curso y el reloj corre: cada hora que pasa, las decisiones pesan menos y la gente espera más.")
+			out.append(Idioma.t("La emergencia sigue en curso y el reloj corre: cada hora que pasa, las decisiones pesan menos y la gente espera más."))
 		"cadena":
 			out.append(CadenaDebateUI.estado_corto(motor) + Idioma.t(" Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes."))
 	return out
@@ -148,13 +148,13 @@ static func frases_bancadas(motor: MotorTurno) -> Array[String]:
 	var out: Array[String] = []
 	var n := motor.mod.bancadas.negociables().size()
 	if n > 0:
-		out.append("Hay %s por votar: antes de la votación puedes negociar con las bancadas un cargo, una obra o un cambio." % Tema.cuantos(n, "proyecto", "proyectos"))
+		out.append(Idioma.t("Hay %s por votar: antes de la votación puedes negociar con las bancadas un cargo, una obra o un cambio.") % Tema.cuantos(n, "proyecto", "proyectos"))
 	for id in motor.estado.coalicion:
 		if not motor.mod.tension.amenaza(String(id)).is_empty():
-			out.append("%s amenaza con irse de la coalición: respóndele en Gabinete, pestaña Coalición." % String(motor.coalicion.partidos[id]["sigla"]))
+			out.append(Idioma.t("%s amenaza con irse de la coalición: respóndele en Gabinete, pestaña Coalición.") % String(motor.coalicion.partidos[id]["sigla"]))
 	if motor.mod.plebiscito.en_campana():
 		var pm := motor.mod.plebiscito.promedio()
-		out.append("Plebiscito en campaña: el Sí va en %s %% en las encuestas." % Tema.dec(pm, 0) if pm >= 0.0 else "Plebiscito en campaña: la primera encuesta sale esta semana.")
+		out.append(Idioma.t("Plebiscito en campaña: el Sí va en %s %% en las encuestas.") % Tema.dec(pm, 0) if pm >= 0.0 else Idioma.t("Plebiscito en campaña: la primera encuesta sale esta semana."))
 	return out
 
 
@@ -167,22 +167,22 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		d._refrescar()
 	match id:
 		"hacienda":
-			var ops_h: Array = [{"texto": "Abrir Hacienda", "detalle": "Impuestos, presupuesto, subsidios y el informe económico.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "hacienda", motor, avisar, cambio)}]
+			var ops_h: Array = [{"texto": Idioma.t("Abrir Hacienda"), "detalle": Idioma.t("Impuestos, presupuesto, subsidios y el informe económico."), "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "hacienda", motor, avisar, cambio)}]
 			if motor.estado.etapa == "gobierno" and bool(motor.mod.ley_presupuestos.ventana()["abierta"]):
-				ops_h.insert(0, {"texto": "Repartir el presupuesto", "detalle": "La Ley de Presupuestos está en plazo: reparte por ministerio contra el marco fiscal.", "accion": func() -> void: PantallaReparto.abrir(d, motor, cambio)})
+				ops_h.insert(0, {"texto": Idioma.t("Repartir el presupuesto"), "detalle": Idioma.t("La Ley de Presupuestos está en plazo: reparte por ministerio contra el marco fiscal."), "accion": func() -> void: PantallaReparto.abrir(d, motor, cambio)})
 			return ops_h
 		"crisis":
-			return [{"texto": "Volver a la sala de crisis", "detalle": "Retomas en la hora en que quedaste.", "accion": func() -> void: SalaCrisisUI.abrir(d)}]
+			return [{"texto": Idioma.t("Volver a la sala de crisis"), "detalle": Idioma.t("Retomas en la hora en que quedaste."), "accion": func() -> void: SalaCrisisUI.abrir(d)}]
 		"congreso":
-			var ops_c: Array = [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
+			var ops_c: Array = [{"texto": Idioma.t("Ir al Congreso"), "detalle": Idioma.t("Agenda legislativa, votaciones y facultades."), "accion": func() -> void: d._abrir_panel("congreso")}]
 			var neg := motor.mod.bancadas.negociables()
 			if not neg.is_empty():  # bancadas (15-dic-2026): directo a la negociación del primer proyecto por votar
 				var cid := String(neg[0]["carta_id"])
-				ops_c.append({"texto": "Negociar votos", "detalle": "Bancadas que aún pueden votar «%s»." % String(neg[0]["titulo"]), "accion": func() -> void:
+				ops_c.append({"texto": Idioma.t("Negociar votos"), "detalle": Idioma.t("Bancadas que aún pueden votar «%s».") % String(neg[0]["titulo"]), "accion": func() -> void:
 					SeccionBancadas.abierto = cid
 					d._abrir_panel("congreso")})
 			if motor.mod.plebiscito.en_campana():
-				ops_c.append({"texto": "Campaña del plebiscito", "detalle": "Encuestas y la acción de campaña de la semana.", "accion": func() -> void: d._abrir_panel("congreso")})
+				ops_c.append({"texto": Idioma.t("Campaña del plebiscito"), "detalle": Idioma.t("Encuestas y la acción de campaña de la semana."), "accion": func() -> void: d._abrir_panel("congreso")})
 			return ops_c
 		"redes":
 			var ops_r: Array = [{"texto": Idioma.t("Abrir las redes"), "detalle": Idioma.t("El muro de la semana: responde o publica."), "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
@@ -197,10 +197,10 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			var ops: Array = [{"texto": Idioma.t("Abrir el gabinete"), "detalle": Idioma.t("Ministros, equipo, coalición y nombramientos."), "accion": func() -> void: d._abrir_panel("gabinete")}]
 			for mid in (motor.mod.profundidad.destacados(2) if motor.estado.etapa == "gobierno" else []):
 				var quien := String(mid)
-				ops.append({"texto": "Hablar con %s" % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
+				ops.append({"texto": Idioma.t("Hablar con %s") % String(motor.catalogo_ministros[quien]["alias"]), "detalle": LineasPersonajes.resumen_ficha(motor, quien),
 					"accion": func() -> void: CharlaDialogo.abrir(d._capa, motor, quien, cambio)})  # con su voz y respuestas que cambian la relación
 			if motor.estado.etapa == "gobierno" and motor.mod.profundidad.activo():
-				ops.append({"texto": "Conversar con otro ministro", "detalle": "Elige a quién escuchar: cada uno habla a su manera.", "accion": func() -> void: elegir_ministro(d, cambio)})
+				ops.append({"texto": Idioma.t("Conversar con otro ministro"), "detalle": Idioma.t("Elige a quién escuchar: cada uno habla a su manera."), "accion": func() -> void: elegir_ministro(d, cambio)})
 			return ops
 		"mundo":
 			return [{"texto": Idioma.t("Abrir Mundo"), "detalle": Idioma.t("Países, organismos y acuerdos."), "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
@@ -219,12 +219,12 @@ static func elegir_ministro(d: PantallaDia, cambio: Callable) -> DialogoPersonaj
 	for mid in motor.estado.gabinete:
 		var quien := String(mid)
 		var mi: Dictionary = motor.catalogo_ministros.get(quien, {})
-		var an := String(LineasPersonajes.ANIMO_TEXTO.get(motor.mod.profundidad.animo(quien), "en calma"))
+		var an := Idioma.t(String(LineasPersonajes.ANIMO_TEXTO.get(motor.mod.profundidad.animo(quien), "en calma")))
 		var detalle := "%s · %s" % [an.left(1).to_upper() + an.substr(1), String(VozPerfiles.perfil(quien)["resumen"])]
 		ops.append({"texto": "%s (%s)" % [String(mi.get("alias", quien)), TableroGabinete.corto(motor.gabinete.slot_de(quien), String(mi.get("cartera", "")))],
 			"detalle": detalle, "cara": {"nombre": String(mi.get("alias", "")), "rol": "ministro", "id": quien},
 			"accion": func() -> void: CharlaDialogo.abrir(d._capa, motor, quien, cambio)})
-	return DialogoPersonaje.abrir(d._capa, [Elenco.linea("jefe_gabinete", "¿Con quién quiere conversar? Le digo cómo anda cada uno.")], ops)
+	return DialogoPersonaje.abrir(d._capa, [Elenco.linea("jefe_gabinete", Idioma.t("¿Con quién quiere conversar? Le digo cómo anda cada uno."))], ops)
 
 
 static func ir_nacion(d: PantallaDia, vista: int) -> void:

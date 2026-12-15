@@ -76,11 +76,11 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 	var inst := motor.mod.instituciones
 	var cuerpo := FilasUI.col(6)
 	if _corto(String(i["nombre"])) != String(i["nombre"]):  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
-		cuerpo.add_child(Tema.etiqueta(String(i["nombre"]), 12, Tema.TEXTO, false, 600))
-	cuerpo.add_child(Tema.etiqueta("A cargo: %s" % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
+		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(i["nombre"])), 12, Tema.TEXTO, false, 600))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("A cargo: %s") % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
 	var jefe := motor.mod.autoridades.jefe_de(String(i["id"]))
 	if not jefe.is_empty():
-		cuerpo.add_child(Tema.etiqueta("Hoy: %s" % String(jefe["nombre"]), 11, Tema.TEXTO))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Hoy: %s") % String(jefe["nombre"]), 11, Tema.TEXTO))
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":
 		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))

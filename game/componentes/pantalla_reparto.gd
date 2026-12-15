@@ -80,12 +80,12 @@ static func crear(motor: MotorTurno) -> Control:
 	var tit := VBoxContainer.new()
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
-	tit.add_child(Tema.etiqueta_corta("GOBIERNO › HACIENDA", 10, Tema.TEXTO_SUAVE, false, 700))
-	var titulo := Tema.etiqueta_corta("Ley de Presupuestos", 21, Tema.TEXTO, true)
+	tit.add_child(Tema.etiqueta_corta(Idioma.t("GOBIERNO › HACIENDA"), 10, Tema.TEXTO_SUAVE, false, 700))
+	var titulo := Tema.etiqueta_corta(Idioma.t("Ley de Presupuestos"), 21, Tema.TEXTO, true)
 	titulo.name = "TituloReparto"
 	tit.add_child(titulo)
 	cab.add_child(tit)
-	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
+	var volver := Tema.boton_secundario(Idioma.t("Volver"), Tema.CREMA, 44)
 	volver.name = "BotonVolverReparto"
 	volver.pressed.connect(capa.queue_free)
 	cab.add_child(volver)
@@ -118,35 +118,35 @@ static func _pintar(cuerpo: VBoxContainer, titulo: Label, motor: MotorTurno, pin
 		av.name = "AvisoReparto"
 		cuerpo.add_child(av)
 	if not bool(v["abierta"]) or motor.estado.etapa != "gobierno":
-		titulo.text = "Ley de Presupuestos"
+		titulo.text = Idioma.t("Ley de Presupuestos")
 		var ult := _ultimo_votado(motor)
 		if ult >= 0:
 			_resultado(cuerpo, motor, ult)
 		else:
-			cuerpo.add_child(Tema.etiqueta("El proyecto se ingresa cada año desde la semana del 30 de septiembre y el Congreso tiene 60 días para despacharlo (Art. 67 CPR).", 12, Tema.TEXTO_SUAVE))
+			cuerpo.add_child(Tema.etiqueta(Idioma.t("El proyecto se ingresa cada año desde la semana del 30 de septiembre y el Congreso tiene 60 días para despacharlo (Art. 67 CPR)."), 12, Tema.TEXTO_SUAVE))
 		_pie(cuerpo, motor)
 		return
 	var anio := int(v["anio"])
-	titulo.text = "Ley de Presupuestos %d" % (anio + 1)
+	titulo.text = Idioma.t("Ley de Presupuestos %d") % (anio + 1)
 	var semanas := int(v["semanas_restantes"])
-	var plazo := "Queda 1 semana de plazo" if semanas == 1 else "Quedan %d semanas de plazo" % semanas
+	var plazo := Idioma.t("Queda 1 semana de plazo") if semanas == 1 else Idioma.t("Quedan %d semanas de plazo") % semanas
 	if bool(v["presentada"]) and dlp.actual().is_empty():
 		_resultado(cuerpo, motor, anio)
 	elif not dlp.actual().is_empty():
-		cuerpo.add_child(Tema.etiqueta("%s: en la última el Congreso vota solo. Sube o baja cada partida; el total se compara con el marco fiscal." % plazo, 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s: en la última el Congreso vota solo. Sube o baja cada partida; el total se compara con el marco fiscal.") % plazo, 11, Tema.TEXTO_SUAVE))
 		_marco(cuerpo, motor, dlp.actual())
 		for id in motor.catalogo_leyes["ley_presupuestos"]["debate"]["orden"]:
 			cuerpo.add_child(_fila(motor, String(id), dlp.actual(), pintar))
 		_demanda(cuerpo, motor, pintar)
 		_votacion(cuerpo, motor, pintar)
 	else:
-		cuerpo.add_child(Tema.etiqueta("%s. Elige la orientación del gasto del próximo año y cómo partir el reparto; luego lo ajustas partida por partida." % plazo, 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s. Elige la orientación del gasto del próximo año y cómo partir el reparto; luego lo ajustas partida por partida.") % plazo, 11, Tema.TEXTO_SUAVE))
 		_ingreso(cuerpo, motor, pintar)
 	_pie(cuerpo, motor)
 
 
 static func _pie(cuerpo: VBoxContainer, motor: MotorTurno) -> void:
-	cuerpo.add_child(FilasUI.nota("Bases: Ley de Presupuestos 2026 por partida (BCN, montos de la DIPRES, sin el Tesoro Público). Montos en US$ y efectos: %s." % UnidadFiscal.rotulo(motor.catalogo_leyes)))
+	cuerpo.add_child(FilasUI.nota(Idioma.t("Bases: Ley de Presupuestos 2026 por partida (BCN, montos de la DIPRES, sin el Tesoro Público). Montos en US$ y efectos: %s.") % UnidadFiscal.rotulo(motor.catalogo_leyes)))
 
 
 static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable) -> void:
@@ -157,7 +157,7 @@ static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	for o: Dictionary in motor.mod.ley_presupuestos.opciones():
 		var id := String(o["id"])
 		var activo := id == _orientacion
-		var b := Tema.boton("%s\n%s" % [String(o["nombre"]), ResumenPresupuesto.musd(marco_musd(leyes, id))], Tema.ORO if activo else Tema.PANEL, Tema.TINTA if activo else Tema.TEXTO, 12, 56)
+		var b := Tema.boton("%s\n%s" % [Idioma.t(String(o["nombre"])), ResumenPresupuesto.musd(marco_musd(leyes, id))], Tema.ORO if activo else Tema.PANEL, Tema.TINTA if activo else Tema.TEXTO, 12, 56)
 		b.name = "Orientacion_" + id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
@@ -167,8 +167,8 @@ static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	cuerpo.add_child(fila)
 	for o: Dictionary in motor.mod.ley_presupuestos.opciones():
 		if String(o["id"]) == _orientacion:
-			cuerpo.add_child(Tema.etiqueta("%s Aprobación probable en el Congreso: %s." % [String(o["texto"]), Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)], 11, Tema.TEXTO_SUAVE))
-	cuerpo.add_child(Tema.etiqueta("¿Cómo partes el reparto?", 14, Tema.TEXTO, true))
+			cuerpo.add_child(Tema.etiqueta(Idioma.t("%s Aprobación probable en el Congreso: %s.") % [Idioma.t(String(o["texto"])), Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)], 11, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("¿Cómo partes el reparto?"), 14, Tema.TEXTO, true))
 	for md in MODOS:
 		var modo := String(md[0])
 		var b := Tema.boton(String(md[1]), Tema.PANEL.lightened(0.12), Tema.ORO, 13, 48)
@@ -177,7 +177,7 @@ static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 			var r := motor.mod.debate_lp.decidir("abrir", _orientacion, modo)
 			if bool(r.get("ok", false)):
 				_orientacion = "neutro"
-			pintar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Proyecto ingresado al Congreso: ajusta las partidas y responde el debate."))
+			pintar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("Proyecto ingresado al Congreso: ajusta las partidas y responde el debate.")))
 		cuerpo.add_child(b)
 
 
@@ -189,22 +189,22 @@ static func _marco(cuerpo: VBoxContainer, motor: MotorTurno, r: Dictionary) -> v
 	var total := DebatePresupuestos.total(r["reparto"])
 	var marco := marco_musd(leyes, orient)
 	var v := FilasUI.col(4)
-	var nombre_o := String(leyes["ley_presupuestos"]["orientaciones"][orient]["nombre"]).to_lower()
-	v.add_child(Tema.etiqueta_corta("Marco fiscal %s: %s" % [nombre_o, ResumenPresupuesto.musd(marco)], 13, Tema.TEXTO, true))
+	var nombre_o := Idioma.t(String(leyes["ley_presupuestos"]["orientaciones"][orient]["nombre"])).to_lower()
+	v.add_child(Tema.etiqueta_corta(Idioma.t("Marco fiscal %s: %s") % [nombre_o, ResumenPresupuesto.musd(marco)], 13, Tema.TEXTO, true))
 	var barra := FilasUI.chip_barra(minf(100.0, float(total) / float(100 + int(mc["margen_sobre"])) * 100.0), Tema.ORO if total <= 100 else Tema.BAJA)
 	barra.name = "BarraMarco"
 	barra.custom_minimum_size.y = 12
 	v.add_child(barra)
-	var lt := Tema.etiqueta("Repartido: %d %% del marco · %s" % [total, ResumenPresupuesto.musd(marco * float(total) / 100.0)], 12, Tema.ORO if total <= 100 else Tema.BAJA, false, 700)
+	var lt := Tema.etiqueta(Idioma.t("Repartido: %d %% del marco · %s") % [total, ResumenPresupuesto.musd(marco * float(total) / 100.0)], 12, Tema.ORO if total <= 100 else Tema.BAJA, false, 700)
 	lt.name = "TotalReparto"
 	v.add_child(lt)
 	var dif := total - 100
 	var fx := float(mc["fiscal_por_punto"]) * float(absi(dif))
-	var txt := "Justo en el marco: Hacienda está tranquila."
+	var txt := Idioma.t("Justo en el marco: Hacienda está tranquila.")
 	if dif > 0:
-		txt = "Te pasas %d puntos: al votarse costará %s de caja, Hacienda lo anotará y el Congreso lo mirará con más recelo." % [dif, Tema.dec(fx, 0)]
+		txt = Idioma.t("Te pasas %d puntos: al votarse costará %s de caja, Hacienda lo anotará y el Congreso lo mirará con más recelo.") % [dif, Tema.dec(fx, 0)]
 	elif dif < 0:
-		txt = "Quedan %d puntos sin repartir: al votarse ahorras %s de caja." % [-dif, Tema.dec(fx, 0)]
+		txt = Idioma.t("Quedan %d puntos sin repartir: al votarse ahorras %s de caja.") % [-dif, Tema.dec(fx, 0)]
 	v.add_child(Tema.etiqueta(txt, 11, Tema.TEXTO_SUAVE))
 	cuerpo.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if dif <= 0 else Tema.BAJA))
 
@@ -226,7 +226,7 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 	h.add_child(cara(mid, alias, "ministro" if mid != "" else "hacienda"))
 	var v := FilasUI.col(1)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var cab := Tema.etiqueta("%s · %d %%%s" % [String(p["nombre"]), pct, "" if dl == 0 else " (%s%d)" % ["+" if dl > 0 else "−", absi(dl)]], 13, Tema.TEXTO, false, 700)
+	var cab := Tema.etiqueta("%s · %d %%%s" % [Idioma.t(String(p["nombre"])), pct, "" if dl == 0 else " (%s%d)" % ["+" if dl > 0 else "−", absi(dl)]], 13, Tema.TEXTO, false, 700)
 	cab.name = "Encabezado"
 	v.add_child(cab)
 	v.add_child(Tema.etiqueta(ResumenPresupuesto.musd(monto) + " · " + _ministerios(motor, p, monto), 10, Tema.TEXTO_SUAVE))
@@ -235,17 +235,17 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 	bar.custom_minimum_size.y = 6
 	v.add_child(bar)
 	var umbral := int(c["consecuencias"]["umbral_puntos"])
-	var quien := alias if alias != "" else "El ministerio"
-	var dice := "%s: sin cambios frente a la ley 2026." % quien
+	var quien := alias if alias != "" else Idioma.t("El ministerio")
+	var dice := Idioma.t("%s: sin cambios frente a la ley 2026.") % quien
 	if dl >= umbral:
-		dice = "%s lo agradecerá y su sector mejorará durante el año." % quien
+		dice = Idioma.t("%s lo agradecerá y su sector mejorará durante el año.") % quien
 	elif dl <= -umbral:
-		dice = "%s resentirá el recorte y las regiones lo notarán." % quien
+		dice = Idioma.t("%s resentirá el recorte y las regiones lo notarán.") % quien
 	var ld := Tema.etiqueta(dice, 10, Tema.SUBE if dl >= umbral else (Tema.BAJA if dl <= -umbral else Tema.TEXTO_SUAVE))
 	ld.name = "Reaccion"
 	v.add_child(ld)
 	h.add_child(v)
-	for s in [["-", "−", "Menos"], ["+", "+", "Mas"]]:
+	for s in [["-", "−", Idioma.t("Menos")], ["+", "+", Idioma.t("Mas")]]:
 		var b := Tema.boton(String(s[1]), Tema.PANEL.lightened(0.14), Tema.TEXTO, 18, 44)
 		b.name = String(s[2])
 		b.custom_minimum_size.x = 44
@@ -262,7 +262,7 @@ static func _ministerios(motor: MotorTurno, p: Dictionary, monto: float) -> Stri
 	## «Trabajo US$15.600 M, Vivienda US$6.200 M y 1 más»: el monto de la partida repartido como en la ley real.
 	var pesos: Dictionary = p.get("ministerios_peso", {})
 	if pesos.size() <= 1:
-		return "todo en un ministerio"
+		return Idioma.t("todo en un ministerio")
 	var suma := 0.0
 	for k in pesos:
 		suma += float(pesos[k])
@@ -275,7 +275,7 @@ static func _ministerios(motor: MotorTurno, p: Dictionary, monto: float) -> Stri
 		var nombre := String(motor.catalogo_ministros.get(motor.gabinete.de_ministerio(String(k)), {}).get("cartera", String(k))).replace("Ministerio de ", "").replace("Ministerio del ", "")
 		partes.append("%s %s" % [nombre, ResumenPresupuesto.musd(monto * float(pesos[k]) / suma)])
 	var resto := pesos.size() - partes.size()
-	return ", ".join(partes) + (" y %d más" % resto if resto > 0 else "")
+	return ", ".join(partes) + (Idioma.t(" y %d más") % resto if resto > 0 else "")
 
 
 static func _demanda(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable) -> void:
@@ -283,7 +283,7 @@ static func _demanda(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	var dlp := motor.mod.debate_lp
 	var d := dlp.demanda_pendiente()
 	if d.is_empty():
-		cuerpo.add_child(Tema.etiqueta("Ya respondiste la demanda de esta semana: la próxima llega en la siguiente.", 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Ya respondiste la demanda de esta semana: la próxima llega en la siguiente."), 11, Tema.TEXTO_SUAVE))
 		return
 	var v := FilasUI.col(6)
 	var h := HBoxContainer.new()
@@ -294,20 +294,20 @@ static func _demanda(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	h.add_child(cara(mid, String(motor.catalogo_ministros.get(mid, {}).get("alias", Elenco.de(rol).get("nombre", ""))) if mid != "" else String(Elenco.de(rol).get("nombre", "")), rol))
 	var t := FilasUI.col(2)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_child(Tema.etiqueta("Prensa: «%s»" % String(d["titular"]), 10, Tema.TEXTO_SUAVE))
+	t.add_child(Tema.etiqueta(Idioma.t("Prensa: «%s»") % Idioma.t(String(d["titular"])), 10, Tema.TEXTO_SUAVE))
 	t.add_child(Tema.etiqueta(String(d["texto"]), 12, Tema.TEXTO))
 	h.add_child(t)
 	v.add_child(h)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 6)
-	for acc in [["ceder", "Ceder"], ["mantener", "Mantener"]]:
+	for acc in [["ceder", Idioma.t("Ceder")], ["mantener", Idioma.t("Mantener")]]:
 		var b := Tema.boton(String(acc[1]), Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 48)
 		b.name = "Demanda_" + String(acc[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var ac := String(acc[0])
 		b.pressed.connect(func() -> void:
 			var r := dlp.decidir(ac)
-			pintar.call(Razones.texto(r) if not bool(r.get("ok", false)) else ("Cediste ante la demanda." if ac == "ceder" else "Mantuviste tu proyecto.")))
+			pintar.call(Razones.texto(r) if not bool(r.get("ok", false)) else (Idioma.t("Cediste ante la demanda.") if ac == "ceder" else Idioma.t("Mantuviste tu proyecto."))))
 		fila.add_child(b)
 	v.add_child(fila)
 	cuerpo.add_child(FilasUI.tarjeta(v, Tema.PANEL.lightened(0.05)))
@@ -317,22 +317,22 @@ static func _votacion(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable
 	var dlp := motor.mod.debate_lp
 	var c: Dictionary = motor.catalogo_leyes["ley_presupuestos"]["debate"]
 	var prob := dlp.prob_aprobacion()
-	cuerpo.add_child(Tema.etiqueta_corta("Despacho probable: %s" % Tema.pct(prob * 100.0), 13, Tema.TEXTO, true))
+	cuerpo.add_child(Tema.etiqueta_corta(Idioma.t("Despacho probable: %s") % Tema.pct(prob * 100.0), 13, Tema.TEXTO, true))
 	var rec := dlp.recortes_congreso(dlp.actual(), prob)
 	if not rec.is_empty():
 		var n := 0
 		for k in rec:
 			n += int(rec[k])
-		var l := Tema.etiqueta("Con este apoyo, la comisión mixta recortaría %d puntos de lo que más subiste: el Congreso solo puede reducir gastos (Art. 67 CPR)." % n, 11, Tema.BAJA)
+		var l := Tema.etiqueta(Idioma.t("Con este apoyo, la comisión mixta recortaría %d puntos de lo que más subiste: el Congreso solo puede reducir gastos (Art. 67 CPR).") % n, 11, Tema.BAJA)
 		l.name = "AvisoRecorte"
 		cuerpo.add_child(l)
 	elif prob < float(c["congreso_recorte"]["umbral_prob"]):
-		cuerpo.add_child(Tema.etiqueta("Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre la ley 2026.", 11, Tema.TEXTO_SUAVE))
-	var bv := Tema.boton("Pedir la votación", Tema.ORO, Tema.TINTA, 15, 52)
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre la ley 2026."), 11, Tema.TEXTO_SUAVE))
+	var bv := Tema.boton(Idioma.t("Pedir la votación"), Tema.ORO, Tema.TINTA, 15, 52)
 	bv.name = "PedirVotacion"
 	bv.pressed.connect(func() -> void:
 		var res := dlp.decidir("votar")
-		pintar.call(Razones.texto(res) if not bool(res.get("ok", false)) else "Ley de Presupuestos %d: %s." % [int(res["anio"]) + 1, "despachada" if bool(res["aprobada"]) else "rechazada, rige la del Ejecutivo con costo de capital"]))
+		pintar.call(Razones.texto(res) if not bool(res.get("ok", false)) else Idioma.t("Ley de Presupuestos %d: %s.") % [int(res["anio"]) + 1, Idioma.t("despachada") if bool(res["aprobada"]) else Idioma.t("rechazada, rige la del Ejecutivo con costo de capital")]))
 	cuerpo.add_child(bv)
 
 
@@ -350,15 +350,15 @@ static func _resultado(cuerpo: VBoxContainer, motor: MotorTurno, anio: int) -> v
 	var lr := motor.mod.ley_presupuestos.registro(anio)
 	var v := FilasUI.col(6)
 	v.name = "ResultadoReparto"
-	v.add_child(Tema.etiqueta_corta("Ley de Presupuestos %d" % (anio + 1), 15, Tema.TEXTO, true))
-	v.add_child(Tema.etiqueta("Despachada por el Congreso." if bool(lr.get("aprobada", false)) else "El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital.", 12, Tema.ORO))
+	v.add_child(Tema.etiqueta_corta(Idioma.t("Ley de Presupuestos %d") % (anio + 1), 15, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(Idioma.t("Despachada por el Congreso.") if bool(lr.get("aprobada", false)) else Idioma.t("El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital."), 12, Tema.ORO))
 	var c: Dictionary = motor.catalogo_leyes["ley_presupuestos"]["debate"]
 	var rec: Dictionary = r.get("recortes", {})
 	for k in rec:
-		v.add_child(Tema.etiqueta("La comisión mixta recortó %d puntos a %s (Art. 67 CPR)." % [int(rec[k]), String(c["partidas"][k]["nombre"]).to_lower()], 11, Tema.BAJA))
+		v.add_child(Tema.etiqueta(Idioma.t("La comisión mixta recortó %d puntos a %s (Art. 67 CPR).") % [int(rec[k]), Idioma.t(String(c["partidas"][k]["nombre"])).to_lower()], 11, Tema.BAJA))
 	var ex := int(r.get("exceso", 0))
 	if ex != 0:
-		v.add_child(Tema.etiqueta(("Quedó %d puntos sobre el marco fiscal." if ex > 0 else "Quedó %d puntos bajo el marco fiscal: ahorro para la caja.") % absi(ex), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta((Idioma.t("Quedó %d puntos sobre el marco fiscal.") if ex > 0 else Idioma.t("Quedó %d puntos bajo el marco fiscal: ahorro para la caja.")) % absi(ex), 11, Tema.TEXTO_SUAVE))
 	var cons := _consecuencias(motor, anio)
 	var ms: Dictionary = cons.get("ministros", {})
 	for mid in ms:
@@ -366,7 +366,7 @@ static func _resultado(cuerpo: VBoxContainer, motor: MotorTurno, anio: int) -> v
 		h.add_theme_constant_override("separation", 8)
 		var alias := String(motor.catalogo_ministros.get(String(mid), {}).get("alias", String(mid)))
 		h.add_child(cara(String(mid), alias, "ministro"))
-		var lm := Tema.etiqueta(("%s: agradece %d puntos más para su partida." if int(ms[mid]) > 0 else "%s: reclama por %d puntos menos para su partida.") % [alias, absi(int(ms[mid]))], 11, Tema.SUBE if int(ms[mid]) > 0 else Tema.BAJA)
+		var lm := Tema.etiqueta((Idioma.t("%s: agradece %d puntos más para su partida.") if int(ms[mid]) > 0 else Idioma.t("%s: reclama por %d puntos menos para su partida.")) % [alias, absi(int(ms[mid]))], 11, Tema.SUBE if int(ms[mid]) > 0 else Tema.BAJA)
 		lm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(lm)
 		v.add_child(h)
@@ -379,7 +379,7 @@ static func _resultado(cuerpo: VBoxContainer, motor: MotorTurno, anio: int) -> v
 		elif float(gs[g]) < 0.0:
 			abajo += 1
 	if arriba + abajo > 0:
-		v.add_child(Tema.etiqueta("Gobernadores: %d mejoran su relación con el gobierno y %d la empeoran por el reparto." % [arriba, abajo], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Gobernadores: %d mejoran su relación con el gobierno y %d la empeoran por el reparto.") % [arriba, abajo], 11, Tema.TEXTO_SUAVE))
 	cuerpo.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO))
 
 

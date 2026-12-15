@@ -49,9 +49,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var prom := ManoUI.promesas_pendientes(motor)
 	for c in e.mano:
 		promesas += 1 if prom.has(String(c["id"])) else 0
-	var semana := "Semana %d" % e.turno_actual
-	var mano := "tienes %s y %s en la mano" % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
-	var abre := "%s: %s%s." % [semana, mano, ", %d con estrella cumplen promesas de campaña" % promesas if promesas > 0 else ""]
+	var semana := Idioma.t("Semana %d") % e.turno_actual
+	var mano := Idioma.t("tienes %s y %s en la mano") % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
+	var abre := "%s: %s%s." % [semana, mano, Idioma.t(", %d con estrella cumplen promesas de campaña") % promesas if promesas > 0 else ""]
 	out.append(Elenco.linea("asistente", VozEscrita.adornar("elenco:asistente", abre, motor.eventos.semana_abs())))  # con su voz (15-dic-2026)
 	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
 	if sug != "":

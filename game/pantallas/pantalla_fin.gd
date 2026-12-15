@@ -258,21 +258,21 @@ func _compartir() -> Control:
 	## Idea 11: «Guardar imagen para compartir» (ImagenFinal, 1080 × 1350).
 	var v := FilasUI.col(8)
 	if RankingDesafio.es_desafio(motor):
-		v.add_child(FilasUI.titulo("Desafío de la semana"))
+		v.add_child(FilasUI.titulo(Idioma.t("Desafío de la semana")))
 		var r := RankingDesafio.registrar(motor, int(datos["leyes"]["desafio_semanal"]["ranking_max"]))
 		if r.is_empty():
-			v.add_child(Tema.etiqueta("Esta partida no entra a tu ranking (tiene trucos o no es el primer periodo).", 12, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.etiqueta(Idioma.t("Esta partida no entra a tu ranking (tiene trucos o no es el primer periodo)."), 12, Tema.TEXTO_SUAVE))
 		else:
-			v.add_child(Tema.etiqueta("Quedó en el lugar %d de tus intentos de esta semana." % int(r.get("lugar", 1)), 13, Tema.TEXTO))
+			v.add_child(Tema.etiqueta(Idioma.t("Quedó en el lugar %d de tus intentos de esta semana.") % int(r.get("lugar", 1)), 13, Tema.TEXTO))
 			var t := RankingDesafio.texto_compartir(r, datos["leyes"])
 			v.add_child(FilasUI.tarjeta(Tema.etiqueta(t, 12, Tema.CREMA)))
-			var cp := Tema.boton("Copiar resultado", Tema.PANEL, Tema.TEXTO, 14, 48)
+			var cp := Tema.boton(Idioma.t("Copiar resultado"), Tema.PANEL, Tema.TEXTO, 14, 48)
 			cp.name = "CopiarResultado"
 			cp.pressed.connect(func() -> void:
 				ReporteFallo.copiar(t)
-				_avisar("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar."))
+				_avisar(Idioma.t("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar.")))
 			v.add_child(cp)
-			v.add_child(FilasUI.nota("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte."))
+			v.add_child(FilasUI.nota(Idioma.t("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte.")))
 	v.add_child(ImagenFinal.boton(self, motor, datos, _avisar))
 	return v
 

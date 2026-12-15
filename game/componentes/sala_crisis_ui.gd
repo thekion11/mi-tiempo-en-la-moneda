@@ -66,7 +66,7 @@ static func abrir(d: PantallaDia, fin: Callable = Callable()) -> void:
 	reloj.position = Vector2(Disposicion.lado(12.0, 760.0), Tema.margen_superior() + 4.0)
 	var previas: Array = []
 	if int(act["etapa"]) == 0:
-		previas.append(_elenco("jefe_gabinete", "%s %s Abrimos la sala de crisis: las primeras horas van a pesar más que todo lo que venga después." % [String(c["titulo"]) + ".", String(c["descripcion"])], "preocupado"))
+		previas.append(_elenco("jefe_gabinete", Idioma.t("%s %s Abrimos la sala de crisis: las primeras horas van a pesar más que todo lo que venga después.") % [Idioma.t(String(c["titulo"])) + ".", Idioma.t(String(c["descripcion"]))], "preocupado"))
 	_etapa(d, reloj, previas, fin)
 
 
@@ -89,13 +89,13 @@ static func _etapa(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Call
 	var bloqueadas: Array[String] = []
 	for o: Dictionary in sala.opciones_etapa(t, k, act["marcas"]):
 		if not bool(o["disponible"]):
-			bloqueadas.append(String(o["texto"]))
+			bloqueadas.append(Idioma.t(String(o["texto"])))
 			continue
 		var idx := int(o["idx"])
-		ops.append({"texto": String(o["texto"]), "detalle": "%s %s" % [String(o["detalle"]), _efectos(o, peso, String(horas[k]))],
+		ops.append({"texto": String(o["texto"]), "detalle": "%s %s" % [Idioma.t(String(o["detalle"])), _efectos(o, peso, String(horas[k]))],
 			"accion": func() -> void: _decidir(d, reloj, idx, fin)})
 	if not bloqueadas.is_empty():
-		lineas.append(_elenco("jefe_gabinete", "Todavía no podemos «%s»: falta una decisión anterior." % bloqueadas[0].to_lower(), "preocupado"))
+		lineas.append(_elenco("jefe_gabinete", Idioma.t("Todavía no podemos «%s»: falta una decisión anterior.") % bloqueadas[0].to_lower(), "preocupado"))
 	var ctx := {"sigue": false}
 	var envueltas: Array = []
 	for o in ops:
@@ -113,7 +113,7 @@ static func _etapa(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Call
 	dlg.cerrado.connect(func() -> void:
 		if not ctx["sigue"]:
 			_quitar(reloj)
-			d._avisar("La sala de crisis sigue abierta en el Despacho. Si no decides esta semana, se resolverá sola y con costo.")
+			d._avisar(Idioma.t("La sala de crisis sigue abierta en el Despacho. Si no decides esta semana, se resolverá sola y con costo."))
 			if fin.is_valid():
 				fin.call())
 
@@ -123,8 +123,8 @@ static func _efectos(o: Dictionary, peso: float, hora: String) -> String:
 	var partes: Array[String] = []
 	for ef in o["efectos"]:
 		var v := float(ef["delta"]) * peso
-		partes.append("%s %s%s" % [String(IND.get(String(ef["ind"]), ef["ind"])), "+" if v >= 0.0 else "−", Tema.dec(absf(v))])
-	var pre := "En %s pesa ×%s" % [hora, Tema.dec(peso)]
+		partes.append("%s %s%s" % [Idioma.t(String(IND.get(String(ef["ind"]), ef["ind"]))), "+" if v >= 0.0 else "−", Tema.dec(absf(v))])
+	var pre := Idioma.t("En %s pesa ×%s") % [hora, Tema.dec(peso)]
 	return "%s: %s." % [pre, ", ".join(partes)] if not partes.is_empty() else pre + "."
 
 
@@ -155,17 +155,17 @@ static func _balance(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Ca
 	var u := motor.mod.sala.ultima()
 	var b: Dictionary = motor.mod.sala.cfg()["balance"]
 	var pts := float(u.get("pts", 0.0))
-	var txt := "Pasaron las primeras 72 horas. "
+	var txt := Idioma.t("Pasaron las primeras 72 horas. ")
 	if pts >= float(b["bueno"]):
-		txt += "Decidimos rápido y con mando claro: el país lo nota y el equipo también."
+		txt += Idioma.t("Decidimos rápido y con mando claro: el país lo nota y el equipo también.")
 	elif pts <= float(b["malo"]):
-		txt += "Llegamos tarde a varias decisiones. Va a costar recuperar la confianza de la zona."
+		txt += Idioma.t("Llegamos tarde a varias decisiones. Va a costar recuperar la confianza de la zona.")
 	else:
-		txt += "Hubo aciertos y errores. Ahora viene lo largo: la reconstrucción."
+		txt += Idioma.t("Hubo aciertos y errores. Ahora viene lo largo: la reconstrucción.")
 	var lineas := previas.duplicate()
 	lineas.append(_elenco("jefe_gabinete", txt, "feliz" if pts >= float(b["bueno"]) else ("molesto" if pts <= float(b["malo"]) else "neutral")))
 	reloj.etapa = 3
-	var dlg := DialogoPersonaje.abrir(d._capa, lineas, [{"texto": "Volver al gobierno", "detalle": "Los ecos de tus decisiones se sentirán durante semanas.", "accion": func() -> void: pass}])
+	var dlg := DialogoPersonaje.abrir(d._capa, lineas, [{"texto": Idioma.t("Volver al gobierno"), "detalle": Idioma.t("Los ecos de tus decisiones se sentirán durante semanas."), "accion": func() -> void: pass}])
 	dlg.name = "SalaCrisisBalance"
 	if reloj.get_parent() != null:
 		reloj.get_parent().remove_child(reloj)

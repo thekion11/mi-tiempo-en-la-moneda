@@ -49,7 +49,7 @@ func _titulo() -> void:
 	if _etq == null:
 		return
 	_etq.text = hora_texto()
-	_sub.text = "SALA DE CRISIS · DECISIÓN %d DE %d" % [mini(etapa + 1, horas.size()), horas.size()]
+	_sub.text = Idioma.t("SALA DE CRISIS · DECISIÓN %d DE %d") % [mini(etapa + 1, horas.size()), horas.size()]
 
 
 func _process(delta: float) -> void:

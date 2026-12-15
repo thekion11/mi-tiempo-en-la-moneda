@@ -51,9 +51,36 @@ FUENTES = {
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
                             "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
-                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle"]),
+                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle",
+                            "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
+                            "bancadas.texto_motivo", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
+                            "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
+                            "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
+                            "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
+                            "sala_crisis.tipos.*.etapas.*.opciones.*.reaccion.texto", "sala_crisis.textos_balance.*", "sala_crisis.sin_respuesta",
+                            "exterior.vecinos.*.lideres.*.cargo", "exterior.incidentes.lista.*.*.titulo", "exterior.incidentes.lista.*.*.descripcion",
+                            "exterior.texto_motivo", "exterior.textos.niveles.*", "exterior.textos.gestos.*", "exterior.textos.gestos_desc.*",
+                            "exterior.textos.opciones.*", "exterior.textos.cumbres.*.nombre", "exterior.textos.cumbres.*.descripcion",
+                            "exterior.textos.cumbre_opciones.*", "exterior.textos.tratados.*.nombre", "exterior.textos.tratados.*.descripcion",
+                            "exterior.textos.tipos_tratado.*", "exterior.textos.posturas.*", "exterior.textos.posturas_desc.*",
+                            "exterior.textos.lineas.*.*.*", "exterior.textos.resultado_ronda.*",
+                            "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
+                            "compartir_final.diario", "compartir_final.titulares.*.*"]),
+    # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
+    # figuras con cara fuera del elenco y autoridades regionales ficticias.
+    "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
+                                     "respuestas.*.*.*", "generador.familias.*.aperturas.*", "generador.familias.*.cierres.*",
+                                     "generador.temas_ministerio.*.*", "generador.casa_ministerio.*", "generador.temas_grupo.*.*",
+                                     "generador.casa_grupo.*", "generador.vocativo.*", "generador.origen.*", "generador.origenes.*.1",
+                                     "perfiles.*.temas.*", "perfiles.*.casa", "perfiles.*.aperturas.*", "perfiles.*.cierres.*", "perfiles.*.resumen"]),
+    "figuras_entorno.json": ("personajes", "id", ["rol", "rasgo", "bio", "lineas.*.*"]),
+    "regiones_voz.json": ("", "", ["textos.temperamentos.*", "textos.cargo_gobernador", "textos.cargo_gobernadora", "textos.cargo_alcalde",
+                                   "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*",
+                                   "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*",
+                                   "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui",
+                                   "lineas.*.*.*", "regiones.*.obras.*", "alcaldes.*.obra"]),
 }
-IGNORAR = {"game/componentes/rostro_rasgos.gd"}  # tablas de palabras clave que se buscan en las biografías en español
+IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
 LITERAL = re.compile(r'''(&|\^)?"((?:[^"\\]|\\.)*)"''')
@@ -212,6 +239,8 @@ def _rutas(v, patron: list[str], pref: str = ""):
             yield from _rutas(h, resto, f"{pref}.{k}")
     elif isinstance(v, dict) and p in v:
         yield from _rutas(v[p], resto, f"{pref}.{p}")
+    elif isinstance(v, list) and p.isdigit() and int(p) < len(v):
+        yield from _rutas(v[int(p)], resto, f"{pref}.{p}")
 
 
 def textos_datos(archivo: str) -> dict[str, dict[str, str]]:

@@ -78,7 +78,7 @@ func _ready() -> void:
 	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
-	var ds := Tema.boton_secundario("Desafío de la semana", Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
+	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
 	ds.name = "DesafioSemana"
 	ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ds.pressed.connect(func() -> void:

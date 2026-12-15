@@ -91,6 +91,6 @@ static func mejores_semanas(excepto: String, cuantas: int = 5) -> Array:
 static func texto_compartir(r: Dictionary, leyes: Dictionary) -> String:
 	## Texto corto para pegar en los comentarios de itch.io: semana, modificador, puntaje, resultado, semilla y código.
 	var mod := DesafioSemanal.modificador(leyes, String(r["modificador"]))
-	return "Mis Años en La Moneda · Desafío %s (%s): %s puntos, %s con %s %% de aprobación · semilla %s · código %s" % [
+	return Idioma.t("Mis Años en La Moneda · Desafío %s (%s): %s puntos, %s con %s %% de aprobación · semilla %s · código %s") % [
 		String(r["semana"]), String(mod.get("nombre", r["modificador"])), Tema.miles(int(r["puntaje"])),
-		String(RESULTADOS.get(String(r["resultado"]), r["resultado"])), Tema.dec(float(r["aprobacion"])), String(r["semilla"]), String(r["codigo"])]
+		Idioma.t(String(RESULTADOS.get(String(r["resultado"]), r["resultado"]))), Tema.dec(float(r["aprobacion"])), String(r["semilla"]), String(r["codigo"])]
