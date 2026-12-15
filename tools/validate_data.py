@@ -7,7 +7,7 @@ Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.jso
 from datetime import date, timedelta
 import json, math, os, re, sys
 from pathlib import Path
-import validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz
+import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -21,22 +21,11 @@ def fecha_referencia() -> date:
     return date.fromisoformat(env) if env else date.today()
 
 
-def _sin_claves_repetidas(pares):
-    # Una clave repetida en un objeto JSON se pierde en silencio (gana la última): pasó con personajes_profundidad en leyes.json (14-dic-2026).
-    d = {}
-    for k, v in pares:
-        if k in d:
-            raise ValueError(f"clave repetida en un objeto JSON: {k}")
-        d[k] = v
-    return d
-
-
 def cargar_json(nombre: str):
     ruta = DATA_DIR / nombre
     if not ruta.exists():
         raise FileNotFoundError(f"Archivo faltante: {ruta}")
-    with ruta.open("r", encoding="utf-8") as fh:
-        return json.load(fh, object_pairs_hook=_sin_claves_repetidas)
+    return json_estricto.cargar(ruta)  # falla con una clave repetida en un objeto
 
 
 def validar_schema(nombre: str, datos) -> None:
