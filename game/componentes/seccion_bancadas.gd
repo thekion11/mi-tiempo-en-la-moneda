@@ -39,13 +39,17 @@ static func _caras(motor: MotorTurno) -> Control:
 	flujo.name = "CarasBancadas"
 	flujo.add_theme_constant_override("h_separation", 6)
 	flujo.add_theme_constant_override("v_separation", 6)
-	var comp := motor.legal.composicion(motor.estado, true)
-	flujo.add_child(_chip(Elenco.de("congreso")["nombre"], "", "congreso", "TU BANCADA", "%d dip." % int(comp["propios"]), Tema.ORO))
-	for b in motor.mod.bancadas.lista():
+	var cam := motor.legal.composicion(motor.estado, true)
+	var sen := motor.legal.composicion(motor.estado, false)
+	flujo.add_child(_chip(Elenco.de("congreso")["nombre"], "", "congreso", "TU BANCADA", "%d dip. · %d sen." % [int(cam["propios"]), int(sen["propios"])], Tema.ORO))
+	var bs := motor.mod.bancadas.lista()
+	var dip := motor.mod.bancadas.asientos_de(bs, true, int(cam["total"]) - int(cam["propios"]))  # los mismos escaños de la proyección
+	var sena := motor.mod.bancadas.asientos_de(bs, false, int(sen["total"]) - int(sen["propios"]))
+	for i in range(bs.size()):
+		var b: Dictionary = bs[i]
 		var mem := motor.mod.bancadas.memoria(String(b["id"]))
-		var p: Dictionary = motor.coalicion.partidos[b["id"]]
 		var color := Tema.mal() if int(mem["rotas"]) > 0 or float(b["rencor"]) > 0.0 else (Tema.bien() if bool(b["aliado"]) else Tema.TEXTO_SUAVE)
-		flujo.add_child(_chip(String(b["lider"].get("nombre", "")), String(b["lider"].get("id", "")), "", String(b["sigla"]), "%d dip. · %d sen." % [int(p["escanos_camara"]), int(p["escanos_senado"])], color))
+		flujo.add_child(_chip(String(b["lider"].get("nombre", "")), String(b["lider"].get("id", "")), "", String(b["sigla"]), "%d dip. · %d sen." % [dip[i], sena[i]], color))
 	return flujo
 
 

@@ -1,15 +1,12 @@
 class_name Bancadas
 extends RefCounted
-## Bancadas del Congreso (dueño, 15-dic-2026, idea 1 aprobada: «Congreso con bancadas: se votan los proyectos y cada votación se puede
-## negociar a cambio de cargos u obras»). Cada cámara se parte en bancadas: la tuya (con tus socios de pacto) y una por cada partido
-## ficticio de data/coalicion.json, con su jefatura (cara y nombre ficticios). La proyección de cada proyecto reparte por bancada los votos
-## que hoy espera el motor (MotorLegal.composicion: el total no cambia) según su afinidad con tu línea, si el proyecto es de lo que piden o
-## de lo que rechazan, su satisfacción si es socio, su rencor si rompió contigo y su confianza en ti. Antes de votar puedes negociar con una
-## bancada: un cargo (vicepresidencia de comisión, seremi, embajada; con cupo por gobierno), una obra en su región (promesa que se paga al
-## vencer: si la caja no alcanza, se rompe y lo recuerdan) o un cambio al proyecto (rinde menos). Cuesta capital, cohesión o aprobación y
-## sube su apetito (la próxima sale más cara). Los votos ganados quedan en el proyecto (p["neg"]) y suman en cada votación que le quede.
-## Estado: estado.extra["bancadas"] = {c: ciclo, cupos: {oferta: usados}, b: {partido: {conf, ap, ap_sem, rotas, ok}}, prom: [...], av: [...]}.
-## Cada negociación es una entrada «ext» (módulo «bancadas»). Sin azar. Cifras en data/leyes.json › bancadas.
+## Bancadas del Congreso (dueño, 15-dic-2026, idea 1: «cada votación se puede negociar a cambio de cargos u obras»). Cada cámara se parte en
+## tu bancada (con tus socios de pacto) y una por partido ficticio de data/coalicion.json, con su jefatura. La proyección de un proyecto reparte
+## por bancada los votos que espera el motor (MotorLegal.composicion: el total no cambia) según afinidad, lo que piden o rechazan, satisfacción
+## (socios), rencor (ex socios) y confianza. Antes de votar se negocia: un cargo (con cupo por gobierno), una obra en su región (promesa que se
+## paga al vencer o se rompe y se recuerda) o un cambio al proyecto (rinde menos); cuesta capital, cohesión o aprobación y sube el apetito.
+## Lo ganado queda en p["neg"] y suma en cada votación que le quede. Estado: estado.extra["bancadas"] = {c, cupos, b: {partido: {conf, ap,
+## ap_sem, rotas, ok}}, prom, av}. Cada negociación es una entrada «ext» (módulo «bancadas»). Sin azar. Cifras en leyes.json › bancadas.
 
 var _ref: WeakRef
 const _NADA := {}
@@ -170,10 +167,7 @@ func proyeccion(carta_id: String, camara: bool) -> Dictionary:
 	var propios := int(comp["propios"])
 	var esperados := clampi(propios + int(comp["aliados"]) - roundi(float(total) * recargo(p)), 0, total)
 	var bs := lista()
-	var pesos: Array = []
-	for b in bs:
-		pesos.append(float(_m.coalicion.partidos[b["id"]]["escanos_camara" if camara else "escanos_senado"]))
-	var asientos := repartir(maxi(0, total - propios), pesos)
+	var asientos := asientos_de(bs, camara, total - propios)
 	var cat := String(_m._cartas_por_id[carta_id].get("categoria", ""))
 	var apoyo := _m.legal.apoyo_base(_m.estado)
 	var c := cfg()
@@ -194,6 +188,12 @@ func proyeccion(carta_id: String, camara: bool) -> Dictionary:
 		si += x
 		filas.append({"id": bs[i]["id"], "sigla": bs[i]["sigla"], "escanos": int(asientos[i]), "si": x, "neg": gan})
 	return {"total": total, "minimo": int(t.get("votos_minimos_camara" if camara else "votos_minimos", 0)), "si": si, "propios": propios, "filas": filas}
+
+
+func asientos_de(bs: Array[Dictionary], camara: bool, resto: int) -> Array[int]:
+	## Escaños de cada bancada de `bs` en una cámara: los `resto` que no son tuyos, en proporción a sus escaños en los datos.
+	var pesos: Array = bs.map(func(b: Dictionary) -> float: return float((_ref.get_ref() as MotorTurno).coalicion.partidos[b["id"]]["escanos_camara" if camara else "escanos_senado"]))
+	return repartir(maxi(0, resto), pesos)
 
 
 static func _ajustar(brutos: Array, topes: Array[int], objetivo: int) -> Array[int]:

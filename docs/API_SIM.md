@@ -42,6 +42,7 @@
 - `static repartir(total: int, pesos: Array) -> Array[int]` — Reparte `total` en enteros proporcionales a `pesos` (resto mayor; empates por orden).
 - `inclinacion(bid: String, categoria: String) -> float` — Cuánto se inclina una bancada a votar contigo en un proyecto de esa categoría (-1 a 1, se suma al apoyo base). Solo lectura.
 - `proyeccion(carta_id: String, camara: bool) -> Dictionary` — Votos esperados por bancada en una cámara para un proyecto en trámite (sin azar): {total, minimo, si, propios, filas:
+- `asientos_de(bs: Array[Dictionary], camara: bool, resto: int) -> Array[int]` — Escaños de cada bancada de `bs` en una cámara: los `resto` que no son tuyos, en proporción a sus escaños en los datos.
 - `proyecto(carta_id: String) -> Dictionary` — Proyecto en trámite de esa carta (agenda legislativa o ley de la mano), o {}.
 - `recargo(p: Dictionary) -> float` — Fracción de cada cámara que la urgencia le resta al proyecto (solo los de la agenda llevan urgencia).
 - `negociables() -> Array[Dictionary]` — Proyectos que todavía van a votación: [{carta_id, titulo, camara (la próxima que vota)}]. Solo lectura.
