@@ -1508,6 +1508,10 @@
 
 - `static calcular(v: VozRegional, s: Dictionary) -> PackedFloat64Array` — Relación de partida de los gobernadores en ejercicio y luego de los alcaldes (ver VozRegional.bases).
 
+## `VozNativo` (`sim/voz_nativo.gd`)
+
+- `pase(v: VozRegional, ahora: int) -> bool` — = VozRegional._pase por la ruta nativa; false si no hay ruta nativa (sin binario, SIM_SIN_NATIVO=1 o datos que el núcleo no sabe
+
 ## `VozRegional` (`sim/voz_regional.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › regiones_voz ({} si no existe: el módulo queda apagado).

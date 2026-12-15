@@ -43,6 +43,7 @@ var a_inst := PackedFloat64Array()
 var a_pid := PackedStringArray()
 var a_sens := PackedFloat64Array()
 var a_prot := PackedFloat64Array()
+var _nativa := VozNativo.new()  # ruta nativa del pase (C++, sim/voz_nativo.gd); si no hay binario, todo sigue por GDScript
 const _NADA := {}
 const _SIN: Array = []
 
@@ -306,6 +307,7 @@ func _contar_obras(s: Dictionary, ahora: int, con_trato: bool) -> PackedFloat64A
 
 
 func _pase(ahora: int) -> void:
+	if _nativa.pase(self, ahora): return  # el pase por la ruta nativa (sim/voz_nativo.gd), mismo resultado
 	var _m: MotorTurno = _ref.get_ref()
 	var s: Dictionary = _m.estado.extra["voz_regional"]
 	var c := cfg()

@@ -37,7 +37,7 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 		turnos += 1
 		var x := m.estado.extra
 		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores]))
-		fotos.append(var_to_bytes([x.get("personajes", {}), x.get("personajes_arcos", {})]))  # profundidad de personajes (NucleoPersonajes)
+		fotos.append(var_to_bytes([x.get("personajes", {}), x.get("personajes_arcos", {}), x.get("voz_regional", {}), m.regiones.aprobaciones(m.estado)]))  # personajes y voces (NucleoPersonajes, NucleoVoz)
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -60,6 +60,7 @@ func _init() -> void:
 		var n: Array = _partida(datos, sd, false)
 		_check((n[2] as MotorTurno).mod.prensa._nat != null and (n[2] as MotorTurno).mod.tendencia._nat != null, "semilla %d: sin forzar, la prensa y la tendencia van por la ruta nativa" % sd)
 		_check((n[2] as MotorTurno).mod.profundidad._nativa._nat != null and (g[2] as MotorTurno).mod.profundidad._nativa._nat == null, "semilla %d: la profundidad de personajes va por C++ solo sin forzar" % sd)
+		_check((n[2] as MotorTurno).mod.voz._nativa._nat != null and (g[2] as MotorTurno).mod.voz._nativa._nat == null, "semilla %d: el pase de las voces regionales va por C++ solo sin forzar" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		_check(fg.size() == fn.size(), "semilla %d: mismas semanas de gobierno (%d y %d)" % [sd, fg.size(), fn.size()])
@@ -68,7 +69,7 @@ func _init() -> void:
 			if fg[i] != fn[i]:
 				primera = i
 				break
-		_check(primera < 0, "semilla %d: prensa, encuestas, tendencia e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
+		_check(primera < 0, "semilla %d: prensa, encuestas, tendencia, indicadores, personajes y voces idénticos byte a byte cada semana (primera diferencia: foto %d)" % [sd, primera])
 		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin la ruta nativa" % sd)
 	if hay:
 		# aritmética y hash: la de C++ debe dar los mismos bits que la de GDScript
