@@ -9,6 +9,7 @@ extends RefCounted
 ## línea dos veces seguidas (volver a mostrar la misma línea, al redibujar, da el mismo texto). Máximo LARGO_MAX caracteres. Se compone al abrir el diálogo, nunca en la simulación. Solo presentación.
 
 const LARGO_MAX := 260
+const LARGO_COMODO := 215  # con más, el globo pasa de siete renglones en el teléfono: las piezas de adorno se recortan antes
 const RECIENTES_MAX := 24
 const MEMO_MAX := 256
 const DICHAS_MAX := 160
@@ -67,16 +68,31 @@ static func _llenar(t: String, p: Dictionary, ctx: Dictionary, h: int) -> String
 		if ctx[k] is String or ctx[k] is int or ctx[k] is float:
 			r = r.replace("{%s}" % String(k), str(ctx[k]))
 	r = r.replace(" de el ", " del ").replace(" a el ", " al ").replace("De el ", "Del ")  # «lo de el precio» → «lo del precio»
-	return r.left(1).to_upper() + r.substr(1) if r != "" else r
+	return _mayusculas(r)
 
 
-static func _contexto(p: Dictionary, situacion: String, ctx: Dictionary, h: int) -> String:
+static func _mayusculas(r: String) -> String:
+	## Mayúscula al empezar y tras cada punto («… en crisis. la Cancillería…» → «La Cancillería»).
+	if r == "":
+		return r
+	r = r.left(1).to_upper() + r.substr(1)
+	var i := r.find(". ")
+	while i >= 0 and i + 2 < r.length():
+		var c := r.substr(i + 2, 1)
+		if c != c.to_upper():
+			r = r.left(i + 2) + c.to_upper() + r.substr(i + 3)
+		i = r.find(". ", i + 2)
+	return r
+
+
+static func _contexto(p: Dictionary, situacion: String, animo: String, ctx: Dictionary, h: int) -> String:
 	## Frase con un hecho concreto de la partida, en el registro del personaje ("" si no hay hecho que calce).
 	var c: Dictionary = VozPerfiles.datos().get("contexto", {})
 	var reg := String(p.get("registro", "semiformal"))
 	var cand: Array[String] = []
-	if ctx.has("ref") and situacion in ["saludo", "consulta"]:
-		cand.append(String(ctx.get("mem_tipo", "mem_neg")))
+	var mem := String(ctx.get("mem_tipo", "mem_neg"))
+	if ctx.has("ref") and situacion in ["saludo", "consulta"] and not (animo == "contento" and mem != "mem_pos") and not (animo == "molesto" and mem == "mem_pos"):
+		cand.append(mem)  # un recuerdo que va con su ánimo (contento no saca un veto; molesto no agradece)
 	if int(ctx.get("region_aprob", 100)) < 35:
 		cand.append("region")
 	if int(ctx.get("semanas", 0)) > 0 and situacion != "crisis":
@@ -110,9 +126,9 @@ static func _color(p: Dictionary, animo: String, h: int) -> String:
 	return t
 
 
-static func _cierre(p: Dictionary, animo: String, h: int) -> String:
+static func _cierre(p: Dictionary, animo: String, h: int, es_resp := false) -> String:
 	var est: Dictionary = VozPerfiles.datos().get("estilo_animo", {})
-	if animo == "molesto" or animo == "contento":
+	if (animo == "molesto" or animo == "contento") and not es_resp:  # tras tu respuesta, solo su cierre propio (no un «¡así no se puede!»)
 		var clave := String(p.get(animo, ""))
 		var l: Array = est.get(animo, {}).get(clave, [])
 		if not l.is_empty() and (h >> 21) % 2 == 0:
@@ -183,24 +199,24 @@ static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Diction
 			apertura = ""  # «Mire.» antes de «Mire, la semana…»: sobra
 	var ctx_txt := ""
 	if situacion in CON_CONTEXTO and not bool(ctx.get("sin_contexto", false)) and (h >> 6) % 100 < int(pr[1]):
-		ctx_txt = _contexto(p, situacion, ctx, h)
+		ctx_txt = _contexto(p, situacion, animo, ctx, h)
 	var color := ""
 	if not es_resp and (h >> 10) % 100 < int(pr[2]):
 		color = _color(p, animo, h)
 	var cierre := ""
 	if (h >> 14) % 100 < int(pr[3]) or (animo == "molesto" and not frio and (h >> 14) % 100 < 60):
-		cierre = _cierre(p, animo, h)
+		cierre = _cierre(p, animo, h, es_resp)
 	if propia and apertura == "" and cierre == "":
 		cierre = _pieza(p.get("cierres", []), h >> 25) if (es_resp or (h >> 3) % 2 == 0 or _saluda(nucleo)) else ""
 		apertura = _pieza(p.get("aperturas", []), h >> 2) if cierre == "" else ""
 	var piezas: Array[String] = [apertura, nucleo, ctx_txt, color, cierre]
 	var tope := int(PIEZAS_MAX.get(largo, 3))
 	for quitar in ([3, 2, 4, 0] if propia else [3, 4, 0, 2]):  # sobran piezas o caracteres: primero el color, luego el cierre, la apertura y el contexto
-		if _contar(piezas) <= tope and _unir(piezas).length() <= LARGO_MAX:
+		if _contar(piezas) <= tope and _unir(piezas).length() <= LARGO_COMODO:
 			break
 		piezas[quitar] = ""
 	var t := _unir(piezas)
-	return t if t.length() <= LARGO_MAX else nucleo.left(LARGO_MAX)
+	return t if t.length() <= LARGO_MAX else nucleo.left(LARGO_MAX)  # solo si el núcleo mismo es enorme
 
 
 const SALUDOS: Array[String] = ["Buenos días", "Buenas", "¡Buenas", "Hola", "¡Hola", "Qué gusto", "¡Qué gusto"]
