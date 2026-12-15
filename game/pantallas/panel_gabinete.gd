@@ -138,7 +138,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		for k in despues.keys() + antes.keys():
 			dif[k] = float(despues.get(k, 0.0)) - float(antes.get(k, 0.0))
 		var ef := TableroGabinete.texto_efecto(dif)
-		reaccion.text = Idioma.t("Nombraste a %s. %s") % [motor.catalogo_ministros[id]["alias"], ef if ef != "" else "El efecto semanal no cambia."]
+		reaccion.text = Idioma.t("Nombraste a %s. %s") % [motor.catalogo_ministros[id]["alias"], ef if ef != "" else Idioma.t("El efecto semanal no cambia.")]
 		estado["previsto"] = ""
 		Feedback.sonar("decision")
 		acciones["refrescar"].call()
@@ -262,7 +262,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	if editable:
 		_agregar_relleno(contenido, motor, elegidos, acciones["refrescar"], auto)
 	else:
-		contenido.add_child(Tema.etiqueta("En campaña trabaja el equipo automático. Eliges tu gabinete al ganar la elección y puedes cambiarlo en tu primera semana de gobierno." if motor.estado.etapa == "campana" else "El gabinete quedó cerrado: solo se cambia en la primera semana de gobierno.", 11, Tema.ORO))
+		contenido.add_child(Tema.etiqueta(Idioma.t("En campaña trabaja el equipo automático. Eliges tu gabinete al ganar la elección y puedes cambiarlo en tu primera semana de gobierno.") if motor.estado.etapa == "campana" else Idioma.t("El gabinete quedó cerrado: solo se cambia en la primera semana de gobierno."), 11, Tema.ORO))
 	if con_bloqueadas:  # bajo el tablero (fuera de la vista al abrir): se arma en los cuadros siguientes (Diferido)
 		contenido.add_child(Tema.etiqueta("Cartas bloqueadas con tu gabinete actual", 14, Tema.TEXTO, true))
 		Diferido.por_partes(contenido, func() -> Array: return BloqueoCarta.bloqueadas(motor, 30), func(e: Dictionary) -> Control:  # solo se muestran 30: no hace falta redactar las ~1.500 restantes

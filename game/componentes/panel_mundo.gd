@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := FilasUI.scroll(col)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_armar(col, motor, al_cambiar, {"continente": "América", "pais": "", "modo": "paises"})
+	_armar(col, motor, al_cambiar, {"continente": Idioma.t("América"), "pais": "", "modo": "paises"})
 	return sc
 
 
@@ -105,7 +105,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		chips.add_child(b)
 	col.add_child(chips)
 	var lista := motor.mod.mundo.paises(String(sel["continente"]))
-	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), "país", "países")], 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), Idioma.t("país"), Idioma.t("países"))], 11, Tema.TEXTO_SUAVE))
 	var destino: Container = col
 	if Disposicion.activa():  # escritorio: la lista de países en dos columnas (filas de 600 px en vez de 1240)
 		var grilla := GridContainer.new()

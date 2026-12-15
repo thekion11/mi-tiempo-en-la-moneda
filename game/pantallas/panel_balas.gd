@@ -152,7 +152,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		t.add_child(Tema.etiqueta(Idioma.t("Actúa sobre: %s (el más lejano de votarse)") % String(lejos["titulo"]), 11, Tema.TEXTO_SUAVE))
 	if usada:
 		var mal := bool(it.get("salio_mal", false))
-		t.add_child(Tema.etiqueta(Idioma.t("Ya la usaste en la semana %d: %s.") % [int(it["turno_uso"]), "salió mal" if mal else "salió bien"], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
+		t.add_child(Tema.etiqueta(Idioma.t("Ya la usaste en la semana %d: %s.") % [int(it["turno_uso"]), Idioma.t("salió mal") if mal else Idioma.t("salió bien")], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
 	elif not bool(it["disponible"]) and not bool(it["viable_reducida"]):
 		t.add_child(Tema.etiqueta(String(it["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
 		if String(it["alternativa"]) != "":
@@ -167,7 +167,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		var reducida := not bool(it["disponible"])
 		if reducida:
 			t.add_child(Tema.etiqueta(String(it["mensaje"]), 11, Tema.ORO, false, 600))
-		var usar := Tema.boton("Versión reducida" if reducida else "Usar", Tema.ROJO, Tema.TEXTO, 14, Tema.TACTIL)
+		var usar := Tema.boton(Idioma.t("Versión reducida") if reducida else Idioma.t("Usar"), Tema.ROJO, Tema.TEXTO, 14, Tema.TACTIL)
 		usar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var respuesta := Tema.etiqueta("", 11, Tema.ORO, false, 600)
 		usar.pressed.connect(func() -> void:
@@ -184,7 +184,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 			var capa_dia: Node = hoja_raiz(usar)
 			cerrar.call()
 			destello(capa_dia, bool(r.get("salio_mal", false)))
-			al_usar.call("Salió mal: %s" % String(r.get("texto_riesgo", "")) if bool(r.get("salio_mal", false)) else Idioma.t("Usaste «%s».") % String(it["titulo"])))
+			al_usar.call(Idioma.t("Salió mal: %s") % String(r.get("texto_riesgo", "")) if bool(r.get("salio_mal", false)) else Idioma.t("Usaste «%s».") % String(it["titulo"])))
 		t.add_child(usar)
 		t.add_child(respuesta)
 	var tarjeta := FilasUI.tarjeta(t, Tema.PANEL if not usada else Color(Tema.PANEL, 0.5))
@@ -197,7 +197,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 static func como_carta(motor: MotorTurno, it: Dictionary) -> Dictionary:
 	## La facultad con la forma de una carta para la ficha ampliada (#24): título, texto, efectos y riesgo con su probabilidad estimada.
 	var c := {"id": String(it["id"]), "titulo": String(it["titulo"]), "sabor": String(it["texto"]), "categoria": "politica", "efectos": it["efectos"],
-			"etapa_texto": "facultad presidencial: solo en el gobierno"}
+			"etapa_texto": Idioma.t("facultad presidencial: solo en el gobierno")}
 	var r: Variant = motor.balas.definicion(String(it["id"])).get("riesgo", {})
 	if r is Dictionary and (r as Dictionary).has("efectos"):
 		c["riesgo"] = {"prob": float(it["riesgo_estimado"]), "efectos": r["efectos"]}

@@ -29,7 +29,7 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 			g.puntos.append({"etapa": et, "turno": tu, "aprobacion": float(a["detalle"].get("aprobacion", 0.0)), "anio": int(iso.left(4))})
 	for i in range(1, g.puntos.size()):
 		if g.puntos[i - 1]["etapa"] == "campana" and g.puntos[i]["etapa"] != "campana":
-			g.elecciones.append([i - 1, "Elección"])  # la última semana de campaña es la de la votación
+			g.elecciones.append([i - 1, Idioma.t("Elección")])  # la última semana de campaña es la de la votación
 	for h in motor.mandato.hitos(12):
 		g.hitos_turnos.append(int(h["turno"]))
 	g.umbral = float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"])

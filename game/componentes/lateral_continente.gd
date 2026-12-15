@@ -25,10 +25,10 @@ static func crear(cont: MapaContinente, vec: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta("SUDAMÉRICA", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Relación de cada país con Chile, de 0 a 100. Toca un país en el mapa o en la lista.", 11, Tema.TEXTO_SUAVE))
 	v.add_child(_leyenda())
-	v.add_child(_seccion("Potencias"))
+	v.add_child(_seccion(Idioma.t("Potencias")))
 	for p in vec.get("potencias", []):
 		v.add_child(_ficha(String(p["nombre"]), float(p["relacion"]), String(p.get("tema", "")), Callable()))
-	v.add_child(_seccion("Vecinos y región"))
+	v.add_child(_seccion(Idioma.t("Vecinos y región")))
 	var isos: Array = (vec["paises"] as Dictionary).keys().filter(func(i: String) -> bool: return i != "CHL" and cont._geo.get("paises", {}).has(i))
 	var rel := func(i: String) -> float: return float(cont.relaciones.get(i, vec["paises"][i]["relacion"]))
 	isos.sort_custom(func(a: String, b: String) -> bool: return rel.call(a) > rel.call(b))

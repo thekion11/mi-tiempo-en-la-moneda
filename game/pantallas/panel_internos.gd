@@ -32,7 +32,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	# Metas
 	col.add_child(FilasUI.titulo("Buscar metas"))
 	var disp := motor.movimientos.metas_disponibles()
-	col.add_child(Tema.etiqueta(Idioma.t("%s · %s. Cumplirlas desbloquea cartas.") % [Tema.cuantos(disp.size(), "meta disponible", "metas disponibles"), Tema.cuantos(est.metas_cumplidas.size(), "cumplida", "cumplidas")], 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("%s · %s. Cumplirlas desbloquea cartas.") % [Tema.cuantos(disp.size(), Idioma.t("meta disponible"), Idioma.t("metas disponibles")), Tema.cuantos(est.metas_cumplidas.size(), "cumplida", "cumplidas")], 11, Tema.TEXTO_SUAVE))
 	for meta in disp:
 		var v := FilasUI.col(4)
 		v.add_child(Tema.etiqueta("%s · %s" % [meta["nombre"], meta["sector_nombre"]], 13, Tema.TEXTO, true))
@@ -40,11 +40,11 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var n_des: int = Array(meta["desbloquea"]).size()
 		v.add_child(Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else ""], 11, Tema.ORO))
 		var id := String(meta["id"])
-		v.add_child(_boton("Buscar meta", Tema.ROJO, func() -> void:
+		v.add_child(_boton(Idioma.t("Buscar meta"), Tema.ROJO, func() -> void:
 			var r := motor.buscar_meta(id)
 			if bool(r.get("ok", false)) and col.is_inside_tree():  # mejora #48: chispas doradas al cumplir una meta (se apagan con «Reducir movimiento»)
 				Particulas.lanzar(col.get_tree(), "metas", 28, 1.4)  # §DT-7: chispas, distinto de las serpentinas del legado
-			ejecutar.call(r, "Meta cumplida: %s." % meta["nombre"])))
+			ejecutar.call(r, Idioma.t("Meta cumplida: %s.") % meta["nombre"])))
 		col.add_child(FilasUI.tarjeta(v))
 	# Sectores
 	col.add_child(FilasUI.titulo("Índices sectoriales"))
@@ -73,7 +73,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	col.add_child(FilasUI.titulo("Errores de ejecución"))
 	var ver := FilasUI.col(4)
 	ver.add_child(Tema.etiqueta(Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(est.ind("riesgo_ejecucion")), absi(roundi(float(cfg["reducir_errores"]["delta_riesgo"])))], 12, Tema.TEXTO))
-	ver.add_child(_boton(Idioma.t("Reducir errores · %d mov.") % int(cfg["reducir_errores"]["costo"]), Tema.ROJO, func() -> void: ejecutar.call(motor.reducir_errores(), "Riesgo de ejecución reducido.")))
+	ver.add_child(_boton(Idioma.t("Reducir errores · %d mov.") % int(cfg["reducir_errores"]["costo"]), Tema.ROJO, func() -> void: ejecutar.call(motor.reducir_errores(), Idioma.t("Riesgo de ejecución reducido."))))
 	col.add_child(FilasUI.tarjeta(ver))
 	# Obras
 	col.add_child(FilasUI.titulo("Acelerar proyectos"))
@@ -83,6 +83,6 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var o: Dictionary = est.obras_en_curso[i]
 		var vo := FilasUI.col(4)
 		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [o["nombre"], MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
-		vo.add_child(_boton(Idioma.t("Acelerar +%d días · %d mov.") % [int(cfg["acelerar_proyecto"]["dias"]), int(cfg["acelerar_proyecto"]["costo"])], Tema.ROJO, func() -> void: ejecutar.call(motor.acelerar_proyecto(i), "Obra acelerada.")))
+		vo.add_child(_boton(Idioma.t("Acelerar +%d días · %d mov.") % [int(cfg["acelerar_proyecto"]["dias"]), int(cfg["acelerar_proyecto"]["costo"])], Tema.ROJO, func() -> void: ejecutar.call(motor.acelerar_proyecto(i), Idioma.t("Obra acelerada."))))
 		col.add_child(FilasUI.tarjeta(vo))
 	return FilasUI.scroll(col)

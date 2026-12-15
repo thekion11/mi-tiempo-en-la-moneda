@@ -95,10 +95,10 @@ static func texto_delegacion(r: Dictionary) -> String:
 	## §FB (dueño, 12-dic-2026: «se deben mejorar las notificaciones, ser mas especificas»): aviso de una carta delegada con quién la ejecutó,
 	## qué carta era, cómo salió y cuántas delegaciones quedan esta semana.
 	var quien := String(r.get("ministro_alias", ""))
-	quien = quien if quien != "" else "El ministro"
+	quien = quien if quien != "" else Idioma.t("El ministro")
 	var carta := " «%s»" % String(r["titulo_carta"]) if String(r.get("titulo_carta", "")) != "" else ""
 	var n := int(r.get("quedan_delegaciones", -1))
-	var quedan := "" if n < 0 else (" No te quedan delegaciones esta semana." if n == 0 else (" Te queda 1 delegación esta semana." if n == 1 else Idioma.t(" Te quedan %d delegaciones esta semana.") % n))
+	var quedan := "" if n < 0 else (Idioma.t(" No te quedan delegaciones esta semana.") if n == 0 else (Idioma.t(" Te queda 1 delegación esta semana.") if n == 1 else Idioma.t(" Te quedan %d delegaciones esta semana.") % n))
 	if bool(r.get("escandalo", false)):
 		return Idioma.t("Polémica ministerial: %s se enredó con%s. Pierdes aprobación y capital.%s") % [quien, carta, quedan]
 	if bool(r.get("anulada", false)):

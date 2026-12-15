@@ -38,7 +38,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 		return col
 	lista.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["carta_id"] == destacada and b["carta_id"] != destacada)
 	var pago := pago_sugerido(motor)
-	var txt_pago := "capital" if pago == "capital" else ("satisfacción de un aliado" if pago != "" else "")
+	var txt_pago := "capital" if pago == "capital" else (Idioma.t("satisfacción de un aliado") if pago != "" else "")
 	for p in lista:
 		var v := FilasUI.col(4)
 		var cid := String(p["carta_id"])
@@ -61,7 +61,7 @@ static func crear(motor: MotorTurno, ejecutar: Callable) -> Control:
 				PulsacionLarga.enganchar(b, motor.estado.mano[i], motor)  # #24: mirar la carta antes de entregarla (soltar no la entrega)
 				b.pressed.connect(func() -> void:
 					var r := canje.canjear(idx, cid, pago_sugerido(motor))
-					ejecutar.call(r, "Canje hecho: «%s» está en tu mano para cumplir la promesa." % r.get("entra", "")))
+					ejecutar.call(r, Idioma.t("Canje hecho: «%s» está en tu mano para cumplir la promesa.") % r.get("entra", "")))
 				v.add_child(b)
 		col.add_child(FilasUI.tarjeta(v))
 	return col

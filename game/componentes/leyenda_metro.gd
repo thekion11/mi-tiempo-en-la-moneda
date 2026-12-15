@@ -85,7 +85,7 @@ func _ready() -> void:
 		destino.add_child(Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600))
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
 	for ln in UrbanoBase.propias:
-		propias.append("%s %s" % [ln["id"], "operativa" if ln["estado"] == "operativa" else "en construcción"])
+		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else tr("en construcción")])
 	if not propias.is_empty():
 		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true
@@ -125,4 +125,4 @@ func _pintar() -> void:
 		b.tooltip_text = tr("Línea %s: %s") % [UrbanoBase.nombre_corto(id), "oculta" if oculta else "visible"]
 		b.text = UrbanoBase.nombre_corto(id) + (" ×" if oculta else "")  # «×» está en Space Grotesk; «✕» no estaba en ninguna fuente embebida
 	var todas_ocultas := UrbanoBase.ocultas.size() >= _fichas.size()
-	_todas.text = "Mostrar todas" if todas_ocultas else "Ocultar todas"
+	_todas.text = tr("Mostrar todas") if todas_ocultas else tr("Ocultar todas")

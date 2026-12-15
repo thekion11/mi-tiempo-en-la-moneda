@@ -50,16 +50,16 @@ static func crear(informe: Dictionary) -> Control:
 	tit.add_theme_constant_override("separation", 10)
 	var t: Dictionary = informe["tasa"]
 	var ft: Dictionary = por_id["tasa"]
-	tit.add_child(_titular("TASA DE POLÍTICA", "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
+	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
 			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE))
 	var fi: Dictionary = por_id["inflacion"]
-	tit.add_child(_titular("INFLACIÓN ANUAL", "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
+	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
 	col.add_child(tit)
 	col.add_child(InformeSecciones.resumen(informe))  # §CW: como un informe de política monetaria, parte por el resumen
 	# Gráfico de la inflación con su meta, su rango de tolerancia y la proyección a un año.
 	var tarjeta := _tarjeta()
 	var m: Dictionary = fi["meta"]
-	tarjeta.get_child(0).add_child(_encabezado("Inflación y proyección a un año"))
+	tarjeta.get_child(0).add_child(_encabezado(Idioma.t("Inflación y proyección a un año")))
 	tarjeta.get_child(0).add_child(_grafico(informe["serie"], fi))
 	var nota := Tema.etiqueta(Idioma.t("Meta %s %% · tolerancia %s a %s · proyección %s") % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
 	tarjeta.get_child(0).add_child(nota)

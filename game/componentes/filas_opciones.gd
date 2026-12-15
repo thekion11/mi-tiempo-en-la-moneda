@@ -36,7 +36,7 @@ static func _marcar(botones: Array[Button], elegido: int) -> void:
 
 ## Tamaño de letra: Normal, Grande (×1,15), Muy grande (×1,3) y Máxima (×1,5). Se aplica al abrir cada pantalla.
 static func tamano_letra() -> VBoxContainer:
-	return selector("Tamaño de letra", Ajustes.NOMBRES_TAMANO, Ajustes.tamano_letra, func(i: int) -> void:
+	return selector(Idioma.t("Tamaño de letra"), Ajustes.NOMBRES_TAMANO, Ajustes.tamano_letra, func(i: int) -> void:
 		Ajustes.tamano_letra = i
 		Ajustes.guardar()
 		Feedback.sonar("toque"))
@@ -47,7 +47,7 @@ static func ranuras(al_cambiar: Callable) -> VBoxContainer:
 	var nombres: Array = []
 	for n in range(1, Ranuras.CANTIDAD + 1):
 		nombres.append("%d" % n)
-	var col := selector("Ranura de guardado", nombres, Ajustes.ranura - 1, func(i: int) -> void:
+	var col := selector(Idioma.t("Ranura de guardado"), nombres, Ajustes.ranura - 1, func(i: int) -> void:
 		if Ajustes.ranura == i + 1:
 			return
 		Ajustes.ranura = i + 1

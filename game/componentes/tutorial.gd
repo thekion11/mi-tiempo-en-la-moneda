@@ -125,7 +125,7 @@ func _ready() -> void:
 	v.add_child(_texto)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
-	var saltar := Tema.boton("Saltar tutorial" if clave == "tutorial_visto" else "Saltar ayuda", Tema.PANEL, Tema.TEXTO, 13, 48)
+	var saltar := Tema.boton(tr("Saltar tutorial") if clave == "tutorial_visto" else tr("Saltar ayuda"), Tema.PANEL, Tema.TEXTO, 13, 48)
 	saltar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	saltar.pressed.connect(_cerrar)
 	_siguiente = Barras.boton_jugar()
@@ -145,7 +145,7 @@ func _mostrar() -> void:
 	_contador.text = tr("PASO %d DE %d") % [_paso + 1, pasos.size()]
 	_titulo.text = String(p[0])
 	_texto.text = tr(String(p[1])).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
-	_siguiente.text = "Siguiente" if _paso < pasos.size() - 1 else "Entendido"
+	_siguiente.text = tr("Siguiente") if _paso < pasos.size() - 1 else tr("Entendido")
 	if _paso < objetivos.size() and is_instance_valid(objetivos[_paso]) and objetivos[_paso] is Control:
 		var r: Rect2 = (objetivos[_paso] as Control).get_global_rect().grow(6.0)
 		if Movimiento.activo() and _marco.visible and _marco.size.x > 0.0:  # el foco viaja al siguiente elemento

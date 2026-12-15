@@ -90,7 +90,7 @@ func _ready() -> void:
 	cab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(cab)
 	v.add_child(_regla(2.0))
-	var fecha := _etiqueta("EDICIÓN EXTRAORDINARIA", fuente_cabecera(), 10, Tema.ROJO)
+	var fecha := _etiqueta(tr("EDICIÓN EXTRAORDINARIA"), fuente_cabecera(), 10, Tema.ROJO)
 	fecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(fecha)
 	v.add_child(_regla(1.0))
@@ -100,7 +100,7 @@ func _ready() -> void:
 	var baj := _etiqueta(tr("El Congreso despacha la %s y el Ejecutivo la promulga.") % tipo_ley.get_slice(" (", 0).to_lower(), fuente_bajada(), 12, Tema.GRIS_CLARO)
 	baj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(baj)
-	var nota := _etiqueta("Diario ficticio", fuente_bajada(), 10, Tema.GRIS_CLARO)  # #196: rótulo legal al pie, no en la cabecera
+	var nota := _etiqueta(tr("Diario ficticio"), fuente_bajada(), 10, Tema.GRIS_CLARO)  # #196: rótulo legal al pie, no en la cabecera
 	nota.set_meta("nota_legal", true)
 	v.add_child(nota)
 	hoja.add_child(v)

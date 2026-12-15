@@ -45,11 +45,11 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 	for p in lista:
 		var v := FilasUI.col(3)
 		var nuevo := String(p["carta_id"]) == _recien
-		v.add_child(Tema.etiqueta(("Recién presentado · " if nuevo else "") + String(p["titulo"]), 12, Tema.ORO if nuevo else Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta((Idioma.t("Recién presentado · ") if nuevo else "") + String(p["titulo"]), 12, Tema.ORO if nuevo else Tema.TEXTO, false, 600))
 		v.add_child(_etapas(String(p["carta_id"]), String(p["etapa"])))
 		var area := _area(String(p.get("categoria", "")))  # mejora #97: el ministerio que patrocina el proyecto
 		var donde := (area + " · " if area != "" else "") + String(p["etapa_nombre"]) + ((" · " + String(motor.catalogo_leyes["congreso"]["nombres"].get(p["camara"], p["camara"]))) if String(p["camara"]) != "" else "")
-		v.add_child(Tema.etiqueta(Idioma.t("%s · faltan %d %s%s") % [donde, int(p["semanas_restantes"]), "semana" if int(p["semanas_restantes"]) == 1 else "semanas", " · delegado" if bool(p["delegada"]) else ""], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("%s · faltan %d %s%s") % [donde, int(p["semanas_restantes"]), "semana" if int(p["semanas_restantes"]) == 1 else "semanas", Idioma.t(" · delegado") if bool(p["delegada"]) else ""], 11, Tema.TEXTO_SUAVE))
 		if String(p["etapa"]) == "comision_mixta":  # #101: qué es la comisión mixta y por qué ocurre
 			v.add_child(Tema.etiqueta("Comisión mixta: diputados y senadores buscan un texto común porque las cámaras no se pusieron de acuerdo.", 11, Tema.TEXTO_SUAVE))
 		var prob := float(p["prob_aprobacion"])
@@ -109,7 +109,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 			if bool(motor.agenda.reingresar_reducida(rid).get("ok", false)):
 				Feedback.sonar("decision")
 				_recien = rid
-				al_presentar.call("Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno." % motor._cartas_por_id[rid]["titulo"]))
+				al_presentar.call(Idioma.t("Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno.") % motor._cartas_por_id[rid]["titulo"]))
 		col.add_child(b)
 	var catalogo := motor.agenda.agenda_catalogo()
 	if catalogo.is_empty():
@@ -161,7 +161,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 				estado["abierto"] = "" if estado["abierto"] == e["carta_id"] else String(e["carta_id"])
 				acc["pintar"].call(), al_presentar))
 	for cat in cats:
-		var b := Tema.boton("Todas" if cat == "" else ("En tu mano" if cat == "mano" else _area(cat)), Tema.PANEL, Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton(Idioma.t("Todas") if cat == "" else (Idioma.t("En tu mano") if cat == "mano" else _area(cat)), Tema.PANEL, Tema.TEXTO, 12, Tema.TACTIL)
 		b.set_meta("cat", cat)
 		b.pressed.connect(func() -> void:
 			estado["cat"] = cat
@@ -253,7 +253,7 @@ static func _enviar(motor: MotorTurno, id: String, urgencia: String, ministro: S
 	if bool(r.get("ok", false)):
 		Feedback.sonar("decision")
 		_recien = id
-		al_presentar.call("Proyecto presentado: «%s», urgencia %s. Lo ves arriba, en la agenda del gobierno." % [motor._cartas_por_id[id]["titulo"], String(motor.agenda.urgencia(urgencia)["nombre"]).to_lower()])
+		al_presentar.call(Idioma.t("Proyecto presentado: «%s», urgencia %s. Lo ves arriba, en la agenda del gobierno.") % [motor._cartas_por_id[id]["titulo"], String(motor.agenda.urgencia(urgencia)["nombre"]).to_lower()])
 		return
 	for h in respuesta.get_children():
 		h.queue_free()

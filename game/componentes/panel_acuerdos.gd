@@ -9,7 +9,7 @@ static func texto_resultado(r: Dictionary, que: String) -> String:
 		return Razones.texto(r)
 	if que == "rechazar":
 		return Idioma.t("Rechazaste la propuesta: la relación con ese país baja un poco.")
-	return Idioma.t("Negociación abierta: termina la semana %d y después la ratifica el Congreso.") % int(r["fin"]) if r.has("fin") else "Propuesta aceptada: empieza la negociación."
+	return Idioma.t("Negociación abierta: termina la semana %d y después la ratifica el Congreso.") % int(r["fin"]) if r.has("fin") else Idioma.t("Propuesta aceptada: empieza la negociación.")
 
 
 static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> void:
@@ -26,7 +26,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s (acuerdo inventado) · %d %% de éxito si aceptas") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
-		for par in [[true, "Aceptar"], [false, "Rechazar"]]:
+		for par in [[true, Idioma.t("Aceptar")], [false, Idioma.t("Rechazar")]]:
 			var b := Tema.boton(String(par[1]), Tema.ORO if par[0] else Tema.PANEL, Tema.TINTA if par[0] else Tema.TEXTO, 12, 44)
 			b.name = "Propuesta" + String(par[1])
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,7 +45,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			continue
 		var cuerpo := FilasUI.col(4)
 		cuerpo.add_child(Tema.etiqueta(String(a["nombre"]), 13, Tema.TEXTO, true, 600))
-		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else "ratificado en tu gobierno (acuerdo inventado)"], 11, Tema.TEXTO_SUAVE, false, 600))
+		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else Idioma.t("ratificado en tu gobierno (acuerdo inventado)")], 11, Tema.TEXTO_SUAVE, false, 600))
 		if gob:
 			var chips := HFlowContainer.new()
 			chips.add_theme_constant_override("h_separation", 6)

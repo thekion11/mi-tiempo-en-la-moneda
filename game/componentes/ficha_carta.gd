@@ -36,7 +36,7 @@ static func etiquetas(carta: Dictionary) -> String:
 	if al != "":
 		partes.append(al)
 	if String(carta.get("id", "")).begins_with("real_"):  # ítem 157: carta de data/cartas_reales.json (proyecto con fuente)
-		partes.append("proyecto real")
+		partes.append(Idioma.t("proyecto real"))
 	var et := etapa(carta)
 	if et != "":
 		partes.append(et)
@@ -82,9 +82,9 @@ static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 	var ex := exigencia(carta)
 	var extra := ""
 	if carta.has("riesgo"):
-		extra += " · con riesgo"
+		extra += Idioma.t(" · con riesgo")
 	if carta.has("diferido"):
-		extra += " · efecto a futuro"
+		extra += Idioma.t(" · efecto a futuro")
 	return Idioma.t("impacto ") + impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
 
 
@@ -132,7 +132,7 @@ static func dato_real(carta: Dictionary) -> String:
 		var corte := (Idioma.t(" al %s") % Hitos.fecha_corta(_s(m.get("fecha_corte")))) if _s(m.get("fecha_corte")) != "" else ""
 		var estado := _s(m.get("estado_real")).to_lower()
 		return Idioma.t("Dato real: boletín %s, ingresado el %s; %s%s.%s") % [_s(m["boletin"]), Hitos.fecha_corta(_s(m["fecha_ingreso"])),
-			estado if estado != "" else "en tramitación", corte, fte]
+			estado if estado != "" else Idioma.t("en tramitación"), corte, fte]
 	if _s(m.get("resultado")) != "":
 		return Idioma.t("Dato real: %s.") % _s(m["resultado"]).trim_suffix(".")
 	if _s(m.get("tipo")) == "proyecto_publico" and _s(m.get("estado_real")) != "":

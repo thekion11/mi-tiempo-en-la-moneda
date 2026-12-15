@@ -58,8 +58,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 
 
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	var titulos := {"hacienda": [[["gobierno", "Gobierno"], ["hacienda", "Hacienda"]], "Hacienda"], "mundo": [[["gobierno", "Gobierno"], ["mundo", "Mundo"]], "Mundo"],
-			"partido": [[["carrera", "Carrera"], ["partido", "Partido"]], "Partido y personaje"]}
+	var titulos := {"hacienda": [[["gobierno", Idioma.t("Gobierno")], ["hacienda", Idioma.t("Hacienda")]], Idioma.t("Hacienda")], "mundo": [[["gobierno", Idioma.t("Gobierno")], ["mundo", Idioma.t("Mundo")]], Idioma.t("Mundo")],
+			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -198,7 +198,7 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(FilasUI.tarjeta(l))
 	var leg := PantallaFin.lineas_legado(motor)
-	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else "Legado de la carrera: todavía no cierras ningún gobierno.", 12, Tema.TEXTO_SUAVE)
+	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else Idioma.t("Legado de la carrera: todavía no cierras ningún gobierno."), 12, Tema.TEXTO_SUAVE)
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tl)

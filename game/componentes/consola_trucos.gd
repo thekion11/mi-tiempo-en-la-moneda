@@ -86,7 +86,7 @@ func _ready() -> void:
 
 func _pintar() -> void:
 	var tr := motor.mod.trucos
-	_aviso.text = (tr("Partida con trucos (%d cambios): no cuenta para logros.") % tr.usos()) if tr.con_trucos() else "Solo para pruebas. Al primer cambio la partida queda marcada «con trucos»."
+	_aviso.text = (tr("Partida con trucos (%d cambios): no cuenta para logros.") % tr.usos()) if tr.con_trucos() else tr("Solo para pruebas. Al primer cambio la partida queda marcada «con trucos».")
 	for h in _lista.get_children():
 		h.queue_free()
 	for s in tr.estadisticas():

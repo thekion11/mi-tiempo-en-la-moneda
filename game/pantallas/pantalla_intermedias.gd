@@ -19,10 +19,10 @@ static func veredicto(res: Dictionary) -> Array:
 		return [Idioma.t("Ganas %d de %d segundas vueltas") % [tuyas, disputadas.size()], Tema.bien() if mitad else FilasUI.ROJO_TEXTO, Idioma.t("%d DE %d") % [tuyas, disputadas.size()]]
 	match String(res.get("veredicto", "")):
 		"ganada":
-			return ["Triunfo en regiones", Tema.bien(), "TRIUNFO"]
+			return [Idioma.t("Triunfo en regiones"), Tema.bien(), Idioma.t("TRIUNFO")]
 		"castigo":
-			return ["Castigo en las urnas", FilasUI.ROJO_TEXTO, "CASTIGO"]
-	return ["Resultado dividido", Tema.ORO, "DIVIDIDO"]
+			return [Idioma.t("Castigo en las urnas"), FilasUI.ROJO_TEXTO, Idioma.t("CASTIGO")]
+	return [Idioma.t("Resultado dividido"), Tema.ORO, Idioma.t("DIVIDIDO")]
 
 
 static func _fecha(iso: String) -> String:
@@ -55,7 +55,7 @@ static func porque(res: Dictionary) -> String:
 	var tot := maxi(1, int(res["alcaldias_total"]))
 	var base := Idioma.t("Tu coalición gana %d de %d gobernaciones y %s de %s alcaldías (%s).") % [int(res["gobernadores_oficialismo"]), total_gobernaciones(res), Tema.miles(alc), Tema.miles(tot), Tema.pct(float(alc) / float(tot) * 100.0)]
 	if int(res.get("vuelta", 1)) == 1 and int(res["gobernadores_en_segunda"]) > 0:
-		base += Idioma.t(" En %d %s nadie llegó al 40 %%: hay segunda votación en 4 semanas.") % [int(res["gobernadores_en_segunda"]), "región" if int(res["gobernadores_en_segunda"]) == 1 else "regiones"]
+		base += Idioma.t(" En %d %s nadie llegó al 40 %%: hay segunda votación en 4 semanas.") % [int(res["gobernadores_en_segunda"]), Idioma.t("región") if int(res["gobernadores_en_segunda"]) == 1 else Idioma.t("regiones")]
 	var ap := float(res.get("aprobacion_nacional", -1.0))
 	if ap >= 50.0 and String(res.get("veredicto", "")) != "castigo":  # la buena aprobación empuja a tus candidatos (indicación del usuario)
 		return base + Idioma.t(" Tu buena aprobación (%s) empujó a tus candidatos en las regiones.") % Tema.pct(ap)
@@ -89,7 +89,7 @@ static func texto_efectos(res: Dictionary) -> String:
 
 
 static func _n_regiones(n: int) -> String:
-	return "%d %s" % [n, "región" if n == 1 else "regiones"]
+	return "%d %s" % [n, Idioma.t("región") if n == 1 else Idioma.t("regiones")]
 
 
 static func texto_obras(res: Dictionary, puntos: float) -> String:
@@ -118,7 +118,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	raiz.add_child(m)
 	var v := FilasUI.col(8)
 	m.add_child(v)
-	var cab := "ELECCIONES REGIONALES Y MUNICIPALES" if vuelta == 1 else "SEGUNDA VOTACIÓN DE GOBERNADORES"
+	var cab := Idioma.t("ELECCIONES REGIONALES Y MUNICIPALES") if vuelta == 1 else Idioma.t("SEGUNDA VOTACIÓN DE GOBERNADORES")
 	v.add_child(Tema.etiqueta("%s · %s" % [cab, _fecha(String(res.get("fecha_iso", ""))).to_upper()], 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta(String(ver[0]), 26, ver[1], true))
 	var lbl_porque := Tema.etiqueta(porque(res), 13, Tema.TEXTO, false, 600)
@@ -146,7 +146,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
-	(der if horizontal else cuerpo).add_child(FilasUI.titulo("Por región, de la más poblada a la menos" if vuelta == 1 else "Regiones con segunda votación"))
+	(der if horizontal else cuerpo).add_child(FilasUI.titulo(Idioma.t("Por región, de la más poblada a la menos") if vuelta == 1 else Idioma.t("Regiones con segunda votación")))
 	var poblacion := {}
 	for r in regiones:
 		poblacion[String(r["id"])] = float(r.get("poblacion_miles", 0.0))
@@ -183,7 +183,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	_recuento(raiz, mapa, gob, alc, orden, res, ver, [lbl_porque, lbl_ef], panel_cifras)
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
-	var b := FilasUI.boton_pie("Seguir gobernando", 1200.0)
+	var b := FilasUI.boton_pie(Idioma.t("Seguir gobernando"), 1200.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
 		al_continuar.call())
@@ -261,7 +261,7 @@ static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, or
 	var finales: Array = textos.map(func(l: Label) -> String: return l.text)  # el porqué y los efectos esperan al final del recuento:
 	var visibles: Array = textos.map(func(l: Label) -> bool: return l.visible)
 	for l: Label in textos:  # mientras los contadores suben, ninguna cifra escrita los contradice
-		l.text = "Contando los votos, región por región…" if l == textos[0] else ""
+		l.text = Idioma.t("Contando los votos, región por región…") if l == textos[0] else ""
 		l.visible = l == textos[0]
 	var valores := valores_finales([], res) if vuelta == 2 else {}
 	if vuelta == 1:

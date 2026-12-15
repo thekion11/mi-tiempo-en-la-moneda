@@ -37,7 +37,7 @@ static func roles() -> Array:
 ## Ficha por omisión de un rol: {"nombre", "rol", "cargo"}. Un rol desconocido devuelve un asesor genérico.
 static func de(rol: String) -> Dictionary:
 	if not FICHAS.has(rol):
-		return {"nombre": "Asesor de La Moneda", "rol": "ministro", "cargo": "Asesoría presidencial"}
+		return {"nombre": Idioma.t("Asesor de La Moneda"), "rol": "ministro", "cargo": Idioma.t("Asesoría presidencial")}
 	var f: Dictionary = FICHAS[rol]
 	return {"nombre": f["nombre"], "rol": f["rol"], "cargo": f["cargo"]}
 

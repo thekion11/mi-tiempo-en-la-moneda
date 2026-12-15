@@ -69,5 +69,5 @@ func _draw() -> void:
 		draw_circle(p1, 9.0, Color(Tema.ORO, 0.25))
 		draw_circle(p1, 5.5, Tema.ORO)
 		draw_arc(p1, 5.5, 0.0, TAU, 20, Tema.OCEANO, 1.5, true)
-	var leyenda := "Cada respuesta mueve tu punto. Tu perfil es la zona dorada." if not vacio else "Responde y verás dónde queda tu partido en estos dos ejes."
+	var leyenda := tr("Cada respuesta mueve tu punto. Tu perfil es la zona dorada.") if not vacio else tr("Responde y verás dónde queda tu partido en estos dos ejes.")
 	draw_string(Tema.fuente_texto(500), Vector2(0.0, size.y - 8.0), tr(leyenda), HORIZONTAL_ALIGNMENT_CENTER, size.x, 11, Tema.TEXTO_SUAVE)

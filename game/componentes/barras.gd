@@ -33,7 +33,7 @@ static func legado(est: EstadoSimulacion, lg: Dictionary) -> Dictionary:
 			var faltan := int(t) - est.turno_actual
 			var cap := float(lg["penal_capital"]) * float(pend)
 			var apr := float(lg["penal_aprobacion"]) * float(pend)
-			var cuando := "al cerrar esta semana" if faltan == 0 else ("en 1 semana" if faltan == 1 else Idioma.t("en %d semanas") % faltan)
+			var cuando := Idioma.t("al cerrar esta semana") if faltan == 0 else (Idioma.t("en 1 semana") if faltan == 1 else Idioma.t("en %d semanas") % faltan)
 			return {"faltan": faltan, "texto": Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
 				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]}
 	return {}
@@ -47,7 +47,7 @@ static func crisis(est: EstadoSimulacion, din: Dictionary) -> Dictionary:
 		return {}
 	var quedan := maxi(1, int(din["semanas_crisis_para_caida"]) - est.semanas_en_crisis)
 	return {"corto": Idioma.t("Crisis: caes en %d semana%s") % [quedan, "" if quedan == 1 else "s"],
-		"largo": Idioma.t("Aprobación bajo %d %%: si no sube, el gobierno cae %s.") % [roundi(umbral), "al cerrar esta semana" if quedan == 1 else Idioma.t("en %d semanas") % quedan]}
+		"largo": Idioma.t("Aprobación bajo %d %%: si no sube, el gobierno cae %s.") % [roundi(umbral), Idioma.t("al cerrar esta semana") if quedan == 1 else Idioma.t("en %d semanas") % quedan]}
 
 
 static func fecha_texto(leyes: Dictionary, etapa: String, turno: int, dia: int, ciclo: int = 1, dias_carrera: int = 0, semana_partido: bool = false) -> String:
@@ -133,7 +133,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	chips.add_theme_constant_override("separation", 5)
 	refs["chips"] = {}
 	refs["captions"] = {}
-	for par in [["aprobacion", "Aprob."], ["capital", "Capital"], ["cohesion", "Cohes."], ["fiscal", "Fiscal"]]:
+	for par in [["aprobacion", Idioma.t("Aprob.")], ["capital", Idioma.t("Capital")], ["cohesion", Idioma.t("Cohes.")], ["fiscal", Idioma.t("Fiscal")]]:
 		var p := PanelContainer.new()
 		var caja := Tema.caja_degradada(Color("#17476C"), Color("#0F3355"), 10, Color("#2A6290"), 1)
 		caja.content_margin_top = 3  # chips compactos como en la maqueta; abajo queda lugar para la mini barra
@@ -238,15 +238,15 @@ static func boton_jugar() -> Button:
 	return b
 
 
-static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = "Gabinete", activo: String = "mapa") -> Control:
+static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = Idioma.t("Gabinete"), activo: String = "mapa") -> Control:
 	## Barra inferior. En "Nación" la maqueta usa Cartas / Comité / [Día N] / Congreso / Gabinete.
 	## La pestaña abierta va en oro con un filo arriba (dirección visual v4).
 	var fila := HBoxContainer.new()
 	fila.custom_minimum_size = Vector2(0, 58)
 	fila.add_theme_constant_override("separation", 8)  # «separa un poco los botones» (dueño, dic-2026): antes 4 (tema)
-	var items: Array = [["Mapa", "mapa", "map"], ["Comité", "comite", "bars"], ["Congreso", "congreso", "building"], [etq_gestion, "gabinete", "people"]]
+	var items: Array = [[Idioma.t("Mapa"), "mapa", "map"], [Idioma.t("Comité"), "comite", "bars"], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	if nacion:
-		items = [["Cartas", "mapa", "card"], ["Comité", "comite", "bars"], ["", "", ""], ["Congreso", "congreso", "building"], [etq_gestion, "gabinete", "people"]]
+		items = [[Idioma.t("Cartas"), "mapa", "card"], [Idioma.t("Comité"), "comite", "bars"], ["", "", ""], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	for par in items:
 		if par[1] == "":
 			fila.add_child(TextoAvance.boton(texto_dia, al_avanzar))
@@ -329,7 +329,7 @@ static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
 static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
 	## «Aprob. +2 · Capital −3»: lo que la carta cambió en los indicadores visibles (solo los que se movieron al menos 0,5).
 	var partes: Array[String] = []
-	for par in [["aprobacion", "Aprob."], ["capital", "Capital"], ["cohesion", "Cohes."], ["fiscal", "Fiscal"], ["rival", "Rival"]]:
+	for par in [["aprobacion", Idioma.t("Aprob.")], ["capital", Idioma.t("Capital")], ["cohesion", Idioma.t("Cohes.")], ["fiscal", Idioma.t("Fiscal")], ["rival", Idioma.t("Rival")]]:
 		var d := float(despues.get(par[0], 0.0)) - float(antes.get(par[0], 0.0))
 		if absf(d) >= 0.5:
 			partes.append("%s %s" % [par[1], Tema.signo(d)])
@@ -340,16 +340,16 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 	## Aviso tras responder un evento: lo que cambió, si la opción salió mal y si habrá consecuencias más adelante.
 	if not bool(r.get("ok", false)):
 		return Idioma.t("No se pudo registrar la decisión.")
-	var t := "Decisión tomada."
+	var t := Idioma.t("Decisión tomada.")
 	var c := resumen_cambios(antes, despues)
 	if c != "":
 		t += " " + c + "."
 	if bool(r.get("congreso", false)):
-		t += " Perdiste la votación." if bool(r.get("salio_mal", false)) else " Ganaste la votación."
+		t += Idioma.t(" Perdiste la votación.") if bool(r.get("salio_mal", false)) else Idioma.t(" Ganaste la votación.")
 	elif bool(r.get("salio_mal", false)):
-		t += " Salió mal."
+		t += Idioma.t(" Salió mal.")
 	if int(r.get("futuro", 0)) > 0:
-		t += Idioma.t(" Habrá consecuencias en %s.") % ("una semana" if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"]))
+		t += Idioma.t(" Habrá consecuencias en %s.") % (Idioma.t("una semana") if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"]))
 	if not r.get("renuncia", {}).is_empty():
 		t += Idioma.t(" Renunció %s; asume %s.") % [r["renuncia"]["ministro"], r["renuncia"]["nuevo"]]
 	return t
@@ -357,7 +357,7 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 
 static func sufijo_carta(r: Dictionary) -> String:
 	## Texto que se suma al aviso de una carta con riesgo o efecto a futuro.
-	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (Idioma.t(" Habrá consecuencias en %s.") % ("una semana" if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
+	return (Idioma.t(" Salió mal.") if bool(r.get("salio_mal", false)) else "") + (Idioma.t(" Habrá consecuencias en %s.") % (Idioma.t("una semana") if int(r["futuro"]) == 1 else Idioma.t("unas %d semanas") % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
 
 
 static func texto_consecuencia(ev: Dictionary) -> String:
@@ -392,7 +392,7 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 	for k in refs["chips"].keys():
 		var oposicion: bool = est.etapa == "oposicion" and k == "fiscal"
 		var ind: String = "rival" if oposicion else String(k)
-		(refs["captions"][k] as Label).text = "Rival" if oposicion else {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal"}[k]
+		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": Idioma.t("Aprob."), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
 		var l: Label = refs["chips"][k]
 		var nuevo := float(roundi(est.ind(ind)))
 		var previo := float(l.get_meta("valor", nuevo)) if l.get_meta("ind", ind) == ind else nuevo

@@ -77,11 +77,11 @@ static func _llenar(lista: VBoxContainer, motor: MotorTurno, rid: String, al_imp
 	for h in lista.get_children():
 		h.queue_free()
 	if _cantidad(motor, rid) == 0:  # nunca una lista vacía: qué pasa con esa región y dónde se trabaja
-		var nota := "SECTRA no publica proyectos de su Plan Maestro de Transporte para esta región."
+		var nota := Idioma.t("SECTRA no publica proyectos de su Plan Maestro de Transporte para esta región.")
 		if rid == "metropolitana":
-			nota += " Santiago: trabaja las líneas de Metro y tren en las propuestas del Comité (arriba)."
+			nota += Idioma.t(" Santiago: trabaja las líneas de Metro y tren en las propuestas del Comité (arriba).")
 		elif rid == "aysen":
-			nota += " Aysén no tiene un plan maestro publicado; sus obras llegan por las cartas de transporte."
+			nota += Idioma.t(" Aysén no tiene un plan maestro publicado; sus obras llegan por las cartas de transporte.")
 		var pc := PanelContainer.new()
 		pc.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 12))
 		pc.add_child(Tema.etiqueta(nota, 12, Tema.TEXTO))

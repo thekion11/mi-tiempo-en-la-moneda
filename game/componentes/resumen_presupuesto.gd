@@ -31,7 +31,7 @@ static func reparto(motor: MotorTurno) -> Dictionary:
 	if motor.estado.etapa == "gobierno":
 		var actual := dlp.actual()
 		if not actual.is_empty() and actual.get("reparto") is Dictionary:
-			return {"origen": "Proyecto en debate en el Congreso", "partidas": actual["reparto"]}
+			return {"origen": Idioma.t("Proyecto en debate en el Congreso"), "partidas": actual["reparto"]}
 		var anios: Array = (motor.estado.extra.get("lpd", {"anios": {}})["anios"] as Dictionary).keys()
 		anios.sort_custom(func(a: Variant, b: Variant) -> bool: return int(str(a)) > int(str(b)))
 		for a in anios:
@@ -41,7 +41,7 @@ static func reparto(motor: MotorTurno) -> Dictionary:
 	var base := {}
 	for id in c["orden"]:
 		base[id] = int(c["partidas"][id]["base"])
-	return {"origen": "Reparto base (aún sin una ley tuya)", "partidas": base}
+	return {"origen": Idioma.t("Reparto base (aún sin una ley tuya)"), "partidas": base}
 
 
 static func crear(motor: MotorTurno, gastado_extra: float) -> Control:
@@ -105,7 +105,7 @@ static func _regla() -> Control:
 	texto.visible = false
 	b.pressed.connect(func() -> void:
 		texto.visible = not texto.visible
-		b.text = TITULO_REGLA + ("  (ocultar)" if texto.visible else "  ›"))
+		b.text = TITULO_REGLA + (Idioma.t("  (ocultar)") if texto.visible else "  ›"))
 	v.add_child(b)
 	v.add_child(texto)
 	return v

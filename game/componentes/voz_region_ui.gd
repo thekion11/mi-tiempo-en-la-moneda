@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno, region: String) -> Control:
 			if String(d["texto"]) == "":
 				continue
 			var hace := maxi(0, int(v["semana"]) - int(d["semana"]))
-			var cuando := "esta semana" if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
+			var cuando := Idioma.t("esta semana") if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
 			var l := Tema.etiqueta("«%s» — %s, %s" % [String(d["texto"]), String(d["quien"]), cuando], 11,
 				Tema.bien() if String(d["situacion"]) == "apoyo" else (Tema.mal() if String(d["situacion"]) in ["critica", "amenaza"] else Tema.TEXTO_SUAVE))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

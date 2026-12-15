@@ -30,15 +30,15 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var afin := motor.equipo.afinidad(id)
 		var atenuacion := 1.0 - float(cfg["mitigacion_afin"]) * afin
 		var v := FilasUI.col(3)
-		v.add_child(Tema.etiqueta(String(a["nombre"]) + (" · CONTRATADO" if contratado else ""), 13, Tema.ORO if contratado else Tema.TEXTO, true))
+		v.add_child(Tema.etiqueta(String(a["nombre"]) + (Idioma.t(" · CONTRATADO") if contratado else ""), 13, Tema.ORO if contratado else Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta(String(a["perfil"]), 11, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta(Idioma.t("A favor: ") + texto_efecto(a["efecto_positivo"]), 11, Tema.bien(), false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("En contra: ") + texto_efecto(a["efecto_negativo"], atenuacion), 11, FilasUI.ROJO_TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("Afinidad con tu partido: %s (atenúa lo negativo)") % Tema.pct_frac(afin), 11, Tema.TEXTO_SUAVE))
-		var b := Tema.boton("Despedir" if contratado else Idioma.t("Contratar · +%d por semana") % int(cfg["movimientos_extra"]), Tema.PANEL.lightened(0.12) if contratado else Tema.ROJO, Tema.TEXTO, 13, 44)
+		var b := Tema.boton(Idioma.t("Despedir") if contratado else Idioma.t("Contratar · +%d por semana") % int(cfg["movimientos_extra"]), Tema.PANEL.lightened(0.12) if contratado else Tema.ROJO, Tema.TEXTO, 13, 44)
 		b.pressed.connect(func() -> void:
 			var r := motor.despedir_asesor(id) if contratado else motor.contratar_asesor(id)
-			avisar.call(("Asesor despedido." if contratado else "Asesor contratado: +1 movimiento desde la próxima semana.") if bool(r["ok"]) else Razones.texto(r))
+			avisar.call((Idioma.t("Asesor despedido.") if contratado else Idioma.t("Asesor contratado: +1 movimiento desde la próxima semana.")) if bool(r["ok"]) else Razones.texto(r))
 			cambio.call())
 		v.add_child(b)
 		var h := HBoxContainer.new()  # la cara del asesor (caricatura de pixel art, la misma de los diálogos) junto a su ficha

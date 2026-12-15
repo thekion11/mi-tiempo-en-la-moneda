@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	for f in abiertas:
 		var inst := motor.mod.instituciones.institucion(String(f["institucion"]))
 		cuerpo.add_child(Tema.etiqueta("%s (%s)" % [String(f["cargo"]), String(inst.get("nombre", ""))], 13, Tema.TEXTO, true))
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s; acuerdo del Senado (%s)%s. Quedan %s.") % [Idioma.t(String(PROPONE.get(f["propone"], f["propone"]))), String(f["cita"]), "" if bool(f["verificado"]) else ", regla sin verificar", Tema.cuantos(int(f["quedan"]), "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s; acuerdo del Senado (%s)%s. Quedan %s.") % [Idioma.t(String(PROPONE.get(f["propone"], f["propone"]))), String(f["cita"]), "" if bool(f["verificado"]) else Idioma.t(", regla sin verificar"), Tema.cuantos(int(f["quedan"]), "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
 		if bool(f["nombrado"]):
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("Nombrado: perfil %s.") % String(Jefaturas.perfil(motor, String(f["perfil"])).get("nombre", "")).to_lower(), 12, Tema.bien(), false, 600))
 			continue
@@ -43,4 +43,4 @@ static func texto(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
 	var v: Dictionary = r["voto"]
-	return Idioma.t("%s %d votos de %d necesarios.") % ["El Senado aprobó el nombramiento:" if bool(r["aprobada"]) else "El Senado rechazó a tu candidato:", int(v["senado"]), int(v["min_senado"])]
+	return Idioma.t("%s %d votos de %d necesarios.") % [Idioma.t("El Senado aprobó el nombramiento:") if bool(r["aprobada"]) else Idioma.t("El Senado rechazó a tu candidato:"), int(v["senado"]), int(v["min_senado"])]

@@ -39,7 +39,7 @@ static func crear() -> Control:
 		DisplayServer.clipboard_set(texto)
 		copiar.text = "Copiado")
 	v.add_child(copiar)
-	var volver := FilasUI.boton_pie("Volver", 820.0)
+	var volver := FilasUI.boton_pie(Idioma.t("Volver"), 820.0)
 	volver.pressed.connect(raiz.queue_free)
 	v.add_child(volver)
 	return raiz

@@ -67,7 +67,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(sub)
 	fila.add_child(tx)
-	var estado := Idioma.t("%s · %d sem") % [String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", ""), int(m["semanas_restantes"])] if bool(m["activo"]) else ("Dar extra" if bool(m["puede_asignar"]) else "No ahora")
+	var estado := Idioma.t("%s · %d sem") % [String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", ""), int(m["semanas_restantes"])] if bool(m["activo"]) else (Idioma.t("Dar extra") if bool(m["puede_asignar"]) else Idioma.t("No ahora"))
 	var et := Tema.etiqueta_corta(estado, 11, Tema.ORO if bool(m["activo"]) or bool(m["puede_asignar"]) else Tema.TEXTO_SUAVE, false, 700)
 	et.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(et)
@@ -87,7 +87,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 	v.add_child(_alineada(float(m["fraccion_alineada"]), float(m["riesgo_desvio"])))
 	if bool(m["activo"]):
 		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return String(c["titulo"]))
-		v.add_child(Tema.etiqueta(Idioma.t("Prioridades: %s") % (", ".join(nombres) if not nombres.is_empty() else "las del sector, en orden"), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Prioridades: %s") % (", ".join(nombres) if not nombres.is_empty() else Idioma.t("las del sector, en orden")), 11, Tema.TEXTO_SUAVE))
 		return v
 	if not bool(m["puede_asignar"]):
 		v.add_child(Tema.etiqueta(String(m["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
@@ -135,7 +135,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 				return
 			Feedback.sonar("decision")
 			_abierto = slot
-			avisar.call("%s: %s por %d semanas; responde a tus prioridades en un %s." % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
+			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
 			al_cambio.call()
 		b.pressed.connect(func() -> void:
 			for h in confirmar.get_children():

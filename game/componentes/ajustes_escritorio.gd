@@ -54,7 +54,7 @@ static func asegurar_bus_efectos() -> void:
 	if AudioServer.get_bus_index(BUS_EFECTOS) < 0:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS_EFECTOS)
-		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, Idioma.t("Master"))
 
 
 ## Aplica los volúmenes guardados a los buses (si aún no existen, no hace nada: se llama otra vez al crearlos).

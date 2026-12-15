@@ -19,7 +19,7 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 		h.queue_free()
 	var hab := motor.mod.habilidad
 	caja.add_child(FilasUI.titulo("Tus habilidades"))
-	caja.add_child(Tema.etiqueta(Idioma.t("%s para gastar · %s en la carrera") % [Tema.cuantos(hab.disponibles(), "punto", "puntos"), Tema.cuantos(hab.puntos_ganados(), "punto ganado", "puntos ganados")], 12, Tema.ORO, true))
+	caja.add_child(Tema.etiqueta(Idioma.t("%s para gastar · %s en la carrera") % [Tema.cuantos(hab.disponibles(), "punto", "puntos"), Tema.cuantos(hab.puntos_ganados(), Idioma.t("punto ganado"), Idioma.t("puntos ganados"))], 12, Tema.ORO, true))
 	var aviso := Tema.etiqueta("", 11, FilasUI.ROJO_TEXTO)
 	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	aviso.visible = false
@@ -30,7 +30,7 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 		for n in arbol:
 			if String(n["rama"]) != rama:
 				continue
-			var estado := "Tienes esta habilidad" if bool(n["comprado"]) else (Idioma.t("Cuesta %s") % Tema.cuantos(int(n["costo"]), "punto", "puntos"))
+			var estado := Idioma.t("Tienes esta habilidad") if bool(n["comprado"]) else (Idioma.t("Cuesta %s") % Tema.cuantos(int(n["costo"]), "punto", "puntos"))
 			if int(n["exp_min"]) > 0 and not bool(n["comprado"]):
 				estado += Idioma.t(" · requiere %d de experiencia (tienes %d)") % [int(n["exp_min"]), motor.mod.evolucion.experiencia()]
 			var fondo := Tema.PANEL.lightened(0.12) if bool(n["comprado"]) else Tema.PANEL

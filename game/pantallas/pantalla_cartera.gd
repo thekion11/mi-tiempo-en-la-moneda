@@ -62,16 +62,16 @@ func _fuente(c: Dictionary) -> String:
 
 func _estado_partida(c: Dictionary) -> Array:
 	if motor == null:
-		return ["Sin partida abierta: estado real del proyecto", Tema.TEXTO_SUAVE]
+		return [tr("Sin partida abierta: estado real del proyecto"), Tema.TEXTO_SUAVE]
 	var est := motor.estado
 	if est.cartas_ejecutadas.has(String(c["id"])):
-		return ["En tu partida: ya ejecutada", Tema.bien()]
+		return [tr("En tu partida: ya ejecutada"), Tema.bien()]
 	if est.mano.any(func(m: Dictionary) -> bool: return m["id"] == c["id"]):
-		return ["En tu mano ahora", Tema.ORO]
+		return [tr("En tu mano ahora"), Tema.ORO]
 	var mot := BloqueoCarta.motivo(motor, c)
 	if mot != "":
 		return [tr("Bloqueada · ") + mot, FilasUI.ROJO_TEXTO]
-	return ["Disponible en tu mazo" if est.mazo.has(String(c["id"])) else "Disponible (aún no sorteada)", Tema.TEXTO]
+	return [tr("Disponible en tu mazo") if est.mazo.has(String(c["id"])) else tr("Disponible (aún no sorteada)"), Tema.TEXTO]
 
 
 func aplicar_filtros() -> void:
@@ -140,26 +140,26 @@ func _ready() -> void:
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("CARTERA DE PROYECTOS · SOLO LECTURA", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Proyectos reales con su fuente y estado. Mirar la cartera no cambia tu partida.", 11, Tema.TEXTO_SUAVE))
-	var regiones: Array = [["", "Todas"]]
+	var regiones: Array = [["", tr("Todas")]]
 	for r in datos["regiones"]:
 		regiones.append([String(r["id"]), NombreRegion.corto(String(r["nombre"]))])  # chips: «RM» (#252)
 	var sectores := {}
 	for c in items:
 		sectores[String(c["categoria"])] = true
-	var sec: Array = [["", "Todos"]]
+	var sec: Array = [["", tr("Todos")]]
 	var claves: Array = sectores.keys()
 	claves.sort()
 	for k in claves:
 		sec.append([k, BloqueoCarta.nombre_cat(String(k))])
-	var buscar := Tema.campo("Buscar por título (ej. metro, salud mental, pensiones)", 40, f_texto)
+	var buscar := Tema.campo(tr("Buscar por título (ej. metro, salud mental, pensiones)"), 40, f_texto)
 	buscar.text_changed.connect(func(t: String) -> void:
 		f_texto = t.strip_edges()
 		pagina = 0
 		aplicar_filtros())
 	v.add_child(buscar)
-	v.add_child(_chip_fila("tipo", "TIPO", TIPOS))
-	v.add_child(_chip_fila("region", "REGIÓN", regiones))
-	v.add_child(_chip_fila("sector", "SECTOR", sec))
+	v.add_child(_chip_fila("tipo", tr("TIPO"), TIPOS))
+	v.add_child(_chip_fila("region", tr("REGIÓN"), regiones))
+	v.add_child(_chip_fila("sector", tr("SECTOR"), sec))
 	_conteo = Tema.etiqueta("", 11, Tema.TEXTO, false, 600)
 	v.add_child(_conteo)
 	_lista = FilasUI.col(6)
@@ -191,7 +191,7 @@ func _ready() -> void:
 	pie.add_child(_lbl_pag)
 	pie.add_child(sig)
 	add_child(pie)
-	var volver := FilasUI.boton_pie("Volver", 960.0)
+	var volver := FilasUI.boton_pie(tr("Volver"), 960.0)
 	volver.pressed.connect(func() -> void:
 		cerrada.emit()
 		queue_free())
@@ -227,7 +227,7 @@ func _pintar() -> void:
 		var v := FilasUI.col(1)
 		v.add_child(Tema.etiqueta(String(c["titulo"]), 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("%s · %s · %s" % [tr(String(NOMBRE_TIPO[String(m["tipo"])])), _nombre_region(_s(m.get("region_id"))), BloqueoCarta.nombre_cat(String(c["categoria"]))], 11, Tema.TEXTO_SUAVE))
-		var real := tr("Estado real: %s") % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else "sin dato")
+		var real := tr("Estado real: %s") % (String(NOMBRE_ESTADO.get(_s(m.get("estado_real")), _s(m.get("estado_real")))) if m.get("estado_real") != null else tr("sin dato"))
 		if m.get("inversion_musd") != null:  # el número de boletín es interno: no se muestra al jugador
 			real += tr(" · inversión US$ %s millones*") % Tema.miles(roundi(float(m["inversion_musd"])))
 		v.add_child(Tema.etiqueta(real, 11, Tema.TEXTO))

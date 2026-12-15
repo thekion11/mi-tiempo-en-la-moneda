@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
-		col.add_child(FilasUI.vacio("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes.", "train"))
+		col.add_child(FilasUI.vacio(Idioma.t("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes."), "train"))
 	for pid in abiertas:
 		_propuesta(col, motor, String(pid), al_aprobar)
 	if al_impulsar.is_valid():
@@ -175,7 +175,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])
 			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop))
 			_ficha(detalle, pid, vm, prop, motor, al_aprobar, custom, Callable(), estado)
-	for par in [["ritmo", "Ritmo de construcción", "más lento y barato", "más rápido y caro"], ["cobertura", "Cobertura", "menos población y conflicto", "más población y expropiaciones"]]:
+	for par in [["ritmo", Idioma.t("Ritmo de construcción"), Idioma.t("más lento y barato"), Idioma.t("más rápido y caro")], ["cobertura", Idioma.t("Cobertura"), Idioma.t("menos población y conflicto"), Idioma.t("más población y expropiaciones")]]:
 		var cab := HBoxContainer.new()
 		var tit := Tema.etiqueta_corta(String(par[1]), 12, Tema.TEXTO, false, 700)
 		tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -225,7 +225,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	cifras.add_child(PanelesDia._chip("Población servida", Idioma.t("%d mil") % int(v["poblacion_miles"]), Tema.CREMA))
 	detalle.add_child(cifras)
 	var efectos := HBoxContainer.new()
-	var nombres := {"aprobacion": "Aprobación regional", "fiscal": "Credibilidad fiscal", "riesgo_ejecucion": "Riesgo de ejecución"}
+	var nombres := {"aprobacion": Idioma.t("Aprobación regional"), "fiscal": Idioma.t("Credibilidad fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución")}
 	var fondos := {"aprobacion": Color("#DDF1E6"), "fiscal": Color("#FBEFD2"), "riesgo_ejecucion": Color("#F7D9D5")}
 	for ef in v["efectos"]:
 		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.signo(float(ef["delta"])), fondos[ef["ind"]]))

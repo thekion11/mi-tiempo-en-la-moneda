@@ -31,11 +31,11 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["sigla"]), String(f["nombre"])], 13, Tema.TEXTO, false, 600))
 		var estado := Idioma.t("Jefe: %s") % Idioma.t(String(PERFILES.get(String(f["perfil"]), f["perfil"])))
 		if bool(f["ratificado"]) and String(f["perfil"]) == "":
-			estado = "Jefe: actual (ratificado)"
+			estado = Idioma.t("Jefe: actual (ratificado)")
 		if int(f["concurso_semanas"]) >= 0:
 			estado = Idioma.t("En concurso: asume en %s") % Tema.cuantos(maxi(1, int(f["concurso_semanas"])), "semana", "semanas")
 		elif bool(f["escandalo"]):
-			estado += " · con escándalo"
+			estado += Idioma.t(" · con escándalo")
 		v.add_child(Tema.etiqueta(estado, 11, Tema.TEXTO_SUAVE))
 		var sid := String(f["id"])
 		if bool(f["puede_directo"]):

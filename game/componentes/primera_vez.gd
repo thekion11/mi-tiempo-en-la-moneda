@@ -75,8 +75,8 @@ static func bienvenida(capa: Control, al_empezar: Callable = Callable()) -> Dial
 	_guardar(p)
 	var ops: Array = []
 	if al_empezar.is_valid():
-		ops.append({"texto": "Empezar una partida", "detalle": "Fundas tu partido y sales a la campaña.", "accion": al_empezar})
-		ops.append({"texto": "Mirar el menú primero", "detalle": "Puedes empezar cuando quieras.", "accion": func() -> void: pass})
+		ops.append({"texto": Idioma.t("Empezar una partida"), "detalle": Idioma.t("Fundas tu partido y sales a la campaña."), "accion": al_empezar})
+		ops.append({"texto": Idioma.t("Mirar el menú primero"), "detalle": Idioma.t("Puedes empezar cuando quieras."), "accion": func() -> void: pass})
 	return DialogoPersonaje.abrir(capa, lineas_bienvenida(), ops)
 
 

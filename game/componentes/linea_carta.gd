@@ -22,7 +22,7 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var cabeza := Idioma.t("[b]%s[/b] · cuesta %d · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", costo, FichaCarta.linea(c, leyes)]
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
 		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-		return cabeza + Idioma.t("[b]Sin movimientos:[/b] ") + ("delega esta carta en un ministro (no gasta movimientos) o termina la semana." if delega else "termina la semana; se renuevan al empezar la próxima.")
+		return cabeza + Idioma.t("[b]Sin movimientos:[/b] ") + (Idioma.t("delega esta carta en un ministro (no gasta movimientos) o termina la semana.") if delega else Idioma.t("termina la semana; se renuevan al empezar la próxima."))
 	if est.etapa == "campana":
 		return cabeza + Idioma.t("[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado.")
 	if v["corrector"]["aplica"]:

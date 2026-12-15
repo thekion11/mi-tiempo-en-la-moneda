@@ -25,7 +25,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 		b.pressed.connect(func() -> void:
 			var r := vc.usar(id)
 			Feedback.sonar("decision")
-			var txt := Razones.texto(r) if not bool(r.get("ok", false)) else (Idioma.t("%s aprobación %s%s.") % ["Salió mal:" if bool(r["salio_mal"]) else "Funcionó:", "+" if float(r["delta"]) >= 0.0 else "−", Tema.dec(absf(float(r["delta"])))])
+			var txt := Razones.texto(r) if not bool(r.get("ok", false)) else (Idioma.t("%s aprobación %s%s.") % [Idioma.t("Salió mal:") if bool(r["salio_mal"]) else Idioma.t("Funcionó:"), "+" if float(r["delta"]) >= 0.0 else "−", Tema.dec(absf(float(r["delta"])))])
 			al_hecho.call(txt))
 		v.add_child(b)
 	return FilasUI.tarjeta(v)

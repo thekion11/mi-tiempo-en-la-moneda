@@ -19,7 +19,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var cfg: Dictionary = motor.catalogo_leyes["prensa"]
 	var ult := enc.ultimas()
 	if ult.is_empty():
-		col.add_child(FilasUI.vacio("Las encuestadoras publican desde la primera semana de gobierno.", "chart"))
+		col.add_child(FilasUI.vacio(Idioma.t("Las encuestadoras publican desde la primera semana de gobierno."), "chart"))
 		return FilasUI.scroll(col)
 	var suma := 0.0
 	for k in ult:
@@ -93,7 +93,7 @@ static func _tarjeta(motor: MotorTurno, e: Dictionary, x: Dictionary, color: Col
 	v.add_child(cab)
 	if not previa.is_empty():
 		var d := float(x["aprob"]) - float(previa["aprob"])
-		var tend := "Sin cambios desde la medición anterior" if absf(d) < 0.05 else Idioma.t("%s %s puntos desde la medición anterior") % ["Sube" if d > 0.0 else "Baja", Tema.dec(absf(d))]
+		var tend := Idioma.t("Sin cambios desde la medición anterior") if absf(d) < 0.05 else Idioma.t("%s %s puntos desde la medición anterior") % [Idioma.t("Sube") if d > 0.0 else Idioma.t("Baja"), Tema.dec(absf(d))]
 		v.add_child(Tema.etiqueta(tend, 12, Tema.bien() if d >= 0.05 else (Tema.mal() if d <= -0.05 else Tema.TEXTO_SUAVE), false, 600))
 	for t in motor.catalogo_leyes["prensa"]["temas"]:
 		var tid := String(t["id"])

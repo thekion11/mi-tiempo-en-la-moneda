@@ -127,7 +127,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	vista.pressed.connect(func() -> void:  # alterna entre el mapa de calles y el plano esquemático del Metro
 		mapa.modo_esquema = not mapa.modo_esquema
 		panel.visible = not mapa.modo_esquema  # el esquema usa todo el alto disponible
-		vista.text = "Mapa" if mapa.modo_esquema else "Esquema")
+		vista.text = Idioma.t("Mapa") if mapa.modo_esquema else Idioma.t("Esquema"))
 	mapa.cargar(urbano)
 	refs["f"] = func() -> void:
 		var f: Array = FILTROS[int(estado["filtro"])]

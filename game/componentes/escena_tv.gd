@@ -40,8 +40,8 @@ func _ready() -> void:
 	if tipo != "franja" and not _radio():
 		var entrevista := nombre.to_lower().contains("entrevista")
 		var y := 0.72 if entrevista else 0.74
-		_cara("jugador", "politico", "Tú", Vector2(0.3 if entrevista else 0.2, y))
-		_cara("conductora" if entrevista else "rival", "comunicador", "La conductora" if entrevista else "El rival", Vector2(0.7 if entrevista else 0.8, y))
+		_cara("jugador", "politico", tr("Tú"), Vector2(0.3 if entrevista else 0.2, y))
+		_cara("conductora" if entrevista else "rival", "comunicador", tr("La conductora") if entrevista else tr("El rival"), Vector2(0.7 if entrevista else 0.8, y))
 		resized.connect(_ubicar_caras)
 		_ubicar_caras()
 
@@ -99,7 +99,7 @@ func _draw() -> void:
 		_entrevista(w, h)
 	elif not _radio():
 		_debate(w, h)
-	var vivo := "FRANJA ELECTORAL" if tipo == "franja" else ("AL AIRE" if _radio() else "EN VIVO")  # insignia que late
+	var vivo := tr("FRANJA ELECTORAL") if tipo == "franja" else (tr("AL AIRE") if _radio() else tr("EN VIVO"))  # insignia que late
 	var f := Tema.fuente_titulo()
 	var ancho := f.get_string_size(vivo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 26.0
 	var r := Rect2(16.0, Tema.margen_superior() + 14.0, ancho, 22.0)  # bajo la muesca del teléfono, como el texto
@@ -142,7 +142,7 @@ func _debate(w: float, h: float) -> void:
 		if _caras.is_empty():
 			_silueta(Vector2(x, y), 1.0, col)
 		draw_colored_polygon(PackedVector2Array([Vector2(x - 26.0, y - 10.0), Vector2(x + 26.0, y - 10.0), Vector2(x + 20.0, y + 36.0), Vector2(x - 20.0, y + 36.0)]), Color(col, 0.4))
-		var rot := "Tú" if lado < 0.0 else "Rival"
+		var rot := tr("Tú") if lado < 0.0 else tr("Rival")
 		var fr := Tema.fuente_texto(600)
 		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), tr(rot), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	_cronometro(Vector2(w * 0.5, h * 0.46))
@@ -164,12 +164,12 @@ func _entrevista(w: float, h: float) -> void:
 	for k in range(2):  # sillas bajo los retratos, con quién es quién
 		var px := w * (0.3 if k == 0 else 0.7)
 		draw_rect(Rect2(px - 30.0, y - 12.0, 60.0, 8.0), Color(Tema.CREMA, 0.14))
-		var rot := "Tú" if k == 0 else "Conductora"
+		var rot := tr("Tú") if k == 0 else tr("Conductora")
 		draw_string(fr, Vector2(px - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 10.0), tr(rot), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	var cinta := Rect2(0.0, y + 26.0, w, 18.0)
 	draw_rect(cinta, Color(Tema.ROJO, 0.35))
 	var f := Tema.fuente_texto(600)
-	var texto := (tr("ÚLTIMA HORA · ") + titular.to_upper() + tr(" · CAMPAÑA PRESIDENCIAL · ")) if titular != "" else "ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · "
+	var texto := (tr("ÚLTIMA HORA · ") + titular.to_upper() + tr(" · CAMPAÑA PRESIDENCIAL · ")) if titular != "" else tr("ÚLTIMA HORA · CAMPAÑA PRESIDENCIAL · ")
 	var ancho := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	var x0 := -fmod(_t * 40.0, ancho) if Movimiento.activo() else 0.0
 	var x := x0

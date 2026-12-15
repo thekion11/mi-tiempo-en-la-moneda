@@ -29,7 +29,7 @@ static func _recorrido(linea: Dictionary) -> Control:
 	caja.add_theme_stylebox_override("panel", Tema.caja(Color.WHITE, 14, Tema.BORDE_CLARO, 1))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
-	var estado := "operativa" if String(linea["estado"]) == "operativa" else "en construcción"
+	var estado := Idioma.t("operativa") if String(linea["estado"]) == "operativa" else Idioma.t("en construcción")
 	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], String(linea["nombre"]), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -206,7 +206,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	chips.add_theme_constant_override("separation", 8)
 	chips.add_child(_chip("Empleo estimado", "+" + Tema.miles(roundi(float(obra["dias_totales"]) * 1.6 / 10.0) * 10), Color("#DDEFE6"), Color("#1F6B4A")))
 	chips.add_child(_chip("Aprobación local", Tema.signo(ap), Color("#F7E7C4"), Color("#6F500C")))
-	chips.add_child(_chip("Riesgo de retraso", "Bajo" if int(obra["retrasos"]) == 0 else "Medio", Color("#F7D9D5"), Color("#9A3026")))
+	chips.add_child(_chip("Riesgo de retraso", Idioma.t("Bajo") if int(obra["retrasos"]) == 0 else Idioma.t("Medio"), Color("#F7D9D5"), Color("#9A3026")))
 	tv.add_child(chips)
 	var gob := texto_gobernador(ajuste_gobernador)
 	if gob != "":

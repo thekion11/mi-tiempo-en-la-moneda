@@ -65,7 +65,7 @@ static func crear(motor: MotorTurno) -> Control:
 	col.name = "PanelPrensa"
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
-		col.add_child(FilasUI.vacio("La prensa publica su primera edición al empezar la semana de gobierno.", "people"))
+		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
 	else:
 		var tits: Array = motor.mod.prensa.titulares(ed)
 		col.add_child(_portada(motor, ed, tits[0]))

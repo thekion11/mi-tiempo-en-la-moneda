@@ -43,7 +43,7 @@ static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcio
 	v.add_theme_constant_override("separation", 4)
 	var marcas: Array[String] = [Idioma.t("OPCIÓN %d") % (k + 1)]
 	if op.has("riesgo"):
-		marcas.append("CON RIESGO")
+		marcas.append(Idioma.t("CON RIESGO"))
 	if op.has("diferido") or op.has("cadena"):
 		marcas.append(DuracionEfecto.marca_opcion(op).to_upper())  # #155: cuántas semanas tarda (antes «EFECTO A FUTURO»)
 	var cab := Tema.etiqueta(" · ".join(marcas), 10, Tema.ROJO if op.has("riesgo") else Tema.GRIS_CLARO, true)
@@ -59,7 +59,7 @@ static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcio
 	for f in efectos_resumidos(op.get("efectos", [])):
 		fichas.add_child(_ficha(String(f[0]), bool(f[1])))
 	if fichas.get_child_count() == 0:
-		fichas.add_child(_ficha("Sin cambios inmediatos", true, true))
+		fichas.add_child(_ficha(Idioma.t("Sin cambios inmediatos"), true, true))
 	v.add_child(fichas)
 	m.add_child(v)
 	c.add_child(m)

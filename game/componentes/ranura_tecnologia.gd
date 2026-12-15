@@ -129,7 +129,7 @@ func _tocar(id: String) -> void:
 		return
 	Feedback.sonar("decision")
 	_cerrar()
-	_al_jugar.call("Aplicaste %s." % String(_motor.mod.tecnologias.definicion(id)["nombre"]))
+	_al_jugar.call(tr("Aplicaste %s.") % String(_motor.mod.tecnologias.definicion(id)["nombre"]))
 
 
 func _llegada(id: String) -> void:

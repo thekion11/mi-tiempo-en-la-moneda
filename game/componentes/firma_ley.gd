@@ -45,7 +45,7 @@ func _draw() -> void:
 	var x0 := (size.x - ancho) * 0.5
 	var base_y := 46.0
 	draw_line(Vector2(x0, base_y + 4.0), Vector2(x0 + ancho, base_y + 4.0), Color(Tema.TEXTO_SUAVE, 0.7), 1.0)
-	var etq := "Presidente(a) de la República"
+	var etq := tr("Presidente(a) de la República")
 	var fuente := Tema.fuente_texto(400)
 	draw_string(fuente, Vector2(x0, base_y + 20.0), tr(etq), HORIZONTAL_ALIGNMENT_CENTER, ancho, 10, Tema.TEXTO_SUAVE)
 	var n := int(round(progreso * float(_puntos.size() - 1)))
@@ -60,7 +60,7 @@ func _draw() -> void:
 			draw_line(punta, punta + Vector2(10, -16), Tema.ORO, 3.0, true)
 			draw_circle(punta, 2.0, Tema.ORO)
 	if progreso >= 1.0:
-		var sello := "PROMULGADA"
+		var sello := tr("PROMULGADA")
 		var f2 := Tema.fuente_titulo()
 		var w := f2.get_string_size(sello, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 		var r := Rect2(Vector2(x0 + ancho - w - 14.0, 2.0), Vector2(w + 12.0, 20.0))

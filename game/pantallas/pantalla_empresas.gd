@@ -111,7 +111,7 @@ static func crear(motor: MotorTurno) -> Control:
 		for e in filas:
 			lista.add_child(_fila(motor, e, capa))
 		if filas.is_empty():  # sin filas: que se diga por qué en vez de dejar la lista en blanco
-			var vacio := FilasUI.vacio("Aún no creas empresas: usa «Crear empresa»." if String(estado["filtro"]) == "creadas" else "No hay empresas en este grupo.", "building")
+			var vacio := FilasUI.vacio(Idioma.t("Aún no creas empresas: usa «Crear empresa».") if String(estado["filtro"]) == "creadas" else Idioma.t("No hay empresas en este grupo."), "building")
 			vacio.name = "ListaEmpresasVacia"
 			lista.add_child(vacio)
 	refs["pintar"].call()
@@ -135,8 +135,8 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	txt.add_theme_constant_override("separation", 2)
 	txt.add_child(Tema.etiqueta(String(e["nombre"]), 13, Tema.TEXTO, false, 600))
-	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), "Control total" if String(e["control"]) == "total" else "Participación", int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
-	txt.add_child(Tema.etiqueta(("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
+	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), Idioma.t("Control total") if String(e["control"]) == "total" else Idioma.t("Participación"), int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
+	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.SUBE if r >= 0.0 else Tema.BAJA, false, 600))
 	fila.add_child(txt)
 	var ver := Tema.boton_secundario("Ficha", Tema.CREMA, 44)
 	ver.name = "Ficha_" + String(e["id"])
@@ -196,15 +196,15 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 	var mid := String(e.get("ministerio_relacionado", ""))
 	var mins: Dictionary = motor.catalogo_ministros.get(mid, {})
 	var filas := [
-		["Resultado del año", ("Utilidad " if r >= 0.0 else "Déficit ") + usd(motor, r)],
-		["Resultado base", usd(motor, float(e["resultado_anual_ilustrativo"]))],
-		["Sector", Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"]))))],
-		["Control del Estado", Idioma.t("%s, %d %% del capital") % ["Total" if String(e["control"]) == "total" else "Parcial", int(e["participacion_estado"])]],
-		["Ministerio", String(mins.get("cartera", "Sin ministerio relacionado"))],
-		["Dotación", Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],
-		["Precio", texto_precio(motor, e)],
-		["Fuente", String(e.get("fuente", "s/d"))],
-		["Modelo de gestión", _nombre_modelo(motor, String(e["id"]))],
+		[Idioma.t("Resultado del año"), (Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r)],
+		[Idioma.t("Resultado base"), usd(motor, float(e["resultado_anual_ilustrativo"]))],
+		[Idioma.t("Sector"), Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"]))))],
+		[Idioma.t("Control del Estado"), Idioma.t("%s, %d %% del capital") % [Idioma.t("Total") if String(e["control"]) == "total" else Idioma.t("Parcial"), int(e["participacion_estado"])]],
+		[Idioma.t("Ministerio"), String(mins.get("cartera", "Sin ministerio relacionado"))],
+		[Idioma.t("Dotación"), Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],
+		[Idioma.t("Precio"), texto_precio(motor, e)],
+		[Idioma.t("Fuente"), String(e.get("fuente", "s/d"))],
+		[Idioma.t("Modelo de gestión"), _nombre_modelo(motor, String(e["id"]))],
 	]
 	for f in filas:
 		var caja := VBoxContainer.new()
@@ -228,7 +228,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
 	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
 	var est := Idioma.t("Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d") % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
-			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"])]
+			roundi(float(s["dot"]) * 100.0), {"": Idioma.t("de partida"), "tecnico": Idioma.t("técnico"), "operador": Idioma.t("operador político")}.get(String(s["gerente"]), ""), int(s["exp"])]
 	if int(s["mod_lista"]) >= 0:
 		est += Idioma.t(" · modernización lista en la semana %d") % int(s["mod_lista"])
 	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
@@ -237,16 +237,16 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 		av.name = "AvisoEmpresa"
 		cuerpo.add_child(av)
 	var grupos := [
-		["", [["potenciar", "", "Potenciar"], ["expandir", "", "Expandir"], ["modernizar", "", "Modernizar"]]],
-		["Retiro de utilidades al Fisco", a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
-		["Tarifa del servicio", [["tarifa", "bajar", "Bajar"], ["tarifa", "subir", "Subir"]]],
-		["Dotación", [["dotacion", "menos", "Recortar"], ["dotacion", "mas", "Contratar"]]],
-		["Gerente general", [["nombrar", "tecnico", "Técnico"], ["nombrar", "operador", "Operador"]]],
+		["", [["potenciar", "", Idioma.t("Potenciar")], ["expandir", "", Idioma.t("Expandir")], ["modernizar", "", Idioma.t("Modernizar")]]],
+		[Idioma.t("Retiro de utilidades al Fisco"), a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
+		[Idioma.t("Tarifa del servicio"), [["tarifa", "bajar", Idioma.t("Bajar")], ["tarifa", "subir", Idioma.t("Subir")]]],
+		[Idioma.t("Dotación"), [["dotacion", "menos", Idioma.t("Recortar")], ["dotacion", "mas", Idioma.t("Contratar")]]],
+		[Idioma.t("Gerente general"), [["nombrar", "tecnico", Idioma.t("Técnico")], ["nombrar", "operador", Idioma.t("Operador")]]],
 	]
 	var pr: Dictionary = me.prop.cfg()
 	if not pr.is_empty():
-		grupos.append(["Modelo de gestión (por ley)", pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
-		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
+		grupos.append([Idioma.t("Modelo de gestión (por ley)"), pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
+		grupos.append([Idioma.t("Propiedad (por ley)"), [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", Idioma.t("Privatizar")], ["cerrar", "", Idioma.t("Cerrar")]]])
 	for g in grupos:
 		if String(g[0]) != "":
 			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))

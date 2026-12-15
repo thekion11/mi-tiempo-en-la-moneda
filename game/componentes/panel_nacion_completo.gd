@@ -41,7 +41,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
-	var migas := Migas.crear([["nacion", "Nación"]])  # #17: «Nación › Continente › Perú»
+	var migas := Migas.crear([["nacion", Idioma.t("Nación")]])  # #17: «Nación › Continente › Perú»
 	vn.set_meta("migas", migas)
 	var mm := MarginContainer.new()
 	mm.add_theme_constant_override("margin_left", 16)
@@ -116,7 +116,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var con_fichas := fichas.visible
 	cont.poner_fichas(fichas)  # dentro del mapa: el selector conserva sus 7 hijos
 	if con_fichas:
-		info.text += " Arrastra una carta exterior sobre un país para jugarla ahí."
+		info.text += Idioma.t(" Arrastra una carta exterior sobre un país para jugarla ahí.")
 	cont.acepta_cartas = true
 	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
@@ -169,7 +169,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	if vista_inicial > 0 and vista_inicial < botones.size() and (botones[vista_inicial] as Control).visible:
 		mostrar.call(vista_inicial)
 	else:
-		Migas.avisar(caja, "nacion", [["chile", "Chile"]])
+		Migas.avisar(caja, "nacion", [["chile", Idioma.t("Chile")]])
 	return caja
 
 

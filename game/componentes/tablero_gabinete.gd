@@ -37,7 +37,7 @@ static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
 			partes.append(String(ministro[k]))
-	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
+	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else Idioma.t("el efecto semanal no cambia")]
 
 
 static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) -> void:
@@ -119,7 +119,7 @@ class Puesto extends Button:
 			add_theme_stylebox_override(e, caja)
 		_nombre.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO)
 		_estado.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO_SUAVE)
-		_estado.text = {"elegido": "elegido", "auto": "automático", "vacio": "vacío"}[estado]
+		_estado.text = {"elegido": "elegido", "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[estado]
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()
@@ -223,7 +223,7 @@ class Candidato extends Button:
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(nombre)
-		var etiqueta_estilo := Idioma.t(String(ESTILOS.get(ficha["estilo"], ficha["estilo"]))) + (" · en el cargo" if nombrado else "")
+		var etiqueta_estilo := Idioma.t(String(ESTILOS.get(ficha["estilo"], ficha["estilo"]))) + (Idioma.t(" · en el cargo") if nombrado else "")
 		var est := Tema.etiqueta_corta(etiqueta_estilo, 10, Tema.ORO, false, 600)
 		est.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(est)
@@ -236,10 +236,10 @@ class Candidato extends Button:
 		grilla.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ahorro := int(ficha["reduccion_costo_pa"])
 		var afin := float(ficha["afinidad"])
-		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
-		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
-		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + Idioma.t(String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"]))) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
-		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
+		grilla.add_child(_atributo("building", Idioma.t("Ejecución"), "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
+		grilla.add_child(_atributo("down", Idioma.t("Polémica"), Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
+		grilla.add_child(_atributo("bolt", Idioma.t("Ahorro ") + Idioma.t(String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"]))) if ahorro > 0 else Idioma.t("Ahorro"), ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
+		grilla.add_child(_atributo("people", Idioma.t("Afinidad"), Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		fila.add_child(v)
 		add_child(fila)

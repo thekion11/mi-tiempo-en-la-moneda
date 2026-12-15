@@ -136,7 +136,7 @@ func _limpiar() -> void:
 func _mostrar_pregunta() -> void:
 	_limpiar()
 	var total := _preguntas().size()
-	_titulo.text = tr("%s · Pregunta %d de %d") % ["Confirma tus posturas" if afiliacion == "existente" else "Fundación de Partido", _paso + 1, total]
+	_titulo.text = tr("%s · Pregunta %d de %d") % [tr("Confirma tus posturas") if afiliacion == "existente" else tr("Fundación de Partido"), _paso + 1, total]
 	_avance(float(_paso) / float(total + 1))
 	_actualizar_franja()
 	var p: Dictionary = _preguntas()[_paso]
@@ -228,7 +228,7 @@ func _responder(op: Dictionary) -> void:
 
 func _mostrar_fundacion() -> void:
 	_limpiar()
-	_titulo.text = "Tu candidatura · Identidad" if afiliacion != "propio" else "Fundación de Partido · Identidad"
+	_titulo.text = tr("Tu candidatura · Identidad") if afiliacion != "propio" else tr("Fundación de Partido · Identidad")
 	_avance(float(_preguntas().size()) / float(_preguntas().size() + 1))
 	_actualizar_franja()
 	var ficha := PanelContainer.new()
@@ -359,14 +359,14 @@ func _mostrar_fundacion() -> void:
 static func texto_dificultad(nivel: Dictionary, umbral_base: float) -> String:
 	## Mejora #82: la descripción del nivel con cifras concretas (desde data/leyes.json): votos para ganar y aprobación de partida.
 	var ap := float(nivel["aprobacion_inicial"])
-	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), "sin cambio" if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
+	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), Idioma.t("sin cambio") if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
 
 
 func _fundar() -> void:
 	var nombre := _nombre.text.strip_edges()
 	var sigla := _sigla.text.strip_edges().to_upper()
 	if nombre == "":
-		nombre = "Partido Independiente"
+		nombre = tr("Partido Independiente")
 	if sigla == "":
 		sigla = nombre.substr(0, 3)
 	var region := String(_region.get_item_metadata(_region.selected))

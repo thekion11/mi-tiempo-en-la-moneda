@@ -18,7 +18,7 @@ static func motivo(motor: MotorTurno, carta: Dictionary) -> String:
 	var v: Variant = b["valor"]
 	match String(b["codigo"]):
 		"gabinete": return Idioma.t("Falta un ministro de %s en el gabinete") % nombre_cat(String(v))
-		"etapa": return Idioma.t("Solo disponible en %s") % ("la oposición" if String(v) == "oposicion" else "el gobierno")
+		"etapa": return Idioma.t("Solo disponible en %s") % (Idioma.t("la oposición") if String(v) == "oposicion" else Idioma.t("el gobierno"))
 		"anio_desde": return Idioma.t("Disponible desde el año %d de gobierno") % int(v)
 		"anio_hasta": return Idioma.t("Solo existía hasta el año %d de gobierno") % int(v)
 		"evento": return Idioma.t("Se activa con un evento (%s)") % String(v)

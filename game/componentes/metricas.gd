@@ -114,7 +114,7 @@ static func leer() -> Dictionary:
 	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta)) if FileAccess.file_exists(ruta) else null
 	if v is Dictionary and (v as Dictionary).get("sesiones") is Array:
 		return v
-	return {"formato": 1, "nota": "Métricas anónimas de prueba: solo en este teléfono, sin datos personales.", "sesiones": []}
+	return {"formato": 1, "nota": Idioma.t("Métricas anónimas de prueba: solo en este teléfono, sin datos personales."), "sesiones": []}
 
 
 static func texto() -> String:
@@ -144,11 +144,11 @@ static func filas(avisar: Callable) -> VBoxContainer:
 	copiar.pressed.connect(func() -> void:
 		var t := texto()
 		DisplayServer.clipboard_set(t)
-		avisar.call("Métricas copiadas: pégalas en un mensaje para enviarlas." if t != "" else "Aún no hay métricas: actívalas y juega un rato."))
+		avisar.call(Idioma.t("Métricas copiadas: pégalas en un mensaje para enviarlas.") if t != "" else Idioma.t("Aún no hay métricas: actívalas y juega un rato.")))
 	var borrar_b := Tema.boton("Borrar métricas", Tema.PANEL, Tema.TEXTO, 14, 52)
 	borrar_b.pressed.connect(func() -> void:
 		borrar()
-		avisar.call("Métricas borradas."))
+		avisar.call(Idioma.t("Métricas borradas.")))
 	for b in [copiar, borrar_b]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0

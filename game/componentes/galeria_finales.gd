@@ -29,7 +29,7 @@ static func filas(p_leyes: Dictionary, col: Dictionary) -> Dictionary:
 		vistos[f["id"]] = true
 		var ok: bool = (col["finales"] as Dictionary).has(String(f["id"]))
 		res["n_finales"] += 1 if ok else 0
-		var texto := String(f["pista"]) if nuevos else (String(f["texto"]) if ok else "Final por descubrir.")
+		var texto := String(f["pista"]) if nuevos else (String(f["texto"]) if ok else Idioma.t("Final por descubrir."))
 		res["finales"].append({"id": f["id"], "titulo": f["titulo"] if ok else "???", "texto": texto, "logrado": ok})
 	var pr: Dictionary = col.get("progreso", {})
 	res["carrera"] = LogrosCarrera.filas(p_leyes, col["logros"], pr.get("mejores", {}))

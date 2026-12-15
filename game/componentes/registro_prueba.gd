@@ -39,7 +39,7 @@ static func informe() -> String:
 	var v: Variant = Datos.leer_json("res://data/version.json")
 	var cab: Array[String] = []
 	var vd: Dictionary = v if v is Dictionary else {}
-	cab.append("MIS AÑOS EN LA MONEDA · informe de prueba")
+	cab.append(Idioma.t("MIS AÑOS EN LA MONEDA · informe de prueba"))
 	cab.append(Idioma.t("versión %s · commit %s · compilado %s UTC") % [vd.get("version", "?"), vd.get("commit", "?"), vd.get("fecha_utc", "?")])
 	cab.append(Idioma.t("dispositivo: %s · %s · pantalla %s · motor Godot %s") % [OS.get_model_name(), OS.get_name(), DisplayServer.window_get_size(), Engine.get_version_info().get("string", "?")])
 	var por_semilla := {}
@@ -65,16 +65,16 @@ static func informe() -> String:
 			mem_max = maxi(mem_max, int(d["mem"]))
 			if d["ev"] == "fin":
 				finales.append(Idioma.t("partida %s: %s, puntaje %s") % [s, d.get("motivo", "?"), d.get("puntaje", "?")])
-	cab.append(Idioma.t("partidas registradas: %d · fps mínimo observado: %s · memoria estática máx: %d MB") % [por_semilla.size(), str(fps_min) if fps_min < 999 else "sin datos", mem_max])
+	cab.append(Idioma.t("partidas registradas: %d · fps mínimo observado: %s · memoria estática máx: %d MB") % [por_semilla.size(), str(fps_min) if fps_min < 999 else Idioma.t("sin datos"), mem_max])
 	for s in por_semilla.keys():
 		var p: Dictionary = por_semilla[s]
 		cab.append(Idioma.t("- partida %s: %d acciones, turno máx %d, etapa %s, aprobación %s, duración %d min") % [s, p["acciones"], p["turno_max"], p["etapa"], p["ap"], int((int(p["t1"]) - int(p["t0"])) / 60)])
 	if por_semilla.is_empty():
-		cab.append("Todavía no hay partidas registradas. Activa Opciones › «Métricas de prueba», juega una partida y vuelve aquí: el informe se llena solo con tus acciones (turno, aprobación, fps y memoria).")
+		cab.append(Idioma.t("Todavía no hay partidas registradas. Activa Opciones › «Métricas de prueba», juega una partida y vuelve aquí: el informe se llena solo con tus acciones (turno, aprobación, fps y memoria)."))
 	for f in finales:
 		cab.append(Idioma.t("  fin · ") + f)
 	cab.append("")
-	cab.append("Cuéntame también: ¿qué te confundió?, ¿ganaste la elección?, ¿se trabó o se vio mal algo?, ¿qué cambiarías?")
+	cab.append(Idioma.t("Cuéntame también: ¿qué te confundió?, ¿ganaste la elección?, ¿se trabó o se vio mal algo?, ¿qué cambiarías?"))
 	return "\n".join(cab)
 
 

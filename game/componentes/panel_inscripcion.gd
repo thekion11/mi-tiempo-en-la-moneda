@@ -18,7 +18,7 @@ static func texto_cuota(c: Dictionary, tope: float) -> String:
 		return Idioma.t("Aún no inscribes candidaturas.")
 	var mayor := 100.0 * float(maxi(int(c["mujeres"]), int(c["hombres"]))) / float(c["total"])
 	return Idioma.t("Cuota de género: %d M y %d H, mayoría %s (tope %s) · %s") % [int(c["mujeres"]), int(c["hombres"]),
-		Tema.pct(mayor), Tema.pct(100.0 * tope), "cumple" if bool(c["ok"]) else "NO CUMPLE: si cierra así, el Servel rechaza todas tus candidaturas"]
+		Tema.pct(mayor), Tema.pct(100.0 * tope), Idioma.t("cumple") if bool(c["ok"]) else Idioma.t("NO CUMPLE: si cierra así, el Servel rechaza todas tus candidaturas")]
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -33,19 +33,19 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	col.add_child(FilasUI.titulo("Candidaturas parlamentarias"))
 	var cierre := Idioma.t("La inscripción cierra el 18 de agosto (semana %d de %d de la etapa previa).") % [int(v["ultima_inscripcion"]), int(v["semanas"])]
 	if not bool(v["abierta"]):
-		cierre = Idioma.t("La inscripción ya cerró.") + (" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios." if bool(v["rechazada"]) else " Tus listas quedaron inscritas.")
+		cierre = Idioma.t("La inscripción ya cerró.") + (Idioma.t(" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios.") if bool(v["rechazada"]) else Idioma.t(" Tus listas quedaron inscritas."))
 	col.add_child(Tema.etiqueta(Idioma.t("%s Por región puedes inscribir hasta los escaños a elegir más uno por distrito (Ley 18.700). Una región sin candidatos no te da escaños propios; una lista completa suma algo de voto.") % cierre, 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	var cuota := Tema.etiqueta(texto_cuota(v["cuota"], float(pv.cfg()["cuota_max_sexo"])), 12, Tema.TEXTO if bool(v["cuota"]["ok"]) else Tema.mal())
 	cuota.name = "Cuota"
 	col.add_child(cuota)
 	if bool(v["abierta"]) and not (v["sin_inscribir"] as Array).is_empty():
-		var todas := Tema.boton(Idioma.t("Listas completas en %s") % Tema.cuantos((v["sin_inscribir"] as Array).size(), "región más", "regiones más"), Tema.ORO, Tema.TINTA, 13, 48)
+		var todas := Tema.boton(Idioma.t("Listas completas en %s") % Tema.cuantos((v["sin_inscribir"] as Array).size(), Idioma.t("región más"), Idioma.t("regiones más")), Tema.ORO, Tema.TINTA, 13, 48)
 		todas.name = "InscribirTodas"
 		todas.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		todas.pressed.connect(func() -> void:
 			var n := pv.inscribir_todas()
-			aviso.call({"ok": true}, "Inscribiste %s, con mitad de mujeres y mitad de hombres." % Tema.cuantos(n, "lista completa", "listas completas")))
+			aviso.call({"ok": true}, Idioma.t("Inscribiste %s, con mitad de mujeres y mitad de hombres.") % Tema.cuantos(n, Idioma.t("lista completa"), Idioma.t("listas completas"))))
 		col.add_child(todas)
 	var nombres := _nombres(motor)
 	var filas := FilasUI.col(6)
@@ -61,21 +61,21 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.add_theme_constant_override("separation", 0)
-		var detalle := "sin lista" if mu + ho == 0 else "%d M · %d H" % [mu, ho]
+		var detalle := Idioma.t("sin lista") if mu + ho == 0 else "%d M · %d H" % [mu, ho]
 		for et in [Tema.etiqueta_corta(String(nombres.get(id, id)), 13, Tema.TEXTO, true), Tema.etiqueta_corta(Idioma.t("%s · tope %d") % [detalle, tope], 11, Tema.TEXTO_SUAVE if mu + ho > 0 else Tema.mal())]:
 			et.clip_text = true  # nombres largos («Metropolitana de Santiago») se cortan con puntos suspensivos y no ensanchan el panel
 			et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			info.add_child(et)
 		fila.add_child(info)
 		if bool(v["abierta"]):
-			for par in [["+M", mu + 1, ho, "Sumaste una candidata"], ["+H", mu, ho + 1, "Sumaste un candidato"]]:
+			for par in [["+M", mu + 1, ho, Idioma.t("Sumaste una candidata")], ["+H", mu, ho + 1, Idioma.t("Sumaste un candidato")]]:
 				var b := Tema.boton(String(par[0]), Color("#0F3150"), Tema.TEXTO, 13, 44)
 				b.custom_minimum_size.x = 46
 				b.disabled = mu + ho >= tope
 				b.pressed.connect(func() -> void: aviso.call(pv.inscribir(id, int(par[1]), int(par[2])), Idioma.t("%s en %s.") % [String(par[3]), String(nombres.get(id, id))]))
 				fila.add_child(b)
 			var completa := mu + ho == 0
-			var bl := Tema.boton("Completa" if completa else "Retirar", Tema.ORO if completa else Color("#0F3150"), Tema.TINTA if completa else Tema.TEXTO, 12, 44)
+			var bl := Tema.boton(Idioma.t("Completa") if completa else Idioma.t("Retirar"), Tema.ORO if completa else Color("#0F3150"), Tema.TINTA if completa else Tema.TEXTO, 12, 44)
 			bl.custom_minimum_size.x = 76
 			var lc := pv.lista_completa(id)
 			bl.pressed.connect(func() -> void:

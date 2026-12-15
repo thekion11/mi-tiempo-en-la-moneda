@@ -39,4 +39,4 @@ static func resumen(n: int) -> String:
 			semanas += 1
 	var partido: Variant = g.get("partido")
 	var sigla := String(partido.get("sigla", "")) if partido is Dictionary else ""
-	return "%s · %d %s" % [sigla if sigla != "" else "Partida", semanas, "semana" if semanas == 1 else "semanas"]
+	return "%s · %d %s" % [sigla if sigla != "" else Idioma.t("Partida"), semanas, "semana" if semanas == 1 else "semanas"]

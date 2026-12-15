@@ -87,7 +87,7 @@ static func texto(motor: MotorTurno) -> String:
 	var titulo := String(c.get("titulo", ""))
 	var por_que := ""
 	if ManoUI.promesas_pendientes(motor).has(String(c.get("id", ""))):
-		por_que = "cumple una promesa de campaña"
+		por_que = Idioma.t("cumple una promesa de campaña")
 	elif aprobacion(c) > 0.0:
 		por_que = Idioma.t("sube la aprobación (%s) y cuesta %s") % [Tema.signo(aprobacion(c)), Tema.cuantos(costo, "movimiento", "movimientos")]
 	else:

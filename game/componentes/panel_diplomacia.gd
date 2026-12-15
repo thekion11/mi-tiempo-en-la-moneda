@@ -21,14 +21,14 @@ static func texto_resultado(motor: MotorTurno, accion: String, r: Dictionary) ->
 		"ingreso":
 			return Idioma.t("Gestión abierta: en %s podrás cerrarla.") % Tema.cuantos(int(r["semanas"]), "semana", "semanas")
 		"cerrar_ingreso":
-			return Idioma.t("La gestión resultó: %s.") % PanelRedes.texto_efectos(r["efectos"]) if bool(r["exito"]) else "La gestión no resultó: los países clave no dieron su apoyo."
+			return Idioma.t("La gestión resultó: %s.") % PanelRedes.texto_efectos(r["efectos"]) if bool(r["exito"]) else Idioma.t("La gestión no resultó: los países clave no dieron su apoyo.")
 		"candidatura":
 			return Idioma.t("Candidatura lanzada: la votación es en %s.") % Tema.cuantos(int(r["semanas"]), "semana", "semanas")
 		"gestion":
 			return Idioma.t("Gestión hecha: se estiman %d votos de %d.") % [int(r["estimado"]), motor.mod.diplomacia.votos_necesarios()]
 		"votacion":
-			return Idioma.t("%s %d votos de %d necesarios. %s.") % ["Chile fue elegido:" if bool(r["gano"]) else "Chile no fue elegido:", int(r["votos"]), int(r["necesarios"]), PanelRedes.texto_efectos(r["efectos"])]
-	return Idioma.t("Voto emitido: %s.") % PanelRedes.texto_efectos(r["efectos"]) if not (r["efectos"] as Array).is_empty() else "Voto emitido."
+			return Idioma.t("%s %d votos de %d necesarios. %s.") % [Idioma.t("Chile fue elegido:") if bool(r["gano"]) else Idioma.t("Chile no fue elegido:"), int(r["votos"]), int(r["necesarios"]), PanelRedes.texto_efectos(r["efectos"])]
+	return Idioma.t("Voto emitido: %s.") % PanelRedes.texto_efectos(r["efectos"]) if not (r["efectos"] as Array).is_empty() else Idioma.t("Voto emitido.")
 
 
 static func _accion(texto: String, meta: String, activo: bool, al_tocar: Callable, alto: float = 52.0) -> Button:
@@ -52,7 +52,7 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 		var lista := int(g["semanas"]) == 0
 		var caja := FilasUI.col(6)
 		caja.add_child(Tema.etiqueta(Idioma.t("Gestión en curso: %s") % _sigla(motor, String(g["id"])), 13, Tema.ORO, false, 600))
-		caja.add_child(Tema.etiqueta("Lista para cerrar." if lista else Idioma.t("Faltan %s.") % Tema.cuantos(int(g["semanas"]), "semana", "semanas"), 12, Tema.TEXTO_SUAVE))
+		caja.add_child(Tema.etiqueta(Idioma.t("Lista para cerrar.") if lista else Idioma.t("Faltan %s.") % Tema.cuantos(int(g["semanas"]), "semana", "semanas"), 12, Tema.TEXTO_SUAVE))
 		caja.add_child(_accion(Idioma.t("Cerrar la gestión · %d %% de éxito") % roundi(100.0 * dip.prob_ingreso(String(g["id"]))), "cerrar_ingreso", lista and motor.estado.etapa == "gobierno", func() -> void: avisar.call("cerrar_ingreso", dip.actuar("cerrar_ingreso")), 44.0))
 		col.add_child(FilasUI.tarjeta(caja))
 	var destino: Container = col
@@ -105,7 +105,7 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 	var periodos: Array[String] = []
 	for p in real["periodos_chile"]:
 		periodos.append("%d-%d" % [int(p[0]), int(p[1])])
-	reglas.add_child(Tema.etiqueta(Idioma.t("%d miembros permanentes y %d no permanentes con mandato de %s. %s %s %s") % [(real["permanentes"] as Array).size(), int(real["no_permanentes"]), Tema.cuantos(int(real["duracion_anios"]), "año", "años"), String(real["regla_eleccion"]), String(real["regla_reeleccion"]), String(real["regla_veto"])], 11, Tema.TEXTO_SUAVE))
+	reglas.add_child(Tema.etiqueta(Idioma.t("%d miembros permanentes y %d no permanentes con mandato de %s. %s %s %s") % [(real["permanentes"] as Array).size(), int(real["no_permanentes"]), Tema.cuantos(int(real["duracion_anios"]), Idioma.t("año"), Idioma.t("años")), String(real["regla_eleccion"]), String(real["regla_reeleccion"]), String(real["regla_veto"])], 11, Tema.TEXTO_SUAVE))
 	reglas.add_child(Tema.etiqueta(Idioma.t("Chile fue miembro no permanente en %s.") % ", ".join(periodos), 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.tarjeta(reglas))
 	var estado := Tema.etiqueta("", 13, Tema.ORO, false, 600)
@@ -117,13 +117,13 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 			col.add_child(_accion(Idioma.t("Lanzar la candidatura\nCuesta %s de capital. La votación es en %s.") % [Tema.dec(float(cfg["costo_capital_candidatura"])), Tema.cuantos(int(cfg["semanas_campana"]), "semana", "semanas")], "candidatura", bool(dip.verificar_candidatura()["ok"]), func() -> void: avisar.call("candidatura", dip.actuar("candidatura"))))
 		"campana":
 			var s := int(v["semanas_votacion"])
-			estado.text = Idioma.t("Candidatura en campaña: se estiman %d votos de los %d necesarios. %s") % [int(v["estimado"]), int(v["necesarios"]), "La Asamblea General puede votar ya." if s == 0 else Idioma.t("La votación es en %s.") % Tema.cuantos(s, "semana", "semanas")]
+			estado.text = Idioma.t("Candidatura en campaña: se estiman %d votos de los %d necesarios. %s") % [int(v["estimado"]), int(v["necesarios"]), Idioma.t("La Asamblea General puede votar ya.") if s == 0 else Idioma.t("La votación es en %s.") % Tema.cuantos(s, "semana", "semanas")]
 			col.add_child(FilasUI.titulo("Gestiones por grupo regional"))
 			var g: Dictionary = cfg["gestion_grupo"]
 			for grupo in GRUPOS.keys():
 				var hechas := int(v["apoyo"].get(grupo, 0))
 				col.add_child(_accion(Idioma.t("%s · %d de %d gestiones\nCuesta %s de capital y suma apoyo en todo el grupo.") % [Idioma.t(String(GRUPOS[grupo])), hechas, int(g["max_por_grupo"]), Tema.dec(float(g["costo_capital"]))], "gestion:" + String(grupo), bool(dip.verificar_gestion(String(grupo))["ok"]), func() -> void: avisar.call("gestion", dip.actuar("gestion", String(grupo)))))
-			col.add_child(_accion("Ir a la votación de la Asamblea General", "votacion", gobierno and s == 0, func() -> void: avisar.call("votacion", dip.actuar("votacion")), 48.0))
+			col.add_child(_accion(Idioma.t("Ir a la votación de la Asamblea General"), "votacion", gobierno and s == 0, func() -> void: avisar.call("votacion", dip.actuar("votacion")), 48.0))
 		"asiento":
 			estado.text = Idioma.t("Chile es miembro no permanente del Consejo: le quedan %s.") % Tema.cuantos(int(v["semanas_asiento"]), "semana", "semanas")
 			var r := dip.resolucion_pendiente()

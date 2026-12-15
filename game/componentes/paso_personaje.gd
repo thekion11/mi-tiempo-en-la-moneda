@@ -51,7 +51,7 @@ func _construir() -> void:
 	var col := FilasUI.col(8)
 	add_child(FilasUI.scroll(col))
 	col.add_child(Tema.etiqueta("Tu nombre", 12, Tema.TEXTO_SUAVE))
-	_nombre = Tema.campo("Nombre del candidato", int(_cfg()["largo_nombre_max"]))
+	_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
 	_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
 	col.add_child(_nombre)
 	for et in ETAPAS:
@@ -68,7 +68,7 @@ func _construir() -> void:
 	var estilos := {}
 	for id in _cfg()["estilos"]:
 		estilos[id] = String(_cfg()["estilos"][id]["nombre"])
-	_grupo(col, "estilo", "Estilo de liderazgo", estilos)
+	_grupo(col, "estilo", tr("Estilo de liderazgo"), estilos)
 	_propuesta = Tema.etiqueta("", 12, Tema.ORO)
 	_propuesta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_propuesta)
@@ -76,7 +76,7 @@ func _construir() -> void:
 	var hcfg: Dictionary = leyes["habilidades"]["opciones"]
 	for id in hcfg:
 		habs[id] = "%s\n%s" % [hcfg[id]["nombre"], hcfg[id]["descripcion"]]
-	_grupo(col, "habilidad", "Habilidad personal (puedes cambiarla; los bonos no se suman)", habs, 60)
+	_grupo(col, "habilidad", tr("Habilidad personal (puedes cambiarla; los bonos no se suman)"), habs, 60)
 	_aviso = Tema.etiqueta("", 11, FilasUI.ROJO_TEXTO)
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_aviso)

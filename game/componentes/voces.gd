@@ -46,7 +46,7 @@ static func asegurar_bus() -> void:
 	if AudioServer.get_bus_index(BUS) < 0:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, BUS)
-		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, Idioma.t("Master"))
 		AjustesEscritorio.aplicar_volumenes()
 
 

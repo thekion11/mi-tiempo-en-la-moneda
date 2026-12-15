@@ -35,11 +35,11 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 	var linea := ""
 	match est:
 		"completa":
-			linea = "Completada"
+			linea = Idioma.t("Completada")
 		"activa":
 			linea = Idioma.t("En curso · faltan %s · tocar para cancelar") % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
 		"bloqueada":
-			linea = "Requiere otra tecnología primero"
+			linea = Idioma.t("Requiere otra tecnología primero")
 		_:
 			linea = Idioma.t("%s · %s por semana") % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
 	var b := Tema.boton("%s\n%s" % [String(t["nombre"]), linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 52)

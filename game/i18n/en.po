@@ -118,6 +118,10 @@ msgid "Alcaldías: %d de %d %s"
 msgstr "Mayoralties: %d of %d %s"
 
 #: game/componentes/alcaldias_texto.gd:18
+msgid "afines"
+msgstr "allies"
+
+#: game/componentes/alcaldias_texto.gd:18
 msgid "afín"
 msgstr "friendly"
 
@@ -849,6 +853,14 @@ msgstr "Presidential powers"
 msgid "Luna de miel · %d sem"
 msgstr "Honeymoon · %d wk"
 
+#: game/componentes/cabecera_gobierno.gd:66
+msgid "Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías."
+msgstr "Regional and municipal elections: your approval in each region decides governorships and mayoralties."
+
+#: game/componentes/cabecera_gobierno.gd:69
+msgid "%s. %s: frena la caída de tu aprobación y se desvanece de a poco."
+msgstr "%s. %s: slows the drop in your approval and fades little by little."
+
 #: game/componentes/cabecera_gobierno.gd:69
 msgid "Queda 1 semana"
 msgstr "1 week left"
@@ -1122,8 +1134,16 @@ msgid "vuelve en %d sem"
 msgstr "back in %d wk"
 
 #: game/componentes/carta_ui.gd:13
+msgid "AMBIENTE"
+msgstr "ENVIRONMENT"
+
+#: game/componentes/carta_ui.gd:13
 msgid "COMITÉ"
 msgstr "COMMITTEE"
+
+#: game/componentes/carta_ui.gd:13
+msgid "REGIONES"
+msgstr "REGIONS"
 
 #: game/componentes/carta_ui.gd:13
 msgid "TRANSP."
@@ -1445,6 +1465,10 @@ msgstr ", no cap thanks to your majority"
 msgid "Votaciones y bancadas."
 msgstr "Votes and caucuses."
 
+#: game/componentes/despacho.gd:49
+msgid "ley"
+msgstr "law"
+
 #: game/componentes/despacho.gd:51
 msgid "Redes sociales"
 msgstr "Social media"
@@ -1452,6 +1476,10 @@ msgstr "Social media"
 #: game/componentes/despacho.gd:52
 msgid "%d %s nuevas · %s"
 msgstr "%d new %s · %s"
+
+#: game/componentes/despacho.gd:52
+msgid "publicaciones"
+msgstr "posts"
 
 #: game/componentes/despacho.gd:52
 msgid "publicación"
@@ -1468,6 +1496,10 @@ msgstr "you already used this week's interaction"
 #: game/componentes/despacho.gd:57
 msgid " · %d %s en cola"
 msgstr " · %d %s queued"
+
+#: game/componentes/despacho.gd:57
+msgid "decisiones"
+msgstr "decisions"
 
 #: game/componentes/despacho.gd:57
 msgid "decisión"
@@ -1849,6 +1881,14 @@ msgstr "in progress"
 msgid "Dato real: %s."
 msgstr "Real fact: %s."
 
+#: game/componentes/ficha_carta.gd:14
+msgid "grande"
+msgstr "large"
+
+#: game/componentes/ficha_carta.gd:14
+msgid "mediano"
+msgstr "medium"
+
 #: game/componentes/ficha_carta.gd:140
 msgid "Dato real: obra %s%s.%s"
 msgstr "Real fact: project %s%s.%s"
@@ -1917,6 +1957,10 @@ msgstr "Leadership style"
 msgid "Cambiar de estilo (una vez por gobierno, cuesta %d de capital)"
 msgstr "Change style (once per government, costs %d capital)"
 
+#: game/componentes/ficha_personaje.gd:123
+msgid "Ahora tu estilo es %s."
+msgstr "Your style is now %s."
+
 #: game/componentes/ficha_personaje.gd:132
 msgid "Reputación: %d de 100 (%s)"
 msgstr "Reputation: %d of 100 (%s)"
@@ -1924,6 +1968,14 @@ msgstr "Reputation: %d of 100 (%s)"
 #: game/componentes/ficha_personaje.gd:132
 msgid "dañada"
 msgstr "damaged"
+
+#: game/componentes/ficha_personaje.gd:132
+msgid "limpia"
+msgstr "clean"
+
+#: game/componentes/ficha_personaje.gd:132
+msgid "quemada"
+msgstr "burned"
 
 #: game/componentes/ficha_personaje.gd:134
 msgid "aún oculto"
@@ -1964,6 +2016,10 @@ msgstr "Get closer (%d capital)"
 #: game/componentes/ficha_personaje.gd:159
 msgid "Enfrentar"
 msgstr "Confront"
+
+#: game/componentes/ficha_personaje.gd:168
+msgid "Tu vínculo con %s ahora es %+d."
+msgstr "Your bond with %s is now %+d."
 
 #: game/componentes/ficha_personaje.gd:179
 msgid "Experiencia: %d (puedes gastar %d)"
@@ -2113,6 +2169,10 @@ msgstr "Effects volume"
 msgid "Volumen de las voces"
 msgstr "Voice volume"
 
+#: game/componentes/filas_escritorio.gd:8
+msgid "ESCRITORIO"
+msgstr "DESKTOP"
+
 #: game/componentes/filas_opciones.gd:39
 msgid "Tamaño de letra"
 msgstr "Text size"
@@ -2132,6 +2192,10 @@ msgstr "Each slot keeps a separate game. The current game stays in its slot; the
 #: game/componentes/firma_ley.gd:48
 msgid "Presidente(a) de la República"
 msgstr "President of the Republic"
+
+#: game/componentes/firma_ley.gd:63
+msgid "PROMULGADA"
+msgstr "ENACTED"
 
 #: game/componentes/galeria_finales.gd:107
 msgid "%s de %s"
@@ -2198,12 +2262,20 @@ msgid "Votos que necesita una norma para aprobarse (art. 66 de la Constitución)
 msgstr "Votes a rule needs to pass (art. 66 of the Constitution). Simple: a majority of deputies and senators present. Absolute: a majority of those in office, whether or not they are in the chamber. Qualified: an absolute majority of those in office, for matters the Constitution specifies. LOC (constitutional organic law): also an absolute majority of those in office, plus the TC's preventive review. A constitutional reform needs 4/7 of those in office in each Chamber (art. 127)."
 
 #: game/componentes/glosario.gd:15
+msgid "FEES"
+msgstr "FEES"
+
+#: game/componentes/glosario.gd:15
 msgid "Fondo de Estabilización Económica y Social: fondo soberano creado en 2007 bajo la Ley 20.128 donde el Fisco guarda sus excedentes, para cubrir déficits y pagar deuda en los años malos sin recortar el gasto de golpe. En el juego, lo que la caja fiscal recibe sobre 100 va al FEES y este la repone si cae."
 msgstr "Economic and Social Stabilization Fund: a sovereign fund created in 2007 under Law 20.128 where the Treasury saves its surpluses, to cover deficits and pay debt in bad years without cutting spending abruptly. In the game, whatever the treasury receives above 100 goes to the FEES, which refills it if it falls."
 
 #: game/componentes/glosario.gd:16
 msgid "Programa de Vialidad y Transporte Urbano del Ministerio de Transportes y Telecomunicaciones: estudia el transporte de las ciudades y propone planes maestros y proyectos con su evaluación social. Su panel en el juego muestra proyectos reales."
 msgstr "Urban Roads and Transport Program of the Ministry of Transport and Telecommunications: it studies city transport and proposes master plans and projects with their social evaluation. Its panel in the game shows real projects."
+
+#: game/componentes/glosario.gd:16
+msgid "SECTRA"
+msgstr "SECTRA"
 
 #: game/componentes/glosario.gd:17
 msgid "Ley anual que fija los ingresos y gastos del sector público. El Presidente la presenta al menos 3 meses antes de que rija; si el Congreso no la despacha en 60 días, rige el proyecto del Ejecutivo. El Congreso solo puede reducir gastos, salvo los fijados por ley permanente (art. 67 de la Constitución)."
@@ -2252,6 +2324,10 @@ msgstr "Term of the game"
 #: game/componentes/glosario.gd:37
 msgid "Fuente: %s"
 msgstr "Source: %s"
+
+#: game/componentes/glosario.gd:75
+msgid "AYUDA"
+msgstr "HELP"
 
 #: game/componentes/glosario.gd:76
 msgid "Glosario"
@@ -2493,6 +2569,10 @@ msgstr "Tap: hide · hold: only that one"
 msgid "en construcción"
 msgstr "under construction"
 
+#: game/componentes/leyenda_metro.gd:88
+msgid "operativa"
+msgstr "operational"
+
 #: game/componentes/leyenda_metro.gd:90
 msgid "Tus líneas: "
 msgstr "Your lines: "
@@ -2625,9 +2705,21 @@ msgstr "File: "
 msgid "Copiar métricas"
 msgstr "Copy metrics"
 
+#: game/componentes/metricas.gd:147
+msgid "Aún no hay métricas: actívalas y juega un rato."
+msgstr "No metrics yet: turn them on and play for a while."
+
+#: game/componentes/metricas.gd:147
+msgid "Métricas copiadas: pégalas en un mensaje para enviarlas."
+msgstr "Metrics copied: paste them into a message to send them."
+
 #: game/componentes/metricas.gd:148
 msgid "Borrar métricas"
 msgstr "Delete metrics"
+
+#: game/componentes/metricas.gd:151
+msgid "Métricas borradas."
+msgstr "Metrics deleted."
 
 #: game/componentes/musica.gd:36
 msgid "Musica"
@@ -2636,6 +2728,10 @@ msgstr "Musica"
 #: game/componentes/nombre_region.gd:8
 msgid "Región Metropolitana"
 msgstr "Metropolitan Region"
+
+#: game/componentes/nombre_region.gd:9
+msgid "RM"
+msgstr "RM"
 
 #: game/componentes/nombres_estacion.gd:20
 msgid "Oriente"
@@ -2800,6 +2896,14 @@ msgstr "because of the midterm defeat"
 #: game/componentes/panel_cambio_gabinete.gd:133
 msgid "CAMBIO DE GABINETE · %s"
 msgstr "CABINET RESHUFFLE · %s"
+
+#: game/componentes/panel_cambio_gabinete.gd:133
+msgid "MINISTERIO"
+msgstr "MINISTRY"
+
+#: game/componentes/panel_cambio_gabinete.gd:133
+msgid "MINISTERIOS"
+msgstr "MINISTRIES"
 
 #: game/componentes/panel_cambio_gabinete.gd:134
 msgid "Elige a un candidato por ministerio. Al confirmar: capital %s · aprobación %s · cohesión %s."
@@ -3048,6 +3152,10 @@ msgstr "Hand over one of your cards%s:"
 #: game/componentes/panel_canje_promesa.gd:58
 msgid "Entregar «%s»"
 msgstr "Hand over “%s”"
+
+#: game/componentes/panel_canje_promesa.gd:64
+msgid "Canje hecho: «%s» está en tu mano para cumplir la promesa."
+msgstr "Trade done: «%s» is in your hand to keep the promise."
 
 #: game/componentes/panel_cargos.gd:17
 msgid "Cargos del partido"
@@ -3317,6 +3425,10 @@ msgstr "Gender quota: %d W and %d M, majority %s (cap %s) · %s"
 msgid "NO CUMPLE: si cierra así, el Servel rechaza todas tus candidaturas"
 msgstr "DOES NOT COMPLY: if it closes like this, Servel rejects all your candidacies"
 
+#: game/componentes/panel_inscripcion.gd:21
+msgid "cumple"
+msgstr "met"
+
 #: game/componentes/panel_inscripcion.gd:33
 msgid "Candidaturas parlamentarias"
 msgstr "Congressional candidacies"
@@ -3352,6 +3464,10 @@ msgstr "regions more"
 #: game/componentes/panel_inscripcion.gd:43
 msgid "región más"
 msgstr "region more"
+
+#: game/componentes/panel_inscripcion.gd:48
+msgid "Inscribiste %s, con mitad de mujeres y mitad de hombres."
+msgstr "You registered %s, half women and half men."
 
 #: game/componentes/panel_inscripcion.gd:48
 msgid "lista completa"
@@ -3789,6 +3905,10 @@ msgstr "Your opposition"
 msgid "Quedan %s de oposición. Probabilidad de que una negociación resulte: %s."
 msgstr "%s of opposition left. Chance a negotiation works: %s."
 
+#: game/componentes/panel_oposicion.gd:62
+msgid "POSTURA"
+msgstr "STANCE"
+
 #: game/componentes/panel_oposicion.gd:65
 msgid " · cambiar cuesta %s de capital"
 msgstr " · changing costs %s capital"
@@ -3912,6 +4032,10 @@ msgstr "Local"
 #: game/componentes/panel_partido.gd:58
 msgid "Rostro"
 msgstr "Star"
+
+#: game/componentes/panel_partido.gd:63
+msgid "%s encabeza la lista de %s."
+msgstr "%s tops the %s list."
 
 #: game/componentes/panel_partido.gd:67
 msgid "Cabeza de lista por región (rostros nacionales: hasta %d, cuestan capital):"
@@ -4190,6 +4314,10 @@ msgid "%d %s sin candidaturas inscritas (cierra el 18 de agosto)"
 msgstr "%d %s with no candidates registered (closes August 18)"
 
 #: game/componentes/pendientes.gd:22
+msgid "regiones"
+msgstr "regions"
+
+#: game/componentes/pendientes.gd:22
 msgid "región"
 msgstr "region"
 
@@ -4320,6 +4448,10 @@ msgstr "Streak %d wk"
 #: game/componentes/racha.gd:46
 msgid "Semanas seguidas en que subió tu aprobación nacional"
 msgstr "Consecutive weeks your national approval went up"
+
+#: game/componentes/ranura_tecnologia.gd:132
+msgid "Aplicaste %s."
+msgstr "You applied %s."
 
 #: game/componentes/ranura_tecnologia.gd:88
 msgid "Tecnologías · toca una y tócala de nuevo para jugarla"
@@ -5537,6 +5669,10 @@ msgstr "You answered: %s."
 msgid "En debate en el Congreso · orientación %s. %s: en la última se vota sola."
 msgstr "Under debate in Congress · %s orientation. %s: in the last one it's voted automatically."
 
+#: game/componentes/seccion_debate_presupuestos.gd:33
+msgid "Fondos de %s pasan al resto del Estado."
+msgstr "Funds from %s go to the rest of the State."
+
 #: game/componentes/seccion_debate_presupuestos.gd:37
 msgid "Más fondos para %s."
 msgstr "More funds for %s."
@@ -5553,6 +5689,14 @@ msgstr "Concede"
 msgid "Mantener"
 msgstr "Hold firm"
 
+#: game/componentes/seccion_debate_presupuestos.gd:50
+msgid "Cediste ante la demanda."
+msgstr "You gave in to the demand."
+
+#: game/componentes/seccion_debate_presupuestos.gd:50
+msgid "Mantuviste tu proyecto."
+msgstr "You held to your project."
+
 #: game/componentes/seccion_debate_presupuestos.gd:54
 msgid "Ya respondiste la demanda de esta semana: la próxima llega en la siguiente."
 msgstr "You already answered this week's demand: the next one comes next week."
@@ -5564,6 +5708,14 @@ msgstr "Likely passage %s"
 #: game/componentes/seccion_debate_presupuestos.gd:56
 msgid "Pedir la votación"
 msgstr "Call the vote"
+
+#: game/componentes/seccion_debate_presupuestos.gd:63
+msgid "Ley de Presupuestos %d: %s."
+msgstr "Budget Law %d: %s."
+
+#: game/componentes/seccion_debate_presupuestos.gd:63
+msgid "despachada"
+msgstr "passed"
 
 #: game/componentes/seccion_debate_presupuestos.gd:63
 msgid "rechazada, rige la del Ejecutivo con costo de capital"
@@ -5766,12 +5918,20 @@ msgid "ajustable · %s del monto"
 msgstr "adjustable · %s of the amount"
 
 #: game/componentes/seccion_subsidios.gd:19
+msgid "derogado"
+msgstr "repealed"
+
+#: game/componentes/seccion_subsidios.gd:19
 msgid "fijado por ley"
 msgstr "set by law"
 
 #: game/componentes/seccion_subsidios.gd:26
 msgid "Derogar"
 msgstr "Repeal"
+
+#: game/componentes/seccion_subsidios.gd:37
+msgid "Gasto permanente actualizado."
+msgstr "Permanent spending updated."
 
 #: game/componentes/seccion_veto.gd:12
 msgid "Promulgaste la ley del Congreso."
@@ -5840,6 +6000,14 @@ msgstr "%s approval %s%s."
 #: game/componentes/selector_duracion.gd:15
 msgid "Duración de la partida"
 msgstr "Game length"
+
+#: game/componentes/sello_voto.gd:32
+msgid "APROBADA"
+msgstr "APPROVED"
+
+#: game/componentes/sello_voto.gd:32
+msgid "RECHAZADA"
+msgstr "REJECTED"
 
 #: game/componentes/sugerencia_carta.gd:90
 msgid "cumple una promesa de campaña"
@@ -6270,6 +6438,10 @@ msgid "ACUSACIÓN DESESTIMADA"
 msgstr "ACCUSATION DISMISSED"
 
 #: game/componentes/votacion_acusacion.gd:51
+msgid "CULPABLE"
+msgstr "GUILTY"
+
+#: game/componentes/votacion_acusacion.gd:51
 msgid "HA LUGAR"
 msgstr "ADMISSIBLE"
 
@@ -6372,6 +6544,10 @@ msgstr "Installation files are missing (%s). Update or reinstall Mis Años en La
 #: game/main.gd:165
 msgid "Cerrar el juego"
 msgstr "Close the game"
+
+#: game/main.gd:217
+msgid "MCA"
+msgstr "MCA"
 
 #: game/main.gd:217
 msgid "Movimiento Cívico Austral"
@@ -6649,6 +6825,10 @@ msgstr "Constitutional Court (review or appeal, if applicable)"
 msgid "Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)"
 msgstr "Resubmit reduced version: “%s” (%d %% of the effect, %d mv., %s approval)"
 
+#: game/pantallas/panel_agenda.gd:112
+msgid "Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno."
+msgstr "Scaled-down version resubmitted: «%s». You can see it above, on the government agenda."
+
 #: game/pantallas/panel_agenda.gd:116
 msgid "Con tu gabinete y esta etapa no hay proyectos de ley presentables. Revisa el gabinete o espera la próxima ventana."
 msgstr "With your cabinet and at this stage there are no bills you can submit. Check the cabinet or wait for the next window."
@@ -6696,6 +6876,10 @@ msgstr " · not enough capital (you have %s)"
 #: game/pantallas/panel_agenda.gd:245
 msgid "Apoyo bajo en el Congreso. Alternativas:"
 msgstr "Low support in Congress. Alternatives:"
+
+#: game/pantallas/panel_agenda.gd:256
+msgid "Proyecto presentado: «%s», urgencia %s. Lo ves arriba, en la agenda del gobierno."
+msgstr "Bill submitted: «%s», urgency %s. You can see it above, on the government agenda."
 
 #: game/pantallas/panel_agenda.gd:33
 msgid "Agenda del gobierno · %d en trámite · sin tope por tu mayoría"
@@ -6745,6 +6929,10 @@ msgstr "Law"
 msgid "Mixta"
 msgstr "Joint"
 
+#: game/pantallas/panel_agenda.gd:9
+msgid "TC"
+msgstr "TC"
+
 #: game/pantallas/panel_agenda.gd:99
 msgid "Presentar un proyecto"
 msgstr "Submit a bill"
@@ -6780,6 +6968,10 @@ msgstr "Reduced version"
 #: game/pantallas/panel_balas.gd:177
 msgid "%s · Confirmar · riesgo %s"
 msgstr "%s · Confirm · risk %s"
+
+#: game/pantallas/panel_balas.gd:187
+msgid "Salió mal: %s"
+msgstr "It went wrong: %s"
 
 #: game/pantallas/panel_balas.gd:187
 msgid "Usaste «%s»."
@@ -7050,6 +7242,10 @@ msgid "Probabilidad de fallo: %s"
 msgstr "Chance of failure: %s"
 
 #: game/pantallas/panel_delegar.gd:149
+msgid "DELEGADA"
+msgstr "DELEGATED"
+
+#: game/pantallas/panel_delegar.gd:149
 msgid "FALLÓ"
 msgstr "FAILED"
 
@@ -7201,6 +7397,10 @@ msgstr "Cabinet crisis: make the reshuffle"
 msgid "Confirmar gabinete"
 msgstr "Confirm cabinet"
 
+#: game/pantallas/panel_gestion.gd:134
+msgid "Gabinete actualizado: tu mano se ajustó a las nuevas áreas."
+msgstr "Cabinet updated: your hand adjusted to the new areas."
+
 #: game/pantallas/panel_gestion.gd:164
 msgid " (otro desaire y renuncia)"
 msgstr " (another snub and they resign)"
@@ -7228,6 +7428,10 @@ msgstr "Show all"
 #: game/pantallas/panel_gestion.gd:75
 msgid "Apaga la entrada gradual: todas las pestañas a la vista. Se puede volver a activar en Opciones."
 msgstr "Turns off the gradual introduction: all tabs in view. It can be turned back on in Options."
+
+#: game/pantallas/panel_gestion.gd:78
+msgid "Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual."
+msgstr "Done: you now see all the tabs. In Options you can go back to the gradual introduction."
 
 #: game/pantallas/panel_internos.gd:20
 msgid "MOVIMIENTOS INTERNOS · COALICIÓN"
@@ -7272,6 +7476,10 @@ msgstr "Cost %d internal mv.%s%s"
 #: game/pantallas/panel_internos.gd:43
 msgid "Buscar meta"
 msgstr "Seek goal"
+
+#: game/pantallas/panel_internos.gd:47
+msgid "Meta cumplida: %s."
+msgstr "Goal met: %s."
 
 #: game/pantallas/panel_internos.gd:50
 msgid "Índices sectoriales"
@@ -7329,6 +7537,10 @@ msgstr "Project sped up."
 msgid "Atrás"
 msgstr "Back"
 
+#: game/pantallas/panel_pausa.gd:38
+msgid "PAUSA"
+msgstr "PAUSE"
+
 #: game/pantallas/panel_pausa.gd:39
 msgid "Tu partida se guarda sola"
 msgstr "Your game saves itself"
@@ -7373,6 +7585,10 @@ msgstr "\ncapital −%s"
 msgid "fiscal −%s"
 msgstr "fiscal −%s"
 
+#: game/pantallas/panel_presupuesto.gd:138
+msgid "%s: %s por %d semanas; responde a tus prioridades en un %s."
+msgstr "%s: %s for %d weeks; responds to your priorities in a %s."
+
 #: game/pantallas/panel_presupuesto.gd:18
 msgid "Presupuesto extra a ministerios"
 msgstr "Extra budget for ministries"
@@ -7416,6 +7632,10 @@ msgstr "those of the sector, in order"
 #: game/pantallas/panel_sectra.gd:109
 msgid "Inversión"
 msgstr "Investment"
+
+#: game/pantallas/panel_sectra.gd:110
+msgid "TIR"
+msgstr "TIR"
 
 #: game/pantallas/panel_sectra.gd:111
 msgid "Etapa"
@@ -7685,9 +7905,17 @@ msgstr "Real projects with their source and status. Browsing the portfolio doesn
 msgid "Buscar por título (ej. metro, salud mental, pensiones)"
 msgstr "Search by title (e.g. metro, mental health, pensions)"
 
+#: game/pantallas/pantalla_cartera.gd:160
+msgid "TIPO"
+msgstr "TYPE"
+
 #: game/pantallas/pantalla_cartera.gd:161
 msgid "REGIÓN"
 msgstr "REGION"
+
+#: game/pantallas/pantalla_cartera.gd:162
+msgid "SECTOR"
+msgstr "SECTOR"
 
 #: game/pantallas/pantalla_cartera.gd:176
 msgid "Anterior"
@@ -8112,6 +8340,14 @@ msgstr "weighs %s · %s thousand inhab.%s"
 #: game/pantallas/pantalla_eleccion.gd:230
 msgid "Regiones ganadas: %d de %d · %d %% del país"
 msgstr "Regions won: %d of %d · %d %% of the country"
+
+#: game/pantallas/pantalla_eleccion.gd:268
+msgid "DERROTA"
+msgstr "DEFEAT"
+
+#: game/pantallas/pantalla_eleccion.gd:268
+msgid "ELECTO"
+msgstr "ELECTED"
 
 #: game/pantallas/pantalla_eleccion.gd:337
 msgid " Ganas en %d de %d regiones, donde vive el %d %% del país."
@@ -8770,6 +9006,10 @@ msgid "Ganas %d de %d segundas vueltas"
 msgstr "You win %d of %d runoffs"
 
 #: game/pantallas/pantalla_intermedias.gd:22
+msgid "TRIUNFO"
+msgstr "VICTORY"
+
+#: game/pantallas/pantalla_intermedias.gd:22
 msgid "Triunfo en regiones"
 msgstr "Victory in the regions"
 
@@ -8778,8 +9018,16 @@ msgid " · %d de %d alcaldías"
 msgstr " · %d of %d mayoralties"
 
 #: game/pantallas/pantalla_intermedias.gd:24
+msgid "CASTIGO"
+msgstr "PUNISHED"
+
+#: game/pantallas/pantalla_intermedias.gd:24
 msgid "Castigo en las urnas"
 msgstr "Punished at the polls"
+
+#: game/pantallas/pantalla_intermedias.gd:25
+msgid "DIVIDIDO"
+msgstr "SPLIT"
 
 #: game/pantallas/pantalla_intermedias.gd:25
 msgid "Resultado dividido"
@@ -9001,6 +9249,10 @@ msgstr "Acronym (up to 5 letters)"
 msgid "Candidatura Independiente"
 msgstr "Independent Candidacy"
 
+#: game/pantallas/pantalla_partido.gd:281
+msgid "IND"
+msgstr "IND"
+
 #: game/pantallas/pantalla_partido.gd:292
 msgid "Región bastión (+ aprobación inicial)"
 msgstr "Stronghold region (+ starting approval)"
@@ -9097,11 +9349,47 @@ msgstr "Prisons"
 msgid "Trenes de EFE: Santiago · Valparaíso · Concepción  ›"
 msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
 
-msgid "MINISTERIO"
-msgstr "MINISTRY"
+msgid "CAMPANA"
+msgstr "CAMPAIGN"
 
-msgid "MINISTERIOS"
-msgstr "MINISTRIES"
+msgid "DESCENTRALIZACION"
+msgstr "REGIONS"
+
+msgid "ESTADO"
+msgstr "STATE"
+
+msgid "EXTERIOR"
+msgstr "FOREIGN"
+
+msgid "EXTERIORES"
+msgstr "FOREIGN"
+
+msgid "HACIENDA"
+msgstr "FINANCE"
+
+msgid "MEDIOAMBIENTE"
+msgstr "ENVIRONMENT"
+
+msgid "OBRAS"
+msgstr "WORKS"
+
+msgid "SALUD"
+msgstr "HEALTH"
+
+msgid "SEGURIDAD"
+msgstr "SECURITY"
+
+msgid "SOCIAL"
+msgstr "SOCIAL"
+
+msgid "TECNOLOGIA"
+msgstr "TECHNOLOGY"
+
+msgid "TRANSPORTES"
+msgstr "TRANSPORT"
+
+msgid "VIVIENDA"
+msgstr "HOUSING"
 
 msgid "asesor"
 msgstr "adviser"
@@ -9154,20 +9442,17 @@ msgstr "government"
 msgid "gobiernos"
 msgstr "governments"
 
-msgid "grande"
-msgstr "large"
-
 msgid "interacciones"
 msgstr "interactions"
+
+msgid "leyes"
+msgstr "laws"
 
 msgid "logro"
 msgstr "achievement"
 
 msgid "logros"
 msgstr "achievements"
-
-msgid "mediano"
-msgstr "medium"
 
 msgid "ministerio"
 msgstr "ministry"

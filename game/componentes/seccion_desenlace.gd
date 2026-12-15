@@ -91,6 +91,6 @@ static func _chip(nombre: String, nuevo: bool) -> Control:
 	var p := PanelContainer.new()
 	p.name = "Logro"
 	p.add_theme_stylebox_override("panel", Tema.caja(Color("#0F3150") if nuevo else Tema.PANEL, 12, Tema.ORO if nuevo else Color(0, 0, 0, 0), 1))
-	var l := Tema.etiqueta_corta(("Nuevo · " if nuevo else "") + nombre, 12, Tema.ORO if nuevo else Tema.TEXTO, nuevo)
+	var l := Tema.etiqueta_corta((Idioma.t("Nuevo · ") if nuevo else "") + nombre, 12, Tema.ORO if nuevo else Tema.TEXTO, nuevo)
 	p.add_child(l)
 	return p

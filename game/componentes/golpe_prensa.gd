@@ -42,7 +42,7 @@ static func mostrar(capa: Control, ministro: Dictionary, chips: Array) -> void:
 	var cinta := Tema.etiqueta_corta("ÚLTIMA HORA · POLÉMICA", 11, Tema.ROJO, true)
 	v.add_child(cinta)
 	var cartera := String(ministro.get("cartera", "el gabinete"))
-	v.add_child(Tema.etiqueta(Idioma.t("Estalla una polémica en %s%s") % ["el " if cartera.begins_with("Ministerio") else "", cartera], 20, Tema.TINTA, true))
+	v.add_child(Tema.etiqueta(Idioma.t("Estalla una polémica en %s%s") % [Idioma.t("el ") if cartera.begins_with("Ministerio") else "", cartera], 20, Tema.TINTA, true))
 	if ministro.has("alias"):
 		v.add_child(Tema.etiqueta(Idioma.t("La prensa cuestiona a %s. El gobierno pierde aprobación y capital político.") % String(ministro["alias"]), 12, Tema.GRIS_CLARO, false, 600))
 		var nota := Tema.etiqueta("Personaje ficticio", 10, Tema.GRIS_CLARO)  # nota al pie, sin cortar la frase (decisión del usuario)

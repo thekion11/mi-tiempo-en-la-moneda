@@ -36,13 +36,13 @@ static func estado(motor: MotorTurno, c: Dictionary) -> Array:
 	var est := motor.estado
 	var id := String(c["id"])
 	if est.mano.any(func(m: Dictionary) -> bool: return String(m["id"]) == id):
-		return ["En tu mano ahora", Tema.ORO]
+		return [Idioma.t("En tu mano ahora"), Tema.ORO]
 	if est.cartas_ejecutadas.has(id):
-		return ["Ya jugada en esta partida", Tema.bien()]
+		return [Idioma.t("Ya jugada en esta partida"), Tema.bien()]
 	var mot := BloqueoCarta.motivo(motor, c)
 	if mot != "":
 		return [Idioma.t("Bloqueada · ") + mot, FilasUI.ROJO_TEXTO]
-	return ["En tu mazo: puede salir en la mano" if est.mazo.has(id) else "Aún no entra a tu mazo", Tema.TEXTO]
+	return [Idioma.t("En tu mazo: puede salir en la mano") if est.mazo.has(id) else Idioma.t("Aún no entra a tu mazo"), Tema.TEXTO]
 
 
 static func crear(motor: MotorTurno) -> Control:
@@ -61,7 +61,7 @@ static func crear(motor: MotorTurno) -> Control:
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("BUSCAR CARTAS", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Escribe parte del nombre o del tema. Mantén presionada una carta para ver su ficha. Mirar no gasta movimientos.", 11, Tema.TEXTO_SUAVE))
-	var campo := Tema.campo("Buscar (ej. metro, salud, pensiones)", 40)
+	var campo := Tema.campo(Idioma.t("Buscar (ej. metro, salud, pensiones)"), 40)
 	campo.name = "CampoBuscar"
 	v.add_child(campo)
 	var lista := FilasUI.col(6)
@@ -93,7 +93,7 @@ static func crear(motor: MotorTurno) -> Control:
 			lista.add_child(FilasUI.nota(Idioma.t("Hay %d cartas más: escribe algo más preciso.") % (res.size() - MAXIMO)))
 	campo.text_changed.connect(pintar)
 	pintar.call("")
-	var volver := FilasUI.boton_pie("Volver", 960.0)
+	var volver := FilasUI.boton_pie(Idioma.t("Volver"), 960.0)
 	volver.pressed.connect(cerrar)
 	raiz.add_child(volver)
 	return raiz

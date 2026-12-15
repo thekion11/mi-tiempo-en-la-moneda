@@ -16,7 +16,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	var figs := po.figuras_partido()
 	col.add_child(FilasUI.titulo("Cargos del partido"))
 	var mult := float(po.cfg()["cargos"].get("multiplicador_oficio", 1.0))
-	col.add_child(Tema.etiqueta((Idioma.t("Solo esta semana: elige quién ocupa cada cargo. Si su oficio coincide con el cargo, el efecto rinde x%s.") % Tema.dec(mult, 1)) if abierta else "Los cargos se asignaron en la semana del partido.", 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta((Idioma.t("Solo esta semana: elige quién ocupa cada cargo. Si su oficio coincide con el cargo, el efecto rinde x%s.") % Tema.dec(mult, 1)) if abierta else Idioma.t("Los cargos se asignaron en la semana del partido."), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196
 	for k in puestos:
 		var puesto := String(k)
@@ -28,7 +28,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		var quien: Array[String] = []
 		for id in ocupan:
 			quien.append(String(figs.get(String(id), {}).get("nombre", id)))
-		tarjeta.add_child(Tema.etiqueta((Idioma.t("Ocupa: ") + ", ".join(quien)) if not quien.is_empty() else "Sin asignar", 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE))
+		tarjeta.add_child(Tema.etiqueta((Idioma.t("Ocupa: ") + ", ".join(quien)) if not quien.is_empty() else Idioma.t("Sin asignar"), 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE))
 		if abierta and ocupan.size() < int(p.get("cupos", 1)):
 			for fid in figs:
 				var id := String(fid)

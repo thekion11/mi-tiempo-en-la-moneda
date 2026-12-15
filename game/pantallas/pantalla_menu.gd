@@ -66,7 +66,7 @@ func _ready() -> void:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
-	var rp := Tema.boton_secundario("Partida rápida (como la última vez)" if hay_ultima else "Partida rápida")
+	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
@@ -82,10 +82,10 @@ func _ready() -> void:
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
-		["Cartera de proyectos", Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
-		["Informe de prueba", Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
-		["Ajustes", Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
-		["Créditos", Tema.TEXTO_SUAVE, _mostrar_creditos],
+		[tr("Cartera de proyectos"), Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
+		[tr("Informe de prueba"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
+		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
+		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
 	]
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
@@ -154,7 +154,7 @@ func _mostrar_creditos() -> void:
 	v.add_theme_constant_override("separation", 8)
 	_creditos.add_child(v)
 	v.add_child(Tema.etiqueta("Créditos y atribuciones", 18, Tema.ORO, true))
-	var txt := "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n" \
+	var txt := tr("Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n") \
 		+ tr("Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n") \
 		+ tr("Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n") \
 		+ tr("Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n") \

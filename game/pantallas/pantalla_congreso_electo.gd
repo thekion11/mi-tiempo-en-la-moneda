@@ -130,7 +130,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) 
 		var b: Array = []
 		for i in bloques.size():
 			b.append([int(bloques[i]), cols[i]])
-		h.configurar_bloques(total, b, int(bloques[0]), "tu bancada")
+		h.configurar_bloques(total, b, int(bloques[0]), Idioma.t("tu bancada"))
 		col.add_child(h)
 		h.animar(0.9)
 	var ley := HFlowContainer.new()
@@ -138,7 +138,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) 
 	for i in bloques.size():
 		var par := HBoxContainer.new()
 		par.add_child(Icono.crear("dot", cols[i], 12.0))
-		par.add_child(Tema.etiqueta_corta("%s %d" % [Idioma.t(String(LISTAS[i])) if i < LISTAS.size() else "Otra", int(bloques[i])], 11, Tema.TEXTO_SUAVE))
+		par.add_child(Tema.etiqueta_corta("%s %d" % [Idioma.t(String(LISTAS[i])) if i < LISTAS.size() else Idioma.t("Otra"), int(bloques[i])], 11, Tema.TEXTO_SUAVE))
 		ley.add_child(par)
 	col.add_child(ley)
 	col.add_child(Tema.etiqueta(texto_mayoria(int(bloques[0]), total), 12, Tema.bien() if int(bloques[0]) >= mayoria(total) else Tema.ORO, false, 600))
@@ -181,7 +181,7 @@ static func _fila_region(f: Dictionary) -> VBoxContainer:
 	var caja := FilasUI.col(2)
 	var d: Array = f["camara"]
 	var s: Array = f["senado"]
-	var sen := (Idioma.t("%d de %d sen.") % [int(s[0]), int(f["total_sen"])]) if not s.is_empty() else "Senado no votó"
+	var sen := (Idioma.t("%d de %d sen.") % [int(s[0]), int(f["total_sen"])]) if not s.is_empty() else Idioma.t("Senado no votó")
 	var b := FilasUI.fila_boton([[String(f["nombre"]), 12, Tema.TEXTO, false], [Idioma.t("%d de %d dip. · %s · ver detalle") % [int(d[0]), int(f["total_dip"]), sen], 11, Tema.TEXTO_SUAVE]], Tema.PANEL, 52.0)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.name = "Region_" + String(f["id"])
@@ -250,7 +250,7 @@ static func crear(motor: MotorTurno, al_continuar: Callable) -> Control:
 	var cuerpo := vista(motor)
 	if cuerpo != null:
 		v.add_child(FilasUI.scroll(cuerpo))
-	var b := FilasUI.boton_pie("Seguir", 900.0)
+	var b := FilasUI.boton_pie(Idioma.t("Seguir"), 900.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
 		al_continuar.call())

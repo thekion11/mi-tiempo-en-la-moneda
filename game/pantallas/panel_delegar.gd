@@ -90,7 +90,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			al_cerrar.call()
 	var motivo := ""
 	if est.etapa != "gobierno":
-		motivo = "Solo se puede delegar en gobierno."
+		motivo = Idioma.t("Solo se puede delegar en gobierno.")
 	elif est.delegadas_turno >= maximo:
 		motivo = Razones.texto({"razon": "limite_delegaciones"})
 	var lista := FilasUI.col(6)
@@ -103,7 +103,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		var p := motor.prob_fallo_delegacion(idx, id)
 		var mi: Dictionary = motor.catalogo_ministros[id]
 		detalle.text = Idioma.t("%s: %d %% de fallar. %s") % [mi["alias"], roundi(p * 100.0),
-				"Es de su área: ejecuta mejor." if mi["categoria_afin"] == carta["categoria"] else "Fuera de su área: más riesgo."]
+				Idioma.t("Es de su área: ejecuta mejor.") if mi["categoria_afin"] == carta["categoria"] else Idioma.t("Fuera de su área: más riesgo.")]
 		detalle.add_theme_color_override("font_color", color_riesgo(p))
 		confirmar.text = Idioma.t("Delegar con %s de riesgo") % Tema.pct_frac(p)
 		confirmar.disabled = motivo != ""
@@ -122,7 +122,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			mejor_p = p
 			mejor = id
 		var afin: bool = mi["categoria_afin"] == carta["categoria"]
-		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], " · de su área" if afin else ""], 13, Tema.TEXTO, true],
+		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], Idioma.t(" · de su área") if afin else ""], 13, Tema.TEXTO, true],
 				[mi["cartera"], 11, Tema.TEXTO_SUAVE], [Idioma.t("Probabilidad de fallo: %s") % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
 		b.pressed.connect(elegir.bind(id))
@@ -146,7 +146,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		var capa := raiz.get_parent() as Control
 		cerrar.call()
 		if capa != null and bool(r.get("ok", false)):  # mejora #61: un sello marca la carta delegada
-			Feedback.sello(capa, "FALLÓ" if bool(r.get("fallo", false)) or bool(r.get("escandalo", false)) else "DELEGADA", Tema.ROJO if bool(r.get("escandalo", false)) else Tema.ORO)
+			Feedback.sello(capa, Idioma.t("FALLÓ") if bool(r.get("fallo", false)) or bool(r.get("escandalo", false)) else Idioma.t("DELEGADA"), Tema.ROJO if bool(r.get("escandalo", false)) else Tema.ORO)
 		al_terminar.call(r))
 	var cancelar := Tema.boton("Cancelar", Tema.PANEL, Tema.TEXTO, 14, 44)
 	cancelar.pressed.connect(cerrar)
@@ -164,5 +164,5 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	if mejor != "":
 		elegir.call(mejor)
 	raiz.set_meta("atras", cerrar)  # botón Atrás de Android: cierra la hoja
-	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", "Toca fuera otra vez para cerrar sin delegar.")  # #30: hay un ministro elegido sin confirmar
+	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", Idioma.t("Toca fuera otra vez para cerrar sin delegar."))  # #30: hay un ministro elegido sin confirmar
 	return raiz

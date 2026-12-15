@@ -43,14 +43,14 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 	col.add_child(fila)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 150 if not camara else 170)
-	h.configurar_bloques(int(comp["total"]), [[comp["propios"], Tema.ORO], [comp["aliados"], Tema.bien()], [comp["oposicion"], Tema.mal()]], int(comp["propios"]) + int(comp["aliados"]), "apoyo esperado")
+	h.configurar_bloques(int(comp["total"]), [[comp["propios"], Tema.ORO], [comp["aliados"], Tema.bien()], [comp["oposicion"], Tema.mal()]], int(comp["propios"]) + int(comp["aliados"]), Idioma.t("apoyo esperado"))
 	col.add_child(h)
 	h.animar(0.9)
 	var minimo := int(motor.legal.tipo("quorum_calificado").get("votos_minimos_camara" if camara else "votos_minimos", 0))
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 10)
-	for par in [[Tema.ORO, Idioma.t("Tu bancada %d") % int(comp["propios"])], [Tema.bien(), Idioma.t("Aliados %d") % int(comp["aliados"])], [Tema.mal(), ("Gobierno y otros %d" if motor.estado.etapa == "oposicion" else "Oposición %d") % int(comp["oposicion"])]]:  # en la oposición, el resto es el gobierno
+	for par in [[Tema.ORO, Idioma.t("Tu bancada %d") % int(comp["propios"])], [Tema.bien(), Idioma.t("Aliados %d") % int(comp["aliados"])], [Tema.mal(), (Idioma.t("Gobierno y otros %d") if motor.estado.etapa == "oposicion" else Idioma.t("Oposición %d")) % int(comp["oposicion"])]]:  # en la oposición, el resto es el gobierno
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
@@ -147,7 +147,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 			der.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
 		for pr in est.promesas_campana:
 			if pr["cumplida"] or not al_promesa.is_valid():
-				der.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+				der.add_child(Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
 				continue
 			var bp := Tema.boton(Idioma.t("Pendiente · %s  ›") % String(pr["titulo"]), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
 			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -169,7 +169,7 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	if _region == "" or not est.aprobacion_regional.has(_region):
 		_r["rg_nombre"].text = "Elige una región"
 		_r["rg_valor"].text = ""
-		_r["rg_sub"].text = Idioma.t("Toca el mapa para %s.") % ("dirigir tu promesa de campaña" if est.etapa == "campana" else "ver su aprobación")
+		_r["rg_sub"].text = Idioma.t("Toca el mapa para %s.") % (Idioma.t("dirigir tu promesa de campaña") if est.etapa == "campana" else Idioma.t("ver su aprobación"))
 		_r["rg_barra"].value = 0
 		return
 	var nombre := _region
@@ -200,7 +200,7 @@ static func _propuestas_texto(motor: MotorTurno, region: String) -> String:
 			n += 1
 	if n == 0:
 		return ""
-	return " · %d %s" % [n, "propuesta nueva" if n == 1 else "propuestas nuevas"]
+	return " · %d %s" % [n, Idioma.t("propuesta nueva") if n == 1 else Idioma.t("propuestas nuevas")]
 
 
 static func _boton_facultades(motor: MotorTurno) -> Control:

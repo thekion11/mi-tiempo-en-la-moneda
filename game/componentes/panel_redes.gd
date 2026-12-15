@@ -20,12 +20,12 @@ static func texto_resultado(r: Dictionary) -> String:
 	## Aviso tras una interacción: qué pasó y qué movió.
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
-	return "%s %s." % ["Salió mal:" if bool(r["salio_mal"]) else "Funcionó:", texto_efectos(r["efectos"])]
+	return "%s %s." % [Idioma.t("Salió mal:") if bool(r["salio_mal"]) else Idioma.t("Funcionó:"), texto_efectos(r["efectos"])]
 
 
 static func texto_cupo(motor: MotorTurno) -> String:
 	var n := motor.redes.restantes()
-	return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.") if n == 0 else Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, "interacción", "interacciones")
+	return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.") if n == 0 else Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, Idioma.t("interacción"), "interacciones")
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -114,7 +114,7 @@ static func _avatar(nombre: String, tipo: String) -> Control:
 	c.custom_minimum_size = Vector2(36, 36)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fuente := Tema.fuente_titulo()
-	var inicial := nombre.trim_prefix("El ").trim_prefix("La ").left(1).to_upper()
+	var inicial := nombre.trim_prefix(Idioma.t("El ")).trim_prefix(Idioma.t("La ")).left(1).to_upper()
 	c.draw.connect(func() -> void:
 		c.draw_circle(Vector2(18, 18), 18.0, Color(Tema.TEXTO, 0.25))
 		c.draw_circle(Vector2(18, 18), 16.5, fondo)

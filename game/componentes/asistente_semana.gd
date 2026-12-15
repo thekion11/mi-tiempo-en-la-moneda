@@ -31,13 +31,13 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	var ops: Array = []
 	for p in Pendientes.lista(motor).slice(0, 2):
 		var pe := String(p["pestana"])
-		ops.append({"texto": Idioma.t("Ir: ") + String(p["texto"]), "detalle": "Lo dejaste pendiente esta semana.", "accion": func() -> void:
+		ops.append({"texto": Idioma.t("Ir: ") + String(p["texto"]), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
 			if pe == "nacion":
 				Despacho.ir_nacion(d, 2)
 			else:
 				d._abrir_panel(pe)})
-	ops.append({"texto": "Hablar con el equipo", "detalle": "Despacho: cada área te dice lo suyo y te lleva a su menú.", "accion": func() -> void: Despacho.abrir(d)})
-	ops.append({"texto": "A trabajar", "detalle": "Cierra el resumen y vuelve al mapa.", "accion": func() -> void: pass})
+	ops.append({"texto": Idioma.t("Hablar con el equipo"), "detalle": Idioma.t("Despacho: cada área te dice lo suyo y te lleva a su menú."), "accion": func() -> void: Despacho.abrir(d)})
+	ops.append({"texto": Idioma.t("A trabajar"), "detalle": Idioma.t("Cierra el resumen y vuelve al mapa."), "accion": func() -> void: pass})
 	return DialogoPersonaje.abrir(d._capa, lineas(motor), ops)
 
 
@@ -144,9 +144,9 @@ static func sin_caja(motor: MotorTurno) -> String:
 	var opciones: Array[String] = []
 	if float(f.get("monto", 0.0)) > 0.0:
 		opciones.append(Idioma.t("el FEES repone la caja solo si baja de %s") % Tema.dec(float(f["rescate_bajo"]), 0))
-	opciones.append("subir un impuesto en Hacienda")
-	opciones.append("retirar más utilidades de las empresas del Estado")
-	opciones.append("recortar un subsidio flexible")
+	opciones.append(Idioma.t("subir un impuesto en Hacienda"))
+	opciones.append(Idioma.t("retirar más utilidades de las empresas del Estado"))
+	opciones.append(Idioma.t("recortar un subsidio flexible"))
 	var sc: Dictionary = motor.catalogo_leyes["mano"].get("sin_caja", {})
-	var menos := " Mientras tanto te llegarán menos cartas de gasto." if not sc.is_empty() else ""
+	var menos := Idioma.t(" Mientras tanto te llegarán menos cartas de gasto.") if not sc.is_empty() else ""
 	return Idioma.t("No hay plata para gastar. Opciones: %s.%s") % [", ".join(opciones), menos]

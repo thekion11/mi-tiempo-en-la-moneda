@@ -24,7 +24,7 @@ func configurar_votos(p_total: int, favor: int, abst: int, contra: int, mostrar_
 	total = p_total
 	bloques = [[favor, Tema.bien()], [abst, Color("#9AA9C0")], [contra, Tema.mal()]]
 	numero = favor if mostrar_numero else -1
-	texto_central = "votos a favor"
+	texto_central = tr("votos a favor")
 	_sucio = true
 	queue_redraw()
 

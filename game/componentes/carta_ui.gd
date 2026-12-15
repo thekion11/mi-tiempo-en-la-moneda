@@ -315,8 +315,8 @@ static func _lineas(f: Font, texto: String, ancho: float, tam: int) -> int:
 
 
 static func _nombre_ind(ind: String) -> String:
-	return {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal",
-			"riesgo_ejecucion": "Riesgo", "viviendas_anio": "viv./año", "rival": "Rival"}.get(ind, ind)
+	return {"aprobacion": Idioma.t("Aprob."), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal"),
+			"riesgo_ejecucion": Idioma.t("Riesgo"), "viviendas_anio": Idioma.t("viv./año"), "rival": Idioma.t("Rival")}.get(ind, ind)
 
 
 static func nombre_accesible(c: Dictionary, n: int) -> String:
