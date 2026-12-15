@@ -58,12 +58,12 @@ func _construir() -> void:
 		var ops := {}
 		for id in _cfg()["etapas"][et[0]]:
 			var o: Dictionary = _cfg()["etapas"][et[0]][id]
-			ops[id] = "%s · %s" % [o["nombre"], o["etiqueta"]]
+			ops[id] = "%s · %s" % [Idioma.t(String(o["nombre"])), Idioma.t(String(o["etiqueta"]))]
 		_grupo(col, et[0], String(et[1]), ops)
 	var rasgos := {}
 	for id in _cfg()["rasgos"]:
 		var r: Dictionary = _cfg()["rasgos"][id]
-		rasgos[id] = "%s\n%s" % [r["nombre"], texto_mods((r["pro"] as Dictionary).merged(r["contra"]))]
+		rasgos[id] = "%s\n%s" % [Idioma.t(String(r["nombre"])), texto_mods((r["pro"] as Dictionary).merged(r["contra"]))]
 	_grupo(col, "rasgos", tr("Rasgos (de %d a %d, cada uno con su costo)") % [int(_cfg()["rasgos_min"]), int(_cfg()["rasgos_max"])], rasgos, 60)
 	var estilos := {}
 	for id in _cfg()["estilos"]:
@@ -75,7 +75,7 @@ func _construir() -> void:
 	var habs := {}
 	var hcfg: Dictionary = leyes["habilidades"]["opciones"]
 	for id in hcfg:
-		habs[id] = "%s\n%s" % [hcfg[id]["nombre"], hcfg[id]["descripcion"]]
+		habs[id] = "%s\n%s" % [Idioma.t(String(hcfg[id]["nombre"])), Idioma.t(String(hcfg[id]["descripcion"]))]
 	_grupo(col, "habilidad", tr("Habilidad personal (puedes cambiarla; los bonos no se suman)"), habs, 60)
 	_aviso = Tema.etiqueta("", 11, FilasUI.ROJO_TEXTO)
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

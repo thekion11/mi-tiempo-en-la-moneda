@@ -218,7 +218,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	for h in detalle.get_children():
 		h.queue_free()
 	detalle.add_theme_constant_override("separation", 8)
-	detalle.add_child(Tema.etiqueta(Idioma.t("Variante %s · %s") % [v["id"], v["nombre"]], 16, Tema.TEXTO, true))
+	detalle.add_child(Tema.etiqueta(Idioma.t("Variante %s · %s") % [v["id"], Idioma.t(String(v["nombre"]))], 16, Tema.TEXTO, true))
 	var cifras := HBoxContainer.new()
 	cifras.add_child(PanelesDia._chip("Costo", Idioma.t("US$%s M") % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
 	cifras.add_child(PanelesDia._chip("Plazo", Idioma.t("%s años") % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))

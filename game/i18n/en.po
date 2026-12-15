@@ -9199,7 +9199,7 @@ msgstr "A work of satirical fiction: real politicians appear only under aliases 
 
 #: game/pantallas/pantalla_partido.gd:112
 msgid "Perfil: sin definir"
-msgstr "Profile: undefined"
+msgstr "Profile: not set yet"
 
 #: game/pantallas/pantalla_partido.gd:113
 msgid "Responde para proyectar tu bancada inicial."

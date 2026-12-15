@@ -35,7 +35,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	col.add_child(Tema.etiqueta(Idioma.t("%s · %s. Cumplirlas desbloquea cartas.") % [Tema.cuantos(disp.size(), Idioma.t("meta disponible"), Idioma.t("metas disponibles")), Tema.cuantos(est.metas_cumplidas.size(), "cumplida", "cumplidas")], 11, Tema.TEXTO_SUAVE))
 	for meta in disp:
 		var v := FilasUI.col(4)
-		v.add_child(Tema.etiqueta("%s · %s" % [meta["nombre"], meta["sector_nombre"]], 13, Tema.TEXTO, true))
+		v.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(meta["nombre"])), Idioma.t(String(meta["sector_nombre"]))], 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta(Idioma.t(String(meta["descripcion"])), 11, Tema.TEXTO_SUAVE))
 		var n_des: int = Array(meta["desbloquea"]).size()
 		v.add_child(Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else ""], 11, Tema.ORO))
@@ -82,7 +82,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	for i in range(est.obras_en_curso.size()):
 		var o: Dictionary = est.obras_en_curso[i]
 		var vo := FilasUI.col(4)
-		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [o["nombre"], MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
+		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [Idioma.t(String(o["nombre"])), MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
 		vo.add_child(_boton(Idioma.t("Acelerar +%d días · %d mov.") % [int(cfg["acelerar_proyecto"]["dias"]), int(cfg["acelerar_proyecto"]["costo"])], Tema.ROJO, func() -> void: ejecutar.call(motor.acelerar_proyecto(i), Idioma.t("Obra acelerada."))))
 		col.add_child(FilasUI.tarjeta(vo))
 	return FilasUI.scroll(col)

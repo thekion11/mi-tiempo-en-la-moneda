@@ -39,7 +39,7 @@ func _tarjetas() -> void:
 		if fila != _col:
 			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
-		var b := Tema.boton("%s\n%s" % [ops[k]["nombre"], ops[k]["descripcion"]], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
+		var b := Tema.boton("%s\n%s" % [Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"]))], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		Tema.estilo_tarjeta(b)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -110,7 +110,7 @@ func _lista_partidos() -> void:
 	sc.add_child(lista)
 	_col.add_child(sc)
 	for p in datos["coalicion"]:
-		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], p["nombre"], p["alias_bloque"]], Tema.PANEL, Tema.TEXTO, 13, 60)
+		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], Idioma.t(String(p["nombre"])), Idioma.t(String(p["alias_bloque"]))], Tema.PANEL, Tema.TEXTO, 13, 60)
 		Tema.estilo_tarjeta(b)
 		b.pressed.connect(paso_personaje.bind("existente", p))
 		lista.add_child(b)

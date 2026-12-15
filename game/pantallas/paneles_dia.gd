@@ -116,7 +116,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 3))
 		barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ORO, 3))
 		var v := VBoxContainer.new()
-		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [c["titulo"], t["nombre"], nombres[origen], nombres[revisora]], 12, Tema.TEXTO))
+		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), nombres[origen], nombres[revisora]], 12, Tema.TEXTO))
 		v.add_child(barra)
 		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
 		der.add_child(_tarjeta(v))
@@ -134,7 +134,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
 	for o in est.obras_en_curso:
 		var fase := MotorObras.fase_de(o)
-		var bo := Tema.boton(Idioma.t("%s\nFase %d de 5: %s · %d %% · ver hito") % [o["nombre"], fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
+		var bo := Tema.boton(Idioma.t("%s\nFase %d de 5: %s · %d %% · ver hito") % [Idioma.t(String(o["nombre"])), fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
 		bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # nombres de obra largos: el botón crece en alto, no ensancha el panel
 		bo.pressed.connect(func() -> void:
 			if al_abrir_obra.is_valid():

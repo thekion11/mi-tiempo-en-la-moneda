@@ -103,7 +103,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 		return col
 	for rr in motor.agenda.reingresables():  # D14 b: tras un rechazo, la versión reducida vuelve sin esperar
 		var rid := String(rr["carta_id"])
-		var b := Tema.boton(Idioma.t("Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)") % [rr["titulo"], roundi(float(rr["escala"]) * 100.0), int(rr["costo"]), Tema.pct(float(rr["prob"]) * 100.0)], Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton(Idioma.t("Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)") % [Idioma.t(String(rr["titulo"])), roundi(float(rr["escala"]) * 100.0), int(rr["costo"]), Tema.pct(float(rr["prob"]) * 100.0)], Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.pressed.connect(func() -> void:
 			if bool(motor.agenda.reingresar_reducida(rid).get("ok", false)):
@@ -232,7 +232,7 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 	var respuesta := FilasUI.col(4)
 	v.add_child(Tema.etiqueta("Elige la urgencia (más rápida cuesta capital político):", 11, Tema.TEXTO_SUAVE))
 	for u in e["urgencias"]:
-		var b := Tema.boton(Idioma.t("%s · %s · %d días · aprobación %s") % [Tema.dec(float(u["costo_capital"]), 0), u["nombre"], int(u["dias"]), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton(Idioma.t("%s · %s · %d días · aprobación %s") % [Tema.dec(float(u["costo_capital"]), 0), Idioma.t(String(u["nombre"])), int(u["dias"]), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.icon = Icono.textura_capital(Tema.TEXTO)  # «[columna] 2 · Simple · 30 días»: el costo en capital va primero, con su ícono
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not bool(u["alcanza"])
