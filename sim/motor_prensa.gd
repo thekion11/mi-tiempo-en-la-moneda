@@ -74,7 +74,7 @@ func relacion(personaje: String) -> float:
 	return _m.mod.profundidad.relacion(personaje)
 
 
-var _af: Dictionary = {}  # medio -> afinidad ideológica con tu partido (caché; no es estado)
+var _af: Dictionary = {}  # medio -> sesgo + peso × afinidad ideológica con tu partido (caché; no es estado)
 var _rel := 0.0  # relación con el periodista leída en la última postura()
 var _rels: Dictionary = {}  # medio -> relación con su periodista en la edición recién armada (la usa _influir)
 var _af_de: Variant = null
@@ -87,11 +87,12 @@ func postura(md: Dictionary) -> float:
 	if not is_same(_af_de, _m.estado.partido):  # la afinidad solo cambia con el partido: se calcula una vez por medio
 		_af_de = _m.estado.partido
 		_af = {}
-	var af: Variant = _af.get(md["id"])
-	if af == null:
-		af = FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
-		_af[md["id"]] = af
-	var p := float(md["sesgo"]) + float(c["peso_afinidad"]) * (float(af) * 2.0 - 1.0)
+	var pv: Variant = _af.get(md["id"])  # sesgo + afinidad del medio (solo cambian con el partido)
+	if pv == null:
+		var af := FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
+		pv = float(md["sesgo"]) + float(c["peso_afinidad"]) * (af * 2.0 - 1.0)
+		_af[md["id"]] = pv
+	var p: float = pv
 	var per := String(md.get("personaje", ""))
 	_rel = float(c["relacion_neutra"])
 	if per != "":
@@ -187,14 +188,21 @@ func _edicion(sem: int, todos: Array[Dictionary]) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var pesos: Dictionary = c["hechos"]
-	var orden := range(todos.size())
-	orden.sort_custom(func(a: int, b: int) -> bool:
-		var pa := float(pesos[todos[a]["tipo"]]["peso"])
-		var pb := float(pesos[todos[b]["tipo"]]["peso"])
-		return pa > pb or (pa == pb and a < b))
-	var hechos: Array = []
-	for i in orden.slice(0, int(c["hechos_por_edicion"])):
-		hechos.append(todos[i])
+	var k := int(c["hechos_por_edicion"])
+	var hechos: Array = []  # los k de más peso, a igual peso en el orden de llegada (= ordenar por peso y luego por índice, y cortar)
+	var ws := PackedFloat64Array()
+	for i in range(todos.size()):
+		var w := float(pesos[todos[i]["tipo"]]["peso"])
+		var j := hechos.size()
+		while j > 0 and ws[j - 1] < w:
+			j -= 1
+		if j >= k:
+			continue
+		hechos.insert(j, todos[i])
+		ws.insert(j, w)
+		if hechos.size() > k:
+			hechos.resize(k)
+			ws.resize(k)
 	if hechos.is_empty():
 		hechos.append(HechosPrensa._hecho("tranquila", "@tranquila"))
 	var posturas := {}
@@ -285,8 +293,10 @@ func _influir(ed: Dictionary) -> void:
 		var p := float(ed["posturas"][md["id"]])
 		if p > float(inf["umbral_postura"]):
 			continue
-		if String(md.get("personaje", "")) != "" and float(_rels.get(md["id"], relacion(String(md["personaje"])))) >= float(inf["umbral_relacion"]):
-			continue
+		if String(md.get("personaje", "")) != "":
+			var rv: Variant = _rels.get(md["id"])  # la de la edición recién armada (sin evaluar relacion() si ya está)
+			if float(rv if rv != null else relacion(String(md["personaje"]))) >= float(inf["umbral_relacion"]):
+				continue
 		var hm: Dictionary = ed["hechos"][eleccion(md, ed["hechos"])]
 		if float(c["hechos"][hm["tipo"]]["valencia"]) < 0.0 and tono(md, hm, p) == "hostil":
 			total += float(inf["por_titular"]) * float(md["alcance"])

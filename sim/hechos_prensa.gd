@@ -51,7 +51,7 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 		if not _TIPOS.has(tipo) or a["etapa"] != "gobierno":
 			continue
 		var d: Dictionary = a["detalle"]
-		var h := {}
+		var h: Dictionary = _NADA  # sin armar un diccionario por acción: cada caso que da noticia asigna uno nuevo
 		match tipo:
 			"carta":
 				var cc: Dictionary = m._cartas_por_id.get(d["id"], _NADA)

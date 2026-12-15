@@ -73,24 +73,47 @@ func _contar(desde: int) -> Dictionary:
 	var gasto := 0
 	var cat := {}
 	var tipos := {}
+	var c := cfg()
+	if not is_same(_usados_de, c):  # tipos de acción que alguna regla «registro» mira (los demás no se juntan: _cumple no los lee)
+		_usados_de = c
+		_usados = {}
+		for r in c["reglas"]:
+			if (r["cuando"] as Dictionary).has("registro"):
+				_usados[String(r["cuando"]["registro"])] = true
+	if not is_same(_cartas_de, _m._cartas_por_id):
+		_cartas_de = _m._cartas_por_id
+		_cartas = {}
 	for k in range(desde, reg.size()):
 		var a: Dictionary = reg[k]
 		if String(a["etapa"]) != "gobierno":
 			continue
 		var t := String(a["tipo"])
 		if t == "carta":
-			var carta: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), _NADA)
-			var ca := String(carta.get("categoria", ""))
-			cat[ca] = int(cat.get(ca, 0)) + 1
-			for ef in carta.get("efectos", []):
-				if String(ef.get("ind", "")) == "fiscal" and float(ef.get("delta", 0.0)) < 0.0:
-					gasto += 1
-					break
-		else:
+			var cid := String(a["detalle"]["id"])
+			var x: Variant = _cartas.get(cid)  # [categoría, ¿gasto fiscal?] de la carta (caché del catálogo)
+			if x == null:
+				var carta: Dictionary = _m._cartas_por_id.get(cid, _NADA)
+				var g := false
+				for ef in carta.get("efectos", []):
+					if String(ef.get("ind", "")) == "fiscal" and float(ef.get("delta", 0.0)) < 0.0:
+						g = true
+						break
+				x = [String(carta.get("categoria", "")), g]
+				_cartas[cid] = x
+			cat[x[0]] = int(cat.get(x[0], 0)) + 1
+			if x[1]:
+				gasto += 1
+		elif _usados.has(t):
 			if not tipos.has(t):
 				tipos[t] = []
 			(tipos[t] as Array).append(a["detalle"])
 	return {"gasto": gasto, "cat": cat, "tipo": tipos}
+
+
+var _usados: Dictionary = {}  # cachés (no son estado): tipos que miran las reglas y [categoría, gasto] por carta
+var _usados_de: Variant = null
+var _cartas: Dictionary = {}
+var _cartas_de: Variant = null
 
 
 func _cumple(w: Dictionary, cuenta: Dictionary) -> bool:

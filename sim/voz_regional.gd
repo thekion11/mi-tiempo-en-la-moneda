@@ -157,12 +157,7 @@ func _fijo(lista: Array, k: int) -> Array:
 
 func bases(s: Dictionary) -> PackedFloat64Array:
 	## Relación de partida (ver base) de los 16 gobernadores en ejercicio y luego de los 48 alcaldes.
-	var n := ids.size()
-	var res := PackedFloat64Array()
-	res.resize((1 + na) * n)
-	for x in range((1 + na) * n):
-		res[x] = _base_de(x < n, 2 * x + int(s["gi"][x]) if x < n else x - n)
-	return res
+	return VozBases.calcular(self, s)  # = _base_de(…) por puesto, con las lecturas comunes una vez (por costo)
 
 
 func _base_de(es_gob: bool, j: int) -> float:
