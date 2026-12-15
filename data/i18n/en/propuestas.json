@@ -1,0 +1,52 @@
+{
+ "archivo": "propuestas.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "prop_metro_suroriente": {
+   "titulo": "New southeast–downtown Metro line",
+   "variantes.0.nombre": "Direct underground route",
+   "variantes.1.nombre": "Low-cost viaduct",
+   "variantes.2.nombre": "Mixed by sections",
+   "variantes.0.corrector_texto": "The cost eats up almost all of the year's fiscal room. I can offer to build it in sections: the first opens in 4 years.",
+   "variantes.1.corrector_texto": "A viaduct with 210 expropriations will almost certainly end up in court. I can lower the risk if you're willing to give a little on the timeline.",
+   "variantes.2.corrector_texto": "It combines underground and elevated sections; it balances cost and conflict."
+  },
+  "prop_tren_valparaiso": {
+   "titulo": "Santiago–Valparaíso fast train",
+   "variantes.0.nombre": "Full high-speed rail",
+   "variantes.1.nombre": "Upgraded intercity train",
+   "variantes.2.nombre": "Bus rapid transit on a dedicated lane",
+   "variantes.0.corrector_texto": "It far exceeds fiscal capacity: I propose building the first section.",
+   "variantes.1.corrector_texto": "It uses the existing corridor; lower execution risk.",
+   "variantes.2.corrector_texto": "The cheapest and fastest option, with less long-term impact."
+  },
+  "prop_buses_maipu": {
+   "titulo": "Santiago–Maipú bus corridor",
+   "variantes.0.nombre": "Fully segregated lane",
+   "variantes.1.nombre": "Bus-only lanes on existing streets",
+   "variantes.2.nombre": "Mixed corridor with elevated stations",
+   "variantes.0.corrector_texto": "A dedicated lane with high-standard stops is the most effective, but it exceeds the fiscal room: I propose building it in sections.",
+   "variantes.1.corrector_texto": "The fastest and cheapest option; it improves travel times the least.",
+   "variantes.2.corrector_texto": "It balances cost and speed; there's some neighborhood conflict at three intersections."
+  },
+  "prop_metro_norte": {
+   "titulo": "Downtown–North Metro line",
+   "variantes.0.nombre": "Underground along Independencia",
+   "variantes.1.nombre": "Viaduct over Recoleta",
+   "variantes.2.nombre": "Mixed underground and at grade",
+   "variantes.0.corrector_texto": "The cost eats up almost all of the fiscal room: I can offer to build it in sections.",
+   "variantes.1.corrector_texto": "A viaduct with nearly 190 expropriations easily ends up in court. I can lower the risk if you're willing to give on the timeline.",
+   "variantes.2.corrector_texto": "It combines underground and at-grade sections; it balances cost and conflict."
+  },
+  "prop_tranvia_oriente": {
+   "titulo": "Providencia–Las Condes tram",
+   "variantes.0.nombre": "Tram on a dedicated platform",
+   "variantes.1.nombre": "Tram with priority on the roadway",
+   "variantes.2.nombre": "Tram with an underground section in the civic center",
+   "variantes.0.corrector_texto": "It somewhat exceeds fiscal capacity: I propose building the first section.",
+   "variantes.1.corrector_texto": "The cheapest and fastest option, with less benefit for travel times.",
+   "variantes.2.corrector_texto": "It reduces neighborhood conflict on the densest section, at a cost."
+  }
+ }
+}
