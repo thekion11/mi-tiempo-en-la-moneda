@@ -96,7 +96,10 @@ func postura(md: Dictionary) -> float:
 	var per := String(md.get("personaje", ""))
 	_rel = float(c["relacion_neutra"])
 	if per != "":
-		_rel = relacion(per)
+		var prof := _m.mod.profundidad  # = relacion(per), en línea: el estado vivo del periodista si ya existe
+		if prof.activo():
+			var stv: Variant = prof._todos().get(per)
+			_rel = float((stv as Dictionary).get("relacion", 0.0)) if stv != null else prof.relacion(per)
 		p += float(c["peso_relacion"]) * (_rel - float(c["relacion_neutra"])) / float(c["relacion_neutra"])
 	return p
 
@@ -152,9 +155,10 @@ func amanecer() -> void:
 func _foto() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var eco := {}
+	var vals := _m.economia.valores()  # = economia.valor(id), leídos del mismo diccionario
 	for id in cfg()["economia"]:
 		if _m.economia.tiene(String(id)):
-			eco[id] = _m.economia.valor(String(id))
+			eco[id] = float(vals.get(String(id), 0.0))
 	return {"apr": _m.estado.ind("aprobacion"), "fiscal": _m.estado.ind("fiscal"), "eco": eco}
 
 

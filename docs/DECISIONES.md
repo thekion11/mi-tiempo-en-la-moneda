@@ -1453,3 +1453,21 @@ Pedido escrito del dueño (15-dic-2026), que reabre §EJ solo para la lista de `
 - **8. Revisión de la sátira.** Script `tools/revisar_satira.py` (`--verificar` sale con 1 si aparece algo sin revisar) e informe en `docs/REVISION_SATIRA.md`. Único hallazgo: dos personajes ficticios con un apellido político poco común que comparten dos parlamentarios reales («Renata Ossandón», tu rival diputada que filtra minutas, y «Valentina Ossandón Ríos»); pasan a **Renata Lepe** y **Valentina Aravena Ríos** (`data/leyes.json`, `data/figuras_entorno.json`, `data/coalicion.json`). Cambia la huella de datos; las pruebas de oro y de determinismo no cambian. Equilibrio entre sectores sin sesgo marcado (pullas en el rasgo: 48 % izquierda, 48 % centro, 42 % derecha; cero burlas explícitas). **Aviso de ficción** siempre visible y pequeño en el menú (`PantallaMenu.AVISO_FICCION`, español e inglés) y completo en Créditos.
 - **12. Inventario de recursos de terceros.** `docs/DERECHOS_DE_AUTOR.md` y copia en `/mnt/project-files/fondo-audiovisual/derechos-de-autor.md`: motor, tipografías, imágenes, mapas, sonido y voces (anotadas como voces sintéticas de un servicio de texto a voz), datos públicos y documentos citados, con su licencia y lo pendiente antes de postular.
 - **13. Créditos dentro del juego.** Componente `game/componentes/creditos.gd` (`Creditos`): aviso completo, equipo con el responsable (Mario Vargas Duranti: responsable del proyecto, dirección del juego y diseño) y «(por definir)» en dirección de arte, programación en Godot, música y sonido, voces, y QA y localización, como en las cartas de compromiso; recursos de terceros resumidos y la licencia MIT de Godot con sus componentes. Se abre desde el menú (hoja inferior; «Cerrar» ya no queda fuera de pantalla tras la animación) y desde Ajustes › «Créditos». Prueba nueva `tests/test_creditos.gd`.
+## FC-pF. Rendimiento de la semana para la postulación al Fondo Audiovisual (ronda 9, 15-dic-2026)
+
+Citas del dueño (15-dic-2026): «puedes revisar a los ganadores del fondo al fomento audiovisual para ver que nos falta para estar al nivel
+de los ganadores ya que queremos ganar» y «cuando las revises, comparas y pues haces las mejoras necesarias». Es el punto 9 de
+`fondo-audiovisual/06-cambios-al-juego-para-postular.md` (rendimiento en Android de gama media) y el pedido directo del 14-dic-2026:
+«aligera, optimiza mediante codigo hasta que baje de los 1 ms». Reabre §EJ solo para optimizar: sin mecánicas, pantallas ni datos nuevos.
+
+- **Resultado idéntico:** pruebas de oro, `test_determinismo` y huellas de 12 partidas reproducidas sin cambios. `TOPE_TURNO_MS` sin tocar.
+- **Cuánto bajó:** −3,1 % de instrucciones por semana (callgrind: 9,82 M → 9,51 M); en tiempo real entre −2 y −7 % según la carga del
+  equipo (~1,6 → ~1,55 ms por semana en el editor; 1,38 → 1,33 ms con la plantilla *release* de Linux). **La meta de 1 ms no se alcanzó.**
+- **Qué se hizo:** prensa y encuestas leen la economía de una vez; el líder de cada vecino se calcula una vez por semilla; índice por tipo
+  del registro de acciones (`sim/indice_registro.gd`) para cinco lectores; al reproducir un guardado el motor comparte las leyes en vez
+  de copiar los 389 KB de `data/leyes.json` (`Partida.leyes_motor`; `test_rendimiento` comprueba que los datos no cambian); menos
+  diccionarios temporales en `corregir`, `existe` de empresas y la luna de miel.
+- **Por qué no más:** el perfil es plano (la función más cara ronda el 2 %) y las rondas anteriores ya optimizaron lo evidente; el costo
+  es la cantidad de sistemas. Tabla por módulo y caminos posibles (bajar la frecuencia de prensa, encuestas y personajes, que cambia el
+  resultado y necesita autorización; o C++) en `docs/RENDIMIENTO.md`.
+- **Pendiente:** medir en un teléfono real (requiere el aparato).

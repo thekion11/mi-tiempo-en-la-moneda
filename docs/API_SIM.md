@@ -480,6 +480,13 @@
 - `static fnv32_mas(h: int, texto: String) -> int` — Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
 - `static mezcla32(x: int) -> int` — Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
 
+## `IndiceRegistro` (`sim/indice_registro.gd`)
+
+- `al_dia(reg: Array) -> IndiceRegistro` — Indexa las acciones agregadas desde la última consulta (o todo de nuevo si el registro cambió por otra vía). Devuelve el índice,
+- `de(tipo: String) -> Array` — Posiciones de las acciones de ese tipo, de menor a mayor, según el último al_dia (solo lectura; vale hasta la próxima acción).
+- `posiciones(reg: Array, tipo: String) -> Array` — = al_dia(reg).de(tipo).
+- `static desde_pos(lista: Array, desde: int) -> int` — Primer índice de `lista` (posiciones ordenadas) cuya posición es ≥ `desde`.
+
 ## `IndicesCartas` (`sim/indices_cartas.gd`)
 
 - `static clave(v: Variant) -> String` — Normaliza un valor de disponibilidad (los enteros float como 3.0 se vuelven «3») para usarlo como clave de índice.
@@ -1232,8 +1239,9 @@
 
 ## `Partida` (`sim/partida.gd`)
 
-- `static armar(datos: Dictionary, semilla: int) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno).
-- `static crear(datos: Dictionary, semilla: int, partido: Dictionary) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado.
+- `static armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
+- `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
+- `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
 - `static reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno` — Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
 

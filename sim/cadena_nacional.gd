@@ -282,9 +282,10 @@ func _ley_promesa(_m: MotorTurno, st: Dictionary) -> String:
 		desde = 0
 	st["cur"] = reg.size()
 	var res := ""
-	for i in range(desde, reg.size()):
-		var a: Dictionary = reg[i]
-		if String(a["tipo"]) != "votacion" or String(a["etapa"]) != "gobierno" or not bool(a["detalle"].get("aprobada", false)):
+	var pos := _m.mod.reg_idx.posiciones(reg, "votacion")  # solo las votaciones nuevas, en orden (IndiceRegistro)
+	for j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+		var a: Dictionary = reg[pos[j]]
+		if String(a["etapa"]) != "gobierno" or not bool(a["detalle"].get("aprobada", false)):
 			continue
 		for p in _m.estado.promesas_campana:
 			if String(p["carta_id"]) == String(a["detalle"].get("carta", "")):

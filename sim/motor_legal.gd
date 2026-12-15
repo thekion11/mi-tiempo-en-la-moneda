@@ -231,13 +231,13 @@ func corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
 	## Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
 	var corr: Variant = carta.get("corrector", null)
 	if corr == null:
-		return {"aplica": false, "ratio": 1.0, "mensaje": ""}
+		return _SIN_CORRECTOR
 	var meta := float(corr["meta"])
 	var cap := float(corr["capacidad"])
 	if corr.has("capacidad_ind"):
 		cap = estado.ind(String(corr["capacidad_ind"]))
 	if cap >= meta:
-		return {"aplica": false, "ratio": 1.0, "mensaje": ""}
+		return _SIN_CORRECTOR
 	var ratio := clampf(cap / meta, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
 	var u := String(corr.get("unidad", ""))
 	var msg := "La meta pide %s y la capacidad actual es ~%s. " % [fmt_cifra(meta, u), fmt_cifra(cap, u)]
@@ -267,6 +267,7 @@ static func costo_fiscal(efectos: Array) -> float:
 
 
 const _VACIO := {}  # resultado vacío de solo lectura (sin armar un diccionario en cada carta)
+const _SIN_CORRECTOR := {"aplica": false, "ratio": 1.0, "mensaje": ""}  # corregir() sin corrector que aplicar (solo lectura: se arma una vez, no en cada carta)
 var _cf_cartas: Dictionary = {}  # id de carta -> [sus efectos, costo_fiscal] (caché: vale mientras la carta tenga el mismo arreglo de efectos)
 
 

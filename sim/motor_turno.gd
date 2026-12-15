@@ -47,7 +47,7 @@ func inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, 
 	rng.seed = estado.semilla
 	catalogo_cartas.assign(p_cartas)
 	catalogo_eventos.assign(p_eventos)
-	catalogo_leyes = p_leyes.duplicate(true)
+	catalogo_leyes = Partida.leyes_motor(p_leyes, bool(p_extra.get("compartir_leyes", false)))  # copia: las pruebas ajustan las leyes de su motor
 	catalogo_ministros.clear()
 	for m in p_ministros:
 		catalogo_ministros[m["id"]] = m
@@ -135,7 +135,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var niv := mandato.nivel()  # dificultad: se lee una vez (mult_gobierno(clave) = niv.gobierno[clave] o 1)
 	var desg := float(d["desgaste_aprobacion_semanal"]) * float(niv["desgaste"])
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
-	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))
+	if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))  # solo salida
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
 	ancla += float(lm["ancla"])
 	LunaDeMiel.amanecer(estado, catalogo_leyes)

@@ -343,11 +343,22 @@ func existe(sector: String) -> bool:
 	var st: Dictionary = _m.estado.extra.get("empresas_prop", {})
 	if st.get("creadas", {}).has(PREFIJO + sector):
 		return not st.get("cerradas", {}).has(PREFIJO + sector) and float(st.get("vendida", {}).get(PREFIJO + sector, 0.0)) < 1.0
-	var nombre := String(c["sectores"][sector]["nombre"])
-	for e in _m.mod.empresas.empresas():
-		if String(e["id"]) == PREFIJO + sector or String(e.get("nombre", "")) == nombre:
-			return true
-	return false
+	var lista: Array = _m.mod.empresas.empresas()  # ids y nombres de las vigentes, armados una vez por lista (vigentes() la reutiliza mientras no cambie)
+	if not is_same(lista, _ex_de) or lista.size() != _ex_n:
+		_ex_de = lista
+		_ex_n = lista.size()
+		_ex_ids = {}
+		_ex_nom = {}
+		for e in lista:
+			_ex_ids[String(e["id"])] = true
+			_ex_nom[String(e.get("nombre", ""))] = true
+	return _ex_ids.has(PREFIJO + sector) or _ex_nom.has(String(c["sectores"][sector]["nombre"]))
+
+
+var _ex_de: Variant = null  # caché de existe() (no es estado)
+var _ex_n := -1
+var _ex_ids: Dictionary = {}
+var _ex_nom: Dictionary = {}
 
 
 func carta_repetida(carta_id: String) -> bool:

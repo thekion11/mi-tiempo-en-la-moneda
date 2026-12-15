@@ -83,27 +83,34 @@ func _contar(desde: int) -> Dictionary:
 	if not is_same(_cartas_de, _m._cartas_por_id):
 		_cartas_de = _m._cartas_por_id
 		_cartas = {}
-	for k in range(desde, reg.size()):
-		var a: Dictionary = reg[k]
+	var idx := _m.mod.reg_idx.al_dia(reg)  # solo las cartas y los tipos que miran las reglas (IndiceRegistro), cada tipo en su orden
+	var pc := idx.de("carta")
+	for j in range(IndiceRegistro.desde_pos(pc, desde), pc.size()):
+		var a: Dictionary = reg[pc[j]]
 		if String(a["etapa"]) != "gobierno":
 			continue
-		var t := String(a["tipo"])
-		if t == "carta":
-			var cid := String(a["detalle"]["id"])
-			var x: Variant = _cartas.get(cid)  # [categoría, ¿gasto fiscal?] de la carta (caché del catálogo)
-			if x == null:
-				var carta: Dictionary = _m._cartas_por_id.get(cid, _NADA)
-				var g := false
-				for ef in carta.get("efectos", []):
-					if String(ef.get("ind", "")) == "fiscal" and float(ef.get("delta", 0.0)) < 0.0:
-						g = true
-						break
-				x = [String(carta.get("categoria", "")), g]
-				_cartas[cid] = x
-			cat[x[0]] = int(cat.get(x[0], 0)) + 1
-			if x[1]:
-				gasto += 1
-		elif _usados.has(t):
+		var cid := String(a["detalle"]["id"])
+		var x: Variant = _cartas.get(cid)  # [categoría, ¿gasto fiscal?] de la carta (caché del catálogo)
+		if x == null:
+			var carta: Dictionary = _m._cartas_por_id.get(cid, _NADA)
+			var g := false
+			for ef in carta.get("efectos", []):
+				if String(ef.get("ind", "")) == "fiscal" and float(ef.get("delta", 0.0)) < 0.0:
+					g = true
+					break
+			x = [String(carta.get("categoria", "")), g]
+			_cartas[cid] = x
+		cat[x[0]] = int(cat.get(x[0], 0)) + 1
+		if x[1]:
+			gasto += 1
+	for t in _usados:
+		if String(t) == "carta":
+			continue  # una carta solo cuenta como carta
+		var pt := idx.de(String(t))
+		for j in range(IndiceRegistro.desde_pos(pt, desde), pt.size()):
+			var a: Dictionary = reg[pt[j]]
+			if String(a["etapa"]) != "gobierno":
+				continue
 			if not tipos.has(t):
 				tipos[t] = []
 			(tipos[t] as Array).append(a["detalle"])

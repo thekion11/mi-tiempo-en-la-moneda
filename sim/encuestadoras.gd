@@ -98,11 +98,12 @@ func reales() -> Dictionary:
 	var tope_c := float(c["temas_tope_cartas"])
 	var bono := float(c["temas_bono_carta"])
 	var apr := _m.estado.ind("aprobacion")
+	var vals := _m.economia.valores()  # = economia.valor(id) de cada indicador, leídos del mismo diccionario
 	var res := {}
 	for t in _temas:
 		var desvio := 0.0
 		for x in t[3]:
-			desvio += float(x[1]) * (_m.economia.valor(x[0]) - float(x[2]))
+			desvio += float(x[1]) * (float(vals.get(x[0], 0.0)) - float(x[2]))
 		res[t[0]] = clampf(apr + float(t[1]) + clampf(desvio, -tope, tope) + minf(tope_c, bono * float(cats.get(t[2], 0))), 0.0, 100.0)
 	return res
 
@@ -132,11 +133,13 @@ func publicar(sem: int) -> void:
 		var rs := _ruidos(_base(sem, String(enc["id"])), rt.size() + 1)
 		var temas := {}
 		var k := 1
+		var casa := float(enc["efecto_casa"])  # = medir(enc, x, r), en línea: efecto de casa + r × ruido, entre 0 y 100, con un decimal
+		var rui := float(enc["ruido"])
 		for id in rt:
-			temas[id] = medir(enc, rt[id], rs[k])
+			temas[id] = snappedf(clampf(float(rt[id]) + casa + rs[k] * rui, 0.0, 100.0), 0.1)
 			k += 1
 		var real := e.ind("aprobacion")
-		e.extra["encuestas_prensa"].append({"enc": String(enc["id"]), "semana": sem, "turno": e.turno_actual, "aprob": medir(enc, real, rs[0]), "real": snappedf(real, 0.1), "temas": temas})
+		e.extra["encuestas_prensa"].append({"enc": String(enc["id"]), "semana": sem, "turno": e.turno_actual, "aprob": snappedf(clampf(real + casa + rs[0] * rui, 0.0, 100.0), 0.1), "real": snappedf(real, 0.1), "temas": temas})
 	var lista: Array = e.extra.get("encuestas_prensa", [])
 	while lista.size() > int(c["historial_encuestas"]):
 		lista.pop_front()
