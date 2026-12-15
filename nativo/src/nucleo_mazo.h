@@ -50,7 +50,17 @@ class NucleoMazo : public RefCounted {
 	std::vector<std::u32string> tid;
 	std::vector<int32_t> tslot;
 	uint64_t tmask = 0;
-	Dictionary por_id, crean;
+	Dictionary por_id, crean, lm_d;
+	// Reponer el mazo (= MotorMazo._reponer y MotorCartas.reales_para_mazo): cartas diseñadas y reales de IndicesCartas
+	bool rp_ok = false; // todo compilado; si no, se repone en GDScript (cb.reponer)
+	std::vector<int32_t> nr_v, nr_dv; // diseñadas: posición de su id en la tabla y en d_* (-1 si la carta no es la de esa posición)
+	std::vector<String> nr_id;
+	std::vector<Dictionary> nr_c;
+	std::vector<int32_t> r_v, r_dv, r_cat, r_co; // reales: id en la tabla, posición en d_*, categoría (en r_cats) y su índice en cats
+	std::vector<uint8_t> r_cond;
+	std::vector<String> r_id, r_cats;
+	std::vector<Dictionary> r_c;
+	std::vector<uint8_t> rp_pres, rp_ej, rp_vis, rp_res; // por posición de la tabla (presentes, ejecutadas) y por carta real
 	// leyes › mano
 	int64_t rec_k = 0, min_dis = 0, tamano = 0, desc_k = 0;
 	bool hay_sc = false;
@@ -64,9 +74,9 @@ class NucleoMazo : public RefCounted {
 
 	StringName sn_mano, sn_mazo, sn_descarte, sn_ejec, sn_extra, sn_ind, sn_eventos, sn_metas, sn_gabinete, sn_etapa, sn_turno, sn_dpt;
 	StringName sn_dias_carrera, sn_semilla, sn_ciclo;
-	StringName sn_circula, sn_anio, sn_disponible, sn_es_real, sn_reponer, sn_repetida, sn_gasto;
-	Variant k_id, k_mano_rec, k_sem, k_fiscal, k_vacio_dict;
-	String s_gobierno, s_oposicion, s_sem;
+	StringName sn_circula, sn_anio, sn_disponible, sn_es_real, sn_reponer, sn_repetida, sn_gasto, sn_rng, sn_randi_range;
+	Variant k_id, k_mano_rec, k_sem, k_fiscal, k_vacio_dict, k_reales_en_mazo, k_efectos, k_ind, k_delta;
+	String s_gobierno, s_oposicion, s_sem, s_fiscal;
 
 	int buscar(const String &id) const;
 	void preparar(Ctx &c);
@@ -75,9 +85,14 @@ class NucleoMazo : public RefCounted {
 	bool disp_v(Ctx &c, int v);
 	bool disp(Ctx &c, const Dictionary &carta);
 	bool es_real(Ctx &c, const Dictionary &carta);
+	int gasto_de(const Dictionary &carta) const;
 	bool omitir_caja(Ctx &c, const Dictionary &carta, const String &id, int v);
 	int64_t robar_interno(Ctx &c, int64_t n, int64_t n_catalogo);
 	void completar(Ctx &c, int64_t n_dis, int64_t minimo);
+	void configurar_reponer(Object *ix);
+	bool reponer(Ctx &c);
+	bool circula_real(Ctx &c, int i);
+	bool disp_real(Ctx &c, int i);
 
 protected:
 	static void _bind_methods();

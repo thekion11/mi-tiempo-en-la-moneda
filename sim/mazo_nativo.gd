@@ -72,11 +72,17 @@ func es_real(carta: Dictionary) -> bool:
 
 
 func reponer() -> bool:
-	## = MotorMazo._reponer con la disponibilidad de GDScript preparada (baraja con el RNG de la partida).
+	## = MotorMazo._reponer con la disponibilidad de GDScript preparada (baraja con el RNG de la partida). El núcleo repone en C++ y
+	## solo llama a esto si una pila tiene una carta fuera de los índices compilados.
 	var _m: MotorTurno = _mr.get_ref()
 	var mz: MotorMazo = _zr.get_ref()
 	mz._preparar_disp(_m, _m.estado)
 	return mz._reponer(_m)
+
+
+func rng() -> RandomNumberGenerator:
+	## El RNG de la partida: el núcleo repone el mazo (= MotorMazo._reponer y MotorCartas.reales_para_mazo) y baraja con él.
+	return (_mr.get_ref() as MotorTurno).rng
 
 
 func repetida(id: String) -> bool:

@@ -15,7 +15,7 @@
 using namespace godot;
 using namespace nucleo;
 
-static const int64_t VERSION_MAZO = 1; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
+static const int64_t VERSION_MAZO = 2; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
 static const int64_t SIN_LIM = -(int64_t(1) << 62); // robar/refiltrar no fijaron MotorMazo._rec_lim (= sim/mazo_nativo.gd › SIN_LIM)
 
 // Letras (char32, terminadas en 0) de un String sin pasar por la interfaz del motor: String de Godot es un único puntero (CowData)
@@ -71,10 +71,17 @@ NucleoMazo::NucleoMazo() {
 	sn_reponer = StringName("reponer");
 	sn_repetida = StringName("repetida");
 	sn_gasto = StringName("gasto");
+	sn_rng = StringName("rng");
+	sn_randi_range = StringName("randi_range");
 	k_id = String("id");
 	k_mano_rec = String("mano_rec");
 	k_sem = String("_sem");
 	k_fiscal = String("fiscal");
+	k_reales_en_mazo = String("reales_en_mazo");
+	k_efectos = String("efectos");
+	k_ind = String("ind");
+	k_delta = String("delta");
+	s_fiscal = String("fiscal");
 	s_gobierno = String("gobierno");
 	s_oposicion = String("oposicion");
 	s_sem = String("_sem");
@@ -219,6 +226,8 @@ bool NucleoMazo::configurar(Object *ix, const Dictionary &p_por_id, const Dictio
 	}
 	por_id = p_por_id;
 	crean = p_crean;
+	lm_d = lm;
+	configurar_reponer(ix);
 	rec_k = (int64_t)lm.get("semanas_sin_repetir", 0); // = MotorMazo._secciones
 	min_dis = (int64_t)lm.get("min_disenadas", 0);
 	tamano = (int64_t)lm["tamano"];
@@ -328,12 +337,47 @@ bool NucleoMazo::es_real(Ctx &c, const Dictionary &carta) {
 	return esr[v] != 0;
 }
 
+int NucleoMazo::gasto_de(const Dictionary &carta) const {
+	// = not (MotorLegal.costo_fiscal(carta["efectos"]) < _sc_min): la suma de los deltas negativos de «fiscal», sin escalar. -1 si la
+	// carta tiene una forma que no se calcula aquí (entonces responde MazoNativo.gasto).
+	Variant ev = carta.get(k_efectos, Variant());
+	if (ev.get_type() != Variant::ARRAY) {
+		return -1;
+	}
+	Array efs = ev;
+	double costo = 0.0;
+	for (int64_t i = 0; i < efs.size(); i++) {
+		Variant efv = efs[i];
+		if (efv.get_type() != Variant::DICTIONARY) {
+			return -1;
+		}
+		Dictionary ef = efv;
+		Variant ind = ef.get(k_ind, Variant());
+		if (ind.get_type() != Variant::STRING) {
+			return -1;
+		}
+		if (String(ind) != s_fiscal) {
+			continue;
+		}
+		Variant dv = ef.get(k_delta, Variant());
+		if (dv.get_type() != Variant::FLOAT && dv.get_type() != Variant::INT) {
+			return -1;
+		}
+		double d = dv;
+		if (d < 0.0) {
+			costo -= d;
+		}
+	}
+	return costo < sc_min ? 0 : 1;
+}
+
 bool NucleoMazo::omitir_caja(Ctx &c, const Dictionary &carta, const String &id, int v) {
 	// = MotorMazo._omitir_caja: una carta de gasto se omite con prob_omitir, con un sorteo propio por carta y semana.
 	bool es_gasto;
 	if (v >= 0 && mismo(carta, dcart[v])) {
 		if (gasto[v] < 0) {
-			gasto[v] = (bool)c.cb->call(sn_gasto, carta) ? 1 : 0;
+			int g = gasto_de(carta);
+			gasto[v] = (int8_t)(g >= 0 ? g : ((bool)c.cb->call(sn_gasto, carta) ? 1 : 0));
 		}
 		es_gasto = gasto[v] != 0;
 	} else {
@@ -393,7 +437,7 @@ int64_t NucleoMazo::robar_interno(Ctx &c, int64_t n, int64_t n_catalogo) {
 	while (mano.size() < n && intentos > 0) {
 		intentos -= 1;
 		if (mazo.is_empty()) {
-			if (rep_con_aplazadas || !(bool)c.cb->call(sn_reponer)) {
+			if (rep_con_aplazadas || !reponer(c)) {
 				agotado = !rep_con_aplazadas;
 				break;
 			}
