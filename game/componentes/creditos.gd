@@ -65,6 +65,13 @@ static func crear(cerrar: Callable = Callable()) -> PanelContainer:
 	col.add_child(_titulo("Recursos de terceros"))
 	for t in TERCEROS:
 		col.add_child(Tema.etiqueta(t, 12, Tema.TEXTO))
+	col.add_child(_titulo("Licencia del motor"))
+	col.add_child(_sin_traducir(Engine.get_license_text()))  # texto MIT de Godot, tal cual (en inglés)
+	var partes: PackedStringArray = []
+	for c in Engine.get_copyright_info():
+		partes.append(String(c["name"]))
+	col.add_child(Tema.etiqueta("Componentes de terceros incluidos en Godot:", 11, Tema.TEXTO_SUAVE))
+	col.add_child(_sin_traducir(", ".join(partes) + "."))
 	var b := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 14, 48)
 	b.pressed.connect(fin)
 	v.add_child(b)
@@ -82,6 +89,12 @@ static func abrir(padre: Control) -> PanelContainer:
 	hoja.offset_bottom = -16.0
 	padre.add_child(hoja)
 	return hoja
+
+
+static func _sin_traducir(texto: String) -> Label:
+	var l := Tema.etiqueta(texto, 10, Tema.TEXTO_SUAVE)
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	return l
 
 
 static func _titulo(texto: String) -> Label:

@@ -10334,6 +10334,14 @@ msgid "QA y localización"
 msgstr "QA and localization"
 
 #: game/componentes/creditos.gd
+msgid "Licencia del motor"
+msgstr "Engine license"
+
+#: game/componentes/creditos.gd
+msgid "Componentes de terceros incluidos en Godot:"
+msgstr "Third-party components included in Godot:"
+
+#: game/componentes/creditos.gd
 msgid "Recursos de terceros"
 msgstr "Third-party resources"
 
