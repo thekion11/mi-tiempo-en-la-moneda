@@ -196,6 +196,10 @@ func _correr() -> void:
 		if nb.size() == 1:
 			(nb[0] as Button).pressed.emit()
 			await _cuadros(2)
+			var igual := hoja.find_child("AsignarIgual", true, false) as Button  # con la caja cerca del umbral crítico pide confirmar (#173)
+			if igual != null:
+				igual.pressed.emit()
+				await _cuadros(2)
 			var tras: Array = (motor.presupuesto.panel()["ministerios"] as Array).filter(func(x: Dictionary) -> bool: return String(x["slot"]) == String(libre[0]["slot"]))
 			_check(not tras.is_empty() and bool(tras[0]["activo"]) and String(tras[0]["nivel"]) == "pequeno", "fondos: asignar desde la pantalla deja el extra activo en el motor")
 		_sin_punto_decimal(hoja, "fondos")
