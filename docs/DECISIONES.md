@@ -1409,3 +1409,22 @@ Citas del dueño (12-dic-2026, con la imagen de estilo `ejemplo_estilo_devblog2.
 **Costo por turno:** las mecánicas nuevas (más delegaciones, empresas creadas, 10 indicadores más, mano sin repetir) suben el turno medio de `test_rendimiento` de ~0,9 a ~1,3 ms en este equipo, aun con la lista de empresas vigentes reutilizada mientras no cambie la propiedad y el bono de las constructoras leído directo del estado. El tope pasa de 1,2 a 1,4 ms con el mismo criterio del dueño del 7-dic-2026 («si sube el margen y sigue»): un turno es un toque de «Terminar semana» y 1,3 ms no se notan. Si el dueño prefiere mantener 1,2, el siguiente paso es aligerar el robo de la mano.
 
 **Pruebas ajustadas a las reglas nuevas:** `test_economia`, `test_delegacion`, `test_agenda_legislativa`, `test_agenda_combinada`, `test_empresas_modelo`, `test_estado_empresario_v2`, `test_tutorial_progresivo` (aviso de Redes en la semana 1), `test_fichas_largas` (las cartas de decisión van en el cuerpo que se desplaza), `test_lineas_guardado` (el bot puede abrir otras líneas), `test_atras`, `test_veto` (el bot «humano» en vez del codicioso, que delega 4 por semana y caía en crisis), `test_informe_real` (indicadores sin máximo), `test_ley_rechazada`, `test_claridad`, `test_ajustes_escritorio`, `test_pausa_escritorio`. Las huellas de oro y de determinismo se regeneraron porque cambian los datos y el motor.
+
+## FC-pF. Rendimiento de la semana para la postulación al Fondo Audiovisual (ronda 9, 15-dic-2026)
+
+Citas del dueño (15-dic-2026): «puedes revisar a los ganadores del fondo al fomento audiovisual para ver que nos falta para estar al nivel
+de los ganadores ya que queremos ganar» y «cuando las revises, comparas y pues haces las mejoras necesarias». Es el punto 9 de
+`fondo-audiovisual/06-cambios-al-juego-para-postular.md` (rendimiento en Android de gama media) y el pedido directo del 14-dic-2026:
+«aligera, optimiza mediante codigo hasta que baje de los 1 ms». Reabre §EJ solo para optimizar: sin mecánicas, pantallas ni datos nuevos.
+
+- **Resultado idéntico:** pruebas de oro, `test_determinismo` y huellas de 12 partidas reproducidas sin cambios. `TOPE_TURNO_MS` sin tocar.
+- **Cuánto bajó:** −3,1 % de instrucciones por semana (callgrind: 9,82 M → 9,51 M); en tiempo real entre −2 y −7 % según la carga del
+  equipo (~1,6 → ~1,55 ms por semana en el editor; 1,38 → 1,33 ms con la plantilla *release* de Linux). **La meta de 1 ms no se alcanzó.**
+- **Qué se hizo:** prensa y encuestas leen la economía de una vez; el líder de cada vecino se calcula una vez por semilla; índice por tipo
+  del registro de acciones (`sim/indice_registro.gd`) para cinco lectores; al reproducir un guardado el motor comparte las leyes en vez
+  de copiar los 389 KB de `data/leyes.json` (`Partida.leyes_motor`; `test_rendimiento` comprueba que los datos no cambian); menos
+  diccionarios temporales en `corregir`, `existe` de empresas y la luna de miel.
+- **Por qué no más:** el perfil es plano (la función más cara ronda el 2 %) y las rondas anteriores ya optimizaron lo evidente; el costo
+  es la cantidad de sistemas. Tabla por módulo y caminos posibles (bajar la frecuencia de prensa, encuestas y personajes, que cambia el
+  resultado y necesita autorización; o C++) en `docs/RENDIMIENTO.md`.
+- **Pendiente:** medir en un teléfono real (requiere el aparato).
