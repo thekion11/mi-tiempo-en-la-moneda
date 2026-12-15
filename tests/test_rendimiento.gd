@@ -5,7 +5,7 @@ extends SceneTree
 ## Además: las cachés no deben dar resultados viejos al cambiar el gabinete y el replay debe ser idéntico.
 
 const PARTIDAS := 12
-const TOPE_TURNO_MS := 1.4  # media de las partidas largas; dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0); §FB: 1,2 → 1,4 por las mecánicas del 12-dic (más cartas, empresas e indicadores por semana)
+const TOPE_TURNO_MS := 1.7  # media de las partidas largas; dueño, 15-dic-2026: «baja a 1.7 ms y con eso estamos» (antes 1,4, con la ruta en C++); dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0); §FB: 1,2 → 1,4 por las mecánicas del 12-dic (más cartas, empresas e indicadores por semana)
 const TOPE_TURNO_PEOR_MS := 2.0
 const TOPE_CARGA_MS := 100.0  # media
 const TOPE_CARGA_PEOR_MS := 160.0
