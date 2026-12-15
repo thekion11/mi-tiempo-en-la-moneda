@@ -246,7 +246,7 @@ func _mostrar_linea(k: int) -> void:
 	var cargo := String(l.get("cargo", Elenco.cargo(rol) if not rol.is_empty() else ""))
 	_cargo.text = cargo
 	_cargo.visible = not cargo.is_empty()
-	_texto.text = String(l.get("texto", "")); Voces.hablar(rol, p.emocion_actual(), _texto.text)  # voz corta con pausa (no en cada línea)
+	_texto.text = String(l.get("texto", "")); Voces.hablar(Voces.clave(l), p.emocion_actual(), _texto.text)  # voz con pausa
 	_total = _texto.get_total_character_count()
 	_revelado = 0.0
 	var animar := Movimiento.activo() and not Ajustes.reducir and _total > 0

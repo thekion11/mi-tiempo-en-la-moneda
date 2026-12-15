@@ -1,16 +1,21 @@
 class_name Voces
 extends RefCounted
 ## Voces cortas de los personajes (dueño, 14-dic-2026: «Voces: líneas habladas cortas para los ministros principales, hechas con
-## ElevenLabs»). Cuando una línea de diálogo (DialogoPersonaje) o un aviso (AvisoPersonaje) de uno de los 9 roles del Elenco
-## aparece, suena una frase de 1 a 3 s que calza con su ánimo («Tenemos un problema.», «¡Buenas noticias!»…). No suena en
-## cada línea: hay una pausa global y otra por rol, y la frase sale de un hash del texto (la misma línea, la misma frase).
-## Los clips son OGG Vorbis mono en game/audio/voces/<rol>/<categoria>_<n>.ogg (guion y voces en tools/audio/voces_guion.json,
-## conversión con tools/audio/importar_voces.py). Sin clips, no suena nada. Respeta Ajustes › Sonido y Ajustes › Voces, tiene
-## volumen propio (AjustesEscritorio.voces, bus «Voces») y baja la música AGACHE_DB mientras habla. Solo presentación.
+## ElevenLabs»; 15-dic-2026: una voz distinta por personaje). Cuando una línea de diálogo (DialogoPersonaje) o un aviso
+## (AvisoPersonaje) de uno de los 9 roles del Elenco o de una figura del elenco ampliado con voz propia (PERSONAJES) aparece,
+## suena una frase de 1 a 3 s que calza con su ánimo («Tenemos un problema.», «¡Buenas noticias!»…). No suena en cada línea:
+## hay una pausa global y otra por personaje, y la frase sale de un hash del texto (la misma línea, la misma frase).
+## Los clips son OGG Vorbis mono en game/audio/voces/<rol o id>/<categoria>_<n>.ogg (guion y voces en
+## tools/audio/voces_guion.json, conversión con tools/audio/importar_voces.py). Sin clips, no suena nada. Respeta Ajustes › Sonido
+## y Ajustes › Voces, tiene volumen propio (AjustesEscritorio.voces, bus «Voces») y baja la música AGACHE_DB mientras habla.
+## Solo presentación.
 
 const BUS := "Voces"
 const RUTA := "res://game/audio/voces/%s/%s_%d.ogg"
 const ROLES := ["asistente", "jefe_gabinete", "hacienda", "vocera", "redes", "empresas", "congreso", "mundo", "oposicion"]
+## Figuras del elenco ampliado (data/elenco_ampliado.json) con voz propia, por su id: las líneas que traen ese «id» o «voz»
+## suenan con su voz y no con la del rol de su grupo (un periodista no habla con la voz de la vocera).
+const PERSONAJES := ["irarrazabal", "fuentealba", "echeverria", "garrido", "riesco", "baeza", "benavente", "riquelme", "correa", "toledo"]
 const CATEGORIAS := ["saludo", "acuerdo", "contento", "preocupado", "molesto"]
 const POR_ANIMO := {"neutral": ["saludo", "acuerdo"], "contento": ["contento"], "preocupado": ["preocupado"], "molesto": ["molesto"]}
 const MAX_TOMAS := 3  # se buscan <categoria>_1 a _3
@@ -20,7 +25,7 @@ const VOLUMEN_DB := -2.0  # sobre los efectos (-6 dB) y la música (-17 dB)
 const AGACHE_DB := -6.0  # la música baja esto mientras suena una voz
 
 static var _jugador: AudioStreamPlayer
-static var _catalogo: Dictionary = {}  # rol -> categoria -> Array[String] de rutas que existen (caché)
+static var _catalogo: Dictionary = {}  # rol o id -> categoria -> Array[String] de rutas que existen (caché)
 static var _forzado := false  # las pruebas ponen un catálogo a mano
 static var _ultimo_ms: int = -1000000
 static var _ultimo_rol: Dictionary = {}  # rol -> ms
@@ -55,6 +60,20 @@ static func activas() -> bool:
 	return Ajustes.sonido and Ajustes.voces and AjustesEscritorio.voces > 0.001
 
 
+## ¿Tiene voz propia esta clave (rol del Elenco o id del elenco ampliado)?
+static func tiene(clave_voz: String) -> bool:
+	return ROLES.has(clave_voz) or PERSONAJES.has(clave_voz)
+
+
+## Clave de voz de una línea de DialogoPersonaje o AvisoPersonaje: su «voz» si la trae (aunque esté vacía: entonces calla), su
+## «id» si es una figura con voz propia, y si no, su «rol».
+static func clave(l: Dictionary) -> String:
+	if l.has("voz"):
+		return String(l["voz"])
+	var id := String(l.get("id", ""))
+	return id if PERSONAJES.has(id) else String(l.get("rol", ""))
+
+
 ## Categorías de frase para un ánimo (neutral, contento, preocupado, molesto; cualquier otro cuenta como neutral).
 static func categorias(animo: String) -> Array:
 	return POR_ANIMO.get(RostroPixel.expresion(animo), POR_ANIMO["neutral"])
@@ -64,7 +83,7 @@ static func categorias(animo: String) -> Array:
 static func clips(rol: String, categoria: String) -> Array:
 	if not _forzado and not _catalogo.has(rol):
 		var por_cat := {}
-		if ROLES.has(rol):
+		if tiene(rol):
 			for c in CATEGORIAS:
 				var hay: Array = []
 				for n in range(1, MAX_TOMAS + 1):
@@ -91,10 +110,11 @@ static func libre(rol: String, ahora_ms: int) -> bool:
 	return ahora_ms - _ultimo_ms >= PAUSA_MS and ahora_ms - int(_ultimo_rol.get(rol, -1000000)) >= PAUSA_ROL_MS
 
 
-## Una línea de `rol` con ánimo `animo` aparece en pantalla: suena su frase si toca. Devuelve la ruta elegida o "" si calla.
+## Una línea de `rol` (o de la clave de voz de un personaje, ver clave()) con ánimo `animo` aparece en pantalla: suena su
+## frase si toca. Devuelve la ruta elegida o "" si calla.
 ## `ahora_ms` negativo usa el reloj del motor (las pruebas pasan el suyo).
 static func hablar(rol: String, animo: String, texto: String, ahora_ms: int = -1) -> String:
-	if not activas() or not ROLES.has(rol):
+	if not activas() or not tiene(rol):
 		return ""
 	var ahora := Time.get_ticks_msec() if ahora_ms < 0 else ahora_ms
 	if not libre(rol, ahora):

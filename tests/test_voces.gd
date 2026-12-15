@@ -1,5 +1,6 @@
 extends SceneTree
-## Voces cortas de los personajes (Voces, 14-dic-2026): guion completo para los 9 roles del Elenco, clips importados válidos
+## Voces cortas de los personajes (Voces, 14-dic-2026): guion completo para los 9 roles del Elenco y las 10 figuras del elenco
+## ampliado con voz propia (15-dic-2026: una voz distinta cada uno), clave de voz de cada línea, clips importados válidos
 ## (OGG Vorbis mono, 0,3 a 3,5 s, menos de 3 MB en total), ánimo → categoría, elección determinista por línea, pausa global y por
 ## rol, Ajustes › Voces y Sonido apagados = silencio, volumen 0 = silencio, la música baja mientras habla, los diálogos y avisos
 ## piden su voz, y todo corre en headless sin reproductor. Usa un catálogo a mano: no depende de que haya clips en el repositorio.
@@ -27,7 +28,7 @@ func _init() -> void:
 
 func _catalogo() -> Dictionary:
 	var cat := {}
-	for rol in Voces.ROLES:
+	for rol in Voces.ROLES + Voces.PERSONAJES:
 		var por := {}
 		for c in Voces.CATEGORIAS:
 			por[c] = ["%s/%s/%s_1.ogg" % [DIR, rol, c], "%s/%s/%s_2.ogg" % [DIR, rol, c]]
@@ -50,6 +51,27 @@ func _guion() -> void:
 			var t := String(frases.get(c, ""))
 			_check(t != "" and t.split(" ").size() <= 7 and t.length() <= 40, "%s/%s es una frase corta (1 a 3 s): «%s»" % [rol, c, t])
 	_check(Array(g.get("orden", [])) == Voces.CATEGORIAS, "el orden del guion es el de Voces.CATEGORIAS (el importador corta en ese orden)")
+	var pjs: Dictionary = g.get("personajes", {})
+	_check(pjs.keys() == Voces.PERSONAJES, "el guion tiene los personajes con voz propia de Voces.PERSONAJES, en el mismo orden")
+	var j2 := JSON.new()
+	j2.parse(FileAccess.get_file_as_string("res://data/elenco_ampliado.json"))
+	var nombres := {}
+	for pj in (j2.data as Dictionary).get("personajes", []):
+		nombres[String(pj["id"])] = String(pj["nombre"])
+	var ids := {}
+	for rol in roles:
+		ids[String(roles[rol].get("voice_id", ""))] = rol
+	for id in Voces.PERSONAJES:
+		var r: Dictionary = pjs.get(id, {})
+		_check(nombres.has(id) and String(r.get("nombre", "")) == String(nombres.get(id, "")), "%s es una figura ficticia del elenco ampliado" % id)
+		_check(not Voces.ROLES.has(id), "%s no choca con un rol del Elenco" % id)
+		_check(String(r.get("voice_id", "")) != "" and String(r.get("voz", "")) != "", "%s tiene voz elegida de la lista de ElevenLabs" % id)
+		ids[String(r.get("voice_id", ""))] = id
+		var frases: Dictionary = r.get("frases", {})
+		for c in Voces.CATEGORIAS:
+			var t := String(frases.get(c, ""))
+			_check(t != "" and t.split(" ").size() <= 7 and t.length() <= 40, "%s/%s es una frase corta (1 a 3 s): «%s»" % [id, c, t])
+	_check(ids.size() == Voces.ROLES.size() + Voces.PERSONAJES.size(), "cada personaje tiene una voz distinta (%d voces)" % ids.size())
 
 
 func _archivos() -> void:
@@ -61,7 +83,7 @@ func _archivos() -> void:
 		print("  (sin clips de voz en el repositorio: el juego calla hasta que se importen)")
 		return
 	for rol in d.get_directories():
-		_check(Voces.ROLES.has(rol), "carpeta de voces de un rol conocido: %s" % rol)
+		_check(Voces.tiene(rol), "carpeta de voces de un rol o personaje conocido: %s" % rol)
 		var dr := DirAccess.open(DIR + "/" + rol)
 		for f in dr.get_files():
 			if not f.ends_with(".ogg"):
@@ -75,6 +97,8 @@ func _archivos() -> void:
 			total += FileAccess.get_file_as_bytes(ruta).size()
 			var s: Variant = load(ruta)
 			_check(s is AudioStreamOggVorbis, "%s se importa como OGG Vorbis" % ruta)
+			var crudo := AudioStreamOggVorbis.load_from_file(ProjectSettings.globalize_path(ruta))
+			_check(crudo != null and crudo.get_length() > 0.0, "%s es un OGG Vorbis legible tal cual" % ruta)
 			if s is AudioStreamOggVorbis:
 				var largo := (s as AudioStreamOggVorbis).get_length()
 				_check(largo >= 0.3 and largo <= 3.5, "%s dura entre 0,3 y 3,5 s (%.2f)" % [ruta, largo])
@@ -101,6 +125,20 @@ func _logica() -> void:
 		neutras[Voces.elegir("congreso", "neutral", "L%d" % i).get_file().get_slice("_", 0)] = true
 	_check(neutras.has("saludo") and neutras.has("acuerdo") and neutras.size() == 2, "el ánimo neutral usa saludo y acuerdo, nada más")
 	_check(Voces.elegir("ministro", "neutral", "x") == "", "un rol sin voz (ministro genérico) calla")
+	# Clave de voz: «voz» manda, luego el id de una figura con voz propia, luego el rol
+	_check(Voces.clave(Elenco.linea("vocera", "x")) == "vocera", "una línea del Elenco suena con la voz de su rol")
+	_check(Voces.clave({"id": "baeza", "texto": "x"}) == "baeza", "una línea del elenco ampliado con voz propia usa la suya")
+	_check(Voces.clave({"id": "kreuz", "rol": "mundo"}) == "mundo", "un id sin voz propia cae en el rol de la línea")
+	_check(Voces.clave({"voz": "", "rol": "vocera"}) == "", "«voz» vacía: calla aunque el rol tenga voz")
+	_check(Voces.clave({"id": "min_hacienda", "rol": "ministro"}) == "ministro", "un ministro delegado no tiene voz propia")
+	var ira := Voces.elegir("irarrazabal", "molesto", "No me obligue.")
+	_check(ira.contains("/irarrazabal/molesto_"), "la senadora molesta dice su frase molesta: %s" % ira)
+	_check(Voces.tiene("toledo") and not Voces.tiene("kreuz") and not Voces.tiene(""), "Voces.tiene: rol o personaje con voz")
+	var linea := CabeceraPersonaje.linea_aviso({"quien": "Álvaro Benavente Costa", "texto": "Lo escribo el domingo.", "grupo": "prensa",
+		"personaje": "benavente", "emocion": "molesto"})
+	_check(String(linea["rol"]) == "vocera" and Voces.clave(linea) == "benavente", "la reacción de un columnista suena con su voz, no la de la vocera")
+	var sin_voz := CabeceraPersonaje.linea_aviso({"quien": "Don Pancho", "texto": "Hola.", "grupo": "iglesia_sociedad_civil", "personaje": "kreuz"})
+	_check(Voces.elegir(Voces.clave(sin_voz), "neutral", "Hola.") == "", "una figura sin voz propia calla (no presta la del rol de su grupo)")
 	# Pausas
 	Ajustes.sonido = true
 	Ajustes.voces = true
@@ -182,8 +220,22 @@ func _pantallas() -> void:
 	AvisoPersonaje.mostrar(capa, l)
 	await _cuadros(2)
 	_check(Voces.ultima.contains("/hacienda/preocupado_"), "un aviso de Hacienda preocupada suena preocupado: %s" % Voces.ultima)
+	Voces.reiniciar(_catalogo())
+	var dl2 := DialogoPersonaje.abrir(capa, [{"quien": "Mónica Baeza Urrutia", "id": "baeza", "cargo": "Moderadora", "texto": "Bienvenidos."}])
+	await _cuadros(2)
+	_check(Voces.ultima.contains("/baeza/"), "la moderadora del debate habla con su propia voz: %s" % Voces.ultima)
+	dl2.cerrar()
+	Voces.reiniciar(_catalogo())
+	var capa2 := Control.new()  # otra capa: en la primera el aviso de Hacienda sigue a la vista y este quedaría en cola
+	capa2.size = Vector2(390, 844)
+	root.add_child(capa2)
+	AvisoPersonaje.mostrar(capa2, CabeceraPersonaje.linea_aviso({"quien": "Rebeca Toledo Navarrete", "texto": "Nos vamos a movilizar.",
+		"grupo": "sindicatos", "personaje": "toledo", "emocion": "molesto"}))
+	await _cuadros(2)
+	_check(Voces.ultima.contains("/toledo/molesto_"), "la reacción de la dirigenta sindical suena con su voz: %s" % Voces.ultima)
 	AvisoPersonaje.en_pruebas = false
 	capa.queue_free()
+	capa2.queue_free()
 	Voces.reiniciar()
 	var aj := PantallaAjustes.new()
 	root.add_child(aj)

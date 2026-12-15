@@ -77,9 +77,10 @@ static func crear(pj: Dictionary, linea: String, emocion: String = "preocupado")
 	return fila
 
 
-## Línea para AvisoPersonaje con la reacción del personaje (MotorTurno.mod.agendas.reaccion); {} si no hay.
+## Línea para AvisoPersonaje con la reacción del personaje (MotorTurno.mod.agendas.reaccion); {} si no hay. «voz» es su id.
 static func linea_aviso(re: Dictionary) -> Dictionary:
 	if re.is_empty() or String(re.get("texto", "")) == "":
 		return {}
 	return {"quien": re["quien"], "rol": rol_de(String(re.get("grupo", ""))), "cargo": re.get("cargo", ""), "texto": re["texto"],
-			"emocion": re.get("emocion", "neutral"), "retrato": re.get("retrato", {}), "grupo": re.get("grupo", "")}
+			"emocion": re.get("emocion", "neutral"), "retrato": re.get("retrato", {}), "grupo": re.get("grupo", ""),
+			"voz": String(re.get("personaje", ""))}  # su voz propia (Voces.PERSONAJES) o silencio, nunca la del rol del grupo
