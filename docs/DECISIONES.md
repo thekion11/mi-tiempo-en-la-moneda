@@ -1500,3 +1500,9 @@ pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de 
   con la ruta GDScript** (necesitaría las plantillas web con soporte de extensiones, distintas de las que se suben a itch.io); el preset
   «Web» excluye `nativo/*` y su exportación queda igual que antes.
 - **Patrón para portar los demás módulos en paralelo:** `docs/NATIVO.md`.
+- **Tercer núcleo: eventos de la semana** (rama `r10-eventos`, `NucleoEventos`): avance y elección de las agendas del elenco, cuentas del
+  cupo compartido (fichas, silencio, probabilidad y orden de las fuentes), eventos programados de la semana y vencimiento de lo pendiente.
+  El sorteo con el RNG de la partida, `aplicar_evento` y las llamadas a otros módulos quedan en GDScript. Resultado idéntico
+  (`tests/test_nativo.gd` compara además agendas, cupo, eventos ocurridos, pendientes y decisiones byte a byte cada semana; falla si se altera
+  una cifra en 1e-12 o el desempate de las agendas). −2,5 % de instrucciones por semana (8,98 M → 8,75 M); la ruta GDScript no cambia. Lo que
+  queda del paso de eventos es de otros módulos o de leer el estado: detalle y propuestas en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.

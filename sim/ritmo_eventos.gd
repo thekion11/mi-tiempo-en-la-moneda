@@ -52,6 +52,12 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 	var s := st()
 	_m.mod.agendas.avanzar()
 	_m.mod.voz.vencer()
+	if (_nat if _nat_visto else _nativo(c)) != null:  # = las cuentas de abajo, en C++: -1 no se abre, -2 se abre sin sortear y, si no, se sortea con esa probabilidad
+		var pn: float = _nat.cupo(s, ocurridos, urgentes, _m.eventos.semana_abs())
+		if pn == -1.0 or (pn >= 0.0 and _m.rng.randf() >= pn):
+			var nada: Array[Dictionary] = []
+			return nada
+		return _abrir_cupo(c, s, ocurridos, grupo, _nat.orden(s["n"]))
 	var f := minf(float(c["fichas_tope"]), float(s["f"]) + float(c["fichas_semana"])) - float(pantallas(urgentes))
 	s["f"] = maxf(float(c["fichas_piso"]), f)
 	var res: Array[Dictionary] = []
@@ -67,14 +73,34 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 		var p := minf(float(cfg_d["prob_max"]), float(c["prob_semana"]) + float(cfg_d["ajuste_silencio"]) * float(maxi(0, silencio - int(cfg_d["silencio_libre"]))))
 		if _m.rng.randf() >= p:
 			return res
+	return _abrir_cupo(c, s, ocurridos, grupo, _orden(c, s["n"]))
+
+
+func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictionary, orden: Array) -> Array[Dictionary]:
+	## Con el cupo abierto: la primera fuente, en `orden`, que trae algo.
 	var n: Dictionary = s["n"]
-	for fuente in _orden(c, n):
+	for fuente in orden:
 		var evs := _abrir(String(fuente), ocurridos, grupo)
 		if not evs.is_empty():
 			n[fuente] = int(n.get(fuente, 0)) + 1
 			s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(evs)))
 			return evs
+	var res: Array[Dictionary] = []
 	return res
+
+
+var _nat: Object = null  # NucleoEventos configurado para el cupo, o null: ruta GDScript
+var _nat_visto := false
+
+
+func _nativo(c: Dictionary) -> Object:
+	if not _nat_visto:
+		_nat_visto = true
+		var _m: MotorTurno = _ref.get_ref()
+		_nat = _m.eventos.nativo()
+		if _nat != null and not bool(_nat.configurar_ritmo(c, _m.catalogo_leyes["director_eventos"])):
+			_nat = null  # datos que la ruta nativa no conoce: sigue la de GDScript
+	return _nat
 
 
 func _orden(c: Dictionary, n: Dictionary) -> Array:

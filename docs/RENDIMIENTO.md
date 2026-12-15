@@ -20,6 +20,7 @@ plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 | Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
 | Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
 | Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
+| Eventos de la semana por semana (`eventos.procesar_semana()`, editor, instrumentado; tercer núcleo `NucleoEventos`, rama `r10-eventos`) | ~336–357 µs | ~292–312 µs | −12 % |
 
 Desglose de la ruta nativa de la prensa (editor, µs por semana): preparación en GDScript (relación con cada periodista, partido) 13,
 `NucleoPrensa.amanecer` en C++ 61, resta de aprobación de la prensa hostil (`fx.sumar_ind`, GDScript) 7, encuestas en C++ 27. En C++, leer un
@@ -36,6 +37,45 @@ el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué port
 
 Para medir con y sin la extensión: `SIM_SIN_NATIVO=1 godot --headless --path . -s tests/test_rendimiento.gd` (sin) y la misma orden sin
 la variable (con; requiere `bash tools/nativo/compilar.sh linux template_debug`).
+
+### Eventos de la semana en C++ (rama `r10-eventos`, 15-dic-2026, `NucleoEventos`)
+
+Medido antes de portar (copia del árbol con `Time.get_ticks_usec()` alrededor de cada parte de `MotorEventos.procesar_semana`, 12 partidas
+reproducidas, 2.405 semanas, µs por semana con la instrumentación incluida; el total del paso era ~330–350):
+
+| Parte del paso de eventos | µs/semana | Dónde está el costo |
+|---|---|---|
+| Cupo compartido (`RitmoEventos.cupo`) | ~100 | avance de las 86 agendas del elenco ~44 (de eso, el mapa de relaciones ~9: `estado.decisiones.hash()`), apertura del cupo ~38 (casi todo `aplicar_evento`), cuentas del cupo ~11 |
+| `aplicar_evento` (0,8 por semana) | ~55 | `mazo.incorporar` ~17 y `mazo.por_hecho` ~14 (módulo de cartas), votación ~5, historial del director ~5 |
+| Debates (`debate.eventos_semana`) y cadena nacional (`cadena.eventos_semana`) | ~31 + ~31 | lectores del registro (otros módulos) |
+| Consecuencias pendientes | ~24 | `fx.aplicar_efecto` al vencer (0,6 por semana); el recorrido para ver si vence algo, ~3 |
+| Cumbres, elecciones vecinas, Ley de Presupuestos, informe económico | ~17 + 11 + 9 + 7 | otros módulos |
+| Índice del catálogo (`_indice`, ~2 ms una vez por motor) y tablas de las agendas (~0,6 ms) | ~10 + ~4 | se arman al crear la partida; en la reproducción se reparten entre sus semanas |
+| Recorrido de los ~114 eventos programados para ver cuáles caen en la semana | ~7 | |
+
+Portado a C++ (`nativo/src/nucleo_eventos.*`), con el resultado idéntico: el avance semanal de las agendas, la elección de la agenda más
+madura cuando se abre el cupo, las cuentas del cupo (fichas, silencio, probabilidad y orden de las fuentes), el recorrido de los
+programados y el de lo pendiente. El sorteo con el RNG de la partida, `aplicar_evento` y las llamadas a otros módulos siguen en GDScript.
+
+| Medición (este equipo) | Antes (`r10-cpp`) | Después (`r10-eventos`) | Cambio |
+|---|---|---|---|
+| Instrucciones, 3 partidas (524 semanas), con la extensión | 4,704 G | 4,585–4,592 G | **−2,4 a −2,5 %** |
+| Instrucciones por semana, con la extensión | 8,98 M | 8,75–8,76 M | −0,22 M |
+| Lo mismo por la ruta GDScript (`SIM_SIN_NATIVO=1`; no debe cambiar) | 5,205–5,211 G | 5,213–5,220 G | +0,1 % (ruido de ±0,1 % entre corridas) |
+| Paso de eventos por semana (instrumentado, 3 corridas alternadas) | ~344 µs (GDScript) | ~302 µs (C++) | −12 % |
+| Avance de las agendas por semana (dentro del anterior) | ~46 µs | ~37 µs | (≈ 4 µs son el `hash()` de las decisiones, que sigue) |
+| Reproducir 12 partidas, mejor de 3, alternando (equipo cargado por otros 3 agentes) | 2,47 y 2,40 ms/sem | 2,37 y 2,15 ms/sem | −4 a −10 % (no concluyente) |
+
+**Por qué no rinde más:** en godot-cpp leer un `Dictionary` con clave de texto cuesta casi lo mismo que en GDScript (la primera versión del
+avance de las agendas, con las mismas lecturas que GDScript, tardaba ~20 µs en C++ contra ~17 en GDScript). Solo rindió **dejar de leer**:
+el avance de cada agenda se guarda en C++ (un espejo que se vuelve a leer cuando cambia el diccionario o cuando `disparar`/`empujar`
+escriben), los indicadores que comparten los tipos de agenda se leen una vez por semana y la relación con cada personaje se vuelve a leer
+solo cuando sube `RelacionesActores.version`. El resto del costo del paso está en lo que hacen los demás módulos (`aplicar_evento`, debates,
+cadena, cumbres, consecuencias) y en leer el estado, que vive en diccionarios de GDScript. Ver la propuesta de diseño en `docs/NATIVO.md ›
+Próximos candidatos` (líneas de los eventos).
+
+`test_rendimiento` en este equipo, mientras otros agentes compilaban: base 2,04 y 2,25 ms; con los eventos en C++ 2,36 y 2,14 ms. Con
+esa carga la variación entre corridas (±10 %) es mayor que lo que ahorra el puerto (~2,5 % de instrucciones): para comparar vale callgrind.
 
 ## Resultado (15-dic-2026, ronda 9, rama `r9-pF`)
 

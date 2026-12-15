@@ -147,6 +147,7 @@ func _tablas(cfg: Dictionary) -> void:
 	if is_same(_t_cfg, cfg) and _t_af.size() == _agendas.size():
 		return
 	_t_cfg = cfg
+	_nat_ag = 0  # la ruta nativa se vuelve a configurar con las tablas nuevas
 	var fa: Dictionary = cfg["factor_ambicion"]
 	var fl: Dictionary = cfg["factor_lealtad"]
 	var tipos := {}
@@ -207,6 +208,11 @@ func _avanzar(st: Dictionary) -> void:
 	_tablas(cfg)
 	var e := _m.estado
 	var pm: Dictionary = st["p"]
+	if _nat_ag == 1 or (_nat_ag == 0 and _nativo(_m, cfg) != null):  # = lo de abajo, en C++ (la lista de vivas vive allá)
+		var rearmar := not is_same(_vivas_de, pm)
+		_vivas_de = pm
+		_m.eventos.nat.avanzar(pm, e.eventos_ocurridos, e.indicadores, e.semilla, rearmar, _m.eventos.rel, _m.economia)
+		return
 	var tope := int(cfg["tope_avance"])
 	if not is_same(_vivas_de, pm):
 		_vivas_de = pm
@@ -266,6 +272,22 @@ func _avanzar(st: Dictionary) -> void:
 			if int(pm.get(_t_ev[i], -1)) < tope:
 				quedan.append(i)
 		_vivas = quedan
+
+
+var _nat_ag := 0  # NucleoEventos con las tablas de las agendas: 0 sin configurar, 1 listo, -1 ruta GDScript
+
+
+func _nativo(_m: MotorTurno, cfg: Dictionary) -> Object:
+	if _nat_ag == 0:
+		var pids := PackedStringArray()
+		for a in _agendas:
+			pids.append(String(a["pid"]))
+		var t := {"ev": _t_ev, "af": _t_af, "tipo": _t_tipo, "rel": _t_rel, "pid": pids, "emp": _t_emp, "c_desde": _c_desde, "c_eco": _c_eco,
+				"c_clave": _c_clave, "c_bajo": _c_bajo, "c_alto": _c_alto, "c_mult": _c_mult, "crece": _t_crece}
+		_nat_ag = 1 if _m.eventos.nativo() != null and bool(_m.eventos.nat.configurar_agendas(t, cfg)) else -1
+		if _nat_ag == 1:
+			_vivas_de = null  # la lista de vivas de C++ empieza vacía: se rearma en la primera llamada
+	return _m.eventos.nat if _nat_ag == 1 else null
 
 
 func _cupo(st: Dictionary, ahora: int, clave: String) -> bool:
@@ -328,7 +350,11 @@ func disparar(ocurridos: Array, empuje := false) -> Array[Dictionary]:
 	var veces: Dictionary = st.get("n", {})
 	var oc := _m.estado.eventos_ocurridos
 	var pre := -1  # prefijo «semilla:semana:» del desempate (FNV-1a en GDScript recorre cada byte)
-	for i in range(_t_ev.size()):
+	var por_nat := _nat_ag == 1 and is_same(_vivas_de, pm)
+	if por_nat:  # = el recorrido de abajo, en C++ (con el avance que guarda avanzar)
+		var k: int = _m.eventos.nat.elegir_agenda(pm, oc, veces, _m.estado.semilla, ahora, empuje, umbral, int(cfg["separacion_personaje"]))
+		mejor = _t_ev[k] if k >= 0 else ""
+	for i in range(0 if por_nat else _t_ev.size()):
 		var id := _t_ev[i]
 		var p := int(pm.get(id, 0))
 		if p < umbral or p < mejor_p or oc.has(id) or _t_emp[i] != int(empuje):
@@ -389,6 +415,8 @@ func empujar(pid: String, tipo: String, puntos: int) -> bool:
 			if actual == null:  # el mismo punto de partida que en _avanzar
 				actual = Huella.fnv32("%d:agenda:%s" % [e.semilla, id]) % (int(_cfg()["avance_inicial_max"]) + 1)
 			pm[id] = mini(int(_cfg()["tope_avance"]), int(actual) + puntos)
+			if _nat_ag == 1 and float(_cfg()["tipos"][tipo].get("avance", 0)) != 0.0:
+				_vivas_de = null  # C++ guarda el avance de las agendas que avanzan solas: se vuelve a leer
 			return true
 	return false
 

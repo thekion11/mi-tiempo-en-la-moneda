@@ -21,6 +21,7 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas, tendencia e indicadores iguales byte a byte cada semana |
 | `tools/nativo/obtener_godot_cpp.sh` | Descarga godot-cpp fijado por etiqueta **y** commit |
 | `tools/nativo/compilar.sh` | Compila y deja la biblioteca en `nativo/bin/` (donde la busca Godot) |
+| `nativo/src/nucleo_eventos.*` | Clase `NucleoEventos`: eventos de la semana (avance y elección de las agendas del elenco, cuentas del cupo compartido, programados y pendientes); tercer núcleo |
 
 ### Cuándo se usa la ruta nativa
 
@@ -131,6 +132,18 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |
 | Cartas jugadas (`motor_cartas.gd`, `motor_mazo.gd`) | ~300 | El más caro, pero toca efectos, economía, ministros y la mano: requiere portar el modelo de efectos completo |
 | Eventos de la semana (`motor_eventos.procesar_semana`) | ~240 | Es un orquestador de ~15 módulos: se porta módulo por módulo, no como una pieza |
+
+**Eventos de la semana, hecho en parte (`NucleoEventos`, rama `r10-eventos`):** se portó el cálculo propio del paso (agendas del elenco,
+cupo compartido, programados y pendientes): −0,22 M instrucciones por semana (−2,5 %). Lo que queda del paso (~240 µs sin instrumentar) es
+de otros módulos o de leer el estado: `aplicar_evento` llama a `mazo.incorporar` y `mazo.por_hecho` (~31 µs por semana, módulo de cartas),
+debates y cadena nacional (~30 µs cada uno, lectores del registro), cumbres (~17), consecuencias pendientes (`fx.aplicar_efecto`, ~22) y el
+índice del catálogo (~2 ms por motor). Lección para los demás puertos: en godot-cpp un `Dictionary` con clave de texto cuesta lo mismo que
+en GDScript; solo rinde **no leerlo** (espejos en C++ que se invalidan por identidad del diccionario o por un contador de versión).
+Propuestas de diseño (cambian el código, no el resultado): (1) un contador de versión en `EstadoSimulacion` para `decisiones` y
+`eventos_ocurridos` (escritos solo por métodos del estado), con el que `RelacionesActores` dejaría de hacer `decisiones.hash()` 3–4 veces
+por semana (~15 µs) y las agendas dejarían de preguntar `eventos_ocurridos.has` por cada una; (2) el avance de las agendas y el cupo
+guardados en C++ y copiados a `estado.extra` solo al guardar o tomar la instantánea; (3) el índice del catálogo compartido entre motores
+de la misma partida de datos (hoy cada reproducción lo arma de nuevo).
 
 ## Por qué portar un módulo no basta para llegar a 1 ms
 
