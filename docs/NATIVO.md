@@ -16,6 +16,8 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `nativo/src/aritmetica.h` | `clampf`, `minf`, `absf`, `snappedf`, `posmod` y FNV-1a idénticos a los de GDScript / `sim/huella.gd` |
 | `nativo/src/nucleo_prensa.*` | Clase `NucleoPrensa`: prensa y encuestas (primer núcleo portado) |
 | `nativo/src/nucleo_tendencia.*` | Clase `NucleoTendencia`: tendencia del día de las redes (segundo núcleo, mismo patrón) |
+| `nativo/src/nucleo_economia.*` | Clase `NucleoEconomia`: paso semanal de los indicadores económicos (`MotorEconomia.amanecer`) |
+| `nativo/src/nucleo_exterior.*` | Clase `NucleoExterior`: tensiones con los vecinos (recorrido de `MotorExterior.amanecer`) |
 | `nativo/nucleo.gdextension.plantilla` | Se copia a `nativo/nucleo.gdextension` solo cuando se compila alguna biblioteca |
 | `sim/nativo.gd` | `Nativo.disponible(clase)` / `Nativo.crear(clase)`: se decide una vez por proceso |
 | `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas, tendencia e indicadores iguales byte a byte cada semana |
@@ -62,7 +64,7 @@ llenaría el historial y arriesgaría un binario desfasado (por eso además se e
 
 | Plataforma | Binario | Dónde se compila | Notas |
 |---|---|---|---|
-| Linux x86_64 | `template_debug`, `template_release` | `ci.yml › nativo` (debug) y en local | El trabajo «nativo» corre `test_nativo`, oro, determinismo e instantánea con la extensión |
+| Linux x86_64 | `template_debug`, `template_release` | `ci.yml › nativo` (debug) y en local | El trabajo «nativo» corre `test_nativo`, oro, determinismo, instantánea y `test_rendimiento` (bloqueante) con la extensión |
 | Windows x86_64 | `template_release` (MSVC) | `windows.yml` | La DLL va al lado del `.exe`, en el instalador (`presidente.iss`) y en el portable. Verificada aquí con MinGW |
 | Android arm64 | `template_debug`, `template_release` (NDK 28.1) | `android.yml` | Va dentro del APK (`lib/arm64-v8a`) |
 | Web | — (ruta GDScript) | — | Ver abajo |
@@ -131,6 +133,10 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |
 | Cartas jugadas (`motor_cartas.gd`, `motor_mazo.gd`) | ~300 | El más caro, pero toca efectos, economía, ministros y la mano: requiere portar el modelo de efectos completo |
 | Eventos de la semana (`motor_eventos.procesar_semana`) | ~240 | Es un orquestador de ~15 módulos: se porta módulo por módulo, no como una pieza |
+| ~~Economía~~ (`MotorEconomia.amanecer`) | ~45 → ~23 | **Hecho** (`NucleoEconomia`): usa el `RandomNumberGenerator` de Godot desde C++ (mismos números) |
+| ~~Tensiones con los vecinos~~ (`MotorExterior.amanecer`) | ~46 → ~30 | **Hecho** (`NucleoExterior`): la caché del líder de cada vecino se arma en GDScript y se pasa |
+| Índice del registro (`IndiceRegistro.al_dia`) | ~15 | Lo paga el primer lector de cada semana (debate, cadena, crisis de gabinete, jefes de instituciones, voces): portarlo antes que a sus lectores |
+| Empresas del Estado (`MotorEmpresas.amanecer`) | ~50 | Repartido en `EmpresasPartes`, la curva, el rendimiento y `EmpresasPropiedad`: portar el grupo, no una función |
 
 ## Por qué portar un módulo no basta para llegar a 1 ms
 
@@ -139,3 +145,12 @@ Como el estado vive en diccionarios con claves de texto, el código nativo que l
 diccionarios C++ rinde ~2 a 3 veces GDScript, no 10. Para bajar de 2 a menos de 1 ms habría que portar la mayor parte de `sim/` y, sobre
 todo, guardar el estado caliente (indicadores, regiones, mano, personajes) en estructuras nativas que se sincronicen con `estado.extra`
 solo al guardar. Es un trabajo de varias rondas; esta deja la base, el patrón y la prueba de equivalencia listos.
+
+### Un cruce por llamada no rinde: medición con `Regiones` (agente «leyes», 15-dic-2026)
+
+Se probó portar los recorridos de `Regiones.aplicar_delta` y `Regiones.revertir` (16 regiones, ~11 llamadas por semana: cada cambio de
+aprobación). Resultado idéntico, pero **más lento**: ~50 → ~65 µs por semana. Cada cruce desde GDScript a un método nativo con 9 argumentos
+(`Object.call` sin tipo, conversión de cada argumento, copia al escribir del `PackedFloat64Array` y el `Array` de vuelta) cuesta más que el
+recorrido de 16 regiones en GDScript (~3 µs). Se descartó. Regla: **portar pasos semanales con un solo cruce**, no funciones auxiliares muy
+llamadas; para estas, la única salida es que sus llamadores también sean nativos (p. ej. `MotorEfectos` completo con la aprobación regional
+guardada en C++), o sea, el estado caliente nativo que describe la sección anterior.
