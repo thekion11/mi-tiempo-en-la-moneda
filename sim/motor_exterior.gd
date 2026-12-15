@@ -53,27 +53,35 @@ func st() -> Dictionary:
 	return _m.estado.extra["exterior"]
 
 
-var _lc: Dictionary = {}  # iso -> clave del líder, válida para el día de _lc_dia (caché: no es estado)
-var _lc_dia := -1
+var _lc: Dictionary = {}  # iso -> [[día de su elección, «afin»/«distante»], …] en el orden de los datos (caché: no es estado)
+var _lc_de: Variant = null  # catálogo de leyes y semilla con que se armó _lc
+var _lc_sd := 0
 
 
 func lider_clave(iso: String) -> String:
 	## «actual», o «afin»/«distante» si ya votó la elección que cambia al líder (resultado ficticio de EleccionesVecinas).
+	## El día de cada elección y su resultado solo dependen de los datos y de la semilla: se arman una vez por vecino y cada consulta
+	## solo compara con el día de hoy (la última elección ya votada manda, como al recorrer la lista).
 	var _m: MotorTurno = _ref.get_ref()
 	var vc := _m.mod.vecinas
-	var hoy := vc._hoy()  # cambia el día: se recalcula
-	if hoy != _lc_dia:
-		_lc_dia = hoy
+	if not is_same(_lc_de, _m.catalogo_leyes) or _lc_sd != _m.estado.semilla:
+		_lc_de = _m.catalogo_leyes
+		_lc_sd = _m.estado.semilla
 		_lc = {}
-	var k: Variant = _lc.get(iso)
-	if k != null:
-		return k
+	var tab: Variant = _lc.get(iso)
+	if tab == null:
+		tab = []
+		var id := String(cfg()["vecinos"].get(iso, _NADA).get("eleccion", ""))
+		for el in _m.catalogo_leyes["elecciones_vecinas"]["lista"] if id != "" else []:
+			if String(el["id"]) == id:
+				tab.append([vc._dia(el), "afin" if vc.afin(el) else "distante"])
+		_lc[iso] = tab
 	var res := "actual"
-	var id := String(cfg()["vecinos"].get(iso, _NADA).get("eleccion", ""))
-	for el in _m.catalogo_leyes["elecciones_vecinas"]["lista"] if id != "" else []:
-		if String(el["id"]) == id and vc._dia(el) < hoy:
-			res = "afin" if vc.afin(el) else "distante"
-	_lc[iso] = res
+	if not (tab as Array).is_empty():
+		var hoy := vc._hoy()
+		for x in tab:
+			if int(x[0]) < hoy:
+				res = x[1]
 	return res
 
 

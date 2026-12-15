@@ -50,6 +50,7 @@ var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15
 var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
 func _init(p_motor: MotorTurno) -> void:

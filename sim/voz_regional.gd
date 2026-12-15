@@ -321,9 +321,10 @@ func _pase(ahora: int) -> void:
 	if desde > reg.size():
 		desde = 0  # gobierno nuevo: el registro empezó de nuevo
 	var gira := String(c["gira_carta"])
-	for k in range(desde, reg.size()):
-		var a: Dictionary = reg[k]
-		if a["tipo"] != "carta" or a["etapa"] != "gobierno":
+	var pc := _m.mod.reg_idx.posiciones(reg, "carta")  # solo las cartas nuevas, en orden (IndiceRegistro)
+	for k in range(IndiceRegistro.desde_pos(pc, desde), pc.size()):
+		var a: Dictionary = reg[pc[k]]
+		if a["etapa"] != "gobierno":
 			continue
 		var cid := String(a["detalle"]["id"])
 		var i: int = idx.get(a["detalle"].get("region", ""), -1)

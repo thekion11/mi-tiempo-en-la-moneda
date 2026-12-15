@@ -315,9 +315,10 @@ func _presentada(_m: MotorTurno, st: Dictionary) -> String:
 		desde = 0
 	st["cur"] = reg.size()
 	var res := ""
-	for i in range(desde, reg.size()):
-		var a: Dictionary = reg[i]
-		if String(a["tipo"]) != "presentar" or String(a["etapa"]) != "gobierno":
+	var pos := _m.mod.reg_idx.posiciones(reg, "presentar")  # solo los proyectos presentados nuevos, en orden (IndiceRegistro)
+	for j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+		var a: Dictionary = reg[pos[j]]
+		if String(a["etapa"]) != "gobierno":
 			continue
 		for pr in _m.estado.promesas_pendientes():
 			if String(pr["carta_id"]) == String(a["detalle"].get("id", "")):

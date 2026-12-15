@@ -66,6 +66,7 @@ func _init() -> void:
 			turnos_ms.append(ms / float(turnos + 8))
 			cargas_ms.append(ms_snap)
 			repro_ms.append(ms)
+	_check(Datos.huella(datos) == huella_datos, "reproducir no cambia los datos: el motor de un guardado reproducido comparte las leyes sin copiarlas (Partida.leyes_motor)")
 	_check(turnos_ms.size() >= 6, "al menos 6 de las %d partidas llegan a 150 turnos (%d)" % [PARTIDAS, turnos_ms.size()])
 	var t_media := 0.0
 	var c_media := 0.0

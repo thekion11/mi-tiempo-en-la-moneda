@@ -226,12 +226,17 @@ func _leer_golpes(_m: MotorTurno, st: Dictionary, sem: int, d: Dictionary) -> vo
 		_golpes = {}
 		for g in d["golpes"]:
 			_golpes[String(g)] = true
-	for i in range(desde, reg.size()):
-		var x: Dictionary = reg[i]
-		var t := String(x["tipo"])
-		if _golpes.has(t) or (t == "personaje_arco" and String(x["detalle"].get("fase", "")) == "abre" \
-				and (d["arcos"] as Array).has(String(x["detalle"].get("arco", "")))):
+	var idx := _m.mod.reg_idx.al_dia(reg)  # solo las acciones de los tipos que cuentan (IndiceRegistro); todas suman la misma semana: el orden no importa
+	for t in _golpes:
+		var pos := idx.de(String(t))
+		for _j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			golpes.append(sem)
+	if not _golpes.has("personaje_arco"):
+		var pa := idx.de("personaje_arco")
+		for j in range(IndiceRegistro.desde_pos(pa, desde), pa.size()):
+			var x: Dictionary = reg[pa[j]]
+			if String(x["detalle"].get("fase", "")) == "abre" and (d["arcos"] as Array).has(String(x["detalle"].get("arco", ""))):
+				golpes.append(sem)
 	var ventana := int(d["golpes_ventana_semanas"])
 	while not golpes.is_empty() and sem - int(golpes[0]) > ventana:
 		golpes.pop_front()
