@@ -1521,3 +1521,9 @@ Mismo encargo del dueño que §R10-CPP («Reescribir en C++», 15-dic-2026; «al
 - **No se portó (y por qué):** el resto de jugar una carta es una cadena de lecturas de diccionarios del estado repartida en módulos de
   otros dueños (relación con los actores, titular del gabinete, registro de acciones, economía, coalición); en C++ cada una de esas
   lecturas cuesta casi lo mismo que en GDScript. Propuesta de diseño en `docs/NATIVO.md › Próximos candidatos`.
+- **Tercer núcleo: eventos de la semana** (rama `r10-eventos`, `NucleoEventos`): avance y elección de las agendas del elenco, cuentas del
+  cupo compartido (fichas, silencio, probabilidad y orden de las fuentes), eventos programados de la semana y vencimiento de lo pendiente.
+  El sorteo con el RNG de la partida, `aplicar_evento` y las llamadas a otros módulos quedan en GDScript. Resultado idéntico
+  (`tests/test_nativo.gd` compara además agendas, cupo, eventos ocurridos, pendientes y decisiones byte a byte cada semana; falla si se altera
+  una cifra en 1e-12 o el desempate de las agendas). −2,5 % de instrucciones por semana (8,98 M → 8,75 M); la ruta GDScript no cambia. Lo que
+  queda del paso de eventos es de otros módulos o de leer el estado: detalle y propuestas en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.

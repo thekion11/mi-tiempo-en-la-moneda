@@ -107,13 +107,14 @@ func procesar_semana() -> Array[Dictionary]:
 	_indice()
 	var grupo: Dictionary = _por_etapa.get(_m.estado.etapa, {})
 	var dias: PackedInt32Array = grupo.get("dias", PackedInt32Array())
-	for i in range(dias.size()):
-		if dias[i] < dia_inicio or dias[i] > dia_fin:
-			continue
-		var evt: Dictionary = grupo["prog"][i]
-		if _m.estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
-			continue  # los hitos con fecha real ocurren una sola vez (primer periodo)
-		ocurridos.append(aplicar_evento(evt))
+	if nat != null:  # ruta nativa (docs/NATIVO.md; _cumplir_pendientes ya llamó a nativo()): las posiciones con día en la semana, en orden
+		for i in nat.en_rango(dias, dia_inicio, dia_fin):
+			_programado(grupo["prog"][i], ocurridos)
+	else:
+		for i in range(dias.size()):
+			if dias[i] < dia_inicio or dias[i] > dia_fin:
+				continue
+			_programado(grupo["prog"][i], ocurridos)
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
 	if not inf.is_empty(): ocurridos.append(inf)
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
@@ -138,6 +139,22 @@ func procesar_semana() -> Array[Dictionary]:
 	return ocurridos
 
 
+func _programado(evt: Dictionary, ocurridos: Array[Dictionary]) -> void:
+	if (_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
+		return  # los hitos con fecha real ocurren una sola vez (primer periodo)
+	ocurridos.append(aplicar_evento(evt))
+
+
+var nat: Object = null  # NucleoEventos (C++, sim/nativo.gd) o null: ruta GDScript; lo comparten RitmoEventos y AgendasElenco
+var _nat_visto := false
+
+
+func nativo() -> Object:
+	## NucleoEventos (ruta nativa del paso de eventos, docs/NATIVO.md) o null; se decide una vez por motor.
+	if not _nat_visto: _nat_visto = true; nat = Nativo.crear("NucleoEventos")
+	return nat
+
+
 func _cumple_requisitos(evt: Dictionary) -> bool:
 	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`) o una relación mínima/máxima con un actor.
 	var rq: Variant = evt.get("requiere", null)
@@ -160,8 +177,11 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	var res: Array[Dictionary] = []
 	var ahora := semana_abs()
 	var vence := false  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
-	for p in _m.estado.pendientes:
-		if int(p["semana"]) <= ahora: vence = true; break
+	if (nat if _nat_visto else nativo()) != null:
+		vence = nat.vence(_m.estado.pendientes, ahora)  # = el recorrido de abajo, en C++
+	else:
+		for p in _m.estado.pendientes:
+			if int(p["semana"]) <= ahora: vence = true; break
 	if not vence: return res
 	var quedan: Array[Dictionary] = []
 	for p in _m.estado.pendientes:

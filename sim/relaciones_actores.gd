@@ -13,6 +13,7 @@ var _vec := PackedInt32Array()  # decisión de cada evento con actor con que se 
 var _mapa: Dictionary = {}  # actor -> relación
 var _lista: Array[Dictionary] = []  # lista compartida (solo lectura)
 var _base: float = 0.0
+var version := 0  ## sube cada vez que cambian el mapa y la base (la ruta nativa de las agendas guarda la relación de cada una hasta entonces)
 
 
 func _init(p_eventos: MotorEventos) -> void:
@@ -49,6 +50,7 @@ func memo() -> Array[Dictionary]:
 			_hay = true
 			_vec = v
 			_mapa.clear()
+			version += 1
 			_lista = _lista_de(ev, v)
 			_base = float(_m.catalogo_leyes["actores"]["base"])
 			for a in _lista:
