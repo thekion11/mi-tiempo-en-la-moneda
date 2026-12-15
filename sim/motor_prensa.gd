@@ -74,7 +74,7 @@ func relacion(personaje: String) -> float:
 	return _m.mod.profundidad.relacion(personaje)
 
 
-var _af: Dictionary = {}  # medio -> afinidad ideológica con tu partido (caché; no es estado)
+var _af: Dictionary = {}  # medio -> sesgo + peso × afinidad ideológica con tu partido (caché; no es estado)
 var _rel := 0.0  # relación con el periodista leída en la última postura()
 var _rels: Dictionary = {}  # medio -> relación con su periodista en la edición recién armada (la usa _influir)
 var _af_de: Variant = null
@@ -87,11 +87,12 @@ func postura(md: Dictionary) -> float:
 	if not is_same(_af_de, _m.estado.partido):  # la afinidad solo cambia con el partido: se calcula una vez por medio
 		_af_de = _m.estado.partido
 		_af = {}
-	var af: Variant = _af.get(md["id"])
-	if af == null:
-		af = FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
-		_af[md["id"]] = af
-	var p := float(md["sesgo"]) + float(c["peso_afinidad"]) * (float(af) * 2.0 - 1.0)
+	var pv: Variant = _af.get(md["id"])  # sesgo + afinidad del medio (solo cambian con el partido)
+	if pv == null:
+		var af := FichasPersonajes.afinidad({"eco": md["eco"], "inst": md["inst"]}, _m.estado.partido, float(_m.catalogo_leyes["gabinete"]["identidad"]["distancia_max"]))
+		pv = float(md["sesgo"]) + float(c["peso_afinidad"]) * (af * 2.0 - 1.0)
+		_af[md["id"]] = pv
+	var p: float = pv
 	var per := String(md.get("personaje", ""))
 	_rel = float(c["relacion_neutra"])
 	if per != "":
