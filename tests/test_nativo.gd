@@ -92,7 +92,8 @@ func _init() -> void:
 		_check(malos == 0, "snappedf de C++ = snappedf de GDScript (%d diferencias)" % malos)
 		var textos := ["", "a", "123:termometro:encuesta", "ñandú – «prensa»", "%d:%d:columna" % [-5, 42]]
 		for t in textos:
-			_check(int(np.fnv32_mas(2166136261, t)) == Huella.fnv32(t), "fnv32 de C++ = Huella.fnv32 para «%s»" % t)
+			_check(int(np.fnv32_mas(2166136261, t)) == Huella.fnv32_gd(2166136261, t), "fnv32 de C++ = Huella.fnv32 (GDScript) para «%s»" % t)
+			_check(Huella.fnv32(t) == Huella.fnv32_gd(2166136261, t), "Huella.fnv32 (con la extensión) = la de GDScript para «%s»" % t)
 	_probar_mazo(datos, hay)  # mazo y mano (NucleoMazo, ronda 10 «cartas»)
 	if hay:
 		_eventos_nativo()

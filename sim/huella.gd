@@ -43,9 +43,24 @@ static func fnv32(texto: String) -> int:
 
 static func fnv32_mas(h: int, texto: String) -> int:
 	## Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
+	## Con la extensión nativa, el recorrido byte a byte va en C++ (NucleoPrensa.fnv32_mas, el mismo valor: tests/test_nativo.gd).
+	if not _nf_visto:
+		_nf_visto = true
+		_nf = Nativo.crear("NucleoPrensa")
+	if _nf != null:
+		return _nf.fnv32_mas(h, texto)
+	return fnv32_gd(h, texto)
+
+
+static func fnv32_gd(h: int, texto: String) -> int:
+	## = fnv32_mas en GDScript (la referencia; la única en web o sin binario).
 	for b: int in texto.to_utf8_buffer():
 		h = ((h ^ b) * 16777619) & 0xFFFFFFFF
 	return h
+
+
+static var _nf: Object = null  # NucleoPrensa para el FNV (o null: GDScript)
+static var _nf_visto := false
 
 
 static func mezcla32(x: int) -> int:
