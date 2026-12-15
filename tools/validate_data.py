@@ -21,12 +21,22 @@ def fecha_referencia() -> date:
     return date.fromisoformat(env) if env else date.today()
 
 
+def _sin_claves_repetidas(pares):
+    # Una clave repetida en un objeto JSON se pierde en silencio (gana la última): pasó con personajes_profundidad en leyes.json (14-dic-2026).
+    d = {}
+    for k, v in pares:
+        if k in d:
+            raise ValueError(f"clave repetida en un objeto JSON: {k}")
+        d[k] = v
+    return d
+
+
 def cargar_json(nombre: str):
     ruta = DATA_DIR / nombre
     if not ruta.exists():
         raise FileNotFoundError(f"Archivo faltante: {ruta}")
     with ruta.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+        return json.load(fh, object_pairs_hook=_sin_claves_repetidas)
 
 
 def validar_schema(nombre: str, datos) -> None:
