@@ -219,6 +219,23 @@ func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derra
 		return
 	if not _vigente or estado.get_instance_id() != _e_id:
 		_enlazar(estado)
+	if not _nat_visto:
+		_ver_nativo()
+	if _nat != null:  # = el recorrido de abajo, en C++ (NucleoRegiones, docs/NATIVO.md): mismo resultado
+		_a = _nat.delta(_a, _w, _p, delta, -2 if region == "" else _ids.find(region), derrame, cota_pisos, antes, piso_frenado)
+		var sn := _a[n]
+		_bajo = _a[n + 1] != 0.0
+		piso_frenado = _a[n + 2]
+		_a.resize(n)
+		if _bajo and not antes:  # segunda pasada con los pisos al día, como abajo
+			refrescar_pisos()
+			_a = _nat.pisos(_a, _w, _p, delta < 0.0, piso_frenado)
+			sn = _a[n]
+			piso_frenado = _a[n + 1]
+			_a.resize(n)
+		_sucio = true
+		estado.indicadores["aprobacion"] = clampf(sn, 0.0, 100.0)
+		return
 	var t := cota_pisos
 	var abajo := false
 	var s := 0.0
@@ -287,6 +304,25 @@ func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia:
 			_rb_s.append((float(base.get(_ids[i], media_base)) - media_base) * persistencia)  # cada región conserva su carácter
 	var sg := _rb_s
 	var n := _a.size()
+	if not _nat_visto:
+		_ver_nativo()
+	if _nat != null and sg.size() == n and _w.size() == n and _p.size() == n:  # = el recorrido de abajo, en C++ (NucleoRegiones)
+		var r: PackedFloat64Array = _nat.revertir(_a, _w, _p, sg, ancla, tasa, cota_pisos, antes, piso_frenado)
+		var sn := r[n]
+		_bajo = r[n + 1] != 0.0
+		piso_frenado = r[n + 2]
+		r.resize(n)
+		if _bajo and not antes:
+			refrescar_pisos()
+			r = _nat.pisos_revertir(r, _a, _w, _p, piso_frenado)
+			sn = r[n]
+			piso_frenado = r[n + 1]
+			r.resize(n)
+		_a = r
+		_sucio = true
+		if not pesos.is_empty():
+			estado.indicadores["aprobacion"] = clampf(sn, 0.0, 100.0)
+		return
 	var nv := PackedFloat64Array()  # valores nuevos aparte: la segunda pasada necesita los de antes
 	nv.resize(n)
 	var t := cota_pisos
@@ -320,6 +356,15 @@ func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia:
 	_sucio = true
 	if not pesos.is_empty():
 		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
+
+
+var _nat: Object = null  # NucleoRegiones (C++, docs/NATIVO.md) o null: ruta GDScript (se decide una vez por objeto)
+var _nat_visto := false
+
+
+func _ver_nativo() -> void:
+	_nat_visto = true
+	_nat = Nativo.crear("NucleoRegiones")
 
 
 var _rb_h := 0  # caché de revertir: hash y diccionario de la aprobación base, y persistencia, con que se calculó el sesgo de cada región

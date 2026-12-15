@@ -12,7 +12,8 @@
   "bancadas.gd": "0.01: tolerancia del reparto de votos por bancada; 50.0: punto medio de la escala de satisfacción 0..100 (como en motor_coalicion.gd).",
   "coalicion_tension.gd": "1000.0: convierte el hash de la semana en una probabilidad entre 0 y 1 (azar propio).",
   "plebiscito.gd": "0.1: redondeo a un decimal; 1000.0: hash a probabilidad; 50.0: mayoría de los votos válidos; 86400: segundos de un día (fechas del calendario).",
-  "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance"
+  "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance",
+  "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance"
  },
  "aceptadas": {
   "datos.gd": [
@@ -130,7 +131,8 @@
    "10001"
   ],
   "regiones.gd": [
-   "10001"
+   "10001",
+   "-2"
   ],
   "voto_regional.gd": [
    "10001"

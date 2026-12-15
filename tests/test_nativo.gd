@@ -90,14 +90,15 @@ func _init() -> void:
 	quit(1 if _fallos > 0 else 0)
 
 
-# ---------------------------------------------------------------- Mazo y mano (NucleoMazo, sim/mazo_nativo.gd; ronda 10 «cartas»)
+# ---------------------------------------------------------------- Mazo y mano (NucleoMazo) y aprobación regional (NucleoRegiones); ronda 10 «cartas»
 func _foto_mazo(m: MotorTurno) -> PackedByteArray:
 	## Lo que escriben robar, refiltrar_mano y descartar_fin_semana: mano (ids, en orden), mazo, descarte, anotaciones #154 y ejecutadas.
 	var e := m.estado
 	var mano: Array[String] = []
 	for c in e.mano:
 		mano.append(String(c["id"]))
-	return var_to_bytes([mano, e.mazo, e.descarte, e.extra.get("mano_rec"), e.cartas_ejecutadas, e.indicadores])
+	return var_to_bytes([mano, e.mazo, e.descarte, e.extra.get("mano_rec"), e.cartas_ejecutadas, e.indicadores, e.aprobacion_regional,
+			m.regiones.piso_frenado])  # aprobación regional y piso: NucleoRegiones
 
 
 func _partida_mazo(datos: Dictionary, sd: int, gdscript: bool, politica: String) -> Array:
@@ -141,15 +142,15 @@ func _partida_mazo(datos: Dictionary, sd: int, gdscript: bool, politica: String)
 
 
 func _probar_mazo(datos: Dictionary, hay: bool) -> void:
-	_check(Nativo.disponible("NucleoMazo") == hay, "NucleoMazo viene en la misma biblioteca que los otros núcleos")
+	_check(Nativo.disponible("NucleoMazo") == hay and Nativo.disponible("NucleoRegiones") == hay, "NucleoMazo y NucleoRegiones vienen en la misma biblioteca que los otros núcleos")
 	for caso in [[101, "codicioso"], [105, "azar"]]:
 		var sd: int = caso[0]
 		var g: Array = _partida_mazo(datos, sd, true, caso[1])
-		_check((g[2] as MotorTurno).mazo._nv.nat == null, "semilla %d: con forzar_gdscript el mazo va por GDScript" % sd)
+		_check((g[2] as MotorTurno).mazo._nv.nat == null and (g[2] as MotorTurno).regiones._nat == null, "semilla %d: con forzar_gdscript el mazo y las regiones van por GDScript" % sd)
 		if not hay:
 			continue
 		var n: Array = _partida_mazo(datos, sd, false, caso[1])
-		_check((n[2] as MotorTurno).mazo._nv.nat != null, "semilla %d: sin forzar, el mazo va por la ruta nativa" % sd)
+		_check((n[2] as MotorTurno).mazo._nv.nat != null and (n[2] as MotorTurno).regiones._nat != null, "semilla %d: sin forzar, el mazo y las regiones van por la ruta nativa" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		var primera := -1

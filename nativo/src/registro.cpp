@@ -7,6 +7,7 @@
 #include "nucleo_prensa.h"
 #include "nucleo_tendencia.h"
 #include "nucleo_mazo.h"
+#include "nucleo_regiones.h"
 
 using namespace godot;
 
@@ -17,6 +18,7 @@ static void iniciar_modulo(ModuleInitializationLevel p_nivel) {
 	GDREGISTER_CLASS(NucleoPrensa);
 	GDREGISTER_CLASS(NucleoTendencia);
 	GDREGISTER_CLASS(NucleoMazo);
+	GDREGISTER_CLASS(NucleoRegiones);
 }
 
 static void terminar_modulo(ModuleInitializationLevel p_nivel) {
