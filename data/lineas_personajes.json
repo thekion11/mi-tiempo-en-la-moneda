@@ -573,6 +573,36 @@
    "Gracias por la conversación de la otra semana. Me hizo bien.",
    "Me acuerdo de que me escuchó cuando nadie más lo hacía.",
    "Desde que conversamos, mi equipo trabaja con otra cara."
+  ],
+  "presupuesto_alza": [
+   "En la Ley de Presupuestos subió la partida de {ref}. Eso se nota en terreno.",
+   "Usted defendió más recursos para {ref} frente a Hacienda. Lo tengo presente.",
+   "Con el alza de {ref} este año podemos cumplir lo que prometimos.",
+   "No todos los ministros consiguen más presupuesto. Gracias por confiar en {ref}."
+  ],
+  "presupuesto_recorte": [
+   "Todavía me duele el recorte a {ref} en la Ley de Presupuestos.",
+   "Con menos plata para {ref} me pide los mismos resultados. No es justo.",
+   "El recorte a {ref} lo voy a tener que explicar yo en las regiones.",
+   "Le aviso: con este presupuesto, {ref} no llega a fin de año."
+  ],
+  "marco_excedido": [
+   "Le advertí que el reparto se pasaba del marco fiscal. Ahora hay que pagarlo.",
+   "Firmé un presupuesto sobre el marco que no recomendé. Que quede claro.",
+   "Cada punto sobre el marco es deuda que alguien va a pagar después.",
+   "El Consejo Fiscal ya preguntó por qué nos pasamos del marco."
+  ],
+  "crisis_bien": [
+   "En la emergencia de {ref} usted me respaldó en la decisión correcta.",
+   "Lo que hicimos en las primeras horas de {ref} salvó vidas. No lo olvido.",
+   "En {ref} trabajamos como equipo. Así se gobierna.",
+   "Cuando vino {ref}, usted no dudó. Eso me dio confianza."
+  ],
+  "crisis_mal": [
+   "En {ref} me tocó dar la cara por una decisión que no compartía.",
+   "Todavía pienso en las primeras horas de {ref}. Llegamos tarde.",
+   "Lo de {ref} nos dejó mal parados. Espero que hayamos aprendido.",
+   "En {ref} se decidió sin escucharnos, y se notó."
   ]
  },
  "arcos": {

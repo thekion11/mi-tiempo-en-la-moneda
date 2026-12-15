@@ -209,6 +209,15 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 	for ev in motor.ultimos_eventos:  # decisiones de eventos con opciones: el bot elige la primera (azar: una al azar)
 		if ev.has("opciones") and not est.decisiones.has(String(ev["id"])):
 			motor.eventos.decidir(String(ev["id"]), _opcion(ev, politica, rng))
+	var guardia := 4  # sala de crisis (15-dic-2026): el bot decide las cuatro horas (azar: una al azar; el resto, la primera disponible)
+	while guardia > 0 and est.etapa == "gobierno" and not motor.mod.sala.pendiente().is_empty():
+		guardia -= 1
+		var act := motor.mod.sala.pendiente()
+		var libres: Array[int] = []
+		for o in motor.mod.sala.opciones_etapa(String(act["tipo"]), int(act["etapa"]), act["marcas"]):
+			if bool(o["disponible"]):
+				libres.append(int(o["idx"]))
+		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else libres[0])
 	var max_jugadas := 12
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:

@@ -96,6 +96,18 @@ var _v_prim := false
 var _v_rest := 0
 
 
+func dia_semana() -> int:
+	## Primer día de la semana de gobierno en curso, en segundos Unix (el reloj de la cabecera).
+	return _dia_unix()
+
+
+func semanas_hasta_vigencia(anio: int) -> int:
+	## Semanas desde la semana en curso hasta el 1 de enero en que empieza a regir la ley ingresada en `anio` (0 si ya rige).
+	var _m: MotorTurno = _ref.get_ref()
+	var enero := int(Time.get_unix_time_from_datetime_string("%04d-01-01T00:00:00" % (anio + 1)))
+	return maxi(0, ceili(float(enero - _dia_unix()) / float(_m.estado.dias_por_turno * 86400)))
+
+
 func pendiente() -> bool:
 	## true si el plazo está abierto y la ley de este año aún no se presenta.
 	var v := ventana()

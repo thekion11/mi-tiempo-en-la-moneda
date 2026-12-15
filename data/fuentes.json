@@ -1605,5 +1605,104 @@
   {"id": "uchile_glosario_municipios_2024", "institucion": "Universidad de Chile (glosario de las elecciones regionales y comunales 2024)", "titulo": "«En Chile existen 346 comunas, incluida la Antártica» y «345 municipalidades»: la comuna de la Antártica está agrupada en la municipalidad de Cabo de Hornos", "url": "https://uchile.cl/especiales/elecciones-regionales-comunales/glosario", "fecha_corte": "2026-12-15", "vigencia_dias": 1825, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15", "nota": "Coincide con la Resolución O N.º 0156 del Servel (servel_ro0156_concejales_2024) y con data/leyes.json › intermedias › alcaldias (345)."},
   {"id": "ley_20990_delegados", "institucion": "Ministerio del Interior (copia de la ley en su portal de transparencia)", "titulo": "Ley N.º 20.990 (publicada el 5-ene-2017): reforma constitucional que dispone la elección popular del gobernador regional (art. 111), crea el delegado presidencial regional, nombrado y removido libremente por el Presidente (art. 115 bis), y el delegado presidencial provincial (art. 116); en la provincia asiento de la capital regional ejerce el delegado regional: 56 − 16 = 40 delegaciones provinciales", "url": "https://interior.gob.cl/transparencia/doc/MarcoNormativoAplicable/200/7965019.pdf", "fecha_corte": "2026-12-15", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
   {"id": "ley_21073_texto_interior", "institucion": "Ministerio del Interior (copia de la ley en su portal de transparencia)", "titulo": "Ley N.º 21.073 (publicada el 22-feb-2018): el gobernador regional se elige por sufragio universal en votación directa (nuevo art. 23 de la Ley 19.175); en cada provincia hay una delegación presidencial provincial a cargo de un delegado nombrado y removido libremente por el Presidente", "url": "https://www.interior.gob.cl/transparencia/doc/MarcoNormativoAplicable/200/7982530.pdf", "fecha_corte": "2026-12-15", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
-  {"id": "interior_delegaciones_provinciales", "institucion": "Ministerio del Interior", "titulo": "Listado de delegaciones presidenciales provinciales del portal del Ministerio del Interior (el 15-dic-2026 mostraba 39; falta la provincia de Biobío, de modo que el total legal es 40)", "url": "https://interior.gob.cl/provinciales/", "fecha_corte": "2026-12-15", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"}
+  {"id": "interior_delegaciones_provinciales", "institucion": "Ministerio del Interior", "titulo": "Listado de delegaciones presidenciales provinciales del portal del Ministerio del Interior (el 15-dic-2026 mostraba 39; falta la provincia de Biobío, de modo que el total legal es 40)", "url": "https://interior.gob.cl/provinciales/", "fecha_corte": "2026-12-15", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
+  {
+    "id": "bcn_presupuesto_2026",
+    "institucion": "Biblioteca del Congreso Nacional (Presupuesto de la Nación)",
+    "titulo": "Presupuesto Nacional año 2026: monto asignado por partida en la Ley de Presupuestos (valores de la DIPRES; sin el Tesoro Público)",
+    "url": "https://www.bcn.cl/presupuesto/periodo/2026",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "cpr_art67_presupuestos",
+    "institucion": "Constitución Política de la República, Art. 67 (texto vigente)",
+    "titulo": "Art. 67: el proyecto se presenta con 3 meses de anticipación, rige el del Presidente si no se despacha en 60 días y el Congreso solo puede reducir los gastos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=242302",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "bcn_estado_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Asesoría Técnica Parlamentaria)",
+    "titulo": "Estado de excepción constitucional de catástrofe (Art. 41 CPR y Ley 18.415): lo declara el Presidente, designa un Jefe de la Defensa Nacional e informa al Congreso",
+    "url": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/28260/4/BCN_estado%20de%20catastrofe_vf%20marzo2020.pdf",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "mineduc_27f",
+    "institucion": "Ministerio de Educación (Emergencias y Desastres)",
+    "titulo": "Terremoto 27F: sismo del sábado 27 de febrero de 2010 a las 03:34, magnitud 8,8, seguido de tsunami",
+    "url": "https://emergenciaydesastres.mineduc.cl/terremoto-27f/",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds152_2010_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 152 de 2010 (Interior): declara estado de excepción constitucional de catástrofe en la Región del Maule por 30 días tras el sismo del 27-feb-2010",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1011399",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds83_2024_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 83 (03-feb-2024, Interior y Seguridad Pública): estado de excepción constitucional de catástrofe en las provincias de Marga Marga y Valparaíso por los incendios",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1200724",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "minsal_primer_caso_2020",
+    "institucion": "Ministerio de Salud",
+    "titulo": "Ministerio de Salud confirma primer caso de coronavirus en Chile (3-mar-2020)",
+    "url": "https://www.minsal.cl/ministerio-de-salud-confirma-primer-caso-de-coronavirus-en-chile/",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds104_2020_catastrofe",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 104 (18-mar-2020, Interior y Seguridad Pública): estado de excepción constitucional de catástrofe, por calamidad pública, en el territorio de Chile",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1143580",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  },
+  {
+    "id": "ds472_2019_emergencia",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Decreto 472 (19-oct-2019, Interior y Seguridad Pública): estado de excepción constitucional de emergencia en las provincias de Santiago y Chacabuco",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1137840",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-15"
+  }
 ]

@@ -58,6 +58,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		var max_d := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 		out.append({"id": "gabinete", "rol": "jefe_gabinete", "categoria": "", "titulo": "Gabinete y equipo",
 			"estado": "Puedes delegar %d de %d cartas esta semana." % [maxi(0, max_d - e.delegadas_turno), max_d]})
+	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
+		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": "Sala de crisis", "estado": "Hay decisiones pendientes: si no decides esta semana, se resuelven solas."})
 	if CadenaDebateUI.visible(motor):
 		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": "Cadena nacional y debates", "estado": CadenaDebateUI.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -133,6 +135,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append("Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación.")
 		"partido":
 			out.append("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje.")
+		"crisis":
+			out.append("La emergencia sigue en curso y el reloj corre: cada hora que pasa, las decisiones pesan menos y la gente espera más.")
 		"cadena":
 			out.append(CadenaDebateUI.estado_corto(motor) + " Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes.")
 	return out
@@ -147,7 +151,12 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		d._refrescar()
 	match id:
 		"hacienda":
-			return [{"texto": "Abrir Hacienda", "detalle": "Impuestos, presupuesto, subsidios y el informe económico.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "hacienda", motor, avisar, cambio)}]
+			var ops_h: Array = [{"texto": "Abrir Hacienda", "detalle": "Impuestos, presupuesto, subsidios y el informe económico.", "accion": func() -> void: HojasGestion.abrir(d._zona_panel, "hacienda", motor, avisar, cambio)}]
+			if motor.estado.etapa == "gobierno" and bool(motor.mod.ley_presupuestos.ventana()["abierta"]):
+				ops_h.insert(0, {"texto": "Repartir el presupuesto", "detalle": "La Ley de Presupuestos está en plazo: reparte por ministerio contra el marco fiscal.", "accion": func() -> void: PantallaReparto.abrir(d, motor, cambio)})
+			return ops_h
+		"crisis":
+			return [{"texto": "Volver a la sala de crisis", "detalle": "Retomas en la hora en que quedaste.", "accion": func() -> void: SalaCrisisUI.abrir(d)}]
 		"congreso":
 			return [{"texto": "Ir al Congreso", "detalle": "Agenda legislativa, votaciones y facultades.", "accion": func() -> void: d._abrir_panel("congreso")}]
 		"redes":

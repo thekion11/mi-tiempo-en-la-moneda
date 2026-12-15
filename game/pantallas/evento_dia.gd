@@ -9,6 +9,9 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	if ev.has("cadena") or ev.has("debate"):  # cadena nacional ofrecida o debate televisado: charla con caras, no hoja de evento
 		CadenaDebateUI.aviso(d, ev, d._siguiente_evento)
 		return
+	if ev.has("sala_crisis"):  # crisis mayor: la sala de crisis con reloj (H+1 a H+72), no la hoja de evento
+		SalaCrisisUI.abrir(d, d._siguiente_evento)
+		return
 	Feedback.sonar("evento")
 	var reg := CapasMapa.region_de_evento(ev)
 	var nombre := ""
@@ -20,6 +23,9 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	else:
 		d.set_meta("region_evento", reg)  # late en el mapa cuando ya no quede otra hoja encima
 	var seguir := func() -> void:
+		if ev.has("ley_presupuestos") and d.motor.mod.ley_presupuestos.pendiente():  # tras el aviso, la pantalla del reparto por ministerio
+			PantallaReparto.abrir(d, d.motor, d._refrescar).tree_exited.connect(d._siguiente_evento)
+			return
 		if d._cola_eventos.is_empty() and d.has_meta("region_evento"):
 			CapasMapa.pulsar(d._mapa, String(d.get_meta("region_evento")))
 			d.remove_meta("region_evento")

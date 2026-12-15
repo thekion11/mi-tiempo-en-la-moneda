@@ -9,6 +9,10 @@ extends RefCounted
 ## partida sobre o bajo su base mueve los indicadores de su sector. Cifras en data/leyes.json › ley_presupuestos › debate.
 ## Estado: estado.extra["lpd"] = {anios: {"AAAA": {orientacion, modo, reparto, apoyo, semana_ini, resp: {semana: accion}, votada}}}.
 ## Cada decisión es una entrada «ext» (módulo «lpd»); la demanda de cada semana sale de Huella.fnv32 (semilla, ciclo, año y semana).
+## Reparto por ministerio (15-dic-2026, idea 2 del dueño): las bases son la Ley de Presupuestos 2026 real (BCN y DIPRES); «ajustar» sube o baja
+## una sola partida y el total puede quedar sobre o bajo el marco fiscal de la orientación (debate › marco); al votar, el Congreso solo puede
+## recortar gastos (Art. 67 CPR, debate › congreso_recorte) y las consecuencias en ministros, gobernadores y el año de ejecución las aplica
+## EjecucionPresupuesto (sim/ejecucion_presupuesto.gd). Ninguna partida baja de su piso (debate › piso_fraccion de su base y minimo_partida).
 
 const MODOS := ["recomendado", "automatico", "manual"]
 var _ref: WeakRef
@@ -51,6 +55,20 @@ func actual() -> Dictionary:
 	return registro(int(v["anio"])) if bool(v["abierta"]) and abierto(int(v["anio"])) else {}
 
 
+func minimo(id: String) -> float:
+	## Piso de una partida: la mayor entre minimo_partida y piso_fraccion de su base (gasto comprometido por ley, ilustrativo).
+	var c := _cfg()
+	return maxf(float(c["minimo_partida"]), float(c["partidas"][id]["base"]) * float(c.get("piso_fraccion", 0.0)))
+
+
+static func total(reparto: Dictionary) -> int:
+	## Suma del reparto en puntos (100 = justo en el marco fiscal de la orientación).
+	var t := 0
+	for k in reparto:
+		t += int(reparto[k])
+	return t
+
+
 func reparto_de(modo: String, orientacion: String) -> Dictionary:
 	## Reparto inicial (partida -> % del gasto, suma 100) de un modo: «automatico» sigue la orientación; «recomendado» parte de la base y suma
 	## el bono a cada partida cuyo ministro piensa como tu partido (lo descuenta del resto); «manual» parte de la base.
@@ -65,7 +83,7 @@ func reparto_de(modo: String, orientacion: String) -> Dictionary:
 	if modo == "recomendado":
 		var rc: Dictionary = c["recomendacion"]
 		for id in c["orden"]:
-			if String(id) == "resto" or int(res["resto"]) - int(rc["bono"]) < int(c["minimo_partida"]):
+			if String(id) == "resto" or float(int(res["resto"]) - int(rc["bono"])) < minimo("resto"):
 				continue
 			for mi in c["partidas"][id]["ministerios"]:
 				var t := _m.gabinete.de_ministerio(String(mi))
@@ -114,7 +132,8 @@ func prob_aprobacion() -> float:
 
 
 func verificar(accion: String, a: String, b: String) -> Dictionary:
-	## ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ceder, mantener, votar.
+	## ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ajustar (a = partida,
+	## b = «+» o «-»: solo esa partida, el total puede salir del marco hasta sus márgenes), ceder, mantener, votar.
 	var c := _cfg()
 	if accion == "abrir":
 		var v := (_ref.get_ref() as MotorTurno).mod.ley_presupuestos.verificar(a)
@@ -129,7 +148,20 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 		var r := actual()
 		if not (r["reparto"] as Dictionary).has(a) or not (r["reparto"] as Dictionary).has(b) or a == b:
 			return {"ok": false, "razon": "lpd_partida_invalida"}
-		if int(r["reparto"][b]) - int(c["paso"]) < int(c["minimo_partida"]):
+		if float(int(r["reparto"][b]) - int(c["paso"])) < minimo(b):
+			return {"ok": false, "razon": "lpd_partida_al_minimo"}
+		return {"ok": true}
+	if accion == "ajustar":
+		var r2 := actual()
+		if not (r2["reparto"] as Dictionary).has(a) or (b != "+" and b != "-"):
+			return {"ok": false, "razon": "lpd_partida_invalida"}
+		var mc: Dictionary = c["marco"]
+		var t := total(r2["reparto"])
+		if b == "+" and t + int(c["paso"]) > 100 + int(mc["margen_sobre"]):
+			return {"ok": false, "razon": "lpd_sobre_marco"}
+		if b == "-" and (t - int(c["paso"]) < 100 - int(mc["margen_bajo"])):
+			return {"ok": false, "razon": "lpd_bajo_marco"}
+		if b == "-" and float(int(r2["reparto"][a]) - int(c["paso"])) < minimo(a):
 			return {"ok": false, "razon": "lpd_partida_al_minimo"}
 		return {"ok": true}
 	if accion == "ceder" or accion == "mantener":
@@ -160,8 +192,7 @@ func _guardar(anio: int, r: Dictionary) -> void:
 
 
 func _mover(r: Dictionary, hacia: String, desde: String, puntos: int) -> void:
-	var minimo := int(_cfg()["minimo_partida"])
-	var n := mini(puntos, int(r["reparto"][desde]) - minimo)
+	var n := mini(puntos, int(r["reparto"][desde]) - ceili(minimo(desde)))
 	if n > 0:
 		r["reparto"][desde] = int(r["reparto"][desde]) - n
 		r["reparto"][hacia] = int(r["reparto"][hacia]) + n
@@ -195,6 +226,8 @@ func _aplicar(accion: String, a: String, b: String) -> Dictionary:
 	var r: Dictionary = registro(anio).duplicate(true)
 	if accion == "mover":
 		_mover(r, a, b, int(c["paso"]))
+	elif accion == "ajustar":
+		r["reparto"][a] = int(r["reparto"][a]) + (int(c["paso"]) if b == "+" else -int(c["paso"]))
 	elif accion == "ceder" or accion == "mantener":
 		var d := demanda_pendiente()
 		var op: Dictionary = d[accion]
@@ -214,15 +247,60 @@ func _aplicar(accion: String, a: String, b: String) -> Dictionary:
 	return {"ok": true, "anio": anio}
 
 
+func recortes_congreso(r: Dictionary, prob: float) -> Dictionary:
+	## Art. 67 CPR: el Congreso solo puede reducir gastos. Con el despacho probable bajo el umbral, la comisión mixta recorta puntos (de a «paso»)
+	## a las partidas que más subiste sobre su base, hasta el máximo. {partida: puntos}; {} si no recorta. Determinista (sin azar).
+	var c := _cfg()
+	var cr: Dictionary = c.get("congreso_recorte", {})
+	var res := {}
+	if cr.is_empty() or prob >= float(cr["umbral_prob"]):
+		return res
+	var paso := int(c["paso"])
+	var quedan := mini(int(cr["max"]), int(ceilf((float(cr["umbral_prob"]) - prob) / float(cr["decima"])) * int(cr["puntos_por_decima"])))
+	var rep: Dictionary = (r["reparto"] as Dictionary).duplicate()
+	while quedan >= paso:
+		var mejor := ""
+		var sobre := 0
+		for id in c["orden"]:
+			var s := int(rep[id]) - int(c["partidas"][id]["base"])
+			if s >= paso and s > sobre:
+				mejor = String(id)
+				sobre = s
+		if mejor == "":
+			break
+		rep[mejor] = int(rep[mejor]) - paso
+		res[mejor] = int(res.get(mejor, 0)) + paso
+		quedan -= paso
+	return res
+
+
 func _votar(anio: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var r: Dictionary = registro(anio).duplicate(true)
 	r["votada"] = true
+	var mc: Dictionary = c.get("marco", {})
+	var exceso := total(r["reparto"]) - 100
+	var apoyo := float(r["apoyo"])
+	if exceso > 0 and not mc.is_empty():
+		apoyo += float(mc["apoyo_por_punto_sobre"]) * float(exceso)
+	var p := _m.legal.prob_aprobacion(_m.estado, String(_m.catalogo_leyes["ley_presupuestos"]["tipo_ley"]), -apoyo)
+	var rec := recortes_congreso(r, minf(float(p["senado"]), float(p["camara"])))
+	for id in rec:  # lo que recorta el Congreso sale del gasto (no pasa a otra partida) y le suma votos al proyecto
+		r["reparto"][id] = int(r["reparto"][id]) - int(rec[id])
+		apoyo += float(c["congreso_recorte"]["apoyo_por_punto"]) * float(rec[id])
+	r["recortes"] = rec
+	exceso = total(r["reparto"]) - 100
+	r["exceso"] = exceso
 	_guardar(anio, r)
-	var res := _m.mod.ley_presupuestos.aplicar(anio, String(r["orientacion"]), float(r["apoyo"]))
+	var res := _m.mod.ley_presupuestos.aplicar(anio, String(r["orientacion"]), apoyo)
 	for id in c["orden"]:  # rige aunque el Congreso no la despache (Art. 67 CPR): el reparto se aplica igual
 		_efectos(c["partidas"][id]["efectos_por_punto"], float(int(r["reparto"][id]) - int(c["partidas"][id]["base"])))
+	if exceso != 0 and not mc.is_empty():  # sobre el marco cuesta caja; bajo el marco la ahorra
+		_m.fx.sumar_ind("fiscal", -float(mc["fiscal_por_punto"]) * float(exceso))
+	res["recortes"] = rec
+	res["exceso"] = exceso
+	res["consecuencias"] = _m.mod.ejecucion_lp.aplicar_ley(anio, r)
 	return res
 
 
