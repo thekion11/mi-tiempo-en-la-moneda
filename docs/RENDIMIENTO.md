@@ -14,9 +14,9 @@ plataforma sin binario), medidas en este mismo equipo con `SIM_SIN_NATIVO=1`.
 
 | Medición (este equipo) | Sin extensión (GDScript) | Con extensión (C++) | Cambio |
 |---|---|---|---|
-| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,203 G | 4,755 G | **−8,6 %** |
-| Instrucciones por semana | 9,93 M | 9,07 M | −0,86 M |
-| `test_rendimiento`, turno medio (editor, solo, 2 corridas alternadas) | 2,12 y 2,17 ms | 1,94 y 2,02 ms | −7 a −9 % |
+| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,203 G | 4,703 G | **−9,6 %** |
+| Instrucciones por semana | 9,93 M | 8,98 M | −0,95 M |
+| `test_rendimiento`, turno medio (editor, solo, 2 corridas alternadas) | 2,13 y 2,17 ms | 1,92 y 1,99 ms | −8 a −11 % |
 | Prensa y encuestas por semana (`prensa.amanecer()`, editor) | ~245 µs | ~120 µs | −51 % |
 | Lo mismo con la plantilla *release* de Linux (biblioteca `template_release`) | ~206 µs | ~96 µs | −53 % |
 | Tendencia del día de las redes por semana (`tendencia.semana()`, editor; segundo núcleo) | ~43–48 µs | ~30–31 µs | −30 % |
@@ -27,8 +27,8 @@ diccionario con clave de texto sigue costando ~450–700 instrucciones (hay que 
 ~2 veces GDScript y no 10: la ganancia vino de compilar la configuración una vez, no armar diccionarios intermedios (solo los 5 hechos que
 quedan en la edición) y comparar tipos como enteros.
 
-**La meta de 1 ms sigue lejos:** con la prensa en C++ la semana queda en ~1,95–2,0 ms en este equipo (en el CI de GitHub, que medía 1,52 ms
-con GDScript, la misma proporción daría ≈1,40, justo en el tope; el trabajo «pruebas» del CI sigue midiendo la ruta GDScript y el trabajo
+**La meta de 1 ms sigue lejos:** con la prensa y la tendencia en C++ la semana queda en ~1,92–1,99 ms en este equipo (en el CI de GitHub, que medía 1,52 ms
+con GDScript, la misma proporción daría ≈1,37, apenas bajo el tope de 1,4; el trabajo «pruebas» del CI sigue midiendo la ruta GDScript y el trabajo
 «nativo» informa la cifra con la extensión). Portar un módulo de ~60 ahorra lo que pesa ese módulo; para bajar de 1 ms hay que portar la mayor parte de `sim/` y mantener
 el estado caliente en estructuras nativas (ver `docs/NATIVO.md › Por qué portar un módulo no basta`). Siguientes candidatos, en orden, en
 `docs/NATIVO.md › Próximos candidatos`. En la plantilla *release* la reproducción completa de 12 partidas varió ±5 % entre corridas (1,73 a

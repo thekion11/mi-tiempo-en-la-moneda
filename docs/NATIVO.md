@@ -134,7 +134,7 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 
 ## Por qué portar un módulo no basta para llegar a 1 ms
 
-La semana cuesta ~9,9 M de instrucciones repartidas en ~60 módulos (el más caro ronda el 15 %). Portar la prensa ahorró ~0,86 M (−8,6 %).
+La semana cuesta ~9,9 M de instrucciones repartidas en ~60 módulos (el más caro ronda el 15 %). Portar la prensa y la tendencia ahorró ~0,95 M (−9,6 %).
 Como el estado vive en diccionarios con claves de texto, el código nativo que los lee sigue pagando el hash de cada clave: en código de
 diccionarios C++ rinde ~2 a 3 veces GDScript, no 10. Para bajar de 2 a menos de 1 ms habría que portar la mayor parte de `sim/` y, sobre
 todo, guardar el estado caliente (indicadores, regiones, mano, personajes) en estructuras nativas que se sincronicen con `estado.extra`

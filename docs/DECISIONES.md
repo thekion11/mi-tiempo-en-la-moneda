@@ -1492,8 +1492,8 @@ pantallas ni datos nuevos: el resultado de la simulación no cambia (pruebas de 
 - **Primer núcleo portado: prensa y encuestas** (`NucleoPrensa`: hechos de la semana, edición, columna, influencia de la prensa hostil y
   encuestas) y, con el mismo patrón, la **tendencia del día de las redes** (`NucleoTendencia`). `tests/test_nativo.gd` compara cada
   semana, byte a byte, prensa, encuestas, tendencia e indicadores con y sin la ruta nativa.
-- **Cuánto bajó:** −8,6 % de instrucciones por semana (9,93 M → 9,07 M); turno medio de `test_rendimiento` 2,12–2,17 → 1,94–2,02 ms en este
-  equipo; la prensa de ~245 a ~120 µs por semana. **La meta de 1 ms no se alcanza con un módulo:** el costo está repartido en ~60 módulos;
+- **Cuánto bajó:** −9,6 % de instrucciones por semana (9,93 M → 8,98 M); turno medio de `test_rendimiento` 2,13–2,17 → 1,92–1,99 ms en este
+  equipo; la prensa de ~245 a ~120 µs por semana y la tendencia de ~45 a ~30. **La meta de 1 ms no se alcanza con un módulo:** el costo está repartido en ~60 módulos;
   tabla y camino en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.
 - **Plataformas:** Linux (CI y local), Windows x86_64 (MSVC en `windows.yml`; la DLL va en el instalador y el portable) y Android arm64
   (NDK en `android.yml`) tienen binario; su compilación nunca bloquea la exportación (si falla, el paquete sale con GDScript). **Web sigue
