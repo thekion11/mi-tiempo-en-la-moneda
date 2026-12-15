@@ -35,6 +35,16 @@ static func datos_de(id: String) -> Dictionary:
 	return _indice.get(id, {})
 
 
+static func registrar(d: Dictionary) -> void:
+	## Suma al catálogo un personaje que no está en los archivos de data/ (p. ej. uno que agregue otro módulo con sus propios datos):
+	## basta con su id y los campos que tenga (nombre, rol o cargo, grupo o temperamento, rasgo, retrato…). No pisa a uno conocido.
+	_preparar()
+	var id := String(d.get("id", ""))
+	if id != "" and not _indice.has(id):
+		_indice[id] = d
+		_cache.erase(id)
+
+
 static func conocidos() -> Array:
 	## Ids de todos los personajes que tienen datos (para pruebas y para recorrer el catálogo).
 	_preparar()

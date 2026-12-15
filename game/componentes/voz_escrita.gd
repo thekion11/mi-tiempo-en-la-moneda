@@ -283,6 +283,9 @@ static func decir(m: MotorTurno, id: String, situacion: String, vars: Dictionary
 	## Texto que dice `id` en esa situación, con su ánimo de hoy, su memoria y los hechos de la partida. `vars`: {carta}, {ley}, y
 	## opcionalmente «animo» o «sin_contexto». "" si la situación no tiene banco.
 	var animo := String(vars.get("animo", _animo(m, id)))
+	if VozPerfiles.datos_de(id).is_empty():  # personaje de un módulo nuevo: su voz sale de su ficha
+		var f := FichasPersonajes.base(m, id)
+		VozPerfiles.registrar({"id": id, "nombre": f.get("nombre", ""), "cargo": f.get("cargo", ""), "grupo": f.get("grupo", ""), "rasgo": f.get("rasgo_texto", "")})
 	var ctx := contexto(m, id)
 	ctx.merge(vars, true)
 	var clave := "%d:%d" % [m.estado.semilla, m.eventos.semana_abs()]

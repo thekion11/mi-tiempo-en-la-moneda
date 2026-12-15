@@ -76,6 +76,12 @@ func _generador() -> void:
 	var c := VozPerfiles.perfil("min_prueba", {"id": "min_prueba", "alias": "La Doctora de Prueba", "estilo": "comunicador", "ministerio": "min_salud"})
 	_check(c["oficio"] == "medico" and (c["temas"] as Array).has("las listas de espera") and c["casa"] == "Salud", "una ministra nueva de Salud tiene oficio, temas y casa del ministerio")
 	_check(VozPerfiles.perfil("gob_arica_t")["casa"] == "el gobierno regional", "los gobernadores de data/regiones_voz.json tienen su casa")
+	VozPerfiles.registrar({"id": "fiscal_prueba", "nombre": "Fiscal de Prueba", "rol": "Fiscal nacional, abogado penalista", "temperamento": "combativo"})
+	var f := VozPerfiles.perfil("fiscal_prueba")
+	_check(f["oficio"] == "abogado" and f["registro"] == "coloquial" and VozEscrita.componer("fiscal_prueba", "crisis", "molesto", {}, "x") != "",
+			"un personaje registrado por otro módulo recibe perfil y habla (%s, %s)" % [f["registro"], f["oficio"]])
+	var ad := VozEscrita.adornar("elenco:jefe_gabinete", "Tienes 3 leyes en trámite.", 1)
+	_check(ad.ends_with("Tienes 3 leyes en trámite.") and ad.length() <= VozEscrita.LARGO_MAX, "adornar conserva el texto informativo")
 
 
 func _todos_en_escena(m: MotorTurno) -> Array:
