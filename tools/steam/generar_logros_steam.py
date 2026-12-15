@@ -86,7 +86,7 @@ def a_json(logros: list[dict]) -> str:
     doc = {
         "nota": "Generado por tools/steam/generar_logros_steam.py desde data/. Cargar en Steamworks › App Admin › Stats & Achievements: "
                 "un logro por fila con su API Name, Display Name y Description (español e inglés en la pestaña de idiomas), "
-                "Hidden según «oculto» y los íconos de tools/steam/iconos/. No editar a mano.",
+                "Hidden según «oculto» y los íconos de la carpeta iconos/ que genera tools/steam/generar_imagenes_steam.py. No editar a mano.",
         "prefijo_api": PREFIJO,
         "total": len(logros),
         "logros": logros,
