@@ -11077,3 +11077,26 @@ msgstr "time"
 
 msgid "veces"
 msgstr "times"
+#: game/pantallas/pantalla_menu.gd
+msgid "Partida de muestra (año 3)"
+msgstr "Sample game (year 3)"
+
+#: game/componentes/version_juego.gd
+msgid "Versión %s"
+msgstr "Version %s"
+
+#: game/componentes/partida_muestra.gd
+msgid "La partida de muestra no corresponde a esta versión del juego."
+msgstr "The sample game does not match this version of the game."
+
+#: game/componentes/partida_muestra.gd
+msgid "No se pudo abrir la partida de muestra."
+msgstr "The sample game could not be opened."
+
+#: game/componentes/modo_captura.gd
+msgid "Modo captura activado: F8, F9 y F10 avanzan 1, 4 y 13 semanas."
+msgstr "Capture mode on: F8, F9 and F10 advance 1, 4 and 13 weeks."
+
+#: game/componentes/modo_captura.gd
+msgid "Modo captura desactivado."
+msgstr "Capture mode off."

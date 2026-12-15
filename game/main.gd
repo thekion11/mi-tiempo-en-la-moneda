@@ -118,7 +118,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Feedback.iniciar(self); Musica.iniciar(self); Voces.iniciar(self); RitmoCuadros.iniciar(self)  # #232: 60 fps en el día y 30 en menús (teléfono)
-	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"])  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones; logros de Steam solo si existe GodotSteam
+	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura del video (Fondo Audiovisual)
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
@@ -182,7 +182,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.nueva.connect(mostrar_afiliacion)
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
-	m.continuar.connect(continuar_guardado)
+	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
 	_cambiar(m)
 
 

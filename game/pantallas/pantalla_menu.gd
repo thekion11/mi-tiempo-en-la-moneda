@@ -5,6 +5,7 @@ signal nueva
 signal continuar
 signal repetir
 signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
 var hay_guardado: bool = false
 var respaldo: Dictionary = {}  # #244: RespaldoGuardado.ofrecer(): el guardado está dañado y hay un respaldo sano
@@ -37,6 +38,11 @@ func _ready() -> void:
 	var sup := Tema.etiqueta_corta("SIMULADOR POLÍTICO POR TURNOS", 11, Tema.ORO, true)
 	sup.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	marca.add_child(sup)
+	var ver := VersionJuego.etiqueta()  # Fondo Audiovisual, punto 1: versión a la vista en la pantalla de inicio (arriba: nunca queda fuera del lienzo)
+	ver.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	marca.add_child(ver)
 	col.add_child(marca)
 	col.add_child(Tema.etiqueta_corta("Mis Años\nen La Moneda", 46, Tema.TEXTO, true))  # 46 pt: no necesita crecer con «Texto grande»
 	col.add_child(_cinta())
@@ -88,6 +94,12 @@ func _ready() -> void:
 		pd.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))
 		add_child(pd))
 	col.add_child(ds)
+	if PartidaMuestra.disponible():  # Fondo Audiovisual, punto 2: el jurado ve el año 3 sin jugar 130 semanas; no toca la partida del jugador
+		var pm := Tema.boton_secundario(tr("Partida de muestra (año 3)"), Tema.CREMA)
+		pm.name = "PartidaMuestra"
+		pm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pm.pressed.connect(func() -> void: muestra.emit())
+		col.add_child(pm)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)
@@ -98,6 +110,8 @@ func _ready() -> void:
 		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
 		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
 	]
+	if ModoCaptura.activo:  # Fondo Audiovisual, punto 3: el video no muestra herramientas de prueba
+		acciones = acciones.filter(func(a: Array) -> bool: return String(a[0]) != tr("Informe de prueba"))
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

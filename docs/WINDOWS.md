@@ -24,6 +24,12 @@ El `.exe` lleva icono, versión, descripción y copyright en sus Propiedades, y 
 ## Verificado en el binario (1-dic-2026)
 Se descargó el artefacto del CI y se inspeccionó: ejecutable de 64 bits con icono, información de versión (FileVersion, ProductName, CompanyName, copyright), manifiesto y los datos del juego embebidos (128 MB el `.exe`, 41 MB el instalador). Falta probar el instalador en un Windows limpio.
 
+## Build de evaluación para el Fondo Audiovisual (15-dic-2026, `docs/DECISIONES.md` §FC)
+- **Versión visible:** en el menú (arriba a la derecha) y al final de Ajustes, leída de `project.godot`.
+- **Partida de muestra (año 3):** botón del menú; abre una partida en la semana 128 del gobierno sin tocar la del jugador (`muestras/partida_anio3.json`, incluida en el preset).
+- **Modo captura para el video:** `--modo-captura` en el acceso directo, o 7 toques sobre la versión en Ajustes. Guion en `docs/VIDEO_CAPTURA.md`.
+- **Descarga sin cuenta:** los artefactos de Actions piden iniciar sesión en GitHub. Para el jurado sirve una versión publicada en **Releases** (crear la etiqueta `vX.Y.Z`; el repositorio es público) o la página de itch.io. Al 15-dic-2026 no hay ninguna versión publicada.
+
 ## Para que sea realmente «oficial»: firma de código
 Sin firma, Windows SmartScreen muestra «Windows protegió su PC / editor desconocido». Es normal y no es un virus, pero no es un lanzamiento oficial. Opciones:
 1. **Certificado de firma de código** (OV o EV) de una autoridad certificadora; los EV evitan SmartScreen de inmediato y los OV lo hacen con reputación. Costo anual del orden de cientos de dólares (verificar precios vigentes).

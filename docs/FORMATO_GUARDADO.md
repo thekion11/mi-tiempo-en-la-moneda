@@ -63,3 +63,8 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 - Marca opcional `semana_partido` (booleana) en el partido: la partida nueva la pone junto con `previa`. Con ella la etapa previa parte el 20-jul-2025 y suma una semana al principio (la semana del partido); el cierre de inscripción (18-ago-2025) y el inicio de la campaña (21-sep-2025) no se mueven.
 - Entrada `partido_org` con `accion = "cargo"`: `region` lleva el puesto («presidencia», «secretaria», «tesoreria» o «vocero») y `valor` el id de la figura de `leyes.json › partido_estructura › cargos › figuras_partido`. No cambia la forma de las entradas.
 - Migración desde la 17: un guardado de versión ≤ 17 que traiga la marca la pierde al cargar (`Partida.reproducir`), así que se reproduce con el calendario anterior de 8 semanas.
+
+## Partida de muestra del año 3 (15-dic-2026, `docs/DECISIONES.md` §FC)
+- `muestras/partida_anio3.json` es un guardado normal (mismo formato y versión) generado por `tools/generar_muestra.gd` con un bot y semilla fija, en la semana 128 de gobierno. Va dentro del juego exportado (filtro `muestras/*.json` de los presets).
+- Al elegirla en el menú se copia a `user://muestra.json` (con su `.bak` y `.cache` propios) y se continúa como cualquier guardado; no usa las ranuras del jugador.
+- Lleva `huella_datos`: **cualquier cambio en `data/` la invalida**. Tras juntar ramas o tocar datos, regenerarla con `godot --headless --path . -s tools/generar_muestra.gd` (determinista; si el bot no llega a la semana pedida con una semilla, prueba la siguiente). `tests/test_partida_muestra.gd` falla mientras no se regenere.
