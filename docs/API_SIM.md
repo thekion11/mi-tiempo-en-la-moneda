@@ -1284,6 +1284,11 @@
 - `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
 - `vista() -> Dictionary` — Resumen para la interfaz.
 
+## `PersonajesNativo` (`sim/personajes_nativo.gd`)
+
+- `amanecer(p: ProfundidadPersonajes, _m: MotorTurno) -> bool` — Lo que sigue de ProfundidadPersonajes.amanecer después de fijar las señales, por la ruta nativa; false si no hay ruta nativa
+- `buscar(a: ArcosPersonajes, _m: MotorTurno, sem: int, mt: Dictionary) -> bool` — = ArcosPersonajes._buscar por la ruta nativa (elige el arco en C++ y lo abre ArcosPersonajes._abrir); false si no hay ruta nativa.
+
 ## `PisoIdeologico` (`sim/piso_ideologico.gd`)
 
 - `inclinacion(id: String) -> float` — Inclinación ilustrativa de la región en el eje económico (-1 izquierda … 1 derecha), determinista por semilla. No representa datos reales.
@@ -1516,6 +1521,10 @@
 ## `VozBases` (`sim/voz_bases.gd`)
 
 - `static calcular(v: VozRegional, s: Dictionary) -> PackedFloat64Array` — Relación de partida de los gobernadores en ejercicio y luego de los alcaldes (ver VozRegional.bases).
+
+## `VozNativo` (`sim/voz_nativo.gd`)
+
+- `pase(v: VozRegional, ahora: int) -> bool` — = VozRegional._pase por la ruta nativa; false si no hay ruta nativa (sin binario, SIM_SIN_NATIVO=1 o datos que el núcleo no sabe
 
 ## `VozRegional` (`sim/voz_regional.gd`)
 

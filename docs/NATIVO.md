@@ -18,6 +18,8 @@ referencia y la única en web y en cualquier plataforma sin binario. Nada del gu
 | `nativo/src/nucleo_tendencia.*` | Clase `NucleoTendencia`: tendencia del día de las redes (segundo núcleo, mismo patrón) |
 | `nativo/src/nucleo_mazo.*` | Clase `NucleoMazo`: robar, revisar la mano y descartar al cerrar la semana (`sim/mazo_nativo.gd` le responde lo que vive en otros módulos) |
 | `nativo/src/nucleo_regiones.*` | Clase `NucleoRegiones`: recorridos de la aprobación por región (`Regiones.aplicar_delta` y `revertir`) |
+| `nativo/src/nucleo_personajes.*` | Clase `NucleoPersonajes`: lectura del registro, pase de deriva, ánimo y búsqueda de arcos de los personajes (`sim/personajes_nativo.gd`) |
+| `nativo/src/nucleo_voz.*` | Clase `NucleoVoz`: pase de las voces regionales (`sim/voz_nativo.gd`) |
 | `nativo/nucleo.gdextension.plantilla` | Se copia a `nativo/nucleo.gdextension` solo cuando se compila alguna biblioteca |
 | `sim/nativo.gd` | `Nativo.disponible(clase)` / `Nativo.crear(clase)`: se decide una vez por proceso |
 | `tests/test_nativo.gd` | Mismas partidas con y sin la ruta nativa: prensa, encuestas, tendencia e indicadores iguales byte a byte cada semana |
@@ -129,8 +131,8 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 | Módulo | µs/semana (GDScript) | Comentario |
 |---|---|---|
 | ~~Tendencia de redes~~ (`sim/tendencia_redes.gd › semana`) | ~45 → ~30 | **Hecho** (`NucleoTendencia`): sirve de ejemplo corto del patrón |
-| Voces regionales (`sim/voz_regional*.gd`) | ~55 | Pase cada pocas semanas; mucho texto (bancos) que conviene dejar en GDScript |
-| Personajes con profundidad (`hechos_personajes.gd`, `deriva_personajes.gd`) | ~150 | Lee el registro, pero llama a `salida()`, `hechos()`, arcos y gabinete: hay que devolver una lista de hechos y aplicarlos en GDScript |
+| ~~Voces regionales~~ (`sim/voz_regional.gd › _pase`) | ~55 | **Hecho** (`NucleoVoz`) salvo delegados y declaraciones (ver `docs/RENDIMIENTO.md › Ronda 10: personajes y voces`) |
+| ~~Personajes con profundidad~~ (`hechos_personajes.gd`, `deriva_personajes.gd`, `arcos_personajes.gd › _buscar`) | ~150 → ~100 | **Hecho** (`NucleoPersonajes`): lo que toca otros módulos se pide de vuelta a GDScript con `Object.call` (ver abajo) |
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |
 | ~~Mazo y mano~~ (`motor_mazo.gd`) y ~~aprobación regional~~ (`regiones.gd`) | ~0,4 M + ~0,35 M instr. | **Hecho** (`NucleoMazo`, `NucleoRegiones`): −0,39 M instrucciones por semana |
 | Resto de jugar una carta (`motor_cartas.gd`) | ~1,4 M instr. | Repartido: relación con actores (~53 mil instr. por consulta), `MotorGabinete.titular` (~13 mil), registro de acciones (~9 mil por acción, ~13 por semana), economía (~19 mil por carta), `fichas.de` (~12 mil). Portarlo exige mantener en C++ el estado caliente (indicadores, gabinete, relaciones) en vez de leer diccionarios con clave de texto |
@@ -155,3 +157,15 @@ Como el estado vive en diccionarios con claves de texto, el código nativo que l
 diccionarios C++ rinde ~2 a 3 veces GDScript, no 10. Para bajar de 2 a menos de 1 ms habría que portar la mayor parte de `sim/` y, sobre
 todo, guardar el estado caliente (indicadores, regiones, mano, personajes) en estructuras nativas que se sincronicen con `estado.extra`
 solo al guardar. Es un trabajo de varias rondas; esta deja la base, el patrón y la prueba de equivalencia listos.
+
+## Llamar de vuelta a GDScript desde un núcleo (personajes)
+
+`NucleoPersonajes.leer` recorre el registro en C++, pero algunas acciones tocan otros módulos (la renuncia de un ministro llama a
+`ProfundidadPersonajes.salida`, que aplica hechos a sus aliados; un escándalo sortea su arco; un personaje sin ficha viva necesita
+`estado_de(id, true)`). En vez de devolver una lista y aplicarla después (cambiaría el orden en la memoria de cada personaje), el núcleo
+recibe los objetos (`prof`, `gab`, `arcos`) y llama al método de GDScript **en el mismo punto del recorrido** (`Object::call`). Cada
+llamada cuesta unas 30.000 instrucciones (lo que haga la función de GDScript más el cruce), así que solo vale para lo raro; lo frecuente
+se guarda en C++ con la misma clave que usa GDScript (titular de cada área por gabinete, ¿es de hacienda? por id). Los sorteos enteros
+(`ArcosPersonajes._azar`) se hacen con `uint64_t`: GDScript multiplica en `int64` y se desborda igual, y solo quedan los 32 bits bajos
+(`test_nativo` lo compara con 3.000 casos). Para medir dentro del núcleo con callgrind, enlazar la biblioteca sin `-s` (la orden de enlace se
+ve con `scons verbose=yes -n`) para que tenga nombres de función.

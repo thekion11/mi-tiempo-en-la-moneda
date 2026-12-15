@@ -1527,3 +1527,8 @@ Mismo encargo del dueño que §R10-CPP («Reescribir en C++», 15-dic-2026; «al
   (`tests/test_nativo.gd` compara además agendas, cupo, eventos ocurridos, pendientes y decisiones byte a byte cada semana; falla si se altera
   una cifra en 1e-12 o el desempate de las agendas). −2,5 % de instrucciones por semana (8,98 M → 8,75 M); la ruta GDScript no cambia. Lo que
   queda del paso de eventos es de otros módulos o de leer el estado: detalle y propuestas en `docs/RENDIMIENTO.md` y `docs/NATIVO.md`.
+- **Personajes con profundidad y voces regionales en C++** (rama `r10-personajes`, mismo encargo «Reescribir en C++»): `NucleoPersonajes`
+  (lectura del registro, pase de deriva, ánimo y búsqueda de arcos de `ProfundidadPersonajes`) y `NucleoVoz` (pase de `VozRegional`:
+  trato de las cartas, relación de partida y deriva de cada autoridad, cuentas de los efectos). Lo que toca otros módulos (salidas, abrir un
+  arco, aplicar aprobación y cohesión, delegados, declaraciones) sigue en GDScript, y la ruta GDScript queda intacta. Instrucciones por
+  semana 8,99 M → 8,40 M (−6,7 %; −15,5 % frente a todo en GDScript). Detalle en `docs/RENDIMIENTO.md › Ronda 10: personajes y voces`.

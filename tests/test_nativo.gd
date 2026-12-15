@@ -38,6 +38,8 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 		var x := m.estado.extra
 		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores,
 				x.get("agendas", {}), x.get("ritmo", {}), m.estado.eventos_ocurridos, m.estado.pendientes, m.estado.decisiones]))
+		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores]))
+		fotos.append(var_to_bytes([x.get("personajes", {}), x.get("personajes_arcos", {}), x.get("voz_regional", {}), m.regiones.aprobaciones(m.estado)]))  # personajes y voces (NucleoPersonajes, NucleoVoz)
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -61,6 +63,8 @@ func _init() -> void:
 		var n: Array = _partida(datos, sd, false)
 		_check((n[2] as MotorTurno).mod.prensa._nat != null and (n[2] as MotorTurno).mod.tendencia._nat != null, "semilla %d: sin forzar, la prensa y la tendencia van por la ruta nativa" % sd)
 		_check((n[2] as MotorTurno).mod.agendas._nat_ag == 1 and (n[2] as MotorTurno).eventos.ritmo._nat != null, "semilla %d: sin forzar, las agendas y el cupo van por la ruta nativa" % sd)
+		_check((n[2] as MotorTurno).mod.profundidad._nativa._nat != null and (g[2] as MotorTurno).mod.profundidad._nativa._nat == null, "semilla %d: la profundidad de personajes va por C++ solo sin forzar" % sd)
+		_check((n[2] as MotorTurno).mod.voz._nativa._nat != null and (g[2] as MotorTurno).mod.voz._nativa._nat == null, "semilla %d: el pase de las voces regionales va por C++ solo sin forzar" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		_check(fg.size() == fn.size(), "semilla %d: mismas semanas de gobierno (%d y %d)" % [sd, fg.size(), fn.size()])
@@ -70,6 +74,7 @@ func _init() -> void:
 				primera = i
 				break
 		_check(primera < 0, "semilla %d: prensa, encuestas, tendencia, eventos e indicadores idénticos byte a byte cada semana (primera diferencia: semana %d)" % [sd, primera])
+		_check(primera < 0, "semilla %d: prensa, encuestas, tendencia, indicadores, personajes y voces idénticos byte a byte cada semana (primera diferencia: foto %d)" % [sd, primera])
 		_check(String(g[0]) == String(n[0]), "semilla %d: misma huella final con y sin la ruta nativa" % sd)
 	if hay:
 		# aritmética y hash: la de C++ debe dar los mismos bits que la de GDScript
@@ -91,6 +96,21 @@ func _init() -> void:
 	_probar_mazo(datos, hay)  # mazo y mano (NucleoMazo, ronda 10 «cartas»)
 	if hay:
 		_eventos_nativo()
+	if hay:
+		# sorteo de los arcos de personajes (ArcosPersonajes._azar): enteros que se desbordan en int64, mismos bits en C++
+		var mp := Partida.crear(datos, 5, GeneradorPartido.construir_partido("R", "RRR", "metropolitana", [], datos["ideologia"]))
+		var npj: Object = Nativo.crear("NucleoPersonajes")
+		var difs := 0
+		var rr := RandomNumberGenerator.new()
+		rr.seed = 11
+		for i in range(3000):
+			mp.estado.semilla = [0, 5, 123456789, 9007199254740993, -42, rr.randi()][i % 6] if i < 600 else rr.randi() * 65536 + rr.randi()
+			var tipo: String = ["traicion", "ascenso", "escandalo", "esc_marca", "otro"][i % 5]
+			var idp: String = ["", "min_hacienda_a", "ñandú «x»", "pj_%d" % rr.randi()][i % 4]
+			var sem := rr.randi_range(-50, 5000)
+			if mp.mod.profundidad.arcos._azar(mp, sem, tipo, idp) != float(npj.sorteo(mp.estado.semilla, sem, int(ArcosPersonajes._TIPO_AZAR.get(tipo, 0)), idp)):
+				difs += 1
+		_check(difs == 0, "sorteo de arcos de C++ = ArcosPersonajes._azar (%d diferencias)" % difs)
 	print("test_nativo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
 

@@ -9,6 +9,8 @@
 #include "nucleo_mazo.h"
 #include "nucleo_regiones.h"
 #include "nucleo_eventos.h"
+#include "nucleo_personajes.h"
+#include "nucleo_voz.h"
 
 using namespace godot;
 
@@ -21,6 +23,8 @@ static void iniciar_modulo(ModuleInitializationLevel p_nivel) {
 	GDREGISTER_CLASS(NucleoMazo);
 	GDREGISTER_CLASS(NucleoRegiones);
 	GDREGISTER_CLASS(NucleoEventos);
+	GDREGISTER_CLASS(NucleoPersonajes);
+	GDREGISTER_CLASS(NucleoVoz);
 }
 
 static void terminar_modulo(ModuleInitializationLevel p_nivel) {

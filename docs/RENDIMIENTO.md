@@ -166,3 +166,37 @@ cantidad de reglas: cada sistema nuevo de las rondas 5 a 8 sumó entre 20 y 170 
   mientras reproduce 3 partidas del bot «codicioso» (semillas 100 a 102) y compare sus huellas con las guardadas.
 - Perfil por función: copiar el proyecto a `/tmp`, envolver cada función de `sim/` con una medición de `Time.get_ticks_usec()` y
   descontar el costo medio de la envoltura.
+
+## Ronda 10: personajes y voces regionales en C++ (15-dic-2026, rama `r10-personajes`)
+
+Mismo encargo y mismas reglas que la sección de la ronda 10 de arriba: resultado idéntico (`tests/test_nativo.gd` compara además, byte a
+byte cada semana, `estado.extra["personajes"]`, `personajes_arcos`, `voz_regional` y la aprobación por región; oro y `test_determinismo`
+pasan con y sin la extensión). Dos núcleos nuevos con el patrón de `docs/NATIVO.md`: `NucleoPersonajes` y `NucleoVoz`.
+
+| Medición (este equipo, 4 núcleos compartidos con otros agentes) | Todo GDScript | Prensa y tendencia en C++ (antes) | + personajes y voces en C++ |
+|---|---|---|---|
+| Instrucciones, 3 partidas reproducidas (524 semanas), callgrind | 5,215 G | 4,713 G | **4,399 G** (−6,7 % y −15,5 %) |
+| Instrucciones por semana | 9,95 M | 8,99 M | 8,40 M |
+| `test_rendimiento`, turno medio (2 corridas alternadas, equipo cargado) | 2,10 y 1,99 ms | — | 1,80 y 1,77 ms |
+| `ProfundidadPersonajes.amanecer` por semana (12 partidas, editor, equipo cargado) | ~230 µs | ~230 µs | ~150–157 µs (−33 %) |
+| `VozRegional.amanecer` por semana (ídem; incluye delegados) | ~100 µs | ~100 µs | ~74–79 µs (−23 %) |
+
+Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equipo libre; en la tabla de la ronda 9 la profundidad figuraba con
+~150 µs y las voces con ~55); la proporción es lo que vale. El tope de `test_rendimiento` (1,4 ms) sigue sin alcanzarse.
+
+**Qué quedó en GDScript y por qué** (medido por parte, ruta nativa, µs por semana con el equipo cargado):
+
+- Lectura del registro de personajes en C++: ~41 (antes ~88). El resto es leer y escribir los diccionarios del estado vivo (cada lectura con
+  clave de texto cuesta ~300–600 instrucciones también en C++: se hashea la clave) y las llamadas de vuelta a GDScript para lo que toca
+  otros módulos (salida de un ministro, sorteo del arco de escándalo, titular de un área la primera vez por gabinete, crear una ficha viva).
+- Pase de deriva: ~17 en C++ (antes ~44) más ~5 de preparación en GDScript (señales, constantes de cada personaje, guardadas por elenco).
+- Arcos: la búsqueda va en C++; abrir y resolver un arco (efectos, textos con `LineasPersonajes`, registro, salida del gabinete) siguen en
+  GDScript: ~10 por semana en promedio, pero solo las semanas en que se abre uno.
+- `elenco` y la creación de fichas vivas (~13): casi todo es la primera semana de cada gobierno, cuando se crean las ~50 fichas.
+- Delegados presidenciales (~40 por semana, dentro de las voces): `DelegadosPresidenciales.calidad` pide `ProfundidadPersonajes.estado_de`
+  de delegados que no tienen ficha viva, y eso arma una ficha nueva (`_nuevo`: ficha base y afinidad) en cada llamada; además
+  `AgendasElenco.empujar` recorre todas las agendas. **Propuesta de diseño** (no hecha: cambia la ruta GDScript): guardar la calidad de
+  cada delegado sin ficha viva por (id, ideología del partido) y un índice pid → agendas en `AgendasElenco`; ambas dan el mismo resultado.
+- Crisis de gabinete (~40) y jefes de instituciones (~45) no se portaron: la mitad de su costo es ponerse al día con el índice del registro
+  (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
+  sin un bucle que leer en C++.
