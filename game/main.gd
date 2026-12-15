@@ -169,7 +169,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 
 func mostrar_menu(aviso: String = "") -> void:
 	if motor != null:  # sin partida activa, cerrar o pasar a segundo plano no reescribe el guardado (borrar la partida y «Otra vez» resucitaban)
-		var viejo := motor
+		var viejo := motor; ReporteFallo.recordar(viejo)  # un reporte de fallo hecho desde el menú incluye la última partida
 		motor = null
 		viejo.cerrar.call_deferred()
 	Musica.etapa("gobierno")  # el menú suena solemne
@@ -181,7 +181,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
 	m.nueva.connect(mostrar_afiliacion)
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
-	m.repetir.connect(_repetir_ultima)
+	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
 	m.continuar.connect(continuar_guardado)
 	_cambiar(m)
 
@@ -219,15 +219,15 @@ func _repetir_ultima() -> void:
 	_iniciar_campana(base, true)
 
 
-func _iniciar_campana(partido: Dictionary, directo: bool = false) -> void:
+func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
-	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE)  # como el guardado: se escribe aparte y se renombra
+	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not partido.has("desafio") else null  # como el guardado: aparte y se renombra (el desafío no es «la última configuración»)
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
 	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
-	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
+	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
 	Desbloqueos.nueva_partida(semilla)  # §DV: entrada gradual de pestañas solo en partidas nuevas

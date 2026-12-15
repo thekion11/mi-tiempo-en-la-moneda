@@ -76,6 +76,7 @@ func _ready() -> void:
 	glo.name = "AjustesGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(self))
 	filas.add_child(glo)
+	filas.add_child(ReporteFallo.filas(func(t: String) -> void: _aviso.mostrar(t), _motor_abierto))  # idea 10 del dueño: reporte para itch.io
 	filas.add_child(Metricas.filas(func(t: String) -> void: _aviso.mostrar(t)))  # §DY: explicación, copiar y borrar
 	filas.add_child(FilasOpciones.ranuras(func() -> void: _ranura_cambiada = true))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
@@ -94,6 +95,12 @@ func _ready() -> void:
 	col.add_child(b)
 	_aviso = Toast.new()  # encima de todo: se agrega al final
 	add_child(_aviso)
+
+
+func _motor_abierto() -> MotorTurno:
+	## La partida abierta (Ajustes desde la pausa) o null (desde el menú: el reporte usa la última que se cerró).
+	var principal := get_tree().current_scene if is_inside_tree() else null
+	return principal.get("motor") as MotorTurno if principal != null else null
 
 
 func _repetir_tutorial() -> void:

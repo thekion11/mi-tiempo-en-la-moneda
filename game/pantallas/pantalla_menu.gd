@@ -4,6 +4,7 @@ extends Control
 signal nueva
 signal continuar
 signal repetir
+signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
 
 var hay_guardado: bool = false
 var respaldo: Dictionary = {}  # #244: RespaldoGuardado.ofrecer(): el guardado está dañado y hay un respaldo sano
@@ -77,6 +78,16 @@ func _ready() -> void:
 	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
+	var ds := Tema.boton_secundario("Desafío de la semana", Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
+	ds.name = "DesafioSemana"
+	ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ds.pressed.connect(func() -> void:
+		var pd := PantallaDesafio.new()
+		pd.datos = datos
+		pd.hay_guardado = hay_guardado
+		pd.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))
+		add_child(pd))
+	col.add_child(ds)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)
