@@ -50,7 +50,8 @@
               "barba": {"enum": ["no", "bigote", "corta", "tupida"]},
               "edad": {"type": "integer", "minimum": 15, "maximum": 95},
               "rasgo_visual": {"type": "string", "minLength": 3, "maxLength": 60},
-              "fem": {"type": "boolean"}
+              "fem": {"type": "boolean"},
+              "ropa": {"enum": ["traje", "blusa", "sueter", "bata", "camiseta", "uniforme", "chaleco"]}
             }
           },
           "nota": {"type": "string", "minLength": 10, "maxLength": 260},

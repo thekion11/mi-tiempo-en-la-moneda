@@ -1,6 +1,6 @@
 class_name PanelInstituciones
 extends RefCounted
-## Instituciones del Estado (docs/DECISIONES.md §CZ): las instituciones principales agrupadas por poder, con sus funciones reales y cómo se
+## Instituciones del Estado (docs/DECISIONES.md §CZ): el Estado en cifras y quién encabeza cada institución (JefesEstadoUI), las instituciones principales agrupadas por poder, con sus funciones reales y cómo se
 ## nombra su cabeza, y las reformas que puedes proponer a cada una (se votan en el Congreso con su quórum). Vive en la pestaña «Congreso».
 ## Solo presentación: todo lo decide MotorInstituciones.
 
@@ -32,6 +32,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var cfg: Dictionary = motor.catalogo_leyes["instituciones"]
 	var rearmar := func() -> void: _armar(col, motor, al_cambiar, sel)
 	col.add_child(FilasUI.titulo("Instituciones del Estado"))
+	col.add_child(JefesEstadoUI.crear(motor))  # escala de Chile (15-dic-2026): cifras reales y jefes de cada institución con su cara
 	var gobierno := motor.estado.etapa == "gobierno"
 	var espera := inst.semanas_para_reforma()
 	var cupo := Tema.etiqueta("Las reformas se proponen desde el gobierno." if not gobierno else ("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else "Próxima reforma institucional en %s." % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
@@ -77,6 +78,9 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 	if _corto(String(i["nombre"])) != String(i["nombre"]):  # la fila muestra el nombre corto (sin el paréntesis, que no cabía): aquí va completo
 		cuerpo.add_child(Tema.etiqueta(String(i["nombre"]), 12, Tema.TEXTO, false, 600))
 	cuerpo.add_child(Tema.etiqueta("A cargo: %s" % String(i["cabeza"]), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
+	var jefe := motor.mod.autoridades.jefe_de(String(i["id"]))
+	if not jefe.is_empty():
+		cuerpo.add_child(Tema.etiqueta("Hoy: %s" % String(jefe["nombre"]), 11, Tema.TEXTO))
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":
 		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))

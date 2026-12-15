@@ -63,7 +63,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 54,
-        "rasgo_visual": "collar de perlas y carpeta bajo el brazo"
+        "rasgo_visual": "collar de perlas y carpeta bajo el brazo",
+        "fem": true
       }
     },
     {
@@ -129,7 +130,8 @@
         "lentes": false,
         "barba": "bigote",
         "edad": 47,
-        "rasgo_visual": "corbata suelta y teléfono en la mano"
+        "rasgo_visual": "corbata suelta y teléfono en la mano",
+        "fem": false
       }
     },
     {
@@ -190,7 +192,8 @@
         "lentes": true,
         "barba": "corta",
         "edad": 66,
-        "rasgo_visual": "chaleco de lana y anteojos en la punta de la nariz"
+        "rasgo_visual": "chaleco de lana y anteojos en la punta de la nariz",
+        "fem": false
       }
     },
     {
@@ -251,7 +254,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 31,
-        "rasgo_visual": "chaqueta de mezclilla con pines"
+        "rasgo_visual": "chaqueta de mezclilla con pines",
+        "fem": true
       }
     },
     {
@@ -312,7 +316,8 @@
         "lentes": false,
         "barba": "tupida",
         "edad": 61,
-        "rasgo_visual": "parka de pluma y gorro de lana"
+        "rasgo_visual": "parka de pluma y gorro de lana",
+        "fem": false
       }
     },
     {
@@ -373,7 +378,8 @@
         "lentes": true,
         "barba": "corta",
         "edad": 58,
-        "rasgo_visual": "bufanda de lana y lápiz tras la oreja"
+        "rasgo_visual": "bufanda de lana y lápiz tras la oreja",
+        "fem": false
       }
     },
     {
@@ -434,7 +440,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 39,
-        "rasgo_visual": "mochila llena de carpetas y grabadora"
+        "rasgo_visual": "mochila llena de carpetas y grabadora",
+        "fem": true
       }
     },
     {
@@ -495,7 +502,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 44,
-        "rasgo_visual": "sonrisa de estudio y micrófono de solapa"
+        "rasgo_visual": "sonrisa de estudio y micrófono de solapa",
+        "fem": true
       }
     },
     {
@@ -561,7 +569,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 63,
-        "rasgo_visual": "audífonos grandes y ceño fruncido"
+        "rasgo_visual": "audífonos grandes y ceño fruncido",
+        "fem": false
       },
       "nota": "Personaje ficticio. Guiño caricaturesco a un estilo conocido de la vida pública chilena: no reproduce dichos ni hechos de ninguna persona real."
     },
@@ -623,7 +632,8 @@
         "lentes": false,
         "barba": "corta",
         "edad": 36,
-        "rasgo_visual": "polerón con capucha y audífonos al cuello"
+        "rasgo_visual": "polerón con capucha y audífonos al cuello",
+        "fem": false
       }
     },
     {
@@ -684,7 +694,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 50,
-        "rasgo_visual": "aros grandes y uñas rojas"
+        "rasgo_visual": "aros grandes y uñas rojas",
+        "fem": true
       }
     },
     {
@@ -750,7 +761,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 59,
-        "rasgo_visual": "traje gris y prendedor de oro"
+        "rasgo_visual": "traje gris y prendedor de oro",
+        "fem": true
       }
     },
     {
@@ -816,7 +828,8 @@
         "lentes": false,
         "barba": "bigote",
         "edad": 62,
-        "rasgo_visual": "casco blanco y chaleco reflectante"
+        "rasgo_visual": "casco blanco y chaleco reflectante",
+        "fem": false
       }
     },
     {
@@ -877,7 +890,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 55,
-        "rasgo_visual": "casco amarillo y planos enrollados"
+        "rasgo_visual": "casco amarillo y planos enrollados",
+        "fem": false
       }
     },
     {
@@ -938,7 +952,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 57,
-        "rasgo_visual": "delantal de almacén y calculadora al cuello"
+        "rasgo_visual": "delantal de almacén y calculadora al cuello",
+        "fem": true
       }
     },
     {
@@ -1004,7 +1019,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 52,
-        "rasgo_visual": "chaqueta roja y megáfono"
+        "rasgo_visual": "chaqueta roja y megáfono",
+        "fem": true
       }
     },
     {
@@ -1070,7 +1086,8 @@
         "lentes": true,
         "barba": "tupida",
         "edad": 60,
-        "rasgo_visual": "bolsón de cuero y tiza en los dedos"
+        "rasgo_visual": "bolsón de cuero y tiza en los dedos",
+        "fem": false
       }
     },
     {
@@ -1136,7 +1153,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 46,
-        "rasgo_visual": "uniforme celeste y credencial colgando"
+        "rasgo_visual": "uniforme celeste y credencial colgando",
+        "fem": true
       }
     },
     {
@@ -1197,7 +1215,8 @@
         "lentes": false,
         "barba": "bigote",
         "edad": 49,
-        "rasgo_visual": "casco de seguridad y chaqueta naranja"
+        "rasgo_visual": "casco de seguridad y chaqueta naranja",
+        "fem": false
       }
     },
     {
@@ -1263,7 +1282,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 45,
-        "rasgo_visual": "parka municipal y casco de bicicleta"
+        "rasgo_visual": "parka municipal y casco de bicicleta",
+        "fem": false
       }
     },
     {
@@ -1329,7 +1349,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 48,
-        "rasgo_visual": "lentes de sol en la cabeza y chaqueta corporativa"
+        "rasgo_visual": "lentes de sol en la cabeza y chaqueta corporativa",
+        "fem": true
       }
     },
     {
@@ -1390,7 +1411,8 @@
         "lentes": false,
         "barba": "corta",
         "edad": 51,
-        "rasgo_visual": "boina y chaleco artesanal"
+        "rasgo_visual": "boina y chaleco artesanal",
+        "fem": false
       }
     },
     {
@@ -1451,7 +1473,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 56,
-        "rasgo_visual": "chal tejido a telar"
+        "rasgo_visual": "chal tejido a telar",
+        "fem": true
       }
     },
     {
@@ -1512,7 +1535,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 49,
-        "rasgo_visual": "camiseta deportiva bajo la chaqueta"
+        "rasgo_visual": "camiseta deportiva bajo la chaqueta",
+        "fem": false
       }
     },
     {
@@ -1573,7 +1597,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 38,
-        "rasgo_visual": "camisa arremangada y tres teléfonos"
+        "rasgo_visual": "camisa arremangada y tres teléfonos",
+        "fem": false
       }
     },
     {
@@ -1639,7 +1664,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 47,
-        "rasgo_visual": "tableta bajo el brazo y café en mano"
+        "rasgo_visual": "tableta bajo el brazo y café en mano",
+        "fem": true
       }
     },
     {
@@ -1700,7 +1726,8 @@
         "lentes": true,
         "barba": "corta",
         "edad": 64,
-        "rasgo_visual": "corbata de seda y código bajo el brazo"
+        "rasgo_visual": "corbata de seda y código bajo el brazo",
+        "fem": false
       }
     },
     {
@@ -1766,7 +1793,8 @@
         "lentes": false,
         "barba": "bigote",
         "edad": 67,
-        "rasgo_visual": "chaqueta con la insignia del partido"
+        "rasgo_visual": "chaqueta con la insignia del partido",
+        "fem": false
       }
     },
     {
@@ -1827,7 +1855,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 41,
-        "rasgo_visual": "libreta llena de papelitos de colores"
+        "rasgo_visual": "libreta llena de papelitos de colores",
+        "fem": true
       }
     },
     {
@@ -1893,7 +1922,8 @@
         "lentes": false,
         "barba": "corta",
         "edad": 58,
-        "rasgo_visual": "camisa sin corbata y celular pegado a la oreja"
+        "rasgo_visual": "camisa sin corbata y celular pegado a la oreja",
+        "fem": false
       }
     },
     {
@@ -1954,7 +1984,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 22,
-        "rasgo_visual": "chaqueta con parches y lienzo enrollado"
+        "rasgo_visual": "chaqueta con parches y lienzo enrollado",
+        "fem": true
       }
     },
     {
@@ -2015,7 +2046,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 17,
-        "rasgo_visual": "mochila con chapitas y zapatillas gastadas"
+        "rasgo_visual": "mochila con chapitas y zapatillas gastadas",
+        "fem": false
       }
     },
     {
@@ -2081,7 +2113,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 71,
-        "rasgo_visual": "alzacuello y chaleco gastado"
+        "rasgo_visual": "alzacuello y chaleco gastado",
+        "fem": false
       }
     },
     {
@@ -2142,7 +2175,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 85,
-        "rasgo_visual": "chaqueta brillante y micrófono antiguo"
+        "rasgo_visual": "chaqueta brillante y micrófono antiguo",
+        "fem": false
       },
       "nota": "Personaje ficticio. Guiño caricaturesco a un estilo conocido de la vida pública chilena: no reproduce dichos ni hechos de ninguna persona real."
     },
@@ -2204,7 +2238,8 @@
         "lentes": false,
         "barba": "no",
         "edad": 37,
-        "rasgo_visual": "botas de agua y casco de voluntaria"
+        "rasgo_visual": "botas de agua y casco de voluntaria",
+        "fem": true
       }
     },
     {
@@ -2265,7 +2300,8 @@
         "lentes": true,
         "barba": "corta",
         "edad": 61,
-        "rasgo_visual": "gráficos impresos en todos los bolsillos"
+        "rasgo_visual": "gráficos impresos en todos los bolsillos",
+        "fem": false
       }
     },
     {
@@ -2331,7 +2367,8 @@
         "lentes": true,
         "barba": "no",
         "edad": 58,
-        "rasgo_visual": "toga académica sobre un chal"
+        "rasgo_visual": "toga académica sobre un chal",
+        "fem": true
       }
     },
     {
@@ -3966,7 +4003,8 @@
         "barba": "no",
         "edad": 69,
         "rasgo_visual": "toga doblada sobre el brazo",
-        "fem": false
+        "fem": false,
+        "ropa": "traje"
       },
       "institucion": "cortesuprema"
     },
@@ -4308,7 +4346,8 @@
         "barba": "bigote",
         "edad": 58,
         "rasgo_visual": "uniforme verde con galones",
-        "fem": false
+        "fem": false,
+        "ropa": "uniforme"
       },
       "institucion": "carabineros"
     },
@@ -4422,7 +4461,8 @@
         "barba": "no",
         "edad": 60,
         "rasgo_visual": "uniforme con insignias de las tres ramas",
-        "fem": false
+        "fem": false,
+        "ropa": "uniforme"
       },
       "institucion": "fuerzasarmadas"
     }

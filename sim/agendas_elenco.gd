@@ -131,6 +131,7 @@ var _t_ev := PackedStringArray()  # id de evento de cada agenda
 var _t_af := PackedFloat64Array()  # avance del tipo × factor de ambición y lealtad del personaje
 var _t_tipo := PackedInt32Array()  # índice del tipo usado (orden de primera aparición)
 var _t_rel := PackedStringArray()  # actor «el_<pid>» de cada agenda
+var _t_emp := PackedByteArray()  # 1 si su tipo es de «empuje» (jefes de instituciones y delegados: salen por la fuente «estado» del cupo)
 var _t_de_pid: Dictionary = {}  # pid -> PackedInt32Array con sus agendas
 var _t_x := PackedFloat64Array()  # multiplicador de condiciones de cada tipo en la semana en curso
 var _c_desde := PackedInt32Array()  # condiciones del tipo k: de _c_desde[k] a _c_desde[k + 1] (arreglos planos de abajo)
@@ -154,6 +155,7 @@ func _tablas(cfg: Dictionary) -> void:
 	_t_af.resize(n)
 	_t_tipo.resize(n)
 	_t_rel.resize(n)
+	_t_emp.resize(n)
 	_t_de_pid.clear()
 	for arr: Variant in [_c_desde, _c_eco, _c_clave, _c_bajo, _c_alto, _c_mult]:
 		arr.clear()
@@ -174,6 +176,7 @@ func _tablas(cfg: Dictionary) -> void:
 				_c_alto.append(float(c["alto"]) if c.has("alto") else INF)
 				_c_mult.append(float(c["mult"]))
 		_t_tipo[i] = int(tipos[a["tipo"]])
+		_t_emp[i] = 1 if bool(t.get("empuje", false)) else 0
 		_t_rel[i] = "el_" + String(a["pid"])
 		if not _t_de_pid.has(a["pid"]):
 			_t_de_pid[a["pid"]] = PackedInt32Array()
@@ -209,7 +212,7 @@ func _avanzar(st: Dictionary) -> void:
 		_vivas_de = pm
 		_vivas.clear()
 		for i in range(_t_ev.size()):
-			if not _t_crece or int(pm.get(_t_ev[i], -1)) < tope:
+			if _t_af[i] != 0.0 and (not _t_crece or int(pm.get(_t_ev[i], -1)) < tope):  # las de «empuje» (avance 0) solo se mueven con empujar
 				_vivas.append(i)
 	if _vivas.is_empty():
 		return
@@ -265,10 +268,10 @@ func _avanzar(st: Dictionary) -> void:
 		_vivas = quedan
 
 
-func _cupo(st: Dictionary, ahora: int) -> bool:
+func _cupo(st: Dictionary, ahora: int, clave: String) -> bool:
 	var cfg := _cfg()
 	var en_ventana := 0
-	for u in st["u"]:
+	for u in st.get(clave, []):
 		if ahora - int(u) < int(cfg["separacion_min"]):
 			return false
 		if ahora - int(u) < int(cfg["ventana_semanas"]):
@@ -299,8 +302,9 @@ func avanzar() -> void:
 		_avanzar(_st())
 
 
-func disparar(ocurridos: Array) -> Array[Dictionary]:
+func disparar(ocurridos: Array, empuje := false) -> Array[Dictionary]:
 	## Con el cupo de la semana (sim/ritmo_eventos.gd): si hay cupo propio y ninguna otra decisión esta semana, dispara la agenda más madura.
+	## `empuje`: solo las agendas de tipos con «empuje» (fuente «estado» del cupo, con su propia ventana); si no, solo las demás.
 	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
 	var cfg := _cfg()
@@ -308,7 +312,9 @@ func disparar(ocurridos: Array) -> Array[Dictionary]:
 		return res
 	var st := _st()
 	var ahora := _m.eventos.semana_abs()
-	if _m.estado.turno_actual <= int(cfg["semana_minima"]) or not _cupo(st, ahora):
+	var clave_u := "ue" if empuje else "u"
+	_tablas(cfg)
+	if _m.estado.turno_actual <= int(cfg["semana_minima"]) or not _cupo(st, ahora, clave_u):
 		return res
 	for e in ocurridos:
 		if e.get("opciones", null) != null or e.get("votacion", null) != null:
@@ -325,7 +331,7 @@ func disparar(ocurridos: Array) -> Array[Dictionary]:
 	for i in range(_t_ev.size()):
 		var id := _t_ev[i]
 		var p := int(pm.get(id, 0))
-		if p < umbral or p < mejor_p or oc.has(id):
+		if p < umbral or p < mejor_p or oc.has(id) or _t_emp[i] != int(empuje):
 			continue
 		var pid := String(_agendas[i]["pid"])
 		var n := int(veces.get(pid, 0))
@@ -354,9 +360,11 @@ func disparar(ocurridos: Array) -> Array[Dictionary]:
 	veces[pid_m] = int(veces.get(pid_m, 0)) + 1
 	st["n"] = veces
 	_vivas_de = null  # vuelve a avanzar desde cero: se rearma la lista de agendas bajo el tope
-	st["u"].append(ahora)
-	while st["u"].size() > int(cfg["max_por_ventana"]):
-		st["u"].remove_at(0)
+	if not st.has(clave_u):
+		st[clave_u] = []
+	st[clave_u].append(ahora)
+	while st[clave_u].size() > int(cfg["max_por_ventana"]):
+		st[clave_u].remove_at(0)
 	_m.estado.decisiones.erase(mejor)  # en un gobierno nuevo la agenda vuelve a empezar
 	var evt: Dictionary = _por_evento[mejor]
 	var r := _m.eventos.aplicar_evento(evt)
@@ -366,12 +374,31 @@ func disparar(ocurridos: Array) -> Array[Dictionary]:
 	return res
 
 
+func empujar(pid: String, tipo: String, puntos: int) -> bool:
+	## Suma `puntos` al avance de la agenda `tipo` del personaje (tipos con «empuje», avance 0: los mueven AutoridadesEstado y
+	## DelegadosPresidenciales según lo que pasa en la partida). false si no la tiene o ya disparó en este gobierno.
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	for a in _agendas:
+		if a["pid"] == pid and a["tipo"] == tipo:
+			var id := String(a["evento"])
+			if e.eventos_ocurridos.has(id) or e.etapa != "gobierno":
+				return false
+			var pm: Dictionary = _st()["p"]
+			var actual: Variant = pm.get(id)
+			if actual == null:  # el mismo punto de partida que en _avanzar
+				actual = Huella.fnv32("%d:agenda:%s" % [e.semilla, id]) % (int(_cfg()["avance_inicial_max"]) + 1)
+			pm[id] = mini(int(_cfg()["tope_avance"]), int(actual) + puntos)
+			return true
+	return false
+
+
 func linea(pid: String, situacion: String, sal: String = "") -> String:
 	## Una línea del banco `situacion` del personaje, elegida con la semilla y `sal` (misma partida, misma línea). "" si no hay.
 	var p := personaje(pid)
 	if p.is_empty():
 		return ""
-	var banco: Array = p["lineas"].get(situacion, [])
+	var banco: Array = p["lineas"].get(situacion, p["lineas"].get("saludo", []))  # sin ese banco (jefes de instituciones), el saludo
 	if banco.is_empty():
 		return ""
 	return String(banco[Huella.fnv32("%d:%s:%s:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, pid, situacion, sal]) % banco.size()])

@@ -4,7 +4,8 @@ extends SceneTree
 ## decisión que nombran al personaje en partidas de bot de 208 semanas, sin avalancha (topes por semana, separación y ventana),
 ## con textos de 260 caracteres o menos, la reacción del personaje sale de su banco de líneas y el replay da lo mismo.
 
-const GRUPOS := ["oposicion", "prensa", "empresarios", "sindicatos", "alcaldes", "asesores", "partido", "iglesia_sociedad_civil", "academia", "estudiantes"]
+const GRUPOS := ["oposicion", "prensa", "empresarios", "sindicatos", "alcaldes", "asesores", "partido", "iglesia_sociedad_civil", "academia", "estudiantes", "delegados", "instituciones"]
+const DE_EMPUJE := ["delegados", "instituciones"]  # sus agendas solo avanzan cuando la partida las empuja (tests/test_escala_chile.gd)
 const SITUACIONES := ["saludo", "apoyo", "critica", "amenaza", "negociacion", "reaccion_a_tu_carta"]
 const RETRATO := {"pelo": ["corto", "largo", "tomado", "rizado", "ondulado", "calvo", "rapado"], "piel": ["clara", "media", "morena", "oscura"], "barba": ["no", "bigote", "corta", "tupida"]}
 
@@ -98,6 +99,7 @@ func _init() -> void:
 			m.cerrar()
 			continue
 		var semanas_ag: Array[int] = []
+		var semanas_emp: Array[int] = []
 		var n := 0
 		var semanas := 0
 		while m.estado.etapa == "gobierno" and m.estado.ciclo == 1:
@@ -114,11 +116,12 @@ func _init() -> void:
 					_check(String(ev["titulo"]).length() <= 60 and String(ev["descripcion"]).length() <= 260 and String(ev["linea"]).length() <= 260, "semilla %d: textos del evento %s" % [semilla, ev["id"]])
 					_check(String(ev["linea"]) != "", "semilla %d: %s sin línea del personaje" % [semilla, ev["id"]])
 					_check(m.estado.turno_actual > int(cfg["semana_minima"]), "semilla %d: agenda en la semana %d del mandato" % [semilla, m.estado.turno_actual])
-					for s in semanas_ag:
+					var lista: Array[int] = semanas_emp if DE_EMPUJE.has(String(ev["personaje"]["grupo"])) else semanas_ag  # cada fuente del cupo con su ventana
+					for s in lista:
 						_check(ahora - s >= int(cfg["separacion_min"]), "semilla %d: dos agendas a %d semanas" % [semilla, ahora - s])
-					var en_ventana := semanas_ag.filter(func(s: int) -> bool: return ahora - s < int(cfg["ventana_semanas"])).size()
+					var en_ventana := lista.filter(func(s: int) -> bool: return ahora - s < int(cfg["ventana_semanas"])).size()
 					_check(en_ventana < int(cfg["max_por_ventana"]), "semilla %d: más de %d agendas en %d semanas" % [semilla, cfg["max_por_ventana"], cfg["ventana_semanas"]])
-					semanas_ag.append(ahora)
+					lista.append(ahora)
 					var idx := rng.randi_range(0, (ev["opciones"] as Array).size() - 1)
 					var re := m.mod.agendas.reaccion(String(ev["id"]), idx)
 					_check(String(re.get("texto", "")) != "" and String(re["quien"]) == String(ev["personaje"]["nombre"]), "semilla %d: reacción de %s" % [semilla, ev["id"]])
@@ -145,7 +148,8 @@ func _init() -> void:
 	_check(totales.size() >= 8, "al menos 8 partidas llegaron al gobierno (%d)" % totales.size())
 	_check(probo_replay, "se probó el replay")
 	for p in datos["elenco_ampliado"]["personajes"]:
-		_check(disparos_por_pid.has(String(p["id"])), "%s nunca disparó su agenda en %d partidas" % [p["id"], totales.size()])
+		if not DE_EMPUJE.has(String(p["grupo"])):
+			_check(disparos_por_pid.has(String(p["id"])), "%s nunca disparó su agenda en %d partidas" % [p["id"], totales.size()])
 	var suma := 0
 	for t in totales:
 		suma += t

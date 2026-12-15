@@ -4,7 +4,8 @@ extends RefCounted
 ## sentido y profundidad»). Escala 0 a 100: lealtad, ambición y competencia; ideología 0 (izquierda) a 100 (derecha) en el eje económico;
 ## un rasgo propio (leal, ambicioso, técnico, polémico, conciliador, filtrador). Los ministros la sacan de data/ministros.json (estilo,
 ## bono de ejecución, ahorro, riesgo de escándalo y perfil), los asesores de data/asesores.json y el elenco ampliado de
-## data/elenco_ampliado.json si existe (lo escribe otro equipo: si falta, no hay elenco ampliado). Pesos en leyes.json › personajes_profundidad › ficha.
+## data/elenco_ampliado.json si existe (lo escribe otro equipo: si falta, no hay elenco ampliado), y gobernadores y alcaldes de
+## data/regiones_voz.json (su ánimo y relación los lleva VozRegional). Pesos en leyes.json › personajes_profundidad › ficha.
 ## Todo es determinista y de solo lectura: la ficha que cambia con la partida vive en ProfundidadPersonajes.
 
 const RUTA_AMPLIADO := "res://data/elenco_ampliado.json"
@@ -84,6 +85,8 @@ static func base(m: MotorTurno, id: String) -> Dictionary:
 		var p := _de_ampliado(id)
 		if not p.is_empty():
 			res = _otro(p, cfg)
+		else:
+			res = _autoridad(m, m.mod.voz.autoridad(id), cfg)
 	if not res.is_empty():
 		res["id"] = id
 		_cache[id] = res
@@ -127,6 +130,19 @@ static func _otro(p: Dictionary, cfg: Dictionary) -> Dictionary:
 	return {"tipo": "otro", "nombre": String(p.get("nombre", p["id"])), "cargo": String(p.get("rol", "")), "grupo": String(p.get("grupo", "")),
 		"categoria": "", "rasgo": rasgo_de(texto, leal, amb, comp, cfg), "rasgo_texto": texto, "lealtad": leal, "ambicion": amb, "competencia": comp,
 		"ideologia": a_cien(float(pf["eco"])), "perfil": pf, "agenda": p.get("agenda", []), "lineas": p.get("lineas", {})}
+
+
+static func _autoridad(m: MotorTurno, f: Dictionary, cfg: Dictionary) -> Dictionary:
+	## Gobernadores y alcaldes de data/regiones_voz.json (sin elenco): su ficha de datos y la ideología de su partido.
+	if f.is_empty() or not f.has("lealtad"):
+		return {}
+	var pa: Dictionary = m.coalicion.partidos.get(String(f.get("partido", "")), {})
+	var pf := eje(pa.get("ideologia", 0.0))
+	var es_gob := String(f["id"]).begins_with("gob_")
+	return {"tipo": "otro", "nombre": String(f["nombre"]), "cargo": "Gobernación regional" if es_gob else "Alcaldía de " + String(f.get("comuna", "")),
+		"grupo": "gobernadores" if es_gob else "alcaldes", "categoria": "", "rasgo": rasgo_de(String(f.get("rasgo", "")), float(f["lealtad"]), float(f["ambicion"]), float(f["competencia"]), cfg),
+		"rasgo_texto": "", "lealtad": float(f["lealtad"]), "ambicion": float(f["ambicion"]), "competencia": float(f["competencia"]), "ideologia": a_cien(float(pf["eco"])),
+		"perfil": pf, "agenda": [], "lineas": {}}
 
 
 static func rasgo_de(texto: String, leal: float, amb: float, comp: float, cfg: Dictionary) -> String:
