@@ -28,7 +28,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		var quien: Array[String] = []
 		for id in ocupan:
 			quien.append(String(figs.get(String(id), {}).get("nombre", id)))
-		tarjeta.add_child(Tema.etiqueta(("Ocupa: " + ", ".join(quien)) if not quien.is_empty() else "Sin asignar", 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE))
+		var ocupa := Tema.etiqueta(("Ocupa: " + ", ".join(quien)) if not quien.is_empty() else "Sin asignar", 11, Tema.ORO if not quien.is_empty() else Tema.TEXTO_SUAVE)
+		tarjeta.add_child(FichaPersonaje.con_figura("partido:" + String(ocupan[0]), ocupa, 1) if not ocupan.is_empty() else ocupa)  # r7: con su cara
 		if abierta and ocupan.size() < int(p.get("cupos", 1)):
 			for fid in figs:
 				var id := String(fid)
@@ -44,6 +45,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 					Feedback.sonar("decision")
 					if al_cambiar.is_valid():
 						al_cambiar.call(("%s asume la %s." % [String(f["nombre"]), String(p["nombre"]).to_lower()]) if bool(r.get("ok", false)) else Razones.texto(r)))
-				tarjeta.add_child(b)
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				tarjeta.add_child(FichaPersonaje.con_figura("partido:" + id, b, 1))  # r7: cada figura con su cara
 		col.add_child(FilasUI.tarjeta(tarjeta))
 	return col

@@ -9,9 +9,12 @@ extends RefCounted
 
 const RUTA_AMPLIADO := "res://data/elenco_ampliado.json"
 const RUTA_LINEAS := "res://data/lineas_personajes.json"
+const RUTA_ENTORNO := "res://data/figuras_entorno.json"
 
 static var _ampliado: Array = []
 static var _ampliado_leido := false
+static var _entorno: Dictionary = {}  # id -> figura de data/figuras_entorno.json
+static var _entorno_leido := false
 static var _lineas: Dictionary = {}
 static var _cache_de: Variant = null  # catálogo de ministros con que se armó _cache (los datos no cambian en la partida)
 static var _cache: Dictionary = {}
@@ -29,6 +32,21 @@ static func ampliado() -> Array:
 					if p is Dictionary and String(p.get("id", "")) != "":
 						_ampliado.append(p)
 	return _ampliado
+
+
+static func entorno() -> Dictionary:
+	## Figuras de data/figuras_entorno.json por id: quien preside cada partido de la coalición («coalicion:<partido>»), la directiva de tu
+	## partido («partido:<figura>»), las figuras de tu entorno («entorno:<vínculo>»), el rival de la campaña («campana:rival») y el equipo
+	## por omisión de La Moneda («elenco:<rol>»). Tienen ficha, cara y líneas, pero no entran a los pases semanales (no están en ampliado()).
+	if not _entorno_leido:
+		_entorno_leido = true
+		if FileAccess.file_exists(RUTA_ENTORNO):
+			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA_ENTORNO))
+			if d is Dictionary and d.get("personajes") is Array:
+				for p in d["personajes"]:
+					if p is Dictionary and String(p.get("id", "")) != "":
+						_entorno[String(p["id"])] = p
+	return _entorno
 
 
 static func lineas() -> Dictionary:
@@ -64,7 +82,8 @@ static func _de_ampliado(id: String) -> Dictionary:
 
 static func base(m: MotorTurno, id: String) -> Dictionary:
 	## Ficha base de un personaje: {id, tipo (ministro|asesor|otro), nombre, cargo, grupo, categoria, rasgo, lealtad, ambicion, competencia,
-	## ideologia, perfil}. La lealtad base aún no incluye la afinidad con tu ideología (eso lo suma ProfundidadPersonajes). {} si no existe.
+	## ideologia, perfil, voz}. `voz` es el perfil de habla de los datos (registro, humor, origen, profesion, muletillas, trato; {} si no
+	## trae). La lealtad base aún no incluye la afinidad con tu ideología (eso lo suma ProfundidadPersonajes). {} si no existe.
 	if not is_same(_cache_de, m.catalogo_ministros) or _cache_n != m.catalogo_ministros.size():  # una figura del elenco nombrada ministra
 		_cache_de = m.catalogo_ministros  # entra al catálogo: su ficha pasa a ser la de ministro (igual al reproducir y al restaurar)
 		_cache_n = m.catalogo_ministros.size()
@@ -82,6 +101,8 @@ static func base(m: MotorTurno, id: String) -> Dictionary:
 		res = _asesor(m.equipo.asesores[id], cfg)
 	else:
 		var p := _de_ampliado(id)
+		if p.is_empty():
+			p = entorno().get(id, {})
 		if not p.is_empty():
 			res = _otro(p, cfg)
 	if not res.is_empty():
@@ -104,7 +125,8 @@ static func _ministro(mi: Dictionary, cfg: Dictionary) -> Dictionary:
 	var pf := eje(mi.get("perfil", {}))
 	return {"tipo": "ministro", "nombre": String(mi.get("alias", "")), "cargo": String(mi.get("cartera", "")), "grupo": "gabinete",
 		"categoria": String(mi.get("categoria_afin", "")), "rasgo": rasgo, "lealtad": clampf(float(cfg["lealtad_base"]) + float(cfg["lealtad_por_estilo"].get(est, 0.0)), 0.0, 100.0),
-		"ambicion": clampf(amb, 0.0, 100.0), "competencia": clampf(comp, 0.0, 100.0), "ideologia": a_cien(float(pf["eco"])), "perfil": pf}
+		"ambicion": clampf(amb, 0.0, 100.0), "competencia": clampf(comp, 0.0, 100.0), "ideologia": a_cien(float(pf["eco"])), "perfil": pf,
+		"partido": String(mi.get("partido", "")), "voz": mi.get("voz", {})}
 
 
 static func _asesor(a: Dictionary, cfg: Dictionary) -> Dictionary:
@@ -114,7 +136,7 @@ static func _asesor(a: Dictionary, cfg: Dictionary) -> Dictionary:
 	var cat := String(a.get("efecto_positivo", {}).get("categoria", ""))
 	return {"tipo": "asesor", "nombre": String(a.get("nombre", "")), "cargo": "Asesoría presidencial", "grupo": "asesores", "categoria": cat,
 		"rasgo": String(rasgos[Huella.fnv32(String(a.get("id", ""))) % rasgos.size()]), "lealtad": float(c["lealtad"]), "ambicion": float(c["ambicion"]),
-		"competencia": float(c["competencia"]), "ideologia": a_cien(float(pf["eco"])), "perfil": pf}
+		"competencia": float(c["competencia"]), "ideologia": a_cien(float(pf["eco"])), "perfil": pf, "voz": a.get("voz", {})}
 
 
 static func _otro(p: Dictionary, cfg: Dictionary) -> Dictionary:
@@ -126,7 +148,7 @@ static func _otro(p: Dictionary, cfg: Dictionary) -> Dictionary:
 	var texto := String(p.get("rasgo", ""))
 	return {"tipo": "otro", "nombre": String(p.get("nombre", p["id"])), "cargo": String(p.get("rol", "")), "grupo": String(p.get("grupo", "")),
 		"categoria": "", "rasgo": rasgo_de(texto, leal, amb, comp, cfg), "rasgo_texto": texto, "lealtad": leal, "ambicion": amb, "competencia": comp,
-		"ideologia": a_cien(float(pf["eco"])), "perfil": pf, "agenda": p.get("agenda", []), "lineas": p.get("lineas", {})}
+		"ideologia": a_cien(float(pf["eco"])), "perfil": pf, "agenda": p.get("agenda", []), "lineas": p.get("lineas", {}), "voz": p.get("voz", {})}
 
 
 static func rasgo_de(texto: String, leal: float, amb: float, comp: float, cfg: Dictionary) -> String:

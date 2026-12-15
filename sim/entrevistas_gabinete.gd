@@ -40,12 +40,16 @@ static func terna(m: MotorTurno, slot: String) -> Array[String]:
 	var ids: Array = m.catalogo_ministros.keys()
 	ids.sort()
 	var el := del_elenco(m, slot)
+	var con_elenco := not el.is_empty() and not m.estado.gabinete.has(String(el["id"]))
+	var tope := int(cfg(m).get("terna", 3)) - (1 if con_elenco else 0)  # con 4 o más candidatos por cargo (r7) la figura del elenco conserva su lugar
 	for id in ids:
+		if res.size() >= tope:
+			break
 		if m.gabinete.slot_de(String(id)) == slot and not m.estado.gabinete.has(String(id)) and (el.is_empty() or String(id) != String(el["id"])):
 			res.append(String(id))
-	if not el.is_empty() and not m.estado.gabinete.has(String(el["id"])):
+	if con_elenco:
 		res.append(String(el["id"]))
-	return res.slice(0, int(cfg(m).get("terna", 3)))
+	return res
 
 
 static func es_del_elenco(m: MotorTurno, id: String) -> bool:

@@ -27,7 +27,8 @@ const ROPA_POR_ESTILO := {"tecnico": 2, "politico": 1, "comunicador": 3, "negoci
 const DISTANCIA_MIN := 3
 ## Rasgos mayores: los que se ven de un vistazo. Dos caras del catálogo difieren en al menos DISTANCIA_MIN de ellos.
 const MAYORES: Array[String] = ["forma", "piel", "pelo", "color_pelo", "cejas", "ojos", "nariz", "lentes", "barba", "color_ropa"]
-const ARCHIVOS: Array[String] = ["res://data/ministros.json", "res://data/asesores.json", "res://data/elenco_ampliado.json", "res://data/regiones_voz.json"]
+const ARCHIVOS: Array[String] = ["res://data/ministros.json", "res://data/asesores.json", "res://data/elenco_ampliado.json", "res://data/regiones_voz.json",
+	"res://data/figuras_entorno.json"]
 ## Guiños de caricatura por palabra del alias: rasgo que fijan. Genéricos (profesiones), nunca rasgos físicos de una persona real.
 const GUINOS := [
 	["doctor", {"ropa": "bata", "accesorio": "estetoscopio"}], ["médic", {"ropa": "bata", "accesorio": "estetoscopio"}],

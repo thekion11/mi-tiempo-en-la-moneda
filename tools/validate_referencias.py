@@ -99,9 +99,13 @@ def validar_referencias(d: dict) -> None:
             raise ValueError(f"ministro {m['id']}: riesgo_escandalo fuera de [0,1]")
         if m["categoria_afin"] not in categorias_leyes and m["categoria_afin"] not in {c["categoria"] for c in d["cartas"]}:
             raise ValueError(f"ministro {m['id']}: categoria_afin '{m['categoria_afin']}' desconocida")
+    partidos_ok = {p["id"] for p in d["coalicion"]} | {"independiente"}
+    for m in d["ministros"]:
+        if m.get("partido", "independiente") not in partidos_ok:
+            raise ValueError(f"ministro {m['id']}: partido '{m['partido']}' no es de la coalición ni «independiente»")
     for s, lista in por_slot.items():
-        if len(lista) != 3:
-            raise ValueError(f"ministerio {s}: debe tener 3 candidatos y tiene {len(lista)}")
+        if len(lista) < 4:
+            raise ValueError(f"ministerio {s}: debe tener al menos 4 candidatos y tiene {len(lista)}")
     for p in d["coalicion"]:
         for s in p.get("ministerios_pedidos", []):
             if s not in slots:

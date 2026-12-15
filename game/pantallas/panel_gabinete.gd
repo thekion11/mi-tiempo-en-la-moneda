@@ -1,6 +1,7 @@
 class_name PanelGabinete
 extends RefCounted
-## Selector de gabinete (DISENO_V2 §1, Fase C): un candidato por ministerio (3 por cargo, cada uno con estilo, ejecución, riesgo y afinidad con tu partido).
+## Selector de gabinete (DISENO_V2 §1, Fase C): un candidato por ministerio (4 o más por cargo desde r7, cada uno con estilo, ejecución, riesgo,
+## afinidad con tu partido, partido o independiente, y sus fortalezas y riesgos en palabras; con filtros y desplazamiento).
 ## Se usa en la etapa de configuración
 ## y, editable, en campaña y en la primera semana de gobierno.
 
@@ -81,7 +82,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 
 static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable, al_error: Callable = Callable(), con_bloqueadas: bool = false) -> Control:
 	## Tablero de los 25 ministerios y baraja de candidatos (opción A elegida por el usuario el 27-nov-2026). Tocar un
-	## puesto muestra sus 3 candidatos lado a lado; tocar una carta anticipa su efecto y tocarla otra vez (o arrastrarla
+	## puesto muestra sus candidatos (filtrables); tocar una carta anticipa su efecto y tocarla otra vez (o arrastrarla
 	## al puesto) la nombra. El relleno automático completa los vacíos sin pisar lo elegido y se ve punteado.
 	var tam := int(motor.catalogo_leyes["gabinete"]["tamano"])
 	var editable := puede_editar(motor)
@@ -90,7 +91,11 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	if editable:
 		for id in elegidos:
 			auto[String(id)] = true
-	var estado := {"slot": "", "previsto": ""}
+	var estado := {"slot": "", "previsto": "", "filtro": "todos"}
+	var vit_cfg: Dictionary = motor.catalogo_leyes["gabinete"].get("vitrina", {})
+	var siglas := {}  # partido de la coalición -> sigla, para la carta del candidato
+	for pid in motor.coalicion.partidos.keys():
+		siglas[pid] = String(motor.coalicion.partidos[pid].get("sigla", pid))
 	var raiz := VBoxContainer.new()
 	raiz.add_theme_constant_override("separation", 8)
 	var contador := Tema.etiqueta("", 15, Tema.ORO, true)
@@ -117,6 +122,12 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	var titulo_baraja := Tema.etiqueta("", 11, Tema.ORO, false, 600)
 	var baraja := VBoxContainer.new()  # filas de candidatos, como una ficha de contratación (ejemplo del usuario, 27-nov-2026)
 	baraja.add_theme_constant_override("separation", 5)
+	var filtros := HFlowContainer.new()  # r7: con 4 o más candidatos por cargo, filtros y desplazamiento
+	filtros.name = "FiltrosGabinete"
+	filtros.add_theme_constant_override("h_separation", 4)
+	filtros.add_theme_constant_override("v_separation", 4)
+	var sc_baraja := FilasUI.scroll(baraja)
+	sc_baraja.name = "BarajaGabinete"
 	var puestos := {}
 	var acciones := {}  # el diccionario se captura por referencia: las lambdas se llaman entre sí a través de él
 	acciones["nombrar"] = func(id: String) -> void:
@@ -162,8 +173,13 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			h.queue_free()
 		var s_slot := String(estado["slot"])
 		titulo_baraja.text = String(motor.catalogo_ministros[por_cargo[s_slot][0]]["cartera"]).replace("Ministerio de ", "").replace("Ministerio del ", "") if por_cargo.has(s_slot) else ""
+		var n_vistos := 0
 		for id in por_cargo.get(s_slot, []):
-			var c := TableroGabinete.Candidato.new(motor.gabinete.ficha_candidato(id), elegidos.has(id), estado["previsto"] == id, motor.catalogo_ministros[id].get("retrato", {}))
+			var fi := motor.gabinete.ficha_candidato(id)
+			if not TableroGabinete.pasa_filtro(String(estado["filtro"]), fi, vit_cfg) and not elegidos.has(id) and estado["previsto"] != id:
+				continue  # el que ocupa el cargo y el que estás mirando siempre se ven
+			n_vistos += 1
+			var c := TableroGabinete.Candidato.new(fi, elegidos.has(id), estado["previsto"] == id, motor.catalogo_ministros[id].get("retrato", {}), TableroGabinete.vitrina(fi, vit_cfg, siglas))
 			c.pressed.connect(func() -> void:
 				if not editable:
 					return
@@ -182,6 +198,21 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 				previa.text = TableroGabinete.texto_previa(motor.catalogo_ministros[id], ef2)
 				acciones["refrescar"].call())
 			baraja.add_child(c)
+		if por_cargo.has(s_slot):
+			titulo_baraja.text += " · %d de %d candidatos" % [n_vistos, (por_cargo[s_slot] as Array).size()]
+		for b in filtros.get_children():
+			var activo := String(b.get_meta("filtro", "")) == String(estado["filtro"])
+			(b as Button).add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if activo else Color("#123552"), 14, Tema.ORO if activo else Color("#2A6290"), 1))
+			(b as Button).add_theme_color_override("font_color", Tema.TINTA if activo else Tema.TEXTO)
+	for f in TableroGabinete.FILTROS:
+		var bf := Tema.boton(String(f[1]), Color("#123552"), Tema.TEXTO, 11, Tema.TACTIL)
+		bf.name = "Filtro_" + String(f[0])
+		bf.set_meta("filtro", String(f[0]))
+		bf.custom_minimum_size = Vector2(0, Tema.TACTIL)
+		bf.pressed.connect(func() -> void:
+			estado["filtro"] = String(f[0])
+			acciones["refrescar"].call())
+		filtros.add_child(bf)
 	for slot in por_cargo.keys():
 		var p := TableroGabinete.Puesto.new(String(slot), TableroGabinete.corto(String(slot), String(motor.catalogo_ministros[por_cargo[slot][0]]["cartera"])))
 		p.al_soltar = acciones["nombrar"]
@@ -222,7 +253,8 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	cerrar.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
 	cab.add_child(cerrar)
 	marco.add_child(cab)
-	marco.add_child(baraja)
+	marco.add_child(filtros)
+	marco.add_child(sc_baraja)
 	previa.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	marco.add_child(previa)
 	var ficha := FilasUI.tarjeta(marco, Color("#0F2D46"), Tema.ORO)
@@ -247,7 +279,8 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		var vp := raiz.get_viewport_rect().size
 		velo.position = Vector2.ZERO
 		velo.size = vp
-		ficha.custom_minimum_size.x = minf(vp.x - 24.0, 380.0)
+		ficha.custom_minimum_size.x = minf(vp.x - 24.0, 380.0 if vp.x < 700.0 else 460.0)
+		sc_baraja.custom_minimum_size.y = clampf(vp.y - 330.0, 200.0, 4.0 * 121.0)  # caben unas 4 cartas; el resto se desplaza
 		velo.visible = true
 		if Movimiento.activo():
 			Movimiento.aparecer(ficha)
@@ -258,7 +291,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			acciones["cerrar_ficha"].call())  # tocar fuera de la ficha la cierra
 	var contenido := FilasUI.col(8)
 	contenido.add_child(grilla)
-	contenido.add_child(Tema.etiqueta("Dorado: lo elegiste tú · azul: relleno automático. Toca un puesto para abrir su ficha con 3 candidatos.", 11, Tema.TEXTO_SUAVE))
+	contenido.add_child(Tema.etiqueta("Dorado: lo elegiste tú · azul: relleno automático. Toca un puesto para abrir su ficha con sus candidatos.", 11, Tema.TEXTO_SUAVE))
 	if editable:
 		_agregar_relleno(contenido, motor, elegidos, acciones["refrescar"], auto)
 	else:

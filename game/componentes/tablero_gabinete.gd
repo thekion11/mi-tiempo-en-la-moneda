@@ -14,6 +14,7 @@ const CORTOS := {"min_interior": "Interior", "min_exteriores": "Exteriores", "mi
 const ESTILOS := {"tecnico": "Técnico", "politico": "Político", "comunicador": "Comunicador", "negociador": "Negociador"}
 const AREAS := {"economia": "Economía", "educacion": "Educación", "energia": "Energía", "hacienda": "Hacienda", "medioambiente": "Ambiente",
 	"obras": "Obras", "politica": "Política", "salud": "Salud", "seguridad": "Seguridad", "social": "Social", "transportes": "Transportes", "vivienda": "Vivienda"}
+const EFECTO_ESTILO := {"tecnico": "baja el riesgo de ejecución", "politico": "suma capital", "comunicador": "suma aprobación", "negociador": "suma cohesión"}
 const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo"}
 
 
@@ -29,6 +30,54 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 		if absf(d) >= 0.005:
 			partes.append("%s %s%s%s" % [String(NOMBRES_IND.get(k, k)), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 2), sufijo])
 	return " · ".join(partes)
+
+
+static func vitrina(ficha: Dictionary, cfg: Dictionary, siglas: Dictionary = {}) -> Dictionary:
+	## Fortalezas y riesgos de un candidato en palabras, para elegir de un vistazo (r7, 15-dic-2026): salen de sus cifras con los umbrales
+	## de leyes.json › gabinete › vitrina. {fuertes: [..], riesgos: [..], partido: «Independiente» o la sigla de su partido}. Solo presentación.
+	var f: Array[String] = []
+	var r: Array[String] = []
+	var bono := float(ficha.get("bono_ejecucion", 0.0))
+	var pol := float(ficha.get("riesgo_escandalo", 0.0))
+	var afin := float(ficha.get("afinidad", 0.5))
+	if bono >= float(cfg.get("ejecucion_alta", 0.18)):
+		f.append("ejecuta rápido")
+	elif bono <= float(cfg.get("ejecucion_baja", 0.08)):
+		r.append("ejecución lenta")
+	if int(ficha.get("reduccion_costo_pa", 0)) > 0:
+		f.append("ahorra movimientos")
+	if pol <= float(cfg.get("polemica_baja", 0.04)):
+		f.append("poca polémica")
+	elif pol >= float(cfg.get("polemica_alta", 0.1)):
+		r.append("polémico")
+	if afin >= float(cfg.get("afinidad_alta", 0.7)):
+		f.append("piensa como tu partido")
+	elif afin <= float(cfg.get("afinidad_baja", 0.35)):
+		r.append("lejos de tu línea")
+	f.append(String(EFECTO_ESTILO.get(String(ficha.get("estilo", "")), "")))
+	var pid := String(ficha.get("partido", "independiente"))
+	var sigla := "Independiente" if pid in ["", "independiente"] else String(siglas.get(pid, pid))
+	r.append("sin partido que lo respalde" if sigla == "Independiente" else "responde a su partido")
+	return {"fuertes": f.filter(func(x: String) -> bool: return x != ""), "riesgos": r, "partido": sigla}
+
+
+const FILTROS := [["todos", "Todos"], ["afines", "Afines"], ["eficaces", "Eficaces"], ["ahorran", "Ahorran"], ["sin_polemica", "Sin polémica"], ["independientes", "Independientes"]]
+
+
+static func pasa_filtro(filtro: String, ficha: Dictionary, cfg: Dictionary) -> bool:
+	## ¿Muestra la ficha del puesto a este candidato con el filtro elegido? (escala a muchos candidatos por cargo).
+	match filtro:
+		"afines":
+			return float(ficha.get("afinidad", 0.0)) >= float(cfg.get("afinidad_alta", 0.7))
+		"eficaces":
+			return float(ficha.get("bono_ejecucion", 0.0)) >= float(cfg.get("ejecucion_alta", 0.18))
+		"ahorran":
+			return int(ficha.get("reduccion_costo_pa", 0)) > 0
+		"sin_polemica":
+			return float(ficha.get("riesgo_escandalo", 1.0)) <= float(cfg.get("polemica_baja", 0.04))
+		"independientes":
+			return String(ficha.get("partido", "independiente")) in ["", "independiente"]
+	return true
 
 
 static func texto_previa(ministro: Dictionary, efecto: String) -> String:
@@ -193,11 +242,12 @@ class Candidato extends Button:
 			(h as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return f
 
-	func _init(ficha: Dictionary, nombrado: bool, previsto: bool, rasgos: Dictionary = {}) -> void:
+	func _init(ficha: Dictionary, nombrado: bool, previsto: bool, rasgos: Dictionary = {}, vit: Dictionary = {}) -> void:
+		## `vit`: TableroGabinete.vitrina (partido, fortalezas y riesgos en palabras); sin ella la carta muestra solo las cifras.
 		id = String(ficha["id"])
 		slot = String(ficha["ministerio"])
 		alias = String(ficha["alias"])
-		custom_minimum_size = Vector2(Tema.TACTIL, 78)
+		custom_minimum_size = Vector2(Tema.TACTIL, 78 if vit.is_empty() else 116)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var caja := Tema.caja(Color("#123552") if not previsto else Tema.PANEL, 10, Tema.ORO if (previsto or nombrado) else Color("#2A6290"), 2 if previsto else 1)
 		for e in ["normal", "hover", "pressed", "focus"]:
@@ -223,7 +273,7 @@ class Candidato extends Button:
 		nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(nombre)
-		var etiqueta_estilo := String(ESTILOS.get(ficha["estilo"], ficha["estilo"])) + (" · en el cargo" if nombrado else "")
+		var etiqueta_estilo := String(ESTILOS.get(ficha["estilo"], ficha["estilo"])) + (" · " + String(vit["partido"]) if vit.has("partido") else "") + (" · en el cargo" if nombrado else "")
 		var est := Tema.etiqueta_corta(etiqueta_estilo, 10, Tema.ORO, false, 600)
 		est.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arriba.add_child(est)
@@ -241,6 +291,13 @@ class Candidato extends Button:
 		grilla.add_child(_atributo("bolt", "Ahorro " + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
 		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
+		if not vit.is_empty():
+			for par in [["Fuerte: ", vit["fuertes"], Tema.bien()], ["Ojo: ", vit["riesgos"], FilasUI.ROJO_TEXTO]]:
+				var l := Tema.etiqueta_corta(String(par[0]) + ", ".join(par[1] as Array), 10, par[2] as Color)
+				l.clip_text = true
+				l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				v.add_child(l)
 		fila.add_child(v)
 		add_child(fila)
 		tooltip_text = String(ficha["rasgo"])

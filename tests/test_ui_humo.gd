@@ -107,7 +107,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 	_check(not conf.disabled, "el gabinete por defecto (los 25 ministerios) debe poder confirmarse")
 	var rel: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Equilibrado" or b.text.begins_with("Máxima eficacia"))
 	_check(rel.size() == 2, "PR-05: dos botones de relleno (equilibrado y máxima eficacia)")
-	# tablero (opción A del usuario, 27-nov): 25 puestos; cada uno muestra sus 3 candidatos (75 en total)
+	# tablero (opción A del usuario, 27-nov): 25 puestos; cada uno muestra sus candidatos (4 o más desde r7)
 	var puestos: Array = main._pantalla.find_children("*", "Puesto", true, false)
 	puestos = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b is TableroGabinete.Puesto)
 	_check(puestos.size() == 25, "el tablero tiene los 25 ministerios, hay %d" % puestos.size())
@@ -116,7 +116,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		(p as Button).pressed.emit()
 		await process_frame
 		vistos += main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b is TableroGabinete.Candidato and not b.is_queued_for_deletion()).size()
-	_check(vistos == 75, "deben verse los 75 candidatos (3 por ministerio), se vieron %d" % vistos)
+	_check(vistos == main.datos["ministros"].size(), "deben verse los %d candidatos, se vieron %d" % [main.datos["ministros"].size(), vistos])
 	var tam: int = int(main.datos["leyes"]["gabinete"]["tamano"])
 	(puestos[0] as Button).pressed.emit()
 	await process_frame

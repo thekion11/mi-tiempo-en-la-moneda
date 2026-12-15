@@ -56,7 +56,12 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var aliado := est.coalicion.has(pid)
 		var pet: Dictionary = p["peticion"]
 		var v := FilasUI.col(4)
-		v.add_child(Tema.etiqueta("%s (%s)%s" % [p["nombre"], p["sigla"], " · ALIADO" if aliado else ""], 13, Tema.ORO if aliado else Tema.TEXTO, true))
+		var cab := FilasUI.col(2)  # r7: quien preside el partido, con su cara (data/figuras_entorno.json)
+		cab.add_child(Tema.etiqueta("%s (%s)%s" % [p["nombre"], p["sigla"], " · ALIADO" if aliado else ""], 13, Tema.ORO if aliado else Tema.TEXTO, true))
+		var lider: Dictionary = FichasPersonajes.entorno().get("coalicion:" + String(pid), {})
+		if not lider.is_empty():
+			cab.add_child(Tema.etiqueta("%s · %s" % [String(lider["nombre"]), String(lider["rol"])], 11, Tema.TEXTO_SUAVE))
+		v.add_child(FichaPersonaje.con_figura("coalicion:" + String(pid), cab) if not lider.is_empty() else cab)
 		v.add_child(Tema.etiqueta("Afinidad ideológica: %d %% · escaños %d sen. / %d dip." % [roundi(motor.coalicion.afinidad(pid) * 100.0), int(p["escanos_senado"]), int(p["escanos_camara"])], 11, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta("Pide: %s, %s y cartas de %s." % [Tema.cuantos(int(pet["ministerios"]), "ministerio", "ministerios"), Tema.cuantos(int(pet["asesores"]), "asesor", "asesores"), BloqueoCarta.nombre_cat(String(pet["categoria_carta"]))], 11, Tema.TEXTO))
 		if aliado:
