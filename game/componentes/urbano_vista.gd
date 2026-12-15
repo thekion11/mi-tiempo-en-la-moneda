@@ -42,17 +42,43 @@ func _iniciar_vista() -> void:
 		b.pressed.connect(func() -> void: _zoom_en(float(par[1]), size * 0.5))
 		col.add_child(b)
 	add_child(col)
+	_asentar()
 
 
 var _cache: UrbanoCache
+var _asentado := false  # los dos primeros cuadros se dibujan en vivo y livianos (avenidas y Metro), ver _asentar
+
+
+func _asentar() -> void:
+	## Al abrir, el diseño cambia el alto del mapa entre el primer y el segundo cuadro: pintar ahí la textura completa
+	## (~160.000 vértices) costaba dos repintados por apertura. Primero se dibuja la versión liviana y, ya fijo el tamaño,
+	## la completa una sola vez.
+	get_tree().process_frame.connect(_contar_cuadro)
+
+
+var _cuadros_vistos := 0
+
+
+func _contar_cuadro() -> void:
+	_cuadros_vistos += 1
+	if _cuadros_vistos >= 2:
+		get_tree().process_frame.disconnect(_contar_cuadro)
+		_asentado = true
+		queue_redraw()
 
 
 func _dibujar_base(con_metro: bool, escala_linea: float, suave: float, radio: int) -> void:
 	## Capa base de Gran Santiago. Quieta, sale de una textura pintada una vez (UrbanoCache): una llamada de dibujo y casi
 	## nada de CPU. Mientras se arrastra o se acerca, en vivo y con menos detalle. Deja puesta la transformación (pan, zoom).
+	if not _asentado:  # recién abierto: fondo y Metro (cuesta casi nada); calles, relieve y parques llegan al tercer cuadro
+		draw_style_box(Tema.caja(Color("#EFEADF"), radio, Tema.BORDE_CLARO, 1), Rect2(Vector2.ZERO, size))
+		draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
+		if con_metro:
+			UrbanoBase.dibujar_metro(self, size, MARGEN, escala_linea, zoom)
+		return
 	if _en_movimiento:
 		draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
-		UrbanoBase.dibujar(self, size, MARGEN, con_metro, escala_linea, suave, false)
+		UrbanoBase.dibujar(self, size, MARGEN, con_metro, escala_linea, suave, false, zoom)
 		return
 	if _cache == null:
 		_cache = UrbanoCache.new()
@@ -65,7 +91,7 @@ func _dibujar_base(con_metro: bool, escala_linea: float, suave: float, radio: in
 	_cache.pintar = func(ci: CanvasItem) -> void:
 		ci.draw_style_box(Tema.caja(Color("#EFEADF"), roundi(radio * s)), Rect2(Vector2.ZERO, tam * s))  # fondo con las esquinas redondeadas
 		ci.draw_set_transform(p * s, 0.0, Vector2(z * s, z * s))
-		UrbanoBase.dibujar(ci, tam, MARGEN, con_metro, escala_linea, suave, true)
+		UrbanoBase.dibujar(ci, tam, MARGEN, con_metro, escala_linea, suave, true, z)
 	_cache.guardar_copia = zoom == 1.0 and pan == Vector2.ZERO  # la vista con que se abre el mapa se guarda para la próxima apertura
 	_cache.preparar(size, s, clave)
 	draw_texture_rect(_cache.textura(), Rect2(Vector2.ZERO, size), false)

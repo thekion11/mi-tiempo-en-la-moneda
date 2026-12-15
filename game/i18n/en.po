@@ -11142,3 +11142,15 @@ msgstr "You already talked with this person this week: come back next week."
 
 msgid "Muestra: año 3"
 msgstr "Sample: year 3"
+
+msgid "Punteadas, en obras: %s"
+msgstr "Dashed, under way: %s"
+
+msgid "Líneas nuevas: fechas de apertura"
+msgstr "New lines: opening dates"
+
+msgid "Ocultar las fechas"
+msgstr "Hide the dates"
+
+msgid "Ver las fechas"
+msgstr "Show the dates"
