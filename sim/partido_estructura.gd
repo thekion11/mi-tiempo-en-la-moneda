@@ -151,8 +151,8 @@ func cargo_de(figura_id: String) -> String:
 
 
 func _oficio(puesto: String, figura_id: String) -> float:
-	## Multiplicador del efecto: mayor si el oficio de la figura coincide con el cargo.
-	return float(_cfg_cargos().get("multiplicador_oficio", 1.0)) if String(figuras_partido().get(figura_id, {}).get("oficio", "")) == puesto else 1.0
+	## Multiplicador del efecto: mayor si el oficio (o, algo menos, una fortaleza del currículum, §R12-estructura) coincide con el cargo.
+	return (_ref.get_ref() as MotorTurno).mod.personal.rinde(puesto, figura_id)
 
 
 func verificar_cargo(puesto: String, figura_id: String) -> Dictionary:
@@ -161,6 +161,8 @@ func verificar_cargo(puesto: String, figura_id: String) -> Dictionary:
 		return {"ok": false, "razon": "fuera_semana_partido"}
 	if not _puestos().has(puesto) or not figuras_partido().has(figura_id):
 		return {"ok": false, "razon": "opcion_invalida"}
+	if not (_ref.get_ref() as MotorTurno).mod.personal.existe(puesto):  # cargo opcional aún no creado en el organigrama (§R12-estructura)
+		return {"ok": false, "razon": "cargo_no_creado"}
 	if cargo_de(figura_id) != "":
 		return {"ok": false, "razon": "figura_con_cargo"}
 	if cargo(puesto).size() >= int(_puestos()[puesto].get("cupos", 1)):
@@ -180,6 +182,7 @@ func _asignar_cargo(st: Dictionary, puesto: String, figura_id: String) -> void:
 	for ind in ["cohesion", "capital", "aprobacion"]:
 		if c.has(ind):
 			_m.fx.sumar_ind(ind, float(c[ind]) * k, "Cargos del partido")
+	_m.mod.personal.al_contratar(figura_id)  # pretensión del currículum, en capital (§R12-estructura)
 
 
 func bono(region: String) -> float:
@@ -229,3 +232,10 @@ func peso_secretaria() -> float:
 	for id in cargo("secretaria"):
 		p += _oficio("secretaria", String(id))
 	return p
+
+
+func sumar_militantes(n: float) -> void:
+	## Suma afiliados (coordinación territorial del organigrama, §R12-estructura).
+	var st := _st()
+	if not st.is_empty():
+		st["militantes"] = float(st["militantes"]) + n
