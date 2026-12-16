@@ -205,7 +205,7 @@ func _jugar() -> void:
 		_avisar(Razones.texto(r))
 		return
 	_leer_reposicion(n_reg)
-	var msg := (tr("«%s» en marcha.") % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else tr("Carta jugada.")) if not r.get("previa", false) else tr("Lista de candidaturas preparada: +%s de voto en la región (etapa previa).") % Tema.dec(float(r["sube"]))
+	var msg := (tr("«%s» en marcha.") % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else tr("Carta jugada.")) if not r.get("previa", false) else tr("Lista de candidaturas preparada: +%s de voto y +%s de aprobación en la región (etapa previa).") % [Tema.dec(float(r["sube"])), Tema.dec(float(r.get("apr_region", 0.0)))]
 	if r.get("promesa", false):
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:

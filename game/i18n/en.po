@@ -3602,8 +3602,8 @@ msgid "Retiraste la lista de %s."
 msgstr "You withdrew the list in %s."
 
 #: game/componentes/panel_inscripcion.gd:89
-msgid "Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope (ilustrativo)."
-msgstr "Cards you play in the pre-campaign build up the list in the region you pick on the map (with no campaign promise): they raise its vote up to a cap (illustrative)."
+msgid "Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope y su aprobación, que se diluye cada semana si no sigues trabajando (ilustrativo)."
+msgstr "Cards you play in the pre-campaign build up the list in the region you pick on the map (with no campaign promise): they raise its vote up to a cap and its approval, which fades each week unless you keep working (illustrative)."
 
 #: game/componentes/panel_instituciones.gd:16
 msgid "%s Senado %d de %d necesarios, Cámara %d de %d. %s."
@@ -9406,8 +9406,8 @@ msgid "Carta jugada."
 msgstr "Card played."
 
 #: game/pantallas/pantalla_dia.gd:206
-msgid "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)."
-msgstr "Candidate list prepared: +%s vote in the region (pre-campaign)."
+msgid "Lista de candidaturas preparada: +%s de voto y +%s de aprobación en la región (etapa previa)."
+msgstr "Candidate list prepared: +%s vote and +%s approval in the region (pre-campaign)."
 
 #: game/pantallas/pantalla_dia.gd:206
 msgid "«%s» en marcha."
@@ -11640,3 +11640,11 @@ msgstr "His former company had a tax debt."
 
 msgid "vacante"
 msgstr "vacant"
+msgid "precampaña: tu lista en la región"
+msgstr "pre-campaign: your list in the region"
+
+msgid "clima de la precampaña (prensa y encuestas)"
+msgstr "pre-campaign mood (press and polls)"
+
+msgid "la precampaña se diluye sin trabajo nuevo"
+msgstr "pre-campaign gains fade without new work"

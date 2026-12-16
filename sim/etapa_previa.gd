@@ -194,7 +194,43 @@ func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
 	var cal: Dictionary = st["calidad"]
 	var antes := float(cal.get(reg, 0.0))
 	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + (float(cfg()["calidad_por_carta"]) + _m.mod.partido.calidad_extra()) * float(carta.get("costo_pa", 1)))
-	return {"previa": true, "region": reg, "calidad": float(cal[reg]), "sube": float(cal[reg]) - antes}
+	var res := {"previa": true, "region": reg, "calidad": float(cal[reg]), "sube": float(cal[reg]) - antes, "delta_aprobacion": 0.0, "apr_region": 0.0}
+	var ca := _cfg_apr()
+	if not ca.is_empty() and reg != "":  # §R12-aprobacion: la precampaña también se nota en la aprobación de la región (una fracción de lo que daría la campaña)
+		var e := _m.estado
+		var camp: Dictionary = _m.catalogo_leyes["campana"]
+		var ef := 0.0
+		for x in carta.get("efectos", []):
+			if x["ind"] == "aprobacion":
+				ef += float(x.get("campana", x["delta"]))  # el mismo valor que la carta tendría en campaña
+		var n0 := e.ind("aprobacion")
+		var r0 := float(e.aprobacion_regional.get(reg, 0.0))
+		_m.fx.delta_aprobacion(float(ca["fraccion_campana"]) * maxf(float(camp["piso_aprobacion_carta"]), (float(camp["aprobacion_base_por_carta"]) + ef) * float(_m._h("bono_aprobacion_promesa"))), reg, true)
+		res["delta_aprobacion"] = e.ind("aprobacion") - n0
+		res["apr_region"] = float(e.aprobacion_regional.get(reg, 0.0)) - r0
+		_m.fx.anotar("aprobacion", String(ca["texto_carta"]), float(res["delta_aprobacion"]))
+	return res
+
+
+func _cfg_apr() -> Dictionary:
+	return cfg().get("aprobacion", {})
+
+
+func amanecer() -> void:
+	## Amanecer de cada semana de la etapa previa desde la segunda (§R12-aprobacion): lo ganado vuelve reversion_semanal hacia la base del partido y el
+	## clima de la precampaña mueve la aprobación nacional ±clima_semanal (hash de semilla y semana: no usa el azar de la partida).
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
+	var c := _cfg_apr()
+	if e.etapa != "previa" or c.is_empty() or _st().is_empty() or e.turno_actual <= 1:
+		return
+	var a0 := e.ind("aprobacion")
+	_m.regiones.revertir_a_base(e, float(c["reversion_semanal"]))
+	_m.fx.anotar("aprobacion", String(c["texto_reversion"]), e.ind("aprobacion") - a0)
+	var u := float(Huella.fnv32("%d:%d:clima_previa" % [e.semilla, e.turno_actual]) % 10001) / 10000.0 * 2.0 - 1.0
+	var a1 := e.ind("aprobacion")
+	_m.fx.delta_aprobacion(u * float(c["clima_semanal"]), "")
+	_m.fx.anotar("aprobacion", String(c["texto_clima"]), e.ind("aprobacion") - a1)
 
 
 func tras_cerrar() -> void:

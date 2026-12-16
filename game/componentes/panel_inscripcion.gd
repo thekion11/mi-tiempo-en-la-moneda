@@ -188,5 +188,5 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		filas.add_child(_fila_region(motor, p, String(nombres.get(String(p["region"]), p["region"])), editar, aviso))
 	col.add_child(FilasUI.tarjeta(filas))
 	col.add_child(FilasUI.nota(Idioma.t("Estimación ilustrativa: sin el choque de la elección ni el voto por distrito. Rostros nacionales: hasta %d, cuestan capital.") % int(motor.mod.partido.cfg().get("max_rostros_nacionales", 0))))
-	col.add_child(FilasUI.nota("Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope (ilustrativo)."))
+	col.add_child(FilasUI.nota("Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope y su aprobación, que se diluye cada semana si no sigues trabajando (ilustrativo)."))
 	return col
