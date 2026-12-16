@@ -39,9 +39,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 7.0,
+        "delta": 6.6,
         "alcance": "regional",
-        "campana": 4.0
+        "campana": 3
       },
       {
         "ind": "fiscal",
@@ -213,7 +213,7 @@
       },
       {
         "ind": "fiscal",
-        "delta": -1
+        "delta": -0.5
       }
     ],
     "requisitos": {
@@ -546,7 +546,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0,
+        "delta": 2.5,
         "alcance": "nacional",
         "campana": 2.0
       },
@@ -707,7 +707,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 4.4,
+        "delta": 5.5,
         "alcance": "regional",
         "campana": 2.0
       },
@@ -1089,11 +1089,11 @@
         "campana": 3.0
       },
       {
-        "ind": "fiscal",
+        "ind": "capital",
         "delta": -1
       },
       {
-        "ind": "capital",
+        "ind": "riesgo_ejecucion",
         "delta": -1
       }
     ],
@@ -1317,7 +1317,7 @@
       },
       {
         "ind": "capital",
-        "delta": 1
+        "delta": -0.5
       },
       {
         "ind": "aprobacion",
@@ -1591,7 +1591,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 4,
         "alcance": "nacional",
         "campana": 3.0
       },
@@ -2466,10 +2466,6 @@
         "campana": 0.5
       },
       {
-        "ind": "capital",
-        "delta": 1
-      },
-      {
         "ind": "rival",
         "delta": -1
       }
@@ -2659,7 +2655,7 @@
       },
       {
         "ind": "capital",
-        "delta": 1
+        "delta": -1
       },
       {
         "ind": "rival",
@@ -2719,7 +2715,7 @@
       },
       {
         "ind": "capital",
-        "delta": 1
+        "delta": -1
       },
       {
         "ind": "aprobacion",
@@ -2957,7 +2953,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 0.5,
+        "delta": 1,
         "alcance": "nacional",
         "campana": 0.5
       },
@@ -3193,10 +3189,6 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1
-      },
-      {
-        "ind": "cohesion",
         "delta": 1
       },
       {
@@ -3459,7 +3451,7 @@
     "id": "opo_interpelacion",
     "categoria": "oposicion",
     "costo_pa": 2,
-    "titulo": "Interpelar a una ministra",
+    "titulo": "Interpelar a un ministro",
     "sabor": "Una interpelación bien preparada deja al gobierno a la defensiva.",
     "efectos": [
       {

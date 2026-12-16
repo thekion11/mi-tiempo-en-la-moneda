@@ -99,6 +99,8 @@ static func texto_mayoria(propios: int, total: int) -> String:
 	var m := mayoria(total)
 	if propios >= m:
 		return Idioma.t("Tu bancada tiene mayoría propia: %d de %d (mayoría: %d).") % [propios, total, m]
+	if m - propios == 1:
+		return Idioma.t("Sin mayoría propia: te falta 1 para %d de %d. Necesitas aliados.") % [m, total]
 	return Idioma.t("Sin mayoría propia: te faltan %d para %d de %d. Necesitas aliados.") % [m - propios, m, total]
 
 

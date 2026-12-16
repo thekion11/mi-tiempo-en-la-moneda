@@ -62,7 +62,6 @@ func _lleno(_m: MotorTurno = _ref.get_ref()) -> bool:
 	return _m.estado.agenda.size() >= int(_cfg()["max_simultaneos"]) and not (bool(_cfg().get("sin_tope_con_mayoria", false)) and _m.legal.mayoria(_m.estado))  # solo la agenda cuenta: las leyes de la mano tienen su régimen; con mayoría no hay tope (§FB)
 
 
-
 func estado_agenda() -> Dictionary:
 	## Salida para la UI: {en_tramite, maximo, puede_presentar, razon}.
 	var _m: MotorTurno = _ref.get_ref()
@@ -75,10 +74,8 @@ func estado_agenda() -> Dictionary:
 
 
 func _recargo(urg: Dictionary) -> float:
-	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto de la agenda sobre max_simultaneos resta apoyo a todos
-	## (revisión 16-dic, B1: sin esto se presentaban ~800 leyes por mandato y la mano dejaba de importar).
-	var extra := maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))
-	return float(urg.get("recargo_votos", 0.0)) + float(extra) * float(_cfg().get("recargo_congestion", 0.0))
+	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto sobre max_simultaneos resta apoyo a todos (revisión 16-dic, B1).
+	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0))
 
 
 func _prob_tc(tipo_id: String) -> float:

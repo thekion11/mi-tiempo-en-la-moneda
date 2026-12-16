@@ -350,7 +350,7 @@ func _mostrar_fundacion() -> void:
 	_mostrar.call()
 	form.add_child(desc)
 	_duracion = SelectorDuracion.agregar(form, datos["leyes"])
-	var ir := Tema.boton(tr("Iniciar Campaña · %d Semanas") % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
+	var ir := Tema.boton(tr("Iniciar Campaña"), Tema.ROJO)  # sin «· 8 Semanas»: antes vienen la semana del partido y la etapa previa (revisión 16-dic, F7)
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
 	Movimiento.escalonar(_contenido, 0.0, 0.06)

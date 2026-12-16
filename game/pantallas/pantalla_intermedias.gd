@@ -146,7 +146,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
-	(der if horizontal else cuerpo).add_child(FilasUI.titulo(Idioma.t("Por región, de la más poblada a la menos") if vuelta == 1 else Idioma.t("Regiones con segunda votación")))
+	(der if horizontal else cuerpo).add_child(FilasUI.titulo(Idioma.t("Por región, de la más poblada a la menos poblada") if vuelta == 1 else Idioma.t("Regiones con segunda votación")))
 	var poblacion := {}
 	for r in regiones:
 		poblacion[String(r["id"])] = float(r.get("poblacion_miles", 0.0))

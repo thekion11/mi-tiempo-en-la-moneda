@@ -4516,7 +4516,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Red Aeroportuaria Norte (Andrés Sabella 3ª",
+  "titulo": "Acelerar: Red Aeroportuaria Norte (Antofagasta y Atacama)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -4528,7 +4528,7 @@
    }
   ],
   "obra": {
-   "nombre": "Red Aeroportuaria Norte (Andrés Sabella 3ª y Desierto de Atacama 2 ª)",
+   "nombre": "Red Aeroportuaria Norte (Andrés Sabella 3ª y Desierto de Atacama 2.ª)",
    "dias_totales": 90
   },
   "arte": "transportes_aeropuertos"
@@ -5520,7 +5520,7 @@
    }
   ],
   "obra": {
-   "nombre": "Segunda Concesión Infraestructura Penitenciaria Grupo 1 (Alto Hospicio",
+   "nombre": "Segunda Concesión Infraestructura Penitenciaria Grupo 1 (Alto Hospicio)",
    "dias_totales": 128
   },
   "arte": "seguridad_carceles"
@@ -5569,7 +5569,7 @@
    }
   ],
   "obra": {
-   "nombre": "Segunda Concesión Infraestructura Penitenciaria Grupo 3 (Valdivia",
+   "nombre": "Segunda Concesión Infraestructura Penitenciaria Grupo 3 (Valdivia)",
    "dias_totales": 154
   },
   "arte": "seguridad_carceles"
@@ -7027,7 +7027,7 @@
    }
   ],
   "obra": {
-   "nombre": "Mejoramiento Ruta 23-CH sector Calama - San Pedro de Atacama (dos tramos",
+   "nombre": "Mejoramiento Ruta 23-CH sector Calama - San Pedro de Atacama (dos tramos)",
    "dias_totales": 104
   },
   "arte": "obras_vial"
@@ -9086,7 +9086,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Nueva S/E Palca (seccionamiento línea 1x110 kV Arica",
+  "titulo": "Nueva S/E Palca (línea Arica–Pozo Almonte)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -10046,7 +10046,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Sistema de almacenamiento de energía",
+  "titulo": "Sistema de almacenamiento de energía (Atacama)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -10576,7 +10576,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Puente El Manso (tramo Laguna Verde",
+  "titulo": "Acelerar: Puente El Manso, Ruta 7",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -11409,7 +11409,7 @@
    }
   ],
   "obra": {
-   "nombre": "Mejoramiento de la Gestión del Tránsito en la Ruta 160 (Tramo Manuel Rodríguez",
+   "nombre": "Mejoramiento de la Gestión del Tránsito en la Ruta 160 (Tramo Manuel Rodríguez)",
    "dias_totales": 91
   },
   "arte": "obras_vial"
@@ -11544,7 +11544,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Nueva S/E La Calle (seccionamiento líneas Hualqui",
+  "titulo": "Nueva S/E La Calle (líneas Hualqui–Charrúa y Santa María)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -11556,7 +11556,7 @@
    }
   ],
   "obra": {
-   "nombre": "Nueva S/E La Calle (seccionamiento líneas Hualqui – Charrúa y Santa María",
+   "nombre": "Nueva S/E La Calle (seccionamiento líneas Hualqui – Charrúa y Santa María)",
    "dias_totales": 96
   }
  },
@@ -11893,7 +11893,7 @@
    }
   ],
   "obra": {
-   "nombre": "Reposición Liceo Politécnico Héroes de la Concepción (área Técnico Profesional",
+   "nombre": "Reposición Liceo Politécnico Héroes de la Concepción (área Técnico Profesional)",
    "dias_totales": 90
   }
  },
@@ -13234,7 +13234,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Sistema de almacenamiento de energía (coquimbo)",
+  "titulo": "Sistema de almacenamiento de energía (Coquimbo)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -13342,7 +13342,7 @@
    }
   ],
   "obra": {
-   "nombre": "Acceso norte a Osorno: ampliación Ruta U-500 (sector Pilauco",
+   "nombre": "Acceso norte a Osorno: ampliación Ruta U-500 (sector Pilauco)",
    "dias_totales": 90
   },
   "arte": "obras_vial"
@@ -13965,7 +13965,7 @@
    }
   ],
   "obra": {
-   "nombre": "Programa de renovación de buses GORE Los Lagos, convocatoria 2024 (88 buses",
+   "nombre": "Programa de renovación de buses GORE Los Lagos, convocatoria 2024 (88 buses)",
    "dias_totales": 90
   }
  },
@@ -14382,7 +14382,7 @@
    "meta": "meta_energia_1"
   },
   "costo_pa": 2,
-  "titulo": "Sistema de almacenamiento de energía (loslagos)",
+  "titulo": "Sistema de almacenamiento de energía (Los Lagos)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -15690,7 +15690,7 @@
    "meta": "meta_obras_3"
   },
   "costo_pa": 2,
-  "titulo": "Mejoramiento (magallanes)",
+  "titulo": "Mejoramiento (Magallanes)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -15888,7 +15888,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Ampliación en S/E Ranguilí (NTR ATMT",
+  "titulo": "Ampliación en S/E Ranguilí y almacenamiento",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -18307,7 +18307,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Sistema de buses de Linares (concurso para 4 rutas",
+  "titulo": "Sistema de buses de Linares (4 rutas, 40 buses)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -19084,7 +19084,7 @@
    }
   ],
   "obra": {
-   "nombre": "Construcción Colectores San Francisco y Almirante Latorre (El Bosque",
+   "nombre": "Construcción Colectores San Francisco y Almirante Latorre (El Bosque)",
    "dias_totales": 100
   },
   "arte": "medioambiente_agua"
@@ -19903,7 +19903,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Construcción Sistema (metropolitana)",
+  "titulo": "Acelerar: Construcción Sistema (Región Metropolitana)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -20001,7 +20001,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Construcción Subcomisaría (metropolitana)",
+  "titulo": "Acelerar: Construcción Subcomisaría (Región Metropolitana)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -20286,7 +20286,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Eco Barrio La Platina (4.500 viviendas",
+  "titulo": "Acelerar: Eco Barrio La Platina (4.500 viviendas)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -22598,7 +22598,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Reposición Sala Cuna (metropolitana)",
+  "titulo": "Acelerar: Reposición Sala Cuna (Región Metropolitana)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -23611,7 +23611,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Remodelación eje comercial de Quillón (calles El Roble",
+  "titulo": "Remodelación del eje comercial de Quillón",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -23623,7 +23623,7 @@
    }
   ],
   "obra": {
-   "nombre": "Remodelación eje comercial de Quillón (calles El Roble, San Martín",
+   "nombre": "Remodelación eje comercial de Quillón (calles El Roble, San Martín)",
    "dias_totales": 90
   }
  },
@@ -25535,7 +25535,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Sistema de almacenamiento de energía (tarapaca)",
+  "titulo": "Sistema de almacenamiento de energía (Tarapacá)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -29034,7 +29034,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Construcción Obras (antofagasta)",
+  "titulo": "Acelerar: Construcción Obras (Antofagasta)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -30112,7 +30112,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Teleférico Bicentenario (metropolitana)",
+  "titulo": "Acelerar: Teleférico Bicentenario (Región Metropolitana)",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -44767,7 +44767,7 @@
   "id": "real_ley_18092_07",
   "categoria": "hacienda",
   "costo_pa": 3,
-  "titulo": "Inhabilidad de ex fiscales para ciertos cargos públicos",
+  "titulo": "Inhabilidad de exfiscales para ciertos cargos públicos",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -48690,7 +48690,7 @@
   "id": "real_ley_18169_07",
   "categoria": "transportes",
   "costo_pa": 2,
-  "titulo": "Prioridad en constatar lesiones y test toxicológicos",
+  "titulo": "Prioridad en constatar lesiones y exámenes toxicológicos",
   "efectos": [
    {
     "ind": "aprobacion",

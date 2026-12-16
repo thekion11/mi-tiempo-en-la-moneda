@@ -134,7 +134,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 		if String(p["tipo"]) == "efecto":
 			for ef in p["efectos"]:
 				_m.fx.aplicar_efecto(ef, 1.0, "")
-			res.append({"id": "dif_" + String(p["origen"]), "titulo": "Consecuencia de tu decisión", "descripcion": String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
+			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
 			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()
@@ -393,3 +393,13 @@ func ventanas_abiertas() -> Array[Dictionary]:
 		if quedan > 0:
 			res.append({"id": id, "titulo": String(evt["titulo"]), "categoria": String(v["categoria"]), "factor": float(v["factor"]), "semanas": quedan})
 	return res
+
+
+func _titulo_consecuencia(origen: String) -> String:
+	## «Consecuencia: «Título de la carta o evento»» en vez del mismo título genérico 260 veces por mandato (revisión 16-dic, E14).
+	var _m: MotorTurno = _ref.get_ref()
+	var t := String(_m._cartas_por_id.get(origen, {}).get("titulo", ""))
+	if t == "":
+		_indice()
+		t = String(_por_id.get(origen, {}).get("titulo", ""))
+	return "Consecuencia: «%s»" % t if t != "" else "Consecuencia de tu decisión"

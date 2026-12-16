@@ -1029,7 +1029,7 @@
     {
       "id": "entorno:mentor",
       "nombre": "Abelardo Fuenzalida",
-      "rol": "Tu mentor, ex senador",
+      "rol": "Tu mentor, exsenador",
       "grupo": "entorno",
       "rasgo": "conciliador",
       "lealtad": 70,
@@ -1057,7 +1057,7 @@
         ],
         "trato": "tu"
       },
-      "bio": "Figura ficticia de tu pasado (tu mentor, ex senador). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "bio": "Figura ficticia de tu pasado (tu mentor, exsenador). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral pasa a ser una figura aliada o enemiga.",
       "lineas": {
         "saludo": [
           "Vengo como siempre: a decirle lo que otros no le dicen.",
@@ -1103,7 +1103,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Figura ficticia de tu pasado (tu rival, diputada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "bio": "Figura ficticia de tu pasado (tu rival, diputada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral pasa a ser una figura aliada o enemiga.",
       "lineas": {
         "saludo": [
           "Vengo como siempre: a decirle lo que otros no le dicen.",
@@ -1149,7 +1149,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Figura ficticia de tu pasado (amigo empresario). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "bio": "Figura ficticia de tu pasado (amigo empresario). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral pasa a ser una figura aliada o enemiga.",
       "lineas": {
         "saludo": [
           "Vengo como siempre: a decirle lo que otros no le dicen.",
@@ -1169,7 +1169,7 @@
     {
       "id": "entorno:bancada",
       "nombre": "Hugo Peñaloza",
-      "rol": "Ex compañero de bancada",
+      "rol": "Excompañero de bancada",
       "grupo": "entorno",
       "rasgo": "filtrador",
       "lealtad": 50,
@@ -1196,7 +1196,7 @@
         ],
         "trato": "tu"
       },
-      "bio": "Figura ficticia de tu pasado (ex compañero de bancada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "bio": "Figura ficticia de tu pasado (excompañero de bancada). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral pasa a ser una figura aliada o enemiga.",
       "lineas": {
         "saludo": [
           "Vengo como siempre: a decirle lo que otros no le dicen.",
@@ -1243,7 +1243,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Figura ficticia de tu pasado (periodista estrella). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral se vuelve aliada o enemiga.",
+      "bio": "Figura ficticia de tu pasado (periodista estrella). Su vínculo contigo sube y baja con tu estilo y tus gestos; al cruzar el umbral pasa a ser una figura aliada o enemiga.",
       "lineas": {
         "saludo": [
           "Vengo como siempre: a decirle lo que otros no le dicen.",
@@ -1432,7 +1432,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Personaje ficticio del equipo de La Moneda (ministra de hacienda). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "bio": "Personaje ficticio del equipo de La Moneda (ministra de Hacienda). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
       "lineas": {
         "saludo": [
           "Presidente, ¿tiene un minuto?",
@@ -1479,7 +1479,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Personaje ficticio del equipo de La Moneda (ministra vocera de gobierno). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
+      "bio": "Personaje ficticio del equipo de La Moneda (ministra vocera de Gobierno). Habla contigo en avisos y en el Despacho; si la partida tiene un ministro real para su cargo, habla ese ministro.",
       "lineas": {
         "saludo": [
           "Presidente, ¿tiene un minuto?",
