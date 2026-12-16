@@ -309,6 +309,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
 			if al_ir.is_valid():
 				cuerpo.add_child(_boton_region(ir, region))
+			if ev.has("modelo_3d"):  # baños del Metro: maqueta 3D de cada modelo y versión (dueño, 15-dic-2026)
+				cuerpo.add_child(Banos3D.boton(ev["modelo_3d"], String(ev["titulo"]), capa))
 			if decide and not al_decidir.is_valid() and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
 				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas (con decisión, lo dice cada carta, §FB)
 		else:

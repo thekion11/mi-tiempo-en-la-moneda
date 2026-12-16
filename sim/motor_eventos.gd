@@ -181,6 +181,8 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["ventana"] = int(evt["ventana"]["semanas"])
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
+	if evt.has("modelo_3d"):
+		res["modelo_3d"] = evt["modelo_3d"]  # baños del Metro: la interfaz ofrece «Ver en 3D» (game/componentes/banos_3d.gd); solo presentación
 	var aplicar := true
 	res["menor"] = director.es_menor(evt)  # aviso breve, no pantalla completa
 	var opciones: Variant = evt.get("opciones", null)
