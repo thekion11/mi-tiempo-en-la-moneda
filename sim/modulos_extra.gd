@@ -37,6 +37,7 @@ var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran l
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
+var choques: ChoquesMinistros  # choques entre ministros y presión de la aprobación baja sobre su lealtad (16-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
@@ -88,6 +89,7 @@ func _init(p_motor: MotorTurno) -> void:
 	agendas = AgendasElenco.new(p_motor)
 	profundidad = ProfundidadPersonajes.new(p_motor)
 	crisis_gab = CrisisGabinete.new(p_motor)
+	choques = ChoquesMinistros.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
@@ -127,6 +129,7 @@ func amanecer_gobierno() -> void:
 	remocion.amanecer()
 	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
+	choques.amanecer()  # después de la crisis (no se pelean durante un cambio) y antes de la profundidad (lee portazos y salidas)
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
 	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
@@ -180,6 +183,8 @@ func reproducir(ent: Dictionary) -> void:
 		profundidad.reproducir(ent)
 	elif String(ent["modulo"]) == "crisis_gab":
 		crisis_gab.reproducir(ent)
+	elif String(ent["modulo"]) == "choques":
+		choques.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":

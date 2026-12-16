@@ -100,6 +100,33 @@
 - `static aplicar(m: MotorTurno, id: String, tono: String) -> Dictionary` — Aplica la respuesta sin registrarla (la usan responder y el replay). Sin recuerdo en la memoria: la charla es cotidiana.
 - `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» de charla (si hoy se puede, como al jugarla).
 
+## `ChoquesMinistros` (`sim/choques_ministros.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › choques_ministros ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `pendiente() -> Dictionary` — Choque abierto esperando tu respuesta: {id, a, b, slot_a, slot_b, tipo, duro, vence} o {}.
+- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros, vencimiento del choque abierto (se deja pasar) y sorteo de
+- `probabilidad() -> float` — Probabilidad de que se abra un choque esta semana: base, más por cada punto de aprobación bajo el umbral, por más partidos en el
+- `partido_de(id: String) -> String` — Partido de un ministro del gabinete: el aliado dueño de la cuota de su ministerio; si no, el de su ficha («independiente» o "").
+- `partidos_en_gabinete() -> int` — Partidos distintos con ministros en el gabinete (sin contar independientes).
+- `distintos(a: String, b: String, pm: Dictionary = {}) -> bool` — ¿Los dos ministros responden a partidos distintos? (`pm`: el mapa de _partidos() si ya se armó)
+- `es_duro(a: String, b: String) -> bool` — Choque duro: aprobación bajo `duro › aprobacion_bajo`, o bajo `aprobacion_bajo_partidos` si son de partidos distintos.
+- `azar(_m: MotorTurno, sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
+- `candidatos() -> Dictionary` — La pareja de cada tipo de choque posible ahora: {tipo: [a, b]} (solo los tipos que tienen pareja).
+- `elegir_par(sem: int) -> Dictionary` — Tipo y pareja del choque de esta semana (sorteo ponderado por `tipos › peso`, más si la pareja es de partidos distintos): {tipo, a, b}
+- `efectos_opcion(opcion: String, duro: bool) -> Array` — Efectos en los indicadores de una opción («respaldar_a», «respaldar_b», «mediar», «sacar», «pasar»): si el choque es duro, lo malo
+- `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (choque abierto, portazos y salidas); se entregan una vez.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al choque abierto (índice en OPCIONES): aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un choque.
+
+## `ChoquesTextos` (`sim/choques_textos.gd`)
+
+- `static sigla(m: MotorTurno, pid: String) -> String` — Sigla del partido (aliado de la coalición o tu propio partido); "" si es independiente o no se conoce.
+- `static lado(m: MotorTurno, ch: ChoquesMinistros, id: String, slot: String, linea: String) -> Dictionary` — Lo que la escena muestra de un ministro: {id, nombre, cargo, partido, rol, animo, linea}.
+- `static evento(m: MotorTurno, ch: ChoquesMinistros, p: Dictionary) -> Dictionary` — Aviso con decisión del choque abierto `p` (ChoquesMinistros.pendiente()).
+- `static portazo(m: MotorTurno, id: String, slot: String, ren: Dictionary) -> Dictionary` — Aviso: el ministro que perdió un choque duro renuncia.
+- `static sacados(m: MotorTurno, p: Dictionary, na: String, nb: String) -> Dictionary` — Aviso: sacaste a los dos del gabinete.
+
 ## `CoalicionTension` (`sim/coalicion_tension.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › coalicion › tension ({} si no hay o está apagada).

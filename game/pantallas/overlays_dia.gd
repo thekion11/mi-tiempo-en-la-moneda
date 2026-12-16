@@ -296,6 +296,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var pj: Dictionary = pj_v if pj_v is Dictionary else {}  # los arcos traen solo el id (su cara va en su propia tarjeta)
 		if not pj.is_empty():
 			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
+		if ev.has("choque"):  # choque entre dos ministros: sus caras frente a frente (sim/choques_ministros.gd)
+			cuerpo.add_child(EscenaChoque.crear(ev["choque"]))
 		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null

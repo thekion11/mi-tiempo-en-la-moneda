@@ -11253,3 +11253,12 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+msgid "CHOQUE EN EL GABINETE"
+msgstr "CABINET CLASH"
+
+msgid "DURO"
+msgstr "BITTER"
+
+msgid "VS"
+msgstr "VS"
