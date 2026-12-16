@@ -21,6 +21,7 @@ var al_terminar: Callable
 var guardados := 0  # movimientos guardados: un rayo por cada uno, que aparecen uno a uno
 var ahorro: String = ""  # «Guardaste 2 movimientos: esta semana tienes 7» (pedido del usuario: los movimientos se guardan)
 var motivos: Array = []  # motor.motivos_semana(): hasta 3 cambios con su causa
+var obras: String = ""  # ronda 12: lo que avanzó, cambió de etapa o se inauguró (ObrasVista.linea)
 var _panel: Control
 var _saliendo: bool = false
 
@@ -36,7 +37,7 @@ static func lineas_motivos(lista: Array) -> Array[String]:
 
 
 static func mostrar(capa: Control, p_antes: Array, p_despues: Array, ind_antes: Dictionary, ind_despues: Dictionary, p_oposicion: bool, fin: Callable,
-		encuestas: Array = [], regiones: Array = [], semanas_campana: int = 0, p_motivos: Array = [], p_ahorro: String = "", p_guardados: int = 0) -> void:
+		encuestas: Array = [], regiones: Array = [], semanas_campana: int = 0, p_motivos: Array = [], p_ahorro: String = "", p_guardados: int = 0, p_obras: String = "") -> void:
 	## p_antes / p_despues: [título, subtítulo] de la cabecera antes y después de avanzar.
 	if not Movimiento.activo():
 		fin.call()
@@ -52,6 +53,7 @@ static func mostrar(capa: Control, p_antes: Array, p_despues: Array, ind_antes: 
 	t.motivos = p_motivos
 	t.ahorro = p_ahorro
 	t.guardados = p_guardados
+	t.obras = p_obras
 	if not encuestas.is_empty():  # solo hay encuestas en campaña y oposición
 		t.encuesta = encuestas.back()
 		t.encuesta_previa = encuestas[encuestas.size() - 2] if encuestas.size() > 1 else {}
@@ -133,6 +135,18 @@ func _ready() -> void:
 		for l in porque:
 			pv.add_child(Tema.etiqueta(l, 11, Tema.TEXTO_SUAVE, false, 600))
 		col.add_child(pv)
+	if obras != "":  # ronda 12: el avance de las obras también se cuenta al cerrar la semana
+		var fo := HBoxContainer.new()
+		fo.name = "ObrasTelon"
+		fo.add_theme_constant_override("separation", 8)
+		fo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ic := Icono.crear("building", Tema.bien(), 16.0)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		fo.add_child(ic)
+		var lo := Tema.etiqueta(obras, 12, Tema.bien(), false, 600)
+		lo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fo.add_child(lo)
+		col.add_child(fo)
 	if not encuesta.is_empty():
 		col.add_child(_bloque_encuesta())
 	elif porque.is_empty() and float(despues.get("cohesion", 0.0)) < float(antes.get("cohesion", 0.0)) - 0.5:  # el desgaste semanal (leyes.json › dinamica) no se explicaba

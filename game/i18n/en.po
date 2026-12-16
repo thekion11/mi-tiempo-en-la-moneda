@@ -11253,3 +11253,125 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+# Ronda 12: avance visible de las obras (ObrasVista, ObrasLista, Inauguracion, PantallaHito)
+
+msgid "%s · %s de obra"
+msgstr "%s · %s of construction"
+
+msgid " (%s)"
+msgstr " (%s)"
+
+msgid "semana de retraso"
+msgstr "week of delay"
+
+msgid "semanas de retraso"
+msgstr "weeks of delay"
+
+msgid "Esta semana también se inauguró: %s."
+msgstr "Also opened this week: %s."
+
+msgid "Ceremonia ilustrativa"
+msgstr "Illustrative ceremony"
+
+msgid "Cortar la cinta"
+msgstr "Cut the ribbon"
+
+msgid "Siguiente inauguración"
+msgstr "Next opening"
+
+msgid "Aprobación %s en %s"
+msgstr "Approval %s in %s"
+
+msgid "Cumple tu promesa de campaña"
+msgstr "Keeps your campaign promise"
+
+msgid "La línea %s ya lleva pasajeros"
+msgstr "Line %s is now carrying passengers"
+
+msgid "INAUGURACIÓN"
+msgstr "OPENING CEREMONY"
+
+msgid "INAUGURACIÓN · %s"
+msgstr "OPENING CEREMONY · %s"
+
+msgid "OBRAS DEL ESTADO"
+msgstr "STATE PUBLIC WORKS"
+
+msgid "%s en curso · %s en este gobierno"
+msgstr "%s under way · %s in this government"
+
+msgid "Sin obras en curso. Las cartas de obras, vivienda y transporte y las propuestas del Comité abren una."
+msgstr "No public works under way. Works, housing and transport cards and Committee proposals start one."
+
+msgid "Inauguradas: %s%s"
+msgstr "Opened: %s%s"
+
+msgid "Fase %d de 5: %s · %s · faltan ~%s"
+msgstr "Phase %d of 5: %s · %s · ~%s to go"
+
+msgid "+%d días esta semana"
+msgstr "+%d days this week"
+
+msgid "Esta semana no avanzó"
+msgstr "No progress this week"
+
+msgid "Inauguración estimada: en %s%s"
+msgstr "Estimated opening: in %s%s"
+
+msgid " · la más avanzada va en %s"
+msgstr " · the most advanced is at %s"
+
+msgid " · va en %s"
+msgstr " · at %s"
+
+msgid "inauguraste %s"
+msgstr "you opened %s"
+
+msgid "%s pasó a %s"
+msgstr "%s moved to %s"
+
+msgid "%s avanzaron"
+msgstr "%s advanced"
+
+msgid "1 obra avanzó"
+msgstr "1 project advanced"
+
+msgid "se retrasaron"
+msgstr "were delayed"
+
+msgid "se retrasó"
+msgstr "was delayed"
+
+msgid "Obras: %s."
+msgstr "Public works: %s."
+
+msgid "Alto"
+msgstr "High"
+
+msgid "Esta semana: +%d días de obra. "
+msgstr "This week: +%d days of work. "
+
+msgid "Ritmo de hoy: %s días de obra por semana; %s de probabilidad de retraso cada semana."
+msgstr "Current pace: %s days of work per week; %s chance of delay each week."
+
+msgid "desde %s"
+msgstr "from %s"
+
+msgid "en %s"
+msgstr "in %s"
+
+msgid "en curso"
+msgstr "in progress"
+
+msgid "hecha"
+msgstr "done"
+
+msgid "Fechas estimadas al ritmo de hoy: los retrasos, las constructoras del Estado y el gobernador las mueven"
+msgstr "Dates estimated at the current pace: delays, state construction companies and the governor move them"
+
+msgid "Inauguración ~%s"
+msgstr "Opening ~%s"
+
+msgid "Corte de cinta"
+msgstr "Ribbon cutting"
