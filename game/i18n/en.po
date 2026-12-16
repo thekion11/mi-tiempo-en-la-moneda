@@ -11769,3 +11769,219 @@ msgstr "Opening ~%s"
 
 msgid "Corte de cinta"
 msgstr "Ribbon cutting"
+# r12 empresas del Estado (§R12-EMP)
+msgid "Aporte de capital"
+msgstr "Capital injection"
+
+msgid "Expansión inaugurada"
+msgstr "Expansion opened"
+
+msgid "Modernización en marcha"
+msgstr "Modernization under way"
+
+msgid "Retiro de utilidades al %s %%"
+msgstr "Profit payout set to %s %%"
+
+msgid "Tarifa a la baja"
+msgstr "Fare lowered"
+
+msgid "Tarifa al alza"
+msgstr "Fare raised"
+
+msgid "Contrató personal"
+msgstr "Hired staff"
+
+msgid "Recortó personal"
+msgstr "Cut staff"
+
+msgid "Nueva gerencia: %s"
+msgstr "New management: %s"
+
+msgid "Escándalo en la gerencia"
+msgstr "Scandal in management"
+
+msgid "Los sindicatos van a huelga"
+msgstr "The unions go on strike"
+
+msgid "La prensa investiga a la gerencia"
+msgstr "The press investigates management"
+
+msgid "Respuesta del Gobierno: %s"
+msgstr "Government response: %s"
+
+msgid "El conflicto siguió sin respuesta"
+msgstr "The conflict went on unanswered"
+
+msgid "Cambio de modelo de gestión por ley"
+msgstr "Management model changed by law"
+
+msgid "Venta de acciones por ley"
+msgstr "Shares sold by law"
+
+msgid "Creada por ley"
+msgstr "Created by law"
+
+msgid "Todo el país"
+msgstr "Nationwide"
+
+msgid "%s y %s"
+msgstr "%s and %s"
+
+msgid "Rinde %s%d %%"
+msgstr "Yield %s%d %%"
+
+msgid "Capital político %s%s"
+msgstr "Political capital %s%s"
+
+msgid "Riesgo de escándalo"
+msgstr "Scandal risk"
+
+msgid "Huelgas %d %% menos probables"
+msgstr "Strikes %d %% less likely"
+
+msgid "Esa empresa no tiene un conflicto abierto: ya se resolvió o venció. Vuelve a la ficha para ver su estado."
+msgstr "That company has no open conflict: it was settled or expired. Go back to its file to see where it stands."
+
+msgid "Creada en %s."
+msgstr "Created in %s."
+
+msgid "Opera en: %s. Ministerio: %s."
+msgstr "Operates in: %s. Ministry: %s."
+
+msgid "%sUS$%s M"
+msgstr "%sUS$%s M"
+
+msgid "Déficit"
+msgstr "Deficit"
+
+msgid "Utilidad"
+msgstr "Profit"
+
+msgid "Al Fisco"
+msgstr "To the Treasury"
+
+msgid "Personal"
+msgstr "Staff"
+
+msgid "Resultado base %s; hoy %s."
+msgstr "Baseline result %s; today %s."
+
+msgid "Modelo de gestión: %s."
+msgstr "Management model: %s."
+
+msgid "Conflicto abierto"
+msgstr "Open conflict"
+
+msgid "Plazo: semana %d. Si no respondes: %s"
+msgstr "Deadline: week %d. If you do not respond: %s"
+
+msgid "Caja %s"
+msgstr "Treasury %s"
+
+msgid "Regiones donde opera %s"
+msgstr "Regions where it operates %s"
+
+msgid "Reintegra personal"
+msgstr "Rehires staff"
+
+msgid "Cambia la gerencia"
+msgstr "Changes management"
+
+msgid "Gerencia general"
+msgstr "General management"
+
+msgid "Candidatos: elige por currículum. Cada perfil cambia lo que rinde la empresa y tu relación con los trabajadores."
+msgstr "Candidates: choose by résumé. Each profile changes how the company performs and your relationship with the workers."
+
+msgid "Nombrar"
+msgstr "Appoint"
+
+msgid "Hacer"
+msgstr "Do it"
+
+msgid "Plan de inversión · una decisión por semana"
+msgstr "Investment plan · one decision per week"
+
+msgid "Ya decidiste sobre esta empresa esta semana: lo próximo, la semana que viene."
+msgstr "You already decided on this company this week: the next one, next week."
+
+msgid "El Fisco le pone plata para que produzca más."
+msgstr "The Treasury puts in money so it produces more."
+
+msgid "Resultado %s"
+msgstr "Result %s"
+
+msgid "Aprobación +%s"
+msgstr "Approval +%s"
+
+msgid "Empleo en sus regiones +"
+msgstr "Jobs in its regions +"
+
+msgid "Expansión"
+msgstr "Expansion"
+
+msgid "Nuevas faenas, sucursales o servicios. Cada una cuesta más que la anterior (van %d)."
+msgstr "New operations, branches or services. Each one costs more than the last (%d so far)."
+
+msgid "Obra de modernización: rinde cuando termina, en %d semanas."
+msgstr "Modernization works: pays off when finished, in %d weeks."
+
+msgid "Modernización en marcha: lista en la semana %d."
+msgstr "Modernization under way: ready in week %d."
+
+msgid "Modernización"
+msgstr "Modernization"
+
+msgid "Resultado %s al terminar"
+msgstr "Result %s when finished"
+
+msgid "Utilidades: ¿cuánto se lleva el Fisco?"
+msgstr "Profits: how much does the Treasury take?"
+
+msgid "Retirar más da caja hoy y le quita inversión a la empresa (rinde menos cada periodo); dejar más la capitaliza."
+msgstr "Taking more gives cash today and takes investment away from the company (it yields less each period); leaving more capitalizes it."
+
+msgid "Tarifa y personal"
+msgstr "Fares and staff"
+
+msgid "Aprobación −%s"
+msgstr "Approval −%s"
+
+msgid "Subir la tarifa"
+msgstr "Raise the fare"
+
+msgid "Bajar la tarifa"
+msgstr "Lower the fare"
+
+msgid "Empleo en sus regiones −"
+msgstr "Jobs in its regions −"
+
+msgid "Recortar personal"
+msgstr "Cut staff"
+
+msgid "Riesgo de huelga %d %%"
+msgstr "Strike risk %d %%"
+
+msgid "Tarifa hoy: %+d pasos. Personal: %d %% de la dotación de partida."
+msgstr "Fare today: %+d steps. Staff: %d %% of the starting headcount."
+
+msgid "Historia reciente en tu gobierno"
+msgstr "Recent history under your government"
+
+msgid "Sin hechos todavía: tus decisiones y sus conflictos quedarán aquí."
+msgstr "Nothing yet: your decisions and its conflicts will show up here."
+
+msgid "Modelo y propiedad (por ley)"
+msgstr "Model and ownership (by law)"
+
+msgid "Cifras ilustrativas (1 punto fiscal ≈ US$%s M). Gerencias y candidatos: personajes ficticios."
+msgstr "Illustrative figures (1 fiscal point ≈ US$%s M). Managers and candidates: fictional characters."
+
+msgid "Participación %d %%"
+msgstr "Stake %d %%"
+
+msgid ": responde en la ficha"
+msgstr ": respond in its file"
+
+msgid "Conflictos abiertos: %d. Respóndelos en la ficha de cada empresa antes de que se agraven."
+msgstr "Open conflicts: %d. Respond in each company's file before they get worse."
