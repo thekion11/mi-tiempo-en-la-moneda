@@ -1,0 +1,69 @@
+name: Publicar la versión web en itch.io
+# Dueño, 16-dic-2026: publicación automática en itch.io con su clave de API («creo que tego una api de ithio»).
+# La clave vive solo en el secreto del repositorio BUTLER_API_KEY (Settings › Secrets and variables › Actions); nunca en el código.
+# Se publica a mano (Actions › «Publicar la versión web en itch.io» › Run workflow) o con una etiqueta itch-AAAA-MM-DD[-n].
+on:
+  workflow_dispatch:
+  push:
+    tags: ['itch-*']
+
+concurrency:
+  group: itch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+      GODOT_TPL: "4.7.2.stable"
+      ITCH_DESTINO: "thekion11/mi-tiempo-en-la-moneda:web"  # canal «web» de la página del juego (docs/DECISIONES.md §FA)
+    steps:
+      - name: Hay clave de itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          [ -n "$BUTLER_API_KEY" ] || { echo "Falta el secreto BUTLER_API_KEY (Settings › Secrets and variables › Actions)"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - name: Instalar Godot y sus plantillas (sumas SHA-512 comprobadas)
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fsSL -o tpl.tpz "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          curl -fsSL -o sumas.txt "$base/SHA512-SUMS.txt"
+          for par in "godot.zip:Godot_v${GODOT_VERSION}_linux.x86_64.zip" "tpl.tpz:Godot_v${GODOT_VERSION}_export_templates.tpz"; do
+            archivo="${par%%:*}"; nombre="${par##*:}"
+            esperado=$(grep -F " ${nombre}" sumas.txt | awk '{print $1}' | head -n 1)
+            [ -n "$esperado" ] && [ "$esperado" = "$(sha512sum "$archivo" | awk '{print $1}')" ] || { echo "Suma SHA-512 de $nombre no coincide"; exit 1; }
+          done
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_TPL}
+          unzip -q tpl.tpz -d tpl && cp -r tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_TPL}/
+
+      - name: Exportar la versión web (sin la extensión en C++)
+        run: |
+          godot --headless --path . --import < /dev/null > import.log 2>&1 || true
+          if grep -q "SCRIPT ERROR" import.log; then cat import.log; exit 1; fi
+          mkdir -p build/web
+          godot --headless --path . --export-release "Web" build/web/index.html < /dev/null
+          test -s build/web/index.html && test -s build/web/index.pck && test -s build/web/index.wasm
+
+      - name: Instalar butler (herramienta oficial de itch.io)
+        run: |
+          curl -fsSL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default"
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler -V
+
+      - name: Publicar en itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          ver=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          ./butler/butler push build/web "$ITCH_DESTINO" --userversion "${ver}+$(git rev-parse --short HEAD)"
+          ./butler/butler status "$ITCH_DESTINO"
