@@ -14098,5 +14098,730 @@
         "mult": 3.0
       }
     ]
+  },
+  {
+    "id": "evt_banos_metro",
+    "tipo": "programado",
+    "dia_objetivo": 199,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Baños públicos en estaciones de Metro",
+    "descripcion": "El Comité de Planificación propone construir baños en las estaciones y te pide elegir el modelo. Toca «Ver en 3D» para recorrer los dos.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "comision",
+    "opciones": [
+      {
+        "texto": "Baños universales: cabinas cerradas para todas las personas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_gestion_u",
+          "semanas": 4
+        }
+      },
+      {
+        "texto": "Baños tradicionales: mujeres y hombres por separado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_gestion_t",
+          "semanas": 4
+        }
+      },
+      {
+        "texto": "Postergar la decisión",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "universal-bien",
+      "tradicional-bien"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_gestion_u",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Obras de los baños del Metro",
+    "descripcion": "La licitación de los baños universales está lista. Cómo manejes la obra decide cómo los encontrará la gente.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Financiar completo y fiscalizar la obra",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_u_bien",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Recortar el presupuesto a la mitad",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_u_recorte",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Adjudicar sin licitación a una constructora cercana",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_u_sobreprecio",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Inaugurar rápido, sin contrato de mantención",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_u_abandono",
+          "semanas": 30
+        }
+      }
+    ],
+    "modelo_3d": [
+      "universal-bien"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_gestion_t",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Obras de los baños del Metro",
+    "descripcion": "La licitación de los baños tradicionales está lista. Cómo manejes la obra decide cómo los encontrará la gente.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Financiar completo y fiscalizar la obra",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_t_bien",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Recortar el presupuesto a la mitad",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_t_recorte",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Adjudicar sin licitación a una constructora cercana",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_t_sobreprecio",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Inaugurar rápido, sin contrato de mantención",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_banos_t_abandono",
+          "semanas": 30
+        }
+      }
+    ],
+    "modelo_3d": [
+      "tradicional-bien"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_u_bien",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Abren los baños universales del Metro",
+    "descripcion": "Cabinas cerradas de piso a techo, luz de libre u ocupado y sala familiar. Las filas son más cortas, pero hay reclamos de quienes prefieren baños separados.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Inaugurar con la prensa",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Explicar el diseño a quienes reclaman",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Extenderlos a más estaciones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "universal-bien"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_u_recorte",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro abren a medias",
+    "descripcion": "Con la mitad del presupuesto hay 3 de 5 cabinas, tabiques con rendijas y la cabina accesible tapiada. Las filas vuelven.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Pedir fondos para la etapa 2",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Defender el ahorro",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Culpar a la constructora",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "universal-recorte"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_u_sobreprecio",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro costaron cinco veces lo presupuestado",
+    "descripcion": "Grifería dorada, mármol importado y un busto de la autoridad. La cabina accesible quedó para uso exclusivo de autoridades. Cifras ficticias.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Pedir una auditoría a la Contraloría",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Defender la calidad de la obra",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Devolver la sala accesible al público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "universal-sobreprecio"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_u_abandono",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro, sin mantención",
+    "descripcion": "Sin contrato de mantención hay cabinas clausuradas, una puerta arrancada, un charco en el pasillo y un grafiti: «¿Y la mantención?». Funcionan 2 de 5 cabinas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Licitar la mantención de urgencia",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Cerrarlos hasta nuevo aviso",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Pedirle al Metro que se haga cargo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "universal-abandono"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_t_bien",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Abren los baños del Metro, bien hechos",
+    "descripcion": "Mujeres, hombres y sala familiar aparte, con mudador en ambos lados y entradas sin puerta. Funcionan, aunque la fila de mujeres sigue siendo más larga.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Inaugurar con la prensa",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Sumar cabinas en el lado de mujeres",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Extenderlos a más estaciones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "tradicional-bien"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_t_recorte",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro abren a medias",
+    "descripcion": "Con la mitad del presupuesto la sala familiar quedó tapiada, el mudador solo está en el lado de mujeres y el dispensador cobra. Hay seis mujeres en la fila.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Pedir fondos para la etapa 2",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Defender el ahorro",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Culpar a la constructora",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "tradicional-recorte"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_t_sobreprecio",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro costaron cinco veces lo presupuestado",
+    "descripcion": "Grifería dorada, mármol importado, cintas de inauguración y un busto de la autoridad. La sala familiar quedó para autoridades. Cifras ficticias.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Pedir una auditoría a la Contraloría",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Defender la calidad de la obra",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Devolver la sala accesible al público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "tradicional-sobreprecio"
+    ]
+  },
+  {
+    "id": "evt_cad_banos_t_abandono",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los baños del Metro, sin mantención",
+    "descripcion": "Sin contrato de mantención hay cabinas de mujeres clausuradas, un urinario roto y el dispensador sin stock. Funcionan 4 de 7 cabinas y la fila crece.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Licitar la mantención de urgencia",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Cerrarlos hasta nuevo aviso",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Pedirle al Metro que se haga cargo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "modelo_3d": [
+      "tradicional-abandono"
+    ]
   }
 ]

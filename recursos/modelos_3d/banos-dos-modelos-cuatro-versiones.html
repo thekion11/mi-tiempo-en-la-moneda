@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baños: dos modelos, cuatro versiones</title>
+<meta name="claude:search" content="Visualizador arquitectónico 3D interactivo de un núcleo de baños públicos con visión de género y cinco versiones: universal, tradicional separado por sexo, con recorte de presupuesto, con sobreprecio y en abandono. Cada versión muestra ventajas, costos y críticas con etiquetas. Se recorre con cámara orbital y vistas axonométrica, a la altura de los ojos y dentro de una cabina. Parecido a una maqueta digital o a un recorrido virtual de arquitectura para un juego político satírico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bar:#17191b;--ink:#f4f2ec;--mut:#a7aaa4;--acc:#e8b04b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe3dc;color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif}
+#app{position:fixed;inset:0}
+canvas{display:block;touch-action:none;outline:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;padding:10px 12px;pointer-events:none;z-index:3}
+.card{background:var(--bar);border-radius:12px;padding:10px 14px;pointer-events:auto;box-shadow:0 6px 22px rgba(0,0,0,.2)}
+h1{margin:0;font-size:clamp(18px,4vw,26px);line-height:1.05;font-weight:800}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+#stat{font-weight:600;font-size:14px}
+#stat b{color:#5fd393}
+#stat small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:2px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:8px 12px calc(10px + env(safe-area-inset-bottom));max-width:980px;margin:0 auto}
+#vars{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+#vars::-webkit-scrollbar{display:none}
+#vars button{flex:none;min-height:38px;border-radius:999px;padding:6px 14px;font-size:13px;background:#2a2d30;color:var(--ink)}
+#vars button[aria-pressed=true]{background:#f4f2ec;color:#17191b}
+#vars button[data-s][aria-pressed=true]{background:var(--acc);color:#1d1508}
+#vars .sep{flex:none;width:2px;margin:6px 4px;background:#5a5e62;border-radius:2px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{min-height:46px;border:0;border-radius:10px;background:var(--bar);color:var(--ink);font:600 14px/1.15 Archivo,system-ui,sans-serif;padding:8px 10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+nav button[aria-pressed=true]{background:var(--acc);color:#1d1508}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pins{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px 3px 3px;border-radius:999px;background:var(--bar);color:var(--ink);font:600 13px/1 Archivo,system-ui,sans-serif;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);transition:opacity .25s}
+.pin i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px;flex:none}
+.pin.dim{opacity:.3}
+.pin.on{outline:2px solid var(--acc)}
+#sheet{position:fixed;left:12px;right:12px;z-index:4;max-width:540px;margin:0 auto;background:var(--bar);border-radius:14px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none}
+#sheet .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+#sheet .tag i{width:10px;height:10px;border-radius:50%}
+#sheet h2{margin:6px 0 4px;font-size:20px;line-height:1.15}
+#sheet p{margin:0 0 10px;font-size:15.5px}
+#sheet .row{display:flex;gap:8px}
+#sheet .row button{flex:1;min-height:40px;font-size:13px;background:#2a2d30;box-shadow:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:120px;z-index:3;background:rgba(23,25,27,.92);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:calc(100% - 24px)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#2b2e30;font-weight:600;z-index:1}
+@media(max-width:640px){#vars{flex-wrap:wrap}#vars .sep{flex-basis:100%;height:0;margin:0}#vars button{padding:6px 10px;font-size:12.5px}#stat #hint{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:13px}.pin span{display:none}.pin{padding:3px}}
+@media(prefers-reduced-motion:reduce){.pin,#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="load">Cargando modelo 3D…</div>
+<div id="app"></div>
+<div id="pins"></div>
+<header>
+  <div class="card">
+    <h1 id="title">Universal · Bien hecho</h1>
+    <div class="sub" id="sub">Sin puerta exterior · 5 cabinas de piso a techo · medidas en metros</div>
+  </div>
+  <div class="card" id="stat"><span id="statT">Cabinas libres: <b>3</b> de 5</span><small id="hint">Arrastra para girar · pellizca o rueda para acercar · toca una puerta</small></div>
+</header>
+<div id="toast"></div>
+<div id="sheet" role="dialog" aria-live="polite">
+  <div class="tag"><i id="stag"></i><span id="scat"></span></div>
+  <h2 id="stitle"></h2>
+  <p id="stext"></p>
+  <div class="row"><button id="sprev">Anterior</button><button id="sclose">Cerrar</button><button id="snext">Siguiente</button></div>
+</div>
+<footer>
+  <div id="vars" role="group" aria-label="Modelo y versión del baño">
+    <button data-m="universal">Universal</button>
+    <button data-m="tradicional">Tradicional separado</button>
+    <span class="sep"></span>
+    <button data-s="bien">Bien hecho</button>
+    <button data-s="recorte">Recorte</button>
+    <button data-s="sobreprecio">Sobreprecio</button>
+    <button data-s="abandono">Abandono</button>
+  </div>
+  <nav>
+    <button id="bAxo" aria-pressed="true">Vista Axonométrica (Techo oculto)</button>
+    <button id="bPed" aria-pressed="false">Línea de Visión Peatón (1.65 m)</button>
+    <button id="bCab" aria-pressed="false">Interior Cabina</button>
+    <button id="bLab" aria-pressed="true">Etiquetas: sí</button>
+  </nav>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(!window.THREE||!THREE.OrbitControls){$('#load').textContent='No se pudo cargar el motor 3D. Revisa la conexión y vuelve a abrir la página.'}
+else init();
+
+function init(){
+const H=2.6,W=7.6,D=6.4,ZF=4.0,ZB=6.1;
+const CAT={gen:['Género','#e0663a'],efi:['Eficiencia','#1f9d7a'],acc:['Accesibilidad','#2f6fd6'],seg:['Privacidad y seguridad','#7a5cd6'],pol:['Crítica política','#b3261e'],ven:['A favor','#3f8f3f'],cos:['Costo o reclamo','#6d7378']};
+
+// ---------- labels per version ----------
+const L_UNI=[
+ ['seg','Entrada sin puerta',[0,1.25,2.2],'No hay puerta que empujar ni que esconda lo que pasa adentro. Quien camina afuera ve el pasillo completo: es control social pasivo, sin guardias. Tampoco hay manilla que tocar al salir con las manos limpias.'],
+ ['acc','Pasillo de 1,8 m',[2.0,0.02,3.1],'Dos personas en silla de ruedas, o una con coche de guagua, se cruzan sin retroceder. La franja amarilla es guía podotáctil para personas ciegas.'],
+ ['seg','Visión de punta a punta',[W-0.08,1.65,3.1],'Desde la vereda, con los ojos a 1,65 m, se ve hasta el muro del fondo. No quedan rincones ciegos. Prueba la vista del peatón.'],
+ ['gen','Lavamanos compartidos',[2.55,0.95,0.45],'Todas las personas se lavan las manos en la misma zona abierta, a la vista del pasillo. Sin baño de hombres y de mujeres, no queda una fila larga en un solo lado.'],
+ ['efi','Grifería sin contacto',[1.2,1.1,0.14],'Sensor de presencia con aireador de bajo caudal: el agua corre solo mientras hay manos debajo. Jabón y secado van en la misma pieza.'],
+ ['seg','Espejo continuo',[2.0,2.08,0.05],'Un solo espejo de lado a lado. Refleja el pasillo y las puertas, así quien se lava ve lo que pasa a su espalda.'],
+ ['acc','Estación de lavado accesible',[5.4,0.82,0.32],'Cubierta a 0,80 m sin mueble abajo, espejo desde 0,90 m y área de aproximación marcada en el piso.'],
+ ['seg','Cabinas herméticas de piso a techo',[3.15,1.85,3.96],'Cada cabina es un cuarto cerrado, sin rendijas arriba ni abajo. Esa privacidad total es lo que permite que las cabinas sean para cualquier persona.'],
+ ['efi','Luz verde libre, roja ocupado',[0.525,2.4,3.95],'El indicador sobre cada puerta se ve desde la entrada. Nadie golpea puertas para saber. Toca una puerta para cambiarla.'],
+ ['acc','Cabina familiar y accesible',[5.4,0.04,4.85],'Círculo de giro de 1,5 m, barras de apoyo, lavamanos propio, cordón de emergencia y puerta corredera.'],
+ ['gen','Mudador en una cabina para todos',[6.22,0.92,5.15],'El mudador está en la cabina familiar, no dentro de un baño de mujeres. Un papá o un abuelo puede mudar a una guagua sin pedir permiso para entrar.'],
+ ['gen','Productos menstruales gratis',[W-0.04,1.22,0.95],'Dispensador a la vista en la zona común, sin monedas. Se trata como una necesidad básica, igual que el papel higiénico.'],
+ ['cos','Más caro de construir',[3.2,0.45,6.26],'Cabinas de piso a techo, muro técnico, sensores y luces cuestan bastante más que tabiques y urinarios. Con la misma plata se hacen menos baños.'],
+ ['cos','Sin urinarios',[4.6,1.9,3.96],'Sin urinarios, cada persona ocupa una cabina completa: se usa más agua y la fila de los hombres se alarga.'],
+ ['cos','No todas las personas están cómodas',[3.4,1.2,0.5],'Hay mujeres que prefieren no compartir el espacio con hombres, por pudor, por experiencias de acoso o por religión. Los vecinos pueden reclamar.'],
+ ['cos','Mantención más exigente',[1.575,2.45,3.95],'Sensores, luces y extracción de aire en cada cabina cerrada fallan si no hay un contrato de mantención. Si falla, el baño se viene abajo rápido (mira la versión Abandono).'],
+ ['cos','Olores y ruido hacia la vereda',[-0.6,1.7,3.1],'Sin puerta exterior, lo que pasa adentro también se escucha y se huele desde afuera.']
+];
+const T_BIEN=[
+ ['ven','Espacio solo para mujeres',[1.9,2.0,1.8],'Muchas mujeres se sienten más seguras y cómodas sin hombres cerca, sobre todo de noche o al lavarse.'],
+ ['ven','Urinarios con divisiones',[5.95,1.6,2.3],'Un urinario usa menos espacio, menos agua y menos tiempo que una cabina, y las divisiones dan privacidad. La fila de los hombres avanza rápido.'],
+ ['ven','Entrada en laberinto, sin puerta',[1.65,2.15,0.9],'Un muro desplazado tapa la vista desde la vereda y no hay puerta que empujar con las manos limpias.'],
+ ['ven','Mudador en ambos lados',[4.05,0.95,2.8],'También hay mudador en el baño de hombres: un papá solo puede mudar a su guagua.'],
+ ['acc','Sala familiar y accesible aparte',[6.9,1.6,-0.06],'Puerta propia para silla de ruedas, para quien acompaña a una persona del otro sexo y para quien no calza con los letreros.'],
+ ['ven','Más barato y conocido',[3.8,2.3,3.0],'Tabiques estándar y urinarios. Es lo que la gente conoce y no obliga a cambiar costumbres.'],
+ ['gen','Basurero sanitario en todas las cabinas',[4.4,0.35,6.15],'También en el baño de hombres, para hombres trans y para quien cuida a otra persona.'],
+ ['gen','Productos menstruales gratis',[0.04,1.22,1.0],'Dispensador sin monedas en el baño de mujeres.'],
+ ['cos','La fila de las mujeres sigue',[1.65,1.95,-1.3],'Aunque esté bien hecho, el lado de mujeres concentra más tiempo de uso: hay fila en una puerta y no en la otra.'],
+ ['cos','Todo duplicado',[3.8,1.2,0.35],'Dos zonas de lavado y dos redes de cañerías para la misma gente.'],
+ ['cos','Tabiques que no llegan al techo',[1.425,2.25,4.6],'Ventilan y se limpian fácil, pero desde la cabina vecina se escucha todo.']
+];
+const T_REC=[
+ ['pol','Letrero de obra: etapa 1',[6.0,2.05,-2.2],'La etapa 2, con la sala familiar y las mejoras, nunca tuvo presupuesto.'],
+ ['acc','Sala familiar tapiada',[6.9,1.6,-0.06],'La sala familiar y accesible quedó tapiada con terciado. Para una silla de ruedas no hay baño.'],
+ ['seg','Rendijas arriba y abajo',[1.425,1.98,4.6],'Tabiques de 1,8 m sobre patas: se puede mirar, o grabar con un teléfono, por encima o por debajo de la cabina vecina.'],
+ ['seg','Urinarios sin divisiones',[5.95,1.3,2.3],'Sin divisiones y a la vista desde la puerta: quien usa el urinario queda expuesto.'],
+ ['seg','Puertas en vez de laberinto',[5.5,1.0,-0.06],'Hay que empujarlas con las manos recién lavadas y desde afuera no se ve lo que pasa adentro.'],
+ ['gen','Mudador solo en el de mujeres',[0.3,0.92,2.8],'Se sacó el mudador del baño de hombres. Un papá solo no tiene dónde mudar a su guagua.'],
+ ['gen','Sin basurero sanitario en el de hombres',[4.4,0.4,5.6],'Los hombres trans y quien acompaña a otra persona no tienen dónde botar una toalla higiénica.'],
+ ['gen','Productos menstruales con moneda',[0.04,1.22,1.0],'El dispensador cobra. Una necesidad básica tratada como un lujo.'],
+ ['efi','Grifos manuales',[2.65,1.1,0.14],'Se tocan con las manos sucias y quedan goteando.'],
+ ['cos','La fila larga',[1.65,1.95,-1.6],'Seis personas esperando afuera del baño de mujeres y una afuera del de hombres.']
+];
+const T_SOB=[
+ ['pol','Placa de costos',[6.0,2.05,-2.2],'Presupuesto inicial y costo final en la misma placa: cinco veces más caro. Cifras ficticias del juego.'],
+ ['pol','Cintas de inauguración',[1.65,1.15,-0.08],'Los baños abren recién después del corte de cinta con prensa.'],
+ ['pol','Busto de la autoridad',[2.9,1.75,-1.6],'Una obra pública con la cara de quien la inauguró, pagada con la misma partida.'],
+ ['pol','Grifería dorada',[2.65,1.1,0.14],'Hace exactamente lo mismo que la de acero, a varias veces su precio.'],
+ ['pol','Mármol importado',[3.0,0.9,0.45],'Terminaciones de lujo que no mejoran en nada el uso.'],
+ ['acc','La sala familiar ahora es VIP',[6.9,1.6,-0.06],'La sala familiar y accesible pasó a ser de uso exclusivo de autoridades. Quien va en silla de ruedas se quedó sin baño.'],
+ ['efi','El mismo plano bien hecho',[3.8,2.3,3.0],'El diseño es el tradicional bien hecho. Todo el sobrecosto está en terminaciones.']
+];
+const T_ABA=[
+ ['efi','Cabinas clausuradas',[1.425,1.3,4.57],'Dos cabinas de mujeres con cinta de fuera de servicio.'],
+ ['cos','La fila se alarga',[1.65,1.95,-1.6],'Con dos cabinas de mujeres cerradas, la fila crece todavía más.'],
+ ['seg','Puerta de cabina arrancada',[4.4,1.2,4.6],'Una cabina de hombres sin puerta.'],
+ ['efi','Urinario roto',[5.95,1.1,1.6],'Clausurado con cinta. Los otros dos se llenan.'],
+ ['seg','Espejo trizado',[3.0,1.8,0.05],'Trizado y sin reponer.'],
+ ['efi','Lavamanos roto',[2.65,0.95,0.3],'Quebrado y sin agua.'],
+ ['pol','¿Y la mantención?',[3.6,1.6,-0.17],'Se licitó la construcción, pero no el contrato de mantención.'],
+ ['efi','Filtración y charco',[1.6,0.02,3.4],'Una fuga moja el piso del baño de mujeres.'],
+ ['gen','Dispensador vacío',[0.04,1.22,1.0],'Sin stock desde hace meses.'],
+ ['acc','Sala familiar fuera de servicio',[6.9,1.6,-0.06],'La única sala para silla de ruedas está cerrada.']
+];
+const L_REC=[
+ ['pol','Letrero de obra: etapa 1',[-1.6,2.05,1.3],'Se inauguró la etapa 1. La etapa 2, con las otras dos cabinas, nunca tuvo presupuesto.'],
+ ['efi','Solo 3 cabinas',[1.575,2.0,3.97],'Tres cabinas para la misma cantidad de gente que iban a usar cinco. La fila vuelve.'],
+ ['acc','Cabina accesible eliminada',[5.3,1.6,3.95],'Fue la primera partida en caer. El espacio quedó tapiado con terciado.'],
+ ['seg','Tabiques económicos con rendijas',[2.1,1.98,4.0],'Se cambiaron las cabinas herméticas por tabiques estándar en un baño compartido. La privacidad que lo hacía posible se perdió.'],
+ ['efi','Grifos manuales',[1.2,1.1,0.14],'Se tocan con las manos sucias y quedan goteando. Ahorran en la compra y gastan en agua.'],
+ ['efi','Solo dos lavamanos',[1.65,0.95,0.45],'La mitad de los lavamanos, para la misma gente.'],
+ ['seg','Espejos chicos',[1.2,1.85,0.05],'Ya no hay espejo continuo: no se ve lo que pasa a la espalda.'],
+ ['efi','Sin luz libre u ocupado',[0.525,2.1,3.96],'Hay que golpear o empujar puertas para saber si hay alguien.'],
+ ['efi','Inodoro de piso con estanque a la vista',[1.575,0.5,5.7],'Más difícil de limpiar y, para repararlo, hay que cerrar la cabina.'],
+ ['gen','Sin productos menstruales',[W-0.04,1.22,0.95],'El dispensador salió del presupuesto. Quedó el letrero que lo anunciaba.'],
+ ['acc','Sin guía podotáctil',[2.0,0.02,3.1],'La franja para personas ciegas también se recortó.']
+];
+const L_SOB=[
+ ['pol','Placa de costos',[-1.6,2.05,1.3],'Presupuesto inicial y costo final en la misma placa: cinco veces más caro. Cifras ficticias del juego.'],
+ ['pol','Cinta de inauguración',[-0.05,1.15,3.1],'El baño abre recién después del corte de cinta con prensa.'],
+ ['pol','Busto de la autoridad',[-1.6,1.75,4.9],'Una obra pública con la cara de quien la inauguró, pagada con la misma partida.'],
+ ['pol','Grifería dorada',[1.2,1.1,0.14],'Hace exactamente lo mismo que la de acero, a varias veces su precio.'],
+ ['pol','Cubierta de mármol importado',[2.55,0.9,0.45],'Terminaciones de lujo que no mejoran en nada el uso.'],
+ ['acc','La cabina accesible ahora es VIP',[5.1,1.6,3.95],'La cabina familiar y accesible pasó a ser de uso exclusivo de autoridades, con luz roja fija. Las personas en silla de ruedas se quedaron sin baño.'],
+ ['efi','El mismo plano universal',[3.15,1.85,3.96],'El diseño es idéntico al universal. Todo el sobrecosto está en terminaciones que no cambian el uso.']
+];
+const L_ABA=[
+ ['efi','Luces de cabina apagadas',[1.575,2.4,3.95],'Las luces de libre u ocupado se quemaron y nadie las cambió. Una quedó pegada en rojo.'],
+ ['efi','Cabina clausurada',[1.575,1.25,3.96],'Cinta y letrero de fuera de servicio. Nadie sabe hasta cuándo.'],
+ ['seg','Puerta arrancada',[3.675,1.2,4.0],'Una cabina sin puerta. La privacidad que justificaba el baño universal desapareció.'],
+ ['efi','Lavamanos roto',[2.1,0.95,0.3],'Un lavamanos quebrado y un sensor sin pila.'],
+ ['seg','Espejo trizado',[3.3,1.85,0.05],'Trizado y sin reponer.'],
+ ['pol','¿Y la mantención?',[W-0.05,1.5,3.1],'Se licitó la construcción, pero no el contrato de mantención. El grafiti lo dice al final del pasillo.'],
+ ['efi','Filtración y charco',[3.0,0.02,3.4],'Una fuga en el ducto moja el pasillo. Se podría reparar desde la bodega, pero está cerrada.'],
+ ['gen','Dispensador vacío',[W-0.04,1.22,0.95],'Sin stock desde hace meses.'],
+ ['seg','Luz del pasillo apagada',[3.7,2.5,3.1],'Con el pasillo a oscuras, la visión de punta a punta ya no sirve de noche.'],
+ ['acc','Cabina accesible fuera de servicio',[5.1,1.6,3.95],'La única cabina para silla de ruedas está cerrada.'],
+ ['efi','Bodega con candado',[7.15,1.2,3.97],'El contrato de aseo terminó y nadie tiene la llave.']
+];
+const MODELS={universal:'Universal',tradicional:'Tradicional separado'};
+const STATES={bien:'Bien hecho',recorte:'Recorte de presupuesto',sobreprecio:'Sobreprecio',abandono:'Abandono'};
+const VAR={
+ 'universal-bien':{sub:'Sin puerta exterior · 5 cabinas de piso a techo · medidas en metros',labels:L_UNI},
+ 'universal-recorte':{sub:'Se construyó la etapa 1: 3 de 5 cabinas',labels:L_REC},
+ 'universal-sobreprecio':{sub:'El mismo baño, a cinco veces su costo (cifras ficticias)',labels:L_SOB},
+ 'universal-abandono':{sub:'Dos años después, sin contrato de mantención',labels:L_ABA},
+ 'tradicional-bien':{sub:'Mujeres, hombres y sala familiar aparte · entradas en laberinto',labels:T_BIEN},
+ 'tradicional-recorte':{sub:'Etapa 1: tabiques con rendijas y sin sala familiar',labels:T_REC},
+ 'tradicional-sobreprecio':{sub:'El mismo baño, a cinco veces su costo (cifras ficticias)',labels:T_SOB},
+ 'tradicional-abandono':{sub:'Dos años después, sin contrato de mantención',labels:T_ABA}
+};
+
+// ---------- renderer, cameras, lights ----------
+const app=$('#app');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe3dc);
+const persp=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.04,200);
+const ortho=new THREE.OrthographicCamera(-5,5,5,-5,-60,200);
+let cam=ortho;
+const controls=new THREE.OrbitControls(ortho,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=0.12;controls.minZoom=0.5;controls.maxZoom=6;controls.minDistance=0.15;controls.maxDistance=40;
+const hemi=new THREE.HemisphereLight(0xffffff,0xb7b1a5,0.72);scene.add(hemi);
+scene.add(new THREE.AmbientLight(0xffffff,0.22));
+const sun=new THREE.DirectionalLight(0xffffff,0.55);
+sun.position.set(-5,12,-3);sun.target.position.set(W/2,0,D/2);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-0.0008;
+scene.add(sun,sun.target);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0xcfd3cb,roughness:.9}));gnd.rotation.x=-Math.PI/2;gnd.position.set(W/2,-0.035,D/2);gnd.receiveShadow=true;scene.add(gnd);
+
+// ---------- materials & helpers ----------
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0},o||{}));
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+const marbleTex=canvasTex(512,256,(x,w,h)=>{x.fillStyle='#f3f0ea';x.fillRect(0,0,w,h);x.strokeStyle='rgba(120,115,110,.35)';for(let i=0;i<14;i++){x.lineWidth=Math.random()*2+.5;x.beginPath();let px=Math.random()*w,py=0;x.moveTo(px,py);while(py<h){px+=Math.random()*40-20;py+=Math.random()*30+10;x.lineTo(px,py)}x.stroke()}});
+const mat={floor:M(0xd8d5ce),plaza:M(0xc4c8c0),wall:M(0xf3f1eb),tile:M(0xe9ece9,{roughness:.5}),
+ cabin:M(0xd9993a,{roughness:.55}),door:M(0xc4832a,{roughness:.5}),grey:M(0x8f9599,{roughness:.6}),
+ counter:M(0x3b4045,{roughness:.35}),white:M(0xffffff,{roughness:.22}),steel:M(0xc8cdd2,{metalness:.3,roughness:.35}),
+ dark:M(0x222528,{roughness:.4}),guide:M(0xf0c230),pipe:M(0x9aa3ab,{metalness:.4,roughness:.5}),
+ blue:M(0x2f6fd6,{roughness:.5}),red:M(0xd0342c,{roughness:.5}),purple:M(0x6a4fc9,{roughness:.5}),
+ ceil:M(0xf7f6f2),lamp:M(0xffffff,{emissive:0xfff8e6,emissiveIntensity:1}),lampOff:M(0x6d7073),mirror:M(0xc9d6dc,{metalness:.6,roughness:.08}),
+ gold:M(0xd8ae3a,{metalness:.45,roughness:.25,emissive:0x2b1d00}),marble:M(0xffffff,{map:marbleTex,roughness:.15}),
+ ply:M(0xbd8c58,{roughness:.9}),grey2:M(0xb4b8b6,{roughness:.7}),pink:M(0xe88fb0),sky:M(0x8fc3e8),
+ carpet:M(0xa3201c,{roughness:.95}),stone:M(0x8b8478,{roughness:.8}),tape:M(0xf2c12e,{roughness:.6})};
+const glowTex=canvasTex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+const shared=new Set([marbleTex,glowTex]);
+
+const root=new THREE.Group();scene.add(root);
+let occ=[],clickable=[],walls=[],cabins=[],reflectors=[],flatMirrors=[],ceilG,labG,views={},statFn;
+function bx(x0,x1,y0,y1,z0,z1,m,parent,o){
+ const g=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);
+ g.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.castShadow=true;g.receiveShadow=true;
+ (parent||root).add(g);if(o)occ.push(g);return g;
+}
+function cyl(r1,r2,h,m,x,y,z,parent){const g=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),m);g.position.set(x,y,z);g.castShadow=g.receiveShadow=true;(parent||root).add(g);return g}
+function bar(a,b,r,m,parent){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,A.distanceTo(B),12),m);g.position.copy(A).add(B).multiplyScalar(.5);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());g.castShadow=true;(parent||root).add(g);return g}
+function plate(lines,w,h,bg,fg){
+ const t=canvasTex(512,Math.round(512*h/w),(x,cw,ch)=>{x.fillStyle=bg;x.fillRect(0,0,cw,ch);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  const tot=lines.reduce((s,l)=>s+l[1]*1.25,0);let y=(ch-tot*ch)/2;
+  for(const [tx,s] of lines){const px=s*ch;x.font='800 '+px+'px Archivo, Arial, sans-serif';y+=px*1.25/2;x.fillText(tx,cw/2,y,cw*.92);y+=px*1.25/2}});
+ return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));
+}
+function put(m,x,y,z,ry,parent){m.position.set(x,y,z);m.rotation.y=ry||0;(parent||root).add(m);return m}
+function decal(tex,w,h,x,y,z,ry){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));return put(m,x,y,z,ry)}
+function person(x,z,c){const m=M(c,{roughness:.7});cyl(.17,.2,1.0,m,x,0.75,z);cyl(.13,.14,.5,m,x,0.25,z);const h=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),M(0xc9a78a));h.position.set(x,1.42,z);h.castShadow=true;root.add(h)}
+
+// ---------- shared pieces ----------
+function site(){
+ bx(-3.5,0,-0.03,-0.005,-1,D+1,mat.plaza);bx(-3.5,W+1,-0.03,-0.006,-3.5,0,mat.plaza);
+ bx(0,W,-0.02,0,0,D,mat.floor);
+}
+function guide(gaps){
+ bx(-3.2,W-0.45,0,0.006,3.0,3.2,mat.guide);
+ let k=0;for(let x=-3.1;x<W-0.5;x+=0.3){k++;if(gaps&&k%3===0)continue;bx(x,x+0.2,0.006,0.012,3.06,3.14,mat.guide)}
+}
+function ext(x0,x1,y0,z0,z1,n){const m=M(0xe9e6de,{transparent:true,opacity:1});const w=bx(x0,x1,y0,H+0.12,z0,z1,m,null,true);w.userData.n=new THREE.Vector3(...n);w.userData.c=w.position.clone();walls.push(w);return w}
+function shell(trad){
+ if(trad){
+  [[-0.15,1.2],[2.1,5.1],[5.95,6.5],[7.3,W+0.15]].forEach(([a,b])=>ext(a,b,0,-0.15,0,[0,0,-1]));
+  TOPEN.forEach(([a,b])=>ext(a,b,2.2,-0.15,0,[0,0,-1]));
+  ext(-0.15,0,0,0,D,[-1,0,0]);
+ }else{
+  ext(-0.15,W+0.15,0,-0.15,0,[0,0,-1]);
+  ext(-0.15,0,0,0,2.2,[-1,0,0]);ext(-0.15,0,0,4.0,D,[-1,0,0]);ext(-0.15,0,2.45,2.2,4.0,[-1,0,0]);
+ }
+ ext(-0.15,W+0.15,0,D,D+0.15,[0,0,1]);
+ ext(W,W+0.15,0,0,D,[1,0,0]);
+}
+function ceiling(lamps,off){
+ ceilG=new THREE.Group();root.add(ceilG);
+ const c=bx(0,W,H,H+0.02,0,D,mat.ceil,ceilG);c.castShadow=false;c.userData.ceil=true;occ.push(c);
+ lamps.forEach((l,i)=>{const m=(off||[]).includes(i)?mat.lampOff:mat.lamp;const g=l.r?cyl(l.r,l.r,.012,m,l.x,H-0.006,l.z,ceilG):bx(l.x0,l.x1,H-0.012,H,l.z0,l.z1,m,ceilG);g.castShadow=false});
+}
+const LAMPS_U=[{x0:0.6,x1:2.4,z0:2.95,z1:3.25},{x0:2.8,x1:4.6,z0:2.95,z1:3.25},{x0:5.0,x1:6.8,z0:2.95,z1:3.25},{x0:1,x1:4.2,z0:0.9,z1:1.2},
+ {r:.12,x:0.525,z:5},{r:.12,x:1.575,z:5},{r:.12,x:2.625,z:5},{r:.12,x:3.675,z:5},{r:.12,x:5.35,z:5}];
+function mirror(w,h,x,y,tw,th){
+ const f=put(new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat.mirror),x,y,0.006);flatMirrors.push(f);
+ if(THREE.Reflector){const r=new THREE.Reflector(new THREE.PlaneGeometry(w,h),{clipBias:0.003,textureWidth:tw,textureHeight:th,color:0x9aa6a8});put(r,x,y,0.008);r.visible=false;reflectors.push(r)}
+}
+function sink(cx,y,style){
+ const fm=style==='gold'?mat.gold:mat.steel;
+ cyl(.2,.15,.1,mat.white,cx,y+0.01,0.3);cyl(.17,.12,.02,mat.dark,cx,y+0.055,0.3);
+ bx(cx-0.025,cx+0.025,y,y+0.22,0.05,0.1,fm);bx(cx-0.022,cx+0.022,y+0.18,y+0.215,0.05,0.24,fm);
+ if(style==='manual'){bx(cx-0.13,cx-0.07,y+0.02,y+0.1,0.08,0.12,fm);bx(cx+0.07,cx+0.13,y+0.02,y+0.1,0.08,0.12,fm)}
+ else{bx(cx-0.1,cx-0.06,y+0.19,y+0.21,0.05,0.18,fm);bx(cx+0.06,cx+0.1,y+0.19,y+0.21,0.05,0.18,fm);
+  const s=new THREE.Mesh(new THREE.SphereGeometry(.012,10,8),new THREE.MeshBasicMaterial({color:style==='dead'?0x555555:0x48e08a}));s.position.set(cx,y+0.178,0.225);root.add(s)}
+}
+function toilet(xc,type,zw){
+ zw=zw||ZB;const m=type.includes('gold')?mat.gold:mat.white;
+ if(type.includes('floor')){
+  const b=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),m);b.scale.set(.18,.14,.26);b.position.set(xc,0.3,zw-0.38);b.castShadow=true;root.add(b);
+  cyl(.12,.16,.28,m,xc,0.14,zw-0.36);bx(xc-0.2,xc+0.2,0.42,0.82,zw-0.2,zw,m);
+ }else{
+  const b=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),m);b.scale.set(.18,.13,.27);b.position.set(xc,0.3,zw-0.3);b.castShadow=true;root.add(b);
+  bx(xc-0.15,xc+0.15,0.2,0.42,zw-0.14,zw,m);bx(xc-0.12,xc+0.12,0.95,1.1,zw-0.008,zw,mat.steel);
+  bx(xc-0.2,xc+0.2,0.3,1.15,zw+0.05,zw+0.25,mat.pipe);
+ }
+ const s=new THREE.Mesh(new THREE.TorusGeometry(.15,.028,8,28),m);s.rotation.x=Math.PI/2;s.scale.set(1,1.45,1);s.position.set(xc,0.43,zw-(type.includes('floor')?0.4:0.31));root.add(s);
+}
+function bin(x,z){cyl(.1,.09,.3,mat.grey,x,0.15,z);cyl(.105,.105,.02,mat.dark,x,0.31,z)}
+function partition(x,z0,z1,gap,m){m=m||mat.cabin;if(gap){bx(x-0.015,x+0.015,0.15,1.95,z0,z1,m,null,true);bx(x-0.02,x+0.02,0,0.15,z1-0.12,z1-0.08,mat.steel)}else bx(x-0.02,x+0.02,0,H,z0,z1,m,null,true)}
+function tapeX(x,y,z,w){[1,-1].forEach(s=>{const t=bx(-w/2,w/2,-0.03,0.03,-0.005,0.005,mat.tape);t.position.set(x,y,z);t.rotation.z=s*0.6});put(plate([['FUERA DE',.32],['SERVICIO',.32]],0.36,0.18,'#f2c12e','#17191b'),x,y,z-0.012,Math.PI)}
+function ledAt(c,x,mode){
+ const col=mode==='off'?0x3a3d40:(mode==='live'?0x2fd36b:0xe0332b);
+ const lm=new THREE.MeshBasicMaterial({color:col});
+ const l=bx(x-0.11,x+0.11,2.35,2.42,ZF-0.045,ZF-0.02,lm);l.userData.cab=c.i;l.castShadow=false;
+ c.led=lm;c.ledMode=mode;
+ if(mode!=='off'){const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));gl.scale.set(0.6,0.3,1);gl.position.set(x,2.385,ZF-0.07);root.add(gl);c.glow=gl.material}
+}
+function stand(text,bg,fg,x,z,front){bx(x-0.04,x+0.04,0,1.3,z-0.04,z+0.04,mat.steel);if(front)put(plate(text,1.3,0.9,bg,fg),x,1.65,z-0.05,Math.PI);else put(plate(text,1.3,0.9,bg,fg),x-0.05,1.65,z,-Math.PI/2)}
+function bust(x,z){bx(x-0.25,x+0.25,0,1.15,z-0.25,z+0.25,mat.stone);const bu=new THREE.Mesh(new THREE.SphereGeometry(.18,24,16),mat.gold);bu.position.set(x,1.45,z);bu.castShadow=true;root.add(bu);cyl(.2,.26,.2,mat.gold,x,1.22,z)}
+
+// ---------- universal-type core (universal, recorte, sobreprecio, abandono) ----------
+function core(v){
+ const cut=v==='recorte',gold=v==='sobreprecio',ab=v==='abandono';
+ site();if(!cut)guide(ab);shell(false);
+ put(plate([['BAÑOS',.2],['para todas las personas',.11],['WC · Accesible · Mudador · Lavamanos',.085]],1.4,0.8,'#17191b','#f4f2ec'),-0.155,1.7,1.3,-Math.PI/2);
+ ceiling(LAMPS_U,ab?[1,5]:cut?[2]:[]);
+ // wash area
+ const fs=gold?'gold':cut?'manual':'touch',cm=gold?mat.marble:mat.counter;
+ const sinks=cut?[1.2,2.1]:[1.2,2.1,3.0,3.9];
+ const cx1=cut?2.55:4.35;
+ bx(0.75,cx1,0.80,0.85,0,0.55,cm,null,true);bx(0.75,cx1,0.66,0.80,0.52,0.55,cm);
+ sinks.forEach((cx,i)=>{if(ab&&i===1){bx(cx-0.18,cx-0.02,0.85,0.9,0.15,0.4,mat.white).rotation.z=0.5;bx(cx-0.025,cx+0.025,0.85,1.07,0.05,0.1,mat.steel);tapeX(cx,1.05,0.52,0.4);return}sink(cx,0.85,ab&&i===2?'dead':fs)});
+ if(cut){mirror(0.5,0.7,1.2,1.5,256,360);mirror(0.5,0.7,2.1,1.5,256,360)}
+ else mirror(3.6,1.0,2.55,1.55,1024,288);
+ if(ab){const crack=canvasTex(512,160,(x)=>{x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;for(let i=0;i<9;i++){x.beginPath();x.moveTo(360,70);let px=360,py=70;const a=Math.random()*Math.PI*2;for(let k=0;k<6;k++){px+=Math.cos(a+Math.random()-.5)*30;py+=Math.sin(a+Math.random()-.5)*22;x.lineTo(px,py)}x.stroke()}});decal(crack,3.6,1.0,2.55,1.55,0.014,0)}
+ if(!cut){
+  bx(4.85,5.95,0.77,0.80,0,0.55,cm,null,true);bx(4.86,4.9,0.45,0.77,0,0.4,mat.steel);bx(5.9,5.94,0.45,0.77,0,0.4,mat.steel);
+  sink(5.4,0.80,gold?'gold':'touch');bx(5.7,5.85,0.95,1.15,0.0,0.1,mat.steel);
+  const appr=put(new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.2),new THREE.MeshBasicMaterial({color:0x2f6fd6,transparent:true,opacity:.28,depthWrite:false})),5.4,0.004,1.15);appr.rotation.x=-Math.PI/2;
+  mirror(1.1,1.0,5.4,1.4,384,352);
+ }
+ // dispenser + bins
+ if(cut){put(plate([['Aquí iba el dispensador',.2],['de productos menstruales',.2]],0.5,0.2,'#e9e6de','#6d7073'),W-0.006,1.25,0.95,-Math.PI/2)}
+ else{bx(W-0.12,W,1.0,1.45,0.72,1.18,mat.purple);put(plate(ab?[['SIN STOCK',.36]]:[['Higiene menstrual',.2],['gratis',.24]],0.44,0.22,ab?'#3a3d40':'#6a4fc9','#ffffff'),W-0.125,1.3,0.95,-Math.PI/2)}
+ cyl(.16,.15,.6,mat.grey,W-0.25,0.3,1.65);cyl(.16,.15,.6,mat.cabin,W-0.25,0.3,2.0);
+ // cabins
+ const defs=cut?[[0,1.05],[1.05,2.1],[2.1,3.15]]:[[0,1.05],[1.05,2.1],[2.1,3.15],[3.15,4.2],[4.2,6.5]];
+ (cut?[1.05,2.1,3.15]:[1.05,2.1,3.15,4.2]).forEach(x=>partition(x,ZF,ZB,cut));partition(6.5,ZF,ZB,false);
+ if(cut){bx(0,3.15,0,H,ZB,ZB+0.04,mat.tile,null,true);bx(3.17,6.48,0,H,ZF-0.02,ZF+0.02,mat.ply,null,true);
+  put(plate([['ETAPA 2',.3],['sin financiamiento',.16]],0.9,0.45,'#17191b','#f2c12e'),4.85,1.6,ZF-0.025,Math.PI)}
+ else{bx(0,6.5,0,H,ZB,ZB+0.04,mat.tile,null,true);bar([0.1,0.22,6.27],[7.4,0.22,6.27],0.055,mat.pipe);bar([0.1,0.55,6.3],[7.4,0.55,6.3],0.03,mat.pipe)}
+ const ledModes=ab?['off','red','off','off','off']:gold?['live','live','live','live','red']:null;
+ defs.forEach(([x0,x1],i)=>{
+  const acc=i===4,c={i,x0,x1,acc,occ:false,o:1,t:1};
+  const L=x0===0?0:x0+0.02,R=x1-0.02,y0=cut?0.15:0,y1=cut?1.95:2.2;
+  const fm=mat.cabin;
+  if(!cut)bx(L,R,2.2,H,ZF-0.02,ZF+0.02,fm,null,true).userData.cab=i;
+  if(!acc){
+   const hx=x0+0.175;
+   bx(L,hx,y0,y1,ZF-0.02,ZF+0.02,fm,null,true).userData.cab=i;
+   bx(hx+0.7,R,y0,y1,ZF-0.02,ZF+0.02,fm,null,true).userData.cab=i;
+   if(!(ab&&i===3)){
+    const piv=new THREE.Group();piv.position.set(hx,0,ZF);root.add(piv);
+    const d=bx(0.005,0.695,y0+0.005,y1-0.005,-0.018,0.018,mat.door,piv,true);d.userData.cab=i;
+    bx(0.58,0.6,0.95,1.1,-0.04,-0.018,mat.steel,piv);
+    put(plate([[String(i+1),.42],['WC',.22]],0.24,0.3,'#17191b','#f4f2ec'),0.35,1.55,-0.02,Math.PI,piv);
+    c.piv=piv;
+   }else{const d=bx(-0.35,0.35,-1.1,1.1,-0.018,0.018,mat.door);d.position.set(6.2,1.05,3.0);d.rotation.set(0.05,Math.PI/2,0.32)}
+   c.dc=hx+0.35;toilet((x0+x1)/2,cut?'floor':gold?'gold':'susp');bin(x1-0.18,ZB-0.17);
+  }else{
+   bx(L,4.62,0,2.2,ZF-0.02,ZF+0.02,fm,null,true).userData.cab=i;
+   bx(5.57,R,0,2.2,ZF-0.02,ZF+0.02,fm,null,true).userData.cab=i;
+   const sl=new THREE.Group();sl.position.set(4.62,0,ZF-0.045);root.add(sl);
+   const d=bx(0,0.95,0.005,2.19,-0.02,0.02,gold?mat.gold:mat.door,sl,true);d.userData.cab=i;
+   bx(0.06,0.09,0.8,1.3,-0.06,-0.02,mat.steel,sl);
+   put(gold?plate([['VIP',.3],['Uso exclusivo',.14],['autoridades',.14]],0.42,0.34,'#17191b','#d8ae3a'):plate([['5',.3],['Familiar · accesible',.13],['con mudador',.13]],0.42,0.34,'#2f6fd6','#ffffff'),0.475,1.55,-0.022,Math.PI,sl);
+   c.sl=sl;c.dc=5.095;
+   toilet(4.72,gold?'gold':'susp');bin(4.5,ZF+0.35);
+   if(gold){bx(4.25,6.45,0.001,0.006,4.05,6.05,mat.carpet);bx(5.3,6.1,0,0.45,4.5,5.3,mat.carpet);bx(5.3,6.1,0.45,0.95,5.15,5.3,mat.carpet);bx(5.3,5.42,0.45,0.7,4.5,5.3,mat.carpet);bx(5.98,6.1,0.45,0.7,4.5,5.3,mat.carpet)}
+   else{
+    bar([4.27,0.75,5.3],[4.27,0.75,6.06],0.018,mat.steel);
+    bar([5.13,0.75,5.35],[5.13,0.75,6.06],0.018,mat.steel);bar([5.13,0.75,6.06],[5.13,0.5,6.06],0.018,mat.steel);
+    bar([4.4,2.2,5.25],[4.4,0.12,5.25],0.006,mat.red);bx(4.37,4.43,0.1,0.16,5.23,5.27,mat.red);
+    bx(5.98,6.47,0.82,0.86,4.75,5.6,mat.white);bx(6.43,6.48,0.7,0.88,4.75,5.6,mat.grey);
+    bx(5.98,6.47,0.86,0.9,4.75,4.79,mat.white);bx(5.98,6.47,0.86,0.9,5.56,5.6,mat.white);
+    bx(5.95,6.46,0.77,0.8,5.68,6.08,mat.white);cyl(.13,.1,.04,mat.white,6.2,0.81,5.88);
+    const ring=put(new THREE.Mesh(new THREE.RingGeometry(0.72,0.75,64),new THREE.MeshBasicMaterial({color:0x2f6fd6})),5.4,0.004,4.85);ring.rotation.x=-Math.PI/2;
+    const disc=put(new THREE.Mesh(new THREE.CircleGeometry(0.72,64),new THREE.MeshBasicMaterial({color:0x2f6fd6,transparent:true,opacity:.12,depthWrite:false})),5.4,0.003,4.85);disc.rotation.x=-Math.PI/2;
+   }
+   if(ab)tapeX(5.095,1.25,ZF-0.07,0.8);
+  }
+  if(!cut)ledAt(c,c.dc,ledModes?ledModes[i]:'live');else c.ledMode='none';
+  if(ab&&i===1)tapeX(c.dc,1.25,ZF-0.03,0.6);
+  cabins.push(c);
+ });
+ // cleaning store
+ bx(6.52,6.75,0,2.2,ZF-0.02,ZF+0.02,mat.grey,null,true);bx(7.55,W,0,2.2,ZF-0.02,ZF+0.02,mat.grey,null,true);
+ bx(6.52,W,2.2,H,ZF-0.02,ZF+0.02,mat.grey,null,true);
+ bx(6.75,7.55,0,2.2,ZF-0.015,ZF+0.015,M(0x6f767b),null,true);
+ put(plate([['Bodega de aseo',.22],['acceso al ducto',.17]],0.36,0.2,'#17191b','#f4f2ec'),7.15,1.55,ZF-0.02,Math.PI);
+ if(ab)bx(7.45,7.5,1.0,1.12,ZF-0.07,ZF-0.02,mat.dark);
+ bx(6.6,7.5,0,0.9,5.9,6.3,mat.grey);cyl(.14,.14,.6,mat.blue,7.2,0.3,4.6);
+ // version extras
+ if(cut)stand([['OBRA PÚBLICA',.13],['Núcleo de baños · Etapa 1',.12],['Etapa 2: sin fecha',.12]],'#f2c12e','#17191b',-1.6,1.3);
+ if(gold){
+  stand([['NÚCLEO DE BAÑOS',.11],['Presupuesto: $480 millones',.1],['Costo final: $2.400 millones',.1],['cifras ficticias',.075]],'#17191b','#d8ae3a',-1.6,1.3);
+  bx(-0.08,-0.04,0.95,1.08,2.2,4.0,mat.red);bx(-0.12,-0.02,0.9,1.15,3.0,3.2,mat.red);
+  bust(-1.6,4.9);
+ }
+ if(ab){
+  const gr=canvasTex(512,256,(x,w,h)=>{x.translate(w/2,h/2);x.rotate(-0.12);x.font='900 54px Archivo, Arial';x.textAlign='center';x.lineWidth=10;x.strokeStyle='rgba(40,40,40,.85)';x.strokeText('¿Y LA MANTENCIÓN?',0,0);x.fillStyle='#e0332b';x.fillText('¿Y LA MANTENCIÓN?',0,0);x.font='700 30px Archivo, Arial';x.fillStyle='#2b6fd6';x.fillText('licitaron la obra, no el aseo',10,60)});
+  decal(gr,1.8,0.9,W-0.006,1.5,3.1,-Math.PI/2);
+  const pd=put(new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshStandardMaterial({color:0x6e8fa6,transparent:true,opacity:.55,roughness:.05,depthWrite:false})),3.0,0.004,3.4);pd.rotation.x=-Math.PI/2;pd.scale.set(0.9,0.55,1);
+  [[2.4,2.6],[4.8,3.6],[1.1,2.5],[6.0,1.6]].forEach(([x,z],k)=>{const b=bx(-0.08,0.08,0,0.05,-0.05,0.05,k%2?mat.white:mat.grey2);b.position.set(x,0.025,z);b.rotation.y=k});
+ }
+ // sight line
+ labG=new THREE.Group();root.add(labG);
+ const eye=[-2.4,1.65,3.1];
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute([...eye,W,1.65,2.25,W,1.65,3.95],3));
+ labG.add(new THREE.Mesh(wg,new THREE.MeshBasicMaterial({color:0xe8b04b,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false})));
+ const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...eye),new THREE.Vector3(W,1.65,3.1)]),new THREE.LineDashedMaterial({color:0xb07a10,dashSize:.18,gapSize:.1}));ln.computeLineDistances();labG.add(ln);
+ // state
+ if(v==='universal'){setOcc(cabins[0],true);setOcc(cabins[2],true)}
+ if(gold){setOcc(cabins[0],true);cabins[4].occ=true;cabins[4].t=0}
+ if(ab){cabins[1].occ=true;cabins[1].t=0;cabins[4].occ=true;cabins[4].t=0}
+ if(cut){cabins[0].t=0;cabins[0].occ=true}
+ views={ped:{p:eye,t:[-1.2,1.65,3.1],msg:'Ojos a 1,65 m desde la vereda'},cab:cabins.map(c=>{const xc=(c.x0+c.x1)/2;return c.acc?{p:[5.05,1.65,4.15],t:[5.3,1.15,4.9],msg:gold?'Cabina 5, ahora VIP':'Cabina 5, familiar y accesible'}:{p:[xc+0.12,1.6,4.22],t:[xc+0.06,1.25,4.75],msg:'Cabina '+(c.i+1)}})};
+ if(!cut)views.cab.unshift(views.cab.pop());
+ statFn=()=>{
+  if(v==='universal')return 'Cabinas libres: <b>'+cabins.filter(c=>!c.occ).length+'</b> de 5';
+  if(cut)return 'Cabinas construidas: <b style="color:#f2c12e">3</b> de 5';
+  if(gold)return 'Costo final: <b style="color:#d8ae3a">5 veces</b> lo presupuestado';
+  return 'Cabinas que funcionan: <b style="color:#ff6b5b">2</b> de 5';
+ };
+}
+
+// ---------- traditional split ----------
+const TOPEN=[[1.2,2.1],[5.1,5.95],[6.5,7.3]];
+function traditional(st){
+ const cut=st==='recorte',gold=st==='sobreprecio',ab=st==='abandono';
+ const ZT=4.6,g0=cut?0.15:0.1,g1=cut?1.95:2.25;
+ const fs=gold?'gold':cut?'manual':'touch',cm=gold?mat.marble:mat.counter;
+ site();shell(true);
+ ceiling([{x0:0.8,x1:3.0,z0:2.5,z1:2.8},{x0:4.2,x1:5.7,z0:2.5,z1:2.8},{r:.14,x:6.85,z:3.0},
+  {r:.1,x:0.475,z:5.5},{r:.1,x:1.425,z:5.5},{r:.1,x:2.375,z:5.5},{r:.1,x:3.3,z:5.5},{r:.1,x:4.4,z:5.5},{r:.1,x:5.5,z:5.5}],ab?[0]:[]);
+ ext(3.78,3.82,0,0,D,[-1,0,0]);ext(6.08,6.12,0,0,D,[-1,0,0]);
+ // signs over the entrances
+ const sg=cut?[['MUJERES','#e88fb0'],['HOMBRES','#8fc3e8'],['FAMILIAR · ACCESIBLE','#2f6fd6']]:[['MUJERES','#17191b'],['HOMBRES','#17191b'],['FAMILIAR · ACCESIBLE','#2f6fd6']];
+ TOPEN.forEach(([a,b],k)=>put(plate([[sg[k][0],.42]],0.8,0.2,sg[k][1],cut&&k<2?'#17191b':'#ffffff'),(a+b)/2,2.4,-0.16,Math.PI));
+ // entrances: doors when cut, offset screens otherwise
+ if(cut){[[1.2,mat.pink],[5.1,mat.sky]].forEach(([x,m],k)=>{
+   const c={i:cabins.length,occ:true,o:0,t:0,ledMode:'none'};
+   const piv=new THREE.Group();piv.position.set(x,0,0);root.add(piv);
+   const d=bx(0.005,0.845,0.005,2.195,-0.03,0.01,m,piv,true);d.userData.cab=c.i;
+   bx(0.7,0.8,0.95,1.1,-0.07,-0.03,mat.steel,piv);c.piv=piv;cabins.push(c)})}
+ else{bx(0.9,2.3,0,2.1,0.85,0.95,mat.wall,null,true);bx(4.75,6.08,0,2.1,0.85,0.95,mat.wall,null,true)}
+ // women side
+ bx(2.3,3.7,0.80,0.85,0,0.55,cm,null,true);
+ if(ab){bx(2.47,2.63,0.85,0.9,0.15,0.4,mat.white).rotation.z=0.5;tapeX(2.65,1.05,0.52,0.4)}else sink(2.65,0.85,fs);
+ sink(3.35,0.85,ab?'dead':fs);mirror(1.3,0.8,3.0,1.55,512,320);
+ if(ab){const crack=canvasTex(512,320,(x)=>{x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;for(let i=0;i<8;i++){x.beginPath();x.moveTo(300,140);let px=300,py=140;const a=Math.random()*Math.PI*2;for(let k=0;k<6;k++){px+=Math.cos(a+Math.random()-.5)*30;py+=Math.sin(a+Math.random()-.5)*26;x.lineTo(px,py)}x.stroke()}});decal(crack,1.3,0.8,3.0,1.55,0.014,0)}
+ bx(0,0.45,0.82,0.86,2.4,3.2,mat.white);bx(0,0.05,0.7,0.88,2.4,3.2,mat.grey);
+ bx(0,0.12,1.0,1.45,0.78,1.22,gold?mat.gold:mat.purple);
+ put(plate(cut?[['Toallas · $500',.3]]:ab?[['SIN STOCK',.36]]:[['Higiene menstrual gratis',.26]],0.42,0.14,ab?'#3a3d40':'#6a4fc9','#ffffff'),0.125,1.3,1.0,Math.PI/2);
+ [0.95,1.9,2.85].forEach(x=>{bx(x-0.015,x+0.015,g0,g1,ZT,D,mat.grey2,null,true);if(cut)bx(x-0.02,x+0.02,0,g0,D-0.12,D-0.08,mat.steel)});
+ bx(0,3.78,g0,g1,ZT-0.02,ZT+0.02,mat.grey2,null,true);
+ const tdoor=(x0,x1,occ,missing,tape,bins,i)=>{
+  const c={i:cabins.length,occ,o:occ?0:1,t:occ?0:1,ledMode:'none'};
+  const hx=x0+0.15,dw=Math.min(0.7,x1-x0-0.3);
+  if(!missing){const piv=new THREE.Group();piv.position.set(hx,0,ZT);root.add(piv);
+   const d=bx(0.005,dw,g0+0.005,g1-0.005,-0.025,0.0,gold?mat.gold:mat.grey,piv,true);d.userData.cab=c.i;c.piv=piv}
+  else{const d=bx(-0.35,0.35,-1.0,1.0,-0.018,0.018,mat.grey);d.position.set(5.9,1.0,3.9);d.rotation.set(0.05,Math.PI/2,0.3)}
+  if(tape)tapeX(hx+dw/2,1.3,ZT-0.04,0.55);
+  toilet((x0+x1)/2,gold?'floorgold':'floor',D);if(bins)bin(x1-0.16,D-0.15);cabins.push(c);
+ };
+ [[0,0.95],[0.95,1.9],[1.9,2.85],[2.85,3.78]].forEach(([a,b],i)=>tdoor(a,b,i!==3||cut,false,ab&&(i===1||i===2),true,i));
+ // men side
+ bx(3.95,4.95,0.80,0.85,0,0.55,cm,null,true);sink(4.2,0.85,fs);sink(4.75,0.85,ab?'dead':fs);mirror(1.0,0.8,4.45,1.55,384,320);
+ [1.6,2.3,3.0].forEach((z,k)=>{bx(5.73,6.08,0.45,1.05,z-0.2,z+0.2,mat.white);bx(5.78,6.08,0.55,0.95,z-0.15,z+0.15,mat.dark);if(ab&&k===0)tapeX(5.7,0.85,z,0.4)});
+ if(!cut)[1.25,1.95,2.65,3.35].forEach(z=>bx(5.6,6.08,0.4,1.6,z-0.015,z+0.015,mat.grey2,null,true));
+ if(!cut){bx(3.82,4.27,0.82,0.86,2.4,3.2,mat.white);bx(3.82,3.87,0.7,0.88,2.4,3.2,mat.grey)}
+ bx(4.94,4.96,g0,g1,ZT,D,mat.grey2,null,true);
+ bx(3.82,6.08,g0,g1,ZT-0.02,ZT+0.02,mat.grey2,null,true);
+ tdoor(3.82,4.95,false,ab,false,!cut);tdoor(4.95,6.08,false,false,false,!cut);
+ // family & accessible room
+ if(cut){bx(6.5,7.3,0,2.2,-0.08,-0.04,mat.ply,null,true);put(plate([['ETAPA 2',.3],['sin financiamiento',.16]],0.7,0.35,'#17191b','#f2c12e'),6.9,1.5,-0.085,Math.PI)}
+ else{
+  const c={i:cabins.length,occ:gold||ab,o:(gold||ab)?0:1,t:(gold||ab)?0:1,ledMode:gold||ab?'red':'none'};
+  const piv=new THREE.Group();piv.position.set(6.5,0,0);root.add(piv);
+  const d=bx(0.005,0.795,0.005,2.195,-0.01,0.03,gold?mat.gold:mat.blue,piv,true);d.userData.cab=c.i;c.piv=piv;cabins.push(c);
+  if(gold)put(plate([['VIP',.3],['Uso exclusivo',.15],['autoridades',.15]],0.42,0.34,'#17191b','#d8ae3a'),6.9,1.5,-0.02,Math.PI);
+  if(ab)tapeX(6.9,1.3,-0.03,0.6);
+  toilet(6.55,gold?'floorgold':'floor',D);
+  if(gold){bx(6.13,W,0.001,0.006,0.2,D,mat.carpet);bx(6.6,7.4,0,0.45,2.6,3.4,mat.carpet);bx(7.25,7.4,0.45,0.95,2.6,3.4,mat.carpet)}
+  else{
+   bar([6.16,0.75,5.4],[6.16,0.75,6.35],0.018,mat.steel);bar([6.95,0.75,5.5],[6.95,0.75,6.35],0.018,mat.steel);
+   bx(7.1,7.6,0.82,0.86,2.6,3.4,mat.white);bx(7.55,7.6,0.7,0.88,2.6,3.4,mat.grey);
+   bx(7.1,7.6,0.77,0.8,1.2,1.7,mat.white);cyl(.13,.1,.04,mat.white,7.35,0.81,1.45);
+   bar([6.3,2.2,5.0],[6.3,0.12,5.0],0.006,mat.red);
+   const ring=put(new THREE.Mesh(new THREE.RingGeometry(0.7,0.73,64),new THREE.MeshBasicMaterial({color:0x2f6fd6})),6.85,0.004,4.3);ring.rotation.x=-Math.PI/2;
+  }
+ }
+ // extras
+ if(cut)stand([['OBRA PÚBLICA',.13],['Baños · Etapa 1',.12],['Etapa 2: sin fecha',.12]],'#f2c12e','#17191b',6.0,-2.2,true);
+ if(gold){stand([['BAÑOS PÚBLICOS',.11],['Presupuesto: $300 millones',.1],['Costo final: $1.500 millones',.1],['cifras ficticias',.075]],'#17191b','#d8ae3a',6.0,-2.2,true);
+  TOPEN.forEach(([a,b])=>{bx(a,b,0.95,1.08,-0.1,-0.06,mat.red)});bust(2.9,-1.6)}
+ if(ab){
+  const gr=canvasTex(512,256,(x,w,h)=>{x.translate(w/2,h/2);x.rotate(-0.1);x.font='900 54px Archivo, Arial';x.textAlign='center';x.lineWidth=10;x.strokeStyle='rgba(40,40,40,.85)';x.strokeText('¿Y LA MANTENCIÓN?',0,0);x.fillStyle='#e0332b';x.fillText('¿Y LA MANTENCIÓN?',0,0)});
+  decal(gr,1.6,0.8,3.6,1.6,-0.158,Math.PI);
+  const pd=put(new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshStandardMaterial({color:0x6e8fa6,transparent:true,opacity:.55,roughness:.05,depthWrite:false})),1.6,0.004,3.4);pd.rotation.x=-Math.PI/2;pd.scale.set(0.8,0.5,1);
+  [[1.0,2.0],[4.6,3.6],[2.2,-0.6]].forEach(([x,z],k)=>{const b=bx(-0.08,0.08,0,0.05,-0.05,0.05,k%2?mat.white:mat.grey2);b.position.set(x,0.025,z);b.rotation.y=k});
+ }
+ const q=cut||ab?[[1.65,-0.7],[1.65,-1.3],[1.55,-1.9],[1.35,-2.45],[1.0,-2.9],[0.55,-3.2]]:[[1.65,-0.7],[1.65,-1.3],[1.55,-1.9]];
+ const qc=[0x7a6a8c,0x5f7d8c,0x8c6a5f,0x6a8c6a,0x8c8a5f,0x5f5f8c];
+ q.forEach(([x,z],k)=>person(x,z,qc[k]));if(cut)person(5.5,-0.7,0x6a7a8c);
+ labG=new THREE.Group();root.add(labG);
+ views={ax:[W/2-0.2,0.6,D/2-1.5],ped:{p:[3.8,1.65,-3.6],t:[3.8,1.65,-2.6],msg:'Ojos a 1,65 m desde la vereda'},
+  cab:[{p:[1.42,1.65,5.0],t:[1.0,1.85,5.5],msg:'Cabina de mujeres: el tabique no llega al techo'},
+       {p:[5.5,1.6,-0.3],t:[5.85,1.2,1.6],msg:'Baño de hombres desde la entrada'},
+       {p:[6.85,1.65,0.4],t:[6.85,0.9,2.5],msg:cut?'Sala familiar: no se construyó':gold?'Sala familiar, ahora VIP':'Sala familiar y accesible'},
+       {p:[1.2,1.6,1.6],t:[0.4,1.0,2.6],msg:'Mudador del baño de mujeres'}]};
+ statFn=()=>cut?'Fila: <b style="color:#ff9b7a">6 mujeres</b> · 1 hombre':gold?'Costo final: <b style="color:#d8ae3a">5 veces</b> lo presupuestado':ab?'Cabinas que funcionan: <b style="color:#ff6b5b">4</b> de 7':'Fila: <b style="color:#ffb35b">3 mujeres</b> · 0 hombres';
+}
+
+// ---------- state & UI ----------
+function setOcc(c,v){c.occ=v;c.t=v?0:1;if(c.ledMode==='live'){const col=v?0xe0332b:0x2fd36b;c.led.color.setHex(col);c.glow.color.setHex(col)}}
+function applyDoor(c){if(c.piv)c.piv.rotation.y=-1.35*c.o;else if(c.sl)c.sl.position.x=4.62+0.93*c.o}
+function updStat(){$('#statT').innerHTML=statFn()}
+
+const pinsEl=$('#pins');let pins=[],LABELS=[],cur=-1,labelsOn=true;
+function makePins(){
+ pinsEl.innerHTML='';
+ pins=LABELS.map((l,i)=>{const b=document.createElement('div');b.className='pin';b.tabIndex=0;b.setAttribute('role','button');
+  b.innerHTML='<i style="background:'+CAT[l[0]][1]+'">'+(i+1)+'</i><span></span>';b.querySelector('span').textContent=l[1];
+  b.addEventListener('click',()=>openSheet(i));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(i)}});
+  pinsEl.appendChild(b);return{el:b,p:new THREE.Vector3(...l[2]),dim:false}});
+}
+function openSheet(i){cur=(i+LABELS.length)%LABELS.length;const l=LABELS[cur];
+ $('#stag').style.background=CAT[l[0]][1];$('#scat').textContent=CAT[l[0]][0]+' · '+(cur+1)+' de '+LABELS.length;
+ $('#stitle').textContent=l[1];$('#stext').textContent=l[3];
+ const s=$('#sheet');s.style.bottom=($('footer').offsetHeight+4)+'px';s.style.display='block';
+ pins.forEach((p,k)=>p.el.classList.toggle('on',k===cur))}
+function closeSheet(){$('#sheet').style.display='none';cur=-1;pins.forEach(p=>p.el.classList.remove('on'))}
+$('#sprev').onclick=()=>openSheet(cur-1);$('#snext').onclick=()=>openSheet(cur+1);$('#sclose').onclick=closeSheet;
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')openSheet(cur+1);if(e.key==='ArrowLeft')openSheet(cur-1)});
+$('#bLab').onclick=()=>{labelsOn=!labelsOn;const b=$('#bLab');b.setAttribute('aria-pressed',labelsOn);b.textContent='Etiquetas: '+(labelsOn?'sí':'no');pinsEl.style.display=labelsOn?'':'none';if(labG)labG.visible=labelsOn;if(!labelsOn)closeSheet()};
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.style.top=($('header').offsetHeight+6)+'px';e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,2600)}
+
+// ---------- views ----------
+let tw=null,mode='axo',cabIdx=-1,variant='';
+function fitOrtho(){const a=innerWidth/innerHeight,hh=Math.max(4.6,5.0/a);ortho.left=-hh*a;ortho.right=hh*a;ortho.top=hh;ortho.bottom=-hh;ortho.updateProjectionMatrix()}
+function useCam(c){if(cam===c)return;cam=c;controls.object=c}
+function tweenTo(p,t,z){tw={p0:cam.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),z0:cam.zoom,z1:z||1,k:0}}
+controls.addEventListener('start',()=>{tw=null});
+const AXT=[W/2-0.2,0.6,D/2-0.6],AXP=[W/2-0.2-9,11.5,D/2-0.6-9];
+function press(id){['bAxo','bPed','bCab'].forEach(b=>$('#'+b).setAttribute('aria-pressed',b===id))}
+function perspMode(f){useCam(persp);persp.fov=f;persp.updateProjectionMatrix();controls.maxPolarAngle=Math.PI*0.95;controls.minPolarAngle=Math.PI*0.05}
+function view(m,quiet){
+ mode=m;press(m==='axo'?'bAxo':m==='ped'?'bPed':'bCab');
+ if(m==='axo'){useCam(ortho);controls.maxPolarAngle=Math.PI*0.47;controls.minPolarAngle=0;const t=views.ax||AXT;tweenTo([t[0]-9,11.5,t[2]-9],t,1);if(!quiet)toast('Vista axonométrica, techo oculto');cabIdx=-1}
+ if(m==='ped'){perspMode(62);tweenTo(views.ped.p,views.ped.t);if(!quiet)toast(views.ped.msg);cabIdx=-1}
+ if(m==='cab'){perspMode(74);cabIdx=(cabIdx+1)%views.cab.length;const c=views.cab[cabIdx];tweenTo(c.p,c.t);if(!quiet)toast(c.msg+' · toca de nuevo para ver otra')}
+}
+$('#bAxo').onclick=()=>view('axo');$('#bPed').onclick=()=>view('ped');$('#bCab').onclick=()=>view('cab');
+
+// ---------- build / switch versions ----------
+function clear(){
+ root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&!shared.has(o.material.map))o.material.map.dispose()});
+ reflectors.forEach(r=>{if(r.getRenderTarget)r.getRenderTarget().dispose()});
+ root.clear();occ=[];clickable=[];walls=[];cabins=[];reflectors=[];flatMirrors=[];
+}
+function build(v){
+ if(!VAR[v])v='universal-bien';if(v===variant)return false;variant=v;
+ const [md,st]=v.split('-');
+ clear();closeSheet();
+ if(md==='tradicional')traditional(st);else core(st==='bien'?'universal':st);
+ cabins.forEach(c=>{c.o=c.t;applyDoor(c)});
+ root.traverse(o=>{if(o.isMesh&&o.userData.cab!==undefined)clickable.push(o)});
+ LABELS=VAR[v].labels;makePins();if(labG)labG.visible=labelsOn;
+ $('#title').textContent=MODELS[md]+' · '+STATES[st];$('#sub').textContent=VAR[v].sub;document.title='Baños '+MODELS[md].toLowerCase()+' · '+STATES[st].toLowerCase();
+ document.querySelectorAll('#vars button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md||b.dataset.s===st));
+ updStat();cabIdx=-1;
+ view(mode,true);
+ return true;
+}
+document.querySelectorAll('#vars button').forEach(b=>b.onclick=()=>{const [md,st]=variant.split('-');const nv=(b.dataset.m||md)+'-'+(b.dataset.s||st);if(location.hash!=='#'+nv)location.hash=nv;else build(nv)});
+addEventListener('hashchange',()=>{if(build(location.hash.slice(1))){const [md,st]=variant.split('-');toast(MODELS[md]+' · '+STATES[st])}});
+
+persp.position.set(-2.4,1.65,3.1);
+fitOrtho();ortho.position.set(...AXP);controls.target.set(...AXT);controls.maxPolarAngle=Math.PI*0.47;controls.update();
+build(location.hash.slice(1));
+
+// ---------- door taps ----------
+const rc=new THREE.Raycaster(),nd=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(moved>7||dt>450)return;
+ nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(nd,cam);
+ const h=rc.intersectObjects(clickable,false)[0];if(!h)return;
+ const c=cabins[h.object.userData.cab];if(!c)return;
+ if(c.ledMode==='off'||c.ledMode==='red'){toast(variant.endsWith('sobreprecio')?'Cerrada: uso exclusivo de autoridades':'Esta cabina no funciona');return}
+ setOcc(c,!c.occ);updStat();
+ toast(c.ledMode==='live'?'Cabina '+(c.i+1)+': '+(c.occ?'ocupada, luz roja':'libre, luz verde'):(c.occ?'Puerta cerrada':'Puerta abierta'));
+});
+
+// ---------- loop ----------
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);persp.aspect=innerWidth/innerHeight;persp.updateProjectionMatrix();fitOrtho();if(cur>=0)$('#sheet').style.bottom=($('footer').offsetHeight+4)+'px'});
+const clock=new THREE.Clock(),v=new THREE.Vector3(),tmp=new THREE.Vector3(),orc=new THREE.Raycaster();let frame=0;
+$('#load').style.display='none';
+function loop(){
+ requestAnimationFrame(loop);
+ const dt=Math.min(clock.getDelta(),0.05);frame++;
+ if(tw){tw.k=Math.min(1,tw.k+dt/0.9);const e=1-Math.pow(1-tw.k,3);cam.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);
+  if(cam.isOrthographicCamera){cam.zoom=tw.z0+(tw.z1-tw.z0)*e;cam.updateProjectionMatrix()}if(tw.k>=1)tw=null}
+ controls.update();
+ cabins.forEach(c=>{if(Math.abs(c.o-c.t)>0.001){c.o+=(c.t-c.o)*Math.min(1,dt*6);applyDoor(c)}});
+ const above=cam.isOrthographicCamera||cam.position.y>H-0.02;
+ ceilG.visible=!above;sun.intensity=above?0.55:0.12;hemi.intensity=above?0.72:(variant.endsWith('abandono')?0.62:0.9);
+ walls.forEach(w=>{const out=tmp.copy(cam.position).sub(w.userData.c).dot(w.userData.n)>0;const goal=above&&out?0.12:1;const m=w.material;m.opacity+=(goal-m.opacity)*0.2;m.depthWrite=m.opacity>0.9;w.castShadow=m.opacity>0.9});
+ const live=!cam.isOrthographicCamera;reflectors.forEach(r=>r.visible=live);flatMirrors.forEach(f=>f.visible=!live);
+ if(labelsOn){
+  const w=innerWidth,h=innerHeight,check=frame%8===0;
+  pins.forEach(p=>{v.copy(p.p).project(cam);
+   if(v.z>1||v.z<-1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){p.el.style.display='none';return}
+   p.el.style.display='';p.el.style.transform='translate('+((v.x+1)/2*w).toFixed(1)+'px,'+((1-v.y)/2*h).toFixed(1)+'px) translate(-50%,-50%)';
+   if(check){orc.setFromCamera({x:v.x,y:v.y},cam);const dist=orc.ray.origin.distanceTo(p.p);
+    const hit=orc.intersectObjects(occ,false).find(o=>(o.object.userData.ceil?ceilG.visible:true)&&(!o.object.material.transparent||o.object.material.opacity>0.5));
+    const dim=!!hit&&hit.distance<dist-0.14;if(dim!==p.dim){p.dim=dim;p.el.classList.toggle('dim',dim)}}
+  });
+ }
+ renderer.render(scene,cam);
+}
+loop();
+setTimeout(()=>toast('Elige modelo y versión abajo · toca un número para leer'),900);
+}
+}
+</script>
+</body>
+</html>

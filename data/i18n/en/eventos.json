@@ -1679,6 +1679,85 @@
    "titulo": "Constitutional accusation against Interior",
    "descripcion": "Ten opposition deputies accuse your Interior minister of leaving laws unenforced. The Chamber votes on whether it proceeds; if so, the Senate rules as a jury and a guilty verdict means removal from office (Constitution, Art. 52 and Art. 53). Fictional event.",
    "votacion.nota": "ILLUSTRATIVE (§FB #110): in an accusation the opposition votes more unitedly than on a bill; recargo_votos is the fraction of each chamber that stops backing the government compared with a vote on a bill. A balance figure, not official data."
+  },
+  "evt_banos_metro": {
+   "titulo": "Public toilets in Metro stations",
+   "descripcion": "The Planning Committee proposes building toilets in the stations and asks you to choose the model. Tap «View in 3D» to walk through both.",
+   "opciones.0.texto": "Universal toilets: closed stalls for everyone",
+   "opciones.1.texto": "Traditional toilets: separate for women and men",
+   "opciones.2.texto": "Postpone the decision"
+  },
+  "evt_cad_banos_gestion_u": {
+   "titulo": "Works on the Metro toilets",
+   "descripcion": "The tender for the universal toilets is ready. How you handle the works decides how people will find them.",
+   "opciones.0.texto": "Fund it fully and supervise the works",
+   "opciones.1.texto": "Cut the budget in half",
+   "opciones.2.texto": "Award it without a tender to a friendly builder",
+   "opciones.3.texto": "Open them fast, with no maintenance contract"
+  },
+  "evt_cad_banos_gestion_t": {
+   "titulo": "Works on the Metro toilets",
+   "descripcion": "The tender for the traditional toilets is ready. How you handle the works decides how people will find them.",
+   "opciones.0.texto": "Fund it fully and supervise the works",
+   "opciones.1.texto": "Cut the budget in half",
+   "opciones.2.texto": "Award it without a tender to a friendly builder",
+   "opciones.3.texto": "Open them fast, with no maintenance contract"
+  },
+  "evt_cad_banos_u_bien": {
+   "titulo": "The universal Metro toilets open",
+   "descripcion": "Floor-to-ceiling closed stalls, a vacant or occupied light and a family room. Queues are shorter, but there are complaints from people who prefer separate toilets.",
+   "opciones.0.texto": "Open them with the press",
+   "opciones.1.texto": "Explain the design to those who complain",
+   "opciones.2.texto": "Extend them to more stations"
+  },
+  "evt_cad_banos_t_bien": {
+   "titulo": "The Metro toilets open, well built",
+   "descripcion": "Women, men and a separate family room, with changing tables on both sides and doorless entrances. They work, though the women's queue is still longer.",
+   "opciones.0.texto": "Open them with the press",
+   "opciones.1.texto": "Add stalls on the women's side",
+   "opciones.2.texto": "Extend them to more stations"
+  },
+  "evt_cad_banos_u_recorte": {
+   "titulo": "The Metro toilets open half-done",
+   "descripcion": "With half the budget there are 3 of 5 stalls, partitions with gaps and the accessible stall boarded up. The queues come back.",
+   "opciones.0.texto": "Ask for funds for stage 2",
+   "opciones.1.texto": "Defend the savings",
+   "opciones.2.texto": "Blame the builder"
+  },
+  "evt_cad_banos_u_sobreprecio": {
+   "titulo": "The Metro toilets cost five times the budget",
+   "descripcion": "Gold taps, imported marble and a bust of the official. The accessible stall became for officials only. Fictional figures.",
+   "opciones.0.texto": "Ask the Comptroller for an audit",
+   "opciones.1.texto": "Defend the quality of the works",
+   "opciones.2.texto": "Give the accessible room back to the public"
+  },
+  "evt_cad_banos_u_abandono": {
+   "titulo": "The Metro toilets, with no maintenance",
+   "descripcion": "With no maintenance contract there are closed stalls, a torn-off door, a puddle in the corridor and graffiti: «What about maintenance?». 2 of 5 stalls work.",
+   "opciones.0.texto": "Tender the maintenance urgently",
+   "opciones.1.texto": "Close them until further notice",
+   "opciones.2.texto": "Ask Metro to take charge"
+  },
+  "evt_cad_banos_t_recorte": {
+   "titulo": "The Metro toilets open half-done",
+   "descripcion": "With half the budget the family room was boarded up, the changing table is only on the women's side and the dispenser charges. There are six women in the queue.",
+   "opciones.0.texto": "Ask for funds for stage 2",
+   "opciones.1.texto": "Defend the savings",
+   "opciones.2.texto": "Blame the builder"
+  },
+  "evt_cad_banos_t_sobreprecio": {
+   "titulo": "The Metro toilets cost five times the budget",
+   "descripcion": "Gold taps, imported marble, opening ribbons and a bust of the official. The family room became for officials only. Fictional figures.",
+   "opciones.0.texto": "Ask the Comptroller for an audit",
+   "opciones.1.texto": "Defend the quality of the works",
+   "opciones.2.texto": "Give the accessible room back to the public"
+  },
+  "evt_cad_banos_t_abandono": {
+   "titulo": "The Metro toilets, with no maintenance",
+   "descripcion": "With no maintenance contract the women's stalls are closed, a urinal is broken and the dispenser is empty. 4 of 7 stalls work and the queue grows.",
+   "opciones.0.texto": "Tender the maintenance urgently",
+   "opciones.1.texto": "Close them until further notice",
+   "opciones.2.texto": "Ask Metro to take charge"
   }
  }
 }

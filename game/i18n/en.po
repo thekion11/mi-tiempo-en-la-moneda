@@ -11154,3 +11154,102 @@ msgstr "Hide the dates"
 
 msgid "Ver las fechas"
 msgstr "Show the dates"
+
+msgid "Abandono"
+msgstr "Neglect"
+
+msgid "Arrastra para girar · pellizca para acercar"
+msgstr "Drag to rotate · pinch to zoom"
+
+msgid "Bien hecho"
+msgstr "Done right"
+
+msgid "Cabinas cerradas de piso a techo para todas las personas, luz de libre u ocupado y sala familiar. Cuesta más y no todos están cómodos compartiendo."
+msgstr "Floor-to-ceiling stalls for everyone, vacant/occupied lights and a family room. It costs more and not everyone is comfortable sharing."
+
+msgid "Cabinas de mujeres clausuradas, un urinario roto, sin stock en el dispensador y la fila que crece."
+msgstr "Women's stalls closed off, a broken urinal, an empty dispenser and a growing line."
+
+msgid "Con la mitad del presupuesto: 3 de 5 cabinas, tabiques con rendijas, grifos manuales y la cabina accesible tapiada."
+msgstr "On half the budget: 3 of 5 stalls, gappy partitions, manual taps and the accessible stall boarded up."
+
+msgid "El mismo baño con grifería dorada, mármol y un busto. La cabina accesible pasó a ser de autoridades. Cifras ficticias."
+msgstr "The same restroom with gold taps, marble and a bust. The accessible stall is now for officials. Fictional figures."
+
+msgid "El mismo baño con terminaciones de lujo, cintas de inauguración y la sala familiar convertida en VIP. Cifras ficticias."
+msgstr "The same restroom with luxury finishes, ribbon-cutting tape and the family room turned VIP. Fictional figures."
+
+msgid "MAQUETA 3D"
+msgstr "3D MODEL"
+
+msgid "Mujeres, hombres y sala familiar aparte, entradas sin puerta, urinarios con divisiones y mudador en ambos lados. La fila de mujeres sigue."
+msgstr "Separate women's, men's and family rooms, doorless entrances, partitioned urinals and changing tables on both sides. The women's line remains."
+
+msgid "Puertas pintadas rosado y celeste, tabiques con rendijas, urinarios sin divisiones y la sala familiar tapiada."
+msgstr "Doors painted pink and baby blue, gappy partitions, urinals without dividers and the family room boarded up."
+
+msgid "Recorte de presupuesto"
+msgstr "Budget cut"
+
+msgid "Sin contrato de mantención: luces apagadas, cabinas clausuradas, una puerta arrancada y un charco en el pasillo."
+msgstr "No maintenance contract: lights out, stalls closed off, a door ripped off and a puddle in the hallway."
+
+msgid "Sobreprecio"
+msgstr "Overpricing"
+
+msgid "Tradicional separado"
+msgstr "Traditional separated"
+
+msgid "Universal"
+msgstr "Universal"
+
+msgid "Ver en 3D"
+msgstr "View in 3D"
+
+msgid "Volver al evento"
+msgstr "Back to the event"
+
+msgid "BAÑOS PÚBLICOS\nPresupuesto: $300 millones\nCosto final: $1.500 millones\ncifras ficticias"
+msgstr "PUBLIC RESTROOMS\nBudget: $300 million\nFinal cost: $1,500 million\nfictional figures"
+
+msgid "BAÑOS · TODAS LAS PERSONAS"
+msgstr "RESTROOMS · EVERYONE"
+
+msgid "Bodega de aseo"
+msgstr "Cleaning storeroom"
+
+msgid "ETAPA 2\nsin financiamiento"
+msgstr "STAGE 2\nunfunded"
+
+msgid "FAMILIAR"
+msgstr "FAMILY"
+
+msgid "FUERA DE SERVICIO"
+msgstr "OUT OF ORDER"
+
+msgid "GRATIS"
+msgstr "FREE"
+
+msgid "HOMBRES"
+msgstr "MEN"
+
+msgid "MUJERES"
+msgstr "WOMEN"
+
+msgid "NÚCLEO DE BAÑOS\nPresupuesto: $480 millones\nCosto final: $2.400 millones\ncifras ficticias"
+msgstr "RESTROOM CORE\nBudget: $480 million\nFinal cost: $2,400 million\nfictional figures"
+
+msgid "OBRA PÚBLICA\nEtapa 1\nEtapa 2: sin fecha"
+msgstr "PUBLIC WORKS\nStage 1\nStage 2: no date"
+
+msgid "SIN STOCK"
+msgstr "OUT OF STOCK"
+
+msgid "VIP · AUTORIDADES"
+msgstr "VIP · OFFICIALS"
+
+msgid "VIP · USO EXCLUSIVO\nAUTORIDADES"
+msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
+
+msgid "¿Y LA MANTENCIÓN?"
+msgstr "AND THE MAINTENANCE?"
