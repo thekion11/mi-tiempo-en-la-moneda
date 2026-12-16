@@ -11,7 +11,7 @@ const PISTA := "¿Prefieres verlo todo ya? Toca «Mostrar todo» en Gabinete."  
 const SIMPLES := ["mundo", "empresas", "ciencia", "fondos", "instituciones"]  # §EG (dueño, 8-dic-2026, «3 a»): «Modo simple» las oculta siempre
 const TEXTOS := {
 	"equipo": ["Equipo", "En Gabinete › Equipo contratas asesores que suman movimientos cada semana."],
-	"redes": ["Redes", "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
+	"redes": ["Redes", "El botón Redes, sobre el mapa, abre el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
 	"coalicion": ["Coalición", "En Gabinete › Coalición negocias con los partidos aliados: sus cuotas y su apoyo en el Congreso."],
 	"continente": ["Continente", "En Mapa › Continente ves tu relación con los países vecinos y tus gestiones exteriores."],
 	"mundo": ["Mundo", "En Mapa › Mundo haces visitas de Estado y postulas a organismos internacionales."],

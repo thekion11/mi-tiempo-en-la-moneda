@@ -144,6 +144,8 @@ func _actualizar_botones() -> void:
 	_btn_jugar.tooltip_text = AtajosDia.AYUDA if Disposicion.escritorio else ""
 	_btn_deleg.tooltip_text = "Delegar la carta elegida en un ministro (suelta la carta aquí)"
 	_badge.text = str(max_deleg - est.delegadas_turno) if est.etapa == "gobierno" else ""
+	var b_re := _mapa.find_child("AccesoRedes", true, false) as Button  # globo con lo pendiente del muro (dueño, 16-dic-2026)
+	if b_re != null: Barras.aviso_pastilla(b_re, PanelRedes.pendientes(motor))
 
 
 # ------------------------------------------------------------------ interacción

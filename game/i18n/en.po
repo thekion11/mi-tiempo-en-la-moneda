@@ -986,8 +986,8 @@ msgid "Equipo"
 msgstr "Team"
 
 #: game/componentes/desbloqueos.gd:14
-msgid "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."
-msgstr "In Map › Social media you see the week's feed: what people say about your government and your rivals."
+msgid "El botón Redes, sobre el mapa, abre el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."
+msgstr "The Social media button, on the map, opens the week's feed: what people say about your government and your rivals."
 
 #: game/componentes/desbloqueos.gd:14
 msgid "Redes"
