@@ -11253,3 +11253,84 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+msgid " · Senado ~%d de %d"
+msgstr " · Senate ~%d of %d"
+
+msgid " · a %s pts del escaño %d"
+msgstr " · %s pts from seat %d"
+
+msgid " · el escaño %d pide más candidatos"
+msgstr " · seat %d needs more candidates"
+
+msgid " · margen %s pts"
+msgstr " · margin %s pts"
+
+msgid " · todos los escaños"
+msgstr " · every seat"
+
+msgid "%d escaños · sin lista: 0 electos (con lista completa ~%d)"
+msgstr "%d seats · no list: 0 elected (with a full list ~%d)"
+
+msgid "%d escaños · tu lista ~%s → ~%s"
+msgstr "%d seats · your list ~%s → ~%s"
+
+msgid "Cabeza de lista"
+msgstr "List leader"
+
+msgid "Delegar en la secretaría general"
+msgstr "Delegate to the general secretariat"
+
+msgid "Estimación ilustrativa: sin el choque de la elección ni el voto por distrito. Rostros nacionales: hasta %d, cuestan capital."
+msgstr "Illustrative estimate: without the election-day shock or the district vote. National stars: up to %d, they cost capital."
+
+msgid "La secretaría general arma y mantiene tus listas de diputados y senadores cada semana hasta el cierre. Menos control: cada lista pierde %s pts de voto (una secretaría con titular lo alivia)."
+msgstr "The general secretariat builds and keeps your lists of deputies and senators every week until registration closes. Less control: each list loses %s vote pts (a secretariat with a head eases it)."
+
+msgid "La secretaría general armó tus listas."
+msgstr "The general secretariat built your lists."
+
+msgid "La secretaría general se hace cargo de tus listas hasta el cierre."
+msgstr "The general secretariat takes over your lists until registration closes."
+
+msgid "Ordenadas por dónde más rinde trabajar, con la aprobación regional de hoy:"
+msgstr "Sorted by where work pays off most, with today's regional approval:"
+
+msgid "Plan aplicado: %s, %s y %s."
+msgstr "Plan applied: %s, %s and %s."
+
+msgid "Plan recomendado: listas y cabezas de lista"
+msgstr "Recommended plan: lists and list leaders"
+
+msgid "Retomar el control de las listas"
+msgstr "Take back control of the lists"
+
+msgid "Retomaste el control de las listas."
+msgstr "You took back control of the lists."
+
+msgid "electo"
+msgstr "elected"
+
+msgid "electos"
+msgstr "elected"
+
+msgid "figura local"
+msgstr "local figure"
+
+msgid "figuras locales"
+msgstr "local figures"
+
+msgid "lista nueva"
+msgstr "new list"
+
+msgid "listas nuevas"
+msgstr "new lists"
+
+msgid "rostro nacional"
+msgstr "national star"
+
+msgid "rostros nacionales"
+msgstr "national stars"
+
+msgid "Rostros nacionales en tus listas: %d de %d. El cabeza de lista se elige en cada región de las candidaturas parlamentarias."
+msgstr "National stars on your lists: %d of %d. The list leader is chosen in each region of the parliamentary candidacies."

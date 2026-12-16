@@ -206,6 +206,8 @@ func tras_cerrar() -> void:
 	if e.etapa != "previa":
 		return
 	var st := _st()
+	if delegada() and inscripcion_abierta():
+		_plan_sin_entradas()  # la secretaría general mantiene las listas cada semana mientras la inscripción sigue abierta (R12)
 	if not bool(st["cerrada"]) and e.turno_actual > ultima_semana_inscripcion():
 		st["cerrada"] = true
 		st["rechazada"] = not bool(cuota()["ok"])  # art. 3 bis: se rechazan todas las candidaturas del partido
@@ -221,8 +223,17 @@ func bono(region: String) -> float:
 	var l := lista(region)
 	if l.is_empty():
 		return 0.0
-	var lleno := float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region)))
-	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + (_ref.get_ref() as MotorTurno).mod.partido.bono(region)
+	return _bono_con(region, float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region))))
+
+
+func bono_estimado(region: String) -> float:
+	## Como bono, pero en una región sin lista estima el de una lista completa (para la proyección de ListasParlamentarias).
+	return bono(region) if not lista(region).is_empty() else _bono_con(region, 1.0)
+
+
+func _bono_con(region: String, lleno: float) -> float:
+	var b := float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + (_ref.get_ref() as MotorTurno).mod.partido.bono(region)
+	return b - penalizacion_delegada()
 
 
 func listas_para_eleccion() -> Dictionary:
@@ -301,7 +312,68 @@ func pactar(id: String, firmar: bool) -> Dictionary:
 	return {"ok": true, "pacto": pacto()}
 
 
+# ---------------------------------------------------------------- Plan recomendado y delegación en la secretaría general (R12)
+func _cfg_delegacion() -> Dictionary:
+	return cfg().get("delegacion", {})
+
+
+func delegada() -> bool:
+	## true si la secretaría general arma y mantiene las listas (diputados y senadores) en vez del jugador.
+	return bool(_st().get("delegada", false))
+
+
+func penalizacion_delegada() -> float:
+	## Puntos de voto que se pierden por región con las listas delegadas (menos cuidado en la calidad de los candidatos, ilustrativo);
+	## la secretaría general los alivia y más si su titular tiene el oficio. 0 sin delegar.
+	if not delegada():
+		return 0.0
+	var c := _cfg_delegacion()
+	var alivio := float(c.get("alivio_secretaria", 0.0)) * (_ref.get_ref() as MotorTurno).mod.partido.peso_secretaria()
+	return float(c.get("penalizacion_bono", 0.0)) * maxf(0.0, 1.0 - alivio)
+
+
+func verificar_listas(accion: String) -> Dictionary:
+	## {ok} o {ok: false, razon} para «plan», «delegar» o «retomar»: solo con la inscripción abierta.
+	if not bool(_cfg_delegacion().get("activo", false)) or not ["plan", "delegar", "retomar"].has(accion):
+		return {"ok": false, "razon": "opcion_invalida"}
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "previa" or _st().is_empty():
+		return {"ok": false, "razon": "fuera_de_previa"}
+	if not inscripcion_abierta():
+		return {"ok": false, "razon": "inscripcion_cerrada"}
+	if (accion == "delegar" and delegada()) or (accion == "retomar" and not delegada()):
+		return {"ok": false, "razon": "opcion_invalida"}
+	return {"ok": true}
+
+
+func listas(accion: String) -> Dictionary:
+	## Plan recomendado de un toque («plan»), delegar las listas en la secretaría general («delegar», aplica el plan ahora y en cada
+	## semana mientras la inscripción esté abierta) o retomar el control («retomar»). Gratis en movimientos; una sola entrada «listas».
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	var v := verificar_listas(accion)
+	if not bool(v["ok"]):
+		return v
+	_m.estado.registrar_entrada("listas", {"accion": accion})
+	var st := _st()
+	if accion == "retomar":
+		st.erase("delegada")  # sin la clave el estado queda como antes de delegar (misma huella)
+	elif accion == "delegar":
+		st["delegada"] = true
+	var r := {} if accion == "retomar" else _plan_sin_entradas()
+	_m.estado.registrar_accion("listas", {"accion": accion, "plan": r})
+	r["ok"] = true
+	return r
+
+
+func _plan_sin_entradas() -> Dictionary:
+	## Aplica el plan recomendado sin dejar entradas propias en el guardado: lo reproduce la entrada «listas» (o el cierre de semana).
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var n := e.entradas.size()
+	var r := ListasParlamentarias.aplicar_plan(_ref.get_ref() as MotorTurno)
+	e.entradas.resize(n)
+	return r
+
+
 func vista() -> Dictionary:
 	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 	return {"semana": (_ref.get_ref() as MotorTurno).estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
-		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false))}
+		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false)), "delegada": delegada()}

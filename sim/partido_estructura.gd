@@ -221,3 +221,11 @@ func cobrar_fondos(resultado: Dictionary) -> float:
 func vista() -> Dictionary:
 	## Resumen para la interfaz.
 	return {"directiva": directiva(), "cargos": _st().get("cargos", {}).duplicate(true), "militantes": militantes(), "rostros": _rostros(), "fondos": float(_st().get("fondos", -1.0)), "votos": float(_st().get("votos", 0.0))}
+
+
+func peso_secretaria() -> float:
+	## Peso de la secretaría general para las listas delegadas (R12): 0 sin titular, 1 por titular y el multiplicador si tiene el oficio.
+	var p := 0.0
+	for id in cargo("secretaria"):
+		p += _oficio("secretaria", String(id))
+	return p

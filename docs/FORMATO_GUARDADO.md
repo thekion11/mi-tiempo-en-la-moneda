@@ -68,3 +68,6 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 - `muestras/partida_anio3.json` es un guardado normal (mismo formato y versión) generado por `tools/generar_muestra.gd` con un bot y semilla fija, en la semana 128 de gobierno. Va dentro del juego exportado (filtro `muestras/*.json` de los presets).
 - Al elegirla en el menú se copia a `user://muestra.json` (con su `.bak` y `.cache` propios) y se continúa como cualquier guardado; no usa las ranuras del jugador.
 - Lleva `huella_datos`: **cualquier cambio en `data/` la invalida**. Tras juntar ramas o tocar datos, regenerarla con `godot --headless --path . -s tools/generar_muestra.gd` (determinista; si el bot no llega a la semana pedida con una semilla, prueba la siguiente). `tests/test_partida_muestra.gd` falla mientras no se regenere.
+
+## Listas parlamentarias delegables (versión 20, 16-dic-2026, R12-candidatos)
+- Entrada `listas` con `accion` = `plan` (plan recomendado de un toque), `delegar` (la secretaría general arma y mantiene las listas cada semana hasta el cierre) o `retomar`. El plan no deja entradas `inscribir` ni `partido_org` propias: se reproduce desde esta entrada y, con las listas delegadas, desde cada `cerrar`. Las versiones ≤ 19 no la tienen y se reproducen igual.
