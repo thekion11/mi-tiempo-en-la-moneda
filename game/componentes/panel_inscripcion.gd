@@ -86,5 +86,5 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			fila.add_child(bl)
 		filas.add_child(fila)
 	col.add_child(FilasUI.tarjeta(filas))
-	col.add_child(FilasUI.nota("Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope (ilustrativo)."))
+	col.add_child(FilasUI.nota("Las cartas que juegues en la etapa previa preparan la lista de la región que elijas en el mapa (sin promesa de campaña): suben su voto hasta un tope y su aprobación, que se diluye cada semana si no sigues trabajando (ilustrativo)."))
 	return col

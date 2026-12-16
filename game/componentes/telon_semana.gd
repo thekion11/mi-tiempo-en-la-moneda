@@ -150,6 +150,14 @@ func _ready() -> void:
 	tw.tween_callback(_salir)
 
 
+static func texto_delta(a: float, d: float) -> String:
+	## Cambio de la semana junto a «45 → 45»: entero con signo («+2»); si el entero no cambia pero el valor sí (≥ 0,05), con un decimal («+0,4»).
+	var delta := roundi(d) - roundi(a)
+	if delta != 0:
+		return Tema.signo(float(delta))
+	return Tema.dec_signo(d - a) if absf(d - a) >= 0.05 else "= 0"
+
+
 func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
@@ -163,9 +171,10 @@ func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	Movimiento.contar(v, roundf(d), func(x: float) -> String: return str(roundi(x)), roundf(a), 0.9, 0.45)
 	h.add_child(v)
 	var delta := roundi(d) - roundi(a)
-	var bueno := (delta > 0) != invertido
-	var txt := "= 0" if delta == 0 else Tema.signo(float(delta))
-	var dl := Tema.etiqueta_corta(txt, 14, Tema.TEXTO_SUAVE if delta == 0 else (Tema.bien() if bueno else Tema.mal()), true)
+	var fino := delta == 0 and absf(d - a) >= 0.05  # §R12-aprobacion: un cambio menor a un punto no se lee como «= 0» (la aprobación sí se movió)
+	var bueno := (delta > 0 or (fino and d > a)) != invertido
+	var txt := texto_delta(a, d)
+	var dl := Tema.etiqueta_corta(txt, 14, Tema.TEXTO_SUAVE if delta == 0 and not fino else (Tema.bien() if bueno else Tema.mal()), true)
 	dl.custom_minimum_size = Vector2(58, 0)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	h.add_child(dl)
