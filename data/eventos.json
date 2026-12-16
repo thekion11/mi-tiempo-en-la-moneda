@@ -14487,7 +14487,7 @@
           },
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "cohesion",
@@ -14633,7 +14633,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "fiscal",
@@ -14727,7 +14727,7 @@
           },
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "cohesion",
