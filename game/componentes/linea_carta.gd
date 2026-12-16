@@ -19,12 +19,32 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var c: Dictionary = est.mano[sel]
 	var tit := titulo(c)
 	var costo := motor.costo_carta(c, "")
-	var cabeza := Idioma.t("[b]%s[/b] · cuesta %d · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", costo, FichaCarta.linea(c, leyes)]
+	var cabeza := Idioma.t("[b]%s[/b] · cuesta %s · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
 		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 		return cabeza + Idioma.t("[b]Sin movimientos:[/b] ") + (Idioma.t("delega esta carta en un ministro (no gasta movimientos) o termina la semana.") if delega else Idioma.t("termina la semana; se renuevan al empezar la próxima."))
 	if est.etapa == "campana":
-		return cabeza + Idioma.t("[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado.")
+		return cabeza + Idioma.t("[b]Promesa:[/b] %s de aprobación en la región elegida; queda como meta del gobierno.") % Tema.dec_signo(ManoUI.valor_campana(motor, c))
+	if est.etapa == "previa":
+		return cabeza + Idioma.t("[b]Etapa previa:[/b] la carta prepara tu lista de candidaturas en la región elegida y suma voto ahí.")
+	var aviso := ManoUI.aviso_recursos(motor, c)
+	if aviso != "":
+		return cabeza + Idioma.t("[b]%s:[/b] esta semana no la puedes pagar. Juega cartas que den capital o caja, o espera a que se recuperen.") % aviso
 	if v["corrector"]["aplica"]:
 		return cabeza + Idioma.t("[b]Corrector:[/b] ") + FichaCarta.caber(String(v["corrector"]["mensaje"]))
-	return Idioma.t("[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha.") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", costo, FichaCarta.linea(c, leyes)]
+	return Idioma.t("[b]%s[/b]\ncuesta %s · %s · mantén presionada la carta para ver su ficha.") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]
+
+
+static func _costo_txt(c: Dictionary, costo: int) -> String:
+	## «2 mov.», y si la carta gasta capital político o caja, también eso (revisión 16-dic, F3 y F14).
+	var t := Idioma.t("%d mov.") % costo
+	var cap := MotorCartas.costo_capital(c)
+	if cap > 0.0:
+		t += Idioma.t(" + %s capital") % Tema.dec(cap, 0 if is_equal_approx(cap, roundf(cap)) else 1)
+	var caja := 0.0
+	for ef in c.get("efectos", []):
+		if String(ef["ind"]) == "fiscal" and float(ef["delta"]) < 0.0:
+			caja -= float(ef["delta"])
+	if caja > 0.0:
+		t += Idioma.t(" + %s caja") % Tema.dec(caja, 0 if is_equal_approx(caja, roundf(caja)) else 1)
+	return t

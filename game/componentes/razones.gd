@@ -224,6 +224,8 @@ const TEXTOS := {
 	"ministro_fuera_del_gabinete": "Ese ministro no está en tu gabinete: delega en uno de los que aparecen en la lista.",
 	"ministro_no_disponible": "Delegar solo se puede en gobierno: en campaña juega la carta con tus movimientos.",
 	"fiscal_insuficiente": "No alcanza la caja fiscal: juega cartas sin costo fiscal o que recauden, o espera a que la caja se recupere.",
+	"consulta_sin_recursos": "No te alcanza el capital político o la caja para esa respuesta: elige otra o pospón la consulta.",
+	"capital_carta_insuficiente": "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste.",
 	"pa_insuficiente": "No te alcanzan los movimientos: termina la semana, delega la carta o elige una más barata.",
 	"ya_ejecutada": "Esa meta ya está en marcha: espera a que termine.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
@@ -309,6 +311,8 @@ static func texto(r: Dictionary) -> String:
 	var t := String(TEXTOS.get(String(r.get("razon", "")), Idioma.t("No se pudo realizar la acción: vuelve a intentarlo.")))
 	if String(r.get("razon", "")) == "pa_insuficiente" and r.has("costo"):  # con la cifra: cuánto pide la carta
 		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), "movimiento" if int(r["costo"]) == 1 else "movimientos", t]
+	if String(r.get("razon", "")) == "capital_carta_insuficiente" and r.has("costo"):
+		t = Idioma.t("Esta carta pide %s de capital político y tienes %s. %s") % [Tema.dec(float(r["costo"])), Tema.dec(float(r.get("hay", 0.0))), t]
 	if String(r.get("razon", "")) == "en_espera_tras_rechazo" and int(r.get("semanas", 0)) > 0:  # §FB #112: cuánto falta (Art. 68 si cayó en la cámara de origen)
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, "semana" if n == 1 else "semanas"]

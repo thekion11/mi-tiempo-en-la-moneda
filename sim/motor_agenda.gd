@@ -75,7 +75,10 @@ func estado_agenda() -> Dictionary:
 
 
 func _recargo(urg: Dictionary) -> float:
-	return float(urg.get("recargo_votos", 0.0))
+	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto de la agenda sobre max_simultaneos resta apoyo a todos
+	## (revisión 16-dic, B1: sin esto se presentaban ~800 leyes por mandato y la mano dejaba de importar).
+	var extra := maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))
+	return float(urg.get("recargo_votos", 0.0)) + float(extra) * float(_cfg().get("recargo_congestion", 0.0))
 
 
 func _prob_tc(tipo_id: String) -> float:
@@ -88,7 +91,7 @@ func _prob_tc(tipo_id: String) -> float:
 	return 1.0 - pr * (1.0 - float(t["prob_exito_tc"]))
 
 
-func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite", bono: Dictionary = {}) -> float:
+func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite", bono: Dictionary = {}, origen: String = "camara") -> float:
 	## Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy y los votos negociados (`bono`; sin usar el azar). Solo lectura.
 	var _m: MotorTurno = _ref.get_ref()
 	var t := _m.legal.tipo(tipo_id)
@@ -99,7 +102,7 @@ func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tra
 	if desde == "primer_tramite":
 		p *= float(pr["senado"]) * float(pr["camara"]) if bool(t.get("requiere_votacion", true)) else 1.0
 	elif desde == "segundo_tramite":
-		p *= float(pr["senado"]) if bool(t.get("requiere_votacion", true)) else 1.0
+		p *= float(pr["senado" if origen == "camara" else "camara"]) if bool(t.get("requiere_votacion", true)) else 1.0  # vota la cámara revisora
 	if desde == "primer_tramite" or desde == "segundo_tramite" or desde == "comision_mixta":
 		var pm := float(_cfg()["prob_comision_mixta"]) if desde != "comision_mixta" else 1.0
 		p *= (1.0 - pm) + pm * float(pr["senado"]) * float(pr["camara"])
@@ -226,7 +229,7 @@ func en_tramite() -> Array[Dictionary]:
 				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
-				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}))})
+				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}), String(p.get("origen", "camara")))})
 	return res
 
 

@@ -60,8 +60,14 @@ func calcular_puntaje() -> int:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var p: Dictionary = _m.catalogo_leyes["puntaje"]
 	return roundi(_m.estado.ind("aprobacion") * float(p["peso_aprobacion"]) + fraccion_legado() * float(p["peso_legado"])
-			+ float(_m.estado.obras_terminadas.size()) * float(p["peso_obras"])
+			+ float(mini(obras_periodo(), int(p["obras_tramo"]))) * float(p["peso_obras"]) + float(maxi(0, obras_periodo() - int(p["obras_tramo"]))) * float(p.get("peso_obras_extra", p["peso_obras"]))
 			+ _m.estado.ind("fiscal") * float(p["peso_fiscal"]) + _m.estado.ind("capital") * float(p["peso_capital"]))
+
+
+func obras_periodo() -> int:
+	## Obras terminadas en el periodo actual (sin las de gobiernos anteriores de la carrera).
+	var e := (_ref.get_ref() as MotorTurno).estado
+	return maxi(0, e.obras_terminadas.size() - int(e.extra.get("obras_base", 0)))
 
 
 func fraccion_legado() -> float:
@@ -80,7 +86,7 @@ func finalizar(motivo: String) -> void:
 	_m.estado.etapa = motivo
 	caducar_tramites()  # lo que quedó sin votar no cuenta: ni para el puntaje ni para la reelección
 	_m.estado.resultado_final = {"motivo": motivo, "puntaje": calcular_puntaje(), "turnos": _m.estado.turno_actual,
-			"aprobacion": snappedf(_m.estado.ind("aprobacion"), 0.01), "obras": _m.estado.obras_terminadas.size(),
+			"aprobacion": snappedf(_m.estado.ind("aprobacion"), 0.01), "obras": obras_periodo(),
 			"promesas_pendientes": _m.estado.promesas_pendientes().size()}
 	_m.estado.registrar_accion("fin", _m.estado.resultado_final)
 
@@ -145,7 +151,7 @@ func epilogo() -> Dictionary:
 			continue
 		if f.has("aprobacion_max") and e.ind("aprobacion") > float(f["aprobacion_max"]):
 			continue
-		if f.has("obras_min") and e.obras_terminadas.size() < int(f["obras_min"]):
+		if f.has("obras_min") and obras_periodo() < int(f["obras_min"]):
 			continue
 		if f.has("legado_min") and legado < float(f["legado_min"]):
 			continue
@@ -251,6 +257,7 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.decisiones.clear()
 	e.semanas_en_crisis = 0
 	e.legado_evaluado.clear()
+	e.extra["obras_base"] = e.obras_terminadas.size()  # las obras de periodos anteriores no cuentan para el puntaje ni los finales de este (revisión 16-dic, C3)
 	caducar_tramites()
 	e.presupuesto = {}  # los extras y sus esperas se medían en semanas del periodo cerrado
 	if etapa == "oposicion":
@@ -291,6 +298,8 @@ func resolver_eleccion() -> Dictionary:
 	## 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
 	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])
+	if _m.estado.ronda_electoral == 2:  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
+		umbral = float(h.get("umbral_victoria_balotaje", umbral))
 	if not _m.estado.eleccion_pendiente(int(h["semanas_campana"])):  # solo se vota cuando la campaña terminó (nada se registra ni cambia)
 		return {"ok": false, "electo": false, "balotaje": false, "ronda": _m.estado.ronda_electoral, "voto_final": 0.0, "umbral": umbral}
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])

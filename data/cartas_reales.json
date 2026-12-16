@@ -27,7 +27,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -215,7 +215,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -2500,7 +2500,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -2553,7 +2553,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -3559,7 +3559,7 @@
    "anio_desde": 3,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -4610,7 +4610,7 @@
    "anio_desde": 2,
    "anio_hasta": 3,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -5259,7 +5259,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -5602,7 +5602,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -5696,7 +5696,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -5745,7 +5745,7 @@
    "anio_desde": 3,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -5847,7 +5847,7 @@
    "anio_desde": 1,
    "anio_hasta": 3,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -5896,7 +5896,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": "meta_obras_2"
   },
   "costo_pa": 2,
@@ -5945,7 +5945,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -5994,7 +5994,7 @@
    "anio_desde": 1,
    "anio_hasta": 3,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -6043,7 +6043,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -6096,7 +6096,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -6145,7 +6145,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -6668,7 +6668,7 @@
    "anio_desde": 3,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -10523,7 +10523,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -15783,7 +15783,7 @@
    "anio_desde": 1,
    "anio_hasta": 3,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -26101,7 +26101,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -26441,7 +26441,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 60,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -26829,7 +26829,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": "meta_transportes_2"
   },
   "costo_pa": 3,
@@ -27119,7 +27119,7 @@
    "anio_desde": 1,
    "anio_hasta": 2,
    "evento": null,
-   "fiscal_min": 55,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -27360,7 +27360,7 @@
    "anio_desde": 2,
    "anio_hasta": 3,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -27409,7 +27409,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -27458,7 +27458,7 @@
    "anio_desde": 1,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,
@@ -30538,7 +30538,7 @@
    "anio_desde": 2,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 2,
@@ -30634,7 +30634,7 @@
    "anio_desde": 4,
    "anio_hasta": 4,
    "evento": null,
-   "fiscal_min": 65,
+   "fiscal_min": 35,
    "meta": null
   },
   "costo_pa": 3,

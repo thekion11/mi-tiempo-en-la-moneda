@@ -266,4 +266,16 @@ func _recalcular_apoyo() -> void:
 		var f := float(_m.estado.coalicion[id]["satisfaccion"]) / 100.0
 		sen += float(partidos[id]["escanos_senado"]) * f
 		cam += float(partidos[id]["escanos_camara"]) * f
+	var electo: Dictionary = _m.estado.extra.get("congreso", {})
+	if not electo.is_empty():  # revisión 16-dic (B3): con Congreso electo, los aliados se reparten lo que tu lista no ganó (antes se sumaban encima)
+		var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
+		var tot_s := 0.0
+		var tot_c := 0.0
+		for pid in partidos:
+			tot_s += float(partidos[pid]["escanos_senado"])
+			tot_c += float(partidos[pid]["escanos_camara"])
+		var resto_c := float(maxi(0, int(h["total_diputados"]) - int(electo["diputados"]) - int(electo.get("pacto_diputados", 0))))
+		var resto_s := float(maxi(0, int(h["total_senadores"]) - int(electo["senadores"]) - int(electo.get("pacto_senadores", 0))))
+		cam *= minf(1.0, resto_c / maxf(1.0, tot_c))
+		sen *= minf(1.0, resto_s / maxf(1.0, tot_s))
 	_m.estado.apoyo_coalicion = {"senado": roundi(sen), "camara": roundi(cam)}

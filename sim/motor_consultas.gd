@@ -81,6 +81,10 @@ func responder(id: String) -> Dictionary:
 		return {"ok": false, "razon": "consulta_sin_pendiente"}
 	if opcion(id).is_empty():
 		return {"ok": false, "razon": "consulta_invalida"}
+	var ef: Dictionary = opcion(id).get("efectos", {})
+	for ind in ["capital", "fiscal"]:  # revisión 16-dic (A3): sin capital o caja, la respuesta que los gasta no salía gratis
+		if float(ef.get(ind, 0.0)) < 0.0 and (_ref.get_ref() as MotorTurno).estado.ind(ind) < -float(ef[ind]):
+			return {"ok": false, "razon": "consulta_sin_recursos", "ind": ind}
 	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "consultas", "accion": id, "a": "", "b": ""})
 	return _aplicar(p, id)
 
