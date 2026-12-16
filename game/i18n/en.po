@@ -11253,3 +11253,310 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+# r12: organigrama y currículum del partido (§R12-estructura)
+msgid "%d cargos directos: demasiados frentes, resta cohesión."
+msgstr "%d direct reports: too many fronts, cohesion drops."
+
+msgid "%d vacantes"
+msgstr "%d vacancies"
+
+msgid "Cada semana el organigrama da: %s."
+msgstr "Each week the org chart gives: %s."
+
+msgid "Cada semana el organigrama da: nada todavía (contrata para que rinda)."
+msgstr "Each week the org chart gives: nothing yet (hire people so it pays off)."
+
+msgid "Cargos que puedes crear:"
+msgstr "Posts you can create:"
+
+msgid "Crear: %s · %s"
+msgstr "Create: %s · %s"
+
+msgid "Creaste la %s."
+msgstr "You created the %s."
+
+msgid "Depende de: %s"
+msgstr "Reports to: %s"
+
+msgid "Escándalo: %s salió en la prensa (menos aprobación y cohesión)."
+msgstr "Scandal: %s made the news (less approval and cohesion)."
+
+msgid "La %s ahora depende de la %s."
+msgstr "The %s now reports to the %s."
+
+msgid "La estructura se armó en la semana del partido; rinde cada semana hasta la elección parlamentaria."
+msgstr "The structure was set up in party week; it pays off every week until the parliamentary election."
+
+msgid "Ocultar currículums"
+msgstr "Hide résumés"
+
+msgid "Ocupa: %s · rinde x%s · riesgo %s"
+msgstr "Held by: %s · output x%s · %s risk"
+
+msgid "Organigrama del partido"
+msgstr "Party org chart"
+
+msgid "Mover bajo: %s"
+msgstr "Move under: %s"
+
+msgid "Solo esta semana: arma la estructura y contrata mirando el currículum. En su oficio una persona rinde x%s y en una fortaleza x%s. Un cargo con su jefatura vacante rinde la mitad y resta cohesión; una jefatura con más de %d cargos directos también."
+msgstr "This week only: build the structure and hire by résumé. In their own trade a person yields x%s, in one of their strengths x%s. A post whose boss is vacant yields half and costs cohesion; so does a boss with more than %d direct reports."
+
+msgid "Su jefatura está vacante: rinde la mitad y resta cohesión."
+msgstr "Its boss is vacant: it yields half and costs cohesion."
+
+msgid "Suprimir"
+msgstr "Remove"
+
+msgid "Suprimiste la %s."
+msgstr "You removed the %s."
+
+msgid "Vacante"
+msgstr "Vacant"
+
+msgid "Currículums (%d)"
+msgstr "Résumés (%d)"
+
+msgid "cohesión %s"
+msgstr "cohesion %s"
+
+msgid "militancia %s"
+msgstr "membership %s"
+
+msgid "%d años · %s"
+msgstr "%d years old · %s"
+
+msgid "Candidatos a %s (%d): compara y desliza para ver más."
+msgstr "Candidates for %s (%d): compare and swipe to see more."
+
+msgid "Estudios"
+msgstr "Education"
+
+msgid "Fortalezas"
+msgstr "Strengths"
+
+msgid "Pretensión: %s de capital"
+msgstr "Asking: %s capital"
+
+msgid "Riesgo de escándalo: alto"
+msgstr "Scandal risk: high"
+
+msgid "Riesgo de escándalo: bajo"
+msgstr "Scandal risk: low"
+
+msgid "Riesgo de escándalo: medio"
+msgstr "Scandal risk: medium"
+
+msgid "Riesgos"
+msgstr "Risks"
+
+msgid "Rinde x%s en este cargo"
+msgstr "Yields x%s in this post"
+
+msgid "Trayectoria"
+msgstr "Track record"
+
+msgid "Esta semana, antes de las semanas electorales, es solo para tu partido: arma el organigrama y contrata a tu equipo comparando currículums; se fija al cerrar la semana. "
+msgstr "This week, before the election weeks, is just for your party: build the org chart and hire your team by comparing résumés; it is locked when the week ends. "
+
+msgid "Ese cargo no existe en tu organigrama: créalo primero en la semana del partido."
+msgstr "That post isn't in your org chart: create it first during party week."
+
+msgid "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo."
+msgstr "That post can't report to that boss: it would end up reporting to itself."
+
+msgid "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo."
+msgstr "Other posts report to that one: move them to another boss before removing it."
+
+msgid "bajo"
+msgstr "low"
+
+msgid "medio"
+msgstr "medium"
+
+msgid "alto"
+msgstr "high"
+
+msgid "Presidencia del partido"
+msgstr "Party presidency"
+
+msgid "Ordena a los internos: algo más de cohesión."
+msgstr "Keeps the factions in line: a bit more cohesion."
+
+msgid "Secretaría general"
+msgstr "General secretariat"
+
+msgid "Organiza el territorio: más preparación de listas por carta."
+msgstr "Organizes the ground game: more list preparation per card."
+
+msgid "Tesorería"
+msgstr "Treasury"
+
+msgid "Ordena la recaudación: algo de capital para la campaña."
+msgstr "Runs fundraising: some capital for the campaign."
+
+msgid "Vocería"
+msgstr "Spokesperson"
+
+msgid "Da la cara en los medios: algo de aprobación."
+msgstr "Faces the media: a bit of approval."
+
+msgid "Jefatura de campaña"
+msgstr "Campaign management"
+
+msgid "Conduce la campaña: algo de aprobación cada semana hasta la elección."
+msgstr "Runs the campaign: a bit of approval every week until the election."
+
+msgid "Coordinación territorial"
+msgstr "Regional coordination"
+
+msgid "Arma comandos en regiones: más militancia cada semana hasta la elección."
+msgstr "Builds regional committees: more members every week until the election."
+
+msgid "exalcaldesa, militante histórica"
+msgstr "former mayor, veteran party member"
+
+msgid "Profesora de historia (U. de Santiago)"
+msgstr "History teacher (U. de Santiago)"
+
+msgid "Dos periodos como alcaldesa de una comuna del poniente de Santiago; fundó la primera sede vecinal del partido."
+msgstr "Two terms as mayor of a district in western Santiago; founded the party's first neighborhood office."
+
+msgid "Pocas redes con la prensa nacional."
+msgstr "Few connections with the national press."
+
+msgid "exdiputada"
+msgstr "former deputy"
+
+msgid "Abogada (U. de Talca), magíster en políticas públicas"
+msgstr "Lawyer (U. de Talca), master's in public policy"
+
+msgid "Diputada un periodo; presidió una comisión de la Cámara y conoce los pasillos del Congreso."
+msgstr "One term as a deputy; chaired a committee of the Chamber and knows the halls of Congress."
+
+msgid "Ambiciona ser candidata: puede filtrar internas."
+msgstr "Wants to be a candidate: may leak internal matters."
+
+msgid "dirigente vecinal"
+msgstr "neighborhood leader"
+
+msgid "Técnico en administración pública"
+msgstr "Public administration technician"
+
+msgid "Presidente de una unión comunal de juntas de vecinos durante diez años; conoce cada sede social de su provincia."
+msgstr "Ten years as president of a district union of neighborhood councils; knows every community hall in his province."
+
+msgid "Desconocido fuera de su zona."
+msgstr "Unknown outside his area."
+
+msgid "concejal"
+msgstr "councilman"
+
+msgid "Ingeniero en ejecución en administración"
+msgstr "Administration engineer"
+
+msgid "Concejal reelecto; ordenó la logística de dos campañas municipales."
+msgstr "Re-elected councilman; ran the logistics of two municipal campaigns."
+
+msgid "Peleado con la directiva regional de su zona."
+msgstr "At odds with the regional leadership in his area."
+
+msgid "contadora auditora"
+msgstr "certified public accountant"
+
+msgid "Contadora auditora (U. de Concepción)"
+msgstr "Certified public accountant (U. de Concepción)"
+
+msgid "Auditora de cooperativas y rendiciones de campaña ante el Servel; nunca le objetaron una cuenta."
+msgstr "Audits cooperatives and campaign reports to Servel; no account of hers was ever rejected."
+
+msgid "Poco carisma frente a las cámaras."
+msgstr "Little charisma on camera."
+
+msgid "exlocutor de radio"
+msgstr "former radio host"
+
+msgid "Periodista (sin título; locutor desde los 19)"
+msgstr "Journalist (no degree; on air since 19)"
+
+msgid "Veinte años al aire en una radio regional; su voz es conocida en todo el sur."
+msgstr "Twenty years on a regional radio station; his voice is known all over the south."
+
+msgid "Viejas grabaciones al aire que pueden reaparecer."
+msgstr "Old on-air recordings that may resurface."
+
+msgid "dirigenta estudiantil"
+msgstr "student leader"
+
+msgid "Estudiante de derecho (último año)"
+msgstr "Law student (final year)"
+
+msgid "Vocera de una federación de estudiantes durante las movilizaciones; maneja las redes como nadie."
+msgstr "Spokesperson for a student federation during the protests; handles social media like no one else."
+
+msgid "Publicaciones antiguas en redes sin revisar."
+msgstr "Old social media posts never reviewed."
+
+msgid "publicista"
+msgstr "advertising executive"
+
+msgid "Publicista, diplomado en marketing político"
+msgstr "Advertising executive, diploma in political marketing"
+
+msgid "Dirigió la franja de una campaña presidencial anterior y dos campañas de gobernador; gana, pero cuesta caro."
+msgstr "Ran the TV slot of a previous presidential campaign and two governor races; wins, but is expensive."
+
+msgid "Investigado por facturas de campañas anteriores (sin cargos)."
+msgstr "Investigated over invoices from past campaigns (no charges)."
+
+msgid "ingeniera civil, exjefa de campaña municipal"
+msgstr "civil engineer, former municipal campaign manager"
+
+msgid "Ingeniera civil industrial (U. de Valparaíso)"
+msgstr "Industrial civil engineer (U. de Valparaíso)"
+
+msgid "Jefa de campaña de un alcalde que ganó contra todo pronóstico; ordena planillas, metas y voluntarios."
+msgstr "Campaign manager for a mayor who won against all odds; organizes spreadsheets, targets and volunteers."
+
+msgid "Sin experiencia nacional."
+msgstr "No national experience."
+
+msgid "dirigenta de una cooperativa agrícola"
+msgstr "head of a farming cooperative"
+
+msgid "Técnica agrícola"
+msgstr "Agricultural technician"
+
+msgid "Preside una cooperativa de pequeños productores en La Araucanía y coordina ferias en cinco comunas."
+msgstr "Chairs a cooperative of small farmers in La Araucanía and runs fairs in five districts."
+
+msgid "Recelo de los dirigentes de Santiago."
+msgstr "Distrust from the Santiago leadership."
+
+msgid "excoordinador regional de una ONG"
+msgstr "former regional coordinator of an NGO"
+
+msgid "Trabajador social (U. Austral)"
+msgstr "Social worker (U. Austral)"
+
+msgid "Coordinó voluntarios de una ONG de vivienda de Arica a Magallanes; tiene contactos en cada región."
+msgstr "Coordinated volunteers for a housing NGO from Arica to Magallanes; has contacts in every region."
+
+msgid "Se va si le ofrecen algo mejor."
+msgstr "Will leave if offered something better."
+
+msgid "ingeniero comercial, exgerente de finanzas"
+msgstr "business engineer, former finance manager"
+
+msgid "Ingeniero comercial, MBA"
+msgstr "Business engineer, MBA"
+
+msgid "Gerente de finanzas de una pyme exportadora; consigue aportes de campaña con facilidad."
+msgstr "Finance manager of an exporting SME; raises campaign donations with ease."
+
+msgid "Su empresa anterior tuvo una deuda tributaria."
+msgstr "His former company had a tax debt."
+
+msgid "vacante"
+msgstr "vacant"

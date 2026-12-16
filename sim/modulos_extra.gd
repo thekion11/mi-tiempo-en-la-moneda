@@ -31,6 +31,7 @@ var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
 var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE)
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
+var personal: PartidoPersonal  # organigrama y currículum de los primeros empleados del partido (§R12-estructura)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
@@ -82,6 +83,7 @@ func _init(p_motor: MotorTurno) -> void:
 	vecinas = EleccionesVecinas.new(p_motor)
 	remocion = MotorRemocion.new(p_motor)
 	partido = PartidoEstructura.new(p_motor)
+	personal = PartidoPersonal.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
@@ -200,6 +202,8 @@ func reproducir(ent: Dictionary) -> void:
 		tension.reproducir(ent)
 	elif String(ent["modulo"]) == "pleb":
 		plebiscito.reproducir(ent)
+	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
+		personal.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

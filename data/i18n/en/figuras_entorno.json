@@ -409,6 +409,61 @@
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
    "lineas.critica.1": "We have a problem and I want you to hear it from me."
+  },
+  "partido:fuentes": {
+   "rol": "Figure from your party (advertising executive)",
+   "rasgo": "His background suits the campaign management",
+   "bio": "Member of your party: advertising executive. Can take a leadership post during party week; works best in the campaign management.",
+   "lineas.saludo.0": "I'm here for whatever the party needs.",
+   "lineas.saludo.1": "Did you save me a slot in the schedule? I bring news from the grassroots.",
+   "lineas.apoyo.0": "Well done. The grassroots will notice.",
+   "lineas.apoyo.1": "This is what we promised in the campaign.",
+   "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+  },
+  "partido:sepulveda": {
+   "rol": "Figure from your party (civil engineer, former municipal campaign manager)",
+   "rasgo": "Her background suits the campaign management",
+   "bio": "Member of your party: civil engineer, former municipal campaign manager. Can take a leadership post during party week; works best in the campaign management.",
+   "lineas.saludo.0": "I'm here for whatever the party needs.",
+   "lineas.saludo.1": "Did you save me a slot in the schedule? I bring news from the grassroots.",
+   "lineas.apoyo.0": "Well done. The grassroots will notice.",
+   "lineas.apoyo.1": "This is what we promised in the campaign.",
+   "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+  },
+  "partido:huenchullan": {
+   "rol": "Figure from your party (head of a farming cooperative)",
+   "rasgo": "Her background suits the regional coordination",
+   "bio": "Member of your party: head of a farming cooperative. Can take a leadership post during party week; works best in the regional coordination.",
+   "lineas.saludo.0": "I'm here for whatever the party needs.",
+   "lineas.saludo.1": "Did you save me a slot in the schedule? I bring news from the grassroots.",
+   "lineas.apoyo.0": "Well done. The grassroots will notice.",
+   "lineas.apoyo.1": "This is what we promised in the campaign.",
+   "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+  },
+  "partido:cardenas": {
+   "rol": "Figure from your party (former regional coordinator of an NGO)",
+   "rasgo": "His background suits the regional coordination",
+   "bio": "Member of your party: former regional coordinator of an NGO. Can take a leadership post during party week; works best in the regional coordination.",
+   "lineas.saludo.0": "I'm here for whatever the party needs.",
+   "lineas.saludo.1": "Did you save me a slot in the schedule? I bring news from the grassroots.",
+   "lineas.apoyo.0": "Well done. The grassroots will notice.",
+   "lineas.apoyo.1": "This is what we promised in the campaign.",
+   "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+  },
+  "partido:bustos": {
+   "rol": "Figure from your party (business engineer, former finance manager)",
+   "rasgo": "His background suits the treasury",
+   "bio": "Member of your party: business engineer, former finance manager. Can take a leadership post during party week; works best in the treasury.",
+   "lineas.saludo.0": "I'm here for whatever the party needs.",
+   "lineas.saludo.1": "Did you save me a slot in the schedule? I bring news from the grassroots.",
+   "lineas.apoyo.0": "Well done. The grassroots will notice.",
+   "lineas.apoyo.1": "This is what we promised in the campaign.",
+   "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
   }
  }
 }

@@ -1295,6 +1295,31 @@
 - `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
 - `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
 - `vista() -> Dictionary` — Resumen para la interfaz.
+- `sumar_militantes(n: float) -> void` — Suma afiliados (coordinación territorial del organigrama, §R12-estructura).
+
+## `PartidoPersonal` (`sim/partido_personal.gd`)
+
+- `activo() -> bool` — ¿Hay organigrama en los datos y partido estructurado en este periodo?
+- `existe(puesto: String) -> bool` — ¿El cargo existe en el organigrama? Los no opcionales siempre; los opcionales si el jugador los creó.
+- `puestos() -> Array[String]` — Cargos que existen hoy, en el orden de los datos.
+- `opcionales() -> Array[String]` — Cargos opcionales que aún no existen (se pueden crear en la semana del partido).
+- `jefe(puesto: String) -> String` — Jefatura de la que depende el cargo («» para la raíz).
+- `directos(jefatura: String) -> Array[String]` — Cargos existentes que dependen directamente de `jefatura`.
+- `opciones_jefe(puesto: String) -> Array[String]` — Jefaturas existentes de las que `puesto` puede depender sin formar un ciclo (vacío para la raíz).
+- `rinde(puesto: String, figura_id: String) -> float` — Multiplicador del efecto de la figura en el cargo: oficio > fortaleza > 1.
+- `pretension(figura_id: String) -> float` — Capital que cuesta contratar a la figura.
+- `nivel_riesgo(figura_id: String) -> String` — «bajo», «medio» o «alto» según su probabilidad semanal de escándalo.
+- `escandalo(figura_id: String) -> int` — Semana absoluta del escándalo de la figura (−1 si no hubo).
+- `sin_jefatura(puesto: String) -> bool` — ¿El cargo depende de una jefatura vacante?
+- `sobre_tramo(jefatura: String) -> bool` — ¿La jefatura tiene más cargos directos de los que conviene?
+- `verificar(accion: String, puesto: String, jefatura: String = "") -> Dictionary` — {ok} o {ok: false, razon}: solo en la semana del partido; crear un opcional, suprimir uno vacío sin dependientes o cambiar su jefatura.
+- `actuar(accion: String, puesto: String, jefatura: String = "") -> Dictionary` — Crea, suprime o cambia la jefatura de un cargo. Sin costo; se registra la entrada «ext» del módulo «personal».
+- `reproducir(ent: Dictionary) -> void` — Replay de una decisión del organigrama.
+- `al_contratar(figura_id: String) -> void` — Lo llama PartidoEstructura al asignar un cargo: cobra la pretensión en capital.
+- `efecto_semanal() -> Dictionary` — Lo que el organigrama hará al cerrar la semana, sin aplicarlo: {aprobacion, militantes, cohesion}.
+- `semana() -> void` — Cierre de semana de la etapa previa o de la campaña (hasta la elección parlamentaria): efectos semanales de los cargos según el
+- `vista() -> Array[Dictionary]` — Organigrama para la interfaz en orden de árbol (raíz primero): [{puesto, nivel, jefe, ocupan, sin_jefatura, sobre_tramo, directos}].
+- `candidatos(puesto: String) -> Array[String]` — Figuras sin cargo, ordenadas para comparar en ese cargo: mejor rendimiento primero y, a igualdad, menor pretensión.
 
 ## `PersonajesNativo` (`sim/personajes_nativo.gd`)
 

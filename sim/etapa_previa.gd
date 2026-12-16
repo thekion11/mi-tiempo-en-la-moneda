@@ -203,6 +203,7 @@ func tras_cerrar() -> void:
 	var e := _m.estado
 	if e.etapa == "previa" or e.etapa == "campana":
 		_m.mod.partido.semana()  # la militancia crece hasta la elección (§EB)
+		_m.mod.personal.semana()  # organigrama, cargos semanales y escándalos del partido (§R12-estructura)
 	if e.etapa != "previa":
 		return
 	var st := _st()

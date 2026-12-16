@@ -1734,6 +1734,240 @@
         ]
       },
       "rol_elenco": "oposicion"
+    },
+    {
+      "id": "partido:fuentes",
+      "nombre": "Tomás Fuentes",
+      "rol": "Figura de tu partido (publicista)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la jefatura de campaña",
+      "lealtad": 50,
+      "ambicion": 75,
+      "competencia": 75,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "adulto",
+        "pelo": "corto",
+        "barba": "sombra"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "ironico",
+        "origen": "Providencia",
+        "profesion": "Publicista",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: publicista. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la jefatura de campaña.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "fuentes"
+    },
+    {
+      "id": "partido:sepulveda",
+      "nombre": "Carolina Sepúlveda",
+      "rol": "Figura de tu partido (ingeniera civil, exjefa de campaña municipal)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la jefatura de campaña",
+      "lealtad": 70,
+      "ambicion": 45,
+      "competencia": 70,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "adulta",
+        "pelo": "tomado",
+        "lentes": "rectos"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "serio",
+        "origen": "Valparaíso",
+        "profesion": "Ingeniera civil industrial",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: ingeniera civil, exjefa de campaña municipal. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la jefatura de campaña.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "sepulveda"
+    },
+    {
+      "id": "partido:huenchullan",
+      "nombre": "Rosa Huenchullán",
+      "rol": "Figura de tu partido (dirigenta de una cooperativa agrícola)",
+      "grupo": "partido",
+      "rasgo": "Su oficio la acerca a la coordinación territorial",
+      "lealtad": 80,
+      "ambicion": 30,
+      "competencia": 60,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": true,
+        "edad": "mayor",
+        "pelo": "largo",
+        "canas": true
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "calido",
+        "origen": "Temuco",
+        "profesion": "Técnica agrícola",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: dirigenta de una cooperativa agrícola. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la coordinación territorial.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "huenchullan"
+    },
+    {
+      "id": "partido:cardenas",
+      "nombre": "Matías Cárdenas",
+      "rol": "Figura de tu partido (excoordinador regional de una ONG)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la coordinación territorial",
+      "lealtad": 55,
+      "ambicion": 60,
+      "competencia": 60,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "joven",
+        "pelo": "rizado"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "calido",
+        "origen": "Valdivia",
+        "profesion": "Trabajador social",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: excoordinador regional de una ONG. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la coordinación territorial.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "cardenas"
+    },
+    {
+      "id": "partido:bustos",
+      "nombre": "Andrés Bustos",
+      "rol": "Figura de tu partido (ingeniero comercial, exgerente de finanzas)",
+      "grupo": "partido",
+      "rasgo": "Su oficio lo acerca a la tesorería",
+      "lealtad": 50,
+      "ambicion": 65,
+      "competencia": 70,
+      "ideologia": {
+        "eco": -0.2,
+        "inst": 0.2
+      },
+      "retrato": {
+        "fem": false,
+        "edad": "adulto",
+        "pelo": "calvo",
+        "lentes": "rectos"
+      },
+      "voz": {
+        "registro": "coloquial",
+        "humor": "seco",
+        "origen": "Las Condes",
+        "profesion": "Ingeniero comercial",
+        "muletillas": [
+          "Las bases están inquietas.",
+          "Mire, se lo digo claro."
+        ],
+        "trato": "usted"
+      },
+      "bio": "Militante de tu partido: ingeniero comercial, exgerente de finanzas. Puede ocupar un cargo de la directiva en la semana del partido; rinde más en la tesorería.",
+      "lineas": {
+        "saludo": [
+          "Aquí estoy para lo que el partido necesite.",
+          "¿Me dejó un rato en la agenda? Traigo noticias de las bases."
+        ],
+        "apoyo": [
+          "Bien hecho. Las bases lo van a notar.",
+          "Esto es lo que prometimos en campaña."
+        ],
+        "critica": [
+          "Las bases preguntan por qué nadie las consultó.",
+          "Con todo cariño: esto no lo vamos a poder defender en la comuna."
+        ]
+      },
+      "figura_partido": "bustos"
     }
   ]
 }
