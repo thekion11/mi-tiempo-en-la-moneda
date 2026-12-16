@@ -295,6 +295,19 @@
 - `delta_relacion(iso: String) -> float` — Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
 - `eventos_semana() -> Array[Dictionary]` — Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
 
+## `EmpresasEpisodios` (`sim/empresas_episodios.gd`)
+
+- `cfg() -> Dictionary` — Configuración de los episodios ({} si los datos no la traen).
+- `abiertos() -> Dictionary` — Solo salida: {id: {t, desde}} de los episodios sin resolver (copia).
+- `de(id: String) -> Dictionary` — Episodio abierto de una empresa ({} si no tiene).
+- `vence(id: String) -> int` — Semana en que el episodio abierto de la empresa se aplica solo como «ignorar» (-1 si no hay episodio).
+- `abrir(id: String, tipo: String) -> void` — Abre un episodio `tipo` en la empresa si los datos lo traen y no tiene otro abierto.
+- `verificar(id: String, opcion: String) -> Dictionary` — ¿Se puede resolver el episodio de la empresa `id` con `opcion`? {ok} o {ok:false, razon}.
+- `resolver(id: String, opcion: String) -> String` — Aplica la opción elegida (ya verificada), cierra el episodio y devuelve su texto.
+- `amanecer() -> void` — Los episodios vencidos se aplican como «ignorar» (en orden de id, determinista).
+- `empleo(id: String, clave: String) -> void` — Aprobación por empleo en las regiones de la empresa (empleo_regional › clave), repartida entre ellas.
+- `regional(id: String, v: float) -> void` — Suma `v` de aprobación repartida entre las regiones donde opera la empresa (nada si no tiene foco regional).
+
 ## `EmpresasPartes` (`sim/empresas_partes.gd`)
 
 - `partes(me: MotorEmpresas, _m: MotorTurno) -> Dictionary` — {precio, gestion} por semana de las empresas de `me` (= MotorEmpresas._partes): mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez.

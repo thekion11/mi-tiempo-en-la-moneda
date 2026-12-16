@@ -1,0 +1,463 @@
+{
+ "nota": "r12 (dueño, 16-dic-2026: «las empresas del estado son practicamente puros numeros, sin profundidad y sin estetica»; docs/DECISIONES.md §R12-EMP). Solo presentación (no entra en la huella): nombre corto, ícono y color de la paleta, qué hace en palabras simples, un dato real y el año de creación con su norma (Ley Chile, bcn.cl; memorias de cada empresa, data/fuentes.json). Gerencias y candidatos son PERSONAJES FICTICIOS: nombres inventados, sin relación con los ejecutivos reales.",
+ "empresas": {
+  "codelco": {
+   "corto": "Codelco",
+   "icono": "mina",
+   "color": "cobre",
+   "que_hace": "Saca cobre de la cordillera y del desierto, lo refina y lo vende al mundo. Sus utilidades van directo al Fisco.",
+   "dato": "Es una de las mayores productoras de cobre del mundo.",
+   "creada": "1976 (DL 1.350)"
+  },
+  "enap": {
+   "corto": "ENAP",
+   "icono": "refineria",
+   "color": "naranja",
+   "que_hace": "Refina el petróleo que Chile importa y lo convierte en bencina, diésel y gas. También explora gas en Magallanes.",
+   "dato": "Opera las refinerías de Concón, Hualpén y la zona de Magallanes.",
+   "creada": "1950 (Ley 9.618)"
+  },
+  "enami": {
+   "corto": "ENAMI",
+   "icono": "pico",
+   "color": "cobre",
+   "que_hace": "Compra el mineral de los pirquineros y pequeños mineros, lo procesa y les da crédito y asistencia técnica.",
+   "dato": "Su fundición Hernán Videla Lira está en Paipote, Atacama.",
+   "creada": "1960 (DFL 153)"
+  },
+  "bancoestado": {
+   "corto": "BancoEstado",
+   "icono": "banco",
+   "color": "verde",
+   "que_hace": "El banco público: cuentas para todos, créditos hipotecarios y para pymes, y sucursales donde no llega la banca privada.",
+   "dato": "Su CuentaRUT, sin costo de apertura, llega a millones de personas.",
+   "creada": "1953 (DFL 126)"
+  },
+  "tvn": {
+   "corto": "TVN",
+   "icono": "tv",
+   "color": "rojo",
+   "que_hace": "La televisión pública: noticias, señal en todo el país y programación cultural. Se financia sobre todo con publicidad.",
+   "dato": "Se rige por la Ley 19.132 de 1992, con directorio pluralista.",
+   "creada": "1969"
+  },
+  "asmar": {
+   "corto": "ASMAR",
+   "icono": "ancla",
+   "color": "celeste",
+   "que_hace": "Construye y repara buques de la Armada y de clientes civiles en sus astilleros.",
+   "dato": "Tiene plantas en Valparaíso, Talcahuano y Punta Arenas.",
+   "creada": ""
+  },
+  "enaer": {
+   "corto": "ENAER",
+   "icono": "avion",
+   "color": "celeste",
+   "que_hace": "Fabrica y mantiene aviones y piezas para la Fuerza Aérea y clientes civiles.",
+   "dato": "Fabricó el avión de entrenamiento Pillán de la Fuerza Aérea.",
+   "creada": "1984 (Ley 18.297)"
+  },
+  "famae": {
+   "corto": "FAMAE",
+   "icono": "engranaje",
+   "color": "verde",
+   "que_hace": "Fabrica y mantiene armamento y equipos para el Ejército.",
+   "dato": "Sus orígenes son una fábrica de fusiles de la Independencia.",
+   "creada": ""
+  },
+  "efe": {
+   "corto": "EFE",
+   "icono": "tren",
+   "color": "rojo",
+   "que_hace": "Dueña de la red de trenes del país: vías, estaciones y los servicios de pasajeros a través de sus filiales.",
+   "dato": "Es una de las empresas estatales más antiguas de Chile.",
+   "creada": "1884"
+  },
+  "efe_merval": {
+   "corto": "Metro Valparaíso",
+   "icono": "tren",
+   "color": "celeste",
+   "que_hace": "Opera el tren urbano que une Valparaíso, Viña del Mar y Limache.",
+   "dato": "",
+   "creada": ""
+  },
+  "efe_tmsa": {
+   "corto": "Trenes Metropolitanos",
+   "icono": "tren",
+   "color": "amarillo",
+   "que_hace": "Opera los trenes de pasajeros entre Santiago, Rancagua y el sur, incluido el servicio a Nos.",
+   "dato": "",
+   "creada": ""
+  },
+  "efe_fesur": {
+   "corto": "Fesur",
+   "icono": "tren",
+   "color": "verde",
+   "que_hace": "Opera los trenes de pasajeros del Gran Concepción y la Araucanía, como el Biotrén.",
+   "dato": "",
+   "creada": ""
+  },
+  "metro": {
+   "corto": "Metro",
+   "icono": "metro",
+   "color": "rojo",
+   "que_hace": "Opera el Metro de Santiago: líneas, trenes y estaciones. La tarifa no cubre todo su costo y el Estado pone la inversión.",
+   "dato": "Su primera línea abrió en 1975.",
+   "creada": ""
+  },
+  "correos": {
+   "corto": "Correos",
+   "icono": "sobre",
+   "color": "amarillo",
+   "que_hace": "Lleva cartas y paquetes a todo el país, incluso donde a ninguna empresa privada le conviene llegar.",
+   "dato": "Cumple el servicio postal universal en todo el territorio.",
+   "creada": "1981 (DFL 10)"
+  },
+  "casa_moneda": {
+   "corto": "Casa de Moneda",
+   "icono": "moneda",
+   "color": "oro",
+   "que_hace": "Imprime billetes, pasaportes, documentos de seguridad y acuña monedas.",
+   "dato": "Funciona desde la Colonia.",
+   "creada": "1743"
+  },
+  "polla": {
+   "corto": "Polla",
+   "icono": "loteria",
+   "color": "verde",
+   "que_hace": "Organiza juegos de azar como el Loto; parte de lo que recauda va a beneficencia y al deporte.",
+   "dato": "",
+   "creada": "1934"
+  },
+  "zofri": {
+   "corto": "ZOFRI",
+   "icono": "zona",
+   "color": "amarillo",
+   "que_hace": "Administra la zona franca de Iquique: comercio sin aranceles que mueve el empleo de Tarapacá.",
+   "dato": "",
+   "creada": "1975 (DL 1.055)"
+  },
+  "cotrisa": {
+   "corto": "COTRISA",
+   "icono": "espiga",
+   "color": "oro",
+   "que_hace": "Compra trigo a pequeños agricultores para sostener el precio en cosecha.",
+   "dato": "",
+   "creada": ""
+  },
+  "econssa": {
+   "corto": "ECONSSA",
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Es la dueña de las concesiones sanitarias de varias regiones y vigila a las empresas que operan el agua.",
+   "dato": "",
+   "creada": ""
+  },
+  "sacor": {
+   "corto": "Sacor",
+   "icono": "espiga",
+   "color": "verde",
+   "que_hace": "Sociedad agrícola estatal de pequeño tamaño.",
+   "dato": "",
+   "creada": ""
+  },
+  "sasipa": {
+   "corto": "SASIPA",
+   "icono": "isla",
+   "color": "celeste",
+   "que_hace": "Da agua, luz y servicios del puerto en Rapa Nui.",
+   "dato": "",
+   "creada": ""
+  },
+  "aguas_andinas": {
+   "corto": "Aguas Andinas",
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Da agua potable y alcantarillado en el Gran Santiago. El Estado tiene una parte vía CORFO.",
+   "dato": "",
+   "creada": ""
+  },
+  "esval": {
+   "corto": "Esval",
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Da agua potable y alcantarillado en Valparaíso. El Estado tiene una parte vía CORFO.",
+   "dato": "",
+   "creada": ""
+  },
+  "essbio": {
+   "corto": "Essbio",
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Da agua potable y alcantarillado en el centro sur. El Estado tiene una parte vía CORFO.",
+   "dato": "",
+   "creada": ""
+  },
+  "essal": {
+   "corto": "Essal",
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Da agua potable y alcantarillado en Los Lagos y Los Ríos. El Estado tiene una parte vía CORFO.",
+   "dato": "",
+   "creada": ""
+  },
+  "novandino": {
+   "corto": "NovaAndino",
+   "icono": "litio",
+   "color": "crema",
+   "que_hace": "Sociedad de Codelco con SQM para explotar el litio del Salar de Atacama.",
+   "dato": "",
+   "creada": ""
+  },
+  "ep_arica": {
+   "corto": "Puerto Arica",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Arica y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_iquique": {
+   "corto": "Puerto Iquique",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Iquique y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_antofagasta": {
+   "corto": "Puerto Antofagasta",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Antofagasta y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_coquimbo": {
+   "corto": "Puerto Coquimbo",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Coquimbo y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_valparaiso": {
+   "corto": "Puerto Valparaíso",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Valparaíso y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_san_antonio": {
+   "corto": "Puerto San Antonio",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de San Antonio y lo concesiona a privados que mueven la carga.",
+   "dato": "San Antonio es el puerto con más carga del país.",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_talcahuano": {
+   "corto": "Puerto Talcahuano",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Talcahuano y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_puerto_montt": {
+   "corto": "Puerto Puerto Montt",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Puerto Montt y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_chacabuco": {
+   "corto": "Puerto Chacabuco",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Chacabuco y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  },
+  "ep_austral": {
+   "corto": "Puerto Austral",
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Administra el puerto público de Austral y lo concesiona a privados que mueven la carga.",
+   "dato": "",
+   "creada": "1997 (Ley 19.542)"
+  }
+ },
+ "sectores": {
+  "agricultura": {
+   "icono": "espiga",
+   "color": "verde",
+   "que_hace": "Empresa agrícola creada por tu gobierno."
+  },
+  "comercio": {
+   "icono": "zona",
+   "color": "amarillo",
+   "que_hace": "Empresa comercial creada por tu gobierno."
+  },
+  "defensa": {
+   "icono": "engranaje",
+   "color": "verde",
+   "que_hace": "Empresa de defensa creada por tu gobierno."
+  },
+  "energia": {
+   "icono": "rayo",
+   "color": "naranja",
+   "que_hace": "Empresa de energía creada por tu gobierno."
+  },
+  "finanzas": {
+   "icono": "banco",
+   "color": "verde",
+   "que_hace": "Empresa financiera creada por tu gobierno."
+  },
+  "medios": {
+   "icono": "tv",
+   "color": "rojo",
+   "que_hace": "Medio público creado por tu gobierno."
+  },
+  "mineria": {
+   "icono": "pico",
+   "color": "cobre",
+   "que_hace": "Empresa minera creada por tu gobierno."
+  },
+  "puertos": {
+   "icono": "puerto",
+   "color": "celeste",
+   "que_hace": "Empresa portuaria creada por tu gobierno."
+  },
+  "sanitario": {
+   "icono": "gota",
+   "color": "celeste",
+   "que_hace": "Empresa sanitaria creada por tu gobierno."
+  },
+  "servicios": {
+   "icono": "engranaje",
+   "color": "amarillo",
+   "que_hace": "Empresa de servicios creada por tu gobierno."
+  },
+  "transporte": {
+   "icono": "tren",
+   "color": "rojo",
+   "que_hace": "Empresa de transporte creada por tu gobierno."
+  },
+  "_otro": {
+   "icono": "engranaje",
+   "color": "crema",
+   "que_hace": "Empresa del Estado creada por tu gobierno."
+  }
+ },
+ "gerentes": [
+  {
+   "nombre": "Carmen Lizana Toro",
+   "fem": true
+  },
+  {
+   "nombre": "Rodrigo Alarcón Peña",
+   "fem": false
+  },
+  {
+   "nombre": "Paula Vergara Inostroza",
+   "fem": true
+  },
+  {
+   "nombre": "Felipe Contreras Urrutia",
+   "fem": false
+  },
+  {
+   "nombre": "Javiera Reyes Mardones",
+   "fem": true
+  },
+  {
+   "nombre": "Matías Henríquez Lagos",
+   "fem": false
+  },
+  {
+   "nombre": "Isidora Fuenzalida Cárcamo",
+   "fem": true
+  },
+  {
+   "nombre": "Cristián Espinoza Olave",
+   "fem": false
+  },
+  {
+   "nombre": "Marcela Opazo Vidal",
+   "fem": true
+  },
+  {
+   "nombre": "Patricio Galaz Rivas",
+   "fem": false
+  },
+  {
+   "nombre": "Daniela Saavedra Llanos",
+   "fem": true
+  },
+  {
+   "nombre": "Jorge Valenzuela Ortúzar",
+   "fem": false
+  },
+  {
+   "nombre": "Francisca Ulloa Bastías",
+   "fem": true
+  },
+  {
+   "nombre": "Tomás Figueroa Leiva",
+   "fem": false
+  },
+  {
+   "nombre": "Loreto Cifuentes Aravena",
+   "fem": true
+  },
+  {
+   "nombre": "Sebastián Muñoz Cartes",
+   "fem": false
+  },
+  {
+   "nombre": "Ximena Tapia Garrido",
+   "fem": true
+  },
+  {
+   "nombre": "Gonzalo Araya Becerra",
+   "fem": false
+  },
+  {
+   "nombre": "Constanza Molina Riquelme",
+   "fem": true
+  },
+  {
+   "nombre": "Claudio Fuentes Moraga",
+   "fem": false
+  },
+  {
+   "nombre": "Andrea Bustos Sepúlveda",
+   "fem": true
+  },
+  {
+   "nombre": "Mauricio Cáceres Zúñiga",
+   "fem": false
+  }
+ ],
+ "perfiles": {
+  "": {
+   "titulo": "Gerencia de partida",
+   "cv": "Viene del gobierno anterior. Conoce la empresa y no responde a tu sector."
+  },
+  "tecnico": {
+   "titulo": "Perfil técnico",
+   "cv": "Ingeniería y posgrado en gestión; 15 años dirigiendo empresas del rubro, sin militancia."
+  },
+  "carrera": {
+   "titulo": "Gerencia de carrera",
+   "cv": "Entró a la empresa como trabajador, llegó a gerente de operaciones y tiene la confianza de los sindicatos."
+  },
+  "operador": {
+   "titulo": "Operador político",
+   "cv": "Ex dirigente de tu coalición, sin experiencia en el rubro. Ordena apoyos en el Congreso."
+  }
+ }
+}

@@ -137,6 +137,7 @@ const TEXTOS := {
 	"empresa_ya_semana": "Ya decidiste sobre esta empresa esta semana: espera a la próxima.",
 	"empresa_sin_caja": "La caja fiscal no alcanza para esta decisión: espera a que se recupere o elige una más barata.",
 	"empresa_parametro": "Esa opción no cambia nada: elige otra.",
+	"empresa_sin_episodio": "Esa empresa no tiene un conflicto abierto: ya se resolvió o venció. Vuelve a la ficha para ver su estado.",
 	"empresa_obra_en_curso": "Ya hay una modernización en marcha en esta empresa: espera a que termine.",
 	"empresa_tope": "La empresa ya llegó al límite de esa decisión: elige otra mejora.",
 	"empresa_sin_capital": "Una ley de empresas cuesta capital político: espera a recuperarlo o usa otra decisión.",
