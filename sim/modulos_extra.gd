@@ -43,6 +43,8 @@ var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y 
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
 var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
+var cuenta: CuentaPublica  # Cuenta Pública con anuncios concretos que se recuerdan (ronda 13, 16-dic-2026)
+var punto: PuntoPrensa  # punto de prensa con preguntas de periodistas y riesgo de frase viral (ronda 13, 16-dic-2026)
 var delegados: DelegadosPresidenciales  # delegados presidenciales regionales que nombras (15-dic-2026)
 var autoridades: AutoridadesEstado  # jefes de instituciones que reaccionan a tus acciones (15-dic-2026)
 var ejecucion_lp: EjecucionPresupuesto  # consecuencias del reparto de la Ley de Presupuestos en ministros, regiones y el año (15-dic-2026)
@@ -96,6 +98,8 @@ func _init(p_motor: MotorTurno) -> void:
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
 	debate = DebateTelevisado.new(p_motor)
+	cuenta = CuentaPublica.new(p_motor)
+	punto = PuntoPrensa.new(p_motor)
 	delegados = DelegadosPresidenciales.new(p_motor)
 	autoridades = AutoridadesEstado.new(p_motor)
 	ejecucion_lp = EjecucionPresupuesto.new(p_motor)
@@ -135,6 +139,7 @@ func amanecer_gobierno() -> void:
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
 	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
+	cuenta.amanecer()  # anuncios de la Cuenta Pública cumplidos, caídos o vencidos (solo si hay compromisos abiertos)
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
@@ -193,6 +198,10 @@ func reproducir(ent: Dictionary) -> void:
 		cadena.reproducir(ent)
 	elif String(ent["modulo"]) == "debate":
 		debate.reproducir(ent)
+	elif String(ent["modulo"]) == "cuenta":
+		cuenta.reproducir(ent)
+	elif String(ent["modulo"]) == "punto":
+		punto.reproducir(ent)
 	elif String(ent["modulo"]) == "deleg":
 		delegados.reproducir(ent)
 	elif String(ent["modulo"]) == "sala":

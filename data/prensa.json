@@ -1232,5 +1232,220 @@
    "viral_favor": "La semana pasada {etiqueta} se volvió viral a tu favor: {efectos}.",
    "apagada": "La semana pasada {etiqueta} no pasó a mayores."
   }
+ },
+ "discursos": {
+  "nota": "Ronda 13 («Súmalas todas», 16-dic-2026). Textos de la Cuenta Pública con anuncios (sim/cuenta_publica.gd) y del punto de prensa (sim/punto_prensa.gd); cifras en data/leyes.json › discursos. Marcas: {ref} lo que se anuncia o pregunta, {medio} el medio. Periodistas, medios y frases ficticios.",
+  "anuncios": {
+   "ley": {
+    "texto": "Ley: {ref}",
+    "detalle": "En {etapa}: ~{prob} % de aprobarse en ~{sem} semanas. Si cae o no sale antes de la próxima Cuenta, te lo cobran.",
+    "linea": "Antes del próximo 1 de junio, {ref} será ley de la República."
+   },
+   "obra": {
+    "texto": "Obra: {ref}",
+    "detalle": "Va en {avance} % y faltan ~{sem} semanas. Suma en su región; si no se inaugura a tiempo, resta.",
+    "linea": "Este año vamos a inaugurar {ref}. Pueden anotarlo."
+   },
+   "promesa": {
+    "texto": "Promesa: {ref}",
+    "detalle": "Promesa de campaña pendiente. Si la cumples antes de la próxima Cuenta, suma; si no, resta más.",
+    "linea": "Lo prometí en campaña y lo vamos a cumplir: {ref}."
+   },
+   "medida": {
+    "texto": "Medida: {ref}",
+    "detalle": "{detalle} Rige de inmediato y no queda pendiente.",
+    "linea": "{linea}"
+   }
+  },
+  "medidas": {
+   "bono_invierno": {
+    "nombre": "Bono de invierno",
+    "detalle": "Un pago único a las familias más vulnerables. Costo fiscal alto.",
+    "linea": "Este invierno, ninguna familia vulnerable quedará sola: habrá bono de invierno."
+   },
+   "tarifa_transporte": {
+    "nombre": "Congelar el pasaje del transporte",
+    "detalle": "Sin alza del pasaje este año en la capital. Gusta en Santiago.",
+    "linea": "Este año el pasaje del transporte público no sube."
+   },
+   "plan_vivienda": {
+    "nombre": "Plan de viviendas sociales",
+    "detalle": "Miles de viviendas con subsidio en todo el país. El más caro.",
+    "linea": "Vamos a construir miles de viviendas sociales en todas las regiones."
+   },
+   "carabineros_calle": {
+    "nombre": "Más policías en las calles",
+    "detalle": "Más dotación y patrullaje en los barrios. A los estudiantes no les gusta.",
+    "linea": "Habrá más policías en los barrios, desde este mes."
+   },
+   "austeridad": {
+    "nombre": "Plan de austeridad fiscal",
+    "detalle": "Recortes al gasto del propio gobierno. Ahorra caja, entusiasma poco.",
+    "linea": "El gobierno se aprieta el cinturón primero: plan de austeridad en todos los ministerios."
+   },
+   "becas_tecnicas": {
+    "nombre": "Becas para la educación técnica",
+    "detalle": "Becas para carreras técnicas y oficios. Costo moderado.",
+    "linea": "Miles de becas para que los jóvenes estudien un oficio."
+   }
+  },
+  "cuenta": {
+   "intro": "Es la Cuenta Pública. El país va a escuchar cada anuncio, y la prensa los va a anotar para el próximo 1 de junio.",
+   "credibilidad": "Credibilidad de tus anuncios: {cred} %.",
+   "elegir": "Elige el anuncio {n} de hasta {max}. Llevas: {lista}.",
+   "elegir_primero": "Elige el primer anuncio (hasta {max}).",
+   "listo": "Terminar los anuncios",
+   "compromisos": "Quedan anotados {n} compromisos: se revisan hasta la próxima Cuenta Pública.",
+   "cumplido": "Cumpliste lo anunciado en la Cuenta Pública: {ref}.",
+   "incumplido": "No cumpliste lo anunciado en la Cuenta Pública: {ref}."
+  },
+  "punto": {
+   "intro": "La sala de prensa está llena. Vienen {n} preguntas: piensa bien cada frase, que las cámaras no perdonan.",
+   "fin_bien": "Buen punto de prensa: aprobación {d}.",
+   "fin_viral": "Tu frase «{frase}» se recortó y ya corre por redes: aprobación {d}. Mira la tendencia de la semana que viene.",
+   "fin_mal": "Punto de prensa difícil: aprobación {d}."
+  },
+  "preguntas": {
+   "escandalo": [
+    "{medio}: Presidente, ¿va a pedir la renuncia en {ref} o lo va a respaldar?",
+    "{medio}: ¿Qué sabía usted del escándalo en {ref}?"
+   ],
+   "crisis": [
+    "{medio}: Presidente, la gente afectada por «{ref}» dice que el Estado llegó tarde. ¿Qué responde?",
+    "{medio}: ¿Cuándo va a estar controlado lo de «{ref}»?"
+   ],
+   "respuesta_fallida": [
+    "{medio}: ¿Reconoce que el manejo de «{ref}» fue un error?",
+    "{medio}: Muchos dicen que improvisaron con «{ref}». ¿Se equivocó?"
+   ],
+   "traspie": [
+    "{medio}: Presidente, ¿se arrepiente de lo que dijo {ref} esta semana?",
+    "{medio}: ¿Va a corregir a {ref} después de lo de esta semana?"
+   ],
+   "viral": [
+    "{medio}: Media país habla de «{ref}». ¿Qué tiene que decir?",
+    "{medio}: ¿Vio lo que se dice en redes de «{ref}»?"
+   ],
+   "anuncio_incumplido": [
+    "{medio}: En la Cuenta Pública prometió «{ref}» y no se cumplió. ¿Por qué deberíamos creerle ahora?",
+    "{medio}: «{ref}» quedó en el papel. ¿Quién responde?"
+   ],
+   "renuncia": [
+    "{medio}: ¿Por qué se fue {ref} de su gabinete?",
+    "{medio}: La salida de {ref}, ¿es una crisis de gabinete?"
+   ],
+   "ley_rechazada": [
+    "{medio}: El Congreso rechazó «{ref}». ¿Fue una derrota de su gobierno?",
+    "{medio}: Tras la caída de «{ref}», ¿va a insistir?"
+   ],
+   "ruptura_coalicion": [
+    "{medio}: {ref} dejó su coalición. ¿Le queda mayoría para gobernar?",
+    "{medio}: ¿Qué hizo mal con {ref}?"
+   ],
+   "veto": [
+    "{medio}: ¿Por qué vetó «{ref}» si el Congreso lo aprobó?",
+    "{medio}: El veto a «{ref}» molestó a muchos parlamentarios. ¿Lo volvería a hacer?"
+   ],
+   "ley_aprobada": [
+    "{medio}: «{ref}» ya es ley. ¿Cuándo se notará en la vida de las personas?",
+    "{medio}: ¿A quién le debe la aprobación de «{ref}»?"
+   ],
+   "obra_terminada": [
+    "{medio}: Inauguró {ref}. ¿No llegó tarde y más caro de lo previsto?",
+    "{medio}: ¿Cuál es la próxima obra después de {ref}?"
+   ],
+   "proyecto": [
+    "{medio}: Presentó «{ref}». ¿Tiene los votos para aprobarlo?",
+    "{medio}: ¿Qué le dice a quienes se oponen a «{ref}»?"
+   ],
+   "carta": [
+    "{medio}: Esta semana anunció «{ref}». ¿Con qué plata se financia?",
+    "{medio}: ¿Por qué «{ref}» ahora y no otra cosa?"
+   ],
+   "evento": [
+    "{medio}: ¿Qué evaluación hace de «{ref}»?",
+    "{medio}: Sobre «{ref}», ¿qué hará el gobierno?"
+   ],
+   "evento_bueno": [
+    "{medio}: «{ref}» fue una buena noticia. ¿Es mérito suyo?",
+    "{medio}: ¿Se puede repetir lo de «{ref}»?"
+   ],
+   "impuestos_sube": [
+    "{medio}: Subió impuestos. ¿No teme frenar la economía?",
+    "{medio}: ¿Quién va a pagar el alza de impuestos?"
+   ],
+   "impuestos_baja": [
+    "{medio}: Bajó impuestos. ¿Cómo va a financiar lo que prometió?",
+    "{medio}: ¿La rebaja de impuestos no es para los de siempre?"
+   ],
+   "cadena_nacional": [
+    "{medio}: Habló en cadena nacional. ¿No abusa de los canales?",
+    "{medio}: ¿Qué fue lo más importante de su cadena nacional?"
+   ],
+   "aprobacion": [
+    "{medio}: Presidente, las encuestas lo tienen bajo la lupa. ¿Le preocupa su aprobación?",
+    "{medio}: ¿Qué hará para recuperar la confianza de la gente?"
+   ],
+   "economia": [
+    "{medio}: ¿Cómo ve la economía este año? La gente siente que no alcanza.",
+    "{medio}: ¿Qué le dice a quien perdió su trabajo este año?"
+   ]
+  },
+  "respuestas": {
+   "datos": {
+    "texto": "Responder con datos",
+    "detalle": "Cifras y plazos. Rinde poco y arriesga nada; a la prensa le gusta.",
+    "frases": [
+     "Los números son claros y los voy a dar uno por uno.",
+     "Tenemos un plan, plazos y recursos. Les dejo el detalle a la salida.",
+     "Prefiero hablar con cifras: esto avanzó y esto falta."
+    ]
+   },
+   "evasiva": {
+    "texto": "Esquivar la pregunta",
+    "detalle": "Sin riesgo, pero el periodista lo nota y la relación se enfría.",
+    "frases": [
+     "Eso lo vamos a ver en su momento.",
+     "Hoy no vine a hablar de eso.",
+     "Hay que esperar los informes técnicos."
+    ]
+   },
+   "frase": {
+    "texto": "Una frase para el titular",
+    "detalle": "Si pega, suma bastante. Si se recorta mal, se vuelve viral en tu contra.",
+    "frases": [
+     "A Chile no lo para nadie, y a este gobierno tampoco.",
+     "Los que apostaron al fracaso se van a quedar con los crespos hechos.",
+     "Aquí no se improvisa: aquí se trabaja de sol a sol.",
+     "Este gobierno no le tiene miedo a nada, ni a la lluvia."
+    ]
+   },
+   "contraataque": {
+    "texto": "Contraatacar a la prensa",
+    "detalle": "Tu partido aplaude; el periodista y su medio, no. Arriesgado.",
+    "frases": [
+     "Su medio lleva meses inventando titulares.",
+     "Esa pregunta parece escrita por la oposición.",
+     "Le pido rigor: eso que dice es falso."
+    ]
+   }
+  },
+  "reacciones": {
+   "bien": [
+    "Bien. Siguiente pregunta.",
+    "Lo anoto, Presidente.",
+    "Gracias por la respuesta."
+   ],
+   "regular": [
+    "Eso no responde lo que le pregunté.",
+    "Lo vamos a seguir preguntando.",
+    "Hmm. Pasemos a otra cosa."
+   ],
+   "viral": [
+    "¿Escuché bien? Eso va a ser titular.",
+    "Presidente, ¿quiere corregir esa frase?",
+    "Ya la están subiendo a redes."
+   ]
+  }
  }
 }
