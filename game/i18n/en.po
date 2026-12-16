@@ -11985,3 +11985,11 @@ msgstr ": respond in its file"
 
 msgid "Conflictos abiertos: %d. Respóndelos en la ficha de cada empresa antes de que se agraven."
 msgstr "Open conflicts: %d. Respond in each company's file before they get worse."
+msgid "CHOQUE EN EL GABINETE"
+msgstr "CABINET CLASH"
+
+msgid "DURO"
+msgstr "BITTER"
+
+msgid "VS"
+msgstr "VS"
