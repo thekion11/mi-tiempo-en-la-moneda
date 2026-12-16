@@ -212,7 +212,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_bu.tooltip_text = "Buscar cartas por texto"
 	b_bu.pressed.connect(func() -> void: d._capa.add_child(BuscadorCartas.crear(d.motor)))
 	var b_de := Despacho.boton(d)  # §FB: menús como charla con el equipo
-	var b_re := Barras.boton_pastilla("people", Idioma.t("Redes"))  # §FB y dueño, 16-dic-2026: con nombre y lo pendiente a la vista
+	var b_re := BotonPastilla.crear("people", Idioma.t("Redes"))  # §FB y dueño, 16-dic-2026: con nombre y lo pendiente a la vista
 	b_re.name = "AccesoRedes"
 	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
 	b_re.tooltip_text = "Redes sociales: el muro de la semana"
