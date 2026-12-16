@@ -104,6 +104,8 @@ static func aplicar(mapa: MapaChile, motor: MotorTurno, iso: String) -> void:
 	for pid in est.propuestas_abiertas:
 		props[String(motor.catalogo_propuestas[pid].get("region", ""))] = true
 	mapa.obra_tipo = tipos
+	mapa.obra_avance = ObrasVista.avance_por_region(est)  # ronda 12: el marcador muestra cuánto lleva la obra
+	mapa.obra_hito = ObrasVista.hitos_por_region(motor)
 	mapa.invierno = MESES_INVIERNO.has(mes(iso))
 	mapa.actualizar(est.aprobacion_regional, obras, props)
 	Ambiente.fiesta(mapa, motor, Feriados.fiesta_semana(iso))  # feriados en el mapa vivo (#112)
