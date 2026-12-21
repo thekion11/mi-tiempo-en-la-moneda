@@ -105,7 +105,8 @@ static func cabecera(refs: Dictionary) -> Control:
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	refs["fecha"].clip_text = false  # la fecha es corta y va entera; el evento a su lado es el que se recorta
-	refs["fecha"].text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING  # con elipsis su ancho mínimo era 0 y el evento la dejaba en 1 px (revisión 16-dic, F1)
+	refs["fecha"].size_flags_horizontal = Control.SIZE_EXPAND_FILL  # la fecha comparte el ancho con el evento: antes el evento se quedaba con todo y la fecha medía 1 px (revisión 16-dic, F1)
+	refs["fecha"].size_flags_stretch_ratio = 0.8
 	var titulo := HBoxContainer.new()  # «Día 29» y, en las primeras semanas de gobierno, la píldora de la luna de miel
 	titulo.add_theme_constant_override("separation", 6)
 	refs["dia"].size_flags_horizontal = Control.SIZE_EXPAND_FILL

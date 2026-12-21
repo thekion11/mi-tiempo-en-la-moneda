@@ -402,4 +402,5 @@ func _titulo_consecuencia(origen: String) -> String:
 	if t == "":
 		_indice()
 		t = String(_por_id.get(origen, {}).get("titulo", ""))
-	return "Consecuencia: «%s»" % t if t != "" else "Consecuencia de tu decisión"
+	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
+	return "Consecuencia: «%s»" % (t if t.length() <= n else t.left(n - 1) + "…") if t != "" else "Consecuencia de tu decisión"

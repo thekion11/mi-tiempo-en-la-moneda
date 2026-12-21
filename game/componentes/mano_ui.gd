@@ -206,7 +206,7 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		c.aviso = ManoUI.aviso_recursos(motor, est.mano[i])
 		c.configurar(est.mano[i], costo)
 		c.elegida = i == sel
-		c.atenuada = i != sel or costo > est.pa_actual or c.aviso != ""
+		c.atenuada = i != sel or costo > est.pa_actual
 		c.size = Vector2(ANCHO, ALTO)
 		c.pivot_offset = Vector2(ANCHO * 0.5, ALTO)
 		var reposo := Vector2(x0 + paso * float(lugar[i]), arriba)

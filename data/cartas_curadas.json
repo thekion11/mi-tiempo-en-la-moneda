@@ -8145,7 +8145,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 3.5
+        "delta": 3.5,
+        "alcance": "regional",
+        "campana": 0.0
       }
     ],
     "requisitos": {

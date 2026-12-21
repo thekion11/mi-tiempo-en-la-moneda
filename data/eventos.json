@@ -6978,8 +6978,8 @@
             "delta": -1
           },
           {
-            "ind": "capital",
-            "delta": -1
+            "ind": "cohesion",
+            "delta": 0.5
           }
         ]
       },
@@ -6989,6 +6989,10 @@
           {
             "ind": "rival",
             "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
