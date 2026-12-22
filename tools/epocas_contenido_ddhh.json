@@ -214,7 +214,8 @@
   "ev_1973_caravana": {
    "fuente": "dh_t13_caravana",
    "descripcion": "Entre el 30 de septiembre y el 22 de octubre de 1973, una comitiva del Ejército al mando del general Sergio Arellano Stark, oficial delegado de Pinochet, recorre ciudades del sur y del norte. Prisioneros bajo custodia militar son sacados de las cárceles y ejecutados.",
-   "lo_que_paso": "Hubo al menos 72 víctimas (T13); organizaciones de derechos humanos cuentan 97, 26 en el sur y 71 en el norte: la cifra varía según la fuente. Arellano Stark fue condenado a seis años y en 2015 se le sobreseyó por demencia. Pinochet murió en 2006 sin ser juzgado en este caso."
+   "lo_que_paso": "Hubo al menos 72 víctimas (T13); organizaciones de derechos humanos cuentan 97, 26 en el sur y 71 en el norte: la cifra varía según la fuente. Arellano Stark fue condenado a seis años y en 2015 se le sobreseyó por demencia. Pinochet murió en 2006 sin ser juzgado en este caso.",
+   "fecha": "1973-09-30"
   },
   "ev_1974_dina": {
    "fuente": "mc_ddhh",
@@ -223,7 +224,7 @@
   },
   "ev_1975_comite_pro_paz": {
    "fuente": "mc_vicaria",
-   "descripcion": "El Comité de Cooperación para la Paz en Chile, creado el 6 de octubre de 1973 por iglesias cristianas para proteger la vida de los perseguidos, defiende a detenidos y busca a desaparecidos. En diciembre de 1975 se disuelve por orden directa de Pinochet.",
+   "descripcion": "El Comité de Cooperación para la Paz en Chile, creado el 6 de octubre de 1973 por iglesias cristianas para proteger la vida de los perseguidos, defiende a detenidos y busca a desaparecidos. En diciembre de 1975 se disuelve a exigencia de Pinochet.",
    "lo_que_paso": "El 1 de enero de 1976 el arzobispo de Santiago, Raúl Silva Henríquez, creó la Vicaría de la Solidaridad, que dio ayuda legal, económica y espiritual a los perseguidos y documentó torturas, muertes y desapariciones hasta 1992 (Memoria Chilena)."
   },
   "ev_1976_letelier": {
@@ -234,7 +235,8 @@
   "ev_1977_cni": {
    "fuente": "mc_ddhh",
    "descripcion": "Bajo presión internacional por el caso Letelier, la Junta disuelve la DINA y crea como su sucesora la Central Nacional de Informaciones (DL 1.878, publicado el 13 de agosto de 1977).",
-   "lo_que_paso": "La CNI operó hasta 1990. Sus agentes cometieron, entre otros, los asesinatos de la Operación Albania (1987) y los de la noche del atentado de 1986, por los que la justicia condenó a exagentes después de 1990."
+   "lo_que_paso": "La CNI operó hasta 1990. Sus agentes cometieron, entre otros, los asesinatos de la Operación Albania (1987) y los de la noche del atentado de 1986, por los que la justicia condenó a exagentes después de 1990.",
+   "fecha": "1977-08-13"
   },
   "ev_1985_degollados": {
    "fuente": "dh_theclinic_degollados",
@@ -575,7 +577,7 @@
    "descripcion": "Con los préstamos impagos acumulados, los dos mayores bancos privados, el Banco de Chile y el Banco de Santiago, y otras entidades financieras son insolventes. Hay que decidir si el Estado los rescata.",
    "categoria": "economia",
    "tipo": "crisis",
-   "lo_que_paso": "En enero de 1983 se intervino a ambos bancos; entre 1982 y 1986 se intervino y liquidó a 16 instituciones. El Banco Central estimó el costo en 10,6 % del PIB por las liquidaciones y 6,7 % por la compra de cartera. La deuda subordinada se terminó de pagar en 2019.",
+   "lo_que_paso": "En enero de 1983 se intervino a ambos bancos; entre 1982 y 1986 se intervino y liquidó a 16 instituciones. El Banco Central estimó el costo en 10,6 % del PIB por las liquidaciones y 6,7 % por la compra de cartera, entre otros costos. La deuda subordinada se terminó de pagar en 2019.",
    "fuente": "dh_bcch_crisis",
    "opciones": [
     {

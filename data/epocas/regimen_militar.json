@@ -420,7 +420,7 @@
     },
     {
      "id": "ev_1973_caravana",
-     "fecha": "1973-10-01",
+     "fecha": "1973-09-30",
      "fecha_aproximada": true,
      "titulo": "Caravana de la Muerte",
      "descripcion": "Entre el 30 de septiembre y el 22 de octubre de 1973, una comitiva del Ejército al mando del general Sergio Arellano Stark, oficial delegado de Pinochet, recorre ciudades del sur y del norte. Prisioneros bajo custodia militar son sacados de las cárceles y ejecutados.",
@@ -1157,7 +1157,7 @@
      "fecha": "1975-12-31",
      "fecha_aproximada": true,
      "titulo": "Disolución del Comité Pro Paz",
-     "descripcion": "El Comité de Cooperación para la Paz en Chile, creado el 6 de octubre de 1973 por iglesias cristianas para proteger la vida de los perseguidos, defiende a detenidos y busca a desaparecidos. En diciembre de 1975 se disuelve por orden directa de Pinochet.",
+     "descripcion": "El Comité de Cooperación para la Paz en Chile, creado el 6 de octubre de 1973 por iglesias cristianas para proteger la vida de los perseguidos, defiende a detenidos y busca a desaparecidos. En diciembre de 1975 se disuelve a exigencia de Pinochet.",
      "categoria": "seguridad",
      "tipo": "crisis",
      "opciones": [],
@@ -1181,7 +1181,7 @@
     },
     {
      "id": "ev_1977_cni",
-     "fecha": "1977-08-01",
+     "fecha": "1977-08-13",
      "fecha_aproximada": true,
      "titulo": "Disolución de la DINA y creación de la CNI",
      "descripcion": "Bajo presión internacional por el caso Letelier, la Junta disuelve la DINA y crea como su sucesora la Central Nacional de Informaciones (DL 1.878, publicado el 13 de agosto de 1977).",
@@ -2292,7 +2292,7 @@
        ]
       }
      ],
-     "lo_que_paso": "En enero de 1983 se intervino a ambos bancos; entre 1982 y 1986 se intervino y liquidó a 16 instituciones. El Banco Central estimó el costo en 10,6 % del PIB por las liquidaciones y 6,7 % por la compra de cartera. La deuda subordinada se terminó de pagar en 2019.",
+     "lo_que_paso": "En enero de 1983 se intervino a ambos bancos; entre 1982 y 1986 se intervino y liquidó a 16 instituciones. El Banco Central estimó el costo en 10,6 % del PIB por las liquidaciones y 6,7 % por la compra de cartera, entre otros costos. La deuda subordinada se terminó de pagar en 2019.",
      "fuente": "dh_bcch_crisis",
      "cifras_ilustrativas": true
     }

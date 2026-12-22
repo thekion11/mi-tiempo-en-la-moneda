@@ -78,23 +78,7 @@
      "gobierno": "gob_valdivia_1541",
      "bando": "pueblos_valle_1541",
      "tipo": "otra",
-     "cargo": "Toqui del valle del Aconcagua"
-    }
-   ]
-  },
-  {
-   "id": "fig_lautaro",
-   "nombre": "Lautaro",
-   "nacimiento": "1534",
-   "fallecimiento": "1557-04-30",
-   "resena": "Joven mapuche que conoció de cerca al ejército español y lo venció en Tucapel (1553); murió en Peteroa en 1557.",
-   "fuente": "Wikipedia en español: Lautaro",
-   "jugable": [
-    {
-     "gobierno": "gob_valdivia_1541",
-     "bando": "mapuche_1541",
-     "tipo": "otra",
-     "cargo": "Toqui mapuche"
+     "cargo": "Cacique del valle del Aconcagua"
     }
    ]
   },
@@ -2683,7 +2667,7 @@
    "nombre": "Gladys del Carmen Marín Millie",
    "nacimiento": "1937-07-18",
    "fallecimiento": "2005-03-06",
-   "resena": "Comunista, diputada desde los 27 años (1965-1973), secretaria general y presidenta del PC, y candidata presidencial en 1999.",
+   "resena": "Comunista, electa diputada por primera vez a los 28 años según la BCN (1965-1973), secretaria general y presidenta del PC, y candidata presidencial en 1999.",
    "fuente": "Biblioteca del Congreso Nacional de Chile: Reseñas biográficas parlamentarias: Gladys del Carmen Marín Millie",
    "jugable": [
     {

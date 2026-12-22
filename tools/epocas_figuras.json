@@ -98,33 +98,10 @@
      "gobierno": "gob_valdivia_1541",
      "bando": "pueblos_valle_1541",
      "tipo": "otra",
-     "cargo": "Toqui del valle del Aconcagua"
+     "cargo": "Cacique del valle del Aconcagua"
     }
    ],
    "nota_fechas": "nacimiento hacia 1500"
-  },
-  {
-   "id": "fig_lautaro",
-   "nombre": "Lautaro",
-   "nacimiento": "1534",
-   "fallecimiento": "1557-04-30",
-   "fuente": {
-    "institucion": "Wikipedia en español",
-    "titulo": "Lautaro",
-    "url": "https://es.wikipedia.org/wiki/Lautaro",
-    "tipo": "secundaria",
-    "consultado": "2026-12-22"
-   },
-   "resena": "Joven mapuche que conoció de cerca al ejército español y lo venció en Tucapel (1553); murió en Peteroa en 1557.",
-   "jugable": [
-    {
-     "gobierno": "gob_valdivia_1541",
-     "bando": "mapuche_1541",
-     "tipo": "otra",
-     "cargo": "Toqui mapuche"
-    }
-   ],
-   "nota_fechas": "nacimiento hacia 1534"
   },
   {
    "id": "fig_caupolican",
@@ -3538,7 +3515,7 @@
     "tipo": "primaria",
     "consultado": "2026-12-22"
    },
-   "resena": "Comunista, diputada desde los 27 años (1965-1973), secretaria general y presidenta del PC, y candidata presidencial en 1999.",
+   "resena": "Comunista, electa diputada por primera vez a los 28 años según la BCN (1965-1973), secretaria general y presidenta del PC, y candidata presidencial en 1999.",
    "jugable": [
     {
      "gobierno": "gob_allende_1970",
@@ -3558,7 +3535,8 @@
      "tipo": "candidatura",
      "cargo": "Candidata comunista (1999)"
     }
-   ]
+   ],
+   "nota_fechas": "la BCN da el 18-jul-1937; la mayoría de las demás fuentes, el 16-jul-1941"
   },
   {
    "id": "fig_jaime_guzman_errazuriz",
