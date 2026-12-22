@@ -93,7 +93,7 @@ func _refrescar() -> void:
 		_r["dia"].text = tr("Oposición · Sem. %d/%d") % [est.turno_actual, motor.oposicion.semanas()]
 	else:
 		_r["dia"].text = tr("Semana %d") % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
-	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
+	_r["fecha"].text = Barras.fecha_texto(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():
 		_r["fecha"].text = Idioma.t(String(cri["corto"]))
@@ -312,7 +312,7 @@ func _resolver_eleccion() -> void:
 					transicion.emit()
 				else:
 					_siguiente_evento()
-			if res["electo"]: CambioMando.mostrar(_capa, Barras.fecha_texto(datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false))).substr(4), String(e.partido.get("nombre", "")), seguir, String(e.partido.get("duracion", "")) == "corta")
+			if res["electo"]: CambioMando.mostrar(_capa, Barras.fecha_texto(motor.catalogo_leyes, e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false))).substr(4), String(e.partido.get("nombre", "")), seguir, String(e.partido.get("duracion", "")) == "corta")
 			else: _siguiente_evento()
 		else:
 			terminado.emit()), geo))

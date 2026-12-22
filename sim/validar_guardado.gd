@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 19  # última subida: 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 20  # última subida: 20, escenario del editor en partido.escenario (§FD: una versión anterior del juego no debe abrirlo sin aplicarlo); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
@@ -50,6 +50,9 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
 		if p.has(k) and not (p[k] is String):
 			return false
+	var esc: Variant = p.get("escenario")
+	if esc != null and not (esc is Dictionary and (esc as Dictionary).is_empty()) and not Escenario.forma_valida(esc):
+		return false  # escenario del editor (§FD) con otra forma: el guardado se descarta antes de tocar el motor
 	return not p.has("desafio") or _desafio_valido(p["desafio"])
 
 

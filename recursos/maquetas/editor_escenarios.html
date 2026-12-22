@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta: editor de escenarios (Fase 0)</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("../../game/fuentes/SpaceGrotesk.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url("../../game/fuentes/Inter.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--oceano:#0B2236;--panel:#16405F;--oro:#F2C14E;--rojo:#C23B2E;--crema:#FBF7EC;--suave:rgba(251,247,236,.78);--linea:rgba(251,247,236,.22);--verde:#4CC38A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--oceano);color:var(--crema);font-family:"Inter",sans-serif;font-size:15px;line-height:1.3}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;font-weight:700;margin:0}
+.pagina{padding:28px 32px 48px}
+.cabecera{max-width:1200px;margin-bottom:28px}
+.cabecera h1{font-size:28px;margin-bottom:6px}
+.cabecera p{margin:2px 0;color:var(--suave);font-size:15px}
+.grilla{display:flex;flex-wrap:wrap;gap:36px 32px}
+.celda{display:flex;flex-direction:column;gap:8px}
+.leyenda{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;color:var(--oro)}
+.frame{width:390px;height:844px;position:relative;overflow:hidden;background:var(--oceano);border-radius:30px;outline:2px solid var(--panel);box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+button{font-family:"Inter",sans-serif;font-size:15px;font-weight:600;min-height:44px;border-radius:14px;cursor:pointer;border:0;color:var(--crema);background:none;padding:0 14px}
+.top{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:6px;padding:6px 12px 0 4px}
+.top h2{font-size:20px}
+.btn-ghost{background:none;color:var(--crema);display:inline-flex;align-items:center;gap:6px}
+.back{padding:0 10px 0 8px;color:var(--suave)}
+.chev-l{width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);display:inline-block}
+.chev-d{width:8px;height:8px;border-right:2px solid var(--crema);border-bottom:2px solid var(--crema);transform:rotate(45deg);display:inline-block;margin:-4px 2px 0 auto}
+.body{flex:1;overflow:hidden;padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.body.pad-t{padding-top:12px}
+.bottom{flex:0 0 auto;display:flex;gap:10px;padding:12px 16px 20px;border-top:1px solid var(--linea);background:var(--oceano)}
+.bottom button{flex:1}
+.btn-oro{background:var(--oro);color:var(--oceano);min-height:48px;font-weight:700}
+.btn-sec{background:var(--panel);color:var(--crema);min-height:48px;border:1px solid rgba(251,247,236,.3)}
+.small{min-height:44px;font-size:14px;padding:0 12px}
+.full{width:100%}
+.seg{display:flex;gap:4px;background:var(--panel);border-radius:14px;padding:4px;flex:0 0 auto}
+.seg button{flex:1;min-height:44px;border-radius:11px;font-size:14px;color:var(--suave);padding:0 8px;line-height:1.15}
+.seg button.on{background:var(--oro);color:var(--oceano);font-weight:700}
+.ecard{background:var(--panel);border-radius:14px;padding:8px 12px;border:1px solid transparent}
+.ecard.sel{border-color:var(--oro);padding:12px}
+.ecard.off{background:transparent;border:1px dashed rgba(251,247,236,.45)}
+.ecard.off h3{color:var(--suave)}
+.erow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ecard h3{font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{margin:2px 0 0;font-size:14px;color:var(--suave);line-height:19px}
+.desc.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{flex:0 0 auto;font-size:14px;line-height:20px;padding:1px 8px;border-radius:999px;border:1px solid rgba(251,247,236,.45);color:var(--suave)}
+.tag.dash{display:inline-block;margin-top:6px;border-style:dashed}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1}
+.panelt{display:flex;flex-direction:column;gap:6px}
+.panelt[hidden]{display:none}
+.vacio{font-size:14px;color:var(--suave);margin:6px 2px}
+.sub{margin:0;font-size:14px;color:var(--suave)}
+.sub strong{color:var(--crema)}
+.lbl{font-size:16px;margin-top:4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mini{font-family:"Inter",sans-serif;font-weight:500;font-size:14px;color:var(--oro)}
+.radios{display:flex;flex-direction:column;gap:8px}
+.ropt{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:14px;padding:11px 12px;min-height:44px;border:1px solid transparent}
+.ropt.on{border-color:var(--oro)}
+.ropt strong{display:block;font-size:15px}
+.ropt em{display:block;font-style:normal;font-size:14px;color:var(--suave);margin-top:2px}
+.rdot{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--crema);margin-top:1px;position:relative}
+.ropt.on .rdot{border-color:var(--oro)}
+.ropt.on .rdot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--oro)}
+.aviso{background:var(--panel);border-left:5px solid var(--oro);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.aviso strong{color:var(--oro)}
+.nota{margin:0;font-size:14px;color:var(--suave);line-height:1.35}
+.field{display:flex;flex-direction:column;gap:5px}
+.flbl{font-size:14px;color:var(--suave);font-weight:500}
+.input{min-height:44px;background:#0B2236;border:1px solid rgba(251,247,236,.35);border-radius:10px;padding:11px 12px;font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body .input{background:var(--panel)}
+.input.area{white-space:normal;align-items:flex-start;min-height:84px;line-height:1.35}
+.input.big{min-height:150px}
+.input.ph{color:var(--suave)}
+.cnt{margin-left:auto;font-size:14px;color:var(--suave)}
+.etabs{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--linea);flex:0 0 auto}
+.etab{flex:1 1 auto;padding:0 6px;font-size:14px;color:var(--suave);border-radius:0;border-bottom:3px solid transparent;min-height:46px}
+.etab.on{color:var(--oro);border-bottom-color:var(--oro);font-weight:700}
+.phead,.chead{display:flex;justify-content:space-between;font-size:14px;color:var(--suave);padding:2px 4px 0}
+.prow{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:0 12px;min-height:50px}
+.prow .sig{font-family:"Space Grotesk",sans-serif;font-size:15px;width:38px}
+.pname{flex:1;font-size:14px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-size:14px;font-weight:600}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.pdot.big{width:14px;height:14px}
+.pdot.hollow{border:2px solid var(--crema)}
+.velo{position:absolute;inset:0;background:rgba(11,34,54,.62)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:500px;background:var(--panel);border-radius:22px 22px 0 0;padding:6px 16px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.grip{width:44px;height:5px;border-radius:3px;background:rgba(251,247,236,.4);margin:2px auto 0}
+.shead{display:flex;align-items:center;justify-content:space-between}
+.shead h3{font-size:18px}
+.frow{display:flex;gap:10px}
+.grow{flex:1;min-width:0}
+.w110{flex:0 0 112px}
+.input.sel{justify-content:flex-start}
+.swrow{display:flex;gap:7px}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;border:2px solid transparent}
+.sw.on{border-color:var(--crema);box-shadow:0 0 0 2px var(--oceano) inset}
+.plano{position:relative;width:326px;height:160px;margin:0 auto}
+.plano svg{display:block}
+.ax{position:absolute;font-size:14px;color:var(--suave);z-index:1;line-height:1}
+.ax-t{top:8px;left:50%;transform:translateX(-50%);padding:0 4px;background:var(--oceano)}
+.ax-b{bottom:8px;left:50%;transform:translateX(-50%);padding:0 4px;background:var(--oceano)}
+.ax-l{left:8px;top:50%;transform:translateY(-130%)}
+.ax-r{right:8px;top:50%;transform:translateY(-130%)}
+.hemis{display:flex;gap:10px}
+.hemi{flex:1;background:var(--panel);border-radius:14px;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent}
+.hemi.bad{border-color:var(--rojo)}
+.hemi h4{font-size:15px;align-self:flex-start}
+.pill{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.ok{background:var(--verde);color:var(--oceano)}
+.pill.err{background:var(--rojo);color:var(--crema)}
+.msg{font-size:14px;font-weight:600}
+.chead span:first-child{width:96px}
+.chead span{width:124px;text-align:center}
+.crow{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--linea)}
+.cpart{width:86px;display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:15px}
+.step{display:flex;align-items:center;width:124px;justify-content:center}
+.step button{width:44px;height:44px;padding:0;background:var(--panel);font-size:20px;border-radius:10px;border:1px solid rgba(251,247,236,.3)}
+.sv{width:36px;text-align:center;font-weight:700;font-size:16px}
+.grow-r{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:12px;padding:6px 6px 6px 12px;min-height:60px}
+.gtxt{flex:1;min-width:0;display:flex;flex-direction:column}
+.gtxt strong{font-size:15px}
+.gtxt em{font-style:normal;font-size:14px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--oceano)}
+.cambiar{min-height:44px;font-size:14px;padding:0 12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--panel);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent}
+.tile span{font-size:14px;color:var(--suave)}
+.tile strong{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.tile.okb{border-color:var(--verde)}
+.tile.badb{border-color:var(--rojo)}
+.issue{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:8px 8px 8px 0;border-left:6px solid var(--rojo)}
+.issue.warn{border-left-color:var(--oro)}
+.issue p{flex:1;margin:0;font-size:14px;line-height:1.35}
+.ipill{flex:0 0 auto;margin-left:10px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--rojo);color:var(--crema)}
+.warn .ipill{background:var(--oro);color:var(--oceano)}
+
+.lista{display:flex;flex-direction:column;gap:6px}
+.lista0{display:flex;flex-direction:column}
+hr{border:0;border-top:1px solid var(--linea);margin:6px 0;width:100%}
+</style>
+</head>
+<body>
+<div class="pagina">
+<header class="cabecera">
+<h1>Maqueta: editor de escenarios (Fase 0)</h1>
+<p>22-dic-2026 · Mis Años en La Moneda · pantallas de 390×844</p>
+<p>Cifras ilustrativas. Partidos ficticios.</p>
+</header>
+<main class="grilla">
+<div class="celda"><div class="leyenda">1 · Menú › Escenarios</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Escenarios</h2></header>
+<div class="body">
+  <div class="seg" role="tablist" data-grupo="esc">
+    <button type="button" class="on" data-tab="juego">Del juego</button>
+    <button type="button" data-tab="mios">Míos</button>
+    <button type="button" data-tab="importados">Importados</button>
+  </div>
+  <div class="panelt" data-panel="juego"><article class="ecard sel">
+  <div class="erow"><h3>Chile 2025 tal cual</h3><span class="tag">Época actual</span></div>
+  <p class="desc">El Congreso y los partidos del juego base, tal como vienen.</p>
+  <div class="acts"><button type="button" class="btn-oro">Jugar</button><button type="button" class="btn-sec">Editar una copia</button></div>
+</article>
+<article class="ecard"><div class="erow"><h3>Dos bloques</h3><span class="tag">Época actual</span></div><p class="desc one">Solo dos coaliciones; cada voto pesa más.</p></article>
+<article class="ecard"><div class="erow"><h3>Congreso fragmentado</h3><span class="tag">Época actual</span></div><p class="desc one">Quince bancadas chicas y ninguna manda.</p></article>
+<article class="ecard"><div class="erow"><h3>Sin el centro</h3><span class="tag">Época actual</span></div><p class="desc one">El centro desaparece; los extremos crecen.</p></article>
+<article class="ecard"><div class="erow"><h3>Presidente sin mayoría</h3><span class="tag">Época actual</span></div><p class="desc one">Ganas, pero tu bloque es minoría en ambas.</p></article>
+<article class="ecard"><div class="erow"><h3>Coalición de siete partidos</h3><span class="tag">Época actual</span></div><p class="desc one">Gobiernas con siete socios que piden todo.</p></article>
+<article class="ecard"><div class="erow"><h3>Regiones primero</h3><span class="tag">Época actual</span></div><p class="desc one">Los partidos regionales deciden las leyes.</p></article>
+<article class="ecard off"><div class="erow"><h3>Retorno a la democracia (1990)</h3></div><p class="desc one">La transición, con el Congreso de entonces.</p><span class="tag dash">Histórico · Próximamente</span></article></div>
+  <div class="panelt" data-panel="mios" hidden>
+    <article class="ecard sel"><div class="erow"><h3>Mi Congreso de regiones</h3><span class="tag">Borrador</span></div>
+      <p class="desc">Copia de «Regiones primero». Editado hoy.</p>
+      <div class="acts"><button type="button" class="btn-oro">Jugar</button><button type="button" class="btn-sec">Seguir editando</button></div></article>
+    <p class="vacio">Tus escenarios se guardan solo en este teléfono. Para respaldarlos, expórtalos.</p>
+  </div>
+  <div class="panelt" data-panel="importados" hidden>
+    <article class="ecard sel"><div class="erow"><h3>Senado de once partidos</h3><span class="tag">Comunidad</span></div>
+      <p class="desc">Importado el 20-dic-2026. No revisado por el juego.</p>
+      <div class="acts"><button type="button" class="btn-oro">Jugar</button><button type="button" class="btn-sec">Editar una copia</button></div></article>
+  </div>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Importar</button><button type="button" class="btn-oro">Nuevo</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">2 · Antes de jugar</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Antes de jugar</h2></header>
+<div class="body">
+  <p class="sub">Escenario: <strong>Retorno a la democracia (1990)</strong> · vista de ejemplo</p>
+  <h4 class="lbl">¿Dónde empiezas?</h4>
+  <div class="radios">
+    <label class="ropt on"><span class="rdot"></span><span><strong>Campaña (8 semanas)</strong><em>Compites en la elección antes de gobernar.</em></span></label>
+    <label class="ropt"><span class="rdot"></span><span><strong>Directo en el gobierno</strong><em>Empiezas en la semana 1 con el Congreso del escenario.</em></span></label>
+  </div>
+  <h4 class="lbl">¿Con quién juegas? <span class="mini">Solo escenarios históricos</span></h4>
+  <div class="radios">
+    <label class="ropt on"><span class="rdot"></span><span><strong>Mi propio personaje</strong><em>Fundas tu partido, como en una partida normal.</em></span></label>
+    <label class="ropt"><span class="rdot"></span><span><strong>Enfrentar al presidente real</strong><em>Compites contra quien gobernó en esa fecha.</em></span></label>
+    <label class="ropt"><span class="rdot"></span><span><strong>Jugar como un personaje real</strong><em>Solo personas ya fallecidas, con fecha y fuente.</em></span></label>
+  </div>
+  <div class="aviso"><strong>Ficción histórica:</strong> lo que cambies es historia alternativa.</div>
+  <div class="nota">Los logros de este escenario van a una lista aparte, «Logros de escenario». No cuentan para la Colección del juego base.</div>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Volver</button><button type="button" class="btn-oro">Empezar</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">3 · Editor › General</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Editor de escenario</h2></header>
+<nav class="etabs" aria-label="Secciones del editor"><button type="button" class="etab on">General</button><button type="button" class="etab">Partidos</button><button type="button" class="etab">Congreso</button><button type="button" class="etab">Gabinete</button><button type="button" class="etab">Revisar</button></nav>
+<div class="body pad-t">
+  <p class="sub">Copia de «Regiones primero» · Borrador</p>
+  <div class="field"><span class="flbl">Título</span><div class="input">Mi Congreso de regiones</div></div>
+  <div class="field"><span class="flbl">Autor</span><div class="input">Jugadora del sur</div></div>
+  <div class="field"><span class="flbl">Descripción</span><div class="input area">Los partidos regionales tienen la llave del Senado. Gobernar desde Santiago cuesta el doble.</div></div>
+  <div class="field"><span class="flbl">Dificultad</span>
+    <div class="seg s3"><button type="button">Fácil</button><button type="button" class="on">Normal</button><button type="button">Difícil</button></div></div>
+  <div class="field"><span class="flbl">Inicio</span>
+    <div class="seg s2"><button type="button" class="on">Campaña (8 semanas)</button><button type="button">Directo en el gobierno</button></div></div>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Guardar borrador</button><button type="button" class="btn-oro">Siguiente</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">4 · Editor › Partidos</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Editor de escenario</h2></header>
+<nav class="etabs" aria-label="Secciones del editor"><button type="button" class="etab">General</button><button type="button" class="etab on">Partidos</button><button type="button" class="etab">Congreso</button><button type="button" class="etab">Gabinete</button><button type="button" class="etab">Revisar</button></nav>
+<div class="body pad-t">
+  <button type="button" class="btn-sec full">Agregar partido (basado en…)</button>
+  <div class="phead"><span>15 partidos</span><span>Cámara · Senado</span></div>
+  <div class="lista"><div class="prow"><span class="pdot big" style="background:#5E7FC4"></span><strong class="sig">FTO</strong><span class="pname">Frente por la Tradición y el Orden</span><span class="num">31 · 5</span></div><div class="prow"><span class="pdot big" style="background:#2C5FB8"></span><strong class="sig">CGS</strong><span class="pname">Cuerpo Gremial Solidario</span><span class="num">18 · 5</span></div><div class="prow"><span class="pdot big" style="background:#E0609A"></span><strong class="sig">MHC</strong><span class="pname">Movimiento Horizonte Común</span><span class="num">17 · 2</span></div></div>
+</div>
+<div class="velo"></div>
+<section class="sheet" aria-label="Editar partido">
+  <div class="grip"></div>
+  <div class="shead"><h3>Editar partido</h3><button type="button" class="btn-oro small">Listo</button></div>
+  <div class="frow">
+    <div class="field grow"><span class="flbl">Nombre</span><div class="input">Concordia Comunitaria de Centro</div></div>
+    <div class="field w110"><span class="flbl">Sigla (máx. 5)</span><div class="input">CCC <span class="cnt">3/5</span></div></div>
+  </div>
+  <div class="field"><span class="flbl">Color</span><div class="swrow"><button type="button" class="sw on" style="background:#2BB3A3" aria-label="Color 1"></button><button type="button" class="sw" style="background:#E05A3A" aria-label="Color 2"></button><button type="button" class="sw" style="background:#F09A3E" aria-label="Color 3"></button><button type="button" class="sw" style="background:#3E9B4F" aria-label="Color 4"></button><button type="button" class="sw" style="background:#4F8FE6" aria-label="Color 5"></button><button type="button" class="sw" style="background:#7A5BB5" aria-label="Color 6"></button><button type="button" class="sw" style="background:#E0609A" aria-label="Color 7"></button></div></div>
+  <div class="frow">
+    <div class="field grow"><span class="flbl">Bloque</span><div class="input sel">Bloque de la Aurora<span class="chev-d"></span></div></div>
+    <div class="field grow"><span class="flbl">Región fuerte</span><div class="input sel">Maule<span class="chev-d"></span></div></div>
+  </div>
+  <div class="field"><span class="flbl">Ideología · arrastra el punto</span>
+    <div class="plano">
+      <span class="ax ax-t">Instituciones</span><span class="ax ax-b">Ruptura</span>
+      <span class="ax ax-l">Estado</span><span class="ax ax-r">Mercado</span>
+      <svg width="326" height="160" viewBox="0 0 326 160" aria-hidden="true">
+<rect x="0.5" y="0.5" width="325" height="159" rx="10" fill="#0B2236" stroke="#FBF7EC" stroke-opacity=".3"/>
+<line x1="163.0" y1="8" x2="163.0" y2="152" stroke="#FBF7EC" stroke-opacity=".25"/>
+<line x1="8" y1="80.0" x2="318" y2="80.0" stroke="#FBF7EC" stroke-opacity=".25"/>
+<circle cx="36.4" cy="99.8" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="66.1" cy="103.1" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="88.5" cy="66.8" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="110.8" cy="116.3" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="125.8" cy="53.6" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="133.2" cy="56.9" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="163.0" cy="80.0" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="185.3" cy="113.0" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="222.6" cy="40.4" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="230.1" cy="53.6" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="244.9" cy="50.3" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="259.9" cy="37.1" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="267.3" cy="47.0" r="4" fill="#FBF7EC" fill-opacity=".45"/><circle cx="304.5" cy="93.2" r="4" fill="#FBF7EC" fill-opacity=".45"/>
+<circle cx="148.1" cy="50.3" r="13" fill="#2BB3A3" fill-opacity=".3"/>
+<circle cx="148.1" cy="50.3" r="8" fill="#2BB3A3" stroke="#FBF7EC" stroke-width="2.5"/>
+</svg>
+    </div>
+  </div>
+</section>
+</div></div>
+<div class="celda"><div class="leyenda">5 · Editor › Congreso</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Editor de escenario</h2></header>
+<nav class="etabs" aria-label="Secciones del editor"><button type="button" class="etab">General</button><button type="button" class="etab">Partidos</button><button type="button" class="etab on">Congreso</button><button type="button" class="etab">Gabinete</button><button type="button" class="etab">Revisar</button></nav>
+<div class="body pad-t">
+  <div class="seg s2"><button type="button">Elegido en la 1ª vuelta</button><button type="button" class="on">Fijo</button></div>
+  <div class="hemis">
+    <div class="hemi"><h4>Cámara (155)</h4><svg width="154" height="84" viewBox="0 0 154 84" aria-hidden="true"><circle cx="51.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="43.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="35.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="27.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="19.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="11.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="3.0" cy="79.9" r="3.1" fill="#8E2C5A"/><circle cx="3.4" cy="72.4" r="3.1" fill="#8E2C5A"/><circle cx="11.4" cy="72.5" r="3.1" fill="#8E2C5A"/><circle cx="19.5" cy="72.6" r="3.1" fill="#8E2C5A"/><circle cx="27.6" cy="72.4" r="3.1" fill="#8E2C5A"/><circle cx="35.6" cy="72.6" r="3.1" fill="#E0609A"/><circle cx="4.5" cy="65.0" r="3.1" fill="#E0609A"/><circle cx="43.9" cy="72.3" r="3.1" fill="#E0609A"/><circle cx="12.7" cy="65.2" r="3.1" fill="#E0609A"/><circle cx="20.8" cy="65.5" r="3.1" fill="#E0609A"/><circle cx="52.1" cy="72.6" r="3.1" fill="#E0609A"/><circle cx="29.2" cy="65.2" r="3.1" fill="#E0609A"/><circle cx="6.4" cy="57.7" r="3.1" fill="#E0609A"/><circle cx="14.7" cy="58.1" r="3.1" fill="#E0609A"/><circle cx="37.5" cy="65.5" r="3.1" fill="#E0609A"/><circle cx="23.1" cy="58.5" r="3.1" fill="#E0609A"/><circle cx="9.0" cy="50.7" r="3.1" fill="#E0609A"/><circle cx="46.4" cy="65.1" r="3.1" fill="#E0609A"/><circle cx="32.0" cy="58.2" r="3.1" fill="#E0609A"/><circle cx="17.5" cy="51.3" r="3.1" fill="#E0609A"/><circle cx="26.2" cy="52.0" r="3.1" fill="#E0609A"/><circle cx="12.3" cy="44.0" r="3.1" fill="#E0609A"/><circle cx="40.6" cy="58.9" r="3.1" fill="#E05A3A"/><circle cx="21.1" cy="44.8" r="3.1" fill="#E05A3A"/><circle cx="55.1" cy="65.8" r="3.1" fill="#E05A3A"/><circle cx="35.7" cy="51.7" r="3.1" fill="#E05A3A"/><circle cx="16.3" cy="37.6" r="3.1" fill="#E05A3A"/><circle cx="30.1" cy="45.8" r="3.1" fill="#E05A3A"/><circle cx="50.4" cy="58.7" r="3.1" fill="#E05A3A"/><circle cx="25.4" cy="38.7" r="3.1" fill="#E05A3A"/><circle cx="44.8" cy="52.9" r="3.1" fill="#E05A3A"/><circle cx="20.9" cy="31.7" r="3.1" fill="#E05A3A"/><circle cx="40.3" cy="45.9" r="3.1" fill="#E05A3A"/><circle cx="34.7" cy="40.2" r="3.1" fill="#3E9B4F"/><circle cx="30.3" cy="33.2" r="3.1" fill="#3E9B4F"/><circle cx="26.0" cy="26.3" r="3.1" fill="#B48CD9"/><circle cx="60.0" cy="60.3" r="3.1" fill="#B48CD9"/><circle cx="50.0" cy="47.7" r="3.1" fill="#F09A3E"/><circle cx="40.0" cy="35.2" r="3.1" fill="#F09A3E"/><circle cx="55.8" cy="53.3" r="3.1" fill="#F09A3E"/><circle cx="45.8" cy="40.8" r="3.1" fill="#F09A3E"/><circle cx="35.8" cy="28.3" r="3.1" fill="#F09A3E"/><circle cx="31.7" cy="21.4" r="3.1" fill="#F09A3E"/><circle cx="45.9" cy="30.9" r="3.1" fill="#F09A3E"/><circle cx="41.9" cy="24.0" r="3.1" fill="#F09A3E"/><circle cx="37.9" cy="17.1" r="3.1" fill="#F09A3E"/><circle cx="56.0" cy="43.5" r="3.1" fill="#2BB3A3"/><circle cx="52.0" cy="36.6" r="3.1" fill="#2BB3A3"/><circle cx="44.4" cy="13.5" r="3.1" fill="#2BB3A3"/><circle cx="62.2" cy="49.3" r="3.1" fill="#2BB3A3"/><circle cx="48.4" cy="20.4" r="3.1" fill="#2BB3A3"/><circle cx="52.3" cy="27.4" r="3.1" fill="#2BB3A3"/><circle cx="66.2" cy="56.2" r="3.1" fill="#2BB3A3"/><circle cx="58.7" cy="33.4" r="3.1" fill="#2BB3A3"/><circle cx="51.3" cy="10.5" r="3.1" fill="#A9B4BE"/><circle cx="62.6" cy="40.4" r="3.1" fill="#A9B4BE"/><circle cx="55.2" cy="17.6" r="3.1" fill="#A9B4BE"/><circle cx="59.1" cy="24.7" r="3.1" fill="#A9B4BE"/><circle cx="58.5" cy="8.3" r="3.1" fill="#A9B4BE"/><circle cx="69.4" cy="46.8" r="3.1" fill="#9C7A5B"/><circle cx="65.9" cy="31.2" r="3.1" fill="#9C7A5B"/><circle cx="62.3" cy="15.6" r="3.1" fill="#9C7A5B"/><circle cx="66.1" cy="22.9" r="3.1" fill="#9C7A5B"/><circle cx="69.7" cy="38.5" r="3.1" fill="#9C7A5B"/><circle cx="65.8" cy="6.8" r="3.1" fill="#9C7A5B"/><circle cx="73.3" cy="54.2" r="3.1" fill="#9C7A5B"/><circle cx="69.6" cy="14.3" r="3.1" fill="#9C7A5B"/><circle cx="73.3" cy="30.0" r="3.1" fill="#9C7A5B"/><circle cx="73.4" cy="22.0" r="3.1" fill="#9C7A5B"/><circle cx="73.3" cy="6.0" r="3.1" fill="#9C7A5B"/><circle cx="77.0" cy="45.9" r="3.1" fill="#9C7A5B"/><circle cx="77.0" cy="37.9" r="3.1" fill="#9C7A5B"/><circle cx="77.0" cy="13.9" r="3.1" fill="#9C7A5B"/><circle cx="80.7" cy="6.0" r="3.1" fill="#4F8FE6"/><circle cx="80.6" cy="22.0" r="3.1" fill="#4F8FE6"/><circle cx="80.7" cy="30.0" r="3.1" fill="#4F8FE6"/><circle cx="84.4" cy="14.3" r="3.1" fill="#4F8FE6"/><circle cx="80.7" cy="54.2" r="3.1" fill="#4F8FE6"/><circle cx="88.2" cy="6.8" r="3.1" fill="#4F8FE6"/><circle cx="84.3" cy="38.5" r="3.1" fill="#4F8FE6"/><circle cx="87.9" cy="22.9" r="3.1" fill="#4F8FE6"/><circle cx="84.6" cy="46.8" r="3.1" fill="#4F8FE6"/><circle cx="88.1" cy="31.2" r="3.1" fill="#4F8FE6"/><circle cx="91.7" cy="15.6" r="3.1" fill="#4F8FE6"/><circle cx="95.5" cy="8.3" r="3.1" fill="#4F8FE6"/><circle cx="94.9" cy="24.7" r="3.1" fill="#4F8FE6"/><circle cx="98.8" cy="17.6" r="3.1" fill="#7A5BB5"/><circle cx="91.4" cy="40.4" r="3.1" fill="#7A5BB5"/><circle cx="102.7" cy="10.5" r="3.1" fill="#7A5BB5"/><circle cx="95.3" cy="33.4" r="3.1" fill="#7A5BB5"/><circle cx="87.8" cy="56.2" r="3.1" fill="#8FC7E8"/><circle cx="101.7" cy="27.4" r="3.1" fill="#8FC7E8"/><circle cx="91.8" cy="49.3" r="3.1" fill="#2C5FB8"/><circle cx="105.6" cy="20.4" r="3.1" fill="#2C5FB8"/><circle cx="109.6" cy="13.5" r="3.1" fill="#2C5FB8"/><circle cx="98.0" cy="43.5" r="3.1" fill="#2C5FB8"/><circle cx="102.0" cy="36.6" r="3.1" fill="#2C5FB8"/><circle cx="116.1" cy="17.1" r="3.1" fill="#2C5FB8"/><circle cx="112.1" cy="24.0" r="3.1" fill="#2C5FB8"/><circle cx="108.1" cy="30.9" r="3.1" fill="#2C5FB8"/><circle cx="122.3" cy="21.4" r="3.1" fill="#2C5FB8"/><circle cx="98.2" cy="53.3" r="3.1" fill="#2C5FB8"/><circle cx="108.2" cy="40.8" r="3.1" fill="#2C5FB8"/><circle cx="118.2" cy="28.3" r="3.1" fill="#2C5FB8"/><circle cx="114.0" cy="35.2" r="3.1" fill="#2C5FB8"/><circle cx="104.0" cy="47.7" r="3.1" fill="#2C5FB8"/><circle cx="94.0" cy="60.3" r="3.1" fill="#2C5FB8"/><circle cx="128.0" cy="26.3" r="3.1" fill="#2C5FB8"/><circle cx="123.7" cy="33.2" r="3.1" fill="#2C5FB8"/><circle cx="119.3" cy="40.2" r="3.1" fill="#2C5FB8"/><circle cx="113.7" cy="45.9" r="3.1" fill="#5E7FC4"/><circle cx="133.1" cy="31.7" r="3.1" fill="#5E7FC4"/><circle cx="109.2" cy="52.9" r="3.1" fill="#5E7FC4"/><circle cx="103.6" cy="58.7" r="3.1" fill="#5E7FC4"/><circle cx="128.6" cy="38.7" r="3.1" fill="#5E7FC4"/><circle cx="123.9" cy="45.8" r="3.1" fill="#5E7FC4"/><circle cx="137.7" cy="37.6" r="3.1" fill="#5E7FC4"/><circle cx="118.3" cy="51.7" r="3.1" fill="#5E7FC4"/><circle cx="98.9" cy="65.8" r="3.1" fill="#5E7FC4"/><circle cx="132.9" cy="44.8" r="3.1" fill="#5E7FC4"/><circle cx="113.4" cy="58.9" r="3.1" fill="#5E7FC4"/><circle cx="141.7" cy="44.0" r="3.1" fill="#5E7FC4"/><circle cx="127.8" cy="52.0" r="3.1" fill="#5E7FC4"/><circle cx="107.6" cy="65.1" r="3.1" fill="#5E7FC4"/><circle cx="122.0" cy="58.2" r="3.1" fill="#5E7FC4"/><circle cx="136.5" cy="51.3" r="3.1" fill="#5E7FC4"/><circle cx="145.0" cy="50.7" r="3.1" fill="#5E7FC4"/><circle cx="130.9" cy="58.5" r="3.1" fill="#5E7FC4"/><circle cx="116.5" cy="65.5" r="3.1" fill="#5E7FC4"/><circle cx="139.3" cy="58.1" r="3.1" fill="#5E7FC4"/><circle cx="147.6" cy="57.7" r="3.1" fill="#5E7FC4"/><circle cx="124.8" cy="65.2" r="3.1" fill="#5E7FC4"/><circle cx="101.9" cy="72.6" r="3.1" fill="#5E7FC4"/><circle cx="133.2" cy="65.5" r="3.1" fill="#5E7FC4"/><circle cx="110.1" cy="72.3" r="3.1" fill="#5E7FC4"/><circle cx="141.3" cy="65.2" r="3.1" fill="#5E7FC4"/><circle cx="149.5" cy="65.0" r="3.1" fill="#5E7FC4"/><circle cx="118.4" cy="72.6" r="3.1" fill="#5E7FC4"/><circle cx="126.4" cy="72.4" r="3.1" fill="#5E7FC4"/><circle cx="134.5" cy="72.6" r="3.1" fill="#5E7FC4"/><circle cx="142.6" cy="72.5" r="3.1" fill="#5E7FC4"/><circle cx="150.6" cy="72.4" r="3.1" fill="#B8D45A"/><circle cx="103.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="111.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="119.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="127.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="135.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="143.0" cy="79.9" r="3.1" fill="#B8D45A"/><circle cx="151.0" cy="79.9" r="3.1" fill="#B8D45A"/></svg><span class="pill ok">Suma: 155 de 155</span></div>
+    <div class="hemi bad"><h4>Senado (50)</h4><svg width="154" height="84" viewBox="0 0 154 84" aria-hidden="true"><circle cx="43.0" cy="78.4" r="4.6" fill="#8E2C5A"/><circle cx="29.7" cy="78.4" r="4.6" fill="#8E2C5A"/><circle cx="16.3" cy="78.4" r="4.6" fill="#8E2C5A"/><circle cx="3.0" cy="78.4" r="4.6" fill="#E0609A"/><circle cx="4.4" cy="64.0" r="4.6" fill="#E0609A"/><circle cx="18.1" cy="63.9" r="4.6" fill="#E05A3A"/><circle cx="32.0" cy="63.8" r="4.6" fill="#E05A3A"/><circle cx="8.6" cy="50.1" r="4.6" fill="#E05A3A"/><circle cx="46.4" cy="63.6" r="4.6" fill="#E05A3A"/><circle cx="23.3" cy="50.2" r="4.6" fill="#E05A3A"/><circle cx="15.5" cy="37.3" r="4.6" fill="#E05A3A"/><circle cx="38.7" cy="50.6" r="4.6" fill="#E05A3A"/><circle cx="31.6" cy="38.2" r="4.6" fill="#3E9B4F"/><circle cx="24.7" cy="26.1" r="4.6" fill="#3E9B4F"/><circle cx="55.8" cy="51.8" r="4.6" fill="#3E9B4F"/><circle cx="49.2" cy="40.1" r="4.6" fill="#F09A3E"/><circle cx="42.5" cy="28.5" r="4.6" fill="#F09A3E"/><circle cx="35.9" cy="16.9" r="4.6" fill="#F09A3E"/><circle cx="48.7" cy="10.0" r="4.6" fill="#F09A3E"/><circle cx="55.5" cy="21.7" r="4.6" fill="#2BB3A3"/><circle cx="62.4" cy="33.4" r="4.6" fill="#2BB3A3"/><circle cx="69.4" cy="45.3" r="4.6" fill="#2BB3A3"/><circle cx="62.6" cy="5.8" r="4.6" fill="#A9B4BE"/><circle cx="69.7" cy="18.2" r="4.6" fill="#9C7A5B"/><circle cx="77.0" cy="31.1" r="4.6" fill="#9C7A5B"/><circle cx="77.0" cy="4.4" r="4.6" fill="#4F8FE6"/><circle cx="84.3" cy="18.2" r="4.6" fill="#4F8FE6"/><circle cx="91.4" cy="5.8" r="4.6" fill="#4F8FE6"/><circle cx="84.6" cy="45.3" r="4.6" fill="#4F8FE6"/><circle cx="91.6" cy="33.4" r="4.6" fill="#4F8FE6"/><circle cx="98.5" cy="21.7" r="4.6" fill="#4F8FE6"/><circle cx="105.3" cy="10.0" r="4.6" fill="#4F8FE6"/><circle cx="118.1" cy="16.9" r="4.6" fill="#4F8FE6"/><circle cx="111.5" cy="28.5" r="4.6" fill="#7A5BB5"/><circle cx="104.8" cy="40.1" r="4.6" fill="#7A5BB5"/><circle cx="98.2" cy="51.8" r="4.6" fill="#8FC7E8"/><circle cx="129.3" cy="26.1" r="4.6" fill="#8FC7E8"/><circle cx="122.4" cy="38.2" r="4.6" fill="#2C5FB8"/><circle cx="115.3" cy="50.6" r="4.6" fill="#2C5FB8"/><circle cx="138.5" cy="37.3" r="4.6" fill="#2C5FB8"/><circle cx="130.7" cy="50.2" r="4.6" fill="#2C5FB8"/><circle cx="107.6" cy="63.6" r="4.6" fill="#2C5FB8"/><circle cx="145.4" cy="50.1" r="4.6" fill="#5E7FC4"/><circle cx="122.0" cy="63.8" r="4.6" fill="#5E7FC4"/><circle cx="135.9" cy="63.9" r="4.6" fill="#5E7FC4"/><circle cx="149.6" cy="64.0" r="4.6" fill="#5E7FC4"/><circle cx="111.0" cy="78.4" r="4.6" fill="#5E7FC4"/><circle cx="124.3" cy="78.4" r="4.6" fill="#B8D45A"/><circle cx="151.0" cy="78.4" r="3.8" fill="none" stroke="#FBF7EC" stroke-opacity=".75" stroke-width="1.4"/><circle cx="137.7" cy="78.4" r="3.8" fill="none" stroke="#FBF7EC" stroke-opacity=".75" stroke-width="1.4"/></svg><span class="pill err">48 de 50</span><span class="msg">Faltan 2 senadores</span></div>
+  </div>
+  <div class="chead"><span>Partido</span><span>Cámara</span><span>Senado</span></div>
+  <div class="lista0"><div class="crow"><span class="cpart"><span class="pdot big" style="background:#5E7FC4"></span><strong>FTO</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">31</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">5</span><button type="button" aria-label="Agregar senador">+</button></span></div><div class="crow"><span class="cpart"><span class="pdot big" style="background:#2C5FB8"></span><strong>CGS</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">18</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">5</span><button type="button" aria-label="Agregar senador">+</button></span></div><div class="crow"><span class="cpart"><span class="pdot big" style="background:#E0609A"></span><strong>MHC</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">17</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">2</span><button type="button" aria-label="Agregar senador">+</button></span></div><div class="crow"><span class="cpart"><span class="pdot big" style="background:#9C7A5B"></span><strong>PVD</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">14</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">2</span><button type="button" aria-label="Agregar senador">+</button></span></div><div class="crow"><span class="cpart"><span class="pdot big" style="background:#4F8FE6"></span><strong>CCA</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">13</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">8</span><button type="button" aria-label="Agregar senador">+</button></span></div><div class="crow"><span class="cpart"><span class="pdot big" style="background:#8E2C5A"></span><strong>FOP</strong></span>
+<span class="step"><button type="button" aria-label="Quitar diputado">−</button><span class="sv">11</span><button type="button" aria-label="Agregar diputado">+</button></span>
+<span class="step"><button type="button" aria-label="Quitar senador">−</button><span class="sv">3</span><button type="button" aria-label="Agregar senador">+</button></span></div></div>
+  <button type="button" class="btn-ghost full">Ver los otros 9 partidos</button>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Repartir por ideología</button><button type="button" class="btn-oro">Siguiente</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">6 · Editor › Gabinete</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Editor de escenario</h2></header>
+<nav class="etabs" aria-label="Secciones del editor"><button type="button" class="etab">General</button><button type="button" class="etab">Partidos</button><button type="button" class="etab">Congreso</button><button type="button" class="etab on">Gabinete</button><button type="button" class="etab">Revisar</button></nav>
+<div class="body pad-t">
+  <p class="sub">Ministros con alias; el partido decide a quién le debes favores.</p>
+  <div class="lista"><div class="grow-r"><span class="gtxt"><strong>Interior</strong><em>El Negociador de Pasillo</em></span><span class="pchip"><span class="pdot" style="background:#F09A3E"></span>CPC</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Hacienda</strong><em>La Economista del Excel</em></span><span class="pchip"><span class="pdot" style="background:#4F8FE6"></span>CCA</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Educación</strong><em>La Profesora Rural</em></span><span class="pchip"><span class="pdot" style="background:#E05A3A"></span>MLR</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Salud</strong><em>El Médico de Urgencias</em></span><span class="pchip"><span class="pdot" style="background:#2BB3A3"></span>CCC</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Trabajo</strong><em>La Dirigenta Sindical</em></span><span class="pchip"><span class="pdot" style="background:#E05A3A"></span>MLR</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Desarrollo Social</strong><em>La Asistente Social</em></span><span class="pchip"><span class="pdot" style="background:#8E2C5A"></span>FOP</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Obras Públicas</strong><em>El Ingeniero de Puentes</em></span><span class="pchip"><span class="pdot hollow"></span>IND</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Medio Ambiente</strong><em>La Bióloga Marina</em></span><span class="pchip"><span class="pdot" style="background:#3E9B4F"></span>CTE</span><button type="button" class="btn-sec cambiar">Cambiar</button></div><div class="grow-r"><span class="gtxt"><strong>Segpres</strong><em>El Operador Discreto</em></span><span class="pchip"><span class="pdot" style="background:#F09A3E"></span>CPC</span><button type="button" class="btn-sec cambiar">Cambiar</button></div></div>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Sortear alias</button><button type="button" class="btn-oro">Siguiente</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">7 · Editor › Revisar</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Editor de escenario</h2></header>
+<nav class="etabs" aria-label="Secciones del editor"><button type="button" class="etab">General</button><button type="button" class="etab">Partidos</button><button type="button" class="etab">Congreso</button><button type="button" class="etab">Gabinete</button><button type="button" class="etab on">Revisar</button></nav>
+<div class="body pad-t">
+  <div class="tiles">
+    <div class="tile"><span>Partidos</span><strong>15</strong></div>
+    <div class="tile"><span>Bloques</span><strong>4</strong></div>
+    <div class="tile"><span>Ministerios</span><strong>9 de 9</strong></div>
+    <div class="tile okb"><span>Diputados</span><strong>155 de 155</strong></div>
+    <div class="tile badb"><span>Senadores</span><strong>48 de 50</strong></div>
+    <div class="tile"><span>Regiones</span><strong>16</strong></div>
+  </div>
+  <h4 class="lbl">Por corregir (2)</h4>
+  <div class="issue err"><span class="ipill">Error</span><p>Senado: faltan 2 senadores (48 de 50).</p><button type="button" class="btn-sec small">Corregir</button></div>
+  <div class="issue err"><span class="ipill">Error</span><p>Un partido nuevo no tiene sigla.</p><button type="button" class="btn-sec small">Corregir</button></div>
+  <h4 class="lbl">Avisos (1)</h4>
+  <div class="issue warn"><span class="ipill">Aviso</span><p>Ningún bloque tiene mayoría en la Cámara: gobernar costará más.</p><button type="button" class="btn-sec small">Ver</button></div>
+  <p class="nota">Con errores, «Jugar» te lleva al primero para corregirlo.</p>
+</div>
+<footer class="bottom"><button type="button" class="btn-sec">Probar elección</button><button type="button" class="btn-oro">Jugar</button></footer>
+</div></div>
+<div class="celda"><div class="leyenda">8 · Importar / Exportar</div><div class="frame">
+<header class="top"><button class="btn-ghost back" type="button"><span class="chev-l" aria-hidden="true"></span>Volver</button><h2>Compartir escenario</h2></header>
+<div class="body pad-t">
+  <h4 class="lbl">Importar</h4>
+  <div class="input area big ph">Pega aquí el escenario</div>
+  <div class="aviso">Escenario de la comunidad: Mis Años en La Moneda no lo respalda. Puede contener nombres reales.</div>
+  <button type="button" class="btn-oro full">Importar</button>
+  <hr>
+  <h4 class="lbl">Exportar</h4>
+  <p class="sub">Mi Congreso de regiones · borrador</p>
+  <div class="acts"><button type="button" class="btn-sec">Copiar texto</button><button type="button" class="btn-sec">Descargar archivo</button></div>
+  <p class="nota">Para la galería: envía tu escenario al autor del juego por los comentarios de itch.io.</p>
+</div>
+</div></div>
+</main>
+</div>
+<script>
+document.querySelectorAll('[data-grupo]').forEach(function(seg){
+  var frame=seg.closest('.frame');
+  seg.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      frame.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=(p.getAttribute('data-panel')!==b.getAttribute('data-tab'));});
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -36,7 +36,8 @@ static func lineas_cifras(c: Dictionary) -> PackedStringArray:
 	return PackedStringArray([
 		Idioma.t("%d regiones · %d provincias · %d comunas · %d municipios") % [int(c["regiones"]), int(c["provincias"]), int(c["comunas"]), int(c["municipios"])],
 		Idioma.t("%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales") % [int(c["gobernadores"]), int(c["delegados"]), int(c["delegados_provinciales"])],
-		Idioma.t("Congreso: %d diputados en %d distritos y %d senadores en %d circunscripciones") % [int(c["diputados"]), int(c["distritos"]), int(c["senadores"]), int(c["circunscripciones"])]])
+		Idioma.t("Sin Congreso en esta época") if bool(c.get("sin_congreso", false)) else (Idioma.t("Congreso: %d diputados y %d senadores, elegidos por región") % [int(c["diputados"]), int(c["senadores"])] if int(c["distritos"]) == 0 else  # Congreso de la época (§FD)
+		Idioma.t("Congreso: %d diputados en %d distritos y %d senadores en %d circunscripciones") % [int(c["diputados"]), int(c["distritos"]), int(c["senadores"]), int(c["circunscripciones"])])])
 
 
 static func _fila(j: Dictionary) -> Control:

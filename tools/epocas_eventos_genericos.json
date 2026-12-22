@@ -1,0 +1,1407 @@
+{
+ "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años.",
+ "anio_desconocido": 1990,
+ "eventos": {
+  "evt_senado_energia_d36": {
+   "desde": 1990,
+   "razon": "Ley de quórum calificado con riesgo de Tribunal Constitucional: Constitución de 1980 con Congreso en funciones."
+  },
+  "evt_sequia_norte": {
+   "desde": 1925,
+   "razon": "Subsidios de riego y agua potable: Estado social del siglo XX."
+  },
+  "evt_terremoto": {
+   "desde": null,
+   "razon": "Terremoto y reconstrucción: atemporal."
+  },
+  "evt_paro_transporte": {
+   "desde": 1950,
+   "razon": "Camiones en las rutas y precio de los combustibles: transporte por carretera del siglo XX."
+  },
+  "evt_alza_cobre": {
+   "desde": 1925,
+   "razon": "Ingresos fiscales del cobre: gran minería del siglo XX."
+  },
+  "evt_protesta_estudiantil": {
+   "desde": 1920,
+   "razon": "Marchas estudiantiles por el financiamiento de la educación: movimiento estudiantil del siglo XX."
+  },
+  "evt_cuenta_publica_a1": {
+   "desde": 1833,
+   "razon": "Discurso anual del Presidente ante el Congreso: desde la Constitución de 1833 (texto sin fecha ni artículo).",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 1,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
+  },
+  "evt_presupuesto_a1": {
+   "desde": 1833,
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 1
+   }
+  },
+  "evt_cuenta_publica_a2": {
+   "desde": 2017,
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 2,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
+  },
+  "evt_presupuesto_a2": {
+   "desde": 1833,
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 2
+   }
+  },
+  "evt_cuenta_publica_a3": {
+   "desde": 2017,
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 3,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
+  },
+  "evt_presupuesto_a3": {
+   "desde": 1833,
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 3
+   }
+  },
+  "evt_presupuesto_a4": {
+   "desde": 1833,
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 4
+   }
+  },
+  "evt_cuenta_publica_a4": {
+   "desde": 2017,
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 4,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
+  },
+  "evt_franja": {
+   "desde": 1988,
+   "razon": "Franja electoral en televisión: desde el plebiscito de 1988."
+  },
+  "evt_debate": {
+   "desde": 1990,
+   "razon": "Debate presidencial televisado: sin fecha segura, se deja para la era moderna."
+  },
+  "evt_polemica_rival": {
+   "desde": 1833,
+   "razon": "Polémica en el comando rival: elecciones de la República."
+  },
+  "evt_gaffe": {
+   "desde": 2008,
+   "razon": "Una frase que se vuelve viral: redes sociales."
+  },
+  "evt_ola_calor": {
+   "desde": 1952,
+   "razon": "Alerta sanitaria y sistema de salud: desde el Servicio Nacional de Salud (1952)."
+  },
+  "evt_marejadas": {
+   "desde": null,
+   "razon": "Marejadas en el litoral: atemporal."
+  },
+  "evt_paro_salud": {
+   "desde": 1952,
+   "razon": "Paro de trabajadores de hospitales públicos: desde el Servicio Nacional de Salud (1952)."
+  },
+  "evt_huelga_mineria": {
+   "desde": 1925,
+   "razon": "Huelga en una gran minera del cobre: gran minería del siglo XX."
+  },
+  "evt_inflacion_baja": {
+   "desde": 1925,
+   "razon": "Inflación y expectativas de mercados: desde el Banco Central (1925)."
+  },
+  "evt_dolar_alto": {
+   "desde": 1945,
+   "razon": "El dólar como moneda de referencia y los combustibles importados: posguerra."
+  },
+  "evt_inversion_privada": {
+   "desde": 1975,
+   "razon": "Inversión «en regiones»: regiones administrativas desde 1974."
+  },
+  "evt_acusacion": {
+   "desde": 1833,
+   "razon": "Acusación de un ministro ante el Congreso: desde la Constitución de 1833."
+  },
+  "evt_cumbre": {
+   "desde": 1945,
+   "razon": "Cumbre regional de presidentes: diplomacia de la posguerra."
+  },
+  "evt_lluvias": {
+   "desde": null,
+   "razon": "Temporal de lluvias en el sur: atemporal."
+  },
+  "evt_fiestas_patrias_a1": {
+   "desde": 1833,
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 1
+   }
+  },
+  "evt_fiestas_patrias_a2": {
+   "desde": 1833,
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 2
+   }
+  },
+  "evt_fiestas_patrias_a3": {
+   "desde": 1833,
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 3
+   }
+  },
+  "evt_fiestas_patrias_a4": {
+   "desde": 1833,
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 4
+   }
+  },
+  "evt_vota_presupuesto_a1": {
+   "desde": 1833,
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 1
+   }
+  },
+  "evt_vota_presupuesto_a2": {
+   "desde": 1833,
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 2
+   }
+  },
+  "evt_vota_presupuesto_a3": {
+   "desde": 1833,
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 3
+   }
+  },
+  "evt_vota_presupuesto_a4": {
+   "desde": 1833,
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 4
+   }
+  },
+  "evt_encuesta_camp": {
+   "desde": 1958,
+   "razon": "Encuesta presidencial: encuestas de opinión de la segunda mitad del siglo XX."
+  },
+  "evt_apoyo_gremio": {
+   "desde": 1975,
+   "razon": "Respaldo que suma «en regiones»: regiones administrativas desde 1974."
+  },
+  "evt_cadena_falsa": {
+   "desde": 1990,
+   "razon": "Noticia falsa que hay que desmentir rápido: sin fecha segura, era moderna."
+  },
+  "evt_vecino_arg_crisis": {
+   "desde": 1990,
+   "razon": "Crisis cambiaria en Argentina y turismo hacia Chile: sin fecha segura, era moderna."
+  },
+  "evt_vecino_arg_acuerdo": {
+   "desde": 1995,
+   "razon": "Acuerdo de gas y electricidad con Argentina: gasoductos e integración energética de los años noventa."
+  },
+  "evt_vecino_bol_gas": {
+   "desde": 2003,
+   "razon": "Tensión por el gas con Bolivia: conflicto del gas de 2003."
+  },
+  "evt_vecino_per_elecciones": {
+   "desde": 1990,
+   "razon": "Elecciones en Perú y cooperación fronteriza: sin fecha segura, era moderna."
+  },
+  "evt_vecino_ven_migracion": {
+   "desde": 2015,
+   "razon": "Ola migratoria desde Venezuela: desde mediados de la década de 2010."
+  },
+  "evt_vecino_bra_comercio": {
+   "desde": 1990,
+   "razon": "Exportaciones de cobre y alimentos a Brasil: sin fecha segura, era moderna."
+  },
+  "evt_vecino_col_pacifico": {
+   "desde": 2012,
+   "razon": "Cumbre de la Alianza del Pacífico: fundada en 2012."
+  },
+  "evt_vecino_ury_mercosur": {
+   "desde": 2016,
+   "razon": "Tratado comercial con Uruguay: de la década de 2010."
+  },
+  "evt_ext_terremoto": {
+   "desde": 1965,
+   "razon": "Declarar catástrofe y cadena nacional: ley de sismos y catástrofes de 1965 y radio y televisión."
+  },
+  "evt_ext_cobre": {
+   "desde": 1987,
+   "razon": "Fondo de estabilización del cobre: desde 1987."
+  },
+  "evt_ext_incendio": {
+   "desde": 1965,
+   "razon": "Incendios con Fuerzas Armadas, zona de catástrofe y cadena nacional: desde 1965."
+  },
+  "evt_ext_paro": {
+   "desde": 1950,
+   "razon": "Paro nacional de camioneros: transporte por carretera del siglo XX."
+  },
+  "evt_min_hacienda": {
+   "desde": 2021,
+   "razon": "Cadena con evt_cad_ajuste_regiones (gobernadores regionales electos, 2021)."
+  },
+  "evt_min_salud": {
+   "desde": 1990,
+   "razon": "Ministerio de Salud y listas de espera: era moderna."
+  },
+  "evt_min_educacion": {
+   "desde": 1927,
+   "razon": "Paro docente ante el Ministerio de Educación Pública (1927)."
+  },
+  "evt_min_seguridad": {
+   "desde": 2025,
+   "razon": "Ministerio de Seguridad Pública: creado en 2025."
+  },
+  "evt_min_obras": {
+   "desde": 1927,
+   "razon": "Licitación revisada por la Contraloría: desde 1927."
+  },
+  "evt_min_energia": {
+   "desde": 2010,
+   "razon": "Ministerio de Energía: creado en 2010."
+  },
+  "evt_presup_decision_a1": {
+   "desde": 1925,
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 1
+   }
+  },
+  "evt_presup_decision_a2": {
+   "desde": 1925,
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 2
+   }
+  },
+  "evt_presup_decision_a3": {
+   "desde": 1925,
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 3
+   }
+  },
+  "evt_presup_decision_a4": {
+   "desde": 1925,
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 4
+   }
+  },
+  "evt_elecciones_a2": {
+   "desde": 2021,
+   "razon": "Elección de gobernadores regionales y alcaldes: gobernadores electos desde 2021."
+  },
+  "evt_elecciones_a4": {
+   "desde": 1833,
+   "razon": "Elección presidencial al final del mandato: República."
+  },
+  "evt_comision_hacienda": {
+   "desde": 1925,
+   "razon": "Comisión de Hacienda que condiciona votos: sin fecha segura, desde la Constitución de 1925."
+  },
+  "evt_comision_salud": {
+   "desde": 1990,
+   "razon": "Comisión de Salud y listas de espera: era moderna."
+  },
+  "evt_contraloria_objeta": {
+   "desde": 1990,
+   "razon": "Cadena con evt_cad_contraloria_dictamen (reclamo ante el Tribunal Constitucional)."
+  },
+  "evt_contraloria_auditoria": {
+   "desde": 1927,
+   "razon": "Auditoría de la Contraloría: desde 1927."
+  },
+  "evt_bcentral_tasa": {
+   "desde": 1990,
+   "razon": "Banco Central autónomo que fija la tasa: desde 1989-1990."
+  },
+  "evt_tc_fallo": {
+   "desde": 1990,
+   "razon": "Fallo del Tribunal Constitucional: con Congreso en funciones desde 1990."
+  },
+  "evt_fiscalia_caso": {
+   "desde": 2000,
+   "razon": "Investigación de la Fiscalía: Ministerio Público desde la reforma procesal penal (2000)."
+  },
+  "evt_medios_reportaje": {
+   "desde": 1960,
+   "razon": "Reportaje y programa en vivo: televisión."
+  },
+  "evt_medios_entrevista": {
+   "desde": 1900,
+   "razon": "Entrevista de fin de año: prensa del siglo XX."
+  },
+  "evt_camp_entrevista1": {
+   "desde": 1990,
+   "razon": "Entrevista en un matinal de televisión: era moderna."
+  },
+  "evt_camp_cabildo": {
+   "desde": 1975,
+   "razon": "Cabildo abierto «en regiones»: regiones administrativas desde 1974."
+  },
+  "evt_camp_entrevista2": {
+   "desde": 1990,
+   "razon": "Preguntas por quién financia la campaña y transparentar aportes: era moderna."
+  },
+  "evt_camp_cierre": {
+   "desde": 2008,
+   "razon": "Una opción es un mensaje por redes sociales."
+  },
+  "evt_min_interior": {
+   "desde": 1833,
+   "razon": "Ministerio del Interior ante una protesta: República."
+  },
+  "evt_min_exteriores": {
+   "desde": 1833,
+   "razon": "Relaciones Exteriores fija una postura: República."
+  },
+  "evt_min_defensa": {
+   "desde": 1932,
+   "razon": "Ministerio de Defensa Nacional: desde 1932."
+  },
+  "evt_min_segegob": {
+   "desde": 2008,
+   "razon": "Una opción es reforzar las redes sociales."
+  },
+  "evt_min_economia": {
+   "desde": 1990,
+   "razon": "Plan de apoyo a las «pymes»: término y política de la era moderna."
+  },
+  "evt_min_social": {
+   "desde": 2011,
+   "razon": "Ministerio de Desarrollo Social: creado en 2011."
+  },
+  "evt_min_justicia": {
+   "desde": 1990,
+   "razon": "Reforma carcelaria ante organismos de derechos humanos: era moderna."
+  },
+  "evt_min_trabajo": {
+   "desde": 1932,
+   "razon": "Ministerio del Trabajo media en una huelga: desde 1932."
+  },
+  "evt_min_vivienda": {
+   "desde": 2013,
+   "razon": "Subsidio de arriendo: desde 2013."
+  },
+  "evt_min_agricultura": {
+   "desde": 1924,
+   "razon": "Ministerio de Agricultura: desde 1924."
+  },
+  "evt_min_mineria": {
+   "desde": 1997,
+   "razon": "Proyecto de litio y estudios ambientales: evaluación ambiental desde 1997."
+  },
+  "evt_min_transportes": {
+   "desde": 2009,
+   "razon": "Subsidio al transporte público: ley de 2009."
+  },
+  "evt_min_bienes": {
+   "desde": 1980,
+   "razon": "Ministerio de Bienes Nacionales: desde 1980."
+  },
+  "evt_min_ambiente": {
+   "desde": 2010,
+   "razon": "Ministerio del Medio Ambiente: creado en 2010."
+  },
+  "evt_min_segpres": {
+   "desde": 1990,
+   "razon": "Secretaría General de la Presidencia: desde 1990."
+  },
+  "evt_min_deporte": {
+   "desde": 2013,
+   "razon": "Ministerio del Deporte: creado en 2013."
+  },
+  "evt_min_mujer": {
+   "desde": 2016,
+   "razon": "Ministerio de la Mujer y la Equidad de Género: creado en 2016."
+  },
+  "evt_min_cultura": {
+   "desde": 2003,
+   "razon": "Institucionalidad de cultura con presupuesto propio: desde 2003."
+  },
+  "evt_min_ciencia": {
+   "desde": 2018,
+   "razon": "Ministerio de Ciencia: creado en 2018."
+  },
+  "evt_camp_franja1": {
+   "desde": 1988,
+   "razon": "Spot en la franja televisiva: desde 1988."
+  },
+  "evt_camp_debate_radio": {
+   "desde": 1960,
+   "razon": "Programa de radio con llamados de oyentes: escena de dos rondas."
+  },
+  "evt_camp_debate_radio_r2": {
+   "desde": 1960,
+   "razon": "Programa de radio con llamados de oyentes: escena de dos rondas."
+  },
+  "evt_camp_entrevista_tv": {
+   "desde": 1960,
+   "razon": "Entrevista en televisión: escena de dos rondas."
+  },
+  "evt_camp_entrevista_tv_r2": {
+   "desde": 1960,
+   "razon": "Entrevista en televisión: escena de dos rondas."
+  },
+  "evt_camp_franja2": {
+   "desde": 1988,
+   "razon": "Spot en la franja televisiva: desde 1988."
+  },
+  "evt_camp_debate_final": {
+   "desde": 1990,
+   "razon": "Debate presidencial final (crimen organizado, cuentas fiscales): escena de tres rondas, era moderna."
+  },
+  "evt_camp_debate_final_r2": {
+   "desde": 1990,
+   "razon": "Debate presidencial final (crimen organizado, cuentas fiscales): escena de tres rondas, era moderna."
+  },
+  "evt_camp_debate_final_r3": {
+   "desde": 1990,
+   "razon": "Debate presidencial final (crimen organizado, cuentas fiscales): escena de tres rondas, era moderna."
+  },
+  "evt_opo_debate_parlamentario": {
+   "desde": 1833,
+   "razon": "Debate parlamentario de un proyecto: Congreso de la República (escena de dos rondas)."
+  },
+  "evt_opo_debate_parlamentario_r2": {
+   "desde": 1833,
+   "razon": "Debate parlamentario de un proyecto: Congreso de la República (escena de dos rondas)."
+  },
+  "evt_opo_entrevista": {
+   "desde": 1900,
+   "razon": "Entrevista sobre el rol de oposición: prensa del siglo XX."
+  },
+  "evt_opo_acusacion": {
+   "desde": 1833,
+   "razon": "Acusación de un ministro: desde la Constitución de 1833."
+  },
+  "evt_opo_presupuesto": {
+   "desde": 1833,
+   "razon": "Discusión del presupuesto: desde la Constitución de 1833."
+  },
+  "evt_opo_congreso_partido": {
+   "desde": 1990,
+   "razon": "Una opción convoca a primarias: era moderna."
+  },
+  "evt_opo_encuesta": {
+   "desde": 1958,
+   "razon": "Encuesta de liderazgo: encuestas de opinión de la segunda mitad del siglo XX."
+  },
+  "evt_opo_filtracion": {
+   "desde": 1990,
+   "razon": "Se filtra una conversación interna: sin fecha segura, era moderna."
+  },
+  "evt_opo_comision": {
+   "desde": 1990,
+   "razon": "Comisión investigadora de la Cámara: era moderna."
+  },
+  "evt_cad_reconstruccion": {
+   "desde": 1965,
+   "razon": "Cadena de evt_ext_terremoto."
+  },
+  "evt_cad_reclamos": {
+   "desde": 1965,
+   "razon": "Cadena de evt_ext_terremoto."
+  },
+  "evt_cad_recorte_protesta": {
+   "desde": 1987,
+   "razon": "Cadena de evt_ext_cobre."
+  },
+  "evt_cad_ajuste_regiones": {
+   "desde": 2021,
+   "razon": "Gobernadores regionales electos: desde 2021."
+  },
+  "evt_cad_salud_crisis": {
+   "desde": 1990,
+   "razon": "Cadena de evt_min_salud."
+  },
+  "evt_cad_contraloria_dictamen": {
+   "desde": 1990,
+   "razon": "Una opción reclama ante el Tribunal Constitucional: era moderna."
+  },
+  "evt_cad_fiscalia_formaliza": {
+   "desde": 2000,
+   "razon": "Formalización por la Fiscalía: reforma procesal penal (2000)."
+  },
+  "evt_cad_reportaje_segundo": {
+   "desde": 1960,
+   "razon": "Cadena de evt_medios_reportaje."
+  },
+  "evt_cad_franja_rival": {
+   "desde": 1988,
+   "razon": "Cadena de evt_camp_franja1 (franja televisiva)."
+  },
+  "evt_cad_acusacion_resultado": {
+   "desde": 1833,
+   "razon": "Cadena de evt_opo_acusacion."
+  },
+  "evt_cad_ministro_conflicto": {
+   "desde": 1932,
+   "razon": "Cadena de evt_min_trabajo."
+  },
+  "evt_mem_oposicion_caso": {
+   "desde": 2000,
+   "razon": "Requiere una decisión en evt_fiscalia_caso (Fiscalía, 2000)."
+  },
+  "evt_mem_agradecen_salud": {
+   "desde": 1990,
+   "razon": "Requiere una decisión en evt_min_salud."
+  },
+  "evt_mem_hacienda_tensiona": {
+   "desde": 1833,
+   "razon": "Hacienda amenaza con renunciar: República."
+  },
+  "evt_mem_contraloria_exige": {
+   "desde": 1927,
+   "razon": "Contraloría: desde 1927."
+  },
+  "evt_mem_medios_aliados": {
+   "desde": 1900,
+   "razon": "Columna semanal en un medio: prensa del siglo XX."
+  },
+  "evt_opo_reforma_tributaria": {
+   "desde": 1925,
+   "razon": "Reforma tributaria: impuesto a la renta desde 1924."
+  },
+  "evt_opo_escandalo_gobierno": {
+   "desde": 1833,
+   "razon": "Escándalo de un ministro: República."
+  },
+  "evt_opo_acuerdo_gobierno": {
+   "desde": 1833,
+   "razon": "Acuerdo del gobierno con parte de la oposición: República."
+  },
+  "evt_opo_ley_seguridad": {
+   "desde": 1990,
+   "razon": "Una opción pide un plebiscito: era moderna."
+  },
+  "evt_opo_reajuste": {
+   "desde": 1950,
+   "razon": "Reajuste anual negociado con gremios públicos: segunda mitad del siglo XX."
+  },
+  "evt_opo_encuesta_rival": {
+   "desde": 1958,
+   "razon": "Encuesta del gobierno en alza: encuestas de opinión de la segunda mitad del siglo XX."
+  },
+  "evt_opo_liderazgo": {
+   "desde": 1833,
+   "razon": "Surge un liderazgo joven en tu sector: República."
+  },
+  "evt_opo_coalicion": {
+   "desde": 1990,
+   "razon": "Candidatura única de la oposición y primarias: era moderna."
+  },
+  "evt_opo_crisis_gobierno": {
+   "desde": 2010,
+   "razon": "«Crisis climática»: término reciente."
+  },
+  "evt_opo_debate_tv": {
+   "desde": 1960,
+   "razon": "Debate televisivo: televisión."
+  },
+  "evt_opo_congreso_presupuesto": {
+   "desde": 1833,
+   "razon": "Votación del presupuesto en el Congreso: desde la Constitución de 1833."
+  },
+  "evt_opo_congreso_pensiones": {
+   "desde": 1925,
+   "razon": "Reforma de pensiones: seguridad social desde 1924."
+  },
+  "evt_opo_congreso_tributaria": {
+   "desde": 1925,
+   "razon": "Reforma tributaria: impuesto a la renta desde 1924."
+  },
+  "evt_opo_congreso_seguridad": {
+   "desde": 1925,
+   "razon": "Ley de seguridad con urgencia: urgencias legislativas desde la Constitución de 1925."
+  },
+  "evt_soc_paro_portuario": {
+   "desde": 1900,
+   "razon": "Paro portuario: movimiento obrero del siglo XX."
+  },
+  "evt_soc_toma_terrenos": {
+   "desde": 1957,
+   "razon": "Toma de terrenos por vivienda: desde la toma de La Victoria (1957)."
+  },
+  "evt_soc_deudores_educacion": {
+   "desde": 2006,
+   "razon": "Deudores del crédito universitario piden condonación: desde el CAE (2006)."
+  },
+  "evt_soc_pensionados": {
+   "desde": 1990,
+   "razon": "Marcha de pensionados y bono de invierno: era moderna."
+  },
+  "evt_soc_corte_agua": {
+   "desde": 1990,
+   "razon": "Comunas abastecidas por camiones aljibe: era moderna."
+  },
+  "evt_comision_educacion": {
+   "desde": 1990,
+   "razon": "Comisión de Educación e indicaciones de la oposición: era moderna."
+  },
+  "evt_comision_seguridad": {
+   "desde": 1990,
+   "razon": "Plan contra el crimen organizado ante una comisión: era moderna."
+  },
+  "evt_comision_obras": {
+   "desde": 1990,
+   "razon": "Comisión de Obras Públicas fiscaliza retrasos: era moderna."
+  },
+  "evt_bcentral_advertencia": {
+   "desde": 1990,
+   "razon": "Informe del Banco Central autónomo sobre el gasto: desde 1989-1990."
+  },
+  "evt_tc_requerimiento": {
+   "desde": 1990,
+   "razon": "Requerimiento de parlamentarios al Tribunal Constitucional: desde 1990."
+  },
+  "evt_medios_filtracion": {
+   "desde": 1900,
+   "razon": "Un borrador del gobierno aparece en la prensa: prensa del siglo XX."
+  },
+  "evt_eco_combustibles": {
+   "desde": 1950,
+   "razon": "Bencina y cuentas de la luz: siglo XX."
+  },
+  "evt_ext_cumbre_regional": {
+   "desde": 1945,
+   "razon": "Cumbre regional de presidentes: diplomacia de la posguerra."
+  },
+  "evt_ext_arancel_sorpresa": {
+   "desde": 1995,
+   "razon": "Reclamo ante el organismo de comercio: Organización Mundial del Comercio (1995)."
+  },
+  "evt_ext_refugiados": {
+   "desde": 1950,
+   "razon": "Plan de acogida y organismos internacionales de refugiados: desde 1950."
+  },
+  "evt_ext_voto_asamblea": {
+   "desde": 1945,
+   "razon": "Votación en la Asamblea General de la ONU: desde 1945."
+  },
+  "evt_inst_contraloria_informe": {
+   "desde": 1927,
+   "razon": "Informe de la Contraloría: desde 1927."
+  },
+  "evt_inst_fiscalia_recursos": {
+   "desde": 2000,
+   "razon": "Ministerio Público y crimen organizado: desde 2000."
+  },
+  "evt_inst_tc_requerimiento": {
+   "desde": 1990,
+   "razon": "Requerimiento ante el Tribunal Constitucional: desde 1990."
+  },
+  "evt_inst_banco_central_aviso": {
+   "desde": 1990,
+   "razon": "Consejo del Banco Central autónomo: desde 1989-1990."
+  },
+  "evt_inst_gobernadores_carta": {
+   "desde": 2021,
+   "razon": "Gobernadores regionales electos: desde 2021."
+  },
+  "evt_eco_remate_cobre": {
+   "desde": 1987,
+   "razon": "Ahorrar el excedente del cobre en un fondo: desde 1987."
+  },
+  "evt_eco_cierre_planta": {
+   "desde": 2002,
+   "razon": "Una opción usa el seguro de cesantía: desde 2002."
+  },
+  "evt_eco_deuda_hogares": {
+   "desde": 1990,
+   "razon": "Endeudamiento de los hogares y créditos de consumo: era moderna."
+  },
+  "evt_eco_paro_camioneros": {
+   "desde": 1995,
+   "razon": "Peajes de las autopistas: concesiones viales interurbanas con peaje desde mediados de los noventa (régimen de concesiones del MOP de 1991)."
+  },
+  "evt_soc_listas_espera": {
+   "desde": 1990,
+   "razon": "Listas de espera en hospitales públicos: era moderna."
+  },
+  "evt_soc_toma_liceos": {
+   "desde": 1990,
+   "razon": "Tomas de liceos emblemáticos y sostenedores: era moderna."
+  },
+  "evt_soc_campamentos": {
+   "desde": 1990,
+   "razon": "Catastro de campamentos: era moderna."
+  },
+  "evt_soc_cuidadoras": {
+   "desde": 2015,
+   "razon": "Pago y centros de respiro para cuidadoras: política de la década de 2010."
+  },
+  "evt_med_filtracion_minuta": {
+   "desde": 1900,
+   "razon": "Minuta de La Moneda filtrada a un medio: prensa del siglo XX."
+  },
+  "evt_med_entrevista_dificil": {
+   "desde": 2008,
+   "razon": "Una opción es hablar por redes."
+  },
+  "evt_med_noticia_falsa": {
+   "desde": 2010,
+   "razon": "Video manipulado que se vuelve viral: redes sociales."
+  },
+  "evt_nat_sequia_larga": {
+   "desde": 2000,
+   "razon": "Camiones aljibe y plantas desaladoras: siglo XXI."
+  },
+  "evt_nat_incendios_verano": {
+   "desde": 1973,
+   "razon": "Temporada de incendios forestales con brigadas: desde CONAF."
+  },
+  "evt_nat_marejadas": {
+   "desde": 1950,
+   "razon": "Costanera turística dañada por el oleaje: siglo XX."
+  },
+  "evt_pol_encuesta_sorpresa": {
+   "desde": 1958,
+   "razon": "Encuesta de las preocupaciones de la gente: segunda mitad del siglo XX."
+  },
+  "evt_ext_derrame": {
+   "desde": 1950,
+   "razon": "Derrame de un buque petrolero: siglo XX (plazo con evt_cad_marea_negra)."
+  },
+  "evt_cad_marea_negra": {
+   "desde": 1950,
+   "razon": "Plazo de evt_ext_derrame."
+  },
+  "evt_ext_puente_caido": {
+   "desde": 1950,
+   "razon": "Puente de la ruta principal y puente provisorio del Ejército: siglo XX."
+  },
+  "evt_cad_pueblos_aislados": {
+   "desde": 1950,
+   "razon": "Plazo de evt_ext_puente_caido."
+  },
+  "evt_ext_gripe_aviar": {
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
+  },
+  "evt_cad_precio_huevos": {
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
+  },
+  "evt_cad_bioseguridad": {
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
+  },
+  "evt_ext_alza_litio": {
+   "desde": 2010,
+   "razon": "Litio para baterías: década de 2010."
+  },
+  "evt_ext_credito_multilateral": {
+   "desde": 1960,
+   "razon": "Crédito de un banco multilateral: desde el BID (1959)."
+  },
+  "evt_ext_gremio_vivienda": {
+   "desde": 1951,
+   "razon": "Gremio de la construcción: desde 1951."
+  },
+  "evt_salario_minimo_a1": {
+   "desde": 2024,
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 1
+   }
+  },
+  "evt_dia_trabajador_a1": {
+   "desde": 2004,
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 1
+   }
+  },
+  "evt_pueblos_indigenas_a1": {
+   "desde": 2021,
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 1
+   }
+  },
+  "evt_navidad_a1": {
+   "desde": 2024,
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 1
+   }
+  },
+  "evt_salario_minimo_a2": {
+   "desde": 2024,
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 2
+   }
+  },
+  "evt_dia_trabajador_a2": {
+   "desde": 2004,
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 2
+   }
+  },
+  "evt_pueblos_indigenas_a2": {
+   "desde": 2021,
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 2
+   }
+  },
+  "evt_navidad_a2": {
+   "desde": 2024,
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 2
+   }
+  },
+  "evt_salario_minimo_a3": {
+   "desde": 2024,
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 3
+   }
+  },
+  "evt_dia_trabajador_a3": {
+   "desde": 2004,
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 3
+   }
+  },
+  "evt_pueblos_indigenas_a3": {
+   "desde": 2021,
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 3
+   }
+  },
+  "evt_navidad_a3": {
+   "desde": 2024,
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 3
+   }
+  },
+  "evt_salario_minimo_a4": {
+   "desde": 2024,
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 4
+   }
+  },
+  "evt_dia_trabajador_a4": {
+   "desde": 2004,
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 4
+   }
+  },
+  "evt_pueblos_indigenas_a4": {
+   "desde": 2021,
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 4
+   }
+  },
+  "evt_navidad_a4": {
+   "desde": 2024,
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 4
+   }
+  },
+  "evt_censo_2024": {
+   "desde": 2024,
+   "razon": "Datos del Censo 2024."
+  },
+  "evt_buses_electricos": {
+   "desde": 2019,
+   "razon": "Buses eléctricos del sistema Red: desde 2019."
+  },
+  "evt_cri_apagon": {
+   "desde": 1990,
+   "razon": "Apagón con mineras que inyectan generación a la red: era moderna."
+  },
+  "evt_cad_apagon_largo": {
+   "desde": 1990,
+   "razon": "Plazo de evt_cri_apagon."
+  },
+  "evt_cri_ciberataque": {
+   "desde": 2010,
+   "razon": "Secuestro de datos y trámites en línea: siglo XXI."
+  },
+  "evt_cad_datos_filtrados": {
+   "desde": 2010,
+   "razon": "Plazo de evt_cri_ciberataque."
+  },
+  "evt_cri_incendio": {
+   "desde": 2017,
+   "razon": "Opción de arrendar aviones cisterna: el arriendo de grandes aviones cisterna se generalizó con los megaincendios de enero de 2017 (criterio conservador)."
+  },
+  "evt_cad_incendio_urbano": {
+   "desde": 2017,
+   "razon": "Opción de arrendar aviones cisterna: el arriendo de grandes aviones cisterna se generalizó con los megaincendios de enero de 2017 (criterio conservador)."
+  },
+  "evt_inf26_ajuste_fiscal": {
+   "desde": 2025,
+   "razon": "Del informe «Políticas de Estado de Chile 2026»: hechos de 2025-2026."
+  },
+  "evt_inf26_cotizacion_empleador": {
+   "desde": 2025,
+   "razon": "Reforma de pensiones de 2025."
+  },
+  "evt_inf26_desempleo": {
+   "desde": 2025,
+   "razon": "Del informe «Políticas de Estado de Chile 2026»: hechos de 2025-2026."
+  },
+  "evt_inf26_codelco_produccion": {
+   "desde": 2025,
+   "razon": "Accidente y caída de producción de la cuprífera estatal en 2025."
+  },
+  "evt_inf26_hidrogeno_retiro": {
+   "desde": 2025,
+   "razon": "Retiro de un proyecto de hidrógeno verde en 2025."
+  },
+  "evt_incendios_temporada_a2": {
+   "desde": 2021,
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 2
+   }
+  },
+  "evt_receso_legislativo_a2": {
+   "desde": 1990,
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 2
+   }
+  },
+  "evt_vuelta_clases_a2": {
+   "desde": 1990,
+   "razon": "Transporte y alimentación escolar al empezar el año: era moderna.",
+   "fecha_fija": {
+    "dia": "03-04",
+    "vez": 2
+   }
+  },
+  "evt_aniversario_fach_a2": {
+   "desde": 1930,
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 2
+   }
+  },
+  "evt_aniversario_carabineros_a2": {
+   "desde": 2025,
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 2
+   }
+  },
+  "evt_glorias_navales_a2": {
+   "desde": 1880,
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 2
+   }
+  },
+  "evt_temporal_invierno_a2": {
+   "desde": 2021,
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 2
+   }
+  },
+  "evt_te_deum_evangelico_a2": {
+   "desde": 1975,
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 2
+   }
+  },
+  "evt_asamblea_onu_a2": {
+   "desde": 2010,
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 2
+   }
+  },
+  "evt_licenciaturas_a2": {
+   "desde": 1990,
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 2
+   }
+  },
+  "evt_teleton_a2": {
+   "desde": 1978,
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 2
+   }
+  },
+  "evt_anio_nuevo_a2": {
+   "desde": 2008,
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 2
+   }
+  },
+  "evt_cumbre_apec_a2": {
+   "desde": 1994,
+   "razon": "Chile es miembro de APEC desde 1994.",
+   "fecha_fija": {
+    "dia": "11-14",
+    "vez": 2
+   }
+  },
+  "evt_incendios_temporada_a3": {
+   "desde": 2021,
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 3
+   }
+  },
+  "evt_receso_legislativo_a3": {
+   "desde": 1990,
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 3
+   }
+  },
+  "evt_vuelta_clases_a3": {
+   "desde": 1990,
+   "razon": "Transporte y alimentación escolar al empezar el año: era moderna.",
+   "fecha_fija": {
+    "dia": "03-04",
+    "vez": 3
+   }
+  },
+  "evt_aniversario_fach_a3": {
+   "desde": 1930,
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 3
+   }
+  },
+  "evt_aniversario_carabineros_a3": {
+   "desde": 2025,
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 3
+   }
+  },
+  "evt_glorias_navales_a3": {
+   "desde": 1880,
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 3
+   }
+  },
+  "evt_temporal_invierno_a3": {
+   "desde": 2021,
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 3
+   }
+  },
+  "evt_te_deum_evangelico_a3": {
+   "desde": 1975,
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 3
+   }
+  },
+  "evt_asamblea_onu_a3": {
+   "desde": 2010,
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 3
+   }
+  },
+  "evt_licenciaturas_a3": {
+   "desde": 1990,
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 3
+   }
+  },
+  "evt_teleton_a3": {
+   "desde": 1978,
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 3
+   }
+  },
+  "evt_anio_nuevo_a3": {
+   "desde": 2008,
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 3
+   }
+  },
+  "evt_cumbre_celac_a3": {
+   "desde": 2011,
+   "razon": "CELAC: desde 2011.",
+   "fecha_fija": {
+    "dia": "04-10",
+    "vez": 3
+   }
+  },
+  "evt_incendios_temporada_a4": {
+   "desde": 2021,
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 4
+   }
+  },
+  "evt_receso_legislativo_a4": {
+   "desde": 1990,
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 4
+   }
+  },
+  "evt_aniversario_fach_a4": {
+   "desde": 1930,
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 4
+   }
+  },
+  "evt_aniversario_carabineros_a4": {
+   "desde": 2025,
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 4
+   }
+  },
+  "evt_glorias_navales_a4": {
+   "desde": 1880,
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 4
+   }
+  },
+  "evt_temporal_invierno_a4": {
+   "desde": 2021,
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 4
+   }
+  },
+  "evt_te_deum_evangelico_a4": {
+   "desde": 1975,
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 4
+   }
+  },
+  "evt_asamblea_onu_a4": {
+   "desde": 2010,
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 4
+   }
+  },
+  "evt_licenciaturas_a4": {
+   "desde": 1990,
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 4
+   }
+  },
+  "evt_teleton_a4": {
+   "desde": 1978,
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 4
+   }
+  },
+  "evt_anio_nuevo_a4": {
+   "desde": 2008,
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 4
+   }
+  },
+  "evt_cumbre_mercosur_a4": {
+   "desde": 1996,
+   "razon": "Chile, Estado asociado del Mercosur desde 1996.",
+   "fecha_fija": {
+    "dia": "07-02",
+    "vez": 4
+   }
+  },
+  "evt_mitad_mandato_a3": {
+   "desde": 1990,
+   "razon": "«Dos años de gobierno» como mitad: solo en mandatos de 4 años (1990-1994 y desde 2006; de 1994 a 2006 fueron de 6).",
+   "mandato_anios": 4
+  },
+  "evt_eco_litio_record": {
+   "desde": 2010,
+   "razon": "Royalty y precio récord del litio: década de 2010."
+  },
+  "evt_interpelacion_seguridad": {
+   "desde": 2025,
+   "razon": "Interpelación a quien encabeza Seguridad Pública (ministerio de 2025)."
+  },
+  "evt_interpelacion_salud": {
+   "desde": 2005,
+   "razon": "Interpelación de ministros: reforma constitucional de 2005."
+  },
+  "evt_acusacion_interior": {
+   "desde": 1990,
+   "razon": "Cita los arts. 52 y 53 de la Constitución vigente: desde 1990."
+  },
+  "evt_banos_metro": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_gestion_u": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_gestion_t": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_u_bien": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_u_recorte": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_u_sobreprecio": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_u_abandono": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_t_bien": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_t_recorte": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_t_sobreprecio": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_cad_banos_t_abandono": {
+   "desde": 2020,
+   "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  }
+ }
+}

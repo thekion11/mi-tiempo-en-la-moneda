@@ -38,6 +38,7 @@ static func diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary:
 
 static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary:
 	## `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+	## Un `previo` con `fijo` (bancada propia de un escenario, sin regiones) conserva su parte proporcional en la mitad que no se vota.
 	## `listas`: candidaturas inscritas en la etapa previa ({id: {cupos, bono}}; vacío = automáticas, una lista completa por región):
 	## sin candidaturas no hay escaños propios en la región; la lista gana a lo más tantos escaños como candidatos y suma su bono de voto.
 	## Devuelve {diputados, senadores, por_region: {id: {voto_lista, diputados, senadores, renovado}}, grupo}.
@@ -53,6 +54,9 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		if not renovadas.has(id):
 			no_renovados += int(sen_cfg[id])
 	var heredado := roundi(float(escanos_afiliacion) * float(cfg["senado_heredado_fraccion"]) * float(no_renovados) / float(maxi(1, total_senadores)))
+	if prev_reg.is_empty() and bool(previo.get("fijo", false)):  # bancada fija de un escenario (InicioEscenario): no trae regiones; la mitad que
+		heredado = roundi(float(previo.get("senadores", 0)) * float(no_renovados) / float(maxi(1, total_senadores)))  # no se vota conserva su parte
+	heredado = clampi(heredado, 0, no_renovados)  # nunca más que la mitad que no se vota (una bancada mayor que el Senado de la época)
 	var por_region := {}
 	var dip := 0
 	var sen := 0
