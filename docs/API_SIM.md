@@ -365,6 +365,10 @@
 - `elegir_en_cupo(grupo: Dictionary) -> Dictionary` — En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
 
+## `EcosMemoria` (`sim/ecos_memoria.gd`)
+
+- `texto(p: Dictionary) -> String` — Texto del aviso de la consecuencia diferida `p` (un pendiente de carta que vence ahora), con memoria de las veces anteriores.
+
 ## `EjecucionPresupuesto` (`sim/ejecucion_presupuesto.gd`)
 
 - `vigente() -> Dictionary` — Ejecución del presupuesto en curso o por empezar: {anio, desde, hasta, eco} o {} si no hay.
@@ -560,6 +564,21 @@
 - `static agendas() -> Dictionary` — Índice invertido de las agendas del elenco ampliado: {clave (categoría o id de carta): [[id del personaje, ±1], …]} (ver
 - `static postura_agenda(agenda: Variant, carta: Dictionary) -> int` — +1 si la carta va con la agenda del personaje, −1 si va en contra, 0 si no le toca. Acepta textos («salud», «carta_id»,
 
+## `FocoSemana` (`sim/foco_semana.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › foco_semana ({} si no existe).
+- `activo() -> bool` — ¿Hay foco en esta partida? En gobierno, con la sección encendida y la prensa activa (los temas son los de sus encuestas).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si aún no hay foco).
+- `elegido() -> String` — Tema elegido esta semana («» si todavía no).
+- `ofrecido() -> bool` — ¿Se puede elegir el foco ahora? En gobierno, si esta semana no hay decisiones en pantalla (eventos con opciones ni sala de crisis) y
+- `temas() -> Array[Dictionary]` — Los temas que se pueden elegir con su aprobación de hoy: [{id, categoria, valor, peor}] en el orden de las encuestas (solo lectura).
+- `sugerido() -> String` — El tema peor evaluado hoy (lo que más preocupa); en empate, el primero en el orden de las encuestas.
+- `verificar(tema: String, estricto: bool = true) -> Dictionary` — ¿Se puede elegir ese tema? {ok} o {ok: false, razon}. Sin `estricto` (al reproducir) no mira los eventos de la semana.
+- `elegir(tema: String) -> Dictionary` — Pone el foco de la semana en ese tema y lo registra («ext», módulo «foco»). {ok, acierto, peor} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «foco».
+- `amanecer() -> void` — Cada semana de gobierno: si el foco de la semana pasada no fue lo que más preocupaba, suma descuido; al llegar a `semanas_descuido`
+- `descuido() -> int` — Semanas seguidas en que tu foco no fue lo que más preocupaba (para el aviso de la asistente).
+
 ## `FondoEstabilizacion` (`sim/fondo_estabilizacion.gd`)
 
 - `cfg() -> Dictionary` — Configuración del fondo ({} si los datos no la traen).
@@ -601,6 +620,15 @@
 - `volver() -> Dictionary` — Vuelve antes a Santiago (entrada «ext»): se pagan los pendientes acumulados hasta hoy.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `amanecer() -> void` — Cada semana de gobierno: sigue la gira (otra semana fuera) o vuelve si ya se cumplieron las semanas; un periodo nuevo la corta sin costo.
+
+## `GlosasPresupuesto` (`sim/glosas_presupuesto.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › glosas ({} si no existe: sin glosas).
+- `ofertas() -> Array[Dictionary]` — Glosas que piden hoy las bancadas: [{bancada, sigla, nombre, aliado, lider, tipo, partida, nombre_partida, region, nombre_region, apoyo,
+- `verificar(accion: String, bid: String) -> Dictionary` — ¿Se puede responder ahora? {ok, oferta} o {ok: false, razon}. Acciones: «aceptar» o «rechazar».
+- `decidir(accion: String, bid: String) -> Dictionary` — Acepta o rechaza la glosa de esa bancada y lo registra («ext», módulo «glosa»). {ok, ...} o {ok: false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «glosa».
+- `al_votar(anio: int) -> Array[Dictionary]` — Lo llama DebatePresupuestos al votar la ley de ese año: cada glosa regional aceptada se cumple (aprobación en su región y confianza
 
 ## `GrafoTrazado` (`sim/grafo_trazado.gd`)
 
@@ -1737,6 +1765,32 @@
 - `animo_sector() -> float` — -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
 - `efecto() -> float` — Puntos de aprobación nacional que suma (o resta) la sintonía esta semana.
 - `amanecer() -> void` — Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
+
+## `TablaCongreso` (`sim/tabla_congreso.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › tabla_congreso ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay tabla y comisiones? Solo en gobierno con la sección encendida.
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si aún no empieza).
+- `comision_de(categoria: String) -> Dictionary` — Comisión que estudia los proyectos de esa categoría (la de `comision_defecto` si ninguna la nombra).
+- `presidencias() -> Array[Dictionary]` — Para la interfaz: [{id, nombre, bancada, sigla, gob}] en el orden de los datos (TablaVista).
+- `hostilidad(bid: String, categoria: String) -> float` — 0 a 1: cuánto se opone la bancada que preside a un proyecto de esa categoría (0 si lo apoya o es del oficialismo).
+- `recargo_de(cid: String, agenda: bool) -> float` — Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias.
+- `abuso() -> float` — Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope.
+- `urgencias_recientes() -> int` — Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas.
+- `amanecer() -> void` — Cada semana de gobierno: presidencias del año, proyectos que llegan a comisión, congelados que se liberan o se archivan y recargos.
+- `sala() -> Array[Dictionary]` — Tabla de la semana (solo lectura; TablaVista): [{carta_id, titulo, urgencia, congelado, entra}].
+- `cerrar_semana() -> Array[Dictionary]` — Cierre de la semana (lo llama MotorTurno): arma la tabla (congelados y los que no caben esperan una semana) y vota.
+- `en_comision() -> Array[Dictionary]` — Proyectos en trámite con su comisión, informe y decisiones posibles (solo lectura; TablaVista).
+- `recorte(cid: String) -> float` — Cuánto rinde menos el proyecto si aceptas las indicaciones de la bancada que preside su comisión.
+- `verificar(accion: String, cid: String, b: String) -> Dictionary` — ¿Se puede hacer ahora? {ok} o {ok: false, razon}. «indicaciones» (cid) o «urgencia» (cid, b = suma | inmediata).
+- `decidir(accion: String, cid: String, b: String = "") -> Dictionary` — Hace la acción y la registra («ext», módulo «tabla»). {ok, ...} o {ok: false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «tabla».
+
+## `TablaVista` (`sim/tabla_vista.gd`)
+
+- `static presidencias(tb: TablaCongreso) -> Array[Dictionary]` — Para la interfaz: [{id, nombre, bancada, sigla, gob}] en el orden de los datos (vacío si aún no hay reparto).
+- `static sala(tb: TablaCongreso) -> Array[Dictionary]` — Tabla de la semana (solo lectura): [{carta_id, titulo, urgencia, congelado, entra}] en el orden en que compiten por el cupo.
+- `static en_comision(tb: TablaCongreso) -> Array[Dictionary]` — Para la interfaz y los bots: proyectos en trámite con su comisión: [{carta_id, titulo, comision, nombre_comision, bancada, sigla, gob,
 
 ## `TendenciaRedes` (`sim/tendencia_redes.gd`)
 

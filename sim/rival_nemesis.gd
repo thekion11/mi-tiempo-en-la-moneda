@@ -170,7 +170,7 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
 	for tipo in ["escandalo_ministro", "escandalo_partido", "adp_escandalo", "votacion", "sala_crisis", "choque_sin_respuesta", "renuncia",
-			"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central"]:
+			"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central", "tabla", "foco"]:
 		var pos: Array = ix.de(tipo)
 		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			var a: Dictionary = reg[pos[k]]
@@ -226,6 +226,13 @@ func _hecho(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:
 		"banco_central":  # r16: presión pública al Banco Central o ancla fiscal rota
 			var fase := String(d.get("fase", ""))
 			return {"clave": "presion_bc" if fase == "presion" else "ancla_rota", "ref": ""} if fase == "presion" or fase == "ancla_rota" else {}
+		"tabla":  # r17: un proyecto que se archivó en una comisión
+			return {"clave": "ley_archivada", "ref": String(_m._cartas_por_id.get(String(d.get("carta", "")), _NADA).get("titulo", ""))} if String(d.get("accion", "")) == "archivo" else {}
+		"foco":  # r17: el foco de la semana en lo que más preocupa (o el descuido de ese tema)
+			var ac := String(d.get("accion", ""))
+			if ac == "descuido":
+				return {"clave": "tema_descuidado", "ref": TextosPrensa.tema(String(d.get("tema", ""))).to_lower()}
+			return {"clave": "tema_atendido", "ref": TextosPrensa.tema(String(d.get("tema", ""))).to_lower()} if ac == "elegir" and bool(d.get("acierto", false)) else {}
 		"debate":
 			if String(d.get("rival", "")) != id():
 				return {}

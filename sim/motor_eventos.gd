@@ -138,7 +138,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 		if String(p["tipo"]) == "efecto":
 			for ef in p["efectos"]:
 				_m.fx.aplicar_efecto(ef, 1.0, "")
-			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
+			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": _m.mod.ecos.texto(p) if bool(p.get("carta", false)) else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
 			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()

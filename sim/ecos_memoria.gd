@@ -1,0 +1,71 @@
+class_name EcosMemoria
+extends RefCounted
+## Consecuencias con memoria (ronda 17, 22-dic-2026; dueño: «profunidzar en mecanicas»). Los ecos diferidos de las cartas («dif_…») salían
+## con el mismo texto cada vez que se repetían (la mitad de los ~200 ecos de un mandato repetía uno ya visto). Ahora la primera vez se lee
+## el texto de la carta; desde la segunda, una variante que lo recuerda («Otra vez…», «Ya es la 3.ª vez…») con una referencia a lo que
+## hiciste desde entonces: cuántas semanas pasaron, cuánto cambió tu aprobación y cuántas leyes del mismo tema aprobaste. Solo cambia el
+## texto del aviso: los efectos son los de siempre. Lee el registro de acciones (consecuencias, cierres de semana y votaciones) con el
+## índice compartido; no guarda estado. Plantillas en data/lineas_personajes.json › ecos (con su traducción).
+
+const _NADA := {}
+
+var _ref: WeakRef
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _plantillas() -> Dictionary:
+	return FichasPersonajes.lineas().get("ecos", _NADA)
+
+
+func texto(p: Dictionary) -> String:
+	## Texto del aviso de la consecuencia diferida `p` (un pendiente de carta que vence ahora), con memoria de las veces anteriores.
+	var _m: MotorTurno = _ref.get_ref()
+	var base := String(p.get("texto", ""))
+	var pl := _plantillas()
+	var origen := String(p["origen"])
+	if pl.is_empty() or base == "":
+		return base
+	var reg := _m.estado.registro_acciones
+	var ix := _m.mod.reg_idx.al_dia(reg)
+	var antes: Array = []  # posiciones de las consecuencias anteriores de la misma carta (en todo el registro: también otros gobiernos)
+	for k in ix.de("consecuencia"):
+		if String(reg[k]["detalle"].get("origen", "")) == origen:
+			antes.append(k)
+	var n := antes.size()
+	if n == 0:
+		return base
+	var carta: Dictionary = _m._cartas_por_id.get(origen, _NADA)
+	var titulo := String(carta.get("titulo", ""))
+	var h := Huella.fnv32("%d:%s:%d" % [_m.estado.semilla, origen, n])
+	var lista: Array = pl["racha"] if n >= int(pl.get("racha_desde", 4)) else pl["repetido"]
+	var mem := _memoria(reg, ix, int(antes[0]), int(antes[-1]), String(carta.get("categoria", "")), h, pl["memoria"])
+	return String(lista[(n + h) % lista.size()]).format({"titulo": titulo, "texto": base, "n": n + 1, "mem": mem})
+
+
+func _memoria(reg: Array, ix: IndiceRegistro, primera: int, ultima: int, cat: String, h: int, m: Dictionary) -> String:
+	## Una referencia a lo que pasó desde la primera vez (o la última): semanas, aprobación o leyes del mismo tema. Rota entre las que aplican.
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	var ops: Array[String] = []
+	var semanas := (e.dia_actual - int(reg[primera]["dia"])) / maxi(1, e.dias_por_turno)
+	if semanas > 0:
+		ops.append(String(m["hace_1" if semanas == 1 else "hace"]).format({"s": semanas}))
+	var cierres: Array = ix.de("cierre_turno")
+	var i := IndiceRegistro.desde_pos(cierres, primera)
+	if i < cierres.size():
+		var d := e.ind("aprobacion") - float(reg[cierres[i]]["detalle"].get("aprobacion", e.ind("aprobacion")))
+		if absf(d) >= 1.0:
+			ops.append(String(m[("sube" if d > 0.0 else "baja") + ("_1" if roundi(absf(d)) == 1 else "")]).format({"d": roundi(absf(d))}))
+	var leyes := 0
+	var vs: Array = ix.de("votacion")
+	for k in range(IndiceRegistro.desde_pos(vs, ultima), vs.size()):
+		var dv: Dictionary = reg[vs[k]]["detalle"]
+		if bool(dv.get("aprobada", false)) and String(_m._cartas_por_id.get(String(dv.get("carta", "")), _NADA).get("categoria", "")) == cat:
+			leyes += 1
+	if leyes > 0:
+		ops.append(String(m["leyes_1" if leyes == 1 else "leyes"]).format({"k": leyes}))
+	return String(m["siempre"]) if ops.is_empty() else ops[(h >> 4) % ops.size()]
+

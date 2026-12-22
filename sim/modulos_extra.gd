@@ -60,6 +60,10 @@ var giras: GirasRegionales  # giras regionales: apoyo local a cambio de semanas 
 var nemesis: RivalNemesis  # rival de oposición con nombre que crece con tus errores (16-dic-2026, r13)
 var facc: FaccionesPartido  # facciones de tu partido: lealtad, demandas, díscolos en el Congreso y quiebres (r16, 22-dic-2026)
 var bc: BancoCentral  # Banco Central autónomo: expectativas, tasa trimestral, presión, ancla fiscal y consejeros (r16, 22-dic-2026)
+var tabla: TablaCongreso  # tabla de la sala con cupo, comisiones que congelan o informan, indicaciones y urgencias (r17, 22-dic-2026)
+var glosas: GlosasPresupuesto  # glosas de la Ley de Presupuestos que piden las bancadas a cambio de votos (r17, 22-dic-2026)
+var ecos: EcosMemoria  # consecuencias diferidas de las cartas que recuerdan las veces anteriores (r17, 22-dic-2026)
+var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas sin decisiones en pantalla (r17, 22-dic-2026)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -121,6 +125,10 @@ func _init(p_motor: MotorTurno) -> void:
 	nemesis = RivalNemesis.new(p_motor)
 	facc = FaccionesPartido.new(p_motor)
 	bc = BancoCentral.new(p_motor)
+	tabla = TablaCongreso.new(p_motor)
+	glosas = GlosasPresupuesto.new(p_motor)
+	ecos = EcosMemoria.new(p_motor)
+	foco = FocoSemana.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -160,8 +168,10 @@ func amanecer_gobierno() -> void:
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	casos.amanecer()  # después de la profundidad: no abre un caso sobre quien ya tiene abierto su arco de escándalo
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	foco.amanecer()  # r17: el foco de la semana pasada no fue lo que más preocupa: descuido que el rival aprovecha
 	nemesis.amanecer()  # el rival con nombre lee la semana pasada (después de la sala de crisis, los choques y la gira)
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
+	tabla.amanecer()  # r17: presidencias de comisión del año, proyectos que llegan a comisión, congelados y recargos
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
@@ -246,6 +256,12 @@ func reproducir(ent: Dictionary) -> void:
 		facc.reproducir(ent)
 	elif String(ent["modulo"]) == BancoCentral.MODULO:
 		bc.reproducir(ent)
+	elif String(ent["modulo"]) == TablaCongreso.MODULO:
+		tabla.reproducir(ent)
+	elif String(ent["modulo"]) == GlosasPresupuesto.MODULO:
+		glosas.reproducir(ent)
+	elif String(ent["modulo"]) == FocoSemana.MODULO:
+		foco.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
