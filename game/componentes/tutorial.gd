@@ -37,7 +37,7 @@ signal cerrado
 
 static func abierto(capa: Node) -> bool:
 	## Hay un tutorial o la ayuda del primer día de gobierno en pantalla: la cola de eventos espera (#4, #71, #72).
-	return capa.get_children().any(func(c: Node) -> bool: return c is Tutorial and not c.is_queued_for_deletion())
+	return capa.get_children().any(func(c: Node) -> bool: return c is Tutorial and not c.is_queued_for_deletion() and not c.has_meta("_saliendo"))
 
 var pasos: Array = PASOS  # PASOS o PASOS_GOBIERNO
 var clave := "tutorial_visto"  # preferencia que lo marca como visto

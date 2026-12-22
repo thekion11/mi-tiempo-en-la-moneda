@@ -91,7 +91,7 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cuerpo)
 	_armar(cuerpo, cual, capa, motor, avisar, cambio)
-	Movimiento.aparecer(col)
+	TransicionVista.entrar(col, Vector2(0.0, TransicionVista.ALZA_HOJA))  # la hoja sube; al cerrarse baja (TransicionVista.vigilar)
 	PrimeraVez.panel(capa, "hoja_" + cual, Despacho.nombre_ministro(motor, "hacienda") if cual == "hacienda" else "")  # #81: ayuda de primera vez
 	return capa
 
@@ -136,7 +136,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	inf.disabled = not hay
 	inf.visible = motor.economia.informe_visible()  # una época anterior a 1960 no publica el informe (EscenarioEconomia)
 	inf.tooltip_text = "" if hay else Idioma.t("El primer informe trimestral llega a las %d semanas.") % sem_inf
-	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
+	inf.pressed.connect(func() -> void: capa.add_child(TransicionVista.vigilar_salida(informe(motor))))
 	accesos.add_child(inf)
 	c.add_child(accesos)
 	var hito := Hitos.texto(motor)  # #37: próximo hito del calendario (Cuenta Pública, Ley de Presupuestos, elecciones…)
@@ -185,6 +185,7 @@ static func informe(motor: MotorTurno) -> Control:
 	volver.name = "BotonVolverInforme"
 	volver.pressed.connect(capa.queue_free)
 	col.add_child(volver)
+	TransicionVista.entrar(col, Vector2(0.0, TransicionVista.ALZA_HOJA))
 	return capa
 
 

@@ -71,7 +71,7 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 		raiz.queue_free()
 		al_salir.call())
 	v.add_child(salir)
-	return raiz
+	return TransicionVista.subir(raiz)  # el velo se funde y la hoja sube
 
 
 static func _ver_avisos(raiz: Control, cerrar: Callable) -> void:
@@ -118,4 +118,5 @@ static func _capa_lectura(raiz: Control, lista: Control, cerrar: Callable, marca
 	atras.pressed.connect(volver)
 	capa.add_child(atras)
 	raiz.set_meta("atras", volver)
-	raiz.add_child(capa)
+	raiz.add_child(TransicionVista.vigilar_salida(capa))
+	TransicionVista.entrar(capa, Vector2(0.0, TransicionVista.ALZA_HOJA))

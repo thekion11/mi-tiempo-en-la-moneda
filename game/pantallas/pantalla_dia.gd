@@ -59,7 +59,7 @@ func _ready() -> void:
 	_capa = Control.new()
 	_capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_capa)
+	add_child(_capa); TransicionVista.vigilar(self, _capa, raiz)  # lo que se abra o cierre encima pasa con un fundido
 	_toast = Toast.new()
 	_capa.add_child(_toast)
 	if not reabrir:
@@ -243,14 +243,14 @@ func _delegar() -> void:
 	if motor.estado.mano.is_empty():
 		return
 	var n_reg := motor.estado.registro_acciones.size()
-	_capa.add_child(PanelDelegar.crear(motor, _sel, _region, func(r: Dictionary) -> void:
+	_capa.add_child(TransicionVista.subir(PanelDelegar.crear(motor, _sel, _region, func(r: Dictionary) -> void:
 		if not bool(r["ok"]):
 			_avisar(Razones.texto(r))
 			return
 		_leer_reposicion(n_reg)
 		_avisar(AvisoPersonaje.delegacion(_capa, r))  # §FB: quién, qué carta y cuántas delegaciones quedan; #68: el ministro asiente o niega
 		accion_hecha.emit()
-		_refrescar()))
+		_refrescar())))
 
 
 func _avisar(txt: String, destino: Callable = Callable()) -> void:
@@ -358,7 +358,7 @@ const ANCHO_COMITE := 1200.0  # el Comité lleva el mapa a un lado y la decisió
 
 
 func _abrir_panel(cual: String) -> void:
-	_panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
+	var antes := _panel_actual; _panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
 	_poner_nav(cual == "nacion", cual)
 	var reusar := CachePanel.reusar(self, cual)  # #236: si nada cambió, el mismo panel (al Mapa queda oculto y en pausa)
 	if not reusar:
@@ -367,9 +367,11 @@ func _abrir_panel(cual: String) -> void:
 	var horizontal := Disposicion.activa()
 	_mapa.get_parent().visible = cual == "mapa" or (cual == "gabinete" and not horizontal)  # el panel opaco tapa la vista: no se dibuja debajo (Gabinete deja ver la fila de botones; en horizontal también la cubre)
 	if cual == "mapa":
+		if antes != "mapa": TransicionVista.entrar(_mapa, Vector2.ZERO)  # el mapa se funde; mano y botones no se mueven
 		return
 	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
 	if reusar:
+		TransicionVista.panel(_zona_panel.get_child(-1), antes, cual)
 		return
 	var contenido: Control
 	match cual:
@@ -410,7 +412,7 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
-	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
+	TransicionVista.panel(m, antes, cual); PrimeraVez.panel(_capa, cual)  # entra desde el lado al que se navega; #81: ayuda de primera vez
 
 
 func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: Dictionary = {}) -> void:
