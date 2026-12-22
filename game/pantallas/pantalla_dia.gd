@@ -102,6 +102,7 @@ func _refrescar() -> void:
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
+	_r["capa"] = _capa  # lo que se abre encima: la variación de un chip tapado espera a que se vea
 	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"]))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
@@ -109,7 +110,7 @@ func _refrescar() -> void:
 	_fiscal_bajo = fiscal_bajo; Desbloqueos.anunciar(motor, _avisar)  # §DW: «Nuevo: …»
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
-		_r["baul_n"].text = str(motor.balas.usos_restantes())
+		CifraViva.contador(_r["baul_n"], motor.balas.usos_restantes(), _r["baul"])
 	CabeceraGobierno.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
 	_mapa.bastion = String(est.partido.get("region_bastion", ""))  # obras por tipo, propuestas, fiesta, nieve e incendios (§FB):
 	CapasMapa.aplicar(_mapa, motor, Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false))))

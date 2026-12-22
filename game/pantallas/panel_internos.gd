@@ -72,7 +72,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	# Errores
 	col.add_child(FilasUI.titulo("Errores de ejecución"))
 	var ver := FilasUI.col(4)
-	ver.add_child(Tema.etiqueta(Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(est.ind("riesgo_ejecucion")), absi(roundi(float(cfg["reducir_errores"]["delta_riesgo"])))], 12, Tema.TEXTO))
+	var baja := absi(roundi(float(cfg["reducir_errores"]["delta_riesgo"])))
+	var riesgo := Tema.etiqueta("", 12, Tema.TEXTO)  # el panel se rehace tras cada acción: la cifra cuenta desde la que se veía antes
+	CifraViva.rehecha(riesgo, motor, "riesgo", est.ind("riesgo_ejecucion"), func(x: float) -> String: return Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(x), baja], "riesgo_ejecucion")
+	ver.add_child(riesgo)
 	ver.add_child(_boton(Idioma.t("Reducir errores · %d mov.") % int(cfg["reducir_errores"]["costo"]), Tema.ROJO, func() -> void: ejecutar.call(motor.reducir_errores(), Idioma.t("Riesgo de ejecución reducido."))))
 	col.add_child(FilasUI.tarjeta(ver))
 	# Obras

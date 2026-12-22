@@ -30,7 +30,7 @@ static func resumen(informe: Dictionary) -> Control:
 	return caja
 
 
-static func corredor(informe: Dictionary) -> Control:
+static func corredor(informe: Dictionary, animar: bool = false) -> Control:
 	## Corredor de la tasa: la trayectoria central por trimestre y la banda que se abre con el tiempo.
 	var caja := InformeEconomico._tarjeta()
 	caja.name = "CorredorTasa"
@@ -65,15 +65,22 @@ static func corredor(informe: Dictionary) -> Control:
 			centro.append(Vector2(x, y.call(float(pts[i]["centro"]))))
 			if (i + 1) % 4 == 0:  # una marca por año
 				g.draw_line(Vector2(x, 0), Vector2(x, h), Color(Tema.TEXTO_SUAVE, 0.2), 1.0)
+		var t := float(g.get_meta("avance", 1.0))  # el corredor se abre desde hoy hacia adelante
+		arriba = CifraViva.recorte(arriba, t)
+		abajo = CifraViva.recorte(abajo, t)
+		centro = CifraViva.recorte(centro, t)
 		var banda := arriba.duplicate()
 		for i in range(abajo.size() - 1, 0, -1):
 			banda.append(abajo[i])
-		g.draw_colored_polygon(banda, Color(Tema.ORO, 0.2))
-		g.draw_polyline(centro, Tema.ORO, 2.5, true)
+		if t > 0.01:
+			g.draw_colored_polygon(banda, Color(Tema.ORO, 0.2))
+			g.draw_polyline(centro, Tema.ORO, 2.5, true)
 		g.draw_circle(centro[0], 3.5, Tema.ORO)
 		for marca in [lo + 0.25, hi - 0.25]:
 			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), Idioma.t(InformeEconomico._num(marca, 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
 	v.add_child(g)
+	if animar:
+		CifraViva.trazar(g)
 	var fin: Dictionary = pts.back()
 	v.add_child(Tema.etiqueta(Idioma.t("Hoy %s %% · en dos años %s %% (entre %s y %s)") % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
 	return caja
@@ -126,7 +133,7 @@ static func escenarios(informe: Dictionary) -> Control:
 	return caja
 
 
-static func sectores(s: Dictionary) -> Control:
+static func sectores(s: Dictionary, animar: bool = false) -> Control:
 	## #178: desglose de referencia bajo la fila de exportaciones (participación por sector, rotulada como ilustrativa, con su fuente).
 	var v := VBoxContainer.new()
 	v.name = "ExportacionesSector"
@@ -146,7 +153,9 @@ static func sectores(s: Dictionary) -> Control:
 		barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		barra.draw.connect(func() -> void:
 			barra.draw_rect(Rect2(Vector2.ZERO, barra.size), Color(Tema.TEXTO_SUAVE, 0.15))
-			barra.draw_rect(Rect2(Vector2.ZERO, Vector2(barra.size.x * clampf(pct / 100.0, 0.0, 1.0), barra.size.y)), Color(Tema.ORO, 0.8)))
+			barra.draw_rect(Rect2(Vector2.ZERO, Vector2(barra.size.x * clampf(pct / 100.0, 0.0, 1.0) * float(barra.get_meta("avance", 1.0)), barra.size.y)), Color(Tema.ORO, 0.8)))
+		if animar:
+			CifraViva.trazar(barra, Movimiento.ENFASIS)
 		h.add_child(barra)
 		var l := Tema.etiqueta_corta("%s %%" % InformeEconomico._num(pct, 1), 10, Tema.TEXTO_SUAVE, false, 600)
 		l.custom_minimum_size = Vector2(46, 0)

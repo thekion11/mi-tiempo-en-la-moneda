@@ -10,7 +10,6 @@ var puntos: Array[Dictionary] = []  # {etapa, turno, aprobacion, anio}
 var elecciones: Array = []  # [índice del punto, texto]: la presidencial (y las de mitad de mandato cuando las haya)
 var hitos_turnos: Array = []  # [etapa, turno] de cada hito
 var umbral := 50.0
-var _avance := 1.0
 
 
 static func crear(motor: MotorTurno) -> GraficoMandato:
@@ -38,12 +37,8 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 
 
 func _ready() -> void:
-	if Movimiento.activo() and puntos.size() > 1:
-		_avance = 0.0
-		var tw := create_tween()
-		tw.tween_method(func(x: float) -> void:
-			_avance = x
-			queue_redraw(), 0.0, 1.0, 1.4).set_delay(0.3).set_trans(Tween.TRANS_SINE)
+	if puntos.size() > 1:
+		CifraViva.trazar(self, 1.2)  # parte al verse: el gráfico va más abajo en la pantalla de fin
 
 
 func _y(v: float, r: Rect2) -> float:
@@ -81,17 +76,21 @@ func _draw() -> void:
 		var xe := r.position.x + paso * float(el[0])
 		draw_line(Vector2(xe, r.position.y), Vector2(xe, r.end.y), Color(Tema.ORO, 0.55), 1.0)
 		draw_circle(Vector2(xe, r.end.y), 3.0, Tema.ORO)
-	var hasta := maxi(1, int(ceil(_avance * float(n - 1))))
-	for i in range(hasta):
+	var avance := float(get_meta("avance", 1.0)) * float(n - 1)
+	var hasta := mini(int(avance), n - 1)
+	var punta := Vector2(r.position.x + paso * float(hasta), _y(float(puntos[hasta]["aprobacion"]), r))
+	for i in range(mini(hasta + 1, n - 1)):  # el último tramo llega solo hasta el avance: la punta corre suave, no de semana en semana
 		var a := Vector2(r.position.x + paso * float(i), _y(float(puntos[i]["aprobacion"]), r))
 		var b := Vector2(r.position.x + paso * float(i + 1), _y(float(puntos[i + 1]["aprobacion"]), r))
+		if i == hasta:
+			b = a.lerp(b, avance - float(hasta))
+			punta = b
 		draw_line(a, b, Tema.color_aprobacion(float(puntos[i + 1]["aprobacion"])), 2.5, true)
 	for i in range(hasta + 1):
 		var p: Dictionary = puntos[i]
 		if p["etapa"] == "gobierno" and hitos_turnos.has(int(p["turno"])):  # hito de tu mandato en esa semana
 			draw_circle(Vector2(r.position.x + paso * float(i), _y(float(p["aprobacion"]), r)), 4.0, Tema.ORO)
-	var ult: Dictionary = puntos[hasta]
-	draw_circle(Vector2(r.position.x + paso * float(hasta), _y(float(ult["aprobacion"]), r)), 3.5, Tema.CREMA)
+	draw_circle(punta, 3.5, Tema.CREMA)
 
 
 func _anios(f: Font, r: Rect2, paso: float) -> void:

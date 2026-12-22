@@ -102,5 +102,6 @@ func _fila(f: Dictionary) -> Control:
 	num.name = "Delta"
 	num.custom_minimum_size.x = 60.0
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	Movimiento.contar(num, absf(d), func(x: float) -> String: return ("+" if d >= 0.0 else "−") + Tema.dec(x), 0.0, 0.45)  # crece junto con el tramo
 	h.add_child(num)
 	return h
