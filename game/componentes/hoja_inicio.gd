@@ -17,6 +17,17 @@ static func sugerido(esc: Variant) -> String:
 	return "gobierno" if InicioEscenario.es_gobierno(esc) else "campana"
 
 
+static func con_memoria(esc: Variant) -> bool:
+	## true si el escenario trae hechos de memoria (EscenarioEventos `memoria`: derechos humanos, matanzas) o se mide por legitimidad
+	## (el régimen militar): la hoja avisa antes de jugar.
+	if not Escenario.hay(esc):
+		return false
+	if EscenarioLegitimidad.hay(esc):
+		return true
+	var evs: Variant = (esc as Dictionary).get("eventos", [])
+	return evs is Array and (evs as Array).any(func(ev: Variant) -> bool: return ev is Dictionary and bool(ev.get("memoria", false)))
+
+
 static func con_inicio(esc: Dictionary, inicio: String) -> Dictionary:
 	## Copia del escenario que empieza donde eligió el jugador. Si eligió lo sugerido, la copia es idéntica al escenario; si eligió la
 	## campaña en un escenario de gobierno, se va también la bancada propia (solo sirve al empezar en el gobierno).
@@ -97,6 +108,11 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: D
 	sc.add_child(c)
 	c.add_child(Tema.etiqueta("¿Desde dónde quieres jugar?", 20, Tema.TEXTO, true))
 	c.add_child(Tema.etiqueta(Idioma.t(str(esc.get("titulo", ""))), 14, Tema.ORO, true))
+	if con_memoria(esc):  # R1-dictadura: aviso de contexto antes de jugar 1973-1990 y los gobiernos con matanzas
+		var av := Tema.etiqueta("Incluye hechos de violaciones de derechos humanos, contados como memoria y con fuente.", 12, Tema.CREMA)
+		av.name = "AvisoContexto"
+		av.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		c.add_child(av)
 	_modos(c, capa, esc, modos, al_elegir)
 	var sug := sugerido(esc)
 	var primero: Button = null

@@ -697,7 +697,18 @@
    },
    "mandato_anios": {
     "evt_mitad_mandato_a3": 4
-   }
+   },
+   "con_congreso": [
+    "evt_presupuesto_a1",
+    "evt_presupuesto_a2",
+    "evt_presupuesto_a3",
+    "evt_presupuesto_a4",
+    "evt_vota_presupuesto_a1",
+    "evt_vota_presupuesto_a2",
+    "evt_vota_presupuesto_a3",
+    "evt_vota_presupuesto_a4",
+    "evt_elecciones_a4"
+   ]
   },
   "cartas": {
    "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales.",
@@ -9207,6 +9218,84 @@
      }
     }
    ]
+  },
+  "legitimidad": {
+   "nota": "Copia de tools/epocas_legitimidad.json (ver su nota): legitimidad en vez de aprobación por tipo de régimen (sim/epoca_legitimidad.gd). Generado por tools/importar_epocas.py.",
+   "por_regimen": {
+    "regimen_militar": {
+     "rotulo": "legitimidad",
+     "deriva_semanal": 1.5,
+     "texto_deriva": "Aislamiento internacional del régimen",
+     "fuente_deriva": "Naciones Unidas, Asamblea General: Resolución 3219 (XXIX), Protección de los derechos humanos en Chile (6-nov-1974; 90 votos a favor, 8 en contra y 26 abstenciones)",
+     "epilogo": "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales.",
+     "presiones": [
+      {
+       "id": "comite_pro_paz",
+       "desde": "1973-10-06",
+       "hasta": "1975-12-31",
+       "semanal": 0.27,
+       "texto": "El Comité Pro Paz defiende a los perseguidos",
+       "fuente": "Memoria Chilena (Biblioteca Nacional): La Vicaría de la Solidaridad (1973-1992)"
+      },
+      {
+       "id": "onu",
+       "desde": "1974-11-06",
+       "hasta": "1990-03-11",
+       "semanal": 0.36,
+       "texto": "Condena de la Asamblea General de la ONU",
+       "fuente": "Naciones Unidas, Asamblea General: Resolución 3219 (XXIX), Protección de los derechos humanos en Chile (6-nov-1974; 90 votos a favor, 8 en contra y 26 abstenciones)"
+      },
+      {
+       "id": "recesion_1975",
+       "desde": "1975-04-14",
+       "hasta": "1976-06-30",
+       "semanal": 1.08,
+       "texto": "Recesión de 1975: el PIB se hunde",
+       "fuente": "Banco Mundial (Indicadores del Desarrollo Mundial): Crecimiento del PIB, % anual, Chile (NY.GDP.MKTP.KD.ZG)"
+      },
+      {
+       "id": "vicaria",
+       "desde": "1976-01-01",
+       "hasta": "1990-03-11",
+       "semanal": 0.27,
+       "texto": "La Vicaría de la Solidaridad documenta y denuncia",
+       "fuente": "Memoria Chilena (Biblioteca Nacional): La Vicaría de la Solidaridad (1973-1992)"
+      },
+      {
+       "id": "embargo_eeuu",
+       "desde": "1976-06-30",
+       "hasta": "1990-03-11",
+       "semanal": 0.18,
+       "texto": "Embargo de armas de Estados Unidos",
+       "fuente": "Congreso de Estados Unidos: Public Law 94-329, International Security Assistance and Arms Export Control Act of 1976, sección 406: Chile (30-jun-1976)"
+      },
+      {
+       "id": "crisis_1982",
+       "desde": "1982-01-01",
+       "hasta": "1984-06-30",
+       "semanal": 1.26,
+       "texto": "Crisis de la deuda de 1982",
+       "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982"
+      },
+      {
+       "id": "protestas",
+       "desde": "1983-05-11",
+       "hasta": "1986-12-31",
+       "semanal": 0.9,
+       "texto": "Protestas nacionales contra el régimen",
+       "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982"
+      },
+      {
+       "id": "campana_no",
+       "desde": "1988-09-05",
+       "hasta": "1988-10-01",
+       "semanal": 1.44,
+       "texto": "La franja del No en la televisión",
+       "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+      }
+     ]
+    }
+   }
   }
  },
  "epocas": [

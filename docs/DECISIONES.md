@@ -1662,3 +1662,16 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - **A17, habilidades y tecnologías:** los nodos de habilidad duplican su efecto (3-5 % → 6-10 % del desgaste o la recuperación semanal; tope 30 %, antes 15 %), con sus textos en español e inglés. Las tecnologías terminadas triplican su efecto inmediato y el titular de la investigación da +0,6 de aprobación (antes +0,3). Los bots no compran habilidades ni investigan: las huellas de oro no cambian.
 - **Medido y dejado:** A4 (la aprobación de los bots termina en 31-80 según el estilo, ya escalonada tras la ronda 3), F22 (letra de 10 px: con «Tamaño de letra» en Ajustes sube hasta ×1,5).
 - Partida de muestra regenerada.
+
+## R1-dictadura (22-dic-2026)
+
+**Origen:** evaluación de escenarios y épocas (ronda 1): el régimen militar era la época más fácil de «ganar» y daba «Mejor que el original» jugando como el jefe de la Junta. Dueño: «medir la dictadura por legitimidad, sin convertir a las víctimas en puntos». Detalle en `docs/EPOCAS.md` › «Legitimidad» y `docs/ESCENARIOS.md` › «Legitimidad».
+
+- **Legitimidad en vez de aprobación**: campo nuevo y autocontenido `legitimidad` del escenario (rótulo, deriva semanal, presiones fechadas con fuente y epílogo), validado en GDScript y Python, sin números en `sim/` (las cifras viven en `tools/epocas_legitimidad.json`, que se copia a `data/epocas/indice.json`). Lo llevan los cinco gobiernos de `regimen.tipo = regimen_militar` (1973-1990 y el plebiscito de 1988).
+- **La represión no son puntos**: las presiones son hechos políticos documentados (ONU, embargo de Estados Unidos, Comité Pro Paz y Vicaría, recesiones de 1975 y 1982, protestas desde 1983, franja del No). Los hechos de derechos humanos siguen como avisos de memoria sin puntos.
+- **Medición** (bot experto, 208 semanas, semillas 13, 7 y 3): régimen militar de 84,5 a 79,3 de media al final; al azar, de 56,8 a 40,3 (rango de las demás épocas). Cifras ilustrativas.
+- **Sin celebración**: logros de escenario con `celebra` (en `data/escenarios/logros.json`, fuera de la huella) no se dan con `legitimidad`; final sobrio con «Lo que vino después» (plebiscito, transición, Rettig y Valech) en lugar del epílogo y la sucesión.
+- **Anacronismos**: marca `con_congreso` en `tools/epocas_eventos_genericos.json` para la Ley de Presupuestos y la elección presidencial del año 4; las épocas sin Congreso los quitan.
+- **Aviso de contexto** en la hoja de inicio de los gobiernos con avisos de memoria y **hoja de memoria** propia (sin hora, fecha real, fuente a la vista, botón «Recordar»).
+- Sin cambios en `data/` de la huella: las partidas normales y el oro no cambian. Jaime Guzmán y Sergio Onofre Jarpa siguen como figuras jugables; las protestas de 1957 y las huelgas reprimidas siguen como decisiones (decisiones del dueño).
+

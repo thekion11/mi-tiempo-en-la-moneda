@@ -24,7 +24,7 @@ static func resultado(motor: MotorTurno) -> String:
 		partes.append((Idioma.t("Le ganaste la elección a %s.") if gano else Idioma.t("Perdiste la elección frente a %s, como en la historia real.")) % TextosEpoca.nombre(Escenario._s(rv.get("nombre"))))  # el rival va dentro de la frase: un nombre o «la candidatura que ganó la elección real»
 	match e.etapa:
 		"fin_mandato":
-			partes.append(Idioma.t("Terminaste el mandato con %s %% de aprobación.") % Tema.dec(float(r.get("aprobacion", e.ind("aprobacion")))))
+			partes.append((Idioma.t("Terminaste el periodo con %s %% de legitimidad.") if EscenarioLegitimidad.hay(esc) else Idioma.t("Terminaste el mandato con %s %% de aprobación.")) % Tema.dec(float(r.get("aprobacion", e.ind("aprobacion")))))
 		"crisis":
 			partes.append(Idioma.t("Tu gobierno cayó en la semana %d.") % e.turno_actual)
 		"derrota_electoral":

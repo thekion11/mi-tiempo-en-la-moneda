@@ -12216,6 +12216,79 @@ msgstr "- Calendar of the era: the term starts on %s"
 msgid "Lo que pasó: %s"
 msgstr "What really happened: %s"
 
+# R1-dictadura (22-dic-2026): legitimidad, hoja de memoria y aviso de contexto
+msgid "Legitimidad"
+msgstr "Legitimacy"
+
+msgid "Legit."
+msgstr "Legit."
+
+msgid "legitimidad"
+msgstr "legitimacy"
+
+msgid "Tu legitimidad cayó a %s y el gobierno no resistió la presión en la semana %d."
+msgstr "Your legitimacy fell to %s and the government could not withstand the pressure in week %d."
+
+msgid "Terminaste el periodo con %s de legitimidad. Este gobierno no salió de una elección: se mide por cuánto resistió la presión, no por votos."
+msgstr "You ended the period with %s legitimacy. This government did not come from an election: it is measured by how much pressure it withstood, not by votes."
+
+msgid "Lo que vino después"
+msgstr "What came next"
+
+msgid "Tu legitimidad, semana a semana"
+msgstr "Your legitimacy, week by week"
+
+msgid "Terminaste el periodo con %s %% de legitimidad."
+msgstr "You ended the period with %s %% legitimacy."
+
+msgid "- Se mide por legitimidad, no por aprobación: %d presiones con fecha y fuente"
+msgstr "- Measured by legitimacy, not approval: %d pressures with date and source"
+
+msgid "Incluye hechos de violaciones de derechos humanos, contados como memoria y con fuente."
+msgstr "Includes events of human rights violations, told as remembrance and with sources."
+
+msgid "MEMORIA"
+msgstr "REMEMBRANCE"
+
+msgid "Recordar"
+msgstr "Remember"
+
+msgid "Lee el aviso y toca «Recordar» para seguir."
+msgstr "Read the notice and tap “Remember” to continue."
+
+msgid "Un aviso de memoria no se decide ni da puntos."
+msgstr "A remembrance notice is not a decision and gives no points."
+
+msgid "Aislamiento internacional del régimen"
+msgstr "International isolation of the regime"
+
+msgid "El Comité Pro Paz defiende a los perseguidos"
+msgstr "The Pro Peace Committee defends the persecuted"
+
+msgid "Condena de la Asamblea General de la ONU"
+msgstr "Condemnation by the UN General Assembly"
+
+msgid "Recesión de 1975: el PIB se hunde"
+msgstr "1975 recession: GDP collapses"
+
+msgid "La Vicaría de la Solidaridad documenta y denuncia"
+msgstr "The Vicariate of Solidarity documents and denounces"
+
+msgid "Embargo de armas de Estados Unidos"
+msgstr "United States arms embargo"
+
+msgid "Crisis de la deuda de 1982"
+msgstr "1982 debt crisis"
+
+msgid "Protestas nacionales contra el régimen"
+msgstr "National protests against the regime"
+
+msgid "La franja del No en la televisión"
+msgstr "The No campaign's television slot"
+
+msgid "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales."
+msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory, Universidad Diego Portales."
+
 msgid "Todas las épocas"
 msgstr "All eras"
 

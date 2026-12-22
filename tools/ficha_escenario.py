@@ -138,6 +138,9 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Indicadores económicos de la época: {len(eco['indicadores'])}")
     if eco.get("informe") is False:
         lineas.append("- Sin informe económico trimestral")
+    leg = e.get("legitimidad") if isinstance(e.get("legitimidad"), dict) else {}  # R1-dictadura (sim/escenario_legitimidad.gd)
+    if leg:
+        lineas.append(f"- Se mide por legitimidad, no por aprobación: {len(leg.get('presiones', []))} presiones con fecha y fuente")
     lineas.append(f"- Tamaño: {_kb(bytes_texto(e))}")
     lineas.append("")
     lineas.append(COMO_JUGAR)

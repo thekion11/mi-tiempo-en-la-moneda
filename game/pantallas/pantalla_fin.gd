@@ -87,7 +87,9 @@ func _ready() -> void:
 	add_child(col)
 	var titulos := {"fin_mandato": tr("Fin del mandato"), "crisis": tr("Caída del gobierno"), "derrota_electoral": tr("Derrota electoral")}
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
-	var epi := motor.mandato.epilogo()
+	var sobrio := FinLegitimidad.aplica(motor)  # R1-dictadura: escenario medido por legitimidad, final sin celebración ni epílogo del juego
+	RotuloIndicador.fijar(est.partido.get("escenario"))
+	var epi := {"id": "", "titulo": "", "texto": ""} if sobrio else motor.mandato.epilogo()
 	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
 	Estadisticas.al_terminar(motor, nuevos, self)  # contador anónimo (y envío solo con permiso y URL configurada)
@@ -111,8 +113,10 @@ func _ready() -> void:
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else tr("los 4 años"), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
+	if sobrio and FinLegitimidad.detalle(motor) != "":
+		detalle = FinLegitimidad.detalle(motor)
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
-	if motor.mandato.sucesion() != "":
+	if motor.mandato.sucesion() != "" and not sobrio:  # R1-dictadura: «tu candidato ganó, el proyecto continúa» no corre para la Junta
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
@@ -141,7 +145,7 @@ func _ready() -> void:
 	else:
 		lista.add_child(bo)
 	lista.add_child(_compartir())  # ideas 8 y 11 del dueño: resultado del desafío de la semana e imagen para compartir
-	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
+	var relato := FinLegitimidad.seccion(motor) if sobrio else SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
 	if relato != null:
 		lista.add_child(relato)
 	lista.add_child(SeccionDesenlace.logros(motor, nuevos))
@@ -181,7 +185,7 @@ func _ready() -> void:
 			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
-	lista.add_child(FilasUI.titulo("Tu aprobación, semana a semana"))
+	lista.add_child(FilasUI.titulo(tr("Tu legitimidad, semana a semana") if sobrio else tr("Tu aprobación, semana a semana")))
 	lista.add_child(GraficoMandato.crear(motor))
 	lista.add_child(Tema.etiqueta("Línea dorada: umbral de la elección. Puntos dorados: hitos de tu mandato.", 10, Tema.TEXTO_SUAVE))
 	var hitos := motor.mandato.hitos()

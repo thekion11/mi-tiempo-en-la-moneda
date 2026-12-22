@@ -87,6 +87,9 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Indicadores económicos de la época: %d") % (eco["indicadores"] as Dictionary).size())
 	if eco is Dictionary and eco.get("informe") == false:
 		l.append(_t("- Sin informe económico trimestral"))
+	var leg := EscenarioLegitimidad.de(esc)  # R1-dictadura: se mide por legitimidad, con presiones documentadas
+	if not leg.is_empty():
+		l.append(_t("- Se mide por legitimidad, no por aprobación: %d presiones con fecha y fuente") % (leg.get("presiones", []) as Array).size())
 	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
 	l.append("")
 	l.append(_t(COMO_JUGAR))

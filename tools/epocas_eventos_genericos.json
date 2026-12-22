@@ -1,5 +1,5 @@
 {
- "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años.",
+ "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años. «con_congreso» (R1-dictadura, 22-dic-2026): el evento supone un Congreso en funciones (debate y votación de la Ley de Presupuestos, elección presidencial al final del mandato); Epoca.a_escenario lo quita, y no lo mueve, en los gobiernos sin Congreso (la Colonia, las juntas, el régimen militar).",
  "anio_desconocido": 1990,
  "eventos": {
   "evt_senado_energia_d36": {
@@ -44,7 +44,8 @@
    "fecha_fija": {
     "dia": "09-30",
     "vez": 1
-   }
+   },
+   "con_congreso": true
   },
   "evt_cuenta_publica_a2": {
    "desde": 2017,
@@ -64,7 +65,8 @@
    "fecha_fija": {
     "dia": "09-30",
     "vez": 2
-   }
+   },
+   "con_congreso": true
   },
   "evt_cuenta_publica_a3": {
    "desde": 2017,
@@ -84,7 +86,8 @@
    "fecha_fija": {
     "dia": "09-30",
     "vez": 3
-   }
+   },
+   "con_congreso": true
   },
   "evt_presupuesto_a4": {
    "desde": 1833,
@@ -92,7 +95,8 @@
    "fecha_fija": {
     "dia": "09-30",
     "vez": 4
-   }
+   },
+   "con_congreso": true
   },
   "evt_cuenta_publica_a4": {
    "desde": 2017,
@@ -200,7 +204,8 @@
    "fecha_fija": {
     "dia": "11-27",
     "vez": 1
-   }
+   },
+   "con_congreso": true
   },
   "evt_vota_presupuesto_a2": {
    "desde": 1833,
@@ -208,7 +213,8 @@
    "fecha_fija": {
     "dia": "11-27",
     "vez": 2
-   }
+   },
+   "con_congreso": true
   },
   "evt_vota_presupuesto_a3": {
    "desde": 1833,
@@ -216,7 +222,8 @@
    "fecha_fija": {
     "dia": "11-27",
     "vez": 3
-   }
+   },
+   "con_congreso": true
   },
   "evt_vota_presupuesto_a4": {
    "desde": 1833,
@@ -224,7 +231,8 @@
    "fecha_fija": {
     "dia": "11-27",
     "vez": 4
-   }
+   },
+   "con_congreso": true
   },
   "evt_encuesta_camp": {
    "desde": 1958,
@@ -348,7 +356,8 @@
   },
   "evt_elecciones_a4": {
    "desde": 1833,
-   "razon": "Elección presidencial al final del mandato: República."
+   "razon": "Elección presidencial al final del mandato: República.",
+   "con_congreso": true
   },
   "evt_comision_hacienda": {
    "desde": 1925,

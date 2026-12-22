@@ -50,6 +50,7 @@ var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15
 var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -101,12 +102,14 @@ func _init(p_motor: MotorTurno) -> void:
 	bancadas = Bancadas.new(p_motor)
 	tension = CoalicionTension.new(p_motor)
 	plebiscito = MotorPlebiscito.new(p_motor)
+	legitimidad = EscenarioLegitimidad.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
 
 func amanecer_gobierno() -> void:
 	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
+	legitimidad.amanecer()  # presiones de la semana sobre la legitimidad (solo escenarios que la traen; antes de la sintonía y los logros)
 	sintonia.amanecer()
 	logros.amanecer()
 	consultas.amanecer()

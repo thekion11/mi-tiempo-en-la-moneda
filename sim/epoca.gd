@@ -122,10 +122,14 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		fuera = ff[1]
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
-	if not con_congreso:  # sin Congreso: fuera las acusaciones y las votaciones de la oposición en el Congreso (sin repetir ni mover)
-		for id in EscenarioCamaras.eventos_con_congreso(datos):
-			if not fuera.has(id) and not (esc.get("mover_eventos", {}) as Dictionary).has(id):
-				fuera.append(id)
+	if not con_congreso:  # sin Congreso: fuera las acusaciones, las votaciones de la oposición y los que la clasificación marca «con_congreso»
+		var mv: Dictionary = esc.get("mover_eventos", {})  # (presupuesto y elección presidencial, R1-dictadura): sin repetir y sin moverlos
+		for id in EscenarioCamaras.eventos_con_congreso(datos) + Array((cfg.get("eventos_genericos", {}) as Dictionary).get("con_congreso", [])):
+			mv.erase(String(id))
+			if not fuera.has(String(id)):
+				fuera.append(String(id))
+		if esc.has("mover_eventos") and mv.is_empty():
+			esc.erase("mover_eventos")
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
 	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera)
@@ -145,6 +149,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var eco := EpocaEconomia.campo(datos, epoca, g, cfg, r, int(inicio.left(4)))  # economía de la época (sim/epoca_economia.gd)
 	if not eco.is_empty():
 		esc[EscenarioEconomia.CAMPO] = eco
+	var leg := EpocaLegitimidad.campo(datos, epoca, g, cfg, r)  # régimen sin elecciones: legitimidad en vez de aprobación (sim/epoca_legitimidad.gd)
+	if not leg.is_empty():
+		esc[EscenarioLegitimidad.CAMPO] = leg
 	return esc
 
 
