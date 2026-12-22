@@ -45,7 +45,8 @@
    "gobernante": {
     "nombre": "Pedro de Valdivia",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "conquistadores_1541"
    },
    "bandos": [
     {
@@ -591,7 +592,8 @@
    "gobernante": {
     "nombre": "García Hurtado de Mendoza",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "hueste_1557"
    },
    "bandos": [
     {
@@ -1065,7 +1067,8 @@
    "gobernante": {
     "nombre": "Martín García Óñez de Loyola",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1592"
    },
    "bandos": [
     {
@@ -1498,7 +1501,8 @@
    "gobernante": {
     "nombre": "Alonso de Ribera",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1601"
    },
    "bandos": [
     {
@@ -1943,7 +1947,8 @@
    "gobernante": {
     "nombre": "Francisco López de Zúñiga, marqués de Baides",
     "cargo": "Gobernador, capitán general y presidente de la Real Audiencia",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1639"
    },
    "bandos": [
     {
@@ -2398,7 +2403,8 @@
    "gobernante": {
     "nombre": "José Antonio Manso de Velasco",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "borbonicos_1737"
    },
    "bandos": [
     {
@@ -2849,7 +2855,8 @@
    "gobernante": {
     "nombre": "Antonio de Guill y Gonzaga",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "borbonicos_1762"
    },
    "bandos": [
     {
@@ -3289,7 +3296,8 @@
    "gobernante": {
     "nombre": "Agustín de Jáuregui y Aldecoa",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "borbonicos_1773"
    },
    "bandos": [
     {
@@ -3669,7 +3677,8 @@
    "gobernante": {
     "nombre": "Ambrosio O'Higgins, marqués de Osorno",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "borbonicos_1788"
    },
    "bandos": [
     {
@@ -4089,7 +4098,8 @@
    "gobernante": {
     "nombre": "Francisco Antonio García Carrasco",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "militares_1808"
    },
    "bandos": [
     {

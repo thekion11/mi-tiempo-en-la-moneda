@@ -28,6 +28,8 @@ func _tarjetas() -> void:
 	for h in _col.get_children():
 		h.queue_free()
 	_col.add_child(Tema.etiqueta("¿Cómo entras a la política?", 22, Tema.TEXTO, true))
+	if _jugar_como():
+		return
 	var ops: Dictionary = datos["leyes"]["afiliacion"]["opciones"]
 	var fila: BoxContainer = _col
 	if Disposicion.activa():  # escritorio ancho: las tres opciones lado a lado
@@ -48,6 +50,25 @@ func _tarjetas() -> void:
 		fila.add_child(b)
 	_col.add_child(_boton_escenarios())
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _jugar_como() -> bool:
+	## §FD, «Jugar como» (EscenarioModos.jugador): entras al partido del gobernante de la época; la única tarjeta es ese partido. true si la hay.
+	var pid := Escenario._s(EscenarioModos.jugador(FlujoEscenarios.elegido).get("partido"))
+	for p in datos.get("coalicion", []):
+		if pid != "" and String(p["id"]) == pid:
+			var nom := Escenario._s(EscenarioModos.jugador(FlujoEscenarios.elegido).get("nombre"))
+			var b := Tema.boton("%s\n%s · %s" % [Idioma.t("Juegas como %s") % nom if nom != "" else Idioma.t("Juegas como el gobernante de la época"), p["sigla"], Idioma.t(String(p["nombre"]))], Tema.PANEL, Tema.TEXTO, 14, 104)
+			b.name = "JugarComo"
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			Tema.estilo_tarjeta(b)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(paso_personaje.bind("existente", p))
+			_col.add_child(b)
+			_col.add_child(_boton_escenarios())
+			Movimiento.escalonar(_col, 0.05, 0.07)
+			return true
+	return false
 
 
 func _boton_escenarios() -> Button:
@@ -127,7 +148,10 @@ func _lista_partidos() -> void:
 	lista.add_theme_constant_override("separation", 8)
 	sc.add_child(lista)
 	_col.add_child(sc)
+	var rival := Escenario._s(EscenarioModos.rival(FlujoEscenarios.elegido).get("partido"))  # §FD: el partido del presidente real es el de tu rival
 	for p in datos["coalicion"]:
+		if String(p["id"]) == rival:
+			continue
 		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], Idioma.t(String(p["nombre"])), Idioma.t(String(p["alias_bloque"]))], Tema.PANEL, Tema.TEXTO, 13, 60)
 		Tema.estilo_tarjeta(b)
 		if str(p.get("color", "")).begins_with("#") and Color.html_is_valid(str(p["color"])):  # §FD: el color que le dio el escenario

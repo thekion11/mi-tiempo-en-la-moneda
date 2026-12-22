@@ -40,6 +40,7 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 	l.append(_t("- Tipo: %s") % _t(tipo))
 	var gobierno := InicioEscenario.es_gobierno(esc)
 	l.append(_t("- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)") if gobierno else _t("- Empieza: en la campaña (se puede elegir el gobierno)"))
+	l.append_array(_modos(esc, orig, cambiar, agregar))
 	l.append(_t("- Partidos: %d") % (orig.size() - quitar.size() + agregar.size()))
 	if not cambiar.is_empty():
 		var items: Array[String] = []
@@ -77,6 +78,28 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 	l.append("")
 	l.append(_t(COMO_JUGAR))
 	return "\n".join(l) + "\n"
+
+
+static func _modos(esc: Dictionary, orig: Dictionary, cambiar: Dictionary, agregar: Array) -> Array[String]:
+	## Modos de época (EscenarioModos): a quién encarnas, a quién enfrentas y lo que vino después en la historia real.
+	var out: Array[String] = []
+	var j := EscenarioModos.jugador(esc)
+	if not j.is_empty():
+		var nom := str(j.get("nombre", ""))
+		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("el gobernante de la época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
+	var rv := EscenarioModos.rival(esc)
+	if not rv.is_empty():
+		out.append(_t("- Rival: %s (%s)") % [str(rv["nombre"]), _partido(str(rv["partido"]), orig, cambiar, agregar)] if rv.has("partido") else _t("- Rival: %s") % str(rv["nombre"]))
+	if EscenarioModos.historia(esc) != "":
+		out.append(_t("- Historia real después: %s") % EscenarioModos.historia(esc))
+	return out
+
+
+static func _partido(pid: String, orig: Dictionary, cambiar: Dictionary, agregar: Array) -> String:
+	for a in agregar:
+		if str(a["id"]) == pid:
+			return str(a["nombre"])
+	return str((cambiar.get(pid, {}) as Dictionary).get("nombre", orig.get(pid, {}).get("nombre", pid)))
 
 
 static func _congreso(esc: Dictionary, orig: Dictionary, quitar: Array, cambiar: Dictionary, agregar: Array, gobierno: bool) -> Array[String]:

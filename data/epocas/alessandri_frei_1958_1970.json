@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Jorge Alessandri Rodríguez",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1961"
    },
    "bandos": [
     {
@@ -682,7 +683,8 @@
    "gobernante": {
     "nombre": "Eduardo Frei Montalva",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pdc_1965"
    },
    "bandos": [
     {

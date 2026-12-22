@@ -46,6 +46,29 @@
    "fecha_corte": "2025-12-22",
    "nota_fecha_corte": "Regla de sim/epoca_eventos.gd › EpocaEventos.fuera (revisión del 22-dic-2026): los hechos posteriores a esta fecha (al menos un año antes del corte del dataset, 2026-12-22) y los de resultado sin verificar no entran como eventos del escenario; siguen en el paquete. La historia reciente no está asentada."
   },
+  "modos": {
+   "rival_generico": "Candidatura oficialista de la época",
+   "historia": "En la historia real, después vino el gobierno de {gobernante}, desde {anio}: {como}.",
+   "historia_otra_epoca": " Con ese gobierno empezó otra época: {epoca}.",
+   "historia_en_curso": "En la historia real, este gobierno sigue en curso: lo que viene después aún no se escribe.",
+   "como_llego": {
+    "eleccion": "llegó por elección popular",
+    "eleccion_indirecta": "llegó por elección indirecta",
+    "sucesion": "llegó por sucesión",
+    "nombramiento_real": "lo nombró el rey",
+    "junta": "llegó como junta de gobierno",
+    "golpe": "llegó con un golpe de Estado",
+    "nombramiento_constitucional": "llegó por nombramiento constitucional",
+    "proclamacion_cabildo": "lo proclamó el cabildo",
+    "nombramiento_virreinal": "lo nombró el virrey",
+    "nombramiento": "llegó por nombramiento",
+    "conquista_militar": "llegó por conquista militar",
+    "cabildo_abierto": "llegó por un cabildo abierto"
+   },
+   "como_llego_otro": "llegó por otra vía",
+   "tolerancia_dias": 366,
+   "nota": "sim/epoca_modos.gd: rival_generico (rival del modo «Enfrentar al presidente real» cuando su nombre no es utilizable), historia* y como_llego (texto de «historia_siguiente»: el gobierno que vino después) y tolerancia_dias (un gobierno siguiente puede empezar hasta tantos días antes de que termine este, por las fechas parciales; así un gobierno que se superpone, como el plebiscito de 1988 dentro del de 1985-1990, no cuenta como el siguiente)."
+  },
   "eventos_genericos": {
    "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales.",
    "desde": {

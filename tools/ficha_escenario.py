@@ -69,6 +69,14 @@ def ficha(e: dict, coalicion: list) -> str:
     lineas.append(f"- Tipo: {tipo}")
     gobierno = e.get("inicio") == "gobierno"
     lineas.append("- Empieza: " + ("en el gobierno, semana 1 (se puede elegir la campaña)" if gobierno else "en la campaña (se puede elegir el gobierno)"))
+    nombre_p = lambda pid: next((a["nombre"] for a in agregar if a["id"] == pid), cambiar.get(pid, {}).get("nombre", orig.get(pid, {}).get("nombre", pid)))  # noqa: E731
+    if e.get("jugador"):
+        lineas.append(f"- Juegas como: {e['jugador'].get('nombre') or 'el gobernante de la época'}, en {nombre_p(e['jugador']['partido'])}")
+    if e.get("rival"):
+        rv = e["rival"]
+        lineas.append(f"- Rival: {rv['nombre']} ({nombre_p(rv['partido'])})" if "partido" in rv else f"- Rival: {rv['nombre']}")
+    if e.get("historia_siguiente"):
+        lineas.append(f"- Historia real después: {e['historia_siguiente']}")
     total = len(orig) - len(quitar) + len(agregar)
     lineas.append(f"- Partidos: {total}")
     if cambiar:

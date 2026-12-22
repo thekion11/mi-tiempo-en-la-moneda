@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Salvador Allende Gossens",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "ps_1970"
    },
    "bandos": [
     {

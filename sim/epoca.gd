@@ -119,6 +119,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
 	if not evs.is_empty():
 		esc["eventos"] = evs
+	var hs := EpocaModos.historia_siguiente(datos, epoca, g)  # lo que vino después, para la pantalla final (sim/epoca_modos.gd)
+	if hs != "":
+		esc[EscenarioModos.HISTORIA] = hs
 	return esc
 
 

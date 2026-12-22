@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Augusto Pinochet Ugarte",
     "cargo": "Presidente de la Junta de Gobierno (desde dic-1974, Presidente de la República)",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1973"
    },
    "bandos": [
     {
@@ -780,7 +781,8 @@
    "gobernante": {
     "nombre": "Augusto Pinochet Ugarte",
     "cargo": "Presidente de la Junta de Gobierno (desde dic-1974, Presidente de la República)",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1975"
    },
    "bandos": [
     {
@@ -1624,7 +1626,8 @@
    "gobernante": {
     "nombre": "Augusto Pinochet Ugarte",
     "cargo": "Presidente de la República (período de 8 años de la Constitución de 1980)",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1981"
    },
    "bandos": [
     {
@@ -2325,7 +2328,8 @@
    "gobernante": {
     "nombre": "Augusto Pinochet Ugarte",
     "cargo": "Presidente de la República (período de 8 años de la Constitución de 1980)",
-    "real": true
+    "real": true,
+    "bando": "ejercito_1985"
    },
    "bandos": [
     {

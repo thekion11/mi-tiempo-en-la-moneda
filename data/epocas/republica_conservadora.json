@@ -41,7 +41,8 @@
    "gobernante": {
     "nombre": "José Joaquín Prieto Vial",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pelucones_1831"
    },
    "bandos": [
     {
@@ -640,7 +641,8 @@
    "gobernante": {
     "nombre": "Manuel Bulnes Prieto",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pelucones_1841"
    },
    "bandos": [
     {
@@ -1138,7 +1140,8 @@
    "gobernante": {
     "nombre": "Manuel Montt Torres",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "nacional_1857"
    },
    "bandos": [
     {

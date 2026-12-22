@@ -42,19 +42,37 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 	## ¿La partida cumple la condición `c` del catálogo, ahora?
 	var e := motor.estado
 	var esc: Dictionary = e.partido.get("escenario", {})
+	if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
+		return false
+	if c.has("modo") and not _en_modo(esc, String(c["modo"])):
+		return false
 	match String(c.get("tipo", "")):
 		"gana_eleccion":
 			return e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "eleccion_presidencial" and bool(a["detalle"].get("electo", false)))
 		"fin_mandato":
 			if e.etapa != "fin_mandato":
 				return false
-			if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
+			var aprob := float(e.resultado_final.get("aprobacion", e.ind("aprobacion")))
+			if c.has("aprobacion_min_ley") and aprob < _de_leyes(motor.catalogo_leyes, c["aprobacion_min_ley"]):
 				return false
-			return not c.has("aprobacion_min") or float(e.resultado_final.get("aprobacion", e.ind("aprobacion"))) >= float(c["aprobacion_min"])
+			return not c.has("aprobacion_min") or aprob >= float(c["aprobacion_min"])
 		"epoca":
 			var id := String(esc.get("id", ""))
 			return id.begins_with(String(c.get("prefijo", ""))) and not Epoca.epoca_de(id.trim_prefix(String(c.get("prefijo", "")))).is_empty()  # un gobierno real del índice, no una copia ni un id inventado
 	return false
+
+
+static func _en_modo(esc: Dictionary, modo: String) -> bool:
+	## Modos de época (EscenarioModos): «jugar_como» si el escenario trae `jugador`; «enfrentar» si trae `rival`.
+	return not (EscenarioModos.jugador(esc) if modo == EpocaModos.JUGAR_COMO else EscenarioModos.rival(esc) if modo == EpocaModos.ENFRENTAR else {}).is_empty()
+
+
+static func _de_leyes(leyes: Dictionary, ruta: Variant) -> float:
+	## Umbral que fija una regla del juego (data/leyes.json), por su ruta [sección, …, clave]; INF si no existe (el logro no se da).
+	var v: Variant = leyes
+	for k in (ruta if ruta is Array else []):
+		v = (v as Dictionary).get(String(k)) if v is Dictionary else null
+	return float(v) if v is float or v is int else INF
 
 
 static func revisar(motor: MotorTurno, fecha: String = "") -> Array[String]:

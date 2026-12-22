@@ -71,7 +71,7 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	j.pressed.connect(func() -> void:
 		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
 		if Escenario.errores(esc, pe.datos).is_empty():
-			pe.elegir_inicio(esc)  # la época sugiere el gobierno; el jugador puede partir en la campaña
+			pe.elegir_inicio(esc, EpocaModos.info(pe.datos, paquete, gid, esc))  # la época sugiere el gobierno; también los modos «Jugar como» y «Enfrentar al presidente real»
 		else:
 			pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta.")))
 	fila.add_child(j)

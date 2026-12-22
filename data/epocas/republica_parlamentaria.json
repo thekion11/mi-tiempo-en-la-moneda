@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Jorge Montt Álvarez",
     "cargo": "Presidente de la Junta de Gobierno (31-08 a 26-12-1891) y Presidente de la República (26-12-1891 a 18-09-1896)",
-    "real": true
+    "real": true,
+    "bando": "conservador_1891"
    },
    "bandos": [
     {
@@ -593,7 +594,8 @@
    "gobernante": {
     "nombre": "Federico Errázuriz Echaurren",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_1897"
    },
    "bandos": [
     {
@@ -1088,7 +1090,8 @@
    "gobernante": {
     "nombre": "Germán Riesco Errázuriz",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "alianza_liberal_1901"
    },
    "bandos": [
     {
@@ -1551,7 +1554,8 @@
    "gobernante": {
     "nombre": "Pedro Montt Montt",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "nacional_1909"
    },
    "bandos": [
     {
@@ -2048,7 +2052,8 @@
    "gobernante": {
     "nombre": "Elías Fernández Albano",
     "cargo": "Vicepresidente de la República",
-    "real": true
+    "real": true,
+    "bando": "todos_1910a"
    },
    "bandos": [
     {
@@ -2204,7 +2209,8 @@
    "gobernante": {
     "nombre": "Emiliano Figueroa Larraín",
     "cargo": "Vicepresidente de la República",
-    "real": true
+    "real": true,
+    "bando": "todos_1910b"
    },
    "bandos": [
     {
@@ -2355,7 +2361,8 @@
    "gobernante": {
     "nombre": "Ramón Barros Luco",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_1912"
    },
    "bandos": [
     {
@@ -2911,7 +2918,8 @@
    "gobernante": {
     "nombre": "Juan Luis Sanfuentes Andonaegui",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_democratico_1915"
    },
    "bandos": [
     {
@@ -3445,7 +3453,8 @@
    "gobernante": {
     "nombre": "Arturo Alessandri Palma",
     "cargo": "Presidente de la República (fuera del país del 10-09-1924 al 20-03-1925)",
-    "real": true
+    "real": true,
+    "bando": "liberal_aliancista_1921"
    },
    "bandos": [
     {
