@@ -37,13 +37,14 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 	return g
 
 
-func _ready() -> void:
+func trazar() -> void:
+	## La curva se dibuja de izquierda a derecha (la pantalla de fin la llama cuando el gráfico entra a la vista).
 	if Movimiento.activo() and puntos.size() > 1:
 		_avance = 0.0
 		var tw := create_tween()
 		tw.tween_method(func(x: float) -> void:
 			_avance = x
-			queue_redraw(), 0.0, 1.0, 1.4).set_delay(0.3).set_trans(Tween.TRANS_SINE)
+			queue_redraw(), 0.0, 1.0, 1.0).set_trans(Tween.TRANS_SINE)
 
 
 func _y(v: float, r: Rect2) -> float:

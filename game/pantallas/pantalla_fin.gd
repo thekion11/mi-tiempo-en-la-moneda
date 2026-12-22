@@ -17,6 +17,7 @@ static func nota_mandato(con_reforma: bool) -> String:
 var motor: MotorTurno
 var datos: Dictionary = {}
 var _aviso: Toast
+var _actos: ActosFin  # entrada por actos: título, sello del puntaje, luz o ceniza, y lo que se anima al verse
 var segundo: bool = false  # §EF punto 1: el jugador eligió seguir un segundo mandato (Main lo lee al recibir «continuar»)
 
 const MESES := ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -59,7 +60,7 @@ func _dato(titulo: String, valor: String) -> Control:
 	var v := FilasUI.col(0)
 	var cifra := Tema.etiqueta(valor, 22, Tema.ORO, true)
 	if valor.replace(".", "").replace(",", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
-		Movimiento.contar(cifra, float(valor.replace(".", "").replace(",", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
+		_actos.al_ver(cifra, func() -> void: _actos.contar(cifra, valor.replace(".", "").replace(",", "").to_int()))
 	v.add_child(cifra)
 	v.add_child(Tema.etiqueta(titulo, 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v)
@@ -71,7 +72,10 @@ func _ready() -> void:
 	var est := motor.estado
 	Musica.etapa("fin")  # ítem 201: pista propia del final (el balance del mandato o la derrota)
 	var r := est.resultado_final
-	add_child(Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.5 if Disposicion.activa() else 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35, ArtePropio.pantalla("fin_mandato" if est.etapa == "fin_mandato" else "derrota")))  # §DX
+	var fondo := Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.5 if Disposicion.activa() else 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35, ArtePropio.pantalla("fin_mandato" if est.etapa == "fin_mandato" else "derrota"))  # §DX
+	add_child(fondo)
+	_actos = ActosFin.crear(ImagenFinal.categoria(est.etapa, float(r.get("aprobacion", est.ind("aprobacion"))), datos["leyes"]["compartir_final"]), fondo)
+	add_child(_actos)
 	var col := VBoxContainer.new()
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.offset_left = 20
@@ -88,7 +92,9 @@ func _ready() -> void:
 	var titulos := {"fin_mandato": tr("Fin del mandato"), "crisis": tr("Caída del gobierno"), "derrota_electoral": tr("Derrota electoral")}
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
 	var epi := motor.mandato.epilogo()
-	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
+	var titular := Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true)
+	titular.name = "Titular"
+	col.add_child(titular)
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
 	Estadisticas.al_terminar(motor, nuevos, self)  # contador anónimo (y envío solo con permiso y URL configurada)
 	if String(epi["id"]) != "":
@@ -144,7 +150,9 @@ func _ready() -> void:
 	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
 	if relato != null:
 		lista.add_child(relato)
-	lista.add_child(SeccionDesenlace.logros(motor, nuevos))
+	var logros := SeccionDesenlace.logros(motor, nuevos)
+	lista.add_child(logros)
+	_actos.logros(logros)
 	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
 	if historia != null:
 		lista.add_child(historia)
@@ -182,7 +190,9 @@ func _ready() -> void:
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
 	lista.add_child(FilasUI.titulo("Tu aprobación, semana a semana"))
-	lista.add_child(GraficoMandato.crear(motor))
+	var grafico := GraficoMandato.crear(motor)
+	lista.add_child(grafico)
+	_actos.al_ver(grafico, grafico.trazar)
 	lista.add_child(Tema.etiqueta("Línea dorada: umbral de la elección. Puntos dorados: hitos de tu mandato.", 10, Tema.TEXTO_SUAVE))
 	var hitos := motor.mandato.hitos()
 	if not hitos.is_empty():
@@ -202,12 +212,15 @@ func _ready() -> void:
 		var v := FilasUI.col(1)
 		v.add_child(Tema.etiqueta("%s · %s" % [fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(tr("Fuente: ") + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
-		lista.add_child(FilasUI.tarjeta(v, Tema.PANEL))
+		var hecho := FilasUI.tarjeta(v, Tema.PANEL)
+		lista.add_child(hecho)
+		_actos.tarjeta_de_tiempo(hecho)
 	lista.add_child(Tema.etiqueta(tr("Huella de la partida (para reproducirla): ") + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
+	var desliza := FilasUI.scroll(lista)
 	if horizontal:
 		var der := PanelContainer.new()  # el resumen va en un panel translúcido: se lee sobre la ilustración, que ahora cubre la pantalla
 		der.add_theme_stylebox_override("panel", Tema.caja(Color(Tema.OCEANO, 0.84), 18, Color(Tema.PANEL, 0.9), 1))
-		der.add_child(FilasUI.scroll(lista))
+		der.add_child(desliza)
 		resumen = der
 		der.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		der.anchor_left = 0.4
@@ -217,9 +230,13 @@ func _ready() -> void:
 		der.offset_bottom = -113
 		add_child(der)
 	else:
-		col.add_child(FilasUI.scroll(lista))
-	Movimiento.escalonar(col, 0.05, 0.05)
-	Movimiento.escalonar(lista, 0.3, 0.04, 10)
+		col.add_child(desliza)
+	_actos.titulo(titular)
+	_actos.escalonar(col, 0.05, 0.05, 10, titular)
+	_actos.escalonar(lista, 0.2, 0.05, 6)
+	_actos.celebrar()  # antes del sello: los papelitos pasan por detrás
+	_actos.sellar(int(r.get("puntaje", 0)), col.offset_top, 0.4 if horizontal else 1.0)
+	_actos.vigilar(desliza, lista)
 	var derrota := est.etapa == "derrota_electoral"
 	var b := FilasUI.boton_pie(tr("Intentar de nuevo") if derrota else tr("Volver al inicio"))
 	b.pressed.connect(func() -> void: (reintentar if derrota else otra_vez).emit())
