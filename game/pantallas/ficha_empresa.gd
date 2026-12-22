@@ -129,7 +129,7 @@ static func _cifras(motor: MotorTurno, e: Dictionary) -> Control:
 	var musd := roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, r))
 	fila.add_child(_dato(Idioma.t("Utilidad") if r >= 0.0 else Idioma.t("Déficit"), "%sUS$%s M" % ["−" if r < 0.0 else "", Tema.miles(absi(musd))], Tema.bien() if r >= 0.0 else Tema.mal()))
 	if String(e["control"]) == "total":
-		fila.add_child(_dato(Idioma.t("Al Fisco"), "%d %%" % roundi(float(s["retiro"]) * 100.0), Tema.ORO))
+		fila.add_child(_dato(Idioma.t("Al Fisco"), Tema.pct_frac(float(s["retiro"])), Tema.ORO))
 	fila.add_child(_dato(Idioma.t("Personal"), "%s" % Tema.miles(roundi(float(e.get("dotacion", 0)) * float(s["dot"]))), Tema.TEXTO))
 	v.add_child(fila)
 	var base := float(e["resultado_anual_ilustrativo"])
