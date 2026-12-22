@@ -36,8 +36,10 @@ const PLANTILLAS: Array[String] = [
 	"%s: familia desconocida.", "%s: «opciones» debe ser una lista con al menos una opción.", "%s: más de %d opciones.",
 	"%s: cada opción lleva solo «texto» y «efectos».", "%s: el texto de una opción %s.", "%s: los efectos van en una lista.",
 	"%s: más de %d efectos en una lista.", "%s: cada efecto va como {ind, delta} con un indicador del juego y un delta de -%s a %s.",
-	"«quitar_eventos» debe ser una lista de ids de eventos del juego.", "«quitar_eventos» trae %d eventos y el máximo es %d.",
-	"No se puede quitar el evento «%s»: no es un evento del juego o está repetido.", "«calendario» debe ser un objeto.",
+	"«quitar_eventos» debe ser una lista de ids de eventos del juego.", "«quitar_eventos» trae %d eventos y el juego tiene %d.",
+	"No se puede quitar el evento «%s»: no es un evento del juego o está repetido.",
+	"«mover_eventos» debe ser un objeto {id de un evento del juego: día}.", "«mover_eventos» trae %d eventos y el juego tiene %d.",
+	"No se puede mover el evento «%s»: no es un evento programado del juego o se quita.", "«mover_eventos»: el día del evento «%s» va de 1 a %d.", "«calendario» debe ser un objeto.",
 	"«calendario»: campo desconocido «%s».",
 	"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s.",
 	"«%s» debe ser un objeto.", "«%s»: campo desconocido «%s».", "«%s.partido» debe ser un partido del escenario.", "«%s.nombre» %s.",
@@ -85,7 +87,7 @@ static func _traducir(msg: String, plantillas: Array[String]) -> String:
 
 
 static func _lista(plantillas: Array[String]) -> Array:
-	## Plantillas compiladas, de la de más texto fijo a la de menos (la más precisa calza primero).
+	## Plantillas compiladas, de la de más texto fijo a la de menos (la más precisa calza primero; a igual largo, por la plantilla, para que el orden no dependa del ordenamiento).
 	var clave := "piezas" if plantillas == PIEZAS else "plantillas"
 	if _compiladas.has(clave):
 		return _compiladas[clave]
@@ -106,7 +108,7 @@ static func _lista(plantillas: Array[String]) -> Array:
 			desde = m.get_end()
 		patron += _escapar(p.substr(desde)) + "$"
 		res.append([RegEx.create_from_string(patron), p, tipos, traducir, marca.sub(p, "", true).length()])
-	res.sort_custom(func(a: Array, b: Array) -> bool: return int(a[4]) > int(b[4]))
+	res.sort_custom(func(a: Array, b: Array) -> bool: return int(a[4]) > int(b[4]) or (int(a[4]) == int(b[4]) and String(a[1]) < String(b[1])))  # sort_custom no es estable: la plantilla desempata
 	_compiladas[clave] = res
 	return res
 

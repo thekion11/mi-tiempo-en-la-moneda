@@ -15,11 +15,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa, errores as errores_modos  # noqa: E402  (jugador, rival e historia_siguiente)
+import validar_escenarios_catalogo as catalogo  # noqa: E402  (quitar_eventos y mover_eventos)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
-        "eventos", "quitar_eventos_reales", "quitar_eventos", "calendario", "jugador", "rival", "historia_siguiente"}  # los tres últimos: validar_escenarios_modos.py
+        "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente"}  # los tres últimos: validar_escenarios_modos.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -31,6 +32,7 @@ CLAVES_EVENTO = {"id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descr
                  "efectos_base", "opciones", "historia", "meta", "memoria"}
 PATRON_HORA = r"[0-2][0-9]:[0-5][0-9]"
 PATRON_FECHA = r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?"
+ANIO_MIN_CALENDARIO = 1001  # EscenarioCalendario.ANIO_MIN
 
 
 def indicadores_juego() -> set:
@@ -53,7 +55,8 @@ def catalogo_juego() -> dict:
     for n in ("cartas.json", "cartas_reales.json", "cartas_curadas.json"):
         cartas += json.loads((DATA / n).read_text(encoding="utf-8"))
     familias = {e.get("familia", "") for e in eventos} | {c.get("categoria", "") for c in cartas}
-    return {"ids": {e["id"] for e in eventos}, "familias": familias - {""}, "indicadores": indicadores_juego(), "etapas": etapas_juego()}
+    return {"ids": {e["id"] for e in eventos}, "familias": familias - {""}, "indicadores": indicadores_juego(), "etapas": etapas_juego(),
+            "tipos": {e["id"]: (e.get("tipo"), e.get("etapa", "gobierno")) for e in eventos}}
 
 
 def _efectos(efs, quien: str, reglas: dict, leyes: dict, juego: dict, err: list) -> None:
@@ -232,26 +235,9 @@ def _calendario(e: dict, reglas: dict, leyes: dict, err: list) -> None:
         ok = isinstance(f, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", f) and date.fromisoformat(f).isoformat() == f
     except ValueError:
         ok = False
-    if not ok or not max(reglas["anio_min_calendario"], 1001) <= int(f[:4]) or f > hoy:
-        err.append(f"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año {reglas['anio_min_calendario']} y no después del {hoy}")
-
-
-def _quitar(e: dict, reglas: dict, juego: dict, err: list) -> None:
-    """Campo «quitar_eventos» (EscenarioEventos): lista de ids de eventos del juego, sin repetir, hasta max_quitar_eventos."""
-    if "quitar_eventos" not in e:
-        return
-    q = e["quitar_eventos"]
-    if not isinstance(q, list):
-        err.append("«quitar_eventos» debe ser una lista de ids de eventos del juego")
-        return
-    if len(q) > reglas["max_quitar_eventos"]:
-        err.append(f"«quitar_eventos» trae {len(q)} eventos y el máximo es {reglas['max_quitar_eventos']}")
-    vistos: set = set()
-    for x in q:
-        if not isinstance(x, str) or x not in juego["ids"] or x in vistos:
-            err.append(f"no se puede quitar el evento «{x}»: no es un evento del juego o está repetido")
-            return
-        vistos.add(x)
+    minimo = max(reglas["anio_min_calendario"], ANIO_MIN_CALENDARIO)
+    if not ok or not minimo <= int(f[:4]) or f > hoy:
+        err.append(f"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año {minimo} y no después del {hoy}")
 
 
 def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict, leyes: dict = None, juego: dict = None) -> list:
@@ -356,7 +342,8 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"ministro «{mid}»: alias no válido")
     if leyes is not None and juego is not None:
         _eventos(e, reglas, leyes, juego, err)
-        _quitar(e, reglas, juego, err)
+        catalogo.quitar(e, juego, err)
+        catalogo.mover(e, leyes, juego, err)
         _calendario(e, reglas, leyes, err)
     return err
 
@@ -387,14 +374,13 @@ def autoprueba(reglas: dict, coalicion: list, ministros: list, regiones: set, le
         err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
         if (i == 0) == bool(err):  # el primero es el evento bien formado: no debe dar errores
             fallos.append(f"autoprueba de eventos: {c} {'no se rechaza' if i else 'se rechaza: ' + str(err)}")
-    # quitar_eventos y calendario (épocas, bloque 3): malos y buenos
+    # calendario (épocas, bloque 3): malos y buenos (quitar_eventos y mover_eventos: validar_escenarios_catalogo.autoprueba)
     un_id = sorted(juego["ids"])[0]
-    malos_raiz = [{"quitar_eventos": "x"}, {"quitar_eventos": ["evt_no_existe"]}, {"quitar_eventos": [un_id, un_id]}, {"quitar_eventos": [3]},
-                  {"quitar_eventos": sorted(juego["ids"])[:reglas["max_quitar_eventos"] + 1]}, {"calendario": "1990-03-11"}, {"calendario": {}},
+    malos_raiz = [{"calendario": "1990-03-11"}, {"calendario": {}},
                   {"calendario": {"inicio_mandato": "1990-02-30"}},
                   {"calendario": {"inicio_mandato": "1990-3-11"}}, {"calendario": {"inicio_mandato": "1500-03-11"}},
                   {"calendario": {"inicio_mandato": "2030-03-11"}}, {"calendario": {"inicio_mandato": "1990-03-11", "fin": "1994-03-11"}},
-                  {"calendario": {"inicio_mandato": 1990}}]
+                  {"calendario": {"inicio_mandato": 1990}}, {"calendario": {"inicio_mandato": "1000-03-11"}}]
     for c in malos_raiz:
         e = dict(json.loads(json.dumps(base)), **c)
         if not validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego):
@@ -432,7 +418,8 @@ def main() -> int:
             print(f"ERROR {f.name}: {x}")
         fallos += len(err)
     base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
-    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, (reglas, coalicion, ministros, regiones, hc, leyes, juego)):
+    args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
+    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

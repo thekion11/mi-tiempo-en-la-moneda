@@ -217,19 +217,21 @@ func _normal(datos: Dictionary) -> void:
 func _invalidos(datos: Dictionary) -> void:
 	var base: Dictionary = Datos.leer_json("res://data/escenarios/chile_2025.json")
 	var un_id := String(datos["eventos"][0]["id"])
-	var muchos: Array = (datos["eventos"] as Array).map(func(ev: Dictionary) -> String: return String(ev["id"])).slice(0, int(Escenario.reglas(datos)["max_quitar_eventos"]) + 1)
+	var muchos: Array = (datos["eventos"] as Array).map(func(ev: Dictionary) -> String: return String(ev["id"]))
+	muchos.append(un_id)  # uno más que el catálogo del juego (el tope ya no está en reglas.json: lo acota el catálogo)
 	var casos := [  # [campos de la raíz, texto del error, también lo rechaza la seguridad]
 		[{"quitar_eventos": ["evt_no_existe"]}, "No se puede quitar el evento", true],
 		[{"quitar_eventos": [un_id, un_id]}, "No se puede quitar el evento", true],
 		[{"quitar_eventos": [3]}, "No se puede quitar el evento", true],
 		[{"quitar_eventos": ["esc_ev_1990_rettig"]}, "No se puede quitar el evento", true],
-		[{"quitar_eventos": muchos}, "el máximo es", false],
+		[{"quitar_eventos": muchos}, "y el juego tiene", true],
 		[{"calendario": {}}, "inicio_mandato» va como", true],
 		[{"calendario": {"inicio_mandato": "1990-02-30"}}, "inicio_mandato» va como", true],
 		[{"calendario": {"inicio_mandato": "1990-3-11"}}, "inicio_mandato» va como", true],
 		[{"calendario": {"inicio_mandato": 1990}}, "inicio_mandato» va como", true],
 		[{"calendario": {"inicio_mandato": "2030-03-11"}}, "inicio_mandato» va como", true],
 		[{"calendario": {"inicio_mandato": "0999-03-11"}}, "inicio_mandato» va como", true],
+		[{"calendario": {"inicio_mandato": "1000-03-11"}}, "desde el año 1541", true],
 		[{"calendario": {"inicio_mandato": "1500-03-11"}}, "inicio_mandato» va como", false],
 		[{"calendario": {"inicio_mandato": "1990-03-11", "fin": "1994-03-11"}}, "campo desconocido «fin»", true],
 	]

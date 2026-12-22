@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "calendario", "jugador", "rival", "historia_siguiente"]  # inicio, bancada y gabinete: InicioEscenario; eventos y quitar: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -305,6 +305,12 @@ static func _poner(p: Dictionary, c: Dictionary) -> void:
 			p[campo] = String(c[k])
 
 
+static func catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array:
+	## Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
+	## (game/pantallas/pantalla_editor_escenario.gd) para mostrar cómo queda el Congreso.
+	return _catalogo(datos, e)
+
+
 static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	## Catálogo de coalición con el escenario aplicado (copia profunda; `datos` no cambia). Supone el escenario ya validado.
 	var ps: Dictionary = e.get("partidos", {})
@@ -353,9 +359,9 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	var d := datos.duplicate()
 	d["coalicion"] = _catalogo(datos, e)
 	if EscenarioEventos.hay(e):
-		d["eventos"] = EscenarioEventos.catalogo(datos, e)
+		d["eventos"] = EscenarioEventos.catalogo(datos, e)  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
 	if EscenarioCalendario.hay(e):
-		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
+		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes
 	d["leyes"] = EscenarioModos.leyes(d["leyes"], e, d["coalicion"])  # el rival real del escenario como rival de la campaña (sin rival, las mismas leyes)
 	var quitados := {}
 	for q in (e.get("partidos", {}) as Dictionary).get("quitar", []):

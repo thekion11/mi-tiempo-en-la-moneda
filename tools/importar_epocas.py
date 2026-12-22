@@ -234,7 +234,7 @@ def gobierno(g: dict, reg: dict, limpiar, validos: dict, ids, cuenta: dict, avis
     rival = {"presidente_real": None, "contrincante": None}
     if pr:
         rival["presidente_real"] = {"nombre": pr["nombre"] if utilizable(reg, pr.get("nombre"), avisos) else out["gobernante"]["nombre"],
-                                    "real": utilizable(reg, pr.get("nombre"), avisos), "estilo": limpiar(pr.get("estilo"), f"{g['id']}/rival.estilo")}
+                                    "real": utilizable(reg, pr.get("nombre"), avisos), "estilo": ec.sin_notas(limpiar(pr.get("estilo"), f"{g['id']}/rival.estilo"))}
     if co and utilizable(reg, co.get("nombre"), avisos):
         rival["contrincante"] = {"nombre": co["nombre"], "nota": limpiar(co.get("nota"), f"{g['id']}/contrincante.nota")}
     elif co:
@@ -300,10 +300,13 @@ def indice(paquetes: list, neutros: dict) -> dict:
 def genericos() -> dict:
     """Años de tools/epocas_eventos_genericos.json (clasificación curada de los eventos de data/eventos.json): Epoca.a_escenario quita de
     un gobierno los eventos cuyo «desde» es posterior al año en que empieza. Solo los que tienen año: los atemporales no van."""
+    clasif = eg.leer(eg.CLASIFICACION)
     return {"nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año "
                     "en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo "
-                    "«quitar_eventos» del escenario). Los eventos que no están aquí son atemporales.",
-            "desde": eg.desde_por_id(eg.leer(eg.CLASIFICACION))}
+                    "«quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a "
+                    "una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos "
+                    "que solo quedan en los gobiernos de ese largo.",
+            "desde": eg.desde_por_id(clasif), "fecha_fija": eg.fechas_por_id(clasif), "mandato_anios": eg.mandato_por_id(clasif)}
 
 
 def importar(fuente: Path) -> int:
@@ -366,7 +369,8 @@ def verificar() -> int:
     err += revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
-    if esc.get("eventos_genericos", {}).get("desde") != eg.desde_por_id(clasif):
+    gen = esc.get("eventos_genericos", {})
+    if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
     total_gob = 0
     for e in ind.get("epocas", []):
@@ -412,6 +416,7 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         "indicador desconocido": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "suerte", "delta": 1}),
         "delta fuera de rango": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "capital", "delta": 9}),
         "sigla mala": lambda p: p["gobiernos"][0]["bandos"][0].update(sigla="pdc"),
+        "nota del dataset en el estilo": lambda p: p["gobiernos"][0].update(rival_historico={"presidente_real": {"estilo": "Gerencial. Murió en 2024: utilizable desde 2029."}}),
         "ministerio desconocido": lambda p: p["gobiernos"][0]["bandos"][0].update(ministerios_pedidos=["min_magia"]),
         "región desconocida": lambda p: p["gobiernos"][0]["bandos"][0].update(region_fuerte="marte"),
         "fuente que falta": lambda p: p["gobiernos"][0]["eventos"][0].update(fuente="no_existe"),

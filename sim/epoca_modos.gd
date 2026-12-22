@@ -60,8 +60,20 @@ static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dict
 	var prd: Dictionary = pr if pr is Dictionary else {}
 	var real_pr := real and bool(prd.get("real", false))
 	out[ENFRENTAR] = {"nombre": Epoca._texto(String(prd.get("nombre", "")) if real_pr else String(_cfg().get("rival_generico", "")), int(r.get("max_alias", 0)), r),
-		"real": real_pr, "partido": pid, "partido_nombre": pn, "estilo": Epoca._texto(String(prd.get("estilo", "")), int(r.get("max_texto_evento", 0)), r)}
+		"real": real_pr, "partido": pid, "partido_nombre": pn, "estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r)}
 	return out
+
+
+static func sin_notas(t: String) -> String:
+	## El estilo sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»): nunca
+	## llegan a un escenario. tools/importar_epocas.py ya las quita (epocas_comun.sin_notas) y --verificar lo exige; esto es el respaldo.
+	var quedan: Array[String] = []
+	for o in t.strip_edges().split(". ", false):
+		var bajo := o.to_lower()
+		if not bajo.contains("utilizable") and not bajo.contains("murió en"):
+			quedan.append(o)
+	var out := ". ".join(quedan).strip_edges()
+	return out + "." if out != "" and not out.ends_with(".") and t.strip_edges().ends_with(".") else out
 
 
 static func con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictionary:

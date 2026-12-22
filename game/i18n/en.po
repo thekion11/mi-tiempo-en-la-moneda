@@ -11621,8 +11621,20 @@ msgstr "1 free"
 msgid "«quitar_eventos» debe ser una lista de ids de eventos del juego."
 msgstr "«quitar_eventos» must be a list of game event ids."
 
-msgid "«quitar_eventos» trae %d eventos y el máximo es %d."
-msgstr "«quitar_eventos» has %d events and the maximum is %d."
+msgid "«quitar_eventos» trae %d eventos y el juego tiene %d."
+msgstr "«quitar_eventos» has %d events and the game has %d."
+
+msgid "«mover_eventos» debe ser un objeto {id de un evento del juego: día}."
+msgstr "«mover_eventos» must be an object {game event id: day}."
+
+msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
+msgstr "«mover_eventos» has %d events and the game has %d."
+
+msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+
+msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
+msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
 
 msgid "No se puede quitar el evento «%s»: no es un evento del juego o está repetido."
 msgstr "Cannot remove event «%s»: it is not a game event or it is repeated."
@@ -12106,6 +12118,9 @@ msgstr "You live that government from La Moneda: its parties, its Congress, its 
 
 msgid "- Eventos del juego que quita: %d"
 msgstr "- Game events it removes: %d"
+
+msgid "- Eventos del juego en fechas de la época: %d"
+msgstr "- Game events on the era's dates: %d"
 
 msgid "- Calendario de la época: el mandato empieza el %s"
 msgstr "- Calendar of the era: the term starts on %s"
