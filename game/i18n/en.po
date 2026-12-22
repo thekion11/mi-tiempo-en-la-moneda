@@ -11525,8 +11525,8 @@ msgstr "This week, before the election weeks, is just for your party: build the 
 msgid "Ese cargo no existe en tu organigrama: créalo primero en la semana del partido."
 msgstr "That post isn't in your org chart: create it first during party week."
 
-msgid "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo."
-msgstr "That post can't report to that boss: it would end up reporting to itself."
+msgid "Ese cargo no puede depender de esa jefatura (quedaría dependiendo de sí mismo): elige otra."
+msgstr "That post can't report to that boss (it would end up reporting to itself): pick another one."
 
 msgid "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo."
 msgstr "Other posts report to that one: move them to another boss before removing it."
@@ -12072,3 +12072,99 @@ msgstr "BITTER"
 
 msgid "VS"
 msgstr "VS"
+
+msgid " Riesgo de frase viral: %d %%."
+msgstr " Risk of a viral quote: %d %%."
+
+msgid " Va con la Cuenta."
+msgstr " Fits the address."
+
+msgid "%s Aprobación %s.%s"
+msgstr "%s Approval %s.%s"
+
+msgid "%s Total: aprobación %s, %d %% de riesgo. %s"
+msgstr "%s Total: approval %s, %d %% risk. %s"
+
+msgid "%s%s Aprobación %s, %d %% de riesgo."
+msgstr "%s%s Approval %s, %d %% risk."
+
+msgid "Anuncios de la Cuenta Pública. Pendientes: %d; cumplidos: %d; incumplidos: %d."
+msgstr "State of the Nation announcements. Pending: %d; kept: %d; broken: %d."
+
+msgid "Aprobación %s con esta respuesta."
+msgstr "Approval %s with this answer."
+
+msgid "Cerrar el punto de prensa"
+msgstr "Close the press conference"
+
+msgid "Con tono técnico, aprobación %s."
+msgstr "With a technical tone, approval %s."
+
+msgid "Cuesta %d movimiento: 2 a 4 periodistas preguntan por lo de la semana."
+msgstr "Costs %d move: 2 to 4 journalists ask about this week."
+
+msgid "Fiscal %s."
+msgstr "Fiscal %s."
+
+msgid "Las cámaras están encendidas."
+msgstr "The cameras are rolling."
+
+msgid "Los anuncios están. ¿Con qué tono los dice? Cada sector lo escucha distinto."
+msgstr "The announcements are set. In what tone will you deliver them? Each group hears it differently."
+
+msgid "Pregunta %d de %d."
+msgstr "Question %d of %d."
+
+msgid "Punto de prensa"
+msgstr "Press conference"
+
+msgid "Quedan preguntas por responder en tu punto de prensa."
+msgstr "There are questions left to answer at your press conference."
+
+msgid "Salir a la sala"
+msgstr "Step into the room"
+
+msgid "Siguiente pregunta"
+msgstr "Next question"
+
+msgid "Suma %s al decirlo."
+msgstr "Adds %s when you say it."
+
+msgid "el estado de la Nación"
+msgstr "the state of the Nation"
+
+msgid "¿Y cómo cierra la Cuenta? Lo último que diga es lo que repiten los noticieros."
+msgstr "And how do you close the address? Your last words are what the newscasts will repeat."
+
+msgid "Eliges hasta tres anuncios, el tono y el cierre con la vocera."
+msgstr "You pick up to three announcements, the tone and the closing with the spokeswoman."
+
+msgid "Es la Cuenta Pública: elige qué anuncias al país."
+msgstr "It is the State of the Nation: choose what you announce to the country."
+
+msgid "Hasta tres anuncios concretos: leyes, obras, promesas o medidas. Se recuerdan."
+msgstr "Up to three concrete announcements: bills, projects, promises or measures. They are remembered."
+
+msgid "Preparar la Cuenta Pública"
+msgstr "Prepare the State of the Nation"
+
+msgid "Elige entre uno y tres anuncios distintos de la lista para tu Cuenta Pública."
+msgstr "Pick between one and three different announcements from the list for your State of the Nation."
+
+msgid "Esta partida no tiene punto de prensa: usa la vocería o la cadena nacional."
+msgstr "This game has no press conference: use the spokesperson or the national broadcast."
+
+msgid "La Cuenta Pública se arma en su semana, el 1 de junio: vuelve cuando llegue y los canales te esperen."
+msgstr "The State of the Nation is prepared in its week, on June 1: come back then, when the channels are waiting for you."
+
+msgid "La prensa te escuchó hace poco: espera unas semanas para citar otro punto de prensa."
+msgstr "The press heard from you recently: wait a few weeks before calling another press conference."
+
+msgid "Responde la pregunta que sigue, con una de las cuatro formas de la lista."
+msgstr "Answer the next question, in one of the four ways on the list."
+
+msgid "Ya citaste a la prensa esta semana: termina de responder las preguntas."
+msgstr "You already called the press this week: finish answering the questions."
+
+msgid "Cadena, prensa y debates"
+msgstr "Broadcast, press and debates"

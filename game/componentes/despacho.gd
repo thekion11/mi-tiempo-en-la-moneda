@@ -61,7 +61,7 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
 		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Sala de crisis"), "estado": Idioma.t("Hay decisiones pendientes: si no decides esta semana, se resuelven solas.")})
 	if CadenaDebateUI.visible(motor):
-		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena nacional y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
+		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena, prensa y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
 		out.append({"id": "mundo", "rol": "mundo", "categoria": "", "titulo": Idioma.t("Mundo"), "estado": Idioma.t("Países, visitas de Estado y organismos.")})
 	out.append({"id": "partido", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Partido y personaje"), "estado": Idioma.t("Tu partido, tu legado y tus habilidades.")})
@@ -140,6 +140,9 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(Idioma.t("La emergencia sigue en curso y el reloj corre: cada hora que pasa, las decisiones pesan menos y la gente espera más."))
 		"cadena":
 			out.append(CadenaDebateUI.estado_corto(motor) + Idioma.t(" Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes."))
+			var cp := DiscursosUI.compromisos_texto(motor)  # ronda 13: lo anunciado en la Cuenta Pública
+			if cp != "":
+				out.append(cp)
 	return out
 
 
