@@ -24,6 +24,8 @@ var _aviso_salir := false
 var cuerpo: VBoxContainer  # contenido de la pestaña abierta (lo llenan también EditorPartidos y EditorCongreso)
 var _fichas: GridContainer
 var _aviso: Label
+var _sc: ScrollContainer
+var _vista := ""  # pestaña y partido abiertos: al cambiar de vista el contenido vuelve arriba (al rearmar la misma, no)
 
 
 func _ready() -> void:
@@ -57,14 +59,14 @@ func _ready() -> void:
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, false, 600)
 	_aviso.visible = false
 	col.add_child(_aviso)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_sc = ScrollContainer.new()
+	_sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cuerpo = VBoxContainer.new()
 	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cuerpo.add_theme_constant_override("separation", 8)
-	sc.add_child(cuerpo)
-	col.add_child(sc)
+	_sc.add_child(cuerpo)
+	col.add_child(_sc)
 	var vb := Tema.boton("Volver", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	vb.name = "Volver"
 	vb.pressed.connect(volver)
@@ -80,6 +82,10 @@ func ir(p: String) -> void:
 	for h in cuerpo.get_children():
 		cuerpo.remove_child(h)
 		h.queue_free()
+	var vista := p + "/" + partido_abierto
+	if vista != _vista:
+		_vista = vista
+		_sc.scroll_vertical = 0
 	if p == "general":
 		_general()
 	elif p == "partidos" and partido_abierto == "":
@@ -240,6 +246,7 @@ func _gabinete() -> void:
 	op.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	op.name = "Ministerio"
 	op.custom_minimum_size = Vector2(0, 48)
+	op.clip_text = true  # un nombre largo no ensancha la pestaña (ni corre las pestañas de arriba)
 	for k in carteras:
 		var nombre := k
 		for m in mins:
@@ -275,6 +282,7 @@ func _gabinete() -> void:
 		pp.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 		pp.name = "PartidoMinistro"
 		pp.custom_minimum_size = Vector2(0, 48)
+		pp.clip_text = true
 		pp.add_item(tr("Independiente"))
 		pp.set_item_metadata(0, Escenario.SIN_MILITANCIA)
 		for p in partidos:

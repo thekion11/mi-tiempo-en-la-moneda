@@ -82,7 +82,7 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 		caja.add_child(et)
 		var h := Hemiciclo.new()
 		h.name = "Hemiciclo_" + String(camara[0])
-		h.custom_minimum_size = Vector2(0, 120)
+		h.custom_minimum_size = Vector2(0, 150)  # con 120 la cifra del centro tapaba la fila de adentro
 		h.configurar_bloques(total, bloques, suma, ed.tr("de los partidos"))
 		caja.add_child(h)
 	var ley := GridContainer.new()
@@ -96,7 +96,7 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 		punto.custom_minimum_size = Vector2(10, 10)
 		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(punto)
-		fila.add_child(Tema.etiqueta("%s %d/%d" % [String(cat[i]["sigla"]), int(cat[i].get("escanos_senado", 0)), int(cat[i].get("escanos_camara", 0))], 11, Tema.TEXTO))
+		fila.add_child(Tema.etiqueta_corta("%s %d/%d" % [String(cat[i]["sigla"]), int(cat[i].get("escanos_senado", 0)), int(cat[i].get("escanos_camara", 0))], 11, Tema.TEXTO))  # sin ajuste de línea: en la grilla no se parte letra por letra
 		ley.add_child(fila)
 	caja.add_child(ley)
 	caja.add_child(Tema.etiqueta("Sigla senadores/diputados.", 10, Tema.TEXTO_SUAVE))
@@ -110,6 +110,7 @@ static func _fuerzas(ed: PantallaEditorEscenario, hemis: VBoxContainer) -> void:
 	op.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	op.name = "RegionFuerza"
 	op.custom_minimum_size = Vector2(0, 48)
+	op.clip_text = true  # el nombre largo de la región no ensancha la pestaña
 	for r in ed.datos["regiones"]:
 		var id := String(r["id"])
 		op.add_item(NombreRegion.largo(String(r["nombre"])) + (ed.tr(" · con fuerza propia") if fz.has(id) else ""))
@@ -226,7 +227,7 @@ static func resumen_escanos(ed: PantallaEditorEscenario) -> void:
 		var t := ed.tr("%s: %d de %d escaños") % [ed.tr(String(c["camara"])), usados, total]
 		if int(c["bancada"]) > 0:
 			t += " " + ed.tr("(tu bancada: %d)") % int(c["bancada"])
-		t += " · " + (ed.tr("%d de más") % (usados - total) if usados > total else ed.tr("quedan %d libres") % (total - usados))
+		t += " · " + (ed.tr("%d de más") % (usados - total) if usados > total else (ed.tr("queda 1 libre") if total - usados == 1 else ed.tr("quedan %d libres") % (total - usados)))
 		var et := Tema.etiqueta(t, 13, Tema.mal() if usados > total else Tema.TEXTO, false, 600)
 		et.name = "Resumen_" + String(c["camara"])
 		caja.add_child(et)

@@ -18,6 +18,7 @@ var _lista: VBoxContainer
 var _fichas: HBoxContainer
 var _aviso: Label
 var _borrar_pendiente := ""  # id del escenario que pide un segundo toque para borrarse
+var _vista := ""  # pestaña (y época abierta): al cambiar, la lista vuelve arriba; al rearmar la misma (borrar, importar), no
 
 
 func _ready() -> void:
@@ -101,6 +102,10 @@ func refrescar() -> void:
 func _llenar() -> void:
 	for h in _lista.get_children():
 		h.queue_free()
+	var vista := pestana + "/" + (ListaEpocas.abierta if pestana == "epocas" else "")
+	if vista != _vista and _lista.get_parent() is ScrollContainer:
+		_vista = vista
+		(_lista.get_parent() as ScrollContainer).scroll_vertical = 0
 	if pestana == "epocas":  # §FD, Fase 6: gobiernos de Chile desde la Colonia (ListaEpocas)
 		ListaEpocas.llenar(self, _lista)
 		Movimiento.escalonar(_lista, 0.0, 0.03, 10)

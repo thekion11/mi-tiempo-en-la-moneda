@@ -1,7 +1,8 @@
 extends SceneTree
 ## §FD, Fase 2: pantalla de escenarios y editor mínimo. Almacén (copiar, guardar, borrar, importar), escenario elegido que
 ## llega a la afiliación y a la partida (y se borra al volver al menú), editor (partidos, ministros, revisar, guardar, jugar,
-## Atrás con cambios sin guardar) y el menú cabe en un 360×640 con la letra máxima.
+## Atrás con cambios sin guardar) y el menú cabe en un 360×640 con la letra máxima; en inglés y con la letra máxima, la afiliación,
+## la lista de escenarios (cada pestaña y una época abierta), la hoja «Jugar» y las pestañas del editor caben en 390×693 sin textos cortados.
 
 var _fallos := 0
 const CARPETA := "user://prueba_escenarios"
@@ -56,6 +57,7 @@ func _correr() -> void:
 	await _menu_y_partida()
 	await _editor(datos)
 	await _menu_cabe()
+	await _ingles_cabe()
 	_limpiar()
 	AlmacenEscenarios.ruta_base = ""
 	FlujoEscenarios.elegir(null)
@@ -335,6 +337,86 @@ func _menu_cabe() -> void:
 	await _cuadros(3)
 	var volver := _boton(main._pantalla, "Volver")
 	_check(volver != null and volver.get_global_rect().end.y <= 693.0, "la lista de escenarios deja Volver en pantalla")
+	Ajustes.escala_prueba = 0.0
+	root.content_scale_size = Vector2i(390, 844)
+	main.queue_free()
+	await _cuadros(2)
+
+
+func _fuera(raiz: Node, donde: String) -> Array[String]:
+	## Textos visibles que se salen de la columna (390 de ancho con márgenes de 20), botones y etiquetas de una línea cuyo texto no cabe, y Volver bajo 693.
+	var out: Array[String] = []
+	for n in raiz.find_children("*", "Control", true, false):
+		var c := n as Control
+		if not ((c is Label or c is Button) and c.is_visible_in_tree() and not c.is_queued_for_deletion() and String(c.get("text")).strip_edges() != ""):
+			continue
+		var r := c.get_global_rect()
+		var corto := c is Button and not (c as Button).clip_text and (c as Button).autowrap_mode == TextServer.AUTOWRAP_OFF and c.get_minimum_size().x > r.size.x + 1.0
+		corto = corto or (c is Label and (c as Label).autowrap_mode == TextServer.AUTOWRAP_OFF and c.get_minimum_size().x > r.size.x + 1.0)
+		if r.position.x < 19.5 or r.end.x > 370.5 or corto:  # márgenes de 20 de las pantallas de escenarios
+			out.append("%s: «%s» %s" % [donde, String(c.get("text")).left(30), r])
+	var v := raiz.find_children("Volver", "Button", true, false)
+	if not v.is_empty() and (v[0] as Control).get_global_rect().end.y > 693.5:
+		out.append("%s: Volver bajo 693" % donde)
+	return out
+
+
+func _ingles_cabe() -> void:
+	## Inglés, letra máxima y 390×693 (360×640 lógico): nada se sale ni se corta en las pantallas de escenarios.
+	Idioma.aplicar("en")
+	Ajustes.escala_prueba = 1.5
+	root.content_scale_size = Vector2i(390, 693)
+	var main: Node = _escena.instantiate()
+	root.add_child(main)
+	await _cuadros(2)
+	var malos: Array[String] = []
+	FlujoEscenarios.elegir(_del_juego("congreso_fragmentado"), main.datos)
+	main.mostrar_afiliacion()
+	await _cuadros(3)
+	malos.append_array(_fuera(main._pantalla, "afiliación"))
+	FlujoEscenarios.elegir(null)
+	FlujoEscenarios.abrir(main)
+	await _cuadros(2)
+	var pe := main._pantalla as PantallaEscenarios
+	for p in ["juego", "epocas", "mios", "importados"]:
+		pe._ir(p)
+		await _cuadros(2)
+		malos.append_array(_fuera(pe, "lista " + p))
+	pe._ir("epocas")
+	await _cuadros(1)
+	_boton(pe, "Epoca_transicion_1990_hoy").pressed.emit()
+	await _cuadros(2)
+	malos.append_array(_fuera(pe, "época 1990"))
+	pe._ir("juego")
+	await _cuadros(1)
+	_boton(pe, "Jugar").pressed.emit()
+	await _cuadros(2)
+	malos.append_array(_fuera(pe.find_child("HojaInicio", false, false), "hoja Jugar"))
+	var esc := AlmacenEscenarios.copia(_del_juego("chile_2025"))
+	esc["inicio"] = "gobierno"
+	esc["bancada_propia"] = {"senadores": 4, "diputados": 5}
+	FlujoEscenarios.abrir_editor(main, esc, "nuevo")
+	await _cuadros(2)
+	var ed := main._pantalla as PantallaEditorEscenario
+	for p in ["general", "partidos", "congreso", "gabinete", "revisar"]:
+		ed.ir(p)
+		await _cuadros(2)
+		malos.append_array(_fuera(ed, "editor " + p))
+	ed.partido_abierto = "liga_laica"
+	ed.ir("partidos")
+	await _cuadros(2)
+	malos.append_array(_fuera(ed, "editor partido"))
+	ed.partido_abierto = ""
+	ed.ir("congreso")
+	await _cuadros(1)
+	_boton(ed, "Modo_region").pressed.emit()
+	await _cuadros(2)
+	malos.append_array(_fuera(ed, "editor congreso por región"))
+	_check(malos.is_empty(), "en inglés con letra máxima todo cabe en 390×693: %s" % str(malos.slice(0, 8)))
+	ed.sucio = false
+	main.mostrar_menu()
+	await _cuadros(1)
+	Idioma.aplicar("es")
 	Ajustes.escala_prueba = 0.0
 	root.content_scale_size = Vector2i(390, 844)
 	main.queue_free()

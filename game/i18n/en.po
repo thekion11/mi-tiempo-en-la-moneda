@@ -11615,6 +11615,9 @@ msgstr "The scenario already has %d parties, the maximum: remove one before brin
 msgid "%d de más"
 msgstr "%d too many"
 
+msgid "queda 1 libre"
+msgstr "1 free"
+
 # fin del bloque del editor de escenarios
 
 msgid "General"

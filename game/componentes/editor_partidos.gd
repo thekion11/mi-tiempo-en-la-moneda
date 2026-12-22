@@ -220,6 +220,7 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 	reg.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	reg.name = "Region"
 	reg.custom_minimum_size = Vector2(0, 48)
+	reg.clip_text = true
 	for r in ed.datos["regiones"]:
 		reg.add_item(NombreRegion.largo(String(r["nombre"])))
 		reg.set_item_metadata(reg.item_count - 1, String(r["id"]))
