@@ -58,11 +58,15 @@ Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, President
 
 - `godot --headless --path . -s tests/test_editor_escenarios.gd`: almacén (copiar, guardar, borrar, importar), escenario elegido en la afiliación, la partida, la sesión y «Volver a jugar», editor y tamaños de pantalla.
 
+## Congreso «elegido»: `fuerza_regional` (Fase 3)
+Campo opcional de la raíz: `{"<región>": {"<partido>": fuerza de 0 a 100}}`, con regiones de `data/regiones.json` y partidos del escenario (los del juego que quedan y los agregados). Con él, los escaños de los partidos no son los que trae cada uno: se reparten con D'Hondt en cada región con los cupos reales (`leyes.congreso_electo`: diputados y senadores por región) y el resultado se lleva, con restos mayores, al total de escaños de los partidos del juego (la suma de `data/coalicion.json`), para que el peso de los aliados en el Congreso sea el mismo de una partida normal. Una región que el escenario no nombra usa como fuerza los diputados que trae cada partido. Errores: región o partido desconocido, fuerza fuera de 0 a 100 o que no es número (seguridad) y una región nombrada sin ningún partido con fuerza (reglas). Código: `sim/escenario_congreso.gd`; prueba: `tests/test_escenario_congreso.gd`.
+
 ## En el juego (Fase 2)
 - Entrada: en «¿Cómo entras a la política?», el botón «Escenarios». Con uno elegido, el botón muestra su título y «Cambiar».
 - Lista: pestañas «Del juego» (solo lectura, se editan como copia), «Míos» e «Importados». Cada escenario: Jugar, Editar (o Editar una copia), Copiar texto, Descargar archivo (web y escritorio) y Borrar (propios, con doble toque).
 - Importar: se pega el texto; se revisa con `Escenario.errores` antes de guardarlo en `user://escenarios/importados/`. Un id que ya existe recibe otro.
-- Editor: General, Partidos, Gabinete y Revisar. Guarda en `user://escenarios/mios/` aunque falte corregir algo (borrador); jugar exige que no haya errores.
+- Editor: General, Partidos (agregar a partir de un partido del juego, quitar, devolver, color), Congreso (escaños fijos o fuerza por región, con dos hemiciclos en vivo), Gabinete y Revisar.
+- En la partida: el color de cada partido se ve como una franja junto a su nombre en el panel de coalición y en la lista de partidos de la afiliación; si el escenario nombra un jefe de bancada, el panel lo muestra aparte del presidente del partido. Guarda en `user://escenarios/mios/` aunque falte corregir algo (borrador); jugar exige que no haya errores.
 
 ## Nombres reales
 El juego no trae nombres reales de personas vivas. Decisión del dueño: los escenarios del juego pueden traer personajes reales solo si fallecieron hace al menos 5 años, con fecha y fuente; el jugador puede escribir los nombres que quiera en su copia. Al importar un escenario ajeno se mostrará el aviso «Escenario de la comunidad: Mis Años en La Moneda no lo respalda».

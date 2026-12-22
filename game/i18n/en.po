@@ -11526,3 +11526,75 @@ msgstr "Scenario: %s · Change"
 
 msgid "Escenarios: otros partidos y otro Congreso"
 msgstr "Scenarios: other parties and another Congress"
+
+msgid "%d partidos · Senado: %d de %d · Cámara: %d de %d"
+msgstr "%d parties · Senate: %d of %d · Chamber: %d of %d"
+
+msgid "Agregar"
+msgstr "Add"
+
+msgid "Agregar un partido: elige en cuál se basa (pide lo mismo y vota igual; tú cambias nombre, sigla e ideología)."
+msgstr "Add a party: choose which one it is based on (it asks for the same and votes the same way; you change its name, acronym and ideology)."
+
+msgid "Devolver %s"
+msgstr "Bring back %s"
+
+msgid "El escenario necesita al menos %d partidos."
+msgstr "The scenario needs at least %d parties."
+
+msgid "Escaños: %d senadores y %d diputados, según la fuerza por región (pestaña Congreso)."
+msgstr "Seats: %d senators and %d deputies, from the regional strength (Congress tab)."
+
+msgid "Partido nuevo %d"
+msgstr "New party %d"
+
+msgid "Partidos del juego que quitaste"
+msgstr "Game parties you removed"
+
+msgid "Quitar este partido del escenario"
+msgstr "Remove this party from the scenario"
+
+msgid "Toca un partido para cambiarlo o quitarlo."
+msgstr "Tap a party to change or remove it."
+
+msgid " · con fuerza propia"
+msgstr " · with its own strength"
+
+msgid "%s: %d de %d escaños son de los partidos del escenario"
+msgstr "%s: %d of %d seats belong to the scenario's parties"
+
+msgid "Cámara"
+msgstr "Chamber"
+
+msgid "Das a cada partido su fuerza en cada región y el juego reparte los escaños como en una elección (D'Hondt). Los aliados pesan en total lo mismo que en una partida normal."
+msgstr "You give each party its strength in each region and the game shares out the seats as in an election (D'Hondt). Allies weigh the same in total as in a normal game."
+
+msgid "Escaños fijos"
+msgstr "Fixed seats"
+
+msgid "Fuerza de cada partido en esta región (0 a 100)."
+msgstr "Strength of each party in this region (0 to 100)."
+
+msgid "Fuerza por región"
+msgstr "Strength by region"
+
+msgid "Región"
+msgstr "Region"
+
+msgid "Sigla senadores/diputados."
+msgstr "Acronym senators/deputies."
+
+msgid "Tú repartes los escaños de cada partido en la pestaña Partidos."
+msgstr "You set each party's seats in the Parties tab."
+
+msgid "Una región sin fuerza propia usa los escaños que cada partido trae."
+msgstr "A region without its own strength uses the seats each party already has."
+
+msgid "Usar los escaños de cada partido en esta región"
+msgstr "Use each party's seats in this region"
+
+msgid "de los partidos"
+msgstr "of the parties"
+
+msgid "Jefe de bancada: %s"
+msgstr "Caucus leader: %s"

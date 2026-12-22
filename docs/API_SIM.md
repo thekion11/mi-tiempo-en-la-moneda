@@ -359,6 +359,14 @@
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros y voces regionales copiados y cambiados.
 
+## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae fuerza por región (Congreso «elegido»).
+- `static errores(e: Dictionary, final: Array, datos: Dictionary, politica: bool) -> Array[String]` — Forma de `fuerza_regional`: regiones del juego, partidos del escenario y números de 0 a 100. Con `politica`, además, cada
+- `static resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictionary` — {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado.
+- `static restos_mayores(pesos: Array, total: int) -> Array[int]` — Reparte `total` en proporción a `pesos` (enteros) con el método de restos mayores. Empates: el índice menor.
+- `static aplicar(datos: Dictionary, final: Array, fz: Dictionary) -> void` — Pone en el catálogo `final` los escaños que da la fuerza por región.
+
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.

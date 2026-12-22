@@ -2,7 +2,7 @@
 """Valida los escenarios de data/escenarios/ (editor de escenarios, docs/ESCENARIOS.md, §FD).
 
 Mismas reglas que sim/escenario.gd (formato, campos conocidos, ids existentes, sigla y color, ideología entre -1 y 1, sumas de escaños,
-cantidad de partidos, siglas y nombres únicos, ministros y partidos que existen), para los escenarios que trae el juego y los que el autor
+cantidad de partidos, siglas y nombres únicos, ministros y partidos que existen, fuerza por región), para los escenarios que trae el juego y los que el autor
 elija para la galería. La prueba de Godot tests/test_escenario.gd revisa lo mismo con el código del juego.
 Uso: python3 tools/validar_escenarios.py [archivo.json ...]   (sin argumentos: todos los de data/escenarios/)
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros"}
+RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
 SIN_MILITANCIA = "independiente"
@@ -136,7 +136,25 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     for clave, nombre in (("sigla", "sigla"), ("nombre", "nombre")):
         vistos = [str(p.get(clave, "")).lower() for p in final.values()]
         err += [f"{nombre} repetida: «{v}»" for v in sorted({v for v in vistos if vistos.count(v) > 1})]
+    fz = e.get("fuerza_regional")
+    if fz is not None:
+        if not isinstance(fz, dict):
+            err.append("«fuerza_regional» debe ser un objeto")
+        else:
+            for reg, fila in fz.items():
+                if reg not in regiones or not isinstance(fila, dict):
+                    err.append(f"«fuerza_regional»: región desconocida «{reg}»")
+                    continue
+                for pid, v in fila.items():
+                    if pid not in final:
+                        err.append(f"«fuerza_regional» en «{reg}»: «{pid}» no está en el escenario")
+                    elif not _num(v) or not 0 <= v <= 100:
+                        err.append(f"«fuerza_regional» en «{reg}»: la fuerza de «{pid}» va de 0 a 100")
+                if sum(v for v in fila.values() if _num(v)) <= 0:
+                    err.append(f"«fuerza_regional» en «{reg}»: algún partido debe tener fuerza")
     for clave, total in (("escanos_senado", hc["total_senadores"]), ("escanos_camara", hc["total_diputados"])):
+        if fz:  # con fuerza por región los escaños se recalculan y suman lo mismo que los partidos del juego
+            break
         suma = sum(int(p.get(clave, 0)) for p in final.values())
         if suma > total:
             err.append(f"«{clave}» suma {suma} y el máximo es {total}")

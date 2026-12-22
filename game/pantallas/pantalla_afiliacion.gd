@@ -126,6 +126,8 @@ func _lista_partidos() -> void:
 	for p in datos["coalicion"]:
 		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], Idioma.t(String(p["nombre"])), Idioma.t(String(p["alias_bloque"]))], Tema.PANEL, Tema.TEXTO, 13, 60)
 		Tema.estilo_tarjeta(b)
+		if str(p.get("color", "")).begins_with("#") and Color.html_is_valid(str(p["color"])):  # §FD: el color que le dio el escenario
+			b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, Color(str(p["color"])), 3))
 		b.pressed.connect(paso_personaje.bind("existente", p))
 		lista.add_child(b)
 	Movimiento.escalonar(_col, 0.0, 0.05)

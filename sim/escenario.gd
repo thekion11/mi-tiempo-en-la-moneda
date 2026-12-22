@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros"]
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional"]
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
 const CAMPOS_NUEVO := ["id", "basado_en"]
@@ -94,6 +94,8 @@ static func forma_valida(esc: Variant) -> bool:
 	if e.has("partidos") and not (e["partidos"] is Dictionary):
 		return false
 	if e.has("ministros") and not (e["ministros"] is Dictionary):
+		return false
+	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -245,6 +247,7 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 		nombres[n] = true
 		sen += int(p.get("escanos_senado", 0))
 		cam += int(p.get("escanos_camara", 0))
+	out.append_array(EscenarioCongreso.errores(e, final, datos, politica))
 	var hc: Dictionary = datos["leyes"]["hemiciclo"]
 	if sen > int(hc["total_senadores"]):
 		out.append("Los partidos suman %d senadores y el Senado tiene %d." % [sen, int(hc["total_senadores"])])
@@ -326,6 +329,8 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		c.erase("basado_en")
 		_poner(q, c)
 		final.append(q)
+	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)
+		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO])
 	return final
 
 
