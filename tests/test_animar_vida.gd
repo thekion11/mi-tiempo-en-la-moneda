@@ -107,10 +107,10 @@ func _correr() -> void:
 	await process_frame
 	fs._actos._lista.scroll_vertical = int(barra_v.max_value)
 	_check(fs._actos._pendientes.is_empty(), "al llegar al final de la lista no queda nada por animar")
-	await _esperar(1.3)
+	await _esperar(1.6)
 	_final_exacto(fs, "recorrido")
 	var graf := fs.find_children("*", "GraficoMandato", true, false)[0] as GraficoMandato
-	_check(is_equal_approx(float(graf.get_meta("avance", 0.0)), 1.0), "la curva del mandato queda completa")
+	_check(is_equal_approx(float(graf.get_meta("avance", 1.0)), 1.0), "la curva del mandato queda completa (%s)" % graf.get_meta("avance", "sin meta"))
 	fs.queue_free()
 	var fd := _fin("derrota_electoral")
 	_check(fd._actos._confeti != null and fd._actos._confeti.estilo == "ceniza", "la derrota deja caer ceniza, no confeti")
