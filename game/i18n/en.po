@@ -11252,3 +11252,51 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+msgid " + %s caja"
+msgstr " + %s treasury"
+
+msgid " + %s capital"
+msgstr " + %s capital"
+
+msgid "%d mov."
+msgstr "%d moves"
+
+msgid "[b]%s:[/b] esta semana no la puedes pagar. Juega cartas que den capital o caja, o espera a que se recuperen."
+msgstr "[b]%s:[/b] you can't pay for it this week. Play cards that give capital or treasury, or wait for them to recover."
+
+msgid "[b]%s[/b]\ncuesta %s · %s · mantén presionada la carta para ver su ficha."
+msgstr "[b]%s[/b]\ncosts %s · %s · press and hold the card to see its sheet."
+
+msgid "[b]%s[/b] · cuesta %s · %s\n"
+msgstr "[b]%s[/b] · costs %s · %s\n"
+
+msgid "[b]Etapa previa:[/b] la carta prepara tu lista de candidaturas en la región elegida y suma voto ahí."
+msgstr "[b]Pre-campaign:[/b] the card prepares your list of candidates in the chosen region and adds votes there."
+
+msgid "[b]Promesa:[/b] %s de aprobación en la región elegida; queda como meta del gobierno."
+msgstr "[b]Promise:[/b] %s approval in the chosen region; it becomes a goal for your government."
+
+msgid "Sin caja"
+msgstr "No treasury"
+
+msgid "Sin capital"
+msgstr "No capital"
+
+msgid "+ voto regional"
+msgstr "+ regional vote"
+
+msgid "Prepara tu lista"
+msgstr "Prepares your list"
+
+msgid "Promesa"
+msgstr "Promise"
+
+msgid "Esta carta pide %s de capital político y tienes %s. %s"
+msgstr "This card needs %s political capital and you have %s. %s"
+
+msgid "No te alcanza el capital político o la caja para esa respuesta: elige otra o pospón la consulta."
+msgstr "You don't have enough political capital or treasury for that answer: choose another or postpone the request."
+
+msgid "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste."
+msgstr "You lack political capital for this card: build it up (it recovers every week) or choose one that doesn't spend it."

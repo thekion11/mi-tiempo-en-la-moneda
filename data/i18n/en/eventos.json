@@ -1479,81 +1479,81 @@
   },
   "evt_incendios_temporada_a3": {
    "titulo": "Wildfire season plan",
-   "descripcion": "Peak wildfire season begins. CONAF and Senapred ask you to decide the summer deployment.",
+   "descripcion": "Another dry summer arrives. CONAF warns there is more dry grass than last year and asks to reinforce the brigades.",
    "opciones.0.texto": "Reinforce brigades and aircraft starting now",
    "opciones.1.texto": "Usual plan with early warning",
    "opciones.2.texto": "Delegate to the regional governments"
   },
   "evt_receso_legislativo_a3": {
    "titulo": "February legislative recess",
-   "descripcion": "Congress begins its long February district week. The agenda stops until March.",
+   "descripcion": "February empties Congress once again. Pending bills wait while lawmakers tour their districts.",
    "opciones.0.texto": "Use it to tour the regions",
    "opciones.1.texto": "Quietly prepare the March agenda",
    "opciones.2.texto": "Ask the coalition not to go on vacation"
   },
   "evt_vuelta_clases_a3": {
    "titulo": "Back to school",
-   "descripcion": "The school year begins: the Education Ministry checks school transport, meals and enrollment.",
+   "descripcion": "A new school year: parents check whether promises on buses, meals and classrooms were kept.",
    "opciones.0.texto": "Open the school year at a public school",
    "opciones.1.texto": "Send the Education minister"
   },
   "evt_aniversario_fach_a3": {
    "titulo": "Air Force anniversary",
-   "descripcion": "The Air Force celebrates its anniversary with a ceremony at its academy.",
+   "descripcion": "The Air Force celebrates its anniversary again and shows the aircraft it renewed this year.",
    "opciones.0.texto": "Attend the ceremony",
    "opciones.1.texto": "Send the Defense minister"
   },
   "evt_aniversario_carabineros_a3": {
    "titulo": "Carabineros anniversary",
-   "descripcion": "Carabineros, the national police, marks another anniversary and expects a speech on security.",
+   "descripcion": "Carabineros marks another year and the institution expects signals on staffing and equipment.",
    "opciones.0.texto": "Speech backing the institution",
    "opciones.1.texto": "Speech backing the institution with a call for police reform",
    "opciones.2.texto": "Send the Security minister"
   },
   "evt_glorias_navales_a3": {
    "titulo": "Navy Day",
-   "descripcion": "May 21: tribute to the heroes of Iquique in Valparaíso, before the Navy.",
+   "descripcion": "Another May 21 in Valparaíso: the Navy pays tribute and the city awaits announcements for the port.",
    "opciones.0.texto": "Conciliatory speech",
    "opciones.1.texto": "Confrontational speech against the opposition"
   },
   "evt_temporal_invierno_a3": {
    "titulo": "Frontal system in the south-central zone",
-   "descripcion": "Rain and wind cause power cuts and flooding. Mayors ask for support.",
+   "descripcion": "A new frontal system hits the south-central zone. Mayors recall what was missing last winter.",
    "opciones.0.texto": "Visit the affected area",
    "opciones.1.texto": "Coordinate from Senapred without traveling",
    "opciones.2.texto": "National broadcast urging prevention"
   },
   "evt_te_deum_evangelico_a3": {
    "titulo": "Evangelical Te Deum",
-   "descripcion": "The evangelical churches hold their Te Deum for Fiestas Patrias and invite the government.",
+   "descripcion": "The evangelical churches again invite the government to their Te Deum, this time with a message on family and work.",
    "opciones.0.texto": "Attend with the cabinet",
    "opciones.1.texto": "Attend and defend the government's agenda",
    "opciones.2.texto": "Send a minister"
   },
   "evt_asamblea_onu_a3": {
    "titulo": "UN General Assembly",
-   "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
+   "descripcion": "New York again: Chile comes to the General Assembly with its own agenda on climate and migration.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
    "opciones.2.texto": "Send the Foreign minister"
   },
   "evt_licenciaturas_a3": {
    "titulo": "Graduations at the military and police academies",
-   "descripcion": "The academies of the Armed Forces and police graduate their new officers.",
+   "descripcion": "A new generation of officers graduates from the military academies and their families fill the stands.",
    "opciones.0.texto": "Preside over the graduations",
    "opciones.1.texto": "Preside only over the Carabineros one",
    "opciones.2.texto": "Delegate to the Defense ministry"
   },
   "evt_teleton_a3": {
    "titulo": "Teletón",
-   "descripcion": "The charity telethon wraps up at the Estadio Nacional and the country watches the final total.",
+   "descripcion": "The Teletón closes again at the Estadio Nacional and the country wonders if it will beat last year's goal.",
    "opciones.0.texto": "Go to the finale and donate personally",
    "opciones.1.texto": "Send greetings by video",
    "opciones.2.texto": "Don't take part"
   },
   "evt_anio_nuevo_a3": {
    "titulo": "New Year's message",
-   "descripcion": "Last day of the year: the country expects a greeting and a review of the government's year.",
+   "descripcion": "Another year of government ends. The country expects a message about what comes in the second half.",
    "opciones.0.texto": "Conciliatory message on national broadcast",
    "opciones.1.texto": "Message on achievements and goals",
    "opciones.2.texto": "Brief greeting on social media"
@@ -1567,75 +1567,75 @@
   },
   "evt_incendios_temporada_a4": {
    "titulo": "Wildfire season plan",
-   "descripcion": "Peak wildfire season begins. CONAF and Senapred ask you to decide the summer deployment.",
+   "descripcion": "The last summer of the term: Senapred reviews the lessons from earlier seasons and asks to set the deployment.",
    "opciones.0.texto": "Reinforce brigades and aircraft starting now",
    "opciones.1.texto": "Usual plan with early warning",
    "opciones.2.texto": "Delegate to the regional governments"
   },
   "evt_receso_legislativo_a4": {
    "titulo": "February legislative recess",
-   "descripcion": "Congress begins its long February district week. The agenda stops until March.",
+   "descripcion": "The government's last February recess: in the districts, talk has already turned to the next election.",
    "opciones.0.texto": "Use it to tour the regions",
    "opciones.1.texto": "Quietly prepare the March agenda",
    "opciones.2.texto": "Ask the coalition not to go on vacation"
   },
   "evt_aniversario_fach_a4": {
    "titulo": "Air Force anniversary",
-   "descripcion": "The Air Force celebrates its anniversary with a ceremony at its academy.",
+   "descripcion": "The last Air Force anniversary of your term: the high command expects a review of what was done.",
    "opciones.0.texto": "Attend the ceremony",
    "opciones.1.texto": "Send the Defense minister"
   },
   "evt_aniversario_carabineros_a4": {
    "titulo": "Carabineros anniversary",
-   "descripcion": "Carabineros, the national police, marks another anniversary and expects a speech on security.",
+   "descripcion": "At the last Carabineros anniversary of your government, security is still at the center of the debate.",
    "opciones.0.texto": "Speech backing the institution",
    "opciones.1.texto": "Speech backing the institution with a call for police reform",
    "opciones.2.texto": "Send the Security minister"
   },
   "evt_glorias_navales_a4": {
    "titulo": "Navy Day",
-   "descripcion": "May 21: tribute to the heroes of Iquique in Valparaíso, before the Navy.",
+   "descripcion": "The last Navy Day of the term: the speech in Valparaíso will be read as a farewell.",
    "opciones.0.texto": "Conciliatory speech",
    "opciones.1.texto": "Confrontational speech against the opposition"
   },
   "evt_temporal_invierno_a4": {
    "titulo": "Frontal system in the south-central zone",
-   "descripcion": "Rain and wind cause power cuts and flooding. Mayors ask for support.",
+   "descripcion": "The government's last winter brings another storm. Residents compare the response with earlier years.",
    "opciones.0.texto": "Visit the affected area",
    "opciones.1.texto": "Coordinate from Senapred without traveling",
    "opciones.2.texto": "National broadcast urging prevention"
   },
   "evt_te_deum_evangelico_a4": {
    "titulo": "Evangelical Te Deum",
-   "descripcion": "The evangelical churches hold their Te Deum for Fiestas Patrias and invite the government.",
+   "descripcion": "The last evangelical Te Deum of the term: the pastors prepare a message for whoever comes next.",
    "opciones.0.texto": "Attend with the cabinet",
    "opciones.1.texto": "Attend and defend the government's agenda",
    "opciones.2.texto": "Send a minister"
   },
   "evt_asamblea_onu_a4": {
    "titulo": "UN General Assembly",
-   "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
+   "descripcion": "Your last speech before the General Assembly: the international community expects a review of your foreign policy.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
    "opciones.2.texto": "Send the Foreign minister"
   },
   "evt_licenciaturas_a4": {
    "titulo": "Graduations at the military and police academies",
-   "descripcion": "The academies of the Armed Forces and police graduate their new officers.",
+   "descripcion": "The last graduations of the term: the new officers will serve under another government.",
    "opciones.0.texto": "Preside over the graduations",
    "opciones.1.texto": "Preside only over the Carabineros one",
    "opciones.2.texto": "Delegate to the Defense ministry"
   },
   "evt_teleton_a4": {
    "titulo": "Teletón",
-   "descripcion": "The charity telethon wraps up at the Estadio Nacional and the country watches the final total.",
+   "descripcion": "The last Teletón of your term: the campaign reviews the centers that opened in these years.",
    "opciones.0.texto": "Go to the finale and donate personally",
    "opciones.1.texto": "Send greetings by video",
    "opciones.2.texto": "Don't take part"
   },
   "evt_anio_nuevo_a4": {
    "titulo": "New Year's message",
-   "descripcion": "Last day of the year: the country expects a greeting and a review of the government's year.",
+   "descripcion": "Your last New Year at La Moneda: your message will be the start of the farewell.",
    "opciones.0.texto": "Conciliatory message on national broadcast",
    "opciones.1.texto": "Message on achievements and goals",
    "opciones.2.texto": "Brief greeting on social media"

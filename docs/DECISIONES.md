@@ -1594,3 +1594,13 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - **Textos:** «Eres Presidente electo» → «Ganaste la Presidencia» (sin género fijo, F43); la cuenta de semanas del próximo hito se traduce como una frase («Faltan %s para %s (%s)»), y «semana/semanas» se traducen en balas, agenda, ranuras y rechazos (F44); el telón muestra «=» en vez de «= 0» (F40).
 
 **Medición después (mismas 16 partidas):** aprobación final experto 69-80, humano 59-62, codicioso 34-64, azar 31-46; cohesión del experto 74-86; deuda sigue en ~74 % en el experto pero ahora cuesta. Huellas de oro regeneradas (`tests/oro/huellas.json`, `ORO` de la integral y de 30 días); 4 semanas no cambia. Muestra del año 3 regenerada.
+
+## §R4 Revisión a fondo, ronda 4 (22-dic-2026)
+
+**Origen:** el dueño unió la ronda 3 (PR #258) y pidió seguir sin parar («une, voy a dormir no pares», 22-dic-2026).
+
+- **Traducción al inglés completa:** 16 textos de interfaz de las rondas 2 y 3 (avisos de carta sin capital o caja, etapa previa, promesa, costos) en `game/i18n/en.po`, y 51 titulares y columnas nuevos de la ronda 2 en `data/i18n/en/prensa.json`. «Three weeks of {tema}» corrige la traducción vieja de «Un mes de». Capa sellada (`tools/i18n_cobertura.py --sellar`): 100 % en interfaz y datos.
+- **E15, conversaciones del gabinete** (`data/lineas_personajes.json › situaciones`): 4 líneas nuevas por ánimo en cada una de las 8 situaciones (128 en total, de 8 a 12 por ánimo), con su traducción. Solo presentación: las huellas de oro no cambian.
+- **E16, eventos anuales:** los años 3 y 4 de incendios, receso, vuelta a clases, aniversarios de FACh y Carabineros, Glorias Navales, temporal, Te Deum evangélico, ONU, licenciaturas, Teletón y Año Nuevo tienen su propia descripción (23 textos, con traducción). La Cuenta Pública no se toca: la cubre el hilo de mejoras.
+- **C8:** la píldora de elecciones intermedias usa `intermedias.avisar_semanas` en vez de un 8 escrito en el código.
+- **F42:** Ajustes muestra «Vibración» solo en Android, el único lugar donde el juego vibra.

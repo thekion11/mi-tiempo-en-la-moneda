@@ -55,6 +55,8 @@ func _ready() -> void:
 		sc.add_child(filas)
 	filas.add_child(FilaIdioma.crear(_al_cambiar_idioma))
 	for fila in [[tr("Sonido"), "sonido"], [tr("Música"), "musica"], [tr("Voces de los personajes"), "voces"], [tr("Vibración"), "vibracion"], [tr("Animaciones y movimiento"), "animaciones"], [tr("Animaciones rápidas"), "rapidas"], [tr("Reducir movimiento"), "reducir"], [tr("Avisos más largos"), "avisos_largos"], [tr("Asistente de la semana"), "asistente"], [tr("Ahorro de batería"), "ahorro"], [tr("Letra para dislexia"), "dislexia"], [tr("Colores para daltonismo"), "daltonico"], [tr("Mostrar todo desde el inicio"), "mostrar_todo"], [tr("Modo simple"), "modo_simple"], [tr("Métricas de prueba"), "metricas"]]:
+		if fila[1] == "vibracion" and not OS.has_feature("android"):  # revisión 22-dic (F42): solo el teléfono vibra (Feedback.sonar)
+			continue
 		var cb := CheckButton.new()
 		Interruptor.aplicar(cb)
 		cb.text = fila[0]
