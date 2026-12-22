@@ -665,6 +665,12 @@
   "discursos.reacciones.viral.0": "Did I hear that right? That's going to be a headline.",
   "discursos.reacciones.viral.1": "President, would you like to correct that?",
   "discursos.reacciones.viral.2": "They're already posting it online.",
-  "discursos.punto.origen_viral": "It started with your line at the press conference: «{frase}». The clipped video is everywhere."
+  "discursos.punto.origen_viral": "It started with your line at the press conference: «{frase}». The clipped video is everywhere.",
+  "refs.bc_presion": "the pressure on the Central Bank",
+  "refs.bc_ancla": "the fiscal anchor",
+  "refs.bc_ancla_rota": "the fiscal anchor",
+  "refs.bc_sube": "the interest rate",
+  "refs.bc_baja": "the interest rate",
+  "refs.bc_consejero": "the Central Bank Board"
  }
 }

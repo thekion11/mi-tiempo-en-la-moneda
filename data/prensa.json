@@ -85,7 +85,13 @@
   "aprobacion": "la aprobación",
   "crecimiento": "el crecimiento",
   "desempleo": "el desempleo",
-  "inflacion": "la inflación"
+  "inflacion": "la inflación",
+  "bc_presion": "la presión al Banco Central",
+  "bc_ancla": "el ancla fiscal",
+  "bc_ancla_rota": "el ancla fiscal",
+  "bc_sube": "la tasa de interés",
+  "bc_baja": "la tasa de interés",
+  "bc_consejero": "el Consejo del Banco Central"
  },
  "unidades": {
   "crecimiento": "%",

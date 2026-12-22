@@ -75,6 +75,8 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 		propios_dip = int(electo["diputados"]) + int(electo.get("pacto_diputados", 0))
 	propios_dip += int(estado.apoyo_coalicion["camara"])
 	propios_sen += int(estado.apoyo_coalicion["senado"])  # partidos aliados satisfechos (MotorCoalicion)
+	propios_dip -= FaccionesPartido.discolos(estado, 0)  # r16: los díscolos de tus facciones votan como los demás parlamentarios
+	propios_sen -= FaccionesPartido.discolos(estado, 1)
 	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
 
 
@@ -182,6 +184,7 @@ func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 		propios = int(electo["diputados" if camara else "senadores"]) + int(electo.get("pacto_diputados" if camara else "pacto_senadores", 0))  # con el pacto (§EA)
 	elif camara:
 		propios = roundi(float(propios) * float(total) / float(h["total_senadores"]))
+	propios -= FaccionesPartido.discolos(estado, 0 if camara else 1)  # r16: díscolos de tus facciones (como en _bases)
 	var apoyo := apoyo_base(estado)
 	var coalicion := int(estado.apoyo_coalicion["camara" if camara else "senado"])
 	var aliados := roundi(float(maxi(0, total - propios - coalicion)) * apoyo) + coalicion  # como votar(): los escaños de la coalición salen del resto antes de aplicar el apoyo

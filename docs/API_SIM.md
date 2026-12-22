@@ -71,6 +71,22 @@
 - `static nombre_region(_m: MotorTurno, id: String) -> String` — Nombre legible de una región ("su región" si no existe).
 - `personaje(bid: String) -> Dictionary` — Jefatura de una bancada para la cabecera de un evento: {id, nombre, rol, grupo, retrato}.
 
+## `BancoCentral` (`sim/banco_central.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › banco_central ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay Banco Central con decisiones en esta partida? Solo en gobierno, con el módulo encendido y la economía cargada.
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: {} si aún no empezó).
+- `sesgo() -> float` — Sesgo del Consejo de −1 (palomas) a 1 (halcones): el promedio de sus perfiles.
+- `neutral() -> float` — Tasa neutral: la media de la tasa en la economía (leyes.json › economia › indicadores).
+- `semanas_para_reunion() -> int` — Semanas que faltan para la próxima decisión de tasa (con el informe trimestral).
+- `paso_regla() -> float` — Cambio de tasa que decidiría hoy el Consejo (múltiplo del paso, acotado; sin la presión): solo lectura.
+- `paso_con_presion(paso: float) -> float` — La presión pública en curso: un Consejo de palomas cede un paso; uno técnico o halcón sube otro para mostrar su independencia.
+- `verificar(accion: String, perfil: String = "") -> Dictionary` — ¿Se puede `accion` (reunion, presion, ancla, nombrar) ahora? {ok, razon}.
+- `decidir(accion: String, perfil: String = "") -> Dictionary` — Reunión reservada, presión pública, ancla fiscal o nombrar consejero (entrada «ext»). {ok, razon, ...}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
+- `prob_senado() -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo al consejero que propongas hoy (sin azar).
+- `amanecer() -> void` — Cada semana de gobierno: gasto de la semana → expectativas → inflación; ancla fiscal; efecto de la tasa; reunión de tasa con el
+
 ## `CadenaNacional` (`sim/cadena_nacional.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › cadena_debates › cadena ({} si no hay sección o está apagada).
@@ -505,6 +521,26 @@
 - `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
+
+## `FaccionesPartido` (`sim/facciones_partido.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › facciones ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay facciones en esta partida? Solo en gobierno, con el módulo encendido y escaños propios en el Congreso.
+- `static escanos_propios(e: EstadoSimulacion, leyes: Dictionary) -> PackedInt32Array` — Escaños de tu propio partido [diputados, senadores], sin los socios del pacto ni de la coalición.
+- `static discolos(e: EstadoSimulacion, camara: int) -> int` — Díscolos de tu bancada en una cámara (0 diputados, 1 senadores) que hoy no se cuentan como tuyos (MotorLegal); 0 fuera del gobierno.
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: {} si aún no empezó).
+- `lado() -> String` — Núcleo ideológico de tu partido para la facción doctrinaria: «izquierda» (eje económico < 0) o «derecha».
+- `gustos(i: int) -> Dictionary` — Categorías de cartas que suben ({gusta}) o bajan ({disgusta}) la lealtad de la facción `i`.
+- `escanos(i: int) -> PackedInt32Array` — Escaños de la facción `i` [diputados, senadores] (su peso sobre tus escaños propios; la última se queda con el resto).
+- `discolos_de(i: int) -> PackedInt32Array` — Díscolos de la facción `i` hoy [diputados, senadores]: crecen a medida que su lealtad baja del umbral (todos si rompió).
+- `lista() -> Array[Dictionary]` — Para la interfaz: [{id, l, escanos, discolos, quiebre, temor, dem, gusta, disgusta, puede: {accion: razon}}] (solo lectura).
+- `total_discolos() -> PackedInt32Array` — Díscolos de toda tu bancada [diputados, senadores] (lo que hoy resta MotorLegal).
+- `verificar(id: String, accion: String) -> Dictionary` — ¿Se puede hacer `accion` con la facción `id` ahora? {ok, razon}.
+- `decidir(id: String, accion: String) -> Dictionary` — Escuchar, dar un cargo, disciplinar o reconciliar (entrada «ext»). {ok, razon, lealtad}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
+- `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
+- `nombre(i: int) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres).
+- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
 
 ## `FichasCartas` (`sim/fichas_cartas.gd`)
 

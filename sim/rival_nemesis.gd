@@ -170,7 +170,7 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
 	for tipo in ["escandalo_ministro", "escandalo_partido", "adp_escandalo", "votacion", "sala_crisis", "choque_sin_respuesta", "renuncia",
-			"coalicion_ruptura", "gira", "obra_terminada", "debate"]:
+			"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central"]:
 		var pos: Array = ix.de(tipo)
 		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			var a: Dictionary = reg[pos[k]]
@@ -221,6 +221,11 @@ func _hecho(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:
 			return {"clave": "gira", "ref": ""} if String(d.get("fase", "")) == "semana" else {}
 		"obra_terminada":
 			return {"clave": "obra", "ref": String(d.get("nombre", ""))}
+		"faccion":  # r16: una facción de tu partido rompe
+			return {"clave": "quiebre", "ref": String(d.get("ref", ""))} if String(d.get("fase", "")) == "quiebre" else {}
+		"banco_central":  # r16: presión pública al Banco Central o ancla fiscal rota
+			var fase := String(d.get("fase", ""))
+			return {"clave": "presion_bc" if fase == "presion" else "ancla_rota", "ref": ""} if fase == "presion" or fase == "ancla_rota" else {}
 		"debate":
 			if String(d.get("rival", "")) != id():
 				return {}

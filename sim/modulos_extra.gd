@@ -58,6 +58,8 @@ var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación d
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
 var giras: GirasRegionales  # giras regionales: apoyo local a cambio de semanas fuera de Santiago (16-dic-2026, r13)
 var nemesis: RivalNemesis  # rival de oposición con nombre que crece con tus errores (16-dic-2026, r13)
+var facc: FaccionesPartido  # facciones de tu partido: lealtad, demandas, díscolos en el Congreso y quiebres (r16, 22-dic-2026)
+var bc: BancoCentral  # Banco Central autónomo: expectativas, tasa trimestral, presión, ancla fiscal y consejeros (r16, 22-dic-2026)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -117,6 +119,8 @@ func _init(p_motor: MotorTurno) -> void:
 	plebiscito = MotorPlebiscito.new(p_motor)
 	giras = GirasRegionales.new(p_motor)
 	nemesis = RivalNemesis.new(p_motor)
+	facc = FaccionesPartido.new(p_motor)
+	bc = BancoCentral.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -149,6 +153,8 @@ func amanecer_gobierno() -> void:
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
 	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
+	bc.amanecer()  # r16: gasto → expectativas → inflación; tasa del trimestre y consejeros (antes de las facciones, que leen lo que hiciste con él)
+	facc.amanecer()  # r16: lealtad de las facciones de tu partido, demandas, quiebres y díscolos de la semana
 	cuenta.amanecer()  # anuncios de la Cuenta Pública cumplidos, caídos o vencidos (solo si hay compromisos abiertos)
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
@@ -236,6 +242,10 @@ func reproducir(ent: Dictionary) -> void:
 		giras.reproducir(ent)
 	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
 		personal.reproducir(ent)
+	elif String(ent["modulo"]) == FaccionesPartido.MODULO:
+		facc.reproducir(ent)
+	elif String(ent["modulo"]) == BancoCentral.MODULO:
+		bc.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

@@ -9,7 +9,7 @@ const _NADA := {}
 const _TIPOS := {"carta": true, "votacion": true, "presentar": true, "veto": true, "escandalo_ministro": true, "renuncia": true, "remocion_ministro": true,
 	"coalicion_ruptura": true, "evento": true, "decision": true, "voceria": true, "red_social": true, "obra_terminada": true, "visita_estado": true,
 	"impuestos": true, "bala": true, "delegacion_anulada": true, "cadena_nacional": true, "tendencia_viral": true, "tratado_cierre": true,
-	"movilizacion": true, "caso_corrupcion": true}  # acciones que pueden ser noticia (las demás se saltan)
+	"movilizacion": true, "caso_corrupcion": true, "faccion": true, "banco_central": true}  # acciones que pueden ser noticia (las demás se saltan)
 
 
 static func _hecho(tipo: String, ref: String = "", cat: String = "", cifra: float = 0.0) -> Dictionary:
@@ -106,7 +106,7 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 			"tratado_cierre":  # tratado con un vecino ratificado o rechazado por el Congreso (sim/tratados_exterior.gd)
 				if String(d["resultado"]) != "fracaso":
 					h = _hecho("ley_aprobada" if String(d["resultado"]) == "vigente" else "ley_rechazada", String(m.catalogo_leyes["exterior"]["textos"]["tratados"].get(String(d["id"]), _NADA).get("nombre", "")), "politica")
-			"movilizacion", "caso_corrupcion":  # gremios movilizados y casos de corrupción: el módulo deja el tipo de hecho y el titular corto
+			"movilizacion", "caso_corrupcion", "faccion", "banco_central":  # gremios, casos, quiebres de facciones y Banco Central (r16): el módulo deja el tipo de hecho y el titular corto
 				if d.has("prensa"):
 					h = _hecho(String(d["prensa"]), String(d["ref"]))
 			"cadena_nacional":  # si existe la cadena nacional (otro módulo), también es noticia
