@@ -856,7 +856,7 @@
   },
   "evt_salario_minimo_a1": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "fecha_fija": {
     "dia": "04-21",
     "vez": 1
@@ -888,7 +888,7 @@
   },
   "evt_salario_minimo_a2": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "fecha_fija": {
     "dia": "04-21",
     "vez": 2
@@ -920,7 +920,7 @@
   },
   "evt_salario_minimo_a3": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "fecha_fija": {
     "dia": "04-21",
     "vez": 3
@@ -952,7 +952,7 @@
   },
   "evt_salario_minimo_a4": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "fecha_fija": {
     "dia": "04-21",
     "vez": 4

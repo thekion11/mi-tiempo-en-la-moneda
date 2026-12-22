@@ -1336,8 +1336,8 @@
     "curada": true,
     "cifras_ilustrativas": true,
     "sabor": "Gobierno, empresarios y trabajadores en una mesa y en un acuerdo de tiempo.",
-    "dato_real": "La Ley 21.578 fijó el ingreso mínimo mensual en $500.000 desde julio de 2024.",
-    "dato_fuente": "fuentes.json#ley_21578_ingreso_minimo"
+    "dato_real": "La Ley 21.830 fijó el ingreso mínimo mensual en $553.553 desde mayo de 2026 (antes, $500.000 desde julio de 2024 por la Ley 21.578).",
+    "dato_fuente": "fuentes.json#ley_21830_ingreso_minimo"
   },
   {
     "id": "cur_economia_capital_semilla",
@@ -4024,8 +4024,8 @@
         }
       ]
     },
-    "dato_real": "La Ley 21.578 fijó el ingreso mínimo mensual en $500.000 desde julio de 2024.",
-    "dato_fuente": "fuentes.json#ley_21578_ingreso_minimo"
+    "dato_real": "La Ley 21.830 fijó el ingreso mínimo mensual en $553.553 desde mayo de 2026 (antes, $500.000 desde julio de 2024 por la Ley 21.578).",
+    "dato_fuente": "fuentes.json#ley_21830_ingreso_minimo"
   },
   {
     "id": "cur_social_abandono_mayores",

@@ -10327,7 +10327,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (en la vida real, el reajuste de 2026 es la Ley 21.830: $553.553 desde el 1 de mayo). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10347,7 +10347,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10542,7 +10542,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10562,7 +10562,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10757,7 +10757,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10777,7 +10777,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10972,7 +10972,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10992,7 +10992,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
