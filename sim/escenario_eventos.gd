@@ -10,15 +10,20 @@ extends RefCounted
 ## Los eventos viajan dentro del escenario (partido.escenario del guardado): si data/epocas cambia, un guardado se reproduce igual.
 ## Se aplican en Escenario.aplicar sobre la COPIA de `datos` (la huella no cambia). Seguridad (sin reglas.json): tipos, claves conocidas, ids
 ## únicos con prefijo y que no chocan con el catálogo, indicadores del juego (EstadoSimulacion.IND_DEFECTO), deltas dentro del rango de
-## leyes.limites_indicadores, día dentro de hemiciclo.duracion_mandato_dias y al menos una opción si trae opciones. Política (reglas.json):
-## cantidad de eventos, de opciones y de efectos, largos y textos (los de Escenario._texto_ok), delta máximo, patrón de id y familia conocida.
+## leyes.limites_indicadores, día dentro de su etapa (dias_etapa), al menos una opción si trae opciones, efectos base vacíos si trae opciones
+## (con opciones no se aplican) y `memoria` sin opciones ni efectos. Política (reglas.json): cantidad de eventos, de
+## opciones y de efectos, largos y textos (los de Escenario._texto_ok), delta máximo, patrón de id y familia conocida.
+## - `memoria` (opcional, verdadero o falso): aviso de memoria (los hechos sensibles de una época, EpocaEventos): sin opciones ni efectos y
+##   fuera de los sistemas que puntúan o bromean con los hechos de la semana (titular de las redes, carta por hecho, cadena nacional, prensa
+##   y titulares del noticiero). Además, las palabras del id de un evento «esc_» no disparan mecánicas del juego (de_escenario).
+## - Partida corta (partido.duracion = «corta»): a_corta comprime los días de los eventos de gobierno a las semanas del gobierno corto.
 
 const CAMPO := "eventos"
 const QUITAR_REALES := "quitar_eventos_reales"
 const PREFIJO := "esc_"  # separa los eventos de escenario de los del juego y de los que MotorEventos.decidir deriva por prefijo
 const HORA := "10:00"  # hora que muestra la hoja del evento si el escenario no trae una
 const CLAVES := ["id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
-		"efectos_base", "opciones", "historia", "meta"]
+		"efectos_base", "opciones", "historia", "meta", "memoria"]
 const CLAVES_OPCION := ["texto", "efectos"]
 const CLAVES_EFECTO := ["ind", "delta"]
 const PATRON_HORA := "^[0-2][0-9]:[0-5][0-9]$"
@@ -55,11 +60,12 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 	for ev in datos.get("eventos", []):
 		del_juego[String(ev["id"])] = true
 	var familias := {}
-	for ev in datos.get("eventos", []):
-		familias[String(ev.get("familia", ""))] = true
-	for c in datos.get("cartas", []):
-		familias[String(c.get("categoria", ""))] = true
-	familias.erase("")
+	if politica:  # las familias solo las usa la política: sin ella no se recorren las cartas
+		for ev in datos.get("eventos", []):
+			familias[String(ev.get("familia", ""))] = true
+		for c in datos.get("cartas", []):
+			familias[String(c.get("categoria", ""))] = true
+		familias.erase("")
 	var vistos := {}
 	for i in range((lista as Array).size()):
 		_errores_evento(lista[i], i + 1, datos, r, out, politica, del_juego, familias, vistos)
@@ -85,9 +91,15 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 		out.append("%s: el tipo debe ser «programado»." % quien)
 	if not (Escenario._s(d.get("etapa")) in MotorTurno.ETAPAS_JUEGO):
 		out.append("%s: etapa desconocida." % quien)
-	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var dur := dias_etapa(datos["leyes"], Escenario._s(d.get("etapa")))
 	if not Escenario._entero(d.get("dia_objetivo")) or int(d["dia_objetivo"]) < 1 or int(d["dia_objetivo"]) > dur:
 		out.append("%s: «dia_objetivo» va de 1 a %d." % [quien, dur])
+	if d.has("memoria") and not (d["memoria"] is bool):
+		out.append("%s: «memoria» debe ser verdadero o falso." % quien)
+	elif bool(d.get("memoria", false)) and (d.has("opciones") or (d.get("efectos_base") is Array and not (d["efectos_base"] as Array).is_empty())):
+		out.append("%s: un aviso de memoria no lleva opciones ni efectos." % quien)
+	if d.has("opciones") and d.get("efectos_base") is Array and not (d["efectos_base"] as Array).is_empty():
+		out.append("%s: lleva «efectos_base» u «opciones», no los dos (con opciones, los efectos base no se aplican)." % quien)
 	if d.has("hora_etiqueta") and not _calza(PATRON_HORA, d["hora_etiqueta"]):
 		out.append("%s: la hora va como HH:MM." % quien)
 	if d.has("votacion") and d["votacion"] != null:
@@ -137,6 +149,56 @@ static func _errores_efectos(efs: Variant, quien: String, datos: Dictionary, r: 
 			return
 
 
+static func dias_etapa(leyes: Dictionary, etapa: String) -> int:
+	## Días de una etapa, el tope de «dia_objetivo» (el día vuelve a 1 al empezar cada etapa): la previa (etapa_previa.semanas), la campaña
+	## con su segunda vuelta (hemiciclo.semanas_campana + semanas_balotaje) y el gobierno o la oposición (hemiciclo.duracion_mandato_dias; la
+	## oposición puede durar menos si el jugador lo elige). Una etapa desconocida: el mandato (su error es «etapa desconocida»).
+	var h: Dictionary = leyes["hemiciclo"]
+	var dpt := int(h["dias_por_turno"])
+	match etapa:
+		"previa":
+			return int((leyes.get("etapa_previa", {}) as Dictionary).get("semanas", 0)) * dpt
+		"campana":
+			return (int(h["semanas_campana"]) + int(h.get("semanas_balotaje", 0))) * dpt
+	return int(h["duracion_mandato_dias"])
+
+
+static func de_escenario(id: String) -> bool:
+	## ¿Es un evento propio de un escenario? Sus ids («esc_» + lo que quiera el autor) no disparan las mecánicas que buscan palabras en el id
+	## (crisis de la cadena nacional, carta por hecho, incendios del mapa): un escenario importado no debe activarlas por cómo nombra sus hechos.
+	return id.begins_with(PREFIJO)
+
+
+static func para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant:
+	## El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.
+	if esc is Dictionary and String(partido.get("duracion", "")) == "corta":
+		return a_corta(esc, leyes)
+	return esc
+
+
+static func a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary:
+	## Partida corta (MotorMandato.es_corta: leyes.partida_corta.semanas_gobierno): copia del escenario con los días de sus eventos de
+	## gobierno comprimidos al gobierno corto, d -> 1 + (d - 1) * (corta - 1) / (mandato - 1) (entera; conserva el orden), para que no queden
+	## hechos después de la última semana. Los demás eventos y el escenario original no cambian. Determinista: el partido va en el guardado.
+	var lista: Variant = e.get(CAMPO)
+	if not (lista is Array) or (lista as Array).is_empty() or not leyes.has("partida_corta"):
+		return e
+	var dur := int(leyes["hemiciclo"]["duracion_mandato_dias"])
+	var corta := int(leyes["partida_corta"]["semanas_gobierno"]) * int(leyes["hemiciclo"]["dias_por_turno"])
+	if corta >= dur or dur <= 1:
+		return e
+	var c := e.duplicate()
+	var evs: Array = []
+	for ev in lista:
+		var x: Variant = ev
+		if ev is Dictionary and String(ev.get("etapa", "")) == "gobierno" and Escenario._entero(ev.get("dia_objetivo")):
+			x = (ev as Dictionary).duplicate()
+			x["dia_objetivo"] = 1 + (int(ev["dia_objetivo"]) - 1) * (corta - 1) / (dur - 1)
+		evs.append(x)
+	c[CAMPO] = evs
+	return c
+
+
 static func catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	## Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
 	## `quitar_eventos_reales`) y los del escenario al final, en el formato completo del catálogo. Copia nueva; `datos` no cambia.
@@ -175,4 +237,6 @@ static func _evento(ev: Dictionary) -> Dictionary:
 		out["historia"] = String(ev["historia"])
 	if ev.get("meta") is Dictionary:
 		out["meta"] = {"fecha_real": String(ev["meta"]["fecha_real"])}
+	if bool(ev.get("memoria", false)):
+		out["memoria"] = true  # aviso de memoria: MotorEventos lo marca en lo ocurrido y los sistemas de la semana lo dejan fuera
 	return out

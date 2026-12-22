@@ -68,7 +68,7 @@ func _escenario(datos: Dictionary) -> Dictionary:
 					sensibles += 1
 					_check(not _evento(esc_g, "esc_" + String(ev["id"])).has("opciones"), "%s: sensible sin opciones" % ev["id"])
 			_check(_ordenados(g, esc_g), "%s: los hechos conservan su orden cronológico" % g["id"])
-	_check(sensibles == 17 and todos == 488, "17 hechos sensibles y 488 eventos en los 79 gobiernos (%d, %d)" % [sensibles, todos])
+	_check(sensibles == 17 and todos == 481, "17 hechos sensibles en los paquetes y 481 eventos en los 79 gobiernos (488 menos los 7 posteriores a la fecha de corte; %d, %d)" % [sensibles, todos])
 	return esc
 
 

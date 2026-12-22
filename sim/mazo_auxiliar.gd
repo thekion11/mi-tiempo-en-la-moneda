@@ -8,8 +8,8 @@ func por_hecho(mz: MotorMazo, _m: MotorTurno, evt: Dictionary) -> String:
 	## §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho (leyes.json ›
 	## hechos_cartas) sube al tope. Devuelve el id de la carta ("" si no hay). Determinista: recorre el mazo en su orden.
 	var cfg: Dictionary = _m.catalogo_leyes.get("hechos_cartas", {})
-	if cfg.is_empty() or _m.estado.etapa != "gobierno":
-		return ""
+	if cfg.is_empty() or _m.estado.etapa != "gobierno" or bool(evt.get("memoria", false)):
+		return ""  # un aviso de memoria (EscenarioEventos) no se «responde» con una carta
 	var eid := String(evt["id"])
 	var cats: Array = _cats_hecho(cfg, eid)
 	if cats.is_empty():
@@ -58,6 +58,9 @@ func _cats_hecho(cfg: Dictionary, eid: String) -> Array:
 	if r != null:
 		return r
 	var cats: Array = []
+	if EscenarioEventos.de_escenario(eid):  # las palabras del id de un evento de escenario no traen cartas (las elige su autor)
+		_hc[eid] = cats
+		return cats
 	for palabra in cfg["por_palabra"].keys():
 		if eid.contains(String(palabra)):
 			cats.append_array(cfg["por_palabra"][palabra])

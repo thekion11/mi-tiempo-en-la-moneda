@@ -5690,7 +5690,8 @@
      "lo_que_paso": "El Congreso votaba la acusación a fines de noviembre de 2026 (Wikipedia); resultado no verificado.",
      "fuente": "wiki_resena_8",
      "cifras_ilustrativas": true,
-     "sensible": true
+     "sensible": true,
+     "resultado_sin_verificar": true
     }
    ],
    "rival_historico": {

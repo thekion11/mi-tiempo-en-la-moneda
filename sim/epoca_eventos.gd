@@ -10,8 +10,13 @@ extends RefCounted
 ## - Opciones tal cual y `historia` = lo que pasó, que se muestra después de decidir. `meta.fecha_real` = la fecha de la fuente (o el
 ##   período del gobierno si no la tiene): como los eventos reales del juego, ocurren solo en el primer periodo y salen en la línea de
 ##   tiempo de la pantalla final, con su fuente.
-## - Hechos sensibles (`sensible`: 17, derechos humanos y violencia política de 1973 a hoy): sin opciones ni efectos. Son un aviso de
-##   memoria con lo que pasó, nunca una decisión que dé o quite puntos (decisión pendiente del dueño: docs/EPOCAS.md).
+## - Hechos sensibles (`sensible`: 17, derechos humanos y violencia política de 1973 a hoy): sin opciones ni efectos y con `memoria`. Son
+##   un aviso de memoria con lo que pasó, nunca una decisión que dé o quite puntos ni algo con que las redes, el mazo, la cadena nacional, la
+##   prensa o el noticiero jueguen (decisión pendiente del dueño: docs/EPOCAS.md).
+## - Hechos recientes o sin resultado: quedan fuera los posteriores a indice.json › escenario.eventos.fecha_corte (al menos un año antes del
+##   corte de personajes; se compara el último día posible de la fecha: «2025» = 2025-12-31; un rango, su segundo año; sin fecha, el inicio
+##   del gobierno) y los marcados `resultado_sin_verificar` por tools/importar_epocas.py. La historia reciente no está asentada: lo que pasó
+##   puede cambiar o no conocerse, y sus protagonistas viven.
 
 
 static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array:
@@ -26,7 +31,10 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 	var periodo := String(g["desde"]).left(4) + ("" if String(g["desde"]).left(4) == String(g["hasta"]).left(4) else "/" + String(g["hasta"]).left(4))
 	var usados := {}
 	var out: Array = []
+	var corte := String(ce.get("fecha_corte", ""))
 	for ev in g.get("eventos", []):
+		if fuera(ev, g, corte):
+			continue
 		var fecha: Variant = ev.get("fecha")
 		var con_fecha: bool = fecha is String and Escenario._calza(EscenarioEventos.PATRON_FECHA, String(fecha))
 		var off := (_dias(String(fecha), ce) if con_fecha else d0 + dur_gob / 2) - d0
@@ -42,7 +50,9 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 		var historia := Epoca._texto(Escenario._s(ev.get("lo_que_paso")), int(r.get("max_texto_evento", 0)), r)
 		if historia != "":
 			e["historia"] = historia
-		if not bool(ev.get("sensible", false)):  # los sensibles quedan como aviso de memoria, sin opciones ni efectos
+		if bool(ev.get("sensible", false)):
+			e["memoria"] = true  # aviso de memoria: sin opciones ni efectos, y fuera de lo que puntúa o comenta los hechos de la semana
+		else:
 			var ops: Array = []
 			for op in ev.get("opciones", []):
 				var efs: Array = []
@@ -53,6 +63,30 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 				e["opciones"] = ops
 		out.append(e)
 	return out
+
+
+static func fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool:
+	## ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
+	if bool(ev.get("resultado_sin_verificar", false)):
+		return true
+	if corte == "":
+		return false
+	var f: Variant = ev.get("fecha")
+	var con_fecha: bool = f is String and Escenario._calza(EscenarioEventos.PATRON_FECHA, String(f))
+	return _ultimo_dia(String(f) if con_fecha else String(g["desde"])) > corte
+
+
+static func _ultimo_dia(f: String) -> String:
+	## Último día posible de una fecha como texto AAAA-MM-DD (se compara como texto): «1990» -> 1990-12-31, «1990-04» -> 1990-04-31 (sirve
+	## para comparar aunque el mes tenga menos días), «1896/1901» -> 1901-12-31.
+	if f.contains("/"):
+		return _ultimo_dia(f.get_slice("/", 1))
+	match f.split("-").size():
+		1:
+			return f + "-12-31"
+		2:
+			return f + "-31"
+	return f
 
 
 static func _dias(f: String, ce: Dictionary) -> int:

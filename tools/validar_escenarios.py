@@ -7,6 +7,7 @@ elija para la galería. La prueba de Godot tests/test_escenario.gd revisa lo mis
 Uso: python3 tools/validar_escenarios.py [archivo.json ...]   (sin argumentos: todos los de data/escenarios/)
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ SIN_MILITANCIA = "independiente"
 # Eventos propios del escenario (sim/escenario_eventos.gd › EscenarioEventos): mismas claves, prefijo, patrones y etapas.
 PREFIJO_EVENTO = "esc_"
 CLAVES_EVENTO = {"id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
-                 "efectos_base", "opciones", "historia", "meta"}
+                 "efectos_base", "opciones", "historia", "meta", "memoria"}
 PATRON_HORA = r"[0-2][0-9]:[0-5][0-9]"
 PATRON_FECHA = r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?"
 
@@ -60,7 +61,8 @@ def _efectos(efs, quien: str, reglas: dict, leyes: dict, juego: dict, err: list)
     lim = leyes["limites_indicadores"]
     tope = min(lim["max"] - lim["min"], reglas["max_delta_evento"])
     for ef in efs:
-        if not isinstance(ef, dict) or set(ef) != {"ind", "delta"} or ef.get("ind") not in juego["indicadores"] or not _num(ef.get("delta")) or abs(ef["delta"]) > tope:
+        if not isinstance(ef, dict) or set(ef) != {"ind", "delta"} or not isinstance(ef.get("ind"), str) or ef["ind"] not in juego["indicadores"] \
+                or not _num(ef.get("delta")) or not math.isfinite(ef["delta"]) or abs(ef["delta"]) > tope:
             err.append(f"{quien}: cada efecto va como {{ind, delta}} con un indicador del juego y un delta de -{tope:g} a {tope:g}")
             return
 
@@ -77,7 +79,6 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
         return
     if len(lista) > reglas["max_eventos"]:
         err.append(f"el escenario trae {len(lista)} eventos y el máximo es {reglas['max_eventos']}")
-    dur = leyes["hemiciclo"]["duracion_mandato_dias"]
     vistos: set = set()
     for n, ev in enumerate(lista, 1):
         quien = f"evento {n}"
@@ -94,10 +95,17 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
         vistos.add(eid if isinstance(eid, str) else "")
         if ev.get("tipo") != "programado":
             err.append(f"{quien}: el tipo debe ser «programado»")
-        if ev.get("etapa") not in juego["etapas"]:
+        if not isinstance(ev.get("etapa"), str) or ev["etapa"] not in juego["etapas"]:
             err.append(f"{quien}: etapa desconocida")
+        dur = dias_etapa(leyes, ev.get("etapa"))
         if not _entero(ev.get("dia_objetivo")) or not 1 <= ev["dia_objetivo"] <= dur:
             err.append(f"{quien}: «dia_objetivo» va de 1 a {dur}")
+        if "memoria" in ev and not isinstance(ev["memoria"], bool):
+            err.append(f"{quien}: «memoria» debe ser verdadero o falso")
+        elif ev.get("memoria") is True and ("opciones" in ev or (isinstance(ev.get("efectos_base"), list) and ev["efectos_base"])):
+            err.append(f"{quien}: un aviso de memoria no lleva opciones ni efectos")
+        if "opciones" in ev and isinstance(ev.get("efectos_base"), list) and ev["efectos_base"]:
+            err.append(f"{quien}: lleva «efectos_base» u «opciones», no los dos")
         if "hora_etiqueta" in ev and not (isinstance(ev["hora_etiqueta"], str) and re.fullmatch(PATRON_HORA, ev["hora_etiqueta"])):
             err.append(f"{quien}: la hora va como HH:MM")
         if ev.get("votacion") is not None:
@@ -109,7 +117,7 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
             t = _texto(ev.get(campo), reglas[tope], reglas, oblig)
             if t:
                 err.append(f"{quien}: «{campo}» {t}")
-        if "familia" in ev and ev["familia"] not in juego["familias"]:
+        if "familia" in ev and (not isinstance(ev["familia"], str) or ev["familia"] not in juego["familias"]):
             err.append(f"{quien}: familia desconocida")
         if "efectos_base" in ev:
             _efectos(ev["efectos_base"], quien, reglas, leyes, juego, err)
@@ -128,6 +136,16 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
                 if t:
                     err.append(f"{quien}: el texto de una opción {t}")
                 _efectos(op.get("efectos"), quien, reglas, leyes, juego, err)
+
+
+def dias_etapa(leyes: dict, etapa) -> int:
+    """Tope de «dia_objetivo» por etapa (EscenarioEventos.dias_etapa): previa, campaña con segunda vuelta, gobierno u oposición (el mandato)."""
+    h = leyes["hemiciclo"]
+    if etapa == "previa":
+        return leyes.get("etapa_previa", {}).get("semanas", 0) * h["dias_por_turno"]
+    if etapa == "campana":
+        return (h["semanas_campana"] + h.get("semanas_balotaje", 0)) * h["dias_por_turno"]
+    return h["duracion_mandato_dias"]
 
 
 def _num(v) -> bool:
@@ -314,10 +332,19 @@ def autoprueba(reglas: dict, coalicion: list, ministros: list, regiones: set, le
     ev = {"id": "esc_x", "tipo": "programado", "etapa": "gobierno", "dia_objetivo": 10, "titulo": "Hecho", "descripcion": "Algo pasa.",
           "opciones": [{"texto": "Sí", "efectos": [{"ind": "capital", "delta": 2}]}], "historia": "Pasó.", "meta": {"fecha_real": "1990-01-01"}}
     opc = lambda efs: {"opciones": [{"texto": "a", "efectos": efs}]}  # noqa: E731
+    sin_ops = {k: v for k, v in ev.items() if k != "opciones"}
     casos = [{}, {"id": "evt_x"}, {"id": "esc_"}, {"tipo": "aleatorio_semilla"}, {"etapa": "colonia"}, {"dia_objetivo": 0}, {"dia_objetivo": 99999},
              {"dia_objetivo": 2.5}, {"titulo": 3}, {"titulo": "<b>x</b>"}, {"historia": "x" * 400}, {"opciones": []}, opc([{"ind": "suerte", "delta": 1}]),
              opc([{"ind": "capital", "delta": 9}]), opc([{"ind": "capital", "delta": 1, "region": "maule"}]), {"votacion": {"tipo_ley": "simple"}},
-             {"plazo": {"semanas": 2}}, {"meta": {"fecha_real": "ayer"}}, {"hora_etiqueta": "25h"}, {"familia": "magia"}]
+             {"plazo": {"semanas": 2}}, {"meta": {"fecha_real": "ayer"}}, {"hora_etiqueta": "25h"}, {"familia": "magia"},
+             # tipos que antes rompían el validador (TypeError: unhashable) y un delta NaN que antes pasaba
+             {"etapa": ["gobierno"]}, {"familia": ["politica"]}, opc([{"ind": ["capital"], "delta": 1}]), opc([{"ind": "capital", "delta": float("nan")}]),
+             opc([{"ind": "capital", "delta": float("inf")}]),
+             # efectos base con opciones (no se aplicarían), aviso de memoria con opciones o efectos, «memoria» que no es booleano
+             {"efectos_base": [{"ind": "capital", "delta": 1}]}, {"memoria": True}, {"memoria": "si"},
+             # día fuera de su etapa: la campaña (con segunda vuelta) y la previa son más cortas que el mandato
+             {"etapa": "campana", "dia_objetivo": dias_etapa(leyes, "campana") + 1}, {"etapa": "previa", "dia_objetivo": dias_etapa(leyes, "previa") + 1}]
+    buenos = [dict(sin_ops, memoria=True, efectos_base=[]), dict(ev, efectos_base=[]), dict(ev, etapa="campana", dia_objetivo=dias_etapa(leyes, "campana"))]
     fallos = []
     for i, c in enumerate(casos):
         e = json.loads(json.dumps(base))
@@ -325,6 +352,12 @@ def autoprueba(reglas: dict, coalicion: list, ministros: list, regiones: set, le
         err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
         if (i == 0) == bool(err):  # el primero es el evento bien formado: no debe dar errores
             fallos.append(f"autoprueba de eventos: {c} {'no se rechaza' if i else 'se rechaza: ' + str(err)}")
+    for b in buenos:  # aviso de memoria sin opciones, efectos base vacíos con opciones y el último día de la campaña: pasan
+        e = json.loads(json.dumps(base))
+        e["eventos"] = [b]
+        err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
+        if err:
+            fallos.append(f"autoprueba de eventos: {b} se rechaza: {err}")
     return fallos
 
 

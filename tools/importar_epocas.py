@@ -13,6 +13,7 @@ Uso:
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import epocas_comun as ec
@@ -198,6 +199,8 @@ def evento(e: dict, limpiar, ids, donde: str) -> dict:
     out["cifras_ilustrativas"] = bool(e.get("cifras_ilustrativas", True))
     if e.get("sensible"):
         out["sensible"] = True
+    if re.search(r"resultado no verificad", e.get("lo_que_paso") or "", re.I):
+        out["resultado_sin_verificar"] = True  # no entra como evento del escenario (EpocaEventos.fuera)
     return out
 
 
@@ -346,6 +349,7 @@ def verificar() -> int:
     for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
+    err += revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     total_gob = 0
     for e in ind.get("epocas", []):
         if e["archivo"] not in archivos:
@@ -363,6 +367,18 @@ def verificar() -> int:
     if not err:
         print(f"OK: {len(listados)} épocas y {total_gob} gobiernos en data/epocas/ sin nombres no utilizables y con datos válidos")
     return 1 if err else 0
+
+
+def revisar_corte(corte, corte_dataset) -> list:
+    """escenario.eventos.fecha_corte (EpocaEventos.fuera): una fecha AAAA-MM-DD al menos un año (365 días) antes del corte del dataset."""
+    try:
+        if not isinstance(corte, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", corte):
+            raise ValueError
+        if (date.fromisoformat(corte_dataset) - date.fromisoformat(corte)).days < 365:
+            return [f"indice.json: escenario.eventos.fecha_corte {corte} debe ser al menos un año anterior a {corte_dataset}"]
+    except (ValueError, TypeError):
+        return [f"indice.json: escenario.eventos.fecha_corte debe ser una fecha AAAA-MM-DD (hay {corte!r})"]
+    return []
 
 
 def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
@@ -391,6 +407,11 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         romper(p)
         if not ec.revisar_paquete(p, validos, regex, vetados_id):
             err.append(f"autoprueba: la revisión no detecta «{nombre}»")
+    if revisar_corte("2025-12-22", "2026-12-22"):
+        err.append("autoprueba: una fecha de corte de un año antes se rechaza")
+    for malo in ("2026-01-01", "2025", None, "ayer"):
+        if not revisar_corte(malo, "2026-12-22"):
+            err.append(f"autoprueba: la fecha de corte {malo!r} no se rechaza")
     return err
 
 

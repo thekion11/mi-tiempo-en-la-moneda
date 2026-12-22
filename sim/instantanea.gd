@@ -93,7 +93,8 @@ static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTu
 	## Mismo motor que daría reproducir el historial, sin simularlo.
 	var props: Dictionary = d["estado"]
 	var partido_inst: Variant = props.get("partido")
-	var motor := Partida.armar(datos, semilla, false, (partido_inst as Dictionary).get("escenario") if partido_inst is Dictionary else null)  # escenario (§FD) del guardado
+	var esc: Variant = EscenarioEventos.para_partido((partido_inst as Dictionary).get("escenario"), partido_inst, datos["leyes"]) if partido_inst is Dictionary else null
+	var motor := Partida.armar(datos, semilla, false, esc)  # escenario (§FD) del guardado, con los días de la partida corta como en Partida.crear
 	var estado := motor.estado
 	for nombre in props.keys():
 		var actual: Variant = estado.get(nombre)

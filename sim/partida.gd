@@ -45,6 +45,7 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 		esc = null
 	if InicioEscenario.es_gobierno(esc):
 		partido = InicioEscenario.sin_etapa_previa(partido)  # empieza en el gobierno (§FD, Fase 4): sin etapa previa que preparar
+	esc = EscenarioEventos.para_partido(esc, partido, datos["leyes"])  # partida corta: los hechos caben en su gobierno (el guardado lleva el original)
 	var motor := armar(datos, semilla, compartir_leyes, esc)
 	motor.aplicar_partido_inicial(partido)
 	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
