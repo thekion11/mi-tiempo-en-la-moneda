@@ -158,7 +158,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if gob and float(f[FichasCartas.CF]) > 0.0:  # sin costo fiscal, presupuesto_carta no tiene nada que decir
 		var sin_caja := _m.legal._presupuesto(f[FichasCartas.CF], e)  # = presupuesto_carta: Legal -> Presupuesto, sin caja fiscal no se juega entera
 		if not sin_caja.is_empty():
-			if not _version_viable(carta, sin_caja): return sin_caja
+			if not _version_viable(carta, sin_caja): return _m.legal.sin_version(sin_caja)  # F8: sin ofrecer una versión que no existe
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
 	if gob:
 		var cap_costo := costo_capital(carta)  # revisión 16-dic (A1): con capital 0 las cartas que lo restan salían gratis
