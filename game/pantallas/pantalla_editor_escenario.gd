@@ -18,6 +18,7 @@ var origen := "nuevo"  # «nuevo» (aún no guardado) o «mios»
 var pestana := "general"
 var partido_abierto := ""  # id del partido cuyo formulario está abierto en la pestaña Partidos
 var ministerio := ""  # ministerio elegido en la pestaña Gabinete
+var cambios_quitados: Dictionary = {}  # id -> cambios (color, nombre…) de un partido del juego quitado: «Devolver» los repone
 var sucio := false
 var _aviso_salir := false
 var cuerpo: VBoxContainer  # contenido de la pestaña abierta (lo llenan también EditorPartidos y EditorCongreso)
@@ -151,9 +152,8 @@ func _poner_raiz(clave: String, t: String, obligatorio: bool) -> void:
 func catalogo() -> Array:
 	## Los partidos como quedan con el escenario. Si el escenario tiene algo por corregir (un nombre vacío mientras se escribe), la
 	## lista igual muestra los partidos que se agregaron y quitaron, siempre que cada agregado se base en un partido del juego.
-	var d := Escenario.aplicar(datos, escenario)
-	if not is_same(d, datos):
-		return d.get("coalicion", []) as Array
+	if Escenario.errores(escenario, datos, false).is_empty():  # no pasa por Escenario.aplicar: con un error avisaría en el registro en cada toque
+		return Escenario._catalogo(datos, escenario)
 	var bases := {}
 	for p in datos.get("coalicion", []):
 		bases[String(p["id"])] = true
@@ -322,7 +322,10 @@ func _revisar() -> void:
 	else:
 		cuerpo.add_child(Tema.etiqueta(tr("Hay %d cosas por corregir antes de jugar:") % errs.size(), 14, Tema.BAJA, false, 600))
 		for e in errs.slice(0, 12):
-			cuerpo.add_child(Tema.etiqueta("• " + Idioma.t(e), 12, Tema.TEXTO))
+			cuerpo.add_child(Tema.etiqueta("• " + ErroresEscenario.texto(e), 12, Tema.TEXTO))
+		if errs.size() > 12:
+			cuerpo.add_child(Tema.etiqueta(tr("… y %d más.") % (errs.size() - 12), 12, Tema.TEXTO_SUAVE))
+	EditorCongreso.resumen_escanos(self)  # los escaños de cada cámara, siempre a la vista (en rojo si no caben)
 	var g := Tema.boton(tr("Guardar"), Tema.PANEL, Tema.CREMA, 15, 50)
 	g.name = "Guardar"
 	g.pressed.connect(guardar)

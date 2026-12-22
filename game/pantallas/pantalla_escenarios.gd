@@ -277,7 +277,7 @@ func _abrir_importar() -> void:
 		if bool(r["ok"]):
 			capa.queue_free()
 		else:
-			errores.text = "\n".join((r["errores"] as Array).slice(0, 6).map(func(x: Variant) -> String: return "• " + Idioma.t(String(x)))))
+			errores.text = "\n".join((r["errores"] as Array).slice(0, 6).map(func(x: Variant) -> String: return "• " + ErroresEscenario.texto(String(x)))))
 	fila.add_child(ok)
 	c.add_child(fila)
 	var cerrar := Tema.boton("Cancelar", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)

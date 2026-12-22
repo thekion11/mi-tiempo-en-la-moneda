@@ -59,6 +59,9 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 	for h in caja.get_children():
 		caja.remove_child(h)
 		h.queue_free()
+	var avisos := VBoxContainer.new()
+	caja.add_child(avisos)
+	poner_avisos(ed, avisos)
 	var cat := ed.catalogo()
 	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
 	for camara in [["escanos_camara", "total_diputados", "Cámara"], ["escanos_senado", "total_senadores", "Senado"]]:
@@ -68,10 +71,15 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 			var n := int(cat[i].get(camara[0], 0))
 			suma += n
 			if n > 0:
-				bloques.append([n, EditorPartidos.color_de(cat[i], i)])
+				bloques.append([n, EditorPartidos.color_en(ed, cat[i], i)])
 		var total := int(hc[camara[1]])
 		bloques.append([maxi(0, total - suma), Color("#3D5873")])  # los escaños que no son de los partidos del escenario (tu bancada y otros)
-		caja.add_child(Tema.etiqueta(ed.tr("%s: %d de %d escaños son de los partidos del escenario") % [ed.tr(String(camara[2])), suma, total], 12, Tema.CREMA, false, 600))
+		var rotulo := ed.tr("%s: %d de %d escaños son de los partidos del escenario") % [ed.tr(String(camara[2])), suma, total]
+		if suma > total:
+			rotulo += " · " + ed.tr("%d de más") % (suma - total)
+		var et := Tema.etiqueta(rotulo, 12, Tema.mal() if suma > total else Tema.CREMA, false, 600)
+		et.name = "Suma_" + String(camara[0])
+		caja.add_child(et)
 		var h := Hemiciclo.new()
 		h.name = "Hemiciclo_" + String(camara[0])
 		h.custom_minimum_size = Vector2(0, 120)
@@ -84,7 +92,7 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 4)
 		var punto := ColorRect.new()
-		punto.color = EditorPartidos.color_de(cat[i], i)
+		punto.color = EditorPartidos.color_en(ed, cat[i], i)
 		punto.custom_minimum_size = Vector2(10, 10)
 		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(punto)
@@ -160,3 +168,69 @@ static func poner_fuerza(ed: PantallaEditorEscenario, reg: String, pid: String, 
 static func _peso(ed: PantallaEditorEscenario, pid: String) -> int:
 	## Fuerza por defecto de un partido en una región sin fuerza propia: sus diputados fijos (los mismos que usa el juego).
 	return clampi(int(ed.valor(pid, "escanos_camara")), 0, 100)
+
+
+# --- Escaños que no caben ---
+
+static func cuentas(ed: PantallaEditorEscenario) -> Array:
+	## [{camara, partidos, bancada, total}] del Senado y la Cámara con el escenario que se edita. La bancada propia cuenta solo si es
+	## fija y el escenario empieza en el gobierno (las mismas sumas que revisa InicioEscenario).
+	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
+	var b: Dictionary = ed.escenario["bancada_propia"] if ed.escenario.get("bancada_propia") is Dictionary and InicioEscenario.es_gobierno(ed.escenario) else {}
+	var cat := ed.catalogo()
+	var out: Array = []
+	for par in [["Senado", "escanos_senado", "total_senadores", "senadores"], ["Cámara", "escanos_camara", "total_diputados", "diputados"]]:
+		var suma := 0
+		for p in cat:
+			suma += int(p.get(par[1], 0))
+		var propia := int(b[par[3]]) if Escenario._entero(b.get(par[3])) else 0
+		out.append({"camara": String(par[0]), "partidos": suma, "bancada": propia, "total": int(hc[par[2]])})
+	return out
+
+
+static func avisos(ed: PantallaEditorEscenario) -> Array[String]:
+	## Un aviso por cámara cuyos escaños no caben, con qué hacer.
+	var out: Array[String] = []
+	for c in cuentas(ed):
+		var usados := int(c["partidos"]) + int(c["bancada"])
+		if usados <= int(c["total"]):
+			continue
+		if int(c["bancada"]) > 0:
+			out.append(ed.tr("%s: los partidos (%d) y tu bancada (%d) ocupan %d escaños y hay %d. Sobran %d: quita escaños a un partido o a tu bancada.") % [ed.tr(String(c["camara"])), int(c["partidos"]), int(c["bancada"]), usados, int(c["total"]), usados - int(c["total"])])
+		else:
+			out.append(ed.tr("%s: los partidos ocupan %d escaños y hay %d. Sobran %d: quita escaños a algún partido.") % [ed.tr(String(c["camara"])), usados, int(c["total"]), usados - int(c["total"])])
+	return out
+
+
+static func poner_avisos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> void:
+	## Llena `caja` con los avisos de escaños que no caben (vacía si todo cabe). Se puede llamar de nuevo tras cada cambio.
+	caja.name = "AvisoEscanos"
+	caja.add_theme_constant_override("separation", 4)
+	for h in caja.get_children():
+		caja.remove_child(h)
+		h.queue_free()
+	for t in avisos(ed):
+		caja.add_child(Tema.etiqueta(t, 12, Tema.mal(), false, 600))
+	caja.visible = caja.get_child_count() > 0
+
+
+static func resumen_escanos(ed: PantallaEditorEscenario) -> void:
+	## Revisar: cuántos escaños ocupa el escenario en cada cámara (en rojo y con lo que sobra si no caben).
+	var caja := VBoxContainer.new()
+	caja.name = "ResumenEscanos"
+	caja.add_theme_constant_override("separation", 4)
+	caja.add_child(Tema.etiqueta("Escaños", 12, Tema.TEXTO_SUAVE))
+	for c in cuentas(ed):
+		var usados := int(c["partidos"]) + int(c["bancada"])
+		var total := int(c["total"])
+		var t := ed.tr("%s: %d de %d escaños") % [ed.tr(String(c["camara"])), usados, total]
+		if int(c["bancada"]) > 0:
+			t += " " + ed.tr("(tu bancada: %d)") % int(c["bancada"])
+		t += " · " + (ed.tr("%d de más") % (usados - total) if usados > total else ed.tr("quedan %d libres") % (total - usados))
+		var et := Tema.etiqueta(t, 13, Tema.mal() if usados > total else Tema.TEXTO, false, 600)
+		et.name = "Resumen_" + String(c["camara"])
+		caja.add_child(et)
+	var av := VBoxContainer.new()
+	caja.add_child(av)
+	poner_avisos(ed, av)
+	ed.cuerpo.add_child(caja)

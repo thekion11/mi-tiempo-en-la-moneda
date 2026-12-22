@@ -33,6 +33,90 @@ func _del_juego(id: String) -> Dictionary:
 	return {}
 
 
+func _avisos(raiz: Node) -> Array:
+	## Textos de los avisos de escaños visibles (EditorCongreso.poner_avisos).
+	var out: Array = []
+	for caja in raiz.find_children("AvisoEscanos", "VBoxContainer", true, false):
+		if (caja as Control).is_visible_in_tree() and not caja.is_queued_for_deletion():
+			for l in caja.get_children():
+				out.append((l as Label).text)
+	return out
+
+
+func _devolver_y_desbordes(main: Node, datos: Dictionary) -> void:
+	## Devolver repone el color y no pasa del máximo; los escaños que no caben se avisan en Partidos, el formulario, Congreso,
+	## General (con bancada propia) y Revisar.
+	FlujoEscenarios.abrir_editor(main, AlmacenEscenarios.copia(_del_juego("chile_2025")), "nuevo")
+	await _cuadros(1)
+	var ed := main._pantalla as PantallaEditorEscenario
+	ed.partido_abierto = "liga_laica"
+	ed.ir("partidos")
+	await _cuadros(1)
+	_boton(ed, "Color_8E44AD").pressed.emit()
+	await _cuadros(1)
+	ed.poner_partido("liga_laica", "nombre", "Liga Renovada")
+	_boton(ed, "QuitarPartido").pressed.emit()
+	await _cuadros(1)
+	_boton(ed, "Devolver_liga_laica").pressed.emit()
+	await _cuadros(1)
+	_check(String(ed.valor("liga_laica", "color")) == "#8E44AD" and String(ed.valor("liga_laica", "nombre")) == "Liga Renovada", "devolver repone el color y el nombre que tenía el partido")
+	var hc: Dictionary = datos["leyes"]["hemiciclo"]
+	var color_antes := EditorPartidos.color_en(ed, ed.partido("vanguardia_civica"), 3)
+	EditorPartidos.quitar(ed, "liga_laica")
+	_check(EditorPartidos.color_en(ed, ed.partido("vanguardia_civica"), 2) == color_antes, "quitar un partido no cambia el color de los demás")
+	var maximo := int(Escenario.reglas(datos).get("max_partidos", 20))
+	while ed.catalogo().size() < maximo:
+		EditorPartidos.agregar(ed, "sociedad_abierta")
+	ed.partido_abierto = ""
+	ed.ir("partidos")
+	await _cuadros(1)
+	_check(_boton(ed, "Devolver_liga_laica").disabled and not EditorPartidos.devolver(ed, "liga_laica") and ed.catalogo().size() == maximo, "con el máximo de partidos no se puede devolver otro")
+	# escaños que no caben
+	FlujoEscenarios.abrir_editor(main, AlmacenEscenarios.copia(_del_juego("chile_2025")), "nuevo")
+	await _cuadros(1)
+	ed = main._pantalla as PantallaEditorEscenario
+	ed.poner_partido("liga_laica", "escanos_senado", int(hc["total_senadores"]))
+	ed.ir("partidos")
+	await _cuadros(1)
+	var cab: Label = ed.find_child("SumaPartidos", true, false)
+	_check(cab != null and cab.get_theme_color("font_color") == Tema.mal() and _avisos(ed).size() == 1, "la lista de partidos avisa en rojo que sobran senadores: %s" % str(_avisos(ed)))
+	ed.partido_abierto = "liga_laica"
+	ed.ir("partidos")
+	await _cuadros(1)
+	_check(_avisos(ed).size() == 1, "el formulario del partido muestra el aviso")
+	var menos := _boton(ed.find_children("Contador_escanos_senado", "HBoxContainer", true, false)[0], "Menos")
+	for _i in range(int(hc["total_senadores"])):
+		menos.pressed.emit()
+	await _cuadros(1)
+	_check(_avisos(ed).is_empty(), "bajar los escaños borra el aviso al instante")
+	ed.poner_partido("liga_laica", "escanos_senado", int(hc["total_senadores"]))
+	ed.partido_abierto = ""
+	ed.ir("congreso")
+	await _cuadros(1)
+	var suma: Label = ed.find_child("Suma_escanos_senado", true, false)
+	_check(suma != null and suma.get_theme_color("font_color") == Tema.mal() and _avisos(ed).size() == 1, "la pestaña Congreso marca en rojo el Senado que no cabe")
+	ed.ir("revisar")
+	await _cuadros(1)
+	var res: Label = ed.find_child("Resumen_Senado", true, false)
+	_check(res != null and res.get_theme_color("font_color") == Tema.mal() and _avisos(ed).size() == 1, "Revisar muestra el Senado que no cabe")
+	var res_c: Label = ed.find_child("Resumen_Cámara", true, false)
+	_check(res_c != null and res_c.get_theme_color("font_color") != Tema.mal(), "la Cámara que cabe no sale en rojo")
+	ed.poner_partido("liga_laica", "escanos_senado", int(ed._original("liga_laica", "escanos_senado")))
+	ed.escenario["inicio"] = "gobierno"
+	ed.escenario["bancada_propia"] = {"senadores": 6, "diputados": 6}
+	ed.poner_partido("liga_laica", "escanos_camara", int(ed._original("liga_laica", "escanos_camara")) + 3)
+	ed.ir("general")
+	await _cuadros(1)
+	var av := _avisos(ed)
+	_check(av.size() == 1 and String(av[0]).contains("6"), "General avisa que tu bancada y los partidos no caben en la Cámara: %s" % str(av))
+	ed.ir("revisar")
+	await _cuadros(1)
+	_check(not ed.errores().is_empty() and ed.find_child("GuardarJugar", true, false).disabled, "con escaños que no caben no se puede jugar")
+	ed.sucio = false
+	main.mostrar_menu()
+	await _cuadros(1)
+
+
 func _correr() -> void:
 	Movimiento.forzado = 0
 	Tutorial.ruta = "user://preferencias_editor_partidos.json"
@@ -81,6 +165,7 @@ func _correr() -> void:
 	_boton(ed, "Devolver_liga_laica").pressed.emit()
 	await _cuadros(1)
 	_check(ed.catalogo().size() == 15 and not (ed.escenario["partidos"] as Dictionary).has("quitar"), "devolver lo trae de vuelta")
+	await _devolver_y_desbordes(main, datos)
 	# no deja menos del mínimo
 	var dos := AlmacenEscenarios.copia(_del_juego("chile_2025"))
 	var quitar: Array = []

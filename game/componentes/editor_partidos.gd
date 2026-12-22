@@ -13,6 +13,21 @@ static func color_de(p: Dictionary, indice: int) -> Color:
 	return Color(c) if c.begins_with("#") and c.length() == 7 and Color.html_is_valid(c) else Color(COLORES[indice % COLORES.size()])
 
 
+static func color_en(ed: PantallaEditorEscenario, p: Dictionary, indice: int) -> Color:
+	## Como color_de, pero un partido sin color propio conserva el suyo aunque se quiten o devuelvan otros: los del juego usan su
+	## lugar en data/coalicion.json y los agregados van después, en su orden de «agregar».
+	var base: Array = ed.datos.get("coalicion", [])
+	var id := String(p.get("id", ""))
+	for k in base.size():
+		if String(base[k]["id"]) == id:
+			return color_de(p, k)
+	var nuevos: Array = (ed.escenario.get("partidos", {}) as Dictionary).get("agregar", [])
+	for k in nuevos.size():
+		if nuevos[k] is Dictionary and str(nuevos[k].get("id", "")) == id:
+			return color_de(p, base.size() + k)
+	return color_de(p, indice)
+
+
 static func lista(ed: PantallaEditorEscenario) -> void:
 	var cat := ed.catalogo()
 	var lim := Escenario.reglas(ed.datos)
@@ -22,14 +37,20 @@ static func lista(ed: PantallaEditorEscenario) -> void:
 	for p in cat:
 		sen += int(p.get("escanos_senado", 0))
 		cam += int(p.get("escanos_camara", 0))
-	ed.cuerpo.add_child(Tema.etiqueta(ed.tr("%d partidos · Senado: %d de %d · Cámara: %d de %d") % [cat.size(), sen, int(hc["total_senadores"]), cam, int(hc["total_diputados"])], 12, Tema.CREMA, false, 600))
+	var sobra := sen > int(hc["total_senadores"]) or cam > int(hc["total_diputados"])
+	var cab := Tema.etiqueta(ed.tr("%d partidos · Senado: %d de %d · Cámara: %d de %d") % [cat.size(), sen, int(hc["total_senadores"]), cam, int(hc["total_diputados"])], 12, Tema.mal() if sobra else Tema.CREMA, false, 600)
+	cab.name = "SumaPartidos"
+	ed.cuerpo.add_child(cab)
+	var avisos := VBoxContainer.new()
+	ed.cuerpo.add_child(avisos)
+	EditorCongreso.poner_avisos(ed, avisos)
 	ed.cuerpo.add_child(Tema.etiqueta("Toca un partido para cambiarlo o quitarlo.", 11, Tema.TEXTO_SUAVE))
 	for i in cat.size():
 		var p: Dictionary = cat[i]
 		var b := Tema.boton("%s · %s\n%s" % [String(p["sigla"]), Idioma.t(String(p["nombre"])), ed.tr("%d senadores · %d diputados") % [int(p.get("escanos_senado", 0)), int(p.get("escanos_camara", 0))]], Tema.PANEL, Tema.TEXTO, 13, 60)
 		b.name = "Partido_" + String(p["id"])
 		Tema.estilo_tarjeta(b)
-		b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, color_de(p, i), 3))
+		b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, color_en(ed, p, i), 3))
 		b.pressed.connect(func() -> void:
 			ed.partido_abierto = String(p["id"])
 			ed.ir("partidos"))
@@ -37,11 +58,15 @@ static func lista(ed: PantallaEditorEscenario) -> void:
 	if cat.size() < int(lim.get("max_partidos", 20)):
 		_agregar_ui(ed)
 	var quitados: Array = (ed.escenario["partidos"] as Dictionary).get("quitar", [])
+	var lleno := cat.size() >= int(lim.get("max_partidos", 20))
 	if not quitados.is_empty():
 		ed.cuerpo.add_child(Tema.etiqueta("Partidos del juego que quitaste", 12, Tema.TEXTO_SUAVE))
+		if lleno:
+			ed.cuerpo.add_child(Tema.etiqueta(ed.tr("Ya hay %d partidos, el máximo: quita uno para devolver otro.") % cat.size(), 11, Tema.TEXTO_SUAVE))
 	for q in quitados:
 		var d := Tema.boton_secundario(ed.tr("Devolver %s") % Idioma.t(str(ed._original(String(q), "nombre"))), Tema.CREMA, 44)
 		d.name = "Devolver_" + String(q)
+		d.disabled = lleno
 		d.pressed.connect(func() -> void:
 			devolver(ed, String(q))
 			ed.ir("partidos"))
@@ -115,6 +140,8 @@ static func quitar(ed: PantallaEditorEscenario, id: String) -> bool:
 			q.append(id)
 		ps["quitar"] = q
 		var cambiar: Dictionary = ps.get("cambiar", {})
+		if cambiar.get(id) is Dictionary:
+			ed.cambios_quitados[id] = (cambiar[id] as Dictionary).duplicate(true)  # «Devolver» repone el color y los demás cambios
 		cambiar.erase(id)
 		if cambiar.is_empty():
 			ps.erase("cambiar")
@@ -139,13 +166,27 @@ static func quitar(ed: PantallaEditorEscenario, id: String) -> bool:
 	return true
 
 
-static func devolver(ed: PantallaEditorEscenario, id: String) -> void:
+static func devolver(ed: PantallaEditorEscenario, id: String) -> bool:
+	## Devuelve un partido del juego que se quitó, con los cambios que tenía (color, nombre…) si se quitó en esta sesión. No pasa del
+	## máximo de partidos de las reglas.
+	var maximo := int(Escenario.reglas(ed.datos).get("max_partidos", 20))
+	if ed.catalogo().size() >= maximo:
+		ed.avisar(ed.tr("El escenario ya tiene %d partidos, el máximo: quita uno antes de devolver otro.") % maximo)
+		return false
 	var ps: Dictionary = ed.escenario["partidos"]
 	var q: Array = ps.get("quitar", [])
+	if not q.has(id):
+		return false
 	q.erase(id)
 	if q.is_empty():
 		ps.erase("quitar")
+	if ed.cambios_quitados.get(id) is Dictionary:
+		var cambiar: Dictionary = ps.get("cambiar", {})
+		cambiar[id] = (ed.cambios_quitados[id] as Dictionary).duplicate(true)
+		ps["cambiar"] = cambiar
+		ed.cambios_quitados.erase(id)
 	ed.cambio()
+	return true
 
 
 static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
@@ -170,7 +211,7 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 				le.caret_column = cursor
 			ed.poner_partido(id, campo, t.to_upper() if campo == "sigla" else t))
 		c.add_child(le)
-	_colores(ed, id, color_de(cat[i], i))
+	_colores(ed, id, color_en(ed, cat[i], i))
 	var ide: Dictionary = ed.valor(id, "ideologia")
 	_deslizador(ed, id, "eco", "Economía: izquierda ↔ derecha", float(ide.get("eco", 0.0)))
 	_deslizador(ed, id, "inst", "Instituciones: cambio ↔ orden", float(ide.get("inst", 0.0)))
@@ -190,8 +231,12 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 		c.add_child(Tema.etiqueta(ed.tr("Escaños: %d senadores y %d diputados, según la fuerza por región (pestaña Congreso).") % [int(cat[i].get("escanos_senado", 0)), int(cat[i].get("escanos_camara", 0))], 12, Tema.CREMA))
 	else:
 		var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
-		_contador(ed, id, "escanos_senado", "Senadores", int(hc["total_senadores"]))
-		_contador(ed, id, "escanos_camara", "Diputados", int(hc["total_diputados"]))
+		var avisos := VBoxContainer.new()
+		var refrescar := func() -> void: EditorCongreso.poner_avisos(ed, avisos)
+		_contador(ed, id, "escanos_senado", "Senadores", int(hc["total_senadores"]), refrescar)
+		_contador(ed, id, "escanos_camara", "Diputados", int(hc["total_diputados"]), refrescar)
+		c.add_child(avisos)
+		refrescar.call()
 	var listo := Tema.boton(ed.tr("Listo"), Tema.ORO, Tema.TINTA, 14, 48)
 	listo.name = "ListoPartido"
 	listo.pressed.connect(ed.volver)
@@ -244,7 +289,7 @@ static func _deslizador(ed: PantallaEditorEscenario, id: String, eje: String, ro
 	ed.cuerpo.add_child(s)
 
 
-static func _contador(ed: PantallaEditorEscenario, id: String, campo: String, rotulo: String, tope: int) -> void:
+static func _contador(ed: PantallaEditorEscenario, id: String, campo: String, rotulo: String, tope: int, al_cambiar: Callable) -> void:
 	var fila := HBoxContainer.new()
 	fila.name = "Contador_" + campo
 	fila.add_theme_constant_override("separation", 8)
@@ -260,6 +305,7 @@ static func _contador(ed: PantallaEditorEscenario, id: String, campo: String, ro
 		b.pressed.connect(func() -> void:
 			var nuevo := clampi(int(ed.valor(id, campo)) + int(paso), 0, tope)
 			ed.poner_partido(id, campo, nuevo)
-			et.text = "%s: %d" % [ed.tr(rotulo), nuevo])
+			et.text = "%s: %d" % [ed.tr(rotulo), nuevo]
+			al_cambiar.call())
 		fila.add_child(b)
 	ed.cuerpo.add_child(fila)
