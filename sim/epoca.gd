@@ -10,7 +10,8 @@ extends RefCounted
 ## regla de fechas parciales que sus hechos; EscenarioCalendario) y los eventos genéricos de hoy fuera (`quitar_eventos`: los de
 ## indice.json › escenario.eventos_genericos cuyo «desde» es posterior al año en que empieza el gobierno; tools/epocas_eventos_genericos.json),
 ## y los anclados a una fecha civil (Fiestas Patrias, Cuenta Pública…) en esa fecha de la época (`mover_eventos`; EpocaEventos.fechas_fijas).
-## Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`, o la lista blanca `conservar_cartas` si es más
+## Congreso de la época (EscenarioCamaras.de_epoca): las cámaras del régimen (los bandos reparten la misma fracción que hoy) o, en la
+## Colonia, las juntas y el régimen militar, «sin_congreso» (se gobierna por decreto). Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`, o la lista blanca `conservar_cartas` si es más
 ## corta: indice.json › escenario.cartas, copia de tools/epocas_cartas.json; cartas_fuera), con el piso del mazo de EscenarioCartas para
 ## que la mano nunca quede corta.
 ## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
@@ -83,15 +84,13 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	bandos = unidos[0]
 	cam = unidos[1]
 	sen = unidos[2]
-	var total_sen := 0
-	var total_cam := 0
 	var quitar: Array = []
 	for p in datos.get("coalicion", []):
-		total_sen += int(p.get("escanos_senado", 0))
-		total_cam += int(p.get("escanos_camara", 0))
 		quitar.append(String(p["id"]))
-	var esc_sen := _repartir(sen, total_sen)
-	var esc_cam := _repartir(cam, total_cam)
+	var camaras := EscenarioCamaras.de_epoca(datos, cfg, epoca, g)  # Congreso de la época: cámaras del régimen o sin Congreso (decreto)
+	var tp := EscenarioCamaras.totales_partidos(datos, camaras)  # lo que reparten los bandos: la fracción de hoy de cada cámara
+	var esc_sen := _repartir(sen, int(tp["senado"]))
+	var esc_cam := _repartir(cam, int(tp["camara"]))
 	var agregar: Array = []
 	var usados := {"id": {}, "sigla": {}, "nombre": {}}
 	for i in range(bandos.size()):
@@ -100,8 +99,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var hasta := String(g["hasta"]).left(4)
 	var vals := {"gobernante": String(g["gobernante"]["nombre"]), "periodo": desde if desde == hasta else desde + "-" + hasta,
 		"epoca": String(epoca.get("titulo", ""))}
-	var reg: Dictionary = epoca.get("regimen", {})
-	var con_congreso := _num(reg.get("escanos_total_camara")) or _num(reg.get("escanos_total_senado"))
+	var con_congreso := not camaras.has(EscenarioCamaras.SIN)
 	var esc := {
 		"formato": String(r.get("formato", "")), "version": int(r.get("version", 0)),
 		"id": _id(PREFIJO + String(g["id"]).trim_prefix("gob_"), {}, cfg),
@@ -112,6 +110,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"partidos": {"quitar": quitar, "agregar": agregar},
 		"quitar_eventos_reales": true,  # las leyes y hechos con fecha de 2025-2026 no caben en otra época (EscenarioEventos)
 	}
+	esc.merge(camaras)  # «congreso» o «sin_congreso» (EscenarioCamaras); nada si las cámaras son las de hoy
 	if cfg.get("inicio") is String:
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
 	var inicio := EscenarioCalendario.iso(EpocaEventos._dias(String(g["desde"]), cfg.get("eventos", {})))  # mismo día 1 que sus hechos

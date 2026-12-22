@@ -215,7 +215,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["historia"] = evt["historia"]
 	if bool(evt.get("memoria", false)):
 		res["memoria"] = true  # aviso de memoria (EscenarioEventos): las redes, la cadena nacional, la prensa y el noticiero no lo usan
-	var v: Variant = evt.get("votacion", null)
+	var v: Variant = evt.get("votacion", null) if not _m.legal.sin_congreso() else null  # sin Congreso (EscenarioCamaras): rige como decreto
 	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
 		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
 		aplicar = not bool(ac["culpable"])

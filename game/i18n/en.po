@@ -11677,6 +11677,42 @@ msgstr "«calendario»: unknown field «%s»."
 msgid "«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s."
 msgstr "«calendario.inicio_mandato» goes as YYYY-MM-DD: a real date, from year %d and not after %s."
 
+msgid "«sin_congreso» debe ser verdadero o falso."
+msgstr "«sin_congreso» must be true or false."
+
+msgid "«congreso» y «sin_congreso» no van juntos."
+msgstr "«congreso» and «sin_congreso» cannot go together."
+
+msgid "«congreso» lleva «senadores» y «diputados»."
+msgstr "«congreso» takes «senadores» and «diputados»."
+
+msgid "«congreso»: campo desconocido «%s»."
+msgstr "«congreso»: unknown field «%s»."
+
+msgid "«congreso.%s» va de 1 a %d."
+msgstr "«congreso.%s» goes from 1 to %d."
+
+msgid "Sin Congreso en esta época"
+msgstr "No Congress in this era"
+
+msgid "No hay Congreso que funcione: las leyes se dictan por decreto, sin votación ni Tribunal Constitucional, y no hay elección parlamentaria."
+msgstr "There is no working Congress: laws are issued by decree, with no vote and no Constitutional Court, and there is no parliamentary election."
+
+msgid "Decreto · se promulga el día %d"
+msgstr "Decree · enacted on day %d"
+
+msgid "DECRETO"
+msgstr "DECREE"
+
+msgid "Promulgado por decreto: en esta época no hay Congreso."
+msgstr "Enacted by decree: there is no Congress in this era."
+
+msgid "- Sin Congreso en esta época: se gobierna por decreto"
+msgstr "- No Congress in this era: rule by decree"
+
+msgid "- Cámaras de la época: %d senadores y %d diputados"
+msgstr "- Chambers of the era: %d senators and %d deputies"
+
 # fin del bloque del editor de escenarios
 
 msgid "General"

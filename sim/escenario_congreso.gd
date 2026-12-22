@@ -50,8 +50,9 @@ static func errores(e: Dictionary, final: Array, datos: Dictionary, politica: bo
 	return out
 
 
-static func resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictionary:
-	## {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado.
+static func resultado(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> Dictionary:
+	## {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado; `e`, el escenario
+	## (con un `congreso` propio, los partidos reparten la parte de esas cámaras: EscenarioCamaras.totales_partidos).
 	var ce: Dictionary = (datos.get("leyes", {}) as Dictionary).get("congreso_electo", {})
 	var bruto := {}
 	for p in final:
@@ -76,10 +77,7 @@ static func resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictio
 			var rep := EleccionParlamentaria.dhondt(votos, int(cupos[reg]))
 			for i in final.size():
 				bruto[String(final[i]["id"])][par[0]] += rep[i]
-	var totales := {"senado": 0, "camara": 0}
-	for p in datos.get("coalicion", []):
-		totales["senado"] += int(p.get("escanos_senado", 0))
-		totales["camara"] += int(p.get("escanos_camara", 0))
+	var totales := EscenarioCamaras.totales_partidos(datos, e)
 	var out := {}
 	for p in final:
 		out[String(p["id"])] = {"senado": 0, "camara": 0}
@@ -117,9 +115,9 @@ static func restos_mayores(pesos: Array, total: int) -> Array[int]:
 	return r
 
 
-static func aplicar(datos: Dictionary, final: Array, fz: Dictionary) -> void:
+static func aplicar(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> void:
 	## Pone en el catálogo `final` los escaños que da la fuerza por región.
-	var res := resultado(datos, final, fz)
+	var res := resultado(datos, final, fz, e)
 	for p in final:
 		p["escanos_senado"] = int(res[String(p["id"])]["senado"])
 		p["escanos_camara"] = int(res[String(p["id"])]["camara"])

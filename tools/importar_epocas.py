@@ -365,7 +365,7 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
@@ -387,6 +387,7 @@ def verificar() -> int:
             err.append(f"{e['archivo']}: los gobiernos no coinciden con indice.json")
         err += [f"{e['archivo']}: {x}" for x in ec.revisar_paquete(p, validos, regex, vetados_id)]
     err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
+    err += [f"indice.json: escenario.congreso.sin_congreso_gobiernos nombra «{g}», que no es un gobierno" for g in esc.get("congreso", {}).get("sin_congreso_gobiernos", []) if g not in por_id]
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
     err += autoprueba(validos, regex, vetados_id)

@@ -402,6 +402,9 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 	for vt in motor.votaciones_semana:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
+		if motor.legal.sin_congreso():  # época sin Congreso (EscenarioCamaras): se promulga por decreto, sin hemiciclo
+			evs.append({"titulo": Idioma.t(String(carta["titulo"])), "hora": Idioma.t("DECRETO"), "descripcion": Idioma.t("Promulgado por decreto: en esta época no hay Congreso."), "efectos": carta["efectos"], "votacion": null})
+			continue
 		evs.append({"titulo": Idioma.t(String(carta["titulo"])), "hora": Idioma.t("VOTACIÓN"), "descripcion": Idioma.t(String(tipo["nombre"])),
 				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")),
 				"votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"], "oficialismo": motor.legal.oficialismo(motor.estado)}})  # §FB #65

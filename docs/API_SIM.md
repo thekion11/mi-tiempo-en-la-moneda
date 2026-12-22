@@ -399,6 +399,20 @@
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `calendario` (ver la cabecera: seguridad siempre; política con `politica`).
 - `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con el calendario del escenario (supone el escenario ya validado): copia de primer nivel con las secciones que cambian copiadas.
 
+## `EscenarioCamaras` (`sim/escenario_camaras.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el Congreso (tamaño propio o sin Congreso).
+- `static es_sin(e: Dictionary) -> bool` — true si el escenario no tiene Congreso (se gobierna por decreto).
+- `static sin_congreso(leyes: Dictionary) -> bool` — true si las leyes de la partida (catalogo_leyes) son las de un escenario sin Congreso.
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de `congreso` y `sin_congreso` (seguridad; no dependen de reglas.json).
+- `static valido(e: Dictionary, datos: Dictionary) -> bool` — true si `congreso` y `sin_congreso` no tienen errores (o no están).
+- `static datos_con(datos: Dictionary, e: Dictionary) -> Dictionary` — `datos` con el hemiciclo del escenario (copia de los niveles que cambian), para medir los escaños de los partidos contra el
+- `static partidos(total_partidos: int, total_hoy: int, total_epoca: int) -> int` — Escaños que reparten los partidos en una cámara de `total_epoca`: la misma fracción que hoy (los partidos del juego suman 44 de 50
+- `static totales_partidos(datos: Dictionary, e: Dictionary) -> Dictionary` — {senado, camara}: escaños que reparten los partidos del escenario (los del juego en una partida normal o sin `congreso`).
+- `static leyes(l: Dictionary, e: Dictionary) -> Dictionary` — Leyes de la partida con el Congreso del escenario (copia; `l` no cambia). Sin los campos, las mismas leyes.
+- `static de_epoca(datos: Dictionary, cfg: Dictionary, epoca: Dictionary, g: Dictionary) -> Dictionary` — Campos del Congreso para un gobierno de una época: {"sin_congreso": true} si la época o el gobierno no tienen Congreso
+
 ## `EscenarioCartas` (`sim/escenario_cartas.gd`)
 
 - `static campo(e: Dictionary) -> String` — Campo del mazo que trae el escenario: CONSERVAR, CAMPO o "" (ninguno; con los dos, CAMPO: errores lo rechaza).
@@ -416,9 +430,9 @@
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae fuerza por región (Congreso «elegido»).
 - `static errores(e: Dictionary, final: Array, datos: Dictionary, politica: bool) -> Array[String]` — Forma de `fuerza_regional`: regiones del juego, partidos del escenario y números de 0 a 100. Con `politica`, además, cada
-- `static resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictionary` — {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado.
+- `static resultado(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> Dictionary` — {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado; `e`, el escenario
 - `static restos_mayores(pesos: Array, total: int) -> Array[int]` — Reparte `total` en proporción a `pesos` (enteros) con el método de restos mayores. Empates: el índice menor.
-- `static aplicar(datos: Dictionary, final: Array, fz: Dictionary) -> void` — Pone en el catálogo `final` los escaños que da la fuerza por región.
+- `static aplicar(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> void` — Pone en el catálogo `final` los escaños que da la fuerza por región.
 
 ## `EscenarioEventos` (`sim/escenario_eventos.gd`)
 
@@ -1045,6 +1059,7 @@
 - `tipo(id: String) -> Dictionary` — Definición de un tipo de ley (quórum, trámite, TC); {} si no existe.
 - `apoyo_base(estado: EstadoSimulacion) -> float` — Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
 - `prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+- `sin_congreso() -> bool` — true en un escenario sin Congreso (EscenarioCamaras): se gobierna por decreto, sin acuerdos del Senado ni acusaciones.
 - `prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
 - `acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary` — Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
 - `votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
