@@ -224,8 +224,38 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 	return p_dec
 
 
-func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_menores: bool = false) -> Dictionary:
+func elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dictionary:
+	## Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento y por familia pero sin
+	## el descanso entre decisiones; primero una decisión (salvo sobre el máximo del año) y primero de pantalla completa. Los que abren una
+	## cadena pesan `mult_raiz` veces más, para que las cadenas escritas también salgan. {} si la familia no tiene nada disponible.
+	if grupo.is_empty():
+		return {}
+	var _m: MotorTurno = _ref.get_ref()
+	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
+	var ahora := _m.eventos.semana_abs()
+	_preparar_cooldowns(cfg, ahora)
+	var dec := ["alea_dec", "reg_dec", true]
+	var sin := ["alea_sin", "reg_sin", false]
+	var orden := [dec, sin] if _decisiones_ultimo_anio(ahora) < int(cfg["decisiones_max_anio"]) else [sin, dec]
+	for sin_menores in [true, false]:
+		for par in orden:
+			var evt := _sortear(grupo, par, cfg, ahora, sin_menores, familia, mult_raiz)
+			if not evt.is_empty():
+				return evt
+	return {}
+
+
+static func abre_cadena(evt: Dictionary) -> bool:
+	## El evento tiene alguna opción que encadena otro evento.
+	for o in evt.get("opciones", []):
+		if (o as Dictionary).has("cadena"):
+			return true
+	return false
+
+
+func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_menores: bool = false, familia: String = "", mult_raiz: float = 1.0) -> Dictionary:
 	## Sortea un evento del grupo `par` entre los candidatos fuera de cooldown y con requisitos cumplidos, ponderados por su peso efectivo.
+	## Con `familia`, solo de esa familia (reserva), y los que abren una cadena pesan `mult_raiz` veces más.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var ev := _m.eventos
 	var oc: Dictionary = _m.estado.eventos_ocurridos
@@ -255,7 +285,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		var t: Variant = oc.get(ids[i])
 		if t != null and ahora - int(t) < cd_evento:
 			continue
-		if bloq[fam_i[i]] == 1:
+		if bloq[fam_i[i]] == 1 or (familia != "" and fam_n[fam_i[i]] != familia):
 			continue
 		var f := flags[i]
 		if f & 1 and not ev._cumple_requisitos(pool[i]):
@@ -267,6 +297,8 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 			if mes == 0 and (pool[i] as Dictionary).has("meses"):
 				mes = mes_actual()
 			w = _peso_efectivo(pool[i], cfg, mes, ind)
+		if familia != "" and abre_cadena(pool[i]):
+			w *= mult_raiz
 		cand.append(i)
 		pesos.append(w)
 		total += w

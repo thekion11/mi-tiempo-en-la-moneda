@@ -144,6 +144,36 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 	return res
 
 
+func reserva(ocurridos: Array, grupo: Dictionary) -> Array[Dictionary]:
+	## Cupo propio del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
+	## salían menos de una vez por mandato porque casi toda semana ya traía algo y el cupo compartido no se abría). Cada `cada_semanas`,
+	## aunque la semana ya traiga algo con fecha, sale un evento de una familia de `orden` (la más atrasada frente a su cuota en este gobierno
+	## primero, como _orden), si la semana no trae ya más de `max_pantallas` eventos de pantalla. No gasta fichas. Estado: s.r (semana de la última) y
+	## s.rf ({familia: veces en este gobierno}).
+	var res: Array[Dictionary] = []
+	var r: Variant = cfg().get("reserva")
+	if r == null:
+		return res
+	var _m: MotorTurno = _ref.get_ref()
+	var s := st()
+	var ahora := _m.eventos.semana_abs()
+	if not s.has("r"):
+		s["r"] = ahora
+	if ahora - int(s["r"]) < int(r["cada_semanas"]) or pantallas(ocurridos) > int(r["max_pantallas"]):
+		return res
+	var nf: Dictionary = s.get("rf", {})
+	var orden := _orden(r, nf)
+	for fam in orden:
+		var elegido := _m.eventos.director.elegir_reserva(grupo, String(fam), float(r["mult_raiz_cadena"]))
+		if not elegido.is_empty():
+			s["r"] = ahora
+			nf[fam] = int(nf.get(fam, 0)) + 1
+			s["rf"] = nf
+			res.append(_m.eventos.aplicar_evento(elegido))
+			return res
+	return res
+
+
 func cerrar_semana(ocurridos: Array) -> void:
 	## Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 	if pantallas(ocurridos) > 0:
