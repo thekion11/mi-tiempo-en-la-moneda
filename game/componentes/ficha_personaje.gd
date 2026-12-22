@@ -105,6 +105,9 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	var gob := motor.estado.etapa == "gobierno"
 	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", nombre, "presidente" if gob else "", 3, "busto"))))
+	var cargo := EscenarioModos.cargo_en(motor.estado.partido.get("escenario"))  # una figura de la época (EpocaFiguras): quién fue
+	if cargo != "":
+		_linea(col, Idioma.t("Quién fue"), (cargo + ". " + EscenarioModos.resena_en(motor.estado.partido.get("escenario"))).strip_edges())
 	var bio: Array = []
 	for et in PasoPersonaje.ETAPAS:
 		var o: Dictionary = cfg["etapas"][et[0]].get(String(pj.get("etapas", {}).get(et[0], "")), {})

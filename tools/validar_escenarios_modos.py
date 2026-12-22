@@ -6,7 +6,7 @@ También guarda dias_etapa, que validar_escenarios.py usa para los eventos propi
 """
 import json
 
-CAMPOS = (("jugador", ("partido", "nombre"), True), ("rival", ("nombre", "partido", "estilo"), False))
+CAMPOS = (("jugador", ("partido", "nombre", "cargo", "resena"), True), ("rival", ("nombre", "partido", "estilo"), False))
 
 
 def dias_etapa(leyes: dict, etapa) -> int:
@@ -35,6 +35,11 @@ def errores(e: dict, final: dict, reglas: dict, texto, err: list) -> None:
         m = texto(c.get("nombre"), reglas["max_alias"], reglas, campo == "rival" or c.get("nombre") is not None)  # si está, no en blanco (None = no está)
         if m:
             err.append(f"«{campo}.nombre» {m}")
+        if campo == "jugador":  # figuras de las épocas (EpocaFiguras): quién era y una reseña
+            for k, tope in (("cargo", "max_cargo_jugador"), ("resena", "max_resena_jugador")):
+                m = texto(c.get(k), reglas[tope], reglas, c.get(k) is not None)
+                if m:
+                    err.append(f"«jugador.{k}» {m}")
         if campo == "rival":
             m = texto(c.get("estilo"), reglas["max_texto_evento"], reglas, False)
             if m:
@@ -55,10 +60,13 @@ def autoprueba(validar, base: dict, argumentos: tuple) -> list:
              {"rival": {"nombre": "Ana", "estilo": "x" * 321}}, {"rival": {"nombre": "Ana", "voto": 40}}, {"rival": {"nombre": "http://x"}},
              {"jugador": {"partido": pid, "nombre": "   "}}, {"jugador": {"partido": pid, "nombre": "\u3000"}}, {"jugador": {"partido": pid, "nombre": "\u00a0 "}},
              {"rival": {"nombre": "\u3000\u00a0"}}, {"historia_siguiente": "\u2003"},
+             {"jugador": {"partido": pid, "cargo": "x" * 81}}, {"jugador": {"partido": pid, "cargo": "  "}}, {"jugador": {"partido": pid, "cargo": 3}},
+             {"jugador": {"partido": pid, "resena": "x" * 321}}, {"jugador": {"partido": pid, "resena": "ver <b>"}}, {"jugador": {"partido": pid, "resena": ""}},
              {"historia_siguiente": ""}, {"historia_siguiente": 3}, {"historia_siguiente": "x" * 321}, {"historia_siguiente": "ver [aquí]"}]
     buenos = [{"jugador": {"partido": pid}}, {"jugador": {"partido": pid, "nombre": "Patricio Aylwin Azócar"}}, {"rival": {"nombre": "Ana Pérez"}},
               {"rival": {"nombre": "Ana Pérez", "partido": pid, "estilo": "Gobierno de acuerdos."}}, {"historia_siguiente": "Después vino otro gobierno."},
-              {"jugador": {"partido": pid}, "rival": {"nombre": "Ana Pérez", "partido": pid}, "historia_siguiente": "Siguió la historia."}]
+              {"jugador": {"partido": pid}, "rival": {"nombre": "Ana Pérez", "partido": pid}, "historia_siguiente": "Siguió la historia."},
+              {"jugador": {"partido": pid, "nombre": "Ana Pérez", "cargo": "Senadora", "resena": "Fue senadora por Santiago."}}]
     fallos = []
     for c in malos:
         if not validar(dict(json.loads(json.dumps(base)), **c), *argumentos):

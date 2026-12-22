@@ -32,7 +32,8 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 	## la fecha de la elección real). `modos` es EpocaModos.info; cada botón juega la copia de EpocaModos.con_modo.
 	var jc: Dictionary = modos.get(EpocaModos.JUGAR_COMO, {})
 	var en: Dictionary = modos.get(EpocaModos.ENFRENTAR, {})
-	if jc.is_empty() and en.is_empty():
+	var figs: Array = modos.get(EpocaFiguras.CLAVE, [])  # otras figuras fallecidas de la época (EpocaFiguras.opciones; ListaFiguras)
+	if jc.is_empty() and en.is_empty() and figs.is_empty():
 		return
 	c.add_child(Tema.etiqueta("Modos de la época", 13, Tema.ORO, true))
 	var filas: Array = []
@@ -57,6 +58,17 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 		var d := Tema.etiqueta(String(f[2]), 11, Tema.TEXTO_SUAVE)
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		c.add_child(d)
+	if not figs.is_empty():
+		var bf := Tema.boton_secundario(Idioma.t("Jugar como otra figura de la época (%d)") % figs.size(), Tema.ORO, 52)
+		bf.name = "Modo_figuras"
+		bf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bf.custom_minimum_size.x = 0.0
+		bf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bf.pressed.connect(func() -> void: ListaFiguras.abrir(capa, esc, figs, func(copia: Dictionary) -> void:
+			capa.queue_free()
+			al_elegir.call(copia)))
+		c.add_child(bf)
+		c.add_child(Tema.etiqueta("Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña.", 11, Tema.TEXTO_SUAVE))
 	c.add_child(Tema.etiqueta("Juego libre", 13, Tema.ORO, true))
 
 

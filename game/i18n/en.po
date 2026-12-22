@@ -12327,8 +12327,8 @@ msgstr "- Real history afterwards: %s"
 msgid "Cambiaste la historia"
 msgstr "You changed history"
 
-msgid "Gana la elección contra el presidente real de la época."
-msgstr "Win the election against the real president of the era."
+msgid "Gana la elección contra el presidente real de la época, o llega a La Moneda con una figura que en la historia real no fue presidente en ese gobierno."
+msgstr "Win the election against the real president of the era, or reach La Moneda with a figure who was not president in that government in real history."
 
 msgid "Mejor que el original"
 msgstr "Better than the original"
@@ -12583,3 +12583,70 @@ msgstr "Card «%s»: each effect goes as {ind, delta} with an indicator used by 
 #: game/componentes/ficha_escenario.gd
 msgid "- Cartas propias: %d"
 msgstr "- Own cards: %d"
+# figuras de las épocas (EpocaFiguras, ListaFiguras, HojaInicio, ListaEpocas, FichaPersonaje, SeccionHistoria)
+
+msgid "«jugador.%s» %s."
+msgstr "The field «jugador.%s» %s."
+
+msgid "Jugar como otra figura de la época (%d)"
+msgstr "Play as another figure of the era (%d)"
+
+msgid "Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña."
+msgstr "A candidate, minister, legislator, mayor or party leader of that time, from the campaign."
+
+msgid "Jugar como…"
+msgstr "Play as…"
+
+msgid "Políticos de la época que murieron hace más de 5 años. Empiezas en la campaña, en su partido y con su nombre: lo que hagas es ficción."
+msgstr "Politicians of the era who died more than 5 years ago. You start in the campaign, in their party and with their name: what you do is fiction."
+
+msgid "Buscar por nombre, cargo o partido"
+msgstr "Search by name, office or party"
+
+msgid "Ninguna figura coincide con la búsqueda."
+msgstr "No figure matches the search."
+
+msgid "Empiezas como: %s"
+msgstr "You start as: %s"
+
+msgid "Partido: %s"
+msgstr "Party: %s"
+
+msgid "En la campaña te mides con %s, quien ganó en la historia real."
+msgstr "In the campaign you face %s, who won in real history."
+
+msgid "Personajes de la historia"
+msgstr "Figures of history"
+
+msgid "Personajes de la historia (%d)"
+msgstr "Figures of history (%d)"
+
+msgid "Candidatos, ministros, parlamentarios, alcaldes y dirigentes que murieron hace más de 5 años, cada uno con su fuente. Elige uno y el gobierno donde quieres jugarlo."
+msgstr "Candidates, ministers, legislators, mayors and party leaders who died more than 5 years ago, each with a source. Pick one and the government where you want to play them."
+
+msgid "Buscar por nombre o cargo"
+msgstr "Search by name or office"
+
+msgid "Dónde puedes jugarlo"
+msgstr "Where you can play them"
+
+msgid "Candidaturas presidenciales"
+msgstr "Presidential candidates"
+
+msgid "Dirigentes de partidos y movimientos"
+msgstr "Party and movement leaders"
+
+msgid "Ministerios"
+msgstr "Ministers"
+
+msgid "Autoridades locales y regionales"
+msgstr "Local and regional authorities"
+
+msgid "Otras figuras de la época"
+msgstr "Other figures of the era"
+
+msgid "Quién fue"
+msgstr "Who they were"
+
+msgid "Jugaste como %s (%s)."
+msgstr "You played as %s (%s)."

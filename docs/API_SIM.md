@@ -372,6 +372,17 @@
 - `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
 - `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
 
+## `EpocaFiguras` (`sim/epoca_figuras.gd`)
+
+- `static todo() -> Dictionary` — data/epocas/figuras.json ({} si falta o está dañado).
+- `static tipos() -> Array` — [[id, etiqueta]] en el orden en que se agrupan en la interfaz.
+- `static de_gobierno(gob_id: String) -> Array` — Figuras jugables en el gobierno `gob_id`, agrupadas por tipo (orden de tipos) y, dentro, en el orden del archivo:
+- `static partido_de(esc: Dictionary, bando: String) -> String` — Id, dentro del escenario de Epoca.a_escenario, del bando `bando` del paquete ("" si no quedó en el escenario).
+- `static opciones(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Array` — Lo que ofrece «Jugar como…» en el gobierno: cada figura de de_gobierno cuyo bando está en el escenario `esc`, con `partido` y
+- `static con_figura(esc: Dictionary, op: Dictionary) -> Dictionary` — Copia del escenario para jugar como la figura `op` (una de opciones): desde la campaña, con `jugador` y, si lo trae, `rival`.
+- `static por_epoca() -> Array` — Para la vista «Personajes»: [{epoca: {id, titulo}, figuras: [{figura, nombre, nacimiento, fallecimiento, resena, fuente,
+- `static vida(f: Dictionary) -> String` — «1908-1973» (los años de nacimiento y muerte; «?» si no se sabe cuándo nació).
+
 ## `EpocaModos` (`sim/epoca_modos.gd`)
 
 - `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
@@ -479,6 +490,8 @@
 - `static rival(esc: Variant) -> Dictionary` — El campo `rival` del escenario ({} si no lo trae).
 - `static nombre_en(esc: Variant) -> String` — `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
 - `static nombre_jugador(partido: Dictionary) -> String` — Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
+- `static cargo_en(esc: Variant) -> String` — `jugador.cargo` ("" si no lo trae: el gobernante o un escenario sin figura).
+- `static resena_en(esc: Variant) -> String` — `jugador.resena` ("" si no la trae).
 - `static historia(esc: Variant) -> String` — Lo que vino después en la historia real ("" si el escenario no lo trae).
 - `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, final: Array, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de los tres campos con el catálogo final del escenario (ver la cabecera).

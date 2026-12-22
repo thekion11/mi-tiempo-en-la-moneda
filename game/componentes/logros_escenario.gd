@@ -44,8 +44,8 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 	var esc: Dictionary = e.partido.get("escenario", {})
 	if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
 		return false
-	if c.has("modo") and not _en_modo(esc, String(c["modo"])):
-		return false
+	if c.has("modo") and not (c["modo"] if c["modo"] is Array else [c["modo"]]).any(func(m: Variant) -> bool: return _en_modo(esc, String(m))):
+		return false  # «modo» puede ser una lista: basta uno
 	match String(c.get("tipo", "")):
 		"gana_eleccion":
 			return e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "eleccion_presidencial" and bool(a["detalle"].get("electo", false)))
@@ -65,7 +65,18 @@ static func _en_modo(esc: Dictionary, modo: String) -> bool:
 	## Modos de época (EscenarioModos): «jugar_como» si el escenario trae `jugador`; «enfrentar» si trae `rival`. Solo en un escenario de
 	## las épocas (EpocaModos.de_epoca, como «Viaje en el tiempo»): uno de la comunidad con esos campos no da «Cambiaste la historia» ni
 	## «Mejor que el original».
-	return EpocaModos.de_epoca(esc) and not (EscenarioModos.jugador(esc) if modo == EpocaModos.JUGAR_COMO else EscenarioModos.rival(esc) if modo == EpocaModos.ENFRENTAR else {}).is_empty()
+	## «figura» (EpocaFiguras): un `jugador` con `cargo`, una figura que no fue la gobernante; «jugar_como» es solo el gobernante (sin cargo).
+	if not EpocaModos.de_epoca(esc):
+		return false
+	var figura := EscenarioModos.cargo_en(esc) != ""
+	match modo:
+		EpocaModos.JUGAR_COMO:
+			return not EscenarioModos.jugador(esc).is_empty() and not figura
+		EpocaModos.ENFRENTAR:
+			return not EscenarioModos.rival(esc).is_empty()
+		EpocaFiguras.MODO:
+			return figura
+	return false
 
 
 static func _de_leyes(leyes: Dictionary, ruta: Variant) -> float:
