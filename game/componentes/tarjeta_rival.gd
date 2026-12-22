@@ -23,7 +23,8 @@ static func _texto(bloque: String, reac: Dictionary) -> String:
 	if not lista is Array or (lista as Array).is_empty():
 		return ""
 	var t := String(lista[int(reac.get("n", 0)) % (lista as Array).size()])
-	return t.replace("{ref}", String(reac.get("ref", ""))).replace("{n}", String(reac.get("ref", "")))
+	var r := Idioma.t(String(reac.get("ref", "")))  # la «ref» del estado va en español (no cambia con el idioma): se traduce al mostrarla
+	return t.replace("{ref}", r).replace("{n}", r)
 
 
 static func declaracion(reac: Dictionary) -> String:
@@ -138,7 +139,7 @@ static func crear(motor: MotorTurno) -> PanelContainer:
 			var cz: Dictionary = causas[i]
 			var d := float(cz["delta"])
 			var txt := "%s %s%s" % [Tema.dec_signo(d), Idioma.t(String(CAUSAS.get(String(cz["clave"]), cz["clave"]))),
-				(": " + String(cz["ref"])) if String(cz["ref"]) != "" and String(cz["clave"]) != "promesas_atrasadas" else ""]
+				(": " + Idioma.t(String(cz["ref"]))) if String(cz["ref"]) != "" and String(cz["clave"]) != "promesas_atrasadas" else ""]
 			col.add_child(Tema.etiqueta(txt, 11, Tema.mal() if d > 0.0 else Tema.bien()))
 	else:
 		col.add_child(Tema.etiqueta(Idioma.t("Tus errores lo hacen crecer y tus aciertos lo achican: escándalos, leyes rechazadas y crisis mal manejadas lo fortalecen; leyes aprobadas, obras y promesas cumplidas lo debilitan."), 11, Tema.TEXTO_SUAVE))

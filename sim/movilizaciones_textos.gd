@@ -8,8 +8,9 @@ extends RefCounted
 const _NADA := {}
 
 
-static func _l() -> Dictionary:
-	return FichasPersonajes.lineas().get("movilizaciones", _NADA)
+static func _l(es: bool = false) -> Dictionary:
+	## `es`: del original en español (lo que entra al estado de la partida no cambia con el idioma).
+	return (FichasPersonajes.lineas_es() if es else FichasPersonajes.lineas()).get("movilizaciones", _NADA)
 
 
 static func _elegir(m: MotorTurno, lista: Variant, clave: String) -> String:
@@ -24,29 +25,30 @@ static func _llenar(t: String, v: Dictionary) -> String:
 	return t
 
 
-static func datos_gremio(g: String) -> Dictionary:
+static func datos_gremio(g: String, es: bool = false) -> Dictionary:
 	## Textos del gremio: {nombre, corto, fases: [3]}.
-	return _l().get("gremios", _NADA).get(g, _NADA)
+	return _l(es).get("gremios", _NADA).get(g, _NADA)
 
 
-static func nombre_gremio(g: String) -> String:
+static func nombre_gremio(g: String, es: bool = false) -> String:
 	## Nombre del gremio para los textos («los camioneros»).
-	return String(datos_gremio(g).get("nombre", g))
+	return String(datos_gremio(g, es).get("nombre", g))
 
 
-static func fases(g: String) -> Array:
+static func fases(g: String, es: bool = false) -> Array:
 	## Nombres de las tres fases del gremio (marcha, paro y paro nacional, o los suyos).
-	var f: Variant = datos_gremio(g).get("fases")
-	return f if f is Array and (f as Array).size() == 3 else _l().get("fases", ["", "", ""])
+	var f: Variant = datos_gremio(g, es).get("fases")
+	return f if f is Array and (f as Array).size() == 3 else _l(es).get("fases", ["", "", ""])
 
 
 static func ref_prensa(g: String, fase: int) -> String:
 	## Titular corto para la prensa: el de la fase (0 a 2) o, con fase -1, el del acuerdo («Paro en los puertos», «Acuerdo con los portuarios»).
-	var d := datos_gremio(g)
+	## Va al registro y a la prensa (estado de la partida): sale del original en español, no de la copia traducida.
+	var d := datos_gremio(g, true)
 	if fase < 0:
 		return String(d.get("acuerdo_prensa", ""))
 	var p: Variant = d.get("prensa")
-	return String(p[fase]) if p is Array and fase < (p as Array).size() else String(fases(g)[fase])
+	return String(p[fase]) if p is Array and fase < (p as Array).size() else String(fases(g, true)[fase])
 
 
 static func lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary:
@@ -71,8 +73,7 @@ static func evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictio
 	var fs := fases(g)
 	var carta: Dictionary = m._cartas_por_id.get(String(act["carta"]), _NADA)
 	var tramite := String(act["ley"]) == "tramite"
-	var v := {"gremio": nombre_gremio(g), "corto": String(datos_gremio(g).get("corto", g)), "fase": String(fs[fase]), "fase_min": String(fs[fase]).to_lower(),
-		"ley": String(carta.get("titulo", act["carta"]))}
+	var v := _valores(g, fase, carta, act, false)
 	var k := str(fase)
 	var desc := _llenar(_elegir(m, l.get("descripcion", _NADA).get(k), "mov_d"), v)
 	desc += " " + _llenar(String(l.get("ley_" + ("tramite" if tramite else "aprobada"), "")), v)
@@ -89,12 +90,20 @@ static func evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictio
 		ops.append(op)
 	var costo := mv.costo_semana(act)
 	var tit := _llenar(_elegir(m, l.get("titulo", _NADA).get(k), "mov_t"), v)
-	return {"id": String(act["id"]), "titulo": tit.left(1).to_upper() + tit.substr(1), "descripcion": desc.left(1).to_upper() + desc.substr(1),
+	var tit_es := _llenar(_elegir(m, _l(true).get("titulo", _NADA).get(k), "mov_t"), _valores(g, fase, carta, act, true))
+	return {"id": String(act["id"]), "titulo": tit.left(1).to_upper() + tit.substr(1), "titulo_es": tit_es.left(1).to_upper() + tit_es.substr(1),
+		"descripcion": desc.left(1).to_upper() + desc.substr(1),
 		"hora": "09:30", "votacion": null, "efectos": [], "menor": false, "opciones": ops,
 		"movilizacion": {"g": g, "nombre": String(datos_gremio(g).get("corto", g)), "fases": fs, "fase": fase,
 			"lider": lider(m, mv, g, _elegir(m, l.get("lineas", _NADA).get(k), "mov_l")), "ley": v["ley"], "tramite": tramite,
 			"semanas": m.eventos.semana_abs() - int(act["desde"]) + 1, "costo": costo, "regional": mv.costo_regional(act),
 			"regiones": (mv.gremio(g).get("regiones", []) as Array).size(), "bonos": mv.bonos()}}
+
+
+static func _valores(g: String, fase: int, carta: Dictionary, act: Dictionary, es: bool) -> Dictionary:
+	var fs := fases(g, es)
+	return {"gremio": nombre_gremio(g, es), "corto": String(datos_gremio(g, es).get("corto", g)), "fase": String(fs[fase]), "fase_min": String(fs[fase]).to_lower(),
+		"ley": String(carta.get("titulo", act["carta"]))}
 
 
 static func fin(m: MotorTurno, act: Dictionary, como: String) -> Dictionary:

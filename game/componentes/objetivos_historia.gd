@@ -71,7 +71,8 @@ static func fila(o: Dictionary, leyes: Dictionary, con_pista: bool = true) -> Co
 	var v := FilasUI.col(4)
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 8)
-	var ic := Icono.crear("star" if est == "logrado" else "dot", c, 16.0, est == "logrado")
+	var tipo_ic := "star" if est == "logrado" else "dot"
+	var ic := Icono.crear(tipo_ic, c, 16.0, est == "logrado")
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	cab.add_child(ic)
 	var t := Tema.etiqueta(Idioma.t(String(o["texto"])), 13, Tema.TEXTO, false, 600)

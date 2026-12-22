@@ -43,7 +43,7 @@ func foto(eventos: Array) -> void:
 		f[k] = float(est.indicadores.get(String(k), 0.0))
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos"):
-			f["titular"] = String(ev["titulo"])
+			f["titular"] = String(ev.get("titulo_es", ev["titulo"]))  # los avisos armados con textos traducidos traen su título en español (no cambia con el idioma)
 			break
 	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
 	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)

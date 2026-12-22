@@ -18,7 +18,7 @@ static func ref(r: String) -> String:
 	if r.begins_with("@"):
 		var t := String(datos().get("refs", _NADA).get(r, ""))
 		return t if t != "" else TextosPrensa.ref(r)
-	return r
+	return Idioma.t(r)  # la «ref» del estado va en español: se traduce al mostrarla
 
 
 static func camello(s: String, max_palabras: int = 3) -> String:

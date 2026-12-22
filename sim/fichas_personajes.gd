@@ -21,6 +21,7 @@ static var _otros: Dictionary = {}  # id -> [personaje, cfg, ficha]: ficha de _o
 static var _entorno: Dictionary = {}  # id -> figura de data/figuras_entorno.json
 static var _entorno_leido := false
 static var _lineas: Dictionary = {}
+static var _lineas_es: Dictionary = {}  # el original en español (IdiomaDatos cambia _lineas por su copia traducida)
 static var _cache_de: Variant = null  # catálogo de ministros con que se armó _cache (los datos no cambian en la partida)
 static var _cache: Dictionary = {}
 static var _cache_n := -1  # tamaño del catálogo con que se armó _cache
@@ -61,6 +62,16 @@ static func lineas() -> Dictionary:
 		if d is Dictionary:
 			_lineas = d
 	return _lineas
+
+
+static func lineas_es() -> Dictionary:
+	## Los mismos bancos de líneas en español, sin la copia traducida: para los textos que entran al estado (la «ref» de un hecho en
+	## el registro y la prensa), que no pueden cambiar con el idioma (tests/test_i18n.gd). La interfaz los traduce al mostrarlos.
+	if _lineas_es.is_empty() and FileAccess.file_exists(RUTA_LINEAS):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA_LINEAS))
+		if d is Dictionary:
+			_lineas_es = d
+	return _lineas_es
 
 
 static func eje(valor: Variant) -> Dictionary:

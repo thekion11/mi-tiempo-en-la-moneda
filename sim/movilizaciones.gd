@@ -254,7 +254,7 @@ func _costo(_m: MotorTurno, act: Dictionary) -> void:
 
 
 func _causa(act: Dictionary) -> String:
-	return "movilización de %s" % MovilizacionesTextos.nombre_gremio(String(act["g"])).to_lower()
+	return "movilización de %s" % MovilizacionesTextos.nombre_gremio(String(act["g"]), true).to_lower()  # causa en el estado: en español
 
 
 func _aplicar(_m: MotorTurno, efs: Array, escala: float, causa: String) -> void:
@@ -373,7 +373,7 @@ func _resolver(idx: int) -> Dictionary:
 	var o: Dictionary = c["opciones"][op]
 	var sem := _m.eventos.semana_abs()
 	var efs := efectos_opcion(op, act)
-	_aplicar(_m, efs, 1.0, "tu respuesta a la movilización de %s" % MovilizacionesTextos.nombre_gremio(g).to_lower())
+	_aplicar(_m, efs, 1.0, "tu respuesta a la movilización de %s" % MovilizacionesTextos.nombre_gremio(g, true).to_lower())
 	_relacion(_m, act, float(o["relacion"]))
 	act["pend"] = false
 	var mal := false

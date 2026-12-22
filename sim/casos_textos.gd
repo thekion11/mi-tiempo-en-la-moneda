@@ -8,8 +8,9 @@ extends RefCounted
 const _NADA := {}
 
 
-static func _l() -> Dictionary:
-	return FichasPersonajes.lineas().get("casos", _NADA)
+static func _l(es: bool = false) -> Dictionary:
+	## `es`: del original en español (lo que entra al estado de la partida no cambia con el idioma).
+	return (FichasPersonajes.lineas_es() if es else FichasPersonajes.lineas()).get("casos", _NADA)
 
 
 static func _de(lista: Variant, n: int) -> String:
@@ -28,16 +29,16 @@ static func _mayuscula(t: String) -> String:
 	return t.left(1).to_upper() + t.substr(1)
 
 
-static func nombre_caso(n: int) -> String:
+static func nombre_caso(n: int, es: bool = false) -> String:
 	## Nombre ficticio del caso número `n` de la partida.
-	return _de(_l().get("nombres"), n)
+	return _de(_l(es).get("nombres"), n)
 
 
-static func medio(n: int) -> String:
-	## Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos).
-	var ms: Dictionary = TextosPrensa.datos().get("medios", _NADA)
+static func medio(n: int, es: bool = false) -> String:
+	## Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos); `es`: del original en español.
+	var ms: Dictionary = (TextosPrensa.datos_es() if es else TextosPrensa.datos()).get("medios", _NADA)
 	if ms.is_empty():
-		return String(_l().get("medio_generico", ""))
+		return String(_l(es).get("medio_generico", ""))
 	var ks := ms.keys()
 	ks.sort()
 	return String(ms[ks[absi(n) % ks.size()]].get("nombre", ""))
@@ -53,15 +54,16 @@ static func periodista(m: MotorTurno, n: int) -> Dictionary:
 	return {"id": id, "nombre": String(f.get("nombre", id)), "cargo": String(f.get("cargo", "")), "rol": LineasPersonajes.rol_de(f), "animo": "neutral"}
 
 
-static func valores(m: MotorTurno, act: Dictionary) -> Dictionary:
-	## Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}.
-	return {"caso": nombre_caso(int(act["caso"])), "medio": medio(int(act["medio"])),
+static func valores(m: MotorTurno, act: Dictionary, es: bool = false) -> Dictionary:
+	## Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}; `es`: del original en español.
+	return {"caso": nombre_caso(int(act["caso"]), es), "medio": medio(int(act["medio"]), es),
 		"cargo": String(m.catalogo_ministros.get(String(act["slot"]), _NADA).get("cartera", ""))}
 
 
 static func ref_limpio(m: MotorTurno, act: Dictionary) -> String:
 	## Titular corto para la prensa cuando la investigación no halla responsabilidad («Caso X: sin responsables en el Ministerio de …»).
-	return _mayuscula(_llenar(String(_l().get("prensa_limpio", "")), valores(m, act)))
+	## Va al registro y a la prensa (estado de la partida): sale de los textos en español, no de la copia traducida.
+	return _mayuscula(_llenar(String(_l(true).get("prensa_limpio", "")), valores(m, act, true)))
 
 
 static func ministro(m: MotorTurno, act: Dictionary, animo: String) -> Dictionary:
@@ -92,6 +94,7 @@ static func evento(m: MotorTurno, cc: CasosCorrupcion, act: Dictionary) -> Dicti
 	var mi := ministro(m, act, "preocupado")
 	mi["linea"] = _de(l.get("linea_ministro"), n >> 3)
 	return {"id": String(act["id"]), "titulo": _mayuscula(_llenar(_de(l.get("titulo"), n >> 5), v)), "descripcion": desc,
+		"titulo_es": _mayuscula(_llenar(_de(_l(true).get("titulo"), n >> 5), valores(m, act, true))),  # para el estado (MotorRedes.foto)
 		"hora": "08:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops,
 		"caso": {"nombre": v["caso"], "medio": v["medio"], "titular": _mayuscula(_llenar(_de(l.get("titulares"), n >> 7), v)), "ministro": mi,
 			"periodista": pj, "estado": "abierto", "nota": String(l.get("nota_ficcion", ""))}}
@@ -102,7 +105,10 @@ static func resultado(m: MotorTurno, act: Dictionary, como: String) -> Dictionar
 	var t: Dictionary = _l().get("resultado", _NADA).get(como, _NADA)
 	var v := valores(m, act)
 	v["quien"] = String(_l().get("quien_" + String(act["inv"]), ""))
+	var v_es := valores(m, act, true)
+	v_es["quien"] = String(_l(true).get("quien_" + String(act["inv"]), ""))
 	return {"id": "caso_res_%d" % m.eventos.semana_abs(), "titulo": _mayuscula(_llenar(String(t.get("titulo", "")), v)),
+		"titulo_es": _mayuscula(_llenar(String(_l(true).get("resultado", _NADA).get(como, _NADA).get("titulo", "")), v_es)),
 		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": false,
 		"caso": {"nombre": v["caso"], "medio": v["medio"], "titular": _mayuscula(_llenar(String(t.get("titular", "")), v)),
 			"ministro": ministro(m, act, "contento" if como == "limpio" else "triste"), "periodista": {}, "estado": como,
@@ -114,6 +120,7 @@ static func seguimiento(m: MotorTurno, s: Dictionary) -> Dictionary:
 	var t: Dictionary = _l().get(String(s["tipo"]), _NADA)
 	var v := valores(m, s)
 	return {"id": "caso_seg_%s_%d" % [String(s["tipo"]), m.eventos.semana_abs()], "titulo": _mayuscula(_llenar(String(t.get("titulo", "")), v)),
+		"titulo_es": _mayuscula(_llenar(String(_l(true).get(String(s["tipo"]), _NADA).get("titulo", "")), valores(m, s, true))),
 		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": String(s["tipo"]) != "reaparece",  # archivar es un aviso breve; las pruebas nuevas, pantalla completa
 		"caso": {"nombre": v["caso"], "medio": v["medio"], "titular": _mayuscula(_llenar(String(t.get("titular", "")), v)), "ministro": {},
 			"periodista": {}, "estado": String(s["tipo"]), "nota": String(_l().get("nota_ficcion", ""))}}

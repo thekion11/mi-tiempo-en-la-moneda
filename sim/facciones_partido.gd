@@ -368,12 +368,12 @@ func _quebrar(_m: MotorTurno, i: int, f: Dictionary, sem: int) -> void:
 	for pid in _m.estado.coalicion:
 		if bool(_m.estado.coalicion[pid].get("propio", false)):
 			_m.estado.coalicion[pid]["satisfaccion"] = clampf(float(_m.estado.coalicion[pid]["satisfaccion"]) + float(q["satisfaccion"]), 0.0, 100.0)
-	_m.estado.registrar_accion("faccion", {"fase": "quiebre", "f": IDS[i], "prensa": "ruptura_coalicion", "ref": nombre(i)}, true)
+	_m.estado.registrar_accion("faccion", {"fase": "quiebre", "f": IDS[i], "prensa": "ruptura_coalicion", "ref": nombre(i, true)}, true)
 
 
-func nombre(i: int) -> String:
-	## Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres).
-	return String(FichasPersonajes.lineas().get("facciones", _NADA).get("nombres", _NADA).get(IDS[i], IDS[i]))
+func nombre(i: int, es: bool = false) -> String:
+	## Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
+	return String((FichasPersonajes.lineas_es() if es else FichasPersonajes.lineas()).get("facciones", _NADA).get("nombres", _NADA).get(IDS[i], IDS[i]))
 
 
 func lider(i: int) -> Dictionary:

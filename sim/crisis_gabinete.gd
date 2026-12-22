@@ -272,6 +272,7 @@ func _abrir_crisis(_m: MotorTurno, st: Dictionary, sem: int, motivo: String) -> 
 	var t: Dictionary = FichasPersonajes.lineas().get("entrevista", _NADA).get("crisis", _NADA)
 	var tm: Dictionary = t.get(motivo, _NADA)
 	var ev := {"id": "crisis_gab_%d" % sem, "titulo": String(tm.get("titulo", "Crisis de gabinete")),
+		"titulo_es": String(FichasPersonajes.lineas_es().get("entrevista", _NADA).get("crisis", _NADA).get(motivo, _NADA).get("titulo", "Crisis de gabinete")),
 		"descripcion": String(tm.get("descripcion", "")).replace("{semanas}", "%d %s" % [plazo, "semana" if plazo == 1 else "semanas"]),
 		"hora": "09:30", "votacion": null, "efectos": [], "menor": false, "crisis_gabinete": motivo}
 	var pj := _vocero(_m)
@@ -300,7 +301,9 @@ func _ignorada(_m: MotorTurno, st: Dictionary, sem: int) -> void:
 	var efs: Array = []
 	for k in c["ignorada"]:
 		efs.append({"ind": String(k), "delta": float(c["ignorada"][k])})
-	_eventos.append({"id": "crisis_gab_fin_%d" % sem, "titulo": String(t.get("titulo", "Crisis de gabinete")), "descripcion": String(t.get("descripcion", "")),
+	var t_es: Dictionary = FichasPersonajes.lineas_es().get("entrevista", _NADA).get("crisis", _NADA).get("ignorada", _NADA)
+	_eventos.append({"id": "crisis_gab_fin_%d" % sem, "titulo": String(t.get("titulo", "Crisis de gabinete")), "titulo_es": String(t_es.get("titulo", "Crisis de gabinete")),
+		"descripcion": String(t.get("descripcion", "")),
 		"hora": "09:30", "votacion": null, "efectos": efs, "menor": false})
 
 

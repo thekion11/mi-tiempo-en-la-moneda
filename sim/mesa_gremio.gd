@@ -63,7 +63,7 @@ static func semana(mv: Movilizaciones, m: MotorTurno, c: Dictionary, st: Diction
 		return
 	act["mesa"] = 0
 	if mv.azar(sem, 41 + int(act["fase"])) < prob_acuerdo(mv, act):
-		mv._aplicar(m, efectos_acuerdo(mv, act), 1.0, "acuerdo con %s" % MovilizacionesTextos.nombre_gremio(String(act["g"])))
+		mv._aplicar(m, efectos_acuerdo(mv, act), 1.0, "acuerdo con %s" % MovilizacionesTextos.nombre_gremio(String(act["g"]), true))
 		mv._relacion(m, act, float(o["relacion"]))
 		mv._regional(m, String(act["g"]), float(o["regional"]), mv._causa(act))
 		mv._terminar(m, st, sem, "acuerdo")

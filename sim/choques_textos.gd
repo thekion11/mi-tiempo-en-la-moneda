@@ -8,8 +8,9 @@ extends RefCounted
 const _NADA := {}
 
 
-static func _l() -> Dictionary:
-	return FichasPersonajes.lineas().get("choques", _NADA)
+static func _l(es: bool = false) -> Dictionary:
+	## `es`: del original en español (el título que entra al estado, MotorRedes.foto, no cambia con el idioma).
+	return (FichasPersonajes.lineas_es() if es else FichasPersonajes.lineas()).get("choques", _NADA)
 
 
 static func _elegir(m: MotorTurno, lista: Variant, clave: String) -> String:
@@ -59,7 +60,8 @@ static func evento(m: MotorTurno, ch: ChoquesMinistros, p: Dictionary) -> Dictio
 		var clave := "respaldar" if String(o).begins_with("respaldar") else String(o)
 		var nom := String(izq["nombre"]) if o == "respaldar_a" else String(der["nombre"])
 		ops.append({"texto": String(txt.get(clave, clave)).replace("{nombre}", nom), "efectos": ch.efectos_opcion(String(o), duro)})
-	return {"id": String(p["id"]), "titulo": _llenar(_elegir(m, t.get("titulo"), "chq_t"), v), "descripcion": desc,
+	var t_es: Dictionary = _l(true).get("tipos", _NADA).get(String(p["tipo"]), _NADA)
+	return {"id": String(p["id"]), "titulo": _llenar(_elegir(m, t.get("titulo"), "chq_t"), v), "titulo_es": _llenar(_elegir(m, t_es.get("titulo"), "chq_t"), v), "descripcion": desc,
 		"hora": "10:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops,
 		"choque": {"tipo": String(p["tipo"]), "duro": duro, "a": izq, "b": der, "nota": nota}}
 
@@ -69,6 +71,7 @@ static func portazo(m: MotorTurno, id: String, slot: String, ren: Dictionary) ->
 	var t: Dictionary = _l().get("portazo", _NADA)
 	var v := {"nombre": String(ren.get("ministro", id)), "cargo": String(m.catalogo_ministros.get(slot, _NADA).get("cartera", ""))}
 	return {"id": "chq_portazo_%s_%d" % [id, m.eventos.semana_abs()], "titulo": _llenar(String(t.get("titulo", "")), v),
+		"titulo_es": _llenar(String(_l(true).get("portazo", _NADA).get("titulo", "")), v),
 		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "19:00", "votacion": null, "efectos": [], "menor": false}
 
 
@@ -78,4 +81,5 @@ static func sacados(m: MotorTurno, p: Dictionary, na: String, nb: String) -> Dic
 	var v := {"a": na, "b": nb, "cargo_a": String(m.catalogo_ministros.get(String(p["slot_a"]), _NADA).get("cartera", "")),
 		"cargo_b": String(m.catalogo_ministros.get(String(p["slot_b"]), _NADA).get("cartera", ""))}
 	return {"id": "chq_sacados_%d" % m.eventos.semana_abs(), "titulo": _llenar(String(t.get("titulo", "")), v),
+		"titulo_es": _llenar(String(_l(true).get("sacados", _NADA).get("titulo", "")), v),
 		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "19:00", "votacion": null, "efectos": [], "menor": false}
