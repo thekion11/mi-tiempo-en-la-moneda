@@ -9,8 +9,9 @@ static var _datos_base: Dictionary = {}
 static var _datos_esc: Dictionary = {}
 
 
-static func elegir(esc: Variant) -> void:
-	elegido = esc if Escenario.hay(esc) else null
+static func elegir(esc: Variant, d: Dictionary = {}) -> void:
+	## Con `d` (los datos del juego) solo se acepta un escenario sin nada por corregir: un borrador nunca llega a la partida.
+	elegido = esc if Escenario.hay(esc) and (d.is_empty() or Escenario.errores(esc, d).is_empty()) else null
 	_datos_base = {}
 	_datos_esc = {}
 
@@ -34,15 +35,20 @@ static func al_iniciar(partido: Dictionary) -> Dictionary:
 	return p
 
 
+static func desde_partido(partido: Dictionary, d: Dictionary) -> void:
+	## «Volver a jugar» desde el final de una partida con escenario (también continuada): se repite el mismo escenario.
+	elegir(partido.get("escenario"), d)
+
+
 static func abrir(main: Node) -> void:
 	## Lista de escenarios; «Jugar» fija el escenario y sigue con la afiliación de siempre.
 	var p := PantallaEscenarios.new()
 	p.datos = main.datos
 	p.jugar.connect(func(esc: Dictionary) -> void:
-		elegir(esc)
+		elegir(esc, main.datos)
 		main.mostrar_afiliacion())
 	p.editar.connect(func(esc: Dictionary, origen: String) -> void: abrir_editor(main, esc, origen))
-	p.volver.connect(func() -> void: main.mostrar_menu())
+	p.volver.connect(func() -> void: main.mostrar_afiliacion())  # se abre desde la afiliación y vuelve a ella con lo elegido
 	main._cambiar(p)
 
 
@@ -53,6 +59,6 @@ static func abrir_editor(main: Node, esc: Dictionary, origen: String) -> void:
 	ed.origen = origen
 	ed.salir.connect(func() -> void: abrir(main))
 	ed.jugar.connect(func(e: Dictionary) -> void:
-		elegir(e)
+		elegir(e, main.datos)
 		main.mostrar_afiliacion())
 	main._cambiar(ed)

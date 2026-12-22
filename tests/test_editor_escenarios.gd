@@ -99,6 +99,36 @@ func _almacen(datos: Dictionary) -> void:
 	inseguro["partidos"] = {"cambiar": {"no_existe": {"nombre": "X"}}}
 	var ri := AlmacenEscenarios.importar(AlmacenEscenarios.texto(inseguro), datos)
 	_check(not bool(ri["ok"]) and AlmacenEscenarios.propios("importados").size() == 2, "un escenario con errores no se importa")
+	var bom := AlmacenEscenarios.importar("\ufeff" + AlmacenEscenarios.texto(_del_juego("coalicion_siete")), datos)
+	_check(bool(bom["ok"]), "un texto pegado con marca BOM se importa")
+	# un archivo con un título que no es texto o con otro nombre no se lista (no cae la pantalla)
+	var raro := c.duplicate(true)
+	raro["titulo"] = 7
+	var fr := FileAccess.open(CARPETA.path_join("mios") + "/" + String(c["id"]) + "_x.json", FileAccess.WRITE)
+	fr.store_string(JSON.stringify(raro))
+	fr.close()
+	_check(AlmacenEscenarios.propios("mios").size() == 1, "un archivo con textos que no son texto, o con otro nombre, se salta")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(CARPETA.path_join("mios") + "/" + String(c["id"]) + "_x.json"))
+	# corte entre borrar y renombrar: el .tmp se recupera
+	var ruta_c := CARPETA.path_join("mios") + "/" + String(c["id"]) + ".json"
+	DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta_c), ProjectSettings.globalize_path(ruta_c + ".tmp"))
+	_check(AlmacenEscenarios.propios("mios").size() == 1 and FileAccess.file_exists(ruta_c), "un guardado cortado se recupera del .tmp")
+	# un borrador con errores se lista pero no se puede jugar
+	var borrador := c.duplicate(true)
+	borrador["id"] = "borrador_prueba"
+	borrador["partidos"] = {"cambiar": {"laborismo_austral": {"escanos_senado": 50}}}
+	AlmacenEscenarios.guardar(borrador, "mios")
+	var pe := PantallaEscenarios.new()
+	pe.datos = datos
+	PantallaEscenarios.pestana = "mios"
+	root.add_child(pe)
+	var tb: Node = pe.find_children("Escenario_borrador_prueba", "PanelContainer", true, false)[0]
+	_check(_boton(tb, "Jugar").disabled and not _boton(tb, "Editar").disabled, "un borrador con errores no se puede jugar, sí editar")
+	pe.queue_free()
+	PantallaEscenarios.pestana = "juego"
+	FlujoEscenarios.elegir(borrador, datos)
+	_check(FlujoEscenarios.elegido == null, "un borrador nunca queda elegido para jugar")
+	AlmacenEscenarios.borrar("borrador_prueba", "mios")
 	AlmacenEscenarios.borrar(String(c["id"]), "mios")
 	_check(AlmacenEscenarios.propios("mios").is_empty(), "borrar quita el escenario")
 	_check(AlmacenEscenarios.desde_texto(AlmacenEscenarios.texto(c)) == JSON.parse_string(JSON.stringify(c)), "el texto exportado se vuelve a leer igual")
@@ -125,8 +155,10 @@ func _menu_y_partida() -> void:
 	var main: Node = _escena.instantiate()
 	root.add_child(main)
 	await _cuadros(2)
+	main.mostrar_afiliacion()
+	await _cuadros(2)
 	var b := _boton(main._pantalla, "Escenarios")
-	_check(b != null, "el menú tiene el botón Escenarios")
+	_check(b != null, "la afiliación tiene la entrada a Escenarios")
 	if b == null:
 		main.queue_free()
 		return
@@ -137,13 +169,21 @@ func _menu_y_partida() -> void:
 	_check(lista.find_children("Escenario_*", "PanelContainer", true, false).size() == 7, "la pestaña Del juego muestra los 7")
 	main.atras()
 	await _cuadros(2)
-	_check(main._pantalla is PantallaMenu, "Atrás desde la lista vuelve al menú")
+	_check(main._pantalla is PantallaAfiliacion, "Atrás desde la lista vuelve a la afiliación")
 	FlujoEscenarios.abrir(main)
 	await _cuadros(2)
 	var tarjeta: Node = main._pantalla.find_children("Escenario_congreso_fragmentado", "PanelContainer", true, false)[0]
 	_boton(tarjeta, "Jugar").pressed.emit()
 	await _cuadros(2)
 	_check(main._pantalla is PantallaAfiliacion and ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).size() == 19, "Jugar lleva a la afiliación con los partidos del escenario")
+	_check(_boton(main._pantalla, "Escenarios").text.contains("Congreso fragmentado"), "la afiliación muestra el escenario elegido")
+	# Android mata la app mientras se arma el partido: al volver sigue el escenario
+	var ses := SesionApp.capturar(main)
+	_check(String(ses.get("escenario", {}).get("id", "")) == "congreso_fragmentado", "la sesión guarda el escenario elegido")
+	FlujoEscenarios.elegir(null)
+	SesionApp.retomar(main, JSON.parse_string(JSON.stringify(ses)))
+	await _cuadros(2)
+	_check(String(FlujoEscenarios.elegido.get("id", "")) == "congreso_fragmentado" and ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).size() == 19, "retomar la sesión recupera el escenario")
 	var resp: Array[Dictionary] = []
 	for q in main.datos["ideologia"]["preguntas"]:
 		resp.append(q["opciones"][1])
@@ -162,6 +202,8 @@ func _menu_y_partida() -> void:
 	main.continuar_guardado()
 	await _cuadros(2)
 	_check(main.motor != null and main.motor.coalicion.partidos.size() == 19, "continuar la partida conserva el escenario")
+	FlujoEscenarios.desde_partido(main.motor.estado.partido, main.datos)
+	_check(String(FlujoEscenarios.elegido.get("id", "")) == "congreso_fragmentado", "«Volver a jugar» repite el escenario de una partida continuada")
 	main.mostrar_menu()
 	await _cuadros(1)
 	for r in [main.RUTA_GUARDADO, main.RUTA_RESPALDO, main.RUTA_CACHE, main.RUTA_ULTIMA]:
@@ -203,12 +245,22 @@ func _editor(datos: Dictionary) -> void:
 	var antes := int(ed.valor("laborismo_austral", "escanos_camara"))
 	_boton(ed.find_children("Contador_escanos_camara", "HBoxContainer", true, false)[0], "Mas").pressed.emit()
 	_check(int(ed.valor("laborismo_austral", "escanos_camara")) == antes + 1, "el botón + suma un diputado")
-	_boton(ed, "Color_27AE60").pressed.emit()
-	await _cuadros(1)
-	_check(String(ed.valor("laborismo_austral", "color")) == "#27AE60", "elegir un color lo guarda")
+	var campo_sigla: LineEdit = ed.find_children("Campo_sigla", "LineEdit", true, false)[0]
+	campo_sigla.text = "mpu"
+	campo_sigla.text_changed.emit("mpu")
+	_check(campo_sigla.text == "MPU" and String(ed.valor("laborismo_austral", "sigla")) == "MPU", "la sigla se escribe en mayúsculas")
+	_check((ed.find_children("Campo_alias_bloque", "LineEdit", true, false)[0] as LineEdit).max_length == 40, "el bloque admite el largo de las reglas")
 	_check(ed.sucio, "hay cambios sin guardar")
 	ed.volver()
 	_check(ed.partido_abierto == "" and main._pantalla == ed, "Atrás en el formulario vuelve a la lista de partidos")
+	ed.escenario["partidos"]["cambiar"]["liga_laica"] = {"ideologia": {"eco": 0.5}}
+	var ide: Dictionary = ed.valor("liga_laica", "ideologia")
+	var orig_inst := 0.0
+	for q in datos["coalicion"]:
+		if String(q["id"]) == "liga_laica":
+			orig_inst = float(q["ideologia"]["inst"])
+	_check(is_equal_approx(float(ide["eco"]), 0.5) and is_equal_approx(float(ide["inst"]), orig_inst), "una ideología con un solo eje muestra el otro del juego")
+	(ed.escenario["partidos"]["cambiar"] as Dictionary).erase("liga_laica")
 	ed.poner_ministro("min_interior", "alias", "La Ministra Nueva")
 	_check(String(ed.escenario["ministros"]["min_interior"]["alias"]) == "La Ministra Nueva", "el alias del ministro queda en el escenario")
 	ed.poner_ministro("min_interior", "alias", "")
@@ -259,7 +311,7 @@ func _editor(datos: Dictionary) -> void:
 
 
 func _menu_cabe() -> void:
-	## 360×640 (390×693 lógico) con la letra máxima: el último botón del menú queda dentro del lienzo.
+	## 360×640 (390×693 lógico) con la letra máxima: el menú, la afiliación y la lista caben en el lienzo.
 	Ajustes.escala_prueba = 1.5
 	root.content_scale_size = Vector2i(390, 693)
 	var main: Node = _escena.instantiate()
@@ -270,8 +322,10 @@ func _menu_cabe() -> void:
 		if (n as Control).is_visible_in_tree():
 			abajo = maxf(abajo, (n as Control).get_global_rect().end.y)
 	_check(abajo <= 693.0, "el menú cabe en 390×693 con letra máxima (último botón en %.0f)" % abajo)
+	main.mostrar_afiliacion()
+	await _cuadros(3)
 	var b := _boton(main._pantalla, "Escenarios")
-	_check(b != null and b.get_global_rect().end.y <= 693.0, "el botón Escenarios queda en pantalla")
+	_check(b != null and b.get_global_rect().end.y <= 693.0, "la entrada a Escenarios queda en pantalla en la afiliación")
 	FlujoEscenarios.abrir(main)
 	await _cuadros(3)
 	var volver := _boton(main._pantalla, "Volver")

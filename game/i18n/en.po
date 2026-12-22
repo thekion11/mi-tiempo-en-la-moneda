@@ -11445,3 +11445,84 @@ msgstr " (copy)"
 
 msgid "El texto no es un escenario: pega el texto completo, desde la primera llave."
 msgstr "The text is not a scenario: paste the whole text, starting from the first brace."
+
+msgid "Chile 2025 tal cual"
+msgstr "Chile 2025 as it is"
+
+msgid "Los 15 partidos del juego con sus escaños de siempre. El punto de partida para armar tu propio escenario."
+msgstr "The game's 15 parties with their usual seats. The starting point for building your own scenario."
+
+msgid "Coalición de siete partidos"
+msgstr "Seven-party coalition"
+
+msgid "Siete partidos en una sola coalición de gobierno: cada uno pide cargos y no todos quieren lo mismo."
+msgstr "Seven parties in a single governing coalition: each one asks for posts and not all of them want the same thing."
+
+msgid "Coalición de los Siete"
+msgstr "Coalition of the Seven"
+
+msgid "Congreso fragmentado"
+msgstr "Fragmented Congress"
+
+msgid "Diecinueve partidos y ninguno grande: cada ley necesita sumar a muchos, con su precio."
+msgstr "Nineteen parties and no big one: every bill needs many of them on board, each with its price."
+
+msgid "Movimiento Brújula"
+msgstr "Compass Movement"
+
+msgid "Independiente (sin pacto)"
+msgstr "Independent (no pact)"
+
+msgid "Acción Cordillera"
+msgstr "Cordillera Action"
+
+msgid "Pacto Costa y Cordillera"
+msgstr "Coast and Cordillera Pact"
+
+msgid "Red de Vecinos"
+msgstr "Neighbors' Network"
+
+msgid "Partido del Mañana"
+msgstr "Party of Tomorrow"
+
+msgid "Dos bloques"
+msgstr "Two blocs"
+
+msgid "Dos grandes bloques y casi nada al medio: cada votación se gana o se pierde por pocos votos."
+msgstr "Two big blocs and almost nothing in between: every vote is won or lost by a handful of votes."
+
+msgid "Presidente sin mayoría"
+msgstr "President without a majority"
+
+msgid "Un centro independiente fuerte decide cada votación: ningún bloque tiene la mitad del Congreso."
+msgstr "A strong independent center decides every vote: no bloc holds half of Congress."
+
+msgid "Regiones primero"
+msgstr "Regions first"
+
+msgid "Tres partidos regionales llegan al Congreso y cobran caro su apoyo en obras para su zona."
+msgstr "Three regional parties reach Congress and charge a high price in public works for their areas."
+
+msgid "Liga del Desierto"
+msgstr "Desert League"
+
+msgid "Unión Austral Patagónica"
+msgstr "Patagonian Southern Union"
+
+msgid "Raíz del Sur"
+msgstr "Southern Root"
+
+msgid "Sin el centro"
+msgstr "Without the center"
+
+msgid "Los partidos de centro desaparecieron: quedan los extremos y gobernar exige acuerdos difíciles."
+msgstr "The center parties are gone: only the extremes remain and governing takes hard deals."
+
+msgid "Borrador: %d cosas por corregir en «Revisar»"
+msgstr "Draft: %d things to fix in \"Review\""
+
+msgid "Escenario: %s · Cambiar"
+msgstr "Scenario: %s · Change"
+
+msgid "Escenarios: otros partidos y otro Congreso"
+msgstr "Scenarios: other parties and another Congress"

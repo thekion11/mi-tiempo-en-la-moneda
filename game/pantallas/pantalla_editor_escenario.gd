@@ -2,7 +2,7 @@ class_name PantallaEditorEscenario
 extends Control
 ## §FD, Fase 2: editor mínimo de un escenario (maqueta recursos/maquetas/editor_escenarios.html, pantallas 2 a 6).
 ## Cuatro pestañas: General (título, autor, descripción), Partidos (nombre, sigla, bloque, jefe de bancada, color, ideología,
-## región y escaños de cada partido), Gabinete (alias y partido de cada ministro) y Revisar (Escenario.errores, guardar y jugar).
+## región y escaños de cada partido; el color llega en la Fase 3, cuando el hemiciclo lo use), Gabinete (alias y partido de cada ministro) y Revisar (Escenario.errores, guardar y jugar).
 ## Se edita una copia del escenario: los cambios de un partido del juego van a partidos.cambiar y solo quedan los que difieren
 ## del original; los de un partido agregado por el escenario van a su entrada de partidos.agregar. Agregar o quitar partidos
 ## llega en la Fase 3.
@@ -11,7 +11,6 @@ signal salir
 signal jugar(escenario: Dictionary)
 
 const PESTANAS := [["general", "General"], ["partidos", "Partidos"], ["gabinete", "Gabinete"], ["revisar", "Revisar"]]
-const COLORES := ["#C0392B", "#D35400", "#E67E22", "#B7950B", "#27AE60", "#16A085", "#2E86C1", "#1F618D", "#8E44AD", "#6C3483", "#922B21", "#283747"]
 
 var datos: Dictionary = {}
 var escenario: Dictionary = {}
@@ -184,34 +183,20 @@ func _formulario_partido(id: String) -> void:
 		_partidos()
 		return
 	_cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(p["sigla"]), Idioma.t(String(p["nombre"]))], 16, Tema.ORO, true))
-	for f in [["Nombre", "nombre", 40], ["Sigla (2 a 5 letras)", "sigla", 5], ["Bloque", "alias_bloque", 60], ["Jefe de bancada", "lider_nombre", 60]]:
+	var lim := Escenario.reglas(datos)
+	for f in [["Nombre", "nombre", int(lim.get("max_nombre", 40))], ["Sigla (2 a 5 letras)", "sigla", int(lim.get("max_sigla", 5))], ["Bloque", "alias_bloque", int(lim.get("max_nombre", 40))], ["Jefe de bancada", "lider_nombre", int(lim.get("max_alias", 60))]]:
 		_cuerpo.add_child(Tema.etiqueta(String(f[0]), 12, Tema.TEXTO_SUAVE))
 		var actual := str(valor(id, String(f[1])))
 		var c := Tema.campo("", int(f[2]), actual)
 		c.name = "Campo_" + String(f[1])
 		var campo := String(f[1])
-		c.text_changed.connect(func(t: String) -> void: poner_partido(id, campo, t.to_upper() if campo == "sigla" else t))
+		c.text_changed.connect(func(t: String) -> void:
+			if campo == "sigla" and t != t.to_upper():  # la sigla se ve como queda: en mayúsculas
+				var cursor := c.caret_column
+				c.text = t.to_upper()
+				c.caret_column = cursor
+			poner_partido(id, campo, t.to_upper() if campo == "sigla" else t))
 		_cuerpo.add_child(c)
-	_cuerpo.add_child(Tema.etiqueta("Color", 12, Tema.TEXTO_SUAVE))
-	var grilla := GridContainer.new()
-	grilla.columns = 6
-	grilla.add_theme_constant_override("h_separation", 6)
-	grilla.add_theme_constant_override("v_separation", 6)
-	for hexa in COLORES:
-		var elegido := str(valor(id, "color")).to_upper() == String(hexa)
-		var cb := Button.new()
-		cb.name = "Color_" + String(hexa).trim_prefix("#")
-		cb.custom_minimum_size = Vector2(44, 44)
-		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cb.tooltip_text = String(hexa)
-		cb.accessibility_name = tr("Color %s") % String(hexa)
-		cb.add_theme_stylebox_override("normal", Tema.caja(Color(String(hexa)), 10, Tema.ORO if elegido else Color("#0B2236"), 3 if elegido else 1))
-		cb.add_theme_stylebox_override("hover", Tema.caja(Color(String(hexa)).lightened(0.1), 10, Tema.CREMA, 2))
-		cb.pressed.connect(func() -> void:
-			poner_partido(id, "color", String(hexa))
-			ir("partidos"))
-		grilla.add_child(cb)
-	_cuerpo.add_child(grilla)
 	var ide: Dictionary = valor(id, "ideologia")
 	_deslizador(id, "eco", "Economía: izquierda ↔ derecha", float(ide.get("eco", 0.0)))
 	_deslizador(id, "inst", "Instituciones: cambio ↔ orden", float(ide.get("inst", 0.0)))
@@ -307,6 +292,10 @@ func valor(id: String, campo: String) -> Variant:
 				return a[campo]
 			return {"escanos_senado": 0, "escanos_camara": 0}.get(campo, _original(String(a.get("basado_en", "")), campo))
 	var c: Dictionary = (ps.get("cambiar", {}) as Dictionary).get(id, {})
+	if campo == "ideologia" and c.get("ideologia") is Dictionary:  # el escenario puede traer solo un eje: el otro es el del juego
+		var ide: Dictionary = _original(id, "ideologia")
+		ide.merge(c["ideologia"], true)
+		return ide
 	return c[campo] if c.has(campo) else _original(id, campo)
 
 
@@ -438,6 +427,7 @@ func guardar() -> bool:
 		avisar(tr("No se pudo guardar el escenario en este equipo."))
 		return false
 	origen = "mios"
+	PantallaEscenarios.pestana = "mios"  # al volver, la lista muestra el escenario recién guardado
 	sucio = false
 	_aviso_salir = false
 	avisar(tr("Guardado en «Míos»."))

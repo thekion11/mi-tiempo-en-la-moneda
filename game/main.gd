@@ -178,7 +178,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
 	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
-	m.nueva.connect(mostrar_afiliacion); m.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self)); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
+	m.nueva.connect(mostrar_afiliacion); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
 	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
@@ -187,7 +187,7 @@ func mostrar_menu(aviso: String = "") -> void:
 
 func mostrar_afiliacion() -> void:
 	var a := PantallaAfiliacion.new()
-	a.datos = FlujoEscenarios.datos(datos)  # §FD: con escenario, sus partidos
+	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self))  # §FD: con escenario, sus partidos
 	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 
@@ -332,7 +332,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
-		mostrar_partido())
+		FlujoEscenarios.desde_partido(motor.estado.partido, datos); mostrar_partido())  # §FD: se repite el escenario de la partida
 	_cambiar(f)
 
 

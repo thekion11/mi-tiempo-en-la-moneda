@@ -28,6 +28,7 @@ func _ready() -> void:
 	mc.add_theme_constant_override("margin_top", roundi(Tema.margen_superior(40.0)))
 	mc.add_theme_constant_override("margin_bottom", 20)
 	add_child(mc)
+	set_meta("atras", func() -> void: volver.emit())
 	_col = VBoxContainer.new()
 	_col.add_theme_constant_override("separation", 10)
 	mc.add_child(_col)
@@ -114,11 +115,12 @@ func _tarjeta(e: Dictionary) -> Control:
 	cab.add_theme_constant_override("separation", 4)
 	m.add_child(cab)
 	v.add_child(m)
-	cab.add_child(Tema.etiqueta(Idioma.t(String(e.get("titulo", id))), 16, Tema.ORO, true))
-	var n_part := (Escenario.aplicar(datos, e).get("coalicion", []) as Array).size()
-	var autor := String(e.get("autor", ""))
-	cab.add_child(Tema.etiqueta((tr("%d partidos") % n_part) + ((" · " + tr("de %s") % autor) if autor != "" else ""), 11, Tema.TEXTO_SUAVE))
-	var desc := String(e.get("descripcion", ""))
+	cab.add_child(Tema.etiqueta(Idioma.t(str(e.get("titulo", id))), 16, Tema.ORO, true))
+	var errs := Escenario.errores(e, datos)
+	var autor := str(e.get("autor", ""))
+	var resumen := (tr("%d partidos") % (Escenario.aplicar(datos, e).get("coalicion", []) as Array).size()) if errs.is_empty() else tr("Borrador: %d cosas por corregir en «Revisar»") % errs.size()
+	cab.add_child(Tema.etiqueta(resumen + ((" · " + tr("de %s") % autor) if autor != "" else ""), 11, Tema.TEXTO_SUAVE if errs.is_empty() else Tema.BAJA))
+	var desc := str(e.get("descripcion", ""))
 	if desc != "":
 		cab.add_child(Tema.etiqueta(Idioma.t(desc), 12, Tema.TEXTO))
 	if pestana == "importados":
@@ -134,6 +136,7 @@ func _tarjeta(e: Dictionary) -> Control:
 	v.add_child(mb)
 	var j := Tema.boton(tr("Jugar"), Tema.ORO, Tema.TINTA, 14, 44)
 	j.name = "Jugar"
+	j.disabled = not errs.is_empty()  # un borrador se corrige antes de jugarlo
 	j.pressed.connect(func() -> void: jugar.emit(e))
 	acciones.add_child(j)
 	var ed := Tema.boton_secundario(tr("Editar") if pestana == "mios" else tr("Editar una copia"), Tema.CREMA, 44)
@@ -155,6 +158,7 @@ func _tarjeta(e: Dictionary) -> Control:
 	ar.pressed.connect(func() -> void:
 		var ruta := AlmacenEscenarios.exportar_archivo(e)
 		_avisar(tr("No se pudo guardar el archivo.") if ruta == "" else tr("Archivo listo: %s") % ruta))
+	ar.visible = not OS.has_feature("android")  # en Android la carpeta del juego es privada: se comparte con «Copiar texto»
 	acciones.add_child(ar)
 	if pestana != "juego":
 		var bo := Tema.boton_secundario(tr("Borrar"), Tema.BAJA, 44)
@@ -236,7 +240,7 @@ func _abrir_importar() -> void:
 	fila.add_theme_constant_override("separation", 8)
 	var pegar := Tema.boton_secundario(tr("Pegar"), Tema.CREMA, 48)
 	pegar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pegar.pressed.connect(func() -> void: te.text = DisplayServer.clipboard_get())
+	pegar.pressed.connect(func() -> void: _pegar(te))
 	fila.add_child(pegar)
 	var ok := Tema.boton(tr("Revisar e importar"), Tema.ORO, Tema.TINTA, 14, 48)
 	ok.name = "RevisarImportar"
@@ -252,6 +256,21 @@ func _abrir_importar() -> void:
 	var cerrar := Tema.boton("Cancelar", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	cerrar.pressed.connect(capa.queue_free)
 	c.add_child(cerrar)
+
+
+var _al_leer: JavaScriptObject  # web: la llamada de vuelta del portapapeles debe seguir viva hasta que el navegador responda
+
+
+func _pegar(te: TextEdit) -> void:
+	## En la web el portapapeles del navegador se lee con su propia API (pide permiso); en el resto, el del sistema.
+	if OS.has_feature("web") and bool(JavaScriptBridge.eval("!!(navigator.clipboard && navigator.clipboard.readText)", true)):  # i18n: no
+		_al_leer = JavaScriptBridge.create_callback(func(args: Array) -> void:
+			if is_instance_valid(te) and not args.is_empty():
+				te.text = str(args[0]))
+		var nav: JavaScriptObject = JavaScriptBridge.get_interface("navigator")
+		nav.clipboard.readText().then(_al_leer)
+		return
+	te.text = DisplayServer.clipboard_get()
 
 
 func importar(texto: String) -> Dictionary:

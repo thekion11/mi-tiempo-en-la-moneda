@@ -7,7 +7,6 @@ extends RefCounted
 const DEL_JUEGO := "res://data/escenarios/"
 const CARPETAS := {"mios": "user://escenarios/mios/", "importados": "user://escenarios/importados/"}
 const RAIZ_USUARIO := "user://escenarios/"
-const EXPORTADOS := "user://escenarios/exportados/"
 
 static var ruta_base := ""  # pruebas: otra carpeta en vez de user://escenarios/ (vacío = la normal)
 
@@ -15,7 +14,7 @@ static var ruta_base := ""  # pruebas: otra carpeta en vez de user://escenarios/
 static func carpeta(origen: String) -> String:
 	if ruta_base != "":
 		return ruta_base.path_join(origen) + "/"
-	return String(CARPETAS.get(origen, CARPETAS["mios"]))
+	return String(CARPETAS.get(origen, RAIZ_USUARIO + origen + "/"))
 
 
 static func del_juego() -> Array[Dictionary]:
@@ -43,14 +42,24 @@ static func propios(origen: String) -> Array[Dictionary]:
 	var dir := carpeta(origen)
 	if not DirAccess.dir_exists_absolute(dir):
 		return out
+	for f in DirAccess.get_files_at(dir):  # un corte entre borrar y renombrar (Windows) dejó solo el .tmp: se recupera
+		if f.ends_with(".json.tmp") and not FileAccess.file_exists(dir + f.trim_suffix(".tmp")):
+			DirAccess.rename_absolute(ProjectSettings.globalize_path(dir + f), ProjectSettings.globalize_path(dir + f.trim_suffix(".tmp")))
 	for f in DirAccess.get_files_at(dir):
 		if not f.ends_with(".json"):
 			continue
 		var e: Variant = _json(FileAccess.get_file_as_string(dir + f))
-		if e is Dictionary and Escenario.forma_valida(e):
+		if e is Dictionary and _legible(e, f.get_basename()):
 			out.append(e)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.get("titulo", "")).naturalnocasecmp_to(String(b.get("titulo", ""))) < 0)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["titulo"]).naturalnocasecmp_to(String(b["titulo"])) < 0)
 	return out
+
+
+static func _legible(e: Dictionary, nombre: String) -> bool:
+	## Lo mínimo para listarlo, borrarlo y editarlo sin caerse: forma válida, id igual al nombre del archivo y textos como texto.
+	if not Escenario.forma_valida(e) or not (e.get("id") is String) or String(e["id"]) != nombre or not (e.get("titulo") is String):
+		return false
+	return [e.get("autor", ""), e.get("descripcion", "")].all(func(v: Variant) -> bool: return v is String)
 
 
 static func guardar(esc: Dictionary, origen: String) -> bool:
@@ -63,6 +72,8 @@ static func guardar(esc: Dictionary, origen: String) -> bool:
 		return false
 	f.store_string(texto(esc))
 	f.close()
+	if FileAccess.file_exists(ruta):  # Windows no renombra sobre un archivo existente; si se corta aquí, propios() recupera el .tmp
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta + ".tmp"), ProjectSettings.globalize_path(ruta)) == OK
 
 
@@ -100,7 +111,7 @@ static func texto(esc: Dictionary) -> String:
 
 static func desde_texto(txt: String) -> Variant:
 	## El escenario que trae un texto pegado (un objeto JSON) o null si no es JSON.
-	var limpio := txt.strip_edges()
+	var limpio := txt.replace("\ufeff", "").strip_edges()  # un texto pegado desde otro programa puede traer la marca BOM
 	if limpio == "" or not limpio.begins_with("{"):
 		return null
 	return _json(limpio)
@@ -146,22 +157,19 @@ static func exportar_archivo(esc: Dictionary) -> String:
 	if OS.has_feature("web"):
 		JavaScriptBridge.download_buffer(texto(esc).to_utf8_buffer(), nombre, "application/json")
 		return nombre
-	DirAccess.make_dir_recursive_absolute(EXPORTADOS)
-	var f := FileAccess.open(EXPORTADOS + nombre, FileAccess.WRITE)
+	var dir := carpeta("exportados")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open(dir + nombre, FileAccess.WRITE)
 	if f == null:
 		return ""
 	f.store_string(texto(esc))
 	f.close()
-	return ProjectSettings.globalize_path(EXPORTADOS + nombre)
+	return ProjectSettings.globalize_path(dir + nombre)
 
 
 static func copiar(esc: Dictionary) -> void:
 	## Copia el texto del escenario al portapapeles (también en la web, donde el portapapeles es del navegador).
-	var t := texto(esc)
-	DisplayServer.clipboard_set(t)
-	if OS.has_feature("web"):
-		JavaScriptBridge.eval("navigator.clipboard && navigator.clipboard.writeText(%s)" % JSON.stringify(t), true)  # i18n: no
-
+	DisplayServer.clipboard_set(texto(esc))  # en la web Godot ya lo pasa al portapapeles del navegador
 
 static func tr_es(t: String) -> String:
 	return Idioma.t(t)

@@ -3,6 +3,7 @@ extends Control
 ## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios.
 
 signal elegida(afiliacion: String, base: Dictionary)
+signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
 
 var datos: Dictionary = {}
 var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
@@ -45,7 +46,20 @@ func _tarjetas() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_elegir.bind(k))
 		fila.add_child(b)
+	_col.add_child(_boton_escenarios())
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _boton_escenarios() -> Button:
+	## §FD: sin escenario, una entrada discreta a la lista; con uno elegido, su título y la opción de cambiarlo.
+	var esc: Variant = FlujoEscenarios.elegido
+	var t := tr("Escenario: %s · Cambiar") % str((esc as Dictionary).get("titulo", "")) if Escenario.hay(esc) else tr("Escenarios: otros partidos y otro Congreso")
+	var b := Tema.boton_secundario(t, Tema.ORO, 46)
+	b.name = "Escenarios"
+	b.clip_text = true
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func() -> void: escenarios.emit())
+	return b
 
 
 func _tarjeta_horizontal(nombre: String, descripcion: String, k: String) -> Button:
