@@ -97,18 +97,18 @@ func _armar() -> void:
 	_nombre.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cab.add_child(_nombre)
 	_cargo = Tema.etiqueta("", 11, Tema.GRIS_CLARO, false, 600)
-	_cargo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cargo.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _cargo.offset_right = 0.0  # la burbuja se mide al entrar: sin ancho previo (Tema.etiqueta)
 	_cargo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_cargo.max_lines_visible = 2  # un cargo largo («Jefa de bancada y enlace legislativo») baja a una segunda línea en vez de cortarse
 	_cargo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cab.add_child(_cargo)
 	_texto = Tema.etiqueta("", TAM_TEXTO, Tema.TINTA, true)
-	_texto.name = "Texto"
+	_texto.name = "Texto"; _texto.offset_right = 0.0
 	_texto.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING  # el texto no se reacomoda al escribirse
 	_texto.custom_minimum_size.y = roundf(TAM_TEXTO * Ajustes.escala_texto() * 2.6)
 	v.add_child(_texto)
 	_pista = Tema.etiqueta("Toca para seguir", 11, Tema.GRIS_CLARO, false, 600)
-	_pista.name = "Pista"
+	_pista.name = "Pista"; _pista.offset_right = 0.0
 	_pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(_pista)
 	_cola = Control.new()

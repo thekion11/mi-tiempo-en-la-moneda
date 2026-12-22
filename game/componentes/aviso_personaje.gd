@@ -160,6 +160,7 @@ func _armar() -> void:
 	_nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(_nombre)
 	_texto = Tema.etiqueta("", TAM_TEXTO, Tema.TINTA, false, 600)
+	_texto.offset_right = 0.0  # la burbuja se mide al entrar: sin ancho previo (Tema.etiqueta)
 	_texto.name = "Texto"
 	v.add_child(_texto)
 
