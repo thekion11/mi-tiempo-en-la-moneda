@@ -120,7 +120,24 @@ func _correr() -> void:
 	_boton(ed, "Modo_fijo").pressed.emit()
 	await _cuadros(1)
 	_check(not ed.escenario.has("fuerza_regional"), "volver a escaños fijos quita la fuerza por región")
-	# en la partida: color y jefe de bancada
+	# pestaña Épocas: abrir la transición y jugar el gobierno de 1990
+	FlujoEscenarios.abrir(main)
+	await _cuadros(2)
+	var pe := main._pantalla as PantallaEscenarios
+	pe._ir("epocas")
+	await _cuadros(1)
+	_check(pe.find_children("Epoca_*", "Button", true, false).size() == 13, "la pestaña Épocas lista las 13 épocas")
+	_boton(pe, "Epoca_transicion_1990_hoy").pressed.emit()
+	await _cuadros(1)
+	var gob: Array = pe.find_children("Gobierno_gob_aylwin_1990", "PanelContainer", true, false)
+	_check(not gob.is_empty(), "la época abre sus gobiernos")
+	if not gob.is_empty():
+		_boton(gob[0], "Jugar").pressed.emit()
+		await _cuadros(2)
+	_check(main._pantalla is PantallaAfiliacion and String(FlujoEscenarios.elegido.get("id", "")).begins_with("ep_") and not ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).any(func(q: Dictionary) -> bool: return String(q["id"]) == "liga_laica"), "jugar un gobierno lleva a la afiliación con los bandos de la época")
+	ListaEpocas.abierta = ""
+	PantallaEscenarios.pestana = "juego"
+		# en la partida: color y jefe de bancada
 	var e := _del_juego("dos_bloques").duplicate(true)
 	e["partidos"]["cambiar"]["laborismo_austral"]["lider_nombre"] = "Rosa Pradenas"
 	FlujoEscenarios.elegir(e, datos)

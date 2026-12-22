@@ -7,7 +7,7 @@ signal jugar(escenario: Dictionary)
 signal editar(escenario: Dictionary, origen: String)
 signal volver
 
-const PESTANAS := [["juego", "Del juego"], ["mios", "Míos"], ["importados", "Importados"]]
+const PESTANAS := [["juego", "Del juego"], ["epocas", "Épocas"], ["mios", "Míos"], ["importados", "Importados"]]
 const AVISO_COMUNIDAD := "Escenario de la comunidad: Mis Años en La Moneda no lo respalda. Puede contener nombres reales."
 
 static var pestana := "juego"  # se recuerda al volver del editor
@@ -84,12 +84,22 @@ func _ir(p: String) -> void:
 
 
 func escenarios() -> Array[Dictionary]:
+	if pestana == "epocas":
+		return []
 	return AlmacenEscenarios.del_juego() if pestana == "juego" else AlmacenEscenarios.propios(pestana)
+
+
+func refrescar() -> void:
+	_llenar()
 
 
 func _llenar() -> void:
 	for h in _lista.get_children():
 		h.queue_free()
+	if pestana == "epocas":  # §FD, Fase 6: gobiernos de Chile desde la Colonia (ListaEpocas)
+		ListaEpocas.llenar(self, _lista)
+		Movimiento.escalonar(_lista, 0.0, 0.03, 10)
+		return
 	var todos := escenarios()
 	if todos.is_empty():
 		var vacio := tr("Aún no tienes escenarios propios. Copia uno del juego o crea uno nuevo.") if pestana == "mios" \

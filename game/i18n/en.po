@@ -11665,3 +11665,18 @@ msgstr "Time travel"
 
 msgid "Juega un escenario de una época histórica de Chile."
 msgstr "Play a scenario set in a historical era of Chile."
+
+msgid "%d gobiernos"
+msgstr "%d governments"
+
+msgid "%s a %s · %d bandos · %d hechos de la época"
+msgstr "%s to %s · %d factions · %d events of the era"
+
+msgid "Por ahora una época cambia los partidos y el Congreso de ese gobierno. El calendario, las cartas y los eventos siguen siendo los de hoy."
+msgstr "For now an era changes that government's parties and Congress. The calendar, cards and events are still today's."
+
+msgid "Todas las épocas"
+msgstr "All eras"
+
+msgid "Épocas"
+msgstr "Eras"
