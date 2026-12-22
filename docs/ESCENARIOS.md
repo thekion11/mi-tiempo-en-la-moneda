@@ -40,22 +40,39 @@ Dos niveles de revisión (`sim/escenario.gd`):
 | `partidos.agregar` | `id` nuevo y `basado_en` (un partido del juego): copia lo que pide, sus categorías y su comportamiento en bancadas; el líder recibe el id `jb_<id>`. Parte con 0 senadores y 0 diputados salvo que el escenario se los dé. Lleva `nombre` y `sigla`, y los demás campos de `cambiar`. |
 | Partidos finales | Entre 2 y 20, siglas y nombres sin repetir, escaños que no pasen de 50 senadores y 155 diputados. |
 | `ministros` | Por id de `data/ministros.json`: `alias` y `partido` (un partido del escenario o «independiente»). |
+| `inicio` (Fase 4) | `"campana"` (lo de siempre; es lo mismo que no ponerlo) o `"gobierno"`: la partida empieza en la semana 1 de gobierno. |
+| `bancada_propia` (Fase 4) | Solo con `"inicio": "gobierno"`: `{"senadores": n, "diputados": n}`, tu bancada al asumir. Cada cifra va de 0 al total de su cámara y, sumada a los escaños de los partidos del escenario, no pasa de 50 senadores ni de 155 diputados (con los 15 partidos del juego quedan 6 y 6 libres). |
+| `gabinete_sugerido` (Fase 4) | `{"<ministerio>": "<ministro>"}` con ids de `data/ministros.json` (el ministro debe ser candidato a ese ministerio). |
 
 `lider_nombre` cambia al jefe de la bancada (`lider` del catálogo, el que muestran las bancadas). Quien preside el partido es otra persona, de `data/figuras_entorno.json`; un partido agregado no tiene presidente propio y el panel de la coalición lo omite.
 
-Los escaños de los partidos son los pesos de hoy (bancadas y apoyo de los aliados); la bancada del jugador sigue saliendo de su partido. El Congreso fijo, el voto por región y el inicio en el gobierno llegan en las fases 3 y 4.
+Los escaños de los partidos son los pesos de hoy (bancadas y apoyo de los aliados); la bancada del jugador sigue saliendo de su partido. El Congreso fijo y el voto por región llegan en la Fase 3.
+
+## Empezar en el gobierno (Fase 4)
+Decisión del dueño (22-dic-2026): «el jugador elige: campaña o directo en el gobierno». Con `"inicio": "gobierno"`, `Partida.crear` deja la partida como la deja una elección ganada (`sim/inicio_escenario.gd › InicioEscenario`), sin entradas nuevas en el guardado: reproducir o restaurar la instantánea da la misma partida.
+- El partido es el que el jugador fundó o eligió en la afiliación, como siempre, pero sin etapa previa ni semana del partido (se quitan del partido del guardado: no hay campaña que preparar ni «Arma tu partido»). No hay promesas de campaña: el legado se mide con `legado.fraccion_sin_promesas`, como en una campaña sin promesas.
+- Quien asume tiene al menos la aprobación que pide ganar en 1ª vuelta (`hemiciclo.umbral_victoria_presidencial` más el ajuste de la dificultad); si el partido parte con más, se queda con la suya. Las regiones se rearman con esa aprobación, con el bastión y la variación de siempre.
+- Congreso: sin `bancada_propia`, sale de la misma elección parlamentaria conjunta de la 1ª vuelta (`MotorMandato.elegir_congreso`, la que usa la elección presidencial) con tu aprobación en cada región como voto y listas automáticas; el panel del Congreso muestra ese resultado. Con `bancada_propia`, tu bancada es esa (`estado.extra.congreso` con `fijo: true` y sin regiones) y no se muestra un resultado electoral.
+- Luego `MotorMandato.asumir_gobierno` (el mismo paso de la elección ganada): etapa «gobierno», semana 1, día 1 (11 de marzo de 2026), con la luna de miel desde la semana 1. El selector del gabinete se abre como tras ganar (`GabineteVistas.pendiente_confirmar` lo reconoce en el primer ciclo de un escenario que empieza en el gobierno) y el gabinete se puede cambiar en esa semana.
+- `gabinete_sugerido` vale para los dos inicios: el gabinete parte con esos ministros y el relleno automático de siempre en los demás ministerios; el selector los muestra ya elegidos y se pueden cambiar.
+- Guardado: sigue en la versión 20. Los campos nuevos viven dentro de `partido.escenario`; una versión del juego sin la Fase 4 rechaza el escenario (campo desconocido) y con él el guardado, en vez de jugarlo distinto.
+- Editor: `game/componentes/editor_inicio.gd › EditorInicio.construir(ed, escenario, al_cambiar)` agrega a la pestaña General «Empieza en campaña» / «Empieza en el gobierno» y, en el gobierno, la bancada (− y +, hasta lo que dejan libre los partidos; «Que la elija la elección» la quita). Falta enchufarlo en `PantallaEditorEscenario._general` y un selector del gabinete sugerido en la pestaña Gabinete.
+
+## Logros de escenario (Fase 4)
+Decisión del dueño: «logros de escenario aparte». Una partida con escenario no suma a la colección normal (finales, logros del gobierno, logros para rejugar y Steam, que se engancha a la colección) ni al contador anónimo (`Estadisticas`). Suma a una lista corta propia, `data/escenarios/logros.json` (fuera de la huella; condiciones `gana_eleccion`, `fin_mandato` con `inicio` y `aprobacion_min`, y `epoca` por prefijo de id, «ep_»), guardada en `user://logros_escenario.json` (`game/componentes/logros_escenario.gd`). Se revisan al abrir el gabinete tras ganar (o al empezar en el gobierno) y en la pantalla de fin; la colección («Finales y logros» del menú) los muestra en su sección «Logros de escenario». Las partidas con trucos no suman. Los logros dentro del gobierno (`MotorLogros`, aprobación por semana) siguen funcionando en la partida: son parte de la simulación.
 
 ## Nombres de partido dentro de los textos
 Los textos de `data/figuras_entorno.json` (y su traducción) ya no escriben la sigla ni el nombre del partido: usan `{sigla}` y `{partido}`, que `sim/nombres_partido.gd › NombresPartido` resuelve al mostrar con el catálogo vivo de la partida. Un escenario que renombra un partido cambia también esos textos.
 
 ## Escenarios de muestra (`data/escenarios/`)
-Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, Presidente sin mayoría, Coalición de siete partidos y Regiones primero. Partidos y líderes ficticios.
+Además de los escenarios, la carpeta trae `reglas.json` y `logros.json`, que no son escenarios (`Escenario.NO_ESCENARIOS`). Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, Presidente sin mayoría, Coalición de siete partidos y Regiones primero. Partidos y líderes ficticios.
 
 ## Validación y pruebas
 - `python3 tools/validar_escenarios.py [archivo.json]`: mismas reglas en Python, para los escenarios del juego y los que se elijan para la galería (corre en el CI).
 - `godot --headless --path . -s tests/test_escenario.gd`: muestras válidas, 14 errores esperados, aplicar sin tocar `datos`, partida con el catálogo del escenario, determinismo, replay e instantánea.
 - `godot --headless --path . -s tests/test_nombres_partido.gd`: marcas `{sigla}` y `{partido}` resueltas en español e inglés.
 
+- `godot --headless --path . -s tests/test_escenario_inicio.gd`: inicio en el gobierno (semana 1, gabinete por confirmar, Congreso, bots, guardado, replay e instantánea), bancada propia, gabinete sugerido, errores, «campana» igual que sin campo, logros de escenario aparte, la sección de la colección, el selector del editor y la partida nueva por la interfaz.
 - `godot --headless --path . -s tests/test_editor_escenarios.gd`: almacén (copiar, guardar, borrar, importar), escenario elegido en la afiliación, la partida, la sesión y «Volver a jugar», editor y tamaños de pantalla.
 
 ## En el juego (Fase 2)

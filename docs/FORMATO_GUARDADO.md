@@ -72,3 +72,4 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 ## Escenario del editor (versión 20, 22-dic-2026, §FD)
 - `partido.escenario` (opcional) guarda el escenario completo (`docs/ESCENARIOS.md`). `ValidarGuardado.partido_valido` revisa su forma con `Escenario.forma_valida`; `Partida.armar` lo aplica sobre una copia de los catálogos al crear y al reproducir, e `Instantanea.restaurar` lo toma del partido de la instantánea.
 - Se sube a la versión 20 para que una versión anterior del juego rechace el guardado en vez de jugarlo sin el escenario. Los guardados sin escenario no cambian.
+- Fase 4 (22-dic-2026): los campos `inicio`, `bancada_propia` y `gabinete_sugerido` del escenario no suben la versión: viven dentro de `partido.escenario`, todo ocurre dentro de `Partida.crear` sin entradas nuevas, y una versión sin la Fase 4 rechaza el escenario por campo desconocido (y con él el guardado).
