@@ -20,6 +20,7 @@ const TEXTOS := {
 	"empresas": ["Empresas del Estado", "En Gabinete › Hacienda, el botón Empresas del Estado muestra cómo rinden Codelco, ENAP y las demás."],
 	"ciencia": ["Ciencia", "En Gabinete › Ciencia investigas tecnologías que dan cartas permanentes."],
 }
+const PESTANA := {"redes": "Mapa"}  # textos que no empiezan con «En <pestaña> ›» (R12: el botón Redes vive sobre el mapa)
 
 
 static func _semanas(motor: MotorTurno) -> Dictionary:
@@ -98,7 +99,9 @@ static func texto_aviso(claves: Array[String]) -> String:
 
 
 static func donde(clave: String) -> String:
-	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …».
+	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …» (o de PESTANA si el texto no la nombra así).
+	if PESTANA.has(clave):
+		return String(PESTANA[clave])
 	var t := String(TEXTOS[clave][1])
 	return t.substr(3, t.find(" ›") - 3) if t.begins_with("En ") and t.find(" ›") > 3 else ""
 
