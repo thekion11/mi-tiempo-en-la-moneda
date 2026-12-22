@@ -500,6 +500,22 @@
 - `static aplicar_personalizacion(partido: Dictionary, simbolo: String, lema: String, base_social: String, cfg: Dictionary) -> void` — §CU: símbolo y lema del partido (solo apariencia; el lema se limpia y se acorta) y base social, que suma a los indicadores iniciales
 - `static construir_partido( nombre: String, sigla: String, region_bastion: String, respuestas: Array[Dictionary], catalogo_ideologia: Dictionary ) -> Dictionary` — Arma el diccionario del partido del jugador (ejes, perfil, escaños, indicadores iniciales) desde su nombre, región y respuestas.
 
+## `GirasRegionales` (`sim/giras_regionales.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › giras ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `activa() -> Dictionary` — La gira en curso: {regs, semanas, hechas, pend, sem} o {} si estás en Santiago.
+- `recargo_carta(carta: Dictionary) -> int` — Movimientos extra de una carta mientras estás de gira: las que van al Congreso (requisitos › ley) cuestan más.
+- `factor(n: int) -> float` — Cuánto rinde cada región según cuántas recorres (1, 2 o 3).
+- `pendientes_semana(n: int) -> float` — Pendientes que se acumulan en Santiago por cada semana de gira con `n` regiones.
+- `vista_previa(regs: Array, semanas: int) -> Dictionary` — Lo que costaría y daría una gira (solo lectura): {aprob_region, aprob_total, relacion, internos, recargo, pendientes, capital, cohesion}.
+- `verificar(regs: Array, semanas: int) -> Dictionary` — ¿Se puede partir de gira ahora a esas regiones por esas semanas? {ok, razon}.
+- `semanas_para_poder() -> int` — Semanas que faltan para poder partir de nuevo (0 si ya se puede o hay una gira en curso).
+- `iniciar(regs: Array, semanas: int) -> Dictionary` — Parte de gira (entrada «ext»): esta semana ya cuenta como la primera fuera.
+- `volver() -> Dictionary` — Vuelve antes a Santiago (entrada «ext»): se pagan los pendientes acumulados hasta hoy.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
+- `amanecer() -> void` — Cada semana de gobierno: sigue la gira (otra semana fuera) o vuelve si ya se cumplieron las semanas; un periodo nuevo la corta sin costo.
+
 ## `GrafoTrazado` (`sim/grafo_trazado.gd`)
 
 - `cargar(d: Dictionary) -> void` — Carga el grafo urbano (nodos y aristas) y prepara posiciones y adyacencias.
@@ -1511,6 +1527,23 @@
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `releer_configuracion() -> void` — La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
+
+## `RivalNemesis` (`sim/rival_nemesis.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › rival_nemesis ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera semana de gobierno).
+- `activo() -> bool` — ¿El rival existe en esta partida? (sección activa y ya pasó una semana de gobierno).
+- `id() -> String` — Id del personaje del elenco ampliado que hace de rival.
+- `ficha() -> Dictionary` — {id, nombre, rol} del rival.
+- `fuerza() -> float` — Fuerza del rival (0 a 100).
+- `nivel() -> String` — «debil», «en_pie», «fuerte» o «amenaza» según los umbrales de leyes.json › rival_nemesis › niveles.
+- `visible() -> bool` — ¿Se muestra? En gobierno, y en la campaña que sigue a tu gobierno (es tu rival en esa elección).
+- `rival_eleccion() -> String` — Id del rival si te enfrenta en la elección en curso (la campaña que sigue a tu gobierno); "" si no.
+- `efecto_eleccion() -> float` — Puntos de voto que te suma (+) o resta (−) el rival en la elección en curso: su fuerza frente a la neutra, con tope.
+- `serie() -> Array` — Fuerza al final de cada una de las últimas semanas (la más reciente al final).
+- `causas() -> Array` — Lo último que lo movió: [{sem, clave, delta, ref}], lo más reciente al final.
+- `reaccion() -> Dictionary` — Su última reacción: {sem, clave, delta, ref, n} o {}.
+- `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, ajusta la fuerza y deja una reacción si hubo algo pesado.
 
 ## `SalaCrisis` (`sim/sala_crisis.gd`)
 

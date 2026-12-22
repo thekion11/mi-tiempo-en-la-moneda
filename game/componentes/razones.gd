@@ -308,6 +308,11 @@ const TEXTOS := {
 	"tono_invalido": "Elige una de las respuestas que ofrece la conversación.",
 	"sin_personaje": "Esa persona ya no está en tu equipo ni en el elenco: elige a otra.",
 	"ya_hablaron": "Ya conversaste con esta persona esta semana: vuelve la próxima.",
+	"gira_no_disponible": "Las giras regionales se hacen durante el gobierno, desde su tercera semana.",
+	"gira_en_curso": "Ya estás de gira: vuelve a Santiago antes de planear otra.",
+	"gira_reciente": "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas.",
+	"gira_invalida": "Elige de 1 a 3 regiones distintas (no la Metropolitana) y de 1 a 3 semanas.",
+	"sin_gira": "No estás de gira: ya estás en Santiago.",
 }
 
 
