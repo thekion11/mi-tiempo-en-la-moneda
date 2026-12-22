@@ -257,12 +257,14 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			_legislar(motor)
 			_presupuesto(motor)
 			_balas(motor)
-	elif politica == "completo" or politica == "experto":
-		if politica == "experto" and est.etapa == "campana" and est.turno_actual == 1 and est.ciclo == 1:
+	elif politica == "completo" or politica == "experto" or politica == "sistemas" or politica == "balas":  # §R8: «sistemas» y «balas» = experto + esos sistemas
+		var sis := politica
+		if politica != "completo" and est.etapa == "campana" and est.turno_actual == 1 and est.ciclo == 1:
 			motor.elegir_gabinete(Array(motor.gabinete.rellenar([], "eficaz").map(func(n: Dictionary) -> String: return String(n["id"]))))  # gabinete de máxima eficacia
 		politica = "codicioso"
 		if est.etapa == "gobierno":
 			_extras(motor)
+			BotsSistemas.jugar(motor, sis)
 	if est.etapa == "gobierno" and politica != "azar" and politica != "pasivo":
 		_internos(motor)
 		_delegar(motor)
