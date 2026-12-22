@@ -162,11 +162,12 @@ func _ingresar(st: Dictionary, x: Dictionary) -> Dictionary:
 	return en
 
 
-func recargo_de(cid: String, agenda: bool) -> float:
-	## Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias.
+func recargo_de(cid: String, agenda: bool, ab: float = -1.0) -> float:
+	## Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias
+	## (`ab`: el abuso ya calculado, para no recontarlo en cada proyecto de la semana).
 	var c := cfg()
 	var en: Dictionary = estado().get("p", _NADA).get(cid, _NADA)
-	var r := abuso()
+	var r := abuso() if ab < 0.0 else ab
 	if en.is_empty():
 		return r
 	if String(en["inf"]) == "fav":
@@ -190,7 +191,11 @@ func abuso() -> float:
 func urgencias_recientes() -> int:
 	## Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas.
 	var desde := _sem() - int(cfg()["abuso"]["ventana"])
-	return (estado().get("urg", []) as Array).filter(func(s: int) -> bool: return s > desde).size()
+	var n := 0
+	for s in estado().get("urg", []):
+		if int(s) > desde:
+			n += 1
+	return n
 
 
 func _leer_urgencias(st: Dictionary) -> void:
@@ -206,7 +211,11 @@ func _leer_urgencias(st: Dictionary) -> void:
 			(st["urg"] as Array).append(_sem())
 	st["cur"] = reg.size()
 	var lim := _sem() - int(cfg()["abuso"]["ventana"])
-	st["urg"] = (st["urg"] as Array).filter(func(s: int) -> bool: return s > lim)
+	var quedan: Array = []
+	for s in st["urg"]:
+		if int(s) > lim:
+			quedan.append(s)
+	st["urg"] = quedan
 
 
 func amanecer() -> void:
@@ -222,7 +231,8 @@ func amanecer() -> void:
 	_leer_urgencias(st)
 	var c: Dictionary = cfg()["congelar"]
 	var vivos := {}
-	for x in _proyectos():
+	var lista := _proyectos()
+	for x in lista:
 		var cid := String(x["p"]["carta_id"])
 		vivos[cid] = true
 		var en: Dictionary = st["p"].get(cid, _NADA)
@@ -242,7 +252,7 @@ func amanecer() -> void:
 	for cid in (st["p"] as Dictionary).keys():
 		if not vivos.has(cid):
 			(st["p"] as Dictionary).erase(cid)
-	_poner_recargos()
+	_poner_recargos(lista)
 
 
 func _archivar(x: Dictionary, en: Dictionary) -> void:
@@ -258,9 +268,10 @@ func _archivar(x: Dictionary, en: Dictionary) -> void:
 	_m.estado.registrar_accion("tabla", {"accion": "archivo", "carta": cid, "comision": en["com"], "bancada": en["b"]}, true)
 
 
-func _poner_recargos() -> void:
-	for x in _proyectos():
-		x["p"]["rt"] = recargo_de(String(x["p"]["carta_id"]), bool(x["agenda"]))
+func _poner_recargos(lista: Array[Dictionary]) -> void:
+	var ab := abuso()
+	for x in lista:
+		x["p"]["rt"] = recargo_de(String(x["p"]["carta_id"]), bool(x["agenda"]), ab)
 
 
 # ---------------------------------------------------------------- sala
@@ -304,6 +315,7 @@ func _asignar(_m: MotorTurno) -> void:
 		_repartir(st)
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
 	var libres := int(cfg()["cupo_sala"])
+	var ab := abuso()
 	for x in _vencen(limite):
 		var cid := String(x["p"]["carta_id"])
 		var en: Dictionary = st["p"].get(cid, _NADA)
@@ -311,7 +323,7 @@ func _asignar(_m: MotorTurno) -> void:
 			en = _ingresar(st, x)  # llegó y vence en la misma semana (p. ej. discusión inmediata): la comisión lo ve ahora
 		if not bool(en["cong"]) and libres > 0:
 			libres -= 1
-			x["p"]["rt"] = recargo_de(cid, bool(x["agenda"]))
+			x["p"]["rt"] = recargo_de(cid, bool(x["agenda"]), ab)
 			continue
 		x["p"]["dia_etapa_fin" if bool(x["agenda"]) else "dia_votacion"] = limite  # espera a la próxima semana
 		if not bool(en["cong"]):
@@ -431,5 +443,5 @@ func _aplicar(accion: String, cid: String, b: String) -> Dictionary:
 		(_st()["urg"] as Array).append(_sem())
 		res["dia"] = p["dia_etapa_fin"] if bool(x["agenda"]) else p["dia_votacion"]
 	_m.estado.registrar_accion("tabla", {"accion": accion, "carta": cid, "urgencia": b, "comision": en["com"], "bancada": en["b"]}, true)
-	_poner_recargos()
+	_poner_recargos(_proyectos())
 	return res

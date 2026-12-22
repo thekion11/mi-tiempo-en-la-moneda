@@ -5,11 +5,15 @@ extends RefCounted
 ## el texto de la carta; desde la segunda, una variante que lo recuerda («Otra vez…», «Ya es la 3.ª vez…») con una referencia a lo que
 ## hiciste desde entonces: cuántas semanas pasaron, cuánto cambió tu aprobación y cuántas leyes del mismo tema aprobaste. Solo cambia el
 ## texto del aviso: los efectos son los de siempre. Lee el registro de acciones (consecuencias, cierres de semana y votaciones) con el
-## índice compartido; no guarda estado. Plantillas en data/lineas_personajes.json › ecos (con su traducción).
+## índice compartido; no guarda estado (solo una caché que se rehace sola). Plantillas en data/lineas_personajes.json › ecos (con su traducción).
 
 const _NADA := {}
 
 var _ref: WeakRef
+var _por_origen: Dictionary = {}  # caché (no es estado): origen -> posiciones de sus consecuencias en el registro
+var _reg_visto: Array = []  # registro y lista del índice con que se armó la caché (si el índice se rehizo, la caché también)
+var _pos_visto: Array = []
+var _leidas := 0  # consecuencias del índice ya repartidas en la caché
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -30,10 +34,7 @@ func texto(p: Dictionary) -> String:
 		return base
 	var reg := _m.estado.registro_acciones
 	var ix := _m.mod.reg_idx.al_dia(reg)
-	var antes: Array = []  # posiciones de las consecuencias anteriores de la misma carta (en todo el registro: también otros gobiernos)
-	for k in ix.de("consecuencia"):
-		if String(reg[k]["detalle"].get("origen", "")) == origen:
-			antes.append(k)
+	var antes: Array = _anteriores(reg, ix.de("consecuencia")).get(origen, [])  # las de la misma carta (en todo el registro: también otros gobiernos)
 	var n := antes.size()
 	if n == 0:
 		return base
@@ -43,6 +44,19 @@ func texto(p: Dictionary) -> String:
 	var lista: Array = pl["racha"] if n >= int(pl.get("racha_desde", 4)) else pl["repetido"]
 	var mem := _memoria(reg, ix, int(antes[0]), int(antes[-1]), String(carta.get("categoria", "")), h, pl["memoria"])
 	return String(lista[(n + h) % lista.size()]).format({"titulo": titulo, "texto": base, "n": n + 1, "mem": mem})
+
+
+func _anteriores(reg: Array, pos: Array) -> Dictionary:
+	## Posiciones de las consecuencias por carta, al día con el registro (se agregan solo las nuevas; si el registro cambió, se rehace).
+	if not is_same(reg, _reg_visto) or not is_same(pos, _pos_visto) or pos.size() < _leidas:
+		_por_origen = {}
+		_reg_visto = reg
+		_pos_visto = pos
+		_leidas = 0
+	for k in range(_leidas, pos.size()):
+		(_por_origen.get_or_add(String(reg[pos[k]]["detalle"].get("origen", "")), []) as Array).append(pos[k])
+	_leidas = pos.size()
+	return _por_origen
 
 
 func _memoria(reg: Array, ix: IndiceRegistro, primera: int, ultima: int, cat: String, h: int, m: Dictionary) -> String:

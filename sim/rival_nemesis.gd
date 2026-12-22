@@ -231,8 +231,8 @@ func _hecho(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:
 		"foco":  # r17: el foco de la semana en lo que más preocupa (o el descuido de ese tema)
 			var ac := String(d.get("accion", ""))
 			if ac == "descuido":
-				return {"clave": "tema_descuidado", "ref": TextosPrensa.tema(String(d.get("tema", ""))).to_lower()}
-			return {"clave": "tema_atendido", "ref": TextosPrensa.tema(String(d.get("tema", ""))).to_lower()} if ac == "elegir" and bool(d.get("acierto", false)) else {}
+				return {"clave": "tema_descuidado", "ref": TextosPrensa.tema_original(String(d.get("tema", ""))).to_lower()}
+			return {"clave": "tema_atendido", "ref": TextosPrensa.tema_original(String(d.get("tema", ""))).to_lower()} if ac == "elegir" and bool(d.get("acierto", false)) else {}
 		"debate":
 			if String(d.get("rival", "")) != id():
 				return {}

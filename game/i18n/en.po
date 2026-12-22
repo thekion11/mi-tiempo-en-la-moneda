@@ -12948,8 +12948,6 @@ msgstr "with your amendments accepted"
 msgid "Esperó %s por falta de cupo en la sala."
 msgstr "It waited %s for lack of room on the floor."
 
-msgid "Aceptar sus indicaciones (rinde %d %% menos, %s)"
-msgstr "Accept their amendments (yields %d %% less, %s)"
 
 msgid "Urgencia suma (capital %s)"
 msgstr "Urgent status (capital %s)"
@@ -12963,8 +12961,6 @@ msgstr "You accepted the amendments: the committee reports in favor."
 msgid "Urgencia puesta: el proyecto se vota antes."
 msgstr "Urgency set: the bill is voted sooner."
 
-msgid "Con urgencia la comisión debe despacharlo, pero lo informa en contra y la bancada lo recuerda."
-msgstr "With urgency the committee must release it, but it reports against it and the caucus remembers."
 
 msgid "Urgencias"
 msgstr "Urgencies"
@@ -13094,3 +13090,9 @@ msgstr "Rider rejected."
 
 msgid "Tabla y comisiones  ›"
 msgstr "Floor and committees  ›"
+
+msgid "Aceptar indicaciones (−%d %%, %s)"
+msgstr "Accept amendments (−%d %%, %s)"
+
+msgid "Con indicaciones el proyecto rinde menos, pero la comisión lo informa a favor. Con urgencia debe despacharlo, pero lo informa en contra y la bancada lo recuerda."
+msgstr "With amendments the bill yields less, but the committee reports in favor. With urgency it must release it, but it reports against it and the caucus remembers."

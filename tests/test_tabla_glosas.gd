@@ -187,9 +187,10 @@ func _archivo(datos: Dictionary) -> void:
 	en["cong"] = true
 	en["b"] = String(m.mod.bancadas.lista()[0]["id"])
 	en["sc"] = int(tb.cfg()["congelar"]["semanas_max"]) - 1
+	var pl := float(tb.cfg()["congelar"]["prob_libera"])
 	tb.cfg()["congelar"]["prob_libera"] = 0.0
 	_avanzar(m)
-	tb.cfg()["congelar"]["prob_libera"] = 0.08
+	tb.cfg()["congelar"]["prob_libera"] = pl
 	_check(not m.estado.proyectos_ley.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == String(c["id"])), "el congelado se archiva al llegar a su plazo")
 	_check(m.agenda.en_espera(String(c["id"])), "el archivado queda en espera como un rechazo")
 	_check(m.estado.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "tabla" and String(a["detalle"]["accion"]) == "archivo"), "el archivo queda en el registro (lo lee el rival)")

@@ -73,8 +73,10 @@ func _armar() -> void:
 		return
 	var c := tb.cfg()
 	_col.add_child(Tema.etiqueta(Idioma.t("Cada proyecto pasa por la comisión de su área. Si la preside una bancada que lo rechaza, puede congelarlo o informarlo en contra. La sala vota a lo más %d proyectos por semana: los urgentes y los más antiguos primero.") % int(c["cupo_sala"]), 12, Tema.TEXTO_SUAVE))
+	_col.add_child(Tema.etiqueta(Idioma.t("Con indicaciones el proyecto rinde menos, pero la comisión lo informa a favor. Con urgencia debe despacharlo, pero lo informa en contra y la bancada lo recuerda."), 11, Tema.TEXTO_SUAVE))
 	_col.add_child(_sala(tb))
 	var lista := tb.en_comision()
+	lista.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _problema(a) > _problema(b))  # los congelados y los informados en contra, primero
 	if not lista.is_empty():
 		_col.add_child(Tema.etiqueta(Idioma.t("Proyectos en comisión"), 15, Tema.TEXTO, true))
 		for x in lista:
@@ -119,16 +121,21 @@ func _tarjeta_proyecto(x: Dictionary) -> Control:
 	caja.add_child(et)
 	if int(x["postergado"]) > 0:
 		caja.add_child(Tema.etiqueta(Idioma.t("Esperó %s por falta de cupo en la sala.") % Tema.cuantos(int(x["postergado"]), "semana", "semanas"), 11, Tema.TEXTO_SUAVE))
-	if not bool(x["gob"]):
+	if _problema(x) > 0:
 		caja.add_child(_botones(x))
 	return FilasUI.tarjeta(caja, FilasUI.HONDO, Tema.mal() if cong else Color(0, 0, 0, 0))
+
+
+static func _problema(x: Dictionary) -> int:
+	## 2 si está congelado, 1 si la comisión lo informa en contra, 0 si no hay nada que decidir.
+	return 2 if bool(x["congelado"]) else (1 if String(x["informe"]) == "desf" else 0)
 
 
 func _botones(x: Dictionary) -> Control:
 	var grilla := FilasUI.col(6)
 	var cid := String(x["carta_id"])
 	var c: Dictionary = motor.mod.tabla.cfg()
-	var ops := [["indicaciones", "", Idioma.t("Aceptar sus indicaciones (rinde %d %% menos, %s)") % [roundi(float(x["recorte"]) * 100.0), Tema.cuantos(int(c["indicaciones"]["movimientos"]), "mov.", "mov.")]],
+	var ops := [["indicaciones", "", Idioma.t("Aceptar indicaciones (−%d %%, %s)") % [roundi(float(x["recorte"]) * 100.0), Tema.cuantos(int(c["indicaciones"]["movimientos"]), "mov.", "mov.")]],
 		["urgencia", "suma", Idioma.t("Urgencia suma (capital %s)") % Tema.dec(float(motor.agenda.urgencia("suma")["costo_capital"]))],
 		["urgencia", "inmediata", Idioma.t("Discusión inmediata (capital %s)") % Tema.dec(float(motor.agenda.urgencia("inmediata")["costo_capital"]))]]
 	for op in ops:
@@ -149,8 +156,6 @@ func _botones(x: Dictionary) -> Control:
 			_avisar(Razones.texto(r) if not bool(r.get("ok", false)) else (Idioma.t("Aceptaste las indicaciones: la comisión lo informa a favor.") if accion == "indicaciones" else Idioma.t("Urgencia puesta: el proyecto se vota antes.")))
 			_armar())
 		grilla.add_child(b)
-	if bool(x["congelado"]) or String(x["informe"]) == "desf":
-		grilla.add_child(Tema.etiqueta(Idioma.t("Con urgencia la comisión debe despacharlo, pero lo informa en contra y la bancada lo recuerda."), 11, Tema.TEXTO_SUAVE))
 	return grilla
 
 

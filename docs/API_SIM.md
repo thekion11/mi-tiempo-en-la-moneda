@@ -1774,7 +1774,7 @@
 - `comision_de(categoria: String) -> Dictionary` — Comisión que estudia los proyectos de esa categoría (la de `comision_defecto` si ninguna la nombra).
 - `presidencias() -> Array[Dictionary]` — Para la interfaz: [{id, nombre, bancada, sigla, gob}] en el orden de los datos (TablaVista).
 - `hostilidad(bid: String, categoria: String) -> float` — 0 a 1: cuánto se opone la bancada que preside a un proyecto de esa categoría (0 si lo apoya o es del oficialismo).
-- `recargo_de(cid: String, agenda: bool) -> float` — Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias.
+- `recargo_de(cid: String, agenda: bool, ab: float = -1.0) -> float` — Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias
 - `abuso() -> float` — Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope.
 - `urgencias_recientes() -> int` — Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas.
 - `amanecer() -> void` — Cada semana de gobierno: presidencias del año, proyectos que llegan a comisión, congelados que se liberan o se archivan y recargos.
@@ -1826,6 +1826,7 @@
 - `static encuestadora(id: String) -> Dictionary` — {nombre, metodo} de la encuestadora.
 - `static tema(id: String) -> String` — Nombre del tema de las encuestas («Seguridad»).
 - `static cadencia(n: int) -> String` — «semanal», «quincenal» o «mensual».
+- `static tema_original(id: String) -> String` — Nombre del tema en el español de data/prensa.json, aunque el juego esté en otro idioma (lo que se guarda en el estado no cambia con el idioma).
 
 ## `TratadosExterior` (`sim/tratados_exterior.gd`)
 
