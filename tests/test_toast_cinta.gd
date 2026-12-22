@@ -51,6 +51,16 @@ func _correr() -> void:
 	_check(not t.desplegado and t.mouse_filter == Control.MOUSE_FILTER_STOP, "un aviso nuevo con destino vuelve a una línea y es tocable")
 	t._gui_input(ev)
 	_check(abierto[0] == 1 and not t.visible, "con destino el toque abre el panel")
+	var mano2 := Control.new()  # la pantalla aún no se arma: la mano no tiene tamaño cuando llega el aviso
+	capa.add_child(mano2)
+	var t2 := Toast.new()
+	t2.ancla = mano2
+	capa.add_child(t2)
+	t2.mostrar("Aviso al abrir")
+	_check(not t2.visible, "sin tamaño de la mano, la cinta espera (no aparece fuera de pantalla)")
+	mano2.position = Vector2(0, 440)
+	mano2.size = Vector2(390, 214)
+	_check(t2.visible and t2.position.x >= 0.0 and t2.position.y > 380.0, "cuando la mano tiene lugar, la cinta aparece sobre ella (%s)" % t2.position)
 	var suelto := Toast.new()  # sin ancla: el aviso de siempre (otras pantallas)
 	capa.add_child(suelto)
 	suelto.mostrar(largo)

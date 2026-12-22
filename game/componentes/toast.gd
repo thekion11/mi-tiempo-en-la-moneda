@@ -13,6 +13,7 @@ var _destino: Callable = Callable()  # mejora #34: panel que abre el aviso al to
 var ancla: Control = null  # modo cinta: la cinta se apoya sobre el borde superior de este control
 var desplegado := false  # cinta con el texto entero (tras un toque)
 var cortado := false  # la cinta no muestra todo el texto
+var _pendiente := false  # aviso que espera a que la mano tenga tamaño
 
 
 func _init() -> void:
@@ -39,9 +40,15 @@ func mostrar(txt: String, destino: Callable = Callable()) -> void:
 	add_theme_stylebox_override("normal", Tema.caja(Tema.ROJO if mal else Tema.ORO, 12))
 	size = Vector2(350, 30)  # se reajusta al alto del texto
 	desplegado = false
-	if es_cinta():
-		_poner_cinta()
 	visible = true
+	if es_cinta():
+		if not ancla.item_rect_changed.is_connected(_reubicar):
+			ancla.item_rect_changed.connect(_reubicar)  # la cinta sigue a la mano si cambia el tamaño de la ventana
+		if ancla.size.x < 1.0:  # la pantalla aún no se arma (aviso al abrir el día): espera a que la mano tenga lugar
+			visible = false
+			_pendiente = true
+		else:
+			_poner_cinta()
 	if _tween != null and _tween.is_valid():
 		_tween.kill()  # un aviso nuevo no debe ser ocultado por el temporizador del anterior
 	_temporizar(Toast.duracion())
@@ -53,6 +60,16 @@ func _temporizar(segundos: float) -> void:
 	_tween = create_tween()
 	_tween.tween_interval(segundos)
 	_tween.tween_callback(func() -> void: visible = false)
+
+
+func _reubicar() -> void:
+	if not es_cinta() or ancla.size.x < 1.0:
+		return
+	if _pendiente and _tween != null and _tween.is_valid():  # el aviso sigue vigente: aparece ya en su lugar
+		visible = true
+	_pendiente = false
+	if visible:
+		_poner_cinta()
 
 
 func es_cinta() -> bool:
