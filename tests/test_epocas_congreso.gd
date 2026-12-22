@@ -252,6 +252,49 @@ func _ficha(datos: Dictionary) -> void:
 		DirAccess.remove_absolute(ruta)
 
 
+func _ui_junta() -> void:
+	## Por la interfaz: 8 semanas de 1973 con la pestaña Congreso abierta cada semana («Sin Congreso en esta época», sin hemiciclo) y los
+	## avisos de la semana (una ley llega como decreto), sin errores de script.
+	Tutorial.ruta = "user://preferencias_epocas_congreso.json"
+	for k in ["", "tutorial_visto", "ayuda_gobierno"]:
+		if k == "":
+			Tutorial.marcar_visto()
+		else:
+			Tutorial.marcar_visto(k)
+	var main: Node = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	for _i in range(2):
+		await process_frame
+	var d: Dictionary = main.datos
+	var m := Partida.crear(d, 41, _partido(d, _esc(d, MILITARES[0])))
+	main.motor = m
+	m.elegir_gabinete(m.estado.gabinete.duplicate())
+	main.mostrar_dia()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41
+	var vistas := 0
+	for _s in range(8):
+		for _i in range(2):
+			await process_frame
+		var dia: Variant = main._pantalla
+		if dia is PantallaDia:
+			(dia as PantallaDia)._abrir_panel("congreso")
+			for _i in range(2):
+				await process_frame
+			var tx := "\n".join(PackedStringArray(_textos(dia, [])))
+			_check(tx.contains("Sin Congreso en esta época") and not tx.contains("miembros") and not tx.contains("CONGRESO NACIONAL"), "1973 por la interfaz: la pestaña Congreso sin cámaras")
+			vistas += 1
+			(dia as PantallaDia)._abrir_panel("mapa")
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+		main.mostrar_dia()
+	_check(vistas >= 6, "se abrió la pestaña Congreso en varias semanas (%d)" % vistas)
+	main.queue_free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
+	for _i in range(2):
+		await process_frame
+
+
 func _normal(datos: Dictionary) -> void:
 	var m := Partida.crear(datos, 9, _partido(datos, null))
 	_check(int(m.catalogo_leyes["hemiciclo"]["total_senadores"]) == 50 and int(m.catalogo_leyes["hemiciclo"]["total_diputados"]) == 155 and not m.legal.sin_congreso(), "una partida normal tiene el Congreso de hoy")
@@ -275,6 +318,6 @@ func _correr() -> void:
 	_malos(datos)
 	_ficha(datos)
 	_normal(datos)
-	await process_frame
+	await _ui_junta()
 	print("test_epocas_congreso: ", "OK" if fallos == 0 else "%d fallos" % fallos)
 	quit(1 if fallos > 0 else 0)
