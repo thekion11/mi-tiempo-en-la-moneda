@@ -54,6 +54,12 @@ static func entorno() -> Dictionary:
 	return _entorno
 
 
+static func figura(m: MotorTurno, id: String) -> Dictionary:
+	## Figura de entorno() con sus textos (rol, rasgo, bio, líneas) llenados con los partidos de la partida de `m` (NombresPartido);
+	## {} si no existe. Para mostrar en español; la interfaz que traduce usa entorno() y llena después de traducir.
+	return NombresPartido.figura(entorno().get(id, {}), m.coalicion.partidos)
+
+
 static func lineas() -> Dictionary:
 	## Bancos de líneas de diálogo (data/lineas_personajes.json); {} si falta. Solo presentación: no entra en la huella.
 	if _lineas.is_empty() and FileAccess.file_exists(RUTA_LINEAS):
@@ -116,12 +122,16 @@ static func base(m: MotorTurno, id: String) -> Dictionary:
 		if not p.is_empty():
 			var o: Variant = _otros.get(id)  # la ficha de _otro solo depende del personaje y de cfg: la reutiliza cada motor nuevo
 			if o != null and is_same(o[0], p) and is_same(o[1], cfg):
+				if (o[2] as Dictionary).has("partido"):
+					return NombresPartido.figura(o[2], m.coalicion.partidos)
 				_cache[id] = o[2]
 				return o[2]
 			res = _otro(p, cfg)
 			res["id"] = id
-			_cache[id] = res
 			_otros[id] = [p, cfg, res]
+			if res.has("partido"):  # quien preside un partido: {sigla} y {partido} con el catálogo de ESTA partida (no va a _cache)
+				return NombresPartido.figura(res, m.coalicion.partidos)
+			_cache[id] = res
 			return res
 		else:
 			res = _autoridad(m, m.mod.voz.autoridad(id), cfg)
@@ -166,9 +176,13 @@ static func _otro(p: Dictionary, cfg: Dictionary) -> Dictionary:
 	var amb := clampf(float(p.get("ambicion", c["ambicion"])), 0.0, 100.0)
 	var comp := clampf(float(p.get("competencia", c["competencia"])), 0.0, 100.0)
 	var texto := String(p.get("rasgo", ""))
-	return {"tipo": "otro", "nombre": String(p.get("nombre", p["id"])), "cargo": String(p.get("rol", "")), "grupo": String(p.get("grupo", "")),
+	var res := {"tipo": "otro", "nombre": String(p.get("nombre", p["id"])), "cargo": String(p.get("rol", "")), "grupo": String(p.get("grupo", "")),
 		"categoria": "", "rasgo": rasgo_de(texto, leal, amb, comp, cfg), "rasgo_texto": texto, "lealtad": leal, "ambicion": amb, "competencia": comp,
 		"ideologia": a_cien(float(pf["eco"])), "perfil": pf, "agenda": p.get("agenda", []), "lineas": p.get("lineas", {}), "voz": p.get("voz", {})}
+	if String(p.get("partido", "")) != "":  # figuras_entorno «coalicion:<id>»: sus textos traen {sigla} y {partido} (NombresPartido)
+		res["partido"] = String(p["partido"])
+		res["bio"] = String(p.get("bio", ""))
+	return res
 
 
 static func _autoridad(m: MotorTurno, f: Dictionary, cfg: Dictionary) -> Dictionary:

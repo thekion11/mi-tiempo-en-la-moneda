@@ -418,6 +418,7 @@
 
 - `static ampliado() -> Array` — Personajes de data/elenco_ampliado.json › personajes ([] si el archivo no existe o no trae la lista).
 - `static entorno() -> Dictionary` — Figuras de data/figuras_entorno.json por id: quien preside cada partido de la coalición («coalicion:<partido>»), la directiva de tu
+- `static figura(m: MotorTurno, id: String) -> Dictionary` — Figura de entorno() con sus textos (rol, rasgo, bio, líneas) llenados con los partidos de la partida de `m` (NombresPartido);
 - `static lineas() -> Dictionary` — Bancos de líneas de diálogo (data/lineas_personajes.json); {} si falta. Solo presentación: no entra en la huella.
 - `static eje(valor: Variant) -> Dictionary` — Ideología como {eco, inst} en −1..1: acepta un diccionario {eco, inst}, un número 0..100 (eje económico) o uno en −1..1.
 - `static a_cien(eco: float) -> float` — Eje económico −1..1 en la escala 0 (izquierda) a 100 (derecha) de la ficha.
@@ -1269,6 +1270,14 @@
 
 - `static disponible(clase: String) -> bool` — ¿Hay ruta nativa para `clase` en esta plataforma y con la versión esperada? (falso con forzar_gdscript o SIM_SIN_NATIVO=1).
 - `static crear(clase: String) -> Object` — Instancia de la clase nativa, o null si no hay ruta nativa (ver disponible()).
+
+## `NombresPartido` (`sim/nombres_partido.gd`)
+
+- `static original() -> Dictionary` — Partidos de data/coalicion.json por id, tal como están en el disco ({} si falta el archivo). Respaldo de resolver().
+- `static tiene_marcas(texto: String) -> bool` — ¿El texto trae {sigla} o {partido}?
+- `static resolver(texto: String, partido_id: String, catalogo: Dictionary) -> String` — Llena {sigla} y {partido} con la sigla y el nombre de `partido_id` en `catalogo` (id -> partido, p. ej. motor.coalicion.partidos).
+- `static resolver_todo(valor: Variant, partido_id: String, catalogo: Dictionary) -> Variant` — resolver() aplicado a cada texto de un valor (textos, listas y diccionarios anidados); devuelve una copia y no toca el original.
+- `static figura(f: Dictionary, catalogo: Dictionary) -> Dictionary` — Copia de una figura (o de su ficha) con sus textos llenados según su campo «partido»; la misma figura si no tiene partido.
 
 ## `Partida` (`sim/partida.gd`)
 

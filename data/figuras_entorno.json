@@ -4,7 +4,7 @@
     {
       "id": "coalicion:laborismo_austral",
       "nombre": "Teresa Cárcamo Villagra",
-      "rol": "Presidenta del MLR",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Dirigenta sindical de la salud que llegó a presidir el partido",
       "lealtad": 55,
@@ -31,18 +31,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el MLR (Movimiento Laborista Reformista), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
       "lineas": {
         "saludo": [
-          "El MLR está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el MLR respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El MLR no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -51,7 +51,7 @@
     {
       "id": "coalicion:convergencia_progresista",
       "nombre": "Andrés Sotomayor Liberona",
-      "rol": "Presidente del CPC",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Abogado de bancada, maestro del acuerdo de pasillo",
       "lealtad": 55,
@@ -78,18 +78,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CPC (Convergencia Progresista Cívica), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de politica, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de politica, educacion.",
       "lineas": {
         "saludo": [
-          "El CPC está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CPC respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CPC no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -98,7 +98,7 @@
     {
       "id": "coalicion:comunidad_solidaria",
       "nombre": "Marta Echaurren Silva",
-      "rol": "Presidenta del CCC",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Exalcaldesa de una comuna rural, de trato amable y voto firme",
       "lealtad": 55,
@@ -124,18 +124,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CCC (Concordia Comunitaria de Centro), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
       "lineas": {
         "saludo": [
-          "El CCC está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CCC respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CCC no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -144,7 +144,7 @@
     {
       "id": "coalicion:frente_obrero_popular",
       "nombre": "Luis Alberto Painequeo",
-      "rol": "Presidente del FOP",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Dirigente portuario curtido en mil negociaciones",
       "lealtad": 55,
@@ -171,18 +171,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el FOP (Frente Obrero Popular), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
       "lineas": {
         "saludo": [
-          "El FOP está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el FOP respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El FOP no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -191,7 +191,7 @@
     {
       "id": "coalicion:horizonte_comun",
       "nombre": "Camila Ferrada Núñez",
-      "rol": "Presidenta del MHC",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Exdirigenta universitaria, rápida en redes y en el pleno",
       "lealtad": 55,
@@ -217,18 +217,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el MHC (Movimiento Horizonte Común), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de medioambiente, descentralizacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de medioambiente, descentralizacion.",
       "lineas": {
         "saludo": [
-          "El MHC está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el MHC respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El MHC no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -237,7 +237,7 @@
     {
       "id": "coalicion:sociedad_abierta",
       "nombre": "Rodrigo Mendieta Aguayo",
-      "rol": "Presidente del SAC",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Economista de centro que se siente cómodo en cualquier mesa",
       "lealtad": 55,
@@ -263,18 +263,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el SAC (Sociedad Abierta Ciudadana), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, politica.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, politica.",
       "lineas": {
         "saludo": [
-          "El SAC está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el SAC respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El SAC no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -283,7 +283,7 @@
     {
       "id": "coalicion:liga_laica",
       "nombre": "Patricia Lazcano Urzúa",
-      "rol": "Presidenta del LLR",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Profesora de filosofía y defensora de la educación pública laica",
       "lealtad": 55,
@@ -310,18 +310,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el LLR (Liga Laica Reformista), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de educacion, politica.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de educacion, politica.",
       "lineas": {
         "saludo": [
-          "El LLR está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el LLR respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El LLR no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -330,7 +330,7 @@
     {
       "id": "coalicion:territorios_verdes",
       "nombre": "Ignacio Huenchullán Torres",
-      "rol": "Presidente del CTE",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Ingeniero forestal que recorre cuencas y comunidades",
       "lealtad": 55,
@@ -356,18 +356,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CTE (Confederación Territorial Ecosocial), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de descentralizacion, medioambiente.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de descentralizacion, medioambiente.",
       "lineas": {
         "saludo": [
-          "El CTE está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CTE respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CTE no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -376,7 +376,7 @@
     {
       "id": "coalicion:compromiso_civico",
       "nombre": "Francisca Llanos Ortega",
-      "rol": "Presidenta del CCA",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Exintendenta ordenada y metódica, de pocas palabras",
       "lealtad": 55,
@@ -402,18 +402,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CCA (Compromiso Cívico Austral), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
       "lineas": {
         "saludo": [
-          "El CCA está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CCA respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CCA no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -422,7 +422,7 @@
     {
       "id": "coalicion:gremio_solidario",
       "nombre": "Sergio Valdivia Espinoza",
-      "rol": "Presidente del CGS",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Ex dirigente gremial del comercio, pragmático y desconfiado",
       "lealtad": 55,
@@ -449,18 +449,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CGS (Cuerpo Gremial Solidario), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
       "lineas": {
         "saludo": [
-          "El CGS está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CGS respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CGS no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -469,7 +469,7 @@
     {
       "id": "coalicion:vanguardia_civica",
       "nombre": "Valentina Cruz Echenique",
-      "rol": "Presidenta del VCM",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Emprendedora tecnológica que llegó a la política por una startup",
       "lealtad": 55,
@@ -495,18 +495,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el VCM (Vanguardia Cívica Moderna), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, medioambiente.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, medioambiente.",
       "lineas": {
         "saludo": [
-          "El VCM está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el VCM respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El VCM no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -515,7 +515,7 @@
     {
       "id": "coalicion:frente_tradicion",
       "nombre": "Gonzalo Benavides Prado",
-      "rol": "Presidente del FTO",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Ex oficial y abogado, defensor del orden y la tradición",
       "lealtad": 55,
@@ -542,18 +542,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el FTO (Frente por la Tradición y el Orden), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
       "lineas": {
         "saludo": [
-          "El FTO está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el FTO respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El FTO no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -562,7 +562,7 @@
     {
       "id": "coalicion:liga_libertad",
       "nombre": "Matías Ehrenfeld Cuadra",
-      "rol": "Presidente del LLI",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Columnista liberal que discute todo con una calculadora en la mano",
       "lealtad": 55,
@@ -589,18 +589,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el LLI (Liga de la Libertad Individual), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
       "lineas": {
         "saludo": [
-          "El LLI está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el LLI respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El LLI no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -609,7 +609,7 @@
     {
       "id": "coalicion:plataforma_voz",
       "nombre": "Yasna Cofré Bravo",
-      "rol": "Presidenta del PVD",
+      "rol": "Presidenta del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Vocera de las asambleas ciudadanas, desconfía de los partidos",
       "lealtad": 55,
@@ -635,18 +635,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el PVD (Plataforma Voz Directa), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, salud.",
       "lineas": {
         "saludo": [
-          "El PVD está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el PVD respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El PVD no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
@@ -655,7 +655,7 @@
     {
       "id": "coalicion:concilio_familia",
       "nombre": "Cristián Olea Marín",
-      "rol": "Presidente del CCF",
+      "rol": "Presidente del {sigla}",
       "grupo": "coalicion",
       "rasgo": "Abogado de familia y padre de seis, moderado en el tono",
       "lealtad": 55,
@@ -682,18 +682,18 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el CCF (Concilio Cívico por la Familia), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
       "lineas": {
         "saludo": [
-          "El CCF está con usted, pero quiere ser escuchado.",
+          "El {sigla} está con usted, pero quiere ser escuchado.",
           "Vengo de la directiva. Traigo encargos, como siempre."
         ],
         "apoyo": [
-          "Buena semana: el CCF respalda esta decisión.",
+          "Buena semana: el {sigla} respalda esta decisión.",
           "Así sí, Presidente. Así se gobierna en coalición."
         ],
         "critica": [
-          "El CCF no votará a ciegas. Queremos ver el texto.",
+          "El {sigla} no votará a ciegas. Queremos ver el texto.",
           "Si nos ignoran otra vez, la directiva va a revisar el pacto."
         ]
       },
