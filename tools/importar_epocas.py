@@ -18,6 +18,7 @@ from pathlib import Path
 import epocas_comun as ec
 import epocas_cartas as ecar
 import epocas_eventos_genericos as eg
+import epocas_figuras as ef
 
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
 CAMPOS_BANDO = ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "region_fuerte"]
@@ -333,6 +334,7 @@ def importar(fuente: Path) -> int:
     for p in paquetes:
         (ec.SALIDA / (p["id"] + ".json")).write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ec.SALIDA / "indice.json").write_text(json.dumps(indice(paquetes, neutros), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ef.escribir()  # figuras jugables (data/epocas/figuras.json, desde tools/epocas_figuras.json)
     ec.LISTA_NO_UTILIZABLES.write_text(json.dumps({
         "nota": "Generado por tools/importar_epocas.py: formas de nombre de personas vivas o fallecidas hace menos de 5 años (corte "
                 "2026-12-22) que no pueden aparecer en data/epocas/. Solo para la revisión (--verificar); no entra al juego.",
@@ -360,7 +362,7 @@ def verificar() -> int:
     vetados_id = ec.apellidos_en_ids({"apellidos_en_ids": list(neutros.get("apellidos_sueltos", {}).keys())})
     err = []
     ind = ec.leer(ec.SALIDA / "indice.json")
-    archivos = {f.name for f in ec.SALIDA.glob("*.json")} - {"indice.json"}
+    archivos = {f.name for f in ec.SALIDA.glob("*.json")} - {"indice.json", ef.ARCHIVO}
     listados = {e["archivo"] for e in ind.get("epocas", [])}
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
@@ -392,6 +394,7 @@ def verificar() -> int:
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
     err += autoprueba(validos, regex, vetados_id)
+    err += ef.errores()  # figuras jugables: fuente curada, lo generado y sus pruebas negativas
     for x in err:
         print("ERROR:", x)
     if not err:

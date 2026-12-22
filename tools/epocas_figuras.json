@@ -1,0 +1,3732 @@
+{
+ "formato": "epoca-figuras-curadas-mis-anos-en-la-moneda",
+ "version": 1,
+ "nota": "Figuras políticas fallecidas que se pueden encarnar en un gobierno de las épocas («Jugar como…», docs/EPOCAS.md «Figuras»; dueño, 22-dic-2026: «la idea es también poder ser cualquier político ya fallecido»). Curado a mano: fechas de nacimiento y muerte con su fuente (BCN, reseñas parlamentarias, como primaria; Wikipedia en español como secundaria cuando la BCN no tiene ficha), una reseña breve escrita a mano y, por gobierno, el bando (id de data/epocas/), el tipo de cargo y el cargo de partida. Regla de personas: muerte el 2021-12-22 o antes (fecha completa si es de 2021), nunca en tools/epocas_no_utilizables.json. Fechas parciales (AAAA o AAAA-MM) cuando la fuente no da el día o se contradice (nota_fechas). Excluidos a propósito: militares de carrera sin cargo político, clérigos sin cargo de gobierno, virreyes y extranjeros sin cargo en Chile, responsables de crímenes de lesa humanidad y jefes de movimientos fascistas. tools/importar_epocas.py lo revisa (tools/epocas_figuras.py) y lo copia a data/epocas/figuras.json.",
+ "corte": "2021-12-22",
+ "tipos": [
+  [
+   "candidatura",
+   "Candidaturas presidenciales"
+  ],
+  [
+   "dirigente",
+   "Dirigentes de partidos y movimientos"
+  ],
+  [
+   "ministerio",
+   "Ministerios"
+  ],
+  [
+   "parlamento",
+   "Congreso"
+  ],
+  [
+   "local",
+   "Autoridades locales y regionales"
+  ],
+  [
+   "otra",
+   "Otras figuras de la época"
+  ]
+ ],
+ "rival_si_llego": [
+  "eleccion",
+  "eleccion_indirecta"
+ ],
+ "figuras": [
+  {
+   "id": "fig_francisco_de_aguirre",
+   "nombre": "Francisco de Aguirre",
+   "nacimiento": "1500",
+   "fallecimiento": "1581",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Francisco de Aguirre",
+    "url": "https://es.wikipedia.org/wiki/Francisco_de_Aguirre",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Capitán de la hueste de Valdivia y alcalde del primer Cabildo de Santiago; después gobernó el norte desde La Serena, que refundó.",
+   "jugable": [
+    {
+     "gobierno": "gob_valdivia_1541",
+     "bando": "conquistadores_1541",
+     "tipo": "local",
+     "cargo": "Alcalde del Cabildo de Santiago (1541)"
+    }
+   ],
+   "nota_fechas": "nacimiento hacia 1500"
+  },
+  {
+   "id": "fig_pedro_sancho_de_la_hoz",
+   "nombre": "Pedro Sancho de la Hoz",
+   "nacimiento": "1514",
+   "fallecimiento": "1547-12",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Pedro Sancho de la Hoz",
+    "url": "https://es.wikipedia.org/wiki/Pedro_Sancho_de_la_Hoz",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socio de Valdivia en la empresa de conquista, con una provisión real para el sur; conspiró contra él y fue ejecutado en 1547.",
+   "jugable": [
+    {
+     "gobierno": "gob_valdivia_1541",
+     "bando": "disidentes_1541",
+     "tipo": "otra",
+     "cargo": "Socio de la conquista con provisión real"
+    }
+   ],
+   "nota_fechas": "nacimiento probable 1514"
+  },
+  {
+   "id": "fig_michimalonco",
+   "nombre": "Michimalonco",
+   "nacimiento": "1500",
+   "fallecimiento": "1550",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Michimalonco",
+    "url": "https://es.wikipedia.org/wiki/Michimalonco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Jefe picunche del valle del Aconcagua que encabezó el ataque a Santiago en septiembre de 1541.",
+   "jugable": [
+    {
+     "gobierno": "gob_valdivia_1541",
+     "bando": "pueblos_valle_1541",
+     "tipo": "otra",
+     "cargo": "Toqui del valle del Aconcagua"
+    }
+   ],
+   "nota_fechas": "nacimiento hacia 1500"
+  },
+  {
+   "id": "fig_lautaro",
+   "nombre": "Lautaro",
+   "nacimiento": "1534",
+   "fallecimiento": "1557-04-30",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Lautaro",
+    "url": "https://es.wikipedia.org/wiki/Lautaro",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Joven mapuche que conoció de cerca al ejército español y lo venció en Tucapel (1553); murió en Peteroa en 1557.",
+   "jugable": [
+    {
+     "gobierno": "gob_valdivia_1541",
+     "bando": "mapuche_1541",
+     "tipo": "otra",
+     "cargo": "Toqui mapuche"
+    }
+   ],
+   "nota_fechas": "nacimiento hacia 1534"
+  },
+  {
+   "id": "fig_caupolican",
+   "nombre": "Caupolicán",
+   "nacimiento": null,
+   "fallecimiento": "1558-02",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Caupolicán",
+    "url": "https://es.wikipedia.org/wiki/Caupolic%C3%A1n",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Toqui que dirigió la resistencia mapuche tras la muerte de Lautaro; capturado y ejecutado por los españoles en 1558.",
+   "jugable": [
+    {
+     "gobierno": "gob_hurtado_1557",
+     "bando": "mapuche_1557",
+     "tipo": "otra",
+     "cargo": "Toqui mapuche"
+    }
+   ]
+  },
+  {
+   "id": "fig_francisco_de_villagra",
+   "nombre": "Francisco de Villagra",
+   "nacimiento": "1511",
+   "fallecimiento": "1563",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Francisco de Villagra",
+    "url": "https://es.wikipedia.org/wiki/Francisco_de_Villagra",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conquistador que disputó la gobernación tras la muerte de Valdivia; García Hurtado de Mendoza lo envió preso al Perú en 1557. Gobernó de nuevo de 1561 a 1563.",
+   "jugable": [
+    {
+     "gobierno": "gob_hurtado_1557",
+     "bando": "vecinos_1557",
+     "tipo": "otra",
+     "cargo": "Conquistador y aspirante a la gobernación"
+    }
+   ],
+   "nota_fechas": "muerte: 22-jun o 22-jul-1563 según la misma fuente"
+  },
+  {
+   "id": "fig_rodrigo_de_quiroga",
+   "nombre": "Rodrigo de Quiroga",
+   "nacimiento": "1512",
+   "fallecimiento": "1580-02-25",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Rodrigo de Quiroga",
+    "url": "https://es.wikipedia.org/wiki/Rodrigo_de_Quiroga",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Corregidor, regidor y alcalde de Santiago; gobernador de Chile en dos períodos (1565-1567 y 1575-1580).",
+   "jugable": [
+    {
+     "gobierno": "gob_hurtado_1557",
+     "bando": "vecinos_1557",
+     "tipo": "local",
+     "cargo": "Regidor perpetuo de Santiago"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_de_valdivia",
+   "nombre": "Luis de Valdivia",
+   "nacimiento": "1560",
+   "fallecimiento": "1642-11-05",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Luis de Valdivia",
+    "url": "https://es.wikipedia.org/wiki/Luis_de_Valdivia",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Jesuita que promovió la «guerra defensiva»: frenar las campañas militares y negociar con los mapuche. Fue visitador general desde 1611.",
+   "jugable": [
+    {
+     "gobierno": "gob_onez_loyola_1592",
+     "bando": "jesuitas_1592",
+     "tipo": "otra",
+     "cargo": "Jesuita del colegio de Santiago"
+    },
+    {
+     "gobierno": "gob_ribera_1601",
+     "bando": "jesuitas_1601",
+     "tipo": "otra",
+     "cargo": "Jesuita, promotor de la guerra defensiva"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_antonio_de_rojas",
+   "nombre": "José Antonio de Rojas",
+   "nacimiento": "1737",
+   "fallecimiento": "1817-10-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Antonio de Rojas",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Antonio_de_Rojas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Criollo ilustrado y regidor del Cabildo de Santiago; su arresto en mayo de 1810 aceleró la caída del gobernador García Carrasco.",
+   "jugable": [
+    {
+     "gobierno": "gob_garcia_carrasco_1808",
+     "bando": "juntistas_1808",
+     "tipo": "local",
+     "cargo": "Regidor del Cabildo de Santiago"
+    }
+   ]
+  },
+  {
+   "id": "fig_bernardo_de_vera_y_pintado",
+   "nombre": "Bernardo de Vera y Pintado",
+   "nacimiento": "1780",
+   "fallecimiento": "1827-08-27",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Bernardo de Vera y Pintado",
+    "url": "https://es.wikipedia.org/wiki/Bernardo_de_Vera_y_Pintado",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado nacido en Santa Fe, secretario del Cabildo y patriota temprano; después fue diputado y presidió el Congreso en 1825.",
+   "jugable": [
+    {
+     "gobierno": "gob_garcia_carrasco_1808",
+     "bando": "juntistas_1808",
+     "tipo": "local",
+     "cargo": "Secretario del Cabildo de Santiago"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_martinez_de_rozas_correa",
+   "nombre": "Juan Martínez de Rozas Correa",
+   "nacimiento": "1759-12-28",
+   "fallecimiento": "1813-05-16",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Martínez de Rozas",
+    "url": "https://es.wikipedia.org/wiki/Juan_Mart%C3%ADnez_de_Rozas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado de Concepción y cabeza de los criollos que impulsaron la Primera Junta; la presidió de forma interina en 1811.",
+   "jugable": [
+    {
+     "gobierno": "gob_garcia_carrasco_1808",
+     "bando": "juntistas_1808",
+     "tipo": "dirigente",
+     "cargo": "Líder criollo de Concepción"
+    },
+    {
+     "gobierno": "gob_primera_junta_1810",
+     "bando": "exaltados_1810",
+     "tipo": "dirigente",
+     "cargo": "Vocal de la Primera Junta"
+    }
+   ]
+  },
+  {
+   "id": "fig_fernando_marquez_de_la_plata_y_orozc",
+   "nombre": "Fernando Márquez de la Plata y Orozco",
+   "nacimiento": "1740-08-30",
+   "fallecimiento": "1818-12-17",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Fernando Márquez de la Plata",
+    "url": "https://es.wikipedia.org/wiki/Fernando_M%C3%A1rquez_de_la_Plata",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Magistrado sevillano, regente de la Real Audiencia; fue primer vocal de la Primera Junta y la presidió en 1811.",
+   "jugable": [
+    {
+     "gobierno": "gob_primera_junta_1810",
+     "bando": "moderados_1810",
+     "tipo": "otra",
+     "cargo": "Primer vocal de la Primera Junta"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_miguel_infante_rojas",
+   "nombre": "José Miguel Infante Rojas",
+   "nacimiento": "1778-03",
+   "fallecimiento": "1844-04-09",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Miguel Infante",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Miguel_Infante",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Procurador del Cabildo en 1810, ministro de Hacienda y luego líder de los federalistas; dirigió el país de forma interina en 1825-1826.",
+   "jugable": [
+    {
+     "gobierno": "gob_primera_junta_1810",
+     "bando": "exaltados_1810",
+     "tipo": "local",
+     "cargo": "Procurador del Cabildo de Santiago"
+    },
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "federalistas_1823",
+     "tipo": "dirigente",
+     "cargo": "Senador y líder federalista"
+    },
+    {
+     "gobierno": "gob_blanco_encalada_1826",
+     "bando": "federalistas_1826",
+     "tipo": "dirigente",
+     "cargo": "Líder de la mayoría federalista"
+    }
+   ]
+  },
+  {
+   "id": "fig_bernardo_o_higgins_riquelme",
+   "nombre": "Bernardo O'Higgins Riquelme",
+   "nacimiento": "1778-08-20",
+   "fallecimiento": "1842-10-24",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Bernardo O'Higgins",
+    "url": "https://es.wikipedia.org/wiki/Bernardo_O%27Higgins",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado en 1811 y jefe militar de la Patria Vieja; tras Chacabuco fue Director Supremo (1817-1823).",
+   "jugable": [
+    {
+     "gobierno": "gob_primera_junta_1810",
+     "bando": "exaltados_1810",
+     "tipo": "parlamento",
+     "cargo": "Diputado por Los Ángeles (1811)"
+    },
+    {
+     "gobierno": "gob_junta_1813",
+     "bando": "ohigginianos_1813",
+     "tipo": "otra",
+     "cargo": "Jefe militar, vencedor en El Roble"
+    },
+    {
+     "gobierno": "gob_carrera_1814",
+     "bando": "ohigginianos_1814b",
+     "tipo": "otra",
+     "cargo": "Jefe militar rival de Carrera"
+    },
+    {
+     "gobierno": "gob_marco_del_pont_1815",
+     "bando": "ohigginianos_1815",
+     "tipo": "otra",
+     "cargo": "Jefe patriota exiliado en Mendoza"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_miguel_carrera_verdugo",
+   "nombre": "José Miguel Carrera Verdugo",
+   "nacimiento": "1785-10-15",
+   "fallecimiento": "1821-09-04",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Miguel Carrera",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Miguel_Carrera",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Militar que tomó el poder en 1811 y gobernó la Patria Vieja; enemistado con O'Higgins, murió fusilado en Mendoza en 1821.",
+   "jugable": [
+    {
+     "gobierno": "gob_primera_junta_1810",
+     "bando": "carrerinos_1810",
+     "tipo": "otra",
+     "cargo": "Militar recién llegado de España"
+    },
+    {
+     "gobierno": "gob_junta_1813",
+     "bando": "carrerinos_1813",
+     "tipo": "otra",
+     "cargo": "General en jefe destituido"
+    },
+    {
+     "gobierno": "gob_lastra_1814",
+     "bando": "carrerinos_1814",
+     "tipo": "dirigente",
+     "cargo": "Jefe de los carrerinos"
+    },
+    {
+     "gobierno": "gob_ohiggins_1817",
+     "bando": "carrerinos_1817",
+     "tipo": "dirigente",
+     "cargo": "Opositor exiliado"
+    }
+   ]
+  },
+  {
+   "id": "fig_camilo_henriquez_gonzalez",
+   "nombre": "Camilo Henríquez González",
+   "nacimiento": "1769-07-20",
+   "fallecimiento": "1825-03-16",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Camilo Henríquez",
+    "url": "https://es.wikipedia.org/wiki/Camilo_Henr%C3%ADquez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fraile y periodista, fundó La Aurora de Chile (1812); fue diputado y senador de la Patria Vieja.",
+   "jugable": [
+    {
+     "gobierno": "gob_carrera_1811",
+     "bando": "carrerinos_1811",
+     "tipo": "parlamento",
+     "cargo": "Diputado y director de La Aurora de Chile"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_de_salas_corbalan",
+   "nombre": "Manuel de Salas Corbalán",
+   "nacimiento": "1754-06-19",
+   "fallecimiento": "1841-11-28",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel de Salas",
+    "url": "https://es.wikipedia.org/wiki/Manuel_de_Salas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ilustrado santiaguino y alcalde del Cabildo en 1775; diputado en 1811, secretario de Relaciones de la junta de 1812 y presidente del Congreso de 1823.",
+   "jugable": [
+    {
+     "gobierno": "gob_carrera_1811",
+     "bando": "carrerinos_1811",
+     "tipo": "ministerio",
+     "cargo": "Secretario de Relaciones de la Junta"
+    }
+   ]
+  },
+  {
+   "id": "fig_agustin_de_eyzaguirre_arechavala",
+   "nombre": "Agustín de Eyzaguirre Arechavala",
+   "nacimiento": "1768-05-03",
+   "fallecimiento": "1837-07-19",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Agustín de Eyzaguirre",
+    "url": "https://es.wikipedia.org/wiki/Agust%C3%ADn_de_Eyzaguirre",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Político moderado: presidió la junta de 1814 y la de 1823, y fue vicepresidente en 1826.",
+   "jugable": [
+    {
+     "gobierno": "gob_junta_1813",
+     "bando": "moderados_1813",
+     "tipo": "otra",
+     "cargo": "Vocal de la Junta de Gobierno"
+    },
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "pelucones_1823",
+     "tipo": "otra",
+     "cargo": "Presidente de la Junta Gubernativa (1823)"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_mackenna_o_reilly",
+   "nombre": "Juan Mackenna O'Reilly",
+   "nacimiento": "1771-10-26",
+   "fallecimiento": "1814-11-21",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Mackenna",
+    "url": "https://es.wikipedia.org/wiki/Juan_Mackenna",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ingeniero militar irlandés, gobernador de Osorno y colaborador de O'Higgins; murió en Buenos Aires en 1814.",
+   "jugable": [
+    {
+     "gobierno": "gob_junta_1813",
+     "bando": "ohigginianos_1813",
+     "tipo": "otra",
+     "cargo": "Ingeniero militar y vocal de la Junta"
+    },
+    {
+     "gobierno": "gob_lastra_1814",
+     "bando": "ohigginianos_1814",
+     "tipo": "otra",
+     "cargo": "Negociador del Tratado de Lircay"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_rodriguez_erdoiza",
+   "nombre": "Manuel Rodríguez Erdoíza",
+   "nacimiento": "1785-02-25",
+   "fallecimiento": "1818-05",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Rodríguez Erdoíza",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Rodr%C3%ADguez_Erdo%C3%ADza",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado y secretario de Gobierno de Carrera en 1814; durante la Reconquista dirigió la guerrilla patriota. Fue asesinado en Tiltil en 1818.",
+   "jugable": [
+    {
+     "gobierno": "gob_carrera_1814",
+     "bando": "carrerinos_1814b",
+     "tipo": "ministerio",
+     "cargo": "Secretario de Gobierno y Hacienda"
+    },
+    {
+     "gobierno": "gob_marco_del_pont_1815",
+     "bando": "guerrillas_1815",
+     "tipo": "otra",
+     "cargo": "Guerrillero y agente patriota"
+    }
+   ],
+   "nota_fechas": "muerte: la fuente la sitúa entre el 24 y el 26-may-1818"
+  },
+  {
+   "id": "fig_juan_egana_risco",
+   "nombre": "Juan Egaña Risco",
+   "nacimiento": "1769-10-31",
+   "fallecimiento": "1836-04-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Egaña",
+    "url": "https://es.wikipedia.org/wiki/Juan_Ega%C3%B1a",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Jurista nacido en Lima, diputado en 1811, senador y principal autor de la Constitución de 1823.",
+   "jugable": [
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "pelucones_1823",
+     "tipo": "parlamento",
+     "cargo": "Presidente del Congreso Constituyente"
+    }
+   ]
+  },
+  {
+   "id": "fig_mariano_egana_fabres",
+   "nombre": "Mariano Egaña Fabres",
+   "nacimiento": "1793-03-01",
+   "fallecimiento": "1846-06-24",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Mariano Egaña",
+    "url": "https://es.wikipedia.org/wiki/Mariano_Ega%C3%B1a",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Hijo de Juan Egaña; ministro en 1823 y en 1830, y uno de los redactores de la Constitución de 1833.",
+   "jugable": [
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "pelucones_1823",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Gobierno y Relaciones"
+    },
+    {
+     "gobierno": "gob_ovalle_1830",
+     "bando": "pelucones_1830",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda y del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_diego_portales_palazuelos",
+   "nombre": "Diego Portales Palazuelos",
+   "nacimiento": "1793-06-16",
+   "fallecimiento": "1837-06-06",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Diego Portales Palazuelos",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Diego_Portales_Palazuelos",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Comerciante del estanco que organizó el bando conservador; como ministro de Prieto impuso un Estado autoritario. Murió asesinado por amotinados en 1837.",
+   "jugable": [
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "estanqueros_1823",
+     "tipo": "dirigente",
+     "cargo": "Socio del estanco del tabaco"
+    },
+    {
+     "gobierno": "gob_pinto_1827",
+     "bando": "estanqueros_1827b",
+     "tipo": "dirigente",
+     "cargo": "Líder de los estanqueros"
+    },
+    {
+     "gobierno": "gob_ovalle_1830",
+     "bando": "estanqueros_1830",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior y de Guerra"
+    }
+   ]
+  },
+  {
+   "id": "fig_francisco_antonio_pinto_diaz",
+   "nombre": "Francisco Antonio Pinto Díaz",
+   "nacimiento": "1785-07-23",
+   "fallecimiento": "1858-07-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Francisco Antonio Pinto",
+    "url": "https://es.wikipedia.org/wiki/Francisco_Antonio_Pinto",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "General liberal, ministro en 1824 y presidente de 1827 a 1829; volvió como candidato liberal en 1841.",
+   "jugable": [
+    {
+     "gobierno": "gob_freire_1823",
+     "bando": "pipiolos_1823",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Gobierno y Relaciones"
+    },
+    {
+     "gobierno": "gob_freire_1827",
+     "bando": "pipiolos_1827a",
+     "tipo": "otra",
+     "cargo": "Vicepresidente"
+    },
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "liberales_1841",
+     "tipo": "candidatura",
+     "cargo": "Candidato liberal (1841)"
+    }
+   ]
+  },
+  {
+   "id": "fig_ramon_freire_serrano",
+   "nombre": "Ramón Freire Serrano",
+   "nacimiento": "1787-11-29",
+   "fallecimiento": "1851-12-09",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Ramón Freire",
+    "url": "https://es.wikipedia.org/wiki/Ram%C3%B3n_Freire",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "General del sur y jefe de los pipiolos; Director Supremo desde 1823, fue vencido en Lircay (1830).",
+   "jugable": [
+    {
+     "gobierno": "gob_guerra_civil_1829",
+     "bando": "pipiolos_1829",
+     "tipo": "dirigente",
+     "cargo": "Jefe militar liberal"
+    },
+    {
+     "gobierno": "gob_ovalle_1830",
+     "bando": "pipiolos_1830",
+     "tipo": "dirigente",
+     "cargo": "Jefe liberal derrotado en Lircay"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_joaquin_vicuna_larrain",
+   "nombre": "José Joaquín Vicuña Larraín",
+   "nacimiento": "1786",
+   "fallecimiento": "1857",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Joaquín Vicuña",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Joaqu%C3%ADn_Vicu%C3%B1a",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal de La Serena, varias veces alcalde e intendente de Coquimbo; elegido vicepresidente en 1829, su designación desató la guerra civil.",
+   "jugable": [
+    {
+     "gobierno": "gob_pinto_1827",
+     "bando": "pipiolos_1827b",
+     "tipo": "local",
+     "cargo": "Intendente de Coquimbo"
+    }
+   ]
+  },
+  {
+   "id": "fig_francisco_ruiz_tagle_portales",
+   "nombre": "Francisco Ruiz-Tagle Portales",
+   "nacimiento": "1790",
+   "fallecimiento": "1860-03-23",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Francisco Ruiz-Tagle",
+    "url": "https://es.wikipedia.org/wiki/Francisco_Ruiz-Tagle",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado en 1811 y ministro de Hacienda de Pinto; candidato pelucón en 1829 y presidente provisional en 1830.",
+   "jugable": [
+    {
+     "gobierno": "gob_pinto_1827",
+     "bando": "pelucones_1827b",
+     "tipo": "candidatura",
+     "cargo": "Candidato pelucón (1829)"
+    },
+    {
+     "gobierno": "gob_guerra_civil_1829",
+     "bando": "pelucones_1829",
+     "tipo": "dirigente",
+     "cargo": "Dirigente pelucón"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_tomas_ovalle_bezanilla",
+   "nombre": "José Tomás Ovalle Bezanilla",
+   "nacimiento": "1787-12-21",
+   "fallecimiento": "1831-03-21",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Tomás Ovalle",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Tom%C3%A1s_Ovalle",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado pelucón que presidió la junta de diciembre de 1829 y luego la república hasta su muerte en 1831.",
+   "jugable": [
+    {
+     "gobierno": "gob_guerra_civil_1829",
+     "bando": "pelucones_1829",
+     "tipo": "parlamento",
+     "cargo": "Diputado y presidente de la junta"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_felix_vicuna_aguirre",
+   "nombre": "Pedro Félix Vicuña Aguirre",
+   "nacimiento": "1805-02-21",
+   "fallecimiento": "1874-05-24",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Pedro Félix Vicuña",
+    "url": "https://es.wikipedia.org/wiki/Pedro_F%C3%A9lix_Vicu%C3%B1a",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal desde la era pipiola: diputado por Quillota en 1829, intendente de Concepción en 1851 y senador en 1871.",
+   "jugable": [
+    {
+     "gobierno": "gob_guerra_civil_1829",
+     "bando": "pipiolos_1829",
+     "tipo": "parlamento",
+     "cargo": "Diputado por Quillota (1829)"
+    },
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "liberales_1851",
+     "tipo": "local",
+     "cargo": "Intendente de Concepción (1851)"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_rengifo_cardenas",
+   "nombre": "Manuel Rengifo Cárdenas",
+   "nacimiento": "1793-12-31",
+   "fallecimiento": "1845-03-16",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Manuel Rengifo Cárdenas",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Rengifo_C%C3%A1rdenas",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ministro de Hacienda de Prieto que ordenó las finanzas públicas tras las guerras de la Independencia; diputado y senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_prieto_1831",
+     "bando": "pelucones_1831",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_bulnes_prieto",
+   "nombre": "Manuel Bulnes Prieto",
+   "nacimiento": "1799-12-25",
+   "fallecimiento": "1866-10-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Bulnes",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Bulnes",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "General vencedor en Yungay (1839) e intendente de Concepción; fue presidente de 1841 a 1851.",
+   "jugable": [
+    {
+     "gobierno": "gob_prieto_1831",
+     "bando": "pelucones_1831",
+     "tipo": "otra",
+     "cargo": "General e intendente de Concepción"
+    }
+   ]
+  },
+  {
+   "id": "fig_andres_bello_lopez",
+   "nombre": "Andrés Bello López",
+   "nacimiento": "1781-11-29",
+   "fallecimiento": "1865-10-15",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Andrés Bello",
+    "url": "https://es.wikipedia.org/wiki/Andr%C3%A9s_Bello",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Humanista venezolano radicado en Chile; senador por Santiago (1837-1864), primer rector de la Universidad de Chile y autor del Código Civil.",
+   "jugable": [
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "pelucones_1841",
+     "tipo": "parlamento",
+     "cargo": "Senador y rector de la Universidad de Chile"
+    },
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "nacional_1857",
+     "tipo": "parlamento",
+     "cargo": "Senador, autor del Código Civil"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_montt_torres",
+   "nombre": "Manuel Montt Torres",
+   "nacimiento": "1809-09-04",
+   "fallecimiento": "1880-09-21",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Manuel Montt Torres",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Montt_Torres",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado de Petorca, presidente de la Cámara y ministro de Bulnes; gobernó de 1851 a 1861.",
+   "jugable": [
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "pelucones_1841",
+     "tipo": "parlamento",
+     "cargo": "Presidente de la Cámara de Diputados"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_camilo_vial_formas",
+   "nombre": "Manuel Camilo Vial Formas",
+   "nacimiento": "1804-03-20",
+   "fallecimiento": "1882-02-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Camilo Vial",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Camilo_Vial",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ministro de Hacienda y del Interior de Bulnes (1846-1849); al dejar el gobierno fundó el Partido Liberal.",
+   "jugable": [
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "pelucones_1841",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda y del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_antonio_varas_de_la_barra",
+   "nombre": "Antonio Varas de la Barra",
+   "nacimiento": "1817-06-13",
+   "fallecimiento": "1886-06-03",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Antonio Varas de la Barra",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Antonio_Varas_de_la_Barra",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ministro de Bulnes y brazo derecho de Montt; líder del Partido Nacional y presidente del Senado (1881-1886).",
+   "jugable": [
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "pelucones_1841",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia e Instrucción"
+    },
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "nacional_1857",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    },
+    {
+     "gobierno": "gob_perez_1861",
+     "bando": "nacional_1861",
+     "tipo": "dirigente",
+     "cargo": "Jefe del Partido Nacional"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_victorino_lastarria_santander",
+   "nombre": "José Victorino Lastarria Santander",
+   "nacimiento": "1817-03-22",
+   "fallecimiento": "1888-06-14",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: José Victorino Lastarria Santander",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Victorino_Lastarria_Santander",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Escritor y diputado liberal durante tres décadas; ministro de Hacienda (1862) y del Interior (1876-1877).",
+   "jugable": [
+    {
+     "gobierno": "gob_bulnes_1841",
+     "bando": "liberales_1841",
+     "tipo": "parlamento",
+     "cargo": "Diputado liberal"
+    },
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "liberales_1851",
+     "tipo": "dirigente",
+     "cargo": "Líder liberal de oposición"
+    },
+    {
+     "gobierno": "gob_pinto_1876",
+     "bando": "alianza_liberal_1876",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_maria_de_la_cruz_prieto",
+   "nombre": "José María de la Cruz Prieto",
+   "nacimiento": "1799-03-25",
+   "fallecimiento": "1875-11-23",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José María de la Cruz Prieto",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_de_la_Cruz_Prieto",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "General penquista e intendente de Concepción; candidato contra Montt en 1851, encabezó después la revolución del sur.",
+   "jugable": [
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "liberales_1851",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1851)"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_leon_gallo_goyenechea",
+   "nombre": "Pedro León Gallo Goyenechea",
+   "nacimiento": "1830-02-12",
+   "fallecimiento": "1877-12-16",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Pedro León Gallo Goyenechea",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Le%C3%B3n_Gallo_Goyenechea",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Copiapino que dirigió la revolución constituyente de 1859 y fundó el Partido Radical; diputado y senador por Atacama.",
+   "jugable": [
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "liberales_rojos_1858",
+     "tipo": "dirigente",
+     "cargo": "Jefe de la revolución de 1859"
+    },
+    {
+     "gobierno": "gob_perez_1861",
+     "bando": "radical_1863",
+     "tipo": "parlamento",
+     "cargo": "Diputado por Copiapó y fundador radical"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_antonio_tocornal_grez",
+   "nombre": "Manuel Antonio Tocornal Grez",
+   "nacimiento": "1817-06-12",
+   "fallecimiento": "1867-08-15",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Manuel Antonio Tocornal Grez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Tocornal_Grez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado conservador, diputado por dos décadas y ministro del Interior de Pérez; presidió la Cámara y el Senado.",
+   "jugable": [
+    {
+     "gobierno": "gob_montt_1851",
+     "bando": "conservador_1857",
+     "tipo": "parlamento",
+     "cargo": "Diputado conservador"
+    },
+    {
+     "gobierno": "gob_perez_1861",
+     "bando": "fusion_1862",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_federico_errazuriz_zanartu",
+   "nombre": "Federico Errázuriz Zañartu",
+   "nacimiento": "1825-04-25",
+   "fallecimiento": "1877-07-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Federico Errázuriz Zañartu",
+    "url": "https://es.wikipedia.org/wiki/Federico_Err%C3%A1zuriz_Za%C3%B1artu",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, intendente de Santiago y ministro de Justicia y de Guerra; fue presidente de 1871 a 1876.",
+   "jugable": [
+    {
+     "gobierno": "gob_perez_1861",
+     "bando": "fusion_1862",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia e Instrucción"
+    }
+   ]
+  },
+  {
+   "id": "fig_domingo_santa_maria_gonzalez",
+   "nombre": "Domingo Santa María González",
+   "nacimiento": "1825-08-04",
+   "fallecimiento": "1889-07-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Domingo Santa María",
+    "url": "https://es.wikipedia.org/wiki/Domingo_Santa_Mar%C3%ADa",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, intendente de Colchagua, diputado y ministro de Hacienda; canciller en 1879 y presidente de 1881 a 1886.",
+   "jugable": [
+    {
+     "gobierno": "gob_perez_1861",
+     "bando": "fusion_1862",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    },
+    {
+     "gobierno": "gob_pinto_1876",
+     "bando": "alianza_liberal_1876",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_antonio_matta_goyenechea",
+   "nombre": "Manuel Antonio Matta Goyenechea",
+   "nacimiento": "1826-02-27",
+   "fallecimiento": "1892-06-22",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Manuel Antonio Matta Goyenechea",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Matta_Goyenechea",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Copiapino, fundador y líder del Partido Radical; diputado y senador por cuatro décadas, canciller en 1891.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_zanartu_1871",
+     "bando": "radical_1871",
+     "tipo": "dirigente",
+     "cargo": "Jefe del Partido Radical"
+    },
+    {
+     "gobierno": "gob_santa_maria_1881",
+     "bando": "radical_1881",
+     "tipo": "parlamento",
+     "cargo": "Senador radical"
+    },
+    {
+     "gobierno": "gob_balmaceda_1886",
+     "bando": "radical_1886",
+     "tipo": "parlamento",
+     "cargo": "Senador radical"
+    }
+   ],
+   "nota_fechas": "nacimiento: la BCN da 27-feb en el texto y 27-ene en la ficha"
+  },
+  {
+   "id": "fig_jose_tomas_urmeneta_garcia_abello",
+   "nombre": "José Tomás Urmeneta García-Abello",
+   "nacimiento": "1808-10-08",
+   "fallecimiento": "1878-10-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Tomás Urmeneta",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Tom%C3%A1s_Urmeneta",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Empresario del cobre de Tamaya, diputado y senador del Partido Nacional; candidato presidencial en 1871.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_zanartu_1871",
+     "bando": "nacional_1871",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1871)"
+    }
+   ]
+  },
+  {
+   "id": "fig_abdon_cifuentes_espinosa",
+   "nombre": "Abdón Cifuentes Espinosa",
+   "nacimiento": "1836-05-16",
+   "fallecimiento": "1928-04-13",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Abdón Cifuentes Espinosa",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Abd%C3%B3n_Cifuentes_Espinosa",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conservador, ministro de Justicia e Instrucción de Errázuriz Zañartu (1871-1873); diputado y senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_zanartu_1871",
+     "bando": "conservador_1871",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia e Instrucción"
+    },
+    {
+     "gobierno": "gob_santa_maria_1881",
+     "bando": "conservador_1881",
+     "tipo": "dirigente",
+     "cargo": "Líder conservador"
+    }
+   ],
+   "nota_fechas": "muerte: la BCN da 13-abr en la ficha y 14-abr en el texto"
+  },
+  {
+   "id": "fig_benjamin_vicuna_mackenna",
+   "nombre": "Benjamín Vicuña Mackenna",
+   "nacimiento": "1831-08-25",
+   "fallecimiento": "1886-01-25",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Benjamín Vicuña Mackenna",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Benjam%C3%ADn_Vicu%C3%B1a_Mackenna",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado liberal e intendente de Santiago (1872-1875); senador y candidato presidencial en 1876.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_zanartu_1871",
+     "bando": "liberal_1871",
+     "tipo": "local",
+     "cargo": "Intendente de Santiago"
+    },
+    {
+     "gobierno": "gob_pinto_1876",
+     "bando": "liberal_democratico_1876",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1876)"
+    }
+   ]
+  },
+  {
+   "id": "fig_anibal_pinto_garmendia",
+   "nombre": "Aníbal Pinto Garmendia",
+   "nacimiento": "1825-03-15",
+   "fallecimiento": "1884-06-09",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Aníbal Pinto",
+    "url": "https://es.wikipedia.org/wiki/An%C3%ADbal_Pinto",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, diputado e intendente de Concepción, ministro de Guerra en 1871; presidente de 1876 a 1881.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_zanartu_1871",
+     "bando": "liberal_1871",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Guerra y Marina"
+    }
+   ]
+  },
+  {
+   "id": "fig_rafael_sotomayor_baeza",
+   "nombre": "Rafael Sotomayor Baeza",
+   "nacimiento": "1823-09-13",
+   "fallecimiento": "1880-05-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Rafael Sotomayor Baeza",
+    "url": "https://es.wikipedia.org/wiki/Rafael_Sotomayor_Baeza",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Intendente de Concepción y ministro de Hacienda; en la Guerra del Pacífico dirigió la campaña como ministro en el frente. Murió en Yaras en 1880.",
+   "jugable": [
+    {
+     "gobierno": "gob_pinto_1876",
+     "bando": "alianza_liberal_1876",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda y de campaña"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_francisco_vergara_echevers",
+   "nombre": "José Francisco Vergara Echevers",
+   "nacimiento": "1833-10-10",
+   "fallecimiento": "1889-02-15",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: José Francisco Vergara Echevers",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Francisco_Vergara_Echevers",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, ministro de Guerra y del Interior; candidato liberal-radical en 1886.",
+   "jugable": [
+    {
+     "gobierno": "gob_pinto_1876",
+     "bando": "alianza_liberal_1876",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Guerra y Marina en campaña"
+    },
+    {
+     "gobierno": "gob_balmaceda_1886",
+     "bando": "liberal_opositor_1886",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1886)"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_manuel_balmaceda_fernandez",
+   "nombre": "José Manuel Balmaceda Fernández",
+   "nacimiento": "1840-07-19",
+   "fallecimiento": "1891-09-19",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Manuel Balmaceda",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Manuel_Balmaceda",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, diputado por Carelmapu, canciller y ministro del Interior de Santa María; presidente desde 1886.",
+   "jugable": [
+    {
+     "gobierno": "gob_santa_maria_1881",
+     "bando": "liberal_1881",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_baquedano_gonzalez",
+   "nombre": "Manuel Baquedano González",
+   "nacimiento": "1823-01-01",
+   "fallecimiento": "1897-09-30",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Baquedano",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Baquedano",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "General en jefe en la Guerra del Pacífico; los conservadores lo proclamaron candidato en 1881 y renunció. Senador desde 1882.",
+   "jugable": [
+    {
+     "gobierno": "gob_santa_maria_1881",
+     "bando": "conservador_1881",
+     "tipo": "candidatura",
+     "cargo": "General proclamado por los conservadores"
+    }
+   ]
+  },
+  {
+   "id": "fig_claudio_vicuna_guerrero",
+   "nombre": "Claudio Vicuña Guerrero",
+   "nacimiento": "1833-12-31",
+   "fallecimiento": "1907",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Claudio Vicuña Guerrero",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Claudio_Vicu%C3%B1a_Guerrero",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, senador y ministro del Interior de Balmaceda; elegido presidente en 1891, no llegó a asumir por la guerra civil.",
+   "jugable": [
+    {
+     "gobierno": "gob_balmaceda_1886",
+     "bando": "liberal_gobiernista_1886",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    },
+    {
+     "gobierno": "gob_jorge_montt_1891",
+     "bando": "liberal_democratico_1893",
+     "tipo": "dirigente",
+     "cargo": "Presidente electo que no asumió"
+    }
+   ],
+   "nota_fechas": "muerte: la BCN da 28-feb y 1-mar de 1907"
+  },
+  {
+   "id": "fig_carlos_walker_martinez",
+   "nombre": "Carlos Walker Martínez",
+   "nacimiento": "1842-02",
+   "fallecimiento": "1905-10-05",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Carlos Walker Martínez",
+    "url": "https://es.wikipedia.org/wiki/Carlos_Walker_Mart%C3%ADnez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conservador de Vallenar, diputado y senador por Santiago, ministro de Errázuriz Echaurren.",
+   "jugable": [
+    {
+     "gobierno": "gob_balmaceda_1886",
+     "bando": "conservador_1886",
+     "tipo": "parlamento",
+     "cargo": "Diputado conservador"
+    }
+   ]
+  },
+  {
+   "id": "fig_malaquias_concha_ortiz",
+   "nombre": "Malaquías Concha Ortiz",
+   "nacimiento": "1859-04-05",
+   "fallecimiento": "1921-08-05",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Malaquías Concha Ortiz",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Malaqu%C3%ADas_Concha_Ortiz",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado que fundó el Partido Democrático en 1887 para representar a artesanos y obreros; diputado y senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_balmaceda_1886",
+     "bando": "democratico_1887",
+     "tipo": "dirigente",
+     "cargo": "Fundador del Partido Democrático"
+    },
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "democratico_1897",
+     "tipo": "parlamento",
+     "cargo": "Diputado demócrata"
+    },
+    {
+     "gobierno": "gob_riesco_1901",
+     "bando": "democratico_1901",
+     "tipo": "parlamento",
+     "cargo": "Diputado demócrata"
+    }
+   ]
+  },
+  {
+   "id": "fig_ramon_barros_luco",
+   "nombre": "Ramón Barros Luco",
+   "nacimiento": "1835-06-09",
+   "fallecimiento": "1919-09-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Ramón Barros Luco",
+    "url": "https://es.wikipedia.org/wiki/Ram%C3%B3n_Barros_Luco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, presidente de la Cámara y senador; ministro tras la guerra civil de 1891 y presidente de 1910 a 1915.",
+   "jugable": [
+    {
+     "gobierno": "gob_jorge_montt_1891",
+     "bando": "liberal_1891",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    }
+   ]
+  },
+  {
+   "id": "fig_federico_errazuriz_echaurren",
+   "nombre": "Federico Errázuriz Echaurren",
+   "nacimiento": "1850-11-16",
+   "fallecimiento": "1901-07-12",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Federico Errázuriz Echaurren",
+    "url": "https://es.wikipedia.org/wiki/Federico_Err%C3%A1zuriz_Echaurren",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, diputado por casi dos décadas y ministro de Guerra y de Justicia; presidente de 1896 a 1901.",
+   "jugable": [
+    {
+     "gobierno": "gob_jorge_montt_1891",
+     "bando": "liberal_1891",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia e Instrucción"
+    }
+   ]
+  },
+  {
+   "id": "fig_isidoro_errazuriz_errazuriz",
+   "nombre": "Isidoro Errázuriz Errázuriz",
+   "nacimiento": "1835",
+   "fallecimiento": "1898",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Isidoro Errázuriz",
+    "url": "https://es.wikipedia.org/wiki/Isidoro_Err%C3%A1zuriz",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Orador y diputado liberal; canciller y ministro de Guerra tras la guerra civil de 1891.",
+   "jugable": [
+    {
+     "gobierno": "gob_jorge_montt_1891",
+     "bando": "liberal_1891",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_montt_montt",
+   "nombre": "Pedro Montt Montt",
+   "nacimiento": "1849-06-29",
+   "fallecimiento": "1910-08-16",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Pedro Montt",
+    "url": "https://es.wikipedia.org/wiki/Pedro_Montt",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Líder del Partido Nacional, diputado, ministro y senador; candidato en 1901 y presidente de 1906 a 1910.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "nacional_1897",
+     "tipo": "parlamento",
+     "cargo": "Diputado y jefe nacional"
+    },
+    {
+     "gobierno": "gob_riesco_1901",
+     "bando": "alianza_liberal_1901",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1901)"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_vicente_reyes_palazuelos",
+   "nombre": "Pedro Vicente Reyes Palazuelos",
+   "nacimiento": "1835-10-24",
+   "fallecimiento": "1918-07-06",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Pedro Vicente Reyes Palazuelos",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Vicente_Reyes_Palazuelos",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, ministro del Interior y presidente del Senado; candidato de la Alianza Liberal en 1896.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "liberal_1897",
+     "tipo": "candidatura",
+     "cargo": "Candidato de la Alianza Liberal (1896)"
+    }
+   ]
+  },
+  {
+   "id": "fig_enrique_mac_iver_rodriguez",
+   "nombre": "Enrique Mac Iver Rodríguez",
+   "nacimiento": "1844-07-15",
+   "fallecimiento": "1922-08-21",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Enrique Mac Iver Rodríguez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Enrique_Mac_Iver_Rodr%C3%ADguez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Líder radical, diputado y senador por casi medio siglo; en 1900 denunció la «crisis moral» de la república.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "radical_1897",
+     "tipo": "parlamento",
+     "cargo": "Diputado radical"
+    },
+    {
+     "gobierno": "gob_pedro_montt_1906",
+     "bando": "radical_1909",
+     "tipo": "parlamento",
+     "cargo": "Senador radical"
+    },
+    {
+     "gobierno": "gob_sanfuentes_1915",
+     "bando": "radical_1915",
+     "tipo": "parlamento",
+     "cargo": "Senador radical"
+    }
+   ]
+  },
+  {
+   "id": "fig_german_riesco_errazuriz",
+   "nombre": "Germán Riesco Errázuriz",
+   "nacimiento": "1854-05",
+   "fallecimiento": "1916-12-08",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Germán Riesco",
+    "url": "https://es.wikipedia.org/wiki/Germ%C3%A1n_Riesco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado liberal, fiscal de la Corte Suprema y senador por Talca; presidente de 1901 a 1906.",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "liberal_1897",
+     "tipo": "parlamento",
+     "cargo": "Senador por Talca"
+    }
+   ],
+   "nota_fechas": "nacimiento: 27 o 28-may-1854"
+  },
+  {
+   "id": "fig_angel_guarello_costa",
+   "nombre": "Ángel Guarello Costa",
+   "nacimiento": "1866-10-30",
+   "fallecimiento": "1931-12-11",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Ángel Guarello",
+    "url": "https://es.wikipedia.org/wiki/%C3%81ngel_Guarello",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogado de Valparaíso, uno de los primeros diputados del Partido Demócrata; senador por Valparaíso (1912-1918).",
+   "jugable": [
+    {
+     "gobierno": "gob_errazuriz_echaurren_1896",
+     "bando": "democratico_1897",
+     "tipo": "parlamento",
+     "cargo": "Diputado demócrata"
+    }
+   ]
+  },
+  {
+   "id": "fig_elias_fernandez_albano",
+   "nombre": "Elías Fernández Albano",
+   "nacimiento": "1845",
+   "fallecimiento": "1910-09-06",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Elías Fernández Albano",
+    "url": "https://es.wikipedia.org/wiki/El%C3%ADas_Fern%C3%A1ndez_Albano",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Monttvarista, varias veces ministro del Interior; asumió como vicepresidente en 1910 y murió semanas después.",
+   "jugable": [
+    {
+     "gobierno": "gob_pedro_montt_1906",
+     "bando": "nacional_1909",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_agustin_edwards_mac_clure",
+   "nombre": "Agustín Edwards Mac-Clure",
+   "nacimiento": "1878-06-17",
+   "fallecimiento": "1941-06-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Agustín Edwards Mac-Clure",
+    "url": "https://es.wikipedia.org/wiki/Agust%C3%ADn_Edwards_Mac-Clure",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado nacional y canciller de Riesco y de Montt; presidió la Asamblea de la Sociedad de las Naciones (1922-1923).",
+   "jugable": [
+    {
+     "gobierno": "gob_pedro_montt_1906",
+     "bando": "nacional_1909",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_luis_sanfuentes_andonaegui",
+   "nombre": "Juan Luis Sanfuentes Andonaegui",
+   "nacimiento": "1858-12-27",
+   "fallecimiento": "1930-07-16",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Luis Sanfuentes",
+    "url": "https://es.wikipedia.org/wiki/Juan_Luis_Sanfuentes",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Líder liberal-democrático, senador y ministro de Hacienda; presidente de 1915 a 1920.",
+   "jugable": [
+    {
+     "gobierno": "gob_barros_luco_1910",
+     "bando": "liberal_democratico_1912",
+     "tipo": "parlamento",
+     "cargo": "Senador y jefe liberal-democrático"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_emilio_recabarren_serrano",
+   "nombre": "Luis Emilio Recabarren Serrano",
+   "nacimiento": "1876-07-06",
+   "fallecimiento": "1924-12-19",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Luis Emilio Recabarren Serrano",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Luis_Emilio_Recabarren_Serrano",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Organizador obrero: fundó el Partido Obrero Socialista (1912), presidió la FOCH y fue diputado por Antofagasta.",
+   "jugable": [
+    {
+     "gobierno": "gob_pedro_montt_1906",
+     "bando": "democratico_1909",
+     "tipo": "dirigente",
+     "cargo": "Dirigente obrero demócrata"
+    },
+    {
+     "gobierno": "gob_barros_luco_1910",
+     "bando": "pos_1912",
+     "tipo": "dirigente",
+     "cargo": "Fundador del Partido Obrero Socialista"
+    },
+    {
+     "gobierno": "gob_alessandri_1920",
+     "bando": "pos_1921",
+     "tipo": "parlamento",
+     "cargo": "Diputado por Antofagasta"
+    }
+   ]
+  },
+  {
+   "id": "fig_javier_angel_figueroa_larrain",
+   "nombre": "Javier Ángel Figueroa Larraín",
+   "nacimiento": "1862-01-17",
+   "fallecimiento": "1945-06-26",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Javier Ángel Figueroa Larraín",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Javier_%C3%81ngel_Figueroa_Larra%C3%ADn",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, diputado, senador y ministro del Interior; candidato en 1915 y después presidente de la Corte Suprema.",
+   "jugable": [
+    {
+     "gobierno": "gob_sanfuentes_1915",
+     "bando": "liberal_1915",
+     "tipo": "candidatura",
+     "cargo": "Candidato presidencial (1915)"
+    }
+   ]
+  },
+  {
+   "id": "fig_arturo_alessandri_palma",
+   "nombre": "Arturo Alessandri Palma",
+   "nacimiento": "1868-12-20",
+   "fallecimiento": "1950-08-24",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Arturo Alessandri",
+    "url": "https://es.wikipedia.org/wiki/Arturo_Alessandri",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado liberal por Curicó, senador por Tarapacá y ministro del Interior; presidente en 1920 y en 1932.",
+   "jugable": [
+    {
+     "gobierno": "gob_sanfuentes_1915",
+     "bando": "liberal_1915",
+     "tipo": "parlamento",
+     "cargo": "Senador por Tarapacá"
+    }
+   ]
+  },
+  {
+   "id": "fig_eliodoro_yanez_ponce_de_leon",
+   "nombre": "Eliodoro Yáñez Ponce de León",
+   "nacimiento": "1860-05-06",
+   "fallecimiento": "1932-07-26",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Eliodoro Yáñez",
+    "url": "https://es.wikipedia.org/wiki/Eliodoro_Y%C3%A1%C3%B1ez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, diputado, canciller y ministro del Interior; senador de 1912 a 1930.",
+   "jugable": [
+    {
+     "gobierno": "gob_sanfuentes_1915",
+     "bando": "liberal_1915",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_barros_borgono",
+   "nombre": "Luis Barros Borgoño",
+   "nacimiento": "1858-03-26",
+   "fallecimiento": "1943-07-26",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Luis Barros Borgoño",
+    "url": "https://es.wikipedia.org/wiki/Luis_Barros_Borgo%C3%B1o",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, ministro de Guerra y canciller; candidato de la Unión Nacional en 1920 y vicepresidente en 1925.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1920",
+     "bando": "liberal_unionista_1921",
+     "tipo": "candidatura",
+     "cargo": "Candidato de la Unión Nacional (1920)"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_maza_fernandez",
+   "nombre": "José Maza Fernández",
+   "nacimiento": "1889-10-13",
+   "fallecimiento": "1964-05-06",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Maza Fernández",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Maza_Fern%C3%A1ndez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, ministro de Justicia en 1925, cuando se redactó la nueva Constitución; senador de 1926 a 1953 y presidente de la Asamblea General de la ONU en 1955.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1925",
+     "bando": "liberales_1925a",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia e Instrucción"
+    }
+   ]
+  },
+  {
+   "id": "fig_jose_santos_salas_morales",
+   "nombre": "José Santos Salas Morales",
+   "nacimiento": "1888-07-08",
+   "fallecimiento": "1955-10-16",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "José Santos Salas",
+    "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Santos_Salas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ministro de Higiene en 1925 y candidato de los asalariados (USRACH) ese año; después alcalde de Santiago.",
+   "jugable": [
+    {
+     "gobierno": "gob_figueroa_1925",
+     "bando": "comunistas_1925",
+     "tipo": "candidatura",
+     "cargo": "Candidato de los asalariados (1925)"
+    }
+   ]
+  },
+  {
+   "id": "fig_francisco_melivilu_henriquez",
+   "nombre": "Francisco Melivilu Henríquez",
+   "nacimiento": "1895",
+   "fallecimiento": "1932-06-30",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Francisco Melivilu Henríquez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Francisco_Melivilu_Henr%C3%ADquez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado mapuche del Partido Democrático (1924-1932), elegido por Llaima, Imperial y Temuco.",
+   "jugable": [
+    {
+     "gobierno": "gob_figueroa_1925",
+     "bando": "democrata_1925",
+     "tipo": "parlamento",
+     "cargo": "Diputado por Llaima, Imperial y Temuco"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_trucco_franzani",
+   "nombre": "Manuel Trucco Franzani",
+   "nacimiento": "1875-03-18",
+   "fallecimiento": "1954-10-25",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Trucco",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Trucco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, senador por Malleco y Cautín (1926-1930); ministro del Interior y vicepresidente en 1931.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1927",
+     "bando": "radicales_1925",
+     "tipo": "parlamento",
+     "cargo": "Senador por Malleco y Cautín"
+    },
+    {
+     "gobierno": "gob_interinato_1931",
+     "bando": "radicales_1931",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior y vicepresidente"
+    }
+   ]
+  },
+  {
+   "id": "fig_carlos_contreras_labarca",
+   "nombre": "Carlos Contreras Labarca",
+   "nacimiento": "1899",
+   "fallecimiento": "1982-08-02",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Carlos Contreras Labarca",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Carlos_Contreras_Labarca",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Secretario general del Partido Comunista (1931-1946); diputado, senador y ministro de Obras Públicas en 1946.",
+   "jugable": [
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "comunistas_1937",
+     "tipo": "dirigente",
+     "cargo": "Secretario general del PC"
+    },
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "comunistas_1945",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Obras Públicas"
+    }
+   ],
+   "nota_fechas": "nacimiento: la BCN da 25-feb y 25-nov de 1899"
+  },
+  {
+   "id": "fig_elias_lafferte_gavino",
+   "nombre": "Elías Lafferte Gaviño",
+   "nacimiento": "1886-12-19",
+   "fallecimiento": "1961-02-17",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Elías Lafferte Gaviño",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/El%C3%ADas_Lafferte_Gavi%C3%B1o",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Dirigente obrero y comunista; candidato presidencial en 1931 y 1932 y senador por Tarapacá y Antofagasta.",
+   "jugable": [
+    {
+     "gobierno": "gob_montero_1931",
+     "bando": "izquierda_obrera_1931m",
+     "tipo": "candidatura",
+     "cargo": "Candidato comunista (1931)"
+    },
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "comunistas_1937",
+     "tipo": "parlamento",
+     "cargo": "Senador por Tarapacá y Antofagasta"
+    }
+   ]
+  },
+  {
+   "id": "fig_marmaduke_grove_vallejo",
+   "nombre": "Marmaduke Grove Vallejo",
+   "nacimiento": "1878-07-06",
+   "fallecimiento": "1954-05-15",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Marmaduke Grove Vallejo",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Marmaduke_Grove_Vallejo",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Jefe de la Fuerza Aérea y cofundador del Partido Socialista; ministro de Defensa en la República Socialista, candidato en 1932 y senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_republica_socialista_1932",
+     "bando": "socialistas_1932j",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Defensa"
+    },
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "socialistas_1932",
+     "tipo": "candidatura",
+     "cargo": "Candidato socialista (1932)"
+    }
+   ],
+   "nota_fechas": "nacimiento: la BCN da 1878 en el texto y 1879 en la ficha"
+  },
+  {
+   "id": "fig_eugenio_matte_hurtado",
+   "nombre": "Eugenio Matte Hurtado",
+   "nacimiento": "1895-12-06",
+   "fallecimiento": "1934-01-11",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Eugenio Matte Hurtado",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Eugenio_Matte_Hurtado",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Cofundador del Partido Socialista; integró la junta de la República Socialista de 1932 y fue senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_republica_socialista_1932",
+     "bando": "socialistas_1932j",
+     "tipo": "otra",
+     "cargo": "Miembro de la Junta de Gobierno"
+    }
+   ]
+  },
+  {
+   "id": "fig_carlos_davila_espinoza",
+   "nombre": "Carlos Dávila Espinoza",
+   "nacimiento": "1887-09-15",
+   "fallecimiento": "1955-10-19",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Carlos Dávila",
+    "url": "https://es.wikipedia.org/wiki/Carlos_D%C3%A1vila",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ibañista, embajador en Estados Unidos; integró la junta de 1932 y luego fue secretario general de la OEA.",
+   "jugable": [
+    {
+     "gobierno": "gob_republica_socialista_1932",
+     "bando": "ibanistas_1932j",
+     "tipo": "otra",
+     "cargo": "Miembro de la Junta de Gobierno"
+    }
+   ]
+  },
+  {
+   "id": "fig_eugenio_gonzalez_rojas",
+   "nombre": "Eugenio González Rojas",
+   "nacimiento": "1903-01-23",
+   "fallecimiento": "1976-08-28",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Eugenio González Rojas",
+    "url": "https://es.wikipedia.org/wiki/Eugenio_Gonz%C3%A1lez_Rojas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Presidente de la FECh (1922) y cofundador del Partido Socialista; ministro de Educación en 1932, senador y rector de la Universidad de Chile.",
+   "jugable": [
+    {
+     "gobierno": "gob_davila_1932",
+     "bando": "socialistas_1932d",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Educación"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_bautista_rossetti_colombino",
+   "nombre": "Juan Bautista Rossetti Colombino",
+   "nacimiento": "1903-10-09",
+   "fallecimiento": "1976-10-23",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Bautista Rossetti",
+    "url": "https://es.wikipedia.org/wiki/Juan_Bautista_Rossetti",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fundador del Partido Radical Socialista; ministro del Trabajo en 1932, canciller y diputado.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "radical_socialista_1932",
+     "tipo": "parlamento",
+     "cargo": "Diputado radical socialista"
+    }
+   ]
+  },
+  {
+   "id": "fig_hector_rodriguez_de_la_sotta",
+   "nombre": "Héctor Rodríguez de la Sotta",
+   "nacimiento": "1887-06-20",
+   "fallecimiento": "1967-08-27",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Héctor Rodríguez de la Sotta",
+    "url": "https://es.wikipedia.org/wiki/H%C3%A9ctor_Rodr%C3%ADguez_de_la_Sotta",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conservador nacido en Osorno, presidente del partido; candidato presidencial en 1932 y senador.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "conservadores_1932",
+     "tipo": "candidatura",
+     "cargo": "Candidato conservador (1932)"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_aguirre_cerda",
+   "nombre": "Pedro Aguirre Cerda",
+   "nacimiento": "1879-02-06",
+   "fallecimiento": "1941-11-25",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Pedro Aguirre Cerda",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Aguirre_Cerda",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, diputado, senador y ministro; candidato del Frente Popular y presidente desde 1938.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "radicales_1932",
+     "tipo": "dirigente",
+     "cargo": "Líder radical del Frente Popular"
+    }
+   ]
+  },
+  {
+   "id": "fig_horacio_walker_larrain",
+   "nombre": "Horacio Walker Larraín",
+   "nacimiento": "1887-07-12",
+   "fallecimiento": "1974-07-17",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Horacio Walker",
+    "url": "https://es.wikipedia.org/wiki/Horacio_Walker",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conservador socialcristiano, senador por Santiago (1933-1949) y canciller en 1950.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "conservadores_1932",
+     "tipo": "parlamento",
+     "cargo": "Senador por Santiago"
+    }
+   ]
+  },
+  {
+   "id": "fig_alicia_canas_zanartu",
+   "nombre": "Alicia Cañas Zañartu",
+   "nacimiento": null,
+   "fallecimiento": "2002-03-27",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Alicia Cañas",
+    "url": "https://es.wikipedia.org/wiki/Alicia_Ca%C3%B1as",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Alcaldesa de Providencia en dos períodos (1935-1938 y 1941-1944).",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "otros_1932",
+     "tipo": "local",
+     "cargo": "Alcaldesa de Providencia"
+    }
+   ],
+   "nota_fechas": "nacimiento: 1900 o 1901"
+  },
+  {
+   "id": "fig_gustavo_ross_santa_maria",
+   "nombre": "Gustavo Ross Santa María",
+   "nacimiento": "1879-06-16",
+   "fallecimiento": "1961-04-05",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Gustavo Ross",
+    "url": "https://es.wikipedia.org/wiki/Gustavo_Ross",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, ministro de Hacienda de Alessandri (1932-1937); candidato de la derecha en 1938, perdió por estrecho margen.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_1932",
+     "bando": "liberales_1932",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    },
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "liberales_1937",
+     "tipo": "candidatura",
+     "cargo": "Candidato de la derecha (1938)"
+    }
+   ]
+  },
+  {
+   "id": "fig_oscar_schnake_vergara",
+   "nombre": "Óscar Schnake Vergara",
+   "nacimiento": "1899-06-11",
+   "fallecimiento": "1976-04-24",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Óscar Schnake Vergara",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/%C3%93scar_Schnake_Vergara",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fundador del Partido Socialista; senador y ministro de Fomento del Frente Popular.",
+   "jugable": [
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "socialistas_1937",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Fomento"
+    }
+   ]
+  },
+  {
+   "id": "fig_graciela_contreras_de_schnake",
+   "nombre": "Graciela Contreras de Schnake",
+   "nacimiento": null,
+   "fallecimiento": "1974",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Graciela Contreras",
+    "url": "https://es.wikipedia.org/wiki/Graciela_Contreras",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista desde 1933; alcaldesa de Santiago (1939-1940).",
+   "jugable": [
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "socialistas_1937",
+     "tipo": "local",
+     "cargo": "Alcaldesa de Santiago"
+    }
+   ],
+   "nota_fechas": "nacimiento: la fuente da 1891 y 1895"
+  },
+  {
+   "id": "fig_jeronimo_mendez_arancibia",
+   "nombre": "Jerónimo Méndez Arancibia",
+   "nacimiento": "1887-09-25",
+   "fallecimiento": "1959-06-14",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Jerónimo Méndez",
+    "url": "https://es.wikipedia.org/wiki/Jer%C3%B3nimo_M%C3%A9ndez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical de Coquimbo, alcalde de esa ciudad y senador; vicepresidente tras la muerte de Aguirre Cerda.",
+   "jugable": [
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "radicales_1937",
+     "tipo": "local",
+     "cargo": "Alcalde de Coquimbo y senador"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_antonio_rios_morales",
+   "nombre": "Juan Antonio Ríos Morales",
+   "nacimiento": "1888-11-10",
+   "fallecimiento": "1946-06-27",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Juan Antonio Ríos Morales",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Juan_Antonio_R%C3%ADos_Morales",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, diputado, senador y ministro del Interior; candidato en 1942 y presidente hasta 1946.",
+   "jugable": [
+    {
+     "gobierno": "gob_mendez_1941",
+     "bando": "radicales_1941",
+     "tipo": "candidatura",
+     "cargo": "Candidato radical (1942)"
+    }
+   ]
+  },
+  {
+   "id": "fig_carlos_ibanez_del_campo",
+   "nombre": "Carlos Ibáñez del Campo",
+   "nacimiento": "1877-11-03",
+   "fallecimiento": "1960-04-28",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Carlos Ibáñez del Campo",
+    "url": "https://es.wikipedia.org/wiki/Carlos_Ib%C3%A1%C3%B1ez_del_Campo",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Militar que gobernó de 1927 a 1931; en 1942 volvió como candidato con apoyo liberal y conservador y perdió. Ganó en 1952.",
+   "jugable": [
+    {
+     "gobierno": "gob_rios_1942",
+     "bando": "liberales_1941",
+     "tipo": "candidatura",
+     "cargo": "Candidato de la derecha (1942)"
+    }
+   ]
+  },
+  {
+   "id": "fig_alfredo_duhalde_vasquez",
+   "nombre": "Alfredo Duhalde Vásquez",
+   "nacimiento": "1898-06-30",
+   "fallecimiento": "1985-04-10",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Alfredo Duhalde",
+    "url": "https://es.wikipedia.org/wiki/Alfredo_Duhalde",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical de Río Bueno, diputado, ministro de Defensa y del Interior; vicepresidente en 1946.",
+   "jugable": [
+    {
+     "gobierno": "gob_rios_1942",
+     "bando": "radicales_1941",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Defensa"
+    }
+   ]
+  },
+  {
+   "id": "fig_eduardo_frei_montalva",
+   "nombre": "Eduardo Frei Montalva",
+   "nacimiento": "1911-01-16",
+   "fallecimiento": "1982-01-22",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Eduardo Frei Montalva",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Eduardo_Frei_Montalva",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fundador de la Falange y de la Democracia Cristiana; ministro, senador, candidato en 1958 y presidente de 1964 a 1970. Fue figura de la oposición a la dictadura hasta su muerte en 1982.",
+   "jugable": [
+    {
+     "gobierno": "gob_rios_1942",
+     "bando": "falange_1941",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Obras Públicas (1945)"
+    },
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "socialcristianos_1953",
+     "tipo": "parlamento",
+     "cargo": "Senador falangista"
+    },
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "pdc_1961",
+     "tipo": "candidatura",
+     "cargo": "Candidato democratacristiano (1958)"
+    },
+    {
+     "gobierno": "gob_reformas_1975",
+     "bando": "oposicion_dc_1975",
+     "tipo": "dirigente",
+     "cargo": "Expresidente y opositor"
+    }
+   ]
+  },
+  {
+   "id": "fig_gabriel_gonzalez_videla",
+   "nombre": "Gabriel González Videla",
+   "nacimiento": "1898-11-22",
+   "fallecimiento": "1980-08-22",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Gabriel González Videla",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Gabriel_Gonz%C3%A1lez_Videla",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical de La Serena, diputado y presidente de la Cámara; candidato en 1946 y presidente hasta 1952.",
+   "jugable": [
+    {
+     "gobierno": "gob_duhalde_1946",
+     "bando": "radicales_1945",
+     "tipo": "candidatura",
+     "cargo": "Candidato radical (1946)"
+    }
+   ]
+  },
+  {
+   "id": "fig_eduardo_cruz_coke_lassabe",
+   "nombre": "Eduardo Cruz Coke Lassabe",
+   "nacimiento": "1899-04-22",
+   "fallecimiento": "1974-03-18",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Eduardo Cruz Coke Lassabe",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Eduardo_Cruz_Coke_Lassabe",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Médico y conservador socialcristiano; ministro de Salubridad y senador por Santiago, candidato presidencial en 1946.",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "conservadores_1945",
+     "tipo": "candidatura",
+     "cargo": "Candidato conservador (1946)"
+    }
+   ]
+  },
+  {
+   "id": "fig_fernando_alessandri_rodriguez",
+   "nombre": "Fernando Alessandri Rodríguez",
+   "nacimiento": "1897-05-21",
+   "fallecimiento": "1982-03-27",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Fernando Alessandri Rodríguez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Fernando_Alessandri_Rodr%C3%ADguez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, senador de 1933 a 1969 y presidente del Senado; candidato presidencial en 1946.",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "liberales_1945",
+     "tipo": "candidatura",
+     "cargo": "Candidato liberal (1946)"
+    }
+   ]
+  },
+  {
+   "id": "fig_jorge_alessandri_rodriguez",
+   "nombre": "Jorge Alessandri Rodríguez",
+   "nacimiento": "1896-05-19",
+   "fallecimiento": "1986-08-31",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Jorge Alessandri Rodríguez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jorge_Alessandri_Rodr%C3%ADguez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Ingeniero independiente apoyado por la derecha: ministro de Hacienda (1947-1950), presidente de 1958 a 1964 y candidato otra vez en 1970.",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "liberales_1945",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    },
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pn_1970",
+     "tipo": "candidatura",
+     "cargo": "Candidato de la derecha (1970)"
+    }
+   ]
+  },
+  {
+   "id": "fig_bernardo_leighton_guzman",
+   "nombre": "Bernardo Leighton Guzmán",
+   "nacimiento": "1909-08-16",
+   "fallecimiento": "1995-01-26",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Bernardo Leighton Guzmán",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Leighton_Guzm%C3%A1n",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fundador de la Falange y de la Democracia Cristiana; ministro de Trabajo, Educación e Interior, y diputado.",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "falange_1945",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Educación"
+    },
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "ministerio",
+     "cargo": "Ministro del Interior"
+    }
+   ]
+  },
+  {
+   "id": "fig_ines_leonor_enriquez_frodden",
+   "nombre": "Inés Leonor Enríquez Frödden",
+   "nacimiento": "1913-11-11",
+   "fallecimiento": "1998-08-15",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Inés Leonor Enríquez Frödden",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/In%C3%A9s_Leonor_Enr%C3%ADquez_Fr%C3%B6dden",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Abogada radical de Concepción: primera intendenta (1950) y primera diputada del país (1951).",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "radicales_1945",
+     "tipo": "parlamento",
+     "cargo": "Intendenta de Concepción y diputada"
+    }
+   ]
+  },
+  {
+   "id": "fig_adriana_olguin_buche",
+   "nombre": "Adriana Olguín Büche",
+   "nacimiento": "1911-11-18",
+   "fallecimiento": "2015-12-24",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Adriana Olguín",
+    "url": "https://es.wikipedia.org/wiki/Adriana_Olgu%C3%ADn",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Cercana al radicalismo sin militar en él; primera mujer ministra de Estado en Chile (Justicia, 1952).",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "radicales_1945",
+     "tipo": "ministerio",
+     "cargo": "Ministra de Justicia"
+    }
+   ]
+  },
+  {
+   "id": "fig_raul_rettig_guissen",
+   "nombre": "Raúl Rettig Guissen",
+   "nacimiento": "1909-05-26",
+   "fallecimiento": "2000-04-30",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Raúl Rettig",
+    "url": "https://es.wikipedia.org/wiki/Ra%C3%BAl_Rettig",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, presidente del partido y senador (1949-1957); en 1990 presidió la Comisión Nacional de Verdad y Reconciliación.",
+   "jugable": [
+    {
+     "gobierno": "gob_gonzalez_videla_1946",
+     "bando": "radicales_1945",
+     "tipo": "parlamento",
+     "cargo": "Senador radical"
+    }
+   ]
+  },
+  {
+   "id": "fig_salvador_allende_gossens",
+   "nombre": "Salvador Allende Gossens",
+   "nacimiento": "1908-06-26",
+   "fallecimiento": "1973-09-11",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Salvador Allende Gossens",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Salvador_Allende_Gossens",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Médico socialista: diputado, ministro de Salubridad, senador y presidente del Senado; candidato en 1952, 1958 y 1964, presidente desde 1970. Murió el 11 de septiembre de 1973, el día del golpe de Estado.",
+   "jugable": [
+    {
+     "gobierno": "gob_aguirre_cerda_1938",
+     "bando": "socialistas_1937",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Salubridad"
+    },
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "socialistas_1953",
+     "tipo": "candidatura",
+     "cargo": "Candidato del Frente del Pueblo (1952)"
+    },
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "socialistas_1961",
+     "tipo": "candidatura",
+     "cargo": "Candidato del FRAP (1958)"
+    },
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "socialistas_1965",
+     "tipo": "candidatura",
+     "cargo": "Candidato del FRAP (1964)"
+    }
+   ]
+  },
+  {
+   "id": "fig_arturo_matte_larrain",
+   "nombre": "Arturo Matte Larraín",
+   "nacimiento": "1893-06-05",
+   "fallecimiento": "1980-04-09",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Arturo Matte Larraín",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Arturo_Matte_Larra%C3%ADn",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Liberal, alcalde de Buin, ministro de Hacienda y senador; candidato de liberales y conservadores en 1952.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "liberales_1953",
+     "tipo": "candidatura",
+     "cargo": "Candidato liberal (1952)"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_enrique_alfonso_barrios",
+   "nombre": "Pedro Enrique Alfonso Barrios",
+   "nacimiento": "1903-03-25",
+   "fallecimiento": "1977-09-10",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Pedro Enrique Alfonso Barrios",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Enrique_Alfonso_Barrios",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical de Ovalle, presidente del partido y ministro del Interior; candidato presidencial en 1952.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "radicales_1953",
+     "tipo": "candidatura",
+     "cargo": "Candidato radical (1952)"
+    }
+   ]
+  },
+  {
+   "id": "fig_maria_de_la_cruz_toledo",
+   "nombre": "María de la Cruz Toledo",
+   "nacimiento": "1912-09-18",
+   "fallecimiento": "1995-09-01",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: María de la Cruz Toledo",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Mar%C3%ADa_De_la_Cruz_Toledo",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Fundadora del Partido Femenino y primera senadora (1953); perdió el escaño ese mismo año.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "ibanistas_menores_1953",
+     "tipo": "parlamento",
+     "cargo": "Senadora por Santiago"
+    }
+   ]
+  },
+  {
+   "id": "fig_maria_teresa_del_canto_molina",
+   "nombre": "María Teresa del Canto Molina",
+   "nacimiento": "1898-01-18",
+   "fallecimiento": "1987",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "María Teresa del Canto",
+    "url": "https://es.wikipedia.org/wiki/Mar%C3%ADa_Teresa_del_Canto",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Del Partido Femenino; ministra de Educación (1952-1953) y alcaldesa de Santiago (1953-1957).",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "ibanistas_menores_1953",
+     "tipo": "ministerio",
+     "cargo": "Ministra de Educación"
+    }
+   ]
+  },
+  {
+   "id": "fig_venancio_conoepan_huenchual",
+   "nombre": "Venancio Coñoepán Huenchual",
+   "nacimiento": "1905-12-25",
+   "fallecimiento": "1968-04-30",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Venancio Coñoepán Huenchual",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Venancio_Co%C3%B1oep%C3%A1n_Huenchual",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Mapuche, diputado y ministro de Tierras y Colonización (1952-1953).",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "otros_1953",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Tierras y Colonización"
+    }
+   ]
+  },
+  {
+   "id": "fig_rafael_tarud_siwady",
+   "nombre": "Rafael Tarud Siwady",
+   "nacimiento": "1918-04-30",
+   "fallecimiento": "2009-05-02",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Rafael Tarud",
+    "url": "https://es.wikipedia.org/wiki/Rafael_Tarud",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Agrario laborista, ministro de Economía de Ibáñez y senador (1957-1973); después fundador del PPD.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "agrario_laborista_1953",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Economía"
+    }
+   ]
+  },
+  {
+   "id": "fig_raul_ampuero_diaz",
+   "nombre": "Raúl Ampuero Díaz",
+   "nacimiento": "1917-12-19",
+   "fallecimiento": "1996-07-11",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Raúl Ampuero",
+    "url": "https://es.wikipedia.org/wiki/Ra%C3%BAl_Ampuero",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Secretario general socialista en varios períodos y senador por Tarapacá y Antofagasta (1953-1969).",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "socialista_popular_1953",
+     "tipo": "dirigente",
+     "cargo": "Secretario general socialista popular"
+    }
+   ]
+  },
+  {
+   "id": "fig_baltazar_castro_palma",
+   "nombre": "Baltazar Castro Palma",
+   "nacimiento": "1919-07-29",
+   "fallecimiento": "1989-01-10",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Baltazar Castro",
+    "url": "https://es.wikipedia.org/wiki/Baltazar_Castro",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista popular, diputado y presidente de la Cámara; senador por O'Higgins y Colchagua.",
+   "jugable": [
+    {
+     "gobierno": "gob_ibanez_1952",
+     "bando": "socialista_popular_1953",
+     "tipo": "parlamento",
+     "cargo": "Presidente de la Cámara de Diputados"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_bossay_leiva",
+   "nombre": "Luis Bossay Leiva",
+   "nacimiento": "1912-12-03",
+   "fallecimiento": "1986-08-07",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Luis Bossay Leiva",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Luis_Bossay_Leiva",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical de Valparaíso, ministro del Trabajo y senador por dos décadas; candidato presidencial en 1958.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "radicales_1961",
+     "tipo": "candidatura",
+     "cargo": "Candidato radical (1958)"
+    }
+   ]
+  },
+  {
+   "id": "fig_antonio_zamorano_herrera",
+   "nombre": "Antonio Zamorano Herrera",
+   "nacimiento": "1908-09-30",
+   "fallecimiento": "1995-09-13",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Antonio Zamorano",
+    "url": "https://es.wikipedia.org/wiki/Antonio_Zamorano",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Exsacerdote, regidor de Zapallar y diputado; candidato independiente en 1958.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "otros_1961",
+     "tipo": "candidatura",
+     "cargo": "Candidato independiente (1958)"
+    }
+   ]
+  },
+  {
+   "id": "fig_julio_duran_neumann",
+   "nombre": "Julio Durán Neumann",
+   "nacimiento": "1918-03-20",
+   "fallecimiento": "1990-09-27",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Julio Durán Neumann",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Julio_Dur%C3%A1n_Neumann",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, presidente de la Cámara y senador; candidato del Frente Democrático en 1964.",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "radicales_1965",
+     "tipo": "candidatura",
+     "cargo": "Candidato radical (1964)"
+    },
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "dr_1970",
+     "tipo": "dirigente",
+     "cargo": "Senador y jefe de Democracia Radical"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_corvalan_lepe",
+   "nombre": "Luis Corvalán Lepe",
+   "nacimiento": "1916-09-14",
+   "fallecimiento": "2010-07-21",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Luis Corvalán Lepe",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Luis_Corval%C3%A1n_Lepe",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Secretario general del Partido Comunista (1958-1989); senador de 1961 a 1973.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "comunistas_1961",
+     "tipo": "dirigente",
+     "cargo": "Secretario general del PC"
+    },
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "parlamento",
+     "cargo": "Senador y secretario general del PC"
+    }
+   ]
+  },
+  {
+   "id": "fig_julieta_campusano_chavez",
+   "nombre": "Julieta Campusano Chávez",
+   "nacimiento": "1918-05-31",
+   "fallecimiento": "1991-06-11",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Julieta Campusano Chávez",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Julieta_Campusano_Ch%C3%A1vez",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Dirigente comunista de Coquimbo, regidora de Santiago, diputada y senadora (1965-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "comunistas_1961",
+     "tipo": "parlamento",
+     "cargo": "Diputada comunista"
+    }
+   ]
+  },
+  {
+   "id": "fig_aniceto_rodriguez_arenas",
+   "nombre": "Aniceto Rodríguez Arenas",
+   "nacimiento": "1917-02-16",
+   "fallecimiento": "1995-05-27",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Aniceto Rodríguez",
+    "url": "https://es.wikipedia.org/wiki/Aniceto_Rodr%C3%ADguez",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista de Taltal, diputado y senador (1953-1973); secretario general del partido.",
+   "jugable": [
+    {
+     "gobierno": "gob_alessandri_rodriguez_1958",
+     "bando": "socialistas_1961",
+     "tipo": "parlamento",
+     "cargo": "Senador socialista"
+    }
+   ]
+  },
+  {
+   "id": "fig_alberto_baltra_cortes",
+   "nombre": "Alberto Baltra Cortés",
+   "nacimiento": "1912-01-06",
+   "fallecimiento": "1981-09-07",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Alberto Baltra Cortés",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Alberto_Baltra_Cort%C3%A9s",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, ministro de Economía (1947-1950) y senador (1968-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "radicales_1965",
+     "tipo": "dirigente",
+     "cargo": "Dirigente radical"
+    }
+   ]
+  },
+  {
+   "id": "fig_radomiro_tomic_romero",
+   "nombre": "Radomiro Tomic Romero",
+   "nacimiento": "1914-05-07",
+   "fallecimiento": "1992-01-03",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Radomiro Tomic Romero",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Radomiro_Tomic_Romero",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Falangista de Calama, diputado, senador y embajador en Estados Unidos; candidato democratacristiano en 1970.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pdc_1970",
+     "tipo": "candidatura",
+     "cargo": "Candidato democratacristiano (1970)"
+    }
+   ]
+  },
+  {
+   "id": "fig_gabriel_valdes_subercaseaux",
+   "nombre": "Gabriel Valdés Subercaseaux",
+   "nacimiento": "1919-07-03",
+   "fallecimiento": "2011-09-07",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Gabriel Valdés Subercaseaux",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Gabriel_Vald%C3%A9s_Subercaseaux",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Canciller de Frei Montalva, presidente de la Democracia Cristiana en dictadura y presidente del Senado (1990-1996).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    },
+    {
+     "gobierno": "gob_crisis_1981",
+     "bando": "oposicion_dc_1981",
+     "tipo": "dirigente",
+     "cargo": "Presidente del PDC"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "pdc_aylwin",
+     "tipo": "parlamento",
+     "cargo": "Presidente del Senado"
+    }
+   ]
+  },
+  {
+   "id": "fig_edmundo_perez_zujovic",
+   "nombre": "Edmundo Pérez Zujovic",
+   "nacimiento": "1912-05-11",
+   "fallecimiento": "1971-06-08",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Edmundo Pérez Zujovic",
+    "url": "https://es.wikipedia.org/wiki/Edmundo_P%C3%A9rez_Zujovic",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, ministro de Obras Públicas y del Interior de Frei; asesinado en 1971.",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Obras Públicas"
+    }
+   ]
+  },
+  {
+   "id": "fig_jaime_castillo_velasco",
+   "nombre": "Jaime Castillo Velasco",
+   "nacimiento": "1914-03-14",
+   "fallecimiento": "2003-10-29",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Jaime Castillo Velasco",
+    "url": "https://es.wikipedia.org/wiki/Jaime_Castillo_Velasco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, ministro de Tierras y Colonización y de Justicia (1965-1969).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Justicia"
+    }
+   ]
+  },
+  {
+   "id": "fig_fernando_castillo_velasco",
+   "nombre": "Fernando Castillo Velasco",
+   "nacimiento": "1918-08-15",
+   "fallecimiento": "2013-07-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Fernando Castillo Velasco",
+    "url": "https://es.wikipedia.org/wiki/Fernando_Castillo_Velasco",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, alcalde de La Reina y rector de la Universidad Católica (1967-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "local",
+     "cargo": "Alcalde de La Reina"
+    },
+    {
+     "gobierno": "gob_presidencia_1994",
+     "bando": "pdc_1994",
+     "tipo": "local",
+     "cargo": "Alcalde de La Reina"
+    }
+   ]
+  },
+  {
+   "id": "fig_rafael_moreno_rojas",
+   "nombre": "Rafael Moreno Rojas",
+   "nacimiento": "1936-08-14",
+   "fallecimiento": "2021-06-30",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Rafael Moreno Rojas",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Rafael_Moreno_Rojas",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, vicepresidente de la CORA durante la reforma agraria; senador en 1973 y de 1998 a 2006.",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "pdc_1965",
+     "tipo": "otra",
+     "cargo": "Vicepresidente de la CORA"
+    },
+    {
+     "gobierno": "gob_presidencia_2000",
+     "bando": "pdc_2000",
+     "tipo": "parlamento",
+     "cargo": "Senador"
+    }
+   ]
+  },
+  {
+   "id": "fig_rafael_agustin_gumucio_vives",
+   "nombre": "Rafael Agustín Gumucio Vives",
+   "nacimiento": "1909-02-22",
+   "fallecimiento": "1996-06-28",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Rafael Agustín Gumucio Vives",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Rafael_Agust%C3%ADn_Gumucio_Vives",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Presidente de la Falange y de la DC; en 1969 pasó al MAPU y luego a la Izquierda Cristiana. Diputado y senador (1965-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "mapu_1969",
+     "tipo": "parlamento",
+     "cargo": "Senador y fundador del MAPU"
+    },
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ic_1971",
+     "tipo": "parlamento",
+     "cargo": "Senador de la Izquierda Cristiana"
+    }
+   ]
+  },
+  {
+   "id": "fig_sergio_onofre_jarpa_reyes",
+   "nombre": "Sergio Onofre Jarpa Reyes",
+   "nacimiento": "1921-03-08",
+   "fallecimiento": "2020-04-19",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Sergio Onofre Jarpa Reyes",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Sergio_Onofre_Jarpa_Reyes",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Presidente del Partido Nacional (1968-1973) y de Renovación Nacional; ministro del Interior de la dictadura (1983-1985) y senador (1990-1994).",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "derecha_1965",
+     "tipo": "dirigente",
+     "cargo": "Dirigente nacionalista"
+    },
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pn_1970",
+     "tipo": "dirigente",
+     "cargo": "Presidente del Partido Nacional"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "rn_aylwin",
+     "tipo": "parlamento",
+     "cargo": "Senador de Renovación Nacional"
+    }
+   ]
+  },
+  {
+   "id": "fig_francisco_bulnes_sanfuentes",
+   "nombre": "Francisco Bulnes Sanfuentes",
+   "nacimiento": "1917-08-08",
+   "fallecimiento": "1999-10-28",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Francisco Bulnes Sanfuentes",
+    "url": "https://es.wikipedia.org/wiki/Francisco_Bulnes_Sanfuentes",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Conservador y luego nacional; diputado y senador (1953-1973), cofundador de Renovación Nacional.",
+   "jugable": [
+    {
+     "gobierno": "gob_frei_1964",
+     "bando": "derecha_1965",
+     "tipo": "parlamento",
+     "cargo": "Senador conservador"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_ibanez_ojeda",
+   "nombre": "Pedro Ibáñez Ojeda",
+   "nacimiento": "1913-10-27",
+   "fallecimiento": "1999-06-29",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Pedro Ibáñez Ojeda",
+    "url": "https://es.wikipedia.org/wiki/Pedro_Ib%C3%A1%C3%B1ez_Ojeda",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Académico de Valparaíso; senador del Partido Nacional (1969-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pn_1970",
+     "tipo": "parlamento",
+     "cargo": "Senador nacional"
+    }
+   ]
+  },
+  {
+   "id": "fig_renan_fuentealba_moena",
+   "nombre": "Renán Fuentealba Moena",
+   "nacimiento": "1917-04-19",
+   "fallecimiento": "2021-10-01",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Renán Fuentealba Moena",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Ren%C3%A1n_Fuentealba_Moena",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Nacido en Talcahuano, siete veces presidente de la DC; diputado, senador e intendente de Coquimbo desde 1990.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pdc_1970",
+     "tipo": "dirigente",
+     "cargo": "Presidente del PDC y senador"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "pdc_aylwin",
+     "tipo": "local",
+     "cargo": "Intendente de la Región de Coquimbo"
+    }
+   ]
+  },
+  {
+   "id": "fig_patricio_aylwin_azocar",
+   "nombre": "Patricio Aylwin Azócar",
+   "nacimiento": "1918-11-26",
+   "fallecimiento": "2016-04-19",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Patricio Aylwin Azócar",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Patricio_Aylwin_Az%C3%B3car",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, senador y presidente del Senado (1971-1972); vocero del No en 1988 y presidente de 1990 a 1994.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pdc_1970",
+     "tipo": "parlamento",
+     "cargo": "Presidente del Senado"
+    },
+    {
+     "gobierno": "gob_plebiscito_1988",
+     "bando": "no_pdc_1988",
+     "tipo": "dirigente",
+     "cargo": "Vocero de la Concertación por el No"
+    }
+   ]
+  },
+  {
+   "id": "fig_andres_aylwin_azocar",
+   "nombre": "Andrés Aylwin Azócar",
+   "nacimiento": "1925-06-20",
+   "fallecimiento": "2018-08-20",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Andrés Aylwin",
+    "url": "https://es.wikipedia.org/wiki/Andr%C3%A9s_Aylwin",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, diputado en 1965-1973 y de nuevo en 1990-1998.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pdc_1970",
+     "tipo": "parlamento",
+     "cargo": "Diputado democratacristiano"
+    },
+    {
+     "gobierno": "gob_presidencia_1994",
+     "bando": "pdc_1994",
+     "tipo": "parlamento",
+     "cargo": "Diputado democratacristiano"
+    }
+   ]
+  },
+  {
+   "id": "fig_carlos_altamirano_orrego",
+   "nombre": "Carlos Altamirano Orrego",
+   "nacimiento": "1922-12-18",
+   "fallecimiento": "2019-05-19",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Carlos Altamirano Orrego",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Carlos_Altamirano_Orrego",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado y senador socialista; secretario general del PS (1971-1979).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "dirigente",
+     "cargo": "Secretario general del PS"
+    }
+   ]
+  },
+  {
+   "id": "fig_clodomiro_almeyda_medina",
+   "nombre": "Clodomiro Almeyda Medina",
+   "nacimiento": "1923-02-11",
+   "fallecimiento": "1997-08-25",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Clodomiro Almeyda Medina",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Clodomiro_Almeyda_Medina",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista, canciller de Allende (1970-1973); lideró el PS-Almeyda y presidió el partido en 1989-1990.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    },
+    {
+     "gobierno": "gob_plebiscito_1988",
+     "bando": "no_ps_almeyda_1988",
+     "tipo": "dirigente",
+     "cargo": "Líder del PS-Almeyda"
+    }
+   ]
+  },
+  {
+   "id": "fig_orlando_letelier_del_solar",
+   "nombre": "Orlando Letelier del Solar",
+   "nacimiento": "1932-04-13",
+   "fallecimiento": "1976-09-21",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Orlando Letelier",
+    "url": "https://es.wikipedia.org/wiki/Orlando_Letelier",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista, embajador en Estados Unidos y ministro en 1973; asesinado en Washington en 1976.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "ministerio",
+     "cargo": "Embajador en Estados Unidos"
+    }
+   ]
+  },
+  {
+   "id": "fig_pedro_vuskovic_bravo",
+   "nombre": "Pedro Vuskovic Bravo",
+   "nacimiento": "1924-02-25",
+   "fallecimiento": "1993-05-10",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Pedro Vuskovic",
+    "url": "https://es.wikipedia.org/wiki/Pedro_Vuskovic",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista, ministro de Economía de Allende (1970-1972) y luego vicepresidente de la Corfo.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Economía"
+    }
+   ]
+  },
+  {
+   "id": "fig_laura_allende_gossens",
+   "nombre": "Laura Allende Gossens",
+   "nacimiento": "1911-09-03",
+   "fallecimiento": "1981-05-23",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Laura Allende Gossens",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Laura_Allende_Gossens",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputada socialista por Santiago (1965-1973); murió en el exilio en La Habana en 1981.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "parlamento",
+     "cargo": "Diputada socialista"
+    }
+   ]
+  },
+  {
+   "id": "fig_carmen_lazo_carrera",
+   "nombre": "Carmen Lazo Carrera",
+   "nacimiento": "1920-09-19",
+   "fallecimiento": "2008-08-18",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Carmen Lazo",
+    "url": "https://es.wikipedia.org/wiki/Carmen_Lazo",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Socialista nacida en Chuquicamata, primera regidora de Santiago (1944) y diputada (1965-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "ps_1970",
+     "tipo": "parlamento",
+     "cargo": "Diputada socialista"
+    }
+   ]
+  },
+  {
+   "id": "fig_volodia_teitelboim_volosky",
+   "nombre": "Volodia Teitelboim Volosky",
+   "nacimiento": "1916-03-30",
+   "fallecimiento": "2008-01-31",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Volodia Teitelboim Volosky",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Volodia_Teitelboim_Volosky",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Comunista, diputado y senador (1965-1973); secretario general del PC (1989-1994).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "parlamento",
+     "cargo": "Senador comunista"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "izq_aylwin",
+     "tipo": "dirigente",
+     "cargo": "Secretario general del PC"
+    }
+   ]
+  },
+  {
+   "id": "fig_orlando_millas_correa",
+   "nombre": "Orlando Millas Correa",
+   "nacimiento": "1918-12-14",
+   "fallecimiento": "1991-12-26",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Orlando Millas",
+    "url": "https://es.wikipedia.org/wiki/Orlando_Millas",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Comunista, diputado (1961-1973) y ministro de Hacienda de Allende (1972-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Hacienda"
+    }
+   ]
+  },
+  {
+   "id": "fig_luis_figueroa_mazuela",
+   "nombre": "Luis Figueroa Mazuela",
+   "nacimiento": "1922-06-22",
+   "fallecimiento": "1976-09-07",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Luis Figueroa Mazuela",
+    "url": "https://es.wikipedia.org/wiki/Luis_Figueroa_Mazuela",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Dirigente sindical comunista, presidente de la CUT (1965-1973), diputado y ministro del Trabajo (1972-1973).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "ministerio",
+     "cargo": "Presidente de la CUT"
+    }
+   ]
+  },
+  {
+   "id": "fig_maria_maluenda_campos",
+   "nombre": "María Maluenda Campos",
+   "nacimiento": "1920-03-06",
+   "fallecimiento": "2011-08-29",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "María Maluenda",
+    "url": "https://es.wikipedia.org/wiki/Mar%C3%ADa_Maluenda",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Comunista, diputada (1965-1969) y, ya en el PPD, otra vez diputada (1990-1994).",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "otra",
+     "cargo": "Exdiputada comunista"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "ppd_aylwin",
+     "tipo": "parlamento",
+     "cargo": "Diputada del PPD"
+    }
+   ]
+  },
+  {
+   "id": "fig_gladys_del_carmen_marin_millie",
+   "nombre": "Gladys del Carmen Marín Millie",
+   "nacimiento": "1937-07-18",
+   "fallecimiento": "2005-03-06",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Gladys del Carmen Marín Millie",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Gladys_del_Carmen_Mar%C3%ADn_Millie",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Comunista, diputada desde los 27 años (1965-1973), secretaria general y presidenta del PC, y candidata presidencial en 1999.",
+   "jugable": [
+    {
+     "gobierno": "gob_allende_1970",
+     "bando": "pc_1970",
+     "tipo": "parlamento",
+     "cargo": "Diputada comunista"
+    },
+    {
+     "gobierno": "gob_apertura_1985",
+     "bando": "izquierda_1985",
+     "tipo": "dirigente",
+     "cargo": "Dirigente del Partido Comunista"
+    },
+    {
+     "gobierno": "gob_presidencia_2000",
+     "bando": "otr_2000",
+     "tipo": "candidatura",
+     "cargo": "Candidata comunista (1999)"
+    }
+   ]
+  },
+  {
+   "id": "fig_jaime_guzman_errazuriz",
+   "nombre": "Jaime Guzmán Errázuriz",
+   "nacimiento": "1946-06-28",
+   "fallecimiento": "1991-04-01",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Jaime Guzmán Errázuriz",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jaime_Guzm%C3%A1n_Err%C3%A1zuriz",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Gremialista y fundador de la UDI; integró la Comisión Ortúzar (1973-1978). Senador desde 1990, fue asesinado en 1991.",
+   "jugable": [
+    {
+     "gobierno": "gob_crisis_1981",
+     "bando": "gremialistas_1981",
+     "tipo": "dirigente",
+     "cargo": "Líder gremialista"
+    },
+    {
+     "gobierno": "gob_plebiscito_1988",
+     "bando": "si_udi_1988",
+     "tipo": "dirigente",
+     "cargo": "Presidente de la UDI"
+    },
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "udi_aylwin",
+     "tipo": "parlamento",
+     "cargo": "Senador por Santiago Poniente"
+    }
+   ]
+  },
+  {
+   "id": "fig_manuel_bustos_huerta",
+   "nombre": "Manuel Bustos Huerta",
+   "nacimiento": "1943-12-03",
+   "fallecimiento": "1999-09-27",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Manuel Bustos Huerta",
+    "url": "https://es.wikipedia.org/wiki/Manuel_Bustos_Huerta",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Dirigente sindical democratacristiano, primer presidente de la CUT (1988-1996) y diputado (1998-1999).",
+   "jugable": [
+    {
+     "gobierno": "gob_apertura_1985",
+     "bando": "sindical_1985",
+     "tipo": "dirigente",
+     "cargo": "Dirigente sindical"
+    },
+    {
+     "gobierno": "gob_presidencia_1994",
+     "bando": "pdc_1994",
+     "tipo": "dirigente",
+     "cargo": "Presidente de la CUT"
+    }
+   ]
+  },
+  {
+   "id": "fig_edgardo_boeninger_kausel",
+   "nombre": "Edgardo Boeninger Kausel",
+   "nacimiento": "1925-08-23",
+   "fallecimiento": "2009-09-13",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Edgardo Boeninger Kausel",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Edgardo_Boeninger_Kausel",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Democratacristiano, director de Presupuestos, rector de la Universidad de Chile (1970-1973) y ministro Secretario General de la Presidencia (1990-1994); senador institucional (1998-2006).",
+   "jugable": [
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "pdc_aylwin",
+     "tipo": "ministerio",
+     "cargo": "Ministro Secretario General de la Presidencia"
+    },
+    {
+     "gobierno": "gob_presidencia_2000",
+     "bando": "pdc_2000",
+     "tipo": "parlamento",
+     "cargo": "Senador institucional"
+    }
+   ]
+  },
+  {
+   "id": "fig_enrique_silva_cimma",
+   "nombre": "Enrique Silva Cimma",
+   "nacimiento": "1918-11-11",
+   "fallecimiento": "2012-07-14",
+   "fuente": {
+    "institucion": "Biblioteca del Congreso Nacional de Chile",
+    "titulo": "Reseñas biográficas parlamentarias: Enrique Silva Cimma",
+    "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Enrique_Silva_Cimma",
+    "tipo": "primaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Radical, contralor general (1958-1964) y canciller (1990-1994); senador institucional (1998-2006).",
+   "jugable": [
+    {
+     "gobierno": "gob_aylwin_1990",
+     "bando": "pr_aylwin",
+     "tipo": "ministerio",
+     "cargo": "Ministro de Relaciones Exteriores"
+    },
+    {
+     "gobierno": "gob_presidencia_2000",
+     "bando": "pr_2000",
+     "tipo": "parlamento",
+     "cargo": "Senador institucional"
+    }
+   ]
+  },
+  {
+   "id": "fig_juan_bustos_ramirez",
+   "nombre": "Juan Bustos Ramírez",
+   "nacimiento": "1935-12-08",
+   "fallecimiento": "2008-08-07",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Juan Bustos",
+    "url": "https://es.wikipedia.org/wiki/Juan_Bustos",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Penalista socialista, diputado (1998-2008) y presidente de la Cámara en 2008.",
+   "jugable": [
+    {
+     "gobierno": "gob_presidencia_2006",
+     "bando": "ps_2006",
+     "tipo": "parlamento",
+     "cargo": "Diputado y presidente de la Cámara"
+    }
+   ]
+  },
+  {
+   "id": "fig_antonio_horvath_kiss",
+   "nombre": "Antonio Horvath Kiss",
+   "nacimiento": "1950-01-03",
+   "fallecimiento": "2018-05-23",
+   "fuente": {
+    "institucion": "Wikipedia en español",
+    "titulo": "Antonio Horvath",
+    "url": "https://es.wikipedia.org/wiki/Antonio_Horvath",
+    "tipo": "secundaria",
+    "consultado": "2026-12-22"
+   },
+   "resena": "Diputado por Aysén (1990-1994) y senador por Aysén (1994-2018); de Renovación Nacional y luego regionalista.",
+   "jugable": [
+    {
+     "gobierno": "gob_presidencia_2010",
+     "bando": "rn_2010",
+     "tipo": "parlamento",
+     "cargo": "Senador por Aysén"
+    },
+    {
+     "gobierno": "gob_presidencia_2014",
+     "bando": "otr_2014",
+     "tipo": "parlamento",
+     "cargo": "Senador regionalista por Aysén"
+    }
+   ]
+  }
+ ]
+}
