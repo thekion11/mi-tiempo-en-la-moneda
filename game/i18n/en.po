@@ -11328,3 +11328,7 @@ msgstr "%s: %s."
 #: game/componentes/seccion_veto.gd
 msgid "Tu bancada y tu coalición tienen más de un tercio en las dos Cámaras: a la oposición sola no le alcanza para insistir."
 msgstr "Your caucus and coalition hold more than a third of both chambers: the opposition alone cannot insist."
+
+#: game/componentes/seccion_habilidades.gd
+msgid "Bloqueada · %s"
+msgstr "Locked · %s"
