@@ -210,8 +210,11 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		var caja := VBoxContainer.new()
 		caja.add_theme_constant_override("separation", 0)
 		caja.add_child(Tema.etiqueta(String(f[0]).to_upper(), 10, Tema.ORO, false, 700))
-		caja.add_child(Tema.etiqueta(String(f[1]), 13, Tema.TEXTO))
+		var valor := Tema.etiqueta(String(f[1]), 13, Tema.TEXTO)
+		caja.add_child(valor)
 		cuerpo.add_child(caja)
+		if is_same(f, filas[0]):  # tras una decisión la ficha se rehace: el resultado cuenta desde el que se veía antes
+			CifraViva.rehecha(valor, motor, "empresa." + String(e["id"]), r, func(x: float) -> String: return (Idioma.t("Utilidad ") if x >= 0.0 else Idioma.t("Déficit ")) + usd(motor, x))
 	if String(e["control"]) == "total" and not motor.catalogo_leyes.get("empresas_estado", {}).get("acciones", {}).is_empty():
 		_gestion(motor, e, cuerpo, velo, aviso)
 	if bool(e.get("creada", false)):
