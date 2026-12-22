@@ -32,7 +32,7 @@ def errores(e: dict, final: dict, reglas: dict, texto, err: list) -> None:
         err += [f"«{campo}»: campo desconocido «{k}»" for k in c if k not in claves]
         if (partido_obligatorio or "partido" in c) and not (isinstance(c.get("partido"), str) and c["partido"] in final):
             err.append(f"«{campo}.partido» debe ser un partido del escenario")
-        m = texto(c.get("nombre"), reglas["max_alias"], reglas, campo == "rival")
+        m = texto(c.get("nombre"), reglas["max_alias"], reglas, campo == "rival" or c.get("nombre") is not None)  # si está, no en blanco (None = no está)
         if m:
             err.append(f"«{campo}.nombre» {m}")
         if campo == "rival":
@@ -53,6 +53,8 @@ def autoprueba(validar, base: dict, argumentos: tuple) -> list:
              {"jugador": {"partido": pid, "nombre": "x" * 61}}, {"jugador": {"partido": pid, "nombre": "<b>Rey</b>"}}, {"jugador": {"partido": pid, "nombre": 5}},
              {"rival": []}, {"rival": {}}, {"rival": {"nombre": ""}}, {"rival": {"nombre": "Ana", "partido": "no_existe"}}, {"rival": {"nombre": "Ana", "partido": None}},
              {"rival": {"nombre": "Ana", "estilo": "x" * 321}}, {"rival": {"nombre": "Ana", "voto": 40}}, {"rival": {"nombre": "http://x"}},
+             {"jugador": {"partido": pid, "nombre": "   "}}, {"jugador": {"partido": pid, "nombre": "\u3000"}}, {"jugador": {"partido": pid, "nombre": "\u00a0 "}},
+             {"rival": {"nombre": "\u3000\u00a0"}}, {"historia_siguiente": "\u2003"},
              {"historia_siguiente": ""}, {"historia_siguiente": 3}, {"historia_siguiente": "x" * 321}, {"historia_siguiente": "ver [aquí]"}]
     buenos = [{"jugador": {"partido": pid}}, {"jugador": {"partido": pid, "nombre": "Patricio Aylwin Azócar"}}, {"rival": {"nombre": "Ana Pérez"}},
               {"rival": {"nombre": "Ana Pérez", "partido": pid, "estilo": "Gobierno de acuerdos."}}, {"historia_siguiente": "Después vino otro gobierno."},

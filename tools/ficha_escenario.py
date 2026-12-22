@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validar_escenarios as ve  # noqa: E402  (mismas reglas que sim/escenario.gd; no se copian)
 
 FICHAS = ve.ROOT / "tests" / "datos" / "fichas"
+ASCII_BLANCOS = "".join(chr(i) for i in range(33))  # lo que quita strip_edges de Godot (códigos 0 a 32), no str.strip()
 PREFIJO_EPOCA = "ep_"  # Epoca.PREFIJO (sim/epoca.gd): ids de los gobiernos de las épocas históricas
 CAMPOS = {"nombre": "nombre", "sigla": "sigla", "alias_bloque": "bloque", "color": "color", "ideologia": "ideología",
           "region_fuerte": "región fuerte", "lider_nombre": "jefe de bancada", "escanos_senado": "senadores", "escanos_camara": "diputados"}
@@ -57,8 +58,8 @@ def ficha(e: dict, coalicion: list) -> str:
     cambiar = ps.get("cambiar", {})
     agregar = ps.get("agregar", [])
     lineas = [f"## {e['titulo']}", f"Autor: {e.get('autor') or 'sin firma'}"]
-    if e.get("descripcion", "").strip():
-        lineas.append(e["descripcion"].strip())
+    if not ve._en_blanco(e.get("descripcion", "")):  # la regla de blancos de sim/escenario.gd (Escenario.en_blanco)
+        lineas.append(e["descripcion"].strip(ASCII_BLANCOS))
     lineas.append("")
     if str(e.get("id", "")).startswith(PREFIJO_EPOCA):
         tipo = "época histórica de Chile"
@@ -71,7 +72,9 @@ def ficha(e: dict, coalicion: list) -> str:
     lineas.append("- Empieza: " + ("en el gobierno, semana 1 (se puede elegir la campaña)" if gobierno else "en la campaña (se puede elegir el gobierno)"))
     nombre_p = lambda pid: next((a["nombre"] for a in agregar if a["id"] == pid), cambiar.get(pid, {}).get("nombre", orig.get(pid, {}).get("nombre", pid)))  # noqa: E731
     if e.get("jugador"):
-        lineas.append(f"- Juegas como: {e['jugador'].get('nombre') or 'el gobernante de la época'}, en {nombre_p(e['jugador']['partido'])}")
+        nom = e["jugador"].get("nombre")
+        nom = nom if isinstance(nom, str) and not ve._en_blanco(nom) else "el gobernante de la época"
+        lineas.append(f"- Juegas como: {nom}, en {nombre_p(e['jugador']['partido'])}")
     if e.get("rival"):
         rv = e["rival"]
         lineas.append(f"- Rival: {rv['nombre']} ({nombre_p(rv['partido'])})" if "partido" in rv else f"- Rival: {rv['nombre']}")

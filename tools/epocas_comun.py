@@ -8,6 +8,7 @@ generado (data/epocas/<id>.json). Regla de personajes reales (dueño, 22-dic-202
 import json
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -175,6 +176,41 @@ def bando_gobernante(g: dict, curado: dict, importados: list):
     return importados[ids.index(v)]["id"] if v in ids else None
 
 
+def revisar_bando_curado(curado: dict, gobiernos: dict) -> list:
+    """Errores de tools/epocas_neutros.json › bando_gobernante contra los gobiernos generados (`gobiernos`: id -> gobierno del paquete):
+    cada clave (salvo «nota») es un gobierno, y un valor que no es null es el id de uno de sus bandos (bando_gobernante no lo busca por
+    prefijo; los ids de bando de esos gobiernos se importan tal cual) y resolvió el bando del gobernante. Un valor mal escrito dejaba al
+    gobierno sin «Jugar como» sin aviso; así --verificar lo ve aunque no se haya vuelto a importar."""
+    err = []
+    for gid, v in curado.items():
+        if gid == "nota":
+            continue
+        g = gobiernos.get(gid)
+        if g is None:
+            err.append(f"epocas_neutros.json › bando_gobernante: «{gid}» no es un gobierno de data/epocas/")
+        elif v is not None and not isinstance(v, str):
+            err.append(f"epocas_neutros.json › bando_gobernante › {gid}: el valor debe ser el id de un bando o null")
+        elif v is not None and (g.get("gobernante", {}).get("bando") is None or v not in [b.get("id") for b in g.get("bandos", [])]):
+            err.append(f"epocas_neutros.json › bando_gobernante › {gid}: «{v}» no es el id de un bando de ese gobierno")
+        elif v is None and g.get("gobernante", {}).get("bando") is not None:
+            err.append(f"epocas_neutros.json › bando_gobernante › {gid}: es null pero el gobierno trae bando")
+    return err
+
+
+def autoprueba_bando_curado() -> list:
+    """Pruebas negativas de revisar_bando_curado (las corre importar_epocas.py --verificar)."""
+    err = []
+    for nombre, curado in (("bando curado que no es un bando", {"gob_x": "no_existe"}), ("bando curado de un gobierno que no existe", {"gob_y": "a"}),
+                           ("bando curado que no es texto", {"gob_x": 3})):
+        if not revisar_bando_curado(curado, {"gob_x": {"gobernante": {"bando": None}, "bandos": [{"id": "a"}]}}):
+            err.append(f"autoprueba: la revisión no detecta «{nombre}»")
+    if not revisar_bando_curado({"gob_x": "b"}, {"gob_x": {"gobernante": {"bando": "a"}, "bandos": [{"id": "a"}]}}):
+        err.append("autoprueba: la revisión no detecta «bando curado mal escrito sin volver a importar»")
+    if revisar_bando_curado({"nota": "x", "gob_x": "a"}, {"gob_x": {"gobernante": {"bando": "a"}, "bandos": [{"id": "a"}]}}):
+        err.append("autoprueba: un bando curado que se resolvió se rechaza")
+    return err
+
+
 NOTAS_DATASET = ("utilizable", "murió en")  # notas del dataset sobre la regla de personas: nunca llegan a un texto del juego
 
 
@@ -257,3 +293,15 @@ def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> li
         for ap in sorted(trozos & ids_vetados):
             err.append(f"el id «{ident}» ({ruta}) lleva el apellido de una persona no utilizable («{ap}»)")
     return err
+
+
+def revisar_corte(corte, corte_dataset) -> list:
+    """escenario.eventos.fecha_corte (EpocaEventos.fuera): una fecha AAAA-MM-DD al menos un año (365 días) antes del corte del dataset."""
+    try:
+        if not isinstance(corte, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", corte):
+            raise ValueError
+        if (date.fromisoformat(corte_dataset) - date.fromisoformat(corte)).days < 365:
+            return [f"indice.json: escenario.eventos.fecha_corte {corte} debe ser al menos un año anterior a {corte_dataset}"]
+    except (ValueError, TypeError):
+        return [f"indice.json: escenario.eventos.fecha_corte debe ser una fecha AAAA-MM-DD (hay {corte!r})"]
+    return []

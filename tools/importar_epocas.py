@@ -13,7 +13,6 @@ Uso:
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 import epocas_comun as ec
@@ -221,6 +220,8 @@ def gobierno(g: dict, reg: dict, limpiar, validos: dict, ids, cuenta: dict, avis
     out["gobernante"]["bando"] = ec.bando_gobernante(g, ids.bando_gob, out["bandos"])  # modos de época (sim/epoca_modos.gd)
     if out["gobernante"]["bando"] is None and g["id"] not in ids.bando_gob:
         avisos.append(f"{g['id']}: bando del gobernante sin resolver («{gob.get('bando')}»): súmalo a epocas_neutros.json › bando_gobernante")
+    elif out["gobernante"]["bando"] is None and ids.bando_gob[g["id"]] is not None:  # --verificar también falla (revisar_bando_curado)
+        avisos.append(f"{g['id']}: «{ids.bando_gob[g['id']]}» de epocas_neutros.json › bando_gobernante no es un bando del gobierno")
     figuras = []
     for f in g.get("figuras_clave", []):
         if utilizable(reg, f.get("nombre"), avisos):
@@ -366,21 +367,24 @@ def verificar() -> int:
     for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
-    err += revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
+    err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
     gen = esc.get("eventos_genericos", {})
     if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
     total_gob = 0
+    por_id = {}
     for e in ind.get("epocas", []):
         if e["archivo"] not in archivos:
             continue
         p = ec.leer(ec.SALIDA / e["archivo"])
         total_gob += len(p.get("gobiernos", []))
+        por_id.update({g["id"]: g for g in p.get("gobiernos", [])})
         if [g["id"] for g in p.get("gobiernos", [])] != [g["id"] for g in e["gobiernos"]]:
             err.append(f"{e['archivo']}: los gobiernos no coinciden con indice.json")
         err += [f"{e['archivo']}: {x}" for x in ec.revisar_paquete(p, validos, regex, vetados_id)]
+    err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
     err += autoprueba(validos, regex, vetados_id)
@@ -389,18 +393,6 @@ def verificar() -> int:
     if not err:
         print(f"OK: {len(listados)} épocas y {total_gob} gobiernos en data/epocas/ sin nombres no utilizables y con datos válidos")
     return 1 if err else 0
-
-
-def revisar_corte(corte, corte_dataset) -> list:
-    """escenario.eventos.fecha_corte (EpocaEventos.fuera): una fecha AAAA-MM-DD al menos un año (365 días) antes del corte del dataset."""
-    try:
-        if not isinstance(corte, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", corte):
-            raise ValueError
-        if (date.fromisoformat(corte_dataset) - date.fromisoformat(corte)).days < 365:
-            return [f"indice.json: escenario.eventos.fecha_corte {corte} debe ser al menos un año anterior a {corte_dataset}"]
-    except (ValueError, TypeError):
-        return [f"indice.json: escenario.eventos.fecha_corte debe ser una fecha AAAA-MM-DD (hay {corte!r})"]
-    return []
 
 
 def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
@@ -430,10 +422,11 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         romper(p)
         if not ec.revisar_paquete(p, validos, regex, vetados_id):
             err.append(f"autoprueba: la revisión no detecta «{nombre}»")
-    if revisar_corte("2025-12-22", "2026-12-22"):
+    err += ec.autoprueba_bando_curado()
+    if ec.revisar_corte("2025-12-22", "2026-12-22"):
         err.append("autoprueba: una fecha de corte de un año antes se rechaza")
     for malo in ("2026-01-01", "2025", None, "ayer"):
-        if not revisar_corte(malo, "2026-12-22"):
+        if not ec.revisar_corte(malo, "2026-12-22"):
             err.append(f"autoprueba: la fecha de corte {malo!r} no se rechaza")
     return err
 
