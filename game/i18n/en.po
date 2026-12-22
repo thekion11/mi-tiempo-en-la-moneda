@@ -7162,12 +7162,8 @@ msgid "Donde más te cuesta: "
 msgstr "Where it's hardest for you: "
 
 #: game/componentes/texto_avance.gd:8
-msgid "Avanzar"
-msgstr "Advance"
-
-#: game/componentes/texto_avance.gd:8
-msgid "Avanzar · %d sin usar"
-msgstr "Advance · %d unused"
+msgid "Terminar · %d sin usar"
+msgstr "End · %d unused"
 
 #: game/componentes/titular_diario.gd:100
 msgid "El Congreso despacha la %s y el Ejecutivo la promulga."

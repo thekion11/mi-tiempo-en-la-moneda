@@ -1,18 +1,18 @@
 class_name TextoAvance
 extends RefCounted
-## Texto del botón central de la barra de Nación: «Avanzar · N sin usar», con N = movimientos disponibles según el motor.
+## Texto del botón central de la barra de Nación: «Terminar · N sin usar» (o «Siguiente»), con N = movimientos disponibles según el motor.
 
 
 static func texto(motor: MotorTurno) -> String:
 	var n := int(motor.movimientos.ahorro_movimientos()["disponibles"])
-	return Idioma.t("Avanzar · %d sin usar") % n if n > 0 else Idioma.t("Avanzar")
+	return Idioma.t("Terminar · %d sin usar") % n if n > 0 else Idioma.t("Siguiente")  # F6: el mismo verbo que el botón del mapa («Terminar semana» / «Siguiente semana»)
 
 
 static func refrescar(nav: Control, motor: MotorTurno) -> void:
 	## Reescribe la etiqueta del botón central (el único Button no plano de la barra) con el estado actual del motor.
 	if nav == null or not is_instance_valid(nav):
 		return
-	var partes := texto(motor).split(" · ", true, 1)  # dos líneas: «Avanzar» y, debajo y más chico, «N sin usar» (ver boton)
+	var partes := texto(motor).split(" · ", true, 1)  # dos líneas: «Terminar» y, debajo y más chico, «N sin usar» (ver boton)
 	for b in nav.find_children("*", "Button", true, false):
 		if not (b as Button).flat:
 			for l in b.find_children("*", "Label", true, false):
@@ -24,7 +24,7 @@ static func refrescar(nav: Control, motor: MotorTurno) -> void:
 
 
 static func boton(texto: String, al_avanzar: Callable) -> Control:
-	## Botón central redondo de la barra de Nación (antes Barras._boton_central): «Avanzar» y, debajo y más chico, «N sin usar».
+	## Botón central redondo de la barra de Nación (antes Barras._boton_central): «Terminar» y, debajo y más chico, «N sin usar».
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(64, 64)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -40,7 +40,7 @@ static func boton(texto: String, al_avanzar: Callable) -> Control:
 	var ip := Icono.crear("play", Tema.TEXTO, 16.0)
 	ip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vc.add_child(ip)
-	var partes := texto.split(" · ", true, 1)  # «Avanzar · 10 sin usar»: en dos líneas, porque en una no cabe en el botón redondo (se montaba sobre «Congreso»)
+	var partes := texto.split(" · ", true, 1)  # «Terminar · 10 sin usar»: en dos líneas, porque en una no cabe en el botón redondo (se montaba sobre «Congreso»)
 	var l2 := Tema.etiqueta_corta(partes[0], 13, Tema.TEXTO, true)  # destino, como la maqueta («▶ Día 37»); la cabecera muestra el día actual
 	l2.name = "TextoAvanzar"
 	l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
