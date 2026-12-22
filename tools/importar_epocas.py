@@ -17,6 +17,7 @@ from datetime import date
 from pathlib import Path
 
 import epocas_comun as ec
+import epocas_eventos_genericos as eg
 
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
 CAMPOS_BANDO = ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "region_fuerte"]
@@ -289,7 +290,16 @@ def indice(paquetes: list, neutros: dict) -> dict:
             "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Generado por tools/importar_epocas.py: no editar a mano. Fuera de "
                     "Datos.cargar_todo y de la huella: sim/epoca.gd lo lee aparte. «escenario» son los textos y pesos con que Epoca.a_escenario "
                     "arma un escenario del formato de docs/ESCENARIOS.md para cada gobierno.",
-            "corte_personajes": "2026-12-22", "escenario": neutros["escenario"], "epocas": eps}
+            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos()), "epocas": eps}
+
+
+def genericos() -> dict:
+    """Años de tools/epocas_eventos_genericos.json (clasificación curada de los eventos de data/eventos.json): Epoca.a_escenario quita de
+    un gobierno los eventos cuyo «desde» es posterior al año en que empieza. Solo los que tienen año: los atemporales no van."""
+    return {"nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año "
+                    "en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo "
+                    "«quitar_eventos» del escenario). Los eventos que no están aquí son atemporales.",
+            "desde": eg.desde_por_id(eg.leer(eg.CLASIFICACION))}
 
 
 def importar(fuente: Path) -> int:
@@ -346,10 +356,14 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
+    clasif = eg.leer(eg.CLASIFICACION)
+    err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
+    if esc.get("eventos_genericos", {}).get("desde") != eg.desde_por_id(clasif):
+        err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
     total_gob = 0
     for e in ind.get("epocas", []):
         if e["archivo"] not in archivos:

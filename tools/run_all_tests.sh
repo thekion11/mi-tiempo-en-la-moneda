@@ -30,6 +30,7 @@ paso "validar_trenes" python3 tools/validar_trenes.py
 paso "validar_escenarios" python3 tools/validar_escenarios.py
 paso "ficha_escenario" python3 tools/ficha_escenario.py --verificar
 paso "epocas" python3 tools/importar_epocas.py --verificar
+paso "epocas_genericos" python3 tools/epocas_eventos_genericos.py
 paso "informe_alcanzabilidad" python3 tools/informe_alcanzabilidad.py
 "$GODOT" --headless --import --path . > /tmp/import.log 2>&1
 grep -q "SCRIPT ERROR" /tmp/import.log && fallos+=("import con errores de script")
