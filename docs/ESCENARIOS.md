@@ -7,7 +7,9 @@ Un archivo JSON que **solo trae lo que cambia** sobre los datos del juego. Se ap
 
 El escenario completo viaja en el guardado, en `partido.escenario` (versión 20 del guardado). Al reproducir (`Partida.reproducir`) y al restaurar una instantánea (`Instantanea.restaurar`) se vuelve a aplicar. Sus números se normalizan como el resto del partido, así que el replay es idéntico.
 
-Un escenario con errores **no se aplica**: la partida usa los datos tal cual y no se cae. La interfaz debe revisarlo antes con `Escenario.errores`.
+Dos niveles de revisión (`sim/escenario.gd`):
+- **Seguridad** (`Escenario.errores(esc, datos, false)`): tipos, ids que existen, rangos y sumas de escaños que fija `leyes.json`. No depende de `data/escenarios/reglas.json`. Es lo que exigen `aplicar` y `Partida.crear`: un escenario que no la pasa no se aplica y `Partida.crear` lo quita del partido, así que el guardado no dice que lo trae.
+- **Política** (`Escenario.errores(esc, datos)`): además los largos, textos sin enlaces ni caracteres invisibles, patrones de id, sigla y color, cantidad de partidos y siglas y nombres únicos, según `reglas.json`. Es lo que usa la interfaz antes de jugar o importar. Cambiar `reglas.json` no cambia cómo se reproduce un guardado ya hecho.
 
 ## Formato, versión 1
 ```json
@@ -35,9 +37,11 @@ Un escenario con errores **no se aplica**: la partida usa los datos tal cual y n
 | `titulo` (obligatorio), `autor`, `descripcion` | Texto de hasta 60, 40 y 280 caracteres, sin enlaces, etiquetas `< >`, corchetes, llaves ni caracteres de control. |
 | `partidos.quitar` | Ids de partidos del juego. Sus ministros pasan a «independiente» y sus gobernadores y alcaldes quedan sin partido. |
 | `partidos.cambiar` | Por id: `nombre`, `sigla` (2 a 5 mayúsculas o números), `alias_bloque`, `color` (#RRGGBB), `ideologia` (`eco` e `inst` entre -1 y 1; el eje que no se nombra se mantiene), `region_fuerte` (id de `data/regiones.json`), `lider_nombre`, `escanos_senado`, `escanos_camara`. |
-| `partidos.agregar` | `id` nuevo y `basado_en` (un partido del juego): copia lo que pide, sus categorías y su comportamiento en bancadas; el líder recibe el id `jb_<id>`. Lleva `nombre` y `sigla`, y los demás campos de `cambiar`. |
+| `partidos.agregar` | `id` nuevo y `basado_en` (un partido del juego): copia lo que pide, sus categorías y su comportamiento en bancadas; el líder recibe el id `jb_<id>`. Parte con 0 senadores y 0 diputados salvo que el escenario se los dé. Lleva `nombre` y `sigla`, y los demás campos de `cambiar`. |
 | Partidos finales | Entre 2 y 20, siglas y nombres sin repetir, escaños que no pasen de 50 senadores y 155 diputados. |
 | `ministros` | Por id de `data/ministros.json`: `alias` y `partido` (un partido del escenario o «independiente»). |
+
+`lider_nombre` cambia al jefe de la bancada (`lider` del catálogo, el que muestran las bancadas). Quien preside el partido es otra persona, de `data/figuras_entorno.json`; un partido agregado no tiene presidente propio y el panel de la coalición lo omite.
 
 Los escaños de los partidos son los pesos de hoy (bancadas y apoyo de los aliados); la bancada del jugador sigue saliendo de su partido. El Congreso fijo, el voto por región y el inicio en el gobierno llegan en las fases 3 y 4.
 

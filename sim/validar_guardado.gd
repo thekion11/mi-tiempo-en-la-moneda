@@ -50,7 +50,8 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
 		if p.has(k) and not (p[k] is String):
 			return false
-	if p.has("escenario") and not Escenario.forma_valida(p["escenario"]):
+	var esc: Variant = p.get("escenario")
+	if esc != null and not (esc is Dictionary and (esc as Dictionary).is_empty()) and not Escenario.forma_valida(esc):
 		return false  # escenario del editor (§FD) con otra forma: el guardado se descarta antes de tocar el motor
 	return not p.has("desafio") or _desafio_valido(p["desafio"])
 

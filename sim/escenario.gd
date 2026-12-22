@@ -4,7 +4,10 @@ extends RefCounted
 ## datos del juego (partidos de la coalición y ministros). Se aplica una vez, antes de armar el motor, sobre una COPIA de los catálogos:
 ## `datos` nunca se toca, así que la huella de los datos no cambia y otra partida sin escenario sigue igual. El escenario completo viaja
 ## dentro del guardado (partido.escenario) y se vuelve a aplicar al reproducir o al restaurar una instantánea. Sin azar.
-## Un escenario con errores no se aplica (la partida usa los datos tal cual): la interfaz lo revisa antes con `errores`.
+## Dos niveles de revisión: `errores(esc, datos)` aplica además la política del formato (data/escenarios/reglas.json: largos, textos,
+## patrones, cantidad de partidos, siglas únicas) y es lo que usa la interfaz antes de jugar o importar; `aplicar` y `Partida.crear` solo
+## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
+## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
 const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros"]
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
@@ -13,6 +16,7 @@ const CAMPOS_NUEVO := ["id", "basado_en"]
 const CAMPOS_MINISTRO := ["alias", "partido"]
 const TEXTOS := ["nombre", "alias_bloque", "lider_nombre"]
 const RUTA_REGLAS := "res://data/escenarios/reglas.json"
+const SIN_MILITANCIA := "independiente"  # el valor que ya usa data/ministros.json para los ministros sin partido
 
 static var _reglas_disco: Dictionary = {}
 
@@ -33,16 +37,24 @@ static func hay(esc: Variant) -> bool:
 	return esc is Dictionary and not (esc as Dictionary).is_empty()
 
 
+static func _s(v: Variant) -> String:
+	## Texto de un valor que viene del usuario: "" si no es texto (String(x) con un número o una lista corta la función en Godot 4).
+	return v if v is String else ""
+
+
 static func _entero(v: Variant) -> bool:
 	return (v is int) or ((v is float) and is_finite(float(v)) and float(v) == floorf(float(v)))
 
 
-static func _texto_ok(t: Variant, maximo: int, obligatorio: bool, r: Dictionary) -> String:
-	## "" si el texto sirve; si no, el motivo. Sin enlaces, etiquetas, marcas ni caracteres de control (se muestra tal cual en la interfaz).
+static func _texto_ok(t: Variant, maximo: int, obligatorio: bool, r: Dictionary, politica := true) -> String:
+	## "" si el texto sirve; si no, el motivo. Sin enlaces, etiquetas, marcas ni caracteres de control o invisibles (se muestra tal cual).
+	## Sin `politica` solo exige que sea texto (la seguridad no depende de reglas.json).
 	if t == null and not obligatorio:
 		return ""
 	if not (t is String):
 		return "debe ser texto"
+	if not politica:
+		return ""
 	var s: String = t
 	if s.strip_edges() == "":
 		return "no puede quedar vacío" if obligatorio else ""
@@ -53,14 +65,19 @@ static func _texto_ok(t: Variant, maximo: int, obligatorio: bool, r: Dictionary)
 		if bajo.contains(String(p)):
 			return "no puede llevar «%s»" % String(p)
 	for i in range(s.length()):
-		if s.unicode_at(i) < 32:
+		var u := s.unicode_at(i)
+		if u < 32 or (r.get("caracteres_invisibles", []) as Array).any(func(par: Array) -> bool: return u >= int(par[0]) and u <= int(par[1])):
 			return "tiene un carácter no permitido"
 	return ""
 
 
 static func _calza(patron: String, valor: String) -> bool:
+	## El patrón debe cubrir el valor entero (el «$» de RegEx deja pasar un salto de línea al final).
 	var re := RegEx.new()
-	return re.compile(patron) == OK and re.search(valor) != null
+	if re.compile(patron) != OK:
+		return false
+	var m := re.search(valor)
+	return m != null and m.get_start() == 0 and m.get_end() == valor.length()
 
 
 static func forma_valida(esc: Variant) -> bool:
@@ -69,7 +86,7 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	var r := reglas()
 	var e: Dictionary = esc
-	if String(e.get("formato", "")) != String(r.get("formato", "")) or not _entero(e.get("version")) or int(e["version"]) != int(r.get("version", 0)):
+	if _s(e.get("formato")) != _s(r.get("formato")) or not _entero(e.get("version")) or int(e["version"]) != int(r.get("version", 0)):
 		return false
 	for k in e.keys():
 		if not (String(k) in RAIZ):
@@ -81,36 +98,37 @@ static func forma_valida(esc: Variant) -> bool:
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
 
-static func errores(esc: Variant, datos: Dictionary) -> Array[String]:
+static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]:
 	## Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
+	## `politica` false: solo la seguridad, sin reglas.json (lo que usan aplicar y Partida.crear; ver la cabecera).
 	var out: Array[String] = []
 	if not (esc is Dictionary):
 		out.append("El escenario no es un objeto JSON.")
 		return out
 	var r := reglas(datos)
 	var e: Dictionary = esc
-	if JSON.stringify(e).length() > int(r.get("max_bytes", 0)):
+	if politica and JSON.stringify(e).length() > int(r.get("max_bytes", 0)):
 		out.append("El escenario pesa más de %d bytes." % int(r.get("max_bytes", 0)))
-	if String(e.get("formato", "")) != String(r.get("formato", "")):
+	if _s(e.get("formato")) != _s(r.get("formato")):
 		out.append("No es un escenario de Mis Años en La Moneda (campo «formato»).")
 	if not _entero(e.get("version")) or int(e.get("version", 0)) != int(r.get("version", 0)):
 		out.append("Versión de escenario desconocida (se espera la %d)." % int(r.get("version", 0)))
 	for k in e.keys():
 		if not (String(k) in RAIZ):
 			out.append("Campo desconocido: «%s»." % String(k))
-	if not (e.get("id") is String) or not _calza(String(r.get("patron_id", "")), String(e.get("id", ""))):
+	if not (e.get("id") is String) or (politica and not _calza(_s(r.get("patron_id")), _s(e.get("id")))):
 		out.append("El id debe ir en minúsculas, sin espacios ni tildes (3 a 31 caracteres).")
 	for par in [["titulo", "max_titulo", true], ["autor", "max_autor", false], ["descripcion", "max_descripcion", false]]:
-		var m := _texto_ok(e.get(par[0]), int(r.get(par[1], 0)), par[2], r)
+		var m := _texto_ok(e.get(par[0]), int(r.get(par[1], 0)), par[2], r, politica)
 		if m != "":
 			out.append("El %s %s." % [String(par[0]).replace("titulo", "título").replace("descripcion", "descripción"), m])
 	if e.has("ficcion") and not (e["ficcion"] is bool):
 		out.append("«ficcion» debe ser verdadero o falso.")
 	if not out.is_empty():
 		return out
-	_errores_partidos(e.get("partidos", {}), datos, r, out)
+	_errores_partidos(e.get("partidos", {}), datos, r, out, politica)
 	if out.is_empty():
-		_errores_finales(e, datos, r, out)
+		_errores_finales(e, datos, r, out, politica)
 	return out
 
 
@@ -121,7 +139,7 @@ static func _originales(datos: Dictionary) -> Dictionary:
 	return ids
 
 
-static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dictionary, out: Array[String], extra: Array = []) -> void:
+static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool, extra: Array = []) -> void:
 	## Campos de un partido cambiado o agregado.
 	if not (c is Dictionary):
 		out.append("%s: debe ser un objeto." % quien)
@@ -136,14 +154,14 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 		if not (campo in CAMPOS) and not (campo in extra):
 			out.append("%s: campo desconocido «%s»." % [quien, campo])
 		elif campo in TEXTOS:
-			var m := _texto_ok(v, int(r.get("max_alias" if campo == "lider_nombre" else "max_nombre", 0)), true, r)
+			var m := _texto_ok(v, int(r.get("max_alias" if campo == "lider_nombre" else "max_nombre", 0)), true, r, politica)
 			if m != "":
 				out.append("%s: «%s» %s." % [quien, campo, m])
-		elif campo == "sigla" and (not (v is String) or not _calza(String(r.get("patron_sigla", "")), String(v))):
+		elif campo == "sigla" and (not (v is String) or (politica and not _calza(_s(r.get("patron_sigla")), _s(v)))):
 			out.append("%s: la sigla va en mayúsculas, de 2 a %d letras o números." % [quien, int(r.get("max_sigla", 0))])
-		elif campo == "color" and (not (v is String) or not _calza(String(r.get("patron_color", "")), String(v))):
+		elif campo == "color" and (not (v is String) or (politica and not _calza(_s(r.get("patron_color")), _s(v)))):
 			out.append("%s: el color va como #RRGGBB." % quien)
-		elif campo == "region_fuerte" and (not (v is String) or not regiones.has(String(v))):
+		elif campo == "region_fuerte" and not regiones.has(_s(v)):
 			out.append("%s: región desconocida." % quien)
 		elif campo == "ideologia":
 			if not (v is Dictionary):
@@ -160,7 +178,7 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 				out.append("%s: «%s» va de 0 a %d." % [quien, campo, tope])
 
 
-static func _errores_partidos(ps: Variant, datos: Dictionary, r: Dictionary, out: Array[String]) -> void:
+static func _errores_partidos(ps: Variant, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
 	if not (ps is Dictionary):
 		out.append("«partidos» debe ser un objeto.")
 		return
@@ -186,7 +204,7 @@ static func _errores_partidos(ps: Variant, datos: Dictionary, r: Dictionary, out
 			if not orig.has(String(id)) or quitados.has(String(id)):
 				out.append("No se puede cambiar «%s»: no existe o se quitó." % String(id))
 			else:
-				_errores_campos(cambiar[id], "Partido «%s»" % String(id), datos, r, out)
+				_errores_campos(cambiar[id], "Partido «%s»" % String(id), datos, r, out, politica)
 	var agregar: Variant = ps.get("agregar", [])
 	if not (agregar is Array):
 		out.append("«partidos.agregar» debe ser una lista.")
@@ -196,21 +214,21 @@ static func _errores_partidos(ps: Variant, datos: Dictionary, r: Dictionary, out
 		if not (a is Dictionary):
 			out.append("Cada partido agregado debe ser un objeto.")
 			continue
-		var id := String(a.get("id", ""))
-		if not _calza(String(r.get("patron_id", "")), id) or orig.has(id) or nuevos.has(id) or id == String(r.get("partido_sin_militancia", "")):
+		var id := _s(a.get("id"))
+		if id == "" or (politica and not _calza(_s(r.get("patron_id")), id)) or orig.has(id) or nuevos.has(id) or id == SIN_MILITANCIA:
 			out.append("Partido agregado con id no válido o repetido: «%s»." % id)
-		if not orig.has(String(a.get("basado_en", ""))):
+		if not orig.has(_s(a.get("basado_en"))):
 			out.append("El partido «%s» debe basarse en un partido existente («basado_en»)." % id)
 		if not (a.get("nombre") is String) or not (a.get("sigla") is String):
 			out.append("El partido «%s» necesita nombre y sigla." % id)
-		_errores_campos(a, "Partido «%s»" % id, datos, r, out, CAMPOS_NUEVO)
+		_errores_campos(a, "Partido «%s»" % id, datos, r, out, politica, CAMPOS_NUEVO)
 		nuevos[id] = true
 
 
-static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String]) -> void:
+static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
 	## Lo que solo se ve con el catálogo ya armado: cantidad de partidos, siglas y nombres únicos, sumas de escaños y ministros.
 	var final := _catalogo(datos, e)
-	if final.size() < int(r.get("min_partidos", 0)) or final.size() > int(r.get("max_partidos", 0)):
+	if final.is_empty() or (politica and (final.size() < int(r.get("min_partidos", 0)) or final.size() > int(r.get("max_partidos", 0)))):
 		out.append("El escenario debe tener entre %d y %d partidos (tiene %d)." % [int(r.get("min_partidos", 0)), int(r.get("max_partidos", 0)), final.size()])
 	var siglas := {}
 	var nombres := {}
@@ -219,9 +237,9 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 	for p in final:
 		var s := String(p.get("sigla", "")).to_upper()
 		var n := String(p.get("nombre", "")).to_lower()
-		if siglas.has(s):
+		if politica and siglas.has(s):
 			out.append("La sigla «%s» está repetida." % s)
-		if nombres.has(n):
+		if politica and nombres.has(n):
 			out.append("El nombre «%s» está repetido." % String(p.get("nombre", "")))
 		siglas[s] = true
 		nombres[n] = true
@@ -251,10 +269,10 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 			if not (String(k) in CAMPOS_MINISTRO):
 				out.append("Ministro «%s»: campo desconocido «%s»." % [String(mid), String(k)])
 		if c.has("alias"):
-			var msg := _texto_ok(c["alias"], int(r.get("max_alias", 0)), true, r)
+			var msg := _texto_ok(c["alias"], int(r.get("max_alias", 0)), true, r, politica)
 			if msg != "":
 				out.append("Ministro «%s»: el alias %s." % [String(mid), msg])
-		if c.has("partido") and not ids_final.has(String(c["partido"])) and String(c["partido"]) != String(r.get("partido_sin_militancia", "")):
+		if c.has("partido") and not ids_final.has(_s(c["partido"])) and _s(c["partido"]) != SIN_MILITANCIA:
 			out.append("Ministro «%s»: el partido «%s» no está en el escenario." % [String(mid), str(c["partido"])])
 
 
@@ -295,6 +313,8 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	for a in ps.get("agregar", []):
 		var base: Dictionary = orig[String(a["basado_en"])]
 		var q: Dictionary = base.duplicate(true)
+		q["escanos_senado"] = 0  # un partido nuevo parte sin escaños salvo que el escenario se los dé
+		q["escanos_camara"] = 0
 		var id := String(a["id"])
 		q["id"] = id
 		q["basado_en"] = String(a["basado_en"])
@@ -311,15 +331,13 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 
 static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	## Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros y voces regionales copiados y cambiados.
-	## Sin escenario, o con uno que no pasa `errores`, devuelve `datos` tal cual (la partida no cambia y no se cae).
+	## Sin escenario, o con uno que no pasa la seguridad de `errores`, devuelve `datos` tal cual (la partida no cambia y no se cae).
 	if not hay(esc):
 		return datos
-	if not errores(esc, datos).is_empty():
+	if not errores(esc, datos, false).is_empty():
 		push_warning("Escenario con errores: se juega con los datos del juego")
 		return datos
 	var e: Dictionary = esc
-	var r := reglas(datos)
-	var sin := String(r.get("partido_sin_militancia", ""))
 	var d := datos.duplicate()
 	d["coalicion"] = _catalogo(datos, e)
 	var quitados := {}
@@ -330,7 +348,7 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 		var lista: Array = (datos.get("ministros", []) as Array).duplicate(true)
 		for m in lista:
 			if quitados.has(String(m.get("partido", ""))):
-				m["partido"] = sin  # su partido no existe en el escenario: pasa a independiente
+				m["partido"] = SIN_MILITANCIA  # su partido no existe en el escenario: pasa a independiente
 			var c: Dictionary = mins.get(String(m["id"]), {})
 			for k in c.keys():
 				m[String(k)] = String(c[k])

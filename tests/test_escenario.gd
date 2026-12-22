@@ -69,6 +69,13 @@ func _errores_esperados(datos: Dictionary) -> void:
 		"ideología fuera": _con({"partidos": {"cambiar": {"laborismo_austral": {"ideologia": {"eco": 2.0}}}}}),
 		"ministro con partido quitado": _con({"partidos": {"quitar": ["laborismo_austral"]}, "ministros": {"min_interior": {"partido": "laborismo_austral"}}}),
 		"ministro desconocido": _con({"ministros": {"min_inexistente": {"alias": "X"}}}),
+		"partido numérico de ministro": _con({"ministros": {"min_vivienda": {"partido": 3}}}),
+		"formato numérico": {"formato": 3, "version": 1, "id": "abc", "titulo": "x"},
+		"id agregado numérico": _con({"partidos": {"agregar": [{"id": 7, "basado_en": 8, "nombre": "N", "sigla": "NNN"}]}}),
+		"quitar con número": _con({"partidos": {"quitar": [5]}}),
+		"sigla con salto de línea": _con({"partidos": {"cambiar": {"convergencia_progresista": {"sigla": "MLR\n"}}}}),
+		"texto con marca de dirección": _con({"partidos": {"cambiar": {"liga_laica": {"nombre": "Liga \u202eLaica"}}}}),
+		"cambiar no es objeto": _con({"partidos": {"cambiar": {"liga_laica": "texto"}}}),
 	}
 	var quitar_casi_todo: Array = []
 	for p in datos["coalicion"]:
@@ -78,8 +85,21 @@ func _errores_esperados(datos: Dictionary) -> void:
 	for nombre in casos:
 		var errs := Escenario.errores(casos[nombre], datos)
 		_check(not errs.is_empty(), "el caso «%s» debía dar error" % nombre)
+		var seguro := Escenario.errores(casos[nombre], datos, false).is_empty()
 		var aplicado := Escenario.aplicar(datos, casos[nombre]) if casos[nombre] is Dictionary else datos
-		_check(aplicado == datos, "un escenario con errores («%s») no debe aplicarse" % nombre)
+		_check(seguro or aplicado == datos, "un escenario inseguro («%s») no debe aplicarse" % nombre)
+	var malo: Dictionary = casos["partido numérico de ministro"]
+	_check(not Escenario.errores(malo, datos, false).is_empty(), "un partido numérico es un error de seguridad, no solo de política")
+	var p := _partido(datos, malo)
+	var m := Partida.crear(datos, 3, p)
+	_check(m != null and not m.estado.partido.has("escenario"), "Partida.crear quita un escenario inseguro del partido (el guardado no dice que lo trae)")
+	var vacio := Partida.crear(datos, 3, _partido(datos, {}))
+	var g: Dictionary = JSON.parse_string(JSON.stringify(vacio.estado.exportar_guardado("h")))
+	_check(ValidarGuardado.guardado_valido(g), "un partido con escenario vacío sigue dando un guardado válido")
+	var p_vacio := (g["partido"] as Dictionary).duplicate()
+	for v in [{}, null]:
+		p_vacio["escenario"] = v
+		_check(ValidarGuardado.partido_valido(p_vacio), "partido.escenario vacío o nulo es válido (%s)" % str(v))
 
 
 func _aplicar(datos: Dictionary) -> void:
@@ -98,6 +118,7 @@ func _aplicar(datos: Dictionary) -> void:
 	_check(not ids.has("laborismo_austral"), "el partido quitado no debe quedar")
 	_check(ids.has("nuevo_partido") and String(ids["nuevo_partido"]["lider"]["id"]) == "jb_nuevo_partido", "el partido agregado lleva líder propio")
 	_check(ids.has("nuevo_partido") and ids["nuevo_partido"]["peticion"] == Datos.por_id(datos["coalicion"], "territorios_verdes")["peticion"], "el agregado copia lo que pide su base")
+	_check(ids.has("nuevo_partido") and int(ids["nuevo_partido"]["escanos_senado"]) == 0 and int(ids["nuevo_partido"]["escanos_camara"]) == 3, "un agregado parte sin escaños salvo los que trae")
 	var g: Dictionary = ids.get("gremio_solidario", {})
 	_check(String(g.get("sigla", "")) == "UGS" and is_equal_approx(float(g["ideologia"]["eco"]), 0.3) and is_equal_approx(float(g["ideologia"]["inst"]), 0.65), "cambiar sigla e ideología (el eje no tocado se mantiene)")
 	_check(String(g.get("lider", {}).get("nombre", "")) == "Ana Pérez Rojas", "cambiar el nombre del líder")
@@ -131,6 +152,13 @@ func _partida(datos: Dictionary) -> void:
 	var malo: Dictionary = g["partido"].duplicate(true)
 	malo["escenario"] = {"formato": "otro"}
 	_check(not ValidarGuardado.partido_valido(malo), "un escenario con otra forma invalida el guardado")
+	var reglas_estrictas: Dictionary = (datos["escenario_reglas"] as Dictionary).duplicate(true)
+	reglas_estrictas["max_partidos"] = 18
+	var datos_estrictos := datos.duplicate()
+	datos_estrictos["escenario_reglas"] = reglas_estrictas
+	_check(not Escenario.errores(esc, datos_estrictos).is_empty(), "con reglas más estrictas la interfaz rechazaría el escenario")
+	var r2 := Partida.reproducir(datos_estrictos, JSON.parse_string(JSON.stringify(g)))
+	_check(r2 != null and _foto(r2) == _foto(m), "cambiar reglas.json no cambia cómo se reproduce un guardado hecho")
 
 
 func _init() -> void:

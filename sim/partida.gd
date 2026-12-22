@@ -38,7 +38,12 @@ static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
 
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
-	var motor := armar(datos, semilla, compartir_leyes, EstadoSimulacion.normalizar(partido.get("escenario")))  # normalizado como el partido del guardado: replay idéntico
+	var esc: Variant = EstadoSimulacion.normalizar(partido.get("escenario"))  # normalizado como el partido del guardado: replay idéntico
+	if partido.has("escenario") and (not Escenario.hay(esc) or not Escenario.errores(esc, datos, false).is_empty()):
+		partido = partido.duplicate()
+		partido.erase("escenario")  # vacío o inseguro (§FD): no se aplica y el guardado no dice que lo trae
+		esc = null
+	var motor := armar(datos, semilla, compartir_leyes, esc)
 	motor.aplicar_partido_inicial(partido)
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	motor.iniciar_turno()

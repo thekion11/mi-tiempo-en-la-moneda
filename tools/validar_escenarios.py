@@ -16,18 +16,36 @@ DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
+SIN_MILITANCIA = "independiente"
 
 
-def _texto(t, maximo: int, reglas: dict) -> str:
-    if not isinstance(t, str) or not t.strip():
-        return "debe ser texto no vacío"
+def _num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _entero(v) -> bool:
+    return _num(v) and float(v).is_integer()
+
+
+def _invisible(c: str, reglas: dict) -> bool:
+    u = ord(c)
+    return u < 32 or any(a <= u <= b for a, b in reglas.get("caracteres_invisibles", []))
+
+
+def _texto(t, maximo: int, reglas: dict, obligatorio: bool = True) -> str:
+    if t is None and not obligatorio:
+        return ""
+    if not isinstance(t, str):
+        return "debe ser texto"
+    if not t.strip():
+        return "no puede quedar vacío" if obligatorio else ""
     if len(t) > maximo:
         return f"tiene más de {maximo} caracteres"
     for p in reglas["prohibido_en_textos"]:
         if p in t.lower():
             return f"no puede llevar «{p}»"
-    if any(ord(c) < 32 for c in t):
-        return "tiene un carácter de control"
+    if any(_invisible(c, reglas) for c in t):
+        return "tiene un carácter no permitido"
     return ""
 
 
@@ -39,18 +57,18 @@ def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: s
             m = _texto(v, reglas["max_alias" if k == "lider_nombre" else "max_nombre"], reglas)
             if m:
                 err.append(f"{quien}: «{k}» {m}")
-        elif k == "sigla" and not (isinstance(v, str) and re.search(reglas["patron_sigla"], v)):
+        elif k == "sigla" and not (isinstance(v, str) and re.fullmatch(reglas["patron_sigla"].strip("^$"), v)):
             err.append(f"{quien}: sigla no válida")
-        elif k == "color" and not (isinstance(v, str) and re.search(reglas["patron_color"], v)):
+        elif k == "color" and not (isinstance(v, str) and re.fullmatch(reglas["patron_color"].strip("^$"), v)):
             err.append(f"{quien}: color no válido")
-        elif k == "region_fuerte" and v not in regiones:
+        elif k == "region_fuerte" and (not isinstance(v, str) or v not in regiones):
             err.append(f"{quien}: región desconocida «{v}»")
         elif k == "ideologia":
-            if not isinstance(v, dict) or any(e not in ("eco", "inst") or not isinstance(x, (int, float)) or abs(x) > 1 for e, x in v.items()):
+            if not isinstance(v, dict) or any(e not in ("eco", "inst") or not _num(x) or abs(x) > 1 for e, x in v.items()):
                 err.append(f"{quien}: ideología fuera de [-1, 1] o con ejes desconocidos")
         elif k in ("escanos_senado", "escanos_camara"):
             tope = hc["total_senadores" if k == "escanos_senado" else "total_diputados"]
-            if not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= tope:
+            if not _entero(v) or not 0 <= v <= tope:
                 err.append(f"{quien}: «{k}» va de 0 a {tope}")
 
 
@@ -60,21 +78,28 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         return ["no es un objeto JSON"]
     if len(json.dumps(e, ensure_ascii=False)) > reglas["max_bytes"]:
         err.append("pesa demasiado")
-    if e.get("formato") != reglas["formato"] or e.get("version") != reglas["version"]:
+    if e.get("formato") != reglas["formato"] or not _entero(e.get("version")) or e.get("version") != reglas["version"]:
         err.append("formato o versión desconocidos")
     err += [f"campo desconocido «{k}»" for k in e if k not in RAIZ]
-    if not isinstance(e.get("id"), str) or not re.search(reglas["patron_id"], e["id"]):
+    if not isinstance(e.get("id"), str) or not re.fullmatch(reglas["patron_id"].strip("^$"), e["id"]):
         err.append("id no válido")
     for campo, tope, oblig in (("titulo", "max_titulo", True), ("autor", "max_autor", False), ("descripcion", "max_descripcion", False)):
-        if oblig or campo in e:
-            m = _texto(e.get(campo), reglas[tope], reglas)
-            if m:
-                err.append(f"«{campo}» {m}")
+        m = _texto(e.get(campo), reglas[tope], reglas, oblig)
+        if m:
+            err.append(f"«{campo}» {m}")
+    if "ficcion" in e and not isinstance(e["ficcion"], bool):
+        err.append("«ficcion» debe ser verdadero o falso")
+    ps = e.get("partidos", {})
+    if not isinstance(ps, dict) or not isinstance(ps.get("quitar", []), list) or not isinstance(ps.get("cambiar", {}), dict) or not isinstance(ps.get("agregar", []), list) or not isinstance(e.get("ministros", {}), dict):
+        err.append("«partidos» o «ministros» con otra forma")
+    elif any(k not in ("quitar", "cambiar", "agregar") for k in ps):
+        err.append("«partidos» con una sección desconocida")
     if err:
         return err
     orig = {p["id"]: p for p in coalicion}
-    ps = e.get("partidos", {})
     quitar = ps.get("quitar", [])
+    if any(not isinstance(q, str) for q in quitar):
+        return ["«quitar» debe ser una lista de ids"]
     if len(set(quitar)) != len(quitar) or any(q not in orig for q in quitar):
         err.append("«quitar» con ids desconocidos o repetidos")
     final = {}
@@ -83,22 +108,29 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             continue
         q = dict(p)
         cambio = ps.get("cambiar", {}).get(pid, {})
+        if not isinstance(cambio, dict):
+            err.append(f"partido «{pid}»: debe ser un objeto")
+            continue
         _campos(cambio, f"partido «{pid}»", reglas, regiones, hc, set(), err)
         q.update({k: v for k, v in cambio.items() if k not in ("ideologia", "lider_nombre")})
         final[pid] = q
     err += [f"no se puede cambiar «{k}»" for k in ps.get("cambiar", {}) if k not in orig or k in quitar]
     for a in ps.get("agregar", []):
+        if not isinstance(a, dict):
+            err.append("cada partido agregado debe ser un objeto")
+            continue
         pid = a.get("id", "")
-        if not re.search(reglas["patron_id"], pid) or pid in orig or pid in final or pid == reglas["partido_sin_militancia"]:
+        if not isinstance(pid, str) or not re.fullmatch(reglas["patron_id"].strip("^$"), pid) or pid in orig or pid in final or pid == SIN_MILITANCIA:
             err.append(f"partido agregado con id no válido «{pid}»")
-        if a.get("basado_en") not in orig:
+        if not isinstance(a.get("basado_en"), str) or a.get("basado_en") not in orig:
             err.append(f"«{pid}» debe basarse en un partido existente")
         if not isinstance(a.get("nombre"), str) or not isinstance(a.get("sigla"), str):
             err.append(f"«{pid}» necesita nombre y sigla")
         _campos(a, f"partido «{pid}»", reglas, regiones, hc, {"id", "basado_en"}, err)
-        q = dict(orig.get(a.get("basado_en"), {}), escanos_senado=0, escanos_camara=0)
+        base = orig.get(a.get("basado_en")) if isinstance(a.get("basado_en"), str) else None
+        q = dict(base or {}, escanos_senado=0, escanos_camara=0)
         q.update(a)
-        final[pid] = q
+        final[str(pid)] = q
     if not reglas["min_partidos"] <= len(final) <= reglas["max_partidos"]:
         err.append(f"tiene {len(final)} partidos (de {reglas['min_partidos']} a {reglas['max_partidos']})")
     for clave, nombre in (("sigla", "sigla"), ("nombre", "nombre")):
@@ -114,7 +146,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"ministro desconocido «{mid}»")
             continue
         err += [f"ministro «{mid}»: campo desconocido «{k}»" for k in c if k not in ("alias", "partido")]
-        if "partido" in c and c["partido"] not in final and c["partido"] != reglas["partido_sin_militancia"]:
+        if "partido" in c and (not isinstance(c["partido"], str) or (c["partido"] not in final and c["partido"] != SIN_MILITANCIA)):
             err.append(f"ministro «{mid}»: partido «{c['partido']}» no está en el escenario")
         if "alias" in c and _texto(c["alias"], reglas["max_alias"], reglas):
             err.append(f"ministro «{mid}»: alias no válido")
