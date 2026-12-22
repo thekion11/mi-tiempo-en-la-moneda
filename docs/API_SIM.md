@@ -372,6 +372,17 @@
 - `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
 - `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
 
+## `EpocaFiguras` (`sim/epoca_figuras.gd`)
+
+- `static todo() -> Dictionary` — data/epocas/figuras.json ({} si falta o está dañado).
+- `static tipos() -> Array` — [[id, etiqueta]] en el orden en que se agrupan en la interfaz.
+- `static de_gobierno(gob_id: String) -> Array` — Figuras jugables en el gobierno `gob_id`, agrupadas por tipo (orden de tipos) y, dentro, en el orden del archivo:
+- `static partido_de(esc: Dictionary, bando: String) -> String` — Id, dentro del escenario de Epoca.a_escenario, del bando `bando` del paquete ("" si no quedó en el escenario).
+- `static opciones(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Array` — Lo que ofrece «Jugar como…» en el gobierno: cada figura de de_gobierno cuyo bando está en el escenario `esc`, con `partido` y
+- `static con_figura(esc: Dictionary, op: Dictionary) -> Dictionary` — Copia del escenario para jugar como la figura `op` (una de opciones): desde la campaña, con `jugador` y, si lo trae, `rival`.
+- `static por_epoca() -> Array` — Para la vista «Personajes»: [{epoca: {id, titulo}, figuras: [{figura, nombre, nacimiento, fallecimiento, resena, fuente,
+- `static vida(f: Dictionary) -> String` — «1908-1973» (los años de nacimiento y muerte; «?» si no se sabe cuándo nació).
+
 ## `EpocaModos` (`sim/epoca_modos.gd`)
 
 - `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
@@ -465,6 +476,8 @@
 - `static rival(esc: Variant) -> Dictionary` — El campo `rival` del escenario ({} si no lo trae).
 - `static nombre_en(esc: Variant) -> String` — `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
 - `static nombre_jugador(partido: Dictionary) -> String` — Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
+- `static cargo_en(esc: Variant) -> String` — `jugador.cargo` ("" si no lo trae: el gobernante o un escenario sin figura).
+- `static resena_en(esc: Variant) -> String` — `jugador.resena` ("" si no la trae).
 - `static historia(esc: Variant) -> String` — Lo que vino después en la historia real ("" si el escenario no lo trae).
 - `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, final: Array, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de los tres campos con el catálogo final del escenario (ver la cabecera).
@@ -819,6 +832,8 @@
 ## `MotorCampana` (`sim/motor_campana.gd`)
 
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+- `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+- `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
 - `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
@@ -1386,6 +1401,7 @@
 - `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
 - `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
 - `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 - `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).

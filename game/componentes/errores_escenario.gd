@@ -43,7 +43,7 @@ const PLANTILLAS: Array[String] = [
 	"«calendario»: campo desconocido «%s».",
 	"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s.",
 	"«%s» debe ser un objeto.", "«%s»: campo desconocido «%s».", "«%s.partido» debe ser un partido del escenario.", "«%s.nombre» %s.",
-	"«rival.estilo» %s.", "«historia_siguiente» %s.",
+	"«rival.estilo» %s.", "«historia_siguiente» %s.", "«jugador.%s» %s.",
 	"«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» trae %d cartas y el juego tiene %d.",
 	"No se puede quitar la carta «%s»: no es una carta del juego o está repetida.",
 	"«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
