@@ -236,6 +236,9 @@ static func _accesos(d: PantallaDia) -> Control:
 		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
 		equipo.add_child(b_ob)
 	equipo.add_child(b_re)  # Redes arriba: lo primero que se ve sobre Argentina
+	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
+	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_fo)
 	equipo.add_child(b_de)
 	d._mapa.add_child(equipo)
 	return caja

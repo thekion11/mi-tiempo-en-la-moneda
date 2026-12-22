@@ -59,6 +59,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var r16 := AvisosPartidoBanco.linea(motor)  # ronda 16: facciones de tu partido y Banco Central
 	if not r16.is_empty():
 		out.append(r16)
+	var r17 := AvisosTabla.linea(motor)  # ronda 17: comisiones, glosas, urgencias y foco de la semana
+	if not r17.is_empty():
+		out.append(r17)
 	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
 	if sug != "":
 		out.append(Elenco.linea("asistente", sug))

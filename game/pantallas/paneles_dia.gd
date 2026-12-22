@@ -103,6 +103,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		col.add_child(bancadas)
 	if est.etapa == "gobierno" and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # r16: facciones de tu bancada
 		col.add_child(_boton_facciones(motor))
+	if est.etapa == "gobierno" and motor.mod.tabla.activo():  # r17: tabla de la sala y comisiones
+		col.add_child(_boton_tabla(motor))
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
@@ -228,6 +230,23 @@ static func _boton_facciones(motor: MotorTurno) -> Control:
 			d._capa.add_child(PanelFacciones.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t))))
 	col.add_child(b)
 	col.add_child(Tema.etiqueta(PanelFacciones.estado_corto(motor), 11, Tema.TEXTO_SUAVE))
+	return col
+
+
+static func _boton_tabla(motor: MotorTurno) -> Control:
+	## r17: acceso a la tabla de la sala y las comisiones, con lo que se vota esta semana y los congelados.
+	var col := FilasUI.col(4)
+	var b := Tema.boton_secundario(Idioma.t("Tabla y comisiones  ›"), Tema.ORO, 44)
+	b.name = "BotonTabla"
+	b.pressed.connect(func() -> void:
+		var p: Node = b
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			var d := p as PantallaDia
+			d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t))))
+	col.add_child(b)
+	col.add_child(Tema.etiqueta(PanelTabla.estado_corto(motor), 11, Tema.TEXTO_SUAVE))
 	return col
 
 

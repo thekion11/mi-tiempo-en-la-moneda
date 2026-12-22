@@ -669,6 +669,23 @@
   "modo_historia.escenarios.4.objetivos.1.pista": "Every education card you play lowers it a little and, over time, it drifts back to normal on its own: do not leave it for the end.",
   "modo_historia.escenarios.4.objetivos.2.pista": "Submit it in Congress › Legislative agenda. It is an ordinary law: some capital is enough.",
   "modo_historia.escenarios.4.objetivos.3.pista": "Internal Education goals, with internal moves (Seek goals), in order.",
-  "modo_historia.escenarios.4.objetivos.4.pista": "It is checked at the close of every week. If it falls below the floor even once, the goal is lost."
+  "modo_historia.escenarios.4.objetivos.4.pista": "It is checked at the close of every week. If it falls below the floor even once, the goal is lost.",
+  "tabla_congreso.comisiones.0.nombre": "Finance",
+  "tabla_congreso.comisiones.1.nombre": "Economy, Development and Growth",
+  "tabla_congreso.comisiones.2.nombre": "Constitution, Legislation and Justice",
+  "tabla_congreso.comisiones.3.nombre": "Interior and Regionalization",
+  "tabla_congreso.comisiones.4.nombre": "Public Safety",
+  "tabla_congreso.comisiones.5.nombre": "Education",
+  "tabla_congreso.comisiones.6.nombre": "Health",
+  "tabla_congreso.comisiones.7.nombre": "Social Development",
+  "tabla_congreso.comisiones.8.nombre": "Public Works and Transport",
+  "tabla_congreso.comisiones.9.nombre": "Housing and Urban Development",
+  "tabla_congreso.comisiones.10.nombre": "Mining and Energy",
+  "tabla_congreso.comisiones.11.nombre": "Environment",
+  "tabla_congreso.texto_archivo": "a bill was shelved in committee",
+  "foco_semana.texto_motivo": "weekly focus on what worries people most",
+  "agenda.urgencias.0.nombre": "Simple",
+  "agenda.urgencias.1.nombre": "Urgent",
+  "agenda.urgencias.2.nombre": "Immediate discussion"
  }
 }

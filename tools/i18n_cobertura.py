@@ -54,6 +54,7 @@ FUENTES = {
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
                             "bancadas.texto_motivo", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
+                            "tabla_congreso.comisiones.*.nombre", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",

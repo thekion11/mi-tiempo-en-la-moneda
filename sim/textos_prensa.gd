@@ -111,3 +111,8 @@ static func tema(id: String) -> String:
 static func cadencia(n: int) -> String:
 	## «semanal», «quincenal» o «mensual».
 	return String(datos().get("cadencias", _NADA).get(str(n), "cada %d semanas" % n))
+
+
+static func tema_original(id: String) -> String:
+	## Nombre del tema en el español de data/prensa.json, aunque el juego esté en otro idioma (lo que se guarda en el estado no cambia con el idioma).
+	return String(datos_es().get("temas", _NADA).get(id, id))

@@ -12857,3 +12857,242 @@ msgstr "legislators"
 
 msgid "Díscolos hoy: %s y %s."
 msgstr "Rebels today: %s and %s."
+
+msgid "La comisión de %s archivó «%s»: podrás presentarlo de nuevo después de la espera."
+msgstr "The %s committee shelved «%s»: you can submit it again after the waiting period."
+
+msgid "La comisión de %s congeló «%s». Acepta sus indicaciones o ponle urgencia en Congreso › Tabla y comisiones."
+msgstr "The %s committee froze «%s». Accept its amendments or give it urgency in Congress › Floor and committees."
+
+msgid "%s piden glosas en el presupuesto a cambio de votos: revísalas en el debate de la Ley de Presupuestos."
+msgstr "%s ask for budget riders in exchange for votes: review them in the Budget Law debate."
+
+msgid "El Congreso reclama por el abuso de urgencias: tus proyectos pierden apoyo mientras sigas usándolas tanto."
+msgstr "Congress complains about the abuse of urgencies: your bills lose support while you keep using so many."
+
+msgid "Toca la pastilla «Foco» del mapa."
+msgstr "Tap the «Focus» pill on the map."
+
+msgid " Si una comisión de oposición congela un proyecto, acepta sus indicaciones o ponle urgencia antes de que se archive."
+msgstr " If an opposition committee freezes a bill, accept its amendments or give it urgency before it is shelved."
+
+msgid "Lo que se vota, lo que espera y cada comisión."
+msgstr "What is voted, what waits and each committee."
+
+msgid "Ver la tabla"
+msgstr "See the floor schedule"
+
+msgid "Elegir el foco"
+msgstr "Choose the focus"
+
+msgid "Un tema para la agenda de esta semana."
+msgstr "One topic for this week's agenda."
+
+msgid "Tabla y comisiones"
+msgstr "Floor and committees"
+
+msgid "Foco de la semana"
+msgstr "Weekly focus"
+
+msgid "(lo que más preocupa)"
+msgstr "(the top worry)"
+
+msgid "Foco en %s."
+msgstr "Focus on %s."
+
+msgid "Foco en %s: acertaste con lo que más preocupa."
+msgstr "Focus on %s: you hit the top worry."
+
+msgid "Foco de esta semana: %s."
+msgstr "This week's focus: %s."
+
+msgid "Semana sin decisiones urgentes: elige dónde pones la agenda. Lo que más preocupa hoy: %s."
+msgstr "A week with no urgent decisions: choose where to put the agenda. The top worry today: %s."
+
+msgid "Foco"
+msgstr "Focus"
+
+msgid "Foco de la semana: el tema de tu agenda"
+msgstr "Weekly focus: the topic of your agenda"
+
+msgid "AGENDA DE LA SEMANA"
+msgstr "THE WEEK'S AGENDA"
+
+msgid "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas."
+msgstr "This week already has on-screen decisions: the focus is chosen in weeks without them."
+
+msgid "Esta semana la agenda del gobierno está en %s. La prensa y las encuestas lo notan las próximas semanas."
+msgstr "This week the government's agenda is on %s. The press and the polls will notice it over the next weeks."
+
+msgid "No hay decisiones urgentes. Elige en qué tema pones la agenda: la prensa lo mira y su aprobación en las encuestas sube unas semanas. Si eliges lo que más preocupa, ganas aprobación hoy."
+msgstr "No urgent decisions. Choose the topic for your agenda: the press watches it and its approval in the polls rises for a few weeks. If you choose the top worry, you gain approval today."
+
+msgid "Llevas %s sin atender lo que más preocupa: a las %d, tu rival lo aprovecha."
+msgstr "You have gone %s without addressing the top worry: at %d, your rival takes advantage."
+
+msgid "Temas de las encuestas ficticias; cifras ilustrativas."
+msgstr "Topics from the fictional polls; illustrative figures."
+
+msgid "tu oficialismo"
+msgstr "your governing bloc"
+
+msgid "Comisión de %s · la preside %s"
+msgstr "%s committee · chaired by %s"
+
+msgid "Congelado hace %s: si pasan %d semanas, se archiva."
+msgstr "Frozen for %s: after %d weeks it is shelved."
+
+msgid "con tus indicaciones aceptadas"
+msgstr "with your amendments accepted"
+
+msgid "Esperó %s por falta de cupo en la sala."
+msgstr "It waited %s for lack of room on the floor."
+
+
+msgid "Urgencia suma (capital %s)"
+msgstr "Urgent status (capital %s)"
+
+msgid "Discusión inmediata (capital %s)"
+msgstr "Immediate discussion (capital %s)"
+
+msgid "Aceptaste las indicaciones: la comisión lo informa a favor."
+msgstr "You accepted the amendments: the committee reports in favor."
+
+msgid "Urgencia puesta: el proyecto se vota antes."
+msgstr "Urgency set: the bill is voted sooner."
+
+
+msgid "Urgencias"
+msgstr "Urgencies"
+
+msgid "Usaste %d en las últimas %d semanas; el Congreso tolera %d sin reclamar."
+msgstr "You used %d in the last %d weeks; Congress tolerates %d without complaining."
+
+msgid "Ahora reclama por abuso: todos tus proyectos pierden %d %% de apoyo."
+msgstr "Now it complains of abuse: all your bills lose %d %% of support."
+
+msgid "Presidencias de comisión de este año"
+msgstr "Committee chairs this year"
+
+msgid "Tu oficialismo preside %d de %d. Se reparten de nuevo cada marzo según los escaños."
+msgstr "Your governing bloc chairs %d of %d. They are shared out again every March by seats."
+
+msgid "Oficialismo"
+msgstr "Government"
+
+msgid "Esta semana la sala vota %d de %d proyectos."
+msgstr "This week the floor votes %d of %d bills."
+
+msgid "Esta semana no hay votaciones en la sala."
+msgstr "There are no floor votes this week."
+
+msgid "%s en comisión."
+msgstr "%s in committee."
+
+msgid "CONGRESO POR DENTRO"
+msgstr "INSIDE CONGRESS"
+
+msgid "La tabla y las comisiones se ven mientras gobiernas."
+msgstr "The floor schedule and committees show while you govern."
+
+msgid "Cada proyecto pasa por la comisión de su área. Si la preside una bancada que lo rechaza, puede congelarlo o informarlo en contra. La sala vota a lo más %d proyectos por semana: los urgentes y los más antiguos primero."
+msgstr "Every bill goes through the committee of its area. If a caucus that rejects it chairs it, it can freeze it or report against it. The floor votes at most %d bills per week: urgent and older ones first."
+
+msgid "Proyectos en comisión"
+msgstr "Bills in committee"
+
+msgid "Informe desfavorable"
+msgstr "Unfavorable report"
+
+msgid "Informe favorable"
+msgstr "Favorable report"
+
+msgid "Informe sin objeciones"
+msgstr "Report with no objections"
+
+msgid "Comisiones de la Cámara agrupadas para el juego; bancadas ficticias; cifras ilustrativas."
+msgstr "Chamber committees grouped for the game; fictional caucuses; illustrative figures."
+
+msgid "Tabla de esta semana"
+msgstr "This week's floor schedule"
+
+msgid "Ningún proyecto llega a votación esta semana."
+msgstr "No bill reaches a vote this week."
+
+msgid "Congelado en comisión"
+msgstr "Frozen in committee"
+
+msgid "Espera una semana: no cabe en la tabla"
+msgstr "Waits a week: no room on the schedule"
+
+msgid "Se vota esta semana"
+msgstr "Voted this week"
+
+msgid "urgencia %s"
+msgstr "%s urgency"
+
+msgid "Esa comisión la preside tu oficialismo o ya aceptaste sus indicaciones: usa una urgencia si quieres apurar el proyecto."
+msgstr "Your governing bloc chairs that committee or you already accepted its amendments: use an urgency if you want to speed the bill up."
+
+msgid "La comisión no lo objeta: no hace falta negociar indicaciones. Espera la votación o ponle urgencia."
+msgstr "The committee has no objection: there is no need to negotiate amendments. Wait for the vote or give it urgency."
+
+msgid "El proyecto ya tiene esa urgencia o una mayor: espera su votación."
+msgstr "The bill already has that urgency or a higher one: wait for its vote."
+
+msgid "Esa acción no existe en la tabla: elige aceptar indicaciones o una urgencia."
+msgstr "That action does not exist on the schedule: choose to accept amendments or an urgency."
+
+msgid "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto."
+msgstr "You already answered that caucus's rider this year: wait for the next budget debate."
+
+msgid "Esa bancada no pide glosa en este debate: elige una de la lista."
+msgstr "That caucus is not asking for a rider in this debate: choose one from the list."
+
+msgid "Elige aceptar o rechazar la glosa."
+msgstr "Choose to accept or reject the rider."
+
+msgid "Ya elegiste el foco de esta semana: vuelve a elegir la próxima."
+msgstr "You already chose this week's focus: choose again next week."
+
+msgid "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima."
+msgstr "This week already has on-screen decisions: the focus is chosen in weeks without them. Come back next week."
+
+msgid "Ese tema no existe: elige uno de los temas de las encuestas."
+msgstr "That topic does not exist: choose one of the poll topics."
+
+msgid "Glosas que piden las bancadas"
+msgstr "Riders the caucuses ask for"
+
+msgid "Recortar %s en 2 puntos: subiste algo que esta bancada rechaza."
+msgstr "Cut %s by 2 points: you raised something this caucus rejects."
+
+msgid "2 puntos más para %s con destino a %s (salen del resto del gasto)."
+msgstr "2 more points for %s earmarked for %s (taken from the rest of spending)."
+
+msgid "aliado"
+msgstr "ally"
+
+msgid "A cambio: despacho más probable (+%d %% de apoyo)."
+msgstr "In exchange: passage more likely (+%d %% support)."
+
+msgid "Aceptada: se cumple al votarse la ley."
+msgstr "Accepted: it is fulfilled when the law is voted."
+
+msgid "Rechazada: la bancada lo recuerda."
+msgstr "Rejected: the caucus remembers."
+
+msgid "Glosa aceptada: la bancada apoyará el despacho."
+msgstr "Rider accepted: the caucus will support passage."
+
+msgid "Glosa rechazada."
+msgstr "Rider rejected."
+
+msgid "Tabla y comisiones  ›"
+msgstr "Floor and committees  ›"
+
+msgid "Aceptar indicaciones (−%d %%, %s)"
+msgstr "Accept amendments (−%d %%, %s)"
+
+msgid "Con indicaciones el proyecto rinde menos, pero la comisión lo informa a favor. Con urgencia debe despacharlo, pero lo informa en contra y la bancada lo recuerda."
+msgstr "With amendments the bill yields less, but the committee reports in favor. With urgency it must release it, but it reports against it and the caucus remembers."

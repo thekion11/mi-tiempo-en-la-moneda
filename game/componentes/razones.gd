@@ -328,6 +328,16 @@ const TEXTOS := {
 	"bc_perfil_invalido": "Elige otra candidatura: el Senado ya rechazó esa o no existe.",
 	"bc_reciente": "Ya lo hiciste este trimestre: espera a la próxima reunión de tasa.",
 	"bc_ancla_vigente": "Ya tienes un ancla fiscal vigente: cúmplela hasta su plazo antes de anunciar otra.",
+	"tabla_sin_indicaciones": "Esa comisión la preside tu oficialismo o ya aceptaste sus indicaciones: usa una urgencia si quieres apurar el proyecto.",
+	"tabla_informe_favorable": "La comisión no lo objeta: no hace falta negociar indicaciones. Espera la votación o ponle urgencia.",
+	"tabla_ya_urgente": "El proyecto ya tiene esa urgencia o una mayor: espera su votación.",
+	"tabla_accion_invalida": "Esa acción no existe en la tabla: elige aceptar indicaciones o una urgencia.",
+	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
+	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
+	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"foco_ya_elegido": "Ya elegiste el foco de esta semana: vuelve a elegir la próxima.",
+	"foco_semana_con_decisiones": "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima.",
+	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",
 }
 
 

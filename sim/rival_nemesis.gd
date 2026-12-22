@@ -17,7 +17,7 @@ const CLAVE := "rival_nemesis"
 const NIVELES := ["debil", "en_pie", "fuerte", "amenaza"]
 const _NADA := {}
 const TIPOS_LEIDOS := ["escandalo_ministro", "escandalo_partido", "adp_escandalo", "votacion", "sala_crisis", "choque_sin_respuesta", "renuncia",
-		"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central"]  # tipos del registro que lee el rival, en este orden
+		"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central", "tabla", "foco"]  # tipos del registro que lee el rival, en este orden
 
 var _ref: WeakRef
 
@@ -230,6 +230,13 @@ func _hecho(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:
 		"banco_central":  # r16: presión pública al Banco Central o ancla fiscal rota
 			var fase := String(d.get("fase", ""))
 			return {"clave": "presion_bc" if fase == "presion" else "ancla_rota", "ref": ""} if fase == "presion" or fase == "ancla_rota" else {}
+		"tabla":  # r17: un proyecto que se archivó en una comisión
+			return {"clave": "ley_archivada", "ref": String(_m._cartas_por_id.get(String(d.get("carta", "")), _NADA).get("titulo", ""))} if String(d.get("accion", "")) == "archivo" else {}
+		"foco":  # r17: el foco de la semana en lo que más preocupa (o el descuido de ese tema)
+			var ac := String(d.get("accion", ""))
+			if ac == "descuido":
+				return {"clave": "tema_descuidado", "ref": TextosPrensa.tema_original(String(d.get("tema", ""))).to_lower()}
+			return {"clave": "tema_atendido", "ref": TextosPrensa.tema_original(String(d.get("tema", ""))).to_lower()} if ac == "elegir" and bool(d.get("acierto", false)) else {}
 		"debate":
 			if String(d.get("rival", "")) != id():
 				return {}
