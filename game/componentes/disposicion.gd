@@ -41,7 +41,7 @@ static func activa() -> bool:
 
 
 ## Ancho máximo de lectura (px lógicos) de cada pantalla completa en el formato horizontal; 0 = ocupa todo el ancho.
-const ANCHOS := {"PantallaAfiliacion": 1000.0, "PantallaPartido": 1100.0, "PantallaFin": 1200.0, "PantallaGabinete": 1100.0}
+const ANCHOS := {"PantallaAfiliacion": 1000.0, "PantallaPartido": 1100.0, "PantallaFin": 1200.0, "PantallaGabinete": 1100.0, "PantallaEscenarios": 1000.0, "PantallaEditorEscenario": 1000.0}
 
 
 ## Margen a cada lado de una pantalla completa para que quede en su ancho de lectura (0 en vertical y en las pantallas que ocupan todo el ancho).

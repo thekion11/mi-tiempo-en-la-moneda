@@ -30,7 +30,7 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable) -> Contr
 	## Hoja sobre `padre`; al elegir llama a `al_elegir` con la copia del escenario (con_inicio) y se cierra. Atrás o «Cancelar» la cierran.
 	var capa := ColorRect.new()
 	capa.name = "HojaInicio"
-	capa.color = Color(Tema.OCEANO, 0.97)
+	capa.color = Tema.OCEANO  # opaca: con 0,97 la lista de abajo se veía como un fantasma detrás de los textos
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	capa.set_meta("atras", capa.queue_free)
 	padre.add_child(capa)

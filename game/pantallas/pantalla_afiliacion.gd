@@ -56,10 +56,11 @@ func _boton_escenarios() -> Button:
 	var t := tr("Escenarios: otros partidos y otro Congreso")
 	if Escenario.hay(esc):  # con el inicio que eligió el jugador al tocar «Jugar» (HojaInicio)
 		var fmt := tr("Escenario: %s · desde gobierno · Cambiar") if InicioEscenario.es_gobierno(esc) else tr("Escenario: %s · desde campaña · Cambiar")
-		t = fmt % str((esc as Dictionary).get("titulo", ""))
+		t = fmt % Idioma.t(str((esc as Dictionary).get("titulo", "")))
 	var b := Tema.boton_secundario(t, Tema.ORO, 46)
 	b.name = "Escenarios"
-	b.clip_text = true
+	b.custom_minimum_size.x = 0.0
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo pasa a otra línea: «Cambiar» no se corta
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func() -> void: escenarios.emit())
 	return b

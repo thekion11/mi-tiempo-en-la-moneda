@@ -109,6 +109,10 @@ static func _bancada(caja: VBoxContainer, ed: Control, escenario: Dictionary, re
 			fila.add_child(b)
 		caja.add_child(fila)
 	caja.add_child(Tema.etiqueta(Idioma.t("Caben hasta %d senadores y %d diputados: el resto es de los partidos.") % [int(tope["senadores"]), int(tope["diputados"])], 11, Tema.TEXTO_SUAVE))
+	if ed is PantallaEditorEscenario:  # escaños que no caben (partidos más tu bancada), en rojo y con qué hacer
+		var avisos := VBoxContainer.new()
+		caja.add_child(avisos)
+		EditorCongreso.poner_avisos(ed as PantallaEditorEscenario, avisos)
 	if fija:
 		var quitar := Tema.boton_secundario("Que la elija la elección", Tema.CREMA, 44)
 		quitar.name = "BancadaEleccion"
