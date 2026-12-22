@@ -1,0 +1,817 @@
+{
+ "formato": "epoca-indice-mis-anos-en-la-moneda",
+ "version": 1,
+ "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Generado por tools/importar_epocas.py: no editar a mano. Fuera de Datos.cargar_todo y de la huella: sim/epoca.gd lo lee aparte. «escenario» son los textos y pesos con que Epoca.a_escenario arma un escenario del formato de docs/ESCENARIOS.md para cada gobierno.",
+ "corte_personajes": "2026-12-22",
+ "escenario": {
+  "alias_bloque": {
+   "gobierno": "Gobierno",
+   "oposicion": "Oposición",
+   "dividido": "Dividido"
+  },
+  "lider_neutro": "Jefatura de bancada {sigla}",
+  "nombre_generico": "Bancada {n} ({bloque})",
+  "sigla_generica": "B{n}",
+  "autor": "Mis Años en La Moneda",
+  "titulo": "{gobernante} ({periodo})",
+  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego. Pesos y escaños ilustrativos donde la fuente no da cifras.",
+  "generico": {
+   "id": "independientes",
+   "nombre": "Independientes y fuerzas sin bancada",
+   "sigla": "IND",
+   "posicion": "oposicion",
+   "ideologia": {
+    "eco": 0.0,
+    "inst": 0.0
+   },
+   "region_fuerte": "metropolitana",
+   "peso": 0
+  },
+  "otros": {
+   "id": "otros",
+   "nombre": "Otros bandos",
+   "sigla": "OTR",
+   "posicion": "dividido",
+   "region_fuerte": "metropolitana"
+  },
+  "largo_id": 31,
+  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego. Cifras ilustrativas."
+ },
+ "epocas": [
+  {
+   "id": "colonia",
+   "titulo": "Reino de Chile (Colonia)",
+   "periodo": {
+    "desde": "1541-02-12",
+    "hasta": "1810-09-18"
+   },
+   "archivo": "colonia.json",
+   "gobiernos": [
+    {
+     "id": "gob_valdivia_1541",
+     "desde": "1541-06-11",
+     "hasta": "1553-12-25",
+     "gobernante": "Pedro de Valdivia",
+     "bandos": 5,
+     "eventos": 8
+    },
+    {
+     "id": "gob_hurtado_1557",
+     "desde": "1557-04-23",
+     "hasta": "1561-02",
+     "gobernante": "García Hurtado de Mendoza",
+     "bandos": 4,
+     "eventos": 7
+    },
+    {
+     "id": "gob_onez_loyola_1592",
+     "desde": "1592-09-23",
+     "hasta": "1598-12-23",
+     "gobernante": "Martín García Óñez de Loyola",
+     "bandos": 5,
+     "eventos": 6
+    },
+    {
+     "id": "gob_ribera_1601",
+     "desde": "1601-02-11",
+     "hasta": "1605",
+     "gobernante": "Alonso de Ribera",
+     "bandos": 5,
+     "eventos": 6
+    },
+    {
+     "id": "gob_baides_1639",
+     "desde": "1639-04-26",
+     "hasta": "1646-05-08",
+     "gobernante": "Francisco López de Zúñiga, marqués de Baides",
+     "bandos": 5,
+     "eventos": 6
+    },
+    {
+     "id": "gob_manso_1737",
+     "desde": "1737-11-15",
+     "hasta": "1744-06",
+     "gobernante": "José Antonio Manso de Velasco",
+     "bandos": 6,
+     "eventos": 6
+    },
+    {
+     "id": "gob_guill_1762",
+     "desde": "1762",
+     "hasta": "1768-08-24",
+     "gobernante": "Antonio de Guill y Gonzaga",
+     "bandos": 5,
+     "eventos": 6
+    },
+    {
+     "id": "gob_jauregui_1773",
+     "desde": "1773",
+     "hasta": "1780-07",
+     "gobernante": "Agustín de Jáuregui y Aldecoa",
+     "bandos": 5,
+     "eventos": 5
+    },
+    {
+     "id": "gob_ambrosio_ohiggins_1788",
+     "desde": "1788-05",
+     "hasta": "1796-05-16",
+     "gobernante": "Ambrosio O'Higgins, marqués de Osorno",
+     "bandos": 5,
+     "eventos": 6
+    },
+    {
+     "id": "gob_garcia_carrasco_1808",
+     "desde": "1808-04-22",
+     "hasta": "1810-07-16",
+     "gobernante": "Francisco Antonio García Carrasco",
+     "bandos": 5,
+     "eventos": 5
+    }
+   ]
+  },
+  {
+   "id": "independencia",
+   "titulo": "Independencia (Patria Vieja, Reconquista y Patria Nueva)",
+   "periodo": {
+    "desde": "1810-09-18",
+    "hasta": "1823-01-28"
+   },
+   "archivo": "independencia.json",
+   "gobiernos": [
+    {
+     "id": "gob_primera_junta_1810",
+     "desde": "1810-09-18",
+     "hasta": "1811-11-15",
+     "gobernante": "Mateo de Toro y Zambrano",
+     "bandos": 4,
+     "eventos": 9
+    },
+    {
+     "id": "gob_carrera_1811",
+     "desde": "1811-11-15",
+     "hasta": "1813-04-13",
+     "gobernante": "José Miguel Carrera Verdugo",
+     "bandos": 4,
+     "eventos": 7
+    },
+    {
+     "id": "gob_junta_1813",
+     "desde": "1813-04-13",
+     "hasta": "1814-03-14",
+     "gobernante": "José Miguel Infante Rojas",
+     "bandos": 4,
+     "eventos": 4
+    },
+    {
+     "id": "gob_lastra_1814",
+     "desde": "1814-03-14",
+     "hasta": "1814-07-23",
+     "gobernante": "Francisco de la Lastra y de la Sotta",
+     "bandos": 4,
+     "eventos": 3
+    },
+    {
+     "id": "gob_carrera_1814",
+     "desde": "1814-07-23",
+     "hasta": "1814-10-02",
+     "gobernante": "José Miguel Carrera Verdugo",
+     "bandos": 3,
+     "eventos": 3
+    },
+    {
+     "id": "gob_osorio_1814",
+     "desde": "1814-10-05",
+     "hasta": "1815-12-26",
+     "gobernante": "Mariano Osorio",
+     "bandos": 5,
+     "eventos": 5
+    },
+    {
+     "id": "gob_marco_del_pont_1815",
+     "desde": "1815-12-26",
+     "hasta": "1817-02-12",
+     "gobernante": "Francisco Casimiro Marcó del Pont",
+     "bandos": 5,
+     "eventos": 4
+    },
+    {
+     "id": "gob_ohiggins_1817",
+     "desde": "1817-02-16",
+     "hasta": "1823-01-28",
+     "gobernante": "Bernardo O'Higgins Riquelme",
+     "bandos": 5,
+     "eventos": 10
+    }
+   ]
+  },
+  {
+   "id": "organizacion",
+   "titulo": "Organización de la República (ensayos constitucionales)",
+   "periodo": {
+    "desde": "1823-01-28",
+    "hasta": "1831-09-18"
+   },
+   "archivo": "organizacion.json",
+   "gobiernos": [
+    {
+     "id": "gob_freire_1823",
+     "desde": "1823-01-28",
+     "hasta": "1826-07-09",
+     "gobernante": "Ramón Freire Serrano",
+     "bandos": 5,
+     "eventos": 8
+    },
+    {
+     "id": "gob_blanco_encalada_1826",
+     "desde": "1826-07-09",
+     "hasta": "1826-09-09",
+     "gobernante": "Manuel Blanco Encalada",
+     "bandos": 4,
+     "eventos": 3
+    },
+    {
+     "id": "gob_eyzaguirre_1826",
+     "desde": "1826-09-09",
+     "hasta": "1827-01-25",
+     "gobernante": "Agustín Eyzaguirre Arechavala",
+     "bandos": 4,
+     "eventos": 2
+    },
+    {
+     "id": "gob_freire_1827",
+     "desde": "1827-01-25",
+     "hasta": "1827-05-08",
+     "gobernante": "Ramón Freire Serrano",
+     "bandos": 4,
+     "eventos": 2
+    },
+    {
+     "id": "gob_pinto_1827",
+     "desde": "1827-05-08",
+     "hasta": "1829-11-02",
+     "gobernante": "Francisco Antonio Pinto Díaz",
+     "bandos": 5,
+     "eventos": 8
+    },
+    {
+     "id": "gob_guerra_civil_1829",
+     "desde": "1829-11-02",
+     "hasta": "1830-04-01",
+     "gobernante": "Francisco Ramón Vicuña Larraín",
+     "bandos": 4,
+     "eventos": 4
+    },
+    {
+     "id": "gob_ovalle_1830",
+     "desde": "1830-04-01",
+     "hasta": "1831-09-18",
+     "gobernante": "José Tomás Ovalle Bezanilla",
+     "bandos": 4,
+     "eventos": 5
+    }
+   ]
+  },
+  {
+   "id": "republica_conservadora",
+   "titulo": "República conservadora (los decenios)",
+   "periodo": {
+    "desde": "1831-09-18",
+    "hasta": "1861-09-18"
+   },
+   "archivo": "republica_conservadora.json",
+   "gobiernos": [
+    {
+     "id": "gob_prieto_1831",
+     "desde": "1831-09-18",
+     "hasta": "1841-09-18",
+     "gobernante": "José Joaquín Prieto Vial",
+     "bandos": 4,
+     "eventos": 10
+    },
+    {
+     "id": "gob_bulnes_1841",
+     "desde": "1841-09-18",
+     "hasta": "1851-09-18",
+     "gobernante": "Manuel Bulnes Prieto",
+     "bandos": 3,
+     "eventos": 8
+    },
+    {
+     "id": "gob_montt_1851",
+     "desde": "1851-09-18",
+     "hasta": "1861-09-18",
+     "gobernante": "Manuel Montt Torres",
+     "bandos": 4,
+     "eventos": 10
+    }
+   ]
+  },
+  {
+   "id": "republica_liberal",
+   "titulo": "República liberal",
+   "periodo": {
+    "desde": "1861-09-18",
+    "hasta": "1891-08-29"
+   },
+   "archivo": "republica_liberal.json",
+   "gobiernos": [
+    {
+     "id": "gob_perez_1861",
+     "desde": "1861-09-18",
+     "hasta": "1871-09-18",
+     "gobernante": "José Joaquín Pérez Mascayano",
+     "bandos": 4,
+     "eventos": 9
+    },
+    {
+     "id": "gob_errazuriz_zanartu_1871",
+     "desde": "1871-09-18",
+     "hasta": "1876-09-18",
+     "gobernante": "Federico Errázuriz Zañartu",
+     "bandos": 4,
+     "eventos": 7
+    },
+    {
+     "id": "gob_pinto_1876",
+     "desde": "1876-09-18",
+     "hasta": "1881-09-18",
+     "gobernante": "Aníbal Pinto Garmendia",
+     "bandos": 4,
+     "eventos": 10
+    },
+    {
+     "id": "gob_santa_maria_1881",
+     "desde": "1881-09-18",
+     "hasta": "1886-09-18",
+     "gobernante": "Domingo Santa María González",
+     "bandos": 4,
+     "eventos": 8
+    },
+    {
+     "id": "gob_balmaceda_1886",
+     "desde": "1886-09-18",
+     "hasta": "1891-08-29",
+     "gobernante": "José Manuel Balmaceda Fernández",
+     "bandos": 6,
+     "eventos": 9
+    }
+   ]
+  },
+  {
+   "id": "republica_parlamentaria",
+   "titulo": "República parlamentaria",
+   "periodo": {
+    "desde": "1891-08-31",
+    "hasta": "1924-09-03"
+   },
+   "archivo": "republica_parlamentaria.json",
+   "gobiernos": [
+    {
+     "id": "gob_jorge_montt_1891",
+     "desde": "1891-08-31",
+     "hasta": "1896-09-18",
+     "gobernante": "Jorge Montt Álvarez",
+     "bandos": 6,
+     "eventos": 8
+    },
+    {
+     "id": "gob_errazuriz_echaurren_1896",
+     "desde": "1896-09-18",
+     "hasta": "1901-07-12",
+     "gobernante": "Federico Errázuriz Echaurren",
+     "bandos": 6,
+     "eventos": 7
+    },
+    {
+     "id": "gob_riesco_1901",
+     "desde": "1901-09-18",
+     "hasta": "1906-09-18",
+     "gobernante": "Germán Riesco Errázuriz",
+     "bandos": 3,
+     "eventos": 8
+    },
+    {
+     "id": "gob_pedro_montt_1906",
+     "desde": "1906-09-18",
+     "hasta": "1910-08-16",
+     "gobernante": "Pedro Montt Montt",
+     "bandos": 6,
+     "eventos": 7
+    },
+    {
+     "id": "gob_fernandez_albano_1910",
+     "desde": "1910-08-16",
+     "hasta": "1910-09-06",
+     "gobernante": "Elías Fernández Albano",
+     "bandos": 1,
+     "eventos": 2
+    },
+    {
+     "id": "gob_figueroa_larrain_1910",
+     "desde": "1910-09-06",
+     "hasta": "1910-12-23",
+     "gobernante": "Emiliano Figueroa Larraín",
+     "bandos": 1,
+     "eventos": 2
+    },
+    {
+     "id": "gob_barros_luco_1910",
+     "desde": "1910-12-23",
+     "hasta": "1915-12-23",
+     "gobernante": "Ramón Barros Luco",
+     "bandos": 7,
+     "eventos": 8
+    },
+    {
+     "id": "gob_sanfuentes_1915",
+     "desde": "1915-12-23",
+     "hasta": "1920-12-23",
+     "gobernante": "Juan Luis Sanfuentes Andonaegui",
+     "bandos": 7,
+     "eventos": 7
+    },
+    {
+     "id": "gob_alessandri_1920",
+     "desde": "1920-12-23",
+     "hasta": "1924-09-03",
+     "gobernante": "Arturo Alessandri Palma",
+     "bandos": 8,
+     "eventos": 7
+    }
+   ]
+  },
+  {
+   "id": "crisis_1924_1932",
+   "titulo": "Crisis del parlamentarismo y años de inestabilidad (1924-1932)",
+   "periodo": {
+    "desde": "1924-09-03",
+    "hasta": "1932-12-24"
+   },
+   "archivo": "crisis_1924_1932.json",
+   "gobiernos": [
+    {
+     "id": "gob_alessandri_1924",
+     "desde": "1924-09-03",
+     "hasta": "1924-09-11",
+     "gobernante": "Arturo Alessandri Palma",
+     "bandos": 5,
+     "eventos": 3
+    },
+    {
+     "id": "gob_junta_altamirano_1924",
+     "desde": "1924-09-11",
+     "hasta": "1925-01-23",
+     "gobernante": "Luis Altamirano Talavera",
+     "bandos": 5,
+     "eventos": 2
+    },
+    {
+     "id": "gob_junta_bello_1925",
+     "desde": "1925-01-23",
+     "hasta": "1925-03-20",
+     "gobernante": "Emilio Bello Codesido",
+     "bandos": 5,
+     "eventos": 2
+    },
+    {
+     "id": "gob_alessandri_1925",
+     "desde": "1925-03-20",
+     "hasta": "1925-10-01",
+     "gobernante": "Arturo Alessandri Palma",
+     "bandos": 5,
+     "eventos": 4
+    },
+    {
+     "id": "gob_barros_borgono_1925",
+     "desde": "1925-10-01",
+     "hasta": "1925-12-23",
+     "gobernante": "Luis Barros Borgoño",
+     "bandos": 6,
+     "eventos": 3
+    },
+    {
+     "id": "gob_figueroa_1925",
+     "desde": "1925-12-23",
+     "hasta": "1927-04-07",
+     "gobernante": "Emiliano Figueroa Larraín",
+     "bandos": 6,
+     "eventos": 5
+    },
+    {
+     "id": "gob_ibanez_1927",
+     "desde": "1927-04-07",
+     "hasta": "1931-07-26",
+     "gobernante": "Carlos Ibáñez del Campo",
+     "bandos": 6,
+     "eventos": 10
+    },
+    {
+     "id": "gob_interinato_1931",
+     "desde": "1931-07-26",
+     "hasta": "1931-12-04",
+     "gobernante": "Juan Esteban Montero Rodríguez",
+     "bandos": 4,
+     "eventos": 3
+    },
+    {
+     "id": "gob_montero_1931",
+     "desde": "1931-12-04",
+     "hasta": "1932-06-04",
+     "gobernante": "Juan Esteban Montero Rodríguez",
+     "bandos": 5,
+     "eventos": 4
+    },
+    {
+     "id": "gob_republica_socialista_1932",
+     "desde": "1932-06-04",
+     "hasta": "1932-06-16",
+     "gobernante": "Arturo Puga Osorio",
+     "bandos": 4,
+     "eventos": 3
+    },
+    {
+     "id": "gob_davila_1932",
+     "desde": "1932-06-16",
+     "hasta": "1932-09-13",
+     "gobernante": "Carlos Dávila Espinoza",
+     "bandos": 4,
+     "eventos": 3
+    },
+    {
+     "id": "gob_blanche_1932",
+     "desde": "1932-09-13",
+     "hasta": "1932-10-02",
+     "gobernante": "Bartolomé Blanche Espejo",
+     "bandos": 5,
+     "eventos": 2
+    },
+    {
+     "id": "gob_oyanedel_1932",
+     "desde": "1932-10-02",
+     "hasta": "1932-12-24",
+     "gobernante": "Abraham Oyanedel Urrutia",
+     "bandos": 7,
+     "eventos": 3
+    }
+   ]
+  },
+  {
+   "id": "republica_presidencial_1932_1958",
+   "titulo": "República presidencial: Alessandri, gobiernos radicales e Ibáñez (1932-1958)",
+   "periodo": {
+    "desde": "1932-12-24",
+    "hasta": "1958-11-03"
+   },
+   "archivo": "republica_presidencial_1932_1958.json",
+   "gobiernos": [
+    {
+     "id": "gob_alessandri_1932",
+     "desde": "1932-12-24",
+     "hasta": "1938-12-24",
+     "gobernante": "Arturo Alessandri Palma",
+     "bandos": 8,
+     "eventos": 8
+    },
+    {
+     "id": "gob_aguirre_cerda_1938",
+     "desde": "1938-12-24",
+     "hasta": "1941-11-25",
+     "gobernante": "Pedro Aguirre Cerda",
+     "bandos": 8,
+     "eventos": 7
+    },
+    {
+     "id": "gob_mendez_1941",
+     "desde": "1941-11-25",
+     "hasta": "1942-04-02",
+     "gobernante": "Jerónimo Méndez Arancibia",
+     "bandos": 7,
+     "eventos": 2
+    },
+    {
+     "id": "gob_rios_1942",
+     "desde": "1942-04-02",
+     "hasta": "1946-01-17",
+     "gobernante": "Juan Antonio Ríos Morales",
+     "bandos": 7,
+     "eventos": 5
+    },
+    {
+     "id": "gob_duhalde_1946",
+     "desde": "1946-01-17",
+     "hasta": "1946-11-03",
+     "gobernante": "Alfredo Duhalde Vásquez",
+     "bandos": 7,
+     "eventos": 3
+    },
+    {
+     "id": "gob_gonzalez_videla_1946",
+     "desde": "1946-11-03",
+     "hasta": "1952-11-03",
+     "gobernante": "Gabriel González Videla",
+     "bandos": 7,
+     "eventos": 8
+    },
+    {
+     "id": "gob_ibanez_1952",
+     "desde": "1952-11-03",
+     "hasta": "1958-11-03",
+     "gobernante": "Carlos Ibáñez del Campo",
+     "bandos": 10,
+     "eventos": 7
+    }
+   ]
+  },
+  {
+   "id": "alessandri_frei_1958_1970",
+   "titulo": "De Alessandri a Frei: estabilización y reformas (1958-1970)",
+   "periodo": {
+    "desde": "1958-11-03",
+    "hasta": "1970-11-03"
+   },
+   "archivo": "alessandri_frei_1958_1970.json",
+   "gobiernos": [
+    {
+     "id": "gob_alessandri_rodriguez_1958",
+     "desde": "1958-11-03",
+     "hasta": "1964-11-03",
+     "gobernante": "Jorge Alessandri Rodríguez",
+     "bandos": 8,
+     "eventos": 9
+    },
+    {
+     "id": "gob_frei_1964",
+     "desde": "1964-11-03",
+     "hasta": "1970-11-03",
+     "gobernante": "Eduardo Frei Montalva",
+     "bandos": 8,
+     "eventos": 10
+    }
+   ]
+  },
+  {
+   "id": "allende_1970_1973",
+   "titulo": "Unidad Popular: el gobierno de Allende (1970-1973)",
+   "periodo": {
+    "desde": "1970-11-03",
+    "hasta": "1973-09-11"
+   },
+   "archivo": "allende_1970_1973.json",
+   "gobiernos": [
+    {
+     "id": "gob_allende_1970",
+     "desde": "1970-11-03",
+     "hasta": "1973-09-11",
+     "gobernante": "Salvador Allende Gossens",
+     "bandos": 13,
+     "eventos": 10
+    }
+   ]
+  },
+  {
+   "id": "regimen_militar",
+   "titulo": "Régimen militar (1973-1990)",
+   "periodo": {
+    "desde": "1973-09-11",
+    "hasta": "1990-03-11"
+   },
+   "archivo": "regimen_militar.json",
+   "gobiernos": [
+    {
+     "id": "gob_junta_1973",
+     "desde": "1973-09-11",
+     "hasta": "1975-04-14",
+     "gobernante": "Augusto Pinochet Ugarte",
+     "bandos": 11,
+     "eventos": 8
+    },
+    {
+     "id": "gob_reformas_1975",
+     "desde": "1975-04-14",
+     "hasta": "1981-03-11",
+     "gobernante": "Augusto Pinochet Ugarte",
+     "bandos": 11,
+     "eventos": 10
+    },
+    {
+     "id": "gob_crisis_1981",
+     "desde": "1981-03-11",
+     "hasta": "1985-02-12",
+     "gobernante": "Augusto Pinochet Ugarte",
+     "bandos": 11,
+     "eventos": 7
+    },
+    {
+     "id": "gob_apertura_1985",
+     "desde": "1985-02-12",
+     "hasta": "1990-03-11",
+     "gobernante": "Augusto Pinochet Ugarte",
+     "bandos": 11,
+     "eventos": 10
+    }
+   ]
+  },
+  {
+   "id": "plebiscito_1988",
+   "titulo": "Plebiscito de 1988: Sí o No",
+   "periodo": {
+    "desde": "1988-08-30",
+    "hasta": "1988-11-08"
+   },
+   "archivo": "plebiscito_1988.json",
+   "gobiernos": [
+    {
+     "id": "gob_plebiscito_1988",
+     "desde": "1988-08-30",
+     "hasta": "1988-11-08",
+     "gobernante": "Augusto Pinochet Ugarte",
+     "bandos": 9,
+     "eventos": 7
+    }
+   ]
+  },
+  {
+   "id": "transicion_1990_hoy",
+   "titulo": "Transición y democracia (1990-hoy)",
+   "periodo": {
+    "desde": "1990-03-11",
+    "hasta": "2030-03-11"
+   },
+   "archivo": "transicion_1990_hoy.json",
+   "gobiernos": [
+    {
+     "id": "gob_aylwin_1990",
+     "desde": "1990-03-11",
+     "hasta": "1994-03-11",
+     "gobernante": "Patricio Aylwin Azócar",
+     "bandos": 10,
+     "eventos": 7
+    },
+    {
+     "id": "gob_presidencia_1994",
+     "desde": "1994-03-11",
+     "hasta": "2000-03-11",
+     "gobernante": "Presidente de la República (1994-2000)",
+     "bandos": 10,
+     "eventos": 7
+    },
+    {
+     "id": "gob_presidencia_2000",
+     "desde": "2000-03-11",
+     "hasta": "2006-03-11",
+     "gobernante": "Presidente de la República (2000-2006)",
+     "bandos": 8,
+     "eventos": 6
+    },
+    {
+     "id": "gob_presidencia_2006",
+     "desde": "2006-03-11",
+     "hasta": "2010-03-11",
+     "gobernante": "Presidenta de la República (2006-2010)",
+     "bandos": 8,
+     "eventos": 7
+    },
+    {
+     "id": "gob_presidencia_2010",
+     "desde": "2010-03-11",
+     "hasta": "2014-03-11",
+     "gobernante": "Presidente de la República (2010-2014)",
+     "bandos": 10,
+     "eventos": 6
+    },
+    {
+     "id": "gob_presidencia_2014",
+     "desde": "2014-03-11",
+     "hasta": "2018-03-11",
+     "gobernante": "Presidenta de la República (2014-2018)",
+     "bandos": 9,
+     "eventos": 7
+    },
+    {
+     "id": "gob_presidencia_2018",
+     "desde": "2018-03-11",
+     "hasta": "2022-03-11",
+     "gobernante": "Presidente de la República (2018-2022)",
+     "bandos": 10,
+     "eventos": 9
+    },
+    {
+     "id": "gob_presidencia_2022",
+     "desde": "2022-03-11",
+     "hasta": "2026-03-11",
+     "gobernante": "Presidente de la República (2022-2026)",
+     "bandos": 13,
+     "eventos": 9
+    },
+    {
+     "id": "gob_presidencia_2026",
+     "desde": "2026-03-11",
+     "hasta": "2030-03-11",
+     "gobernante": "Presidente de la República (2026-2030)",
+     "bandos": 15,
+     "eventos": 7
+    }
+   ]
+  }
+ ]
+}

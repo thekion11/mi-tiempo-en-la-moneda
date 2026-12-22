@@ -1,0 +1,2668 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "organizacion",
+ "titulo": "Organización de la República (ensayos constitucionales)",
+ "periodo": {
+  "desde": "1823-01-28",
+  "hasta": "1831-09-18"
+ },
+ "resumen": "Tras la abdicación de O'Higgins, Chile probó varias formas de organizar el Estado: una constitución moralista, un ensayo federal y una constitución liberal. Pipiolos, pelucones, estanqueros, federalistas y o'higginistas se disputaron el poder entre gobiernos breves y motines. La guerra civil de 1829-1830 terminó en Lircay con el triunfo conservador que abrió la etapa de Prieto y Portales.",
+ "regimen": {
+  "tipo": "republica_en_formacion",
+  "constitucion": "Constitución de 1823 (derogada 1824); Leyes federales de 1826; Constitución de 1828",
+  "legislativo": "Senado Legislador y Conservador (1823), Congresos constituyentes (1823, 1826, 1828) y Congreso bicameral desde 1828",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_freire_1823",
+   "desde": "1823-01-28",
+   "hasta": "1826-07-09",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Ramón Freire Serrano",
+    "cargo": "Director Supremo",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pipiolos_1823",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Ramón Freire"
+    },
+    {
+     "id": "pelucones_1823",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Egaña"
+    },
+    {
+     "id": "federalistas_1823",
+     "nombre": "Federalistas",
+     "sigla": "FED",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    },
+    {
+     "id": "ohigginistas_1823",
+     "nombre": "O'higginistas",
+     "sigla": "OHI",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "estanqueros_1823",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Mariano Egaña",
+     "rol": "Ministro de Gobierno y Relaciones (1823-1824)"
+    },
+    {
+     "nombre": "Juan Egaña",
+     "rol": "Presidente del Congreso Constituyente y autor de la Constitución de 1823"
+    },
+    {
+     "nombre": "Francisco Antonio Pinto",
+     "rol": "Ministro de Gobierno y Relaciones (1824-1825)"
+    },
+    {
+     "nombre": "Agustín Eyzaguirre",
+     "rol": "Presidente de la Junta Gubernativa (1823) y del Senado"
+    },
+    {
+     "nombre": "Diego Portales",
+     "rol": "Socio de Cea y Portales, concesionaria del estanco (1824)"
+    },
+    {
+     "nombre": "José Santiago Rodríguez Zorrilla",
+     "rol": "Obispo de Santiago, expulsado en 1825"
+    },
+    {
+     "nombre": "Manuel Blanco Encalada",
+     "rol": "Jefe naval en la campaña de Chiloé"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1823_senado_conservador",
+     "fecha": "1823-03-30",
+     "titulo": "Reglamento Orgánico",
+     "descripcion": "La Junta debe dar una forma provisoria al Estado tras la abdicación.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crear un Senado Legislador y Conservador",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar por decreto hasta la Constitución",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó el Reglamento Orgánico con un Senado de 9 miembros.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1823_esclavitud",
+     "fecha": "1823",
+     "precision_fecha": "año o mes",
+     "titulo": "Abolición total de la esclavitud",
+     "descripcion": "El Senado puede completar la libertad de vientres de 1811 aboliendo la esclavitud.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Abolirla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener solo la libertad de vientres",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Senado aprobó la abolición definitiva.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1823_pueblos_indios",
+     "fecha": "1823-06-10",
+     "titulo": "Ley de pueblos de indios",
+     "descripcion": "Se discute reconocer como propiedad las tierras de los pueblos indígenas y medir las fiscales.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Reconocer la propiedad indígena",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Rematar las tierras fiscales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la ley que ordenaba identificar pueblos, medir tierras fiscales y reconocer la posesión indígena.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1823_eleccion_santiago",
+     "fecha": "1823-08-06",
+     "titulo": "Elección impugnada en Santiago",
+     "descripcion": "Los conservadores ganan en Santiago y los liberales reclaman.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Validar la elección",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Anularla",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Freire la declaró válida por decreto.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1823_constitucion_moralista",
+     "fecha": "1823-12-29",
+     "titulo": "Constitución moralista",
+     "descripcion": "El Congreso de Juan Egaña aprueba una constitución con fuerte control moral del Estado.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgarla",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Vetarla",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó el 29-12-1823 y fue derogada al año siguiente.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1824_estanco",
+     "fecha": "1824",
+     "precision_fecha": "año o mes",
+     "titulo": "Estanco del tabaco",
+     "descripcion": "Para ordenar la hacienda se propone entregar a privados el monopolio del tabaco y otros productos.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Concederlo a Cea y Portales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Administrarlo el Estado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se concedió a la firma Cea y Portales; de ahí el nombre 'estanqueros'.",
+     "fuente": "bcn_portales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1825_chiloe",
+     "fecha": "1825",
+     "precision_fecha": "año o mes",
+     "titulo": "Campaña de Chiloé",
+     "descripcion": "Chiloé sigue en manos realistas y amenaza al nuevo Estado.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Lanzar la expedición",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar su rendición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Freire y Blanco Encalada expulsaron a los realistas y Chiloé quedó bajo soberanía chilena.",
+     "fuente": "bcn_freire",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1825_obispo",
+     "fecha": "1825-12",
+     "precision_fecha": "año o mes",
+     "titulo": "Expulsar al obispo",
+     "descripcion": "El obispo Rodríguez Zorrilla choca con el gobierno.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Expulsarlo del país",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con Roma",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue expulsado en diciembre de 1825.",
+     "fuente": "wiki_rodriguez_zorrilla",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Ramón Freire",
+     "real": true,
+     "estilo": "General liberal popular pero indeciso: delega el mando, cambia de ministros y prefiere la campaña militar a la administración."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Infante",
+     "nota": "Líder federalista; jugable para empujar antes la descentralización."
+    }
+   },
+   "fuentes": [
+    "bcn_freire",
+    "bcn_1823_1833",
+    "mc_estado_republicano",
+    "bcn_egana",
+    "bcn_mariano_egana",
+    "bcn_portales",
+    "wiki_rodriguez_zorrilla",
+    "mc_emprestito"
+   ]
+  },
+  {
+   "id": "gob_blanco_encalada_1826",
+   "desde": "1826-07-09",
+   "hasta": "1826-09-09",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Manuel Blanco Encalada",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pipiolos_1826",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Blanco Encalada"
+    },
+    {
+     "id": "federalistas_1826",
+     "nombre": "Federalistas",
+     "sigla": "FED",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    },
+    {
+     "id": "pelucones_1826",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Egaña"
+    },
+    {
+     "id": "estanqueros_1826",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Agustín Eyzaguirre",
+     "rol": "Vicepresidente"
+    },
+    {
+     "nombre": "José Miguel Infante",
+     "rol": "Líder de la mayoría federalista del Congreso"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1826_leyes_federales",
+     "fecha": "1826-07",
+     "precision_fecha": "año o mes",
+     "titulo": "Leyes federales",
+     "descripcion": "El Congreso federalista divide el país en ocho provincias con asambleas.",
+     "categoria": "descentralizacion",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aplicarlas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Pedir postergarlas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgaron entre julio y octubre de 1826.",
+     "fuente": "mc_federalismo",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1826_titulo_presidente",
+     "fecha": "1826-07-09",
+     "titulo": "Primer 'Presidente de la República'",
+     "descripcion": "Por primera vez el jefe del Ejecutivo lleva ese título.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Asumir con un programa de unidad",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Asumir alineado con los federalistas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Blanco Encalada asumió como primer Presidente de la República.",
+     "fuente": "bcn_blanco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1826_renuncia_blanco",
+     "fecha": "1826-09",
+     "precision_fecha": "año o mes",
+     "titulo": "Crisis del federalismo",
+     "descripcion": "Las provincias no tienen recursos ni experiencia y el gobierno se paraliza.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Intentar gobernar contra el Congreso",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Renunció tras unos dos meses.",
+     "fuente": "mc_federalismo",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Manuel Blanco Encalada",
+     "real": true,
+     "estilo": "Marino de prestigio sin base política propia; se retira ante el bloqueo del Congreso."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Infante",
+     "nota": "Perdió la elección ante Blanco y dominaba el Congreso."
+    }
+   },
+   "fuentes": [
+    "bcn_blanco",
+    "mc_federalismo",
+    "mc_estado_republicano"
+   ]
+  },
+  {
+   "id": "gob_eyzaguirre_1826",
+   "desde": "1826-09-09",
+   "hasta": "1827-01-25",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Agustín Eyzaguirre Arechavala",
+    "cargo": "Vicepresidente a cargo del Ejecutivo",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pelucones_1826b",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Agustín Eyzaguirre"
+    },
+    {
+     "id": "federalistas_1826b",
+     "nombre": "Federalistas",
+     "sigla": "FED",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    },
+    {
+     "id": "pipiolos_1826b",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Ramón Freire"
+    },
+    {
+     "id": "militares_1826",
+     "nombre": "Oficiales descontentos",
+     "sigla": "MILI",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Enrique Campino"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Enrique Campino",
+     "rol": "Coronel que encabezó el motín de enero de 1827"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1826_provincias_sin_fondos",
+     "fecha": "1826-11",
+     "precision_fecha": "año o mes",
+     "titulo": "Provincias sin fondos",
+     "descripcion": "Las asambleas provinciales piden recursos que el fisco no tiene.",
+     "categoria": "descentralizacion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Transferir lo poco que hay",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Centralizar los gastos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La crisis del federalismo continuó hasta que el Congreso fue disuelto.",
+     "fuente": "mc_federalismo",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1827_motin_campino",
+     "fecha": "1827-01",
+     "precision_fecha": "año o mes",
+     "titulo": "Motín de Campino",
+     "descripcion": "El coronel Campino irrumpe con tropas en el Congreso.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Resistir y llamar a Freire",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Retirarse de la vida política",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras el motín, el Congreso nombró presidente a Freire y Eyzaguirre se retiró a su hacienda.",
+     "fuente": "mc_estado_republicano",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Agustín Eyzaguirre",
+     "real": true,
+     "estilo": "Comerciante prudente, poco dispuesto al conflicto; administra sin imponer."
+    },
+    "contrincante": {
+     "nombre": "Enrique Campino",
+     "nota": "Coronel amotinado (fecha de muerte no verificada)."
+    }
+   },
+   "fuentes": [
+    "bcn_eyzaguirre",
+    "mc_estado_republicano",
+    "mc_federalismo"
+   ]
+  },
+  {
+   "id": "gob_freire_1827",
+   "desde": "1827-01-25",
+   "hasta": "1827-05-08",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Ramón Freire Serrano",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pipiolos_1827a",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Ramón Freire"
+    },
+    {
+     "id": "pelucones_1827a",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "estanqueros_1827a",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    },
+    {
+     "id": "federalistas_1827a",
+     "nombre": "Federalistas",
+     "sigla": "FED",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Francisco Antonio Pinto",
+     "rol": "Vicepresidente"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1827_castigo_amotinados",
+     "fecha": "1827-02",
+     "precision_fecha": "año o mes",
+     "titulo": "Qué hacer con los amotinados",
+     "descripcion": "El orden militar quedó roto tras el motín de Campino.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Castigo ejemplar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Indulto para pacificar",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": null,
+     "fuente": "mc_estado_republicano",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1827_renuncia_freire",
+     "fecha": "1827-05-05",
+     "titulo": "Renuncia de Freire",
+     "descripcion": "Agotado por el conflicto entre liberales y conservadores, Freire evalúa dejar el poder.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar y dejar a Pinto",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Seguir y gobernar con mano dura",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Renunció el 05-05-1827; el Congreso entregó el mando a Pinto.",
+     "fuente": "bcn_pinto",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Ramón Freire",
+     "real": true,
+     "estilo": "Liberal con apoyo popular pero sin paciencia para la negociación parlamentaria."
+    },
+    "contrincante": {
+     "nombre": "Diego Portales",
+     "nota": "Líder estanquero en ascenso, crítico del desorden liberal."
+    }
+   },
+   "fuentes": [
+    "bcn_freire",
+    "bcn_pinto",
+    "mc_estado_republicano"
+   ]
+  },
+  {
+   "id": "gob_pinto_1827",
+   "desde": "1827-05-08",
+   "hasta": "1829-11-02",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Francisco Antonio Pinto Díaz",
+    "cargo": "Vicepresidente y luego Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pipiolos_1827b",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 45,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Francisco Antonio Pinto"
+    },
+    {
+     "id": "pelucones_1827b",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Joaquín Prieto"
+    },
+    {
+     "id": "estanqueros_1827b",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    },
+    {
+     "id": "ohigginistas_1827b",
+     "nombre": "O'higginistas",
+     "sigla": "OHI",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "federalistas_1827b",
+     "nombre": "Federalistas",
+     "sigla": "FED",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Joaquín de Mora",
+     "rol": "Jurista español, redactor principal de la Constitución de 1828"
+    },
+    {
+     "nombre": "José Joaquín Vicuña",
+     "rol": "Liberal, intendente de Coquimbo, designado vicepresidente en 1829"
+    },
+    {
+     "nombre": "José Joaquín Prieto",
+     "rol": "General del Ejército del Sur, jefe de la rebelión conservadora"
+    },
+    {
+     "nombre": "Diego Portales",
+     "rol": "Líder estanquero"
+    },
+    {
+     "nombre": "Francisco Ruiz-Tagle",
+     "rol": "Candidato conservador (segunda mayoría en 1829)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1828_convocatoria",
+     "fecha": "1828-01-12",
+     "titulo": "Nuevo Congreso Constituyente",
+     "descripcion": "Pinto puede convocar a una constituyente para salir del desorden federal.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Convocarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar con las leyes vigentes",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Convocó elecciones; el Congreso quedó con mayoría liberal.",
+     "fuente": "mc_const_1828",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1828_fin_federalismo",
+     "fecha": "1828",
+     "precision_fecha": "año o mes",
+     "titulo": "Fin del experimento federal",
+     "descripcion": "Las provincias federales no funcionan.",
+     "categoria": "descentralizacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Terminar con el federalismo y dejar asambleas provinciales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el federalismo pleno",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pinto terminó el experimento; la Constitución de 1828 mantuvo asambleas provinciales.",
+     "fuente": "bcn_infante",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1828_constitucion",
+     "fecha": "1828-08-08",
+     "titulo": "Constitución liberal de 1828",
+     "descripcion": "Un texto de Mora amplía el voto, reconoce derechos y mantiene ocho provincias.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgarla tal cual",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar cambios con los conservadores",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó el 08-08-1828; muchas disposiciones se suspendieron en 1829.",
+     "fuente": "mc_const_1828",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1828_almacenes_francos",
+     "fecha": "1828",
+     "precision_fecha": "año o mes",
+     "titulo": "Almacenes francos en Valparaíso",
+     "descripcion": "Bodegas libres de impuestos atraerían el comercio del Pacífico.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crearlos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "No renunciar a derechos aduaneros",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se legisló sobre almacenes francos en Valparaíso.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1828_amnistia",
+     "fecha": "1828",
+     "precision_fecha": "año o mes",
+     "titulo": "Amnistía",
+     "descripcion": "Liberales proponen amnistiar a adversarios de los conflictos previos.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la amnistía",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Rechazarla",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó una amnistía en 1828.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1829_eleccion",
+     "fecha": "1829",
+     "precision_fecha": "año o mes",
+     "titulo": "Elección presidencial",
+     "descripcion": "El gobierno puede intervenir en la elección para asegurar la victoria liberal.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Intervenir a favor de los pipiolos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Elección sin intervención",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo fuerte intervención; Pinto fue reelecto.",
+     "fuente": "bcn_jj_vicuna",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1829_vicepresidente",
+     "fecha": "1829",
+     "precision_fecha": "año o mes",
+     "titulo": "Elegir vicepresidente",
+     "descripcion": "Ninguno logra mayoría absoluta y el Congreso debe escoger entre los más votados.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Elegir a Joaquín Vicuña (cuarta mayoría, liberal)",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Elegir a un conservador más votado",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso eligió a Vicuña, lo que desató la rebelión conservadora.",
+     "fuente": "mc_guerra_civil",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1829_rebelion_sur",
+     "fecha": "1829-10",
+     "precision_fecha": "año o mes",
+     "titulo": "Rebelión del Ejército del Sur",
+     "descripcion": "Prieto y las provincias de Concepción y Maule desconocen al Congreso.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Renunciar para evitar la guerra",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Movilizar tropas leales",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pinto renunció y entregó el mando a Francisco Ramón Vicuña.",
+     "fuente": "bcn_pinto",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco Antonio Pinto",
+     "real": true,
+     "estilo": "Liberal ilustrado y conciliador: impulsa una constitución moderna pero tolera la intervención electoral y cede ante la crisis."
+    },
+    "contrincante": {
+     "nombre": "José Joaquín Prieto",
+     "nota": "General conservador que se levantó en 1829 y ganó en Lircay."
+    }
+   },
+   "fuentes": [
+    "bcn_pinto",
+    "mc_const_1828",
+    "mc_guerra_civil",
+    "bcn_jj_vicuna",
+    "bcn_1823_1833",
+    "bcn_infante"
+   ]
+  },
+  {
+   "id": "gob_guerra_civil_1829",
+   "desde": "1829-11-02",
+   "hasta": "1830-04-01",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Francisco Ramón Vicuña Larraín",
+    "cargo": "Vicepresidente a cargo del Ejecutivo (presidente del Senado)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pipiolos_1829",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Ramón Freire"
+    },
+    {
+     "id": "pelucones_1829",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Joaquín Prieto"
+    },
+    {
+     "id": "estanqueros_1829",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    },
+    {
+     "id": "ohigginistas_1829",
+     "nombre": "O'higginistas",
+     "sigla": "OHI",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Joaquín Prieto",
+     "rol": "Jefe del Ejército del Sur"
+    },
+    {
+     "nombre": "Diego Portales",
+     "rol": "Organizador del levantamiento conservador en Santiago"
+    },
+    {
+     "nombre": "Ramón Freire",
+     "rol": "Jefe militar liberal tras Ochagavía"
+    },
+    {
+     "nombre": "José Tomás Ovalle",
+     "rol": "Presidente de la Junta de Gobierno (24-12-1829 a 18-02-1830)"
+    },
+    {
+     "nombre": "Francisco Ruiz-Tagle",
+     "rol": "Presidente elegido por el Congreso de Plenipotenciarios (18-02 a 31-03-1830)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1829_ochagavia",
+     "fecha": "1829-12-14",
+     "titulo": "Ochagavía",
+     "descripcion": "Las fuerzas de Prieto y las del gobierno chocan cerca de Santiago sin vencedor claro.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Aceptar un acuerdo con Freire al mando",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Seguir combatiendo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se acordó poner a Freire al frente; el acuerdo fracasó.",
+     "fuente": "mc_guerra_civil",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1829_junta_conservadora",
+     "fecha": "1829-12-24",
+     "titulo": "Junta conservadora",
+     "descripcion": "Los conservadores de Santiago, con Portales, toman el gobierno y buscan subordinar a Freire.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Freire se pliega a la Junta",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Freire se va a organizar la resistencia liberal",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Freire renunció y marchó a organizar una contrarrevolución.",
+     "fuente": "mc_guerra_civil",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1830_plenipotenciarios",
+     "fecha": "1830-02-18",
+     "titulo": "Congreso de Plenipotenciarios",
+     "descripcion": "Un congreso de delegados provinciales conservadores elige nuevo presidente.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Elegir a Ruiz-Tagle, conciliador",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Elegir a un duro del bando de Portales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Eligió a Ruiz-Tagle y a Ovalle como vicepresidente.",
+     "fuente": "bcn_ruiz_tagle",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1830_renuncia_ruiz_tagle",
+     "fecha": "1830-03-31",
+     "titulo": "Presión de Portales",
+     "descripcion": "Portales empuja al presidente a dejar el mando a Ovalle.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Resistir y buscar acuerdo con los liberales",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ruiz-Tagle renunció el 31-03-1830.",
+     "fuente": "bcn_ruiz_tagle",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco Ramón Vicuña",
+     "real": true,
+     "estilo": "Liberal de transición, sin control del ejército, que sostiene la legalidad del Congreso mientras pierde el poder."
+    },
+    "contrincante": {
+     "nombre": "José Joaquín Prieto",
+     "nota": "Jefe del Ejército del Sur; jugable para dirigir la rebelión conservadora."
+    }
+   },
+   "fuentes": [
+    "mc_guerra_civil",
+    "bcn_fr_vicuna",
+    "bcn_ruiz_tagle",
+    "bcn_ovalle",
+    "bcn_pinto"
+   ]
+  },
+  {
+   "id": "gob_ovalle_1830",
+   "desde": "1830-04-01",
+   "hasta": "1831-09-18",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "José Tomás Ovalle Bezanilla",
+    "cargo": "Vicepresidente y presidente provisional",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pelucones_1830",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 45,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Joaquín Prieto"
+    },
+    {
+     "id": "estanqueros_1830",
+     "nombre": "Estanqueros",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales"
+    },
+    {
+     "id": "ohigginistas_1830",
+     "nombre": "O'higginistas",
+     "sigla": "OHI",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "pipiolos_1830",
+     "nombre": "Pipiolos (liberales)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Ramón Freire"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Diego Portales",
+     "rol": "Ministro del Interior y Relaciones Exteriores, y de Guerra y Marina (06-04-1830 a 01-05-1831)"
+    },
+    {
+     "nombre": "José Joaquín Prieto",
+     "rol": "Vencedor en Lircay; proclamado presidente el 02-06-1831"
+    },
+    {
+     "nombre": "Ramón Freire",
+     "rol": "Jefe liberal derrotado en Lircay y desterrado"
+    },
+    {
+     "nombre": "Fernando Errázuriz",
+     "rol": "Vicepresidente interino tras la muerte de Ovalle"
+    },
+    {
+     "nombre": "Mariano Egaña",
+     "rol": "Ministro de Hacienda y luego del Interior (feb-abr 1830)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1830_portales_ministro",
+     "fecha": "1830-04-06",
+     "titulo": "Portales al gabinete",
+     "descripcion": "Ovalle puede entregar a Portales los ministerios clave.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Darle Interior, Exteriores y Guerra",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Repartir los ministerios entre conservadores",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Portales concentró Interior, Relaciones Exteriores y Guerra y Marina.",
+     "fuente": "bcn_portales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1830_lircay",
+     "fecha": "1830-04-17",
+     "titulo": "Lircay",
+     "descripcion": "El ejército de Prieto enfrenta a las fuerzas liberales de Freire cerca de Talca.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Dar batalla decisiva",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Negociar la rendición liberal",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Prieto venció a Freire y comenzó el predominio conservador.",
+     "fuente": "bcn_prieto",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1830_vencidos",
+     "fecha": "1830",
+     "precision_fecha": "año o mes",
+     "titulo": "Qué hacer con los vencidos",
+     "descripcion": "Tras Lircay hay que decidir el destino de Freire y los oficiales liberales.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Destierro y baja de oficiales",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Amnistía amplia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Freire fue desterrado (Juan Fernández y luego el extranjero).",
+     "fuente": "bcn_freire",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1831_salud_ovalle",
+     "fecha": "1831-03-08",
+     "titulo": "Enfermedad de Ovalle",
+     "descripcion": "El presidente provisional enferma y pide licencia.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Dejar a Errázuriz como interino",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Adelantar la llegada de Prieto",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ovalle murió el 21-03-1831; asumió Fernando Errázuriz.",
+     "fuente": "bcn_ovalle",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1831_proclamacion_prieto",
+     "fecha": "1831-06-02",
+     "titulo": "Proclamar a Prieto",
+     "descripcion": "El Congreso Pleno debe proclamar al nuevo presidente.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Prieto presidente y Portales vicepresidente",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Un civil de consenso",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se proclamó a Prieto presidente y a Portales vicepresidente.",
+     "fuente": "bcn_1823_1833",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Tomás Ovalle",
+     "real": true,
+     "estilo": "Conservador de transición que delega el gobierno efectivo en Portales y prepara la llegada de Prieto."
+    },
+    "contrincante": {
+     "nombre": "Ramón Freire",
+     "nota": "Jefe liberal; jugable para ganar Lircay y salvar la Constitución de 1828."
+    }
+   },
+   "fuentes": [
+    "bcn_ovalle",
+    "bcn_portales",
+    "bcn_prieto",
+    "bcn_freire",
+    "mc_guerra_civil",
+    "bcn_1823_1833",
+    "bcn_mariano_egana"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "mc_estado_republicano",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La construcción del Estado republicano (1823-1831)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3289.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_guerra_civil",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La guerra civil de 1829 y 1830",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92157.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_federalismo",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Sistema de gobierno federalista",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92160.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_const_1828",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Constitución Liberal de 1828",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-614183.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_emprestito",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El primer empréstito",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-93251.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_1823_1833",
+   "institucion": "BCN, Historia Política",
+   "titulo": "Periodo 1823-1833",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1823-1833",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_freire",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Ramón Freire Serrano",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Ram%C3%B3n_Freire_Serrano",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_pinto",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Francisco Antonio Pinto Díaz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Francisco_Antonio_Pinto_D%C3%ADaz",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_blanco",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Manuel Blanco Encalada",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Manuel_Blanco_Encalada",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_eyzaguirre",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Agustín Eyzaguirre Arechavala",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Agust%C3%ADn_Eyzaguirre_Arechavala",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_ovalle",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Tomás Ovalle Bezanilla",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Tom%C3%A1s_Ovalle_Bezanilla",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_ruiz_tagle",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Francisco Ruiz Tagle Portales",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Francisco_Ruiz_Tagle_Portales",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_portales",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Diego Portales Palazuelos",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Diego_Portales_Palazuelos",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_prieto",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Joaquín Prieto Vial",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Joaqu%C3%ADn_Prieto_Vial",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_infante",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Miguel Infante Rojas",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Miguel_Infante_Rojas",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_egana",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Juan Egaña Risco",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Juan_Ega%C3%B1a_Risco",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_mariano_egana",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Mariano Egaña Fabres",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Mariano_Ega%C3%B1a_Fabres",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_jj_vicuna",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Joaquín Vicuña Larraín",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Joaqu%C3%ADn_Vicu%C3%B1a_Larra%C3%ADn",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_fr_vicuna",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Francisco Ramón Vicuña Larraín",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Francisco_Ram%C3%B3n_Vicu%C3%B1a_Larra%C3%ADn",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "wiki_rodriguez_zorrilla",
+   "institucion": "Wikipedia (es)",
+   "titulo": "José Santiago Rodríguez Zorrilla",
+   "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Santiago_Rodr%C3%ADguez_Zorrilla",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

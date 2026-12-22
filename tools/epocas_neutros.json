@@ -1,0 +1,226 @@
+{
+ "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Lo lee tools/importar_epocas.py. «escenario»: textos y pesos con que sim/epoca.gd arma el escenario de cada gobierno (se copia a data/epocas/indice.json). «apellidos_sueltos»: apellidos de personas no utilizables (vivas o fallecidas hace menos de 5 años al 2026-12-22) que nombran a la persona aunque vayan solos; revisados uno por uno contra los textos (los que chocan con una persona utilizable, como Frei o Alessandri, no van: los cubren las formas completas). «textos»: reescrituras neutras hechas a mano de frases de la fuente que nombran a esas personas (se aplican solo si la frase de la fuente es idéntica). «ids»: ids de eventos que llevaban el apellido.",
+ "escenario": {
+  "alias_bloque": {
+   "gobierno": "Gobierno",
+   "oposicion": "Oposición",
+   "dividido": "Dividido"
+  },
+  "lider_neutro": "Jefatura de bancada {sigla}",
+  "nombre_generico": "Bancada {n} ({bloque})",
+  "sigla_generica": "B{n}",
+  "autor": "Mis Años en La Moneda",
+  "titulo": "{gobernante} ({periodo})",
+  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego. Pesos y escaños ilustrativos donde la fuente no da cifras.",
+  "generico": {
+   "id": "independientes",
+   "nombre": "Independientes y fuerzas sin bancada",
+   "sigla": "IND",
+   "posicion": "oposicion",
+   "ideologia": {
+    "eco": 0.0,
+    "inst": 0.0
+   },
+   "region_fuerte": "metropolitana",
+   "peso": 0
+  },
+  "otros": {
+   "id": "otros",
+   "nombre": "Otros bandos",
+   "sigla": "OTR",
+   "posicion": "dividido",
+   "region_fuerte": "metropolitana"
+  },
+  "largo_id": 31,
+  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego. Cifras ilustrativas."
+ },
+ "apellidos_sueltos": {
+  "Chadwick": {
+   "persona": "Andrés Chadwick Piñera"
+  },
+  "Cáceres": {
+   "persona": "Carlos Cáceres Contreras"
+  },
+  "Büchi": {
+   "persona": "Hernán Büchi Buc"
+  },
+  "Stange": {
+   "persona": "Rodolfo Stange Oelckers"
+  },
+  "Tohá": {
+   "persona": "Carolina Tohá Morales"
+  },
+  "Siches": {
+   "persona": "Izkia Siches Pastén"
+  },
+  "Blumel": {
+   "persona": "Gonzalo Blumel Mac-Iver"
+  },
+  "Bachelet": {
+   "persona": "Michelle Bachelet Jeria"
+  },
+  "Boric": {
+   "persona": "Gabriel Boric Font"
+  },
+  "Kast": {
+   "persona": "José Antonio Kast Rist"
+  },
+  "Piñera": {
+   "persona": "Sebastián Piñera Echenique"
+  },
+  "Insulza": {
+   "persona": "José Miguel Insulza Salinas"
+  },
+  "Lavín": {
+   "persona": "Joaquín Lavín Infante"
+  },
+  "Guillier": {
+   "persona": "Alejandro Guillier Álvarez"
+  },
+  "Zaldívar": {
+   "persona": "Andrés Zaldívar Larraín"
+  },
+  "Foxley": {
+   "persona": "Alejandro Foxley Rioseco"
+  },
+  "Krauss": {
+   "persona": "Enrique Krauss Rusque"
+  },
+  "Chonchol": {
+   "persona": "Jacques Chonchol"
+  },
+  "Cauas": {
+   "persona": "Jorge Cauas"
+  },
+  "Garretón": {
+   "persona": "Óscar Guillermo Garretón Purcell"
+  },
+  "Hinzpeter": {
+   "persona": "Rodrigo Hinzpeter Kirberg"
+  },
+  "Peñailillo": {
+   "persona": "Rodrigo Peñailillo Briceño"
+  },
+  "Aninat": {
+   "persona": "Eduardo Aninat Ureta"
+  },
+  "Lagos": {
+   "persona": "Ricardo Lagos Escobar",
+   "no_tras": [
+    "Los ",
+    "los "
+   ]
+  },
+  "Beyer": {
+   "persona": "Harald Beyer Burgos"
+  },
+  "Garzón": {
+   "persona": "Baltasar Garzón Real"
+  }
+ },
+ "textos": [
+  {
+   "antes": "Sergio Fernández deja el Ministerio del Interior y lo reemplaza Carlos Cáceres, que encabezará la negociación de reformas con la oposición.",
+   "despues": "Cambia el titular del Ministerio del Interior; quien asume encabezará la negociación de reformas con la oposición."
+  },
+  {
+   "antes": "Cáceres asumió el 21-oct-1988 (fuente secundaria).",
+   "despues": "El relevo en Interior se hizo el 21-oct-1988 (fuente secundaria)."
+  },
+  {
+   "antes": "Sergio de Castro asume Economía. El equipo propone recortar gasto, liberalizar precios y abrir el comercio exterior.",
+   "despues": "Un economista de libre mercado asume Economía. El equipo propone recortar gasto, liberalizar precios y abrir el comercio exterior."
+  },
+  {
+   "antes": "Hernán Büchi a Hacienda",
+   "despues": "Nuevo equipo en Hacienda"
+  },
+  {
+   "antes": "Büchi fue ministro hasta abril de 1989; se licitaron empresas estatales (Memoria Chilena).",
+   "despues": "El nuevo equipo siguió en Hacienda hasta abril de 1989; se licitaron empresas estatales (Memoria Chilena)."
+  },
+  {
+   "antes": "El secuestro y asesinato de profesionales militantes comunistas, atribuido a agentes de Carabineros, lleva a la renuncia del general director Mendoza. Lo reemplaza Rodolfo Stange.",
+   "despues": "El secuestro y asesinato de profesionales militantes comunistas, atribuido a agentes de Carabineros, lleva a la renuncia del general director Mendoza y a un relevo en la Junta."
+  },
+  {
+   "antes": "Mendoza renunció; Stange se integró a la Junta (BCN).",
+   "despues": "Mendoza renunció y su sucesor en Carabineros se integró a la Junta (BCN)."
+  },
+  {
+   "antes": "Ganó Patricio Aylwin con 55 % sobre Büchi y Errázuriz; el traspaso fue el 11-mar-1990 (BCN).",
+   "despues": "Ganó Patricio Aylwin con 55 % frente a dos candidatos de derecha; el traspaso fue el 11-mar-1990 (BCN)."
+  },
+  {
+   "antes": "Petición de renuncia al general Stange",
+   "despues": "Petición de renuncia al general director de Carabineros"
+  },
+  {
+   "antes": "El Presidente pide la renuncia al general director de Carabineros, cuestionado en el caso Degollados. Stange se niega y la ley no permite removerlo.",
+   "despues": "El Presidente pide la renuncia al general director de Carabineros, cuestionado en el caso Degollados. El general se niega y la ley no permite removerlo."
+  },
+  {
+   "antes": "Stange se negó; se retiró en 1995 tras ser exonerado por la Corte Suprema (Meganoticias).",
+   "despues": "El general director se negó; se retiró en 1995 tras ser exonerado por la Corte Suprema (Meganoticias)."
+  },
+  {
+   "antes": "Valech I reconoció a 28.459 personas (UDP); el Presidente esperó unas tres semanas antes de hacerlo público (Archivo Lagos).",
+   "despues": "Valech I reconoció a 28.459 personas (UDP); el Presidente esperó unas tres semanas antes de hacerlo público (archivo presidencial)."
+  },
+  {
+   "antes": "Belisario Velasco reemplazó a Andrés Zaldívar en Interior (Wikipedia).",
+   "despues": "Hubo relevo del titular de Interior (Wikipedia)."
+  },
+  {
+   "antes": "Jorge Burgos asumió Interior y Rodrigo Valdés, Hacienda (Wikipedia).",
+   "despues": "Cambiaron los titulares de Interior y de Hacienda (Wikipedia)."
+  },
+  {
+   "antes": "Salida de Chadwick y acusación constitucional",
+   "despues": "Salida del ministro del Interior y acusación constitucional"
+  },
+  {
+   "antes": "Gonzalo Blumel asumió Interior el 28-oct-2019; la acusación se tramitó en ambas cámaras (BCN).",
+   "despues": "Un nuevo titular asumió Interior el 28-oct-2019; la acusación se tramitó en ambas cámaras (BCN)."
+  },
+  {
+   "antes": "Dos días después de la derrota, la ministra del Interior Izkia Siches deja el cargo y asume Carolina Tohá.",
+   "despues": "Dos días después de la derrota, la ministra del Interior deja el cargo y hay cambio de titular."
+  },
+  {
+   "antes": "Tohá asumió el 6-sep-2022 (Wikipedia).",
+   "despues": "El relevo en Interior fue el 6-sep-2022 (Wikipedia)."
+  },
+  {
+   "antes": "Martín Arrau asumió Seguridad y Claudio Alvarado sumó la Segegob (Wikipedia).",
+   "despues": "Cambió el titular de Seguridad y otro integrante del gabinete sumó la Segegob (Wikipedia)."
+  },
+  {
+   "antes": "La Cámara acusa al ministro de Educación Harald Beyer y el Senado resuelve el caso.",
+   "despues": "La Cámara acusa al ministro de Educación y el Senado resuelve el caso."
+  },
+  {
+   "antes": "Acusación constitucional contra el ministro Beyer",
+   "despues": "Acusación constitucional contra el ministro de Educación"
+  },
+  {
+   "antes": "Pinochet es detenido en Londres por una orden del juez español Baltasar Garzón. El gobierno debe fijar su postura ante la justicia extranjera.",
+   "despues": "Pinochet es detenido en Londres por una orden de un juez español. El gobierno debe fijar su postura ante la justicia extranjera."
+  }
+ ],
+ "ids": {
+  "ev_1985_buchi": "ev_1985_hacienda",
+  "ev_1994_stange": "ev_1994_carabineros",
+  "ev_2019_chadwick": "ev_2019_interior"
+ },
+ "personas_extra": {
+  "Harald Beyer Burgos": "vivo, nombrado en un evento sin ficha de persona en la fuente",
+  "Baltasar Garzón Real": "vivo, nombrado en un evento sin ficha de persona en la fuente",
+  "Francisco Javier Errázuriz Talavera": "vivo, candidato de 1989 nombrado en el texto sin ficha de persona"
+ },
+ "reemplazo_ids": {
+  "gobierno": "presidencia",
+  "fuente": "resena",
+  "evento": "hecho"
+ }
+}

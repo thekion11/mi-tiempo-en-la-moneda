@@ -1,0 +1,3340 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "regimen_militar",
+ "titulo": "Régimen militar (1973-1990)",
+ "periodo": {
+  "desde": "1973-09-11",
+  "hasta": "1990-03-11"
+ },
+ "resumen": "Tras el golpe del 11 de septiembre de 1973, una Junta de las cuatro ramas armadas asumió el poder y Augusto Pinochet concentró el ejecutivo. Sin Congreso, la Junta legisló por decretos leyes, aplicó un programa económico de libre mercado y dictó la Constitución de 1980. Las violaciones de derechos humanos están documentadas por los informes Rettig y Valech. El período cerró con la derrota del Sí en 1988 y la elección de 1989.",
+ "regimen": {
+  "tipo": "regimen_militar",
+  "constitucion": "Constitución de 1925 suspendida; actas constitucionales; Constitución de 1980 desde el 11-mar-1981",
+  "legislativo": "Junta de Gobierno (comandantes en jefe de Ejército, Armada y FACh, y general director de Carabineros) con comisiones legislativas",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_junta_1973",
+   "desde": "1973-09-11",
+   "hasta": "1975-04-14",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "Augusto Pinochet Ugarte",
+    "cargo": "Presidente de la Junta de Gobierno (desde dic-1974, Presidente de la República)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1973",
+     "nombre": "Ejército (Comandancia en Jefe)",
+     "sigla": "EJ",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 34,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    },
+    {
+     "id": "armada_1973",
+     "nombre": "Armada (miembro de la Junta)",
+     "sigla": "ARM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 14,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Toribio Merino Castro"
+    },
+    {
+     "id": "fach_1973",
+     "nombre": "Fuerza Aérea (miembro de la Junta)",
+     "sigla": "FACH",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_salud"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Gustavo Leigh Guzmán"
+    },
+    {
+     "id": "carabineros_1973",
+     "nombre": "Carabineros (miembro de la Junta)",
+     "sigla": "CAR",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "César Mendoza Durán"
+    },
+    {
+     "id": "gremialistas_1973",
+     "nombre": "Gremialistas (desde 1983, UDI)",
+     "sigla": "GREM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "chicago_1973",
+     "nombre": "Economistas de libre mercado (\"Chicago boys\")",
+     "sigla": "CHI",
+     "ideologia": {
+      "eco": 0.9,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "obras"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "nacionalistas_1973",
+     "nombre": "Nacionalistas y derecha tradicional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "iglesia_1973",
+     "nombre": "Iglesia católica (Comité Pro Paz / Vicaría de la Solidaridad)",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Raúl Silva Henríquez"
+    },
+    {
+     "id": "oposicion_dc_1973",
+     "nombre": "Oposición democrática (PDC y centro)",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Eduardo Frei Montalva"
+    },
+    {
+     "id": "izquierda_1973",
+     "nombre": "Izquierda clandestina (PC, PS, MIR)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "economia",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "sindical_1973",
+     "nombre": "Dirigencia sindical y gremios de trabajadores",
+     "sigla": "SIND",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Toribio Merino Castro",
+     "rol": "Comandante en Jefe de la Armada, miembro de la Junta"
+    },
+    {
+     "nombre": "Gustavo Leigh Guzmán",
+     "rol": "Comandante en Jefe de la Fuerza Aérea, miembro de la Junta (hasta 1978)"
+    },
+    {
+     "nombre": "César Mendoza Durán",
+     "rol": "General Director de Carabineros, miembro de la Junta (hasta 1985)"
+    },
+    {
+     "nombre": "Manuel Contreras Sepúlveda",
+     "rol": "Director de la DINA"
+    },
+    {
+     "nombre": "Jaime Guzmán Errázuriz",
+     "rol": "Asesor; integrante de la Comisión Ortúzar"
+    },
+    {
+     "nombre": "Raúl Silva Henríquez",
+     "rol": "Cardenal arzobispo de Santiago; creó el Comité Pro Paz"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1973_disolucion_congreso",
+     "fecha": "1973-09-24",
+     "titulo": "Disolución del Congreso Nacional",
+     "descripcion": "La Junta disuelve el Congreso por decreto ley y asume la función legislativa. Las elecciones parlamentarias no volverán hasta diciembre de 1989.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Asumir la Junta el poder legislativo por tiempo indefinido",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Anunciar una comisión y un calendario de retorno",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El DL 27 disolvió el Congreso; la Junta legisló por decretos leyes hasta 1990.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1973_caravana",
+     "fecha": "1973-10-01",
+     "fecha_aproximada": true,
+     "titulo": "Caravana de la Muerte",
+     "descripcion": "Una comitiva militar recorre ciudades del país y deja prisioneros ejecutados. El caso figura entre las violaciones de derechos humanos documentadas del período.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Detener la comitiva y abrir un sumario militar",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -6
+        },
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "No intervenir y mantener el control territorial",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "No hubo sanción en la época; los hechos fueron investigados por la justicia tras 1990.",
+     "fuente": "mc_ddhh",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1973_registros",
+     "fecha": "1973-11-13",
+     "titulo": "Anulación de los registros electorales",
+     "descripcion": "Un decreto ley declara caducos todos los registros electorales, alegando fraude. Sin padrones no hay elecciones posibles.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Anular los registros",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Conservarlos y depurarlos con el Servicio Electoral",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El DL 130 anuló los registros; se reabrieron recién para el plebiscito de 1988.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1974_dina",
+     "fecha": "1974-06-14",
+     "titulo": "Creación de la DINA",
+     "descripcion": "Se crea un servicio de inteligencia dependiente del poder ejecutivo, dirigido por Manuel Contreras. Persiguió a dirigentes de izquierda y se le atribuyen detenciones y desapariciones.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Someter la inteligencia a control judicial y de toda la Junta",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Crear un organismo con amplias facultades bajo mando directo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó la DINA (DL 521); Memoria Chilena cifra en 1.102 los detenidos desaparecidos a 1977.",
+     "fuente": "mc_ddhh",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1974_jefe_supremo",
+     "fecha": "1974-06-26",
+     "titulo": "Estatuto de la Junta y Jefe Supremo de la Nación",
+     "descripcion": "Un decreto ley reparte poderes: la Junta conserva el legislativo y constituyente; su presidente asume el ejecutivo como Jefe Supremo de la Nación.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Concentrar el ejecutivo en el presidente de la Junta",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Mantener un mando colegiado entre las cuatro ramas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pinochet fue nombrado Jefe Supremo (DL 527) y en diciembre Presidente de la República (DL 806).",
+     "fuente": "bcn_pinochet",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1974_regionalizacion",
+     "fecha": "1974-07-13",
+     "titulo": "Regionalización en 13 regiones",
+     "descripcion": "Un decreto ley divide el país en 13 regiones con intendentes designados.",
+     "categoria": "descentralizacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear 13 regiones administradas por intendentes militares",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener las 25 provincias",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El DL 575 creó las 13 regiones.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1974_hiperinflacion",
+     "fecha": "1974-12-31",
+     "fecha_aproximada": true,
+     "titulo": "Inflación sobre 500 % anual",
+     "descripcion": "La inflación promedio supera el 500 % en 1974 tras el 353 % de 1973. El gobierno debe elegir entre un ajuste drástico o uno gradual.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Ajuste de shock: recorte fiscal y apertura",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ajuste gradual con controles de precios",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Desde 1975 se aplicó la política de los economistas de libre mercado (ajuste de shock).",
+     "fuente": "fred_inflacion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1975_pensiones_asistenciales",
+     "fecha": "1975-01-15",
+     "titulo": "Pensiones asistenciales",
+     "descripcion": "Se crean pensiones no contributivas para personas con invalidez y adultos mayores sin recursos.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crear las pensiones asistenciales",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergar por el ajuste fiscal",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El DL 869 las creó.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Augusto Pinochet Ugarte",
+     "real": true,
+     "estilo": "Gobernó por decreto ley con la Junta como poder legislativo y constituyente; concentró el mando ejecutivo en su persona, privilegió el orden público y delegó la economía en técnicos. Ante la presión opositora alternó represión y aperturas acotadas."
+    },
+    "contrincante": {
+     "nombre": "Gustavo Leigh Guzmán",
+     "nota": "Rival interno dentro de la Junta: comandante de la FACh, fue removido en julio de 1978 (BCN). El jugador puede tomarlo para disputar el mando."
+    }
+   },
+   "fuentes": [
+    "bcn_periodo_1973_1990",
+    "bcn_pinochet",
+    "mc_junta",
+    "mc_ddhh",
+    "fred_inflacion",
+    "emol_contreras",
+    "wiki_gabinete_pinochet",
+    "mc_silva_henriquez"
+   ]
+  },
+  {
+   "id": "gob_reformas_1975",
+   "desde": "1975-04-14",
+   "hasta": "1981-03-11",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Augusto Pinochet Ugarte",
+    "cargo": "Presidente de la Junta de Gobierno (desde dic-1974, Presidente de la República)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1975",
+     "nombre": "Ejército (Comandancia en Jefe)",
+     "sigla": "EJ",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 34,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    },
+    {
+     "id": "armada_1975",
+     "nombre": "Armada (miembro de la Junta)",
+     "sigla": "ARM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Toribio Merino Castro"
+    },
+    {
+     "id": "fach_1975",
+     "nombre": "Fuerza Aérea (miembro de la Junta)",
+     "sigla": "FACH",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 9,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_salud"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Fernando Matthei Aubel"
+    },
+    {
+     "id": "carabineros_1975",
+     "nombre": "Carabineros (miembro de la Junta)",
+     "sigla": "CAR",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "César Mendoza Durán"
+    },
+    {
+     "id": "gremialistas_1975",
+     "nombre": "Gremialistas (desde 1983, UDI)",
+     "sigla": "GREM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "chicago_1975",
+     "nombre": "Economistas de libre mercado (\"Chicago boys\")",
+     "sigla": "CHI",
+     "ideologia": {
+      "eco": 0.9,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "obras"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "nacionalistas_1975",
+     "nombre": "Nacionalistas y derecha tradicional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "iglesia_1975",
+     "nombre": "Iglesia católica (Comité Pro Paz / Vicaría de la Solidaridad)",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Raúl Silva Henríquez"
+    },
+    {
+     "id": "oposicion_dc_1975",
+     "nombre": "Oposición democrática (PDC y centro)",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Eduardo Frei Montalva"
+    },
+    {
+     "id": "izquierda_1975",
+     "nombre": "Izquierda clandestina (PC, PS, MIR)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "economia",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "sindical_1975",
+     "nombre": "Dirigencia sindical y gremios de trabajadores",
+     "sigla": "SIND",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Bustos Huerta"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Jaime Guzmán Errázuriz",
+     "rol": "Redactor principal de la Constitución de 1980"
+    },
+    {
+     "nombre": "Fernando Matthei Aubel",
+     "rol": "Comandante en Jefe de la FACh desde 1978, miembro de la Junta"
+    },
+    {
+     "nombre": "Manuel Contreras Sepúlveda",
+     "rol": "Director de la DINA hasta 1977"
+    },
+    {
+     "nombre": "Orlando Letelier del Solar",
+     "rol": "Exministro de Allende, opositor en el exilio; asesinado en 1976"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1975_shock",
+     "fecha": "1975-04-14",
+     "titulo": "Llegada de los economistas de mercado",
+     "descripcion": "Un economista de libre mercado asume Economía. El equipo propone recortar gasto, liberalizar precios y abrir el comercio exterior.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Respaldar el programa de libre mercado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener protección a la industria nacional",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se impusieron las políticas de libre mercado; bajó la inflación y crecieron las exportaciones primarias, con fuerte daño a la industria local (BCN).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1975_comite_pro_paz",
+     "fecha": "1975-12-31",
+     "fecha_aproximada": true,
+     "titulo": "Disolución del Comité Pro Paz",
+     "descripcion": "El gobierno ordena disolver el comité ecuménico que defendía a detenidos. El arzobispado responde creando la Vicaría de la Solidaridad el 1 de enero de 1976.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Permitir que el comité siga operando",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ordenar su disolución",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pinochet ordenó su disolución en 1975; la Vicaría continuó su labor hasta 1992.",
+     "fuente": "mc_vicaria",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1976_letelier",
+     "fecha": "1976-09-21",
+     "titulo": "Asesinato de Orlando Letelier en Washington",
+     "descripcion": "Un coche bomba mata en Washington al exministro Orlando Letelier y a Ronni Moffitt. La investigación judicial atribuyó el crimen a agentes de la DINA.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Entregar a los responsables a la justicia",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Negar participación y cerrar el caso",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El caso se cerró en Chile; EE.UU. aplicó un embargo de armas. En 1995 la Corte Suprema condenó a Contreras y Espinoza.",
+     "fuente": "mc_letelier",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1977_cni",
+     "fecha": "1977-08-01",
+     "fecha_aproximada": true,
+     "titulo": "Disolución de la DINA y creación de la CNI",
+     "descripcion": "Bajo presión internacional por el caso Letelier, la Junta disuelve la DINA y la reemplaza por la Central Nacional de Informaciones.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Reemplazar la DINA por otro organismo bajo control del Ejecutivo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Desmantelar la policía política y transferir casos a tribunales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó la CNI, que operó hasta 1990.",
+     "fuente": "mc_atentado_1976",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1978_consulta",
+     "fecha": "1978-01-04",
+     "titulo": "Consulta nacional de 1978",
+     "descripcion": "Tras una condena en la ONU, el gobierno convoca una consulta sin registros electorales y bajo estado de sitio.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Convocar la consulta",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Responder solo por vía diplomática",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se realizó; el gobierno obtuvo 75 % de apoyo según BCN, sin garantías de un proceso regular.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1978_salida_leigh",
+     "fecha": "1978-07-24",
+     "titulo": "Remoción del general Leigh",
+     "descripcion": "El comandante de la FACh, crítico del rumbo político, es removido de la Junta. Lo reemplaza Fernando Matthei.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Remover a Leigh",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con Leigh y abrir un calendario político",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Leigh fue removido y Matthei se integró a la Junta.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1978_beagle",
+     "fecha": "1979-01-08",
+     "titulo": "Crisis del Beagle y mediación papal",
+     "descripcion": "Argentina declara nulo el laudo arbitral de 1977 y ambos países movilizan tropas. Chile pide la mediación del papa Juan Pablo II.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Aceptar la mediación del Vaticano",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prepararse para el enfrentamiento militar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Acta de Montevideo formalizó la mediación; el Tratado de Paz y Amistad se firmó en 1984.",
+     "fuente": "mc_beagle",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1978_plan_laboral",
+     "fecha": "1978-05-01",
+     "titulo": "Nueva legislación laboral",
+     "descripcion": "Una ley de contrato de trabajo fija al Estado un rol subsidiario; luego el Plan Laboral limita la negociación colectiva y el poder sindical.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el Plan Laboral",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Restituir la negociación por rama",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó el DL 2200 y luego el Plan Laboral.",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1980_plebiscito",
+     "fecha": "1980-09-11",
+     "titulo": "Plebiscito de la Constitución de 1980",
+     "descripcion": "Se somete a plebiscito una nueva Constitución: mandato presidencial de 8 años, senadores designados y Consejo de Seguridad Nacional. No hubo registros electorales.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Realizar el plebiscito con el texto del gobierno",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Abrir el texto a una asamblea o a la oposición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó con 67 % (BCN); la fuente secundaria da 4.204.897 votos por el Sí (67,04 %).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1980_afp",
+     "fecha": "1980-11-01",
+     "fecha_aproximada": true,
+     "titulo": "Creación de las AFP",
+     "descripcion": "Se reemplaza el sistema previsional de reparto por cuentas individuales administradas por privados.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear el sistema de AFP",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Reformar el sistema de reparto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se crearon las AFP en noviembre de 1980; también se municipalizó la educación (enero 1980) y se crearon las Isapres (1981).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Augusto Pinochet Ugarte",
+     "real": true,
+     "estilo": "Gobernó por decreto ley con la Junta como poder legislativo y constituyente; concentró el mando ejecutivo en su persona, privilegió el orden público y delegó la economía en técnicos. Ante la presión opositora alternó represión y aperturas acotadas."
+    },
+    "contrincante": {
+     "nombre": "Eduardo Frei Montalva",
+     "nota": "Expresidente y figura del PDC; tras un apoyo inicial pasó a ser crítico del régimen (BCN). Murió en enero de 1982."
+    }
+   },
+   "fuentes": [
+    "bcn_periodo_1973_1990",
+    "mc_vicaria",
+    "mc_letelier",
+    "mc_atentado_1976",
+    "mc_beagle",
+    "eg_plebiscito_1980",
+    "emol_resena",
+    "bcn_guzman",
+    "bcn_resena_5",
+    "cooperativa_matthei",
+    "bcn_frei_montalva",
+    "fred_inflacion",
+    "wiki_gabinete_pinochet"
+   ]
+  },
+  {
+   "id": "gob_crisis_1981",
+   "desde": "1981-03-11",
+   "hasta": "1985-02-12",
+   "como_llego": "nombramiento_constitucional",
+   "gobernante": {
+    "nombre": "Augusto Pinochet Ugarte",
+    "cargo": "Presidente de la República (período de 8 años de la Constitución de 1980)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1981",
+     "nombre": "Ejército (Comandancia en Jefe)",
+     "sigla": "EJ",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 32,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    },
+    {
+     "id": "armada_1981",
+     "nombre": "Armada (miembro de la Junta)",
+     "sigla": "ARM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 11,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Toribio Merino Castro"
+    },
+    {
+     "id": "fach_1981",
+     "nombre": "Fuerza Aérea (miembro de la Junta)",
+     "sigla": "FACH",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 9,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_salud"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Fernando Matthei Aubel"
+    },
+    {
+     "id": "carabineros_1981",
+     "nombre": "Carabineros (miembro de la Junta)",
+     "sigla": "CAR",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "César Mendoza Durán"
+    },
+    {
+     "id": "gremialistas_1981",
+     "nombre": "Gremialistas (desde 1983, UDI)",
+     "sigla": "GREM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 9,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "chicago_1981",
+     "nombre": "Economistas de libre mercado (\"Chicago boys\")",
+     "sigla": "CHI",
+     "ideologia": {
+      "eco": 0.9,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "obras"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "nacionalistas_1981",
+     "nombre": "Nacionalistas y derecha tradicional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "iglesia_1981",
+     "nombre": "Iglesia católica (Comité Pro Paz / Vicaría de la Solidaridad)",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "oposicion_dc_1981",
+     "nombre": "Alianza Democrática (PDC, radicales, socialistas renovados y otros)",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Gabriel Valdés Subercaseaux"
+    },
+    {
+     "id": "izquierda_1981",
+     "nombre": "Izquierda (PC, PS-Almeyda, MIR; desde 1983 MDP y FPMR)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "economia",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Clodomiro Almeyda Medina"
+    },
+    {
+     "id": "sindical_1981",
+     "nombre": "Dirigencia sindical y gremios de trabajadores",
+     "sigla": "SIND",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Sergio Onofre Jarpa Reyes",
+     "rol": "Ministro del Interior (10-ago-1983 a 12-feb-1985)"
+    },
+    {
+     "nombre": "Sergio de la Cuadra",
+     "rol": "Ministro de Hacienda (abr-ago 1982)"
+    },
+    {
+     "nombre": "Manuel Bustos Huerta",
+     "rol": "Dirigente de la Coordinadora Nacional Sindical"
+    },
+    {
+     "nombre": "Gabriel Valdés Subercaseaux",
+     "rol": "Presidente del PDC (1982-1987), impulsor de la Alianza Democrática"
+    },
+    {
+     "nombre": "Jaime Guzmán Errázuriz",
+     "rol": "Fundador de la UDI (1983)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1982_crisis",
+     "fecha": "1982-06-01",
+     "fecha_aproximada": true,
+     "titulo": "Crisis de la deuda",
+     "descripcion": "Termina el auge: el PIB cae 14,3 % en 1982 y el desempleo llega a 23,7 %. El tipo de cambio fijo ya no se sostiene y varios bancos quedan en riesgo.",
+     "categoria": "economia",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Devaluar e intervenir los bancos en problemas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el dólar fijo y dejar que el ajuste sea automático",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno devaluó el peso 18 % e intervino más de cinco bancos (Memoria Chilena).",
+     "fuente": "mc_crisis_1982",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1982_expulsion_bustos",
+     "fecha": "1982-12-02",
+     "titulo": "Expulsión del dirigente Manuel Bustos",
+     "descripcion": "Tras convocar una protesta en Plaza Artesanos, el dirigente sindical Manuel Bustos es expulsado del país.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Expulsarlo del país",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Abrir una mesa de diálogo con la Coordinadora Nacional Sindical",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue expulsado; volvió unos diez meses después (BCN).",
+     "fuente": "bcn_bustos",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1983_manifiesto",
+     "fecha": "1983-03-14",
+     "titulo": "Manifiesto Democrático",
+     "descripcion": "Dirigentes opositores, entre ellos Gabriel Valdés y Patricio Aylwin, firman un manifiesto que da origen a la Alianza Democrática (6-ago-1983).",
+     "categoria": "oposicion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Tolerar la articulación opositora",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Detener a sus dirigentes",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se formó la Alianza Democrática; Valdés fue detenido durante las protestas de ese año (BCN).",
+     "fuente": "bcn_valdes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1983_protestas",
+     "fecha": "1983-05-11",
+     "fecha_aproximada": true,
+     "titulo": "Primera jornada de protesta nacional",
+     "descripcion": "Convocadas desde el mundo sindical del cobre, comienzan las protestas nacionales contra el gobierno. Entre 1983 y 1986 hubo más de veinte.",
+     "categoria": "oposicion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Responder con estado de sitio y allanamientos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Abrir diálogo político con la oposición moderada",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo protestas y una represión violenta (Memoria Chilena); en agosto el gobierno abrió una etapa de diálogo con Jarpa.",
+     "fuente": "mc_crisis_1982",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1983_jarpa",
+     "fecha": "1983-08-10",
+     "titulo": "Jarpa al Ministerio del Interior",
+     "descripcion": "Sergio Onofre Jarpa, dirigente de la derecha tradicional, asume Interior con la tarea de conversar con la oposición.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Nombrar a Jarpa y abrir conversaciones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener un gabinete técnico-militar",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Jarpa fue ministro hasta el 12 de febrero de 1985 (BCN).",
+     "fuente": "bcn_jarpa",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1983_udi",
+     "fecha": "1983-09-24",
+     "fecha_aproximada": true,
+     "titulo": "Fundación de la UDI",
+     "descripcion": "Jaime Guzmán funda la Unión Demócrata Independiente, que agrupa al gremialismo como fuerza política propia.",
+     "categoria": "politica",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Apoyar al gremialismo como base civil del régimen",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Equilibrarlo con los nacionalistas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La UDI se fundó en 1983 (BCN; día no indicado en la fuente).",
+     "fuente": "bcn_guzman",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1984_tratado_beagle",
+     "fecha": "1984-11-29",
+     "fecha_aproximada": true,
+     "titulo": "Tratado de Paz y Amistad con Argentina",
+     "descripcion": "La mediación papal culmina en un tratado: la mayoría de las islas queda para Chile y la mayor parte del espacio marítimo para Argentina.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el tratado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Rechazar la propuesta papal",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó en 1984 (Memoria Chilena).",
+     "fuente": "mc_beagle",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Augusto Pinochet Ugarte",
+     "real": true,
+     "estilo": "Gobernó por decreto ley con la Junta como poder legislativo y constituyente; concentró el mando ejecutivo en su persona, privilegió el orden público y delegó la economía en técnicos. Ante la presión opositora alternó represión y aperturas acotadas."
+    },
+    "contrincante": {
+     "nombre": "Gabriel Valdés Subercaseaux",
+     "nota": "Presidente del PDC y articulador de la Alianza Democrática (1983); cabeza de la oposición moderada."
+    }
+   },
+   "fuentes": [
+    "bcn_periodo_1973_1990",
+    "mc_crisis_1982",
+    "bcn_bustos",
+    "bcn_valdes",
+    "bcn_jarpa",
+    "bcn_guzman",
+    "bcn_resena_6",
+    "bcn_almeyda",
+    "mc_beagle",
+    "fred_inflacion",
+    "wiki_gabinete_pinochet"
+   ]
+  },
+  {
+   "id": "gob_apertura_1985",
+   "desde": "1985-02-12",
+   "hasta": "1990-03-11",
+   "como_llego": "nombramiento_constitucional",
+   "gobernante": {
+    "nombre": "Augusto Pinochet Ugarte",
+    "cargo": "Presidente de la República (período de 8 años de la Constitución de 1980)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1985",
+     "nombre": "Ejército (Comandancia en Jefe)",
+     "sigla": "EJ",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    },
+    {
+     "id": "armada_1985",
+     "nombre": "Armada (miembro de la Junta)",
+     "sigla": "ARM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Toribio Merino Castro"
+    },
+    {
+     "id": "fach_1985",
+     "nombre": "Fuerza Aérea (miembro de la Junta)",
+     "sigla": "FACH",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 9,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_salud"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Fernando Matthei Aubel"
+    },
+    {
+     "id": "carabineros_1985",
+     "nombre": "Carabineros (miembro de la Junta)",
+     "sigla": "CAR",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "gremialistas_1985",
+     "nombre": "Gremialistas (desde 1983, UDI)",
+     "sigla": "GREM",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 9,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "chicago_1985",
+     "nombre": "Economistas de libre mercado (\"Chicago boys\")",
+     "sigla": "CHI",
+     "ideologia": {
+      "eco": 0.9,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 7,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "obras"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "nacionalistas_1985",
+     "nombre": "Nacionalistas y derecha tradicional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "iglesia_1985",
+     "nombre": "Iglesia católica (Comité Pro Paz / Vicaría de la Solidaridad)",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "oposicion_dc_1985",
+     "nombre": "Oposición democrática (Alianza Democrática; desde 1988 Concertación)",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Patricio Aylwin Azócar"
+    },
+    {
+     "id": "izquierda_1985",
+     "nombre": "Izquierda (PC, MDP, FPMR, PS-Almeyda)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "economia",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Clodomiro Almeyda Medina"
+    },
+    {
+     "id": "sindical_1985",
+     "nombre": "Dirigencia sindical y gremios de trabajadores",
+     "sigla": "SIND",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Bustos Huerta"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Fernando Matthei Aubel",
+     "rol": "Comandante en Jefe de la FACh, miembro de la Junta"
+    },
+    {
+     "nombre": "Clodomiro Almeyda Medina",
+     "rol": "Líder del PS-Almeyda"
+    },
+    {
+     "nombre": "Patricio Aylwin Azócar",
+     "rol": "Dirigente PDC, vocero del No y presidente electo en 1989"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1985_hacienda",
+     "fecha": "1985-02-12",
+     "titulo": "Nuevo equipo en Hacienda",
+     "descripcion": "Un nuevo ministro de Hacienda prioriza la recuperación exportadora y la venta de empresas públicas como Chilectra y la Compañía de Teléfonos.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Ajuste ortodoxo y privatizaciones",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Expansión del gasto para reactivar el empleo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El nuevo equipo siguió en Hacienda hasta abril de 1989; se licitaron empresas estatales (Memoria Chilena).",
+     "fuente": "wiki_gabinete_pinochet",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1985_degollados",
+     "fecha": "1985-08-02",
+     "titulo": "Caso Degollados y renuncia del general Mendoza",
+     "descripcion": "El secuestro y asesinato de profesionales militantes comunistas, atribuido a agentes de Carabineros, lleva a la renuncia del general director Mendoza y a un relevo en la Junta.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Aceptar la renuncia y colaborar con la investigación judicial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Respaldar a la institución y cuestionar la investigación",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Mendoza renunció y su sucesor en Carabineros se integró a la Junta (BCN).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1986_paro_civilidad",
+     "fecha": "1986-07-02",
+     "titulo": "Paro de la Asamblea de la Civilidad",
+     "descripcion": "Una amplia coalición social convoca un paro nacional de dos días. Le siguen represión y el arresto de su dirigencia.",
+     "categoria": "oposicion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Arrestar a la dirigencia",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Recibir su pliego y negociar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo represión y detención de la dirigencia (BCN).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1986_carrizal",
+     "fecha": "1986-08-01",
+     "fecha_aproximada": true,
+     "titulo": "Hallazgo de arsenales en Carrizal Bajo",
+     "descripcion": "La policía encuentra un gran cargamento de armas internadas para la vía armada.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Endurecer el control y la persecución",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Usar el hallazgo para aislar a la izquierda armada y abrir diálogo con la oposición moderada",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El hallazgo ocurrió alrededor de un mes antes del atentado de septiembre (fuente secundaria).",
+     "fuente": "wiki_atentado_1986",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1986_atentado",
+     "fecha": "1986-09-07",
+     "titulo": "Atentado contra Pinochet",
+     "descripcion": "El Frente Patriótico Manuel Rodríguez embosca la comitiva presidencial en el Cajón del Maipo; mueren cinco escoltas. Pinochet sobrevive.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Decretar estado de sitio y detenciones masivas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Perseguir solo a los autores por vía judicial",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se decretó estado de sitio por 90 días; esa noche agentes de la CNI secuestraron y mataron a cuatro opositores, entre ellos el periodista José Carrasco.",
+     "fuente": "wiki_atentado_1986",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1987_papa",
+     "fecha": "1987-04-01",
+     "titulo": "Visita de Juan Pablo II",
+     "descripcion": "El papa llega a Chile y es recibido por el Presidente y la Junta. La visita reúne a gobierno, Iglesia y oposición en un mismo escenario.",
+     "categoria": "politica",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Dar a la visita un tono de reconciliación y gestos de apertura",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Controlar al máximo los actos públicos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El papa llegó el 1 de abril de 1987 al aeropuerto de Santiago (Santa Sede).",
+     "fuente": "vaticano_llegada_1987",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1987_albania",
+     "fecha": "1987-06-15",
+     "fecha_aproximada": true,
+     "titulo": "Operación Albania",
+     "descripcion": "Agentes de la CNI matan a integrantes del FPMR en varios operativos en Santiago. El caso figura entre las violaciones de derechos humanos documentadas.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Ordenar un sumario y limitar las facultades de la CNI",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Presentarlo como enfrentamientos y no investigar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "No hubo sanción en la época; la justicia lo investigó tras 1990.",
+     "fuente": "mc_ddhh",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1987_almeyda",
+     "fecha": "1987-03-01",
+     "fecha_aproximada": true,
+     "titulo": "Regreso clandestino de Clodomiro Almeyda",
+     "descripcion": "El líder socialista vuelve de forma clandestina cruzando la cordillera y se presenta públicamente. El gobierno lo encarcela y el Tribunal Constitucional lo declara inconstitucional.",
+     "categoria": "oposicion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Procesarlo y relegarlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en libertad como señal de apertura",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue encarcelado y relegado a Chile Chico (BCN).",
+     "fuente": "bcn_almeyda",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1987_rn",
+     "fecha": "1987-12-11",
+     "titulo": "Unificación de la derecha en Renovación Nacional",
+     "descripcion": "Sectores de derecha se agrupan en Renovación Nacional, presidida por Sergio Onofre Jarpa, con vistas al plebiscito.",
+     "categoria": "politica",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Apoyar un partido de derecha amplio",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Preferir movimientos leales sin estructura partidaria",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Jarpa presidió RN desde el 11-dic-1987 (BCN).",
+     "fuente": "bcn_jarpa",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1989_elecciones",
+     "fecha": "1989-12-14",
+     "titulo": "Elecciones presidenciales y parlamentarias de 1989",
+     "descripcion": "Tras 16 años sin votar para el Congreso, el país elige presidente y parlamentarios. La Junta debe decidir cómo entregar el poder.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Reconocer el resultado y preparar el traspaso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar más enclaves de poder antes del traspaso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ganó Patricio Aylwin con 55 % frente a dos candidatos de derecha; el traspaso fue el 11-mar-1990 (BCN).",
+     "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Augusto Pinochet Ugarte",
+     "real": true,
+     "estilo": "Gobernó por decreto ley con la Junta como poder legislativo y constituyente; concentró el mando ejecutivo en su persona, privilegió el orden público y delegó la economía en técnicos. Ante la presión opositora alternó represión y aperturas acotadas."
+    },
+    "contrincante": {
+     "nombre": "Patricio Aylwin Azócar",
+     "nota": "Vocero de la Concertación por el No (1988) y ganador de la elección de 1989 (BCN). Puede tomarse para adelantar o cambiar la transición."
+    }
+   },
+   "fuentes": [
+    "bcn_periodo_1973_1990",
+    "wiki_gabinete_pinochet",
+    "mc_crisis_1982",
+    "wiki_atentado_1986",
+    "vaticano_llegada_1987",
+    "mc_juanpablo_1987",
+    "mc_ddhh",
+    "bcn_almeyda",
+    "bcn_jarpa",
+    "bcn_aylwin",
+    "bcn_resena_7",
+    "meganoticias_resena_2",
+    "bcn_resena_5",
+    "fred_inflacion"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_periodo_1973_1990",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1973-1990",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1973-1990",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_pinochet",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Augusto Pinochet Ugarte",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Augusto_Pinochet_Ugarte",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_junta",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Junta Militar de Gobierno",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92407.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_ddhh",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Violación a los derechos humanos",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92415.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_letelier",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Orlando Letelier del Solar (1932-1976)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-763.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_atentado_1976",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Atentado terrorista (Washington, 1976)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96543.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_crisis_1982",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Crisis económica 1982",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-98012.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_beagle",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Canal Beagle",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92401.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_vicaria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La Vicaría de la Solidaridad (1973-1992)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3547.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_silva_henriquez",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Cardenal Raúl Silva Henríquez (1907-1999)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3321.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_juanpablo_1987",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Nota de prensa sobre visita de Juan Pablo II a Chile, abril de 1987",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-85824.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "vaticano_llegada_1987",
+   "institucion": "Santa Sede",
+   "titulo": "Discurso de Juan Pablo II en la ceremonia de bienvenida a Chile (1-abr-1987)",
+   "url": "https://www.vatican.va/content/john-paul-ii/es/speeches/1987/april/documents/hf_jp-ii_spe_19870401_arrivo-cile.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "wiki_atentado_1986",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Attempted assassination of Augusto Pinochet",
+   "url": "https://en.wikipedia.org/wiki/Attempted_assassination_of_Augusto_Pinochet",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_gabinete_pinochet",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Augusto Pinochet cabinet ministers",
+   "url": "https://en.wikipedia.org/wiki/Augusto_Pinochet_cabinet_ministers",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "eg_plebiscito_1980",
+   "institucion": "Electoral Geography 2.0",
+   "titulo": "Chile. Referendum on the New Constitution 1980",
+   "url": "https://www.electoralgeography.com/new/en/?p=724",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "fred_inflacion",
+   "institucion": "Banco Mundial vía FRED (Federal Reserve Bank of St. Louis)",
+   "titulo": "Inflation, consumer prices for Chile (FPCPITOTLZGCHL), % anual promedio",
+   "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_jarpa",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Sergio Onofre Jarpa Reyes",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Sergio_Onofre_Jarpa_Reyes",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_guzman",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Jaime Guzmán Errázuriz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jaime_Guzmán_Errázuriz",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_valdes",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Gabriel Valdés Subercaseaux",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Gabriel_Valdés_Subercaseaux",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_almeyda",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Clodomiro Almeyda Medina",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Clodomiro_Almeyda_Medina",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_5",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_bustos",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Bustos Huerta",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Bustos_Huerta",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_6",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_frei_montalva",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Eduardo Frei Montalva",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Eduardo_Frei_Montalva",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_aylwin",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Patricio Aylwin Azócar",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Patricio_Aylwin_Azócar",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_7",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "cooperativa_matthei",
+   "institucion": "Radio Cooperativa",
+   "titulo": "A los 92 años murió el general (r) Fernando Matthei (19-nov-2017)",
+   "url": "https://www.cooperativa.cl/noticias/site/artic/20171119/pags-amp/20171119170036.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "meganoticias_resena_2",
+   "institucion": "Meganoticias",
+   "titulo": "Muere a los 98 años (nombre omitido) (26-nov-2023)",
+   "url": "https://www.meganoticias.cl/nacional/432148-rodolfo-stange-muere-muerte-26-11-2023.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "emol_resena",
+   "institucion": "Emol",
+   "titulo": "Fallece (nombre omitido) (26-abr-2024)",
+   "url": "https://www.emol.com/noticias/Economia/2024/04/26/1129109/sergio-de-castro-fallecimiento.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "emol_contreras",
+   "institucion": "Emol",
+   "titulo": "Muere ex jefe de la DINA Manuel Contreras a los 86 años (7-ago-2015)",
+   "url": "https://www.emol.com/noticias/Nacional/2015/08/07/744084/Muere-ex-jefe-de-la-Dina-Manuel-Contreras-a-los-86-anos.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

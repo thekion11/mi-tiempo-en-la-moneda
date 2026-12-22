@@ -1,0 +1,1571 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "alessandri_frei_1958_1970",
+ "titulo": "De Alessandri a Frei: estabilización y reformas (1958-1970)",
+ "periodo": {
+  "desde": "1958-11-03",
+  "hasta": "1970-11-03"
+ },
+ "resumen": "Jorge Alessandri volvió a llevar a la derecha a La Moneda con un programa de estabilización, golpeado por el terremoto de 1960. Frei Montalva ganó con mayoría absoluta y, con un PDC fuerte en el Congreso, impulsó la chilenización del cobre, la reforma agraria y la organización popular. Al final del período la política se polarizó en tres tercios.",
+ "regimen": {
+  "tipo": "republica_presidencial",
+  "constitucion": "Constitución de 1925",
+  "legislativo": "Congreso bicameral (Senado y Cámara de Diputados)",
+  "escanos_total_senado": 45,
+  "escanos_total_camara": 147
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_alessandri_rodriguez_1958",
+   "desde": "1958-11-03",
+   "hasta": "1964-11-03",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Jorge Alessandri Rodríguez",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "radicales_1961",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 13,
+     "escanos_camara": 39,
+     "peso_pct": 27,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "estado",
+      "educacion",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras",
+      "min_interior"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Julio Durán Neumann"
+    },
+    {
+     "id": "liberales_1961",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 9,
+     "escanos_camara": 28,
+     "peso_pct": 19,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "vivienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pdc_1961",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 23,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_vivienda",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Eduardo Frei Montalva"
+    },
+    {
+     "id": "conservadores_1961",
+     "nombre": "Partido Conservador Unido",
+     "sigla": "PCU",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 5,
+     "escanos_camara": 17,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_agricultura"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "comunistas_1961",
+     "nombre": "Partido Comunista (FRAP)",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 3,
+     "escanos_camara": 16,
+     "peso_pct": 11,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_mineria"
+     ],
+     "region_fuerte": "antofagasta",
+     "lider": "Luis Corvalán Lepe"
+    },
+    {
+     "id": "socialistas_1961",
+     "nombre": "Partido Socialista (FRAP)",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 12,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_salud",
+      "min_economia"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "Salvador Allende Gossens"
+    },
+    {
+     "id": "padena_1961",
+     "nombre": "Partido Democrático Nacional (PADENA)",
+     "sigla": "PADEN",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 12,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "nuble",
+     "lider": null
+    },
+    {
+     "id": "otros_1961",
+     "nombre": "Otros (Vanguardia Nacional del Pueblo, independientes)",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": 4,
+     "escanos_camara": 0,
+     "peso_pct": 0,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_agricultura"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Julio Durán Neumann",
+     "rol": "Senador radical, candidato del Frente Democrático en 1964"
+    },
+    {
+     "nombre": "Eduardo Frei Montalva",
+     "rol": "Senador DC, candidato en 1958 y 1964"
+    },
+    {
+     "nombre": "Salvador Allende Gossens",
+     "rol": "Senador socialista, candidato del FRAP"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1959_estabilizacion",
+     "fecha": "1959",
+     "titulo": "Plan de estabilización",
+     "descripcion": "El nuevo gobierno quiere frenar la inflación heredada con tipo de cambio fijo y apertura.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Tipo de cambio fijo y apertura",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Controles de precios",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fijó el tipo de cambio y abrió importaciones; la inflación bajó a 5,4% en 1960.",
+     "fuente": "bcn_bio_alessandri_rodriguez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1959_dfl2",
+     "fecha": null,
+     "titulo": "DFL 2 de vivienda",
+     "descripcion": "Incentivos tributarios a la construcción de viviendas económicas.",
+     "categoria": "vivienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Dictar el DFL 2",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Construcción estatal directa",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El DFL N° 2 se considera uno de sus principales logros.",
+     "fuente": "bcn_bio_alessandri_rodriguez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1960_terremoto",
+     "fecha": "1960-05-22",
+     "titulo": "Terremoto y maremoto de Valdivia",
+     "descripcion": "El mayor sismo registrado arrasa el sur.",
+     "categoria": "obras",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Reasignar el presupuesto a la reconstrucción",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Reconstrucción gradual sin romper el ajuste",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Organizó un puente aéreo y destinó grandes recursos, lo que afectó el programa de ajuste; la reconstrucción fue lenta.",
+     "fuente": "mc_terremoto_1960",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1960_rinihuazo",
+     "fecha": "1960-07-24",
+     "titulo": "Riñihuazo",
+     "descripcion": "Tacos de barro en el río San Pedro amenazan con inundar Valdivia.",
+     "categoria": "obras",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Obras de emergencia para desaguar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Evacuar la ciudad",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras un mes de trabajo, el 24 de julio se despejó un taco principal y se evitó la catástrofe.",
+     "fuente": "mc_terremoto_1960",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1960_alalc",
+     "fecha": "1960",
+     "titulo": "Ingreso a la ALALC",
+     "descripcion": "Integración comercial latinoamericana.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Ingresar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerse fuera",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Chile ingresó a la ALALC en 1960.",
+     "fuente": "bcn_bio_alessandri_rodriguez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1961_parlamentarias",
+     "fecha": "1961-03-05",
+     "titulo": "Elecciones de 1961 y gabinete con radicales",
+     "descripcion": "La derecha pierde fuerza en el Congreso.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Sumar ministros radicales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Gabinete de técnicos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras la elección incorporó tres ministros radicales.",
+     "fuente": "bcn_bio_alessandri_rodriguez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1962_devaluacion",
+     "fecha": "1962-10",
+     "titulo": "Fin del tipo de cambio fijo",
+     "descripcion": "Tras la crisis de balanza de pagos de 1961 se agotan las reservas.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Devaluar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Defender la paridad con restricciones",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "A fines de 1962 se abandonó el tipo de cambio fijo y se devaluó.",
+     "fuente": "bcentral_100_anios",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1962_reforma_agraria",
+     "fecha": "1962-11-15",
+     "titulo": "Primera ley de reforma agraria",
+     "descripcion": "La Alianza para el Progreso y la presión social empujan una reforma.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Ley moderada con pago al contado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Promulgó la Ley 15.020 y se crearon CORA e INDAP.",
+     "fuente": "mc_reforma_agraria",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1964_eleccion",
+     "fecha": "1964-09-04",
+     "titulo": "La elección de 1964",
+     "descripcion": "La derecha debe decidir si mantiene candidato propio o apoya a Frei frente a Allende.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Apoyar a Frei",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener a Durán",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Frei ganó con 55,7%; Allende 38,6% y Durán 5,0%.",
+     "fuente": "bcn_elec_pres_1964",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Jorge Alessandri Rodríguez",
+     "real": true,
+     "estilo": "Gerente austero e independiente de los partidos; gobierna con técnicos, prioriza estabilidad y el sector privado."
+    },
+    "contrincante": {
+     "nombre": "Salvador Allende Gossens",
+     "nota": "Segundo en 1958 con 28,5% frente a 31,2%; el jugador puede ganarle a Alessandri."
+    }
+   },
+   "fuentes": [
+    "bcn_bio_alessandri_rodriguez",
+    "bcn_elec_pres_1958",
+    "bcn_elec_pres_1964",
+    "mc_terremoto_1960",
+    "mc_reforma_agraria",
+    "bcentral_100_anios",
+    "wiki_en_elec_1961",
+    "wiki_en_elec_1957",
+    "bcn_bio_duran",
+    "bcn_elec_1961"
+   ]
+  },
+  {
+   "id": "gob_frei_1964",
+   "desde": "1964-11-03",
+   "hasta": "1970-11-03",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Eduardo Frei Montalva",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "pdc_1965",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 13,
+     "escanos_camara": 82,
+     "peso_pct": 56,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "educacion",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_vivienda",
+      "min_agricultura",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Eduardo Frei Montalva"
+    },
+    {
+     "id": "radicales_1965",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 9,
+     "escanos_camara": 20,
+     "peso_pct": 14,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "estado",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Julio Durán Neumann"
+    },
+    {
+     "id": "comunistas_1965",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 5,
+     "escanos_camara": 18,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_mineria"
+     ],
+     "region_fuerte": "antofagasta",
+     "lider": "Luis Corvalán Lepe"
+    },
+    {
+     "id": "socialistas_1965",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 15,
+     "peso_pct": 10,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "Salvador Allende Gossens"
+    },
+    {
+     "id": "derecha_1965",
+     "nombre": "Derecha: Liberal y Conservador Unido (Partido Nacional desde 1966)",
+     "sigla": "PN",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 9,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_agricultura"
+     ],
+     "region_fuerte": "araucania",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "padena_1965",
+     "nombre": "Partido Democrático Nacional (PADENA)",
+     "sigla": "PADEN",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "nuble",
+     "lider": null
+    },
+    {
+     "id": "mapu_1969",
+     "nombre": "MAPU (desde mayo de 1969)",
+     "sigla": "MAPU",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Rafael Agustín Gumucio Vives"
+    },
+    {
+     "id": "otros_1965",
+     "nombre": "Otros (Vanguardia Nacional del Pueblo, independientes)",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": 3,
+     "escanos_camara": 0,
+     "peso_pct": 0,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_agricultura"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Bernardo Leighton Guzmán",
+     "rol": "Ministro del Interior (1964-1968)"
+    },
+    {
+     "nombre": "Edmundo Pérez Zujovic",
+     "rol": "Ministro del Interior (desde 1968)"
+    },
+    {
+     "nombre": "Gabriel Valdés Subercaseaux",
+     "rol": "Ministro de Relaciones Exteriores"
+    },
+    {
+     "nombre": "Rafael Moreno Rojas",
+     "rol": "Vicepresidente ejecutivo de CORA"
+    },
+    {
+     "nombre": "Radomiro Tomic Romero",
+     "rol": "Embajador en EE.UU. y candidato DC en 1970"
+    },
+    {
+     "nombre": "Renán Fuentealba Moena",
+     "rol": "Presidente del PDC en varios períodos"
+    },
+    {
+     "nombre": "Roberto Viaux Marambio",
+     "rol": "General, líder del tacnazo"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1965_parlamentarias",
+     "fecha": "1965-03-07",
+     "titulo": "Parlamento para un Presidente",
+     "descripcion": "El PDC pide mayoría para su programa.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Campaña del 'camino propio'",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Pactos con radicales",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El PDC obtuvo 82 de 147 diputados.",
+     "fuente": "wiki_en_elec_1965",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1966_chilenizacion",
+     "fecha": "1966-01",
+     "titulo": "Chilenización del cobre",
+     "descripcion": "Comprar participación en las grandes minas en vez de nacionalizarlas.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Sociedades mixtas con 51% estatal",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Nacionalización total",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó en enero de 1966 (Ley 16.425); en 1969 se pactó la nacionalización con Anaconda.",
+     "fuente": "mc_cobre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1965_reforma_educacional",
+     "fecha": null,
+     "titulo": "Reforma educacional",
+     "descripcion": "Extender la educación básica obligatoria.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Básica de 8 años",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Más becas sin reforma",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Básica de seis a ocho años, media de cuatro y la matrícula se duplicó.",
+     "fuente": "bcn_bio_frei",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1968_promocion_popular",
+     "fecha": null,
+     "titulo": "Promoción Popular",
+     "descripcion": "Organizar juntas de vecinos y centros de madres.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Ley de juntas de vecinos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Programa sin ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 16.880.",
+     "fuente": "bcn_bio_frei",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1967_reforma_agraria",
+     "fecha": "1967-07-16",
+     "titulo": "Reforma agraria y sindicalización campesina",
+     "descripcion": "Ley para expropiar latifundios con pago diferido y permitir sindicatos campesinos.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Reforma profunda",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Reforma limitada",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Promulgó la Ley 16.640 y la Ley 16.625; se expropiaron unos 1.400 predios (3,5 millones de ha).",
+     "fuente": "mc_reforma_agraria",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1969_parlamentarias",
+     "fecha": "1969-03-02",
+     "titulo": "Elecciones de 1969",
+     "descripcion": "El PDC pierde la mayoría y crece el Partido Nacional.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Abrirse a alianzas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el camino propio",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "PDC 56 de 150 diputados y Partido Nacional 33.",
+     "fuente": "wiki_en_elec_1969",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1969_pampa_irigoin",
+     "fecha": "1969-03-09",
+     "titulo": "Desalojo de Pampa Irigoin",
+     "descripcion": "Familias sin casa ocupan un terreno en Puerto Montt.",
+     "categoria": "vivienda",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Desalojo policial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Expropiar y negociar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El desalojo dejó diez muertos (matanza de Puerto Montt).",
+     "fuente": "wiki_en_puerto_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1969_mapu",
+     "fecha": "1969-05-19",
+     "titulo": "Quiebre de la Democracia Cristiana",
+     "descripcion": "El ala izquierda pide alianza con la izquierda para 1970.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Ceder y pactar a la izquierda",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la línea oficial",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Gumucio y otros dirigentes salieron y fundaron el MAPU.",
+     "fuente": "bcn_mapu",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1969_tacnazo",
+     "fecha": "1969-10-21",
+     "titulo": "Tacnazo",
+     "descripcion": "El general Viaux se acuartela en el regimiento Tacna exigiendo mejoras salariales.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negociar los sueldos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Exigir rendición sin concesiones",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Terminó con la salida del comandante en jefe y la promesa de estudiar los sueldos.",
+     "fuente": "wiki_en_viaux",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1970_eleccion",
+     "fecha": "1970-09-04",
+     "titulo": "La elección de 1970",
+     "descripcion": "Tres tercios: Alessandri, Allende y Tomic.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Respaldar a Tomic con todo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Buscar un acuerdo de centro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Allende 36,2%, Alessandri 34,9% y Tomic 27,8%.",
+     "fuente": "bcn_elec_pres_1970",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Eduardo Frei Montalva",
+     "real": true,
+     "estilo": "Reformista con mayoría propia: 'revolución en libertad', reformas estructurales y rechazo a pactos con izquierda o derecha."
+    },
+    "contrincante": {
+     "nombre": "Salvador Allende Gossens",
+     "nota": "Candidato del FRAP en 1964 (38,6%); el jugador puede ganar esa elección."
+    }
+   },
+   "fuentes": [
+    "bcn_bio_frei",
+    "bcn_elec_pres_1964",
+    "bcn_elec_pres_1970",
+    "mc_cobre",
+    "mc_reforma_agraria",
+    "wiki_en_elec_1965",
+    "wiki_en_elec_1969",
+    "wiki_en_puerto_montt",
+    "bcn_mapu",
+    "wiki_en_viaux",
+    "bcn_bio_leighton",
+    "bcn_bio_valdes",
+    "bcn_bio_moreno",
+    "wiki_resena",
+    "bcn_bio_tomic",
+    "bcn_bio_fuentealba",
+    "bcentral_100_anios",
+    "bcn_elec_1965",
+    "bcn_elec_1969"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_bio_alessandri_rodriguez",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Jorge Alessandri Rodríguez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Jorge_Alessandri_Rodríguez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_frei",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Eduardo Frei Montalva",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Eduardo_Frei_Montalva",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_tomic",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Radomiro Tomic Romero",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Radomiro_Tomic_Romero",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_leighton",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Bernardo Leighton Guzmán",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Leighton_Guzmán",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_valdes",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Gabriel Valdés Subercaseaux",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Gabriel_Valdés_Subercaseaux",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_duran",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Julio Durán Neumann",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Julio_Durán_Neumann",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_moreno",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Rafael Moreno Rojas",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Rafael_Moreno_Rojas",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_fuentealba",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Renán Fuentealba Moena",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Renán_Fuentealba_Moena",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_mapu",
+   "institucion": "BCN, partidos, movimientos y coaliciones",
+   "titulo": "Movimiento de Acción Popular Unitaria",
+   "url": "https://www.bcn.cl/historiapolitica/partidos_politicos/wiki/Movimiento_de_Acci%C3%B3n_Popular_Unitaria",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_pres_1958",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elección presidencial de 04-09-1958",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63761&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_pres_1964",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elección presidencial de 04-09-1964",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63762&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_pres_1970",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elección presidencial de 04-09-1970",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63763&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_terremoto_1960",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Terremoto del 22 de mayo de 1960, Valdivia",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-98075.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_reforma_agraria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Reforma agraria (1962-1973)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3536.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_cobre",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La nacionalización de la gran minería del cobre (1964-1971)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3622.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcentral_100_anios",
+   "institucion": "Banco Central de Chile",
+   "titulo": "100 años de política económica y comercio exterior de Chile",
+   "url": "https://www.bcentral.cl/-/blog/100-anios-de-politica-economica-y-comercio-exterior-de-chile",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "wiki_en_elec_1961",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1961 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1961_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1965",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1965 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1965_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1969",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1969 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1969_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1957",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1957 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1957_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_puerto_montt",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Massacre of Puerto Montt",
+   "url": "https://en.wikipedia.org/wiki/Massacre_of_Puerto_Montt",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_viaux",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Roberto Viaux",
+   "url": "https://en.wikipedia.org/wiki/Roberto_Viaux",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_resena",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "(nombre omitido)",
+   "url": "https://en.wikipedia.org/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_elec_1961",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1961",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63064&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1965",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1965",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63073&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1969",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1969",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63089&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  }
+ ]
+}

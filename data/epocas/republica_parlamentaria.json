@@ -1,0 +1,4299 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "republica_parlamentaria",
+ "titulo": "República parlamentaria",
+ "periodo": {
+  "desde": "1891-08-31",
+  "hasta": "1924-09-03"
+ },
+ "resumen": "Tras la derrota de Balmaceda, la Constitución de 1833 se lee de forma parlamentaria: el Congreso interpela y censura ministros, y los gabinetes caen cada pocos meses. Los partidos se agrupan en dos coaliciones, la Alianza Liberal y la Coalición (luego Unión Nacional), y la oligarquía gobierna con cohecho y fraude municipal. El salitre llena las arcas, pero la cuestión social estalla en huelgas y matanzas, y la crisis salitrera de posguerra abre paso a Alessandri y a la intervención militar de 1924.",
+ "regimen": {
+  "tipo": "republica_parlamentaria",
+  "constitucion": "Constitución de 1833 interpretada en clave parlamentaria (reformas de 1891, 1892 y 1893); termina con la Constitución de 1925",
+  "legislativo": "Congreso bicameral (Senado y Cámara de Diputados) con interpelación y censura de ministros",
+  "escanos_total_senado": 32,
+  "escanos_total_camara": 118
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_jorge_montt_1891",
+   "desde": "1891-08-31",
+   "hasta": "1896-09-18",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Jorge Montt Álvarez",
+    "cargo": "Presidente de la Junta de Gobierno (31-08 a 26-12-1891) y Presidente de la República (26-12-1891 a 18-09-1896)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "conservador_1891",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 1,
+     "escanos_camara": 40,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "educacion",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "liberal_1891",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 31,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Ramón Barros Luco"
+    },
+    {
+     "id": "radical_1891",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 23,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_exteriores"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Manuel Antonio Matta Goyenechea"
+    },
+    {
+     "id": "liberal_democratico_1893",
+     "nombre": "Partido Liberal Democrático (balmacedista)",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 0,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras",
+      "estado",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Claudio Vicuña Guerrero"
+    },
+    {
+     "id": "nacional_1891",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "democratico_1891",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": null,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "educacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Ramón Barros Luco",
+     "rol": "Ministro responsable de la ley de conversión metálica (1895)"
+    },
+    {
+     "nombre": "Manuel Antonio Matta Goyenechea",
+     "rol": "Ministro de Relaciones Exteriores de la Junta (septiembre-diciembre 1891)"
+    },
+    {
+     "nombre": "Federico Errázuriz Echaurren",
+     "rol": "Ministro de Justicia e Instrucción Pública (1894) y sucesor"
+    },
+    {
+     "nombre": "Manuel Baquedano González",
+     "rol": "Jefe accidental del Estado (29-31 agosto 1891)"
+    },
+    {
+     "nombre": "Claudio Vicuña Guerrero",
+     "rol": "Presidente electo de 1891 que no asumió; exiliado hasta 1895"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1891_amnistia",
+     "fecha": "1891",
+     "titulo": "¿Castigo o amnistía para los balmacedistas?",
+     "descripcion": "Los vencedores exigen juzgar a los funcionarios y militares de Balmaceda; otros piden pacificar.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Amnistía con excepciones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Juicios y destituciones",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montt promulgó una amnistía por los delitos políticos del 1 de enero al 29 de agosto de 1891, excluyendo a altos funcionarios y oficiales; se amplió en 1893.",
+     "fuente": "bcn_jorge_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1891_baltimore",
+     "fecha": "1891-10",
+     "titulo": "Incidente del Baltimore",
+     "descripcion": "Marineros del crucero estadounidense Baltimore mueren en una riña en Valparaíso. Washington protesta y exige reparaciones.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Dar explicaciones e indemnizar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Rechazar la protesta",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno de Estados Unidos protestó formalmente; el conflicto se resolvió por vía diplomática (detalles no verificados).",
+     "fuente": "bcn_jorge_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1891_comuna_autonoma",
+     "fecha": "1891-12-24",
+     "titulo": "Ley de Comuna Autónoma",
+     "descripcion": "Los conservadores exigen municipios autónomos con concejales electos que controlen los registros electorales.",
+     "categoria": "descentralizacion",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgar la ley",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el control del intendente",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Junta promulgó la Comuna Autónoma el 24 de diciembre de 1891; terminó facilitando el cohecho y el fraude municipal.",
+     "fuente": "bcn_periodo_1891_1925",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1892_higiene_publica",
+     "fecha": "1892-09-01",
+     "titulo": "Ley de Higiene Pública",
+     "descripcion": "Epidemias en los conventillos presionan por una ley sanitaria nacional.",
+     "categoria": "salud",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar con presupuesto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo a los municipios",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Ley de Higiene Pública se promulgó el 1 de septiembre de 1892.",
+     "fuente": "bcn_periodo_1891_1925",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1893_complot",
+     "fecha": "1893-03",
+     "titulo": "Complot balmacedista",
+     "descripcion": "Se descubre un plan de balmacedistas para tomar La Moneda, tras otro intento a fines de 1892.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Desarticularlo y procesar a los cabecillas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Abrir canal político a los balmacedistas",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno desarticuló el complot en marzo de 1893; en noviembre los balmacedistas fundaron el Partido Liberal Democrático.",
+     "fuente": "bcn_jorge_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1894_elecciones",
+     "fecha": "1894-03-04",
+     "titulo": "Primeras elecciones de las dos coaliciones",
+     "descripcion": "Los partidos se ordenan en Alianza Liberal y Coalición, y los balmacedistas vuelven a competir.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Neutralidad total del Ejecutivo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Apoyo discreto a los afines",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Resultado: 28 conservadores, 27 liberales y 22 liberal-democráticos en la Cámara; relativo triunfo balmacedista.",
+     "fuente": "bcn_elecciones_1894",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1895_conversion",
+     "fecha": "1895-02",
+     "titulo": "Conversión metálica",
+     "descripcion": "Los 'oreros' quieren volver al patrón oro; los 'papeleros' temen la deflación y la falta de crédito.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Aprobar la conversión",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el papel moneda",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de febrero de 1895 fijó un calendario de conversión a moneda metálica, impulsada por Barros Luco.",
+     "fuente": "bcn_jorge_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1895_incendio_congreso",
+     "fecha": "1895",
+     "titulo": "Incendio del Congreso",
+     "descripcion": "Un incendio destruye el edificio del Congreso Nacional.",
+     "categoria": "obras",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Reconstruirlo con fondos fiscales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Sesionar en locales provisorios más tiempo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las cámaras sesionaron en locales provisorios mientras se reconstruía el edificio.",
+     "fuente": "bcn_jorge_montt",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Jorge Montt Álvarez",
+     "real": true,
+     "estilo": "Marino sin partido que preside el nuevo régimen con prescindencia: deja gobernar a las mayorías del Congreso (nueve gabinetes), pacifica con amnistías graduales y apoya la ortodoxia monetaria."
+    },
+    "contrincante": {
+     "nombre": "Claudio Vicuña Guerrero",
+     "nota": "Electo en 1891 bajo Balmaceda pero nunca asumió; cabeza simbólica de los vencidos. Permite el escenario 'ganó Balmaceda'."
+    }
+   },
+   "fuentes": [
+    "bcn_jorge_montt",
+    "bcn_periodo_1891_1925",
+    "bcn_elecciones_1891",
+    "bcn_elecciones_1894",
+    "bcn_elecciones_1897",
+    "bcn_partidos_1891_1925",
+    "bcn_matta",
+    "bcn_barros_luco",
+    "memoria_chilena_guerra_civil_1891",
+    "memoria_chilena_salitre"
+   ]
+  },
+  {
+   "id": "gob_errazuriz_echaurren_1896",
+   "desde": "1896-09-18",
+   "hasta": "1901-07-12",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Federico Errázuriz Echaurren",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "conservador_1897",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 25,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "liberal_1897",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 28,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Vicente Reyes Palazuelos"
+    },
+    {
+     "id": "liberal_democratico_1897",
+     "nombre": "Partido Liberal Democrático (balmacedista)",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.1
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 22,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "radical_1897",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 16,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "politica",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Enrique Mac-Iver Rodríguez"
+    },
+    {
+     "id": "democratico_1897",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 2,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "educacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    },
+    {
+     "id": "nacional_1897",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Pedro Montt Montt"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Elías Fernández Albano",
+     "rol": "Ministro del Interior y vicepresidente interino (junio-octubre 1900)"
+    },
+    {
+     "nombre": "Vicente Reyes Palazuelos",
+     "rol": "Candidato de la Alianza Liberal en 1896"
+    },
+    {
+     "nombre": "Enrique Mac-Iver Rodríguez",
+     "rol": "Líder radical, autor del discurso 'La crisis moral de la República' (1900)"
+    },
+    {
+     "nombre": "Germán Riesco Errázuriz",
+     "rol": "Cuñado del Presidente y sucesor"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1896_eleccion_congreso_pleno",
+     "fecha": "1896",
+     "titulo": "Elección decidida en el Congreso Pleno",
+     "descripcion": "El recuento presidencial es tan estrecho que el Congreso Pleno debe calificar la elección entre Errázuriz y Vicente Reyes.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Negociar votos con los balmacedistas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Confiar en la calificación formal",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras un recuento complejo en el Congreso Pleno, Errázuriz fue proclamado sobre Reyes.",
+     "fuente": "bcn_errazuriz_echaurren",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1897_elecciones",
+     "fecha": "1897-03-07",
+     "titulo": "Elecciones de 1897",
+     "descripcion": "El Presidente puede mantener la neutralidad que exige el nuevo régimen o ayudar a su coalición.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Estricta neutralidad",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Ayudar a la Coalición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las elecciones se hicieron en calma y con neutralidad del Presidente; los liberales sacaron 28 diputados y los conservadores 25.",
+     "fuente": "bcn_elecciones_1897",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1898_limites_argentina",
+     "fecha": "1896/1901",
+     "titulo": "Conflicto limítrofe con Argentina",
+     "descripcion": "La frontera cordillerana sigue en disputa y la prensa de ambos países habla de guerra.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Arbitraje y diplomacia",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Rearme naval",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Errázuriz enfrentó el conflicto por vía diplomática; la fuente no detalla los acuerdos (ver dudas).",
+     "fuente": "bcn_errazuriz_echaurren",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1898_alcantarillado",
+     "fecha": "1896/1901",
+     "titulo": "Alcantarillado de Santiago y agua para Valparaíso",
+     "descripcion": "Las ciudades crecen sin saneamiento. Se proponen el alcantarillado de Santiago y el embalse de Peñuelas.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Iniciar ambas obras",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Solo tranvías, más baratos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se inició el alcantarillado de Santiago, se construyó Peñuelas y se ampliaron los tranvías.",
+     "fuente": "bcn_errazuriz_echaurren",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1900_elecciones",
+     "fecha": "1900-03-04",
+     "titulo": "Elecciones de 1900",
+     "descripcion": "Las coaliciones se disputan el Congreso que elegirá en la práctica al próximo gobierno.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Sumar a los balmacedistas a la Coalición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Coalición sin balmacedistas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Coalición ganó: 55 diputados contra 40 de la Alianza, y 18 senadores contra 13 más 5 independientes.",
+     "fuente": "bcn_elecciones_1900",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1900_crisis_moral",
+     "fecha": "1900-08-01",
+     "titulo": "La crisis moral de la República",
+     "descripcion": "Enrique Mac-Iver denuncia en el Ateneo que la riqueza salitrera no trae progreso moral ni político.",
+     "categoria": "oposicion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Proponer reformas de probidad",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ignorar la crítica",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El discurso del 1 de agosto de 1900 se volvió el texto clásico de crítica al régimen parlamentario.",
+     "fuente": "bcn_mac_iver",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1900_salud_presidente",
+     "fecha": "1900-06",
+     "titulo": "El Presidente enferma",
+     "descripcion": "Errázuriz debe dejar el mando temporalmente. ¿Delegar en el ministro del Interior o gobernar desde el lecho?",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Delegar en Fernández Albano",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Seguir firmando todo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fernández Albano ejerció entre junio y octubre de 1900; Errázuriz murió el 12 de julio de 1901 y asumió el vicepresidente Aníbal Zañartu.",
+     "fuente": "bcn_errazuriz_echaurren",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Federico Errázuriz Echaurren",
+     "real": true,
+     "estilo": "Negociador de salón que gobierna con alta rotación ministerial, neutralidad electoral y obras urbanas; evita reformas profundas y la guerra con Argentina."
+    },
+    "contrincante": {
+     "nombre": "Vicente Reyes Palazuelos",
+     "nota": "Candidato de la Alianza Liberal en 1896, favorito que perdió en el Congreso Pleno."
+    }
+   },
+   "fuentes": [
+    "bcn_errazuriz_echaurren",
+    "bcn_elecciones_1897",
+    "bcn_elecciones_1900",
+    "bcn_reyes",
+    "bcn_mac_iver",
+    "bcn_fernandez_albano",
+    "memoria_chilena_salitre",
+    "puc_estadisticas_historicas"
+   ]
+  },
+  {
+   "id": "gob_riesco_1901",
+   "desde": "1901-09-18",
+   "hasta": "1906-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Germán Riesco Errázuriz",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "coalicion_1901",
+     "nombre": "Coalición (conservadores, liberal-democráticos y nacionales)",
+     "sigla": "COA",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 18,
+     "escanos_camara": 55,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "alianza_liberal_1901",
+     "nombre": "Alianza Liberal (radicales, liberales, demócratas)",
+     "sigla": "AL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 13,
+     "escanos_camara": 40,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "obras",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Pedro Montt Montt"
+    },
+    {
+     "id": "democratico_1901",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": -0.1
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": null,
+     "peso_pct": 3,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "salud"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Ramón Barros Luco",
+     "rol": "Vicepresidente interino (abril-junio 1903)"
+    },
+    {
+     "nombre": "Pedro Montt Montt",
+     "rol": "Rival en la convención de 1901 y sucesor"
+    },
+    {
+     "nombre": "Luis Emilio Recabarren Serrano",
+     "rol": "Dirigente obrero, diputado electo en 1906 sin asumir"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1902_pactos_mayo",
+     "fecha": "1902",
+     "titulo": "Pactos de Mayo",
+     "descripcion": "Argentina ofrece un tratado general de arbitraje y una limitación de armamentos navales.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar los pactos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Seguir la carrera naval",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Riesco firmó en 1902 los Pactos de Mayo con Argentina.",
+     "fuente": "bcn_riesco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1903_elecciones",
+     "fecha": "1903-03-01",
+     "titulo": "Elecciones de 1903",
+     "descripcion": "El Presidente aliancista enfrenta un Congreso adverso; las elecciones pueden darle mayoría o hundirlo.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Gabinetes mixtos con la Coalición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Campaña aliancista dura",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Coalición obtuvo un triunfo importante (sin cifras en la fuente).",
+     "fuente": "bcn_elecciones_1903",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1903_huelga_valparaiso",
+     "fecha": "1903-04-15",
+     "titulo": "Huelga portuaria de Valparaíso",
+     "descripcion": "Estibadores y lancheros paralizan el puerto exigiendo mejores salarios.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Mediar entre navieras y obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Reprimir para reabrir el puerto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La huelga duró del 15 de abril al 10 de mayo de 1903 y fue reprimida.",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1904_tratado_bolivia",
+     "fecha": "1904",
+     "titulo": "Tratado de paz con Bolivia",
+     "descripcion": "Bolivia acepta ceder definitivamente el litoral a cambio de compensaciones.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar con compensaciones",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la tregua indefinida",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1904 se firmó el tratado definitivo de paz y comercio con Bolivia.",
+     "fuente": "bcn_riesco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1905_huelga_carne",
+     "fecha": "1905-10",
+     "titulo": "Huelga de la carne",
+     "descripcion": "El Congreso Social Obrero convoca a protestar en Santiago contra el impuesto al ganado argentino que encarece la carne.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Suspender el impuesto al ganado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Reprimir la protesta",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La protesta de octubre de 1905 fue reprimida por el gobierno.",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1906_habitaciones_obreras",
+     "fecha": "1906",
+     "titulo": "Ley de Habitaciones Obreras",
+     "descripcion": "Los conventillos son focos de epidemias. Se propone una ley para higienizar y construir viviendas obreras.",
+     "categoria": "vivienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar con consejos de habitación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo a la caridad",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó la Ley de Habitaciones Obreras en 1906.",
+     "fuente": "memoria_chilena_cuestion_social",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1906_huelga_antofagasta",
+     "fecha": "1906",
+     "titulo": "Huelga general de Antofagasta",
+     "descripcion": "Los trabajadores de Antofagasta paralizan la ciudad.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Negociar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Enviar tropas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo huelga general en Antofagasta en 1906 (la fuente no detalla el desenlace).",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1906_terremoto_valparaiso",
+     "fecha": "1906-08-16",
+     "titulo": "Terremoto de Valparaíso",
+     "descripcion": "Un terremoto destruye casi toda la ciudad de Valparaíso. Hay saqueos y miles de víctimas.",
+     "categoria": "seguridad",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Orden de fusilar a los saqueadores",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Priorizar redes de socorro y salud",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Murieron cerca de 3.000 personas; se organizó socorro, se ordenó fusilar a saqueadores (con ejecuciones polémicas) y en 1908 se creó el Servicio Sismológico.",
+     "fuente": "memoria_chilena_terremoto_1906",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Germán Riesco Errázuriz",
+     "real": true,
+     "estilo": "Presidente aliancista prudente frente a un Congreso adverso; prioriza la paz con Argentina y Bolivia y responde a la protesta social con represión."
+    },
+    "contrincante": {
+     "nombre": "Pedro Montt Montt",
+     "nota": "Rival de Riesco en 1901 por la candidatura aliancista."
+    }
+   },
+   "fuentes": [
+    "bcn_riesco",
+    "bcn_elecciones_1900",
+    "bcn_elecciones_1903",
+    "bcn_elecciones_1906",
+    "bcn_recabarren",
+    "memoria_chilena_movimientos_sociales",
+    "memoria_chilena_cuestion_social",
+    "memoria_chilena_terremoto_1906"
+   ]
+  },
+  {
+   "id": "gob_pedro_montt_1906",
+   "desde": "1906-09-18",
+   "hasta": "1910-08-16",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Pedro Montt Montt",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "conservador_1909",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 23,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "radical_1909",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 19,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Enrique Mac-Iver Rodríguez"
+    },
+    {
+     "id": "nacional_1909",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 18,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "transportes",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Pedro Montt Montt"
+    },
+    {
+     "id": "liberal_democratico_1909",
+     "nombre": "Partido Liberal Democrático",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 15,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "liberal_1909",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 15,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Ramón Barros Luco"
+    },
+    {
+     "id": "democratico_1909",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": -0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 5,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Roberto Silva Renard",
+     "rol": "General que ordenó disparar en la Escuela Santa María (1907)"
+    },
+    {
+     "nombre": "Elías Fernández Albano",
+     "rol": "Ministro del Interior y vicepresidente desde el 8 de julio de 1910"
+    },
+    {
+     "nombre": "Luis Emilio Recabarren Serrano",
+     "rol": "Dirigente obrero del Partido Democrático"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1906_reconstruccion",
+     "fecha": "1906-09",
+     "titulo": "Reconstruir Valparaíso",
+     "descripcion": "El gobierno asume con el puerto en ruinas. Hay que decidir cuánto gastar y cómo financiarlo.",
+     "categoria": "vivienda",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Gran plan con empréstito",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Reconstrucción gradual con presupuesto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La reconstrucción y la ayuda a las víctimas fueron el primer foco del gobierno.",
+     "fuente": "bcn_pedro_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1907_descanso_dominical",
+     "fecha": "1907",
+     "titulo": "Ley de descanso dominical",
+     "descripcion": "Trabajadores y católicos sociales piden el domingo libre; el comercio se resiste.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el descanso dominical",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo a cada empleador",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de descanso dominical se aprobó en 1907.",
+     "fuente": "memoria_chilena_cuestion_social",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1907_santa_maria",
+     "fecha": "1907-12-21",
+     "titulo": "Huelga grande de Tarapacá",
+     "descripcion": "Desde el 10 de diciembre miles de obreros del salitre bajan a Iquique y se concentran en la Escuela Santa María. El intendente ordena desalojar.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negociar y mediar con las salitreras",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Desalojar por la fuerza",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -8
+        },
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El 21 de diciembre de 1907 las tropas al mando de Silva Renard dispararon: testigos hablan de más de 200 cuerpos y 200 a 400 heridos.",
+     "fuente": "memoria_chilena_santa_maria_iquique",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1908_sismologico",
+     "fecha": "1908",
+     "titulo": "Servicio Sismológico",
+     "descripcion": "Tras el terremoto se propone crear un servicio sismológico científico en la Universidad de Chile.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crearlo con un experto extranjero",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó en 1908, dirigido por Fernand de Montessus de Ballore.",
+     "fuente": "memoria_chilena_terremoto_1906",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1909_elecciones",
+     "fecha": "1909-03-07",
+     "titulo": "Elecciones de 1909",
+     "descripcion": "El Presidente necesita una mayoría estable para frenar la rotativa ministerial.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Gabinetes de administración sin partido",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Pactar con los liberal-democráticos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Cámara quedó fragmentada: conservadores 23, radicales 19, nacionales 18, liberal-democráticos 15, liberales 15, demócratas 5.",
+     "fuente": "wikipedia_eleccion_1909",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1909_foch",
+     "fecha": "1909-09-18",
+     "titulo": "Nace la Federación Obrera de Chile",
+     "descripcion": "Se funda la FOCH, que con los años se volverá la gran central obrera.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Reconocerla como interlocutor",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Vigilarla",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La FOCH se fundó el 18 de septiembre de 1909.",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1910_ferrocarril_longitudinal",
+     "fecha": "1906/1910",
+     "titulo": "Ferrocarril longitudinal",
+     "descripcion": "Unir por tren el país de Tacna a Puerto Montt exige enormes recursos fiscales.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Construirlo con deuda externa",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Avanzar por tramos según caja",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montt expandió la red, en especial el eje Tacna-Puerto Montt, y apoyó la línea a Argentina desde Los Andes.",
+     "fuente": "bcn_pedro_montt",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Pedro Montt Montt",
+     "real": true,
+     "estilo": "Administrador enérgico y austero, obsesionado con obras y ferrocarriles; choca con la fragmentación del Congreso y responde a la huelga con la fuerza."
+    },
+    "contrincante": {
+     "nombre": "Fernando Lazcano",
+     "nota": "Figura de la Coalición barajada para 1906 según la ficha BCN de 1903; no se verificaron sus fechas ni que fuera el rival final (ver dudas)."
+    }
+   },
+   "fuentes": [
+    "bcn_pedro_montt",
+    "bcn_elecciones_1906",
+    "wikipedia_eleccion_1909",
+    "memoria_chilena_santa_maria_iquique",
+    "memoria_chilena_movimientos_sociales",
+    "memoria_chilena_cuestion_social",
+    "memoria_chilena_terremoto_1906",
+    "wikipedia_silva_renard",
+    "bcn_fernandez_albano",
+    "bcn_recabarren",
+    "bcn_elecciones_1909"
+   ]
+  },
+  {
+   "id": "gob_fernandez_albano_1910",
+   "desde": "1910-08-16",
+   "hasta": "1910-09-06",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Elías Fernández Albano",
+    "cargo": "Vicepresidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "todos_1910a",
+     "nombre": "Congreso de 1909 (todas las fuerzas)",
+     "sigla": "CONG",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 95,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Emiliano Figueroa Larraín",
+     "rol": "Ministro más antiguo del gabinete, sucesor"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1910_muerte_montt",
+     "fecha": "1910-08-16",
+     "titulo": "Muere el Presidente en Bremen",
+     "descripcion": "Pedro Montt muere en Alemania a un mes del Centenario. El vicepresidente debe decidir si convoca elecciones de inmediato o tras las fiestas.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Elección inmediata",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Buscar un candidato de consenso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fernández Albano murió el 6 de septiembre y el consenso terminó eligiendo a Barros Luco.",
+     "fuente": "memoria_chilena_centenario",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1910_gasto_centenario",
+     "fecha": "1910-08",
+     "titulo": "¿Cuánto gastar en el Centenario?",
+     "descripcion": "Las obras y fiestas están en marcha mientras la crisis golpea a los sectores populares.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Fiestas fastuosas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Recortar y destinar a ayuda social",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se mantuvo el programa de fiestas y obras, con críticas por su costo y por excluir al pueblo.",
+     "fuente": "memoria_chilena_centenario",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Elías Fernández Albano",
+     "real": true,
+     "estilo": "Administrador de transición que mantiene la agenda del Centenario sin iniciativas propias."
+    },
+    "contrincante": {
+     "nombre": "Emiliano Figueroa Larraín",
+     "nota": "No fue rival sino su sucesor interino; sirve para jugar la sucesión."
+    }
+   },
+   "fuentes": [
+    "bcn_fernandez_albano",
+    "bcn_figueroa_larrain",
+    "memoria_chilena_centenario",
+    "bcn_pedro_montt"
+   ]
+  },
+  {
+   "id": "gob_figueroa_larrain_1910",
+   "desde": "1910-09-06",
+   "hasta": "1910-12-23",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Emiliano Figueroa Larraín",
+    "cargo": "Vicepresidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "todos_1910b",
+     "nombre": "Congreso de 1909 (todas las fuerzas)",
+     "sigla": "CONG",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 95,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Ramón Barros Luco",
+     "rol": "Candidato de consenso electo para 1910-1915"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1910_centenario",
+     "fecha": "1910-09-18",
+     "titulo": "Fiestas del Centenario",
+     "descripcion": "Llega el presidente argentino Figueroa Alcorta y se suceden revista naval, Te Deum, parada militar e inauguraciones.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Abrir actos populares en barrios obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el programa oficial de élite",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Figueroa presidió unas fiestas de gran lujo; el Palacio de Bellas Artes se inauguró el 22 de septiembre y la exposición de la Quinta Normal el 28.",
+     "fuente": "memoria_chilena_centenario",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1910_candidato_unico",
+     "fecha": "1910-10",
+     "titulo": "Un candidato para todos",
+     "descripcion": "Las coaliciones pueden pelear la elección o acordar un nombre de unidad.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Candidato de consenso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Competencia abierta",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Todos los sectores acordaron a Ramón Barros Luco, que asumió el 23 de diciembre de 1910.",
+     "fuente": "memoria_chilena_centenario",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Emiliano Figueroa Larraín",
+     "real": true,
+     "estilo": "Anfitrión del Centenario: protocolo, banquetes y buena relación con Argentina, sin agenda propia."
+    },
+    "contrincante": {
+     "nombre": "Ramón Barros Luco",
+     "nota": "No hubo rival; se incluye al sucesor de consenso para jugar la elección de 1910."
+    }
+   },
+   "fuentes": [
+    "bcn_figueroa_larrain",
+    "memoria_chilena_centenario",
+    "bcn_barros_luco"
+   ]
+  },
+  {
+   "id": "gob_barros_luco_1910",
+   "desde": "1910-12-23",
+   "hasta": "1915-12-23",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Ramón Barros Luco",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "conservador_1912",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 25,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "liberal_democratico_1912",
+     "nombre": "Partido Liberal Democrático",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 25,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "radical_1912",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 24,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Enrique Mac-Iver Rodríguez"
+    },
+    {
+     "id": "liberal_1912",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 22,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Ramón Barros Luco"
+    },
+    {
+     "id": "nacional_1912",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 14,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "democratico_1912",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 5,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "salud"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    },
+    {
+     "id": "pos_1912",
+     "nombre": "Partido Obrero Socialista",
+     "sigla": "POS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 0,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "tarapaca",
+     "lider": "Luis Emilio Recabarren Serrano"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Luis Emilio Recabarren Serrano",
+     "rol": "Fundador y presidente del POS (1912-1915)"
+    },
+    {
+     "nombre": "Roberto Silva Renard",
+     "rol": "General atacado en 1914 por la matanza de 1907"
+    },
+    {
+     "nombre": "Juan Luis Sanfuentes Andonaegui",
+     "rol": "Líder liberal-democrático y sucesor"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1912_elecciones",
+     "fecha": "1912-03-03",
+     "titulo": "Elecciones de 1912",
+     "descripcion": "La Cámara crece a 118 diputados y ningún partido pasa de 25 escaños.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Gabinetes de coalición amplia",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Gabinetes técnicos de administración",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Resultó una Cámara muy fragmentada (25-25-24-22-14-5-3).",
+     "fuente": "wikipedia_eleccion_1912",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1912_pos",
+     "fecha": "1912-06-04",
+     "titulo": "Nace el Partido Obrero Socialista",
+     "descripcion": "Recabarren funda en Tarapacá un partido obrero que rompe con los demócratas.",
+     "categoria": "oposicion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Tolerarlo dentro de la ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Perseguir a sus dirigentes",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El POS se formalizó en Iquique el 4 de junio de 1912; en 1922 se convirtió en el Partido Comunista.",
+     "fuente": "bcn_recabarren",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1913_arica_la_paz",
+     "fecha": "1913",
+     "titulo": "Ferrocarril Arica-La Paz",
+     "descripcion": "El tratado de 1904 obliga a construir un ferrocarril a Bolivia. Hay que terminarlo.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Terminarlo a tiempo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Retrasarlo para ahorrar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El ferrocarril Arica-La Paz se inauguró en 1913.",
+     "fuente": "bcn_barros_luco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1914_ley_electoral",
+     "fecha": "1914-02-21",
+     "titulo": "Ley 2.883 de transparencia electoral",
+     "descripcion": "Se propone reformar los registros electorales para frenar el fraude municipal.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar la reforma",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el sistema",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Ley 2.883 se promulgó el 21 de febrero de 1914.",
+     "fuente": "bcn_elecciones_indice_1891_1925",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1914_guerra_mundial",
+     "fecha": "1914",
+     "titulo": "Estalla la Gran Guerra",
+     "descripcion": "Europa entra en guerra: se cierra el mercado del salitre y la economía se desploma.",
+     "categoria": "economia",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Neutralidad y búsqueda de nuevos mercados",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Neutralidad con apoyo directo a las salitreras",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Chile se declaró neutral; el salitre cayó de 27 a 18 millones de quintales y el PIB real 15,5%, pero la demanda bélica lo recuperó desde 1916.",
+     "fuente": "memoria_chilena_auge_crisis_salitre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1914_atentado_silva_renard",
+     "fecha": "1914-12-14",
+     "titulo": "Atentado contra Silva Renard",
+     "descripcion": "Un obrero apuñala al general de la matanza de Santa María en venganza por su medio hermano.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación sobre 1907",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Endurecer el control de agitadores",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Antonio Ramón Ramón atacó a Silva Renard el 14 de diciembre de 1914; el general sobrevivió.",
+     "fuente": "memoria_chilena_santa_maria_iquique",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1915_ley_silla",
+     "fecha": "1915",
+     "titulo": "Ley de la silla",
+     "descripcion": "Empleados de comercio piden derecho a sentarse durante la jornada.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Rechazarla",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Memoria Chilena fecha la ley de la silla en 1915 (la BCN la ubica en 1904; ver dudas).",
+     "fuente": "memoria_chilena_cuestion_social",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1915_elecciones",
+     "fecha": "1915-03-07",
+     "titulo": "Elecciones de 1915",
+     "descripcion": "Las parlamentarias anticipan la presidencial: Coalición contra Alianza Liberal.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Neutralidad",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Inclinar la balanza con nombramientos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Conservadores 28, radicales 27, liberal-democráticos 21, liberales 21, nacionales 16, demócratas 5.",
+     "fuente": "wikipedia_eleccion_1915",
+     "cifras_ilustrativas": false
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Ramón Barros Luco",
+     "real": true,
+     "estilo": "Anciano conciliador elegido por consenso: deja hacer al Congreso, evita conflictos y apuesta por puertos, ferrocarriles y neutralidad."
+    },
+    "contrincante": {
+     "nombre": "Luis Emilio Recabarren Serrano",
+     "nota": "Barros Luco no tuvo rival electoral. Se ofrece a Recabarren como cabeza de la oposición obrera para un escenario alternativo."
+    }
+   },
+   "fuentes": [
+    "bcn_barros_luco",
+    "wikipedia_eleccion_1912",
+    "wikipedia_eleccion_1915",
+    "bcn_recabarren",
+    "bcn_elecciones_indice_1891_1925",
+    "memoria_chilena_auge_crisis_salitre",
+    "memoria_chilena_santa_maria_iquique",
+    "memoria_chilena_cuestion_social",
+    "puc_estadisticas_historicas",
+    "bcn_elecciones_1912"
+   ]
+  },
+  {
+   "id": "gob_sanfuentes_1915",
+   "desde": "1915-12-23",
+   "hasta": "1920-12-23",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Juan Luis Sanfuentes Andonaegui",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "conservador_1915",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 28,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "liberal_democratico_1915",
+     "nombre": "Partido Liberal Democrático",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 7,
+     "escanos_camara": 21,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "nacional_1915",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 16,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "liberal_1915",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": 11,
+     "escanos_camara": 21,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_exteriores"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Javier Ángel Figueroa Larraín"
+    },
+    {
+     "id": "radical_1915",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 27,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Enrique Mac-Iver Rodríguez"
+    },
+    {
+     "id": "democratico_1915",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": 1,
+     "escanos_camara": 5,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    },
+    {
+     "id": "pos_1915",
+     "nombre": "Partido Obrero Socialista",
+     "sigla": "POS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 0,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "tarapaca",
+     "lider": "Luis Emilio Recabarren Serrano"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Javier Ángel Figueroa Larraín",
+     "rol": "Candidato de radicales, liberales y demócratas en 1915"
+    },
+    {
+     "nombre": "Malaquías Concha Ortiz",
+     "rol": "Ministro de Industria y Obras Públicas"
+    },
+    {
+     "nombre": "Arturo Alessandri Palma",
+     "rol": "Senador por Tarapacá y líder de la Alianza Liberal"
+    },
+    {
+     "nombre": "Luis Barros Borgoño",
+     "rol": "Ministro de Relaciones Exteriores (1918) y candidato de la Unión Nacional en 1920"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1916_accidentes_trabajo",
+     "fecha": "1916",
+     "titulo": "Ley de accidentes del trabajo",
+     "descripcion": "Los obreros mutilados en faenas no reciben nada. Se propone obligar a los patrones a indemnizar.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo a seguros voluntarios",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de accidentes del trabajo se aprobó en 1916.",
+     "fuente": "memoria_chilena_cuestion_social",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1917_neutralidad",
+     "fecha": "1917",
+     "titulo": "Presión para entrar a la guerra",
+     "descripcion": "Estados Unidos, Inglaterra y Francia son los grandes clientes del salitre y presionan a los neutrales.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Mantener la neutralidad",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Romper con Alemania",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Sanfuentes mantuvo la neutralidad; en 1919 Chile ingresó a la Liga de las Naciones.",
+     "fuente": "bcn_sanfuentes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1918_elecciones",
+     "fecha": "1918-03-03",
+     "titulo": "Triunfo de la Alianza Liberal",
+     "descripcion": "Radicales, liberales y demócratas ganan la Cámara y el Senado. El Presidente queda frente a un Congreso adverso.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Gabinetes con la nueva mayoría",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con gabinetes de la Coalición",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Alianza ganó con claridad (radicales 27,96% de los votos según BCN); el gobierno vivió una fuerte rotativa: 15 gabinetes y 68 ministros en cinco años.",
+     "fuente": "bcn_elecciones_1918",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1918_marchas_hambre",
+     "fecha": "1918-11",
+     "titulo": "Marchas del hambre",
+     "descripcion": "La Asamblea Obrera de Alimentación Nacional reúne a miles en Santiago contra la carestía de la vida.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Controlar precios y bajar aranceles a alimentos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Ley de residencia y represión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La gran manifestación de noviembre de 1918 terminó en huelga general; hubo nuevas marchas en 1919 y respuestas represivas.",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1919_crisis_salitre",
+     "fecha": "1919",
+     "titulo": "Crisis salitrera de posguerra",
+     "descripcion": "Terminada la guerra, el salitre sintético alemán y los stocks hunden la demanda. Cierran oficinas y miles de familias bajan del norte.",
+     "categoria": "economia",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Albergues y trabajos públicos para cesantes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Austeridad y esperar la recuperación",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las exportaciones cayeron a 9 millones de quintales y el PIB real 14,2% en 1919.",
+     "fuente": "memoria_chilena_auge_crisis_salitre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1920_instruccion_primaria",
+     "fecha": "1920-08-26",
+     "titulo": "Instrucción primaria obligatoria",
+     "descripcion": "Tras años de debate, se propone que la educación primaria fiscal sea gratuita y obligatoria.",
+     "categoria": "educacion",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla por la crisis",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley se promulgó el 26 de agosto de 1920.",
+     "fuente": "bcn_sanfuentes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1920_eleccion_presidencial",
+     "fecha": "1920",
+     "titulo": "Elección presidencial disputada",
+     "descripcion": "Barros Borgoño gana en votos y Alessandri en electores. Un tribunal de honor debe dirimir.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Aceptar el fallo del tribunal de honor",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Llevarlo al Congreso Pleno",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El tribunal de honor dio la presidencia a Alessandri, que asumió el 23 de diciembre de 1920.",
+     "fuente": "bcn_alessandri",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Juan Luis Sanfuentes Andonaegui",
+     "real": true,
+     "estilo": "Gran operador de pasillo: arma mayorías con favores y gabinetes cambiantes (15 en cinco años), mantiene la neutralidad, cuida la caja y responde a la protesta social con represión."
+    },
+    "contrincante": {
+     "nombre": "Javier Ángel Figueroa Larraín",
+     "nota": "Candidato de radicales, liberales y demócratas en 1915; perdió por estrecho margen."
+    }
+   },
+   "fuentes": [
+    "bcn_sanfuentes",
+    "bcn_javier_figueroa",
+    "wikipedia_eleccion_1915",
+    "bcn_elecciones_1918",
+    "bcn_concha",
+    "bcn_alessandri",
+    "wikipedia_barros_borgono",
+    "memoria_chilena_auge_crisis_salitre",
+    "memoria_chilena_movimientos_sociales",
+    "memoria_chilena_cuestion_social",
+    "puc_estadisticas_historicas",
+    "bcn_elecciones_1915"
+   ]
+  },
+  {
+   "id": "gob_alessandri_1920",
+   "desde": "1920-12-23",
+   "hasta": "1924-09-03",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Arturo Alessandri Palma",
+    "cargo": "Presidente de la República (fuera del país del 10-09-1924 al 20-03-1925)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "radical_1921",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.1
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 40,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "social",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Enrique Mac-Iver Rodríguez"
+    },
+    {
+     "id": "liberal_aliancista_1921",
+     "nombre": "Liberales aliancistas",
+     "sigla": "PLA",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 12,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "politica",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "democratico_1921",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 13,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "vivienda",
+      "salud"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Malaquías Concha Ortiz"
+    },
+    {
+     "id": "conservador_1921",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 25,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "liberal_unionista_1921",
+     "nombre": "Liberales unionistas",
+     "sigla": "PLU",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 8,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Luis Barros Borgoño"
+    },
+    {
+     "id": "liberal_democratico_1921",
+     "nombre": "Liberal-democráticos (ambas alas)",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": 11,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Luis Sanfuentes Andonaegui"
+    },
+    {
+     "id": "nacional_1921",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 6,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pos_1921",
+     "nombre": "Partido Obrero Socialista (Partido Comunista desde 1922)",
+     "sigla": "POS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 2,
+     "peso_pct": null,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "oposicion",
+      "vivienda"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "antofagasta",
+     "lider": "Luis Emilio Recabarren Serrano"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Luis Barros Borgoño",
+     "rol": "Candidato de la Unión Nacional en 1920; vicepresidente tras la renuncia de Alessandri (octubre 1925)"
+    },
+    {
+     "nombre": "Luis Emilio Recabarren Serrano",
+     "rol": "Diputado comunista (1921-1924)"
+    },
+    {
+     "nombre": "Emilio Bello Codesido",
+     "rol": "Presidente de la Junta que llamó de vuelta a Alessandri (enero-marzo 1925)"
+    },
+    {
+     "nombre": "Luis Altamirano Talavera",
+     "rol": "Presidente de la Junta de Gobierno (septiembre 1924-enero 1925)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1921_crisis_economica",
+     "fecha": "1921",
+     "titulo": "Recesión y cesantía",
+     "descripcion": "El PIB cae fuerte y miles de cesantes del salitre llegan a Santiago y Valparaíso.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Gasto en obras para emplear cesantes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Recortar el gasto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El PIB real cayó 13,33% en 1921 y se recuperó en los años siguientes.",
+     "fuente": "puc_estadisticas_historicas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1921_san_gregorio",
+     "fecha": "1921-02-03",
+     "titulo": "Desalojo de la oficina San Gregorio",
+     "descripcion": "Más de 2.000 personas resisten el desalojo de una salitrera cerrada cerca de Antofagasta, animadas por la elección del nuevo Presidente. El intendente pide instrucciones.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Suspender el desalojo y dar auxilio a cesantes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Desalojar con tropas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El desalojo terminó en matanza: entre 60 y 80 obreros muertos según distintas fuentes, además de un teniente y el administrador.",
+     "fuente": "radio_uchile_san_gregorio",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1921_elecciones",
+     "fecha": "1921-03-06",
+     "titulo": "Elecciones de 1921",
+     "descripcion": "Alessandri hace campaña directa por una mayoría que apruebe sus reformas sociales.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Campaña presidencial abierta",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Prescindencia tradicional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Alianza ganó la Cámara 71 a 46; votaron 197.267 personas, el 5,14% de la población.",
+     "fuente": "bcn_elecciones_1921",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1923_bloqueo_senado",
+     "fecha": "1923",
+     "titulo": "El Senado bloquea las leyes sociales",
+     "descripcion": "El Código del Trabajo y las leyes sociales del Presidente se empantanan en el Senado, controlado por la Unión Nacional.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negociar ley por ley",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Apelar al pueblo contra el Senado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las leyes siguieron detenidas hasta septiembre de 1924 (la fuente no da fechas intermedias; ver dudas).",
+     "fuente": "bcn_alessandri",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1923_ley_cargas",
+     "fecha": "1923-02-09",
+     "titulo": "Límite al peso de las cargas",
+     "descripcion": "Los trabajadores que cargan bultos a hombro reclaman por pesos excesivos. Un proyecto fija un máximo legal para la carga que puede llevar un hombre.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgar y fiscalizar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Promulgar sin inspectores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo para el Código del Trabajo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 3.915 sobre el peso de las cargas, mientras el resto de la legislación laboral seguía detenida en el Congreso.",
+     "fuente": "memoria_chilena_legislacion_laboral",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1924_impuesto_renta",
+     "fecha": "1924-01-02",
+     "titulo": "Primer impuesto general a la renta",
+     "descripcion": "Con el fisco golpeado por la caída del salitre, el Congreso despacha tras años de debate un impuesto a las rentas por categorías: propiedades, capitales, comercio e industria, minería, sueldos y profesiones.",
+     "categoria": "hacienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgarlo y armar su cobro",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Bajar las tasas para calmar a la Unión Nacional",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo y seguir con emisiones",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se publicó como Ley 3.996 con seis categorías de renta (la tasa mayor, 9%, para bienes raíces) y comenzó a aplicarse en 1925.",
+     "fuente": "estrategia_100_renta",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1924_elecciones_parlamentarias",
+     "fecha": "1924-03-02",
+     "titulo": "Elecciones parlamentarias de 1924",
+     "descripcion": "Alessandri busca una mayoría en ambas cámaras para destrabar sus leyes sociales frente al Senado opositor. Son las últimas elecciones del régimen parlamentario.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Volcar al gobierno en la campaña",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Garantizar prescindencia electoral",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Pactar cupos con los balmacedistas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El oficialismo eligió 75 diputados contra 43 y logró el control de ambas cámaras, pero las reformas siguieron trabadas hasta el ruido de sables.",
+     "fuente": "bcn_elecciones_1924",
+     "cifras_ilustrativas": false
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Arturo Alessandri Palma",
+     "real": true,
+     "estilo": "Caudillo populista y orador ('el León de Tarapacá'): apela a las masas contra la oligarquía, choca con el Senado, promete leyes sociales pero reprime huelgas, y termina apoyándose en los militares para imponer una Constitución presidencial."
+    },
+    "contrincante": {
+     "nombre": "Luis Barros Borgoño",
+     "nota": "Candidato de la Unión Nacional en 1920: ganó en votos y perdió en electores ante el tribunal de honor."
+    }
+   },
+   "fuentes": [
+    "bcn_alessandri",
+    "bcn_elecciones_1921",
+    "wikipedia_barros_borgono",
+    "bcn_recabarren",
+    "radio_uchile_san_gregorio",
+    "memoria_chilena_movimientos_sociales",
+    "memoria_chilena_republica_parlamentaria",
+    "bcn_periodo_1891_1925",
+    "puc_estadisticas_historicas",
+    "wikipedia_presidentes",
+    "bcn_elecciones_1924",
+    "memoria_chilena_primer_gobierno_alessandri",
+    "memoria_chilena_legislacion_laboral",
+    "estrategia_100_renta",
+    "uchile_cattaneo_renta"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "memoria_chilena_republica_parlamentaria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La república parlamentaria (1891-1925)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3537.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_periodo_1891_1925",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1891-1925",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_partidos_1891_1925",
+   "institucion": "BCN, Historia Política",
+   "titulo": "Partidos, movimientos y coaliciones 1891-1925",
+   "url": "https://www.bcn.cl/historiapolitica/partidos_politicos/periodo?per=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_indice_1891_1925",
+   "institucion": "BCN, Procesos eleccionarios",
+   "titulo": "Procesos eleccionarios 1891-1925",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1891",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982 y Urzúa Valenzuela 1992)",
+   "titulo": "Elecciones parlamentarias de 1891",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62786&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1894",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1894",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62807&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1897",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1897",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62808&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1900",
+   "institucion": "BCN, Procesos eleccionarios (cita a Castedo 2001)",
+   "titulo": "Elecciones parlamentarias de 1900",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62810&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1903",
+   "institucion": "BCN, Procesos eleccionarios (cita a Castedo 2001)",
+   "titulo": "Elecciones parlamentarias de 1903",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62811&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1906",
+   "institucion": "BCN, Procesos eleccionarios (cita a Castedo 2001)",
+   "titulo": "Elecciones parlamentarias de 1906",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62812&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1918",
+   "institucion": "BCN, Procesos eleccionarios (cita a Nazer y Rosemblit 2000 y Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1918",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62905&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1921",
+   "institucion": "BCN, Procesos eleccionarios (cita a Nazer y Rosemblit 2000 y Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1921",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62906&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "wikipedia_eleccion_1909",
+   "institucion": "Wikipedia en inglés (cita a Heise 1982)",
+   "titulo": "1909 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1909_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wikipedia_eleccion_1912",
+   "institucion": "Wikipedia en inglés (cita a Heise vía Grez Toso 2016)",
+   "titulo": "1912 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1912_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wikipedia_eleccion_1915",
+   "institucion": "Wikipedia en inglés (cita a Nohlen 2005)",
+   "titulo": "1915 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1915_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wikipedia_presidentes",
+   "institucion": "Wikipedia en español",
+   "titulo": "Anexo:Presidentes de Chile",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Presidentes_de_Chile",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wikipedia_barros_borgono",
+   "institucion": "Wikipedia en inglés",
+   "titulo": "Luis Barros Borgoño",
+   "url": "https://en.wikipedia.org/wiki/Luis_Barros_Borgo%C3%B1o",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wikipedia_silva_renard",
+   "institucion": "Wikipedia en inglés",
+   "titulo": "Roberto Silva Renard",
+   "url": "https://en.wikipedia.org/wiki/Roberto_Silva_Renard",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "bcn_jorge_montt",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Jorge Montt Álvarez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jorge_Montt_%C3%81lvarez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_errazuriz_echaurren",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Federico Errázuriz Echaurren",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Federico_Err%C3%A1zuriz_Echaurren",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_riesco",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Germán Riesco Errázuriz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Germ%C3%A1n_Riesco_Err%C3%A1zuriz",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_pedro_montt",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Pedro Montt Montt",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Montt_Montt",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_fernandez_albano",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Elías Fernández Albano",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/El%C3%ADas_Fern%C3%A1ndez_Albano",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_figueroa_larrain",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Emiliano Figueroa Larraín",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Emiliano_Figueroa_Larra%C3%ADn",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_barros_luco",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Ramón Barros Luco",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Ram%C3%B3n_Barros_Luco",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_sanfuentes",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Juan Luis Sanfuentes Andonaegui",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Juan_Luis_Sanfuentes_Andonaegui",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_alessandri",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Arturo Alessandri Palma",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Arturo_Alessandri_Palma",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_reyes",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Vicente Reyes Palazuelos",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Vicente_Reyes_Palazuelos",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_recabarren",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Luis Emilio Recabarren Serrano",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Luis_Emilio_Recabarren_Serrano",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_mac_iver",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Enrique Mac-Iver Rodríguez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Enrique_Mac-Iver_Rodr%C3%ADguez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_javier_figueroa",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Javier Ángel Figueroa Larraín",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Javier_Angel_Figueroa_Larra%C3%ADn",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_concha",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Malaquías Concha Ortiz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Malaqu%C3%ADas_Concha_Ortiz",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_matta",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Antonio Matta Goyenechea",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Matta_Goyenechea",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_guerra_civil_1891",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Guerra Civil de 1891",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-706.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_salitre",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La industria del salitre en Chile (1880-1930)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3309.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_auge_crisis_salitre",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Auge y crisis de la industria del salitre",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92400.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_cuestion_social",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Cuestión social",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-679.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_movimientos_sociales",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primeros movimientos sociales chilenos (1890-1920)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-603.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_santa_maria_iquique",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Masacre de la Escuela Santa María de Iquique",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3604.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_terremoto_1906",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Terremoto del 16 de agosto de 1906, Valparaíso",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-97953.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_centenario",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Centenario 1910",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-710.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "radio_uchile_san_gregorio",
+   "institucion": "Radio Universidad de Chile (columna de opinión con cifras de Pinto Lagarrigue, DeShazo y Recabarren)",
+   "titulo": "Centenario de San Gregorio: primera masacre de Arturo Alessandri",
+   "url": "https://radio.uchile.cl/2021/02/02/centenario-de-san-gregorio-primera-masacre-de-arturo-alessandri/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "puc_estadisticas_historicas",
+   "institucion": "Instituto de Economía PUC (Braun-Llona, Briones, Díaz, Lüders, Wagner)",
+   "titulo": "Economía chilena 1810-1995: estadísticas históricas (Documento de trabajo 187)",
+   "url": "https://www.economia.uc.cl/docs/doctra/dt-187.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_elecciones_1909",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1909",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62813&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1912",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1912",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62888&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1915",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1915",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62901&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1924",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1924",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62907&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_primer_gobierno_alessandri",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primer gobierno de Alessandri",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-91959.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_legislacion_laboral",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Orígenes de la legislación laboral en Chile (1924-1931)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3633.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "uchile_cattaneo_renta",
+   "institucion": "Revista Chilena de Historia del Derecho (Universidad de Chile)",
+   "titulo": "Cattaneo Escobar, I.: Naturaleza jurídica de las normas sobre impuestos a las rentas en la República, previos a la Ley nº 3.996",
+   "url": "https://historiadelderecho.uchile.cl/index.php/RCHD/article/download/30638/32399",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "estrategia_100_renta",
+   "institucion": "Diario Estrategia (columna de Germán R. Pinto Perry, USACH)",
+   "titulo": "100 años del impuesto a la renta",
+   "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5006626/100-anos-impuesto-renta",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

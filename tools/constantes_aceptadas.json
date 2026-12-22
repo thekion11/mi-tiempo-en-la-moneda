@@ -15,7 +15,8 @@
   "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance",
   "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance",
   "escenario.gd": "32: primer carácter imprimible de Unicode (los menores son de control y no se aceptan en textos de un escenario). No es balance.",
-  "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance."
+  "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance.",
+  "epoca.gd": "32: primer carácter imprimible de Unicode (los menores son de control y se limpian de los textos del escenario de una época, igual que en escenario.gd). No es balance."
  },
  "aceptadas": {
   "datos.gd": [
@@ -232,6 +233,9 @@
    "62"
   ],
   "escenario.gd": [
+   "32"
+  ],
+  "epoca.gd": [
    "32"
   ]
  }

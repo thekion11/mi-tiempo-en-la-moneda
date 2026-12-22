@@ -1,0 +1,1039 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "allende_1970_1973",
+ "titulo": "Unidad Popular: el gobierno de Allende (1970-1973)",
+ "periodo": {
+  "desde": "1970-11-03",
+  "hasta": "1973-09-11"
+ },
+ "resumen": "Salvador Allende llegó a La Moneda con 36% de los votos y la ratificación del Congreso, para transitar al socialismo dentro de la institucionalidad. Nacionalizó el cobre, amplió el área estatal y aceleró la reforma agraria, mientras crecían la inflación, el desabastecimiento y la polarización. El período terminó con el golpe de Estado del 11 de septiembre de 1973.",
+ "regimen": {
+  "tipo": "republica_presidencial",
+  "constitucion": "Constitución de 1925 (con el Estatuto de Garantías Democráticas de 1970)",
+  "legislativo": "Congreso bicameral (Senado y Cámara de Diputados)",
+  "escanos_total_senado": 50,
+  "escanos_total_camara": 150
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_allende_1970",
+   "desde": "1970-11-03",
+   "hasta": "1973-09-11",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Salvador Allende Gossens",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ps_1970",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 5,
+     "escanos_camara": 15,
+     "peso_pct": 10,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_economia",
+      "min_exteriores"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Altamirano Orrego"
+    },
+    {
+     "id": "pc_1970",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": 0.1
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 22,
+     "peso_pct": 15,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_trabajo",
+      "min_obras"
+     ],
+     "region_fuerte": "antofagasta",
+     "lider": "Luis Corvalán Lepe"
+    },
+    {
+     "id": "pr_1970",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.4,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 24,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "mapu_1970",
+     "nombre": "MAPU",
+     "sigla": "MAPU",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": null,
+     "peso_pct": 2,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_agricultura",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ic_1971",
+     "nombre": "Izquierda Cristiana (desde 1971)",
+     "sigla": "IC",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 2,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_agricultura"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Rafael Agustín Gumucio Vives"
+    },
+    {
+     "id": "api_1970",
+     "nombre": "Acción Popular Independiente",
+     "sigla": "API",
+     "ideologia": {
+      "eco": -0.4,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 1,
+     "escanos_camara": 0,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "magallanes",
+     "lider": null
+    },
+    {
+     "id": "pdc_1970",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 20,
+     "escanos_camara": 55,
+     "peso_pct": 37,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "estado",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Renán Fuentealba Moena"
+    },
+    {
+     "id": "pn_1970",
+     "nombre": "Partido Nacional",
+     "sigla": "PN",
+     "ideologia": {
+      "eco": 0.8,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 5,
+     "escanos_camara": 34,
+     "peso_pct": 22,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_agricultura"
+     ],
+     "region_fuerte": "araucania",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "pir_1971",
+     "nombre": "Partido de Izquierda Radical (luego Izquierda Radical)",
+     "sigla": "PIR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 1,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "dr_1970",
+     "nombre": "Democracia Radical",
+     "sigla": "DR",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": null,
+     "peso_pct": 1,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Julio Durán Neumann"
+    },
+    {
+     "id": "usopo_1970",
+     "nombre": "Unión Socialista Popular (USOPO)",
+     "sigla": "USOPO",
+     "ideologia": {
+      "eco": -0.7,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 1,
+     "escanos_camara": 0,
+     "peso_pct": 0,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mir_1970",
+     "nombre": "Movimiento de Izquierda Revolucionaria (MIR)",
+     "sigla": "MIR",
+     "ideologia": {
+      "eco": -1.0,
+      "inst": -1.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 0,
+     "peso_pct": 2,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Miguel Enríquez Espinosa"
+    },
+    {
+     "id": "pyl_1971",
+     "nombre": "Frente Nacionalista Patria y Libertad",
+     "sigla": "PYL",
+     "ideologia": {
+      "eco": 0.8,
+      "inst": -1.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 0,
+     "peso_pct": 2,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "economia"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Pedro Vuskovic Bravo",
+     "rol": "Ministro de Economía (1970-1972), luego CORFO"
+    },
+    {
+     "nombre": "Carlos Prats González",
+     "rol": "Comandante en jefe del Ejército (1970-1973), ministro del Interior (nov. 1972 - mar. 1973) y de Defensa (ago. 1973)"
+    },
+    {
+     "nombre": "Augusto Pinochet Ugarte",
+     "rol": "Comandante en jefe del Ejército desde el 23-08-1973; encabezó el golpe"
+    },
+    {
+     "nombre": "René Schneider Chereau",
+     "rol": "Comandante en jefe del Ejército, asesinado en octubre de 1970"
+    },
+    {
+     "nombre": "Roberto Viaux Marambio",
+     "rol": "General (r), vinculado al ataque contra Schneider"
+    },
+    {
+     "nombre": "Carlos Altamirano Orrego",
+     "rol": "Secretario general del PS"
+    },
+    {
+     "nombre": "Luis Corvalán Lepe",
+     "rol": "Secretario general del PC"
+    },
+    {
+     "nombre": "Patricio Aylwin Azócar",
+     "rol": "Presidente del Senado (1971-1972) y del PDC (desde mayo de 1973)"
+    },
+    {
+     "nombre": "Sergio Onofre Jarpa Reyes",
+     "rol": "Presidente del Partido Nacional"
+    },
+    {
+     "nombre": "Radomiro Tomic Romero",
+     "rol": "Candidato DC en 1970"
+    },
+    {
+     "nombre": "Jorge Alessandri Rodríguez",
+     "rol": "Candidato de la derecha en 1970"
+    },
+    {
+     "nombre": "Edmundo Pérez Zujovic",
+     "rol": "Ex ministro DC, asesinado por la VOP en 1971"
+    },
+    {
+     "nombre": "Miguel Enríquez Espinosa",
+     "rol": "Secretario general del MIR"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1970_schneider",
+     "fecha": "1970-10-22",
+     "titulo": "Ataque al general Schneider",
+     "descripcion": "Antes de la votación del Congreso, un grupo intenta secuestrar al comandante en jefe del Ejército, defensor de la no intervención militar. Muere el 25 de octubre.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Exigir investigación y respaldar la doctrina constitucionalista",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Movilizar a los partidarios en las calles",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Memoria Chilena atribuye el ataque a un grupo ligado a los generales Viaux y Valenzuela, con participación de la CIA y sectores opositores; Prats asumió la comandancia.",
+     "fuente": "mc_comandancia_ejercito",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1970_ratificacion",
+     "fecha": "1970-10-24",
+     "titulo": "Congreso Pleno y Estatuto de Garantías",
+     "descripcion": "Con 36% de los votos, la presidencia depende de la DC en el Congreso Pleno.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Firmar el Estatuto de Garantías",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negarse y apostar a la presión social",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aceptó el Estatuto y el Congreso lo proclamó con 153 votos contra 35 para Alessandri y 7 en blanco.",
+     "fuente": "bcn_bio_allende",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1971_area_social",
+     "fecha": "1971-01",
+     "titulo": "Área de propiedad social",
+     "descripcion": "Estatizar bancos e industrias clave: por compra de acciones y decretos, o por ley.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Compra de acciones y decretos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Proyecto de ley negociado con la DC",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Desde diciembre de 1970 se estatizaron textiles y bancos; en octubre de 1971 se envió el proyecto de tres áreas de la economía.",
+     "fuente": "mc_unidad_popular",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1971_cobre",
+     "fecha": "1971-07-11",
+     "titulo": "Nacionalización del cobre",
+     "descripcion": "Reforma constitucional para nacionalizar la gran minería del cobre, con descuento de utilidades excesivas a las empresas estadounidenses.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Nacionalizar con deducción de utilidades excesivas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Nacionalizar con indemnización plena",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso la aprobó por unanimidad (Ley 17.450).",
+     "fuente": "mc_cobre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1971_fidel",
+     "fecha": "1971-11",
+     "titulo": "Visita de Fidel Castro",
+     "descripcion": "El líder cubano propone una visita larga recorriendo el país.",
+     "categoria": "politica",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Recibirlo con una gira extensa",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Visita protocolar breve",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La visita duró más de tres semanas; el 1 de diciembre la oposición organizó la marcha de las cacerolas vacías.",
+     "fuente": "mc_unidad_popular",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1972_paro_octubre",
+     "fecha": "1972-10",
+     "titulo": "Paro de octubre",
+     "descripcion": "Camioneros, comerciantes y colegios profesionales paralizan el país durante semanas.",
+     "categoria": "transportes",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Gabinete con militares y la CUT",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Requisar camiones y movilizar a los trabajadores",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se declaró estado de emergencia y el 2 de noviembre asumió un gabinete con militares encabezado por Prats en Interior.",
+     "fuente": "mc_unidad_popular",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1973_parlamentarias",
+     "fecha": "1973-03-04",
+     "titulo": "Elecciones parlamentarias de 1973",
+     "descripcion": "La oposición unida en la CODE busca los dos tercios para destituir al Presidente.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Campaña unitaria de la UP",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Listas separadas por partido",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La UP obtuvo 43,4% (63 diputados y 20 senadores) y la CODE no alcanzó los dos tercios.",
+     "fuente": "mc_elec_1973",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1973_tanquetazo",
+     "fecha": "1973-06-29",
+     "titulo": "Tanquetazo",
+     "descripcion": "El Regimiento Blindado N° 2 rodea La Moneda y el Ministerio de Defensa.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Que el Ejército leal sofoque la sublevación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Llamar a los trabajadores a ocupar industrias",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Prats sofocó la sublevación; hubo alrededor de 22 muertos, entre ellos el camarógrafo Leonardo Henrichsen.",
+     "fuente": "mc_tanquetazo",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1973_acuerdo_camara",
+     "fecha": "1973-08-22",
+     "titulo": "Acuerdo de la Cámara de Diputados",
+     "descripcion": "La mayoría opositora aprueba un acuerdo que acusa al gobierno de quebrantar la legalidad.",
+     "categoria": "oposicion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Responder con una contradeclaración y diálogo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Llamar a la movilización",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Allende rechazó el acuerdo; al día siguiente Prats dejó el mando y Pinochet asumió como comandante en jefe.",
+     "fuente": "bcn_periodo_1925_1973",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1973_plebiscito",
+     "fecha": "1973-09-10",
+     "titulo": "Plebiscito o golpe",
+     "descripcion": "Con el país polarizado y rumores de golpe, el Presidente evalúa convocar un plebiscito sobre su continuidad.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Anunciar el plebiscito de inmediato",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Buscar un acuerdo de última hora con la DC",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El anuncio no llegó: el 11 de septiembre las Fuerzas Armadas y Carabineros derrocaron al gobierno, bombardearon La Moneda y Allende murió en el palacio.",
+     "fuente": "mc_golpe",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Salvador Allende Gossens",
+     "real": true,
+     "estilo": "Vía chilena al socialismo dentro de la institucionalidad: nacionaliza y estatiza con decretos y leyes, negocia con la DC y busca mantener a las Fuerzas Armadas como garantes."
+    },
+    "contrincante": {
+     "nombre": "Jorge Alessandri Rodríguez",
+     "nota": "Segunda mayoría en 1970 (34,9%) y alternativa en el Congreso Pleno. El tercer candidato fue Radomiro Tomic (DC, 27,8%), también jugable."
+    }
+   },
+   "fuentes": [
+    "bcn_bio_allende",
+    "bcn_elec_pres_1970",
+    "mc_unidad_popular",
+    "mc_cobre",
+    "mc_elec_1973",
+    "bcn_elec_1973",
+    "mc_tanquetazo",
+    "mc_golpe",
+    "mc_comandancia_ejercito",
+    "bcn_periodo_1925_1973",
+    "wiki_en_elec_1969",
+    "wiki_en_elec_1973",
+    "fred_inflacion_chile",
+    "mc_inflacion",
+    "mc_reforma_agraria",
+    "bcn_elec_1969"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_periodo_1925_1973",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Periodo 1925-1973 (hitos)",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_allende",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Salvador Allende Gossens",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Salvador_Allende_Gossens",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_pres_1970",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elección presidencial de 04-09-1970",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63763&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1973",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 04-03-1973",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63135&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_unidad_popular",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Unidad Popular (1970-1973)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-31433.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_elec_1973",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Elecciones parlamentarias de marzo de 1973",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-93515.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_tanquetazo",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El \"Tanquetazo\" o \"Tancazo\"",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-1104.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_golpe",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Golpe de Estado del 11 de septiembre de 1973",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92405.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_cobre",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La nacionalización de la gran minería del cobre (1964-1971)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3622.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_reforma_agraria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Reforma agraria (1962-1973)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3536.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_comandancia_ejercito",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Comandancia en Jefe del Ejército (1969-1973)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92402.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_inflacion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Inflación en Chile (1878-2002)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3462.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "fred_inflacion_chile",
+   "institucion": "Federal Reserve Bank of St. Louis (FRED), con datos del Banco Mundial",
+   "titulo": "Inflation, consumer prices for Chile (FPCPITOTLZGCHL)",
+   "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1969",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1969 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1969_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1973",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1973 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1973_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "bcn_elec_1969",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1969",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63089&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  }
+ ]
+}

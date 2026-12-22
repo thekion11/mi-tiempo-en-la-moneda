@@ -1,0 +1,2987 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "republica_liberal",
+ "titulo": "República liberal",
+ "periodo": {
+  "desde": "1861-09-18",
+  "hasta": "1891-08-29"
+ },
+ "resumen": "Con José Joaquín Pérez empieza una política de conciliación entre partidos que da paso a treinta años de gobiernos liberales. Las reformas recortan el poder presidencial y las leyes laicas separan al Estado de la Iglesia, mientras el país se expande: Araucanía, Guerra contra España y, sobre todo, la Guerra del Pacífico, que entrega el salitre de Tarapacá y Antofagasta. La riqueza salitrera financia a Balmaceda, cuyo choque con el Congreso termina en la guerra civil de 1891.",
+ "regimen": {
+  "tipo": "republica_presidencial",
+  "constitucion": "Constitución de 1833, con reformas de 1871 (sin reelección inmediata, mandato de 5 años), 1873-1874 (libertades de reunión, asociación y enseñanza; cambios al Congreso) y 1888 (fin de requisitos económicos para votar)",
+  "legislativo": "Congreso bicameral (Senado y Cámara de Diputados)",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_perez_1861",
+   "desde": "1861-09-18",
+   "hasta": "1871-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "José Joaquín Pérez Mascayano",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "fusion_1862",
+     "nombre": "Fusión Liberal-Conservadora",
+     "sigla": "FUS",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 31,
+     "peso_pct": 55,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "estado",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Antonio Tocornal Grez"
+    },
+    {
+     "id": "nacional_1861",
+     "nombre": "Partido Nacional (montt-varista)",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Antonio Varas de la Barra"
+    },
+    {
+     "id": "radical_1863",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Pedro León Gallo Goyenechea"
+    },
+    {
+     "id": "iglesia_1861",
+     "nombre": "Iglesia (ultramontanos)",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Rafael Valentín Valdivieso"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Manuel Antonio Tocornal Grez",
+     "rol": "Ministro del Interior y Relaciones Exteriores (1862-1864), artífice de la fusión"
+    },
+    {
+     "nombre": "Federico Errázuriz Zañartu",
+     "rol": "Ministro de Justicia, Culto e Instrucción (1863-1866) y sucesor"
+    },
+    {
+     "nombre": "Domingo Santa María González",
+     "rol": "Ministro de Hacienda (1863-1864)"
+    },
+    {
+     "nombre": "José Victorino Lastarria Santander",
+     "rol": "Ministro de Hacienda (1862) y diplomático"
+    },
+    {
+     "nombre": "Cornelio Saavedra Rodríguez",
+     "rol": "Jefe del ejército de operaciones en la Araucanía (desde 1867)"
+    },
+    {
+     "nombre": "Pedro León Gallo Goyenechea",
+     "rol": "Fundador del Partido Radical, candidato presidencial en 1866"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1861_amnistia",
+     "fecha": "1861",
+     "titulo": "Amnistía general",
+     "descripcion": "Pérez propone amnistiar todos los delitos políticos de 1851 a 1861 para cerrar los decenios.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Amnistía amplia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Amnistía limitada a civiles",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de amnistía fue el primer gran acto del gobierno y pasó con rapidez.",
+     "fuente": "memoria_chilena_perez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1862_fusion",
+     "fecha": "1862-07-09",
+     "titulo": "Gabinete de la fusión",
+     "descripcion": "Los nacionales esperan seguir en el poder, pero liberales y conservadores ofrecen una alianza para gobernar juntos.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Gobernar con la fusión",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener a los nacionales",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pérez nombró a Tocornal en Interior el 9 de julio de 1862 y gobernó con la fusión liberal-conservadora.",
+     "fuente": "bcn_tocornal",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1862_araucania_saavedra",
+     "fecha": "1862",
+     "titulo": "Plan Saavedra para la Araucanía",
+     "descripcion": "Cornelio Saavedra propone una línea de fuertes en el río Malleco (Mulchén, Negrete, Angol, Lebu) para avanzar sobre territorio mapuche.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Aprobar la línea de fuertes",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar parlamentos con los lonkos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1862 empezó la fortificación de la línea del Malleco; la ocupación militar siguió hasta 1883.",
+     "fuente": "memoria_chilena_araucania",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1863_ferrocarril",
+     "fecha": "1863",
+     "titulo": "Ferrocarril Valparaíso-Santiago",
+     "descripcion": "Se termina la línea entre el puerto y la capital. El gobierno decide cómo financiar su operación y nuevas extensiones.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Extender la red con deuda",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Consolidar antes de extender",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pérez inauguró el ferrocarril Valparaíso-Santiago en 1863.",
+     "fuente": "memoria_chilena_perez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1865_libertad_cultos",
+     "fecha": "1865",
+     "titulo": "Ley interpretativa del artículo 5°",
+     "descripcion": "Liberales piden permitir el culto no católico en recintos privados y colegios de otras confesiones; el clero se opone.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la tolerancia de cultos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Postergar para no romper la fusión",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó en 1865 la ley interpretativa que permitió cultos no católicos en espacios privados.",
+     "fuente": "memoria_chilena_leyes_laicas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1865_guerra_espana",
+     "fecha": "1865-09-24",
+     "titulo": "Ultimátum español",
+     "descripcion": "La escuadra española exige satisfacciones a Chile por su apoyo al Perú y amenaza con destruir su puerto principal.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Rechazar y declarar la guerra",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Dar satisfacciones diplomáticas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Chile rechazó el ultimátum y declaró la guerra el 24 de septiembre de 1865; luego capturó un buque español en Papudo.",
+     "fuente": "memoria_chilena_guerra_espana",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1866_bombardeo_valparaiso",
+     "fecha": "1866-03-31",
+     "titulo": "Bombardeo de Valparaíso",
+     "descripcion": "Chile se niega a devolver el barco capturado y la escuadra española bombardea Valparaíso, que no tiene defensas.",
+     "categoria": "seguridad",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Resistir y reconstruir con fondos fiscales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Buscar mediación internacional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El puerto fue bombardeado el 31 de marzo de 1866; la escuadra se fue al Callao y en 1867 se firmó una tregua.",
+     "fuente": "memoria_chilena_guerra_espana",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1866_tratado_bolivia",
+     "fecha": "1866",
+     "titulo": "Tratado de límites con Bolivia",
+     "descripcion": "Las salitreras y guaneras del desierto generan roces con Bolivia. Se ofrece un tratado que reparta derechos en la zona.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el tratado",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la reclamación",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1866 se firmó un tratado de límites con Bolivia que alivió las tensiones.",
+     "fuente": "memoria_chilena_perez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1871_no_reeleccion",
+     "fecha": "1871-08",
+     "titulo": "Fin de la reelección inmediata",
+     "descripcion": "Al cierre del segundo período, el Congreso propone prohibir la reelección inmediata y acortar el mandato a cinco años.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Promulgar la reforma",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Vetarla para proteger al Ejecutivo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En agosto de 1871 se aprobó la no reelección; Errázuriz Zañartu fue el primer presidente sin reelección inmediata.",
+     "fuente": "memoria_chilena_perez",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Joaquín Pérez Mascayano",
+     "real": true,
+     "estilo": "Conciliador y pasivo: gobierna con gabinetes de coalición, evita choques con el Congreso, deja hacer a sus ministros y acepta reformas que limitan al Ejecutivo."
+    },
+    "contrincante": {
+     "nombre": "Pedro León Gallo Goyenechea",
+     "nota": "Candidato radical en 1866 y cabeza de la única oposición frontal. Alternativa: Antonio Varas, cuya candidatura de 1861 fracasó antes de la elección."
+    }
+   },
+   "fuentes": [
+    "memoria_chilena_perez",
+    "bcn_perez",
+    "bcn_tocornal",
+    "bcn_gallo",
+    "bcn_saavedra",
+    "memoria_chilena_araucania",
+    "memoria_chilena_guerra_espana",
+    "memoria_chilena_leyes_laicas",
+    "memoria_chilena_fusion",
+    "bcn_elecciones_1864"
+   ]
+  },
+  {
+   "id": "gob_errazuriz_zanartu_1871",
+   "desde": "1871-09-18",
+   "hasta": "1876-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Federico Errázuriz Zañartu",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "liberal_1871",
+     "nombre": "Partido Liberal",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Federico Errázuriz Zañartu"
+    },
+    {
+     "id": "conservador_1871",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "nacional_1871",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Antonio Varas de la Barra"
+    },
+    {
+     "id": "radical_1871",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "descentralizacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Manuel Antonio Matta Goyenechea"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Abdón Cifuentes Espinosa",
+     "rol": "Ministro de Justicia, Culto e Instrucción (1871-1873)"
+    },
+    {
+     "nombre": "Benjamín Vicuña Mackenna",
+     "rol": "Intendente de Santiago (1872-1875)"
+    },
+    {
+     "nombre": "Aníbal Pinto Garmendia",
+     "rol": "Ministro de Guerra y Marina (1871-1875) y sucesor"
+    },
+    {
+     "nombre": "José Tomás Urmeneta García-Abello",
+     "rol": "Candidato opositor en 1871"
+    },
+    {
+     "nombre": "Manuel Antonio Matta Goyenechea",
+     "rol": "Líder radical"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1872_transformacion_santiago",
+     "fecha": "1872",
+     "titulo": "Vicuña Mackenna transforma Santiago",
+     "descripcion": "El nuevo intendente propone remodelar la capital: cerro Santa Lucía, avenidas y saneamiento, con fondos públicos y donaciones.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Financiar el plan del intendente",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Limitarlo a lo que paguen los vecinos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Errázuriz respaldó la remodelación de Santiago dirigida por Vicuña Mackenna entre 1872 y 1875.",
+     "fuente": "bcn_errazuriz_zanartu",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1873_libertad_ensenanza",
+     "fecha": "1873-07",
+     "titulo": "La cuestión de la libertad de enseñanza",
+     "descripcion": "El ministro conservador Cifuentes impulsa que los colegios privados tomen sus propios exámenes, quitando el monopolio al Instituto Nacional. Liberales y radicales se oponen.",
+     "categoria": "educacion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Respaldar al ministro conservador",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Dejar caer al ministro y romper la fusión",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cifuentes renunció en julio de 1873 y los conservadores salieron de la alianza de gobierno.",
+     "fuente": "bcn_cifuentes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1873_reformas",
+     "fecha": "1873",
+     "titulo": "Reformas constitucionales liberales",
+     "descripcion": "El Congreso propone consagrar las libertades de reunión, asociación y enseñanza y crear la acusación a ministros.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Apoyar el paquete completo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Aprobar solo las libertades, no la acusación",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Entre 1873 y 1874 se aprobaron las reformas que fortalecieron al Congreso y limitaron al Presidente.",
+     "fuente": "memoria_chilena_republica_liberal",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1874_crisis_cobre",
+     "fecha": "1874",
+     "titulo": "Se desploma el cobre",
+     "descripcion": "Los precios internacionales del cobre caen y cierran minas y fundiciones; la economía se contrae.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Recortar gasto para cuidar la caja",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Endeudarse para sostener las obras",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las exportaciones mineras y agrícolas cayeron y el PIB real bajó 4,15% en 1874.",
+     "fuente": "puc_estadisticas_historicas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1875_fuero_eclesiastico",
+     "fecha": "1875-10-15",
+     "titulo": "Fin del fuero eclesiástico",
+     "descripcion": "La ley de tribunales y el Código Penal limitan la jurisdicción de la Iglesia. La jerarquía amenaza con excomulgar a quienes los aprueben.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgar la ley",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con el arzobispado",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El 15 de octubre de 1875 una ley suprimió el fuero eclesiástico; la jerarquía excomulgó a los parlamentarios que la votaron.",
+     "fuente": "memoria_chilena_partido_conservador",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1875_alianza_liberal",
+     "fecha": "1875",
+     "titulo": "Nace la Alianza Liberal",
+     "descripcion": "Sin los conservadores, el gobierno necesita una nueva mayoría. Liberales y radicales ofrecen una alianza.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Pactar con los radicales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar en minoría",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1875 se formó la Alianza Liberal de liberales y radicales.",
+     "fuente": "memoria_chilena_errazuriz_zanartu",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1874_ferrocarril_sur",
+     "fecha": "1874",
+     "titulo": "Estatizar el Ferrocarril del Sur",
+     "descripcion": "La empresa privada del ferrocarril al sur no logra completar la línea. El Estado puede comprarla.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Comprar el ferrocarril",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dar subsidios al privado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno impulsó la estatización del Ferrocarril del Sur y los tramos Curicó-Chillán y Concepción-Chillán.",
+     "fuente": "memoria_chilena_errazuriz_zanartu",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Federico Errázuriz Zañartu",
+     "real": true,
+     "estilo": "Político hábil y pragmático: llega con los conservadores y los abandona para gobernar con liberales y radicales; impulsa laicismo, obras y reformas que recortan al Ejecutivo, pero interviene en las elecciones."
+    },
+    "contrincante": {
+     "nombre": "José Tomás Urmeneta García-Abello",
+     "nota": "Magnate del cobre, candidato de radicales, liberales disidentes y nacionales en 1871."
+    }
+   },
+   "fuentes": [
+    "memoria_chilena_errazuriz_zanartu",
+    "bcn_errazuriz_zanartu",
+    "bcn_cifuentes",
+    "bcn_vicuna_mackenna",
+    "bcn_urmeneta",
+    "bcn_matta",
+    "memoria_chilena_republica_liberal",
+    "memoria_chilena_partido_conservador",
+    "bcn_elecciones_1873",
+    "puc_estadisticas_historicas"
+   ]
+  },
+  {
+   "id": "gob_pinto_1876",
+   "desde": "1876-09-18",
+   "hasta": "1881-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Aníbal Pinto Garmendia",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "alianza_liberal_1876",
+     "nombre": "Alianza Liberal (liberales y radicales)",
+     "sigla": "AL",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 15,
+     "escanos_camara": null,
+     "peso_pct": 55,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad",
+      "educacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Victorino Lastarria Santander"
+    },
+    {
+     "id": "liberal_democratico_1876",
+     "nombre": "Partido Liberal Democrático (vicuñista, 1876)",
+     "sigla": "PLD76",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "descentralizacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Benjamín Vicuña Mackenna"
+    },
+    {
+     "id": "conservador_1876",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "nacional_1876",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Antonio Varas de la Barra"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Victorino Lastarria Santander",
+     "rol": "Ministro del Interior (1876-1877)"
+    },
+    {
+     "nombre": "Cornelio Saavedra Rodríguez",
+     "rol": "Ministro de Guerra y Marina (1878-1879)"
+    },
+    {
+     "nombre": "Antonio Varas de la Barra",
+     "rol": "Ministro del Interior (abril-agosto 1879)"
+    },
+    {
+     "nombre": "Domingo Santa María González",
+     "rol": "Ministro de Relaciones Exteriores (1879) e Interior (1879-1880)"
+    },
+    {
+     "nombre": "José Francisco Vergara Echevers",
+     "rol": "Ministro de Guerra y Marina en campaña (desde 1880)"
+    },
+    {
+     "nombre": "Manuel Baquedano González",
+     "rol": "General en jefe del ejército en la Guerra del Pacífico"
+    },
+    {
+     "nombre": "Arturo Prat Chacón",
+     "rol": "Capitán de la Esmeralda, muerto en Iquique"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1877_impuesto_renta",
+     "fecha": "1877",
+     "titulo": "Impuesto a la renta para salir de la crisis",
+     "descripcion": "Con la caja vacía, el gobierno propone un impuesto general a la renta.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Insistir en el impuesto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Recortar obras y sueldos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Cámara rechazó el impuesto y el gobierno quedó sin una fuente clave de financiamiento.",
+     "fuente": "bcn_pinto_garmendia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1877_decreto_amunategui",
+     "fecha": "1877",
+     "titulo": "Mujeres a la universidad",
+     "descripcion": "El ministro Miguel Luis Amunátegui propone permitir que las mujeres rindan exámenes y estudien en la universidad.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el decreto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Esperar un consenso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El decreto Amunátegui de 1877 abrió los estudios universitarios a las mujeres.",
+     "fuente": "bcn_pinto_garmendia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1878_inconvertibilidad",
+     "fecha": "1878",
+     "titulo": "Inconvertibilidad",
+     "descripcion": "Los bancos no pueden cambiar sus billetes por metálico y amenaza una quiebra general.",
+     "categoria": "hacienda",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Decretar la inconvertibilidad",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejar quebrar a los bancos débiles",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1878 se decretó la inconvertibilidad de los billetes; desde ahí empezó una inflación persistente.",
+     "fuente": "memoria_chilena_pinto_garmendia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1878_argentina",
+     "fecha": "1878",
+     "titulo": "Tensión limítrofe con Argentina",
+     "descripcion": "La disputa por la Patagonia y el estrecho casi lleva a la guerra con Argentina, en plena crisis económica.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negociar y evitar la guerra",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Movilizar la escuadra",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La tensión de 1878 estuvo cerca de un conflicto armado, pero no llegó a la guerra.",
+     "fuente": "bcn_pinto_garmendia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1879_antofagasta",
+     "fecha": "1879-02",
+     "titulo": "Bolivia sube el impuesto al salitre",
+     "descripcion": "Bolivia aumenta unilateralmente el impuesto a los exportadores de salitre de Antofagasta, en su mayoría chilenos.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Ocupar Antofagasta",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 5
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Llevar el caso a arbitraje",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En febrero de 1879 el ejército ocupó Antofagasta sin resistencia.",
+     "fuente": "memoria_chilena_guerra_pacifico",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1879_declaracion_guerra",
+     "fecha": "1879-04-05",
+     "titulo": "Guerra contra Perú y Bolivia",
+     "descripcion": "El Perú tiene un tratado secreto con Bolivia. Chile debe decidir si declara la guerra a ambos.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Declarar la guerra",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Limitarse a Bolivia",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Chile declaró la guerra a Perú y Bolivia el 5 de abril de 1879.",
+     "fuente": "bcn_pinto_garmendia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1879_iquique",
+     "fecha": "1879-05-21",
+     "titulo": "Combate naval de Iquique",
+     "descripcion": "La vieja Esmeralda de Arturo Prat enfrenta al blindado Huáscar y se hunde; Prat muere al abordar.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Convertir a Prat en símbolo y llamar a enrolarse",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Destituir al mando naval por la derrota",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Prat se volvió uno de los grandes héroes nacionales; en octubre se capturó el Huáscar en Angamos.",
+     "fuente": "memoria_chilena_prat",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1880_arica",
+     "fecha": "1880-06-07",
+     "titulo": "Tacna y el Morro de Arica",
+     "descripcion": "Tras Tacna (26 de mayo), el ejército puede asaltar el Morro de Arica o sitiarlo.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Asalto directo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Sitio prolongado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Morro de Arica fue tomado el 7 de junio de 1880.",
+     "fuente": "memoria_chilena_guerra_pacifico",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1881_lima",
+     "fecha": "1881-01-17",
+     "titulo": "Campaña de Lima",
+     "descripcion": "Con Tarapacá en manos chilenas, el ministro Vergara organiza la marcha sobre Lima. Algunos piden negociar la paz ya.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Tomar Lima",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con Tarapacá ocupada",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras Chorrillos (13 de enero), el ejército entró a Lima el 17 de enero de 1881.",
+     "fuente": "memoria_chilena_guerra_pacifico",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1879_elecciones_libres",
+     "fecha": "1879-03-30",
+     "titulo": "¿Gran elector o neutral?",
+     "descripcion": "Llegan las parlamentarias de 1879. El Presidente puede intervenir como sus antecesores o dejar competir.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Neutralidad electoral",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Intervención oficial",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pinto se mantuvo casi al margen; su ministro de Guerra perdió en Coquimbo ante Vicuña Mackenna.",
+     "fuente": "bcn_elecciones_1879",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Aníbal Pinto Garmendia",
+     "real": true,
+     "estilo": "Prudente y austero: enfrenta la crisis con recortes, evita intervenir en elecciones y conduce la guerra con cautela fiscal, delegando la conducción militar en sus ministros."
+    },
+    "contrincante": {
+     "nombre": "Benjamín Vicuña Mackenna",
+     "nota": "Rival de Pinto en 1876; ex intendente de Santiago y luego senador."
+    }
+   },
+   "fuentes": [
+    "memoria_chilena_pinto_garmendia",
+    "bcn_pinto_garmendia",
+    "bcn_lastarria",
+    "bcn_saavedra",
+    "bcn_varas",
+    "bcn_vergara",
+    "bcn_baquedano",
+    "memoria_chilena_prat",
+    "memoria_chilena_guerra_pacifico",
+    "bcn_elecciones_1879",
+    "bcn_vicuna_mackenna",
+    "puc_estadisticas_historicas"
+   ]
+  },
+  {
+   "id": "gob_santa_maria_1881",
+   "desde": "1881-09-18",
+   "hasta": "1886-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Domingo Santa María González",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "liberal_1881",
+     "nombre": "Partido Liberal (oficialista)",
+     "sigla": "PL",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 55,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "estado",
+      "obras"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_justicia",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Manuel Balmaceda Fernández"
+    },
+    {
+     "id": "radical_1881",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Manuel Antonio Matta Goyenechea"
+    },
+    {
+     "id": "nacional_1881",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "conservador_1881",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Manuel Balmaceda Fernández",
+     "rol": "Ministro de Relaciones Exteriores (1881-1882) e Interior (1882-1885)"
+    },
+    {
+     "nombre": "José Francisco Vergara Echevers",
+     "rol": "Ministro del Interior hasta abril de 1882"
+    },
+    {
+     "nombre": "Manuel Baquedano González",
+     "rol": "General vencedor; candidato conservador retirado en 1881"
+    },
+    {
+     "nombre": "Abdón Cifuentes Espinosa",
+     "rol": "Líder conservador"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1881_araucania_final",
+     "fecha": "1881",
+     "titulo": "Alzamiento mapuche y ocupación final de la Araucanía",
+     "descripcion": "Mientras el ejército está en el Perú, estalla el mayor alzamiento mapuche del período (1881-1882).",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Ocupación militar total",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Parlamentar y fijar tierras mapuche",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El ejército reprimió el alzamiento y recuperó Villarrica; el Estado aplicó la radicación y reducción de comunidades mapuche.",
+     "fuente": "memoria_chilena_araucania",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1883_tafaro_vaticano",
+     "fecha": "1883-01-15",
+     "titulo": "El Papa rechaza a Taforó",
+     "descripcion": "La Santa Sede rechaza al canónigo liberal propuesto por el gobierno como arzobispo de Santiago.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Romper relaciones y expulsar al nuncio",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Proponer otro candidato",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno rompió relaciones con el Vaticano y expulsó al nuncio; luego la Santa Sede nombró a Mariano Casanova.",
+     "fuente": "memoria_chilena_partido_conservador",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1883_cementerios",
+     "fecha": "1883-08-02",
+     "titulo": "Ley de cementerios laicos",
+     "descripcion": "Se propone abrir los cementerios a todos sin distinción de credo y prohibir entierros en iglesias.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la ley",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Dejar los cementerios a la Iglesia",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de inhumación de cadáveres se aprobó el 2 de agosto de 1883.",
+     "fuente": "memoria_chilena_leyes_laicas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1883_ancon",
+     "fecha": "1883",
+     "titulo": "Paz con el Perú",
+     "descripcion": "Tras derrotar al Ejército de la Sierra en Huamachuco (julio de 1883), el gobierno puede firmar la paz con un gobierno peruano dispuesto a ceder Tarapacá.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Firmar la paz con cesión de Tarapacá",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Prolongar la ocupación para exigir más",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1883 se firmó el Tratado de Ancón y en 1884 una tregua con Bolivia.",
+     "fuente": "memoria_chilena_santa_maria",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1884_matrimonio_civil",
+     "fecha": "1884-01-16",
+     "titulo": "Matrimonio y registro civil",
+     "descripcion": "El gobierno quiere que el Estado, no la Iglesia, registre nacimientos, matrimonios y defunciones.",
+     "categoria": "estado",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar matrimonio y registro civil",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Solo registro civil",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley de matrimonio civil es de enero de 1884 y la de registro civil de julio de 1884.",
+     "fuente": "bcn_santa_maria",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1884_combinacion_salitrera",
+     "fecha": "1884",
+     "titulo": "La primera combinación salitrera",
+     "descripcion": "Los productores de salitre pactan cuotas para subir el precio. Eso reduce exportaciones y el impuesto que cobra el fisco.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Tolerar la combinación",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Presionar para romperla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1884 se formó la primera combinación salitrera, con cuotas y precio de exportación.",
+     "fuente": "memoria_chilena_salitre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1885_intervencion",
+     "fecha": "1885-03-29",
+     "titulo": "Elecciones de 1885",
+     "descripcion": "La oposición conservadora denuncia fraude anticipado. El ministro del Interior Balmaceda organiza la maquinaria oficial.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Intervención a fondo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Garantías a la oposición",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Santa María mantuvo una intervención electoral permanente contra los conservadores.",
+     "fuente": "memoria_chilena_santa_maria",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1885_normalistas",
+     "fecha": "1885",
+     "titulo": "Profesores europeos para las normales",
+     "descripcion": "Se propone enviar a José Abelardo Núñez a Europa a contratar profesores y comprar material para las escuelas normales.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Financiar la misión",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Formar profesores con recursos propios",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno encargó a Núñez reclutar profesores en Europa para las normales.",
+     "fuente": "bcn_santa_maria",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Domingo Santa María González",
+     "real": true,
+     "estilo": "Liberal enérgico y anticlerical: impone las leyes laicas, cierra la guerra con tratados favorables y usa sin pudor la intervención electoral contra los conservadores."
+    },
+    "contrincante": {
+     "nombre": "Manuel Baquedano González",
+     "nota": "Proclamado por los conservadores en 1881 pero se retiró, y Santa María fue electo sin rival. El jugador puede mantener su candidatura."
+    }
+   },
+   "fuentes": [
+    "memoria_chilena_santa_maria",
+    "bcn_santa_maria",
+    "bcn_balmaceda",
+    "bcn_vergara",
+    "bcn_baquedano",
+    "bcn_cifuentes",
+    "memoria_chilena_leyes_laicas",
+    "memoria_chilena_partido_conservador",
+    "memoria_chilena_araucania",
+    "memoria_chilena_salitre",
+    "memoria_chilena_guerra_pacifico"
+   ]
+  },
+  {
+   "id": "gob_balmaceda_1886",
+   "desde": "1886-09-18",
+   "hasta": "1891-08-29",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "José Manuel Balmaceda Fernández",
+    "cargo": "Presidente de la República",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "liberal_gobiernista_1886",
+     "nombre": "Liberales de gobierno (balmacedistas)",
+     "sigla": "PLG",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.1
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "educacion",
+      "transportes",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_obras",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Claudio Vicuña Guerrero"
+    },
+    {
+     "id": "liberal_opositor_1886",
+     "nombre": "Liberales disidentes (sueltos y doctrinarios)",
+     "sigla": "PLD",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "oposicion",
+      "politica",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Francisco Vergara Echevers"
+    },
+    {
+     "id": "nacional_1886",
+     "nombre": "Partido Nacional",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "radical_1886",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "politica",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Manuel Antonio Matta Goyenechea"
+    },
+    {
+     "id": "conservador_1886",
+     "nombre": "Partido Conservador",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 17,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Abdón Cifuentes Espinosa"
+    },
+    {
+     "id": "democratico_1887",
+     "nombre": "Partido Democrático",
+     "sigla": "PD",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 0,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "vivienda"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Malaquías Concha Ortiz"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Claudio Vicuña Guerrero",
+     "rol": "Ministro del Interior (1890-1891) y presidente electo en 1891 que no asumió"
+    },
+    {
+     "nombre": "Jorge Montt Álvarez",
+     "rol": "Capitán de navío que encabezó la sublevación de la Escuadra"
+    },
+    {
+     "nombre": "Federico Errázuriz Echaurren",
+     "rol": "Ministro de Guerra y Marina (agosto-octubre 1890)"
+    },
+    {
+     "nombre": "Manuel Baquedano González",
+     "rol": "Recibe el mando el 29 de agosto de 1891"
+    },
+    {
+     "nombre": "Malaquías Concha Ortiz",
+     "rol": "Fundador del Partido Democrático"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1887_partido_democratico",
+     "fecha": "1887-11-06",
+     "titulo": "Nace el Partido Democrático",
+     "descripcion": "Artesanos y obreros urbanos fundan su propio partido. El gobierno puede atraerlo o ignorarlo.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Abrirle espacio en el gobierno local",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ignorarlo",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El partido se fundó el 6 de noviembre de 1887 y no logró escaños en 1888.",
+     "fuente": "bcn_concha",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1888_voto",
+     "fecha": "1888-08-09",
+     "titulo": "Fin de los requisitos económicos para votar",
+     "descripcion": "Se propone que todo hombre alfabetizado mayor de 21 años pueda votar, sin requisitos de renta.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar la ampliación del voto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el voto censitario",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El 9 de agosto de 1888 se eliminaron los requisitos económicos para votar.",
+     "fuente": "bcn_elecciones_1888",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1888_plan_obras",
+     "fecha": "1888",
+     "titulo": "Plan de obras con el salitre",
+     "descripcion": "La renta del salitre permite un plan nacional de ferrocarriles, puentes, escuelas y hospitales. El Congreso critica el gasto.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Plan ambicioso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Plan moderado pactado con el Congreso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Balmaceda impulsó un gran plan de obras y educación; el viaducto del Malleco se inauguró en 1890.",
+     "fuente": "bcn_balmaceda",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1889_salitre_britanico",
+     "fecha": "1889",
+     "titulo": "¿Quién controla el salitre?",
+     "descripcion": "Los productores británicos, encabezados por North, se organizan para controlar precios. Se discute frenar el monopolio extranjero.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Favorecer a productores chilenos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el impuesto y no intervenir",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La relación con el capital británico fue tensa; las fuentes consultadas no detallan medidas concretas (ver dudas).",
+     "fuente": "memoria_chilena_salitre",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1890_gabinete_conservador",
+     "fecha": "1890-01-21",
+     "titulo": "Pacto con los conservadores",
+     "descripcion": "Los conservadores ofrecen entrar al gabinete si se aprueba la Comuna Autónoma de Irarrázaval.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Aceptar el pacto",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Rechazarlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Los conservadores entraron al gabinete el 21 de enero de 1890, pero la alianza no duró.",
+     "fuente": "memoria_chilena_partido_conservador",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1890_huelga_general",
+     "fecha": "1890-07-02",
+     "titulo": "Huelga general salitrera",
+     "descripcion": "Los obreros del salitre de Tarapacá paralizan exigiendo mejoras; la huelga se extiende por casi tres semanas.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Mediar entre obreros y salitreras",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Reprimir para asegurar la producción",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La huelga duró del 2 al 21 de julio de 1890 y hubo protestas obreras que el gobierno enfrentó.",
+     "fuente": "memoria_chilena_movimientos_sociales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1891_presupuesto",
+     "fecha": "1891-01-01",
+     "titulo": "Sin ley de presupuestos",
+     "descripcion": "El Congreso se niega a aprobar el presupuesto y las leyes de fuerzas armadas. El Presidente puede ceder a un gabinete de la mayoría o gobernar con el presupuesto del año anterior.",
+     "categoria": "hacienda",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Prorrogar el presupuesto por decreto",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "texto": "Nombrar un gabinete de la mayoría parlamentaria",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Balmaceda decretó el 5 de enero vigente el presupuesto de 1890; el 7 de enero la Escuadra se sublevó con Jorge Montt.",
+     "fuente": "memoria_chilena_guerra_civil_1891",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1891_cierre_congreso",
+     "fecha": "1891-02-11",
+     "titulo": "Cerrar el Congreso",
+     "descripcion": "Con la Escuadra en Iquique y el norte salitrero en manos rebeldes, el Presidente evalúa clausurar el Congreso.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Clausurar el Congreso",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Buscar mediación",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Balmaceda ordenó cerrar el Congreso el 11 de febrero de 1891 y la guerra civil siguió.",
+     "fuente": "memoria_chilena_guerra_civil_1891",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1891_placilla",
+     "fecha": "1891-08-28",
+     "titulo": "Concón y Placilla",
+     "descripcion": "El ejército congresista desembarca cerca de Valparaíso. Tras Concón (21 de agosto) llega la batalla decisiva.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Dar batalla con todo el ejército",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar la entrega del poder",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Placilla (28 de agosto) decidió la guerra; Balmaceda entregó el mando a Baquedano el 29 y se suicidó el 19 de septiembre. La guerra dejó más de 4.000 muertos.",
+     "fuente": "memoria_chilena_guerra_civil_1891",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Manuel Balmaceda Fernández",
+     "real": true,
+     "estilo": "Presidencialista y desarrollista: gasta la renta salitrera en obras y educación, recorre el país, y ante la oposición del Congreso no cede: gobierna por decreto y acepta la guerra civil."
+    },
+    "contrincante": {
+     "nombre": "José Francisco Vergara Echevers",
+     "nota": "Candidato liberal-radical en 1886 que se retiró al pasar el apoyo oficial a Balmaceda. Para el escenario de 1891, el jugador puede tomar a Jorge Montt (jefe de la Escuadra)."
+    }
+   },
+   "fuentes": [
+    "memoria_chilena_balmaceda",
+    "bcn_balmaceda",
+    "bcn_vergara",
+    "bcn_claudio_vicuna",
+    "bcn_jorge_montt",
+    "bcn_errazuriz_echaurren",
+    "bcn_concha",
+    "bcn_matta",
+    "memoria_chilena_guerra_civil_1891",
+    "memoria_chilena_partido_conservador",
+    "memoria_chilena_salitre",
+    "memoria_chilena_movimientos_sociales",
+    "bcn_elecciones_1888"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "memoria_chilena_republica_liberal",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "República Liberal (minisitio El Partido Liberal 1849-1966)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-543886.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_partido_conservador",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El Partido Conservador (1823-1921)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-604.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_fusion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Fusión Liberal-Conservadora",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96625.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_leyes_laicas",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Leyes laicas",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96618.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_perez",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "José Joaquín Pérez Mascayano",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3478.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_errazuriz_zanartu",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Federico Errázuriz Zañartu (1825-1877)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3418.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_pinto_garmendia",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Aníbal Pinto Garmendia",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3295.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_santa_maria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Domingo Santa María",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3400.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_balmaceda",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "José Manuel Balmaceda",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-662.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_guerra_espana",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Guerra contra España (1865-1866)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92282.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_guerra_pacifico",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Guerra del Pacífico",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-693.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_prat",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Arturo Prat Chacón (1848-1879)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3308.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_araucania",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Ocupación de la Araucanía",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3630.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_guerra_civil_1891",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Guerra Civil de 1891",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-706.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_salitre",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La industria del salitre en Chile (1880-1930)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3309.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_movimientos_sociales",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primeros movimientos sociales chilenos (1890-1920)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-603.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_perez",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Joaquín Pérez Mascayano",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Joaqu%C3%ADn_P%C3%A9rez_Mascayano",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_tocornal",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Antonio Tocornal Grez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Tocornal_Grez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_gallo",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Pedro León Gallo Goyenechea",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Le%C3%B3n_Gallo_Goyenechea",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_saavedra",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Cornelio Saavedra Rodríguez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Cornelio_Saavedra_Rodr%C3%ADguez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_errazuriz_zanartu",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Federico Errázuriz Zañartu",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Federico_Err%C3%A1zuriz_Za%C3%B1artu",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_cifuentes",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Abdón Cifuentes Espinosa",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Abd%C3%B3n_Cifuentes_Espinosa",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_vicuna_mackenna",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Benjamín Vicuña Mackenna",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Benjam%C3%ADn_Vicu%C3%B1a_Mackenna",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_urmeneta",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Tomás Urmeneta García-Abello",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Tom%C3%A1s_Urmeneta_Garc%C3%ADa-Abello",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_matta",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Antonio Matta Goyenechea",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Matta_Goyenechea",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_pinto_garmendia",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Aníbal Pinto Garmendia",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/An%C3%ADbal_Pinto_Garmendia",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_lastarria",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Victorino Lastarria Santander",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Victorino_Lastarria_Santander",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_varas",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Antonio Varas de la Barra",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Antonio_Varas_de_la_Barra",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_vergara",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Francisco Vergara Echevers",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Francisco_Vergara_Echevers",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_baquedano",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Jesús Baquedano González",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Jes%C3%BAs_Baquedano_Gonz%C3%A1lez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_santa_maria",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Domingo Santa María González",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Domingo_Santa_Mar%C3%ADa_Gonz%C3%A1lez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_balmaceda",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Manuel Balmaceda Fernández",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Manuel_Balmaceda_Fern%C3%A1ndez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_claudio_vicuna",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Claudio Vicuña Guerrero",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Claudio_Vicu%C3%B1a_Guerrero",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_jorge_montt",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Jorge Montt Álvarez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jorge_Montt_%C3%81lvarez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_errazuriz_echaurren",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Federico Errázuriz Echaurren",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Federico_Err%C3%A1zuriz_Echaurren",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_concha",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Malaquías Concha Ortiz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Malaqu%C3%ADas_Concha_Ortiz",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1864",
+   "institucion": "BCN, Procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 1864",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62721&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1873",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1873",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62726&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1879",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1879",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62779&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1888",
+   "institucion": "BCN, Procesos eleccionarios (cita a Grez 1997)",
+   "titulo": "Elecciones parlamentarias de 1888",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62782&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "puc_estadisticas_historicas",
+   "institucion": "Instituto de Economía PUC (Braun-Llona, Briones, Díaz, Lüders, Wagner)",
+   "titulo": "Economía chilena 1810-1995: estadísticas históricas (Documento de trabajo 187)",
+   "url": "https://www.economia.uc.cl/docs/doctra/dt-187.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  }
+ ]
+}
