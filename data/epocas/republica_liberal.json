@@ -580,6 +580,8 @@
      "1870": -3.84,
      "1871": 7.7
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1863: se inaugura el ferrocarril Valparaíso-Santiago.",
      "1864: se libera la importación de cobre de países vecinos para fundirlo en Chile; 1867: Matías Cousiño abre una gran fundición en Lota.",
@@ -1046,6 +1048,8 @@
      "1875": 5.75,
      "1876": 3.5
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Auge de la plata de Caracoles (desde 1870), en territorio boliviano con capital chileno.",
      "Los precios del cobre caen desde 1874; el PIB real cae 4,15% ese año.",
@@ -1653,6 +1657,8 @@
      "1880": 19.0,
      "1881": 5.52
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1876-1879: la crisis mundial paraliza obras públicas, salarios y pagos; el PIB real cae 1,05% en 1876 y 3,20% en 1877.",
      "La Cámara rechaza un impuesto general a la renta propuesto por el gobierno.",
@@ -2161,6 +2167,8 @@
      "1885": -1.34,
      "1886": 0.0
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Los tratados con Perú (Ancón, 1883) y Bolivia (tregua, 1884) aseguran la soberanía chilena sobre territorios mineros.",
      "1884: primera 'combinación salitrera' que fija cuotas de producción y precio de exportación."
@@ -2761,6 +2769,8 @@
      "1890": -3.71,
      "1891": 10.88
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "La renta salitrera financia un gran plan de obras: canalización del Mapocho, ferrocarriles, puentes (viaducto del Malleco, 1890), hospitales y escuelas.",
      "1886: se crea en Londres el Nitrate Permanent Committee de productores británicos; John Thomas North es el 'rey del salitre'.",

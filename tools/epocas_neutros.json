@@ -68,6 +68,26 @@
    "como_llego_otro": "llegó por otra vía",
    "tolerancia_dias": 366,
    "nota": "sim/epoca_modos.gd: rival_generico (rival del modo «Enfrentar al presidente real» cuando su nombre no es utilizable; en minúscula y con artículo porque va dentro de una frase, y sin «oficialista»: de 2010 a 2026 ganó la oposición), historia, historia_salto (el siguiente empieza más de tolerancia_dias después y ningún gobierno de la colección cubre el hueco, como en la Colonia), historia_otra_epoca, historia_en_curso, siguiente y siguiente_sin_nombre (el gobierno que vino después: por su gobernante si es utilizable, si no por su período) y como_llego (texto de «historia_siguiente»). Estas plantillas se traducen en game/componentes/textos_epoca.gd (TextosEpoca) y game/i18n/en.po: si cambias una, cámbiala también allí (tests/test_epocas_modos_revision.gd lo revisa). tolerancia_dias: un gobierno siguiente puede empezar hasta tantos días antes de que termine este, por las fechas parciales; así un gobierno que se superpone, como el plebiscito de 1988 dentro del de 1985-1990, no cuenta como el siguiente."
+  },
+  "economia": {
+   "nota": "Economía de la época (sim/epoca_economia.gd › EpocaEconomia, campo «economia» del escenario: sim/escenario_economia.gd; docs/EPOCAS.md › «Economía de la época»). Solo cifras del paquete con su fuente: la inflación anual del año en que empieza el gobierno (o el primer año de su serie) siembra el valor inicial y la media del indicador «indicador», acotada al [min, max] de data/leyes.json › economia (sin literales nuevos en sim/); la cifra real va en el texto. Series de confiabilidad baja (1811-1859: precios británicos) no siembran: solo texto. Los gobiernos que empiezan antes de anio_informe no muestran el informe trimestral (cita el Consejo del Banco Central, la tasa de política monetaria, la meta de 3 % y series de hoy). El contexto se arma con las plantillas y se corta en oraciones al largo máximo de data/escenarios/reglas.json › max_contexto_economia.",
+   "indicador": "inflacion",
+   "anio_informe": 1960,
+   "fuentes": {
+    "ipc_wagner_diaz": "IPC-B de Wagner y Díaz, DT 328 PUC, 2008",
+    "banco_mundial": "Banco Mundial vía FRED, promedio anual"
+   },
+   "inflacion": "Inflación de {anio}: {valor} % ({fuente}).",
+   "inflacion_tope": "Inflación de {anio}: {valor} % ({fuente}); el juego la representa con su {borde}, {juego} %.",
+   "bordes": {
+    "max": "máximo",
+    "min": "mínimo"
+   },
+   "inflacion_baja": "Inflación de {anio}: {valor} % ({fuente}; cifra solo indicativa, el juego no la usa).",
+   "texto": "Según la colección de épocas: {texto}.",
+   "moneda": "Moneda: {moneda}.",
+   "exportaciones": "Exportaciones principales: {lista}.",
+   "sin_informe": "Sin informe económico trimestral: el del juego usa la tasa de política monetaria, la meta de inflación y series de hoy, que no corresponden a la época."
   }
  },
  "apellidos_sueltos": {

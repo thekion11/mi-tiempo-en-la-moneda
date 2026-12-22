@@ -80,6 +80,11 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Cartas del juego que conserva: %d") % (esc[EscenarioCartas.CONSERVAR] as Array).size())
 	if EscenarioCalendario.hay(esc):
 		l.append(_t("- Calendario de la época: el mandato empieza el %s") % str(esc[EscenarioCalendario.CAMPO].get("inicio_mandato", "")))
+	var eco: Variant = esc.get(EscenarioEconomia.CAMPO)  # economía de la época (sim/escenario_economia.gd)
+	if eco is Dictionary and eco.get("indicadores") is Dictionary and not (eco["indicadores"] as Dictionary).is_empty():
+		l.append(_t("- Indicadores económicos de la época: %d") % (eco["indicadores"] as Dictionary).size())
+	if eco is Dictionary and eco.get("informe") == false:
+		l.append(_t("- Sin informe económico trimestral"))
 	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
 	l.append("")
 	l.append(_t(COMO_JUGAR))

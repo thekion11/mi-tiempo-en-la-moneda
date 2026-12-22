@@ -53,6 +53,8 @@ const PLANTILLAS: Array[String] = [
 	"«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
 	"«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d.",
 	"«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo.",
+	"«economia.informe» debe ser verdadero o falso.", "«economia.contexto» %s.", "«economia.indicadores»: indicador desconocido «%s».",
+	"«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s.", "«economia.indicadores.%s» lleva «inicial» o «media», números desde %s.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",

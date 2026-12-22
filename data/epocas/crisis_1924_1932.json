@@ -353,6 +353,8 @@
     "inflacion_anual": {
      "1924": 5.68
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Proyectos sociales y la dieta parlamentaria trabados en el Congreso parlamentarista."
     ]
@@ -637,6 +639,8 @@
      "1924": 5.68,
      "1925": 8.6
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Gobierno militar sin Congreso; tensión entre la Junta y los oficiales jóvenes."
     ]
@@ -911,6 +915,8 @@
     "inflacion_anual": {
      "1925": 8.6
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Junta de transición mientras se espera el regreso de Alessandri."
     ]
@@ -1268,6 +1274,8 @@
     "inflacion_anual": {
      "1925": 8.6
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Patrón oro y creación del Banco Central en 1925 por recomendación de la misión Kemmerer."
     ]
@@ -1606,6 +1614,8 @@
     "inflacion_anual": {
      "1925": 8.6
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Ventas de salitre afectadas por cuotas de producción."
     ]
@@ -2021,6 +2031,8 @@
      "1926": -1.98,
      "1927": -1.01
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Cobre con buenos precios; salitre presionado por el nitrato sintético y las cuotas."
     ]
@@ -2641,6 +2653,8 @@
      "1930": -5.18,
      "1931": 0.0
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Fuerte gasto público y préstamos en dólares hasta 1929.",
      "Crisis de 1929: caen salitre y cobre desde 1930.",
@@ -2931,6 +2945,8 @@
     "inflacion_anual": {
      "1931": 0.0
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Control de cambios desde el 30 de julio de 1931.",
      "Recortes de sueldos públicos."
@@ -3278,6 +3294,8 @@
      "1931": 0.0,
      "1932": 23.64
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Exportaciones en su punto más bajo en cien años (1932).",
      "91.222 cesantes inscritos en 1932."
@@ -3561,6 +3579,8 @@
     "inflacion_anual": {
      "1932": 23.64
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Peor momento de la Gran Depresión."
     ]
@@ -3834,6 +3854,8 @@
     "inflacion_anual": {
      "1932": 23.64
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Emisión monetaria que generó inflación y devaluación."
     ]
@@ -4101,6 +4123,8 @@
     "inflacion_anual": {
      "1932": 23.64
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Cesantía en su máximo en octubre de 1932 (128.153 inscritos)."
     ]
@@ -4457,6 +4481,8 @@
     "inflacion_anual": {
      "1932": 23.64
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "128.153 cesantes inscritos en octubre de 1932."
     ]

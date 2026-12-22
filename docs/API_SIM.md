@@ -362,6 +362,10 @@
 - `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 - `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
 
+## `EpocaEconomia` (`sim/epoca_economia.gd`)
+
+- `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: Dictionary, r: Dictionary, anio: int) -> Dictionary` — Campo «economia» del escenario del gobierno `g` que empieza el año `anio` ({} si no hay datos).
+
 ## `EpocaEventos` (`sim/epoca_eventos.gd`)
 
 - `static eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array` — Eventos del escenario para el gobierno `g` de `epoca`, en el formato de EscenarioEventos. `cfg` = indice.json › escenario.
@@ -419,6 +423,13 @@
 - `static resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictionary` — {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado.
 - `static restos_mayores(pesos: Array, total: int) -> Array[int]` — Reparte `total` en proporción a `pesos` (enteros) con el método de restos mayores. Empates: el índice menor.
 - `static aplicar(datos: Dictionary, final: Array, fz: Dictionary) -> void` — Pone en el catálogo `final` los escaños que da la fuerza por región.
+
+## `EscenarioEconomia` (`sim/escenario_economia.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae una economía propia.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `economia` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con la economía del escenario (supone el escenario ya validado): copia de primer nivel con `economia`, su lista de indicadores
 
 ## `EscenarioEventos` (`sim/escenario_eventos.gd`)
 
@@ -874,6 +885,8 @@
 - `carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 - `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 - `recaudacion_semanal() -> float` — §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
+- `informe_visible() -> bool` — ¿Se publica el informe trimestral? Un escenario de época anterior a 1960 lo oculta (EscenarioEconomia: cita instituciones y series de hoy).
+- `contexto() -> String` — Texto de la economía de la época que trae el escenario, con su fuente ("" sin escenario): solo presentación (Hacienda).
 - `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 - `proyeccion(id: String, semanas: int = 0) -> Dictionary` — Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
 - `informe(diferir: bool = false) -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,

@@ -11668,6 +11668,30 @@ msgstr "«conservar_cartas» leaves %d cards for the opposition and the hand nee
 msgid "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."
 msgstr "«quitar_cartas» and «conservar_cartas» cannot go together: use only one."
 
+msgid "«economia.informe» debe ser verdadero o falso."
+msgstr "«economia.informe» must be true or false."
+
+msgid "«economia.contexto» %s."
+msgstr "The field «economia.contexto» %s."
+
+msgid "«economia.indicadores»: indicador desconocido «%s»."
+msgstr "«economia.indicadores»: unknown indicator «%s»."
+
+msgid "«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s."
+msgstr "«economia.indicadores.%s» takes «inicial» or «media», numbers from %s to %s."
+
+msgid "«economia.indicadores.%s» lleva «inicial» o «media», números desde %s."
+msgstr "«economia.indicadores.%s» takes «inicial» or «media», numbers from %s up."
+
+msgid "- Indicadores económicos de la época: %d"
+msgstr "- Economic indicators of the era: %d"
+
+msgid "- Sin informe económico trimestral"
+msgstr "- No quarterly economic report"
+
+msgid "La economía de la época: %s"
+msgstr "The economy of the era: %s"
+
 msgid "«calendario» debe ser un objeto."
 msgstr "«calendario» must be an object."
 

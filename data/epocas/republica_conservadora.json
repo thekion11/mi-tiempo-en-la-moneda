@@ -615,6 +615,8 @@
      "1840": 0.61,
      "1841": -4.5
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja",
     "hechos": [
      "Rengifo reduce patentes, ordena las oficinas fiscales y crea la Aduana de Valparaíso.",
      "1832: Juan Godoy descubre la plata de Chañarcillo, al sur de Copiapó.",
@@ -1113,6 +1115,8 @@
      "1850": 2.97,
      "1851": -6.71
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja",
     "hechos": [
      "1845: se eliminan los derechos de exportación del cobre si se funde con carbón nacional.",
      "1848: el mineral de Tres Puntas sostiene la producción de plata.",
@@ -1732,6 +1736,8 @@
      "1860": 5.64,
      "1861": -5.9
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja (1851-1859); media (1860-1861)",
     "hechos": [
      "1852: Urmeneta descubre Tamaya y funda fundiciones en Guayacán y Tongoy.",
      "Auge exportador: ferrocarriles, telégrafo y vapores; leyes de Sociedades Anónimas (1854) y de Bancos (1860).",

@@ -244,7 +244,7 @@ def gobierno(g: dict, reg: dict, limpiar, validos: dict, ids, cuenta: dict, avis
     out["rival_historico"] = rival
     ce = g.get("contexto_economico") or {}
     out["economia"] = {"exportaciones_principales": list(ce.get("exportaciones_principales") or []), "inflacion": limpiar(ce.get("inflacion"), f"{g['id']}/economia"),
-                       "inflacion_anual": ce.get("inflacion_anual"), "hechos": [limpiar(h, f"{g['id']}/economia.hechos") for h in ce.get("hechos") or []]}
+                       **ec.inflacion(ce), "hechos": [limpiar(h, f"{g['id']}/economia.hechos") for h in ce.get("hechos") or []]}
     if isinstance(g.get("eleccion"), dict) and g["eleccion"].get("fecha"):
         out["eleccion"] = {"fecha": g["eleccion"]["fecha"]}  # sin el resultado: nombra a candidatos vivos
     out["fuentes"] = [ids.fuentes.get(f, f) for f in g.get("fuentes", [])]
@@ -365,7 +365,7 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
@@ -386,6 +386,7 @@ def verificar() -> int:
         if [g["id"] for g in p.get("gobiernos", [])] != [g["id"] for g in e["gobiernos"]]:
             err.append(f"{e['archivo']}: los gobiernos no coinciden con indice.json")
         err += [f"{e['archivo']}: {x}" for x in ec.revisar_paquete(p, validos, regex, vetados_id)]
+        err += [f"{e['archivo']}: {x}" for g in p.get("gobiernos", []) for x in ec.revisar_inflacion(g, esc.get("economia", {}))]
     err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]

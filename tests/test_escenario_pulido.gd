@@ -5,7 +5,7 @@ extends SceneTree
 ## en.po, y en inglés sale traducido; (5) instantánea a media partida con fuerza por región y con inicio en el gobierno: restaurar y
 ## seguir da lo mismo que la partida sin cortar.
 
-const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd"]
+const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_economia.gd"]
 
 var fallos := 0
 var _datos: Dictionary = {}

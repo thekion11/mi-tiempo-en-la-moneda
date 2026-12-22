@@ -305,3 +305,34 @@ def revisar_corte(corte, corte_dataset) -> list:
     except (ValueError, TypeError):
         return [f"indice.json: escenario.eventos.fecha_corte debe ser una fecha AAAA-MM-DD (hay {corte!r})"]
     return []
+
+
+_PAR_INFLACION = re.compile(r"(-?\d+(?:,\d+)?) ?% \((\d{4})[,)]")
+
+
+def inflacion(ce: dict) -> dict:
+    """Serie de inflación anual de un gobierno (sim/epoca_economia.gd): la del dataset (IPC-B de Wagner y Díaz, con su confiabilidad) o, si no
+    trae, la que da su texto en promedio anual («26,0 % (1990); 21,8 % (1991)…», Banco Mundial vía FRED). Claves de `escenario.economia.fuentes`."""
+    serie = ce.get("inflacion_anual")
+    if serie:
+        return {"inflacion_anual": serie, "inflacion_fuente": "ipc_wagner_diaz", "inflacion_confiabilidad": ce.get("inflacion_confiabilidad")}
+    texto = ce.get("inflacion") or ""
+    pares = _PAR_INFLACION.findall(texto) if "promedio anual" in texto.lower() else []
+    if pares:
+        return {"inflacion_anual": {a: float(v.replace(",", ".")) for v, a in pares}, "inflacion_fuente": "banco_mundial", "inflacion_confiabilidad": None}
+    return {"inflacion_anual": None, "inflacion_fuente": None, "inflacion_confiabilidad": None}
+
+
+def revisar_inflacion(g: dict, cfg: dict) -> list:
+    """Errores de la serie de inflación de un gobierno del paquete: años de 4 cifras con un número finito y una fuente de `escenario.economia.fuentes`."""
+    e = g.get("economia", {})
+    s = e.get("inflacion_anual")
+    if s is None:
+        return []
+    ok = isinstance(s, dict) and s and all(re.fullmatch(r"\d{4}", str(a)) and isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e4 for a, v in s.items())
+    err = [] if ok else [f"{g.get('id')}: inflacion_anual no es {{año: número}}"]
+    if e.get("inflacion_fuente") not in cfg.get("fuentes", {}):
+        err.append(f"{g.get('id')}: inflacion_fuente desconocida «{e.get('inflacion_fuente')}»")
+    if not isinstance(e.get("inflacion_confiabilidad"), (str, type(None))):
+        err.append(f"{g.get('id')}: inflacion_confiabilidad no es texto")  # «baja», o «baja (1851-1859); media (1860-1861)»: EpocaEconomia no siembra si empieza en «baja»
+    return err

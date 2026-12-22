@@ -568,6 +568,8 @@
      "1895": -10.42,
      "1896": -14.47
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1891: segunda 'combinación salitrera'; 1894: Asociación Salitrera de Propaganda.",
      "Febrero de 1895: ley de conversión metálica que fija el peso y da curso legal a la libra esterlina; zanja la pugna entre 'papeleros' y 'oreros'."
@@ -1066,6 +1068,8 @@
      "1900": 12.99,
      "1901": 2.98
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1900: las exportaciones de salitre superan por primera vez los 14 millones de quintales.",
      "PIB real 1900: -2,56%."
@@ -1530,6 +1534,8 @@
      "1905": 12.81,
      "1906": 15.16
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "El salitre crece hacia los 20 millones de quintales de 1908.",
      "Primeras leyes sociales: habitaciones obreras (1906)."
@@ -2024,6 +2030,8 @@
      "1909": 10.31,
      "1910": -4.54
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1908: las exportaciones de salitre superan los 20 millones de quintales.",
      "Fuerte crisis económica durante el gobierno (sin fecha precisa en la fuente) que golpea a los sectores populares.",
@@ -2190,6 +2198,8 @@
     "inflacion_anual": {
      "1910": -4.54
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Críticas por el gasto del Centenario en medio de una crisis que golpea a los pobres."
     ]
@@ -2343,6 +2353,8 @@
     "inflacion_anual": {
      "1910": -4.54
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Inauguraciones del Centenario: Palacio de Bellas Artes, Estación Mapocho, alcantarillado y alumbrado público de Santiago."
     ]
@@ -2891,6 +2903,8 @@
      "1914": 8.0,
      "1915": 11.11
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1914: con la guerra europea las exportaciones de salitre caen de 27 a 18 millones de quintales; el PIB real cae 15,5%.",
      "Después, la demanda bélica sube el precio del salitre y genera excedentes para obras.",
@@ -3424,6 +3438,8 @@
      "1919": 18.18,
      "1920": 17.48
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1916-1918: la demanda bélica eleva el salitre a más de 29 millones de quintales.",
      "1919: tras la guerra y con el salitre sintético, las exportaciones caen a 9 millones de quintales; el PIB real cae 14,2%.",
@@ -4047,6 +4063,8 @@
      "1923": 1.73,
      "1924": 5.68
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1921: el PIB real cae 13,33%; desempleo masivo en las salitreras.",
      "1921: los Guggenheim introducen un nuevo sistema de producción en la oficina María Elena.",
