@@ -3,6 +3,7 @@ extends Control
 ## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios.
 
 signal elegida(afiliacion: String, base: Dictionary)
+signal carrera  # §R15: modo «Carrera desde cero» (desde los 18 años)
 
 var datos: Dictionary = {}
 var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
@@ -45,7 +46,20 @@ func _tarjetas() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_elegir.bind(k))
 		fila.add_child(b)
+	_col.add_child(_tarjeta_carrera())
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _tarjeta_carrera() -> Button:
+	## §R15 (dueño, 22-dic-2026): modo único «Carrera desde cero», aparte de las tres formas de entrar a la campaña presidencial.
+	var b := Tema.boton("%s\n%s" % [tr("Modo carrera: desde los 18 años"), tr("Estudia, trabaja, gana elecciones locales y llega a La Moneda con tu propia historia.")], Tema.PANEL, Tema.ORO, 14, 92)
+	b.name = "ModoCarrera"
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Tema.estilo_tarjeta(b)
+	b.add_theme_stylebox_override("normal", Tema.caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Tema.ORO, 2))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func() -> void: carrera.emit())
+	return b
 
 
 func _tarjeta_horizontal(nombre: String, descripcion: String, k: String) -> Button:

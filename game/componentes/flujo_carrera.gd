@@ -1,0 +1,86 @@
+class_name FlujoCarrera
+extends RefCounted
+## Enlace del modo «Carrera desde cero» (§R15) con Main: guardado propio por ranura (user://carrera.json; semilla + inicio + entradas,
+## reproducido con CarreraGuardado), «Continuar» del menú, y el salto a la campaña presidencial: la pantalla del partido de siempre
+## (test ideológico o confirmación de posturas) con el personaje y la afiliación que dejó la vida, y luego Main._iniciar_campana.
+
+
+static func ruta(ranura: int) -> String:
+	return "user://carrera.json" if ranura <= 1 else "user://carrera_%d.json" % ranura
+
+
+static func hay(ranura: int) -> bool:
+	return FileAccess.file_exists(ruta(ranura))
+
+
+static func huella(datos: Dictionary) -> String:
+	## Huella de data/carrera_vida.json: un guardado de carrera solo se reproduce con los mismos datos.
+	return Huella.sha(datos["carrera_vida"])
+
+
+static func borrar(ranura: int) -> void:
+	for r in [ruta(ranura), ruta(ranura) + ".bak"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
+
+
+static func nueva(main: Node) -> void:
+	## Carrera nueva: como toda partida nueva, reemplaza a la anterior de la ranura (partida de gobierno o carrera).
+	for r in [main.RUTA_RESPALDO, main.RUTA_GUARDADO, main.RUTA_CACHE]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
+	borrar(Ajustes.ranura)
+	var p := PantallaCarrera.new()
+	p.datos = main.datos
+	p.semilla = int(Time.get_unix_time_from_system()) % 2000000000
+	_conectar(main, p)
+	main._cambiar(p)
+
+
+static func continuar(main: Node) -> bool:
+	## Si la ranura tiene una carrera en curso, la abre y devuelve true (si estaba dañada, vuelve al menú con un aviso).
+	var r := ruta(Ajustes.ranura)
+	if not FileAccess.file_exists(r):
+		return false
+	var g: Variant = Datos.leer_json(r)
+	if not (g is Dictionary) or String(g.get("huella", "")) != huella(main.datos) or not CarreraGuardado.valido(g):
+		DirAccess.rename_absolute(ProjectSettings.globalize_path(r), ProjectSettings.globalize_path("user://carrera_descartada.json"))
+		main.mostrar_menu(Idioma.t("No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."))
+		return true
+	var p := PantallaCarrera.new()
+	p.datos = main.datos
+	p.vida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g)
+	p.semilla = p.vida.semilla
+	_conectar(main, p)
+	main._cambiar(p)
+	return true
+
+
+static func _partidos(datos: Dictionary) -> Array:
+	return (datos["coalicion"] as Array).map(func(x: Dictionary) -> String: return String(x["id"]))
+
+
+static func _conectar(main: Node, p: PantallaCarrera) -> void:
+	p.guardar.connect(func() -> void:
+		if not GuardadoPartida.escribir(JSON.stringify(p.vida.exportar(huella(main.datos))), ruta(Ajustes.ranura), ruta(Ajustes.ranura) + ".bak"):
+			main._avisar_atras(Idioma.t("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo.")))
+	p.al_menu.connect(func() -> void:
+		borrar(Ajustes.ranura)
+		main.mostrar_menu())
+	p.a_presidencia.connect(func(res: Dictionary) -> void: presidencia(main, res))
+
+
+static func presidencia(main: Node, res: Dictionary) -> void:
+	## Pantalla del partido con la afiliación y el personaje de la carrera; al fundar se suman los bonos y empieza la partida presidencial.
+	var base: Dictionary = {}
+	for x in main.datos["coalicion"]:
+		if String(x["id"]) == String(res["partido_base"]):
+			base = x
+	var p := PantallaPartido.new()
+	p.datos = main.datos
+	p.afiliacion = String(res["afiliacion"]) if String(res["afiliacion"]) != "existente" or not base.is_empty() else "independiente"
+	p.base = base
+	p.personaje = res["personaje"]
+	p.fundado.connect(func(partido: Dictionary) -> void:
+		CarreraPolitica.aplicar_a_partido(partido, res)
+		borrar(Ajustes.ranura)
+		main._iniciar_campana(partido))
+	main._cambiar(p)

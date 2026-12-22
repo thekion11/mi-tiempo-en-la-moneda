@@ -177,7 +177,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.aviso = aviso
 	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
-	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
+	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO) or FlujoCarrera.hay(Ajustes.ranura)  # §R15: también una carrera desde cero en curso
 	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
 	m.nueva.connect(mostrar_afiliacion)
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
@@ -187,8 +187,8 @@ func mostrar_menu(aviso: String = "") -> void:
 
 
 func mostrar_afiliacion() -> void:
-	var a := PantallaAfiliacion.new()
-	a.datos = datos
+	var a := PantallaAfiliacion.new(); a.datos = datos
+	a.carrera.connect(func() -> void: FlujoCarrera.nueva(self))  # §R15: «Carrera desde cero»
 	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 
@@ -196,8 +196,7 @@ func mostrar_afiliacion() -> void:
 func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}, personaje: Dictionary = {}) -> void:
 	var p := PantallaPartido.new()
 	p.personaje = personaje  # V3-20
-	p.datos = datos
-	p.afiliacion = afiliacion
+	p.datos = datos; p.afiliacion = afiliacion
 	p.base = base
 	p.fundado.connect(_iniciar_campana)
 	_cambiar(p)
@@ -221,7 +220,7 @@ func _repetir_ultima() -> void:
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
-	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
+	for r in [RUTA_RESPALDO, RUTA_GUARDADO, FlujoCarrera.ruta(Ajustes.ranura), FlujoCarrera.ruta(Ajustes.ranura) + ".bak"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not partido.has("desafio") else null  # como el guardado: aparte y se renombra (el desafío no es «la última configuración»)
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
@@ -256,6 +255,7 @@ func _guardado_ok(g: Variant) -> bool:
 
 
 func continuar_guardado() -> void:
+	if FlujoCarrera.continuar(self): return  # §R15: carrera desde cero en curso
 	var g: Variant = Datos.leer_json(RUTA_GUARDADO)
 	var recuperado := false
 	if not _guardado_ok(g) and FileAccess.file_exists(RUTA_RESPALDO):  # guardado dañado: se prueba la copia del último bueno

@@ -1,0 +1,143 @@
+extends SceneTree
+## §R15: interfaz del modo «Carrera desde cero». Desde la afiliación se abre la carrera; el inicio guarda; cada semestre se juega con
+## el botón de pie y queda guardado; las hojas se abren y Atrás las cierra; «Continuar» del menú reproduce la vida exacta; todo cabe a 390 px
+## con zonas táctiles de 44 px; y al inscribir la candidatura presidencial se pasa al partido y a la partida de siempre con la vida.
+
+var _fallos := 0
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		print("FALLO CARRERA UI: ", msg)
+		_fallos += 1
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _cuadros(n: int) -> void:
+	for i in range(n):
+		await process_frame
+
+
+func _tactil_y_dentro(raiz: Node, ctx: String) -> void:
+	var lienzo := Rect2(Vector2.ZERO, Vector2(390, 844))
+	for b in raiz.find_children("*", "Button", true, false):
+		var btn := b as Button
+		if not btn.is_visible_in_tree():
+			continue
+		var r := btn.get_global_rect()
+		_check(r.size.y >= 44.0 - 0.5 and r.size.x >= 44.0 - 0.5, "%s: «%s» mide al menos 44 px (%s)" % [ctx, btn.name, r.size])
+		_check(r.position.x >= -0.5 and r.end.x <= lienzo.end.x + 0.5, "%s: «%s» cabe en 390 px de ancho (%s)" % [ctx, btn.name, r])
+
+
+func _correr() -> void:
+	Movimiento.forzado = 0
+	Tutorial.marcar_visto()
+	var main: Node = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await _cuadros(2)
+	Idioma.aplicar("es")
+	FlujoCarrera.borrar(Ajustes.ranura)
+	var ruta := FlujoCarrera.ruta(Ajustes.ranura)
+	# 1) La afiliación ofrece el modo carrera, aparte de las tres opciones de siempre.
+	main.mostrar_afiliacion()
+	await _cuadros(3)
+	var modo: Button = main._pantalla.find_child("ModoCarrera", true, false)
+	_check(modo != null, "la afiliación ofrece «Modo carrera: desde los 18 años»")
+	if modo == null:
+		quit(1)
+		return
+	modo.pressed.emit()
+	await _cuadros(3)
+	_check(main._pantalla is PantallaCarrera, "el botón abre la carrera")
+	var p: PantallaCarrera = main._pantalla
+	_check(p.vida == null and p._nombre != null, "empieza con el formulario de inicio")
+	_tactil_y_dentro(p, "inicio")
+	p._nombre.text = "Ignacio Morales"
+	(p.find_child("Origen_bajos", true, false) as Button).pressed.emit()
+	await _cuadros(2)
+	p._pie.pressed.emit()
+	await _cuadros(3)
+	_check(p.vida != null and p.vida.edad() == 18 and String(p.vida.inicio["origen"]) == "bajos", "«Empezar» crea la vida a los 18 con el origen elegido")
+	_check(FileAccess.file_exists(ruta), "la carrera queda guardada al empezar")
+	_tactil_y_dentro(p, "vida")
+	# 2) Hojas: estudios y financiamiento; Atrás cierra la hoja.
+	p.abrir_hoja("estudios")
+	await _cuadros(2)
+	_check(p.find_child("HojaCarrera", true, false) != null, "se abre la hoja de estudios")
+	_tactil_y_dentro(p._hoja, "estudios")
+	main.atras()
+	await _cuadros(2)
+	_check(p._hoja == null and main._pantalla == p, "Atrás cierra la hoja y deja la carrera")
+	p.abrir_hoja("pagos", "trabajo_social", "instituto")
+	await _cuadros(2)
+	_tactil_y_dentro(p._hoja, "pagos")
+	p.hacer(func() -> Dictionary: return p.vida.estudiar("trabajo_social", "instituto", "gratuidad"))
+	await _cuadros(2)
+	_check(p.vida.estudiando() and p._hoja == null, "matricularse cierra la hoja")
+	for h in ["trabajo", "partido", "candidaturas"]:
+		p.abrir_hoja(h)
+		await _cuadros(2)
+		_tactil_y_dentro(p._hoja, h)
+	p.cerrar_hoja()
+	# 3) Semestres con el botón de pie; las decisiones bloquean el pie hasta resolverlas.
+	for i in range(6):
+		if String(p.vida.st["pendiente"]) != "":
+			_check(p._pie.disabled, "con un evento pendiente el pie no avanza")
+			(p.find_child("Opcion_0", true, false) as Button).pressed.emit()
+			await _cuadros(2)
+		p._pie.pressed.emit()
+		await _cuadros(2)
+	_check(int(p.vida.st["t"]) >= 5, "seis toques avanzan los semestres (t = %d)" % int(p.vida.st["t"]))
+	var g: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta))
+	_check(g is Dictionary and (g["entradas"] as Array).size() == p.vida.entradas.size(), "cada acción queda guardada")
+	p._pestana = "historia"
+	p._redibujar()
+	await _cuadros(2)
+	_check(p._cuerpo.get_child_count() == (p.vida.st["historia"] as Array).size(), "la pestaña Historia muestra cada hecho")
+	var sha := Huella.sha(p.vida.st)
+	# 4) «Continuar» del menú reproduce la misma vida.
+	main.mostrar_menu()
+	await _cuadros(3)
+	_check((main._pantalla as PantallaMenu).hay_guardado, "el menú ofrece continuar la carrera")
+	main.continuar_guardado()
+	await _cuadros(3)
+	_check(main._pantalla is PantallaCarrera and Huella.sha((main._pantalla as PantallaCarrera).vida.st) == sha, "continuar reproduce la misma vida")
+	# 5) Un guardado dañado no se reproduce: se descarta con aviso.
+	var f := FileAccess.open(ruta, FileAccess.WRITE)
+	f.store_string("{\"version\": 1, \"semilla\": 3, \"inicio\": {}, \"entradas\": []}")
+	f.close()
+	main.continuar_guardado()
+	await _cuadros(3)
+	_check(main._pantalla is PantallaMenu and not FileAccess.file_exists(ruta), "un guardado de carrera dañado vuelve al menú y se aparta")
+	# 6) Salto a la presidencia: pantalla del partido y partida de siempre, con la vida en el partido.
+	FlujoCarrera.nueva(main)
+	await _cuadros(2)
+	p = main._pantalla
+	p._nombre.text = "Ignacio Morales"
+	p._pie.pressed.emit()
+	await _cuadros(2)
+	var bot: GDScript = load("res://tests/test_carrera_vida.gd")
+	bot.jugar_bot(p.vida, String(main.datos["coalicion"][0]["id"]), true)
+	p.guardar.emit()
+	p._redibujar()
+	await _cuadros(2)
+	_check(p.vida.terminada() and p._pie.text == "Ir a la campaña presidencial", "al inscribir la candidatura el pie lleva a la campaña presidencial")
+	p._pie.pressed.emit()
+	await _cuadros(3)
+	_check(main._pantalla is PantallaPartido and (main._pantalla as PantallaPartido).afiliacion == "existente" and not (main._pantalla as PantallaPartido).personaje.is_empty(), "se pasa al partido como militante, con el personaje de la carrera")
+	var pp: PantallaPartido = main._pantalla
+	var resp: Array[Dictionary] = []
+	for q in main.datos["ideologia"]["preguntas"]:
+		resp.append(q["opciones"][1])
+	var partido := GeneradorPartido.construir_partido_afiliado("existente", pp.base, "X", "X", "metropolitana", resp, main.datos["ideologia"], main.datos["leyes"]["afiliacion"])
+	MotorPersonaje.crear(partido, pp.personaje, main.datos["leyes"])
+	pp.fundado.emit(partido)
+	await _cuadros(3)
+	_check(main.motor != null and main.motor.estado.partido.has("vida") and not FileAccess.file_exists(ruta), "la partida presidencial empieza con la vida y la carrera se cierra")
+	main.mostrar_menu()
+	await _cuadros(2)
+	print("CARRERA UI: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
+	quit(1 if _fallos > 0 else 0)

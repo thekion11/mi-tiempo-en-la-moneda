@@ -11336,3 +11336,383 @@ msgstr "Locked · %s"
 #: game/componentes/panel_mundo.gd
 msgid "la cifra es tu relación (0 a 100)"
 msgstr "the number is your relationship (0 to 100)"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "%d años · %s"
+msgstr "%d years old · %s"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "%d semestres · arancel %s por semestre"
+msgstr "%d semesters · tuition %s per semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "%s · sueldo %s por semestre"
+msgstr "%s · pay %s per semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ahorros %s · Deuda %s"
+msgstr "Savings %s · Debt %s"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ahorros"
+msgstr "Savings"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Apoyo de tu partido"
+msgstr "Your party's support"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Apoyo del partido"
+msgstr "Party support"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Bienestar"
+msgstr "Well-being"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Campaña a %s · semana %d de %d"
+msgstr "Campaign for %s · week %d of %d"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Candidaturas"
+msgstr "Candidacies"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Carrera desde cero"
+msgstr "Career from scratch"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Como independiente (con firmas)"
+msgstr "As an independent (with signatures)"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Con tu partido"
+msgstr "With your party"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Decide primero qué hacer"
+msgstr "Decide what to do first"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Dejaste %s tras reprobar demasiados semestres."
+msgstr "You dropped %s after failing too many semesters."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Dejaste tu trabajo: %s."
+msgstr "You left your job: %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Deuda"
+msgstr "Debt"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Disponible: pasas a la campaña presidencial"
+msgstr "Available: you move on to the presidential campaign"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Elige «Estudiar a fondo» como foco del semestre para subir tus notas. Con promedio 6,0 o más desde el segundo semestre, el arancel corre por una beca."
+msgstr "Pick “Study hard” as the semester's focus to raise your grades. With an average of 6.0 or more from the second semester on, a scholarship covers tuition."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Empezar a los 18 años"
+msgstr "Start at 18"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Empezaste a trabajar: %s."
+msgstr "You started working: %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Empezaste tu vida adulta en %s. %s."
+msgstr "You began your adult life in %s. %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Empleo"
+msgstr "Job"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Encuestas, votos y rivales ilustrativos."
+msgstr "Polls, votes and rivals are illustrative."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Entraste a estudiar %s en un %s."
+msgstr "You enrolled in %s at a %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Eres %s hasta los %d años."
+msgstr "You serve as %s until age %d."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Estudia, trabaja, gana elecciones locales y llega a La Moneda con tu propia historia."
+msgstr "Study, work, win local elections and reach La Moneda with a story of your own."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Estudias %s (%s): %d de %d semestres, promedio %s."
+msgstr "You study %s (%s): %d of %d semesters, average %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Estudias %s: %d de %d semestres aprobados, promedio %s."
+msgstr "You study %s: %d of %d semesters passed, average %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Estudios"
+msgstr "Studies"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Financiamiento"
+msgstr "Funding"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Fundando tu propio partido"
+msgstr "Founding your own party"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ganaste la elección a %s con %s de los votos."
+msgstr "You won the race for %s with %s of the vote."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ganaste: eres %s"
+msgstr "You won: you are %s"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Gestión en el cargo"
+msgstr "Performance in office"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Inscribir candidatura"
+msgstr "Register candidacy"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Inscribiste tu candidatura a %s."
+msgstr "You registered your candidacy for %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Inscribiste tu candidatura a la Presidencia de la República."
+msgstr "You registered your candidacy for President of the Republic."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ir a la campaña presidencial"
+msgstr "Go to the presidential campaign"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Juega tu campaña"
+msgstr "Play your campaign"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "La gratuidad cubre a estudiantes de hogares del 60 por ciento de menores ingresos en instituciones adscritas, por la duración nominal de la carrera. Montos ilustrativos."
+msgstr "Free tuition covers students from the 60 percent lowest-income households at participating institutions, for the nominal length of the degree. Amounts are illustrative."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Llega en la fase %d del modo carrera."
+msgstr "Arrives in phase %d of career mode."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Militancia: %s."
+msgstr "Party membership: %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Militar te da apoyo para ser nominado; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."
+msgstr "Party membership earns you support to be nominated; as an independent you need contacts to gather signatures. Switching parties wipes the support you built."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Modo carrera: desde los 18 años"
+msgstr "Career mode: from age 18"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."
+msgstr "Your career could not be resumed: the save was damaged or is from another version of the game."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Nombre y apellido"
+msgstr "First and last name"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Notas de 1,0 a 7,0: apruebas el semestre con 4,0. Si repruebas más de tres, pierdes la carrera."
+msgstr "Grades run from 1.0 to 7.0: you pass the semester with 4.0. Fail more than three and you lose your place in the degree."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Organizaciones sociales"
+msgstr "Social organizations"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Perdiste la elección a %s con %s de los votos."
+msgstr "You lost the race for %s with %s of the vote."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Perdiste la elección a %s"
+msgstr "You lost the race for %s"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Personas, comunas, montos y rivales ficticios; cifras ilustrativas. Instituciones y requisitos de los cargos, reales."
+msgstr "People, towns, amounts and rivals are fictional; figures are illustrative. Institutions and eligibility rules for offices are real."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Proyección: %s. Para un escaño necesitas cerca de %s."
+msgstr "Projection: %s. A seat takes about %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Proyección: %s. Tu rival principal anda en %s."
+msgstr "Projection: %s. Your main rival is at about %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Próxima inscripción: a los %d años (primer semestre)."
+msgstr "Next registration: at age %d (first semester)."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Próximas inscripciones: municipales a los %d años; presidencial a los %d."
+msgstr "Next registrations: municipal at age %d; presidential at %d."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Quedaste como independiente."
+msgstr "You became an independent."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Red de contactos"
+msgstr "Network of contacts"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Red"
+msgstr "Network"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Renunciar a tu trabajo"
+msgstr "Quit your job"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Renuncias a tu partido"
+msgstr "You leave your party"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Reputación"
+msgstr "Reputation"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Requisitos según la Constitución y las leyes chilenas vigentes; cada cargo cita su artículo. Votos y rivales, ilustrativos."
+msgstr "Eligibility rules from the Constitution and current Chilean law; each office cites its article. Votes and rivals are illustrative."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Sacaste %s; el escaño pedía %s."
+msgstr "You got %s; the seat needed %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Sacaste %s; tu rival, %s."
+msgstr "You got %s; your rival, %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Sector privado"
+msgstr "Private sector"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Sector público"
+msgstr "Public sector"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Ser independiente"
+msgstr "Be an independent"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Siguiente semestre"
+msgstr "Next semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Sin trabajo."
+msgstr "No job."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Te afiliaste a %s."
+msgstr "You joined %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Te retiras de la vida pública. Tu historia queda escrita."
+msgstr "You retire from public life. Your story stays written."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Te retiraste de la vida pública."
+msgstr "You retired from public life."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Te titulaste de %s."
+msgstr "You graduated in %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Terminaste tu periodo como %s."
+msgstr "You finished your term as %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tienes 18 años y acabas de terminar el liceo. Estudia, trabaja, milita o no, gana tus primeras elecciones y, desde los 35, postula a La Moneda. Cada decisión queda en tu historia."
+msgstr "You are 18 and just finished high school. Study, work, join a party or not, win your first elections and, from 35 on, run for La Moneda. Every decision becomes part of your story."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Trabajas: %s."
+msgstr "You work as: %s."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu candidatura presidencial está inscrita"
+msgstr "Your presidential candidacy is registered"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu carrera terminó"
+msgstr "Your career is over"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu carrera"
+msgstr "Your career"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu familia"
+msgstr "Your family"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu foco este semestre"
+msgstr "Your focus this semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu historia"
+msgstr "Your story"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu historia, tu partido y tu reputación te acompañan a la campaña presidencial. Si ganas, gobiernas el mandato de siempre."
+msgstr "Your story, your party and your reputation come with you to the presidential campaign. If you win, you govern the usual term."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu región"
+msgstr "Your region"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu situación"
+msgstr "Your situation"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Tu vida"
+msgstr "Your life"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Título: %s (promedio %s)."
+msgstr "Degree: %s (average %s)."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Una polémica en redes te pasó la cuenta."
+msgstr "A social media row cost you."
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Volver al menú"
+msgstr "Back to the menu"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "desde %d años"
+msgstr "from age %d"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "primer semestre"
+msgstr "first semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "segundo semestre"
+msgstr "second semester"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "¿Cómo pagas %s?"
+msgstr "How do you pay for %s?"
+
+#: game/pantallas/pantalla_carrera.gd
+msgid "Aún no cumples los requisitos"
+msgstr "You don't meet the requirements yet"
