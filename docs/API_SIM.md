@@ -517,6 +517,14 @@
 
 - `static ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary, valores: Variant = null, fiscal: Variant = null) -> Dictionary` — Devuelve las secciones extra del informe: {resumen: [{tema, estado, plantilla, cifras}], tabla: [{id, nombre, unidad, decimales, rangos}],
 
+## `InicioEscenario` (`sim/inicio_escenario.gd`)
+
+- `static es_gobierno(esc: Variant) -> bool` — true si el escenario empieza en el gobierno.
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos de inicio (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, final: Array, out: Array[String]) -> void` — Errores de los campos de inicio (seguridad: tipos, ids y sumas de escaños con el catálogo final del escenario).
+- `static sin_etapa_previa(partido: Dictionary) -> Dictionary` — Partido de una partida que empieza en el gobierno: sin etapa previa ni semana del partido (no hay campaña que preparar).
+- `static aplicar(motor: MotorTurno, esc: Variant) -> void` — Después de aplicar el partido y antes del primer turno (Partida.crear): gabinete sugerido e inicio en el gobierno.
+
 ## `Instantanea` (`sim/instantanea.gd`)
 
 - `static esquema() -> Dictionary` — Nombre y tipo de cada variable de EstadoSimulacion tal como la arma el juego ahora: una instantánea de una versión con otros campos no se usa.
@@ -1012,6 +1020,8 @@
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
 - `mult_gobierno(clave: String) -> float` — §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 - `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
+- `elegir_congreso(filas: Array) -> Dictionary` — Elección parlamentaria conjunta de la 1ª vuelta (#190; etapa 6, por distrito): con leyes.json › congreso_electo activo, el Congreso sale del
+- `asumir_gobierno() -> void` — Transición al gobierno tras ganar la elección: etapa «gobierno», semana 1 y día 1 (después del primer ciclo, las semanas de campaña ya
 
 ## `MotorMazo` (`sim/motor_mazo.gd`)
 

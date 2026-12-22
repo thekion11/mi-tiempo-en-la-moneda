@@ -14,7 +14,7 @@ func _check(cond: bool, msg: String) -> void:
 func _muestras() -> Dictionary:
 	var out := {}
 	for f in DirAccess.get_files_at("res://data/escenarios"):
-		if f.ends_with(".json") and f != "reglas.json":
+		if f.ends_with(".json") and not (f in Escenario.NO_ESCENARIOS):
 			out[f.get_basename()] = Datos.leer_json("res://data/escenarios/" + f)
 	return out
 

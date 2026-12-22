@@ -233,6 +233,9 @@
   ],
   "escenario.gd": [
    "32"
+  ],
+  "inicio_escenario.gd": [
+   "0.01"
   ]
  }
 }

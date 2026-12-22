@@ -29,7 +29,7 @@ static func del_juego() -> Array[Dictionary]:
 			vistos[id] = true
 	for f in DirAccess.get_files_at(DEL_JUEGO):
 		var id := f.get_basename()
-		if f.ends_with(".json") and f != "reglas.json" and not vistos.has(id):
+		if f.ends_with(".json") and not (f in Escenario.NO_ESCENARIOS) and not vistos.has(id):
 			var e: Variant = Datos.leer_json(DEL_JUEGO + f)
 			if e is Dictionary:
 				out.append(e)

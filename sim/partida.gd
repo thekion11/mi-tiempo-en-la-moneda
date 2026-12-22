@@ -43,8 +43,11 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 		partido = partido.duplicate()
 		partido.erase("escenario")  # vacío o inseguro (§FD): no se aplica y el guardado no dice que lo trae
 		esc = null
+	if InicioEscenario.es_gobierno(esc):
+		partido = InicioEscenario.sin_etapa_previa(partido)  # empieza en el gobierno (§FD, Fase 4): sin etapa previa que preparar
 	var motor := armar(datos, semilla, compartir_leyes, esc)
 	motor.aplicar_partido_inicial(partido)
+	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	motor.iniciar_turno()
 	return motor

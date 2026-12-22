@@ -33,8 +33,8 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 	## Vacío si todavía no hubo elección parlamentaria.
 	var cong: Dictionary = motor.estado.extra.get("congreso", {})
 	var cfg: Dictionary = motor.catalogo_leyes.get("congreso_electo", {})
-	if cong.is_empty() or cfg.is_empty():
-		return {}
+	if cong.is_empty() or cfg.is_empty() or (cong.get("por_region", {}) as Dictionary).is_empty():
+		return {}  # sin elección (o con la bancada fija de un escenario que empieza en el gobierno, §FD) no hay resultado que mostrar
 	var rivales: Array = cfg["reparto_rivales"]
 	var n := rivales.size() + 1
 	var dip_cfg: Dictionary = EleccionParlamentaria.diputados_del_ciclo(cfg, _ciclo(motor, cong))
