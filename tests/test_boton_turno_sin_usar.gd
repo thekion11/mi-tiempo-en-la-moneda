@@ -33,7 +33,7 @@ func _etiqueta(dia: PantallaDia) -> String:
 
 func _esperado(motor: MotorTurno) -> String:
 	var n: int = motor.estado.pa_actual
-	return "Avanzar · %d sin usar" % n if n > 0 else "Avanzar"
+	return "Terminar · %d sin usar" % n if n > 0 else "Siguiente"
 
 
 func _correr() -> void:
@@ -65,11 +65,11 @@ func _correr() -> void:
 	motor.estado.pa_actual = 0
 	dia._refrescar()
 	await _cuadros(1)
-	_check(_etiqueta(dia) == "Avanzar", "sin movimientos dice solo «Avanzar» (dice «%s»)" % _etiqueta(dia))
+	_check(_etiqueta(dia) == "Siguiente", "sin movimientos dice solo «Siguiente» (dice «%s»)" % _etiqueta(dia))
 	motor.estado.pa_actual = 3
 	dia._refrescar()
 	await _cuadros(1)
-	_check(_etiqueta(dia) == "Avanzar · 3 sin usar", "con 3 dice «Avanzar · 3 sin usar» (dice «%s»)" % _etiqueta(dia))
+	_check(_etiqueta(dia) == "Terminar · 3 sin usar", "con 3 dice «Terminar · 3 sin usar» (dice «%s»)" % _etiqueta(dia))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_GUARDADO))
 	if _fallos == 0:
