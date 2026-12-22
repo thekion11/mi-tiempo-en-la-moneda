@@ -331,46 +331,11 @@
      "id": "ev_1990_rettig",
      "fecha": "1990-04-25",
      "titulo": "Comisión Nacional de Verdad y Reconciliación",
-     "descripcion": "El Presidente crea por decreto una comisión para establecer la verdad sobre los detenidos desaparecidos y ejecutados de la dictadura.",
+     "descripcion": "El 25 de abril de 1990, por el Decreto Supremo 355, el Presidente crea la Comisión Nacional de Verdad y Reconciliación, presidida por el jurista Raúl Rettig, para establecer la verdad sobre los detenidos desaparecidos y ejecutados de 1973 a 1990.",
      "categoria": "seguridad",
      "tipo": "reforma",
-     "opciones": [
-      {
-       "texto": "Crear la comisión con miembros de distintos sectores",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 4
-        },
-        {
-         "ind": "cohesion",
-         "delta": 2
-        },
-        {
-         "ind": "rival",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "Postergar el tema para no tensionar a las Fuerzas Armadas",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -4
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        },
-        {
-         "ind": "rival",
-         "delta": -2
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "La creó el Decreto 355, presidida por Raúl Rettig con ocho miembros, cuatro ligados a la derecha (Memoria Chilena).",
+     "opciones": [],
+     "lo_que_paso": "La comisión tuvo ocho miembros, cuatro ligados a la derecha, recibió poco más de 3.400 denuncias y trabajó nueve meses (Memoria Chilena).",
      "fuente": "mc_rettig",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -427,42 +392,11 @@
      "id": "ev_1991_informe_rettig",
      "fecha": "1991-02-08",
      "titulo": "Entrega del Informe Rettig",
-     "descripcion": "La comisión entrega su informe: 2.279 personas calificadas como víctimas de violaciones de derechos humanos y de violencia política.",
+     "descripcion": "La comisión entrega su informe el 8 de febrero de 1991: califica a 2.279 personas como víctimas, 2.115 de violaciones de derechos humanos y 164 de la violencia política. Entre las primeras hay 957 detenidos desaparecidos.",
      "categoria": "seguridad",
      "tipo": "reforma",
-     "opciones": [
-      {
-       "texto": "Presentar el informe al país y pedir perdón en nombre del Estado",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 4
-        },
-        {
-         "ind": "rival",
-         "delta": 3
-        },
-        {
-         "ind": "cohesion",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "Publicarlo sin acto oficial para bajar la tensión",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -3
-        },
-        {
-         "ind": "rival",
-         "delta": -1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El informe se entregó al Presidente el 8-feb-1991 (Memoria Chilena).",
+     "opciones": [],
+     "lo_que_paso": "El Presidente presentó el informe al país y pidió perdón a las víctimas en nombre del Estado. La Ley 19.123 (1992) creó un organismo de reparación que siguió calificando casos: en 1996 el total oficial de muertos y desaparecidos llegó a 3.195 (UDP).",
      "fuente": "mc_rettig",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -1027,43 +961,12 @@
      "id": "ev_1995_condena_letelier",
      "fecha": "1995-05-30",
      "fecha_aproximada": true,
-     "titulo": "Condena de Contreras y Espinoza por el caso Letelier",
-     "descripcion": "La Corte Suprema condena al exjefe de la DINA y a su segundo como autores intelectuales del crimen de 1976. El gobierno debe garantizar el cumplimiento de la pena.",
+     "titulo": "Condena por el caso Letelier",
+     "descripcion": "La Corte Suprema condena al exjefe de la DINA, Manuel Contreras, y a su segundo como autores intelectuales del asesinato de Orlando Letelier y Ronni Moffitt en 1976. El gobierno debe hacer cumplir la pena.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Hacer cumplir la condena en un penal especial",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "cohesion",
-         "delta": -2
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "Negociar condiciones con el Ejército para evitar tensiones",
-       "efectos": [
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": -2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -4
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Fueron condenados a seis y siete años (Memoria Chilena).",
+     "opciones": [],
+     "lo_que_paso": "Fueron condenados a siete y seis años de presidio (Memoria Chilena).",
      "fuente": "mc_letelier",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -1724,43 +1627,12 @@
      "fecha": "2004-11-10",
      "fecha_aproximada": true,
      "titulo": "Informe sobre Prisión Política y Tortura (Valech)",
-     "descripcion": "La comisión presenta su informe: decenas de miles de personas sufrieron prisión política y tortura entre 1973 y 1990.",
+     "descripcion": "La Comisión Nacional sobre Prisión Política y Tortura entrega su informe: oyó a unas 35.000 personas y reconoce a 27.255 como víctimas de prisión política y tortura entre 1973 y 1990.",
      "categoria": "seguridad",
      "tipo": "reforma",
-     "opciones": [
-      {
-       "texto": "Publicarlo y otorgar reparaciones",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "fiscal",
-         "delta": -3
-        },
-        {
-         "ind": "rival",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "Publicarlo sin reparaciones nuevas",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -3
-        },
-        {
-         "ind": "fiscal",
-         "delta": 1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Valech I reconoció a 28.459 personas (UDP); el Presidente esperó unas tres semanas antes de hacerlo público (archivo presidencial).",
-     "fuente": "arle_resena",
+     "opciones": [],
+     "lo_que_paso": "Se publicó el 29 de noviembre de 2004 y en 2005 la cifra subió a 28.459 (UDP). La Ley 19.992 dio una pensión de reparación, salud y estudios. Los testimonios quedaron en reserva por 50 años.",
+     "fuente": "dh_udp_cifras",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -1810,6 +1682,19 @@
      "lo_que_paso": "Se publicó la Ley 20.050 (BCN).",
      "fuente": "bcn_periodo_1990",
      "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2001_mesa_dialogo",
+     "fecha": "2001-01-05",
+     "titulo": "Informe de las Fuerzas Armadas a la Mesa de Diálogo",
+     "descripcion": "Como compromiso de la Mesa de Diálogo sobre Derechos Humanos (declaración de junio de 2000), las Fuerzas Armadas entregan al Presidente información sobre 200 víctimas, 180 con nombre, detenidas entre 1973 y 1976.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [],
+     "lo_que_paso": "Según el informe, la mayoría fue arrojada al mar, a ríos o a lagos. Familiares y organizaciones lo consideraron insuficiente y Amnistía Internacional advirtió que a menudo contradecía pruebas bien documentadas.",
+     "fuente": "dh_amnistia_mesa",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -2940,6 +2825,19 @@
      "lo_que_paso": "La Cámara la declaró admisible y el Senado la resolvió (BCN).",
      "fuente": "bcn_periodo_1990",
      "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2011_valech_ii",
+     "fecha": "2011-08-18",
+     "titulo": "Informe Valech II",
+     "descripcion": "La Comisión Asesora para la Calificación de Detenidos Desaparecidos, Ejecutados Políticos y Víctimas de Prisión Política y Tortura entrega su informe tras revisar unas 32.000 solicitudes.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [],
+     "lo_que_paso": "Reconoció a 9.795 nuevas víctimas de prisión política y tortura y a 30 detenidos desaparecidos o ejecutados. El Estado reconoce en total 38.254 sobrevivientes y 3.216 muertos y desaparecidos; dos de ellos aparecieron después con vida (UDP).",
+     "fuente": "dh_udp_cifras",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -3859,48 +3757,9 @@
      "descripcion": "Comienza una ola de protestas masivas. El INDH documenta graves violaciones de derechos humanos durante la respuesta del Estado.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Estado de emergencia con militares en las calles",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -7
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 6
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        }
-       ]
-      },
-      {
-       "texto": "Agenda social inmediata y salida política",
-       "efectos": [
-        {
-         "ind": "fiscal",
-         "delta": -5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El INDH documentó graves violaciones de derechos humanos en la respuesta estatal; el 15 de noviembre se firmó un acuerdo constitucional (BCN).",
-     "fuente": "bcn_periodo_1990",
+     "opciones": [],
+     "lo_que_paso": "Al 18 de febrero de 2020 el INDH registraba 3.765 heridos atendidos en centros de salud, 445 con lesiones oculares y 1.312 acciones judiciales, 951 por torturas y tratos crueles. El 15 de noviembre de 2019 se firmó un acuerdo constitucional.",
+     "fuente": "dh_mostrador_indh",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -5724,38 +5583,7 @@
      "descripcion": "Decretos del ministro de Justicia rebajaron condenas a medio centenar de condenados, entre ellos exagentes de la dictadura condenados por lesa humanidad. El Congreso vota una acusación.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Respaldar al ministro",
-       "efectos": [
-        {
-         "ind": "cohesion",
-         "delta": 2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        }
-       ]
-      },
-      {
-       "texto": "Revocar los decretos y pedir la renuncia",
-       "efectos": [
-        {
-         "ind": "cohesion",
-         "delta": -4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      }
-     ],
+     "opciones": [],
      "lo_que_paso": "El Congreso votaba la acusación a fines de noviembre de 2026 (Wikipedia); resultado no verificado.",
      "fuente": "wiki_resena_8",
      "cifras_ilustrativas": true,
@@ -6108,6 +5936,30 @@
    "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
    "consultado": "2026-12-22",
    "tipo": "academica"
+  },
+  {
+   "id": "dh_udp_cifras",
+   "institucion": "Observatorio de DD.HH., Universidad Diego Portales",
+   "titulo": "Cifras de víctimas y sobrevivientes de violaciones masivas a los DD.HH. reconocidas por el Estado chileno (2011, act. 2013)",
+   "url": "https://derechoshumanos.udp.cl/cms/wp-content/uploads/2023/09/Cifras-DD-EP-exPP-reconocidos-a-Ago2013.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_mostrador_indh",
+   "institucion": "El Mostrador",
+   "titulo": "A 4 meses del inicio del estallido, el INDH actualiza cifras de víctimas de violencia (18-feb-2020)",
+   "url": "https://www.elmostrador.cl/noticias/pais/2020/02/18/a-4-meses-de-inicio-del-estallido-indh-actualiza-cifras-de-victimas-de-violencia-y-alerta-que-persisten-los-casos-de-lesiones-oculares/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_amnistia_mesa",
+   "institucion": "Amnistía Internacional",
+   "titulo": "Chile: las Fuerzas Armadas y Carabineros deben revelar toda la verdad (AMR 22/001/2001, 23-ene-2001)",
+   "url": "https://www.amnesty.org/en/wp-content/uploads/2021/06/amr220012001en.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
   }
  ]
 }

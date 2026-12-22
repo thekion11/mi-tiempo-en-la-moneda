@@ -401,48 +401,14 @@
      "id": "ev_1934_ranquil",
      "fecha": "1934-06",
      "titulo": "Levantamiento de Ranquil",
-     "descripcion": "Campesinos y mapuche del Alto Biobío se alzan contra desalojos.",
+     "descripcion": "Campesinos y mapuche del Alto Biobío se alzan, junto a obreros de Lonquimay, ante el desalojo de tierras que se les habían entregado en 1928.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Enviar a Carabineros",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -4
-        },
-        {
-         "ind": "rival",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "Mediar y revisar los desalojos",
-       "efectos": [
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "fiscal",
-         "delta": -1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El gobierno reprimió con dureza el levantamiento.",
-     "fuente": "bcn_bio_alessandri_palma",
-     "cifras_ilustrativas": true
+     "opciones": [],
+     "lo_que_paso": "La policía reprimió el alzamiento con violencia: Memoria Chilena cifra en más de un centenar los insurgentes muertos; el número exacto no se conoce.",
+     "fuente": "dh_mc_ranquil",
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1935_obras",
@@ -525,45 +491,15 @@
     {
      "id": "ev_1938_seguro_obrero",
      "fecha": "1938-09-05",
-     "titulo": "Toma del Seguro Obrero",
-     "descripcion": "Jóvenes nacistas ocupan la Universidad de Chile y el edificio del Seguro Obrero frente a La Moneda en un intento de golpe.",
+     "titulo": "Matanza del Seguro Obrero",
+     "descripcion": "El 5 de septiembre de 1938 jóvenes del Movimiento Nacional Socialista intentan un golpe de Estado y se atrincheran en el edificio de la Caja de Seguro Obrero, frente a La Moneda.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Ordenar la rendición con garantías",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 1
-        }
-       ]
-      },
-      {
-       "texto": "Asalto militar inmediato",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        },
-        {
-         "ind": "rival",
-         "delta": 6
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Tras rendirse, 59 jóvenes nacistas murieron a manos de policías y militares; el hecho dañó al gobierno.",
+     "opciones": [],
+     "lo_que_paso": "Tras rendirse, 59 de esos jóvenes fueron masacrados por policías y militares (Memoria Chilena). La matanza desprestigió al gobierno.",
      "fuente": "mc_seguro_obrero",
-     "cifras_ilustrativas": true
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1938_eleccion",
@@ -2206,41 +2142,15 @@
     {
      "id": "ev_1946_plaza_bulnes",
      "fecha": "1946-01-28",
-     "titulo": "Mitin en Plaza Bulnes",
-     "descripcion": "Una manifestación sindical se dirige al centro de Santiago.",
+     "titulo": "Matanza de la Plaza Bulnes",
+     "descripcion": "El 28 de enero de 1946 una concentración obrera en la Plaza Bulnes, en el centro de Santiago, termina en graves incidentes con la policía.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Disolverla por la fuerza",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        }
-       ]
-      },
-      {
-       "texto": "Permitirla con resguardo",
-       "efectos": [
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "La disolución dejó seis muertos (masacre de Plaza Bulnes).",
-     "fuente": "wiki_en_duhalde",
-     "cifras_ilustrativas": true
+     "opciones": [],
+     "lo_que_paso": "Murieron seis personas por la fuerte represión policial (Memoria Chilena). El ministro de Obras Públicas renunció en rechazo a la violencia policial.",
+     "fuente": "dh_mc_duhalde",
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1946_candidatura",
@@ -3834,6 +3744,22 @@
    "url": "https://en.wikipedia.org/wiki/Alfredo_Duhalde",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "dh_mc_ranquil",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Los que van quedando en el camino (Ránquil, 1934)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94797.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_mc_duhalde",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Alfredo Duhalde Vásquez",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-95021.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
   }
  ]
 }

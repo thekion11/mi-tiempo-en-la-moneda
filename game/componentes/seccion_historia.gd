@@ -13,7 +13,10 @@ static func resultado(motor: MotorTurno) -> String:
 	var r := e.resultado_final
 	var partes: Array[String] = []
 	var nom := EscenarioModos.nombre_jugador(e.partido)
-	if nom != "":
+	var cargo := EscenarioModos.cargo_en(esc)  # una figura de la época (EpocaFiguras) no gobernaba al empezar
+	if nom != "" and cargo != "":
+		partes.append(Idioma.t("Jugaste como %s (%s).") % [nom, cargo])
+	elif nom != "":
 		partes.append(Idioma.t("Gobernaste como %s.") % nom)
 	var rv := EscenarioModos.rival(esc)
 	var gano := e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "eleccion_presidencial" and bool(a["detalle"].get("electo", false)))

@@ -372,6 +372,17 @@
 - `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
 - `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
 
+## `EpocaFiguras` (`sim/epoca_figuras.gd`)
+
+- `static todo() -> Dictionary` — data/epocas/figuras.json ({} si falta o está dañado).
+- `static tipos() -> Array` — [[id, etiqueta]] en el orden en que se agrupan en la interfaz.
+- `static de_gobierno(gob_id: String) -> Array` — Figuras jugables en el gobierno `gob_id`, agrupadas por tipo (orden de tipos) y, dentro, en el orden del archivo:
+- `static partido_de(esc: Dictionary, bando: String) -> String` — Id, dentro del escenario de Epoca.a_escenario, del bando `bando` del paquete ("" si no quedó en el escenario).
+- `static opciones(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Array` — Lo que ofrece «Jugar como…» en el gobierno: cada figura de de_gobierno cuyo bando está en el escenario `esc`, con `partido` y
+- `static con_figura(esc: Dictionary, op: Dictionary) -> Dictionary` — Copia del escenario para jugar como la figura `op` (una de opciones): desde la campaña, con `jugador` y, si lo trae, `rival`.
+- `static por_epoca() -> Array` — Para la vista «Personajes»: [{epoca: {id, titulo}, figuras: [{figura, nombre, nacimiento, fallecimiento, resena, fuente,
+- `static vida(f: Dictionary) -> String` — «1908-1973» (los años de nacimiento y muerte; «?» si no se sabe cuándo nació).
+
 ## `EpocaModos` (`sim/epoca_modos.gd`)
 
 - `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
@@ -381,6 +392,11 @@
 - `static historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictionary) -> String` — Lo que vino después en la historia real, como texto para el escenario ("" sin un gobierno siguiente ni «en curso»).
 - `static gobierno_del_escenario(esc_id: String) -> String` — Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
 - `static de_epoca(esc: Variant) -> bool` — true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
+
+## `EpocaPropias` (`sim/epoca_propias.gd`)
+
+- `static cartas(cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Cartas propias para el gobierno `g` que empieza el `inicio` (AAAA-MM-DD): copias de las de indice.json › escenario.propias.cartas
+- `static eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, hechos: Array, r: Dictionary) -> Array` — Eventos genéricos de la época para el gobierno `g` (ver la cabecera): copias con id, tipo, etapa y día; `hechos` son los eventos que
 
 ## `Escenario` (`sim/escenario.gd`)
 
@@ -422,15 +438,25 @@
 ## `EscenarioCartas` (`sim/escenario_cartas.gd`)
 
 - `static campo(e: Dictionary) -> String` — Campo del mazo que trae el escenario: CONSERVAR, CAMPO o "" (ninguno; con los dos, CAMPO: errores lo rechaza).
-- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas o trae una lista blanca (aunque traiga todas).
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas, trae una lista blanca (aunque traiga todas) o trae cartas propias.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo de los campos y que no vengan los dos (la usa Escenario.forma_valida, que no tiene los catálogos).
-- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String], extra: Array = []) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
 - `static libre(c: Dictionary) -> bool` — ¿Carta de uso libre que siempre puede volver a la mano? No única (= FichasCartas: sin «unica», ley, obra, propuesta del Comité ni
 - `static faltan(datos: Dictionary, quitar: Array) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
 - `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
 - `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
 - `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
 - `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
+
+## `EscenarioCartasPropias` (`sim/escenario_cartas_propias.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae cartas propias.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static cotas(datos: Dictionary) -> Dictionary` — Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| por costo, indicador y alcance (en efectos, riesgo y diferido;
+- `static clave(costo: int, ind: String, alcance: String) -> String` — Clave de `cotas`: costo, indicador («» para la campaña) y alcance («» si el efecto no lo trae).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `cartas` (ver la cabecera) y, después, los del mazo (EscenarioCartas.errores), con las cartas propias válidas contando
+- `static cartas(e: Dictionary) -> Array` — Cartas propias del escenario en el formato completo del catálogo (supone el escenario ya validado), en su orden. Se reutiliza la
+- `static pozos(e: Dictionary, leyes: Dictionary) -> Array` — Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier
 
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 
@@ -465,6 +491,8 @@
 - `static rival(esc: Variant) -> Dictionary` — El campo `rival` del escenario ({} si no lo trae).
 - `static nombre_en(esc: Variant) -> String` — `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
 - `static nombre_jugador(partido: Dictionary) -> String` — Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
+- `static cargo_en(esc: Variant) -> String` — `jugador.cargo` ("" si no lo trae: el gobernante o un escenario sin figura).
+- `static resena_en(esc: Variant) -> String` — `jugador.resena` ("" si no la trae).
 - `static historia(esc: Variant) -> String` — Lo que vino después en la historia real ("" si el escenario no lo trae).
 - `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, final: Array, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de los tres campos con el catálogo final del escenario (ver la cabecera).
@@ -819,6 +847,8 @@
 ## `MotorCampana` (`sim/motor_campana.gd`)
 
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+- `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+- `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
 - `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
@@ -1386,6 +1416,7 @@
 - `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
 - `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
 - `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 - `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).

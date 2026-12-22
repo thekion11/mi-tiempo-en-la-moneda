@@ -274,7 +274,7 @@ def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> li
                 err.append(f"{eid}: tipo desconocido «{e.get('tipo')}»")
             if e.get("fuente") not in fuentes:
                 err.append(f"{eid}: fuente «{e.get('fuente')}» que no está en la lista de la época")
-            if not e.get("opciones"):
+            if not e.get("opciones") and not e.get("sensible"):  # un hecho sensible es un aviso de memoria, sin opciones
                 err.append(f"{eid}: sin opciones")
             for o in e.get("opciones", []):
                 for f in o.get("efectos", []):

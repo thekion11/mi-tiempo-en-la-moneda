@@ -78,6 +78,8 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Cartas del juego que quita: %d") % (esc[EscenarioCartas.CAMPO] as Array).size())
 	elif esc.get(EscenarioCartas.CONSERVAR) is Array:  # lista blanca (las épocas antiguas): las únicas cartas del juego que entran
 		l.append(_t("- Cartas del juego que conserva: %d") % (esc[EscenarioCartas.CONSERVAR] as Array).size())
+	if EscenarioCartasPropias.hay(esc):  # cartas escritas para el escenario (las épocas: tools/epocas_cartas_propias.json)
+		l.append(_t("- Cartas propias: %d") % (esc[EscenarioCartasPropias.CAMPO] as Array).size())
 	if EscenarioCalendario.hay(esc):
 		l.append(_t("- Calendario de la época: el mandato empieza el %s") % str(esc[EscenarioCalendario.CAMPO].get("inicio_mandato", "")))
 	var eco: Variant = esc.get(EscenarioEconomia.CAMPO)  # economía de la época (sim/escenario_economia.gd)

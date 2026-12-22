@@ -129,6 +129,8 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Cartas del juego que quita: {len(e['quitar_cartas'])}")
     elif isinstance(e.get("conservar_cartas"), list):  # lista blanca (las épocas antiguas): las únicas cartas del juego que entran
         lineas.append(f"- Cartas del juego que conserva: {len(e['conservar_cartas'])}")
+    if isinstance(e.get("cartas"), list) and e["cartas"]:  # cartas escritas para el escenario (las épocas: tools/epocas_cartas_propias.json)
+        lineas.append(f"- Cartas propias: {len(e['cartas'])}")
     if e.get("calendario"):
         lineas.append(f"- Calendario de la época: el mandato empieza el {e['calendario']['inicio_mandato']}")
     eco = e.get("economia") if isinstance(e.get("economia"), dict) else {}  # economía de la época (sim/escenario_economia.gd)

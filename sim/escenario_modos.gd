@@ -11,6 +11,8 @@ extends RefCounted
 ##   primera campaña (estado.ciclo 1): en las de la carrera que siguen vuelve el rival del juego (rival_campana.original). La elección
 ##   sigue siendo tu voto contra el umbral (el juego no modela un voto por candidato). `estilo` es texto: cómo gobernó o hizo campaña.
 ## - `historia_siguiente`: texto de lo que vino después en la historia real; la pantalla final lo compara con tu resultado.
+## - `jugador.cargo` y `jugador.resena` (opcionales, figuras de las épocas: EpocaFiguras): quién era la persona que encarnas al empezar
+##   («Senador socialista») y una o dos frases sobre ella; la ficha, la afiliación y la pantalla final los muestran. Largos en reglas.json.
 ## Nombres: el jugador escribe los que quiera en su escenario (decisión del dueño: «solo los que escribe el jugador»): aquí no se puede saber
 ## si un nombre importado es de una persona viva; los escenarios de época solo traen nombres de personas fallecidas hace 5 años o más.
 ## Seguridad: tipos, claves conocidas y partidos que existen en el escenario. Política (reglas.json): largos y textos limpios. Sin azar.
@@ -18,7 +20,7 @@ extends RefCounted
 const JUGADOR := "jugador"
 const RIVAL := "rival"
 const HISTORIA := "historia_siguiente"
-const CLAVES_JUGADOR := ["partido", "nombre"]
+const CLAVES_JUGADOR := ["partido", "nombre", "cargo", "resena"]
 const CLAVES_RIVAL := ["nombre", "partido", "estilo"]
 
 
@@ -41,6 +43,16 @@ static func nombre_en(esc: Variant) -> String:
 static func nombre_jugador(partido: Dictionary) -> String:
 	## Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
 	return nombre_en(partido.get("escenario"))
+
+
+static func cargo_en(esc: Variant) -> String:
+	## `jugador.cargo` ("" si no lo trae: el gobernante o un escenario sin figura).
+	return Escenario._s(jugador(esc).get("cargo"))
+
+
+static func resena_en(esc: Variant) -> String:
+	## `jugador.resena` ("" si no la trae).
+	return Escenario._s(jugador(esc).get("resena"))
 
 
 static func historia(esc: Variant) -> String:
@@ -75,6 +87,11 @@ static func errores(e: Dictionary, final: Array, r: Dictionary, out: Array[Strin
 		var m := Escenario._texto_ok((c as Dictionary).get("nombre"), int(r.get("max_alias", 0)), campo == RIVAL or (c as Dictionary).get("nombre") != null, r, politica)  # si está, no en blanco (null = no está)
 		if m != "":
 			out.append("«%s.nombre» %s." % [campo, m])
+		if campo == JUGADOR:
+			for par2 in [["cargo", "max_cargo_jugador"], ["resena", "max_resena_jugador"]]:
+				m = Escenario._texto_ok((c as Dictionary).get(par2[0]), int(r.get(par2[1], 0)), (c as Dictionary).get(par2[0]) != null, r, politica)
+				if m != "":
+					out.append("«jugador.%s» %s." % [String(par2[0]), m])
 		if campo == RIVAL:
 			m = Escenario._texto_ok((c as Dictionary).get("estilo"), int(r.get("max_texto_evento", 0)), false, r, politica)
 			if m != "":

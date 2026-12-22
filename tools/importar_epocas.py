@@ -16,9 +16,11 @@ import sys
 from pathlib import Path
 
 import epocas_comun as ec
+import epocas_figuras as ef  # figuras jugables
 import epocas_cartas as ecar
+import epocas_ddhh as ddhh
 import epocas_eventos_genericos as eg
-
+import epocas_propias as ep  # cartas y eventos genéricos escritos para las épocas (escenario.propias)
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
 CAMPOS_BANDO = ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "region_fuerte"]
 
@@ -296,7 +298,7 @@ def indice(paquetes: list, neutros: dict) -> dict:
             "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Generado por tools/importar_epocas.py: no editar a mano. Fuera de "
                     "Datos.cargar_todo y de la huella: sim/epoca.gd lo lee aparte. «escenario» son los textos y pesos con que Epoca.a_escenario "
                     "arma un escenario del formato de docs/ESCENARIOS.md para cada gobierno.",
-            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos(), cartas=ecar.copia_indice()), "epocas": eps}
+            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos(), cartas=ecar.copia_indice(), propias=ep.copia_indice()), "epocas": eps}
 
 
 def genericos() -> dict:
@@ -327,12 +329,14 @@ def importar(fuente: Path) -> int:
     cuenta = {k: 0 for k in ("gobernantes_neutros", "lideres_omitidos", "figuras_omitidas", "contrincantes_omitidos", "fuentes_neutralizadas")}
     ids = Ids(neutros)
     paquetes = [paquete(e, reg, limpiar, validos, ids, regex, cuenta, avisos) for e in epocas]
+    avisos += ddhh.aplicar(paquetes)  # hechos documentados de derechos humanos, economía y sociedad (tools/epocas_contenido_ddhh.json)
     ec.SALIDA.mkdir(parents=True, exist_ok=True)
     for viejo in ec.SALIDA.glob("*.json"):
         viejo.unlink()
     for p in paquetes:
         (ec.SALIDA / (p["id"] + ".json")).write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ec.SALIDA / "indice.json").write_text(json.dumps(indice(paquetes, neutros), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ef.escribir()  # figuras jugables (data/epocas/figuras.json, desde tools/epocas_figuras.json)
     ec.LISTA_NO_UTILIZABLES.write_text(json.dumps({
         "nota": "Generado por tools/importar_epocas.py: formas de nombre de personas vivas o fallecidas hace menos de 5 años (corte "
                 "2026-12-22) que no pueden aparecer en data/epocas/. Solo para la revisión (--verificar); no entra al juego.",
@@ -360,18 +364,18 @@ def verificar() -> int:
     vetados_id = ec.apellidos_en_ids({"apellidos_en_ids": list(neutros.get("apellidos_sueltos", {}).keys())})
     err = []
     ind = ec.leer(ec.SALIDA / "indice.json")
-    archivos = {f.name for f in ec.SALIDA.glob("*.json")} - {"indice.json"}
+    archivos = {f.name for f in ec.SALIDA.glob("*.json")} - {"indice.json", ef.ARCHIVO}
     listados = {e["archivo"] for e in ind.get("epocas", [])}
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia", "propias"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
-    err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"])
+    err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"]) + ep.errores_indice(esc.get("propias", {}))
     gen = esc.get("eventos_genericos", {})
     if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
@@ -391,7 +395,7 @@ def verificar() -> int:
     err += [f"indice.json: escenario.congreso.sin_congreso_gobiernos nombra «{g}», que no es un gobierno" for g in esc.get("congreso", {}).get("sin_congreso_gobiernos", []) if g not in por_id]
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
-    err += autoprueba(validos, regex, vetados_id)
+    err += autoprueba(validos, regex, vetados_id) + ddhh.revisar(regex) + ef.errores()  # ef: figuras jugables
     for x in err:
         print("ERROR:", x)
     if not err:
@@ -409,8 +413,8 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         "nombre en el título de una fuente": lambda p: p["fuentes"][0].update(titulo=vivo),
         "apellido en un id": lambda p: p["gobiernos"][0]["bandos"][0].update(id="pdc_boric"),
         "categoría desconocida": lambda p: p["gobiernos"][0]["eventos"][0].update(categoria="magia"),
-        "indicador desconocido": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "suerte", "delta": 1}),
-        "delta fuera de rango": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "capital", "delta": 9}),
+        "indicador desconocido": lambda p: next(e for e in p["gobiernos"][0]["eventos"] if e["opciones"])["opciones"][0]["efectos"].append({"ind": "suerte", "delta": 1}),
+        "delta fuera de rango": lambda p: next(e for e in p["gobiernos"][0]["eventos"] if e["opciones"])["opciones"][0]["efectos"].append({"ind": "capital", "delta": 9}),
         "sigla mala": lambda p: p["gobiernos"][0]["bandos"][0].update(sigla="pdc"),
         "nota del dataset en el estilo": lambda p: p["gobiernos"][0].update(rival_historico={"presidente_real": {"estilo": "Gerencial. Murió en 2024: utilizable desde 2029."}}),
         "ministerio desconocido": lambda p: p["gobiernos"][0]["bandos"][0].update(ministerios_pedidos=["min_magia"]),

@@ -41,8 +41,8 @@ static func campo(e: Dictionary) -> String:
 
 
 static func hay(e: Dictionary) -> bool:
-	## true si el escenario cambia el mazo: quita cartas o trae una lista blanca (aunque traiga todas).
-	return (e.get(CAMPO) is Array and not (e[CAMPO] as Array).is_empty()) or e.get(CONSERVAR) is Array
+	## true si el escenario cambia el mazo: quita cartas, trae una lista blanca (aunque traiga todas) o trae cartas propias.
+	return (e.get(CAMPO) is Array and not (e[CAMPO] as Array).is_empty()) or e.get(CONSERVAR) is Array or EscenarioCartasPropias.hay(e)
 
 
 static func forma_valida(e: Dictionary) -> bool:
@@ -50,10 +50,11 @@ static func forma_valida(e: Dictionary) -> bool:
 	return (not e.has(CAMPO) or e[CAMPO] is Array) and (not e.has(CONSERVAR) or e[CONSERVAR] is Array) and not (e.has(CAMPO) and e.has(CONSERVAR))
 
 
-static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void:
+static func errores(e: Dictionary, datos: Dictionary, out: Array[String], extra: Array = []) -> void:
 	## Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
 	## cartas tiene el juego, y que deje el piso del mazo (ver la cabecera). Cada mensaje va escrito entero (plantillas de
-	## game/componentes/errores_escenario.gd, que tests/test_escenario_pulido.gd busca en el código).
+	## game/componentes/errores_escenario.gd, que tests/test_escenario_pulido.gd busca en el código). `extra`: los pozos de las cartas
+	## propias del escenario (EscenarioCartasPropias.pozos, que llama a esta función), que también cuentan para el piso.
 	var cp := campo(e)
 	if cp == "":
 		return
@@ -69,8 +70,8 @@ static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> voi
 			out.append("«conservar_cartas» debe ser una lista de ids de cartas del juego.")
 		return
 	var t := _tabla_de(datos)
-	if _memo.size() == 4 and is_same(_memo[0], t) and _memo[1] == cp and (is_same(_memo[2], q) or _memo[2] == q):
-		out.append_array(_memo[3])
+	if _memo.size() == 5 and is_same(_memo[0], t) and _memo[1] == cp and (is_same(_memo[2], q) or _memo[2] == q) and _memo[3] == extra:
+		out.append_array(_memo[4])
 		return
 	var errs: Array[String] = []
 	var n := int(t[1])
@@ -91,7 +92,7 @@ static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> voi
 				break  # una basta: la lista puede ser larga
 			vistos[x] = true
 	if errs.is_empty():
-		for f in _faltan(datos, vistos, not qc):
+		for f in _faltan(datos, vistos, not qc, extra):
 			var anio := int(f[0])
 			if anio > 0 and qc:
 				errs.append("«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d." % [int(f[1]), anio, int(f[2])])
@@ -101,7 +102,7 @@ static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> voi
 				errs.append("«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d." % [int(f[1]), int(f[2])])
 			else:
 				errs.append("«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d." % [int(f[1]), int(f[2])])
-	_memo = [t, cp, (q as Array).duplicate(), errs]
+	_memo = [t, cp, (q as Array).duplicate(), extra.duplicate(true), errs]
 	out.append_array(errs)
 
 
@@ -173,8 +174,9 @@ static func _tabla_de(datos: Dictionary) -> Array:
 	return _tabla
 
 
-static func _faltan(datos: Dictionary, marcadas: Dictionary, conservar: bool) -> Array:
-	## Pozos bajo el piso: quedan las cartas marcadas (`conservar`) o las no marcadas. [[año (0 = oposición), cartas que quedan, mínimo]].
+static func _faltan(datos: Dictionary, marcadas: Dictionary, conservar: bool, extra: Array = []) -> Array:
+	## Pozos bajo el piso: quedan las cartas marcadas (`conservar`) o las no marcadas, más las propias del escenario (`extra`: sus pozos).
+	## [[año (0 = oposición), cartas que quedan, mínimo]].
 	var leyes: Dictionary = datos["leyes"]
 	var minimo := int(leyes["mano"]["tamano"])
 	var cuenta := {}
@@ -182,6 +184,9 @@ static func _faltan(datos: Dictionary, marcadas: Dictionary, conservar: bool) ->
 		if marcadas.has(par[0]) == conservar:
 			for p in par[1]:
 				cuenta[p] = int(cuenta.get(p, 0)) + 1
+	for ps in extra:
+		for p in ps:
+			cuenta[p] = int(cuenta.get(p, 0)) + 1
 	var out: Array = []
 	var orden: Array = range(1, int(leyes["gabinete"]["anios_mandato"]) + 1)
 	orden.append(0)
@@ -268,12 +273,13 @@ static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Arr
 
 static func armar(datos: Dictionary, e: Dictionary) -> Array:
 	## [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
-	## las conservadas), en el orden del catálogo, y sus índices, que comparten las fichas compiladas de los índices de `datos` (una ficha
+	## las conservadas), en el orden del catálogo, con las cartas propias del escenario al final (EscenarioCartasPropias), y sus índices, que comparten las fichas compiladas de los índices de `datos` (una ficha
 	## vale para el mismo diccionario de carta: FichasCartas). Se reutiliza si la lista de datos, el campo y los ids son los de la última vez.
 	var base: Array = datos.get("cartas", [])
 	var cp := campo(e)
-	var q: Array = e[cp]
-	if _cache.size() == 5 and is_same(_cache[0], base) and _cache[1] == cp and (is_same(_cache[2], q) or _cache[2] == q):
+	var q: Array = e[cp] if cp != "" else []
+	var propias := EscenarioCartasPropias.cartas(e)  # cartas propias del escenario (`cartas`), al final y en su orden
+	if not _cache.is_empty() and is_same(_cache[0], base) and _cache[1] == cp and (is_same(_cache[2], q) or _cache[2] == q) and is_same(_cache[5], propias):
 		return [_cache[3], _cache[4]]
 	var marcadas := {}
 	for x in q:
@@ -283,8 +289,9 @@ static func armar(datos: Dictionary, e: Dictionary) -> Array:
 	for c in base:
 		if marcadas.has(String(c["id"])) == conservar:
 			lista.append(c)
+	lista.append_array(propias)
 	var ix := IndicesCartas.construir(lista)
 	if datos.get("indices_cartas") is IndicesCartas:
 		ix.fichas = (datos["indices_cartas"] as IndicesCartas).fichas
-	_cache = [base, cp, q.duplicate(), lista, ix]
+	_cache = [base, cp, q.duplicate(), lista, ix, propias]
 	return [lista, ix]

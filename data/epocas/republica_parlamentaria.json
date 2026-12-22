@@ -1804,49 +1804,15 @@
     {
      "id": "ev_1907_santa_maria",
      "fecha": "1907-12-21",
-     "titulo": "Huelga grande de Tarapacá",
-     "descripcion": "Desde el 10 de diciembre miles de obreros del salitre bajan a Iquique y se concentran en la Escuela Santa María. El intendente ordena desalojar.",
+     "titulo": "Matanza de la Escuela Santa María de Iquique",
+     "descripcion": "En diciembre de 1907 miles de obreros del salitre en huelga bajan a Iquique y se instalan en la Escuela Santa María. El 21 de diciembre se niegan a dejarla y el general Roberto Silva Renard ordena a sus tropas disparar contra la multitud.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Negociar y mediar con las salitreras",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "capital",
-         "delta": -3
-        },
-        {
-         "ind": "fiscal",
-         "delta": -1
-        }
-       ]
-      },
-      {
-       "texto": "Desalojar por la fuerza",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -8
-        },
-        {
-         "ind": "rival",
-         "delta": 6
-        },
-        {
-         "ind": "cohesion",
-         "delta": -2
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El 21 de diciembre de 1907 las tropas al mando de Silva Renard dispararon: testigos hablan de más de 200 cuerpos y 200 a 400 heridos.",
+     "opciones": [],
+     "lo_que_paso": "Según testigos que cita Memoria Chilena, más de 200 cadáveres quedaron en la plaza Montt y entre 200 y 400 heridos fueron a los hospitales, de los que más de noventa murieron esa noche. El total de muertos no se conoce: otras estimaciones difieren mucho.",
      "fuente": "memoria_chilena_santa_maria_iquique",
-     "cifras_ilustrativas": true
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1908_sismologico",
@@ -2876,6 +2842,19 @@
      "lo_que_paso": "Conservadores 28, radicales 27, liberal-democráticos 21, liberales 21, nacionales 16, demócratas 5.",
      "fuente": "wikipedia_eleccion_1915",
      "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1912_forrahue",
+     "fecha": "1912-10-19",
+     "titulo": "Matanza de Forrahue",
+     "descripcion": "En Forrahue, cerca de Osorno, una fuerza policial llega a desalojar a una comunidad mapuche-huilliche con una orden judicial a favor de un particular que reclamaba sus tierras. La comunidad resiste con palos, agua caliente y algunas armas.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "La policía disparó y mató a quince huilliche; varios quedaron heridos. La comunidad mantuvo su memoria y la Universidad de Los Lagos la ha estudiado (BioBioChile).",
+     "fuente": "dh_biobio_forrahue",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -3736,45 +3715,15 @@
     {
      "id": "ev_1921_san_gregorio",
      "fecha": "1921-02-03",
-     "titulo": "Desalojo de la oficina San Gregorio",
-     "descripcion": "Más de 2.000 personas resisten el desalojo de una salitrera cerrada cerca de Antofagasta, animadas por la elección del nuevo Presidente. El intendente pide instrucciones.",
+     "titulo": "Matanza de la oficina San Gregorio",
+     "descripcion": "El 3 de febrero de 1921, en la oficina salitrera San Gregorio, cerca de Antofagasta, más de dos mil obreros y sus familias se niegan a irse tras el cierre sin que la empresa les pague. Ante el avance de la multitud, la tropa abre fuego.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Suspender el desalojo y dar auxilio a cesantes",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "fiscal",
-         "delta": -3
-        },
-        {
-         "ind": "capital",
-         "delta": -2
-        }
-       ]
-      },
-      {
-       "texto": "Desalojar con tropas",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        },
-        {
-         "ind": "rival",
-         "delta": 5
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El desalojo terminó en matanza: entre 60 y 80 obreros muertos según distintas fuentes, además de un teniente y el administrador.",
+     "opciones": [],
+     "lo_que_paso": "Murieron entre 60 y 80 obreros: las cifras de los historiadores citados por Radio Universidad de Chile van de 60 a más de 70. La multitud mató al administrador, al teniente que mandaba la tropa y a un suboficial.",
      "fuente": "radio_uchile_san_gregorio",
-     "cifras_ilustrativas": true
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1921_elecciones",
@@ -4496,6 +4445,14 @@
    "institucion": "Diario Estrategia (columna de Germán R. Pinto Perry, USACH)",
    "titulo": "100 años del impuesto a la renta",
    "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5006626/100-anos-impuesto-renta",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_biobio_forrahue",
+   "institucion": "BioBioChile",
+   "titulo": "Osorninos recuerdan los 105 años de la mayor matanza que recuerde la provincia (19-oct-2017)",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2017/10/19/osorninos-recuerdan-los-105-anos-de-la-mayor-matanza-que-recuerde-la-provincia.shtml",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
   }

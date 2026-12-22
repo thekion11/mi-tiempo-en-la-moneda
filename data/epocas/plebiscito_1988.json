@@ -619,6 +619,19 @@
      "lo_que_paso": "Se cumplió el itinerario: elecciones el 14-dic-1989 (BCN).",
      "fuente": "tricel_1988",
      "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_fin_exilio",
+     "fecha": "1988-09-01",
+     "titulo": "Fin del exilio legal",
+     "descripcion": "El gobierno levanta las últimas prohibiciones de ingreso al país. Desde 1973 miles fueron expulsados con una «L» en el pasaporte o impedidos de volver por decreto; a comienzos de 1988 aún había unas 350 personas con prohibición.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [],
+     "lo_que_paso": "Se estima que unas 200.000 personas salieron del país por razones políticas; la Comisión Chilena de Derechos Humanos registró 163.686 exiliados en 1984. El total es difícil de estimar y las cifras difieren.",
+     "fuente": "dh_tiempo_exilio",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -806,6 +819,14 @@
    "institucion": "Banco Mundial vía FRED (Federal Reserve Bank of St. Louis)",
    "titulo": "Inflation, consumer prices for Chile (FPCPITOTLZGCHL)",
    "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_tiempo_exilio",
+   "institucion": "Revista Tiempo Histórico (Universidad Academia de Humanismo Cristiano)",
+   "titulo": "El largo fin del exilio legal: la controversia interna en Chile (1982-1988), N° 31 (2025)",
+   "url": "https://revistas.academia.cl/index.php/tiempohistorico/article/download/2985/3002",
    "consultado": "2026-12-22",
    "tipo": "academica"
   }

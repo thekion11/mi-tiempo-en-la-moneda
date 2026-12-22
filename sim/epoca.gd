@@ -13,7 +13,7 @@ extends RefCounted
 ## Congreso de la época (EscenarioCamaras.de_epoca): las cámaras del régimen (los bandos reparten la misma fracción que hoy) o, en la
 ## Colonia, las juntas y el régimen militar, «sin_congreso» (se gobierna por decreto). Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`, o la lista blanca `conservar_cartas` si es más
 ## corta: indice.json › escenario.cartas, copia de tools/epocas_cartas.json; cartas_fuera), con el piso del mazo de EscenarioCartas para
-## que la mano nunca quede corta.
+## que la mano nunca quede corta, y las cartas y eventos genéricos escritos para la época (`cartas` y `eventos`; EpocaPropias).
 ## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
 ## Personas reales: los paquetes solo traen nombres de personas fallecidas hace 5 años o más (corte 2026-12-22); el resto ya viene como
 ## descripción neutra. Nombres de partido: `nombres_reales` (por omisión true) usa los nombres históricos de los bandos; con false, nombres
@@ -133,6 +133,10 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
 		esc[String(lc[0])] = lc[1]
 	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
+	evs.append_array(EpocaPropias.eventos(datos, cfg, g, inicio, evs, r))  # eventos genéricos escritos para la época (sim/epoca_propias.gd)
+	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)
+	if not propias.is_empty():
+		esc[EscenarioCartasPropias.CAMPO] = propias
 	if not evs.is_empty():
 		esc["eventos"] = evs
 	var hs := EpocaModos.historia_siguiente(datos, epoca, g)  # lo que vino después, para la pantalla final (sim/epoca_modos.gd)

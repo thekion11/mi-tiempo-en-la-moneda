@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
-        "conservar_cartas", "congreso", "sin_congreso", "economia"}  # jugador, rival e historia: _modos.py; quitar_cartas y conservar_cartas: _cartas.py
+        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -360,7 +360,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         _eventos(e, reglas, leyes, juego, err)
         catalogo.quitar(e, juego, err)
         catalogo.mover(e, leyes, juego, err)
-        cartas_esc.quitar(e, leyes, juego, err)
+        cartas_esc.quitar(e, leyes, juego, err, reglas, _texto)
         _calendario(e, reglas, leyes, err)
         economia_esc.errores(e, reglas, leyes, _texto, err)
     return err

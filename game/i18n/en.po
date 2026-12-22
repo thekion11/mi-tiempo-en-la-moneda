@@ -12323,8 +12323,8 @@ msgstr "- Real history afterwards: %s"
 msgid "Cambiaste la historia"
 msgstr "You changed history"
 
-msgid "Gana la elección contra el presidente real de la época."
-msgstr "Win the election against the real president of the era."
+msgid "Gana la elección contra el presidente real de la época, o llega a La Moneda con una figura que en la historia real no fue presidente en ese gobierno."
+msgstr "Win the election against the real president of the era, or reach La Moneda with a figure who was not president in that government in real history."
 
 msgid "Mejor que el original"
 msgstr "Better than the original"
@@ -12532,3 +12532,117 @@ msgstr "Locked · %s"
 #: game/componentes/panel_mundo.gd
 msgid "la cifra es tu relación (0 a 100)"
 msgstr "the number is your relationship (0 to 100)"
+
+#: sim/escenario_cartas_propias.gd (game/componentes/errores_escenario.gd)
+msgid "«cartas» debe ser una lista de cartas."
+msgstr "«cartas» must be a list of cards."
+
+msgid "El escenario trae %d cartas propias y el máximo es %d."
+msgstr "The scenario brings %d cards of its own and the maximum is %d."
+
+msgid "Carta «%s»: debe ser un objeto."
+msgstr "Card «%s»: must be an object."
+
+msgid "Carta «%s»: campo desconocido «%s»."
+msgstr "Card «%s»: unknown field «%s»."
+
+msgid "Carta «%s»: el id debe empezar con «%s», en minúsculas, sin repetirse ni chocar con una carta del juego."
+msgstr "Card «%s»: the id must start with «%s», in lowercase, without repeating or clashing with a game card."
+
+msgid "Carta «%s»: categoría desconocida."
+msgstr "Card «%s»: unknown category."
+
+msgid "Carta «%s»: «costo_pa» va de %d a %d."
+msgstr "Card «%s»: «costo_pa» goes from %d to %d."
+
+msgid "Carta «%s»: «%s» %s."
+msgstr "Card «%s»: «%s» %s."
+
+msgid "Carta «%s»: «efectos» debe ser una lista con al menos un efecto."
+msgstr "Card «%s»: «efectos» must be a list with at least one effect."
+
+msgid "Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null)."
+msgstr "Card «%s»: «requisitos» goes as {ley, quorum} with the same law type of the game (or null)."
+
+msgid "Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas."
+msgstr "Card «%s»: «diferido» goes as {semanas, texto, efectos}, from 1 to %d weeks."
+
+msgid "Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s."
+msgstr "Card «%s»: «riesgo» goes as {prob, efectos}, with a probability above 0 and up to %s."
+
+msgid "Carta «%s»: más de %d efectos en una lista."
+msgstr "Card «%s»: more than %d effects in a list."
+
+msgid "Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación)."
+msgstr "Card «%s»: each effect goes as {ind, delta} with an indicator used by the game's cards and a delta no larger than the strongest card's (alcance and campana only on approval)."
+
+#: game/componentes/ficha_escenario.gd
+msgid "- Cartas propias: %d"
+msgstr "- Own cards: %d"
+# figuras de las épocas (EpocaFiguras, ListaFiguras, HojaInicio, ListaEpocas, FichaPersonaje, SeccionHistoria)
+
+msgid "«jugador.%s» %s."
+msgstr "The field «jugador.%s» %s."
+
+msgid "Jugar como otra figura de la época (%d)"
+msgstr "Play as another figure of the era (%d)"
+
+msgid "Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña."
+msgstr "A candidate, minister, legislator, mayor or party leader of that time, from the campaign."
+
+msgid "Jugar como…"
+msgstr "Play as…"
+
+msgid "Políticos de la época que murieron hace más de 5 años. Empiezas en la campaña, en su partido y con su nombre: lo que hagas es ficción."
+msgstr "Politicians of the era who died more than 5 years ago. You start in the campaign, in their party and with their name: what you do is fiction."
+
+msgid "Buscar por nombre, cargo o partido"
+msgstr "Search by name, office or party"
+
+msgid "Ninguna figura coincide con la búsqueda."
+msgstr "No figure matches the search."
+
+msgid "Empiezas como: %s"
+msgstr "You start as: %s"
+
+msgid "Partido: %s"
+msgstr "Party: %s"
+
+msgid "En la campaña te mides con %s, quien ganó en la historia real."
+msgstr "In the campaign you face %s, who won in real history."
+
+msgid "Personajes de la historia"
+msgstr "Figures of history"
+
+msgid "Personajes de la historia (%d)"
+msgstr "Figures of history (%d)"
+
+msgid "Candidatos, ministros, parlamentarios, alcaldes y dirigentes que murieron hace más de 5 años, cada uno con su fuente. Elige uno y el gobierno donde quieres jugarlo."
+msgstr "Candidates, ministers, legislators, mayors and party leaders who died more than 5 years ago, each with a source. Pick one and the government where you want to play them."
+
+msgid "Buscar por nombre o cargo"
+msgstr "Search by name or office"
+
+msgid "Dónde puedes jugarlo"
+msgstr "Where you can play them"
+
+msgid "Candidaturas presidenciales"
+msgstr "Presidential candidates"
+
+msgid "Dirigentes de partidos y movimientos"
+msgstr "Party and movement leaders"
+
+msgid "Ministerios"
+msgstr "Ministers"
+
+msgid "Autoridades locales y regionales"
+msgstr "Local and regional authorities"
+
+msgid "Otras figuras de la época"
+msgstr "Other figures of the era"
+
+msgid "Quién fue"
+msgstr "Who they were"
+
+msgid "Jugaste como %s (%s)."
+msgstr "You played as %s (%s)."

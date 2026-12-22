@@ -13,6 +13,12 @@ static func llenar(pe: PantallaEscenarios, lista: VBoxContainer) -> void:
 	var ind := Epoca.indice()
 	lista.add_child(Tema.etiqueta("Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario, su inflación y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos ni las cartas de hoy que no calzan con la época. En las épocas antiguas el mazo es corto.", 11, Tema.CREMA))
 	if abierta == "":
+		var n := (EpocaFiguras.todo().get("figuras", []) as Array).size()
+		if n > 0:  # «Personajes»: todas las figuras jugables por época (ListaFiguras.explorar)
+			var bp := Tema.boton_secundario(pe.tr("Personajes de la historia (%d)") % n, Tema.ORO, 48)
+			bp.name = "Personajes"
+			bp.pressed.connect(func() -> void: ListaFiguras.explorar(pe, func(gid: String, fid: String) -> void: jugar_figura(pe, gid, fid)))
+			lista.add_child(bp)
 		for e in ind.get("epocas", []):
 			lista.add_child(_tarjeta_epoca(pe, e))
 		return
@@ -71,7 +77,9 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	j.pressed.connect(func() -> void:
 		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
 		if Escenario.errores(esc, pe.datos).is_empty():
-			pe.elegir_inicio(esc, EpocaModos.info(pe.datos, paquete, gid, esc))  # la época sugiere el gobierno; también los modos «Jugar como» y «Enfrentar al presidente real»
+			var modos := EpocaModos.info(pe.datos, paquete, gid, esc)
+			modos[EpocaFiguras.CLAVE] = EpocaFiguras.opciones(pe.datos, paquete, gid, esc)  # «Jugar como…» otras figuras fallecidas (ListaFiguras)
+			pe.elegir_inicio(esc, modos)  # la época sugiere el gobierno; también los modos «Jugar como» y «Enfrentar al presidente real»
 		else:
 			pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta.")))
 	fila.add_child(j)
@@ -82,3 +90,14 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	fila.add_child(ed)
 	v.add_child(fila)
 	return panel
+
+
+static func jugar_figura(pe: PantallaEscenarios, gid: String, fid: String) -> void:
+	## «Personajes»: juega la figura `fid` en el gobierno `gid` (desde la campaña, EpocaFiguras.con_figura).
+	var paquete := Epoca.epoca_de(gid)
+	var esc := Epoca.a_escenario(pe.datos, paquete, gid)
+	for o in EpocaFiguras.opciones(pe.datos, paquete, gid, esc):
+		if String(o["figura"]) == fid and Escenario.errores(esc, pe.datos).is_empty():
+			pe.jugar.emit(EpocaFiguras.con_figura(esc, o))
+			return
+	pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta."))
