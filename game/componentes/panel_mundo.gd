@@ -111,7 +111,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		chips.add_child(b)
 	col.add_child(chips)
 	var lista := motor.mod.mundo.paises(String(sel["continente"]))
-	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), Idioma.t("país"), Idioma.t("países"))], 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("%s · %s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), Idioma.t("país"), Idioma.t("países")), Idioma.t("la cifra es tu relación (0 a 100)")], 11, Tema.TEXTO_SUAVE))  # F37
 	var destino: Container = col
 	if Disposicion.activa():  # escritorio: la lista de países en dos columnas (filas de 600 px en vez de 1240)
 		var grilla := GridContainer.new()
@@ -124,7 +124,9 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var ancho_nombre := (Disposicion.lienzo().x - 40.0) / (2.0 if Disposicion.activa() else 1.0) - 72.0  # fila menos márgenes y la cifra de la derecha
 	for p in lista:
 		var rel := float(p["relacion"])
-		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
+		var mostrado := nombre_visible(p, ancho_nombre, 13)
+		var corto := Idioma.t(String(p["nombre"]))  # F37: la lista va por nombre corto; si se ve el oficial, el corto va debajo para ubicarlo
+		var b := FilasUI.fila_boton([[mostrado, 13, Tema.TEXTO, true], [("%s · " % corto if mostrado != corto else "") + "%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
 		b.set_meta("pais", String(p["iso"]))
 		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
