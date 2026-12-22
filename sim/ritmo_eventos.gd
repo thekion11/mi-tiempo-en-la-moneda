@@ -77,8 +77,13 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 
 
 func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictionary, orden: Array) -> Array[Dictionary]:
-	## Con el cupo abierto: la primera fuente, en `orden`, que trae algo.
+	## Con el cupo abierto: la reserva, si le toca; si no, la primera fuente, en `orden`, que trae algo.
 	var n: Dictionary = s["n"]
+	var rv := _reserva(s, grupo)
+	if not rv.is_empty():
+		n["azar"] = int(n.get("azar", 0)) + 1  # cuenta como el evento al azar del cupo
+		s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(rv)))
+		return rv
 	for fuente in orden:
 		var evs := _abrir(String(fuente), ocurridos, grupo)
 		if not evs.is_empty():
@@ -144,26 +149,20 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 	return res
 
 
-func reserva(ocurridos: Array, grupo: Dictionary) -> Array[Dictionary]:
-	## Cupo propio del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
-	## salían menos de una vez por mandato porque casi toda semana ya traía algo y el cupo compartido no se abría). Cada `cada_semanas`,
-	## aunque la semana ya traiga algo con fecha, sale un evento de una familia de `orden` (la más atrasada frente a su cuota en este gobierno
-	## primero, como _orden), si la semana no trae ya más de `max_pantallas` eventos de pantalla. No gasta fichas. Estado: s.r (semana de la última) y
-	## s.rf ({familia: veces en este gobierno}).
+func _reserva(s: Dictionary, grupo: Dictionary) -> Array[Dictionary]:
+	## Reserva del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
+	## salían menos de una vez por mandato: el cupo casi siempre lo tomaban las agendas y las voces). Si pasaron `cada_semanas` desde la
+	## última, la primera vez que el cupo compartido se abre lo toma un evento de una familia de `orden` (la más atrasada frente a su cuota
+	## en este gobierno primero, como _orden). No agrega eventos a la semana: usa el mismo cupo. Estado: s.r (semana de la última) y s.rf
+	## ({familia: veces en este gobierno}).
 	var res: Array[Dictionary] = []
 	var r: Variant = cfg().get("reserva")
-	if r == null:
-		return res
 	var _m: MotorTurno = _ref.get_ref()
-	var s := st()
 	var ahora := _m.eventos.semana_abs()
-	if not s.has("r"):
-		s["r"] = ahora
-	if ahora - int(s["r"]) < int(r["cada_semanas"]) or pantallas(ocurridos) > int(r["max_pantallas"]):
+	if r == null or ahora - int(s.get("r", -int(r["cada_semanas"]))) < int(r["cada_semanas"]):
 		return res
 	var nf: Dictionary = s.get("rf", {})
-	var orden := _orden(r, nf)
-	for fam in orden:
+	for fam in _orden(r, nf):
 		var elegido := _m.eventos.director.elegir_reserva(grupo, String(fam), float(r["mult_raiz_cadena"]))
 		if not elegido.is_empty():
 			s["r"] = ahora

@@ -225,8 +225,8 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 
 
 func elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dictionary:
-	## Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento y por familia pero sin
-	## el descanso entre decisiones; primero una decisión (salvo sobre el máximo del año) y primero de pantalla completa. Los que abren una
+	## Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento, por familia y entre
+	## decisiones; primero una decisión (salvo sobre el máximo del año) y primero de pantalla completa. Los que abren una
 	## cadena pesan `mult_raiz` veces más, para que las cadenas escritas también salgan. {} si la familia no tiene nada disponible.
 	if grupo.is_empty():
 		return {}
@@ -239,6 +239,8 @@ func elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dic
 	var orden := [dec, sin] if _decisiones_ultimo_anio(ahora) < int(cfg["decisiones_max_anio"]) else [sin, dec]
 	for sin_menores in [true, false]:
 		for par in orden:
+			if par[2] and _cd_decision:
+				continue  # una decisión al azar reciente: esta vez, solo un evento sin decisión
 			var evt := _sortear(grupo, par, cfg, ahora, sin_menores, familia, mult_raiz)
 			if not evt.is_empty():
 				return evt

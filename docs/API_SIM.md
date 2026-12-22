@@ -270,7 +270,7 @@
 - `es_menor(evt: Dictionary) -> bool` — Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
 - `elegir_en_cupo(grupo: Dictionary) -> Dictionary` — En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
-- `elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dictionary` — Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento y por familia pero sin
+- `elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dictionary` — Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento, por familia y entre
 - `static abre_cadena(evt: Dictionary) -> bool` — El evento tiene alguna opción que encadena otro evento.
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
 
@@ -1608,7 +1608,6 @@
 - `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `releer_configuracion() -> void` — La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
-- `reserva(ocurridos: Array, grupo: Dictionary) -> Array[Dictionary]` — Cupo propio del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 
 ## `SalaCrisis` (`sim/sala_crisis.gd`)

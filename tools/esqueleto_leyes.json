@@ -4159,7 +4159,6 @@
 "/director_eventos/cupo_compartido/reserva/cuotas/memoria": "num",
 "/director_eventos/cupo_compartido/reserva/cuotas/ministerio": "num",
 "/director_eventos/cupo_compartido/reserva/cuotas/vecino": "num",
-"/director_eventos/cupo_compartido/reserva/max_pantallas": "num",
 "/director_eventos/cupo_compartido/reserva/mult_raiz_cadena": "num",
 "/director_eventos/cupo_compartido/reserva/nota": "texto",
 "/director_eventos/cupo_compartido/reserva/orden": "lista",

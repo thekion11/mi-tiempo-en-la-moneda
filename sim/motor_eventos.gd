@@ -92,7 +92,6 @@ func procesar_semana() -> Array[Dictionary]:
 		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
-		ocurridos.append_array(ritmo.reserva(ocurridos, grupo))  # cupo propio de las familias que casi no salían (R1-contenido)
 	else:
 		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
