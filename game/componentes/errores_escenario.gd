@@ -1,7 +1,7 @@
 class_name ErroresEscenario
 extends RefCounted
 ## Traduce los errores de un escenario (§FD) que arma sim/ en español con formato (Escenario.errores, EscenarioCongreso,
-## InicioEscenario y EscenarioEventos). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
+## InicioEscenario, EscenarioEventos y EscenarioCalendario). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
 ## se traduce con tr() (game/i18n/en.po) y se vuelve a llenar. Las marcas que van justo después de «« » o de «.» son ids o campos del
 ## JSON y quedan tal cual; las demás (motivo de un texto, «título», «senadores», «Partido «x»»…) se traducen como PIEZAS.
 ## tests/test_escenario_pulido.gd revisa que cada mensaje de sim/ tenga plantilla aquí y traducción en en.po.
@@ -36,6 +36,10 @@ const PLANTILLAS: Array[String] = [
 	"%s: familia desconocida.", "%s: «opciones» debe ser una lista con al menos una opción.", "%s: más de %d opciones.",
 	"%s: cada opción lleva solo «texto» y «efectos».", "%s: el texto de una opción %s.", "%s: los efectos van en una lista.",
 	"%s: más de %d efectos en una lista.", "%s: cada efecto va como {ind, delta} con un indicador del juego y un delta de -%s a %s.",
+	"«quitar_eventos» debe ser una lista de ids de eventos del juego.", "«quitar_eventos» trae %d eventos y el máximo es %d.",
+	"No se puede quitar el evento «%s»: no es un evento del juego o está repetido.", "«calendario» debe ser un objeto.",
+	"«calendario»: campo desconocido «%s».",
+	"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",

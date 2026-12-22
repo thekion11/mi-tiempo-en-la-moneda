@@ -11618,6 +11618,24 @@ msgstr "%d too many"
 msgid "queda 1 libre"
 msgstr "1 free"
 
+msgid "«quitar_eventos» debe ser una lista de ids de eventos del juego."
+msgstr "«quitar_eventos» must be a list of game event ids."
+
+msgid "«quitar_eventos» trae %d eventos y el máximo es %d."
+msgstr "«quitar_eventos» has %d events and the maximum is %d."
+
+msgid "No se puede quitar el evento «%s»: no es un evento del juego o está repetido."
+msgstr "Cannot remove event «%s»: it is not a game event or it is repeated."
+
+msgid "«calendario» debe ser un objeto."
+msgstr "«calendario» must be an object."
+
+msgid "«calendario»: campo desconocido «%s»."
+msgstr "«calendario»: unknown field «%s»."
+
+msgid "«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s."
+msgstr "«calendario.inicio_mandato» goes as YYYY-MM-DD: a real date, from year %d and not after %s."
+
 # fin del bloque del editor de escenarios
 
 msgid "General"
