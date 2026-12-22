@@ -16,6 +16,7 @@ const BORDE_CLARO := Color("#D9D2C2")
 const GRIS_CLARO := Color("#566171")  # texto secundario sobre fondos claros (contraste ≥ 5 sobre #F1EDE4, #FBF7EC y blanco)
 const SUBE := Color("#4CC38A")
 const BAJA := Color("#E8705A")
+const BAJA_TEXTO := Color("#EE9483")  # F21: BAJA mezclado 25 % con blanco para texto, 4,8:1 sobre panel (BAJA da 3,6:1); BAJA sigue en barras, rostros y fondos
 const ESCALA_APROBACION: Array[Color] = [Color("#E8705A"), Color("#F0A857"), Color("#E8D067"), Color("#8CCB6B"), Color("#4CC38A")]
 const ESCALA_DALTONICA: Array[Color] = [Color("#D55E00"), Color("#E69F00"), Color("#F0E442"), Color("#56B4E9"), Color("#2A8BD6")]  # opcional (Ajustes): distinguible con daltonismo
 
@@ -77,7 +78,7 @@ static func bien() -> Color:
 
 static func mal() -> Color:
 	## «Bajó / en contra / salió mal». Con daltonismo, naranja (contraste 7,2:1 sobre océano).
-	return Color("#E69F00") if Ajustes.daltonico else BAJA
+	return Color("#E69F00") if Ajustes.daltonico else BAJA_TEXTO
 
 
 static func bien_tinta() -> Color:

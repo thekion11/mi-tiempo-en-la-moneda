@@ -137,7 +137,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	pila.custom_minimum_size = Vector2(0, 250)
 	tarjeta.add_child(pila)
 	pila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dia := _pildora(Idioma.t("Día %d de %d") % [int(obra["dias_avanzados"]), int(obra["dias_totales"])], Color.WHITE, Tema.TINTA)
+	var dia := _pildora(Idioma.t("Semana %d de %d") % [ceili(float(obra["dias_avanzados"]) / 7.0), ceili(float(obra["dias_totales"]) / 7.0)], Color.WHITE, Tema.TINTA)  # F11
 	dia.position = Vector2(12, 10)
 	pila.add_child(dia)
 	var fase_pill := _pildora("", Tema.TINTA, Tema.TEXTO)

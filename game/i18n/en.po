@@ -322,8 +322,8 @@ msgid "No hay eventos programados."
 msgstr "No events scheduled."
 
 #: game/componentes/barras.gd:315
-msgid "• PRÓXIMO · %s · DÍA %d"
-msgstr "• NEXT · %s · DAY %d"
+msgid "• PRÓXIMO · %s · %s"
+msgstr "• NEXT · %s · %s"
 
 #: game/componentes/barras.gd:326
 msgid "%d votos firmes · mínimo %d"

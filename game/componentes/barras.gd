@@ -314,7 +314,7 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 		refs["ev_titulo"].text = Idioma.t("Semana tranquila")
 		refs["ev_sub"].text = "No hay eventos programados."
 		return
-	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · DÍA %d") % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
+	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · %s") % [String(prox["hora_etiqueta"]), PanelesDia._cuando_vota(motor, int(prox["dia_objetivo"])).to_upper()]  # F11: semanas, no el día absoluto
 	refs["ev_titulo"].text = Idioma.t(String(prox["titulo"]))
 	refs["ev_sub"].text = sub_proximo(prox, motor)
 

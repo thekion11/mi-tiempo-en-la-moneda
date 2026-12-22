@@ -224,7 +224,7 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 	return fila
 
 
-static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
+static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, _dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
 	## Evento del día. Si trae votación, se muestra cámara por cámara en el orden de tramitación (origen -> revisora).
 	## Evento regional (§FB #33): con `al_ir`, un botón secundario «Ir a la región» que, al continuar o decidir, lleva el mapa a `region`.
 	var ir := {"si": false}
@@ -288,8 +288,6 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("%s · RONDA %d DE %d") % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
 		if ev.has("informe"):
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
-		if dia > 0:
-			cab += Idioma.t(" · DÍA %d") % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
