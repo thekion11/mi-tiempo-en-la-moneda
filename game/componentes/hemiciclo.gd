@@ -18,6 +18,17 @@ var oficialismo_derecha: bool = false  # el anillo va en los últimos asientos (
 var cruce_malo: bool = false  # la cifra que cruza el mínimo es mala para el jugador (acusación constitucional): se pinta en rojo
 
 const CAIDA := 4.0  # cuántos «puestos» tarda un voto en posarse
+const REMATE := 0.95  # segundos del remate: la onda que recorre los asientos cuando el resultado ya está dicho
+
+var remate: float = 1.0:  # 0..1 mientras corre el remate; en 1 (reposo) no se dibuja nada extra
+	set(v):
+		remate = v
+		queue_redraw()
+var _apaga: bool = false  # el remate apaga el primer bloque un instante (no alcanzó) en vez de encenderlo
+var _sacude: bool = false  # mala noticia para el jugador: leve sacudida
+var _tono: Color = Tema.ORO  # luz de la onda
+var _tw: Tween
+var _tw_remate: Tween
 
 
 func configurar_votos(p_total: int, favor: int, abst: int, contra: int, mostrar_numero: bool = true) -> void:
@@ -44,6 +55,7 @@ func animar_votacion(p_minimo: int, favor: int) -> float:
 	minimo = p_minimo
 	_sucio = true  # la marca del mínimo cambia el radio (_preparar)
 	_cruzado = false
+	_detener()
 	if not Movimiento.activo():
 		progreso = 1.0
 		_cruzado = favor >= minimo
@@ -51,6 +63,7 @@ func animar_votacion(p_minimo: int, favor: int) -> float:
 	progreso = 0.0
 	var n := float(maxi(1, total)) + CAIDA
 	var tw := create_tween()
+	_tw = tw
 	if absi(favor - minimo) <= 3 and minimo > 6:
 		tw.tween_property(self, "progreso", float(minimo - 5) / n, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_property(self, "progreso", float(maxi(favor, minimo) + 2) / n, 1.5)
@@ -66,9 +79,50 @@ func _contados() -> int:
 	return clampi(int((float(total) + CAIDA) * progreso - CAIDA * 0.5), 0, favor)
 
 
-func animar(duracion: float = 1.3) -> void:
+func rematar(demora: float) -> void:
+	## Remate del recuento, junto con el golpe del sello: si se alcanzó el mínimo, una onda de luz recorre los asientos que lo lograron;
+	## si no, esos asientos se apagan un instante desde la línea del mínimo hacia atrás. Si es mala noticia, el hemiciclo se sacude.
+	## Con «Reducir movimiento» solo cambia la luz. Termina siempre en el mismo dibujo que sin animaciones.
+	var favor := int(bloques[0][0]) if not bloques.is_empty() else 0
+	var alcanzo := favor >= minimo
+	_apaga = not alcanzo
+	_sacude = alcanzo == cruce_malo
+	_tono = Tema.mal() if cruce_malo else Tema.ORO
+	_onda(demora)
+
+
+func _onda(demora: float) -> void:
+	if _tw_remate != null:
+		_tw_remate.kill()
+	remate = 1.0
+	if not Movimiento.activo():
+		return
+	_tw_remate = create_tween()
+	_tw_remate.tween_interval(maxf(0.01, demora))
+	_tw_remate.tween_property(self, "remate", 1.0, REMATE).from(0.0)
+
+
+func _detener() -> void:
+	for t: Tween in [_tw, _tw_remate]:
+		if t != null:
+			t.kill()
+	remate = 1.0
+
+
+func animar(duracion: float = 1.3, celebrar: bool = false) -> void:
+	## Los asientos se ocupan por bloques, con una pausa breve entre uno y otro. Con `celebrar`, al final brilla el primer bloque (tu bancada).
+	_detener()
+	if not Movimiento.activo():
+		progreso = 1.0
+		return
 	progreso = 0.0
-	create_tween().tween_property(self, "progreso", 1.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tw = create_tween()
+	_tw.tween_property(self, "progreso", 1.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	if celebrar:
+		_apaga = false
+		_sacude = false
+		_tono = Tema.ORO
+		_onda(duracion)
 
 
 var _puntos: Array[Vector2] = []  # geometría precalculada: la animación solo redibuja círculos
@@ -134,24 +188,69 @@ func _draw() -> void:
 	if minimo > 0:
 		_dibujar_votacion()
 		return
-	var visibles := roundi(float(_puntos.size()) * progreso)
-	for i in range(mini(visibles, _puntos.size())):
-		draw_circle(_puntos[i], _radio_punto, _colores[i] if i < _colores.size() else Color("#9AA9C0"))
+	var pausa := float(total) * 0.08  # «puestos» de espera entre un bloque y el siguiente
+	var vf := (float(total) + CAIDA + pausa * float(maxi(0, bloques.size() - 1))) * progreso
+	var intenso := Movimiento.intenso()
+	var bloque := 0
+	var fin_bloque := int(bloques[0][0]) if not bloques.is_empty() else total
+	for i in range(_puntos.size()):
+		while i >= fin_bloque and bloque < bloques.size() - 1:
+			bloque += 1
+			fin_bloque += int(bloques[bloque][0])
+		var t := 1.0 if progreso >= 1.0 else clampf((vf - float(i) - pausa * float(bloque)) / CAIDA, 0.0, 1.0)
+		if t <= 0.0:
+			break
+		_asiento(i, t, intenso)
 	if numero >= 0:
 		draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _centro.y - 20.0), str(roundi(float(numero) * progreso)), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), Tema.TEXTO)
 		draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
 
 
+func _asiento(i: int, t: float, intenso: bool) -> void:
+	## Un asiento con el voto a medio caer (`t` de 0 a 1) y, durante el remate, su parte de la onda.
+	var col: Color = _colores[i] if i < _colores.size() else Color("#9AA9C0")
+	var radio := _radio_punto
+	var pos := _puntos[i]
+	if t < 1.0:
+		if intenso:
+			radio *= (1.0 + 0.35 * sin(t * PI) * (1.0 - t)) * (0.35 + 0.65 * t)
+			pos.y -= 14.0 * (1.0 - t) * (1.0 - t)
+		col = Color(col, t)
+	elif remate < 1.0:
+		var luz := _luz(i)
+		if luz > 0.0 and _apaga:
+			col = Color(col, 1.0 - 0.78 * luz)
+		elif luz > 0.0:
+			draw_circle(pos, radio * (1.0 + (0.9 * luz if intenso else 0.5)), Color(_tono, 0.45 * luz))
+			col = col.lerp(Tema.CREMA, 0.6 * luz)
+			radio *= 1.0 + (0.22 * luz if intenso else 0.0)
+	draw_circle(pos, radio, col)
+
+
+func _luz(i: int) -> float:
+	## Cuánto toca la onda del remate al asiento `i` (0 a 1): recorre el primer bloque de izquierda a derecha, o al revés si se apaga.
+	var n := int(bloques[0][0]) if not bloques.is_empty() else 0
+	if i >= n:
+		return 0.0
+	var lugar := float(i) / float(maxi(1, n - 1))
+	if _apaga:
+		lugar = 1.0 - lugar
+	return minf(1.0, 1.5 * sin(PI * clampf((remate * 1.6 - lugar) / 0.6, 0.0, 1.0)))
+
+
 func _dibujar_votacion() -> void:
 	## Cada voto cae desde arriba y se posa con un leve rebote; la línea dorada del mínimo se enciende al cruzarla.
 	var vf := (float(total) + CAIDA) * progreso
+	var intenso := Movimiento.intenso()
+	var vaiven := 0.0
+	if _sacude and intenso and remate < 0.5:
+		vaiven = 6.0 * sin(remate * TAU * 7.0) * (1.0 - remate * 2.0)
+	draw_set_transform(Vector2(vaiven, 0.0))
 	for i in range(_puntos.size()):
 		var t := clampf((vf - float(i)) / CAIDA, 0.0, 1.0)
 		if t <= 0.0:
 			break
-		var rebote := 1.0 + 0.35 * sin(t * PI) * (1.0 - t)
-		var col: Color = _colores[i] if i < _colores.size() else Color("#9AA9C0")
-		draw_circle(_puntos[i] + Vector2(0.0, -14.0 * (1.0 - t) * (1.0 - t)), _radio_punto * rebote * (0.35 + 0.65 * t), Color(col, t))
+		_asiento(i, t, intenso)
 		if t >= 1.0 and (i >= _puntos.size() - oficialismo if oficialismo_derecha else i < oficialismo):  # §FB #65: el anillo dorado marca los asientos del oficialismo cuando el voto ya se posó
 			draw_arc(_puntos[i], _radio_punto + 1.6, 0.0, TAU, 12, Color(Tema.ORO, 0.95), 1.2, true)
 	var cuenta := _contados()
@@ -166,12 +265,17 @@ func _dibujar_votacion() -> void:
 		var p0 := _centro + dir * (_r_int - _radio_punto * 0.4)  # sin tocar la cifra central
 		var p1 := _centro + dir * (_r_ext + _radio_punto + 6.0)
 		if cruzo:
-			draw_line(p0, p1, Color(Tema.ORO, 0.25), 9.0, true)
+			draw_line(p0, p1, Color(Tema.ORO, 0.25 + 0.4 * sin(PI * remate)), 9.0, true)
 		draw_line(p0, p1, Color(Tema.ORO, 1.0 if cruzo else 0.5), 3.0 if cruzo else 2.0, true)
 		var f := Tema.fuente_texto(600)
 		var et := tr("mín. %d") % minimo
 		var w := f.get_string_size(et, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var pe := _centro + dir * (_r_ext + _radio_punto + 16.0)
 		draw_string(f, pe - Vector2(w * 0.5, -4.0), tr(et), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.ORO if cruzo else Tema.TEXTO_SUAVE)
+	if cruzo and intenso and remate < 1.0:  # la cifra late con el golpe del sello (escala desde su centro)
+		var e := 1.0 + 0.22 * sin(PI * minf(1.0, remate * 2.5))
+		var eje := Vector2(_centro.x, _centro.y - 20.0 - float(_tam_cifra()) * 0.35)
+		draw_set_transform(eje * (1.0 - e) + Vector2(vaiven, 0.0), 0.0, Vector2.ONE * e)
 	draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _centro.y - 20.0), str(cuenta), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), (Tema.mal() if cruce_malo else Tema.bien()) if cruzo else Tema.TEXTO)
+	draw_set_transform(Vector2(vaiven, 0.0))
 	draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
