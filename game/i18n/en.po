@@ -11598,3 +11598,70 @@ msgstr "of the parties"
 
 msgid "Jefe de bancada: %s"
 msgstr "Caucus leader: %s"
+
+# Editor de escenarios, Fase 4 (§FD): inicio en el gobierno y logros de escenario
+msgid "Cómo empieza la partida"
+msgstr "How the game starts"
+
+msgid "Empieza en campaña"
+msgstr "Start in the campaign"
+
+msgid "Empieza en el gobierno"
+msgstr "Start in government"
+
+msgid "La partida empieza antes de la elección, con la etapa previa y la campaña."
+msgstr "The game starts before the election, with the pre-campaign stage and the campaign."
+
+msgid "La partida empieza en la primera semana de gobierno, como si acabaras de ganar la elección: nombras a tu gabinete y gobiernas."
+msgstr "The game starts in the first week of government, as if you had just won the election: you appoint your cabinet and govern."
+
+msgid "Tu bancada en el Congreso"
+msgstr "Your caucus in Congress"
+
+msgid "Sin fijarla, tu bancada sale de la elección parlamentaria, con tu aprobación en cada región. Usa + para fijarla."
+msgstr "If you leave it unset, your caucus comes from the congressional election, using your approval in each region. Use + to set it."
+
+msgid "Caben hasta %d senadores y %d diputados: el resto es de los partidos."
+msgstr "Room for up to %d senators and %d deputies: the rest belong to the parties."
+
+msgid "Que la elija la elección"
+msgstr "Let the election decide"
+
+msgid "Nuevo logro de escenario: "
+msgstr "New scenario achievement: "
+
+msgid "Nuevos logros de escenario: "
+msgstr "New scenario achievements: "
+
+msgid "Logros de escenario: %d de %d"
+msgstr "Scenario achievements: %d of %d"
+
+msgid "Presidencia en otro Chile"
+msgstr "President of another Chile"
+
+msgid "Gana la elección presidencial en un escenario."
+msgstr "Win the presidential election in a scenario."
+
+msgid "Cuatro años en otro Chile"
+msgstr "Four years in another Chile"
+
+msgid "Termina un mandato completo en un escenario."
+msgstr "Finish a full term in a scenario."
+
+msgid "Directo a La Moneda"
+msgstr "Straight to La Moneda"
+
+msgid "Empieza un escenario en el gobierno y termina el mandato."
+msgstr "Start a scenario in government and finish the term."
+
+msgid "Respaldo en otro Chile"
+msgstr "Backing in another Chile"
+
+msgid "Termina un mandato de un escenario con al menos 50 puntos de aprobación."
+msgstr "Finish a scenario term with at least 50 points of approval."
+
+msgid "Viaje en el tiempo"
+msgstr "Time travel"
+
+msgid "Juega un escenario de una época histórica de Chile."
+msgstr "Play a scenario set in a historical era of Chile."

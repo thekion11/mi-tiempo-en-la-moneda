@@ -13,7 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional"}
+RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido"}
+NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
+INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
 SIN_MILITANCIA = "independiente"
@@ -72,6 +74,27 @@ def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: s
                 err.append(f"{quien}: «{k}» va de 0 a {tope}")
 
 
+def _inicio(e: dict, final: dict, ministros: list, hc: dict, err: list) -> None:
+    """Campos de la Fase 4 (sim/inicio_escenario.gd): inicio, bancada_propia y gabinete_sugerido."""
+    if "inicio" in e and e["inicio"] not in INICIOS:
+        err.append("«inicio» va como «campana» o «gobierno»")
+    b = e.get("bancada_propia")
+    if b is not None:
+        if e.get("inicio") != "gobierno":
+            err.append("«bancada_propia» solo sirve si el escenario empieza en el gobierno")
+        err += [f"«bancada_propia»: campo desconocido «{k}»" for k in b if k not in ("senadores", "diputados")]
+        for k, clave, total in (("senadores", "escanos_senado", hc["total_senadores"]), ("diputados", "escanos_camara", hc["total_diputados"])):
+            v = b.get(k)
+            if not _entero(v) or not 0 <= v <= total:
+                err.append(f"«bancada_propia.{k}» va de 0 a {total}")
+            elif v + sum(int(p.get(clave, 0)) for p in final.values()) > total:
+                err.append(f"tu bancada ({v} {k}) y los partidos pasan de {total}")
+    por_id = {m["id"]: m for m in ministros}
+    for slot, mid in e.get("gabinete_sugerido", {}).items():
+        if not isinstance(mid, str) or mid not in por_id or por_id[mid].get("ministerio", mid) != slot:
+            err.append(f"gabinete sugerido: «{mid}» no es un candidato a «{slot}»")
+
+
 def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict) -> list:
     err: list = []
     if not isinstance(e, dict):
@@ -89,6 +112,8 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"«{campo}» {m}")
     if "ficcion" in e and not isinstance(e["ficcion"], bool):
         err.append("«ficcion» debe ser verdadero o falso")
+    if not isinstance(e.get("inicio", ""), str) or not isinstance(e.get("bancada_propia", {}), dict) or not isinstance(e.get("gabinete_sugerido", {}), dict):
+        err.append("«inicio», «bancada_propia» o «gabinete_sugerido» con otra forma")
     ps = e.get("partidos", {})
     if not isinstance(ps, dict) or not isinstance(ps.get("quitar", []), list) or not isinstance(ps.get("cambiar", {}), dict) or not isinstance(ps.get("agregar", []), list) or not isinstance(e.get("ministros", {}), dict):
         err.append("«partidos» o «ministros» con otra forma")
@@ -158,6 +183,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         suma = sum(int(p.get(clave, 0)) for p in final.values())
         if suma > total:
             err.append(f"«{clave}» suma {suma} y el máximo es {total}")
+    _inicio(e, final, ministros, hc, err)
     ids_min = {m["id"] for m in ministros}
     for mid, c in e.get("ministros", {}).items():
         if mid not in ids_min or not isinstance(c, dict):
@@ -177,7 +203,7 @@ def main() -> int:
     ministros = json.loads((DATA / "ministros.json").read_text(encoding="utf-8"))
     regiones = {r["id"] for r in json.loads((DATA / "regiones.json").read_text(encoding="utf-8"))}
     hc = json.loads((DATA / "leyes.json").read_text(encoding="utf-8"))["hemiciclo"]
-    archivos = [Path(a) for a in sys.argv[1:]] or sorted(p for p in (DATA / "escenarios").glob("*.json") if p.name != "reglas.json")
+    archivos = [Path(a) for a in sys.argv[1:]] or sorted(p for p in (DATA / "escenarios").glob("*.json") if p.name not in NO_ESCENARIOS)
     fallos = 0
     for f in archivos:
         e = json.loads(f.read_text(encoding="utf-8"))

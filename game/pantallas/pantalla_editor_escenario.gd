@@ -127,6 +127,7 @@ func _general() -> void:
 	d.text_changed.connect(func(t: String) -> void: _poner_raiz("descripcion", t, false))
 	cuerpo.add_child(d)
 	cuerpo.add_child(Tema.etiqueta("Los nombres que escribas aparecen tal cual en tu partida. Si compartes el escenario, quien lo importe verá un aviso de que es de la comunidad.", 11, Tema.TEXTO_SUAVE))
+	EditorInicio.construir(self, escenario, cambio)  # §FD, Fase 4: empezar en campaña o directo en el gobierno
 
 
 func _campo_texto(rotulo: String, clave: String, maximo: int, obligatorio: bool) -> void:

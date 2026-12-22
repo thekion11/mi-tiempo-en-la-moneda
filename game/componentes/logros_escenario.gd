@@ -1,0 +1,94 @@
+class_name LogrosEscenario
+extends RefCounted
+## Logros de escenario (docs/ESCENARIOS.md, §FD; dueño, 22-dic-2026: «logros de escenario aparte»). Una partida con escenario no suma a la
+## colección normal (Coleccion: finales, logros del gobierno, logros para rejugar y, por su gancho, Steam; ni al contador anónimo de
+## Estadisticas): suma solo a esta lista corta, definida en data/escenarios/logros.json (fuera de la huella) y guardada aparte en
+## user://logros_escenario.json. Se revisa al abrir el gabinete tras ganar (o al empezar en el gobierno) y en la pantalla de fin.
+## Las partidas «con trucos» no suman. Solo presentación: no toca la simulación ni el guardado.
+
+const RUTA_CATALOGO := "res://data/escenarios/logros.json"
+const ARCHIVO := "logros_escenario.json"
+
+static var prefijo := "user://"  # solo lo cambian las pruebas, para no tocar los logros reales
+static var _catalogo: Array = []
+
+
+static func ruta() -> String:
+	return prefijo + ARCHIVO
+
+
+static func catalogo() -> Array:
+	## Logros de data/escenarios/logros.json ([{id, nombre, texto, condicion}]); vacío si falta o está dañado.
+	if _catalogo.is_empty():
+		var d: Variant = Datos.leer_json(RUTA_CATALOGO) if FileAccess.file_exists(RUTA_CATALOGO) else null
+		_catalogo = (d as Dictionary).get("catalogo", []) if d is Dictionary else []
+	return _catalogo
+
+
+static func con_escenario(motor: MotorTurno) -> bool:
+	## true si la partida se juega con un escenario del editor (entonces no suma a la colección normal).
+	return motor != null and Escenario.hay(motor.estado.partido.get("escenario"))
+
+
+static func cargar() -> Dictionary:
+	## {id: fecha} de los logros de escenario ya alcanzados; vacío si no hay archivo o está dañado.
+	if not FileAccess.file_exists(ruta()):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta()))
+	return (d as Dictionary).get("logros", {}) if d is Dictionary and (d as Dictionary).get("logros") is Dictionary else {}
+
+
+static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
+	## ¿La partida cumple la condición `c` del catálogo, ahora?
+	var e := motor.estado
+	var esc: Dictionary = e.partido.get("escenario", {})
+	match String(c.get("tipo", "")):
+		"gana_eleccion":
+			return e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "eleccion_presidencial" and bool(a["detalle"].get("electo", false)))
+		"fin_mandato":
+			if e.etapa != "fin_mandato":
+				return false
+			if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
+				return false
+			return not c.has("aprobacion_min") or float(e.resultado_final.get("aprobacion", e.ind("aprobacion"))) >= float(c["aprobacion_min"])
+		"epoca":
+			return String(esc.get("id", "")).begins_with(String(c.get("prefijo", "")))
+	return false
+
+
+static func revisar(motor: MotorTurno, fecha: String = "") -> Array[String]:
+	## Suma los logros de escenario que la partida cumple; devuelve los nuevos (idempotente). Nada sin escenario o con trucos.
+	var nuevos: Array[String] = []
+	if not con_escenario(motor) or motor.mod.trucos.con_trucos():
+		return nuevos
+	var hechos := cargar()
+	for l in catalogo():
+		var id := String(l["id"])
+		if not hechos.has(id) and cumple(motor, l.get("condicion", {})):
+			hechos[id] = fecha if fecha != "" else Time.get_date_string_from_system()
+			nuevos.append(id)
+	if not nuevos.is_empty():
+		var f := FileAccess.open(ruta(), FileAccess.WRITE)
+		if f != null:
+			f.store_string(JSON.stringify({"logros": hechos}))
+	return nuevos
+
+
+static func filas() -> Array:
+	## Para la colección: [{id, titulo, texto, logrado}], los alcanzados primero, en el orden del catálogo.
+	var hechos := cargar()
+	var res: Array = []
+	for l in catalogo():
+		res.append({"id": String(l["id"]), "titulo": l["nombre"], "texto": l["texto"], "logrado": hechos.has(String(l["id"]))})
+	return res.filter(func(x: Dictionary) -> bool: return x["logrado"]) + res.filter(func(x: Dictionary) -> bool: return not x["logrado"])
+
+
+static func texto_nuevos(ids: Array) -> String:
+	## «Nuevo logro de escenario: …» ("" si no hay nuevos).
+	if ids.is_empty():
+		return ""
+	var nombres: Array[String] = []
+	for l in catalogo():
+		if ids.has(String(l["id"])):
+			nombres.append("«%s»" % Idioma.t(String(l["nombre"])))
+	return (Idioma.t("Nuevo logro de escenario: ") if nombres.size() == 1 else Idioma.t("Nuevos logros de escenario: ")) + ", ".join(nombres)
