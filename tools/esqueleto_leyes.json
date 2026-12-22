@@ -4463,6 +4463,7 @@
 "/director_eventos/cupo_compartido/cuotas": "dic",
 "/director_eventos/cupo_compartido/cuotas/agenda": "num",
 "/director_eventos/cupo_compartido/cuotas/azar": "num",
+"/director_eventos/cupo_compartido/cuotas/conflicto": "num",
 "/director_eventos/cupo_compartido/cuotas/estado": "num",
 "/director_eventos/cupo_compartido/cuotas/exterior": "num",
 "/director_eventos/cupo_compartido/cuotas/voz": "num",

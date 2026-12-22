@@ -123,10 +123,10 @@
 
 ## `CasosTextos` (`sim/casos_textos.gd`)
 
-- `static nombre_caso(n: int) -> String` — Nombre ficticio del caso número `n` de la partida.
-- `static medio(n: int) -> String` — Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos).
+- `static nombre_caso(n: int, es: bool = false) -> String` — Nombre ficticio del caso número `n` de la partida.
+- `static medio(n: int, es: bool = false) -> String` — Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos); `es`: del original en español.
 - `static periodista(m: MotorTurno, n: int) -> Dictionary` — Periodista del elenco ampliado que destapa el caso: {id, nombre, cargo, rol}.
-- `static valores(m: MotorTurno, act: Dictionary) -> Dictionary` — Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}.
+- `static valores(m: MotorTurno, act: Dictionary, es: bool = false) -> Dictionary` — Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}; `es`: del original en español.
 - `static ref_limpio(m: MotorTurno, act: Dictionary) -> String` — Titular corto para la prensa cuando la investigación no halla responsabilidad («Caso X: sin responsables en el Ministerio de …»).
 - `static ministro(m: MotorTurno, act: Dictionary, animo: String) -> Dictionary` — Lo que la escena muestra de quien dirige el ministerio del caso: {id, nombre, cargo, partido, rol, animo}.
 - `static evento(m: MotorTurno, cc: CasosCorrupcion, act: Dictionary) -> Dictionary` — Aviso con decisión del caso abierto `act` (CasosCorrupcion.abierto()).
@@ -539,7 +539,7 @@
 - `decidir(id: String, accion: String) -> Dictionary` — Escuchar, dar un cargo, disciplinar o reconciliar (entrada «ext»). {ok, razon, lealtad}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
-- `nombre(i: int) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres).
+- `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
 - `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
 
 ## `FichasCartas` (`sim/fichas_cartas.gd`)
@@ -551,6 +551,7 @@
 - `static ampliado() -> Array` — Personajes de data/elenco_ampliado.json › personajes ([] si el archivo no existe o no trae la lista).
 - `static entorno() -> Dictionary` — Figuras de data/figuras_entorno.json por id: quien preside cada partido de la coalición («coalicion:<partido>»), la directiva de tu
 - `static lineas() -> Dictionary` — Bancos de líneas de diálogo (data/lineas_personajes.json); {} si falta. Solo presentación: no entra en la huella.
+- `static lineas_es() -> Dictionary` — Los mismos bancos de líneas en español, sin la copia traducida: para los textos que entran al estado (la «ref» de un hecho en
 - `static eje(valor: Variant) -> Dictionary` — Ideología como {eco, inst} en −1..1: acepta un diccionario {eco, inst}, un número 0..100 (eje económico) o uno en −1..1.
 - `static a_cien(eco: float) -> float` — Eje económico −1..1 en la escala 0 (izquierda) a 100 (derecha) de la ficha.
 - `static base(m: MotorTurno, id: String) -> Dictionary` — Ficha base de un personaje: {id, tipo (ministro|asesor|otro), nombre, cargo, grupo, categoria, rasgo, lealtad, ambicion, competencia,
@@ -696,7 +697,7 @@
 
 - `static emocion_de(animo: String) -> String` — Emoción para PersonajePixel a partir del ánimo de la ficha («contento» → «feliz»; los demás igual).
 - `static rol_de(f: Dictionary) -> String` — Rol de PersonajePixel (su accesorio) según quién es: Hacienda, vocería, oposición, prensa, partido o ministro.
-- `static nombre_arco(tipo: String) -> String` — Nombre corto del arco para los motivos («el escándalo», «la renuncia»…).
+- `static nombre_arco(tipo: String, es: bool = false) -> String` — Nombre corto del arco para los motivos («el escándalo», «la renuncia»…); `es`: del original en español (para el estado).
 - `static texto_opcion(tipo: String, oid: String) -> String` — Texto de la carta de una opción de arco.
 - `static texto(m: MotorTurno, id: String, situacion: String, vars: Dictionary = {}) -> String` — Línea del personaje para una situación (saludo, delegacion_bien, delegacion_mal, consulta, crisis, sin_caja, ley_aprobada,
 - `static recuerdo(m: MotorTurno, id: String) -> String` — Línea de memoria: el personaje menciona una decisión tuya que recuerda (la más reciente que va con su ánimo). "" si no recuerda nada.
@@ -1468,9 +1469,9 @@
 
 ## `MovilizacionesTextos` (`sim/movilizaciones_textos.gd`)
 
-- `static datos_gremio(g: String) -> Dictionary` — Textos del gremio: {nombre, corto, fases: [3]}.
-- `static nombre_gremio(g: String) -> String` — Nombre del gremio para los textos («los camioneros»).
-- `static fases(g: String) -> Array` — Nombres de las tres fases del gremio (marcha, paro y paro nacional, o los suyos).
+- `static datos_gremio(g: String, es: bool = false) -> Dictionary` — Textos del gremio: {nombre, corto, fases: [3]}.
+- `static nombre_gremio(g: String, es: bool = false) -> String` — Nombre del gremio para los textos («los camioneros»).
+- `static fases(g: String, es: bool = false) -> Array` — Nombres de las tres fases del gremio (marcha, paro y paro nacional, o los suyos).
 - `static ref_prensa(g: String, fase: int) -> String` — Titular corto para la prensa: el de la fase (0 a 2) o, con fase -1, el del acuerdo («Paro en los puertos», «Acuerdo con los portuarios»).
 - `static lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary` — Quien habla por el gremio: su dirigente del elenco ampliado o, si no tiene, su vocero de data/figuras_entorno.json («gremio:<id>»).
 - `static evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictionary` — Aviso con decisión de la fase abierta de la movilización `act` (Movilizaciones.activa()).
@@ -1682,6 +1683,9 @@
 - `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `releer_configuracion() -> void` — La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
+- `hay_lugar(fuente: String) -> bool` — Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
+- `conflicto_abierto() -> bool` — ¿Hay un conflicto en curso? Una movilización, un caso de corrupción, un choque entre ministros esperando respuesta o una crisis de
+- `contar(fuente: String) -> void` — Anota en el cupo un evento de una fuente que abrió sola (hay_lugar); sus fichas se cobran con lo urgente de la semana.
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 
 ## `RivalNemesis` (`sim/rival_nemesis.gd`)
@@ -1762,6 +1766,7 @@
 ## `TextosPrensa` (`sim/textos_prensa.gd`)
 
 - `static datos() -> Dictionary` — Contenido de data/prensa.json ({} si falta).
+- `static datos_es() -> Dictionary` — data/prensa.json en español, sin la copia traducida: para textos que entran al estado de la partida (no cambian con el idioma).
 - `static medio(id: String) -> Dictionary` — {nombre, linea, tipo, descripcion} del medio.
 - `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
 - `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
