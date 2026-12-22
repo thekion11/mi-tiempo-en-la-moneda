@@ -86,6 +86,13 @@ func _correr() -> void:
 	if ep != null:
 		ep.pressed.emit()
 		await _guardar("06_epoca_gobiernos")
+		var jg := _boton(pe, "Jugar")  # el primer gobierno (1990): la hoja con los modos de la época
+		if jg != null:
+			jg.pressed.emit()
+			await _guardar("06b_hoja_modos")
+			var hm: Node = pe.find_child("HojaInicio", false, false)
+			if hm != null:
+				hm.free()
 	pe._ir("juego")
 	await process_frame
 	var jugar := _boton(pe, "Jugar")

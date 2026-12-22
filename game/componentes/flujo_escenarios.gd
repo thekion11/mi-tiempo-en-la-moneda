@@ -40,6 +40,15 @@ static func desde_partido(partido: Dictionary, d: Dictionary) -> void:
 	elegir(partido.get("escenario"), d)
 
 
+static func reintentar(main: Node) -> void:
+	## «Intentar de nuevo» tras perder, con el mismo escenario: al partido de siempre o, con «Jugar como» (EscenarioModos.jugador), a la
+	## afiliación, que solo ofrece entrar al partido del gobernante (un partido propio no calzaría con el nombre que muestra la partida).
+	if EscenarioModos.jugador(elegido).is_empty():
+		main.mostrar_partido()
+	else:
+		main.mostrar_afiliacion()
+
+
 static func abrir(main: Node) -> void:
 	## Lista de escenarios; «Jugar» fija el escenario y sigue con la afiliación de siempre.
 	var p := PantallaEscenarios.new()

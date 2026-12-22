@@ -332,7 +332,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
-		FlujoEscenarios.desde_partido(motor.estado.partido, datos); mostrar_partido())  # §FD: se repite el escenario de la partida
+		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida
 	_cambiar(f)
 
 

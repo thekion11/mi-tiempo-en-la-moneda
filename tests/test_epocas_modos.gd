@@ -16,6 +16,18 @@ const PDC := "ep_pdc_aylwin"
 const CARPETA := "user://prueba_modos"
 
 var fallos := 0
+
+
+class FalsoMain:
+	extends Node
+	var llamado := ""
+
+	func mostrar_partido() -> void:
+		llamado = "partido"
+
+	func mostrar_afiliacion() -> void:
+		llamado = "afiliacion"
+
 var _formas: Array = []  # formas de nombre de personas no utilizables (tools/epocas_no_utilizables.json)
 
 
@@ -382,6 +394,10 @@ func _ui(datos: Dictionary, esc: Dictionary, inf: Dictionary) -> void:
 			await _cuadros(2)
 			var textos := a.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
 			_check(not textos.is_empty() and not textos.any(func(t: String) -> bool: return t.contains("Partido Demócrata Cristiano")), "con el presidente real de rival, su partido no se ofrece")
+		var fm := FalsoMain.new()  # «Intentar de nuevo» tras perder (main.gd): con «jugador» vuelve a la afiliación, no a un partido propio
+		FlujoEscenarios.reintentar(fm)
+		_check(fm.llamado == ("afiliacion" if String(par[1]) != "" else "partido"), "%s: «Intentar de nuevo» va a %s" % [par[0], fm.llamado])
+		fm.free()
 		a.queue_free()
 		await _cuadros(1)
 	FlujoEscenarios.elegir(null)
