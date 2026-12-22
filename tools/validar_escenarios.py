@@ -16,11 +16,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa, errores as errores_modos  # noqa: E402  (jugador, rival e historia_siguiente)
 import validar_escenarios_catalogo as catalogo  # noqa: E402  (quitar_eventos y mover_eventos)
+import validar_escenarios_cartas as cartas_esc  # noqa: E402  (quitar_cartas: mazo por época)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
-        "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente"}  # los tres últimos: validar_escenarios_modos.py
+        "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas"}  # jugador, rival e historia: _modos.py; quitar_cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -56,7 +57,7 @@ def catalogo_juego() -> dict:
         cartas += json.loads((DATA / n).read_text(encoding="utf-8"))
     familias = {e.get("familia", "") for e in eventos} | {c.get("categoria", "") for c in cartas}
     return {"ids": {e["id"] for e in eventos}, "familias": familias - {""}, "indicadores": indicadores_juego(), "etapas": etapas_juego(),
-            "tipos": {e["id"]: (e.get("tipo"), e.get("etapa", "gobierno")) for e in eventos}}
+            "tipos": {e["id"]: (e.get("tipo"), e.get("etapa", "gobierno")) for e in eventos}, "cartas": cartas}
 
 
 def _efectos(efs, quien: str, reglas: dict, leyes: dict, juego: dict, err: list) -> None:
@@ -354,6 +355,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         _eventos(e, reglas, leyes, juego, err)
         catalogo.quitar(e, juego, err)
         catalogo.mover(e, leyes, juego, err)
+        cartas_esc.quitar(e, leyes, juego, err)
         _calendario(e, reglas, leyes, err)
     return err
 
@@ -429,7 +431,8 @@ def main() -> int:
         fallos += len(err)
     base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
-    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args):
+    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
+            + cartas_esc.autoprueba(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

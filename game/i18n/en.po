@@ -11639,6 +11639,21 @@ msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
 msgid "No se puede quitar el evento «%s»: no es un evento del juego o está repetido."
 msgstr "Cannot remove event «%s»: it is not a game event or it is repeated."
 
+msgid "«quitar_cartas» debe ser una lista de ids de cartas del juego."
+msgstr "«quitar_cartas» must be a list of game card ids."
+
+msgid "«quitar_cartas» trae %d cartas y el juego tiene %d."
+msgstr "«quitar_cartas» has %d cards and the game has %d."
+
+msgid "No se puede quitar la carta «%s»: no es una carta del juego o está repetida."
+msgstr "Cannot remove card «%s»: it is not a game card or it is repeated."
+
+msgid "«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d."
+msgstr "«quitar_cartas» leaves %d always-available cards for year %d of the term and the hand needs %d."
+
+msgid "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d."
+msgstr "«quitar_cartas» leaves %d cards for the opposition and the hand needs %d."
+
 msgid "«calendario» debe ser un objeto."
 msgstr "«calendario» must be an object."
 
@@ -12118,6 +12133,9 @@ msgstr "You live that government from La Moneda: its parties, its Congress, its 
 
 msgid "- Eventos del juego que quita: %d"
 msgstr "- Game events it removes: %d"
+
+msgid "- Cartas del juego que quita: %d"
+msgstr "- Game cards it removes: %d"
 
 msgid "- Eventos del juego en fechas de la época: %d"
 msgstr "- Game events on the era's dates: %d"

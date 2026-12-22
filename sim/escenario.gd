@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas: EscenarioCartas
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -111,7 +111,8 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
-	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e):
+	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
+			or not EscenarioCartas.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -149,6 +150,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 		_errores_finales(e, datos, r, out, politica)
 	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario y eventos del juego que quita (épocas)
 	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
+	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita (épocas) y piso del mazo
 	return out
 
 
@@ -361,7 +363,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 
 
 static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
-	## Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales y eventos copiados y cambiados.
+	## Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
 	## Sin escenario, o con uno que no pasa la seguridad de `errores`, devuelve `datos` tal cual (la partida no cambia y no se cae).
 	if not hay(esc):
 		return datos
@@ -373,6 +375,10 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	d["coalicion"] = _catalogo(datos, e)
 	if EscenarioEventos.hay(e):
 		d["eventos"] = EscenarioEventos.catalogo(datos, e)  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
+	if EscenarioCartas.hay(e):
+		var cc := EscenarioCartas.armar(datos, e)  # copia de la lista de cartas sin las quitadas, con sus propios índices
+		d["cartas"] = cc[0]
+		d["indices_cartas"] = cc[1]
 	if EscenarioCalendario.hay(e):
 		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes
 	d["leyes"] = EscenarioModos.leyes(d["leyes"], e, d["coalicion"])  # el rival real del escenario como rival de la campaña (sin rival, las mismas leyes)

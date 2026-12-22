@@ -38,6 +38,7 @@ jobs:
           python3 tools/ficha_escenario.py --verificar
           python3 tools/importar_epocas.py --verificar
           python3 tools/epocas_eventos_genericos.py
+          python3 tools/epocas_cartas.py
           python3 tools/informe_alcanzabilidad.py
       - name: Analizar GDScript (gdlint, solo reglas de fallos; ver gdlintrc)
         run: |
