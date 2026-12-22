@@ -67,10 +67,13 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
 	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
-		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.choques.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete, choques entre ministros y ultimátums de la coalición
-		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
-		ocurridos.append_array(urgentes)
-		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
+		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
+		var choques := _m.mod.choques.eventos_semana()  # choques entre ministros (r12): portazos y salidas; no gastan fichas (el choque nuevo, abajo)
+		var cobrar := urgentes + _m.mod.tension.eventos_semana()  # + ultimátums de la coalición
+		cobrar.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
+		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, cumbres
+		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
+		ocurridos.append_array(_m.mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla
 	else:
 		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)

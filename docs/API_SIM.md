@@ -105,7 +105,8 @@
 - `cfg() -> Dictionary` — Sección leyes.json › choques_ministros ({} si no existe: el módulo queda apagado).
 - `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
 - `pendiente() -> Dictionary` — Choque abierto esperando tu respuesta: {id, a, b, slot_a, slot_b, tipo, duro, vence} o {}.
-- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros, vencimiento del choque abierto (se deja pasar) y sorteo de
+- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros y vencimiento del choque abierto (se deja pasar). El sorteo
+- `abrir_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una semana que
 - `probabilidad() -> float` — Probabilidad de que se abra un choque esta semana: base, más por cada punto de aprobación bajo el umbral, por más partidos en el
 - `partido_de(id: String) -> String` — Partido de un ministro del gabinete: el aliado dueño de la cuota de su ministerio; si no, el de su ficha («independiente» o "").
 - `partidos_en_gabinete() -> int` — Partidos distintos con ministros en el gabinete (sin contar independientes).

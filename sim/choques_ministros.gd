@@ -5,7 +5,7 @@ extends RefCounted
 ## 1. Presión: cada `presion › cada_semanas` semanas de gobierno con la aprobación bajo `presion › umbral_aprobacion`, cada ministro recibe
 ##    el hecho «aprobacion_baja» (personajes_profundidad › hechos) por cada punto bajo el umbral (con tope) y por cada semana: su lealtad y su
 ##    relación contigo bajan, más los ambiciosos y polémicos que los leales. Así los arcos de renuncia y traición de ArcosPersonajes llegan cuando el gobierno se hunde.
-## 2. Choques: desde `primera_semana` y pasada la separación, un sorteo por semana (más probable con la aprobación baja y con más partidos de
+## 2. Choques: desde `primera_semana` y pasada la separación, un sorteo por semana sin otro evento de pantalla (abrir_semana, después del cupo del ritmo; más probable con la aprobación baja y con más partidos de
 ##    la coalición en el gabinete) abre un choque entre dos ministros: Hacienda contra una cartera de gasto (presupuesto), Interior contra
 ##    la Segegob (vocería), dos ambiciosos (ambición) o dos de partidos distintos (coalición). Es «duro» con la aprobación muy baja o, algo
 ##    menos baja, entre partidos distintos: lo malo pesa `duro › mult` veces más y lo bueno rinde menos.
@@ -13,7 +13,7 @@ extends RefCounted
 ##    lealtad queda baja, renuncia de un portazo), mediar (capital), sacar a los dos (asumen los mejores candidatos) o dejarlo pasar (lo que
 ##    pasa si vence el plazo: los dos quedan resentidos y, si es duro, cuenta como golpe para la crisis de gabinete).
 ## Cada respuesta es una entrada «ext» (módulo «choques»). Estado: estado.extra["choques"] = {pend: {id, a, b, slot_a, slot_b, tipo, duro,
-## vence}, ult, ciclo, n}. Sorteos sin el RNG del motor (mezcla de la semilla y la semana).
+## vence}, ult, ciclo, n, espera (sorteo ganado esperando una semana libre)}. Sorteos sin el RNG del motor (mezcla de la semilla y la semana).
 
 const MODULO := "choques"
 const OPCIONES := ["respaldar_a", "respaldar_b", "mediar", "sacar", "pasar"]
@@ -53,8 +53,8 @@ func pendiente() -> Dictionary:
 
 # ---------------------------------------------------------------- amanecer
 func amanecer() -> void:
-	## Cada semana de gobierno: presión de la aprobación baja sobre los ministros, vencimiento del choque abierto (se deja pasar) y sorteo de
-	## uno nuevo si toca.
+	## Cada semana de gobierno: presión de la aprobación baja sobre los ministros y vencimiento del choque abierto (se deja pasar). El sorteo
+	## de uno nuevo va después del cupo de eventos (abrir_semana).
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
@@ -64,6 +64,7 @@ func amanecer() -> void:
 		st["pend"] = {}
 		st["ult"] = -1000
 		st["ciclo"] = _m.estado.ciclo
+		st["espera"] = false
 	var sem := _m.eventos.semana_abs()
 	_presion(_m, c)
 	var pend: Dictionary = st["pend"]
@@ -73,17 +74,35 @@ func amanecer() -> void:
 			_m.estado.registrar_accion("choque_ministros", {"fase": "disuelto", "tipo": pend["tipo"]}, true)
 		elif sem >= int(pend["vence"]):
 			_resolver(OPCIONES.find("pasar"))
-		return
+
+
+func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
+	## Paso 2 del turno de gobierno, después del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una semana que
+	## ya tiene otro evento de pantalla, espera (estado «espera») a la próxima semana libre. Así los choques no le quitan semanas a las
+	## agendas, las voces ni el azar (y no gastan sus fichas), y salen casi tan seguido como antes.
+	var _m: MotorTurno = _ref.get_ref()
+	var c := cfg()
+	var nada: Array[Dictionary] = []
+	if c.is_empty() or _m.estado.etapa != "gobierno" or not pendiente().is_empty():
+		return nada
+	var st := estado()
+	var sem := _m.eventos.semana_abs()
 	if _m.estado.turno_actual < int(c["primera_semana"]) or sem - int(st["ult"]) < int(c["separacion_semanas"]):
-		return
+		return nada
 	if not _m.mod.crisis_gab.cambio().is_empty():
-		return  # con un cambio de gabinete en curso nadie se pelea en público
-	var u := azar(_m, sem, 1)
-	if u >= float(c["prob"]["tope"]) or u >= probabilidad():  # la probabilidad nunca pasa del tope: la mayoría de las semanas ni se calcula
-		return
+		return nada  # con un cambio de gabinete en curso nadie se pelea en público
+	if not bool(st.get("espera", false)):
+		var u := azar(_m, sem, 1)
+		if u >= float(c["prob"]["tope"]) or u >= probabilidad():  # la probabilidad nunca pasa del tope: la mayoría de las semanas ni se calcula
+			return nada
+	if RitmoEventos.pantallas(ocurridos) > 0:
+		_st()["espera"] = true  # el sorteo salió pero la semana ya tiene otro evento: el choque estalla la próxima semana libre
+		return nada
 	var par := elegir_par(sem)
+	_st()["espera"] = false
 	if not par.is_empty():
-		_abrir(_m, c, st, par, sem)
+		_abrir(_m, c, _st(), par, sem)
+	return eventos_semana()
 
 
 func _presion(_m: MotorTurno, c: Dictionary) -> void:
