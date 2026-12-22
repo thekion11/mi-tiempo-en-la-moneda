@@ -86,7 +86,7 @@ const TEXTOS := {
 	"lpd_sobre_marco": "Ya estás en el tope sobre el marco fiscal: baja otra partida antes de subir esta.",
 	"lpd_bajo_marco": "Ya dejaste todo lo que se puede sin repartir: sube otra partida antes de bajar esta.",
 	"sala_fuera_de_etapa": "La sala de crisis solo funciona durante el gobierno.",
-	"sala_tipo_invalido": "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia o estallido.",
+	"sala_tipo_invalido": "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia, estallido, sequía o apagón.",
 	"sala_en_curso": "Ya hay una crisis en curso: termina sus decisiones primero.",
 	"sala_accion_invalida": "Esa acción no existe en la sala de crisis: elige una de las tarjetas de la hora en curso.",
 	"sala_sin_crisis": "No hay una crisis abierta en la sala: sigue con tu semana.",

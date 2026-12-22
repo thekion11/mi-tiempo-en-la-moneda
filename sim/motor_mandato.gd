@@ -12,21 +12,36 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 func evaluar_legado() -> void:
-	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente.
+	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
+	## el cobro se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso previo en ExigenciaGobierno), con tope por
+	## evaluación, y cada semana cuenta solo las promesas que siguen pendientes: cumplir una a tiempo deja de cobrar. La del último turno del
+	## mandato se cobra de una vez (como antes), porque repartida en las últimas semanas podía tumbar al gobierno al final.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
-	var toca := false
-	for t in lg["turnos_evaluacion"]:
-		toca = toca or int(t) == _m.estado.turno_actual
-	toca = toca or (es_corta() and _m.estado.turno_actual == turnos_mandato())  # partida corta: el legado se mide en su última semana
-	if not toca or _m.estado.legado_evaluado.has(_m.estado.turno_actual):
-		return
-	_m.estado.legado_evaluado.append(_m.estado.turno_actual)
-	var pend := _m.estado.promesas_pendientes().size()
-	if pend > 0:
-		_m.fx.sumar_ind("capital", -float(lg["penal_capital"]) * pend, "metas de legado sin cumplir")
-		_m.fx.delta_aprobacion(-float(lg["penal_aprobacion"]) * pend, "")
-	_m.estado.registrar_accion("legado_evaluado", {"pendientes": pend})
+	var gr: Dictionary = lg.get("gradual", {})
+	var turno := _m.estado.turno_actual
+	for t in turnos_legado():
+		var cuotas := maxi(1, int(gr.get("cuotas", 1))) if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
+		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
+			continue
+		var pend := _m.estado.promesas_pendientes().size()
+		if pend > 0:
+			var cap := minf(float(lg["penal_capital"]) * pend, float(gr.get("tope_capital", INF))) / cuotas
+			var apr := minf(float(lg["penal_aprobacion"]) * pend, float(gr.get("tope_aprobacion", INF))) / cuotas
+			_m.fx.sumar_ind("capital", -cap, "metas de legado sin cumplir")
+			_m.fx.delta_aprobacion(-apr, "")
+			_m.fx.anotar("aprobacion", "metas de legado sin cumplir", -apr)
+		if turno == int(t):
+			_m.estado.legado_evaluado.append(turno)
+			_m.estado.registrar_accion("legado_evaluado", {"pendientes": pend})
+
+
+func turnos_legado() -> Array:
+	## Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
+	var _m: MotorTurno = _ref.get_ref()
+	if es_corta():
+		return [turnos_mandato()]
+	return _m.catalogo_leyes["legado"]["turnos_evaluacion"]
 
 
 func es_corta() -> bool:

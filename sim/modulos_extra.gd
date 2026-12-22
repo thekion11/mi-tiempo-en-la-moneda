@@ -32,6 +32,7 @@ var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
+var exigencia: ExigenciaGobierno  # ciclo y choques económicos, recortes obligados, crisis de deuda, ahorro en el FEES y reglas por dificultad (§R7)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
@@ -83,6 +84,7 @@ func _init(p_motor: MotorTurno) -> void:
 	remocion = MotorRemocion.new(p_motor)
 	partido = PartidoEstructura.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
+	exigencia = ExigenciaGobierno.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
@@ -114,6 +116,7 @@ func amanecer_gobierno() -> void:
 	cola_empresas.amanecer()  # §FB: antes del aporte del periodo, para que una decisión en cola ya cuente
 	empresas.amanecer()
 	fondo.amanecer()
+	exigencia.amanecer()  # §R7: después del FEES (su rescate ya ocurrió) y antes de los subsidios
 	subsidios.amanecer()
 	acuerdos.amanecer()
 	tecnologias.amanecer()
@@ -204,4 +207,4 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana()
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + exigencia.eventos_semana()  # §R7: choques, recortes, deuda y aviso del legado

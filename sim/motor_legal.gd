@@ -55,9 +55,23 @@ func _votos_camara(propios: int, total: int, apoyo: float) -> int:
 
 func apoyo_base(estado: EstadoSimulacion) -> float:
 	## Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
+	## §R7: gobernar sin ningún partido aliado resta congreso › estructura › penal_sin_coalicion, y la dificultad suma su regla «congreso_apoyo».
 	var c: Dictionary = leyes["congreso"]
+	var extra := 0.0
+	var est: Dictionary = c.get("estructura", _VACIO)
+	if not est.is_empty() and estado.etapa == "gobierno":
+		extra = float(ExigenciaGobierno.regla_de(leyes, estado, "congreso_apoyo", 0.0)) - (float(est["penal_sin_coalicion"]) if estado.coalicion.is_empty() else 0.0)
 	return clampf(float(c["apoyo_base"]) + float(c["peso_capital"]) * float(estado.indicadores.get("capital", 0.0)) + float(c["peso_cohesion"]) * float(estado.indicadores.get("cohesion", 0.0))
-			+ LunaDeMiel.valor(leyes, LunaDeMiel.intensidad(estado, leyes), "bono_apoyo") + MotorPersonaje.apoyo_congreso(estado, leyes), 0.0, 1.0)
+			+ LunaDeMiel.valor(leyes, LunaDeMiel.intensidad(estado, leyes), "bono_apoyo") + MotorPersonaje.apoyo_congreso(estado, leyes) + extra, 0.0, 1.0)
+
+
+func _apoyo_camara(estado: EstadoSimulacion, bloque: int, total: int, apoyo: float) -> float:
+	## §R7: si tu bancada más la de tus aliados no llega a la mitad de esa cámara (gobierno en minoría), el resto te apoya menos
+	## (congreso › estructura › factor_minoria): sin mayoría propia ni coalición, las leyes se caen más.
+	var est: Dictionary = leyes["congreso"].get("estructura", _VACIO)
+	if est.is_empty() or estado.etapa != "gobierno" or bloque * 2 > total:
+		return apoyo
+	return apoyo * float(est["factor_minoria"])
 
 
 func _bases(estado: EstadoSimulacion) -> Dictionary:
@@ -75,7 +89,8 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 		propios_dip = int(electo["diputados"]) + int(electo.get("pacto_diputados", 0))
 	propios_dip += int(estado.apoyo_coalicion["camara"])
 	propios_sen += int(estado.apoyo_coalicion["senado"])  # partidos aliados satisfechos (MotorCoalicion)
-	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
+	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, _apoyo_camara(estado, propios_sen, n_sen, apoyo)),
+			"dip": _votos_camara(propios_dip, n_dip, _apoyo_camara(estado, propios_dip, n_dip, apoyo))}
 
 
 func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
@@ -196,7 +211,7 @@ func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 		propios = roundi(float(propios) * float(total) / float(h["total_senadores"]))
 	var apoyo := apoyo_base(estado)
 	var coalicion := int(estado.apoyo_coalicion["camara" if camara else "senado"])
-	var aliados := roundi(float(maxi(0, total - propios - coalicion)) * apoyo) + coalicion  # como votar(): los escaños de la coalición salen del resto antes de aplicar el apoyo
+	var aliados := roundi(float(maxi(0, total - propios - coalicion)) * _apoyo_camara(estado, propios + coalicion, total, apoyo)) + coalicion  # como votar(): los escaños de la coalición salen del resto antes de aplicar el apoyo
 	return {"total": total, "propios": propios, "aliados": aliados, "oposicion": maxi(0, total - propios - aliados)}
 
 

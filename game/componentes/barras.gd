@@ -31,11 +31,15 @@ static func legado(est: EstadoSimulacion, lg: Dictionary) -> Dictionary:
 	for t in lg["turnos_evaluacion"]:
 		if int(t) >= est.turno_actual and not est.legado_evaluado.has(int(t)):
 			var faltan := int(t) - est.turno_actual
-			var cap := float(lg["penal_capital"]) * float(pend)
-			var apr := float(lg["penal_aprobacion"]) * float(pend)
+			var gr: Dictionary = lg.get("gradual", {})  # §R7: tope por corte y cobro repartido antes del corte (salvo el del cierre del mandato)
+			var cap := minf(float(lg["penal_capital"]) * float(pend), float(gr.get("tope_capital", INF)))
+			var apr := minf(float(lg["penal_aprobacion"]) * float(pend), float(gr.get("tope_aprobacion", INF)))
 			var cuando := Idioma.t("al cerrar esta semana") if faltan == 0 else (Idioma.t("en 1 semana") if faltan == 1 else Idioma.t("en %d semanas") % faltan)
-			return {"faltan": faltan, "texto": Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
-				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]}
+			var texto := Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
+				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]
+			if not gr.is_empty() and int(t) < int((lg["turnos_evaluacion"] as Array).back()):
+				texto += " " + Idioma.t("Se cobra de a poco en las %d semanas que terminan en el corte.") % int(gr["cuotas"])
+			return {"faltan": faltan, "texto": texto}
 	return {}
 
 

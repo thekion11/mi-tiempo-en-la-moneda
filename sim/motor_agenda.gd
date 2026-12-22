@@ -75,7 +75,7 @@ func estado_agenda() -> Dictionary:
 
 func _recargo(urg: Dictionary) -> float:
 	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto sobre max_simultaneos resta apoyo a todos (revisión 16-dic, B1).
-	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0))
+	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0)) - float(_cfg().get("patrocinio", 0.0))  # §R7: el mensaje del Ejecutivo suma votos
 
 
 func _prob_tc(tipo_id: String) -> float:
@@ -343,7 +343,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 				return _rechazar(p, p.get("ultimo_voto", {}), {"recurso": true, "cae": true}, false)
 			_entrar(p, "promulgacion")
 		_:
-			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]) * float(p.get("tc_escala", 1.0)), String(p["region"]))
+			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]) * float(p.get("tc_escala", 1.0)) * float(_cfg().get("bono_efecto", 1.0)), String(p["region"]))  # §R7: la agenda rinde más
 			_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": true, "agenda": true, "tc": bool(p["tc_recurso"])})
 			return _final(p, true, p.get("ultimo_voto", {}), {"recurso": bool(p["tc_recurso"]), "cae": false})
 	return {}
