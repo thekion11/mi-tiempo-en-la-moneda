@@ -45,26 +45,27 @@ static func crear(informe: Dictionary) -> Control:
 	var por_id := {}
 	for f in filas:
 		por_id[String(f["id"])] = f
+	var nuevo := es_nuevo(informe)  # el mismo informe abierto otra vez aparece quieto
 	# Titulares: la decisión de tasa y la inflación frente a su meta.
 	var tit := HBoxContainer.new()
 	tit.add_theme_constant_override("separation", 10)
 	var t: Dictionary = informe["tasa"]
 	var ft: Dictionary = por_id["tasa"]
 	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
-			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE))
+			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE, ft if nuevo else {}))
 	var fi: Dictionary = por_id["inflacion"]
-	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
+	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal(), fi if nuevo else {}))
 	col.add_child(tit)
 	col.add_child(InformeSecciones.resumen(informe))  # §CW: como un informe de política monetaria, parte por el resumen
 	# Gráfico de la inflación con su meta, su rango de tolerancia y la proyección a un año.
 	var tarjeta := _tarjeta()
 	var m: Dictionary = fi["meta"]
 	tarjeta.get_child(0).add_child(_encabezado(Idioma.t("Inflación y proyección a un año")))
-	tarjeta.get_child(0).add_child(_grafico(informe["serie"], fi))
+	tarjeta.get_child(0).add_child(_grafico(informe["serie"], fi, nuevo))
 	var nota := Tema.etiqueta(Idioma.t("Meta %s %% · tolerancia %s a %s · proyección %s") % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
 	tarjeta.get_child(0).add_child(nota)
 	col.add_child(tarjeta)
-	col.add_child(InformeSecciones.corredor(informe))
+	col.add_child(InformeSecciones.corredor(informe, nuevo))
 	# Una tarjeta por sección: nombre y unidad, tendencia, valor de hoy, cambio y proyección.
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
@@ -74,11 +75,15 @@ static func crear(informe: Dictionary) -> Control:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
 				if f.has("sectores"):
-					cc.add_child(InformeSecciones.sectores(f["sectores"]))
+					cc.add_child(InformeSecciones.sectores(f["sectores"], nuevo))
 		col.add_child(caja)
 	col.add_child(InformeSecciones.tabla(informe))
 	col.add_child(InformeSecciones.escenarios(informe))
 	return col
+
+
+static func es_nuevo(informe: Dictionary) -> bool:
+	return CifraViva.es_nuevo("informe", hash((informe["filas"] as Array).map(func(f: Dictionary) -> String: return texto_valor(f) + texto_cambio(f))))
 
 
 static func _tarjeta() -> PanelContainer:
@@ -109,7 +114,8 @@ static func _encabezado(texto: String) -> Control:
 	return h
 
 
-static func _titular(rotulo: String, cifra: String, estado: String, color: Color) -> Control:
+static func _titular(rotulo: String, cifra: String, estado: String, color: Color, f: Dictionary = {}) -> Control:
+	## Con `f` (la fila del indicador), la cifra cuenta desde el informe anterior hasta el de hoy.
 	var caja := PanelContainer.new()
 	caja.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var est := Tema.caja(FilasUI.HONDO, 14, Color(Tema.ORO, 0.45), 1)
@@ -121,7 +127,10 @@ static func _titular(rotulo: String, cifra: String, estado: String, color: Color
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	v.add_child(Tema.etiqueta_corta(rotulo, 10, Tema.TEXTO_SUAVE, false, 600))
-	v.add_child(Tema.etiqueta_corta(cifra, 28, Tema.TEXTO, true))
+	var num := Tema.etiqueta_corta(cifra, 28, Tema.TEXTO, true)
+	if not f.is_empty() and texto_cambio(f) != "=":
+		Movimiento.contar(num, float(f["valor"]), func(x: float) -> String: return "%s %%" % _num(x, int(f["decimales"])), float(f["valor"]) - float(f["cambio"]), CifraViva.DUR, 0.2)
+	v.add_child(num)
 	var chip := PanelContainer.new()
 	chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var ec := Tema.caja(Color(color, 0.18), 9)
@@ -194,7 +203,7 @@ static func _tendencia(f: Dictionary, serie: Array) -> Control:
 	return g
 
 
-static func _grafico(serie: Array, f: Dictionary) -> Control:
+static func _grafico(serie: Array, f: Dictionary, animar: bool = false) -> Control:
 	## Serie de la inflación en los últimos informes sobre la banda de tolerancia y la meta, con el abanico de la proyección a un año.
 	var g := Control.new()
 	g.name = "GraficoInflacion"
@@ -222,13 +231,18 @@ static func _grafico(serie: Array, f: Dictionary) -> Control:
 		var linea := PackedVector2Array()
 		for i in range(n):
 			linea.append(Vector2(eje + 4.0 + (corte - eje - 4.0) * (float(i) / float(maxi(1, n - 1))), y.call(pts[i])))
-		var fin: Vector2 = linea[n - 1]
-		var a := Vector2(eje + w - 2.0, y.call(float(f["proy_max"])))
-		var b := Vector2(eje + w - 2.0, y.call(float(f["proy_min"])))
-		g.draw_colored_polygon(PackedVector2Array([fin, a, b]), Color(Tema.ORO, 0.22))
-		g.draw_dashed_line(fin, (a + b) / 2.0, Color(Tema.ORO, 0.8), 1.5, 3.0)
+		var t := float(g.get_meta("avance", 1.0))  # primero la serie; al llegar a hoy se abre el abanico de la proyección
+		var fin_serie: Vector2 = linea[n - 1]
+		linea = CifraViva.recorte(linea, t / 0.7)
+		var fin: Vector2 = linea[linea.size() - 1]
+		var abre := clampf((t - 0.7) / 0.3, 0.0, 1.0)
+		var a := fin_serie.lerp(Vector2(eje + w - 2.0, y.call(float(f["proy_max"]))), abre)
+		var b := fin_serie.lerp(Vector2(eje + w - 2.0, y.call(float(f["proy_min"]))), abre)
+		if abre > 0.01:
+			g.draw_colored_polygon(PackedVector2Array([fin, a, b]), Color(Tema.ORO, 0.22))
+			g.draw_dashed_line(fin, (a + b) / 2.0, Color(Tema.ORO, 0.8), 1.5, 3.0)
 		g.draw_line(Vector2(corte, 0), Vector2(corte, h), Color(Tema.TEXTO_SUAVE, 0.25), 1.0)
-		if n > 1:
+		if n > 1 and fin.x > linea[0].x + 0.5:
 			var relleno := linea.duplicate()
 			relleno.append(Vector2(fin.x, h))
 			relleno.append(Vector2(linea[0].x, h))
@@ -236,4 +250,6 @@ static func _grafico(serie: Array, f: Dictionary) -> Control:
 			g.draw_polyline(linea, Tema.ORO, 2.5, true)
 		g.draw_circle(fin, 5.0, Color("#14405F"))
 		g.draw_circle(fin, 3.5, Tema.ORO))
+	if animar:
+		CifraViva.trazar(g)
 	return g
