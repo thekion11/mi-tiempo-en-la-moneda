@@ -1134,42 +1134,16 @@
     },
     {
      "id": "ev_1925_la_coruna",
-     "fecha": "1925-06",
-     "titulo": "Levantamiento en La Coruña",
-     "descripcion": "Obreros de la oficina salitrera La Coruña se alzan en Tarapacá.",
+     "fecha": "1925-06-05",
+     "titulo": "Matanza de La Coruña",
+     "descripcion": "Tras una huelga general en Iquique y en oficinas salitreras de la pampa, el 5 de junio de 1925 el Ejército ataca con cañones y ametralladoras la oficina La Coruña y otras de Tarapacá.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Mediación y comisión investigadora",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "capital",
-         "delta": -2
-        }
-       ]
-      },
-      {
-       "texto": "Operación militar",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        },
-        {
-         "ind": "rival",
-         "delta": 5
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "En junio de 1925 hubo una masacre de trabajadores en La Coruña (cifras no verificadas).",
-     "fuente": "memoria_chilena_movimientos_sociales",
-     "cifras_ilustrativas": true
+     "opciones": [],
+     "lo_que_paso": "El número de muertos no se conoce y las estimaciones difieren mucho: de «centenares» y de 600 a 800 obreros, según diplomáticos británicos, a más de 1.900 según otros historiadores (columna de El Mostrador). El gobierno felicitó al general a cargo.",
+     "fuente": "dh_mostrador_coruna",
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1925_constitucion",
@@ -4727,6 +4701,14 @@
    "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62907&periodo=1891-1925",
    "consultado": "2026-12-22",
    "tipo": "primaria"
+  },
+  {
+   "id": "dh_mostrador_coruna",
+   "institucion": "El Mostrador (columna de opinión con las cifras de varios historiadores)",
+   "titulo": "La horrenda matanza de La Coruña (7-jun-2020)",
+   "url": "https://www.elmostrador.cl/destacado/2020/06/07/la-horrenda-matanza-de-la-coruna/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
   }
  ]
 }

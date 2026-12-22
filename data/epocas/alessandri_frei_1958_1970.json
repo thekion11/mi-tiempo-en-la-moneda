@@ -1189,49 +1189,15 @@
     {
      "id": "ev_1969_pampa_irigoin",
      "fecha": "1969-03-09",
-     "titulo": "Desalojo de Pampa Irigoin",
-     "descripcion": "Familias sin casa ocupan un terreno en Puerto Montt.",
+     "titulo": "Matanza de Pampa Irigoin",
+     "descripcion": "En la madrugada del 9 de marzo de 1969 un contingente de 200 carabineros desaloja en Puerto Montt un terreno ocupado por más de 90 familias sin casa, por orden del ministro del Interior.",
      "categoria": "vivienda",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Desalojo policial",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        }
-       ]
-      },
-      {
-       "texto": "Expropiar y negociar",
-       "efectos": [
-        {
-         "ind": "fiscal",
-         "delta": -2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "capital",
-         "delta": -1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El desalojo dejó diez muertos (matanza de Puerto Montt).",
-     "fuente": "wiki_en_puerto_montt",
-     "cifras_ilustrativas": true
+     "opciones": [],
+     "lo_que_paso": "Murieron diez personas; la menor era una guagua de tres meses (BioBioChile).",
+     "fuente": "dh_biobio_pampa_irigoin",
+     "cifras_ilustrativas": false,
+     "sensible": true
     },
     {
      "id": "ev_1969_mapu",
@@ -1614,6 +1580,14 @@
    "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/63089&periodo=1925-1973",
    "consultado": "2026-12-22",
    "tipo": "primaria"
+  },
+  {
+   "id": "dh_biobio_pampa_irigoin",
+   "institucion": "BioBioChile",
+   "titulo": "52 años de la matanza de Pampa Irigoin (9-mar-2021)",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2021/03/09/52-anos-de-la-matanza-de-pampa-irigoin.shtml",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
   }
  ]
 }

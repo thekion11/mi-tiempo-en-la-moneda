@@ -3,7 +3,10 @@
 documentados», docs/DECISIONES.md §FD). Lo usa tools/importar_epocas.py: `aplicar` lo une a los paquetes al importar y `revisar` lo exige
 en --verificar.
 
-- «mejoras»: campos nuevos (título, descripción, lo que pasó, fuente, fecha) de hechos del dataset, por su id importado.
+- «mejoras»: campos nuevos (título, descripción, lo que pasó, fuente, fecha, sensible) de hechos del dataset, por su id importado. Con
+  «sensible» un hecho del dataset que venía como decisión pasa a aviso de memoria (sin opciones ni efectos).
+- «memoria»: ids de matanzas y represiones de huelgas, tomas y alzamientos (de cualquier época) que deben llegar como aviso de memoria:
+  docs/EPOCAS.md dice «nunca una masacre como decisión», y --verificar lo exige (sensible y sin opciones en el paquete).
 - «eventos»: hechos nuevos de un gobierno, con su fuente. Con «sensible» son avisos de memoria: sin opciones ni efectos (EpocaEventos los
   marca `memoria`, fuera de lo que puntúa o comenta la semana). Los demás traen opciones con efectos como los del dataset.
 - «fuentes»: fuentes nuevas (ids «dh_…»), que se suman al paquete de cada época que las usa.
@@ -19,7 +22,7 @@ import epocas_comun as ec
 
 CONTENIDO = ec.ROOT / "tools" / "epocas_contenido_ddhh.json"
 TIPOS_FUENTE = {"primaria", "academica", "secundaria"}
-CAMPOS_MEJORA = ("titulo", "descripcion", "lo_que_paso", "fuente", "fecha")
+CAMPOS_MEJORA = ("titulo", "descripcion", "lo_que_paso", "fuente", "fecha", "sensible")
 CAMPOS_EVENTO = ("id", "fecha", "titulo", "descripcion", "categoria", "tipo", "opciones", "lo_que_paso", "fuente")
 
 
@@ -55,6 +58,8 @@ def aplicar(paquetes: list, contenido: dict = None) -> list:
         for k in CAMPOS_MEJORA:
             if k in m:
                 e[k] = m[k]
+        if m.get("sensible"):
+            e["cifras_ilustrativas"] = False  # aviso de memoria: sin opciones ni efectos ilustrativos (las vacía el bucle de abajo)
         con_fuente(p, e["fuente"])
     for nuevo in c.get("eventos", []):
         pg = por_gob.get((nuevo.get("epoca"), nuevo.get("gobierno")))
@@ -113,6 +118,13 @@ def errores_contenido(c: dict, paquetes: list, regex: list, reglas: dict, corte:
             for e in g["eventos"]:
                 if e.get("sensible") and e.get("opciones"):
                     err.append(f"«{e['id']}»: un hecho sensible no puede traer opciones (aviso de memoria, sin puntos)")
+    curado = dict(c.get("mejoras", {}), **{n.get("id"): n for n in c.get("eventos", [])})
+    for eid in c.get("memoria", []):
+        if eid in curado and not curado[eid].get("sensible"):
+            err.append(f"«{eid}»: en «memoria» pero su mejora o evento curado no dice «sensible»")
+        e = por_ev[eid][2] if eid in por_ev else None
+        if e is None or not e.get("sensible") or e.get("opciones") or e.get("efectos_base") or e.get("cifras_ilustrativas"):
+            err.append(f"«{eid}»: una matanza va como aviso de memoria (sensible, sin opciones ni efectos), nunca como decisión")
     return err
 
 
@@ -186,6 +198,10 @@ def autoprueba(c: dict, paquetes: list, regex: list, reglas: dict, corte: str) -
         "paquete sin regenerar": lambda _x, p: next(e for q in p for g in q["gobiernos"] for e in g["eventos"] if e["id"] == c["eventos"][dec]["id"]).update(titulo="Viejo"),
         "hecho sensible del dataset con opciones": lambda _x, p: next(e for q in p for g in q["gobiernos"] for e in g["eventos"] if e.get("sensible")).update(
             opciones=[{"texto": "Ordenar", "efectos": []}]),
+        "matanza como decisión": lambda _x, p: next(e for q in p for g in q["gobiernos"] for e in g["eventos"] if e["id"] == c["memoria"][0]).update(
+            sensible=False, opciones=[{"texto": "Desalojar por la fuerza", "efectos": [{"ind": "aprobacion", "delta": -8}]}]),
+        "matanza de la lista que no es un hecho": lambda x, _p: x["memoria"].append("ev_1900_no_existe"),
+        "matanza mejorada sin sensible": lambda x, _p: x["mejoras"][c["memoria"][0]].pop("sensible"),
     }
     err = []
     if errores_contenido(c, paquetes, regex, reglas, corte):

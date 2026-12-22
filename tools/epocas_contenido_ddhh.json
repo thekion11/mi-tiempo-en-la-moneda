@@ -1,5 +1,5 @@
 {
- "nota": "Contenido curado de derechos humanos y hechos documentados de la economía y la sociedad por época (pedido del dueño del 22-dic-2026, docs/DECISIONES.md §FD; docs/EPOCAS.md › «Hechos documentados»). tools/importar_epocas.py lo une a data/epocas/ con tools/epocas_ddhh.py: «mejoras» cambia campos de hechos del dataset (por su id importado) y «eventos» suma hechos nuevos a un gobierno. Todo hecho lleva una fuente de «fuentes» o del paquete de su época, leída al escribirlo (consultado 2026-12-22). Un hecho con «sensible» es un aviso de memoria (sin opciones ni efectos: violaciones de derechos humanos, nunca puntos); los económicos y sociales que un gobernante pudo decidir de otra forma traen opciones con efectos dentro de ±8. Personas: solo fallecidas antes del 22-dic-2021; las vivas o sin fecha de muerte conocida van por su cargo, y los títulos de las fuentes no llevan nombres de autores. Cifras disputadas: el texto lo dice y nombra cada fuente. No editar data/epocas/ a mano: se regenera.",
+ "nota": "Contenido curado de derechos humanos y hechos documentados de la economía y la sociedad por época (pedido del dueño del 22-dic-2026, docs/DECISIONES.md §FD; docs/EPOCAS.md › «Hechos documentados»). tools/importar_epocas.py lo une a data/epocas/ con tools/epocas_ddhh.py: «mejoras» cambia campos de hechos del dataset (por su id importado) y «eventos» suma hechos nuevos a un gobierno. Todo hecho lleva una fuente de «fuentes» o del paquete de su época, leída al escribirlo (consultado 2026-12-22). Un hecho con «sensible» es un aviso de memoria (sin opciones ni efectos: violaciones de derechos humanos, nunca puntos); los económicos y sociales que un gobernante pudo decidir de otra forma traen opciones con efectos dentro de ±8. Personas: solo fallecidas antes del 22-dic-2021; las vivas o sin fecha de muerte conocida van por su cargo, y los títulos de las fuentes no llevan nombres de autores. «memoria» lista las matanzas y represiones de huelgas, tomas y alzamientos de todas las épocas: van siempre como aviso de memoria, nunca como decisión (también las del dataset, por «mejoras» con «sensible»). Cifras disputadas: el texto lo dice y nombra cada fuente. No editar data/epocas/ a mano: se regenera.",
  "fuentes": [
   {
    "id": "dh_udp_cifras",
@@ -184,6 +184,30 @@
    "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2017/10/19/osorninos-recuerdan-los-105-anos-de-la-mayor-matanza-que-recuerde-la-provincia.shtml",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "dh_mostrador_coruna",
+   "institucion": "El Mostrador (columna de opinión con las cifras de varios historiadores)",
+   "titulo": "La horrenda matanza de La Coruña (7-jun-2020)",
+   "url": "https://www.elmostrador.cl/destacado/2020/06/07/la-horrenda-matanza-de-la-coruna/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_mc_duhalde",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Alfredo Duhalde Vásquez",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-95021.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_biobio_pampa_irigoin",
+   "institucion": "BioBioChile",
+   "titulo": "52 años de la matanza de Pampa Irigoin (9-mar-2021)",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2021/03/09/52-anos-de-la-matanza-de-pampa-irigoin.shtml",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
   }
  ],
  "mejoras": {
@@ -266,7 +290,51 @@
   "ev_1934_ranquil": {
    "fuente": "dh_mc_ranquil",
    "descripcion": "Campesinos y mapuche del Alto Biobío se alzan, junto a obreros de Lonquimay, ante el desalojo de tierras que se les habían entregado en 1928.",
-   "lo_que_paso": "La policía reprimió el alzamiento con violencia: Memoria Chilena cifra en más de un centenar los insurgentes muertos; el número exacto no se conoce."
+   "lo_que_paso": "La policía reprimió el alzamiento con violencia: Memoria Chilena cifra en más de un centenar los insurgentes muertos; el número exacto no se conoce.",
+   "sensible": true
+  },
+  "ev_1907_santa_maria": {
+   "titulo": "Matanza de la Escuela Santa María de Iquique",
+   "descripcion": "En diciembre de 1907 miles de obreros del salitre en huelga bajan a Iquique y se instalan en la Escuela Santa María. El 21 de diciembre se niegan a dejarla y el general Roberto Silva Renard ordena a sus tropas disparar contra la multitud.",
+   "lo_que_paso": "Según testigos que cita Memoria Chilena, más de 200 cadáveres quedaron en la plaza Montt y entre 200 y 400 heridos fueron a los hospitales, de los que más de noventa murieron esa noche. El total de muertos no se conoce: otras estimaciones difieren mucho.",
+   "fuente": "memoria_chilena_santa_maria_iquique",
+   "sensible": true
+  },
+  "ev_1921_san_gregorio": {
+   "titulo": "Matanza de la oficina San Gregorio",
+   "descripcion": "El 3 de febrero de 1921, en la oficina salitrera San Gregorio, cerca de Antofagasta, más de dos mil obreros y sus familias se niegan a irse tras el cierre sin que la empresa les pague. Ante el avance de la multitud, la tropa abre fuego.",
+   "lo_que_paso": "Murieron entre 60 y 80 obreros: las cifras de los historiadores citados por Radio Universidad de Chile van de 60 a más de 70. La multitud mató al administrador, al teniente que mandaba la tropa y a un suboficial.",
+   "fuente": "radio_uchile_san_gregorio",
+   "sensible": true
+  },
+  "ev_1925_la_coruna": {
+   "titulo": "Matanza de La Coruña",
+   "fecha": "1925-06-05",
+   "descripcion": "Tras una huelga general en Iquique y en oficinas salitreras de la pampa, el 5 de junio de 1925 el Ejército ataca con cañones y ametralladoras la oficina La Coruña y otras de Tarapacá.",
+   "lo_que_paso": "El número de muertos no se conoce y las estimaciones difieren mucho: de «centenares» y de 600 a 800 obreros, según diplomáticos británicos, a más de 1.900 según otros historiadores (columna de El Mostrador). El gobierno felicitó al general a cargo.",
+   "fuente": "dh_mostrador_coruna",
+   "sensible": true
+  },
+  "ev_1938_seguro_obrero": {
+   "titulo": "Matanza del Seguro Obrero",
+   "descripcion": "El 5 de septiembre de 1938 jóvenes del Movimiento Nacional Socialista intentan un golpe de Estado y se atrincheran en el edificio de la Caja de Seguro Obrero, frente a La Moneda.",
+   "lo_que_paso": "Tras rendirse, 59 de esos jóvenes fueron masacrados por policías y militares (Memoria Chilena). La matanza desprestigió al gobierno.",
+   "fuente": "mc_seguro_obrero",
+   "sensible": true
+  },
+  "ev_1946_plaza_bulnes": {
+   "titulo": "Matanza de la Plaza Bulnes",
+   "descripcion": "El 28 de enero de 1946 una concentración obrera en la Plaza Bulnes, en el centro de Santiago, termina en graves incidentes con la policía.",
+   "lo_que_paso": "Murieron seis personas por la fuerte represión policial (Memoria Chilena). El ministro de Obras Públicas renunció en rechazo a la violencia policial.",
+   "fuente": "dh_mc_duhalde",
+   "sensible": true
+  },
+  "ev_1969_pampa_irigoin": {
+   "titulo": "Matanza de Pampa Irigoin",
+   "descripcion": "En la madrugada del 9 de marzo de 1969 un contingente de 200 carabineros desaloja en Puerto Montt un terreno ocupado por más de 90 familias sin casa, por orden del ministro del Interior.",
+   "lo_que_paso": "Murieron diez personas; la menor era una guagua de tres meses (BioBioChile).",
+   "fuente": "dh_biobio_pampa_irigoin",
+   "sensible": true
   }
  },
  "eventos": [
@@ -276,7 +344,7 @@
    "id": "ev_1974_colonia_dignidad",
    "fecha": "1974",
    "titulo": "Colonia Dignidad, centro de detención de la DINA",
-   "descripcion": "En el enclave alemán que Paul Schäfer fundó en 1961 cerca de Parral, la DINA mantiene a presos políticos y a civiles secuestrados. Son interrogados y al menos algunos, torturados. Uno de ellos sigue desaparecido desde 1974.",
+   "descripcion": "En el enclave alemán que Paul Schäfer fundó en 1961 cerca de Parral, la DINA mantiene a presos políticos y a civiles secuestrados. Son interrogados y, al menos algunos, torturados. Según la Corte Suprema, de muchas de esas víctimas se ignora hasta hoy su paradero.",
    "categoria": "seguridad",
    "tipo": "crisis",
    "lo_que_paso": "En 2016 la Corte Suprema estableció el vínculo de la colonia con la DINA y condenó a cinco personas por asociación ilícita. Schäfer, condenado en 2006 a 20 años por abusos sexuales de niños en la colonia, murió preso en 2010.",
@@ -726,5 +794,15 @@
    "sensible": true,
    "opciones": []
   }
+ ],
+ "memoria": [
+  "ev_1907_santa_maria",
+  "ev_1912_forrahue",
+  "ev_1921_san_gregorio",
+  "ev_1925_la_coruna",
+  "ev_1934_ranquil",
+  "ev_1938_seguro_obrero",
+  "ev_1946_plaza_bulnes",
+  "ev_1969_pampa_irigoin"
  ]
 }

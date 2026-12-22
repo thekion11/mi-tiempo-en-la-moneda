@@ -139,6 +139,8 @@ func _todos(datos: Dictionary, c: Dictionary) -> void:
 	var esperados := 17
 	for n in c["eventos"]:
 		esperados += 1 if bool(n.get("sensible", false)) else 0
+	for m in (c["mejoras"] as Dictionary).values():
+		esperados += 1 if bool(m.get("sensible", false)) else 0  # matanzas del dataset que eran decisiones (revisión de PR #262)
 	var sensibles := 0
 	var escenarios := 0
 	for e in Epoca.indice()["epocas"]:
@@ -161,7 +163,17 @@ func _todos(datos: Dictionary, c: Dictionary) -> void:
 				for v in vetados:
 					_check((v[0] as RegEx).search(String(t)) == null, "%s: «%s» nombra a una persona no utilizable" % [g["id"], v[1]])
 	_check(escenarios == 79, "79 escenarios de época (%d)" % escenarios)
-	_check(sensibles == esperados, "hechos sensibles: los 17 del dataset más los nuevos (%d de %d)" % [sensibles, esperados])
+	_check(sensibles == esperados, "hechos sensibles: los 17 del dataset, las matanzas pasadas a memoria y los nuevos (%d de %d)" % [sensibles, esperados])
+
+
+func _matanzas(c: Dictionary) -> void:
+	## Ninguna matanza llega como decisión (docs/EPOCAS.md: «nunca una masacre como decisión»): las de «memoria» son avisos sin opciones.
+	var lista: Array = c.get("memoria", [])
+	_check(lista.size() >= 8, "la lista de matanzas tiene al menos las 8 de la revisión (%d)" % lista.size())
+	for id in lista:
+		var donde := _gobierno_de(String(id))
+		var h := _hecho(donde, String(id)) if donde.size() == 2 else {}
+		_check(bool(h.get("sensible", false)) and (h.get("opciones", []) as Array).is_empty(), "%s: aviso de memoria, sin opciones" % id)
 
 
 func _pib(datos: Dictionary) -> void:
@@ -226,6 +238,7 @@ func _init() -> void:
 		var n := _hechos(datos, c)
 		print("hechos del contenido en sus escenarios: %d" % n)
 		_todos(datos, c)
+		_matanzas(c)
 	_pib(datos)
 	_bots(datos)
 	_check(Datos.huella(datos) == huella, "los datos y su huella no cambian")
