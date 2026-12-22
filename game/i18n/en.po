@@ -12646,3 +12646,9 @@ msgstr "Who they were"
 
 msgid "Jugaste como %s (%s)."
 msgstr "You played as %s (%s)."
+
+msgid "El juego se actualizó y tu partida se adaptó a la nueva versión: sigue donde la dejaste."
+msgstr "The game was updated and your save was adapted to the new version: pick up right where you left off."
+
+msgid "El juego se actualizó: tu partida sigue, pero %d de tus %d decisiones ya no aplican con el contenido nuevo y quedaron fuera. Tu archivo anterior quedó guardado aparte."
+msgstr "The game was updated: your save carries on, but %d of your %d decisions no longer apply with the new content and were left out. Your previous file was saved separately."

@@ -237,8 +237,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 		var p := PantallaDesarrolloPartido.new(); p.motor = motor; p.listo.connect(func() -> void: guardar(); mostrar_dia()); _cambiar(p)
 	else:
 		mostrar_dia()
-	if anterior != null:
-		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
+	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 
 
 func mostrar_gabinete() -> void:
@@ -265,6 +264,8 @@ func continuar_guardado() -> void:
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(RUTA_RESPALDO), ProjectSettings.globalize_path(RUTA_GUARDADO))
 			g = b
 			recuperado = true
+	if MigracionGuardado.continuar(self, g):  # §R9: otra versión de los datos ya no descarta la partida: se reproduce con los datos nuevos
+		return
 	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or str(g.get("huella_datos", "")) != _huella_datos:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
@@ -285,8 +286,7 @@ func continuar_guardado() -> void:
 		guardar_instantanea()  # el próximo arranque ya no tendrá que simular el historial
 	UrbanoBase.reiniciar()
 	mostrar_dia()
-	if anterior != null:
-		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
+	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 	if _pantalla is PantallaDia:
 		(_pantalla as PantallaDia).retomar_decisiones()  # una decisión que quedó abierta al cerrarse la app
 	if recuperado and _pantalla is PantallaDia:
