@@ -99,8 +99,10 @@ func gustos(i: int) -> Dictionary:
 func escanos(i: int) -> PackedInt32Array:
 	## Escaños de la facción `i` [diputados, senadores] (su peso sobre tus escaños propios; la última se queda con el resto).
 	var _m: MotorTurno = _ref.get_ref()
-	var s := escanos_propios(_m.estado, _m.catalogo_leyes)
-	var w: Array = cfg()["pesos"]
+	return _escanos_de(i, escanos_propios(_m.estado, _m.catalogo_leyes), cfg()["pesos"])
+
+
+static func _escanos_de(i: int, s: PackedInt32Array, w: Array) -> PackedInt32Array:
 	var res := PackedInt32Array([0, 0])
 	for k in range(2):
 		var a := roundi(float(s[k]) * float(w[0]))
@@ -114,10 +116,10 @@ func discolos_de(i: int) -> PackedInt32Array:
 	var st := estado()
 	if st.is_empty():
 		return PackedInt32Array([0, 0])
-	var f: Dictionary = st["f"][i]
-	var c := cfg()
-	var e := escanos(i)
-	var sem := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+	return _discolos(st["f"][i], cfg(), escanos(i), (_ref.get_ref() as MotorTurno).eventos.semana_abs())
+
+
+static func _discolos(f: Dictionary, c: Dictionary, e: PackedInt32Array, sem: int) -> PackedInt32Array:
 	if int(f["q"]) > sem:
 		return e
 	var u := float(c["umbral_discolos"])
@@ -128,9 +130,14 @@ func discolos_de(i: int) -> PackedInt32Array:
 
 
 func _recalcular(st: Dictionary) -> void:
+	## = discolos_de de las tres facciones, sumados (los escaños propios, la configuración y la semana se leen una vez).
+	var _m: MotorTurno = _ref.get_ref()
+	var c := cfg()
+	var s := escanos_propios(_m.estado, _m.catalogo_leyes)
+	var sem := _m.eventos.semana_abs()
 	var d := [0, 0]
 	for i in range(IDS.size()):
-		var x := discolos_de(i)
+		var x := _discolos(st["f"][i], c, _escanos_de(i, s, c["pesos"]), sem)
 		d[0] += x[0]
 		d[1] += x[1]
 	st["d"] = d

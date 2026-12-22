@@ -16,6 +16,8 @@ extends RefCounted
 const CLAVE := "rival_nemesis"
 const NIVELES := ["debil", "en_pie", "fuerte", "amenaza"]
 const _NADA := {}
+const TIPOS_LEIDOS := ["escandalo_ministro", "escandalo_partido", "adp_escandalo", "votacion", "sala_crisis", "choque_sin_respuesta", "renuncia",
+		"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central"]  # tipos del registro que lee el rival, en este orden
 
 var _ref: WeakRef
 
@@ -169,9 +171,10 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 		desde = 0
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
-	for tipo in ["escandalo_ministro", "escandalo_partido", "adp_escandalo", "votacion", "sala_crisis", "choque_sin_respuesta", "renuncia",
-			"coalicion_ruptura", "gira", "obra_terminada", "debate", "faccion", "banco_central"]:
+	for tipo in TIPOS_LEIDOS:
 		var pos: Array = ix.de(tipo)
+		if pos.is_empty() or int(pos[-1]) < desde:
+			continue  # nada nuevo de este tipo (lo común)
 		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			var a: Dictionary = reg[pos[k]]
 			if String(a["etapa"]) != "gobierno":
@@ -180,13 +183,14 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 			if not h.is_empty() and w.has(String(h["clave"])):
 				h["delta"] = float(w[String(h["clave"])])
 				res.append(h)
-	var cumpl := _m.estado.promesas_campana.size() - _m.estado.promesas_pendientes().size()
+	var pend := _m.estado.promesas_pendientes().size()  # una sola vez por semana (recorre las promesas)
+	var cumpl := _m.estado.promesas_campana.size() - pend
 	for i in range(maxi(0, cumpl - int(st["cumpl"]))):
 		res.append({"clave": "promesa_cumplida", "delta": float(w["promesa_cumplida"]), "ref": ""})
 	st["cumpl"] = cumpl
 	var cada := int(c["aniversario_semanas"])
 	if _m.estado.turno_actual > 1 and (_m.estado.turno_actual - 1) % cada == 0:
-		var atras := mini(_m.estado.promesas_pendientes().size(), int(c["tope_promesas"]))
+		var atras := mini(pend, int(c["tope_promesas"]))
 		if atras > 0:
 			res.append({"clave": "promesas_atrasadas", "delta": float(w["promesa_atrasada"]) * float(atras), "ref": str(atras)})
 	return res
