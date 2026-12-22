@@ -300,6 +300,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
 		if ev.has("choque"):  # choque entre dos ministros: sus caras frente a frente (sim/choques_ministros.gd)
 			cuerpo.add_child(EscenaChoque.crear(ev["choque"]))
+		if ev.has("movilizacion"):  # paro o marcha de un gremio: escalera de fases, su dirigente y el costo semanal (sim/movilizaciones.gd)
+			cuerpo.add_child(EscenaMovilizacion.crear(ev["movilizacion"]))
+		if ev.has("caso"):  # caso de corrupción: portada del medio y las caras (sim/casos_corrupcion.gd)
+			cuerpo.add_child(EscenaCaso.crear(ev["caso"]))
 		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null

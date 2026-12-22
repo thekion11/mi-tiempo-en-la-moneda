@@ -1387,5 +1387,263 @@
    "titulo": "Salen {a} y {b} del gabinete",
    "descripcion": "Cortaste la pelea de raíz. Asumen los mejores candidatos disponibles en {cargo_a} y {cargo_b}."
   }
+ },
+ "movilizaciones": {
+  "nota": "Movilizaciones de gremios (sim/movilizaciones.gd; dueño, 16-dic-2026). Placeholders: {gremio} (plural, con artículo), {corto} (plural), {fase}, {fase_min}, {ley}. Gremios, dirigentes y voceros ficticios.",
+  "fases": [
+   "Marcha",
+   "Paro",
+   "Paro nacional"
+  ],
+  "gremios": {
+   "mineria": {
+    "nombre": "las grandes mineras",
+    "corto": "Mineras",
+    "fases": [
+     "Campaña en contra",
+     "Inversiones congeladas",
+     "Faenas detenidas"
+    ]
+   },
+   "empresarios": {
+    "nombre": "los gremios empresariales",
+    "corto": "Empresarios",
+    "fases": [
+     "Campaña de avisos",
+     "Inversión congelada",
+     "Paro empresarial"
+    ]
+   },
+   "comercio": {
+    "nombre": "los comerciantes de barrio",
+    "corto": "Comerciantes",
+    "fases": [
+     "Cacerolazo",
+     "Cierre de locales",
+     "Cierre nacional del comercio"
+    ]
+   },
+   "camioneros": {
+    "nombre": "los camioneros",
+    "corto": "Camioneros",
+    "fases": [
+     "Caravana lenta",
+     "Paro de camiones",
+     "Paro nacional de camiones"
+    ]
+   },
+   "portuarios": {
+    "nombre": "los portuarios",
+    "corto": "Portuarios",
+    "fases": [
+     "Marcha portuaria",
+     "Paro en los puertos",
+     "Paro nacional portuario"
+    ]
+   },
+   "agricultores": {
+    "nombre": "los agricultores y regantes",
+    "corto": "Agricultores",
+    "fases": [
+     "Tractorazo",
+     "Corte de rutas rurales",
+     "Paro agrícola nacional"
+    ]
+   },
+   "profesores": {
+    "nombre": "los profesores",
+    "corto": "Profesores",
+    "fases": [
+     "Marcha docente",
+     "Paro docente",
+     "Paro nacional indefinido"
+    ]
+   },
+   "salud": {
+    "nombre": "los funcionarios de la salud",
+    "corto": "Funcionarios de la salud",
+    "fases": [
+     "Marcha de delantales",
+     "Paro de la salud",
+     "Paro nacional de la salud"
+    ]
+   },
+   "estudiantes": {
+    "nombre": "los estudiantes",
+    "corto": "Estudiantes",
+    "fases": [
+     "Marcha estudiantil",
+     "Tomas y paros",
+     "Paro nacional estudiantil"
+    ]
+   },
+   "trabajadores": {
+    "nombre": "las centrales sindicales",
+    "corto": "Sindicatos",
+    "fases": [
+     "Marcha sindical",
+     "Paro sectorial",
+     "Paro nacional"
+    ]
+   }
+  },
+  "titulo": {
+   "0": [
+    "{corto}: {fase_min} contra «{ley}»",
+    "{corto} salen a la calle por «{ley}»",
+    "{fase}: {gremio} contra la ley"
+   ],
+   "1": [
+    "{corto} endurecen la protesta",
+    "Sube la presión: {fase_min}",
+    "{fase} contra «{ley}»"
+   ],
+   "2": [
+    "{fase}: el país siente la protesta",
+    "{corto} van a todo: {fase_min}",
+    "Se detiene el país: {fase_min}"
+   ]
+  },
+  "descripcion": {
+   "0": [
+    "{gremio} se movilizan contra «{ley}» ({fase_min}). Dicen que la ley los golpea y piden que la cambies o los compenses.",
+    "Primera señal de {gremio}: {fase_min}. Si no hay respuesta sobre «{ley}», amenazan con parar."
+   ],
+   "1": [
+    "Sin acuerdo, la protesta escala: {fase_min}. Cada semana cuesta más aprobación y el Estado funciona más lento.",
+    "El conflicto sube de nivel: {fase_min}. La dirigencia no vuelve sin una respuesta sobre «{ley}»."
+   ],
+   "2": [
+    "Última fase: {fase_min}. Es la más cara: si resistes, se puede agotar sola; si cedes, se acaba hoy.",
+    "{fase}: el conflicto ya es nacional y todos miran cómo respondes."
+   ]
+  },
+  "ley_tramite": "La ley sigue en el Congreso: puedes retirarla.",
+  "ley_aprobada": "La ley ya rige: puedes suavizarla y devolver parte de lo que cambió.",
+  "lineas": {
+   "0": [
+    "No es contra el gobierno, es contra esa ley.",
+    "Nos escucha ahora o nos escucha en la calle.",
+    "Venimos en paz, pero venimos muchos."
+   ],
+   "1": [
+    "Paramos porque no nos dejaron otra opción.",
+    "Cada día que pasa le cuesta más a usted que a nosotros.",
+    "Esta ley la pagamos nosotros."
+   ],
+   "2": [
+    "Si no hay respuesta, el país se detiene.",
+    "Ya no hay vuelta atrás: o se corrige la ley o seguimos.",
+    "Lo advertimos tres veces. Ahora paramos todos."
+   ]
+  },
+  "opciones": {
+   "cambiar_tramite": "Retirar el proyecto",
+   "cambiar_aprobada": "Suavizar la ley",
+   "compensar": "Compensar con un bono",
+   "resistir": "Resistir sin ceder",
+   "reprimir": "Despejar con la fuerza pública"
+  },
+  "fin": {
+   "desgaste": {
+    "titulo": "{gremio} levantan la movilización",
+    "descripcion": "Resististe y la movilización se desgastó: {gremio} vuelven a sus labores sin conseguir cambios a «{ley}». Ganas autoridad, pero la relación queda herida."
+   },
+   "agotado": {
+    "titulo": "Se agota la protesta de {gremio}",
+    "descripcion": "Tras semanas de paro, {gremio} vuelven sin acuerdo. «{ley}» sigue igual, pero el conflicto dejó heridas en tu coalición."
+   },
+   "ley_caida": {
+    "titulo": "{gremio} celebran: cayó «{ley}»",
+    "descripcion": "El Congreso rechazó «{ley}» y {gremio} levantan la movilización. Lo cuentan como un triunfo propio."
+   }
+  }
+ },
+ "casos": {
+  "nota": "Casos de corrupción (sim/casos_corrupcion.gd; dueño, 16-dic-2026). Placeholders: {caso}, {medio}, {cargo} (el ministerio), {quien}. Casos, medios y personajes ficticios: los textos nombran el ministerio, no a la persona.",
+  "nombres": [
+   "Caso Consultorías Express",
+   "Caso Viáticos Dorados",
+   "Caso Pavimento Fantasma",
+   "Caso Licitación a la Medida",
+   "Caso Tarjeta Corporativa",
+   "Caso Asesores Invisibles",
+   "Caso Terreno Fiscal",
+   "Caso Software Inflado",
+   "Caso Arriendo Sobrevalorado",
+   "Caso Pasajes en Primera",
+   "Caso Cuñado Proveedor",
+   "Caso Estudio Duplicado"
+  ],
+  "medio_generico": "Un medio digital",
+  "titulo": [
+   "{caso}: la investigación llega a {cargo}",
+   "{medio} destapa el {caso}",
+   "El {caso} salpica a {cargo}"
+  ],
+  "titulares": [
+   "{caso}: la trama que salpica a {cargo}",
+   "Documentos comprometen a {cargo} en el {caso}",
+   "Pagos irregulares en {cargo}: así funcionaba el {caso}",
+   "{cargo} en la mira por el {caso}"
+  ],
+  "descripcion": {
+   "escandalo": [
+    "El tropiezo de la semana pasada era la punta del iceberg: {medio} publica el {caso} y apunta a {cargo}. Todos esperan tu decisión.",
+    "Tras el escándalo, {medio} revela facturas y correos del {caso} en {cargo}. La oposición pide cabezas."
+   ],
+   "azar": [
+    "{medio} publica el {caso}: contratos y pagos dudosos en {cargo}. Nadie sabe aún si hay responsabilidad de quien lo dirige.",
+    "Una filtración a {medio} abre el {caso} en {cargo}. La prensa espera que digas si defiendes, sacas o investigas."
+   ]
+  },
+  "linea_periodista": [
+   "Tenemos las facturas y los correos. ¿Va a responder?",
+   "No pregunto por el cargo: pregunto por los contratos.",
+   "Si no hay nada que esconder, que abran los documentos.",
+   "La fuente es sólida. El gobierno tiene que dar explicaciones."
+  ],
+  "linea_ministro": [
+   "Todo se hizo conforme a la ley. Voy a aclararlo.",
+   "Es una operación política en mi contra.",
+   "Pongo mis antecedentes a disposición. No tengo nada que ocultar.",
+   "Pido que esperen los resultados antes de condenar."
+  ],
+  "opciones": {
+   "defender": "Respaldar en público",
+   "sacar": "Pedir la renuncia",
+   "auditoria": "Auditoría de la Contraloría",
+   "comision": "Comisión independiente"
+  },
+  "quien_auditoria": "La auditoría de la Contraloría",
+  "quien_comision": "La comisión independiente",
+  "resultado": {
+   "limpio": {
+    "titulo": "{caso}: no hay responsabilidad en {cargo}",
+    "descripcion": "{quien} no encontró responsabilidad de quien dirige {cargo}. Sale fortalecido y tu decisión de investigar se valora.",
+    "titular": "{quien} despeja a {cargo} en el {caso}"
+   },
+   "culpable": {
+    "titulo": "{caso}: hay responsabilidad en {cargo}",
+    "descripcion": "{quien} confirmó responsabilidad en {cargo}. Sale del gabinete y asume otra persona. Duele, pero investigar a tiempo te ahorra lo peor.",
+    "titular": "{quien} confirma irregularidades en {cargo}"
+   }
+  },
+  "reaparece": {
+   "titulo": "Pruebas nuevas en el {caso}",
+   "descripcion": "{medio} publica nuevos documentos del {caso}: había responsabilidad en {cargo}. Haberlo defendido sale caro y quien lo dirigía deja el gabinete.",
+   "titular": "Nuevos documentos reabren el {caso}"
+  },
+  "archiva_def": {
+   "titulo": "Se archiva el {caso}",
+   "descripcion": "La investigación judicial del {caso} se archiva sin cargos. Tu respaldo a {cargo} resultó correcto.",
+   "titular": "Archivan el {caso}: no hubo delito"
+  },
+  "archiva_sac": {
+   "titulo": "El {caso} termina sin cargos",
+   "descripcion": "La justicia archiva el {caso}: no hubo responsabilidad en {cargo}. Sacar a quien lo dirigía fue apresurado y su partido lo recuerda.",
+   "titular": "Sin cargos en el {caso}: ¿una salida apresurada?"
+  },
+  "nota_ficcion": "Caso ficticio de la partida: no alude a hechos ni a personas reales."
  }
 }

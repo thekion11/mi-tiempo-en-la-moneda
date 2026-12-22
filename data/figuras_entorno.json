@@ -1968,6 +1968,35 @@
         ]
       },
       "figura_partido": "bustos"
+    },
+    {
+      "id": "gremio:camioneros",
+      "nombre": "Ramón Quezada Pinto",
+      "rol": "Vocero de los dueños de camiones del sur",
+      "grupo": "gremio",
+      "rasgo": "Camionero de tercera generación; maneja el paro como maneja la ruta: sin frenar",
+      "retrato": {
+        "edad": "adulta",
+        "pelo": "corto",
+        "piel": "media",
+        "barba": "bigote",
+        "fem": false
+      },
+      "bio": "Habla por los dueños de camiones del sur en las movilizaciones (sim/movilizaciones.gd). Personaje ficticio."
+    },
+    {
+      "id": "gremio:agricultores",
+      "nombre": "Eliana Soto Ibacache",
+      "rol": "Presidenta de una federación de regantes",
+      "grupo": "gremio",
+      "rasgo": "Agricultora del valle; cuenta el agua por litros y la paciencia por temporadas",
+      "retrato": {
+        "edad": "adulta",
+        "pelo": "tomado",
+        "piel": "morena",
+        "fem": true
+      },
+      "bio": "Habla por los agricultores y regantes en las movilizaciones (sim/movilizaciones.gd). Personaje ficticio."
     }
   ]
 }

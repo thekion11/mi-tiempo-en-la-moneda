@@ -464,6 +464,16 @@
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
    "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+  },
+  "gremio:camioneros": {
+   "rol": "Spokesman for the southern truck owners",
+   "rasgo": "Third-generation trucker; runs a strike the way he drives the highway: without braking",
+   "bio": "Speaks for the southern truck owners in mobilizations (sim/movilizaciones.gd). Fictional character."
+  },
+  "gremio:agricultores": {
+   "rol": "President of an irrigators' federation",
+   "rasgo": "Valley farmer; counts water by the litre and patience by the season",
+   "bio": "Speaks for the farmers and irrigators in mobilizations (sim/movilizaciones.gd). Fictional character."
   }
  }
 }
