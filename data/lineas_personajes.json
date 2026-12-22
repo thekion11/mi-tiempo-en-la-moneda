@@ -731,6 +731,36 @@
    "Todavía pienso en las primeras horas de {ref}. Llegamos tarde.",
    "Lo de {ref} nos dejó mal parados. Espero que hayamos aprendido.",
    "En {ref} se decidió sin escucharnos, y se notó."
+  ],
+  "choque_ganado": [
+   "No olvido que me respaldó cuando choqué con {ref}.",
+   "Cuando la pelea con {ref} se puso fea, usted estuvo de mi lado.",
+   "Usted me dio la razón frente a {ref}. Eso se agradece.",
+   "Me sentí respaldado cuando la pelea con {ref} llegó a su escritorio."
+  ],
+  "choque_perdido": [
+   "Todavía me duele que me desautorizara frente a {ref}.",
+   "Usted eligió a {ref} antes que a mí. Lo tengo presente.",
+   "Desde que me hizo perder frente a {ref}, ya no es lo mismo.",
+   "Me desautorizó delante de todos por {ref}. No es fácil seguir así."
+  ],
+  "choque_mediado": [
+   "Esa mesa con {ref} sirvió. Gracias por mediar.",
+   "Me ayudó que nos sentara a conversar con {ref}.",
+   "Gracias a su mediación, con {ref} ahora al menos nos hablamos.",
+   "Usted calmó las aguas con {ref}. Lo valoro."
+  ],
+  "choque_ignorado": [
+   "Cuando choqué con {ref}, usted miró para otro lado.",
+   "Me dejó solo en la pelea con {ref}.",
+   "La pelea con {ref} siguió porque nadie la paró.",
+   "Esperaba que usted pusiera orden con {ref}. No pasó."
+  ],
+  "aprobacion_baja": [
+   "Con estas encuestas cuesta defender al gobierno en la calle.",
+   "Cada semana con la aprobación así es más difícil sostener mi cartera.",
+   "En mi partido ya preguntan si vale la pena seguir en este gobierno.",
+   "Nadie quiere sacarse la foto con un gobierno que se hunde."
   ]
  },
  "arcos": {
@@ -1258,6 +1288,104 @@
     "titulo": "{nombre} critica al gobierno",
     "descripcion": "Tras su salida de {cargo}, {nombre} dice en entrevistas que el gobierno perdió el rumbo."
    }
+  }
+ },
+ "choques": {
+  "nota": "Choques entre ministros (sim/choques_ministros.gd; dueño, 16-dic-2026: «que los ministros renuncien o se peleen entre ellos según tu aprobación»). Placeholders: {a}, {b} (nombres), {cargo_a}, {cargo_b}. Personajes ficticios.",
+  "tipos": {
+   "presupuesto": {
+    "titulo": [
+     "Choque por la caja: {a} contra {b}",
+     "{b} acusa a {a} de asfixiar su cartera",
+     "Pelea por el presupuesto en el gabinete"
+    ],
+    "descripcion": [
+     "{b} ({cargo_b}) exige más recursos y {a} ({cargo_a}) se niega en público. Los dos esperan que tomes partido.",
+     "{a} congeló gastos de {cargo_b} y {b} lo filtró a la prensa. El gabinete mira cómo resuelves la pelea por la caja."
+    ],
+    "linea_a": [
+     "La caja no aguanta otro gasto. Alguien tiene que decir que no.",
+     "Sin disciplina fiscal no hay programa que valga."
+    ],
+    "linea_b": [
+     "Con este presupuesto no cumplo lo que prometimos.",
+     "Hacienda no puede gobernar sola desde una planilla."
+    ]
+   },
+   "voceria": {
+    "titulo": [
+     "¿Quién habla por el gobierno? {a} contra {b}",
+     "Choque por la vocería: {a} y {b}",
+     "Dos voces distintas desde La Moneda"
+    ],
+    "descripcion": [
+     "{a} ({cargo_a}) y {b} ({cargo_b}) dieron mensajes opuestos el mismo día. La prensa pregunta quién manda en la vocería.",
+     "{b} acusa a {a} de pisarle las conferencias. Si no ordenas la vocería, el gobierno habla con dos bocas."
+    ],
+    "linea_a": [
+     "La conducción política es mía. Las vocerías se coordinan conmigo.",
+     "No puedo enterarme por la radio de lo que dice el gobierno."
+    ],
+    "linea_b": [
+     "Comunicar es mi trabajo. Que cada uno haga el suyo.",
+     "Si me desautorizan en público, mi palabra no vale nada."
+    ]
+   },
+   "ambicion": {
+    "titulo": [
+     "Rivalidad abierta: {a} contra {b}",
+     "{a} y {b} se disputan el protagonismo",
+     "Dos ambiciones en el mismo gabinete"
+    ],
+    "descripcion": [
+     "{a} ({cargo_a}) y {b} ({cargo_b}) ya piensan en lo que viene después y se pisan los anuncios. Sus equipos se acusan de filtrar.",
+     "Una pelea de egos entre {a} y {b} llega a los diarios. Los dos quieren ser la cara del gobierno."
+    ],
+    "linea_a": [
+     "Yo pongo la cara cuando las cosas van mal. Algo de crédito me toca.",
+     "No vine a ser segundo de nadie."
+    ],
+    "linea_b": [
+     "Hay quien confunde el gabinete con su campaña.",
+     "Que se dedique a su cartera y deje la mía en paz."
+    ]
+   },
+   "coalicion": {
+    "titulo": [
+     "La coalición se pelea en el gabinete: {a} contra {b}",
+     "Choque entre partidos: {a} y {b}",
+     "{a} y {b} llevan la pelea de sus partidos a La Moneda"
+    ],
+    "descripcion": [
+     "{a} ({cargo_a}) y {b} ({cargo_b}) responden a partidos distintos y chocan por el rumbo del gobierno. Cada partido mira a quién respaldas.",
+     "La tensión entre los partidos de la coalición estalla en un comité de ministros: {a} y {b} se acusan de deslealtad."
+    ],
+    "linea_a": [
+     "Mi partido no firmó para esto.",
+     "Si el gobierno gira, que lo diga de frente."
+    ],
+    "linea_b": [
+     "Algunos todavía no entienden que ganamos juntos.",
+     "La coalición no es el botín de un solo partido."
+    ]
+   }
+  },
+  "duro": "La pelea es dura: tu aprobación está baja y nadie quiere ceder.",
+  "duro_partidos": "La pelea es dura: tu aprobación está baja, los dos responden a partidos distintos y nadie quiere ceder.",
+  "leve": "Por ahora es un roce, pero puede crecer.",
+  "opciones": {
+   "respaldar": "Respaldar a {nombre}",
+   "mediar": "Sentarlos a la mesa y mediar",
+   "sacar": "Sacar a los dos del gabinete",
+   "pasar": "Dejarlo pasar"
+  },
+  "portazo": {
+   "titulo": "{nombre} renuncia tras perder el choque",
+   "descripcion": "Desautorizado en público, {nombre} deja {cargo}. Asume el mejor candidato disponible."
+  },
+  "sacados": {
+   "titulo": "Salen {a} y {b} del gabinete",
+   "descripcion": "Cortaste la pelea de raíz. Asumen los mejores candidatos disponibles en {cargo_a} y {cargo_b}."
   }
  }
 }

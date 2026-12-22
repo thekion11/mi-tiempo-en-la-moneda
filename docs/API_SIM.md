@@ -100,6 +100,33 @@
 - `static aplicar(m: MotorTurno, id: String, tono: String) -> Dictionary` — Aplica la respuesta sin registrarla (la usan responder y el replay). Sin recuerdo en la memoria: la charla es cotidiana.
 - `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» de charla (si hoy se puede, como al jugarla).
 
+## `ChoquesMinistros` (`sim/choques_ministros.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › choques_ministros ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `pendiente() -> Dictionary` — Choque abierto esperando tu respuesta: {id, a, b, slot_a, slot_b, tipo, duro, vence} o {}.
+- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros, vencimiento del choque abierto (se deja pasar) y sorteo de
+- `probabilidad() -> float` — Probabilidad de que se abra un choque esta semana: base, más por cada punto de aprobación bajo el umbral, por más partidos en el
+- `partido_de(id: String) -> String` — Partido de un ministro del gabinete: el aliado dueño de la cuota de su ministerio; si no, el de su ficha («independiente» o "").
+- `partidos_en_gabinete() -> int` — Partidos distintos con ministros en el gabinete (sin contar independientes).
+- `distintos(a: String, b: String, pm: Dictionary = {}) -> bool` — ¿Los dos ministros responden a partidos distintos? (`pm`: el mapa de _partidos() si ya se armó)
+- `es_duro(a: String, b: String) -> bool` — Choque duro: aprobación bajo `duro › aprobacion_bajo`, o bajo `aprobacion_bajo_partidos` si son de partidos distintos.
+- `azar(_m: MotorTurno, sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
+- `candidatos() -> Dictionary` — La pareja de cada tipo de choque posible ahora: {tipo: [a, b]} (solo los tipos que tienen pareja).
+- `elegir_par(sem: int) -> Dictionary` — Tipo y pareja del choque de esta semana (sorteo ponderado por `tipos › peso`, más si la pareja es de partidos distintos): {tipo, a, b}
+- `efectos_opcion(opcion: String, duro: bool) -> Array` — Efectos en los indicadores de una opción («respaldar_a», «respaldar_b», «mediar», «sacar», «pasar»): si el choque es duro, lo malo
+- `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (choque abierto, portazos y salidas); se entregan una vez.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al choque abierto (índice en OPCIONES): aplica la opción y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un choque.
+
+## `ChoquesTextos` (`sim/choques_textos.gd`)
+
+- `static sigla(m: MotorTurno, pid: String) -> String` — Sigla del partido (aliado de la coalición o tu propio partido); "" si es independiente o no se conoce.
+- `static lado(m: MotorTurno, ch: ChoquesMinistros, id: String, slot: String, linea: String) -> Dictionary` — Lo que la escena muestra de un ministro: {id, nombre, cargo, partido, rol, animo, linea}.
+- `static evento(m: MotorTurno, ch: ChoquesMinistros, p: Dictionary) -> Dictionary` — Aviso con decisión del choque abierto `p` (ChoquesMinistros.pendiente()).
+- `static portazo(m: MotorTurno, id: String, slot: String, ren: Dictionary) -> Dictionary` — Aviso: el ministro que perdió un choque duro renuncia.
+- `static sacados(m: MotorTurno, p: Dictionary, na: String, nb: String) -> Dictionary` — Aviso: sacaste a los dos del gabinete.
+
 ## `CoalicionTension` (`sim/coalicion_tension.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › coalicion › tension ({} si no hay o está apagada).
@@ -295,6 +322,19 @@
 - `delta_relacion(iso: String) -> float` — Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
 - `eventos_semana() -> Array[Dictionary]` — Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
 
+## `EmpresasEpisodios` (`sim/empresas_episodios.gd`)
+
+- `cfg() -> Dictionary` — Configuración de los episodios ({} si los datos no la traen).
+- `abiertos() -> Dictionary` — Solo salida: {id: {t, desde}} de los episodios sin resolver (copia).
+- `de(id: String) -> Dictionary` — Episodio abierto de una empresa ({} si no tiene).
+- `vence(id: String) -> int` — Semana en que el episodio abierto de la empresa se aplica solo como «ignorar» (-1 si no hay episodio).
+- `abrir(id: String, tipo: String) -> void` — Abre un episodio `tipo` en la empresa si los datos lo traen y no tiene otro abierto.
+- `verificar(id: String, opcion: String) -> Dictionary` — ¿Se puede resolver el episodio de la empresa `id` con `opcion`? {ok} o {ok:false, razon}.
+- `resolver(id: String, opcion: String) -> String` — Aplica la opción elegida (ya verificada), cierra el episodio y devuelve su texto.
+- `amanecer() -> void` — Los episodios vencidos se aplican como «ignorar» (en orden de id, determinista).
+- `empleo(id: String, clave: String) -> void` — Aprobación por empleo en las regiones de la empresa (empleo_regional › clave), repartida entre ellas.
+- `regional(id: String, v: float) -> void` — Suma `v` de aprobación repartida entre las regiones donde opera la empresa (nada si no tiene foco regional).
+
 ## `EmpresasPartes` (`sim/empresas_partes.gd`)
 
 - `partes(me: MotorEmpresas, _m: MotorTurno) -> Dictionary` — {precio, gestion} por semana de las empresas de `me` (= MotorEmpresas._partes): mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez.
@@ -387,14 +427,20 @@
 - `cuota() -> Dictionary` — Cuota de género nacional del partido: {total, mujeres, hombres, ok}. Con 0 candidaturas no hay incumplimiento (tampoco escaños).
 - `regiones_sin_inscribir() -> Array[String]` — Regiones que aún no tienen candidaturas inscritas.
 - `jugar_carta(carta: Dictionary, region_id: String) -> Dictionary` — Carta jugada en la etapa previa: se presenta como preparación de la lista en la región elegida (o el bastión). Sin promesa.
+- `amanecer() -> void` — Amanecer de cada semana de la etapa previa desde la segunda (§R12-aprobacion): lo ganado vuelve reversion_semanal hacia la base del partido y el
 - `tras_cerrar() -> void` — Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
 - `bono(region: String) -> float` — Puntos de voto que suma la lista de la región: lista completa (proporcional a los cupos llenados) + preparación con cartas.
+- `bono_estimado(region: String) -> float` — Como bono, pero en una región sin lista estima el de una lista completa (para la proyección de ListasParlamentarias).
 - `listas_para_eleccion() -> Dictionary` — {region: {cupos, bono}} para EleccionParlamentaria.calcular; {} = candidaturas automáticas (sin etapa previa en este periodo).
 - `pacto() -> Array[String]` — Ids de los partidos ficticios (data/coalicion.json) con que vas en lista común; vacío si no hay pacto.
 - `distancia(id: String) -> float` — Distancia ideológica entre tu partido y el aliado (suma de diferencias en los dos ejes, 0 a 4).
 - `aporte(id: String) -> float` — Puntos de voto que el aliado suma a la lista común en cada región (ilustrativo: proporcional a sus diputados).
 - `verificar_pacto(id: String, firmar: bool) -> Dictionary` — {ok} o {ok: false, razon}: solo en la etapa previa hasta el cierre de inscripción, con partidos afines y un tope de aliados.
 - `pactar(id: String, firmar: bool) -> Dictionary` — Firma (o deja) una lista común con un partido ficticio. Sin costo en movimientos; se registra la entrada «pacto».
+- `delegada() -> bool` — true si la secretaría general arma y mantiene las listas (diputados y senadores) en vez del jugador.
+- `penalizacion_delegada() -> float` — Puntos de voto que se pierden por región con las listas delegadas (menos cuidado en la calidad de los candidatos, ilustrativo);
+- `verificar_listas(accion: String) -> Dictionary` — {ok} o {ok: false, razon} para «plan», «delegar» o «retomar»: solo con la inscripción abierta.
+- `listas(accion: String) -> Dictionary` — Plan recomendado de un toque («plan»), delegar las listas en la secretaría general («delegar», aplica el plan ahora y en cada
 - `vista() -> Dictionary` — Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 
 ## `EvolucionPersonaje` (`sim/evolucion_personaje.gd`)
@@ -559,6 +605,11 @@
 - `static evento_arco(m: MotorTurno, tipo: String, id: String) -> Dictionary` — Título y descripción del aviso de un arco, con la frase del personaje. {titulo, descripcion}.
 - `static resumen_ficha(m: MotorTurno, id: String) -> String` — Ficha en una línea: «Lealtad 62 · Ambición 40 · Competencia 71 · Rasgo: técnica · con molestia» (sin género).
 - `static de_area(m: MotorTurno, area: String) -> Array` — Lo que agregan los personajes a una charla del Despacho: en Gabinete, hasta dos ministros con algo que decir (su ánimo o un
+
+## `ListasParlamentarias` (`sim/listas_parlamentarias.gd`)
+
+- `static proyectar(m: MotorTurno) -> Array[Dictionary]` — Estimación por región, ordenada por dónde más rinde trabajar: [{region, escanos, senadores, voto_lista, electos, electos_senado,
+- `static aplicar_plan(m: MotorTurno) -> Dictionary` — Plan recomendado (no registra entradas: lo hace quien lo llama): lista completa donde no hay, con los sexos repartidos para dejar la
 
 ## `LogrosCarrera` (`sim/logros_carrera.gd`)
 
@@ -1298,6 +1349,32 @@
 - `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
 - `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
 - `vista() -> Dictionary` — Resumen para la interfaz.
+- `peso_secretaria() -> float` — Peso de la secretaría general para las listas delegadas (R12): 0 sin titular, 1 por titular y el multiplicador si tiene el oficio.
+- `sumar_militantes(n: float) -> void` — Suma afiliados (coordinación territorial del organigrama, §R12-estructura).
+
+## `PartidoPersonal` (`sim/partido_personal.gd`)
+
+- `activo() -> bool` — ¿Hay organigrama en los datos y partido estructurado en este periodo?
+- `existe(puesto: String) -> bool` — ¿El cargo existe en el organigrama? Los no opcionales siempre; los opcionales si el jugador los creó.
+- `puestos() -> Array[String]` — Cargos que existen hoy, en el orden de los datos.
+- `opcionales() -> Array[String]` — Cargos opcionales que aún no existen (se pueden crear en la semana del partido).
+- `jefe(puesto: String) -> String` — Jefatura de la que depende el cargo («» para la raíz).
+- `directos(jefatura: String) -> Array[String]` — Cargos existentes que dependen directamente de `jefatura`.
+- `opciones_jefe(puesto: String) -> Array[String]` — Jefaturas existentes de las que `puesto` puede depender sin formar un ciclo (vacío para la raíz).
+- `rinde(puesto: String, figura_id: String) -> float` — Multiplicador del efecto de la figura en el cargo: oficio > fortaleza > 1.
+- `pretension(figura_id: String) -> float` — Capital que cuesta contratar a la figura.
+- `nivel_riesgo(figura_id: String) -> String` — «bajo», «medio» o «alto» según su probabilidad semanal de escándalo.
+- `escandalo(figura_id: String) -> int` — Semana absoluta del escándalo de la figura (−1 si no hubo).
+- `sin_jefatura(puesto: String) -> bool` — ¿El cargo depende de una jefatura vacante?
+- `sobre_tramo(jefatura: String) -> bool` — ¿La jefatura tiene más cargos directos de los que conviene?
+- `verificar(accion: String, puesto: String, jefatura: String = "") -> Dictionary` — {ok} o {ok: false, razon}: solo en la semana del partido; crear un opcional, suprimir uno vacío sin dependientes o cambiar su jefatura.
+- `actuar(accion: String, puesto: String, jefatura: String = "") -> Dictionary` — Crea, suprime o cambia la jefatura de un cargo. Sin costo; se registra la entrada «ext» del módulo «personal».
+- `reproducir(ent: Dictionary) -> void` — Replay de una decisión del organigrama.
+- `al_contratar(figura_id: String) -> void` — Lo llama PartidoEstructura al asignar un cargo: cobra la pretensión en capital.
+- `efecto_semanal() -> Dictionary` — Lo que el organigrama hará al cerrar la semana, sin aplicarlo: {aprobacion, militantes, cohesion}.
+- `semana() -> void` — Cierre de semana de la etapa previa o de la campaña (hasta la elección parlamentaria): efectos semanales de los cargos según el
+- `vista() -> Array[Dictionary]` — Organigrama para la interfaz en orden de árbol (raíz primero): [{puesto, nivel, jefe, ocupan, sin_jefatura, sobre_tramo, directos}].
+- `candidatos(puesto: String) -> Array[String]` — Figuras sin cargo, ordenadas para comparar en ese cargo: mejor rendimiento primero y, a igualdad, menor pretensión.
 
 ## `PersonajesNativo` (`sim/personajes_nativo.gd`)
 

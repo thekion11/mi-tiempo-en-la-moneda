@@ -149,6 +149,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.mod.previa.pactar(String(e["id"]), String(e["accion"]) == "firmar")
 			"inscribir":
 				motor.mod.previa.inscribir(String(e["region"]), int(e["mujeres"]), int(e["hombres"]))
+			"listas":
+				motor.mod.previa.listas(String(e["accion"]))
 			"eleccion":
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):

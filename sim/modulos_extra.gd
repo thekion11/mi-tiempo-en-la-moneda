@@ -31,12 +31,14 @@ var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
 var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE)
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
+var personal: PartidoPersonal  # organigrama y currículum de los primeros empleados del partido (§R12-estructura)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
+var choques: ChoquesMinistros  # choques entre ministros y presión de la aprobación baja sobre su lealtad (16-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
@@ -82,12 +84,14 @@ func _init(p_motor: MotorTurno) -> void:
 	vecinas = EleccionesVecinas.new(p_motor)
 	remocion = MotorRemocion.new(p_motor)
 	partido = PartidoEstructura.new(p_motor)
+	personal = PartidoPersonal.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
 	profundidad = ProfundidadPersonajes.new(p_motor)
 	crisis_gab = CrisisGabinete.new(p_motor)
+	choques = ChoquesMinistros.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
@@ -127,6 +131,7 @@ func amanecer_gobierno() -> void:
 	remocion.amanecer()
 	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
+	choques.amanecer()  # después de la crisis (no se pelean durante un cambio) y antes de la profundidad (lee portazos y salidas)
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
 	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
@@ -180,6 +185,8 @@ func reproducir(ent: Dictionary) -> void:
 		profundidad.reproducir(ent)
 	elif String(ent["modulo"]) == "crisis_gab":
 		crisis_gab.reproducir(ent)
+	elif String(ent["modulo"]) == "choques":
+		choques.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":
@@ -200,6 +207,8 @@ func reproducir(ent: Dictionary) -> void:
 		tension.reproducir(ent)
 	elif String(ent["modulo"]) == "pleb":
 		plebiscito.reproducir(ent)
+	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
+		personal.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

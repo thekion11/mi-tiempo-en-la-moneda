@@ -70,7 +70,13 @@ FUENTES = {
                             "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
-                            "compartir_final.diario", "compartir_final.titulares.*.*"]),
+                            "compartir_final.diario", "compartir_final.titulares.*.*",
+                            "empresas_estado.episodios.tipos.*.titulo", "empresas_estado.episodios.tipos.*.texto",
+                            "empresas_estado.episodios.tipos.*.opciones.*.nombre", "empresas_estado.episodios.tipos.*.opciones.*.texto",
+                            "empresas_estado.episodios.tipos.*.ignorar.texto"]),
+    # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
+    "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
+                                      "perfiles.*.titulo", "perfiles.*.cv"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",

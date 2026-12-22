@@ -123,8 +123,8 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	if estado.etapa == "campana":
 		regiones.revertir_a_base(estado, float(catalogo_leyes["campana"]["reversion_semanal"]))
 	if estado.etapa != "gobierno":
-		if estado.etapa == "oposicion":
-			mandato.amanecer_oposicion()
+		if estado.etapa == "oposicion": mandato.amanecer_oposicion()
+		mod.previa.amanecer()  # etapa previa (§R12-aprobacion): la aprobación también se mueve (reversión a la base y clima de la precampaña)
 		movimientos.fijar_movimientos()
 		return
 	var d: Dictionary = catalogo_leyes["dinamica"]

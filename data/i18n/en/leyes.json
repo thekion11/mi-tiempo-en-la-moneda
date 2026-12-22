@@ -585,6 +585,24 @@
   "ley_presupuestos.debate.demandas.2.texto": "The joint committee proposes cutting %s to make the numbers add up.",
   "ley_presupuestos.debate.demandas.0.titular": "Minister leans on Finance for more money for %s",
   "ley_presupuestos.debate.demandas.1.titular": "Opposition names its price: more cash for %s",
-  "ley_presupuestos.debate.demandas.2.titular": "Joint committee trims %s while Finance weighs it up"
+  "ley_presupuestos.debate.demandas.2.titular": "Joint committee trims %s while Finance weighs it up",
+  "empresas_estado.episodios.tipos.huelga.titulo": "Workers' strike",
+  "empresas_estado.episodios.tipos.huelga.texto": "The unions walk out over the staff cuts. The regions where the company operates are watching what the Government does.",
+  "empresas_estado.episodios.tipos.huelga.opciones.negociar.nombre": "Negotiate an agreement",
+  "empresas_estado.episodios.tipos.huelga.opciones.negociar.texto": "Agreement signed: part of the staff is rehired and work resumes. It costs cash.",
+  "empresas_estado.episodios.tipos.huelga.opciones.mediar.nombre": "Ask the Labour Ministry to mediate",
+  "empresas_estado.episodios.tipos.huelga.opciones.mediar.texto": "Mediation calms the conflict without rehiring. You spend political capital at the table.",
+  "empresas_estado.episodios.tipos.huelga.opciones.mantener.nombre": "Keep the cuts",
+  "empresas_estado.episodios.tipos.huelga.opciones.mantener.texto": "The Government does not give in: the cuts stay and the company saves, but the regions resent it.",
+  "empresas_estado.episodios.tipos.huelga.ignorar.texto": "The strike dragged on with no response from the Government.",
+  "empresas_estado.episodios.tipos.escandalo.titulo": "Management scandal",
+  "empresas_estado.episodios.tipos.escandalo.texto": "The press reveals hand-picked contracts and dubious spending by the managers you appointed out of political trust.",
+  "empresas_estado.episodios.tipos.escandalo.opciones.destituir.nombre": "Dismiss the manager",
+  "empresas_estado.episodios.tipos.escandalo.opciones.destituir.texto": "Manager out: management goes back to the starting one. Your coalition complains, the public is grateful.",
+  "empresas_estado.episodios.tipos.escandalo.opciones.auditoria.nombre": "Order an external audit",
+  "empresas_estado.episodios.tipos.escandalo.opciones.auditoria.texto": "Audit under way and an interim technical manager. It costs cash and puts the house in order.",
+  "empresas_estado.episodios.tipos.escandalo.opciones.respaldar.nombre": "Back the manager",
+  "empresas_estado.episodios.tipos.escandalo.opciones.respaldar.texto": "You back your manager: your side values it, public opinion does not.",
+  "empresas_estado.episodios.tipos.escandalo.ignorar.texto": "The scandal stayed in the press with no response from the Government."
  }
 }

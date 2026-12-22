@@ -136,16 +136,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	if pleb != null:
 		der.add_child(pleb)
 	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
-	if est.obras_en_curso.is_empty():
-		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
-	for o in est.obras_en_curso:
-		var fase := MotorObras.fase_de(o)
-		var bo := Tema.boton(Idioma.t("%s\nFase %d de 5: %s · %d %% · ver hito") % [Idioma.t(String(o["nombre"])), fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
-		bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # nombres de obra largos: el botón crece en alto, no ensancha el panel
-		bo.pressed.connect(func() -> void:
-			if al_abrir_obra.is_valid():
-				al_abrir_obra.call(o))
-		der.add_child(bo)
+	der.add_child(ObrasLista.crear(motor, al_abrir_obra, false))  # ronda 12: barra, etapa, avance de la semana e inauguración estimada (antes, botones de texto)
 	if not est.promesas_campana.is_empty():
 		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
@@ -190,7 +181,7 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	_r["rg_nombre"].text = nombre
 	_r["rg_valor"].text = Tema.pct(v)
 	_r["rg_valor"].add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
-	_r["rg_sub"].text = Idioma.t("%d %s en curso%s") % [n_obras, "obra" if n_obras == 1 else "obras", _propuestas_texto(motor, _region)]
+	_r["rg_sub"].text = Idioma.t("%d %s en curso%s") % [n_obras, "obra" if n_obras == 1 else "obras", ObrasVista.texto_region(est, _region) + _propuestas_texto(motor, _region)]
 	var alc := AlcaldiasTexto.linea(motor, _region)  # issue #111: alcaldías visibles en la ficha regional
 	if alc != "":
 		_r["rg_sub"].text += "\n" + alc
