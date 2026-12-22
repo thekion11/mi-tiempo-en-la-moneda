@@ -401,7 +401,7 @@
      "id": "ev_1934_ranquil",
      "fecha": "1934-06",
      "titulo": "Levantamiento de Ranquil",
-     "descripcion": "Campesinos y mapuche del Alto Biobío se alzan contra desalojos.",
+     "descripcion": "Campesinos y mapuche del Alto Biobío se alzan, junto a obreros de Lonquimay, ante el desalojo de tierras que se les habían entregado en 1928.",
      "categoria": "seguridad",
      "tipo": "crisis",
      "opciones": [
@@ -440,8 +440,8 @@
        ]
       }
      ],
-     "lo_que_paso": "El gobierno reprimió con dureza el levantamiento.",
-     "fuente": "bcn_bio_alessandri_palma",
+     "lo_que_paso": "La policía reprimió el alzamiento con violencia: Memoria Chilena cifra en más de un centenar los insurgentes muertos; el número exacto no se conoce.",
+     "fuente": "dh_mc_ranquil",
      "cifras_ilustrativas": true
     },
     {
@@ -3834,6 +3834,14 @@
    "url": "https://en.wikipedia.org/wiki/Alfredo_Duhalde",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "dh_mc_ranquil",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Los que van quedando en el camino (Ránquil, 1934)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94797.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
   }
  ]
 }

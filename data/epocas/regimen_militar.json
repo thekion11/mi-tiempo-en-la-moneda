@@ -423,47 +423,12 @@
      "fecha": "1973-10-01",
      "fecha_aproximada": true,
      "titulo": "Caravana de la Muerte",
-     "descripcion": "Una comitiva militar recorre ciudades del país y deja prisioneros ejecutados. El caso figura entre las violaciones de derechos humanos documentadas del período.",
+     "descripcion": "Entre el 30 de septiembre y el 22 de octubre de 1973, una comitiva del Ejército al mando del general Sergio Arellano Stark, oficial delegado de Pinochet, recorre ciudades del sur y del norte. Prisioneros bajo custodia militar son sacados de las cárceles y ejecutados.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Detener la comitiva y abrir un sumario militar",
-       "efectos": [
-        {
-         "ind": "cohesion",
-         "delta": -6
-        },
-        {
-         "ind": "capital",
-         "delta": -4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        }
-       ]
-      },
-      {
-       "texto": "No intervenir y mantener el control territorial",
-       "efectos": [
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 6
-        },
-        {
-         "ind": "rival",
-         "delta": 5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "No hubo sanción en la época; los hechos fueron investigados por la justicia tras 1990.",
-     "fuente": "mc_ddhh",
+     "opciones": [],
+     "lo_que_paso": "Hubo al menos 72 víctimas (T13); organizaciones de derechos humanos cuentan 97, 26 en el sur y 71 en el norte: la cifra varía según la fuente. Arellano Stark fue condenado a seis años y en 2015 se le sobreseyó por demencia. Pinochet murió en 2006 sin ser juzgado en este caso.",
+     "fuente": "dh_t13_caravana",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -518,50 +483,11 @@
      "id": "ev_1974_dina",
      "fecha": "1974-06-14",
      "titulo": "Creación de la DINA",
-     "descripcion": "Se crea un servicio de inteligencia dependiente del poder ejecutivo, dirigido por Manuel Contreras. Persiguió a dirigentes de izquierda y se le atribuyen detenciones y desapariciones.",
+     "descripcion": "La Junta crea la Dirección de Inteligencia Nacional (DL 521), al mando del coronel Manuel Contreras. Opera centros secretos de detención y tortura como Londres 38, José Domingo Cañas, Villa Grimaldi y Cuatro Álamos, y persigue a militantes de la oposición.",
      "categoria": "seguridad",
      "tipo": "ley",
-     "opciones": [
-      {
-       "texto": "Someter la inteligencia a control judicial y de toda la Junta",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -5
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      },
-      {
-       "texto": "Crear un organismo con amplias facultades bajo mando directo",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 4
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 7
-        },
-        {
-         "ind": "rival",
-         "delta": 6
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Se creó la DINA (DL 521); Memoria Chilena cifra en 1.102 los detenidos desaparecidos a 1977.",
+     "opciones": [],
+     "lo_que_paso": "Según Memoria Chilena, la acción de la DINA elevó a 1.102 los detenidos desaparecidos en 1977. En 2010 la Corte Suprema estableció que la DINA fue una asociación ilícita de carácter terrorista formada para cometer delitos contra quienes el régimen consideraba enemigos (caso Prats).",
      "fuente": "mc_ddhh",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -737,6 +663,79 @@
      ],
      "lo_que_paso": "El DL 869 las creó.",
      "fuente": "bcn_periodo_1973_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1974_colonia_dignidad",
+     "fecha": "1974",
+     "titulo": "Colonia Dignidad, centro de detención de la DINA",
+     "descripcion": "En el enclave alemán que Paul Schäfer fundó en 1961 cerca de Parral, la DINA mantiene a presos políticos y a civiles secuestrados. Son interrogados y al menos algunos, torturados. Uno de ellos sigue desaparecido desde 1974.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "En 2016 la Corte Suprema estableció el vínculo de la colonia con la DINA y condenó a cinco personas por asociación ilícita. Schäfer, condenado en 2006 a 20 años por abusos sexuales de niños en la colonia, murió preso en 2010.",
+     "fuente": "dh_pjud_colonia",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1974_prats",
+     "fecha": "1974-09-30",
+     "titulo": "Asesinato del general Carlos Prats y de Sofía Cuthbert",
+     "descripcion": "El 30 de septiembre de 1974 una bomba en su automóvil mata en Buenos Aires al excomandante en jefe del Ejército Carlos Prats y a su esposa, Sofía Cuthbert, que vivían en Argentina desde el golpe.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "En 2010 la Corte Suprema condenó a seis exoficiales del Ejército y estableció por primera vez que la DINA fue una asociación ilícita de carácter terrorista. Pinochet había muerto en 2006 sin ser juzgado (CIPER).",
+     "fuente": "dh_ciper_prats",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1975_pem",
+     "fecha": "1975-03",
+     "titulo": "Programa de Empleo Mínimo",
+     "descripcion": "Con la cesantía en alza, se propone un programa municipal que paga un subsidio de cerca de un tercio del sueldo mínimo por 15 horas semanales de trabajo. Hay que decidir cuánto ofrecer a los cesantes.",
+     "categoria": "social",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Subsidio bajo y sin contrato, como pide Hacienda",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Empleo público con sueldo mínimo y contrato",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El PEM partió en marzo de 1975 con 19.041 inscritos y en octubre de 1983 tenía 286.751, cerca del 7 % de la fuerza de trabajo. El subsidio quedó muy por debajo de un tercio del mínimo y en la práctica se trabajaba la jornada completa (PET, 1988).",
+     "fuente": "dh_pet_pem",
      "cifras_ilustrativas": true
     }
    ],
@@ -1158,46 +1157,11 @@
      "fecha": "1975-12-31",
      "fecha_aproximada": true,
      "titulo": "Disolución del Comité Pro Paz",
-     "descripcion": "El gobierno ordena disolver el comité ecuménico que defendía a detenidos. El arzobispado responde creando la Vicaría de la Solidaridad el 1 de enero de 1976.",
+     "descripcion": "El Comité de Cooperación para la Paz en Chile, creado el 6 de octubre de 1973 por iglesias cristianas para proteger la vida de los perseguidos, defiende a detenidos y busca a desaparecidos. En diciembre de 1975 se disuelve por orden directa de Pinochet.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Permitir que el comité siga operando",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "capital",
-         "delta": -3
-        },
-        {
-         "ind": "rival",
-         "delta": -2
-        }
-       ]
-      },
-      {
-       "texto": "Ordenar su disolución",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -4
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Pinochet ordenó su disolución en 1975; la Vicaría continuó su labor hasta 1992.",
+     "opciones": [],
+     "lo_que_paso": "El 1 de enero de 1976 el arzobispo de Santiago, Raúl Silva Henríquez, creó la Vicaría de la Solidaridad, que dio ayuda legal, económica y espiritual a los perseguidos y documentó torturas, muertes y desapariciones hasta 1992 (Memoria Chilena).",
      "fuente": "mc_vicaria",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -1206,51 +1170,12 @@
      "id": "ev_1976_letelier",
      "fecha": "1976-09-21",
      "titulo": "Asesinato de Orlando Letelier en Washington",
-     "descripcion": "Un coche bomba mata en Washington al exministro Orlando Letelier y a Ronni Moffitt. La investigación judicial atribuyó el crimen a agentes de la DINA.",
+     "descripcion": "El 21 de septiembre de 1976 una bomba en su automóvil mata en Washington al exministro de Allende Orlando Letelier y a su colaboradora estadounidense Ronni Moffitt. La investigación atribuye el crimen a la policía secreta chilena.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Entregar a los responsables a la justicia",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -6
-        },
-        {
-         "ind": "cohesion",
-         "delta": -5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "rival",
-         "delta": -3
-        }
-       ]
-      },
-      {
-       "texto": "Negar participación y cerrar el caso",
-       "efectos": [
-        {
-         "ind": "rival",
-         "delta": 6
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "El caso se cerró en Chile; EE.UU. aplicó un embargo de armas. En 1995 la Corte Suprema condenó a Contreras y Espinoza.",
-     "fuente": "mc_letelier",
+     "opciones": [],
+     "lo_que_paso": "En 1979 un tribunal de Estados Unidos juzgó a exiliados cubanos que ayudaron a la policía secreta chilena (CIPER). En Chile, la Corte Suprema condenó en 1995 al exjefe de la DINA, Manuel Contreras, a siete años y a su segundo a seis.",
+     "fuente": "dh_ciper_condor",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -1259,51 +1184,12 @@
      "fecha": "1977-08-01",
      "fecha_aproximada": true,
      "titulo": "Disolución de la DINA y creación de la CNI",
-     "descripcion": "Bajo presión internacional por el caso Letelier, la Junta disuelve la DINA y la reemplaza por la Central Nacional de Informaciones.",
+     "descripcion": "Bajo presión internacional por el caso Letelier, la Junta disuelve la DINA y crea como su sucesora la Central Nacional de Informaciones (DL 1.878, publicado el 13 de agosto de 1977).",
      "categoria": "seguridad",
      "tipo": "reforma",
-     "opciones": [
-      {
-       "texto": "Reemplazar la DINA por otro organismo bajo control del Ejecutivo",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "rival",
-         "delta": 2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -1
-        }
-       ]
-      },
-      {
-       "texto": "Desmantelar la policía política y transferir casos a tribunales",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -5
-        },
-        {
-         "ind": "cohesion",
-         "delta": -4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "rival",
-         "delta": -4
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Se creó la CNI, que operó hasta 1990.",
-     "fuente": "mc_atentado_1976",
+     "opciones": [],
+     "lo_que_paso": "La CNI operó hasta 1990. Sus agentes cometieron, entre otros, los asesinatos de la Operación Albania (1987) y los de la noche del atentado de 1986, por los que la justicia condenó a exagentes después de 1990.",
+     "fuente": "mc_ddhh",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -1495,7 +1381,7 @@
      "id": "ev_1980_plebiscito",
      "fecha": "1980-09-11",
      "titulo": "Plebiscito de la Constitución de 1980",
-     "descripcion": "Se somete a plebiscito una nueva Constitución: mandato presidencial de 8 años, senadores designados y Consejo de Seguridad Nacional. No hubo registros electorales.",
+     "descripcion": "Se somete a plebiscito una nueva Constitución: mandato presidencial de 8 años, senadores designados y Consejo de Seguridad Nacional. Se vota sin padrón electoral y bajo severas restricciones a la libertad de expresión, información y reunión.",
      "categoria": "politica",
      "tipo": "eleccion",
      "opciones": [
@@ -1534,8 +1420,8 @@
        ]
       }
      ],
-     "lo_que_paso": "Se aprobó con 67 % (BCN); la fuente secundaria da 4.204.897 votos por el Sí (67,04 %).",
-     "fuente": "bcn_periodo_1973_1990",
+     "lo_que_paso": "Se aprobó con 67 % a favor y 30,2 % en contra (Memoria Chilena). La oposición impugnó el resultado por la falta de registros electorales y de control independiente; sus reclamos fueron rechazados.",
+     "fuente": "dh_mc_constitucion",
      "cifras_ilustrativas": true
     },
     {
@@ -1581,6 +1467,92 @@
      "lo_que_paso": "Se crearon las AFP en noviembre de 1980; también se municipalizó la educación (enero 1980) y se crearon las Isapres (1981).",
      "fuente": "bcn_periodo_1973_1990",
      "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1975_recesion",
+     "fecha": "1975-12",
+     "titulo": "El PIB se hunde en 1975",
+     "descripcion": "Con el tratamiento de shock en marcha, la producción se desploma: el PIB de 1975 cae 12,3 % según el Banco Mundial y 12,9 % según Cieplan (1988), cifras que difieren por la serie usada. El equipo económico pide mantener el ajuste.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Mantener el ajuste fiscal y monetario",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Plan de obras públicas para reactivar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se mantuvo el ajuste. Entre 1974 y 1987 el PIB creció 2,6 % al año en promedio, frente a 4,4 % en 1960-1970, y el desempleo, contando el PEM y el POJH, rondó el 20 % (Cieplan, 1988).",
+     "fuente": "dh_bm_pib",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1975_condor",
+     "fecha": "1975-11-25",
+     "titulo": "Nace la Operación Cóndor",
+     "descripcion": "Del 25 al 28 de noviembre de 1975, invitadas por la DINA a la Academia de Guerra en Santiago, delegaciones de inteligencia de Argentina, Bolivia, Chile, Paraguay y Uruguay acuerdan coordinar la persecución de opositores más allá de sus fronteras.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "Brasil se sumó en 1976 y luego Perú y Ecuador. Según una investigación periodística citada por CIPER, 654 personas fueron secuestradas, torturadas o desaparecidas por la red entre 1976 y 1980.",
+     "fuente": "dh_ciper_condor",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1978_amnistia",
+     "fecha": "1978-04-18",
+     "titulo": "Decreto Ley de Amnistía",
+     "descripcion": "La Junta dicta el DL 2.191, que amnistía a autores, cómplices y encubridores de delitos cometidos entre el 11 de septiembre de 1973 y el 10 de marzo de 1978, período de torturas, ejecuciones y desapariciones bajo estado de sitio.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [],
+     "lo_que_paso": "Muchos tribunales se declararon incompetentes y enviaron las causas a la justicia militar. Hasta la segunda mitad de los años noventa fue uno de los principales obstáculos para investigar esos crímenes (Memoria Chilena).",
+     "fuente": "dh_mc_amnistia",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1978_lonquen",
+     "fecha": "1978-11-30",
+     "titulo": "Hallazgo de los Hornos de Lonquén",
+     "descripcion": "Una comisión de la Vicaría de la Solidaridad confirma el hallazgo de restos humanos en hornos de cal abandonados de Lonquén. Son de quince campesinos detenidos por Carabineros de Isla de Maipo en octubre de 1973.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "Un ministro en visita descartó un enfrentamiento, pero el caso pasó a la justicia militar y en 1979 se sobreseyó por la amnistía. Los hornos fueron dinamitados en 1980 y los restos se entregaron a las familias en 2010.",
+     "fuente": "dh_uchile_lonquen",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -1969,7 +1941,7 @@
      "fecha": "1982-06-01",
      "fecha_aproximada": true,
      "titulo": "Crisis de la deuda",
-     "descripcion": "Termina el auge: el PIB cae 14,3 % en 1982 y el desempleo llega a 23,7 %. El tipo de cambio fijo ya no se sostiene y varios bancos quedan en riesgo.",
+     "descripcion": "Termina el auge: con dólar fijo y una deuda externa alta, el PIB de 1982 cae 14,1 % según Cieplan (14,3 % según Memoria Chilena; 11,5 % en la serie del Banco Mundial: las series no coinciden) y varios bancos quedan en riesgo.",
      "categoria": "economia",
      "tipo": "crisis",
      "opciones": [
@@ -2008,7 +1980,7 @@
        ]
       }
      ],
-     "lo_que_paso": "El gobierno devaluó el peso 18 % e intervino más de cinco bancos (Memoria Chilena).",
+     "lo_que_paso": "El gobierno devaluó el peso 18 % e intervino más de cinco bancos (Memoria Chilena). El desempleo llegó a 23,7 % en 1982, y a 34,6 % en 1983 si se cuenta como desocupados a los inscritos en el PEM y el POJH (Cieplan, 1988).",
      "fuente": "mc_crisis_1982",
      "cifras_ilustrativas": true
     },
@@ -2019,42 +1991,7 @@
      "descripcion": "Tras convocar una protesta en Plaza Artesanos, el dirigente sindical Manuel Bustos es expulsado del país.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Expulsarlo del país",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -3
-        }
-       ]
-      },
-      {
-       "texto": "Abrir una mesa de diálogo con la Coordinadora Nacional Sindical",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -3
-        },
-        {
-         "ind": "cohesion",
-         "delta": -2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      }
-     ],
+     "opciones": [],
      "lo_que_paso": "Fue expulsado; volvió unos diez meses después (BCN).",
      "fuente": "bcn_bustos",
      "cifras_ilustrativas": true,
@@ -2115,50 +2052,7 @@
      "descripcion": "Convocadas desde el mundo sindical del cobre, comienzan las protestas nacionales contra el gobierno. Entre 1983 y 1986 hubo más de veinte.",
      "categoria": "oposicion",
      "tipo": "social",
-     "opciones": [
-      {
-       "texto": "Responder con estado de sitio y allanamientos",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 3
-        },
-        {
-         "ind": "rival",
-         "delta": 5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -6
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 4
-        }
-       ]
-      },
-      {
-       "texto": "Abrir diálogo político con la oposición moderada",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -4
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "rival",
-         "delta": -2
-        }
-       ]
-      }
-     ],
+     "opciones": [],
      "lo_que_paso": "Hubo protestas y una represión violenta (Memoria Chilena); en agosto el gobierno abrió una etapa de diálogo con Jarpa.",
      "fuente": "mc_crisis_1982",
      "cifras_ilustrativas": true,
@@ -2293,6 +2187,113 @@
      ],
      "lo_que_paso": "Se firmó en 1984 (Memoria Chilena).",
      "fuente": "mc_beagle",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1982_tucapel",
+     "fecha": "1982-02-25",
+     "titulo": "Asesinato de Tucapel Jiménez",
+     "descripcion": "El 25 de febrero de 1982 es asesinado en Pudahuel el presidente de la Agrupación Nacional de Empleados Fiscales (ANEF), el dirigente sindical Tucapel Jiménez.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "En 2004 la Corte Suprema confirmó las condenas de ocho personas, entre ellas generales y oficiales del Ejército como autores intelectuales o cómplices y exjefes de la inteligencia militar como encubridores; el autor material, un mayor en retiro, recibió presidio perpetuo.",
+     "fuente": "dh_coop_tucapel",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1982_pojh",
+     "fecha": "1982-10",
+     "titulo": "Programa para Jefes de Hogar",
+     "descripcion": "La crisis dispara la cesantía. Además del Programa de Empleo Mínimo, se propone un segundo programa de emergencia, el POJH, para jefes de hogar cesantes.",
+     "categoria": "social",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Crear el POJH con un pago bajo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Ampliar la inversión pública y el subsidio de cesantía",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El POJH partió en octubre de 1982 y en octubre de 1983 tenía 226.264 inscritos (PET, 1988). La medición se discute: contando como desocupados a los inscritos en el PEM y el POJH, el desempleo llegó a 34,6 % en 1983 (Cieplan, 1988).",
+     "fuente": "dh_pet_pem",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1983_bancos",
+     "fecha": "1983-01",
+     "titulo": "Intervención de la banca",
+     "descripcion": "Con los préstamos impagos acumulados, los dos mayores bancos privados, el Banco de Chile y el Banco de Santiago, y otras entidades financieras son insolventes. Hay que decidir si el Estado los rescata.",
+     "categoria": "economia",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Intervenir y comprar su cartera con el Banco Central",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Dejar quebrar a los bancos insolventes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En enero de 1983 se intervino a ambos bancos; entre 1982 y 1986 se intervino y liquidó a 16 instituciones. El Banco Central estimó el costo en 10,6 % del PIB por las liquidaciones y 6,7 % por la compra de cartera. La deuda subordinada se terminó de pagar en 2019.",
+     "fuente": "dh_bcch_crisis",
      "cifras_ilustrativas": true
     }
    ],
@@ -2714,49 +2715,14 @@
     },
     {
      "id": "ev_1985_degollados",
-     "fecha": "1985-08-02",
-     "titulo": "Caso Degollados y renuncia del general Mendoza",
-     "descripcion": "El secuestro y asesinato de profesionales militantes comunistas, atribuido a agentes de Carabineros, lleva a la renuncia del general director Mendoza y a un relevo en la Junta.",
+     "fecha": "1985-03-30",
+     "titulo": "Caso Degollados",
+     "descripcion": "Entre el 28 y el 30 de marzo de 1985 son secuestrados y asesinados el publicista Santiago Nattino, el sociólogo José Manuel Parada, de la Vicaría de la Solidaridad, y el profesor Manuel Guerrero, dirigente de la AGECH. Sus cuerpos aparecen degollados cerca del aeropuerto.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Aceptar la renuncia y colaborar con la investigación judicial",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        },
-        {
-         "ind": "cohesion",
-         "delta": -4
-        },
-        {
-         "ind": "rival",
-         "delta": -2
-        }
-       ]
-      },
-      {
-       "texto": "Respaldar a la institución y cuestionar la investigación",
-       "efectos": [
-        {
-         "ind": "rival",
-         "delta": 5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 3
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Mendoza renunció y su sucesor en Carabineros se integró a la Junta (BCN).",
-     "fuente": "bcn_periodo_1973_1990",
+     "opciones": [],
+     "lo_que_paso": "La investigación apuntó a la DICOMCAR, un servicio de Carabineros. El general director César Mendoza renunció el 2 de agosto de 1985. En 1994 un fallo calificó a la DICOMCAR de asociación ilícita terrorista y exagentes de Carabineros fueron condenados, varios a presidio perpetuo.",
+     "fuente": "dh_theclinic_degollados",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -2767,42 +2733,7 @@
      "descripcion": "Una amplia coalición social convoca un paro nacional de dos días. Le siguen represión y el arresto de su dirigencia.",
      "categoria": "oposicion",
      "tipo": "social",
-     "opciones": [
-      {
-       "texto": "Arrestar a la dirigencia",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 2
-        },
-        {
-         "ind": "rival",
-         "delta": 4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        }
-       ]
-      },
-      {
-       "texto": "Recibir su pliego y negociar",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -4
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      }
-     ],
+     "opciones": [],
      "lo_que_paso": "Hubo represión y detención de la dirigencia (BCN).",
      "fuente": "bcn_periodo_1973_1990",
      "cifras_ilustrativas": true,
@@ -2860,50 +2791,11 @@
      "id": "ev_1986_atentado",
      "fecha": "1986-09-07",
      "titulo": "Atentado contra Pinochet",
-     "descripcion": "El Frente Patriótico Manuel Rodríguez embosca la comitiva presidencial en el Cajón del Maipo; mueren cinco escoltas. Pinochet sobrevive.",
+     "descripcion": "El 7 de septiembre de 1986 el Frente Patriótico Manuel Rodríguez embosca la comitiva presidencial en la cuesta Las Achupallas, en el Cajón del Maipo. Mueren cinco escoltas y al menos once quedan heridos; Pinochet sobrevive.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Decretar estado de sitio y detenciones masivas",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": 4
-        },
-        {
-         "ind": "rival",
-         "delta": 5
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -3
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 4
-        }
-       ]
-      },
-      {
-       "texto": "Perseguir solo a los autores por vía judicial",
-       "efectos": [
-        {
-         "ind": "capital",
-         "delta": -3
-        },
-        {
-         "ind": "cohesion",
-         "delta": -3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Se decretó estado de sitio por 90 días; esa noche agentes de la CNI secuestraron y mataron a cuatro opositores, entre ellos el periodista José Carrasco.",
+     "opciones": [],
+     "lo_que_paso": "Se decretó estado de sitio. Esa noche agentes de la CNI sacaron de sus casas y asesinaron a José Carrasco, Gastón Vidaurrázaga, Abraham Muskatblit y Felipe Rivera, que no tenían relación con el atentado. En 2007 una corte de apelaciones condenó a catorce exagentes de la CNI.",
      "fuente": "wiki_atentado_1986",
      "cifras_ilustrativas": true,
      "sensible": true
@@ -2960,47 +2852,12 @@
      "fecha": "1987-06-15",
      "fecha_aproximada": true,
      "titulo": "Operación Albania",
-     "descripcion": "Agentes de la CNI matan a integrantes del FPMR en varios operativos en Santiago. El caso figura entre las violaciones de derechos humanos documentadas.",
+     "descripcion": "El 15 y 16 de junio de 1987, más de 50 agentes de la CNI matan en Santiago a doce integrantes del Frente Patriótico Manuel Rodríguez. La versión oficial los presenta como enfrentamientos.",
      "categoria": "seguridad",
      "tipo": "crisis",
-     "opciones": [
-      {
-       "texto": "Ordenar un sumario y limitar las facultades de la CNI",
-       "efectos": [
-        {
-         "ind": "cohesion",
-         "delta": -4
-        },
-        {
-         "ind": "capital",
-         "delta": -3
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 3
-        }
-       ]
-      },
-      {
-       "texto": "Presentarlo como enfrentamientos y no investigar",
-       "efectos": [
-        {
-         "ind": "rival",
-         "delta": 4
-        },
-        {
-         "ind": "riesgo_ejecucion",
-         "delta": 4
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -5
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "No hubo sanción en la época; la justicia lo investigó tras 1990.",
-     "fuente": "mc_ddhh",
+     "opciones": [],
+     "lo_que_paso": "La justicia descartó la versión de los enfrentamientos. En 2005 un ministro en visita condenó a catorce exagentes, entre ellos un exdirector de la CNI a presidio perpetuo, pena que la Corte Suprema confirmó en 2007.",
+     "fuente": "dh_coop_albania",
      "cifras_ilustrativas": true,
      "sensible": true
     },
@@ -3137,6 +2994,126 @@
      "lo_que_paso": "Ganó Patricio Aylwin con 55 % frente a dos candidatos de derecha; el traspaso fue el 11-mar-1990 (BCN).",
      "fuente": "bcn_periodo_1973_1990",
      "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1985_privatizaciones",
+     "fecha": "1985",
+     "titulo": "Privatización de las grandes empresas de Corfo",
+     "descripcion": "Tras la crisis, se propone vender las grandes empresas de Corfo, como Endesa, CAP, Entel, Soquimich, LAN Chile, Iansa y Laboratorio Chile, sin un Congreso que fiscalice las ventas.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Vender rápido, sin tasaciones independientes",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Conservar las estratégicas y licitar el resto con tasación",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se vendieron entre 1985 y 1990. Una comisión investigadora de la Cámara (2004) concluyó que 725 empresas del Estado pasaron a grupos económicos desde 1973 y registró ventas bajo su valor, como la de Laboratorio Chile, con una pérdida de 2.032 millones de pesos de la época (CIPER).",
+     "fuente": "dh_uchile_privatizaciones",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1986_quemados",
+     "fecha": "1986-07-02",
+     "titulo": "Caso Quemados",
+     "descripcion": "Durante el paro nacional del 2 de julio de 1986, una patrulla militar detiene en Estación Central a dos jóvenes, el fotógrafo Rodrigo Rojas de Negri y una muchacha, y les prende fuego.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "Rodrigo Rojas murió con quemaduras en el 65 % del cuerpo; la joven sobrevivió con el 62 % quemado. En 2024 la Corte Suprema condenó a diez exmilitares, cuatro de ellos a 20 años como autores de homicidio calificado y homicidio frustrado.",
+     "fuente": "dh_pjud_quemados",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1987_ingreso_minimo",
+     "fecha": "1987",
+     "titulo": "Ingreso mínimo y desigualdad",
+     "descripcion": "Tras la crisis, los salarios reales siguen bajo el nivel de 1970 y el poder de compra del ingreso mínimo no se recupera. Hay que decidir si se reajusta según la inflación o se mantiene bajo para sostener el empleo.",
+     "categoria": "social",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Mantener el ingreso mínimo bajo para sostener el empleo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Reajustar el ingreso mínimo según la inflación",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El poder de compra del ingreso mínimo cayó más de 40 % entre 1982 y 1987 (Cieplan, 1988). La desigualdad subió desde 1974 y fue la más alta en los años ochenta (estudios de la U. de Chile); en 1987 el Gini nacional era 56,2 (Banco Mundial).",
+     "fuente": "dh_cieplan_1988",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1989_pasta_base",
+     "fecha": "1989",
+     "titulo": "La pasta base llega a las poblaciones",
+     "descripcion": "Desde fines de los años ochenta se extiende en Chile el consumo de pasta base de cocaína. Los estudios lo asocian a la marginación social y al microtráfico, y lo encuentran sobre todo en los sectores más pobres.",
+     "categoria": "social",
+     "tipo": "social",
+     "opciones": [],
+     "lo_que_paso": "En 1998 el 2,3 % de la población urbana la había probado y el consumo era mayor en el nivel socioeconómico más bajo. Que agentes del Estado la repartieran en las poblaciones se afirma en testimonios y columnas, pero no está documentado en fallos ni estudios.",
+     "fuente": "dh_rpsp_drogas",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -3435,6 +3412,142 @@
    "url": "https://www.emol.com/noticias/Nacional/2015/08/07/744084/Muere-ex-jefe-de-la-Dina-Manuel-Contreras-a-los-86-anos.html",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "dh_t13_caravana",
+   "institucion": "T13",
+   "titulo": "Caravana de la Muerte: el operativo que lideró Arellano Stark y dejó al menos 72 víctimas",
+   "url": "https://www.t13.cl/noticia/nacional/caravana-muerte-operativo-lidero-arellano-stark-y-dejo-al-menos-72-victimas",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_ciper_condor",
+   "institucion": "CIPER",
+   "titulo": "Operación Cóndor: la red de represión transnacional 50 años después (28-nov-2025)",
+   "url": "https://www.ciperchile.cl/2025/11/28/operacion-condor-la-red-de-represion-transnacional-50-anos-despues/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_theclinic_degollados",
+   "institucion": "The Clinic",
+   "titulo": "El fallo de 1994 del caso Degollados que calificó a la Dicomcar como asociación ilícita terrorista (20-abr-2010)",
+   "url": "https://www.theclinic.cl/2010/04/20/mas-alla-de-la-amenaza-mula-el-actual-presidente-de-la-suprema-describio-a-dicomcar-como-asociacion-ilicita-terrorista-en-fallo-de-1994/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_coop_albania",
+   "institucion": "Radio Cooperativa",
+   "titulo": "La historia de la «Operación Albania» tras 25 años (15-jun-2012)",
+   "url": "https://www.cooperativa.cl/noticias/site/artic/20120615/pags-amp/20120615204900.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_mc_constitucion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Constitución Política (1980)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92403.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_pjud_colonia",
+   "institucion": "Corte Suprema, Segunda Sala",
+   "titulo": "Sentencia rol 14.312-2016: asociación ilícita en la ex Colonia Dignidad (29-dic-2016)",
+   "url": "https://pdh.minjusticia.gob.cl/wp-content/uploads/2017/01/Informe-10-sup-condena-AI-CD.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "dh_ciper_prats",
+   "institucion": "CIPER",
+   "titulo": "Fallo del caso Prats: una travesía de 36 años que estalla en el corazón del Ejército (8-jul-2010)",
+   "url": "https://www.ciperchile.cl/2010/07/08/fallo-del-caso-prats-una-travesia-de-36-anos-que-estalla-en-el-corazon-del-ejercito",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_pet_pem",
+   "institucion": "Programa de Economía del Trabajo (PET), en Memoria Chilena",
+   "titulo": "Los trabajadores del Programa de Empleo Mínimo (1988)",
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/pywb/dibam/20190102013406mp_/http://www.memoriachilena.cl/archivos2/pdfs/MC0033344.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_bm_pib",
+   "institucion": "Banco Mundial (Indicadores del Desarrollo Mundial)",
+   "titulo": "Crecimiento del PIB, % anual, Chile (NY.GDP.MKTP.KD.ZG)",
+   "url": "https://api.worldbank.org/v2/country/CHL/indicator/NY.GDP.MKTP.KD.ZG",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "dh_mc_amnistia",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Ley de amnistía",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-95548.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_uchile_lonquen",
+   "institucion": "Radio Universidad de Chile",
+   "titulo": "Hornos de Lonquén: «Nunca más se podría hablar de presuntos desaparecidos» (2026)",
+   "url": "https://radio.uchile.cl/?p=910132",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_coop_tucapel",
+   "institucion": "Radio Cooperativa",
+   "titulo": "Corte Suprema confirmó por unanimidad condenas en el caso Tucapel Jiménez (9-mar-2004)",
+   "url": "https://www.cooperativa.cl/noticias/site/artic/20040309/pags-amp/20040309134205.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_bcch_crisis",
+   "institucion": "Banco Central de Chile",
+   "titulo": "Chilean Banking Crisis of the 1980s: Solutions and Estimation of the Costs, Documento de Trabajo N° 104 (2001)",
+   "url": "https://www.bcentral.cl/documents/33528/133326/DTBC_104.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_uchile_privatizaciones",
+   "institucion": "Radio Universidad de Chile",
+   "titulo": "El irregular proceso de privatización de empresas estatales durante la dictadura (20-may-2016)",
+   "url": "https://radio.uchile.cl/?p=373337",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_pjud_quemados",
+   "institucion": "Poder Judicial",
+   "titulo": "Corte Suprema dicta sentencia en el caso Quemados, rol 22.276-2022 (5-ene-2024)",
+   "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/103528",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "dh_cieplan_1988",
+   "institucion": "CIEPLAN",
+   "titulo": "Balance económico-social del régimen militar (30-abr-1988)",
+   "url": "https://www.cieplan.org/wp-content/uploads/2019/10/plebiscito_inserto-la-epoca_compressed-1.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "dh_rpsp_drogas",
+   "institucion": "Revista Panamericana de Salud Pública",
+   "titulo": "Consumo de drogas lícitas e ilícitas en Chile: resultados del estudio de 1998 y comparación con 1994 y 1996 (2000)",
+   "url": "https://scielosp.org/pdf/rpsp/2000.v7n2/79-87/es",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
   }
  ]
 }

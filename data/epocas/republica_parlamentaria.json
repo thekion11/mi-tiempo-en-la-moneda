@@ -2876,6 +2876,19 @@
      "lo_que_paso": "Conservadores 28, radicales 27, liberal-democráticos 21, liberales 21, nacionales 16, demócratas 5.",
      "fuente": "wikipedia_eleccion_1915",
      "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1912_forrahue",
+     "fecha": "1912-10-19",
+     "titulo": "Matanza de Forrahue",
+     "descripcion": "En Forrahue, cerca de Osorno, una fuerza policial llega a desalojar a una comunidad mapuche-huilliche con una orden judicial a favor de un particular que reclamaba sus tierras. La comunidad resiste con palos, agua caliente y algunas armas.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "La policía disparó y mató a quince huilliche; varios quedaron heridos. La comunidad mantuvo su memoria y la Universidad de Los Lagos la ha estudiado (BioBioChile).",
+     "fuente": "dh_biobio_forrahue",
+     "cifras_ilustrativas": false,
+     "sensible": true
     }
    ],
    "rival_historico": {
@@ -4496,6 +4509,14 @@
    "institucion": "Diario Estrategia (columna de Germán R. Pinto Perry, USACH)",
    "titulo": "100 años del impuesto a la renta",
    "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5006626/100-anos-impuesto-renta",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "dh_biobio_forrahue",
+   "institucion": "BioBioChile",
+   "titulo": "Osorninos recuerdan los 105 años de la mayor matanza que recuerde la provincia (19-oct-2017)",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2017/10/19/osorninos-recuerdan-los-105-anos-de-la-mayor-matanza-que-recuerde-la-provincia.shtml",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
   }
