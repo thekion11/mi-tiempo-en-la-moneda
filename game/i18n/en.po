@@ -12708,3 +12708,15 @@ msgstr "EXTRAS"
 
 msgid "Lo que no es jugar una partida."
 msgstr "Everything that isn't playing a game."
+
+msgid "Aprobación final (%s %%)"
+msgstr "Final approval (%s %%)"
+
+msgid "Promesas cumplidas (%d de %d)"
+msgstr "Promises kept (%d of %d)"
+
+msgid "Obras terminadas (%d)"
+msgstr "Works completed (%d)"
+
+msgid "De dónde sale tu puntaje"
+msgstr "Where your score comes from"
