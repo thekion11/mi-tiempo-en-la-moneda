@@ -7,12 +7,16 @@ extends Control
 const HORAS_DIA := [1, 6, 24, 72]  # horas desde el inicio de cada etapa
 var etapa := 0:
 	set(v):
+		var antes := etapa
 		etapa = v
+		_mover_aguja(antes)
 		_titulo()
 		queue_redraw()
 var hora_inicio := "00:00"  # hora del día en que estalló la crisis («03:40»)
 var horas: Array = ["H+1", "H+6", "H+24", "H+72"]
 var _giro := 0.0
+var _avance := 0.0  # etapa que marca la aguja: al decidir barre hasta la hora nueva (el texto y los puntos cambian de inmediato)
+var _tw: Tween
 var _etq: Label
 var _sub: Label
 
@@ -35,6 +39,16 @@ func _init() -> void:
 
 func _ready() -> void:
 	set_process(Movimiento.activo() and not Ajustes.reducir)
+
+
+func _mover_aguja(antes: int) -> void:
+	if _tw != null:
+		_tw.kill()
+	if antes == etapa or not is_inside_tree() or not Movimiento.intenso():
+		_avance = float(etapa)
+		return
+	_tw = create_tween()  # con el movimiento encendido _process ya redibuja la esfera
+	_tw.tween_property(self, "_avance", float(etapa), 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func hora_texto() -> String:
@@ -65,7 +79,7 @@ func _draw() -> void:
 	for i in range(12):
 		var a := TAU * float(i) / 12.0
 		draw_line(c + Vector2.from_angle(a) * 15.0, c + Vector2.from_angle(a) * 18.0, Tema.CREMA, 1.0)
-	var frac := float(clampi(etapa, 0, 3) + 1) / 4.0
+	var frac := (clampf(_avance, 0.0, 3.0) + 1.0) / 4.0
 	draw_arc(c, 12.0, -PI / 2.0, -PI / 2.0 + TAU * frac, 24, Tema.ORO, 4.0)
 	var aguja := -PI / 2.0 + TAU * frac + sin(_giro) * 0.08
 	draw_line(c, c + Vector2.from_angle(aguja) * 14.0, Tema.CREMA, 2.0)
