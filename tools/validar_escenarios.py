@@ -308,6 +308,26 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     return err
 
 
+def autoprueba(reglas: dict, coalicion: list, ministros: list, regiones: set, leyes: dict, juego: dict) -> list:
+    """Pruebas negativas de los eventos de escenario (como tests/test_epocas_eventos.gd): cada caso debe dar al menos un error."""
+    base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
+    ev = {"id": "esc_x", "tipo": "programado", "etapa": "gobierno", "dia_objetivo": 10, "titulo": "Hecho", "descripcion": "Algo pasa.",
+          "opciones": [{"texto": "Sí", "efectos": [{"ind": "capital", "delta": 2}]}], "historia": "Pasó.", "meta": {"fecha_real": "1990-01-01"}}
+    opc = lambda efs: {"opciones": [{"texto": "a", "efectos": efs}]}  # noqa: E731
+    casos = [{}, {"id": "evt_x"}, {"id": "esc_"}, {"tipo": "aleatorio_semilla"}, {"etapa": "colonia"}, {"dia_objetivo": 0}, {"dia_objetivo": 99999},
+             {"dia_objetivo": 2.5}, {"titulo": 3}, {"titulo": "<b>x</b>"}, {"historia": "x" * 400}, {"opciones": []}, opc([{"ind": "suerte", "delta": 1}]),
+             opc([{"ind": "capital", "delta": 9}]), opc([{"ind": "capital", "delta": 1, "region": "maule"}]), {"votacion": {"tipo_ley": "simple"}},
+             {"plazo": {"semanas": 2}}, {"meta": {"fecha_real": "ayer"}}, {"hora_etiqueta": "25h"}, {"familia": "magia"}]
+    fallos = []
+    for i, c in enumerate(casos):
+        e = json.loads(json.dumps(base))
+        e["eventos"] = [dict(ev, **c)]
+        err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
+        if (i == 0) == bool(err):  # el primero es el evento bien formado: no debe dar errores
+            fallos.append(f"autoprueba de eventos: {c} {'no se rechaza' if i else 'se rechaza: ' + str(err)}")
+    return fallos
+
+
 def main() -> int:
     reglas = json.loads((DATA / "escenarios" / "reglas.json").read_text(encoding="utf-8"))
     coalicion = json.loads((DATA / "coalicion.json").read_text(encoding="utf-8"))
@@ -326,8 +346,11 @@ def main() -> int:
         for x in err:
             print(f"ERROR {f.name}: {x}")
         fallos += len(err)
+    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego):
+        print("ERROR", x)
+        fallos += 1
     if not fallos:
-        print(f"OK: {len(archivos)} escenarios válidos")
+        print(f"OK: {len(archivos)} escenarios válidos (y las pruebas negativas de los eventos)")
     return 1 if fallos else 0
 
 
