@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales"]  # inicio, bancada y gabinete: InicioEscenario; los dos últimos: EscenarioEventos
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "calendario"]  # inicio, bancada y gabinete: InicioEscenario; eventos y quitar: EscenarioEventos; calendario: EscenarioCalendario
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -98,7 +98,7 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
-	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e):
+	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -134,7 +134,8 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 	_errores_partidos(e.get("partidos", {}), datos, r, out, politica)
 	if out.is_empty():
 		_errores_finales(e, datos, r, out, politica)
-	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario (épocas, bloque 2)
+	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario y eventos del juego que quita (épocas)
+	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
 	return out
 
 
@@ -351,7 +352,9 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	var d := datos.duplicate()
 	d["coalicion"] = _catalogo(datos, e)
 	if EscenarioEventos.hay(e):
-		d["eventos"] = EscenarioEventos.catalogo(datos, e)  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
+		d["eventos"] = EscenarioEventos.catalogo(datos, e)
+	if EscenarioCalendario.hay(e):
+		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
 	var quitados := {}
 	for q in (e.get("partidos", {}) as Dictionary).get("quitar", []):
 		quitados[String(q)] = true

@@ -69,6 +69,10 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Eventos propios: %d") % (esc["eventos"] as Array).size())
 	if esc.get("quitar_eventos_reales") == true:
 		l.append(_t("- Sin los eventos reales de 2025-2026"))
+	if esc.get(EscenarioEventos.QUITAR) is Array and not (esc[EscenarioEventos.QUITAR] as Array).is_empty():
+		l.append(_t("- Eventos del juego que quita: %d") % (esc[EscenarioEventos.QUITAR] as Array).size())
+	if EscenarioCalendario.hay(esc):
+		l.append(_t("- Calendario de la época: el mandato empieza el %s") % str(esc[EscenarioCalendario.CAMPO].get("inicio_mandato", "")))
 	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
 	l.append("")
 	l.append(_t(COMO_JUGAR))

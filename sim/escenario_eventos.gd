@@ -17,9 +17,15 @@ extends RefCounted
 ##   fuera de los sistemas que puntúan o bromean con los hechos de la semana (titular de las redes, carta por hecho, cadena nacional, prensa
 ##   y titulares del noticiero). Además, las palabras del id de un evento «esc_» no disparan mecánicas del juego (de_escenario).
 ## - Partida corta (partido.duracion = «corta»): a_corta comprime los días de los eventos de gobierno a las semanas del gobierno corto.
+## - `quitar_eventos`: lista de ids de eventos del juego (data/eventos.json y los reales) que no entran en la copia del catálogo. Las épocas
+##   quitan así los eventos genéricos de hoy (tools/epocas_eventos_genericos.json; Epoca.a_escenario); un jugador también puede usarlo.
+##   Seguridad: lista de textos, ids del catálogo del juego y sin repetir (su largo queda acotado por el catálogo). Política: max_quitar_eventos.
+##   Quitar un evento no rompe nada: lo que lo busca por id (seguimientos de cadena, cartas, balas de plata, choques económicos) mira lo que
+##   ocurrió, y un seguimiento cuyo evento falta no se dispara (MotorEventos._cumplir_pendientes).
 
 const CAMPO := "eventos"
 const QUITAR_REALES := "quitar_eventos_reales"
+const QUITAR := "quitar_eventos"
 const PREFIJO := "esc_"  # separa los eventos de escenario de los del juego y de los que MotorEventos.decidir deriva por prefijo
 const HORA := "10:00"  # hora que muestra la hoja del evento si el escenario no trae una
 const CLAVES := ["id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
@@ -32,12 +38,13 @@ const PATRON_FECHA := "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?$"  # 1990-0
 
 static func hay(e: Dictionary) -> bool:
 	## true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
-	return (e.get(CAMPO) is Array and not (e[CAMPO] as Array).is_empty()) or (e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES]))
+	return (e.get(CAMPO) is Array and not (e[CAMPO] as Array).is_empty()) or (e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES])) \
+			or (e.get(QUITAR) is Array and not (e[QUITAR] as Array).is_empty())
 
 
 static func forma_valida(e: Dictionary) -> bool:
-	## Tipos de los dos campos (la usa Escenario.forma_valida, que no tiene los catálogos).
-	return (not e.has(CAMPO) or e[CAMPO] is Array) and (not e.has(QUITAR_REALES) or e[QUITAR_REALES] is bool)
+	## Tipos de los tres campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+	return (not e.has(CAMPO) or e[CAMPO] is Array) and (not e.has(QUITAR_REALES) or e[QUITAR_REALES] is bool) and (not e.has(QUITAR) or e[QUITAR] is Array)
 
 
 static func _calza(patron: String, valor: Variant) -> bool:
@@ -48,6 +55,8 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 	## Errores de `eventos` y `quitar_eventos_reales` (ver la cabecera: seguridad siempre; política con `politica`).
 	if e.has(QUITAR_REALES) and not (e[QUITAR_REALES] is bool):
 		out.append("«quitar_eventos_reales» debe ser verdadero o falso.")
+	if e.has(QUITAR):
+		_errores_quitar(e[QUITAR], datos, r, out, politica)
 	if not e.has(CAMPO):
 		return
 	var lista: Variant = e[CAMPO]
@@ -69,6 +78,24 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 	var vistos := {}
 	for i in range((lista as Array).size()):
 		_errores_evento(lista[i], i + 1, datos, r, out, politica, del_juego, familias, vistos)
+
+
+static func _errores_quitar(q: Variant, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
+	## `quitar_eventos`: lista de ids de eventos del catálogo del juego, sin repetir (seguridad); a lo más max_quitar_eventos (política).
+	if not (q is Array):
+		out.append("«quitar_eventos» debe ser una lista de ids de eventos del juego.")
+		return
+	if politica and (q as Array).size() > int(r.get("max_quitar_eventos", 0)):
+		out.append("«quitar_eventos» trae %d eventos y el máximo es %d." % [(q as Array).size(), int(r.get("max_quitar_eventos", 0))])
+	var del_juego := {}
+	for ev in datos.get("eventos", []):
+		del_juego[String(ev["id"])] = true
+	var vistos := {}
+	for x in q:
+		if not (x is String) or not del_juego.has(String(x)) or vistos.has(String(x)):
+			out.append("No se puede quitar el evento «%s»: no es un evento del juego o está repetido." % str(x))
+			return  # uno basta: la lista puede ser larga
+		vistos[String(x)] = true
 
 
 static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool, del_juego: Dictionary, familias: Dictionary, vistos: Dictionary) -> void:
@@ -201,15 +228,17 @@ static func a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary:
 
 static func catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	## Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
-	## `quitar_eventos_reales`) y los del escenario al final, en el formato completo del catálogo. Copia nueva; `datos` no cambia.
+	## `quitar_eventos_reales` ni los de `quitar_eventos`) y los del escenario al final, en el formato completo del catálogo. Copia nueva; `datos` no cambia.
 	var base: Array = datos.get("eventos", [])
 	var out: Array = []
-	if e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES]):
-		for ev in base:
-			if not ((ev as Dictionary).get("meta") is Dictionary and (ev["meta"] as Dictionary).has("fecha_real")):
-				out.append(ev)
-	else:
-		out = base.duplicate()
+	var reales: bool = e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES])
+	var quitar := {}
+	for id in e.get(QUITAR, []):
+		quitar[String(id)] = true
+	for ev in base:
+		if quitar.has(String(ev["id"])) or (reales and (ev as Dictionary).get("meta") is Dictionary and (ev["meta"] as Dictionary).has("fecha_real")):
+			continue
+		out.append(ev)
 	for ev in e.get(CAMPO, []):
 		out.append(_evento(ev))
 	return out

@@ -106,6 +106,10 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Eventos propios: {len(e['eventos'])}")
     if e.get("quitar_eventos_reales"):
         lineas.append("- Sin los eventos reales de 2025-2026")
+    if e.get("quitar_eventos"):
+        lineas.append(f"- Eventos del juego que quita: {len(e['quitar_eventos'])}")
+    if e.get("calendario"):
+        lineas.append(f"- Calendario de la época: el mandato empieza el {e['calendario']['inicio_mandato']}")
     lineas.append(f"- Tamaño: {_kb(bytes_texto(e))}")
     lineas.append("")
     lineas.append(COMO_JUGAR)

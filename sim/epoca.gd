@@ -6,6 +6,9 @@ extends RefCounted
 ## del juego de ideología más cercana, con sus escaños escalados al Congreso del juego. Bloque 2: empieza en el gobierno y trae los hechos
 ## del gobierno como eventos programados dentro del escenario (sim/epoca_eventos.gd, sim/escenario_eventos.gd), sin los eventos con fecha
 ## de 2025-2026. El escenario viaja en partido.escenario como cualquier otro: si data/epocas cambia, el guardado se reproduce igual.
+## Bloque 3 (para que no se sienta como 2026): el calendario de la época (`calendario.inicio_mandato` = el inicio del gobierno, con la misma
+## regla de fechas parciales que sus hechos; EscenarioCalendario) y los eventos genéricos de hoy fuera (`quitar_eventos`: los de
+## indice.json › escenario.eventos_genericos cuyo «desde» es posterior al año en que empieza el gobierno; tools/epocas_eventos_genericos.json).
 ## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
 ## Personas reales: los paquetes solo traen nombres de personas fallecidas hace 5 años o más (corte 2026-12-22); el resto ya viene como
 ## descripción neutra. Nombres de partido: `nombres_reales` (por omisión true) usa los nombres históricos de los bandos; con false, nombres
@@ -107,10 +110,28 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	}
 	if cfg.get("inicio") is String:
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
+	var inicio := EscenarioCalendario.iso(EpocaEventos._dias(String(g["desde"]), cfg.get("eventos", {})))  # mismo día 1 que sus hechos
+	if inicio != String(datos["leyes"]["calendario"]["fecha_inicio_mandato"]):
+		esc["calendario"] = {"inicio_mandato": inicio}  # bloque 3: fechas de la época (el gobierno de hoy no lo necesita)
+	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)))
+	if not fuera.is_empty():
+		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
 	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
 	if not evs.is_empty():
 		esc["eventos"] = evs
 	return esc
+
+
+static func genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int) -> Array:
+	## Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
+	## `anio`, en el orden del catálogo. Los que no tienen año son atemporales y se quedan.
+	var desde: Dictionary = (cfg.get("eventos_genericos", {}) as Dictionary).get("desde", {})
+	var out: Array = []
+	for ev in datos.get("eventos", []):
+		var id := String(ev["id"])
+		if desde.has(id) and int(desde[id]) > anio:
+			out.append(id)
+	return out
 
 
 static func _generico(cfg: Dictionary, n: int) -> Dictionary:
