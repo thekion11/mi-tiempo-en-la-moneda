@@ -4,16 +4,19 @@ extends RefCounted
 ## empiece realmente desde cero siendo un modo unico, empezar desde mayor de edad, sacar carreras, estudiar y de hay postular a cargos publicos
 ## o trabajar en el sector privado, generando una verdadera historia»). Vida civil desde los 18 años, un turno por semestre: estudios (carrera,
 ## institución, financiamiento y notas de 1,0 a 7,0), trabajo en el sector privado o público, militancia o independencia, foco del semestre y
-## eventos de vida con decisión. La política (candidaturas, campaña, elección, cargo y salto a la presidencia) vive en CarreraPolitica.
+## eventos de vida con decisión. La política (candidaturas, campaña, elección, cargo y salto a la presidencia) vive en CarreraPolitica;
+## la fase 2 suma CarreraRed (contactos, rival, residencia), CarreraEventos, CarreraListas (elecciones por listas y segunda vuelta)
+## y CarreraMandato (Congreso y gobierno regional).
 ## Determinista y sin nodos: misma semilla + mismas entradas = misma vida (CarreraGuardado.reproducir). El azar sale de Huella.fnv32 de la
 ## semilla, el semestre y una clave: no hay generador con estado. Cifras ilustrativas en data/carrera_vida.json; estado en `st`.
 
-const VERSION := 1
+const VERSION := 2
 const STATS := ["reputacion", "red", "bienestar", "apoyo_partido", "gestion"]
 const ESCALA_AZAR := 4294967296.0  # 2^32: FNV-1a de 32 bits a [0, 1)
 
 var cat: Dictionary = {}  # data/carrera_vida.json
 var partidos: Array = []  # ids de los partidos ficticios (data/coalicion.json)
+var info_partidos: Dictionary = {}  # id -> ficha del partido (ideología, escaños, región fuerte), si se pasaron fichas
 var semilla: int = 0
 var inicio: Dictionary = {}  # {nombre, region, origen}
 var entradas: Array[Dictionary] = []
@@ -22,9 +25,16 @@ var st: Dictionary = {}
 
 static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary) -> CarreraVida:
 	## Vida nueva a los 18 años: nombre acortado, región y origen familiar (bajos, medios o altos; uno desconocido cae en «medios»).
+	## `p_partidos`: ids de los partidos ficticios o sus fichas de data/coalicion.json (con fichas, las listas y la bancada usan su
+	## ideología, sus escaños y su región fuerte).
 	var v := CarreraVida.new()
 	v.cat = p_cat
-	v.partidos = p_partidos
+	for p in p_partidos:
+		if p is Dictionary:
+			v.info_partidos[String(p["id"])] = p
+			v.partidos.append(String(p["id"]))
+		else:
+			v.partidos.append(String(p))
 	v.semilla = p_semilla
 	var origen := String(p_inicio.get("origen", "medios"))
 	if not (p_cat["origenes"] as Dictionary).has(origen):
@@ -37,7 +47,10 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		"bienestar": float(ini["bienestar"]), "ahorros": float(ini["ahorros"]) + float(o["ahorros"]), "deuda": float(ini["deuda"]),
 		"apoyo_partido": 0.0, "gestion": 0.0, "partido": "", "estudio": {}, "titulos": [], "trabajo": "", "oficios": {},
 		"cargo": "", "cargo_hasta": -1, "terminos": 0, "cargos": [], "candidatura": {}, "resultado": {}, "pendiente": "", "vistos": [],
-		"flags": [], "focos": {}, "historia": [], "fin": "", "presidencial": {}, "escudo": false}
+		"flags": [], "focos": {}, "historia": [], "fin": "", "presidencial": {}, "escudo": false,
+		"region": v.inicio["region"], "residencia_t": -int(p_cat["edad_inicio"]) * int(p_cat["semestres_por_anio"]), "contactos": [],
+		"contactos_n": 0, "rival": {}, "votacion": "", "votos": [], "discolo_n": 0, "mandato": {}, "ex_cargo": {}, "primaria_perdida": {},
+		"obras": [], "leyes": []}
 	v.cronica("inicio", v.inicio["region"], origen)
 	return v
 
@@ -104,6 +117,16 @@ func trabajo(id: String) -> Dictionary:
 	return {}
 
 
+func region() -> String:
+	## Región donde vive hoy (cambia con CarreraRed.mudarse).
+	return String(st["region"])
+
+
+func info_partido(id: String) -> Dictionary:
+	## Ficha del partido ficticio ({} si no se pasaron fichas o no existe).
+	return info_partidos.get(id, {})
+
+
 func evento(id: String) -> Dictionary:
 	## Ficha de un evento de vida ({} si no existe).
 	for e in cat["eventos"]:
@@ -135,6 +158,8 @@ func bloqueo() -> String:
 		return "fin"
 	if String(st["pendiente"]) != "":
 		return "decision_pendiente"
+	if String(st["votacion"]) != "":
+		return "votacion_pendiente"
 	if CarreraPolitica.en_campana(self):
 		return "en_campana"
 	return ""
@@ -152,6 +177,7 @@ func avanzar_semestre(foco: String) -> Dictionary:
 		return _no("foco_invalido")
 	var f: Dictionary = fv[foco]
 	_aplicar(f["efectos"])
+	CarreraMandato.foco(self, f)
 	st["escudo"] = bool(f.get("escudo", false))
 	if f.has("riesgo") and azar("riesgo_" + foco) < float(f["riesgo"]["prob"]):
 		_aplicar({"reputacion": float(f["riesgo"]["reputacion"])})
@@ -160,10 +186,12 @@ func avanzar_semestre(foco: String) -> Dictionary:
 		st["focos"][String(f["rasgo"])] = int(st["focos"].get(String(f["rasgo"]), 0)) + 1
 	_semestre_estudios(foco)
 	_semestre_dinero()
+	CarreraRed.al_semestre(self, foco, f)
 	_anotar("v_semestre", {"foco": foco})
 	st["t"] = int(st["t"]) + 1
 	CarreraPolitica.al_cambiar_semestre(self)
-	_sortear_evento()
+	CarreraMandato.al_iniciar_semestre(self)
+	CarreraEventos.sortear(self)
 	if edad() >= int(cat["edad_fin"]) and not terminada():
 		st["fin"] = "retiro"
 		cronica("retiro", "", "")
@@ -179,6 +207,9 @@ func estudiar(id_carrera: String, institucion: String, pago: String) -> Dictiona
 	var c := carrera(id_carrera)
 	if c.is_empty() or not (c["instituciones"] as Array).has(institucion):
 		return _no("carrera_invalida")
+	var req := String(cat["instituciones"][institucion].get("requiere", ""))
+	if req != "" and (cat["niveles"] as Array).find(req) > (cat["niveles"] as Array).find(nivel_titulo()):
+		return _no("requiere_titulo_previo")
 	if not pago_disponible(pago):
 		return _no("pago_invalido")
 	st["estudio"] = {"carrera": id_carrera, "institucion": institucion, "pago": pago, "cursados": 0, "aprobados": 0, "reprobados": 0, "notas": []}
@@ -247,28 +278,8 @@ func afiliar(id_partido: String) -> Dictionary:
 
 
 func decidir(id_evento: String, idx: int) -> Dictionary:
-	## Resuelve el evento de vida pendiente con la opción `idx`.
-	if String(st["pendiente"]) == "" or id_evento != String(st["pendiente"]):
-		return _no("sin_decision")
-	var ops: Array = evento(id_evento)["opciones"]
-	if idx < 0 or idx >= ops.size():
-		return _no("opcion_invalida")
-	var o: Dictionary = ops[idx]
-	var ef: Dictionary = (o["efectos"] as Dictionary).duplicate()
-	if bool(o.get("escudo_reduce", false)) and bool(st["escudo"]) and ef.has("reputacion"):
-		ef["reputacion"] = float(ef["reputacion"]) * 0.5  # ordenar las cuentas (foco del alcalde) amortigua el golpe
-	_aplicar(ef)
-	if o.has("flag") and not (st["flags"] as Array).has(String(o["flag"])):
-		st["flags"].append(String(o["flag"]))
-	if bool(o.get("pierde_trabajo", false)):
-		st["trabajo"] = ""
-	if bool(o.get("deja_partido", false)):
-		st["partido"] = ""
-		st["apoyo_partido"] = 0.0
-	st["pendiente"] = ""
-	cronica("evento", id_evento, str(idx))
-	_anotar("v_decision", {"evento": id_evento, "idx": idx})
-	return {"ok": true}
+	## Resuelve el evento de vida pendiente con la opción `idx` (CarreraEventos.decidir).
+	return CarreraEventos.decidir(self, id_evento, idx)
 
 
 # --- interno ---------------------------------------------------------------------------------------------------------
@@ -309,6 +320,8 @@ func _semestre_estudios(foco: String) -> void:
 		st["titulos"].append({"carrera": String(e["carrera"]), "institucion": String(e["institucion"]), "promedio": promedio()})
 		cronica("titulo", String(e["carrera"]), String(e["institucion"]))
 		st["estudio"] = {}
+		if c.has("contacto"):
+			CarreraRed.agregar(self, String(c["contacto"]))
 	elif int(e["reprobados"]) > int(n["reprobados_max"]):
 		cronica("abandono", String(e["carrera"]), String(e["institucion"]))
 		st["estudio"] = {}
@@ -339,40 +352,6 @@ func _semestre_dinero() -> void:
 		_aplicar({"bienestar": float(cat["sin_ahorros_bienestar"])})
 
 
-func _sortear_evento() -> void:
-	if terminada() or azar("evento") >= float(cat["evento_prob"]):
-		return
-	var elegibles: Array = []
-	for e in cat["eventos"]:
-		if not (st["vistos"] as Array).has(String(e["id"])) and _cumple(e["cuando"]):
-			elegibles.append(String(e["id"]))
-	if elegibles.is_empty():
-		return
-	var id := String(elegibles[mini(int(azar("cual") * elegibles.size()), elegibles.size() - 1)])
-	st["pendiente"] = id
-	st["vistos"].append(id)
-
-
-func _cumple(c: Dictionary) -> bool:
-	if c.has("estudiando") and bool(c["estudiando"]) != estudiando():
-		return false
-	if c.has("trabajando") and bool(c["trabajando"]) != (String(st["trabajo"]) != ""):
-		return false
-	if c.has("militante") and bool(c["militante"]) != (String(st["partido"]) != ""):
-		return false
-	if c.has("titulado") and bool(c["titulado"]) != not (st["titulos"] as Array).is_empty():
-		return false
-	if (c.has("edad_min") and edad() < int(c["edad_min"])) or (c.has("edad_max") and edad() > int(c["edad_max"])):
-		return false
-	if c.has("cargo") and String(c["cargo"]) != String(st["cargo"]):
-		return false
-	if c.has("reputacion_min") and float(st["reputacion"]) < float(c["reputacion_min"]):
-		return false
-	if c.has("flag") and not (st["flags"] as Array).has(String(c["flag"])):
-		return false
-	return not (c.has("sin_flag") and (st["flags"] as Array).has(String(c["sin_flag"])))
-
-
 func _aplicar(ef: Dictionary) -> void:
 	## Suma efectos: estadísticas 0..100, ahorros y deuda en millones de pesos ilustrativos (nunca negativos; la falta de ahorros va a deuda).
 	for k in ef:
@@ -392,9 +371,13 @@ func aplicar(ef: Dictionary) -> void:
 	_aplicar(ef)
 
 
-func cronica(k: String, a: String, b: String) -> void:
-	## Agrega un hecho a «Tu historia» (lo redacta la interfaz con su plantilla por tipo `k`).
-	st["historia"].append({"t": int(st["t"]), "k": k, "a": a, "b": b})
+func cronica(k: String, a: String, b: String, nombres: Dictionary = {}) -> void:
+	## Agrega un hecho a «Tu historia» (lo redacta la interfaz con su plantilla por tipo `k`); `nombres` guarda quiénes eran
+	## {mentor}, {rival}… en ese momento, para contar el hecho aunque después cambien.
+	var h := {"t": int(st["t"]), "k": k, "a": a, "b": b}
+	if not nombres.is_empty():
+		h["n"] = nombres
+	st["historia"].append(h)
 
 
 func _anotar(tipo: String, datos: Dictionary) -> void:

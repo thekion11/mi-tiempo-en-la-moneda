@@ -1,6 +1,6 @@
 {
- "nota": "Modo «Carrera desde cero» (dueño, 22-dic-2026: «la idea de la carrera politica para que el jugador empiece realmente desde cero siendo un modo unico, empezar desde mayor de edad, sacar carreras, estudiar y de hay postular a cargos publicos o trabajar en el sector privado, generando una verdadera historia»). Vida civil por semestres, campañas por semanas. Personas, comunas, montos y probabilidades son FICTICIOS o ILUSTRATIVOS; las instituciones y los requisitos legales de los cargos son reales (fuentes en data/fuentes.json). docs/DISENO_CARRERA_POLITICA.md.",
- "version": 1,
+ "nota": "Modo «Carrera desde cero» (dueño, 22-dic-2026: «la idea de la carrera politica para que el jugador empiece realmente desde cero siendo un modo unico, empezar desde mayor de edad, sacar carreras, estudiar y de hay postular a cargos publicos o trabajar en el sector privado, generando una verdadera historia»). Vida civil por semestres, campañas por semanas. Personas, comunas, montos y probabilidades son FICTICIOS o ILUSTRATIVOS; las instituciones y los requisitos legales de los cargos son reales (fuentes en data/fuentes.json). Fase 2: cargos regionales y del Congreso, listas con D'Hondt simplificado, primarias, residencia, red de contactos y rival. docs/DISENO_CARRERA_POLITICA.md.",
+ "version": 2,
  "edad_inicio": 18,
  "edad_fin": 80,
  "semestres_por_anio": 2,
@@ -67,6 +67,14 @@
    "arancel": 1.0,
    "exigencia": 0.0,
    "formacion_personaje": "liceo_emblematico"
+  },
+  "postgrado": {
+   "nombre": "Escuela de postgrado",
+   "nivel": "profesional",
+   "arancel": 3.5,
+   "exigencia": 0.3,
+   "formacion_personaje": "universidad_privada",
+   "requiere": "profesional"
   }
  },
  "carreras": [
@@ -162,6 +170,17 @@
    "semestres": 5,
    "red": 1.0,
    "reputacion": 0.5
+  },
+  {
+   "id": "magister_politicas",
+   "nombre": "Magíster en políticas públicas",
+   "instituciones": [
+    "postgrado"
+   ],
+   "semestres": 4,
+   "red": 2.0,
+   "reputacion": 1.0,
+   "contacto": "academico"
   }
  ],
  "pagos": {
@@ -217,7 +236,8 @@
    "sueldo": 3.2,
    "red": 0.25,
    "reputacion": 0.0,
-   "oficio": "empresario"
+   "oficio": "empresario",
+   "contacto": "empresario"
   },
   {
    "id": "honorarios_muni",
@@ -227,7 +247,8 @@
    "sueldo": 3.0,
    "red": 0.75,
    "reputacion": 0.5,
-   "oficio": "funcionario"
+   "oficio": "funcionario",
+   "contacto": "dirigente"
   },
   {
    "id": "dirigente",
@@ -237,7 +258,8 @@
    "sueldo": 1.2,
    "red": 1.5,
    "reputacion": 1.5,
-   "oficio": "sindical"
+   "oficio": "sindical",
+   "contacto": "dirigente"
   },
   {
    "id": "emprender",
@@ -248,7 +270,8 @@
    "varianza": 5.0,
    "red": 0.75,
    "reputacion": 0.5,
-   "oficio": "empresario"
+   "oficio": "empresario",
+   "contacto": "empresario"
   },
   {
    "id": "tecnico_empresa",
@@ -258,7 +281,8 @@
    "sueldo": 4.8,
    "red": 0.25,
    "reputacion": 0.0,
-   "oficio": "empresario"
+   "oficio": "empresario",
+   "contacto": "empresario"
   },
   {
    "id": "funcionario",
@@ -268,7 +292,8 @@
    "sueldo": 4.5,
    "red": 0.75,
    "reputacion": 0.5,
-   "oficio": "funcionario"
+   "oficio": "funcionario",
+   "contacto": "operador"
   },
   {
    "id": "profesional_privado",
@@ -278,7 +303,8 @@
    "sueldo": 9.0,
    "red": 0.75,
    "reputacion": 0.5,
-   "oficio": "empresario"
+   "oficio": "empresario",
+   "contacto": "empresario"
   },
   {
    "id": "profesional_publico",
@@ -288,7 +314,8 @@
    "sueldo": 7.2,
    "red": 1.25,
    "reputacion": 1.0,
-   "oficio": "funcionario"
+   "oficio": "funcionario",
+   "contacto": "operador"
   },
   {
    "id": "periodista",
@@ -299,7 +326,8 @@
    "sueldo": 6.0,
    "red": 1.0,
    "reputacion": 2.0,
-   "oficio": "periodista"
+   "oficio": "periodista",
+   "contacto": "periodista"
   },
   {
    "id": "docente",
@@ -310,7 +338,8 @@
    "sueldo": 6.5,
    "red": 0.75,
    "reputacion": 1.5,
-   "oficio": "academico"
+   "oficio": "academico",
+   "contacto": "academico"
   }
  ],
  "focos": {
@@ -331,7 +360,8 @@
     "apoyo_partido": 12.0,
     "bienestar": -2.0
    },
-   "rasgo": "caudillo"
+   "rasgo": "caudillo",
+   "contacto": "operador"
   },
   "contactos": {
    "nombre": "Hacer contactos",
@@ -341,7 +371,8 @@
     "ahorros": -0.3,
     "bienestar": -1.0
    },
-   "rasgo": "pragmatico"
+   "rasgo": "pragmatico",
+   "contacto": "*"
   },
   "voluntariado": {
    "nombre": "Voluntariado en tu comuna",
@@ -351,7 +382,8 @@
     "red": 1.0,
     "bienestar": 1.0
    },
-   "rasgo": "gran_orador"
+   "rasgo": "gran_orador",
+   "contacto": "dirigente"
   },
   "redes": {
    "nombre": "Redes sociales",
@@ -459,13 +491,170 @@
     "escudo": true,
     "rasgo": "austero"
    }
+  },
+  "core": {
+   "fndr": {
+    "nombre": "Fondos para tu provincia",
+    "texto": "Proyectos del FNDR para tus comunas.",
+    "efectos": {
+     "gestion": 5.0,
+     "red": 1.5,
+     "apoyo_partido": 2.0
+    },
+    "rasgo": "pragmatico"
+   },
+   "fiscalizar": {
+    "nombre": "Fiscalizar al gobierno regional",
+    "texto": "Prensa regional; roces con el gobernador.",
+    "efectos": {
+     "reputacion": 3.0,
+     "gestion": 1.5,
+     "red": -1.0
+    },
+    "rasgo": "gran_orador"
+   },
+   "comision": {
+    "nombre": "Trabajo en comisiones",
+    "texto": "Poco brillo, mucha gestión.",
+    "efectos": {
+     "gestion": 6.0,
+     "bienestar": -2.0
+    },
+    "rasgo": "tecnico"
+   }
+  },
+  "gobernador": {
+   "proyecto": {
+    "nombre": "Empujar tu proyecto regional",
+    "texto": "Avanza tu obra emblemática; rinde más con el consejo a favor.",
+    "efectos": {
+     "gestion": 2.0,
+     "bienestar": -2.0
+    },
+    "mandato": "proyecto",
+    "rasgo": "tecnico"
+   },
+   "consejo": {
+    "nombre": "Negociar con el consejo regional",
+    "texto": "Sube el apoyo del consejo a tus proyectos.",
+    "efectos": {
+     "red": 2.0,
+     "apoyo_partido": 2.0
+    },
+    "mandato": "consejo",
+    "rasgo": "pragmatico"
+   },
+   "inversion": {
+    "nombre": "Atraer inversión",
+    "texto": "Empresas y empleo; contactos con privados.",
+    "efectos": {
+     "gestion": 3.0,
+     "red": 2.0
+    },
+    "contacto": "empresario",
+    "rasgo": "austero"
+   },
+   "terreno": {
+    "nombre": "Gira por las comunas",
+    "texto": "Te conocen en toda la región; cansa.",
+    "efectos": {
+     "reputacion": 4.0,
+     "red": 1.5,
+     "bienestar": -4.0
+    },
+    "rasgo": "caudillo"
+   }
+  },
+  "diputado": {
+   "legislar": {
+    "nombre": "Legislar: tu moción",
+    "texto": "Avanza tu proyecto de ley en tu comisión.",
+    "efectos": {
+     "gestion": 2.0,
+     "bienestar": -2.0
+    },
+    "mandato": "mocion",
+    "rasgo": "tecnico"
+   },
+   "fiscalizar": {
+    "nombre": "Fiscalizar al gobierno",
+    "texto": "Comisiones investigadoras y oficios: prensa y roces.",
+    "efectos": {
+     "reputacion": 3.5,
+     "apoyo_partido": -1.0
+    },
+    "rasgo": "gran_orador"
+   },
+   "territorio": {
+    "nombre": "Semana distrital",
+    "texto": "Vuelves a tu zona: red y arraigo.",
+    "efectos": {
+     "red": 3.0,
+     "reputacion": 1.5,
+     "bienestar": -2.0
+    },
+    "contacto": "dirigente",
+    "rasgo": "pragmatico"
+   },
+   "bancada": {
+    "nombre": "Trabajo de bancada",
+    "texto": "Disciplina y negociación: tu partido te lo agradece.",
+    "efectos": {
+     "apoyo_partido": 7.0,
+     "red": 1.0
+    },
+    "contacto": "operador",
+    "rasgo": "caudillo"
+   }
+  },
+  "senador": {
+   "legislar": {
+    "nombre": "Legislar: tu moción",
+    "texto": "Avanza tu proyecto de ley en tu comisión.",
+    "efectos": {
+     "gestion": 2.0,
+     "bienestar": -2.0
+    },
+    "mandato": "mocion",
+    "rasgo": "tecnico"
+   },
+   "fiscalizar": {
+    "nombre": "Fiscalizar al gobierno",
+    "texto": "Comisiones investigadoras y oficios: prensa y roces.",
+    "efectos": {
+     "reputacion": 3.5,
+     "apoyo_partido": -1.0
+    },
+    "rasgo": "gran_orador"
+   },
+   "territorio": {
+    "nombre": "Semana regional",
+    "texto": "Vuelves a tu zona: red y arraigo.",
+    "efectos": {
+     "red": 3.0,
+     "reputacion": 1.5,
+     "bienestar": -2.0
+    },
+    "contacto": "dirigente",
+    "rasgo": "pragmatico"
+   },
+   "bancada": {
+    "nombre": "Trabajo de bancada",
+    "texto": "Disciplina y negociación: tu partido te lo agradece.",
+    "efectos": {
+     "apoyo_partido": 7.0,
+     "red": 1.0
+    },
+    "contacto": "operador",
+    "rasgo": "caudillo"
+   }
   }
  },
  "calendario": {
   "municipal": {
    "cada_anios": 4,
    "desfase": 0,
-   "nombre": "Elecciones municipales (octubre)"
+   "nombre": "Elecciones municipales y regionales (octubre)"
   },
   "presidencial": {
    "cada_anios": 4,
@@ -486,7 +675,9 @@
    "apoyo_partido_min": 25.0,
    "red_firmas_min": 20.0,
    "fuente": "ley_18695_concejal_alcalde",
-   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media o equivalente, dos años de residencia en la región y situación militar al día (Ley 18.695, art. 73). Cuatro años; hasta dos reelecciones sucesivas (Ley 21.238)."
+   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media o equivalente, dos años de residencia en la región y situación militar al día (Ley 18.695, art. 73). Cuatro años; hasta dos reelecciones sucesivas (Ley 21.238).",
+   "modo": "umbral",
+   "residencia": true
   },
   "alcalde": {
    "nombre": "Alcalde",
@@ -500,39 +691,80 @@
    "apoyo_partido_min": 50.0,
    "red_firmas_min": 40.0,
    "fuente": "ley_18695_concejal_alcalde",
-   "requisitos": "Los mismos del concejal y haber cursado la enseñanza media (Ley 18.695, art. 57). Se elige por mayoría simple, cuatro años; hasta dos reelecciones sucesivas (Ley 21.238)."
+   "requisitos": "Los mismos del concejal y haber cursado la enseñanza media (Ley 18.695, art. 57). Se elige por mayoría simple, cuatro años; hasta dos reelecciones sucesivas (Ley 21.238).",
+   "modo": "mayoria",
+   "residencia": true,
+   "primarias": true
   },
   "core": {
    "nombre": "Consejero regional",
-   "jugable": false,
-   "fase": 2,
+   "jugable": true,
+   "eleccion": "municipal",
    "edad_min": 18,
+   "periodo_anios": 4,
+   "reelecciones_max": 2,
+   "sueldo": 4.0,
+   "compatible_trabajo": true,
+   "apoyo_partido_min": 30.0,
+   "red_firmas_min": 25.0,
+   "modo": "lista",
+   "residencia": true,
    "fuente": "ley_19175_gore_core",
-   "requisitos": "Ciudadano con derecho a sufragio, mayor de edad, enseñanza media y dos años de residencia en la región (Ley 19.175, art. 31)."
+   "requisitos": "Ciudadano con derecho a sufragio, mayor de edad, enseñanza media y dos años de residencia en la región (Ley 19.175, art. 31). Se elige por listas en tu provincia; cuatro años, hasta dos reelecciones (Ley 21.238)."
   },
   "gobernador": {
    "nombre": "Gobernador regional",
-   "jugable": false,
-   "fase": 2,
+   "jugable": true,
+   "eleccion": "municipal",
    "edad_min": 18,
-   "fuente": "ley_19175_gore_core",
-   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media y dos años de residencia en la región (Ley 19.175, art. 23 bis). Gana quien supera el 40 % o va a segunda votación (art. 111 de la Constitución)."
+   "periodo_anios": 4,
+   "reelecciones_max": 1,
+   "sueldo": 14.0,
+   "compatible_trabajo": false,
+   "apoyo_partido_min": 65.0,
+   "red_firmas_min": 55.0,
+   "modo": "balotaje",
+   "residencia": true,
+   "primarias": true,
+   "fuente": "cpr_art111_gobernador",
+   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media y dos años de residencia en la región (Ley 19.175). Gana quien supera el 40 %; si nadie, segunda vuelta entre los dos primeros (art. 111). Una reelección."
   },
   "diputado": {
    "nombre": "Diputado",
-   "jugable": false,
-   "fase": 2,
+   "jugable": true,
+   "eleccion": "presidencial",
    "edad_min": 21,
+   "periodo_anios": 4,
+   "reelecciones_max": 2,
+   "sueldo": 18.0,
+   "compatible_trabajo": false,
+   "apoyo_partido_min": 55.0,
+   "red_firmas_min": 50.0,
+   "modo": "lista",
+   "residencia": true,
+   "primarias": true,
+   "inhabilidad": true,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "21 años cumplidos, enseñanza media y dos años de residencia en la región del distrito (art. 48 de la Constitución). Cuatro años; hasta dos reelecciones sucesivas (Ley 21.238)."
+   "requisitos": "21 años cumplidos, enseñanza media y dos años de residencia en la región del distrito (art. 48 de la Constitución). Listas con D'Hondt en tu distrito; cuatro años, hasta dos reelecciones (Ley 21.238)."
   },
   "senador": {
    "nombre": "Senador",
-   "jugable": false,
-   "fase": 2,
+   "jugable": true,
+   "eleccion": "presidencial",
    "edad_min": 35,
+   "periodo_anios": 8,
+   "reelecciones_max": 1,
+   "sueldo": 18.0,
+   "compatible_trabajo": false,
+   "apoyo_partido_min": 70.0,
+   "red_firmas_min": 60.0,
+   "modo": "lista",
+   "residencia": false,
+   "primarias": true,
+   "inhabilidad": true,
+   "senado": true,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "35 años cumplidos el día de la elección y enseñanza media (art. 50 de la Constitución). Ocho años; una reelección sucesiva (Ley 21.238)."
+   "requisitos": "35 años cumplidos el día de la elección y enseñanza media (art. 50 de la Constitución). Tu región elige senadores una elección sí y otra no; ocho años, una reelección (Ley 21.238)."
   },
   "ministro": {
    "nombre": "Ministro de Estado",
@@ -553,7 +785,8 @@
    "red_fundar_min": 70.0,
    "reputacion_fundar_min": 50.0,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "Nacionalidad chilena (art. 10, n.º 1 o 2), 35 años cumplidos y calidad de ciudadano con derecho a sufragio (art. 25 de la Constitución). Cuatro años, sin reelección inmediata."
+   "requisitos": "Nacionalidad chilena (art. 10, n.º 1 o 2), 35 años cumplidos y calidad de ciudadano con derecho a sufragio (art. 25 de la Constitución). Cuatro años, sin reelección inmediata.",
+   "primarias": true
   }
  },
  "orden_cargos": [
@@ -626,8 +859,9 @@
    "bono_titular": 1.5,
    "por_gestion": 0.03,
    "ruido": 3.0,
-   "umbral": 10.0,
-   "techo": 30.0
+   "umbral": 11.5,
+   "techo": 30.0,
+   "por_bono": 0.3
   },
   "alcalde": {
    "base": 8.0,
@@ -641,7 +875,8 @@
    "ruido": 10.0,
    "rival": 42.0,
    "ruido_rival": 10.0,
-   "techo": 75.0
+   "techo": 75.0,
+   "por_bono": 0.5
   },
   "efectos_ganar": {
    "reputacion": 4.0,
@@ -652,6 +887,19 @@
    "reputacion": 1.0,
    "red": 2.0,
    "bienestar": -5.0
+  },
+  "gobernador": {
+   "base": 0.0,
+   "por_reputacion": 0.16,
+   "por_red": 0.1,
+   "por_punto": 1.2,
+   "por_bono": 0.5,
+   "bono_partido": 3.0,
+   "bono_titular": 5.0,
+   "por_gestion": 0.1,
+   "bono_alcalde": 4.0,
+   "ruido": 8.0,
+   "techo": 70.0
   }
  },
  "presidencia": {
@@ -662,12 +910,20 @@
   "tope_capital": 4.0,
   "bono_cargo": {
    "concejal": 0.5,
-   "alcalde": 1.5
+   "alcalde": 1.5,
+   "core": 1.0,
+   "gobernador": 2.5,
+   "diputado": 2.0,
+   "senador": 3.0
   },
   "politica_personaje": {
    "alcalde": "alcalde",
    "concejal": "outsider",
-   "": "outsider"
+   "": "outsider",
+   "core": "outsider",
+   "gobernador": "alcalde",
+   "diputado": "diputado",
+   "senador": "diputado"
   },
   "oficio_defecto": "funcionario",
   "formacion_defecto": "autodidacta",
@@ -722,7 +978,8 @@
      "efectos": {
       "reputacion": -3.0
      },
-     "cronica": "Una foto de fiesta te persiguió un tiempo."
+     "cronica": "Una foto de fiesta te persiguió un tiempo.",
+     "flag": "foto_borrada"
     }
    ]
   },
@@ -773,17 +1030,19 @@
       "reputacion": 2.0
      },
      "pierde_trabajo": true,
-     "cronica": "Organizaste a tus compañeros y te costó el puesto."
+     "cronica": "Organizaste a tus compañeros y te costó el puesto.",
+     "contacto": "dirigente"
     }
    ]
   },
   {
    "id": "mentora",
    "cuando": {
-    "edad_min": 20
+    "edad_min": 20,
+    "sin_contacto": "mentor"
    },
-   "titulo": "Una mentora",
-   "texto": "Una dirigenta con larga trayectoria te ofrece ayudarla en su equipo.",
+   "titulo": "Alguien te quiere apadrinar",
+   "texto": "{mentor}, figura de un partido, te ofrece ser tu mentora o mentor si te sumas a su equipo.",
    "opciones": [
     {
      "texto": "Aceptar",
@@ -792,14 +1051,15 @@
       "bienestar": -3.0,
       "apoyo_partido": 6.0
      },
-     "cronica": "Una dirigenta con trayectoria te tomó bajo su ala."
+     "cronica": "{mentor} te tomó bajo su ala.",
+     "contacto": "mentor"
     },
     {
      "texto": "Seguir tu propio camino",
      "efectos": {
       "reputacion": 1.0
      },
-     "cronica": "Rechazaste a una mentora para seguir tu camino."
+     "cronica": "Rechazaste la mentoría de {mentor} para seguir tu camino."
     }
    ]
   },
@@ -926,7 +1186,8 @@
       "reputacion": 3.0,
       "ahorros": -0.3
      },
-     "cronica": "Transparentaste tus cuentas ante la prensa."
+     "cronica": "Transparentaste tus cuentas ante la prensa.",
+     "contacto": "periodista"
     },
     {
      "texto": "No responder",
@@ -958,7 +1219,8 @@
      "efectos": {
       "red": 4.0
      },
-     "cronica": "Cediste un premio a una vecina y ganaste aliados."
+     "cronica": "Cediste un premio a una vecina y ganaste aliados.",
+     "contacto": "dirigente"
     }
    ]
   },
@@ -1109,6 +1371,811 @@
      "cronica": "Una protesta vecinal por un basural te pasó la cuenta."
     }
    ]
+  },
+  {
+   "id": "padres_mayores",
+   "cuando": {
+    "edad_min": 30
+   },
+   "titulo": "Tus padres envejecen",
+   "texto": "Tu madre y tu padre ya no pueden vivir solos. Alguien tiene que hacerse cargo.",
+   "opciones": [
+    {
+     "texto": "Llevarlos a vivir contigo",
+     "efectos": {
+      "bienestar": -5.0,
+      "ahorros": -1.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Llevaste a tus padres a vivir contigo.",
+     "flag": "cuidas_padres"
+    },
+    {
+     "texto": "Pagar una residencia",
+     "efectos": {
+      "ahorros": -3.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Pagaste una residencia para tus padres."
+    }
+   ]
+  },
+  {
+   "id": "hijo_tiempo",
+   "cuando": {
+    "flag": "familia",
+    "edad_min": 26
+   },
+   "titulo": "«¿Vas a venir?»",
+   "texto": "Tu hija o hijo tiene una presentación en el colegio el mismo día de una reunión clave.",
+   "opciones": [
+    {
+     "texto": "Ir a la presentación",
+     "efectos": {
+      "bienestar": 6.0,
+      "red": -2.0
+     },
+     "cronica": "Elegiste estar en la presentación del colegio."
+    },
+    {
+     "texto": "Ir a la reunión",
+     "efectos": {
+      "red": 3.0,
+      "apoyo_partido": 3.0,
+      "bienestar": -4.0
+     },
+     "cronica": "Faltaste a una presentación del colegio por una reunión.",
+     "flag": "ausente"
+    }
+   ]
+  },
+  {
+   "id": "reclamo_familiar",
+   "cuando": {
+    "flag": "ausente"
+   },
+   "titulo": "Una conversación pendiente",
+   "texto": "En casa te reprochan las ausencias: los cumpleaños, las reuniones, las vacaciones cortadas.",
+   "opciones": [
+    {
+     "texto": "Bajar el ritmo un tiempo",
+     "efectos": {
+      "bienestar": 8.0,
+      "red": -3.0,
+      "reputacion": -1.0
+     },
+     "cronica": "Bajaste el ritmo para recuperar a tu familia.",
+     "quita_flag": "ausente"
+    },
+    {
+     "texto": "Prometer que pronto cambiará",
+     "efectos": {
+      "bienestar": -6.0
+     },
+     "cronica": "Prometiste en casa que cambiarías, y seguiste igual.",
+     "flag": "familia_tensa"
+    }
+   ]
+  },
+  {
+   "id": "separacion",
+   "cuando": {
+    "flag": "familia_tensa",
+    "edad_min": 30
+   },
+   "titulo": "La separación",
+   "texto": "Tu pareja decide separarse. La prensa local se entera.",
+   "opciones": [
+    {
+     "texto": "Separarse en silencio y con acuerdo",
+     "efectos": {
+      "bienestar": -10.0,
+      "ahorros": -2.0
+     },
+     "cronica": "Te separaste con un acuerdo, lejos de la prensa.",
+     "quita_flag": "familia_tensa"
+    },
+    {
+     "texto": "Dar una entrevista",
+     "efectos": {
+      "bienestar": -8.0,
+      "reputacion": -3.0
+     },
+     "cronica": "Tu separación terminó en las noticias.",
+     "quita_flag": "familia_tensa"
+    }
+   ]
+  },
+  {
+   "id": "agotamiento",
+   "cuando": {
+    "bienestar_max": 30.0
+   },
+   "titulo": "No das más",
+   "texto": "Duermes mal, olvidas cosas y te tiemblan las manos. Tu médica te recomienda una licencia.",
+   "opciones": [
+    {
+     "texto": "Tomar la licencia",
+     "efectos": {
+      "bienestar": 18.0,
+      "ahorros": -0.8,
+      "red": -2.0
+     },
+     "cronica": "Tomaste una licencia médica para recuperarte."
+    },
+    {
+     "texto": "Seguir como si nada",
+     "efectos": {
+      "bienestar": -4.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Seguiste trabajando sin descanso pese al agotamiento.",
+     "flag": "salud_fragil"
+    }
+   ]
+  },
+  {
+   "id": "aviso_salud",
+   "cuando": {
+    "flag": "salud_fragil",
+    "edad_min": 36
+   },
+   "titulo": "Un aviso del corazón",
+   "texto": "Una noche terminas en urgencias. Nada grave esta vez, dicen, pero es un aviso.",
+   "opciones": [
+    {
+     "texto": "Cambiar de vida: deporte y horarios",
+     "efectos": {
+      "bienestar": 10.0,
+      "red": -3.0
+     },
+     "cronica": "Tras un susto en urgencias cambiaste tus hábitos.",
+     "quita_flag": "salud_fragil"
+    },
+    {
+     "texto": "Ocultarlo y volver al día siguiente",
+     "efectos": {
+      "bienestar": -10.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Ocultaste un susto de salud y volviste al trabajo."
+    }
+   ]
+  },
+  {
+   "id": "herencia",
+   "cuando": {
+    "edad_min": 30
+   },
+   "titulo": "Una herencia pequeña",
+   "texto": "Una tía que te quería mucho te deja algo de dinero.",
+   "opciones": [
+    {
+     "texto": "Pagar deudas",
+     "efectos": {
+      "deuda": -4.0,
+      "bienestar": 3.0
+     },
+     "cronica": "Usaste una herencia para pagar tus deudas."
+    },
+    {
+     "texto": "Guardarla para campañas",
+     "efectos": {
+      "ahorros": 4.0
+     },
+     "cronica": "Guardaste una herencia para tus campañas."
+    },
+    {
+     "texto": "Donarla a tu barrio",
+     "efectos": {
+      "reputacion": 4.0,
+      "red": 2.0
+     },
+     "cronica": "Donaste una herencia a tu barrio.",
+     "contacto": "dirigente"
+    }
+   ]
+  },
+  {
+   "id": "prestamo_amigo",
+   "cuando": {
+    "edad_min": 24,
+    "ahorros_min": 2.0
+   },
+   "titulo": "Un amigo en apuros",
+   "texto": "Un amigo de la universidad te pide un préstamo para salvar su negocio.",
+   "opciones": [
+    {
+     "texto": "Prestarle",
+     "efectos": {
+      "ahorros": -2.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Le prestaste plata a un amigo en apuros.",
+     "flag": "prestamo"
+    },
+    {
+     "texto": "Decirle que no puedes",
+     "efectos": {
+      "red": -2.0
+     },
+     "cronica": "Le negaste un préstamo a un amigo."
+    }
+   ]
+  },
+  {
+   "id": "amigo_devuelve",
+   "cuando": {
+    "flag": "prestamo",
+    "edad_min": 28
+   },
+   "titulo": "El amigo vuelve",
+   "texto": "El negocio salió adelante. Tu amigo te devuelve el préstamo y quiere presentarte a sus socios.",
+   "opciones": [
+    {
+     "texto": "Aceptar la presentación",
+     "efectos": {
+      "ahorros": 2.5,
+      "red": 4.0
+     },
+     "cronica": "Un amigo te devolvió un préstamo y te abrió su red.",
+     "contacto": "empresario",
+     "quita_flag": "prestamo"
+    },
+    {
+     "texto": "Solo recibir lo prestado",
+     "efectos": {
+      "ahorros": 2.0
+     },
+     "cronica": "Un amigo te devolvió un préstamo.",
+     "quita_flag": "prestamo"
+    }
+   ]
+  },
+  {
+   "id": "estafa_inversion",
+   "cuando": {
+    "ahorros_min": 5.0
+   },
+   "titulo": "Una inversión «segura»",
+   "texto": "Un conocido ofrece duplicar tus ahorros en un año con un fondo del que nadie sabe mucho.",
+   "opciones": [
+    {
+     "texto": "Invertir la mitad",
+     "efectos": {
+      "ahorros": -3.0,
+      "bienestar": -4.0
+     },
+     "cronica": "Perdiste plata en una inversión dudosa."
+    },
+    {
+     "texto": "No entrar",
+     "efectos": {
+      "bienestar": 1.0
+     },
+     "cronica": "Desconfiaste de una inversión demasiado buena."
+    }
+   ]
+  },
+  {
+   "id": "financista",
+   "cuando": {
+    "con_contacto": "empresario",
+    "edad_min": 24
+   },
+   "titulo": "Un aporte sin boleta",
+   "texto": "{empresario} ofrece cubrir tu próxima campaña en efectivo, «sin papeles».",
+   "opciones": [
+    {
+     "texto": "Aceptar",
+     "efectos": {
+      "ahorros": 4.0
+     },
+     "cronica": "Aceptaste un aporte de campaña en efectivo y sin registro.",
+     "flag": "aporte_irregular"
+    },
+    {
+     "texto": "Pedir que sea por el Servel",
+     "efectos": {
+      "ahorros": 1.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Exigiste que un aporte de campaña fuera legal y declarado."
+    },
+    {
+     "texto": "Rechazarlo",
+     "efectos": {
+      "reputacion": 1.0
+     },
+     "cronica": "Rechazaste un aporte en efectivo.",
+     "vinculo": {
+      "empresario": -20.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "fiscalia_aportes",
+   "cuando": {
+    "flag": "aporte_irregular",
+    "edad_min": 28
+   },
+   "titulo": "La fiscalía pregunta",
+   "texto": "Una investigación por financiamiento irregular llega a tu campaña.",
+   "opciones": [
+    {
+     "texto": "Reconocer y colaborar",
+     "efectos": {
+      "reputacion": -8.0,
+      "apoyo_partido": -6.0,
+      "ahorros": -2.0
+     },
+     "cronica": "Reconociste un aporte irregular y colaboraste con la fiscalía.",
+     "quita_flag": "aporte_irregular"
+    },
+    {
+     "texto": "Negarlo todo",
+     "efectos": {
+      "reputacion": -14.0
+     },
+     "cronica": "Negaste ante la prensa un aporte que después se comprobó.",
+     "flag": "mentira"
+    }
+   ]
+  },
+  {
+   "id": "pituto",
+   "cuando": {
+    "cargo_en": [
+     "alcalde",
+     "gobernador"
+    ]
+   },
+   "titulo": "Un cargo para un pariente",
+   "texto": "Un familiar te pide un puesto en tu equipo. Tiene el título, no la experiencia.",
+   "opciones": [
+    {
+     "texto": "Contratarlo",
+     "efectos": {
+      "red": 2.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Contrataste a un pariente en tu equipo.",
+     "flag": "nepotismo"
+    },
+    {
+     "texto": "Que postule a un concurso",
+     "efectos": {
+      "reputacion": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Mandaste a un pariente a concursar como cualquiera."
+    }
+   ]
+  },
+  {
+   "id": "contraloria_nepotismo",
+   "cuando": {
+    "flag": "nepotismo"
+   },
+   "titulo": "Contraloría revisa las contrataciones",
+   "texto": "Un informe detecta a tu pariente en tu equipo y pide explicaciones.",
+   "opciones": [
+    {
+     "texto": "Desvincularlo y pedir disculpas",
+     "efectos": {
+      "reputacion": -3.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Desvinculaste a un pariente tras un informe de Contraloría.",
+     "quita_flag": "nepotismo"
+    },
+    {
+     "texto": "Defender la contratación",
+     "efectos": {
+      "reputacion": -7.0,
+      "apoyo_partido": -3.0
+     },
+     "cronica": "Defendiste la contratación de un pariente."
+    }
+   ]
+  },
+  {
+   "id": "lobby_viaje",
+   "cuando": {
+    "cargo_en": [
+     "diputado",
+     "senador",
+     "core",
+     "gobernador"
+    ]
+   },
+   "titulo": "Una invitación a Europa",
+   "texto": "Una asociación gremial te invita a «conocer buenas prácticas» con todo pagado.",
+   "opciones": [
+    {
+     "texto": "Ir",
+     "efectos": {
+      "red": 3.0,
+      "bienestar": 4.0
+     },
+     "cronica": "Aceptaste un viaje pagado por un gremio.",
+     "flag": "viaje_lobby",
+     "contacto": "empresario"
+    },
+    {
+     "texto": "Registrarla y declinar",
+     "efectos": {
+      "reputacion": 2.0
+     },
+     "cronica": "Declinaste un viaje pagado y lo dejaste en el registro de lobby."
+    }
+   ]
+  },
+  {
+   "id": "lobby_reportaje",
+   "cuando": {
+    "flag": "viaje_lobby"
+   },
+   "titulo": "El viaje sale a la luz",
+   "texto": "Un medio publica las fotos del viaje y luego tu voto en un proyecto del gremio.",
+   "opciones": [
+    {
+     "texto": "Devolver el costo del viaje",
+     "efectos": {
+      "ahorros": -2.0,
+      "reputacion": -2.0
+     },
+     "cronica": "Devolviste el costo de un viaje pagado por un gremio.",
+     "quita_flag": "viaje_lobby"
+    },
+    {
+     "texto": "Decir que no influyó",
+     "efectos": {
+      "reputacion": -6.0
+     },
+     "cronica": "Un viaje pagado por un gremio te persiguió en la prensa."
+    }
+   ]
+  },
+  {
+   "id": "foto_vuelve",
+   "cuando": {
+    "flag": "foto_borrada",
+    "edad_min": 24
+   },
+   "titulo": "La foto vuelve",
+   "texto": "La foto de la fiesta que pediste borrar reaparece, ahora con un meme.",
+   "opciones": [
+    {
+     "texto": "Reírte esta vez",
+     "efectos": {
+      "reputacion": 2.0
+     },
+     "cronica": "Te reíste de la foto que habías querido borrar.",
+     "quita_flag": "foto_borrada"
+    },
+    {
+     "texto": "Amenazar con demandar",
+     "efectos": {
+      "reputacion": -4.0
+     },
+     "cronica": "Amenazaste con demandar por una foto vieja y se hizo más viral."
+    }
+   ]
+  },
+  {
+   "id": "nuevo_mentor",
+   "cuando": {
+    "militante": true,
+    "edad_min": 22,
+    "edad_max": 34,
+    "sin_contacto": "mentor"
+   },
+   "titulo": "Te ven pasta",
+   "texto": "{mentor}, con años en el Congreso por tu partido, te invita a trabajar en su equipo.",
+   "opciones": [
+    {
+     "texto": "Aceptar",
+     "efectos": {
+      "apoyo_partido": 8.0,
+      "red": 4.0,
+      "bienestar": -2.0
+     },
+     "cronica": "{mentor} te tomó bajo su ala en el partido.",
+     "contacto": "mentor"
+    },
+    {
+     "texto": "Seguir por tu cuenta",
+     "efectos": {
+      "reputacion": 1.0
+     },
+     "cronica": "Preferiste hacer tu camino sin padrinos."
+    }
+   ]
+  },
+  {
+   "id": "mentor_consejo",
+   "cuando": {
+    "con_contacto": "mentor",
+    "edad_min": 25
+   },
+   "titulo": "«No te apures»",
+   "texto": "{mentor} te pide esperar un periodo más antes de postular: «tu turno va a llegar».",
+   "opciones": [
+    {
+     "texto": "Esperar",
+     "efectos": {
+      "apoyo_partido": 10.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Le hiciste caso a {mentor} y esperaste tu turno.",
+     "vinculo": {
+      "mentor": 15.0
+     }
+    },
+    {
+     "texto": "Ir igual",
+     "efectos": {
+      "reputacion": 2.0,
+      "apoyo_partido": -4.0
+     },
+     "cronica": "Desoíste el consejo de {mentor}.",
+     "vinculo": {
+      "mentor": -20.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mentor_escandalo",
+   "cuando": {
+    "con_contacto": "mentor",
+    "edad_min": 34
+   },
+   "titulo": "{mentor} en problemas",
+   "texto": "{mentor} aparece en una investigación. Te piden que salgas a defender su nombre.",
+   "opciones": [
+    {
+     "texto": "Defender a {mentor}",
+     "efectos": {
+      "reputacion": -5.0,
+      "red": 3.0
+     },
+     "cronica": "Defendiste a {mentor} en plena investigación.",
+     "vinculo": {
+      "mentor": 25.0
+     }
+    },
+    {
+     "texto": "Tomar distancia",
+     "efectos": {
+      "reputacion": 2.0,
+      "red": -3.0
+     },
+     "cronica": "Tomaste distancia de {mentor} cuando cayó en desgracia.",
+     "quita_contacto": "mentor"
+    }
+   ]
+  },
+  {
+   "id": "entrevista",
+   "cuando": {
+    "con_contacto": "periodista"
+   },
+   "titulo": "Una entrevista larga",
+   "texto": "{periodista} te ofrece una entrevista a fondo en el diario regional del domingo.",
+   "opciones": [
+    {
+     "texto": "Hablar de tu historia",
+     "efectos": {
+      "reputacion": 4.0,
+      "bienestar": 1.0
+     },
+     "cronica": "Contaste tu historia en una entrevista con {periodista}."
+    },
+    {
+     "texto": "Hablar solo de propuestas",
+     "efectos": {
+      "reputacion": 2.0,
+      "gestion": 1.0
+     },
+     "cronica": "Diste una entrevista sobre tus propuestas."
+    }
+   ]
+  },
+  {
+   "id": "rival_dossier",
+   "cuando": {
+    "con_rival": true
+   },
+   "titulo": "Un dossier anónimo",
+   "texto": "Circula un archivo con errores de tu pasado. Todo apunta al equipo de {rival}.",
+   "opciones": [
+    {
+     "texto": "Responder con datos",
+     "efectos": {
+      "reputacion": -2.0
+     },
+     "cronica": "Respondiste con datos a un dossier contra ti."
+    },
+    {
+     "texto": "Contraatacar a {rival}",
+     "efectos": {
+      "reputacion": -3.0
+     },
+     "cronica": "Contraatacaste a {rival} con su propio dossier.",
+     "rival": -8.0,
+     "flag": "guerra_sucia"
+    }
+   ]
+  },
+  {
+   "id": "rival_alianza",
+   "cuando": {
+    "con_rival": true,
+    "edad_min": 38
+   },
+   "titulo": "{rival} propone una tregua",
+   "texto": "Tu rival de toda la vida propone apoyarse mutuamente en la próxima elección.",
+   "opciones": [
+    {
+     "texto": "Aceptar la tregua",
+     "efectos": {
+      "red": 5.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Firmaste una tregua con {rival}.",
+     "rival": -15.0
+    },
+    {
+     "texto": "Seguir compitiendo",
+     "efectos": {
+      "reputacion": 1.0
+     },
+     "cronica": "Rechazaste la tregua de {rival}.",
+     "rival": 5.0
+    }
+   ]
+  },
+  {
+   "id": "afuerino",
+   "cuando": {
+    "mudado": true
+   },
+   "titulo": "Afuerino",
+   "texto": "En tu nueva región te ven como alguien que llegó a hacer carrera.",
+   "opciones": [
+    {
+     "texto": "Integrarte de a poco",
+     "efectos": {
+      "bienestar": -2.0,
+      "red": 3.0
+     },
+     "cronica": "Te integraste de a poco en tu nueva región.",
+     "contacto": "dirigente"
+    },
+    {
+     "texto": "Traer a tu equipo de siempre",
+     "efectos": {
+      "red": 2.0,
+      "reputacion": -3.0
+     },
+     "cronica": "Llegaste a tu nueva región con tu propio equipo."
+    }
+   ]
+  },
+  {
+   "id": "crisis_hidrica",
+   "cuando": {
+    "cargo": "gobernador"
+   },
+   "titulo": "Emergencia hídrica",
+   "texto": "Tres comunas rurales llevan semanas sin agua y los camiones aljibe no alcanzan.",
+   "opciones": [
+    {
+     "texto": "Reasignar fondos de tu proyecto",
+     "efectos": {
+      "reputacion": 5.0,
+      "gestion": 3.0
+     },
+     "cronica": "Reasignaste fondos regionales a una emergencia hídrica.",
+     "mandato": {
+      "avance": -25.0
+     }
+    },
+    {
+     "texto": "Pedir ayuda al gobierno central",
+     "efectos": {
+      "reputacion": -2.0,
+      "red": 2.0
+     },
+     "cronica": "Pediste ayuda al gobierno central en una emergencia hídrica."
+    }
+   ]
+  },
+  {
+   "id": "fndr_reparto",
+   "cuando": {
+    "cargo": "core"
+   },
+   "titulo": "El reparto del FNDR",
+   "texto": "El consejo discute el fondo regional. Tu provincia o la comuna más pobre de la región.",
+   "opciones": [
+    {
+     "texto": "Defender tu provincia",
+     "efectos": {
+      "red": 4.0,
+      "apoyo_partido": 2.0
+     },
+     "cronica": "Defendiste los fondos para tu provincia."
+    },
+    {
+     "texto": "Votar por la comuna más pobre",
+     "efectos": {
+      "reputacion": 4.0,
+      "red": -2.0
+     },
+     "cronica": "Votaste por darle los fondos a la comuna más pobre."
+    }
+   ]
+  },
+  {
+   "id": "acusacion",
+   "cuando": {
+    "cargo_en": [
+     "diputado",
+     "senador"
+    ]
+   },
+   "titulo": "Acusación constitucional",
+   "texto": "Se vota una acusación contra un ministro por una crisis mal manejada.",
+   "opciones": [
+    {
+     "texto": "Votar con tu bancada",
+     "efectos": {
+      "apoyo_partido": 6.0,
+      "reputacion": -1.0
+     },
+     "cronica": "Votaste con tu bancada una acusación constitucional."
+    },
+    {
+     "texto": "Votar en conciencia",
+     "efectos": {
+      "reputacion": 3.0,
+      "apoyo_partido": -6.0
+     },
+     "cronica": "Votaste en conciencia una acusación constitucional."
+    }
+   ]
+  },
+  {
+   "id": "bancada_castigo",
+   "cuando": {
+    "flag": "discolo",
+    "militante": true
+   },
+   "titulo": "La bancada pasa la cuenta",
+   "texto": "Tras tus votos en contra, la directiva te saca de tu comisión favorita.",
+   "opciones": [
+    {
+     "texto": "Volver al redil",
+     "efectos": {
+      "apoyo_partido": 8.0,
+      "reputacion": -2.0
+     },
+     "cronica": "Volviste a votar con tu bancada tras un castigo.",
+     "quita_flag": "discolo"
+    },
+    {
+     "texto": "Mantener tu independencia",
+     "efectos": {
+      "reputacion": 3.0,
+      "apoyo_partido": -8.0
+     },
+     "cronica": "Mantuviste tu independencia ante la bancada."
+    }
+   ]
   }
  ],
  "razones": {
@@ -1139,6 +2206,776 @@
   "sin_decision": "No hay ninguna decisión pendiente.",
   "opcion_invalida": "Esa opción no existe.",
   "via_invalida": "Esa forma de llegar a la candidatura no está disponible.",
-  "sin_fundar": "Necesitas más red y reputación para fundar tu propio partido."
+  "sin_fundar": "Necesitas más red y reputación para fundar tu propio partido.",
+  "votacion_pendiente": "Primero vota el proyecto que está en sala.",
+  "residencia": "No cumples los dos años de residencia en la región que exige la ley.",
+  "inhabilidad": "Fuiste autoridad local o regional en el último año: la Constitución no te deja ir al Congreso (art. 57). Renuncia a tiempo.",
+  "sin_senado": "Tu región no elige senadores en esta elección.",
+  "perdio_primaria": "Perdiste la primaria: no puedes competir por ese cargo en esta elección (Ley 20.640).",
+  "sin_primaria": "Tu partido no te apoya lo suficiente ni para ir a primarias.",
+  "primaria_innecesaria": "Tu partido ya te nomina directo: no necesitas primarias.",
+  "cargo_te_ata": "Mientras ejerces un cargo electo no puedes cambiarte de región.",
+  "region_invalida": "Esa región no existe.",
+  "sin_cargo": "No tienes un cargo al que renunciar.",
+  "requiere_titulo_previo": "El magíster pide un título profesional.",
+  "sin_votacion": "No hay ninguna votación en sala.",
+  "voto_invalido": "Esa forma de votar no existe.",
+  "comision_invalida": "Esa comisión no existe.",
+  "proyecto_invalido": "Ese proyecto no existe o ya lo terminaste.",
+  "no_aplica_cargo": "Eso no corresponde a tu cargo actual."
+ },
+ "desgaste": {
+  "reputacion_piso": 30.0,
+  "reputacion": 0.04,
+  "red": 0.025,
+  "apoyo_partido": 0.03,
+  "nota": "Cada semestre se pierde esa fracción: de la reputación sobre el piso, de la red y del apoyo del partido (ilustrativo)."
+ },
+ "residencia": {
+  "anios_requisito": 2,
+  "costo": 1.5,
+  "red_conserva": 0.6,
+  "bienestar": -6.0,
+  "arraigo_por_anio": 0.6,
+  "arraigo_tope": 3.0,
+  "nota": "Dos años de residencia en la región para concejal, alcalde, consejero regional, gobernador y diputado (Ley 18.695 art. 73, Ley 19.175 y art. 48 de la Constitución). Costo, red y arraigo, ilustrativos."
+ },
+ "personas": {
+  "nombres": [
+   "Ana",
+   "Rodrigo",
+   "Carolina",
+   "Matías",
+   "Fernanda",
+   "Diego",
+   "Javiera",
+   "Felipe",
+   "Constanza",
+   "Cristóbal",
+   "Daniela",
+   "Sebastián",
+   "Paula",
+   "Tomás",
+   "Valeria",
+   "Gonzalo",
+   "Antonia",
+   "Ignacio",
+   "Macarena",
+   "Andrés",
+   "Josefa",
+   "Esteban"
+  ],
+  "apellidos": [
+   "Riquelme",
+   "Sepúlveda",
+   "Mardones",
+   "Cáceres",
+   "Orellana",
+   "Valdivia",
+   "Toledo",
+   "Cifuentes",
+   "Barrientos",
+   "Saavedra",
+   "Garrido",
+   "Bustos",
+   "Carrasco",
+   "Leiva",
+   "Olivares",
+   "Salinas",
+   "Tapia",
+   "Ulloa",
+   "Yáñez",
+   "Zúñiga",
+   "Moraga",
+   "Painemal",
+   "Retamal",
+   "Escobar",
+   "Henríquez",
+   "Inostroza",
+   "Lillo"
+  ],
+  "nota": "Personas ficticias: nombre y apellido salen de estas listas con un hash de la semilla (sin parecido buscado con personas reales)."
+ },
+ "contactos": {
+  "max": 8,
+  "decae": 2.5,
+  "cultivar": 7.0,
+  "vinculo_inicial": 55.0,
+  "prob_nuevo_foco": 0.45,
+  "prob_nuevo_trabajo": 0.12,
+  "tope_bono": 6.0,
+  "foco_cultivar": "contactos",
+  "tipos": {
+   "mentor": {
+    "nombre": "Mentoría",
+    "texto": "Te abre puertas en tu partido: baja el apoyo que necesitas para ser nominado.",
+    "local": false,
+    "nominacion": 8.0,
+    "bono": {
+     "*": 1.5
+    }
+   },
+   "dirigente": {
+    "nombre": "Dirigente social",
+    "texto": "Mueve a los barrios: rinde en elecciones locales y regionales.",
+    "local": true,
+    "bono": {
+     "concejal": 2.5,
+     "alcalde": 3.0,
+     "core": 2.5,
+     "gobernador": 2.0,
+     "diputado": 1.5,
+     "senador": 1.0
+    }
+   },
+   "empresario": {
+    "nombre": "Empresario",
+    "texto": "Financia campañas con aportes legales; también pide favores.",
+    "local": false,
+    "aporte": 1.0,
+    "bono": {
+     "*": 1.0
+    }
+   },
+   "periodista": {
+    "nombre": "Periodista",
+    "texto": "Te consigue entrevistas: suma votos y amortigua las polémicas.",
+    "local": false,
+    "escudo": 0.5,
+    "bono": {
+     "*": 2.0
+    }
+   },
+   "operador": {
+    "nombre": "Operador de partido",
+    "texto": "Conoce la máquina: suma en primarias y en listas.",
+    "local": false,
+    "primaria": 10.0,
+    "bono": {
+     "core": 2.0,
+     "diputado": 2.5,
+     "senador": 2.5,
+     "gobernador": 1.5,
+     "*": 1.0
+    }
+   },
+   "academico": {
+    "nombre": "Académico",
+    "texto": "Prestigio y propuestas: pesa en el Congreso y en la región.",
+    "local": false,
+    "bono": {
+     "gobernador": 2.0,
+     "diputado": 2.0,
+     "senador": 2.5,
+     "*": 0.5
+    }
+   }
+  },
+  "nota": "Contactos ficticios con nombre: cada uno suma en las elecciones según su tipo y su vínculo contigo (0 a 100), que baja si no lo cuidas. Cifras ilustrativas."
+ },
+ "rival": {
+  "fuerza_inicial": 40.0,
+  "crece": 1.2,
+  "tope": 85.0,
+  "derrota": -8.0,
+  "victoria": 6.0,
+  "edad_min": 21,
+  "por_fuerza_alcalde": 0.25,
+  "por_fuerza_gobernador": 0.3,
+  "por_fuerza_lista": 0.08,
+  "centro": 40.0,
+  "nota": "Un rival ficticio de tu generación aparece con tu primera candidatura y compite contigo cuando postulas; su fuerza crece y cambia con cada duelo (ilustrativo)."
+ },
+ "lastres": {
+  "aporte_irregular": 3.0,
+  "nepotismo": 2.5,
+  "foto_borrada": 1.0,
+  "viaje_lobby": 2.0,
+  "guerra_sucia": 1.5,
+  "nota": "Puntos de voto que restan decisiones pasadas mientras no se aclaren (ilustrativo)."
+ },
+ "primarias": {
+  "cargos": [
+   "alcalde",
+   "gobernador",
+   "diputado",
+   "senador",
+   "presidente"
+  ],
+  "apoyo_fraccion": 0.5,
+  "base": 30.0,
+  "por_apoyo": 0.35,
+  "por_red": 0.2,
+  "por_reputacion": 0.15,
+  "ruido": 18.0,
+  "meta": 50.0,
+  "efectos_ganar": {
+   "apoyo_partido": 12.0,
+   "reputacion": 2.0
+  },
+  "efectos_perder": {
+   "apoyo_partido": -8.0,
+   "bienestar": -4.0
+  },
+  "fuente": "ley_20640_art18_nominacion",
+  "nota": "Si tu partido no te nomina directo pero tienes al menos la mitad del apoyo que pide, puedes ir a primarias legales (Ley 20.640). Quien pierde no compite por ese cargo en esa elección. Votos ilustrativos."
+ },
+ "inhabilidad": {
+  "cargos": [
+   "concejal",
+   "alcalde",
+   "core",
+   "gobernador"
+  ],
+  "aplica_a": [
+   "diputado",
+   "senador"
+  ],
+  "semestres": 2,
+  "fuente": "cpr_art57_inhabilidades",
+  "nota": "No pueden ser candidatos a diputado ni a senador quienes fueron alcalde, concejal, consejero o gobernador regional dentro del año anterior a la elección (art. 57 de la Constitución): hay que renunciar a tiempo."
+ },
+ "distritos": {
+  "arica": [
+   [
+    1,
+    3
+   ]
+  ],
+  "tarapaca": [
+   [
+    2,
+    3
+   ]
+  ],
+  "antofagasta": [
+   [
+    3,
+    5
+   ]
+  ],
+  "atacama": [
+   [
+    4,
+    5
+   ]
+  ],
+  "coquimbo": [
+   [
+    5,
+    7
+   ]
+  ],
+  "valparaiso": [
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "metropolitana": [
+   [
+    8,
+    8
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    14,
+    6
+   ]
+  ],
+  "ohiggins": [
+   [
+    15,
+    5
+   ],
+   [
+    16,
+    4
+   ]
+  ],
+  "maule": [
+   [
+    17,
+    7
+   ],
+   [
+    18,
+    4
+   ]
+  ],
+  "nuble": [
+   [
+    19,
+    5
+   ]
+  ],
+  "biobio": [
+   [
+    20,
+    8
+   ],
+   [
+    21,
+    5
+   ]
+  ],
+  "araucania": [
+   [
+    22,
+    4
+   ],
+   [
+    23,
+    7
+   ]
+  ],
+  "losrios": [
+   [
+    24,
+    5
+   ]
+  ],
+  "loslagos": [
+   [
+    25,
+    4
+   ],
+   [
+    26,
+    5
+   ]
+  ],
+  "aysen": [
+   [
+    27,
+    3
+   ]
+  ],
+  "magallanes": [
+   [
+    28,
+    3
+   ]
+  ]
+ },
+ "senado": {
+  "escanos": {
+   "arica": 2,
+   "tarapaca": 2,
+   "antofagasta": 3,
+   "atacama": 2,
+   "coquimbo": 3,
+   "valparaiso": 5,
+   "metropolitana": 5,
+   "ohiggins": 3,
+   "maule": 5,
+   "nuble": 2,
+   "biobio": 3,
+   "araucania": 5,
+   "losrios": 3,
+   "loslagos": 3,
+   "aysen": 2,
+   "magallanes": 2
+  },
+  "grupo_a": [
+   "arica",
+   "tarapaca",
+   "atacama",
+   "valparaiso",
+   "maule",
+   "araucania",
+   "aysen"
+  ],
+  "nota": "Senadores por circunscripción (región) y mitades que se renuevan por turno (grupo A en la primera presidencial de tu carrera, el resto en la siguiente), como en data/leyes.json › congreso_electo."
+ },
+ "core_escanos": {
+  "arica": 4,
+  "tarapaca": 4,
+  "antofagasta": 4,
+  "atacama": 4,
+  "coquimbo": 4,
+  "valparaiso": 7,
+  "metropolitana": 8,
+  "ohiggins": 5,
+  "maule": 5,
+  "nuble": 4,
+  "biobio": 7,
+  "araucania": 5,
+  "losrios": 4,
+  "loslagos": 5,
+  "aysen": 4,
+  "magallanes": 4
+ },
+ "listas": {
+  "pacto_factor": 2.2,
+  "total_camara": 155.0,
+  "bono_region_fuerte": 5.0,
+  "base_sin_datos": 18.0,
+  "lista_independiente": 6.0,
+  "arrastre": 0.25,
+  "piso": 2.0,
+  "techo": 55.0,
+  "ruido_lista": 6.0,
+  "reparto_rivales": [
+   0.42,
+   0.33,
+   0.25
+  ],
+  "ruido_rival": 5.0,
+  "fuerza": {
+   "base": 5.0,
+   "por_reputacion": 0.3,
+   "por_red": 0.25,
+   "por_punto": 1.5,
+   "por_bono": 0.8,
+   "titular": 8.0,
+   "por_gestion": 0.1,
+   "ruido": 14.0
+  },
+  "companeros": {
+   "core": 40.0,
+   "diputado": 48.0,
+   "senador": 54.0,
+   "spread": 36.0
+  },
+  "nota": "D'Hondt simplificado: tu lista (el pacto de tu partido, o una de independientes) contra tres listas rivales; dentro de la lista, entran los más votados. La lista lleva hasta un candidato más que escaños (Ley 18.700, art. 4). Votos y compañeros de lista, ilustrativos.",
+  "fuente_distritos": "bcn_siit_distritos_2015",
+  "fuente_listas": "loc_18700_art3bis_candidaturas"
+ },
+ "balotaje": {
+  "umbral": 40.0,
+  "semanas_segunda": 2,
+  "rival_base": 28.0,
+  "otros": [
+   0.6,
+   0.4
+  ],
+  "otros_total": 48.0,
+  "ruido": 8.0,
+  "segunda_por_diferencia": 0.35,
+  "segunda_por_punto": 1.2,
+  "segunda_ruido": 12.0,
+  "mayoria": 50.0,
+  "fuente": "cpr_art111_gobernador"
+ },
+ "congreso": {
+  "comisiones": {
+   "hacienda": {
+    "nombre": "Hacienda",
+    "texto": "Presupuesto, impuestos y deuda."
+   },
+   "trabajo": {
+    "nombre": "Trabajo y Previsión Social",
+    "texto": "Salarios, empleo y pensiones."
+   },
+   "salud": {
+    "nombre": "Salud",
+    "texto": "Hospitales, listas de espera e isapres."
+   },
+   "educacion": {
+    "nombre": "Educación",
+    "texto": "Escuelas, universidades y gratuidad."
+   },
+   "constitucion": {
+    "nombre": "Constitución, Legislación y Justicia",
+    "texto": "Reformas y reglas del juego político."
+   },
+   "seguridad": {
+    "nombre": "Seguridad Ciudadana",
+    "texto": "Policías, penas y prevención."
+   },
+   "medio_ambiente": {
+    "nombre": "Medio Ambiente",
+    "texto": "Agua, glaciares y contaminación."
+   },
+   "gobierno": {
+    "nombre": "Gobierno Interior y Regionalización",
+    "texto": "Municipios, regiones y descentralización."
+   }
+  },
+  "mocion": {
+   "avance": 28.0,
+   "avance_comision": 10.0,
+   "meta": 100.0,
+   "efectos": {
+    "reputacion": 6.0,
+    "gestion": 8.0,
+    "apoyo_partido": 4.0
+   }
+  },
+  "voto": {
+   "bancada_a_favor": 3.0,
+   "bancada_en_contra": -7.0,
+   "abstencion_partido": -2.0,
+   "reputacion_popular": 6.0,
+   "comision_gestion": 2.0,
+   "discolo_umbral": 2
+  },
+  "votos_opciones": [
+   "a_favor",
+   "en_contra",
+   "abstencion"
+  ],
+  "votaciones": [
+   {
+    "id": "salario_minimo",
+    "titulo": "Reajuste del salario mínimo",
+    "texto": "El gobierno propone un reajuste por sobre la inflación. Las pymes advierten costos.",
+    "tema": "trabajo",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.75
+   },
+   {
+    "id": "impuesto_pyme",
+    "titulo": "Rebaja de impuestos a las pymes",
+    "texto": "Baja la tasa de las empresas pequeñas; se financia con menos exenciones.",
+    "tema": "hacienda",
+    "eje": "eco",
+    "signo": 1,
+    "popular": 0.6
+   },
+   {
+    "id": "royalty",
+    "titulo": "Royalty a la gran minería",
+    "texto": "Un pago por la extracción de cobre y litio que va en parte a las regiones.",
+    "tema": "hacienda",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.65
+   },
+   {
+    "id": "pensiones",
+    "titulo": "Reforma de pensiones",
+    "texto": "Más aporte del empleador y un pilar solidario más alto. Divide a las bancadas.",
+    "tema": "trabajo",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.55
+   },
+   {
+    "id": "flexibilidad",
+    "titulo": "Jornada flexible por acuerdo",
+    "texto": "Permite pactar jornadas distintas en cada empresa. Los sindicatos se oponen.",
+    "tema": "trabajo",
+    "eje": "eco",
+    "signo": 1,
+    "popular": 0.35
+   },
+   {
+    "id": "penas",
+    "titulo": "Aumento de penas por robos violentos",
+    "texto": "Endurece las penas y amplía la prisión preventiva.",
+    "tema": "seguridad",
+    "eje": "inst",
+    "signo": 1,
+    "popular": 0.8
+   },
+   {
+    "id": "voto_obligatorio",
+    "titulo": "Multa por no votar",
+    "texto": "Precisa las multas del voto obligatorio y quién las cobra.",
+    "tema": "constitucion",
+    "eje": "inst",
+    "signo": 1,
+    "popular": 0.55
+   },
+   {
+    "id": "lobby",
+    "titulo": "Ley de lobby más estricta",
+    "texto": "Registro público de todas las reuniones de autoridades con gestores de intereses.",
+    "tema": "constitucion",
+    "eje": "inst",
+    "signo": -1,
+    "popular": 0.85
+   },
+   {
+    "id": "rentas_regionales",
+    "titulo": "Rentas regionales",
+    "texto": "Parte de los impuestos se queda en las regiones que los generan.",
+    "tema": "gobierno",
+    "eje": "inst",
+    "signo": -1,
+    "popular": 0.65
+   },
+   {
+    "id": "glaciares",
+    "titulo": "Protección de glaciares",
+    "texto": "Prohíbe actividades que dañen glaciares. Las mineras advierten pérdida de inversión.",
+    "tema": "medio_ambiente",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.6
+   },
+   {
+    "id": "sanitarias",
+    "titulo": "Venta de acciones de una sanitaria estatal",
+    "texto": "Para financiar obras, el Estado vendería su parte en una empresa de agua potable.",
+    "tema": "hacienda",
+    "eje": "eco",
+    "signo": 1,
+    "popular": 0.25
+   },
+   {
+    "id": "arriendo",
+    "titulo": "Subsidio al arriendo",
+    "texto": "Amplía el subsidio a familias jóvenes y adultos mayores.",
+    "tema": "gobierno",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.7
+   },
+   {
+    "id": "dieta",
+    "titulo": "Rebaja de la dieta parlamentaria",
+    "texto": "Baja el sueldo de diputados y senadores. Muy popular; incomoda a los partidos.",
+    "tema": "constitucion",
+    "eje": "inst",
+    "signo": -1,
+    "popular": 0.9
+   },
+   {
+    "id": "listas_espera",
+    "titulo": "Ley de listas de espera",
+    "texto": "Plazos máximos de atención y compra de cirugías a privados si se incumplen.",
+    "tema": "salud",
+    "eje": "eco",
+    "signo": 1,
+    "popular": 0.7
+   },
+   {
+    "id": "estado_excepcion",
+    "titulo": "Prórroga de un estado de excepción",
+    "texto": "Extiende por 15 días el despliegue militar en una zona en conflicto.",
+    "tema": "seguridad",
+    "eje": "inst",
+    "signo": 1,
+    "popular": 0.55
+   },
+   {
+    "id": "gratuidad_tecnica",
+    "titulo": "Gratuidad para la educación técnica",
+    "texto": "Amplía la gratuidad en institutos y centros de formación técnica.",
+    "tema": "educacion",
+    "eje": "eco",
+    "signo": -1,
+    "popular": 0.7
+   }
+  ],
+  "nota": "Votaciones de sala genéricas (no son proyectos reales con número de boletín). La bancada vota según la ideología de tu partido ficticio. Efectos ilustrativos."
+ },
+ "gobierno_regional": {
+  "consejo_inicial": 45.0,
+  "consejo_foco": 14.0,
+  "consejo_decae": 3.0,
+  "avance_foco": 18.0,
+  "avance_por_consejo": 0.22,
+  "proyectos": [
+   {
+    "id": "hospital",
+    "nombre": "Hospital regional",
+    "texto": "Camas y especialistas sin viajar a la capital.",
+    "avance": 140.0,
+    "efectos": {
+     "reputacion": 8.0,
+     "gestion": 10.0
+    }
+   },
+   {
+    "id": "agua_rural",
+    "nombre": "Agua potable rural",
+    "texto": "Sistemas de agua para localidades sin red.",
+    "avance": 80.0,
+    "efectos": {
+     "reputacion": 5.0,
+     "gestion": 7.0
+    }
+   },
+   {
+    "id": "tren",
+    "nombre": "Tren regional",
+    "texto": "Une las principales ciudades de la región.",
+    "avance": 180.0,
+    "efectos": {
+     "reputacion": 10.0,
+     "gestion": 12.0
+    }
+   },
+   {
+    "id": "liceo_tecnico",
+    "nombre": "Red de liceos técnicos",
+    "texto": "Especialidades ligadas a los empleos de la región.",
+    "avance": 90.0,
+    "efectos": {
+     "reputacion": 5.0,
+     "gestion": 8.0
+    }
+   },
+   {
+    "id": "parque",
+    "nombre": "Parque urbano",
+    "texto": "Áreas verdes en la ciudad más densa de la región.",
+    "avance": 70.0,
+    "efectos": {
+     "reputacion": 5.0,
+     "gestion": 5.0
+    }
+   },
+   {
+    "id": "conectividad",
+    "nombre": "Internet rural",
+    "texto": "Fibra y antenas para las comunas aisladas.",
+    "avance": 90.0,
+    "efectos": {
+     "reputacion": 4.0,
+     "gestion": 8.0
+    }
+   },
+   {
+    "id": "innovacion",
+    "nombre": "Centro de innovación",
+    "texto": "Universidades y empresas investigando juntas.",
+    "avance": 110.0,
+    "efectos": {
+     "reputacion": 4.0,
+     "gestion": 9.0,
+     "red": 4.0
+    }
+   },
+   {
+    "id": "caminos",
+    "nombre": "Caminos rurales",
+    "texto": "Pavimento básico para los sectores rurales.",
+    "avance": 100.0,
+    "efectos": {
+     "reputacion": 6.0,
+     "gestion": 8.0
+    }
+   }
+  ],
+  "nota": "Proyectos regionales genéricos; avance, consejo y efectos ilustrativos."
  }
 }

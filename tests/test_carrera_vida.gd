@@ -31,10 +31,10 @@ static func jugar_bot(v: CarreraVida, partido: String, objetivo_alcalde: bool) -
 				registro[String(res["cargo"])] += 1
 			continue
 		if bool(CarreraPolitica.requisitos(v, "presidente", "partido")["ok"]):
-			CarreraPolitica.ir_a_presidencia(v, "partido")
+			CarreraPresidencia.ir_a_presidencia(v, "partido")
 			break
 		if bool(CarreraPolitica.requisitos(v, "presidente", "independiente")["ok"]) and v.edad() >= 38:
-			CarreraPolitica.ir_a_presidencia(v, "independiente")
+			CarreraPresidencia.ir_a_presidencia(v, "independiente")
 			break
 		var cargo := "alcalde" if objetivo_alcalde and String(v.st["cargo"]) == "concejal" else "concejal"
 		if String(v.st["cargo"]) == "alcalde":
@@ -86,7 +86,7 @@ func _init() -> void:
 	_check(nota >= 1.0 and nota <= 7.0 and is_equal_approx(nota, snappedf(nota, 0.1)), "nota en la escala 1,0 a 7,0 con un decimal")
 	# 3) Requisitos legales de los cargos.
 	_check(String(CarreraPolitica.requisitos(v, "presidente", "independiente")["razon"]) == "edad", "a los 18 no se puede postular a Presidente (35 años, art. 25)")
-	_check(String(CarreraPolitica.requisitos(v, "diputado")["razon"]) == "cargo_no_jugable", "diputado llega en la fase 2")
+	_check(String(CarreraPolitica.requisitos(v, "diputado")["razon"]) == "edad", "a los 18 no se puede ir a diputado (21 años, art. 48)")
 	_check(String(CarreraPolitica.requisitos(v, "ministro")["razon"]) == "cargo_no_jugable", "ministro es por nombramiento (fase 3)")
 	_check(String(CarreraPolitica.requisitos(v, "concejal")["razon"]) == "fuera_de_plazo", "segundo semestre: no es plazo de inscripción")
 	_check(int(cat["cargos"]["diputado"]["edad_min"]) == 21 and int(cat["cargos"]["senador"]["edad_min"]) == 35 and int(cat["cargos"]["presidente"]["edad_min"]) == 35, "edades de la Constitución: 21, 35 y 35")
@@ -128,7 +128,7 @@ func _init() -> void:
 	CarreraPolitica.al_cambiar_semestre(al)
 	_check(String(al.st["cargo"]) == "" and int(al.st["terminos"]) == 0, "el cargo termina al pasar su periodo")
 	# 7) Al saltar a la presidencia: personaje válido, bonos acotados y la partida de siempre empieza.
-	var res := CarreraPolitica.resumen_presidencial(b, datos["leyes"])
+	var res := CarreraPresidencia.resumen_presidencial(b, datos["leyes"])
 	_check(bool(MotorPersonaje.validar(res["personaje"], datos["leyes"]["personaje"])["ok"]), "el personaje que deja la carrera es válido: %s" % str(res["personaje"]))
 	_check(absf(float(res["bono_aprobacion"])) <= float(cat["presidencia"]["tope_aprobacion"]) and absf(float(res["bono_capital"])) <= float(cat["presidencia"]["tope_capital"]), "bonos acotados")
 	_check(String(res["afiliacion"]) == "existente" and String(res["partido_base"]) == String(partidos[0]), "llega como militante de su partido")
@@ -139,7 +139,7 @@ func _init() -> void:
 	var partido := GeneradorPartido.construir_partido_afiliado("existente", base, "X", "X", "valparaiso", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
 	var ap0 := float(partido["indicadores_iniciales"]["aprobacion"])
 	MotorPersonaje.crear(partido, res["personaje"], datos["leyes"])
-	CarreraPolitica.aplicar_a_partido(partido, res)
+	CarreraPresidencia.aplicar_a_partido(partido, res)
 	_check(is_equal_approx(float(partido["indicadores_iniciales"]["aprobacion"]), clampf(ap0 + float(res["bono_aprobacion"]), 0.0, 100.0)), "el bono de aprobación entra al partido")
 	_check(ValidarGuardado.partido_valido(partido) and partido.has("vida") and partido.has("personaje"), "el partido sigue siendo válido y lleva la vida y el personaje")
 	var m := Partida.crear(datos, 99, partido)

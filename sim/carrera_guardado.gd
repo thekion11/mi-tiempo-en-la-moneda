@@ -1,6 +1,6 @@
 class_name CarreraGuardado
 extends RefCounted
-## Guardado por eventos del modo «Carrera desde cero» (§R15): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
+## Guardado por eventos del modo «Carrera desde cero» (§R15; versión 2 con la fase 2): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
 ## antes de reproducir (igual que ValidarGuardado para la partida de gobierno) y reproducción exacta. tools/check_entradas.py revisa que
 ## cada tipo que anotan CarreraVida y CarreraPolitica esté en ENTRADAS y en el `match` de reproducir.
 
@@ -10,6 +10,8 @@ const I := TYPE_INT
 const ENTRADAS := {
 	"v_semestre": {"foco": S}, "v_estudiar": {"carrera": S, "institucion": S, "pago": S}, "v_trabajo": {"id": S}, "v_afiliar": {"partido": S},
 	"v_decision": {"evento": S, "idx": I}, "v_postular": {"cargo": S}, "v_campana": {"accion": S}, "v_presidencial": {"via": S},
+	"v_mudarse": {"region": S}, "v_renunciar": {}, "v_primaria": {"cargo": S}, "v_votar": {"ley": S, "voto": S}, "v_comision": {"id": S},
+	"v_proyecto": {"id": S},
 }
 
 
@@ -43,7 +45,8 @@ static func valido(g: Variant) -> bool:
 
 
 static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> CarreraVida:
-	## Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido).
+	## Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido). `partidos`: los mismos ids
+	## o fichas de data/coalicion.json con que se creó la vida.
 	if not valido(g):
 		return null
 	var v := CarreraVida.crear(cat, partidos, int(g["semilla"]), g["inicio"])
@@ -64,5 +67,17 @@ static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> Carre
 			"v_campana":
 				CarreraPolitica.campana(v, String(e["accion"]))
 			"v_presidencial":
-				CarreraPolitica.ir_a_presidencia(v, String(e["via"]))
+				CarreraPresidencia.ir_a_presidencia(v, String(e["via"]))
+			"v_mudarse":
+				CarreraRed.mudarse(v, String(e["region"]))
+			"v_renunciar":
+				CarreraPolitica.renunciar(v)
+			"v_primaria":
+				CarreraPolitica.primaria(v, String(e["cargo"]))
+			"v_votar":
+				CarreraMandato.votar(v, String(e["ley"]), String(e["voto"]))
+			"v_comision":
+				CarreraMandato.elegir_comision(v, String(e["id"]))
+			"v_proyecto":
+				CarreraMandato.elegir_proyecto(v, String(e["id"]))
 	return v
