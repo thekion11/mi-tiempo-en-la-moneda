@@ -46,7 +46,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		main.mostrar_afiliacion()
 		await process_frame
 		var af: Node = main._pantalla
-		_check(af.find_children("*", "Button", true, false).size() == 3, "afiliación: tres tarjetas")
+		_check(af.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return b.name != "Escenarios").size() == 3, "afiliación: tres tarjetas (más la entrada a Escenarios, §FD)")
 		af._elegir("existente")
 		await process_frame
 		await process_frame
