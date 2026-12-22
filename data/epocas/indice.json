@@ -3111,7 +3111,7 @@
      "hasta": "1915-12-23",
      "gobernante": "Ramón Barros Luco",
      "bandos": 7,
-     "eventos": 8
+     "eventos": 9
     },
     {
      "id": "gob_sanfuentes_1915",
@@ -3374,7 +3374,7 @@
      "hasta": "1975-04-14",
      "gobernante": "Augusto Pinochet Ugarte",
      "bandos": 11,
-     "eventos": 8
+     "eventos": 11
     },
     {
      "id": "gob_reformas_1975",
@@ -3382,7 +3382,7 @@
      "hasta": "1981-03-11",
      "gobernante": "Augusto Pinochet Ugarte",
      "bandos": 11,
-     "eventos": 10
+     "eventos": 14
     },
     {
      "id": "gob_crisis_1981",
@@ -3390,7 +3390,7 @@
      "hasta": "1985-02-12",
      "gobernante": "Augusto Pinochet Ugarte",
      "bandos": 11,
-     "eventos": 7
+     "eventos": 10
     },
     {
      "id": "gob_apertura_1985",
@@ -3398,7 +3398,7 @@
      "hasta": "1990-03-11",
      "gobernante": "Augusto Pinochet Ugarte",
      "bandos": 11,
-     "eventos": 10
+     "eventos": 14
     }
    ]
   },
@@ -3417,7 +3417,7 @@
      "hasta": "1988-11-08",
      "gobernante": "Augusto Pinochet Ugarte",
      "bandos": 9,
-     "eventos": 7
+     "eventos": 8
     }
    ]
   },
@@ -3452,7 +3452,7 @@
      "hasta": "2006-03-11",
      "gobernante": "Presidente de la República (2000-2006)",
      "bandos": 8,
-     "eventos": 6
+     "eventos": 7
     },
     {
      "id": "gob_presidencia_2006",
@@ -3468,7 +3468,7 @@
      "hasta": "2014-03-11",
      "gobernante": "Presidente de la República (2010-2014)",
      "bandos": 10,
-     "eventos": 6
+     "eventos": 7
     },
     {
      "id": "gob_presidencia_2014",

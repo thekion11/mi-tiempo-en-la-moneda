@@ -17,6 +17,7 @@ from pathlib import Path
 
 import epocas_comun as ec
 import epocas_cartas as ecar
+import epocas_ddhh as ddhh
 import epocas_eventos_genericos as eg
 
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
@@ -327,6 +328,7 @@ def importar(fuente: Path) -> int:
     cuenta = {k: 0 for k in ("gobernantes_neutros", "lideres_omitidos", "figuras_omitidas", "contrincantes_omitidos", "fuentes_neutralizadas")}
     ids = Ids(neutros)
     paquetes = [paquete(e, reg, limpiar, validos, ids, regex, cuenta, avisos) for e in epocas]
+    avisos += ddhh.aplicar(paquetes)  # hechos documentados de derechos humanos, economía y sociedad (tools/epocas_contenido_ddhh.json)
     ec.SALIDA.mkdir(parents=True, exist_ok=True)
     for viejo in ec.SALIDA.glob("*.json"):
         viejo.unlink()
@@ -391,7 +393,7 @@ def verificar() -> int:
     err += [f"indice.json: escenario.congreso.sin_congreso_gobiernos nombra «{g}», que no es un gobierno" for g in esc.get("congreso", {}).get("sin_congreso_gobiernos", []) if g not in por_id]
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
-    err += autoprueba(validos, regex, vetados_id)
+    err += autoprueba(validos, regex, vetados_id) + ddhh.revisar(regex)
     for x in err:
         print("ERROR:", x)
     if not err:
@@ -409,8 +411,8 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         "nombre en el título de una fuente": lambda p: p["fuentes"][0].update(titulo=vivo),
         "apellido en un id": lambda p: p["gobiernos"][0]["bandos"][0].update(id="pdc_boric"),
         "categoría desconocida": lambda p: p["gobiernos"][0]["eventos"][0].update(categoria="magia"),
-        "indicador desconocido": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "suerte", "delta": 1}),
-        "delta fuera de rango": lambda p: p["gobiernos"][0]["eventos"][0]["opciones"][0]["efectos"].append({"ind": "capital", "delta": 9}),
+        "indicador desconocido": lambda p: next(e for e in p["gobiernos"][0]["eventos"] if e["opciones"])["opciones"][0]["efectos"].append({"ind": "suerte", "delta": 1}),
+        "delta fuera de rango": lambda p: next(e for e in p["gobiernos"][0]["eventos"] if e["opciones"])["opciones"][0]["efectos"].append({"ind": "capital", "delta": 9}),
         "sigla mala": lambda p: p["gobiernos"][0]["bandos"][0].update(sigla="pdc"),
         "nota del dataset en el estilo": lambda p: p["gobiernos"][0].update(rival_historico={"presidente_real": {"estilo": "Gerencial. Murió en 2024: utilizable desde 2029."}}),
         "ministerio desconocido": lambda p: p["gobiernos"][0]["bandos"][0].update(ministerios_pedidos=["min_magia"]),
