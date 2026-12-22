@@ -351,6 +351,14 @@
 - `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
 - `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
+## `Escenario` (`sim/escenario.gd`)
+
+- `static reglas(datos: Dictionary = {}) -> Dictionary` — Límites del formato (data/escenarios/reglas.json): los de `datos` si Datos.cargar_todo los trajo; si no, los del disco (una vez).
+- `static hay(esc: Variant) -> bool` — true si `esc` es un escenario no vacío (un partido sin escenario guarda {} o nada).
+- `static forma_valida(esc: Variant) -> bool` — Revisión estructural sin los catálogos (la usa ValidarGuardado): objeto, formato y versión conocidos, solo claves conocidas y tamaño.
+- `static errores(esc: Variant, datos: Dictionary) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
+- `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros y voces regionales copiados y cambiados.
+
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.
@@ -1281,7 +1289,7 @@
 
 ## `Partida` (`sim/partida.gd`)
 
-- `static armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
+- `static armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 - `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.

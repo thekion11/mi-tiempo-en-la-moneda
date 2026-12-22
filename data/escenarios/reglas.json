@@ -1,0 +1,19 @@
+{
+  "nota": "Editor de escenarios (docs/ESCENARIOS.md, docs/DECISIONES.md §FD, 22-dic-2026). Límites del formato de un escenario: los lee sim/escenario.gd al validar. No es balance: no entra en la huella de los datos (el escenario viaja dentro del guardado, en partido.escenario).",
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "max_bytes": 100000,
+  "min_partidos": 2,
+  "max_partidos": 20,
+  "max_titulo": 60,
+  "max_autor": 40,
+  "max_descripcion": 280,
+  "max_nombre": 40,
+  "max_sigla": 5,
+  "max_alias": 60,
+  "patron_id": "^[a-z][a-z0-9_]{2,30}$",
+  "patron_sigla": "^[A-ZÁÉÍÓÚÑ0-9]{2,5}$",
+  "patron_color": "^#[0-9A-Fa-f]{6}$",
+  "prohibido_en_textos": ["http", "www.", "<", ">", "[", "]", "{", "}"],
+  "partido_sin_militancia": "independiente"
+}

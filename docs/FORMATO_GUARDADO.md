@@ -68,3 +68,7 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 - `muestras/partida_anio3.json` es un guardado normal (mismo formato y versión) generado por `tools/generar_muestra.gd` con un bot y semilla fija, en la semana 128 de gobierno. Va dentro del juego exportado (filtro `muestras/*.json` de los presets).
 - Al elegirla en el menú se copia a `user://muestra.json` (con su `.bak` y `.cache` propios) y se continúa como cualquier guardado; no usa las ranuras del jugador.
 - Lleva `huella_datos`: **cualquier cambio en `data/` la invalida**. Tras juntar ramas o tocar datos, regenerarla con `godot --headless --path . -s tools/generar_muestra.gd` (determinista; si el bot no llega a la semana pedida con una semilla, prueba la siguiente). `tests/test_partida_muestra.gd` falla mientras no se regenere.
+
+## Escenario del editor (versión 20, 22-dic-2026, §FD)
+- `partido.escenario` (opcional) guarda el escenario completo (`docs/ESCENARIOS.md`). `ValidarGuardado.partido_valido` revisa su forma con `Escenario.forma_valida`; `Partida.armar` lo aplica sobre una copia de los catálogos al crear y al reproducir, e `Instantanea.restaurar` lo toma del partido de la instantánea.
+- Se sube a la versión 20 para que una versión anterior del juego rechace el guardado en vez de jugarlo sin el escenario. Los guardados sin escenario no cambian.

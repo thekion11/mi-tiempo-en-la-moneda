@@ -1,0 +1,59 @@
+# Editor de escenarios: formato y reglas
+
+Idea de un jugador (DanMata, itch.io, 18-dic-2026) planificada con el dueño: armar escenarios con partidos, ministros, Congreso y resultados propios, y más adelante épocas históricas de Chile. Decisiones del dueño en `docs/DECISIONES.md` §FD. Plan completo y fechas: documento «Plan: editor de escenarios para Mis Años en La Moneda» (22-dic-2026).
+
+## Qué es un escenario
+Un archivo JSON que **solo trae lo que cambia** sobre los datos del juego. Se aplica una vez, antes de armar el motor (`Partida.armar`), sobre una **copia** de los catálogos de coalición, ministros y voces regionales (`sim/escenario.gd › Escenario.aplicar`). `datos` nunca cambia: la huella de los datos es la misma y otra partida sin escenario no se entera.
+
+El escenario completo viaja en el guardado, en `partido.escenario` (versión 20 del guardado). Al reproducir (`Partida.reproducir`) y al restaurar una instantánea (`Instantanea.restaurar`) se vuelve a aplicar. Sus números se normalizan como el resto del partido, así que el replay es idéntico.
+
+Un escenario con errores **no se aplica**: la partida usa los datos tal cual y no se cae. La interfaz debe revisarlo antes con `Escenario.errores`.
+
+## Formato, versión 1
+```json
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "congreso_fragmentado",
+  "titulo": "Congreso fragmentado",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Diecinueve partidos y ninguno grande.",
+  "ficcion": true,
+  "partidos": {
+    "quitar": ["concilio_familia"],
+    "cambiar": {"frente_tradicion": {"escanos_camara": 16, "color": "#283747"}},
+    "agregar": [{"id": "movimiento_brujula", "basado_en": "sociedad_abierta", "nombre": "Movimiento Brújula", "sigla": "MBR"}]
+  },
+  "ministros": {"min_interior": {"alias": "La Prefecta", "partido": "movimiento_brujula"}}
+}
+```
+
+| Campo | Regla |
+|---|---|
+| `formato`, `version` | Fijos (`data/escenarios/reglas.json`). |
+| `id` | Minúsculas, números y `_`, de 3 a 31 caracteres. En `data/escenarios/` coincide con el nombre del archivo. |
+| `titulo` (obligatorio), `autor`, `descripcion` | Texto de hasta 60, 40 y 280 caracteres, sin enlaces, etiquetas `< >`, corchetes, llaves ni caracteres de control. |
+| `partidos.quitar` | Ids de partidos del juego. Sus ministros pasan a «independiente» y sus gobernadores y alcaldes quedan sin partido. |
+| `partidos.cambiar` | Por id: `nombre`, `sigla` (2 a 5 mayúsculas o números), `alias_bloque`, `color` (#RRGGBB), `ideologia` (`eco` e `inst` entre -1 y 1; el eje que no se nombra se mantiene), `region_fuerte` (id de `data/regiones.json`), `lider_nombre`, `escanos_senado`, `escanos_camara`. |
+| `partidos.agregar` | `id` nuevo y `basado_en` (un partido del juego): copia lo que pide, sus categorías y su comportamiento en bancadas; el líder recibe el id `jb_<id>`. Lleva `nombre` y `sigla`, y los demás campos de `cambiar`. |
+| Partidos finales | Entre 2 y 20, siglas y nombres sin repetir, escaños que no pasen de 50 senadores y 155 diputados. |
+| `ministros` | Por id de `data/ministros.json`: `alias` y `partido` (un partido del escenario o «independiente»). |
+
+Los escaños de los partidos son los pesos de hoy (bancadas y apoyo de los aliados); la bancada del jugador sigue saliendo de su partido. El Congreso fijo, el voto por región y el inicio en el gobierno llegan en las fases 3 y 4.
+
+## Nombres de partido dentro de los textos
+Los textos de `data/figuras_entorno.json` (y su traducción) ya no escriben la sigla ni el nombre del partido: usan `{sigla}` y `{partido}`, que `sim/nombres_partido.gd › NombresPartido` resuelve al mostrar con el catálogo vivo de la partida. Un escenario que renombra un partido cambia también esos textos.
+
+## Escenarios de muestra (`data/escenarios/`)
+Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, Presidente sin mayoría, Coalición de siete partidos y Regiones primero. Partidos y líderes ficticios.
+
+## Validación y pruebas
+- `python3 tools/validar_escenarios.py [archivo.json]`: mismas reglas en Python, para los escenarios del juego y los que se elijan para la galería (corre en el CI).
+- `godot --headless --path . -s tests/test_escenario.gd`: muestras válidas, 14 errores esperados, aplicar sin tocar `datos`, partida con el catálogo del escenario, determinismo, replay e instantánea.
+- `godot --headless --path . -s tests/test_nombres_partido.gd`: marcas `{sigla}` y `{partido}` resueltas en español e inglés.
+
+## Nombres reales
+El juego no trae nombres reales de personas vivas. Decisión del dueño: los escenarios del juego pueden traer personajes reales solo si fallecieron hace al menos 5 años, con fecha y fuente; el jugador puede escribir los nombres que quiera en su copia. Al importar un escenario ajeno se mostrará el aviso «Escenario de la comunidad: Mis Años en La Moneda no lo respalda».
+
+## Maqueta
+`recursos/maquetas/editor_escenarios.html` (Fase 0, 8 pantallas a 390×844). La carpeta `recursos/` no entra al juego.

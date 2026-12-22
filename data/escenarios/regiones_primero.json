@@ -1,0 +1,98 @@
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "regiones_primero",
+  "titulo": "Regiones primero",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Tres partidos regionales llegan al Congreso y cobran caro su apoyo en obras para su zona.",
+  "ficcion": true,
+  "partidos": {
+    "cambiar": {
+      "laborismo_austral": {
+        "color": "#C0392B"
+      },
+      "convergencia_progresista": {
+        "color": "#D35400"
+      },
+      "comunidad_solidaria": {
+        "color": "#2E86C1"
+      },
+      "frente_obrero_popular": {
+        "color": "#922B21"
+      },
+      "horizonte_comun": {
+        "color": "#8E44AD",
+        "escanos_camara": 13
+      },
+      "sociedad_abierta": {
+        "color": "#16A085"
+      },
+      "liga_laica": {
+        "color": "#E67E22"
+      },
+      "territorios_verdes": {
+        "color": "#27AE60"
+      },
+      "compromiso_civico": {
+        "color": "#1F618D"
+      },
+      "gremio_solidario": {
+        "color": "#154360"
+      },
+      "vanguardia_civica": {
+        "color": "#5DADE2"
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "escanos_camara": 24
+      },
+      "liga_libertad": {
+        "color": "#B7950B"
+      },
+      "plataforma_voz": {
+        "color": "#7F8C8D"
+      },
+      "concilio_familia": {
+        "color": "#6C3483"
+      }
+    },
+    "agregar": [
+      {
+        "id": "liga_del_desierto",
+        "basado_en": "territorios_verdes",
+        "nombre": "Liga del Desierto",
+        "sigla": "LDD",
+        "color": "#D4AC0D",
+        "alias_bloque": "Pacto Costa y Cordillera",
+        "region_fuerte": "antofagasta",
+        "lider_nombre": "Rodrigo Ceballos Tapia",
+        "escanos_camara": 4,
+        "escanos_senado": 1
+      },
+      {
+        "id": "union_austral",
+        "basado_en": "territorios_verdes",
+        "nombre": "Unión Austral Patagónica",
+        "sigla": "UAP",
+        "color": "#1ABC9C",
+        "alias_bloque": "Pacto Costa y Cordillera",
+        "region_fuerte": "magallanes",
+        "lider_nombre": "Carolina Mansilla Vera",
+        "escanos_camara": 3,
+        "escanos_senado": 1
+      },
+      {
+        "id": "raiz_del_sur",
+        "basado_en": "comunidad_solidaria",
+        "nombre": "Raíz del Sur",
+        "sigla": "RDS",
+        "color": "#A04000",
+        "alias_bloque": "Pacto Costa y Cordillera",
+        "region_fuerte": "araucania",
+        "lider_nombre": "Javier Huenchullán Soto",
+        "escanos_camara": 4,
+        "escanos_senado": 1
+      }
+    ]
+  }
+}

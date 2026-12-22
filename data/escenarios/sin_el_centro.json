@@ -1,0 +1,58 @@
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "sin_el_centro",
+  "titulo": "Sin el centro",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Los partidos de centro desaparecieron: quedan los extremos y gobernar exige acuerdos difíciles.",
+  "ficcion": true,
+  "partidos": {
+    "quitar": [
+      "comunidad_solidaria",
+      "sociedad_abierta",
+      "liga_laica",
+      "convergencia_progresista",
+      "vanguardia_civica"
+    ],
+    "cambiar": {
+      "laborismo_austral": {
+        "color": "#C0392B"
+      },
+      "frente_obrero_popular": {
+        "color": "#922B21",
+        "escanos_camara": 17,
+        "escanos_senado": 5
+      },
+      "horizonte_comun": {
+        "color": "#8E44AD",
+        "escanos_camara": 22,
+        "escanos_senado": 4
+      },
+      "territorios_verdes": {
+        "color": "#27AE60"
+      },
+      "compromiso_civico": {
+        "color": "#1F618D"
+      },
+      "gremio_solidario": {
+        "color": "#154360"
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "escanos_camara": 36,
+        "escanos_senado": 8
+      },
+      "liga_libertad": {
+        "color": "#B7950B",
+        "escanos_camara": 14,
+        "escanos_senado": 3
+      },
+      "plataforma_voz": {
+        "color": "#7F8C8D"
+      },
+      "concilio_familia": {
+        "color": "#6C3483"
+      }
+    }
+  }
+}

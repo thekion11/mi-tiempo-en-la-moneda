@@ -3,9 +3,11 @@ extends RefCounted
 ## Fachada: crea una partida lista para jugar y la reproduce desde un guardado por eventos.
 
 
-static func armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno:
+static func armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno:
 	## Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 	## de `datos` sin copiarlo (solo la reproducción de un guardado: la simulación no escribe en las leyes; ver docs/RENDIMIENTO.md).
+	## Con `escenario` (editor de escenarios, §FD) los catálogos de coalición, ministros y voces regionales salen de una copia cambiada.
+	var datos := Escenario.aplicar(datos_juego, escenario)
 	var estado := EstadoSimulacion.new()
 	estado.configurar(semilla, int(datos["leyes"]["hemiciclo"]["dias_por_turno"]), datos["leyes"])
 	var motor := MotorTurno.new()
@@ -36,7 +38,7 @@ static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
 
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
-	var motor := armar(datos, semilla, compartir_leyes)
+	var motor := armar(datos, semilla, compartir_leyes, EstadoSimulacion.normalizar(partido.get("escenario")))  # normalizado como el partido del guardado: replay idéntico
 	motor.aplicar_partido_inicial(partido)
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	motor.iniciar_turno()
