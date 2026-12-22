@@ -11304,3 +11304,23 @@ msgstr "You lack political capital for this card: build it up (it recovers every
 #: game/pantallas/paneles_dia.gd
 msgid "en %s"
 msgstr "in %s"
+
+#: game/componentes/panel_campana.gd
+msgid "los de %s rinden ×%s"
+msgstr "%s messages yield ×%s"
+
+#: game/componentes/panel_campana.gd
+msgid "Vas detrás en la encuesta"
+msgstr "You trail in the poll"
+
+#: game/componentes/panel_campana.gd
+msgid "Vas adelante en la encuesta"
+msgstr "You lead in the poll"
+
+#: game/componentes/panel_campana.gd
+msgid " y tu coalición está desordenada"
+msgstr " and your coalition is in disarray"
+
+#: game/componentes/panel_campana.gd
+msgid "%s: %s."
+msgstr "%s: %s."

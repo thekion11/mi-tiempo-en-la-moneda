@@ -468,6 +468,7 @@
     "fondo_inicial": 100.0,
     "spot": {
       "max_por_campana": 2,
+      "momento": {"nota": "C9 (revisión ronda 5): el mensaje que conviene depende del momento de la campaña. Detrás en la última encuesta (intención bajo el umbral de victoria), los mensajes de cambio rinden más y los de esperanza menos; adelante, al revés. Con la cohesión bajo su umbral, los de orden rinden más. Cercanía no cambia. Cifras ilustrativas.", "detras": {"cambio": 1.5, "esperanza": 0.7}, "adelante": {"esperanza": 1.3, "cambio": 0.8}, "cohesion_baja": {"umbral": 50.0, "orden": 1.5}},
       "costo_fondo": 25.0,
       "coherencia": {
         "3": 1.5,
@@ -529,7 +530,7 @@
           "efectos": [
             {
               "ind": "aprobacion",
-              "delta": 2.0
+              "delta": 1.5
             },
             {
               "ind": "cohesion",

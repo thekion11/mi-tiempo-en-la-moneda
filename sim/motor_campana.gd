@@ -48,6 +48,33 @@ func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
 	return float(s["coherencia"][str(iguales)])
 
 
+func momento() -> Dictionary:
+	## C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+	## esta etapa (o la aprobación si aún no hay) contra el umbral de victoria, y la cohesión contra su umbral (data › spot.momento).
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	var cfg: Dictionary = _cfg()["spot"]["momento"]
+	var intencion := e.ind("aprobacion")
+	if not e.encuestas.is_empty() and String(e.encuestas.back()["etapa"]) == e.etapa:
+		intencion = float(e.encuestas.back()["intencion"])
+	var umbral := float(_m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(_m.mandato.nivel()["umbral_delta"])
+	var sit := "detras" if intencion < umbral else "adelante"
+	var mult: Dictionary = (cfg[sit] as Dictionary).duplicate()
+	var cb: Dictionary = cfg["cohesion_baja"]
+	var baja := e.ind("cohesion") < float(cb["umbral"])
+	if baja:
+		for k in cb.keys():
+			if String(k) != "umbral":
+				mult[k] = float(cb[k]) * float(mult.get(k, 1.0))
+	return {"situacion": sit, "cohesion_baja": baja, "mult": mult}
+
+
+func factor_momento(mensaje: String) -> float:
+	## Multiplicador del momento para el tono del mensaje (1 si no aplica).
+	var it := Datos.por_id(_cfg()["spot"]["mensajes"], mensaje)
+	return float((momento()["mult"] as Dictionary).get(String(it.get("tono", "")), 1.0)) if not it.is_empty() else 1.0
+
+
 func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
 	## ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
@@ -64,7 +91,7 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 		return {"ok": false, "razon": "camp_ya_esta_semana"}
 	if float(st["fondo"]) < float(s["costo_fondo"]):
 		return {"ok": false, "razon": "camp_sin_fondo"}
-	return {"ok": true, "costo": float(s["costo_fondo"]), "coherencia": c}
+	return {"ok": true, "costo": float(s["costo_fondo"]), "coherencia": c, "momento": factor_momento(mensaje)}
 
 
 func verificar_terreno(accion: String, region: String) -> Dictionary:
@@ -113,9 +140,9 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionar
 	var ci := Datos.por_id(s["cierres"], cierre)
 	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, _m.eventos.semana_abs(), apertura, mensaje, cierre])
 	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
-	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]), "")
+	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]) * float(v["momento"]), "")  # C9: el momento de la campaña
 	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
-	return {"ok": true, "coherencia": float(v["coherencia"]), "salio_mal": mal, "efectos": efectos}
+	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "salio_mal": mal, "efectos": efectos}
 
 
 func terreno(accion: String, region: String) -> Dictionary:
