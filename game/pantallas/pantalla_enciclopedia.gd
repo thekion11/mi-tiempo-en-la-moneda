@@ -268,7 +268,7 @@ func _mosaico(id: String, nombre: String, icono: String) -> Button:
 	h.add_theme_constant_override("separation", 14)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(h)
-	var ic := Icono.crear(icono, Tema.ORO, 26.0)
+	var ic := Icono.crear(icono, Tema.ORO, 24.0)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(ic)
 	var v := FilasUI.col(2)
