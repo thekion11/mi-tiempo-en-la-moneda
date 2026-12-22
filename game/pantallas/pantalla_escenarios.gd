@@ -197,9 +197,9 @@ func _tarjeta(e: Dictionary) -> Control:
 	return panel
 
 
-func elegir_inicio(e: Dictionary) -> void:
-	## «Jugar»: el jugador elige si parte en la campaña o en el gobierno (HojaInicio); la copia elegida sigue como siempre.
-	HojaInicio.abrir(self, e, func(c: Dictionary) -> void: jugar.emit(c))
+func elegir_inicio(e: Dictionary, modos: Dictionary = {}) -> void:
+	## «Jugar»: el jugador elige si parte en la campaña o en el gobierno (HojaInicio) o, en una época, un modo (EpocaModos); la copia elegida sigue como siempre.
+	HojaInicio.abrir(self, e, func(c: Dictionary) -> void: jugar.emit(c), modos)
 
 
 func _borrar(id: String) -> void:

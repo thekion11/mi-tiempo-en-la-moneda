@@ -13,10 +13,13 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa, errores as errores_modos  # noqa: E402  (jugador, rival e historia_siguiente)
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
-        "eventos", "quitar_eventos_reales", "quitar_eventos", "calendario"}
+        "eventos", "quitar_eventos_reales", "quitar_eventos", "calendario", "jugador", "rival", "historia_siguiente"}  # los tres últimos: validar_escenarios_modos.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -137,16 +140,6 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
                 if t:
                     err.append(f"{quien}: el texto de una opción {t}")
                 _efectos(op.get("efectos"), quien, reglas, leyes, juego, err)
-
-
-def dias_etapa(leyes: dict, etapa) -> int:
-    """Tope de «dia_objetivo» por etapa (EscenarioEventos.dias_etapa): previa, campaña con segunda vuelta, gobierno u oposición (el mandato)."""
-    h = leyes["hemiciclo"]
-    if etapa == "previa":
-        return leyes.get("etapa_previa", {}).get("semanas", 0) * h["dias_por_turno"]
-    if etapa == "campana":
-        return (h["semanas_campana"] + h.get("semanas_balotaje", 0)) * h["dias_por_turno"]
-    return h["duracion_mandato_dias"]
 
 
 def _num(v) -> bool:
@@ -350,6 +343,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         if suma > total:
             err.append(f"«{clave}» suma {suma} y el máximo es {total}")
     _inicio(e, final, ministros, hc, err, coalicion)
+    errores_modos(e, final, reglas, _texto, err)
     ids_min = {m["id"] for m in ministros}
     for mid, c in e.get("ministros", {}).items():
         if mid not in ids_min or not isinstance(c, dict):
@@ -437,11 +431,12 @@ def main() -> int:
         for x in err:
             print(f"ERROR {f.name}: {x}")
         fallos += len(err)
-    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego):
+    base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
+    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, (reglas, coalicion, ministros, regiones, hc, leyes, juego)):
         print("ERROR", x)
         fallos += 1
     if not fallos:
-        print(f"OK: {len(archivos)} escenarios válidos (y las pruebas negativas de los eventos)")
+        print(f"OK: {len(archivos)} escenarios válidos (y las pruebas negativas de los eventos y de los modos)")
     return 1 if fallos else 0
 
 

@@ -21,7 +21,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var v := FilasUI.col(8)
 	mc.add_child(v)
 	v.add_child(Tema.etiqueta("Tu personaje", 22, Tema.TEXTO, true))
-	v.add_child(FilasUI.nota("Personaje ficticio. Cifras ilustrativas."))
+	v.add_child(FilasUI.nota("Personaje histórico: lo que hagas es ficción. Cifras ilustrativas." if EscenarioModos.nombre_jugador(motor.estado.partido) != "" else "Personaje ficticio. Cifras ilustrativas."))  # §FD, «Jugar como»
 	var col := FilasUI.col(8)
 	v.add_child(FilasUI.scroll(col))
 	_contenido(col, motor, avisar, func() -> void:
@@ -85,12 +85,16 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	var pj := mp.personaje()
 	var yo := FilasUI.col(2)
 	yo.add_child(Tema.etiqueta("Nombre", 11, Tema.TEXTO_SUAVE))
-	var nom := Tema.etiqueta(String(pj.get("nombre", "")) if String(pj.get("nombre", "")) != "" else Idioma.t("Tú"), 16, Tema.TEXTO, true)
+	var nombre := EscenarioModos.nombre_jugador(motor.estado.partido)  # §FD, «Jugar como»: el nombre del gobernante de la época
+	if nombre == "":
+		nombre = String(pj.get("nombre", ""))
+	var nom := Tema.etiqueta(nombre if nombre != "" else Idioma.t("Tú"), 16, Tema.TEXTO, true)
+	nom.name = "NombreJugador"
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	yo.add_child(nom)
 	var gob := motor.estado.etapa == "gobierno"
 	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", String(pj.get("nombre", "")), "presidente" if gob else "", 3, "busto"))))
+	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", nombre, "presidente" if gob else "", 3, "busto"))))
 	var bio: Array = []
 	for et in PasoPersonaje.ETAPAS:
 		var o: Dictionary = cfg["etapas"][et[0]].get(String(pj.get("etapas", {}).get(et[0], "")), {})

@@ -26,8 +26,43 @@ static func con_inicio(esc: Dictionary, inicio: String) -> Dictionary:
 	return c
 
 
-static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable) -> Control:
-	## Hoja sobre `padre`; al elegir llama a `al_elegir` con la copia del escenario (con_inicio) y se cierra. Atrás o «Cancelar» la cierran.
+static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dictionary, al_elegir: Callable) -> void:
+	## Modos de la época (§FD; dueño: «asi puedes ganarle al presidente real de la epoca y cambiar la historia o poder usar personajes reales
+	## muertos»): «Jugar como» el gobernante (desde el gobierno, en su partido) y «Enfrentar al presidente real» (desde la campaña, solo con
+	## la fecha de la elección real). `modos` es EpocaModos.info; cada botón juega la copia de EpocaModos.con_modo.
+	var jc: Dictionary = modos.get(EpocaModos.JUGAR_COMO, {})
+	var en: Dictionary = modos.get(EpocaModos.ENFRENTAR, {})
+	if jc.is_empty() and en.is_empty():
+		return
+	c.add_child(Tema.etiqueta("Modos de la época", 13, Tema.ORO, true))
+	var filas: Array = []
+	if not jc.is_empty():
+		var nom := String(jc.get("nombre", ""))
+		filas.append([EpocaModos.JUGAR_COMO, Idioma.t("Jugar como %s") % nom if nom != "" else Idioma.t("Jugar como el gobernante de la época"),
+			(Idioma.t("Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia.") if nom != ""
+			else Idioma.t("Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años.")) % Idioma.t(String(jc.get("partido_nombre", "")))])
+	if not en.is_empty():
+		filas.append([EpocaModos.ENFRENTAR, Idioma.t("Enfrentar al presidente real"),
+			Idioma.t("Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia.") % [Idioma.t(String(en.get("nombre", ""))), Idioma.t(String(en.get("partido_nombre", "")))]])
+	for f in filas:
+		var b := Tema.boton_secundario(String(f[1]), Tema.ORO, 52)
+		b.name = "Modo_" + String(f[0])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.x = 0.0
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(func() -> void:
+			capa.queue_free()
+			al_elegir.call(EpocaModos.con_modo(esc, String(f[0]), modos)))
+		c.add_child(b)
+		var d := Tema.etiqueta(String(f[2]), 11, Tema.TEXTO_SUAVE)
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		c.add_child(d)
+	c.add_child(Tema.etiqueta("Juego libre", 13, Tema.ORO, true))
+
+
+static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: Dictionary = {}) -> Control:
+	## Hoja sobre `padre`; al elegir llama a `al_elegir` con la copia del escenario (con_inicio, o con el modo de la época: _modos) y se
+	## cierra. Atrás o «Cancelar» la cierran. `modos` (EpocaModos.info) solo lo pasan los gobiernos de la pestaña «Épocas».
 	var capa := ColorRect.new()
 	capa.name = "HojaInicio"
 	capa.color = Tema.OCEANO  # opaca: con 0,97 la lista de abajo se veía como un fantasma detrás de los textos
@@ -50,6 +85,7 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable) -> Contr
 	sc.add_child(c)
 	c.add_child(Tema.etiqueta("¿Desde dónde quieres jugar?", 20, Tema.TEXTO, true))
 	c.add_child(Tema.etiqueta(Idioma.t(str(esc.get("titulo", ""))), 14, Tema.ORO, true))
+	_modos(c, capa, esc, modos, al_elegir)
 	var sug := sugerido(esc)
 	var primero: Button = null
 	for op in OPCIONES:

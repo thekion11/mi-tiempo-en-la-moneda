@@ -12124,3 +12124,110 @@ msgstr "Play with other parties, another Congress or another cabinet, or live a 
 
 msgid "Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta."
 msgstr "This government could not be built as a scenario. Try «Edit a copy» to see what is missing."
+
+# modos de época (EscenarioModos, EpocaModos, HojaInicio, SeccionHistoria)
+
+msgid "«%s» debe ser un objeto."
+msgstr "«%s» must be an object."
+
+msgid "«%s»: campo desconocido «%s»."
+msgstr "«%s»: unknown field «%s»."
+
+msgid "«%s.partido» debe ser un partido del escenario."
+msgstr "«%s.partido» must be a party of the scenario."
+
+msgid "«%s.nombre» %s."
+msgstr "The field «%s.nombre» %s."
+
+msgid "«rival.estilo» %s."
+msgstr "The field «rival.estilo» %s."
+
+msgid "«historia_siguiente» %s."
+msgstr "The field «historia_siguiente» %s."
+
+msgid "Modos de la época"
+msgstr "Era modes"
+
+msgid "Jugar como %s"
+msgstr "Play as %s"
+
+msgid "Jugar como el gobernante de la época"
+msgstr "Play as the ruler of the era"
+
+msgid "Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia."
+msgstr "You start in the first week of their government, in their party (%s). Their decisions are now yours: you can change history."
+
+msgid "Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años."
+msgstr "You start in the first week of that government, in its party (%s), under your own name: the game only names people who died at least 5 years ago."
+
+msgid "Enfrentar al presidente real"
+msgstr "Face the real president"
+
+msgid "Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia."
+msgstr "You start in the campaign and your rival is %s (%s). If you win the election, you change history."
+
+msgid "Juego libre"
+msgstr "Free play"
+
+msgid "Juegas como %s"
+msgstr "You play as %s"
+
+msgid "Juegas como el gobernante de la época"
+msgstr "You play as the ruler of the era"
+
+msgid "Gobernaste como %s."
+msgstr "You governed as %s."
+
+msgid "Le ganaste la elección a %s."
+msgstr "You beat %s in the election."
+
+msgid "%s ganó la elección, como en la historia real."
+msgstr "%s won the election, as in real history."
+
+msgid "Terminaste el mandato con %s %% de aprobación."
+msgstr "You finished the term with %s %% approval."
+
+msgid "Tu gobierno cayó en la semana %d."
+msgstr "Your government fell in week %d."
+
+msgid "No llegaste a La Moneda: tu voto fue %s %%."
+msgstr "You did not reach La Moneda: your vote was %s %%."
+
+msgid "Cambiar la historia"
+msgstr "Changing history"
+
+msgid "Tu partida"
+msgstr "Your game"
+
+msgid "La historia real"
+msgstr "Real history"
+
+msgid "- Juegas como: %s, en %s"
+msgstr "- You play as: %s, in %s"
+
+msgid "el gobernante de la época"
+msgstr "the ruler of the era"
+
+msgid "- Rival: %s (%s)"
+msgstr "- Rival: %s (%s)"
+
+msgid "- Rival: %s"
+msgstr "- Rival: %s"
+
+msgid "- Historia real después: %s"
+msgstr "- Real history afterwards: %s"
+
+msgid "Cambiaste la historia"
+msgstr "You changed history"
+
+msgid "Gana la elección contra el presidente real de la época."
+msgstr "Win the election against the real president of the era."
+
+msgid "Mejor que el original"
+msgstr "Better than the original"
+
+msgid "Termina un mandato jugando como el gobernante de la época con la aprobación que pide ganar en primera vuelta."
+msgstr "Finish a term playing as the ruler of the era with the approval needed to win in the first round."
+
+msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
+msgstr "Historical figure: what you do is fiction. Illustrative figures."
