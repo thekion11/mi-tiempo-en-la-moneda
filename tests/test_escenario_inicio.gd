@@ -173,13 +173,160 @@ func _como_antes(datos: Dictionary) -> void:
 	_check(_foto(s1) == _foto(s2) and s1.estado.etapa == "previa", "sin escenario, la partida de siempre")
 
 
+func _cuadros(n: int) -> void:
+	for i in range(n):
+		await process_frame
+
+
+func _interfaz() -> void:
+	## Por la interfaz: con el escenario elegido, la partida nueva salta «Arma tu partido» y abre el gabinete; continuar el guardado también.
+	Movimiento.forzado = 0
+	Tutorial.ruta = "user://preferencias_escenario_inicio.json"
+	Tutorial.marcar_visto()
+	var main: Node = (load("res://game/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await _cuadros(2)
+	FlujoEscenarios.elegir(_con(_muestra("chile_2025"), {"inicio": "gobierno"}), main.datos)
+	var part := _partido(main.datos, null, false)
+	main._iniciar_campana(part)
+	await _cuadros(2)
+	_check(main.motor != null and main.motor.estado.etapa == "gobierno", "la partida nueva de la interfaz empieza en el gobierno")
+	_check(main._pantalla is PantallaGabinete, "la primera pantalla es la del gabinete, no «Arma tu partido» (%s)" % str(main._pantalla))
+	main.mostrar_menu()
+	await _cuadros(2)
+	main.continuar_guardado()
+	await _cuadros(2)
+	_check(main._pantalla is PantallaGabinete, "al continuar el guardado sigue pendiente el gabinete")
+	for r in [main.RUTA_GUARDADO, main.RUTA_RESPALDO, main.RUTA_CACHE, main.RUTA_ULTIMA]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
+	FlujoEscenarios.elegir(null)
+	main.queue_free()
+	await _cuadros(2)
+
+
+func _boton(raiz: Node, nombre: String) -> Button:
+	var hs := raiz.find_children(nombre, "Button", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
+	return hs[0] if not hs.is_empty() else null
+
+
+func _editor(datos: Dictionary) -> void:
+	## EditorInicio (pestaña General): elegir el inicio y la bancada escribe en el escenario solo lo que cambia.
+	var ed := PantallaEditorEscenario.new()
+	ed.datos = datos
+	ed.escenario = _muestra("chile_2025")
+	root.add_child(ed)
+	await _cuadros(2)
+	var cambios := [0]
+	EditorInicio.construir(ed, ed.escenario, func() -> void: cambios[0] += 1)
+	await _cuadros(1)
+	_check(_boton(ed, "Inicio_campana") != null and _boton(ed, "Inicio_gobierno") != null, "el selector tiene las dos opciones")
+	_check(_boton(ed, "Inicio_gobierno").size.y >= 44.0, "las opciones miden al menos 44 px")
+	_boton(ed, "Inicio_gobierno").pressed.emit()
+	await _cuadros(1)
+	_check(String(ed.escenario.get("inicio", "")) == "gobierno" and cambios[0] == 1, "«Empieza en el gobierno» escribe inicio = gobierno")
+	_check(not ed.escenario.has("bancada_propia"), "sin tocar la bancada, la elige la elección")
+	var fila: Node = ed.find_children("Bancada_senadores", "HBoxContainer", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())[0]
+	_boton(fila, "Mas").pressed.emit()
+	await _cuadros(1)
+	_check(ed.escenario.get("bancada_propia", {}) == {"senadores": 1, "diputados": 0}, "+ fija la bancada (%s)" % str(ed.escenario.get("bancada_propia")))
+	_check(Escenario.errores(ed.escenario, datos).is_empty(), "el escenario editado valida (%s)" % str(Escenario.errores(ed.escenario, datos)))
+	for i in range(12):
+		fila = ed.find_children("Bancada_senadores", "HBoxContainer", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())[0]
+		_boton(fila, "Mas").pressed.emit()
+		await _cuadros(1)
+	_check(int(ed.escenario["bancada_propia"]["senadores"]) == int(EditorInicio.libres(ed, ed.escenario)["senadores"]) and Escenario.errores(ed.escenario, datos).is_empty(), "la bancada no pasa de lo que dejan libre los partidos")
+	_boton(ed, "BancadaEleccion").pressed.emit()
+	await _cuadros(1)
+	_check(not ed.escenario.has("bancada_propia"), "«Que la elija la elección» quita la bancada fija")
+	_boton(ed, "Mas").pressed.emit()
+	await _cuadros(1)
+	_boton(ed, "Inicio_campana").pressed.emit()
+	await _cuadros(1)
+	_check(not ed.escenario.has("inicio") and not ed.escenario.has("bancada_propia"), "«Empieza en campaña» deja el escenario como antes")
+	ed.queue_free()
+	await _cuadros(1)
+
+
+func _borrar(ruta: String) -> void:
+	if FileAccess.file_exists(ruta):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+
+
+func _logros(datos: Dictionary) -> void:
+	## Logros de escenario aparte: una partida con escenario no suma a la colección normal, a Steam ni al contador; suma a su propia lista.
+	Coleccion.prefijo = "user://prueba_inicio_col_"
+	LogrosEscenario.prefijo = "user://prueba_inicio_"
+	Estadisticas.ruta = "user://prueba_inicio_estadisticas.json"
+	for r in [Coleccion.ruta(), LogrosEscenario.ruta(), Estadisticas.ruta]:
+		_borrar(r)
+	var desbloqueados: Array = []
+	Coleccion.al_desbloquear = func(tipo: String, id: String) -> void: desbloqueados.append(tipo + ":" + id)
+	_check(LogrosEscenario.catalogo().size() >= 4 and LogrosEscenario.catalogo().size() <= 6, "entre 4 y 6 logros de escenario")
+	var epoca := _con(_muestra("chile_2025"), {"id": "ep_prueba_inicio", "inicio": "gobierno"})
+	var m := Partida.crear(datos, 21, _partido(datos, epoca))
+	Estadisticas.partida_empezada(m.estado.partido)
+	_check(int(Estadisticas.cargar()["partidas_empezadas"]) == 0, "una partida con escenario no cuenta en las estadísticas")
+	_check(LogrosEscenario.revisar(m) == ["esc_epoca"], "jugar un escenario de época da su logro (y nada más al empezar)")
+	_check(LogrosEscenario.revisar(m).is_empty(), "revisar otra vez no repite")
+	m.elegir_gabinete(m.estado.gabinete.duplicate())
+	m.mandato.finalizar("fin_mandato")
+	var n := Coleccion.registrar_partida(m)
+	_check((n["escenario"] as Array).has("esc_mandato") and (n["escenario"] as Array).has("esc_directo"), "terminar el mandato de un escenario que empezó en el gobierno (%s)" % str(n["escenario"]))
+	_check(not bool(n["periodo_nuevo"]) and (n["finales"] as Array).is_empty() and (n["logros"] as Array).is_empty(), "la pantalla de fin no suma a la colección normal")
+	var col := Coleccion.cargar()
+	_check((col["finales"] as Dictionary).is_empty() and (col["logros"] as Dictionary).is_empty() and int(col["progreso"]["partidas"]) == 0, "la colección normal sigue vacía")
+	_check(desbloqueados.is_empty(), "nada llega a Steam (Coleccion.al_desbloquear)")
+	Estadisticas.al_terminar(m, n)
+	_check(int(Estadisticas.cargar()["partidas_terminadas"]) == 0, "el contador anónimo no cuenta el fin de un escenario")
+	_check(Coleccion.texto_nuevos(n, "").begins_with("Nuevo"), "el fin muestra los logros de escenario nuevos")
+	var camp := Partida.crear(datos, 22, _partido(datos, _muestra("chile_2025"), false))
+	camp.estado.registrar_accion("eleccion_presidencial", {"electo": true})
+	_check(LogrosEscenario.revisar(camp).has("esc_electo"), "ganar la elección en un escenario da su logro")
+	var sin := Partida.crear(datos, 23, _partido(datos, null, false))
+	sin.estado.registrar_accion("eleccion_presidencial", {"electo": true})
+	_check(LogrosEscenario.revisar(sin).is_empty(), "sin escenario no hay logros de escenario")
+	sin.mandato.finalizar("fin_mandato")
+	_check(bool(Coleccion.registrar_partida(sin)["periodo_nuevo"]), "sin escenario la colección cuenta como siempre")
+	var filas := LogrosEscenario.filas()
+	_check(filas.size() == LogrosEscenario.catalogo().size() and bool(filas[0]["logrado"]), "las filas de la colección van con los alcanzados primero")
+	Coleccion.al_desbloquear = Callable()
+	for r in [Coleccion.ruta(), LogrosEscenario.ruta(), Estadisticas.ruta]:
+		_borrar(r)
+	Coleccion.prefijo = "user://"
+	LogrosEscenario.prefijo = "user://"
+	Estadisticas.ruta = Estadisticas.RUTA
+
+
+func _galeria(datos: Dictionary) -> void:
+	LogrosEscenario.prefijo = "user://prueba_inicio_gal_"
+	var f := FileAccess.open(LogrosEscenario.ruta(), FileAccess.WRITE)
+	f.store_string(JSON.stringify({"logros": {"esc_epoca": "2026-12-22"}}))
+	f.close()
+	var g := GaleriaFinales.crear(datos["leyes"])
+	root.add_child(g)
+	await _cuadros(2)
+	_check(not g.find_children("Ficha_esc_epoca", "", true, false).is_empty(), "la colección muestra los logros de escenario en su sección")
+	g.queue_free()
+	_borrar(LogrosEscenario.ruta())
+	LogrosEscenario.prefijo = "user://"
+	await _cuadros(1)
+
+
 func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	_errores(datos)
 	_gobierno(datos)
 	_bancada(datos)
 	_gabinete(datos)
 	_como_antes(datos)
+	_logros(datos)
+	await _galeria(datos)
+	await _editor(datos)
+	await _interfaz()
 	if fallos > 0:
 		print("test_escenario_inicio: %d fallos" % fallos)
 		quit(1)
