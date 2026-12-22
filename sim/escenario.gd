@@ -1,7 +1,7 @@
 class_name Escenario
 extends RefCounted
 ## Escenarios del editor (docs/ESCENARIOS.md, docs/DECISIONES.md §FD, 22-dic-2026): un archivo JSON que solo trae lo que cambia sobre los
-## datos del juego (partidos de la coalición y ministros). Se aplica una vez, antes de armar el motor, sobre una COPIA de los catálogos:
+## datos del juego (partidos de la coalición, ministros y eventos propios, sim/escenario_eventos.gd). Se aplica una vez, antes de armar el motor, sobre una COPIA de los catálogos:
 ## `datos` nunca se toca, así que la huella de los datos no cambia y otra partida sin escenario sigue igual. El escenario completo viaja
 ## dentro del guardado (partido.escenario) y se vuelve a aplicar al reproducir o al restaurar una instantánea. Sin azar.
 ## Dos niveles de revisión: `errores(esc, datos)` aplica además la política del formato (data/escenarios/reglas.json: largos, textos,
@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido"]  # los tres últimos: InicioEscenario
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales"]  # inicio, bancada y gabinete: InicioEscenario; los dos últimos: EscenarioEventos
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -98,7 +98,7 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
-	if not InicioEscenario.forma_valida(e):
+	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -134,6 +134,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 	_errores_partidos(e.get("partidos", {}), datos, r, out, politica)
 	if out.is_empty():
 		_errores_finales(e, datos, r, out, politica)
+	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario (épocas, bloque 2)
 	return out
 
 
@@ -339,7 +340,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 
 
 static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
-	## Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros y voces regionales copiados y cambiados.
+	## Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales y eventos copiados y cambiados.
 	## Sin escenario, o con uno que no pasa la seguridad de `errores`, devuelve `datos` tal cual (la partida no cambia y no se cae).
 	if not hay(esc):
 		return datos
@@ -349,6 +350,8 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	var e: Dictionary = esc
 	var d := datos.duplicate()
 	d["coalicion"] = _catalogo(datos, e)
+	if EscenarioEventos.hay(e):
+		d["eventos"] = EscenarioEventos.catalogo(datos, e)  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
 	var quitados := {}
 	for q in (e.get("partidos", {}) as Dictionary).get("quitar", []):
 		quitados[String(q)] = true

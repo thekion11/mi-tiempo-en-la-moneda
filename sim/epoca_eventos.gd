@@ -1,0 +1,81 @@
+class_name EpocaEventos
+extends RefCounted
+## Motor de épocas, bloque 2 (docs/EPOCAS.md, §FD): los hechos de un gobierno (data/epocas/<época>.json › gobiernos[].eventos) como
+## eventos programados del escenario (sim/escenario_eventos.gd), para vivir ese gobierno desde La Moneda. Sin azar ni reloj.
+## - Día: el mandato del juego empieza el día 1 (MotorMandato.asumir_gobierno). El día de un hecho es 1 + los días entre `desde` del
+##   gobierno y su fecha. Fechas parciales: el medio del mes o del año (indice.json › escenario.eventos); un rango «1896/1901», el medio
+##   de los dos; sin fecha, el medio del gobierno. Un gobierno más largo que el mandato del juego (hemiciclo.duracion_mandato_dias; los
+##   de 5, 6 u 8 años) se comprime en proporción, así sus hechos conservan el orden y el espaciado en vez de amontonarse en la última
+##   semana. Lo de antes del inicio cae el día 1 y nada pasa del último día.
+## - Opciones tal cual y `historia` = lo que pasó, que se muestra después de decidir. `meta.fecha_real` = la fecha de la fuente (o el
+##   período del gobierno si no la tiene): como los eventos reales del juego, ocurren solo en el primer periodo y salen en la línea de
+##   tiempo de la pantalla final, con su fuente.
+## - Hechos sensibles (`sensible`: 17, derechos humanos y violencia política de 1973 a hoy): sin opciones ni efectos. Son un aviso de
+##   memoria con lo que pasó, nunca una decisión que dé o quite puntos (decisión pendiente del dueño: docs/EPOCAS.md).
+
+
+static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array:
+	## Eventos del escenario para el gobierno `g` de `epoca`, en el formato de EscenarioEventos. `cfg` = indice.json › escenario.
+	var ce: Dictionary = cfg.get("eventos", {})
+	var fuentes := {}
+	for f in epoca.get("fuentes", []):
+		fuentes[String(f.get("id", ""))] = f
+	var d0 := _dias(String(g["desde"]), ce)
+	var dur_gob := maxi(_dias(String(g["hasta"]), ce) - d0, 1)
+	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var periodo := String(g["desde"]).left(4) + ("" if String(g["desde"]).left(4) == String(g["hasta"]).left(4) else "/" + String(g["hasta"]).left(4))
+	var usados := {}
+	var out: Array = []
+	for ev in g.get("eventos", []):
+		var fecha: Variant = ev.get("fecha")
+		var con_fecha: bool = fecha is String and Escenario._calza(EscenarioEventos.PATRON_FECHA, String(fecha))
+		var off := (_dias(String(fecha), ce) if con_fecha else d0 + dur_gob / 2) - d0
+		if dur_gob >= dur:
+			off = off * (dur - 1) / dur_gob
+		var e := {"id": _id(Escenario._s(ev.get("id")), usados), "tipo": "programado", "etapa": String(ce.get("etapa", "")), "dia_objetivo": clampi(off + 1, 1, dur),
+			"titulo": Epoca._texto(Escenario._s(ev.get("titulo")), int(r.get("max_titulo_evento", 0)), r),
+			"descripcion": Epoca._texto(Escenario._s(ev.get("descripcion")), int(r.get("max_texto_evento", 0)), r),
+			"familia": Escenario._s(ev.get("categoria")), "efectos_base": [], "meta": {"fecha_real": String(fecha) if con_fecha else periodo}}
+		var f: Dictionary = fuentes.get(Escenario._s(ev.get("fuente")), {})
+		if not f.is_empty():
+			e["fuente"] = Epoca._texto(String(ce.get("fuente", "")).format({"institucion": Escenario._s(f.get("institucion")), "titulo": Escenario._s(f.get("titulo"))}), int(r.get("max_fuente_evento", 0)), r)
+		var historia := Epoca._texto(Escenario._s(ev.get("lo_que_paso")), int(r.get("max_texto_evento", 0)), r)
+		if historia != "":
+			e["historia"] = historia
+		if not bool(ev.get("sensible", false)):  # los sensibles quedan como aviso de memoria, sin opciones ni efectos
+			var ops: Array = []
+			for op in ev.get("opciones", []):
+				var efs: Array = []
+				for ef in op.get("efectos", []):
+					efs.append({"ind": String(ef["ind"]), "delta": ef["delta"]})
+				ops.append({"texto": Epoca._texto(Escenario._s(op.get("texto")), int(r.get("max_opcion_evento", 0)), r), "efectos": efs})
+			if not ops.is_empty():
+				e["opciones"] = ops
+		out.append(e)
+	return out
+
+
+static func _dias(f: String, ce: Dictionary) -> int:
+	## Días desde 1970 de una fecha AAAA-MM-DD, AAAA-MM (medio del mes), AAAA (medio del año) o AAAA/AAAA (medio de los dos).
+	if f.contains("/"):
+		return (_dias(f.get_slice("/", 0), ce) + _dias(f.get_slice("/", 1), ce)) / 2
+	var p := f.split("-")
+	if p.size() >= 3:
+		return DesafioSemanal.dias_civiles(int(p[0]), int(p[1]), int(p[2]))
+	if p.size() == 2:
+		return DesafioSemanal.dias_civiles(int(p[0]), int(p[1]), int(ce.get("dia_mitad_mes", 1)))
+	return DesafioSemanal.dias_civiles(int(p[0]), int(ce.get("mes_mitad_anio", 1)), int(ce.get("dia_mitad_anio", 1)))
+
+
+static func _id(bruto: String, usados: Dictionary) -> String:
+	## «esc_» + el id del hecho en minúsculas, números y «_», sin repetir dentro del gobierno.
+	var limpio := ""
+	for c in bruto.to_lower():
+		limpio += c if (c >= "a" and c <= "z") or (c >= "0" and c <= "9") else "_"
+	var id := EscenarioEventos.PREFIJO + limpio
+	var k := 2
+	while usados.has(id):
+		id = EscenarioEventos.PREFIJO + limpio + "_" + str(k)
+		k += 1
+	usados[id] = true
+	return id

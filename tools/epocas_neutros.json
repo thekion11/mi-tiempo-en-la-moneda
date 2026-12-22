@@ -1,5 +1,5 @@
 {
- "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Lo lee tools/importar_epocas.py. «escenario»: textos y pesos con que sim/epoca.gd arma el escenario de cada gobierno (se copia a data/epocas/indice.json). «apellidos_sueltos»: apellidos de personas no utilizables (vivas o fallecidas hace menos de 5 años al 2026-12-22) que nombran a la persona aunque vayan solos; revisados uno por uno contra los textos (los que chocan con una persona utilizable, como Frei o Alessandri, no van: los cubren las formas completas). «textos»: reescrituras neutras hechas a mano de frases de la fuente que nombran a esas personas (se aplican solo si la frase de la fuente es idéntica). «ids»: ids de eventos que llevaban el apellido.",
+ "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Lo lee tools/importar_epocas.py. «escenario»: textos y pesos con que sim/epoca.gd arma el escenario de cada gobierno (se copia a data/epocas/indice.json); «escenario.inicio» y «escenario.eventos» (épocas, bloque 2): el escenario empieza en el gobierno y sus hechos son eventos programados (etapa, día del medio de un mes o de un año para las fechas parciales y texto de la fuente). «apellidos_sueltos»: apellidos de personas no utilizables (vivas o fallecidas hace menos de 5 años al 2026-12-22) que nombran a la persona aunque vayan solos; revisados uno por uno contra los textos (los que chocan con una persona utilizable, como Frei o Alessandri, no van: los cubren las formas completas). «textos»: reescrituras neutras hechas a mano de frases de la fuente que nombran a esas personas (se aplican solo si la frase de la fuente es idéntica). «ids»: ids de eventos que llevaban el apellido.",
  "escenario": {
   "alias_bloque": {
    "gobierno": "Gobierno",
@@ -11,7 +11,7 @@
   "sigla_generica": "B{n}",
   "autor": "Mis Años en La Moneda",
   "titulo": "{gobernante} ({periodo})",
-  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego. Pesos y escaños ilustrativos donde la fuente no da cifras.",
+  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego y los hechos del gobierno como eventos. Pesos, escaños y efectos ilustrativos donde la fuente no da cifras.",
   "generico": {
    "id": "independientes",
    "nombre": "Independientes y fuerzas sin bancada",
@@ -32,7 +32,15 @@
    "region_fuerte": "metropolitana"
   },
   "largo_id": 31,
-  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego. Cifras ilustrativas."
+  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego y los hechos del gobierno llegan como eventos. Cifras ilustrativas.",
+  "inicio": "gobierno",
+  "eventos": {
+   "etapa": "gobierno",
+   "dia_mitad_mes": 15,
+   "mes_mitad_anio": 7,
+   "dia_mitad_anio": 2,
+   "fuente": "{institucion}: {titulo}"
+  }
  },
  "apellidos_sueltos": {
   "Chadwick": {
