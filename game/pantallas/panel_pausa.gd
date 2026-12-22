@@ -56,7 +56,7 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	var glo := Tema.boton("Glosario", Tema.PANEL, Tema.TEXTO, 15, 50)  # §FB #80 y #256: términos y siglas del juego
 	glo.name = "PausaGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(raiz, motor.catalogo_leyes if motor != null else {}))
-	v.add_child(glo)
+	v.add_child(PantallaEnciclopedia.junto(glo, raiz))
 	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
 	pj.name = "PausaPersonaje"
 	pj.pressed.connect(func() -> void: al_personaje.call(raiz))

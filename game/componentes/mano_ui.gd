@@ -78,6 +78,8 @@ func _negar_si_sigue() -> void:
 func _notification(what: int) -> void:
 	## La app pierde el foco o pasa a segundo plano con el dedo puesto: se anula el gesto (no se abre la ficha más tarde)
 	## y se cierra la ficha si estaba abierta.
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_EXIT_TREE]:
+		EnciclopediaColeccion.volcar()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
 		_toque += 1
 		_activo = false
@@ -203,6 +205,7 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	_pos_prev = {}
 	var prom := ManoUI.promesas_pendientes(motor)
 	var cintas := PrimeraVez.cartas_nuevas(motor)  # #70: cinta «¡Nueva!» en las cartas que ves por primera vez
+	EnciclopediaColeccion.ver(motor)  # las cartas a la vista quedan descubiertas en la enciclopedia
 	var sugerida := SugerenciaCarta.sugerida(motor)  # #79: primera semana guiada, carta sugerida con contorno verde
 	var k := 0
 	var reparto := previas.is_empty()  # mano entera nueva: se reparte de izquierda a derecha
