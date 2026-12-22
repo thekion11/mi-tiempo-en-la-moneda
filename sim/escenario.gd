@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -112,7 +112,7 @@ static func forma_valida(esc: Variant) -> bool:
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
-			or not EscenarioCartas.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
+			or not EscenarioCartas.forma_valida(e) or not EscenarioCartasPropias.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
 			or not EscenarioEconomia.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
@@ -151,7 +151,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 		_errores_finales(e, datos, r, out, politica)
 	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario y eventos del juego que quita (épocas)
 	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
-	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita o conserva (épocas) y piso del mazo
+	EscenarioCartasPropias.errores(e, datos, r, out, politica)  # cartas propias y, con ellas, las del juego que quita o conserva y el piso del mazo
 	EscenarioCamaras.errores(e, datos, out)  # Congreso de la época: tamaño de las cámaras o sin Congreso
 	EscenarioEconomia.errores(e, datos, r, out, politica)  # economía de la época (indicadores iniciales, informe y contexto)
 	return out
@@ -380,7 +380,7 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	if EscenarioEventos.hay(e):
 		d["eventos"] = EscenarioEventos.catalogo(datos, e)  # eventos del escenario al final; sin ellos, el mismo catálogo (índice compartido)
 	if EscenarioCartas.hay(e):
-		var cc := EscenarioCartas.armar(datos, e)  # copia de la lista de cartas sin las quitadas, con sus propios índices
+		var cc := EscenarioCartas.armar(datos, e)  # copia de la lista de cartas sin las quitadas y con las propias, con sus propios índices
 		d["cartas"] = cc[0]
 		d["indices_cartas"] = cc[1]
 	if EscenarioCalendario.hay(e):
