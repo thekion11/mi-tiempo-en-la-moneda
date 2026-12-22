@@ -1,0 +1,3586 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "independencia",
+ "titulo": "Independencia (Patria Vieja, Reconquista y Patria Nueva)",
+ "periodo": {
+  "desde": "1810-09-18",
+  "hasta": "1823-01-28"
+ },
+ "resumen": "La captura de Fernando VII abrió un vacío de poder que la élite criolla llenó con juntas y un Congreso. Las disputas entre moderados, exaltados y los hermanos Carrera debilitaron a los patriotas, que fueron derrotados en Rancagua (1814). Tras tres años de restauración realista, el Ejército de los Andes ganó en Chacabuco y O'Higgins gobernó como Director Supremo hasta su abdicación en 1823.",
+ "regimen": {
+  "tipo": "junta / directorio / restauracion_colonial",
+  "constitucion": "Reglamentos de 1811 y 1812; Constituciones de 1818 y 1822",
+  "legislativo": "Primer Congreso Nacional (1811); Senados designados bajo O'Higgins",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "trigo",
+   "cobre",
+   "plata"
+  ],
+  "moneda": "peso de plata",
+  "inflacion": null,
+  "crisis": [
+   "Guerra de independencia 1813-1818",
+   "Gasto de la escuadra y la Expedición Libertadora",
+   "Empréstito de Londres de 1822 sin servicio a tiempo"
+  ]
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_primera_junta_1810",
+   "desde": "1810-09-18",
+   "hasta": "1811-11-15",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Mateo de Toro y Zambrano",
+    "cargo": "Presidente de la Primera Junta Nacional de Gobierno",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "moderados_1810",
+     "nombre": "Moderados del Cabildo y el Congreso",
+     "sigla": "MOD",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Fernando Márquez de la Plata"
+    },
+    {
+     "id": "exaltados_1810",
+     "nombre": "Exaltados o radicales (Rozas, Infante)",
+     "sigla": "EXAL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "descentralizacion",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Juan Martínez de Rozas"
+    },
+    {
+     "id": "realistas_1810",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "carrerinos_1810",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Antonio Martínez de Aldunate",
+     "rol": "Obispo de Santiago, vicepresidente de la Junta"
+    },
+    {
+     "nombre": "Juan Martínez de Rozas",
+     "rol": "Segundo vocal; presidente interino de la Junta (feb-abr 1811)"
+    },
+    {
+     "nombre": "Fernando Márquez de la Plata",
+     "rol": "Primer vocal; presidió la Junta Provisional (mayo 1811)"
+    },
+    {
+     "nombre": "Ignacio de la Carrera",
+     "rol": "Tercer vocal; padre de los hermanos Carrera"
+    },
+    {
+     "nombre": "José Miguel Infante",
+     "rol": "Procurador del Cabildo de Santiago (1810)"
+    },
+    {
+     "nombre": "Camilo Henríquez",
+     "rol": "Sacerdote; pronunció el sermón inaugural del Congreso"
+    },
+    {
+     "nombre": "Tomás de Figueroa",
+     "rol": "Oficial español que encabezó el motín de 1811"
+    },
+    {
+     "nombre": "Juan Antonio Ovalle",
+     "rol": "Diputado por Santiago, presidente del Congreso"
+    },
+    {
+     "nombre": "Bernardo O'Higgins",
+     "rol": "Diputado por Los Ángeles"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1810_cabildo_abierto",
+     "fecha": "1810-09-18",
+     "titulo": "Cabildo abierto",
+     "descripcion": "Unos 400 vecinos se reúnen para decidir cómo gobernar mientras el rey está cautivo.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Formar una Junta que jure fidelidad a Fernando VII",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Declarar autonomía total",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se formó la Primera Junta, que juró fidelidad a Fernando VII.",
+     "fuente": "bcn_1810",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1810_convocar_congreso",
+     "fecha": "1810-12-15",
+     "titulo": "Convocar un Congreso",
+     "descripcion": "La Junta puede llamar a elegir diputados en los partidos del territorio.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Convocar elecciones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar sin Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Aprobó un reglamento electoral y convocó a elegir diputados.",
+     "fuente": "bcn_1810",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_libre_comercio",
+     "fecha": "1811-02-21",
+     "titulo": "Libertad de comercio",
+     "descripcion": "Abrir los puertos a potencias amigas y neutrales terminaría con el monopolio español.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Decretar la apertura",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el comercio solo con España",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se decretó la libertad de comercio.",
+     "fuente": "bcn_1810",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_muerte_toro",
+     "fecha": "1811-02-26",
+     "titulo": "Muerte de Toro y Zambrano",
+     "descripcion": "Muere el presidente de la Junta y hay que decidir quién la conduce.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Dejar el mando a Martínez de Rozas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Elegir un moderado santiaguino",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Martínez de Rozas presidió la Junta de forma interina.",
+     "fuente": "wiki_rozas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_motin_figueroa",
+     "fecha": "1811-04-01",
+     "titulo": "Motín de Figueroa",
+     "descripcion": "Tropas leales a España se sublevan con apoyo de la Real Audiencia.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Sofocar el motín y disolver la Audiencia",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con los amotinados",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El motín fue sofocado, Figueroa fue ejecutado y la Audiencia disuelta.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_fondos_regencia",
+     "fecha": "1811-08-06",
+     "titulo": "Fondos para la Regencia",
+     "descripcion": "Un capitán inglés pide dinero para la guerra española contra Napoleón.",
+     "categoria": "hacienda",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negarse alegando falta de fondos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Enviar el dinero",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso se negó.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_golpe_septiembre",
+     "fecha": "1811-09-04",
+     "titulo": "Golpe de los Carrera",
+     "descripcion": "José Miguel Carrera y sus hermanos irrumpen para forzar un Congreso más radical.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Ceder y reorganizar el Congreso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con milicias moderadas",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso fue reorganizado con mayoría más radical.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_libertad_vientres",
+     "fecha": "1811-10-11",
+     "titulo": "Libertad de vientres",
+     "descripcion": "Se propone que los hijos de esclavos nazcan libres y se prohíba traer nuevos esclavos.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso la aprobó.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_cementerios",
+     "fecha": "1811-10-18",
+     "titulo": "Ley de cementerios",
+     "descripcion": "O'Higgins propone crear cementerios fuera de las iglesias; el clero se opone.",
+     "categoria": "salud",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Retirar el proyecto",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó pese a la oposición del clero.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Mateo de Toro y Zambrano",
+     "real": true,
+     "estilo": "Anciano aristócrata conciliador: busca autonomía sin romper con el rey y cede ante el Cabildo."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Carrera",
+     "nota": "Militar joven y audaz que tomó el poder por la fuerza en 1811. Jugable para radicalizar antes la revolución."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1811": -9.24
+    },
+    "hechos": [
+     "21-02-1811: libertad de comercio con potencias amigas y neutrales.",
+     "06-08-1811: el Congreso niega fondos a la Regencia española."
+    ]
+   },
+   "fuentes": [
+    "bcn_1810",
+    "bcn_1811_1823",
+    "mc_primera_junta",
+    "mc_patria_vieja",
+    "wiki_toro",
+    "wiki_rozas"
+   ]
+  },
+  {
+   "id": "gob_carrera_1811",
+   "desde": "1811-11-15",
+   "hasta": "1813-04-13",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "José Miguel Carrera Verdugo",
+    "cargo": "Presidente de la Junta y jefe militar",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "carrerinos_1811",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    },
+    {
+     "id": "exaltados_1811",
+     "nombre": "Exaltados o radicales (Rozas, Infante)",
+     "sigla": "EXAL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "descentralizacion",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Juan Martínez de Rozas"
+    },
+    {
+     "id": "moderados_1811",
+     "nombre": "Moderados del Cabildo y el Congreso",
+     "sigla": "MOD",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "realistas_1811",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "José Fernando de Abascal (virrey del Perú)"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Gaspar Marín",
+     "rol": "Integrante del triunvirato de noviembre de 1811"
+    },
+    {
+     "nombre": "Bernardo O'Higgins",
+     "rol": "Integrante del triunvirato de noviembre de 1811"
+    },
+    {
+     "nombre": "Juan José Carrera",
+     "rol": "Hermano de José Miguel, jefe militar"
+    },
+    {
+     "nombre": "Luis Carrera",
+     "rol": "Hermano de José Miguel, jefe militar"
+    },
+    {
+     "nombre": "Camilo Henríquez",
+     "rol": "Director de La Aurora de Chile"
+    },
+    {
+     "nombre": "José Santiago Rodríguez Zorrilla",
+     "rol": "Obispo electo, relegado por no jurar el Reglamento"
+    },
+    {
+     "nombre": "Antonio Pareja",
+     "rol": "Brigadier enviado por el virrey Abascal; murió en Chillán"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1811_triunvirato",
+     "fecha": "1811-11-15",
+     "titulo": "Segundo golpe y triunvirato",
+     "descripcion": "Carrera forma una junta con Gaspar Marín y O'Higgins.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Compartir el poder con el triunvirato",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Concentrar el mando",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se formó el triunvirato, pero Carrera concentró el poder.",
+     "fuente": "mc_carrera",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1811_disolver_congreso",
+     "fecha": "1811-12",
+     "precision_fecha": "año o mes",
+     "titulo": "Disolver el Congreso",
+     "descripcion": "El Congreso resiste las decisiones de la Junta.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Disolverlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Convivir con él",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Carrera disolvió el Congreso.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1812_concepcion",
+     "fecha": "1812-07",
+     "precision_fecha": "año o mes",
+     "titulo": "Conflicto con la Junta de Concepción",
+     "descripcion": "Concepción, bajo influencia de Martínez de Rozas, desafía a Santiago.",
+     "categoria": "descentralizacion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Disolver la junta penquista y exiliar a Rozas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Pactar una autonomía provincial",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La junta de Concepción fue disuelta y Rozas exiliado a Mendoza (oct. 1812).",
+     "fuente": "wiki_rozas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1812_aurora",
+     "fecha": "1812-02-13",
+     "titulo": "La Aurora de Chile",
+     "descripcion": "La nueva imprenta permite publicar el primer periódico del país.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Periódico con libertad de opinión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Periódico oficial controlado",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Apareció La Aurora de Chile, dirigida por Camilo Henríquez.",
+     "fuente": "bcn_henriquez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1812_reglamento",
+     "fecha": "1812-10-26",
+     "titulo": "Reglamento Constitucional Provisorio",
+     "descripcion": "Un texto que declara que ninguna orden de fuera de Chile obliga, sin romper formalmente con el rey.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgarlo y exigir juramento",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo para no alarmar a Lima",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Entró en vigencia el 26-10-1812; el obispo electo que no lo juró fue relegado.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1812_simbolos",
+     "fecha": "1812",
+     "precision_fecha": "año o mes",
+     "titulo": "Bandera y escarapela",
+     "descripcion": "Carrera quiere símbolos patrios propios.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Adoptar bandera nacional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener los símbolos del rey",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se adoptó la bandera de la Patria Vieja.",
+     "fuente": "mc_carrera",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1813_pareja",
+     "fecha": "1813",
+     "precision_fecha": "año o mes",
+     "titulo": "Desembarco de Pareja",
+     "descripcion": "El virrey Abascal envía una expedición que entra por Chiloé y marcha sobre Concepción.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Carrera asume el mando del ejército",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Nombrar a otro general y quedarse en Santiago",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Carrera partió al frente del ejército y una junta quedó a cargo del gobierno.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Miguel Carrera",
+     "real": true,
+     "estilo": "Caudillo carismático y personalista: gobierna por golpes de fuerza, impulsa símbolos y prensa, y choca con todo rival interno."
+    },
+    "contrincante": {
+     "nombre": "Juan Martínez de Rozas",
+     "nota": "Jefe de los exaltados de Concepción, rival de Carrera. Jugable para un camino revolucionario más provincial."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1811": -9.24,
+     "1812": 8.36,
+     "1813": 1.92
+    },
+    "hechos": [
+     "Gastos militares crecientes ante la amenaza del virreinato.",
+     "Primera imprenta y periódico del país (1812)."
+    ]
+   },
+   "fuentes": [
+    "mc_carrera",
+    "mc_patria_vieja",
+    "bcn_1811_1823",
+    "bcn_henriquez",
+    "wiki_rozas",
+    "wiki_rodriguez_zorrilla"
+   ]
+  },
+  {
+   "id": "gob_junta_1813",
+   "desde": "1813-04-13",
+   "hasta": "1814-03-14",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "José Miguel Infante Rojas",
+    "cargo": "Presidente de la Junta Gubernativa (por turnos)",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "moderados_1813",
+     "nombre": "Moderados del Cabildo y el Congreso",
+     "sigla": "MOD",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Infante"
+    },
+    {
+     "id": "ohigginianos_1813",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "carrerinos_1813",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    },
+    {
+     "id": "realistas_1813",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "José Fernando de Abascal (virrey del Perú)"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Agustín Eyzaguirre",
+     "rol": "Vocal de la Junta desde 13-04-1813; la presidió en 1814"
+    },
+    {
+     "nombre": "Juan Mackenna",
+     "rol": "Militar irlandés, colaborador de O'Higgins"
+    },
+    {
+     "nombre": "Bernardo O'Higgins",
+     "rol": "Vencedor en El Roble; reemplazó a Carrera en el mando"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1813_sitio_chillan",
+     "fecha": "1813-05",
+     "precision_fecha": "año o mes",
+     "titulo": "Sitio de Chillán",
+     "descripcion": "Tras San Carlos, el ejército de Carrera sitia a los realistas en Chillán con el invierno encima.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Mantener el sitio",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Levantarlo y fortificar Concepción",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El sitio fracasó y el prestigio de Carrera cayó.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1813_instituto",
+     "fecha": "1813",
+     "precision_fecha": "año o mes",
+     "titulo": "Instituto Nacional y Biblioteca",
+     "descripcion": "La Junta quiere un colegio nacional y una biblioteca pública.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Fundarlos con fondos públicos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlos por la guerra",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se fundaron el Instituto Nacional y la Biblioteca Nacional.",
+     "fuente": "mc_carrera",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1813_reemplazo_carrera",
+     "fecha": "1813-11",
+     "precision_fecha": "año o mes",
+     "titulo": "Quitar el mando a Carrera",
+     "descripcion": "Tras El Roble, la Junta evalúa entregar el ejército a O'Higgins.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Reemplazar a Carrera por O'Higgins",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener a Carrera",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Junta removió a Carrera y O'Higgins asumió el mando.",
+     "fuente": "mc_patria_vieja",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1813_reglamento_cesa",
+     "fecha": "1813-10-06",
+     "titulo": "Fin del Reglamento de 1812",
+     "descripcion": "Con Carrera en retirada, la Junta deja sin efecto el reglamento constitucional.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Derogarlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Reglamento Constitucional Provisorio dejó de regir.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Miguel Infante",
+     "real": true,
+     "estilo": "Abogado civilista y colegiado: gobierna por juntas, desconfía de los caudillos militares y prioriza instituciones."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Carrera",
+     "nota": "Jefe militar desplazado del mando; jugable para retener el ejército."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1813": 1.92,
+     "1814": -2.08
+    },
+    "hechos": [
+     "Guerra contra la expedición del virrey en el sur; gasto militar alto.",
+     "Fundación del Instituto Nacional y la Biblioteca Nacional (1813)."
+    ]
+   },
+   "fuentes": [
+    "bcn_infante",
+    "bcn_eyzaguirre",
+    "mc_patria_vieja",
+    "mc_carrera",
+    "bcn_1811_1823",
+    "wiki_mackenna"
+   ]
+  },
+  {
+   "id": "gob_lastra_1814",
+   "desde": "1814-03-14",
+   "hasta": "1814-07-23",
+   "como_llego": "nombramiento",
+   "gobernante": {
+    "nombre": "Francisco de la Lastra y de la Sotta",
+    "cargo": "Director Supremo",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "moderados_1814",
+     "nombre": "Moderados del Cabildo y el Congreso",
+     "sigla": "MOD",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Francisco de la Lastra"
+    },
+    {
+     "id": "ohigginianos_1814",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "carrerinos_1814",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    },
+    {
+     "id": "realistas_1814",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Gabino Gaínza"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Gabino Gaínza",
+     "rol": "Comandante realista que firmó Lircay"
+    },
+    {
+     "nombre": "Juan Mackenna",
+     "rol": "Firmó el Tratado de Lircay junto a O'Higgins"
+    },
+    {
+     "nombre": "James Hillyar",
+     "rol": "Comodoro británico que alentó el acuerdo"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1814_director_unipersonal",
+     "fecha": "1814-03",
+     "precision_fecha": "año o mes",
+     "titulo": "Un Director Supremo",
+     "descripcion": "Ante la guerra, se propone reemplazar la junta por un mando de una sola persona.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Nombrar Director Supremo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Seguir con junta colegiada",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Lastra fue el primer chileno proclamado Director Supremo.",
+     "fuente": "bcn_lastra",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_tratado_lircay",
+     "fecha": "1814-05",
+     "precision_fecha": "año o mes",
+     "titulo": "Tratado de Lircay",
+     "descripcion": "Con mediación británica, se negocia volver a la situación de 1812 bajo Fernando VII a cambio del retiro de las tropas del virrey.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el tratado",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Seguir la guerra",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó, pero el virrey Abascal lo rechazó y envió a Osorio.",
+     "fuente": "mc_lircay_1814",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_fuga_carrera",
+     "fecha": "1814-07",
+     "precision_fecha": "año o mes",
+     "titulo": "Fuga de Carrera",
+     "descripcion": "Carrera escapa de su prisión en Chillán y llega a Santiago.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Arrestarlo de nuevo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Ofrecerle un cargo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Carrera dio un golpe y derribó a Lastra el 23-07-1814.",
+     "fuente": "mc_lircay_1814",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco de la Lastra",
+     "real": true,
+     "estilo": "Marino moderado: busca la paz negociada y evita radicalizar la ruptura con España."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Carrera",
+     "nota": "Lo derrocó en julio de 1814."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08
+    },
+    "hechos": [
+     "Agotamiento fiscal por la guerra en el sur."
+    ]
+   },
+   "fuentes": [
+    "bcn_lastra",
+    "mc_lircay_1814",
+    "wiki_mackenna"
+   ]
+  },
+  {
+   "id": "gob_carrera_1814",
+   "desde": "1814-07-23",
+   "hasta": "1814-10-02",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "José Miguel Carrera Verdugo",
+    "cargo": "Presidente de la Junta",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "carrerinos_1814b",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    },
+    {
+     "id": "ohigginianos_1814b",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "realistas_1814b",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Mariano Osorio"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Manuel Rodríguez",
+     "rol": "Secretario de Gobierno y Hacienda de la Junta (10-08 a 02-10-1814)"
+    },
+    {
+     "nombre": "Bernardo O'Higgins",
+     "rol": "Jefe militar rival; luego comandó en Rancagua"
+    },
+    {
+     "nombre": "Mariano Osorio",
+     "rol": "General realista"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1814_maipo",
+     "fecha": "1814-08",
+     "precision_fecha": "año o mes",
+     "titulo": "Choque con O'Higgins",
+     "descripcion": "Las tropas de O'Higgins marchan contra el gobierno de Carrera en el llano del Maipo.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Combatir a O'Higgins",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Pactar tregua para enfrentar a Osorio",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Tras un choque, pactaron una tregua ante la llegada de Osorio.",
+     "fuente": "mc_lircay_1814",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_desembarco_osorio",
+     "fecha": "1814-08",
+     "precision_fecha": "año o mes",
+     "titulo": "Desembarco de Osorio",
+     "descripcion": "El virrey rechaza Lircay y Osorio desembarca en Talcahuano.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Concentrar el ejército en Rancagua",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Defender Santiago en la Angostura",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El ejército patriota se dividió y O'Higgins quedó en Rancagua.",
+     "fuente": "mc_lircay_1814",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_rancagua",
+     "fecha": "1814-10-01",
+     "titulo": "Rancagua",
+     "descripcion": "O'Higgins resiste cercado en Rancagua y espera la tercera división de Carrera.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Enviar la división al rescate",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Preservar la división para la retirada",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ayuda no llegó, los patriotas perdieron y huyeron a Mendoza.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Miguel Carrera",
+     "real": true,
+     "estilo": "Retoma el poder por la fuerza y prioriza la lucha interna con O'Higgins."
+    },
+    "contrincante": {
+     "nombre": "Bernardo O'Higgins",
+     "nota": "Jefe militar rival; jugable para unir a los patriotas antes de Rancagua."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08
+    },
+    "hechos": [
+     "Guerra civil patriota en medio de la invasión realista."
+    ]
+   },
+   "fuentes": [
+    "mc_lircay_1814",
+    "mc_reconquista",
+    "bcn_manuel_rodriguez",
+    "bcn_lastra"
+   ]
+  },
+  {
+   "id": "gob_osorio_1814",
+   "desde": "1814-10-05",
+   "hasta": "1815-12-26",
+   "como_llego": "conquista_militar",
+   "gobernante": {
+    "nombre": "Mariano Osorio",
+    "cargo": "Gobernador y capitán general",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "realistas_1814c",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 50,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Mariano Osorio"
+    },
+    {
+     "id": "iglesia_1814",
+     "nombre": "Iglesia y obispado",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "politica"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "José Santiago Rodríguez Zorrilla"
+    },
+    {
+     "id": "moderados_1814c",
+     "nombre": "Moderados del Cabildo y el Congreso",
+     "sigla": "MOD",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ohigginianos_1814c",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "carrerinos_1814c",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José Fernando de Abascal",
+     "rol": "Virrey del Perú que patrocinó la reconquista"
+    },
+    {
+     "nombre": "José de San Martín",
+     "rol": "Gobernador de Cuyo; preparaba el Ejército de los Andes"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1814_toque_queda",
+     "fecha": "1814-10-08",
+     "titulo": "Control de la capital",
+     "descripcion": "Osorio entra a Santiago y debe decidir cómo controlar a la población.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Prohibir reuniones e imponer toque de queda",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Amnistía general",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Prohibió reuniones de más de tres personas e impuso toque de queda.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_pasaportes",
+     "fecha": "1814-11-08",
+     "titulo": "Pasaportes internos",
+     "descripcion": "Se propone exigir pasaporte para viajar más de seis leguas.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Exigir pasaportes",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Libre tránsito",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se exigió pasaporte.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1814_gaceta_rey",
+     "fecha": "1814-11-11",
+     "titulo": "Gaceta del Rey",
+     "descripcion": "El gobierno necesita un órgano de prensa propio.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Publicar la Gaceta del Rey",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Censurar toda prensa",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Apareció la Gaceta del Rey.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1815_juan_fernandez",
+     "fecha": "1815-06-12",
+     "titulo": "Confinamiento en Juan Fernández",
+     "descripcion": "Hay que decidir qué hacer con los patriotas más comprometidos.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Confinarlos en Juan Fernández",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Juzgarlos e indultar a la mayoría",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Unos cuarenta fueron enviados a Juan Fernández; Osorio también buscó reconciliación con indultos.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1815_contribuciones",
+     "fecha": "1815",
+     "precision_fecha": "año o mes",
+     "titulo": "Financiar el ejército real",
+     "descripcion": "Las arcas están vacías y el ejército pide paga.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Confiscar bienes y exigir préstamos a patriotas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Pedir fondos a Lima",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se confiscaron bienes y se impusieron préstamos forzosos.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Mariano Osorio",
+     "real": true,
+     "estilo": "Militar restaurador que mezcla control policial con gestos de reconciliación."
+    },
+    "contrincante": {
+     "nombre": "José de San Martín",
+     "nota": "Prepara desde Cuyo el Ejército de los Andes; jugable para acelerar la liberación."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08,
+     "1815": -8.76
+    },
+    "hechos": [
+     "Se restablece el monopolio comercial.",
+     "Contribuciones y empréstitos forzosos a patriotas."
+    ]
+   },
+   "fuentes": [
+    "mc_reconquista",
+    "wiki_osorio",
+    "wiki_san_martin"
+   ]
+  },
+  {
+   "id": "gob_marco_del_pont_1815",
+   "desde": "1815-12-26",
+   "hasta": "1817-02-12",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Francisco Casimiro Marcó del Pont",
+    "cargo": "Gobernador y capitán general",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "realistas_1815",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 45,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Francisco Casimiro Marcó del Pont"
+    },
+    {
+     "id": "iglesia_1815",
+     "nombre": "Iglesia y obispado",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "politica"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "José Santiago Rodríguez Zorrilla"
+    },
+    {
+     "id": "guerrillas_1815",
+     "nombre": "Guerrillas patriotas",
+     "sigla": "GUER",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "ohiggins",
+     "lider": "Manuel Rodríguez"
+    },
+    {
+     "id": "ohigginianos_1815",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "logia_1815",
+     "nombre": "Logia Lautaro",
+     "sigla": "LAUT",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_exteriores",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José de San Martín"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Vicente San Bruno",
+     "rol": "Jefe de tropas realistas acusadas de abusos"
+    },
+    {
+     "nombre": "Manuel Rodríguez",
+     "rol": "Guerrillero y agente patriota"
+    },
+    {
+     "nombre": "José Miguel Neira",
+     "rol": "Jefe de montonera"
+    },
+    {
+     "nombre": "Rafael Maroto",
+     "rol": "Comandante realista en Chacabuco"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1816_represion",
+     "fecha": "1816",
+     "precision_fecha": "año o mes",
+     "titulo": "Endurecer la represión",
+     "descripcion": "Crece la simpatía patriota; el gobernador evalúa más mano dura.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Más arrestos y confiscaciones",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Aliviar la represión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La represión se intensificó y el régimen perdió apoyo.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1816_guerrillas",
+     "fecha": "1816",
+     "precision_fecha": "año o mes",
+     "titulo": "Montoneras de Rodríguez y Neira",
+     "descripcion": "Bandas patriotas atacan en el campo y distraen a la tropa.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Dispersar tropas para perseguirlas",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Concentrarse en defender Santiago",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las montoneras mantuvieron viva la causa patriota y desorientaron al gobierno.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1816_espias_cuyo",
+     "fecha": "1816",
+     "precision_fecha": "año o mes",
+     "titulo": "Espías en Cuyo",
+     "descripcion": "Llegan informes contradictorios sobre por dónde cruzará el ejército de San Martín.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Cubrir todos los pasos",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Concentrar tropas cerca de Santiago",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las fuerzas realistas quedaron dispersas.",
+     "fuente": "wiki_marco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1817_chacabuco",
+     "fecha": "1817-02-12",
+     "titulo": "Chacabuco",
+     "descripcion": "El Ejército de los Andes cruza la cordillera y enfrenta a las tropas de Maroto.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Dar batalla en Chacabuco",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        }
+       ]
+      },
+      {
+       "texto": "Replegarse a Valparaíso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Los patriotas ganaron; Marcó del Pont fue capturado huyendo hacia Valparaíso.",
+     "fuente": "mc_reconquista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco Casimiro Marcó del Pont",
+     "real": true,
+     "estilo": "Gobernante desconfiado y represivo, que tolera abusos de su tropa y dispersa sus fuerzas."
+    },
+    "contrincante": {
+     "nombre": "Manuel Rodríguez",
+     "nota": "Agente y guerrillero patriota; jugable para sublevar el campo."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1815": -8.76,
+     "1816": -1.32,
+     "1817": 25.65
+    },
+    "hechos": [
+     "Represión y confiscaciones aumentan la impopularidad del régimen."
+    ]
+   },
+   "fuentes": [
+    "mc_reconquista",
+    "wiki_marco",
+    "mc_batallas_1814_1819",
+    "bcn_manuel_rodriguez"
+   ]
+  },
+  {
+   "id": "gob_ohiggins_1817",
+   "desde": "1817-02-16",
+   "hasta": "1823-01-28",
+   "como_llego": "cabildo_abierto",
+   "gobernante": {
+    "nombre": "Bernardo O'Higgins Riquelme",
+    "cargo": "Director Supremo",
+    "real": true
+   },
+   "bandos": [
+    {
+     "id": "ohigginianos_1817",
+     "nombre": "O'higginianos",
+     "sigla": "OHIG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Bernardo O'Higgins"
+    },
+    {
+     "id": "logia_1817",
+     "nombre": "Logia Lautaro",
+     "sigla": "LAUT",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_exteriores",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José de San Martín"
+    },
+    {
+     "id": "carrerinos_1817",
+     "nombre": "Carrerinos",
+     "sigla": "CARR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": -0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "José Miguel Carrera"
+    },
+    {
+     "id": "realistas_1817",
+     "nombre": "Realistas",
+     "sigla": "REAL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "politica"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "aristocracia_1817",
+     "nombre": "Aristocracia santiaguina",
+     "sigla": "ARIS",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "José de San Martín",
+     "rol": "General del Ejército de los Andes y de la Expedición Libertadora"
+    },
+    {
+     "nombre": "Thomas Cochrane",
+     "rol": "Vicealmirante, jefe de la escuadra"
+    },
+    {
+     "nombre": "José Antonio Rodríguez Aldea",
+     "rol": "Ministro de Hacienda (1820-1823)"
+    },
+    {
+     "nombre": "Manuel Rodríguez",
+     "rol": "Guerrillero; asesinado en Tiltil"
+    },
+    {
+     "nombre": "Ramón Freire",
+     "rol": "Intendente de Concepción, jefe de la oposición armada en 1822"
+    },
+    {
+     "nombre": "Manuel Blanco Encalada",
+     "rol": "Oficial de artillería en Maipú"
+    },
+    {
+     "nombre": "José Miguel Carrera",
+     "rol": "Rival exiliado; fusilado en Mendoza"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1817_academia_militar",
+     "fecha": "1817-03-16",
+     "titulo": "Academia Militar",
+     "descripcion": "El nuevo Estado necesita oficiales propios.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear la Academia",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Depender de oficiales extranjeros",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Creó la Academia Militar.",
+     "fuente": "mc_ohiggins",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1817_titulos",
+     "fecha": "1817-03-22",
+     "titulo": "Abolir títulos de nobleza y mayorazgos",
+     "descripcion": "La igualdad republicana choca con los privilegios de la aristocracia.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Abolirlos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlos para no perder apoyos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Suprimió los títulos (22-03-1817) y los mayorazgos (05-06-1817).",
+     "fuente": "mc_ohiggins",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1818_independencia",
+     "fecha": "1818-02-12",
+     "titulo": "Jura de la Independencia",
+     "descripcion": "Se firma y jura el Acta de Independencia.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Jura solemne con fiesta nacional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Acto sobrio por la guerra",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Acta se firmó y juró el 12-02-1818.",
+     "fuente": "bcn_1811_1823",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1818_cancha_rayada",
+     "fecha": "1818-03-19",
+     "titulo": "Cancha Rayada",
+     "descripcion": "Un ataque nocturno de Osorio dispersa al ejército patriota y cunde el pánico en Santiago.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Reagrupar y dar batalla",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Evacuar Santiago",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se reagrupó el ejército y el 05-04-1818 venció en Maipú.",
+     "fuente": "mc_batallas_1814_1819",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1818_manuel_rodriguez",
+     "fecha": "1818-05-26",
+     "titulo": "El caso Manuel Rodríguez",
+     "descripcion": "Acusado de carrerismo, Rodríguez está preso y su popularidad inquieta al gobierno.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Liberarlo e investigar a sus acusadores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo preso y trasladarlo",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue trasladado y muerto cerca de Tiltil; Memoria Chilena vincula al gobierno con su muerte.",
+     "fuente": "bcn_manuel_rodriguez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1818_escuadra",
+     "fecha": "1818-06-17",
+     "titulo": "Escuadra Nacional",
+     "descripcion": "Llega Cochrane para comandar la flota; el gasto naval es enorme.",
+     "categoria": "seguridad",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Contratarlo y armar la escuadra",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "capital",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Flota mínima de defensa",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cochrane fue nombrado jefe de la escuadra.",
+     "fuente": "wiki_cochrane",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1818_constitucion",
+     "fecha": "1818-10-23",
+     "titulo": "Constitución de 1818",
+     "descripcion": "Un texto provisorio da amplios poderes al Director Supremo.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Jurarla con Senado designado",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Convocar Congreso electo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se juró la Constitución de 1818.",
+     "fuente": "bcn_ohiggins",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1820_valdivia",
+     "fecha": "1820-02-03",
+     "titulo": "Asalto a Valdivia",
+     "descripcion": "Cochrane propone atacar por tierra los fuertes realistas de Valdivia.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Autorizar el asalto",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Bloquear sin desembarcar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cochrane tomó los fuertes de Valdivia (3-4 feb. 1820).",
+     "fuente": "wiki_cochrane",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1820_expedicion_peru",
+     "fecha": "1820-08-20",
+     "titulo": "Expedición Libertadora del Perú",
+     "descripcion": "Liberar Perú aseguraría la independencia, pero vacía las arcas.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Financiar la expedición",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -7
+        },
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla y ordenar la hacienda",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La expedición zarpó de Valparaíso el 20-08-1820.",
+     "fuente": "wiki_san_martin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1823_abdicacion",
+     "fecha": "1823-01-28",
+     "titulo": "Abdicar o resistir",
+     "descripcion": "Freire se alza en Concepción y en Santiago crece la oposición a Rodríguez Aldea y a la Constitución de 1822.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Abdicar para evitar la guerra civil",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -8
+        },
+        {
+         "ind": "cohesion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con el ejército",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "O'Higgins abdicó el 28-01-1823 y partió al exilio en Perú.",
+     "fuente": "mc_ohiggins",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Bernardo O'Higgins",
+     "real": true,
+     "estilo": "Director fuerte y reformista: concentra poder, gasta en la guerra continental y choca con la aristocracia y la Iglesia."
+    },
+    "contrincante": {
+     "nombre": "José Miguel Carrera",
+     "nota": "Rival histórico desde el exilio (fusilado en 1821); en 1822-1823 el opositor efectivo fue Ramón Freire."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1817": 25.65,
+     "1818": 11.69,
+     "1819": -4.42,
+     "1820": -6.58,
+     "1821": -4.63,
+     "1822": -0.26,
+     "1823": 7.62
+    },
+    "hechos": [
+     "Gasto enorme en ejército, escuadra y Expedición Libertadora.",
+     "1822: primer empréstito en Londres, que no se pudo servir a tiempo."
+    ]
+   },
+   "fuentes": [
+    "mc_ohiggins",
+    "bcn_ohiggins",
+    "bcn_1811_1823",
+    "mc_batallas_1814_1819",
+    "wiki_cochrane",
+    "wiki_san_martin",
+    "bcn_rodriguez_aldea",
+    "bcn_manuel_rodriguez",
+    "mc_emprestito"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "mc_patria_vieja",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-100853.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_primera_junta",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primera Junta de Gobierno (1810)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-593.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_carrera",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "José Miguel Carrera Verdugo (1785-1821)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3480.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_lircay_1814",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Negociación, firma y fracaso del Tratado de Lircay (1814)",
+   "url": "https://www.memoriachilena.gob.cl/temas/dest.asp?id=guerraindlircay",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_reconquista",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La reconquista española (1814-1817)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3671.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_batallas_1814_1819",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-100852.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_ohiggins",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Bernardo O'Higgins Riquelme (1778-1842)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-562.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_emprestito",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El primer empréstito",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-93251.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_1810",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1810-1811",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1810-1811",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_1811_1823",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1811-1823",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1811-1823",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_ohiggins",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Bernardo O'Higgins Riquelme",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Bernardo_O%27Higgins_Riquelme",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_lastra",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Francisco de la Lastra y de la Sotta",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Francisco_de_la_Lastra_y_de_la_Sotta",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_infante",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Miguel Infante Rojas",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Miguel_Infante_Rojas",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_eyzaguirre",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Agustín Eyzaguirre Arechavala",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Agust%C3%ADn_Eyzaguirre_Arechavala",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_henriquez",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Camilo Henríquez González",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Camilo_Henr%C3%ADquez_Gonz%C3%A1lez",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_rodriguez_aldea",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Antonio Rodríguez Aldea",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Antonio_Rodr%C3%ADguez_Aldea",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_manuel_rodriguez",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Javier Rodríguez Erdoyza",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Javier_Rodr%C3%ADguez_Erdoyza",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "wiki_toro",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Mateo de Toro y Zambrano",
+   "url": "https://es.wikipedia.org/wiki/Mateo_de_Toro_y_Zambrano",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_rozas",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Juan Martínez de Rozas",
+   "url": "https://es.wikipedia.org/wiki/Juan_Mart%C3%ADnez_de_Rozas",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_osorio",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Mariano Osorio",
+   "url": "https://es.wikipedia.org/wiki/Mariano_Osorio",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_marco",
+   "institucion": "Wikipedia (en)",
+   "titulo": "Francisco Marcó del Pont",
+   "url": "https://en.wikipedia.org/wiki/Francisco_Marc%C3%B3_del_Pont",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_san_martin",
+   "institucion": "Wikipedia (es)",
+   "titulo": "José de San Martín",
+   "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_de_San_Mart%C3%ADn",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_mackenna",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Juan Mackenna",
+   "url": "https://es.wikipedia.org/wiki/Juan_Mackenna",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_cochrane",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Thomas Cochrane",
+   "url": "https://es.wikipedia.org/wiki/Thomas_Cochrane",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_rodriguez_zorrilla",
+   "institucion": "Wikipedia (es)",
+   "titulo": "José Santiago Rodríguez Zorrilla",
+   "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Santiago_Rodr%C3%ADguez_Zorrilla",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

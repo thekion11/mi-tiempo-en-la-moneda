@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Piezas comunes del importador de épocas (tools/importar_epocas.py, docs/EPOCAS.md, §FD Fase 6).
+
+Conjuntos válidos (leídos de los datos del juego), detector de nombres de personas no utilizables y revisión de un paquete de época ya
+generado (data/epocas/<id>.json). Regla de personajes reales (dueño, 22-dic-2026, §FD): solo personas fallecidas hace al menos 5 años
+(corte 2026-12-22: murió el 2021-12-22 o antes) pueden aparecer con su nombre; nunca una persona viva ni una fallecida hace menos.
+"""
+import json
+import re
+import unicodedata
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+SALIDA = DATA / "epocas"
+LISTA_NO_UTILIZABLES = ROOT / "tools" / "epocas_no_utilizables.json"
+NEUTROS = ROOT / "tools" / "epocas_neutros.json"
+CORTE = "2021-12-22"  # 5 años antes del corte del dataset (2026-12-22): fallecidos en esta fecha o antes son utilizables
+FORMATO_PAQUETE = "epoca-paquete-mis-anos-en-la-moneda"
+OMITIDO = "(nombre omitido)"  # reemplazo automático de una mención que no tiene texto neutro escrito a mano
+TIPOS_EVENTO = {"crisis", "reforma", "guerra", "ley", "obra", "economia", "social", "eleccion", "desastre"}
+POSICIONES = {"gobierno", "oposicion", "dividido"}
+PARTICULAS = {"de", "del", "la", "las", "los", "y", "van", "von", "da"}
+# Segundos nombres de pila frecuentes: en «Francisco Javier Cuadra» el segundo grupo es nombre y no apellido.
+NOMBRES_DE_PILA = {"José", "Antonio", "Miguel", "Javier", "Francisco", "Guillermo", "Juan", "Carlos", "María", "Luis", "Manuel",
+                   "Andrés", "Pablo", "Ignacio", "Joaquín", "Pedro", "Alberto", "Eduardo", "Jorge", "Rafael", "Enrique", "Ana"}
+CLAVES_SIN_TEXTO = {"id", "fuente", "fuentes", "basado_en", "categoria", "tipo", "posicion", "region_fuerte", "ind", "formato",
+                    "categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "como_llego", "precision_fecha"}
+
+
+def leer(ruta: Path):
+    return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+def conjuntos_validos() -> dict:
+    """Categorías, indicadores, ministerios, regiones y patrón de sigla que acepta el juego (no se copian: se leen de data/)."""
+    cartas = leer(DATA / "cartas.json")
+    eventos = leer(DATA / "eventos.json") + leer(DATA / "juego_eventos_reales.json")
+    inds = {f["ind"] for e in eventos for f in e.get("efectos_base", [])}
+    inds |= {f["ind"] for e in eventos for o in (e.get("opciones") or []) for f in (o.get("efectos") or []) if isinstance(f, dict)}
+    reglas = leer(DATA / "escenarios" / "reglas.json")
+    return {
+        "categorias": {c["categoria"] for c in cartas if c.get("categoria")},
+        "indicadores": inds,
+        "ministerios": {m["id"] for m in leer(DATA / "ministros.json") if not re.search(r"_[a-z]$", m["id"])},
+        "regiones": {r["id"] for r in leer(DATA / "regiones.json")},
+        "patron_sigla": reglas["patron_sigla"],
+        "max_sigla": int(reglas["max_sigla"]),
+    }
+
+
+def sin_tildes(t: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+
+
+def partes_nombre(nombre: str) -> tuple:
+    """(nombres de pila, primer apellido, segundo apellido o "") con las partículas pegadas al apellido que siguen («de Castro»)."""
+    grupos, pegar = [], ""
+    for tok in nombre.split():
+        if tok.lower() in PARTICULAS:
+            pegar = (pegar + " " + tok).strip()
+            continue
+        grupos.append((pegar + " " + tok).strip())
+        pegar = ""
+    if len(grupos) <= 1:
+        return grupos, "", ""
+    if len(grupos) == 2:
+        return grupos[:1], grupos[1], ""
+    if len(grupos) == 3 and grupos[1] in NOMBRES_DE_PILA:
+        return grupos[:2], grupos[2], ""
+    return grupos[:-2], grupos[-2], grupos[-1]
+
+
+def patrones_de(nombre: str) -> list:
+    """Formas en que un texto puede nombrar a la persona: nombre completo, nombres + primer apellido, primer nombre + primer
+    apellido y los dos apellidos juntos. Los apellidos sueltos solo entran por la lista curada (son ambiguos)."""
+    pila, ap1, ap2 = partes_nombre(nombre)
+    formas = {nombre}
+    if ap1:
+        formas.add(" ".join(pila + [ap1]))
+        formas.add(pila[0] + " " + ap1)
+    if ap1 and ap2:
+        formas.add(ap1 + " " + ap2)
+    return sorted(formas)
+
+
+def compilar(denegados: dict) -> list:
+    """Lista de (regex, persona) a partir de tools/epocas_no_utilizables.json (formas exactas y apellidos sueltos curados)."""
+    out = []
+    for forma, persona in denegados.get("formas", {}).items():
+        out.append((re.compile(r"(?<![\wÁÉÍÓÚÑáéíóúñü])" + re.escape(forma) + r"(?![\wÁÉÍÓÚÑáéíóúñü])"), persona))
+    for patron, persona in denegados.get("apellidos_sueltos", {}).items():
+        out.append((re.compile(patron), persona))
+    return out
+
+
+def menciones(texto: str, regex: list) -> list:
+    return [(m.group(0), persona, m.start(), m.end()) for r, persona in regex for m in r.finditer(texto)]
+
+
+def recorrer_textos(x, ruta: str = ""):
+    """(ruta, texto) de cada texto de un paquete que se puede mostrar (sin ids ni listas de códigos)."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in CLAVES_SIN_TEXTO and (isinstance(v, str) or (isinstance(v, list) and all(isinstance(i, str) for i in v))):
+                continue
+            yield from recorrer_textos(v, f"{ruta}.{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from recorrer_textos(v, f"{ruta}[{i}]")
+    elif isinstance(x, str):
+        yield ruta, (unquote(x).replace("_", " ") if ruta.endswith(".url") else x)
+
+
+def recorrer_ids(x, ruta: str = ""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k == "id" and isinstance(v, str):
+                yield f"{ruta}.id", v
+            yield from recorrer_ids(v, f"{ruta}.{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from recorrer_ids(v, f"{ruta}[{i}]")
+
+
+def apellidos_en_ids(denegados: dict) -> set:
+    """Apellidos curados en minúsculas y sin tildes: un id como «ev_1994_stange» también nombra a la persona."""
+    return {sin_tildes(p).lower() for p in denegados.get("apellidos_en_ids", [])}
+
+
+def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> list:
+    """Errores de un paquete de época generado (lo que exige --verificar)."""
+    err = []
+    if p.get("formato") != FORMATO_PAQUETE or p.get("version") != 1:
+        err.append("formato o versión desconocidos")
+    fuentes = {f.get("id") for f in p.get("fuentes", [])}
+    for f in p.get("fuentes", []):
+        if not f.get("institucion") or not f.get("titulo"):
+            err.append(f"fuente {f.get('id')}: sin institución o título")
+    for g in p.get("gobiernos", []):
+        gid = g.get("id")
+        if not isinstance(g.get("gobernante", {}).get("nombre"), str) or not g["gobernante"]["nombre"]:
+            err.append(f"{gid}: gobernante sin nombre ni descripción")
+        if not g.get("fuentes") or any(f not in fuentes for f in g.get("fuentes", [])):
+            err.append(f"{gid}: fuentes del gobierno vacías o desconocidas")
+        if not g.get("bandos"):
+            err.append(f"{gid}: sin bandos")
+        siglas = set()
+        for b in g.get("bandos", []):
+            s = b.get("sigla", "")
+            if not re.fullmatch(validos["patron_sigla"].strip("^$"), s):
+                err.append(f"{gid}/{b.get('id')}: sigla no válida «{s}»")
+            if s in siglas:
+                err.append(f"{gid}/{b.get('id')}: sigla repetida «{s}»")
+            siglas.add(s)
+            if b.get("posicion") not in POSICIONES:
+                err.append(f"{gid}/{b.get('id')}: posición desconocida")
+            if b.get("region_fuerte") is not None and b["region_fuerte"] not in validos["regiones"]:
+                err.append(f"{gid}/{b.get('id')}: región desconocida «{b['region_fuerte']}»")
+            for c in b.get("categorias_pedidas", []) + b.get("categorias_rechazadas", []):
+                if c not in validos["categorias"]:
+                    err.append(f"{gid}/{b.get('id')}: categoría desconocida «{c}»")
+            for m in b.get("ministerios_pedidos", []):
+                if m not in validos["ministerios"]:
+                    err.append(f"{gid}/{b.get('id')}: ministerio desconocido «{m}»")
+            ide = b.get("ideologia", {})
+            if not all(isinstance(ide.get(e), (int, float)) and abs(ide[e]) <= 1 for e in ("eco", "inst")):
+                err.append(f"{gid}/{b.get('id')}: ideología fuera de [-1, 1]")
+        for e in g.get("eventos", []):
+            eid = e.get("id")
+            if e.get("categoria") not in validos["categorias"]:
+                err.append(f"{eid}: categoría desconocida «{e.get('categoria')}»")
+            if e.get("tipo") not in TIPOS_EVENTO:
+                err.append(f"{eid}: tipo desconocido «{e.get('tipo')}»")
+            if e.get("fuente") not in fuentes:
+                err.append(f"{eid}: fuente «{e.get('fuente')}» que no está en la lista de la época")
+            if not e.get("opciones"):
+                err.append(f"{eid}: sin opciones")
+            for o in e.get("opciones", []):
+                for f in o.get("efectos", []):
+                    if f.get("ind") not in validos["indicadores"]:
+                        err.append(f"{eid}: indicador desconocido «{f.get('ind')}»")
+                    if not isinstance(f.get("delta"), (int, float)) or abs(f["delta"]) > 8:
+                        err.append(f"{eid}: delta fuera de −8..8")
+    for ruta, texto in recorrer_textos(p):
+        for forma, persona, _a, _b in menciones(texto, regex):
+            err.append(f"nombre no utilizable «{forma}» ({persona}) en {ruta}")
+    for ruta, ident in recorrer_ids(p):
+        trozos = set(sin_tildes(ident).lower().split("_"))
+        for ap in sorted(trozos & ids_vetados):
+            err.append(f"el id «{ident}» ({ruta}) lleva el apellido de una persona no utilizable («{ap}»)")
+    return err

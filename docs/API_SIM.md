@@ -351,6 +351,14 @@
 - `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
 - `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
+## `Epoca` (`sim/epoca.gd`)
+
+- `static indice() -> Dictionary` — Índice de épocas y gobiernos (data/epocas/indice.json) con la configuración del escenario; {} si no está.
+- `static cargar(id: String) -> Dictionary` — Paquete de una época por su id («transicion_1990_hoy»); {} si no existe en el índice.
+- `static gobierno(epoca: Dictionary, gob_id: String) -> Dictionary` — Gobierno de la época por su id; {} si no está.
+- `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
+- `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
+
 ## `Escenario` (`sim/escenario.gd`)
 
 - `static reglas(datos: Dictionary = {}) -> Dictionary` — Límites del formato (data/escenarios/reglas.json): los de `datos` si Datos.cargar_todo los trajo; si no, los del disco (una vez).
