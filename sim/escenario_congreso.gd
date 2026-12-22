@@ -70,6 +70,9 @@ static func resultado(datos: Dictionary, final: Array, fz: Dictionary) -> Dictio
 				votos.clear()
 				for p in final:
 					votos.append(float(int(p.get(par[2], 0))))
+					suma += float(votos[-1])
+			if suma <= 0.0:  # ni fuerza ni escaños propios (todos los partidos son nuevos): la región no reparte a nadie en particular
+				continue
 			var rep := EleccionParlamentaria.dhondt(votos, int(cupos[reg]))
 			for i in final.size():
 				bruto[String(final[i]["id"])][par[0]] += rep[i]

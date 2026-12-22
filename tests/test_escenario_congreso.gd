@@ -61,6 +61,13 @@ func _init() -> void:
 	var mixto := _esc({"metropolitana": {"nuevo_partido": 50, "liga_laica": 50}}, {"partidos": {"quitar": ["concilio_familia"], "agregar": [{"id": "nuevo_partido", "basado_en": "liga_laica", "nombre": "Nuevo", "sigla": "NVO"}]}})
 	var catm: Array = Escenario.aplicar(datos, mixto)["coalicion"]
 	_check(Escenario.errores(mixto, datos).is_empty() and int(_por_id(catm, "nuevo_partido")["escanos_camara"]) > 0, "un partido agregado gana escaños con fuerza")
+	# todos los partidos nuevos (sin escaños) y una sola región con fuerza: las demás regiones no regalan sus escaños al primero
+	var quitar_todos: Array = []
+	for p in datos["coalicion"]:
+		quitar_todos.append(String(p["id"]))
+	var nuevos := _esc({"arica": {"dos_b": 90}}, {"partidos": {"quitar": quitar_todos, "agregar": [{"id": "uno_a", "basado_en": "liga_laica", "nombre": "Uno", "sigla": "UNO"}, {"id": "dos_b", "basado_en": "liga_laica", "nombre": "Dos", "sigla": "DOS"}]}})
+	var catn: Array = Escenario.aplicar(datos, nuevos)["coalicion"]
+	_check(Escenario.errores(nuevos, datos).is_empty() and int(_por_id(catn, "dos_b")["escanos_camara"]) > int(_por_id(catn, "uno_a")["escanos_camara"]), "sin escaños propios, una región sin fuerza no da sus escaños al primer partido")
 	# errores
 	var casos := {
 		"no es objeto": _esc([1]),

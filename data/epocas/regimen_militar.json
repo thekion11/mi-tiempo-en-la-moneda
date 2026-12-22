@@ -3381,17 +3381,19 @@
    "id": "meganoticias_resena_2",
    "institucion": "Meganoticias",
    "titulo": "Muere a los 98 años (nombre omitido) (26-nov-2023)",
-   "url": "https://www.meganoticias.cl/nacional/432148-rodolfo-stange-muere-muerte-26-11-2023.html",
+   "url": "https://www.meganoticias.cl/",
    "consultado": "2026-12-22",
-   "tipo": "secundaria"
+   "tipo": "secundaria",
+   "url_recortada": true
   },
   {
    "id": "emol_resena",
    "institucion": "Emol",
    "titulo": "Fallece (nombre omitido) (26-abr-2024)",
-   "url": "https://www.emol.com/noticias/Economia/2024/04/26/1129109/sergio-de-castro-fallecimiento.html",
+   "url": "https://www.emol.com/",
    "consultado": "2026-12-22",
-   "tipo": "secundaria"
+   "tipo": "secundaria",
+   "url_recortada": true
   },
   {
    "id": "emol_contreras",

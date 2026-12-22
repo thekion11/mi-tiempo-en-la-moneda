@@ -99,6 +99,7 @@ static func _fuerzas(ed: PantallaEditorEscenario, hemis: VBoxContainer) -> void:
 	var fz: Dictionary = ed.escenario[EscenarioCongreso.CAMPO]
 	c.add_child(Tema.etiqueta("Región", 12, Tema.TEXTO_SUAVE))
 	var op := OptionButton.new()
+	op.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	op.name = "RegionFuerza"
 	op.custom_minimum_size = Vector2(0, 48)
 	for r in ed.datos["regiones"]:

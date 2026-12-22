@@ -74,7 +74,7 @@ def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: s
                 err.append(f"{quien}: «{k}» va de 0 a {tope}")
 
 
-def _inicio(e: dict, final: dict, ministros: list, hc: dict, err: list) -> None:
+def _inicio(e: dict, final: dict, ministros: list, hc: dict, err: list, coalicion_base: list = ()) -> None:
     """Campos de la Fase 4 (sim/inicio_escenario.gd): inicio, bancada_propia y gabinete_sugerido."""
     if "inicio" in e and e["inicio"] not in INICIOS:
         err.append("«inicio» va como «campana» o «gobierno»")
@@ -87,7 +87,7 @@ def _inicio(e: dict, final: dict, ministros: list, hc: dict, err: list) -> None:
             v = b.get(k)
             if not _entero(v) or not 0 <= v <= total:
                 err.append(f"«bancada_propia.{k}» va de 0 a {total}")
-            elif v + sum(int(p.get(clave, 0)) for p in final.values()) > total:
+            elif v + (sum(int(p.get(clave, 0)) for p in coalicion_base) if e.get("fuerza_regional") else sum(int(p.get(clave, 0)) for p in final.values())) > total:
                 err.append(f"tu bancada ({v} {k}) y los partidos pasan de {total}")
     por_id = {m["id"]: m for m in ministros}
     for slot, mid in e.get("gabinete_sugerido", {}).items():
@@ -183,7 +183,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         suma = sum(int(p.get(clave, 0)) for p in final.values())
         if suma > total:
             err.append(f"«{clave}» suma {suma} y el máximo es {total}")
-    _inicio(e, final, ministros, hc, err)
+    _inicio(e, final, ministros, hc, err, coalicion)
     ids_min = {m["id"] for m in ministros}
     for mid, c in e.get("ministros", {}).items():
         if mid not in ids_min or not isinstance(c, dict):

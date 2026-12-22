@@ -49,7 +49,12 @@ func _correr() -> void:
 	var ed := main._pantalla as PantallaEditorEscenario
 	# agregar un partido
 	ed.ir("partidos")
-	await _cuadros(1)
+	await _cuadros(2)
+	var ancho := 0.0
+	for n in ed.find_children("*", "Control", true, false):
+		if (n as Control).is_visible_in_tree():
+			ancho = maxf(ancho, (n as Control).get_global_rect().end.x)
+	_check(ancho <= 390.0, "la pestaña Partidos cabe en 390 de ancho (llega a %.0f)" % ancho)
 	_boton(ed, "AgregarPartido").pressed.emit()
 	await _cuadros(1)
 	var nuevo := ed.partido_abierto
@@ -135,7 +140,12 @@ func _correr() -> void:
 		_boton(gob[0], "Jugar").pressed.emit()
 		await _cuadros(2)
 	_check(main._pantalla is PantallaAfiliacion and String(FlujoEscenarios.elegido.get("id", "")).begins_with("ep_") and not ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).any(func(q: Dictionary) -> bool: return String(q["id"]) == "liga_laica"), "jugar un gobierno lleva a la afiliación con los bandos de la época")
-	ListaEpocas.abierta = ""
+	FlujoEscenarios.abrir(main)
+	await _cuadros(2)
+	pe = main._pantalla as PantallaEscenarios
+	main.atras()
+	await _cuadros(1)
+	_check(main._pantalla == pe and ListaEpocas.abierta == "" and pe.find_children("Epoca_*", "Button", true, false).size() == 13, "Atrás dentro de una época vuelve a la lista de épocas")
 	PantallaEscenarios.pestana = "juego"
 		# en la partida: color y jefe de bancada
 	var e := _del_juego("dos_bloques").duplicate(true)

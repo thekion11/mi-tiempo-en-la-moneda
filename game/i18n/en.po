@@ -11680,3 +11680,9 @@ msgstr "All eras"
 
 msgid "Épocas"
 msgstr "Eras"
+
+msgid "Juega con otros partidos, otro Congreso u otro gabinete, o vive un gobierno de otra época."
+msgstr "Play with other parties, another Congress or another cabinet, or live a government from another era."
+
+msgid "Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta."
+msgstr "This government could not be built as a scenario. Try «Edit a copy» to see what is missing."

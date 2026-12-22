@@ -249,7 +249,7 @@ def fuente_limpia(f: dict, regex: list, cuenta: dict, ids) -> dict:
             out[k] = re.sub(r"\s+", " ", Limpiador({}, regex)(out[k], "fuente")).strip()
             cuenta["fuentes_neutralizadas"] += 1
     url = out.get("url") or ""
-    if url and ec.menciones(ec.unquote(url).replace("_", " "), regex):
+    if url and (ec.menciones(ec.unquote(url).replace("_", " "), regex) or ec.url_nombra(url)):
         m = re.match(r"(https?://[^/]+/)", url)
         out["url"] = m.group(1) if m else ""
         out["url_recortada"] = True
@@ -381,6 +381,7 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         "ministerio desconocido": lambda p: p["gobiernos"][0]["bandos"][0].update(ministerios_pedidos=["min_magia"]),
         "región desconocida": lambda p: p["gobiernos"][0]["bandos"][0].update(region_fuerte="marte"),
         "fuente que falta": lambda p: p["gobiernos"][0]["eventos"][0].update(fuente="no_existe"),
+        "nombre en la dirección de una fuente": lambda p: p["fuentes"][0].update(url="https://example.org/" + ec.slug(vivo).replace(" ", "-") + "-muere.html"),
     }
     err = []
     if ec.revisar_paquete(base, validos, regex, vetados_id):

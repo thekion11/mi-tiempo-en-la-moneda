@@ -216,14 +216,12 @@ func _editor(datos: Dictionary) -> void:
 	ed.escenario = _muestra("chile_2025")
 	root.add_child(ed)
 	await _cuadros(2)
-	var cambios := [0]
-	EditorInicio.construir(ed, ed.escenario, func() -> void: cambios[0] += 1)
-	await _cuadros(1)
+	# la pestaña General ya trae el selector (PantallaEditorEscenario._general): su aviso de cambio es ed.cambio
 	_check(_boton(ed, "Inicio_campana") != null and _boton(ed, "Inicio_gobierno") != null, "el selector tiene las dos opciones")
 	_check(_boton(ed, "Inicio_gobierno").size.y >= 44.0, "las opciones miden al menos 44 px")
 	_boton(ed, "Inicio_gobierno").pressed.emit()
 	await _cuadros(1)
-	_check(String(ed.escenario.get("inicio", "")) == "gobierno" and cambios[0] == 1, "«Empieza en el gobierno» escribe inicio = gobierno")
+	_check(String(ed.escenario.get("inicio", "")) == "gobierno" and ed.sucio, "«Empieza en el gobierno» escribe inicio = gobierno")
 	_check(not ed.escenario.has("bancada_propia"), "sin tocar la bancada, la elige la elección")
 	var fila: Node = ed.find_children("Bancada_senadores", "HBoxContainer", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())[0]
 	_boton(fila, "Mas").pressed.emit()
@@ -262,11 +260,14 @@ func _logros(datos: Dictionary) -> void:
 	var desbloqueados: Array = []
 	Coleccion.al_desbloquear = func(tipo: String, id: String) -> void: desbloqueados.append(tipo + ":" + id)
 	_check(LogrosEscenario.catalogo().size() >= 4 and LogrosEscenario.catalogo().size() <= 6, "entre 4 y 6 logros de escenario")
-	var epoca := _con(_muestra("chile_2025"), {"id": "ep_prueba_inicio", "inicio": "gobierno"})
+	var epoca := _con(_muestra("chile_2025"), {"id": "ep_gob_aylwin_1990", "inicio": "gobierno"})  # el id de un gobierno real del índice de épocas
 	var m := Partida.crear(datos, 21, _partido(datos, epoca))
 	Estadisticas.partida_empezada(m.estado.partido)
 	_check(int(Estadisticas.cargar()["partidas_empezadas"]) == 0, "una partida con escenario no cuenta en las estadísticas")
 	_check(LogrosEscenario.revisar(m) == ["esc_epoca"], "jugar un escenario de época da su logro (y nada más al empezar)")
+	var copia_ep := Partida.crear(datos, 22, _partido(datos, _con(_muestra("chile_2025"), {"id": "ep_gob_aylwin_1990_copia"})))
+	_check(not LogrosEscenario.revisar(copia_ep).has("esc_epoca"), "una copia editada o un id inventado no da el logro de época")
+	copia_ep.cerrar()
 	_check(LogrosEscenario.revisar(m).is_empty(), "revisar otra vez no repite")
 	m.elegir_gabinete(m.estado.gabinete.duplicate())
 	m.mandato.finalizar("fin_mandato")

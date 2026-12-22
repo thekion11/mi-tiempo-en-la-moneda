@@ -5870,9 +5870,10 @@
    "id": "meganoticias_resena_3",
    "institucion": "Meganoticias",
    "titulo": "Muere a los 98 años (nombre omitido) (26-nov-2023)",
-   "url": "https://www.meganoticias.cl/nacional/432148-rodolfo-stange-muere-muerte-26-11-2023.html",
+   "url": "https://www.meganoticias.cl/",
    "consultado": "2026-12-22",
-   "tipo": "secundaria"
+   "tipo": "secundaria",
+   "url_recortada": true
   },
   {
    "id": "arle_resena",

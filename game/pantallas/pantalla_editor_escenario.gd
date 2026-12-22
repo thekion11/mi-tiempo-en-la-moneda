@@ -237,6 +237,7 @@ func _gabinete() -> void:
 		ministerio = carteras[0]
 	cuerpo.add_child(Tema.etiqueta("Ministerio", 12, Tema.TEXTO_SUAVE))
 	var op := OptionButton.new()
+	op.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	op.name = "Ministerio"
 	op.custom_minimum_size = Vector2(0, 48)
 	for k in carteras:
@@ -271,6 +272,7 @@ func _gabinete() -> void:
 		al.text_changed.connect(func(t: String) -> void: poner_ministro(mid, "alias", t))
 		v.add_child(al)
 		var pp := OptionButton.new()
+		pp.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 		pp.name = "PartidoMinistro"
 		pp.custom_minimum_size = Vector2(0, 48)
 		pp.add_item(tr("Independiente"))

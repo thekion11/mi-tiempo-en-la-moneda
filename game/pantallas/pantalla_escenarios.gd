@@ -28,12 +28,17 @@ func _ready() -> void:
 	mc.add_theme_constant_override("margin_top", roundi(Tema.margen_superior(40.0)))
 	mc.add_theme_constant_override("margin_bottom", 20)
 	add_child(mc)
-	set_meta("atras", func() -> void: volver.emit())
+	set_meta("atras", func() -> void:
+		if pestana == "epocas" and ListaEpocas.abierta != "":  # dentro de una época, Atrás vuelve a la lista de épocas
+			ListaEpocas.abierta = ""
+			_llenar()
+		else:
+			volver.emit())
 	_col = VBoxContainer.new()
 	_col.add_theme_constant_override("separation", 10)
 	mc.add_child(_col)
 	_col.add_child(Tema.etiqueta("Escenarios", 22, Tema.TEXTO, true))
-	_col.add_child(Tema.etiqueta("Juega con otros partidos, otro Congreso u otro gabinete. Los del juego usan nombres ficticios.", 12, Tema.TEXTO_SUAVE))
+	_col.add_child(Tema.etiqueta("Juega con otros partidos, otro Congreso u otro gabinete, o vive un gobierno de otra época.", 12, Tema.TEXTO_SUAVE))
 	_fichas = HBoxContainer.new()
 	_fichas.add_theme_constant_override("separation", 6)
 	for p in PESTANAS:
@@ -161,13 +166,13 @@ func _tarjeta(e: Dictionary) -> Control:
 	cp.name = "CopiarTexto"
 	cp.pressed.connect(func() -> void:
 		AlmacenEscenarios.copiar(e)
-		_avisar(tr("Texto copiado. Pégalo en un comentario o mensaje para compartir el escenario.")))
+		avisar(tr("Texto copiado. Pégalo en un comentario o mensaje para compartir el escenario.")))
 	acciones.add_child(cp)
 	var ar := Tema.boton_secundario(tr("Descargar archivo"), Tema.CREMA, 44)
 	ar.name = "DescargarArchivo"
 	ar.pressed.connect(func() -> void:
 		var ruta := AlmacenEscenarios.exportar_archivo(e)
-		_avisar(tr("No se pudo guardar el archivo.") if ruta == "" else tr("Archivo listo: %s") % ruta))
+		avisar(tr("No se pudo guardar el archivo.") if ruta == "" else tr("Archivo listo: %s") % ruta))
 	ar.visible = not OS.has_feature("android")  # en Android la carpeta del juego es privada: se comparte con «Copiar texto»
 	acciones.add_child(ar)
 	if pestana != "juego":
@@ -183,15 +188,15 @@ func _tarjeta(e: Dictionary) -> Control:
 func _borrar(id: String) -> void:
 	if _borrar_pendiente != id:  # un segundo toque confirma: borrar no se deshace
 		_borrar_pendiente = id
-		_avisar(tr("Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."))
+		avisar(tr("Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."))
 		return
 	AlmacenEscenarios.borrar(id, pestana)
 	_borrar_pendiente = ""
-	_avisar(tr("Escenario borrado."))
+	avisar(tr("Escenario borrado."))
 	_llenar()
 
 
-func _avisar(t: String) -> void:
+func avisar(t: String) -> void:
 	_aviso.text = t
 	_aviso.visible = true
 
@@ -288,7 +293,7 @@ func importar(texto: String) -> Dictionary:
 	var r := AlmacenEscenarios.importar(texto, datos)
 	if bool(r["ok"]):
 		_ir("importados")
-		_avisar(tr("Importado: %s") % String((r["escenario"] as Dictionary).get("titulo", "")))
+		avisar(tr("Importado: %s") % String((r["escenario"] as Dictionary).get("titulo", "")))
 	elif (r["errores"] as Array).is_empty():
 		r["errores"] = [tr("No se pudo guardar el escenario en este equipo.")]
 	return r

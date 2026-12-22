@@ -230,7 +230,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
-	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada(partido)  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo (sin escenario, §FD)
+	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada(motor.estado.partido)  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo (sin escenario, §FD)
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego

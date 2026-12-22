@@ -113,6 +113,40 @@ def recorrer_textos(x, ruta: str = ""):
         yield ruta, (unquote(x).replace("_", " ") if ruta.endswith(".url") else x)
 
 
+_FORMAS_SLUG: list = []
+
+
+def formas_slug() -> list:
+    """Nombres no utilizables y apellidos curados, en minúsculas y sin tildes, para buscarlos dentro de una dirección web
+    (las direcciones escriben «rodolfo-stange» en minúsculas y con guiones, que las expresiones de texto no ven)."""
+    if not _FORMAS_SLUG:
+        den = leer(LISTA_NO_UTILIZABLES)
+        _FORMAS_SLUG.extend(sorted({slug(f) for f in den.get("formas", {})} | apellidos_en_ids(den)))
+    return _FORMAS_SLUG
+
+
+def slug(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", sin_tildes(unquote(t)).lower()).strip()
+
+
+def url_nombra(url: str) -> list:
+    """Nombres no utilizables que aparecen en una dirección web (palabras enteras)."""
+    s = " " + slug(url) + " "
+    return [f for f in formas_slug() if f and " " + f + " " in s]
+
+
+def recorrer_urls(x, ruta: str = ""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k == "url" and isinstance(v, str):
+                yield f"{ruta}.url", v
+            else:
+                yield from recorrer_urls(v, f"{ruta}.{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from recorrer_urls(v, f"{ruta}[{i}]")
+
+
 def recorrer_ids(x, ruta: str = ""):
     if isinstance(x, dict):
         for k, v in x.items():
@@ -186,6 +220,9 @@ def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> li
     for ruta, texto in recorrer_textos(p):
         for forma, persona, _a, _b in menciones(texto, regex):
             err.append(f"nombre no utilizable «{forma}» ({persona}) en {ruta}")
+    for ruta, url in recorrer_urls(p):
+        for f in url_nombra(url):
+            err.append(f"la dirección web de {ruta} nombra a una persona no utilizable («{f}»)")
     for ruta, ident in recorrer_ids(p):
         trozos = set(sin_tildes(ident).lower().split("_"))
         for ap in sorted(trozos & ids_vetados):

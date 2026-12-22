@@ -53,6 +53,7 @@ static func _agregar_ui(ed: PantallaEditorEscenario) -> void:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	var base := OptionButton.new()
+	base.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	base.name = "BaseNuevo"
 	base.custom_minimum_size = Vector2(0, 48)
 	base.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -175,6 +176,7 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 	_deslizador(ed, id, "inst", "Instituciones: cambio ↔ orden", float(ide.get("inst", 0.0)))
 	c.add_child(Tema.etiqueta("Región bastión", 12, Tema.TEXTO_SUAVE))
 	var reg := OptionButton.new()
+	reg.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
 	reg.name = "Region"
 	reg.custom_minimum_size = Vector2(0, 48)
 	for r in ed.datos["regiones"]:

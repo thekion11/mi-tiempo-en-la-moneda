@@ -70,7 +70,9 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	j.pressed.connect(func() -> void:
 		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
 		if Escenario.errores(esc, pe.datos).is_empty():
-			pe.jugar.emit(esc))
+			pe.jugar.emit(esc)
+		else:
+			pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta.")))
 	fila.add_child(j)
 	var ed := Tema.boton_secundario(pe.tr("Editar una copia"), Tema.CREMA, 44)
 	ed.name = "Editar"

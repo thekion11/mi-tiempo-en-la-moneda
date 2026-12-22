@@ -52,7 +52,8 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 				return false
 			return not c.has("aprobacion_min") or float(e.resultado_final.get("aprobacion", e.ind("aprobacion"))) >= float(c["aprobacion_min"])
 		"epoca":
-			return String(esc.get("id", "")).begins_with(String(c.get("prefijo", "")))
+			var id := String(esc.get("id", ""))
+			return id.begins_with(String(c.get("prefijo", ""))) and not Epoca.epoca_de(id.trim_prefix(String(c.get("prefijo", "")))).is_empty()  # un gobierno real del índice, no una copia ni un id inventado
 	return false
 
 
