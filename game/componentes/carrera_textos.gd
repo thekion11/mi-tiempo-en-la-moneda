@@ -56,6 +56,38 @@ static func tr_f(plantilla: String, args: Array) -> String:
 	return Idioma.t(plantilla) % args
 
 
+static func rellenar(texto: String, nombres: Dictionary) -> String:
+	## Reemplaza {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico} y {rival} por los nombres ficticios.
+	for k in nombres:
+		texto = texto.replace("{%s}" % k, String(nombres[k]))
+	return texto
+
+
+static func evento_txt(v: CarreraVida, id: String, campo: String) -> String:
+	## Título o texto de un evento, traducido y con los nombres de tus contactos y tu rival.
+	return rellenar(Idioma.t(String(v.evento(id)[campo])), CarreraEventos.nombres(v))
+
+
+static func ley_nombre(v: CarreraVida, id: String) -> String:
+	return Idioma.t(String(CarreraMandato.ley(v, id).get("titulo", id)))
+
+
+static func comision(v: CarreraVida, id: String) -> String:
+	return Idioma.t(String(v.cat["congreso"]["comisiones"].get(id, {}).get("nombre", id)))
+
+
+static func proyecto_nombre(v: CarreraVida, id: String) -> String:
+	return Idioma.t(String(CarreraMandato.proyecto(v, id).get("nombre", id)))
+
+
+static func tipo_contacto(v: CarreraVida, tipo: String) -> String:
+	return Idioma.t(String(v.cat["contactos"]["tipos"].get(tipo, {}).get("nombre", tipo)))
+
+
+static func voto_txt(voto: String) -> String:
+	return Idioma.t({"a_favor": "A favor", "en_contra": "En contra", "abstencion": "Abstención"}.get(voto, voto))
+
+
 static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> String:
 	## Un hecho de la historia redactado, con la edad delante.
 	var a := String(h["a"])
@@ -77,21 +109,29 @@ static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> 
 		"afiliacion":
 			txt = Idioma.t("Quedaste como independiente.") if a == "" else tr_f("Te afiliaste a %s.", [partido(datos, a)])
 		"evento":
-			txt = Idioma.t(String(v.evento(a)["opciones"][int(b)]["cronica"]))
+			txt = rellenar(Idioma.t(String(v.evento(a)["opciones"][int(b)]["cronica"])), h.get("n", {}))
 		"polemica":
 			txt = Idioma.t("Una polémica en redes te pasó la cuenta.")
 		"candidatura":
 			txt = tr_f("Inscribiste tu candidatura a %s.", [nombre_cargo(v, a).to_lower()])
 		"gana":
-			txt = tr_f("Ganaste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+			if CarreraPolitica.modo(v, a) == "lista":
+				txt = tr_f("Ganaste un escaño de %s; tu lista sacó %s.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+			else:
+				txt = tr_f("Ganaste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
 		"pierde":
-			txt = tr_f("Perdiste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+			if CarreraPolitica.modo(v, a) == "lista":
+				txt = tr_f("Tu lista sacó %s, pero no te alcanzó para un escaño de %s.", [votos(float(b)), nombre_cargo(v, a).to_lower()])
+			else:
+				txt = tr_f("Perdiste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
 		"fin_cargo":
 			txt = tr_f("Terminaste tu periodo como %s.", [nombre_cargo(v, a).to_lower()])
 		"presidencia":
 			txt = Idioma.t("Inscribiste tu candidatura a la Presidencia de la República.")
 		"retiro":
 			txt = Idioma.t("Te retiraste de la vida pública.")
+		_:
+			txt = CarreraHistoria.linea(v, datos, String(h["k"]), a, b)
 	return tr_f("%d años · %s", [v.edad(int(h["t"])), txt])
 
 

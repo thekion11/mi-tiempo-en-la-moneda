@@ -1,6 +1,6 @@
 class_name CarreraHojas
 extends RefCounted
-## Hojas del modo «Carrera desde cero» (§R15): formulario de inicio, estudios, trabajo, partido y candidaturas. Cada una devuelve las filas
+## Hojas del modo «Carrera desde cero» (§R15): formulario de inicio, estudios, trabajo y partido (las políticas, en CarreraHojasCargo). Cada una devuelve las filas
 ## que la pantalla pone en su lista; los toques llaman a `hacer(accion: Callable)`, que ejecuta la acción de la simulación, guarda y redibuja.
 ## Solo presentación: toda regla vive en CarreraVida y CarreraPolitica.
 
@@ -30,7 +30,9 @@ static func estudios(v: CarreraVida, elegir_pago: Callable) -> Array[Control]:
 			var i: Dictionary = v.cat["instituciones"][String(inst)]
 			var l1 := "%s · %s" % [Idioma.t(String(c["nombre"])), Idioma.t(String(i["nombre"]))]
 			var l2 := CarreraTextos.tr_f("%d semestres · arancel %s por semestre", [int(c["semestres"]), CarreraTextos.plata(float(i["arancel"]))])
-			out.append(fila([[l1, 14, Tema.TEXTO, true], [l2, 12, Tema.TEXTO_SUAVE]], true, elegir_pago.bind(String(c["id"]), String(inst))))
+			var req := String(i.get("requiere", ""))
+			var ok := req == "" or (v.cat["niveles"] as Array).find(req) <= (v.cat["niveles"] as Array).find(v.nivel_titulo())
+			out.append(fila([[l1, 14, Tema.TEXTO, true], [l2 if ok else CarreraTextos.razon(v, "requiere_titulo_previo"), 12, Tema.TEXTO_SUAVE]], ok, elegir_pago.bind(String(c["id"]), String(inst))))
 	return out
 
 
@@ -72,41 +74,6 @@ static func partidos(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Arra
 			continue
 		out.append(fila([[CarreraTextos.partido(datos, id), 14, Tema.TEXTO, true], [Idioma.t(String(p["alias_bloque"])), 12, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return v.afiliar(id))))
 	out.append(FilasUI.nota(Idioma.t("Partidos ficticios, con cifras ilustrativas.")))
-	return out
-
-
-static func candidaturas(v: CarreraVida, hacer: Callable) -> Array[Control]:
-	## Todos los cargos reales con sus requisitos legales; se puede inscribir solo lo que hoy cumple (concejal, alcalde y Presidente).
-	var out: Array[Control] = []
-	for cargo in v.cat["orden_cargos"]:
-		var c: Dictionary = v.cat["cargos"][cargo]
-		var col := FilasUI.col(6)
-		var cab := HBoxContainer.new()
-		var nom := Tema.etiqueta(Idioma.t(String(c["nombre"])), 15, Tema.TEXTO, true)
-		nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cab.add_child(nom)
-		cab.add_child(Tema.etiqueta_corta(CarreraTextos.tr_f("desde %d años", [int(c["edad_min"])]), 12, Tema.ORO))
-		col.add_child(cab)
-		col.add_child(Tema.etiqueta(Idioma.t(String(c["requisitos"])), 11, Tema.TEXTO_SUAVE))
-		if not bool(c["jugable"]):
-			col.add_child(Tema.etiqueta(CarreraTextos.tr_f("Llega en la fase %d del modo carrera.", [int(c["fase"])]), 12, Tema.CREMA))
-		elif cargo == "presidente":
-			for via in ["partido", "independiente", "propio"]:
-				var r: Dictionary = CarreraPolitica.requisitos(v, "presidente", via)
-				var nombres := {"partido": "Con tu partido", "independiente": "Como independiente (con firmas)", "propio": "Fundando tu propio partido"}
-				var ok := bool(r["ok"])
-				col.add_child(fila([[Idioma.t(String(nombres[via])), 14, Tema.ORO if ok else Tema.TEXTO, true], [Idioma.t("Disponible: pasas a la campaña presidencial") if ok else Idioma.t("Aún no cumples los requisitos"), 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraPolitica.ir_a_presidencia(v, via)), 60))
-				if not ok:
-					col.add_child(Tema.etiqueta(CarreraTextos.razon(v, String(r["razon"])), 11, Tema.TEXTO_SUAVE))
-		else:
-			var r2: Dictionary = CarreraPolitica.requisitos(v, cargo)
-			var tipo := String(c["eleccion"])
-			var cuando := CarreraTextos.tr_f("Próxima inscripción: a los %d años (primer semestre).", [v.edad(CarreraPolitica.proxima_inscripcion(v, tipo))])
-			col.add_child(fila([[Idioma.t("Inscribir candidatura"), 14, Tema.ORO if bool(r2["ok"]) else Tema.TEXTO, true], [cuando if bool(r2["ok"]) else Idioma.t("Aún no cumples los requisitos"), 11, Tema.TEXTO_SUAVE]], bool(r2["ok"]), hacer.bind(func() -> Dictionary: return CarreraPolitica.postular(v, cargo)), 60))
-			if not bool(r2["ok"]):
-				col.add_child(Tema.etiqueta("%s %s" % [CarreraTextos.razon(v, String(r2["razon"])), cuando], 11, Tema.TEXTO_SUAVE))
-		out.append(FilasUI.tarjeta(_margen(col)))
-	out.append(FilasUI.nota(Idioma.t("Requisitos según la Constitución y las leyes chilenas vigentes; cada cargo cita su artículo. Votos y rivales, ilustrativos.")))
 	return out
 
 

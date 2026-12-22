@@ -96,7 +96,54 @@ func _correr() -> void:
 	p._pestana = "historia"
 	p._redibujar()
 	await _cuadros(2)
-	_check(p._cuerpo.get_child_count() == (p.vida.st["historia"] as Array).size(), "la pestaña Historia muestra cada hecho")
+	var hechos := p._cuerpo.get_children().filter(func(n: Node) -> bool: return n is Label and not String(n.name).begins_with("Capitulo"))
+	_check(hechos.size() == (p.vida.st["historia"] as Array).size(), "la pestaña Historia muestra cada hecho (%d de %d)" % [hechos.size(), (p.vida.st["historia"] as Array).size()])
+	_check(p._cuerpo.find_children("Capitulo*", "Label", false, false).size() >= 1, "la historia se ordena por capítulos")
+	_tactil_y_dentro(p, "historia")
+	# 3b) Fase 2: hojas de red, región y candidaturas; votación en sala, mandato y campaña por listas o con segunda vuelta.
+	p._pestana = "vida"
+	for h in ["red", "region", "candidaturas"]:
+		p.abrir_hoja(h)
+		await _cuadros(2)
+		_tactil_y_dentro(p._hoja, h)
+	p.cerrar_hoja()
+	var fase2: GDScript = load("res://tests/test_carrera_fase2.gd")
+	var vida_orig := p.vida
+	for obj in [["diputado", "metropolitana", 101], ["gobernador", "biobio", 303]]:
+		var vv := CarreraVida.crear(main.datos["carrera_vida"], main.datos["coalicion"], int(obj[2]), {"nombre": "Bot", "region": String(obj[1]), "origen": "medios"})
+		fase2.bot(vv, String(obj[0]))
+		var guardia := 0
+		while vv.bloqueo() != "" and guardia < 20:
+			guardia += 1
+			if String(vv.st["pendiente"]) != "":
+				vv.decidir(String(vv.st["pendiente"]), 0)
+			elif String(vv.st["votacion"]) != "":
+				break
+		if String(obj[0]) == "diputado" and String(vv.st["votacion"]) == "":
+			vv.avanzar_semestre("bancada")
+			while String(vv.st["pendiente"]) != "":
+				vv.decidir(String(vv.st["pendiente"]), 0)
+		p.vida = vv
+		p._redibujar()
+		await _cuadros(2)
+		_tactil_y_dentro(p, obj[0])
+		if String(obj[0]) == "diputado":
+			var bv: Button = p.find_child("Voto_a_favor", true, false)
+			_check(bv != null and p._pie.disabled, "el diputado ve la votación en sala y el pie espera su voto")
+			if bv != null:
+				bv.pressed.emit()
+				await _cuadros(2)
+				_check(String(vv.st["votacion"]) == "" and (vv.st["votos"] as Array).size() >= 1, "votar en sala deja el voto anotado")
+			p.abrir_hoja("comision")
+		else:
+			_check(p.find_child("Hoja_proyecto", true, false) != null, "el gobernador ve su proyecto regional y el consejo")
+			p.abrir_hoja("proyecto")
+		await _cuadros(2)
+		_tactil_y_dentro(p._hoja, "mandato " + String(obj[0]))
+		p.cerrar_hoja()
+	p.vida = vida_orig
+	p.guardar.emit()  # votar guardó la vida del bot: se vuelve a guardar la original
+	p._redibujar()
 	var sha := Huella.sha(p.vida.st)
 	# 4) «Continuar» del menú reproduce la misma vida.
 	main.mostrar_menu()

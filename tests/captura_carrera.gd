@@ -71,10 +71,10 @@ func _correr() -> void:
 			CarreraPolitica.campana(v, "puerta")
 			continue
 		if bool(CarreraPolitica.requisitos(v, "presidente", "partido")["ok"]):
-			CarreraPolitica.ir_a_presidencia(v, "partido")
+			CarreraPresidencia.ir_a_presidencia(v, "partido")
 			break
 		if bool(CarreraPolitica.requisitos(v, "presidente", "independiente")["ok"]):
-			CarreraPolitica.ir_a_presidencia(v, "independiente")
+			CarreraPresidencia.ir_a_presidencia(v, "independiente")
 			break
 		var fv := v.focos_validos()
 		v.avanzar_semestre("militar" if fv.has("militar") else String(fv.keys()[0]))

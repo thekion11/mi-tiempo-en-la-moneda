@@ -11716,3 +11716,379 @@ msgstr "How do you pay for %s?"
 #: game/pantallas/pantalla_carrera.gd
 msgid "Aún no cumples los requisitos"
 msgstr "You don't meet the requirements yet"
+
+#: game/componentes/carrera (fase 2)
+msgid "Conociste a %s (%s), que se sumó a tu red."
+msgstr "You met %s (%s), who joined your network."
+
+#: game/componentes/carrera (fase 2)
+msgid "Perdiste el contacto con %s (%s)."
+msgstr "You lost touch with %s (%s)."
+
+#: game/componentes/carrera (fase 2)
+msgid "Te mudaste de %s a %s."
+msgstr "You moved from %s to %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Apareció tu rival de generación: %s, de %s."
+msgstr "Your generational rival appeared: %s, from %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Le ganaste a %s en la elección a %s."
+msgstr "You beat %s in the election for %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "%s te ganó en la elección a %s."
+msgstr "%s beat you in the election for %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Ganaste la primaria de tu partido a %s con %s."
+msgstr "You won your party's primary for %s with %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Perdiste la primaria de tu partido a %s con %s."
+msgstr "You lost your party's primary for %s with %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Pasaste a segunda vuelta a %s con %s en la primera."
+msgstr "You made the runoff for %s with %s in the first round."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu moción en la comisión de %s se convirtió en ley."
+msgstr "Your bill in the %s committee became law."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu moción se convirtió en ley."
+msgstr "Your bill became law."
+
+#: game/componentes/carrera (fase 2)
+msgid "Inauguraste el proyecto %s."
+msgstr "You opened the %s project."
+
+#: game/componentes/carrera (fase 2)
+msgid "Pusiste en marcha el proyecto %s."
+msgstr "You launched the %s project."
+
+#: game/componentes/carrera (fase 2)
+msgid "Entraste a la comisión de %s."
+msgstr "You joined the %s committee."
+
+#: game/componentes/carrera (fase 2)
+msgid "Votaste %s: %s."
+msgstr "You voted %s: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Renunciaste a tu cargo de %s."
+msgstr "You resigned as %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "%d años, en %s."
+msgstr "%d years old, in %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Títulos: %s."
+msgstr "Degrees: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "ninguno"
+msgstr "none"
+
+#: game/componentes/carrera (fase 2)
+msgid "Cargos: %s."
+msgstr "Offices: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "ninguno todavía"
+msgstr "none yet"
+
+#: game/componentes/carrera (fase 2)
+msgid "Leyes propias: %d · obras inauguradas: %d · votos en sala: %d."
+msgstr "Your own laws: %d · projects opened: %d · floor votes: %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Contactos: %d · decisiones difíciles: %d."
+msgstr "Contacts: %d · tough decisions: %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu rival, %s: %d duelos, ganaste %d."
+msgstr "Your rival, %s: %d showdowns, you won %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "El legado"
+msgstr "The legacy"
+
+#: game/componentes/carrera (fase 2)
+msgid "La madurez política"
+msgstr "Political maturity"
+
+#: game/componentes/carrera (fase 2)
+msgid "La trayectoria"
+msgstr "The track record"
+
+#: game/componentes/carrera (fase 2)
+msgid "Los años de formación"
+msgstr "The formative years"
+
+#: game/componentes/carrera (fase 2)
+msgid "Los primeros pasos"
+msgstr "First steps"
+
+#: game/componentes/carrera (fase 2)
+msgid "Vínculo: %d"
+msgstr "Bond: %d"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu rival"
+msgstr "Your rival"
+
+#: game/componentes/carrera (fase 2)
+msgid "Aparecerá con tu primera candidatura: alguien de tu generación que te seguirá toda la carrera."
+msgstr "They will appear with your first candidacy: someone from your generation who will follow you throughout your career."
+
+#: game/componentes/carrera (fase 2)
+msgid "Fuerza %d · duelos %d · ganaste %d."
+msgstr "Strength %d · showdowns %d · you won %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Hoy: %s."
+msgstr "Now: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Lo que arrastras de tu pasado te resta %s puntos en cada elección."
+msgstr "What you carry from your past costs you %s points in every election."
+
+#: game/componentes/carrera (fase 2)
+msgid "Personas ficticias; votos ilustrativos."
+msgstr "Fictional people; illustrative votes."
+
+#: game/componentes/carrera (fase 2)
+msgid "Vives en %s hace %d años. Mudarte cuesta %s, conservas parte de tu red, pierdes tus contactos de barrio y tu trabajo, y debes vivir %d años en la nueva región para postular allá (salvo a senador o Presidente)."
+msgstr "You've lived in %s for %d years. Moving costs %s; you keep part of your network, lose your neighborhood contacts and your job, and must live %d years in the new region to run there (except for senator or President)."
+
+#: game/componentes/carrera (fase 2)
+msgid "Eres %s."
+msgstr "You are %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "%d diputados · %d senadores"
+msgstr "%d deputies · %d senators"
+
+#: game/componentes/carrera (fase 2)
+msgid "Integrar una comisión acelera tu moción y te da gestión cuando se vota un proyecto de su tema. Cambiarte reinicia tu moción."
+msgstr "Joining a committee speeds up your bill and earns you results when a bill on its topic is voted. Switching restarts your bill."
+
+#: game/componentes/carrera (fase 2)
+msgid "Para ir al Congreso tienes que dejar este cargo más de un año antes de la elección (art. 57 de la Constitución): renuncia a más tardar en el primer semestre del año de las municipales."
+msgstr "To run for Congress you must leave this office more than a year before the election (art. 57 of the Constitution): resign no later than the first semester of the municipal election year."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu proyecto emblemático avanza cuando lo empujas, y más rápido con el consejo regional a favor. Cambiarlo pierde el avance."
+msgstr "Your flagship project moves when you push it, and faster with the regional council on your side. Switching loses the progress."
+
+#: game/componentes/carrera (fase 2)
+msgid "Ya inaugurado."
+msgstr "Already opened."
+
+#: game/componentes/carrera (fase 2)
+msgid "avance %d"
+msgstr "progress %d"
+
+#: game/componentes/carrera (fase 2)
+msgid "Pierdes el sueldo y la gestión; quedas libre para otra candidatura."
+msgstr "You lose the salary and your results; you're free for another candidacy."
+
+#: game/componentes/carrera (fase 2)
+msgid "Renunciar al cargo"
+msgstr "Resign from office"
+
+#: game/componentes/carrera (fase 2)
+msgid "Proyectos genéricos; avance y efectos ilustrativos."
+msgstr "Generic projects; illustrative progress and effects."
+
+#: game/componentes/carrera (fase 2)
+msgid "Requisitos según la Constitución y las leyes chilenas vigentes; cada cargo cita su artículo. Votos, listas y rivales, ilustrativos."
+msgstr "Requirements according to the Constitution and current Chilean law; each office cites its article. Votes, lists and rivals are illustrative."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu distrito: el %d, con %d escaños."
+msgstr "Your district: number %d, with %d seats."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu región elige %d senadores. En la próxima elección %s."
+msgstr "Your region elects %d senators. In the next election it %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "le toca"
+msgstr "is up"
+
+#: game/componentes/carrera (fase 2)
+msgid "no le toca"
+msgstr "is not up"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu provincia elige %d consejeros regionales."
+msgstr "Your province elects %d regional councilors."
+
+#: game/componentes/carrera (fase 2)
+msgid "Compites con otra figura de tu partido; si pierdes, no puedes ir por este cargo en esta elección."
+msgstr "You compete with another figure from your party; if you lose, you can't run for this office in this election."
+
+#: game/componentes/carrera (fase 2)
+msgid "Ir a primarias (Ley 20.640)"
+msgstr "Go to primaries (Law 20.640)"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tus contactos suman votos según su tipo y lo cercanos que sean. El vínculo baja si no los cuidas: elige «Hacer contactos» como foco para cultivarlos."
+msgstr "Your contacts add votes depending on their type and how close they are. The bond fades if you neglect them: choose “Make contacts” as your focus to keep them."
+
+#: game/componentes/carrera (fase 2)
+msgid "Aún no tienes contactos cercanos."
+msgstr "You have no close contacts yet."
+
+#: game/componentes/carrera (fase 2)
+msgid "pierdes a tu contacto: %s"
+msgstr "you lose your contact: %s"
+
+#: game/componentes/carrera (fase 2)
+msgid "te puede pasar la cuenta en las urnas"
+msgstr "it may cost you at the ballot box"
+
+#: game/componentes/carrera (fase 2)
+msgid "En sala: %s"
+msgstr "On the floor: %s"
+
+#: game/componentes/carrera (fase 2)
+msgid "Apoyo ciudadano: %d %%."
+msgstr "Public support: %d %%."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu bancada vota: %s."
+msgstr "Your caucus votes: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Votaciones genéricas e ilustrativas: no son proyectos reales."
+msgstr "Generic, illustrative votes: these are not real bills."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu trabajo en el Congreso"
+msgstr "Your work in Congress"
+
+#: game/componentes/carrera (fase 2)
+msgid "Aún no integras una comisión: elígela para que tu moción avance más rápido."
+msgstr "You're not on a committee yet: choose one so your bill moves faster."
+
+#: game/componentes/carrera (fase 2)
+msgid "Comisión: %s."
+msgstr "Committee: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu moción: %d de %d. Leyes propias: %d."
+msgstr "Your bill: %d of %d. Your own laws: %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Elegir comisión"
+msgstr "Choose committee"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu gobierno regional"
+msgstr "Your regional government"
+
+#: game/componentes/carrera (fase 2)
+msgid "Proyecto: %s (%d de %d)."
+msgstr "Project: %s (%d of %d)."
+
+#: game/componentes/carrera (fase 2)
+msgid "Elige tu proyecto emblemático para la región."
+msgstr "Choose your flagship project for the region."
+
+#: game/componentes/carrera (fase 2)
+msgid "Apoyo del consejo regional: %d. Obras inauguradas: %d."
+msgstr "Regional council support: %d. Projects opened: %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Proyecto regional"
+msgstr "Regional project"
+
+#: game/componentes/carrera (fase 2)
+msgid "Segunda vuelta a %s · semana %d de %d"
+msgstr "Runoff for %s · week %d of %d"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu lista: %s, %d de %d escaños. Hoy quedarías %d.º en tu lista."
+msgstr "Your list: %s, %d of %d seats. Today you'd be no. %d on your list."
+
+#: game/componentes/carrera (fase 2)
+msgid "Proyección: %s contra %s de tu rival en la primera vuelta."
+msgstr "Projection: %s, against your rival's %s in the first round."
+
+#: game/componentes/carrera (fase 2)
+msgid "Proyección: %s; tu rival, %s. Con 40 %% ganas en primera vuelta; si nadie llega, van los dos primeros."
+msgstr "Projection: %s; your rival, %s. With 40 %% you win in the first round; if nobody gets there, the top two go to a runoff."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu red suma %s: %s."
+msgstr "Your network adds %s: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu lista sacó %s y %d de %d escaños; quedaste %d.º en tu lista."
+msgstr "Your list got %s and %d of %d seats; you came no. %d on your list."
+
+#: game/componentes/carrera (fase 2)
+msgid "Primera vuelta: tú %s, tu rival %s."
+msgstr "First round: you %s, your rival %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Segunda vuelta: %s."
+msgstr "Runoff: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Pasas a segunda vuelta a %s"
+msgstr "You're in the runoff for %s"
+
+#: game/componentes/carrera (fase 2)
+msgid "Vives en %s (distrito %d) hace %d años."
+msgstr "You've lived in %s (district %d) for %d years."
+
+#: game/componentes/carrera (fase 2)
+msgid "Contactos: %d de %d."
+msgstr "Contacts: %d of %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu rival: %s."
+msgstr "Your rival: %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Región"
+msgstr "Region"
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu red"
+msgstr "Your network"
+
+#: game/componentes/carrera (fase 2)
+msgid "nuevo contacto: %s"
+msgstr "new contact: %s"
+
+#: game/componentes/carrera (fase 2)
+msgid "Ganaste un escaño de %s; tu lista sacó %s."
+msgstr "You won a seat as %s; your list got %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu lista sacó %s, pero no te alcanzó para un escaño de %s."
+msgstr "Your list got %s, but it wasn't enough for your seat as %s."
+
+#: game/componentes/carrera (fase 2)
+msgid "Próximas inscripciones: municipales y regionales a los %d años; presidencial y parlamentarias a los %d."
+msgstr "Next registrations: municipal and regional at age %d; presidential and parliamentary at %d."
+
+#: game/componentes/carrera (fase 2)
+msgid "Tu vida en resumen"
+msgstr "Your life at a glance"
+
+#: game/componentes/carrera (fase 2)
+msgid "Vota primero el proyecto en sala"
+msgstr "Vote on the bill on the floor first"
+
+#: game/componentes/carrera (fase 2)
+msgid "Comisiones"
+msgstr "Committees"

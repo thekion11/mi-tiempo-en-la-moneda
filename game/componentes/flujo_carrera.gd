@@ -55,7 +55,8 @@ static func continuar(main: Node) -> bool:
 
 
 static func _partidos(datos: Dictionary) -> Array:
-	return (datos["coalicion"] as Array).map(func(x: Dictionary) -> String: return String(x["id"]))
+	## Fichas de los partidos ficticios: la carrera usa su ideología, escaños y región fuerte (listas y bancada).
+	return datos["coalicion"]
 
 
 static func _conectar(main: Node, p: PantallaCarrera) -> void:
@@ -80,7 +81,7 @@ static func presidencia(main: Node, res: Dictionary) -> void:
 	p.base = base
 	p.personaje = res["personaje"]
 	p.fundado.connect(func(partido: Dictionary) -> void:
-		CarreraPolitica.aplicar_a_partido(partido, res)
+		CarreraPresidencia.aplicar_a_partido(partido, res)
 		borrar(Ajustes.ranura)
 		main._iniciar_campana(partido))
 	main._cambiar(p)
