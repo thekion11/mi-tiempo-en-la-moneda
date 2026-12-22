@@ -111,6 +111,16 @@ Dueño (22-dic-2026): «14 si pero uno decide, asi puedes ganarle al presidente 
 - Logros: «Cambiaste la historia» (`gana_eleccion` con `modo: enfrentar` e `inicio: campana`) y «Mejor que el original» (`fin_mandato` con `modo: jugar_como` y `aprobacion_min_ley`, la aprobación de `hemiciclo.umbral_victoria_presidencial`). El filtro `modo` solo se cumple en un escenario de las épocas (`EpocaModos.de_epoca`), como «Viaje en el tiempo».
 - Pruebas: `tests/test_epocas_modos.gd`, `tests/test_epocas_modos_revision.gd` y las pruebas negativas y positivas de `tools/validar_escenarios_modos.py` (que importa `tools/validar_escenarios.py`).
 
+## Economía de la época
+Campo opcional de la raíz (`sim/escenario_economia.gd › EscenarioEconomia`; épocas: `docs/EPOCAS.md` › «Economía de la época»), autocontenido como los demás: viaja en `partido.escenario`, así el replay y la instantánea aplican lo mismo sin leer `data/epocas/`.
+```json
+"economia": {"indicadores": {"inflacion": {"inicial": 15.0, "media": 15.0}}, "informe": false, "contexto": "Inflación de 1973: 352,8 % …"}
+```
+- `indicadores`: por id de `data/leyes.json › economia › indicadores`, `inicial` (el valor con que parte) y/o `media` (el nivel al que vuelve cada semana; la aprobación y la caja se mueven con la distancia a la media), números finitos dentro del `[min, max]` del indicador (sin `max`, sin techo). Lo que no se nombra queda con los valores del juego.
+- `informe`: `false` oculta el informe trimestral (el aviso de la semana y el botón de Hacienda).
+- `contexto`: texto (hasta `max_contexto_economia` caracteres, con las reglas de texto del formato) que Hacienda muestra como «La economía de la época».
+- `Escenario.aplicar` lo aplica en una **copia** de las leyes que copia solo `leyes`, `economia`, su lista de indicadores y los indicadores tocados (lo demás se comparte; los datos del juego no cambian). Validación igual en `Escenario.errores` y `tools/validar_escenarios_economia.py` (con pruebas negativas). La ficha de la galería dice «Indicadores económicos de la época: N» y «Sin informe económico trimestral».
+
 ## Galería
 Decisión del dueño: compartir por archivo y texto «con galería mía», curada por él en el devlog de itch.io. Cada escenario elegido para la galería va con su **ficha**: una tarjeta corta en Markdown que se lee bien como texto plano.
 - `python3 tools/ficha_escenario.py archivo.json [más.json | carpeta]`: imprime la ficha de cada escenario. Antes lo valida con las funciones de `tools/validar_escenarios.py` (se importan, no se copian) y **se niega** con un escenario que tiene errores (los lista y sale con 1).

@@ -571,6 +571,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Lavaderos de oro con trabajo indígena forzado (Marga Marga, 1541).",
      "Reparto de encomiendas y mercedes de tierra a los conquistadores.",
@@ -1047,6 +1049,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Tasa de Santillán: sistema de mita rotativa para el trabajo indígena.",
      "Hurtado fue sometido a juicio de residencia por repartir encomiendas de forma arbitraria."
@@ -1481,6 +1485,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Recursos escasos y refuerzos del Perú tardíos.",
      "La caída de las ciudades del sur cortó gran parte de la mano de obra de las encomiendas y provocó crisis."
@@ -1926,6 +1932,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1602: Mensura General de Tierras que consolida la gran propiedad del valle central.",
      "1603: se aprueba el Real Situado, subsidio anual al ejército de la frontera.",
@@ -2383,6 +2391,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Esclavitud legal de cautivos de guerra mapuche (desde 1608), principal mano de obra de las haciendas.",
      "Dependencia del Real Situado para el ejército.",
@@ -2834,6 +2844,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Desde fines del siglo XVII el valle central abastece de trigo a Perú.",
      "1739: saqueo inglés de Portobelo; en los 1740 llegan los navíos de registro.",
@@ -3274,6 +3286,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1765: termina la exclusividad del puerto de Sevilla para el comercio americano.",
      "Talcahuano declarado puerto de registro.",
@@ -3656,6 +3670,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1776: Cuyo pasa al virreinato del Río de la Plata.",
      "1777-1778: primer censo general, 259.646 habitantes.",
@@ -4076,6 +4092,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "1791: abolición de la encomienda; el tributo pasa a la Corona.",
      "Obras públicas: camino Santiago-Valparaíso y tajamares del Mapocho.",
@@ -4472,6 +4490,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Desde 1800 España abrió el comercio colonial a barcos neutrales.",
      "El contrabando inglés crece en la costa."

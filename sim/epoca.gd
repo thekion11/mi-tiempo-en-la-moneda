@@ -134,6 +134,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var hs := EpocaModos.historia_siguiente(datos, epoca, g)  # lo que vino después, para la pantalla final (sim/epoca_modos.gd)
 	if hs != "":
 		esc[EscenarioModos.HISTORIA] = hs
+	var eco := EpocaEconomia.campo(datos, epoca, g, cfg, r, int(inicio.left(4)))  # economía de la época (sim/epoca_economia.gd)
+	if not eco.is_empty():
+		esc[EscenarioEconomia.CAMPO] = eco
 	return esc
 
 

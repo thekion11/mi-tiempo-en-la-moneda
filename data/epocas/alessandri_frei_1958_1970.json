@@ -656,6 +656,8 @@
     ],
     "inflacion": "33% en 1959, 5,4% en 1960 y 45,3% en 1963 (BCN).",
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Tipo de cambio fijo y apertura de importaciones.",
      "Crisis de balanza de pagos en 1961; devaluación a fines de 1962.",
@@ -1372,6 +1374,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Alza del precio del cobre desde 1966.",
      "Reducción de aranceles a bienes de capital.",

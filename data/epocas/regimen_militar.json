@@ -756,7 +756,12 @@
      "cobre"
     ],
     "inflacion": "352,8 % (1973); 504,7 % (1974); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1973": 352.8,
+     "1974": 504.7
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Inflación anual promedio: 352,8 % (1973) y 504,7 % (1974) según Banco Mundial vía FRED.",
      "La Junta legisla por decretos leyes."
@@ -1596,7 +1601,16 @@
      "productos forestales"
     ],
     "inflacion": "374,7 % (1975); 211,9 % (1976); 92,0 % (1977); 40,1 % (1978); 33,4 % (1979); 35,1 % (1980); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1975": 374.7,
+     "1976": 211.9,
+     "1977": 92.0,
+     "1978": 40.1,
+     "1979": 33.4,
+     "1980": 35.1
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Ajuste y apertura comercial desde 1975.",
      "Codelco formalizado por DL 1349 y 1350 (1976)."
@@ -2300,7 +2314,14 @@
      "harina de pescado"
     ],
     "inflacion": "19,7 % (1981); 9,9 % (1982); 27,3 % (1983); 19,9 % (1984); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1981": 19.7,
+     "1982": 9.9,
+     "1983": 27.3,
+     "1984": 19.9
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "PIB −14,3 % en 1982; desempleo 23,7 % (Memoria Chilena).",
      "Devaluación del peso de 18 % e intervención de más de cinco bancos."
@@ -3137,7 +3158,15 @@
      "harina de pescado"
     ],
     "inflacion": "30,7 % (1985); 19,5 % (1986); 19,9 % (1987); 14,7 % (1988); 17,0 % (1989); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1985": 30.7,
+     "1986": 19.5,
+     "1987": 19.9,
+     "1988": 14.7,
+     "1989": 17.0
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Privatización de empresas públicas (Chilectra, Compañía de Teléfonos).",
      "Recuperación tras la crisis de 1982-1983."

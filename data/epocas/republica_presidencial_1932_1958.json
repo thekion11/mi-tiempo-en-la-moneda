@@ -631,6 +631,8 @@
      "1937": 9.76,
      "1938": 2.22
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Recuperación desde 1934; ingresos fiscales superan el nivel previo a la crisis en 1935.",
      "COVENSA reemplaza a la COSACH (1934).",
@@ -1201,6 +1203,8 @@
      "1940": 9.1,
      "1941": 23.14
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "CORFO creada en 1939 con impuestos adicionales al cobre.",
      "Industrialización por sustitución de importaciones."
@@ -1524,6 +1528,8 @@
      "1941": 23.14,
      "1942": 25.52
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Segunda Guerra Mundial: demanda de cobre."
     ]
@@ -1964,6 +1970,8 @@
      "1945": 7.71,
      "1946": 30.08
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "ENDESA fundada en 1944.",
      "CORFO descubre petróleo en Magallanes (29-12-1945)."
@@ -2324,6 +2332,8 @@
     "inflacion_anual": {
      "1946": 30.08
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "CAP fundada en 1946."
     ]
@@ -2897,6 +2907,8 @@
      "1951": 23.39,
      "1952": 12.02
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Huachipato (CAP) inaugurada el 25-11-1950.",
      "ENAP (1950) e IANSA (1952).",
@@ -3513,6 +3525,8 @@
      "1957": 17.24,
      "1958": 32.51
     },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Banco del Estado, Ministerio de Minería y CORVI.",
      "Misión Klein-Saks 1955-1958.",

@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; congreso y sin_congreso: EscenarioCamaras
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -112,7 +112,8 @@ static func forma_valida(esc: Variant) -> bool:
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
-			or not EscenarioCartas.forma_valida(e) or not EscenarioCamaras.forma_valida(e):
+			or not EscenarioCartas.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
+			or not EscenarioEconomia.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -152,6 +153,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
 	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita o conserva (épocas) y piso del mazo
 	EscenarioCamaras.errores(e, datos, out)  # Congreso de la época: tamaño de las cámaras o sin Congreso
+	EscenarioEconomia.errores(e, datos, r, out, politica)  # economía de la época (indicadores iniciales, informe y contexto)
 	return out
 
 
@@ -383,6 +385,8 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 		d["indices_cartas"] = cc[1]
 	if EscenarioCalendario.hay(e):
 		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes
+	if EscenarioEconomia.hay(e):
+		d["leyes"] = EscenarioEconomia.leyes(d["leyes"], e)  # economía de la época sobre una copia de las leyes
 	d["leyes"] = EscenarioModos.leyes(d["leyes"], e, d["coalicion"])  # el rival real del escenario como rival de la campaña (sin rival, las mismas leyes)
 	d["leyes"] = EscenarioCamaras.leyes(d["leyes"], e)  # Congreso de la época (tamaño o sin Congreso) sobre una copia de las leyes
 	var quitados := {}

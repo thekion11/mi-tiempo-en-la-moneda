@@ -908,7 +908,13 @@
      "salitre"
     ],
     "inflacion": "Promedio anual: 20,1% (1971), 77,8% (1972) y 352,8% (1973) según FRED/Banco Mundial; Memoria Chilena da 606,1% anual en 1973.",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1971": 20.1,
+     "1972": 77.8,
+     "1973": 352.8
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Nacionalización del cobre (11-07-1971) y de bancos e industrias (área de propiedad social).",
      "Reforma agraria acelerada: unas 4.400 propiedades y más de 6,4 millones de ha expropiadas al 11-09-1973.",

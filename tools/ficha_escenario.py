@@ -131,6 +131,11 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Cartas del juego que conserva: {len(e['conservar_cartas'])}")
     if e.get("calendario"):
         lineas.append(f"- Calendario de la época: el mandato empieza el {e['calendario']['inicio_mandato']}")
+    eco = e.get("economia") if isinstance(e.get("economia"), dict) else {}  # economía de la época (sim/escenario_economia.gd)
+    if isinstance(eco.get("indicadores"), dict) and eco["indicadores"]:
+        lineas.append(f"- Indicadores económicos de la época: {len(eco['indicadores'])}")
+    if eco.get("informe") is False:
+        lineas.append("- Sin informe económico trimestral")
     lineas.append(f"- Tamaño: {_kb(bytes_texto(e))}")
     lineas.append("")
     lineas.append(COMO_JUGAR)

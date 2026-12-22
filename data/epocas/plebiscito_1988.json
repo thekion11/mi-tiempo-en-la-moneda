@@ -639,7 +639,11 @@
      "celulosa"
     ],
     "inflacion": "14,7 % (1988, promedio anual, Banco Mundial vía FRED)",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1988": 14.7
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Economía en recuperación tras la crisis de 1982-1983."
     ]

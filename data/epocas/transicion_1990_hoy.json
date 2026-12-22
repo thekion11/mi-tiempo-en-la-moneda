@@ -666,7 +666,14 @@
      "harina de pescado"
     ],
     "inflacion": "26,0 % (1990); 21,8 % (1991); 15,4 % (1992); 12,7 % (1993); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1990": 26.0,
+     "1991": 21.8,
+     "1992": 15.4,
+     "1993": 12.7
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Se mantuvo el modelo económico con prudencia fiscal y apertura, sumando más gasto social (Memoria Chilena)."
     ]
@@ -1295,7 +1302,16 @@
      "salmón"
     ],
     "inflacion": "11,4 % (1994); 8,2 % (1995); 7,4 % (1996); 6,1 % (1997); 5,1 % (1998); 3,3 % (1999); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "1994": 11.4,
+     "1995": 8.2,
+     "1996": 7.4,
+     "1997": 6.1,
+     "1998": 5.1,
+     "1999": 3.3
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Inflación en baja continua."
     ]
@@ -1813,7 +1829,16 @@
      "vino"
     ],
     "inflacion": "3,8 % (2000); 3,6 % (2001); 2,5 % (2002); 2,8 % (2003); 1,1 % (2004); 3,1 % (2005); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2000": 3.8,
+     "2001": 3.6,
+     "2002": 2.5,
+     "2003": 2.8,
+     "2004": 1.1,
+     "2005": 3.1
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Inflación baja y estable."
     ]
@@ -2363,7 +2388,14 @@
      "vino"
     ],
     "inflacion": "3,4 % (2006); 4,4 % (2007); 8,7 % (2008); 0,4 % (2009); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2006": 3.4,
+     "2007": 4.4,
+     "2008": 8.7,
+     "2009": 0.4
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Cobre sobre US$3,5 la libra en mayo de 2006; gran ahorro fiscal (Wikipedia).",
      "Plan de estímulo de más de US$4.000 millones ante la crisis de 2008-2009."
@@ -2926,7 +2958,14 @@
      "salmón"
     ],
     "inflacion": "1,4 % (2010); 3,3 % (2011); 3,0 % (2012); 1,8 % (2013); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2010": 1.4,
+     "2011": 3.3,
+     "2012": 3.0,
+     "2013": 1.8
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Reconstrucción tras el terremoto de 2010."
     ]
@@ -3507,7 +3546,14 @@
      "salmón"
     ],
     "inflacion": "4,7 % (2014); 4,4 % (2015); 3,8 % (2016); 2,2 % (2017); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2014": 4.7,
+     "2015": 4.4,
+     "2016": 3.8,
+     "2017": 2.2
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Reforma tributaria de 2014."
     ]
@@ -4204,7 +4250,14 @@
      "salmón"
     ],
     "inflacion": "2,4 % (2018); 2,6 % (2019); 3,1 % (2020); 4,5 % (2021); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2018": 2.4,
+     "2019": 2.6,
+     "2020": 3.1,
+     "2021": 4.5
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Estallido social (2019) y pandemia (2020)."
     ]
@@ -4969,7 +5022,14 @@
      "salmón"
     ],
     "inflacion": "11,6 % (2022); 7,6 % (2023); 4,3 % (2024); 4,2 % (2025); promedio anual",
-    "inflacion_anual": null,
+    "inflacion_anual": {
+     "2022": 11.6,
+     "2023": 7.6,
+     "2024": 4.3,
+     "2025": 4.2
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Inflación alta en 2022 y descenso posterior."
     ]
@@ -5721,6 +5781,8 @@
     ],
     "inflacion": null,
     "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
     "hechos": [
      "Recorte de 3 % del presupuesto de todos los ministerios anunciado el 9-mar-2026 (meta: USD 6.000 millones).",
      "Alza internacional del petróleo en 2026.",
