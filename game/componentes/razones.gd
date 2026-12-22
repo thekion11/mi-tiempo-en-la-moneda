@@ -319,6 +319,15 @@ const TEXTOS := {
 	"gira_reciente": "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas. Espera a que se despejen para planear otra.",
 	"gira_invalida": "Elige de 1 a 3 regiones distintas (no la Metropolitana) y de 1 a 3 semanas.",
 	"sin_gira": "No estás de gira: ya estás en Santiago. Elige regiones en «Planear una gira» si quieres salir.",
+	"faccion_no_disponible": "Las facciones de tu partido solo se manejan gobernando con escaños propios. Espera a la próxima semana de gobierno.",
+	"faccion_rota": "Esa facción rompió contigo: primero reconcíliate con ella para volver a tratar con sus líderes.",
+	"faccion_sin_quiebre": "Esa facción no ha roto contigo: usa «Escuchar» o un cargo si su lealtad baja.",
+	"faccion_reciente": "Ya lo hiciste hace poco con esa facción: espera unas semanas o usa otra decisión.",
+	"bc_no_disponible": "El Banco Central solo trata con el gobierno en ejercicio: espera a la próxima semana de gobierno.",
+	"bc_sin_vacante": "No hay cupo del Consejo por llenar: se renueva uno cada dos años. Espera el próximo vencimiento.",
+	"bc_perfil_invalido": "Elige otra candidatura: el Senado ya rechazó esa o no existe.",
+	"bc_reciente": "Ya lo hiciste este trimestre: espera a la próxima reunión de tasa.",
+	"bc_ancla_vigente": "Ya tienes un ancla fiscal vigente: cúmplela hasta su plazo antes de anunciar otra.",
 }
 
 

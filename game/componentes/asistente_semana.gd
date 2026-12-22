@@ -56,6 +56,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var cuenta := DiscursosUI.linea_resueltos(motor) if e.etapa == "gobierno" else ""  # ronda 14: lo anunciado en la Cuenta Pública se cobra
 	if cuenta != "":
 		out.append(Elenco.linea("vocera", cuenta))
+	var r16 := AvisosPartidoBanco.linea(motor)  # ronda 16: facciones de tu partido y Banco Central
+	if not r16.is_empty():
+		out.append(r16)
 	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
 	if sug != "":
 		out.append(Elenco.linea("asistente", sug))

@@ -66,6 +66,10 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		var nm := motor.mod.nemesis
 		out.append({"id": "rival", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Tu rival: %s") % String(nm.ficha()["nombre"]),
 			"estado": Idioma.t("Fuerza %d de 100 · %s.") % [roundi(nm.fuerza()), Idioma.t(String(TarjetaRival.NIVELES.get(nm.nivel(), "")))]})
+	if gob and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # facciones de tu partido (r16)
+		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
+	if gob and motor.mod.bc.activo() and not motor.mod.bc.estado().is_empty():  # Banco Central (r16)
+		out.append({"id": "banco_central", "rol": "hacienda", "categoria": "hacienda", "titulo": Idioma.t("Banco Central"), "estado": PanelBancoCentral.estado_corto(motor)})
 	if gob and not motor.mod.giras.cfg().is_empty():  # giras regionales (r13)
 		out.append({"id": "gira", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Giras regionales"), "estado": PanelGira.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -149,6 +153,16 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			if not reac.is_empty() and TarjetaRival.declaracion(reac) != "":
 				out.append(Idioma.t("%s dijo esta semana: «%s»") % [String(motor.mod.nemesis.ficha()["nombre"]), TarjetaRival.declaracion(reac)])
 			out.append(TarjetaRival.linea_eleccion(motor) + Idioma.t(" Tus errores lo hacen crecer; tus aciertos lo achican."))
+		"facciones":
+			out.append(PanelFacciones.estado_corto(motor) + Idioma.t(" Cada ala te acompaña según lo que haces: escúchalas antes de que sus díscolos te cuesten una votación."))
+			for f in motor.mod.facc.lista():
+				var dm := PanelFacciones.texto_demanda(motor, f["dem"])
+				if dm != "":
+					out.append("%s. %s" % [Idioma.t(motor.mod.facc.nombre(FaccionesPartido.IDS.find(String(f["id"])))), dm])
+					break
+		"banco_central":
+			out.append(PanelBancoCentral.estado_corto(motor))
+			out.append(Idioma.t("Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."))
 		"gira":
 			out.append(PanelGira.estado_corto(motor) + Idioma.t(" Cada semana fuera sube el apoyo en las regiones y deja pendientes en Santiago."))
 		"cadena":
@@ -226,6 +240,12 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			var g_txt := Idioma.t("Ver la gira") if not motor.mod.giras.activa().is_empty() else Idioma.t("Planear una gira")
 			return [{"texto": g_txt, "detalle": Idioma.t("Regiones, semanas fuera y lo que cuesta en Santiago."), "accion": func() -> void:
 				d._capa.add_child(PanelGira.crear(motor, "", func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"facciones":
+			return [{"texto": Idioma.t("Ver las facciones"), "detalle": Idioma.t("Lealtad, díscolos, lo que piden y tus decisiones."), "accion": func() -> void:
+				d._capa.add_child(PanelFacciones.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"banco_central":
+			return [{"texto": Idioma.t("Ver el Banco Central"), "detalle": Idioma.t("Tasa, expectativas, el Consejo y tus decisiones."), "accion": func() -> void:
+				d._capa.add_child(PanelBancoCentral.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"mundo":
 			return [{"texto": Idioma.t("Abrir Mundo"), "detalle": Idioma.t("Países, organismos y acuerdos."), "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
 		"cadena":

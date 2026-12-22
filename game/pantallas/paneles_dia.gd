@@ -101,6 +101,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() else null  # bancadas y negociación de votos (15-dic-2026)
 	if bancadas != null:
 		col.add_child(bancadas)
+	if est.etapa == "gobierno" and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # r16: facciones de tu bancada
+		col.add_child(_boton_facciones(motor))
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
@@ -210,6 +212,23 @@ static func _boton_facultades(motor: MotorTurno) -> Control:
 		if p != null:
 			(p as PantallaDia)._abrir_baul())
 	return b
+
+
+static func _boton_facciones(motor: MotorTurno) -> Control:
+	## r16: acceso a las facciones de tu bancada, con cuántos díscolos hay hoy.
+	var col := FilasUI.col(4)
+	var b := Tema.boton_secundario(Idioma.t("Facciones de tu bancada  ›"), Tema.ORO, 44)
+	b.name = "BotonFacciones"
+	b.pressed.connect(func() -> void:
+		var p: Node = b
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			var d := p as PantallaDia
+			d._capa.add_child(PanelFacciones.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t))))
+	col.add_child(b)
+	col.add_child(Tema.etiqueta(PanelFacciones.estado_corto(motor), 11, Tema.TEXTO_SUAVE))
+	return col
 
 
 static func _cuando_vota(motor: MotorTurno, dia_votacion: int) -> String:

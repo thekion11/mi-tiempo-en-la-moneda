@@ -12542,3 +12542,318 @@ msgstr "Groups, leaders and figures are illustrative and fictional."
 
 msgid "Bonos pagados a gremios en este gobierno: %d. El próximo sale más caro."
 msgstr "Bonuses paid to groups in this government: %d. The next one costs more."
+
+msgid "%s rompió con La Moneda: sus parlamentarios votan libres. Reconcíliate en Congreso › Facciones."
+msgstr "%s broke with La Moneda: its legislators vote freely. Make peace in Congress › Factions."
+
+msgid "El Banco Central decidió %s: la tasa queda en %s %%."
+msgstr "The Central Bank decided to %s: the rate is now %s %%."
+
+msgid "Vence un cupo del Consejo del Banco Central: propón a alguien antes de que lo llene un técnico."
+msgstr "A seat on the Central Bank Board is expiring: nominate someone before a career technocrat fills it."
+
+msgid "Rompiste el ancla fiscal: el Banco y los mercados lo notaron."
+msgstr "You broke the fiscal anchor: the Bank and the markets noticed."
+
+msgid "Ojo con la votación: %s de tu bancada no te siguen hoy."
+msgstr "Careful with the vote: %s of your caucus won't follow you today."
+
+msgid " Cada ala te acompaña según lo que haces: escúchalas antes de que sus díscolos te cuesten una votación."
+msgstr " Each wing backs you according to what you do: listen to them before their rebels cost you a vote."
+
+msgid "Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."
+msgstr "What we spend moves expectations; if they come unanchored, the Board raises the rate and that costs us approval and cash."
+
+msgid "Lealtad, díscolos, lo que piden y tus decisiones."
+msgstr "Loyalty, rebels, what they ask for and your decisions."
+
+msgid "Ver las facciones"
+msgstr "See the factions"
+
+msgid "Tasa, expectativas, el Consejo y tus decisiones."
+msgstr "Rate, expectations, the Board and your decisions."
+
+msgid "Ver el Banco Central"
+msgstr "See the Central Bank"
+
+msgid "Facciones de tu partido"
+msgstr "Your party's factions"
+
+msgid "Banco Central"
+msgstr "Central Bank"
+
+msgid "Anunciar un ancla fiscal"
+msgstr "Announce a fiscal anchor"
+
+msgid "Pedir en público que baje la tasa"
+msgstr "Publicly ask for a rate cut"
+
+msgid "Reunión reservada"
+msgstr "Private meeting"
+
+msgid "El Banco Central es autónomo. Podrás tratar con su Consejo desde la segunda semana de gobierno."
+msgstr "The Central Bank is autonomous. You can deal with its Board from the second week of government."
+
+msgid "Es autónomo: tú no fijas la tasa. Lo que gastas mueve las expectativas de inflación, y el Consejo decide cada trimestre mirando la inflación, esas expectativas y su propio sesgo. Una tasa alta frena el crédito y resta aprobación y caja."
+msgstr "It is autonomous: you don't set the rate. What you spend moves inflation expectations, and each quarter the Board decides looking at inflation, those expectations and its own bias. A high rate slows credit and costs approval and cash."
+
+msgid "Tus decisiones"
+msgstr "Your decisions"
+
+msgid "Últimas decisiones"
+msgstr "Latest decisions"
+
+msgid "%s: %s → %s %%"
+msgstr "%s: %s → %s %%"
+
+msgid "Consejo real en su forma (Ley 18.840: cinco consejeros con acuerdo del Senado, uno cada dos años); personas y cifras ficticias e ilustrativas."
+msgstr "The Board is real in form (Law 18,840: five board members with Senate approval, one every two years); people and figures are fictional and illustrative."
+
+msgid "Próxima decisión en %s."
+msgstr "Next decision in %s."
+
+msgid "En la reunión te adelantaron que hoy el Consejo votaría %s."
+msgstr "At the meeting they told you that today the Board would vote to %s."
+
+msgid "Expectativas de inflación: %s (%s puntos sobre la meta)"
+msgstr "Inflation expectations: %s (%s points above target)"
+
+msgid "Inflación %s %% (meta %s %%) · crecimiento %s %%"
+msgstr "Inflation %s %% (target %s %%) · growth %s %%"
+
+msgid "Credibilidad del gobierno ante el Banco: %s de 100"
+msgstr "Government credibility with the Bank: %s of 100"
+
+msgid "Ancla fiscal vigente: no gastes más de %s de caja por semana en cartas durante %s."
+msgstr "Fiscal anchor in force: don't spend more than %s of cash per week on cards for %s."
+
+msgid "Tu presión pública sigue en el aire: un Consejo de palomas cedería; uno técnico o halcón subirá para mostrar independencia."
+msgstr "Your public pressure is still in the air: a dovish Board would give in; a technocratic or hawkish one will raise rates to show independence."
+
+msgid "El Consejo: %s"
+msgstr "The Board: %s"
+
+msgid "más bien halcón"
+msgstr "rather hawkish"
+
+msgid "más bien paloma"
+msgstr "rather dovish"
+
+msgid "equilibrado"
+msgstr "balanced"
+
+msgid "le quedan %s"
+msgstr "%s left"
+
+msgid "Cupo del Consejo por llenar"
+msgstr "Board seat to fill"
+
+msgid "Termina el periodo de %s. Propón a alguien y el Senado vota (probabilidad hoy %s). Si no propones en %s, lo ocupa un técnico de carrera."
+msgstr "%s's term is ending. Nominate someone and the Senate votes (probability today %s). If you don't nominate within %s, a career technocrat takes the seat."
+
+msgid "El Senado aprobó a %s."
+msgstr "The Senate approved %s."
+
+msgid "El Senado rechazó a %s: pierdes capital. Propón a otra persona."
+msgstr "The Senate rejected %s: you lose capital. Nominate someone else."
+
+msgid "1 movimiento. Mejora la confianza y te adelantan qué votaría hoy el Consejo. Una por trimestre."
+msgstr "1 move. Improves trust and they tell you what the Board would vote today. Once per quarter."
+
+msgid "Capital %s. Baja las expectativas ya; por %s no podrás gastar más de %s de caja por semana en cartas. Si lo rompes: aprobación %s y las expectativas se disparan."
+msgstr "Capital %s. Lowers expectations now; for %s you can't spend more than %s of cash per week on cards. If you break it: approval %s and expectations soar."
+
+msgid "Aprobación %s hoy entre los tuyos. Sube el dólar y las expectativas y baja tu credibilidad; un Consejo halcón subirá igual."
+msgstr "Approval %s today among your supporters. The dollar and expectations rise and your credibility falls; a hawkish Board will raise rates anyway."
+
+msgid "ancladas"
+msgstr "anchored"
+
+msgid "se mueven"
+msgstr "drifting"
+
+msgid "desancladas"
+msgstr "unanchored"
+
+msgid "Tasa %s %%: el Consejo decide de nuevo en %s."
+msgstr "Rate %s %%: the Board decides again in %s."
+
+msgid "Expectativas de inflación %s."
+msgstr "Inflation expectations %s."
+
+msgid "Hay un cupo del Consejo por proponer."
+msgstr "There is a Board seat to nominate."
+
+msgid "mantener la tasa"
+msgstr "hold the rate"
+
+msgid "bajar la tasa %s puntos"
+msgstr "cut the rate by %s points"
+
+msgid "subir la tasa %s puntos"
+msgstr "raise the rate by %s points"
+
+msgid "Halcón"
+msgstr "Hawk"
+
+msgid "Paloma"
+msgstr "Dove"
+
+msgid "Cuida el empleo: baja antes, pero el mercado le cree menos."
+msgstr "Cares about jobs: cuts sooner, but the market believes it less."
+
+msgid "Prioriza la inflación: sube antes y baja tarde."
+msgstr "Puts inflation first: hikes early and cuts late."
+
+msgid "Sigue los datos: ni más ni menos."
+msgstr "Follows the data: no more, no less."
+
+msgid "BANCO CENTRAL"
+msgstr "CENTRAL BANK"
+
+msgid "Tasa de política monetaria: %s %%"
+msgstr "Monetary policy rate: %s %%"
+
+msgid "Facciones y líderes ficticios; cifras ilustrativas."
+msgstr "Fictional factions and leaders; illustrative figures."
+
+msgid "%d dip. y %d sen."
+msgstr "%d rep. and %d sen."
+
+msgid "Le gustan tus cartas de %s."
+msgstr "Likes your %s cards."
+
+msgid "Le molestan las de %s."
+msgstr "Dislikes your %s ones."
+
+msgid "Rompió contigo: sus %d diputados y %d senadores votan libres por %s."
+msgstr "Broke with you: its %d deputies and %d senators vote freely for %s."
+
+msgid "semana más"
+msgstr "more week"
+
+msgid "semanas más"
+msgstr "more weeks"
+
+msgid "Díscolos hoy: %d diputados y %d senadores."
+msgstr "Rebels today: %d deputies and %d senators."
+
+msgid "Disciplinada: la mitad de sus díscolos se alinea por %s."
+msgstr "Disciplined: half of its rebels fall in line for %s."
+
+msgid " (capital %s)"
+msgstr " (capital %s)"
+
+msgid " (cohesión %s)"
+msgstr " (cohesion %s)"
+
+msgid "%s vuelve a la bancada."
+msgstr "%s returns to the caucus."
+
+msgid "%s: lealtad %s."
+msgstr "%s: loyalty %s."
+
+msgid "Hoy no votarían contigo %s y %s de tu bancada."
+msgstr "Today %s and %s of your caucus wouldn't vote with you."
+
+msgid "Tu bancada vota unida."
+msgstr "Your caucus votes as one."
+
+msgid "%s rompió contigo."
+msgstr "%s broke with you."
+
+msgid "Pide: %s · %s"
+msgstr "Asks: %s · %s"
+
+msgid "quedan %s"
+msgstr "%s left"
+
+msgid "vence esta semana"
+msgstr "due this week"
+
+msgid "Disciplinar"
+msgstr "Discipline"
+
+msgid "Escuchar"
+msgstr "Listen"
+
+msgid "Reconciliar"
+msgstr "Make peace"
+
+msgid "Un cargo para su líder"
+msgstr "A post for its leader"
+
+msgid "TU PARTIDO POR DENTRO"
+msgstr "INSIDE YOUR PARTY"
+
+msgid "Consigue que se apruebe una ley"
+msgstr "Get a law passed"
+
+msgid "Juega una carta de %s"
+msgstr "Play a %s card"
+
+msgid "Sal de gira o inaugura una obra"
+msgstr "Go on a tour or open a public work"
+
+msgid "Facciones de tu bancada"
+msgstr "Factions of your caucus"
+
+msgid "Las facciones de tu partido aparecen cuando gobiernas con diputados o senadores propios."
+msgstr "Your party's factions appear when you govern with your own deputies or senators."
+
+msgid "Tus parlamentarios no votan en bloque: cada ala te acompaña según lo que haces. Bajo 45 de lealtad, algunos se vuelven díscolos y votan como cualquier otro parlamentario."
+msgstr "Your legislators don't vote as a bloc: each wing backs you according to what you do. Below 45 loyalty, some become rebels and vote like any other legislator."
+
+msgid "Las facciones de tu partido solo se manejan gobernando con escaños propios. Espera a la próxima semana de gobierno."
+msgstr "Your party's factions can only be managed while governing with your own seats. Wait for the next week of government."
+
+msgid "Esa facción rompió contigo: primero reconcíliate con ella para volver a tratar con sus líderes."
+msgstr "That faction broke with you: first make peace with it to deal with its leaders again."
+
+msgid "Esa facción no ha roto contigo: usa «Escuchar» o un cargo si su lealtad baja."
+msgstr "That faction hasn't broken with you: use «Listen» or a post if its loyalty drops."
+
+msgid "Ya lo hiciste hace poco con esa facción: espera unas semanas o usa otra decisión."
+msgstr "You did that recently with this faction: wait a few weeks or use another decision."
+
+msgid "El Banco Central solo trata con el gobierno en ejercicio: espera a la próxima semana de gobierno."
+msgstr "The Central Bank only deals with the sitting government: wait for the next week of government."
+
+msgid "No hay cupo del Consejo por llenar: se renueva uno cada dos años. Espera el próximo vencimiento."
+msgstr "There is no Board seat to fill: one is renewed every two years. Wait for the next expiry."
+
+msgid "Elige otra candidatura: el Senado ya rechazó esa o no existe."
+msgstr "Choose another nominee: the Senate already rejected that one or it doesn't exist."
+
+msgid "Ya lo hiciste este trimestre: espera a la próxima reunión de tasa."
+msgstr "You already did that this quarter: wait for the next rate meeting."
+
+msgid "Ya tienes un ancla fiscal vigente: cúmplela hasta su plazo antes de anunciar otra."
+msgstr "You already have a fiscal anchor in force: keep it until its deadline before announcing another."
+
+msgid "Facciones de tu bancada  ›"
+msgstr "Factions of your caucus  ›"
+
+msgid "mov."
+msgstr "move"
+
+msgid "diputado"
+msgstr "deputy"
+
+msgid "diputados"
+msgstr "deputies"
+
+msgid "senador"
+msgstr "senator"
+
+msgid "senadores"
+msgstr "senators"
+
+msgid "parlamentario"
+msgstr "legislator"
+
+msgid "parlamentarios"
+msgstr "legislators"
+
+msgid "Díscolos hoy: %s y %s."
+msgstr "Rebels today: %s and %s."
