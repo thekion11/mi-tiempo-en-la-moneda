@@ -358,6 +358,7 @@
 - `static gobierno(epoca: Dictionary, gob_id: String) -> Dictionary` — Gobierno de la época por su id; {} si no está.
 - `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
 - `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
+- `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
 
 ## `EpocaEventos` (`sim/epoca_eventos.gd`)
 
@@ -372,6 +373,17 @@
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales y eventos copiados y cambiados.
 
+## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static dias(iso: String) -> int` — Días desde el 1-ene-1970 de una fecha AAAA-MM-DD (negativos antes de 1970).
+- `static iso(n: int) -> String` — Fecha AAAA-MM-DD del día `n` desde el 1-ene-1970.
+- `static fecha_valida(v: Variant) -> bool` — ¿Es una fecha AAAA-MM-DD que existe? (el 30 de febrero no: al ida y vuelta cambia).
+- `static correr(fecha: String, n: int) -> String` — La fecha `n` días después (o antes, con `n` negativo).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `calendario` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con el calendario del escenario (supone el escenario ya validado): copia de primer nivel con las secciones que cambian copiadas.
+
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae fuerza por región (Congreso «elegido»).
@@ -383,7 +395,7 @@
 ## `EscenarioEventos` (`sim/escenario_eventos.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
-- `static forma_valida(e: Dictionary) -> bool` — Tipos de los dos campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los tres campos (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `eventos` y `quitar_eventos_reales` (ver la cabecera: seguridad siempre; política con `politica`).
 - `static dias_etapa(leyes: Dictionary, etapa: String) -> int` — Días de una etapa, el tope de «dia_objetivo» (el día vuelve a 1 al empezar cada etapa): la previa (etapa_previa.semanas), la campaña
 - `static de_escenario(id: String) -> bool` — ¿Es un evento propio de un escenario? Sus ids («esc_» + lo que quiera el autor) no disparan las mecánicas que buscan palabras en el id
