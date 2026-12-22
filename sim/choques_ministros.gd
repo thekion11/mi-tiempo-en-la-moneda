@@ -93,7 +93,7 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 		return nada  # con un cambio de gabinete en curso nadie se pelea en público
 	if not bool(st.get("espera", false)):
 		var u := azar(_m, sem, 1)
-		if u >= float(c["prob"]["tope"]) or u >= probabilidad():  # la probabilidad nunca pasa del tope: la mayoría de las semanas ni se calcula
+		if u >= _cota(_m, c["prob"]) or u >= probabilidad():  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
 			return nada
 	if RitmoEventos.pantallas(ocurridos) > 0:
 		_st()["espera"] = true  # el sorteo salió pero la semana ya tiene otro evento: el choque estalla la próxima semana libre
@@ -127,6 +127,12 @@ func probabilidad() -> float:
 	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
 	r *= minf(1.0 + float(p["por_partido_extra"]) * float(maxi(0, partidos_en_gabinete() - 1)), float(p["tope_partidos"]))
 	return clampf(r, 0.0, float(p["tope"]))
+
+
+static func _cota(_m: MotorTurno, p: Dictionary) -> float:
+	# Cota superior de probabilidad() sin recorrer el gabinete: el factor de partidos nunca pasa de tope_partidos.
+	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
+	return minf(r * maxf(1.0, float(p["tope_partidos"])), float(p["tope"]))
 
 
 func partido_de(id: String) -> String:
