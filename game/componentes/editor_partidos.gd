@@ -31,7 +31,7 @@ static func color_en(ed: PantallaEditorEscenario, p: Dictionary, indice: int) ->
 static func lista(ed: PantallaEditorEscenario) -> void:
 	var cat := ed.catalogo()
 	var lim := Escenario.reglas(ed.datos)
-	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
+	var hc: Dictionary = EscenarioCamaras.datos_con(ed.datos, ed.escenario)["leyes"]["hemiciclo"]  # las cámaras de la época, si las trae
 	var sen := 0
 	var cam := 0
 	for p in cat:
@@ -231,7 +231,7 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 	if EscenarioCongreso.hay(ed.escenario):
 		c.add_child(Tema.etiqueta(ed.tr("Escaños: %d senadores y %d diputados, según la fuerza por región (pestaña Congreso).") % [int(cat[i].get("escanos_senado", 0)), int(cat[i].get("escanos_camara", 0))], 12, Tema.CREMA))
 	else:
-		var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
+		var hc: Dictionary = EscenarioCamaras.datos_con(ed.datos, ed.escenario)["leyes"]["hemiciclo"]  # las cámaras de la época, si las trae
 		var avisos := VBoxContainer.new()
 		var refrescar := func() -> void: EditorCongreso.poner_avisos(ed, avisos)
 		_contador(ed, id, "escanos_senado", "Senadores", int(hc["total_senadores"]), refrescar)

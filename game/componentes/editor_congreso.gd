@@ -63,7 +63,7 @@ static func _hemiciclos(ed: PantallaEditorEscenario, caja: VBoxContainer) -> voi
 	caja.add_child(avisos)
 	poner_avisos(ed, avisos)
 	var cat := ed.catalogo()
-	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
+	var hc: Dictionary = EscenarioCamaras.datos_con(ed.datos, ed.escenario)["leyes"]["hemiciclo"]  # las cámaras de la época, si las trae
 	for camara in [["escanos_camara", "total_diputados", "Cámara"], ["escanos_senado", "total_senadores", "Senado"]]:
 		var bloques: Array = []
 		var suma := 0
@@ -176,7 +176,7 @@ static func _peso(ed: PantallaEditorEscenario, pid: String) -> int:
 static func cuentas(ed: PantallaEditorEscenario) -> Array:
 	## [{camara, partidos, bancada, total}] del Senado y la Cámara con el escenario que se edita. La bancada propia cuenta solo si es
 	## fija y el escenario empieza en el gobierno (las mismas sumas que revisa InicioEscenario).
-	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
+	var hc: Dictionary = EscenarioCamaras.datos_con(ed.datos, ed.escenario)["leyes"]["hemiciclo"]  # las cámaras de la época, si las trae
 	var b: Dictionary = ed.escenario["bancada_propia"] if ed.escenario.get("bancada_propia") is Dictionary and InicioEscenario.es_gobierno(ed.escenario) else {}
 	var cat := ed.catalogo()
 	var out: Array = []

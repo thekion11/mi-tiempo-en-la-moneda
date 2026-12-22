@@ -24,7 +24,7 @@ static func construir(ed: Control, escenario: Dictionary, al_cambiar: Callable) 
 
 static func libres(ed: Control, escenario: Dictionary) -> Dictionary:
 	## {senadores, diputados} que dejan libres los partidos del escenario (lo más que puede tener tu bancada).
-	var hc: Dictionary = (ed.get("datos") as Dictionary)["leyes"]["hemiciclo"] if ed.get("datos") is Dictionary else {}
+	var hc: Dictionary = EscenarioCamaras.datos_con(ed.get("datos"), escenario)["leyes"]["hemiciclo"] if ed.get("datos") is Dictionary else {}  # las cámaras de la época, si las trae
 	var sen := int(hc.get("total_senadores", 0))
 	var dip := int(hc.get("total_diputados", 0))
 	var partidos: Array = ed.call("catalogo") if ed.has_method("catalogo") else []
