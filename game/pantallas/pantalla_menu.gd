@@ -99,26 +99,20 @@ func _ready() -> void:
 	var fila_ds := HBoxContainer.new()  # el desafío y la partida de muestra comparten fila: el menú cabe en teléfonos bajos con letra grande
 	fila_ds.add_theme_constant_override("separation", 8)
 	fila_ds.add_child(ds)
-	if PartidaMuestra.disponible():  # Fondo Audiovisual, punto 2: el jurado ve el año 3 sin jugar 130 semanas; no toca la partida del jugador
-		var pm := Tema.boton_secundario(tr("Muestra: año 3"), Tema.CREMA)
-		pm.name = "PartidaMuestra"
-		pm.tooltip_text = tr("Partida de muestra (año 3)")
-		pm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pm.pressed.connect(func() -> void: muestra.emit())
-		fila_ds.add_child(pm)
+	var ex := Tema.boton_secundario(tr("Extras"), Tema.CREMA)  # R1: muestra del año 3, cartera e informe de prueba van en un submenú
+	ex.name = "Extras"
+	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ex.pressed.connect(func() -> void: add_child(MenuExtras.crear(MenuExtras.opciones(self, datos, PartidaMuestra.disponible(), OS.is_debug_build() and not ModoCaptura.activo))))
+	fila_ds.add_child(ex)
 	col.add_child(fila_ds)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
-		[tr("Cartera de proyectos"), Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
-		[tr("Informe de prueba"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
 		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
 		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
 	]
-	if ModoCaptura.activo:  # Fondo Audiovisual, punto 3: el video no muestra herramientas de prueba
-		acciones = acciones.filter(func(a: Array) -> bool: return String(a[0]) != tr("Informe de prueba"))
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -128,7 +122,6 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta(AVISO_FICCION, 10, Tema.TEXTO_SUAVE))  # siempre visible y pequeño (ronda 9, punto 8)
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
-	PrimeraVez.bienvenida(self, func() -> void: nueva.emit())  # #84: primera apertura: la asistente saluda y dice la meta
 
 
 func _cinta() -> Control:

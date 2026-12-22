@@ -34,6 +34,13 @@ func _correr() -> void:
 	_check(PantallaGabinete.texto_intro(m).begins_with("Ganaste."), "tras la elección: «Ganaste»")
 	m.estado.partido["escenario"] = {"id": "x", "nombre": "x", "inicio": "gobierno"}
 	_check(PantallaGabinete.texto_intro(m).begins_with("Empiezas en el gobierno"), "escenario desde el gobierno: sin «Ganaste»")
+	var falso := Control.new()
+	var sin_dep: Array = MenuExtras.opciones(falso, d, true, false).map(func(a: Array) -> String: return String(a[3]))
+	var con_dep: Array = MenuExtras.opciones(falso, d, true, true).map(func(a: Array) -> String: return String(a[3]))
+	_check(sin_dep == ["PartidaMuestra", "Cartera"] and con_dep.has("InformePrueba"), "Extras: el informe de prueba solo en depuración (%s / %s)" % [sin_dep, con_dep])
+	falso.free()
+	var portada: Array = main._pantalla.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+	_check(not portada.has("Informe de prueba") and not portada.has(tr("Cartera de proyectos")) and portada.has(tr("Extras")), "la portada del menú no muestra herramientas de prueba (%s)" % [portada])
 	Idioma.aplicar("en")
 	_check(AvisoTextos.movs(1) == "1 move" and AvisoTextos.movs(2) == "2 moves", "«1 move» en inglés")
 	_check(Tema.cuantos(1, "senador", "senadores") == "1 senator", "«1 senator» en inglés")

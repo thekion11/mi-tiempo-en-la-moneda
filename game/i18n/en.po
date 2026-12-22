@@ -12699,3 +12699,12 @@ msgstr "deputy"
 
 msgid "Empiezas en el gobierno. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así."
 msgstr "You start in government. Before taking office, appoint your ministers: each one brings the cards of their area. It comes already filled in; you can confirm it as is."
+
+msgid "Extras"
+msgstr "Extras"
+
+msgid "EXTRAS"
+msgstr "EXTRAS"
+
+msgid "Lo que no es jugar una partida."
+msgstr "Everything that isn't playing a game."
