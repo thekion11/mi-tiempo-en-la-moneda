@@ -15,6 +15,19 @@
   "escanos_total_senado": 45,
   "escanos_total_camara": 147
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "salitre"
+  ],
+  "moneda": "peso",
+  "inflacion": "Crónica desde mediados de los 40 según Memoria Chilena; sin serie anual verificada.",
+  "crisis": [
+   "Salida de la Gran Depresión",
+   "Inflación crónica desde 1945",
+   "Terremoto de Chillán (1939)"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -602,6 +615,27 @@
      "nota": "Líder radical del Frente Popular y ganador en 1938; el jugador puede tomarlo desde la oposición. Grove fue el rival en 1932."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64,
+     "1933": 4.42,
+     "1934": 4.23,
+     "1935": -1.36,
+     "1936": 12.34,
+     "1937": 9.76,
+     "1938": 2.22
+    },
+    "hechos": [
+     "Recuperación desde 1934; ingresos fiscales superan el nivel previo a la crisis en 1935.",
+     "COVENSA reemplaza a la COSACH (1934).",
+     "Obras: Estadio Nacional y Barrio Cívico."
+    ]
+   },
    "fuentes": [
     "bcn_bio_alessandri_palma",
     "mc_ross",
@@ -1153,6 +1187,23 @@
      "nota": "Candidato derrotado por estrecho margen en 1938; el jugador puede tomarlo para revertir la elección."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1938": 2.22,
+     "1939": 7.61,
+     "1940": 9.1,
+     "1941": 23.14
+    },
+    "hechos": [
+     "CORFO creada en 1939 con impuestos adicionales al cobre.",
+     "Industrialización por sustitución de importaciones."
+    ]
+   },
    "fuentes": [
     "bcn_bio_aguirre_cerda",
     "mc_frente_popular",
@@ -1459,6 +1510,20 @@
      "nombre": "Carlos Ibáñez del Campo",
      "nota": "Candidato de la derecha en 1942."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1941": 23.14,
+     "1942": 25.52
+    },
+    "hechos": [
+     "Segunda Guerra Mundial: demanda de cobre."
+    ]
    },
    "fuentes": [
     "wiki_en_mendez",
@@ -1883,6 +1948,23 @@
      "nota": "Rival en 1942 (44%)."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1942": 25.52,
+     "1943": 7.83,
+     "1944": 15.0,
+     "1945": 7.71,
+     "1946": 30.08
+    },
+    "hechos": [
+     "ENDESA fundada en 1944.",
+     "CORFO descubre petróleo en Magallanes (29-12-1945)."
+    ]
+   },
    "fuentes": [
     "bcn_bio_rios",
     "mc_corfo",
@@ -2228,6 +2310,18 @@
      "nombre": "Gabriel González Videla",
      "nota": "Le ganó la nominación radical y la presidencia."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1946": 30.08
+    },
+    "hechos": [
+     "CAP fundada en 1946."
+    ]
    },
    "fuentes": [
     "wiki_en_duhalde",
@@ -2781,6 +2875,27 @@
      "nombre": "Eduardo Cruz-Coke Lassabe",
      "nota": "Candidato conservador de 1946 (29,8%); el jugador puede ganarle en el Congreso Pleno."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre"
+    ],
+    "inflacion": "Alta y persistente (sin cifra anual verificada).",
+    "inflacion_anual": {
+     "1946": 30.08,
+     "1947": 23.08,
+     "1948": 16.82,
+     "1949": 20.6,
+     "1950": 16.51,
+     "1951": 23.39,
+     "1952": 12.02
+    },
+    "hechos": [
+     "Huachipato (CAP) inaugurada el 25-11-1950.",
+     "ENAP (1950) e IANSA (1952).",
+     "Inflación persistente; descontento en 1950."
+    ]
    },
    "fuentes": [
     "bcn_bio_gonzalez_videla",
@@ -3375,6 +3490,27 @@
      "nombre": "Arturo Matte Larraín",
      "nota": "Candidato de liberales y conservadores en 1952 (27,81%)."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre"
+    ],
+    "inflacion": "Muy alta a mediados de los 50 (sin cifra anual verificada en las fuentes leídas).",
+    "inflacion_anual": {
+     "1952": 12.02,
+     "1953": 56.17,
+     "1954": 71.1,
+     "1955": 83.81,
+     "1956": 37.7,
+     "1957": 17.24,
+     "1958": 32.51
+    },
+    "hechos": [
+     "Banco del Estado, Ministerio de Minería y CORVI.",
+     "Misión Klein-Saks 1955-1958.",
+     "Reforma simplifica controles de cambio a mediados de los 50."
+    ]
    },
    "fuentes": [
     "bcn_bio_ibanez",

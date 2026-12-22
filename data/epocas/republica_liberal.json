@@ -15,6 +15,20 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "plata",
+   "trigo",
+   "salitre"
+  ],
+  "moneda": "peso de plata; papel moneda inconvertible desde 1878",
+  "inflacion": "Desde 1878, con la suspensión de la convertibilidad de los billetes, empieza una inflación persistente (Braun-Llona y otros, PUC).",
+  "crisis": [
+   "Caída de precios del cobre desde 1874 y crisis mundial que golpea a Chile entre 1876 y 1879 (PIB real: -4,15% en 1874, -1,05% en 1876, -3,20% en 1877)",
+   "Inconvertibilidad de los billetes bancarios en 1878"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -545,6 +559,32 @@
      "nota": "Candidato radical en 1866 y cabeza de la única oposición frontal. Alternativa: Antonio Varas, cuya candidatura de 1861 fracasó antes de la elección."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "plata",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1861": -5.9,
+     "1862": -2.61,
+     "1863": 2.69,
+     "1864": -2.95,
+     "1865": 4.76,
+     "1866": 0.34,
+     "1867": 7.11,
+     "1868": 0.34,
+     "1869": 0.58,
+     "1870": -3.84,
+     "1871": 7.7
+    },
+    "hechos": [
+     "1863: se inaugura el ferrocarril Valparaíso-Santiago.",
+     "1864: se libera la importación de cobre de países vecinos para fundirlo en Chile; 1867: Matías Cousiño abre una gran fundición en Lota.",
+     "1865: el censo cuenta 1.819.223 habitantes."
+    ]
+   },
    "fuentes": [
     "memoria_chilena_perez",
     "bcn_perez",
@@ -988,6 +1028,27 @@
      "nombre": "José Tomás Urmeneta García-Abello",
      "nota": "Magnate del cobre, candidato de radicales, liberales disidentes y nacionales en 1871."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "plata",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1871": 7.7,
+     "1872": 18.35,
+     "1873": -6.41,
+     "1874": -7.04,
+     "1875": 5.75,
+     "1876": 3.5
+    },
+    "hechos": [
+     "Auge de la plata de Caracoles (desde 1870), en territorio boliviano con capital chileno.",
+     "Los precios del cobre caen desde 1874; el PIB real cae 4,15% ese año.",
+     "El Estado compra el Ferrocarril del Sur y avanzan los tramos Curicó-Chillán y Concepción-Chillán."
+    ]
    },
    "fuentes": [
     "memoria_chilena_errazuriz_zanartu",
@@ -1573,6 +1634,29 @@
      "nota": "Rival de Pinto en 1876; ex intendente de Santiago y luego senador."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "trigo",
+     "plata",
+     "salitre"
+    ],
+    "inflacion": "Comienza con la inconvertibilidad de 1878.",
+    "inflacion_anual": {
+     "1876": 3.5,
+     "1877": -8.06,
+     "1878": 9.37,
+     "1879": 11.68,
+     "1880": 19.0,
+     "1881": 5.52
+    },
+    "hechos": [
+     "1876-1879: la crisis mundial paraliza obras públicas, salarios y pagos; el PIB real cae 1,05% en 1876 y 3,20% en 1877.",
+     "La Cámara rechaza un impuesto general a la renta propuesto por el gobierno.",
+     "1878: se decreta la inconvertibilidad de los billetes bancarios para salvar a la banca.",
+     "Tras 1879, el salitre de Tarapacá y Antofagasta empieza a cubrir el déficit fiscal."
+    ]
+   },
    "fuentes": [
     "memoria_chilena_pinto_garmendia",
     "bcn_pinto_garmendia",
@@ -2057,6 +2141,26 @@
      "nombre": "Manuel Baquedano González",
      "nota": "Proclamado por los conservadores en 1881 pero se retiró, y Santa María fue electo sin rival. El jugador puede mantener su candidatura."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1881": 5.52,
+     "1882": 7.57,
+     "1883": -10.85,
+     "1884": 29.25,
+     "1885": -1.34,
+     "1886": 0.0
+    },
+    "hechos": [
+     "Los tratados con Perú (Ancón, 1883) y Bolivia (tregua, 1884) aseguran la soberanía chilena sobre territorios mineros.",
+     "1884: primera 'combinación salitrera' que fija cuotas de producción y precio de exportación."
+    ]
    },
    "fuentes": [
     "memoria_chilena_santa_maria",
@@ -2636,6 +2740,27 @@
      "nombre": "José Francisco Vergara Echevers",
      "nota": "Candidato liberal-radical en 1886 que se retiró al pasar el apoyo oficial a Balmaceda. Para el escenario de 1891, el jugador puede tomar a Jorge Montt (jefe de la Escuadra)."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1886": 0.0,
+     "1887": 9.54,
+     "1888": 10.99,
+     "1889": 1.01,
+     "1890": -3.71,
+     "1891": 10.88
+    },
+    "hechos": [
+     "La renta salitrera financia un gran plan de obras: canalización del Mapocho, ferrocarriles, puentes (viaducto del Malleco, 1890), hospitales y escuelas.",
+     "1886: se crea en Londres el Nitrate Permanent Committee de productores británicos; John Thomas North es el 'rey del salitre'.",
+     "Julio de 1890: primera huelga general, de los obreros salitreros de Tarapacá."
+    ]
    },
    "fuentes": [
     "memoria_chilena_balmaceda",

@@ -15,6 +15,24 @@
   "escanos_total_senado": 50,
   "escanos_total_camara": 155
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "litio",
+   "celulosa",
+   "fruta",
+   "salmón",
+   "vino"
+  ],
+  "moneda": "peso",
+  "inflacion": "De 26,0 % (1990) a 3-4 % en los 2000; repunte a 11,6 % en 2022 (promedio anual, Banco Mundial vía FRED)",
+  "crisis": [
+   "Crisis financiera internacional 2008-2009",
+   "Terremoto y tsunami 2010",
+   "Estallido social 2019",
+   "Pandemia 2020-2021"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -639,6 +657,22 @@
     },
     "contrincante": null
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa",
+     "harina de pescado"
+    ],
+    "inflacion": "26,0 % (1990); 21,8 % (1991); 15,4 % (1992); 12,7 % (1993); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Se mantuvo el modelo económico con prudencia fiscal y apertura, sumando más gasto social (Memoria Chilena)."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1989-12-14"
+   },
    "fuentes": [
     "bcn_periodo_1990",
     "bcn_aylwin",
@@ -1251,6 +1285,22 @@
     },
     "contrincante": null
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa",
+     "salmón"
+    ],
+    "inflacion": "11,4 % (1994); 8,2 % (1995); 7,4 % (1996); 6,1 % (1997); 5,1 % (1998); 3,3 % (1999); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Inflación en baja continua."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1993-12-11"
+   },
    "fuentes": [
     "bcn_periodo_1990",
     "bcn_resena_8",
@@ -1750,6 +1800,23 @@
      "estilo": "Presidencialismo fuerte y agenda de reformas institucionales y de infraestructura, con regla fiscal y tratados comerciales."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón",
+     "vino"
+    ],
+    "inflacion": "3,8 % (2000); 3,6 % (2001); 2,5 % (2002); 2,8 % (2003); 1,1 % (2004); 3,1 % (2005); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Inflación baja y estable."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2000-01-16"
    },
    "fuentes": [
     "bcn_periodo_1990",
@@ -2282,6 +2349,24 @@
      "estilo": "Agenda de protección social con cercanía ciudadana; responsabilidad fiscal en el auge del cobre y uso de ahorros en la crisis."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón",
+     "vino"
+    ],
+    "inflacion": "3,4 % (2006); 4,4 % (2007); 8,7 % (2008); 0,4 % (2009); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Cobre sobre US$3,5 la libra en mayo de 2006; gran ahorro fiscal (Wikipedia).",
+     "Plan de estímulo de más de US$4.000 millones ante la crisis de 2008-2009."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2006-01-15"
    },
    "fuentes": [
     "bcn_periodo_1990",
@@ -2827,6 +2912,22 @@
      "estilo": "Estilo gerencial y de metas, foco en crecimiento y reconstrucción; dificultades para manejar la movilización social. Murió en 2024: utilizable desde 2029."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "1,4 % (2010); 3,3 % (2011); 3,0 % (2012); 1,8 % (2013); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Reconstrucción tras el terremoto de 2010."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2010-01-17"
    },
    "fuentes": [
     "bcn_periodo_1990",
@@ -3391,6 +3492,22 @@
      "estilo": "Programa de reformas estructurales (tributaria, educacional, electoral) con la Nueva Mayoría, incluido el PC."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "4,7 % (2014); 4,4 % (2015); 3,8 % (2016); 2,2 % (2017); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Reforma tributaria de 2014."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2013-12-15"
    },
    "fuentes": [
     "bcn_periodo_1990",
@@ -4070,6 +4187,23 @@
      "estilo": "Gestión tecnocrática; frente al estallido alternó estado de emergencia y acuerdo constitucional; en pandemia priorizó vacunación y ayudas. Murió en 2024: utilizable desde 2029."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "2,4 % (2018); 2,6 % (2019); 3,1 % (2020); 4,5 % (2021); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Estallido social (2019) y pandemia (2020)."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2017-12-17"
    },
    "fuentes": [
     "bcn_periodo_1990",
@@ -4818,6 +4952,23 @@
     },
     "contrincante": null
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "11,6 % (2022); 7,6 % (2023); 4,3 % (2024); 4,2 % (2025); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Inflación alta en 2022 y descenso posterior."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2021-12-19"
+   },
    "fuentes": [
     "bcn_periodo_1990",
     "bcn_resena_12",
@@ -5549,6 +5700,25 @@
      "estilo": "Gobierno de derecha centrado en seguridad, migración y recorte del gasto; recurre a decretos y a un paquete legislativo amplio con un Congreso sin mayoría propia en la Cámara."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Recorte de 3 % del presupuesto de todos los ministerios anunciado el 9-mar-2026 (meta: USD 6.000 millones).",
+     "Alza internacional del petróleo en 2026.",
+     "Aprobación según Wikipedia: de 57 % a 42 % en el primer mes y medio; 34 % en junio; 31 % en septiembre de 2026."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2025-12-14"
    },
    "fuentes": [
     "bcn_periodo_1990",

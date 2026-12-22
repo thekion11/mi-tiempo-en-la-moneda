@@ -15,6 +15,22 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "oro (siglo XVI)",
+   "sebo, cueros y charqui (siglo XVII)",
+   "trigo a Lima (desde fines del XVII)",
+   "cobre (siglo XVIII)"
+  ],
+  "moneda": "peso de plata (real de a ocho)",
+  "inflacion": null,
+  "crisis": [
+   "Alzamiento general mapuche de 1598",
+   "Terremoto de Santiago de 1647",
+   "Contrabando y monopolio limeño",
+   "Separación de Cuyo (1776)"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -548,6 +564,18 @@
      "nota": "Toqui mapuche que conocía la táctica española; derrotó a Valdivia en Tucapel. Jugable para defender el territorio mapuche y cambiar la historia de la conquista."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "oro de lavaderos"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Lavaderos de oro con trabajo indígena forzado (Marga Marga, 1541).",
+     "Reparto de encomiendas y mercedes de tierra a los conquistadores.",
+     "Dependencia total de abastecimiento desde Perú."
+    ]
+   },
    "fuentes": [
     "mc_valdivia",
     "wiki_valdivia",
@@ -1011,6 +1039,17 @@
      "nota": "Toqui mapuche que dirigió la resistencia en 1557-1558; jugable para cambiar el desenlace de la campaña."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "oro de lavaderos"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Tasa de Santillán: sistema de mita rotativa para el trabajo indígena.",
+     "Hurtado fue sometido a juicio de residencia por repartir encomiendas de forma arbitraria."
+    ]
+   },
    "fuentes": [
     "mc_hurtado",
     "wiki_hurtado",
@@ -1431,6 +1470,18 @@
      "nombre": "Pelantaro",
      "nota": "Lonko vencedor en Curalaba (fecha de muerte no verificada). Jugable para dirigir el alzamiento de 1598."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "oro",
+     "sebo y cueros (incipiente)"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Recursos escasos y refuerzos del Perú tardíos.",
+     "La caída de las ciudades del sur cortó gran parte de la mano de obra de las encomiendas y provocó crisis."
+    ]
    },
    "fuentes": [
     "wiki_onez",
@@ -1862,6 +1913,20 @@
      "nombre": "Luis de Valdivia",
      "nota": "Jesuita que propuso la guerra defensiva (evangelizar en vez de combatir); rival de política en el segundo gobierno de Ribera."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "sebo",
+     "cueros",
+     "charqui"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "1602: Mensura General de Tierras que consolida la gran propiedad del valle central.",
+     "1603: se aprueba el Real Situado, subsidio anual al ejército de la frontera.",
+     "La demanda de Potosí impulsa la exportación ganadera a Perú."
+    ]
    },
    "fuentes": [
     "mc_ribera",
@@ -2305,6 +2370,20 @@
      "nota": "Lonko rebelde que terminó sometiéndose (fecha de muerte no verificada). Jugable para negociar desde el lado mapuche."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "sebo",
+     "cueros",
+     "charqui"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Esclavitud legal de cautivos de guerra mapuche (desde 1608), principal mano de obra de las haciendas.",
+     "Dependencia del Real Situado para el ejército.",
+     "Amenaza de potencias rivales (holandeses) en el Pacífico."
+    ]
+   },
    "fuentes": [
     "wiki_baides",
     "ortiz_quilin",
@@ -2741,6 +2820,20 @@
     },
     "contrincante": null
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Desde fines del siglo XVII el valle central abastece de trigo a Perú.",
+     "1739: saqueo inglés de Portobelo; en los 1740 llegan los navíos de registro.",
+     "Población rural dispersa que la Corona quiere agrupar en villas."
+    ]
+   },
    "fuentes": [
     "wiki_manso",
     "mc_ilustrados",
@@ -3166,6 +3259,20 @@
      "nota": "Toqui de la rebelión de 1766 (fecha de muerte no verificada)."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "1765: termina la exclusividad del puerto de Sevilla para el comercio americano.",
+     "Talcahuano declarado puerto de registro.",
+     "Las haciendas jesuitas expropiadas pasan a manos de la élite criolla."
+    ]
+   },
    "fuentes": [
     "wiki_guill",
     "mc_parlamentos",
@@ -3531,6 +3638,21 @@
      "estilo": "Administrador conciliador: prefiere parlamentos y orden fiscal antes que campañas; acata las reformas de la Corona."
     },
     "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros",
+     "cobre (menor)"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "1776: Cuyo pasa al virreinato del Río de la Plata.",
+     "1777-1778: primer censo general, 259.646 habitantes.",
+     "1778: decreto de libre comercio entre puertos españoles y americanos."
+    ]
    },
    "fuentes": [
     "wiki_jauregui",
@@ -3936,6 +4058,21 @@
     },
     "contrincante": null
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "1791: abolición de la encomienda; el tributo pasa a la Corona.",
+     "Obras públicas: camino Santiago-Valparaíso y tajamares del Mapocho.",
+     "Censo de la población indígena (1791-1796)."
+    ]
+   },
    "fuentes": [
     "mc_ambrosio",
     "wiki_ambrosio",
@@ -4316,6 +4453,19 @@
      "nombre": "Juan Martínez de Rozas",
      "nota": "Líder criollo de Concepción, cerebro del movimiento juntista. Jugable para adelantar o cambiar el camino a la Junta."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "cobre",
+     "sebo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Desde 1800 España abrió el comercio colonial a barcos neutrales.",
+     "El contrabando inglés crece en la costa."
+    ]
    },
    "fuentes": [
     "wiki_garcia_carrasco",

@@ -232,6 +232,11 @@ def gobierno(g: dict, reg: dict, limpiar, validos: dict, ids, cuenta: dict, avis
     elif co:
         cuenta["contrincantes_omitidos"] += 1
     out["rival_historico"] = rival
+    ce = g.get("contexto_economico") or {}
+    out["economia"] = {"exportaciones_principales": list(ce.get("exportaciones_principales") or []), "inflacion": limpiar(ce.get("inflacion"), f"{g['id']}/economia"),
+                       "inflacion_anual": ce.get("inflacion_anual"), "hechos": [limpiar(h, f"{g['id']}/economia.hechos") for h in ce.get("hechos") or []]}
+    if isinstance(g.get("eleccion"), dict) and g["eleccion"].get("fecha"):
+        out["eleccion"] = {"fecha": g["eleccion"]["fecha"]}  # sin el resultado: nombra a candidatos vivos
     out["fuentes"] = [ids.fuentes.get(f, f) for f in g.get("fuentes", [])]
     return out
 
@@ -259,9 +264,13 @@ def paquete(e: dict, reg: dict, limpiar, validos: dict, ids, regex: list, cuenta
     gobs = [gobierno(g, reg, limpiar, validos, ids, cuenta, avisos) for g in e["gobiernos"]]
     usadas = {f for g in gobs for f in g["fuentes"]} | {ev["fuente"] for g in gobs for ev in g["eventos"]}
     r = e.get("regimen", {})
+    ce = e.get("contexto_economico") or {}
     return {"formato": ec.FORMATO_PAQUETE, "version": 1, "id": e["id"], "titulo": e["titulo"], "periodo": e["periodo"],
             "resumen": limpiar(e.get("resumen"), f"{e['id']}.resumen"),
             "regimen": {k: r.get(k) for k in ("tipo", "constitucion", "legislativo", "escanos_total_senado", "escanos_total_camara")},
+            "contexto_economico": {"exportaciones_principales": list(ce.get("exportaciones_principales") or []), "moneda": ce.get("moneda"),
+                                   "inflacion": limpiar(ce.get("inflacion"), f"{e['id']}.inflacion"),
+                                   "crisis": [limpiar(c, f"{e['id']}.crisis") for c in ce.get("crisis") or []]},
             "origen": {"dataset": "epoca-mis-anos-en-la-moneda v1", "corte_personajes": "2026-12-22", "importador": "tools/importar_epocas.py"},
             "gobiernos": gobs,
             "fuentes": [fuente_limpia(f, regex, cuenta, ids) for f in e.get("fuentes", []) if ids.fuentes.get(f.get("id")) in usadas]}

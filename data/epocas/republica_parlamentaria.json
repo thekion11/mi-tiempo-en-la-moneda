@@ -15,6 +15,20 @@
   "escanos_total_senado": 32,
   "escanos_total_camara": 118
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "salitre",
+   "cobre",
+   "trigo"
+  ],
+  "moneda": "peso papel inconvertible; conversión metálica breve desde 1895",
+  "inflacion": "Papel moneda inconvertible casi todo el período, con un intento de conversión metálica en 1895; inflación persistente desde 1878 (Braun-Llona y otros, PUC).",
+  "crisis": [
+   "1914: cierre del mercado europeo por la Primera Guerra Mundial; exportaciones de salitre caen de 27 a 18 millones de quintales y el PIB real cae 15,5%",
+   "1919: posguerra y competencia del salitre sintético; exportaciones bajan a 9 millones de quintales y el PIB real cae 14,2%",
+   "1921: nueva contracción del PIB real (-13,33%)"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -538,6 +552,26 @@
      "nota": "Electo en 1891 bajo Balmaceda pero nunca asumió; cabeza simbólica de los vencidos. Permite el escenario 'ganó Balmaceda'."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1891": 10.88,
+     "1892": -1.27,
+     "1893": 4.47,
+     "1894": 27.13,
+     "1895": -10.42,
+     "1896": -14.47
+    },
+    "hechos": [
+     "1891: segunda 'combinación salitrera'; 1894: Asociación Salitrera de Propaganda.",
+     "Febrero de 1895: ley de conversión metálica que fija el peso y da curso legal a la libra esterlina; zanja la pugna entre 'papeleros' y 'oreros'."
+    ]
+   },
    "fuentes": [
     "bcn_jorge_montt",
     "bcn_periodo_1891_1925",
@@ -1015,6 +1049,26 @@
      "nota": "Candidato de la Alianza Liberal en 1896, favorito que perdió en el Congreso Pleno."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1896": -14.47,
+     "1897": 6.22,
+     "1898": 8.01,
+     "1899": 7.74,
+     "1900": 12.99,
+     "1901": 2.98
+    },
+    "hechos": [
+     "1900: las exportaciones de salitre superan por primera vez los 14 millones de quintales.",
+     "PIB real 1900: -2,56%."
+    ]
+   },
    "fuentes": [
     "bcn_errazuriz_echaurren",
     "bcn_elecciones_1897",
@@ -1457,6 +1511,26 @@
      "nombre": "Pedro Montt Montt",
      "nota": "Rival de Riesco en 1901 por la candidatura aliancista."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1901": 2.98,
+     "1902": -5.26,
+     "1903": -1.15,
+     "1904": -0.68,
+     "1905": 12.81,
+     "1906": 15.16
+    },
+    "hechos": [
+     "El salitre crece hacia los 20 millones de quintales de 1908.",
+     "Primeras leyes sociales: habitaciones obreras (1906)."
+    ]
    },
    "fuentes": [
     "bcn_riesco",
@@ -1932,6 +2006,26 @@
      "nota": "Figura de la Coalición barajada para 1906 según la ficha BCN de 1903; no se verificaron sus fechas ni que fuera el rival final (ver dudas)."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1906": 15.16,
+     "1907": 6.32,
+     "1908": 9.9,
+     "1909": 10.31,
+     "1910": -4.54
+    },
+    "hechos": [
+     "1908: las exportaciones de salitre superan los 20 millones de quintales.",
+     "Fuerte crisis económica durante el gobierno (sin fecha precisa en la fuente) que golpea a los sectores populares.",
+     "Expansión ferroviaria, en especial la línea longitudinal entre Tacna y Puerto Montt."
+    ]
+   },
    "fuentes": [
     "bcn_pedro_montt",
     "bcn_elecciones_1906",
@@ -2083,6 +2177,18 @@
      "nota": "No fue rival sino su sucesor interino; sirve para jugar la sucesión."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1910": -4.54
+    },
+    "hechos": [
+     "Críticas por el gasto del Centenario en medio de una crisis que golpea a los pobres."
+    ]
+   },
    "fuentes": [
     "bcn_fernandez_albano",
     "bcn_figueroa_larrain",
@@ -2222,6 +2328,18 @@
      "nombre": "Ramón Barros Luco",
      "nota": "No hubo rival; se incluye al sucesor de consenso para jugar la elección de 1910."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1910": -4.54
+    },
+    "hechos": [
+     "Inauguraciones del Centenario: Palacio de Bellas Artes, Estación Mapocho, alcantarillado y alumbrado público de Santiago."
+    ]
    },
    "fuentes": [
     "bcn_figueroa_larrain",
@@ -2752,6 +2870,26 @@
      "nota": "Barros Luco no tuvo rival electoral. Se ofrece a Recabarren como cabeza de la oposición obrera para un escenario alternativo."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1910": -4.54,
+     "1911": -0.02,
+     "1912": 2.97,
+     "1913": 6.16,
+     "1914": 8.0,
+     "1915": 11.11
+    },
+    "hechos": [
+     "1914: con la guerra europea las exportaciones de salitre caen de 27 a 18 millones de quintales; el PIB real cae 15,5%.",
+     "Después, la demanda bélica sube el precio del salitre y genera excedentes para obras.",
+     "1913: ferrocarril Arica-La Paz."
+    ]
+   },
    "fuentes": [
     "bcn_barros_luco",
     "wikipedia_eleccion_1912",
@@ -3263,6 +3401,26 @@
      "nombre": "Javier Ángel Figueroa Larraín",
      "nota": "Candidato de radicales, liberales y demócratas en 1915; perdió por estrecho margen."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1915": 11.11,
+     "1916": -2.5,
+     "1917": 0.85,
+     "1918": 2.54,
+     "1919": 18.18,
+     "1920": 17.48
+    },
+    "hechos": [
+     "1916-1918: la demanda bélica eleva el salitre a más de 29 millones de quintales.",
+     "1919: tras la guerra y con el salitre sintético, las exportaciones caen a 9 millones de quintales; el PIB real cae 14,2%.",
+     "Sanfuentes sube impuestos y se niega a aumentar la deuda pública."
+    ]
    },
    "fuentes": [
     "bcn_sanfuentes",
@@ -3866,6 +4024,25 @@
      "nombre": "Luis Barros Borgoño",
      "nota": "Candidato de la Unión Nacional en 1920: ganó en votos y perdió en electores ante el tribunal de honor."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1920": 17.48,
+     "1921": 0.6,
+     "1922": 2.37,
+     "1923": 1.73,
+     "1924": 5.68
+    },
+    "hechos": [
+     "1921: el PIB real cae 13,33%; desempleo masivo en las salitreras.",
+     "1921: los Guggenheim introducen un nuevo sistema de producción en la oficina María Elena.",
+     "1925: se crea el Banco Central."
+    ]
    },
    "fuentes": [
     "bcn_alessandri",

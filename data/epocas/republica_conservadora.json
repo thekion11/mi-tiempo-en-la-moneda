@@ -15,6 +15,18 @@
   "escanos_total_senado": 20,
   "escanos_total_camara": 72
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "plata",
+   "cobre",
+   "trigo"
+  ],
+  "moneda": "peso de plata",
+  "inflacion": null,
+  "crisis": [
+   "Crisis económica de 1857-1858, que alimentó la oposición a Montt y la revolución de 1859"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -582,6 +594,32 @@
      "nota": "Caudillo pipiolo vencido en Lircay (1830); cabeza simbólica de la oposición liberal. Solo se verificaron sus años (1787-1851)."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "plata",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1831": 1.09,
+     "1832": -4.26,
+     "1833": -1.43,
+     "1834": 0.03,
+     "1835": -0.01,
+     "1836": 7.55,
+     "1837": -5.87,
+     "1838": -1.97,
+     "1839": 9.74,
+     "1840": 0.61,
+     "1841": -4.5
+    },
+    "hechos": [
+     "Rengifo reduce patentes, ordena las oficinas fiscales y crea la Aduana de Valparaíso.",
+     "1832: Juan Godoy descubre la plata de Chañarcillo, al sur de Copiapó.",
+     "1831: el horno de reverbero de Charles Lambert permite fundir sulfuros de cobre antes desechados."
+    ]
+   },
    "fuentes": [
     "memoria_chilena_prieto",
     "memoria_chilena_portales",
@@ -1052,6 +1090,32 @@
      "nombre": "Francisco Antonio Pinto Díaz",
      "nota": "Candidato liberal derrotado por Bulnes en 1841; ex presidente pipiolo."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "plata",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1841": -4.5,
+     "1842": -7.15,
+     "1843": -3.53,
+     "1844": 4.5,
+     "1845": 1.93,
+     "1846": -1.01,
+     "1847": 7.42,
+     "1848": -16.93,
+     "1849": -6.9,
+     "1850": 2.97,
+     "1851": -6.71
+    },
+    "hechos": [
+     "1845: se eliminan los derechos de exportación del cobre si se funde con carbón nacional.",
+     "1848: el mineral de Tres Puntas sostiene la producción de plata.",
+     "1851: se inaugura el ferrocarril Caldera-Copiapó, financiado con capital regional."
+    ]
    },
    "fuentes": [
     "memoria_chilena_bulnes",
@@ -1644,6 +1708,32 @@
      "nombre": "José María de la Cruz Prieto",
      "nota": "Rival de Montt en la elección de julio de 1851; se alzó en Concepción y fue vencido en Loncomilla. Alternativa: Pedro León Gallo para el escenario de 1859."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "plata",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1851": -6.71,
+     "1852": 12.0,
+     "1853": 10.65,
+     "1854": 10.41,
+     "1855": 6.55,
+     "1856": 1.67,
+     "1857": 1.69,
+     "1858": -7.53,
+     "1859": -2.6,
+     "1860": 5.64,
+     "1861": -5.9
+    },
+    "hechos": [
+     "1852: Urmeneta descubre Tamaya y funda fundiciones en Guayacán y Tongoy.",
+     "Auge exportador: ferrocarriles, telégrafo y vapores; leyes de Sociedades Anónimas (1854) y de Bancos (1860).",
+     "1857-1858: crisis económica con graves efectos políticos."
+    ]
    },
    "fuentes": [
     "memoria_chilena_montt",

@@ -15,6 +15,20 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "trigo",
+   "cobre",
+   "plata"
+  ],
+  "moneda": "peso de plata",
+  "inflacion": null,
+  "crisis": [
+   "Empréstito de Londres de 1822 impago",
+   "Quiebra del ensayo federal (1826-1827)",
+   "Guerra civil de 1829-1830"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -540,6 +554,25 @@
      "nota": "Líder federalista; jugable para empujar antes la descentralización."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1823": 7.62,
+     "1824": -1.3,
+     "1825": 5.83,
+     "1826": -14.6
+    },
+    "hechos": [
+     "Deuda del empréstito de Londres (1822) sin pagar a tiempo.",
+     "1824: estanco del tabaco y otros productos concedido a Cea y Portales.",
+     "Fisco agotado tras las guerras."
+    ]
+   },
    "fuentes": [
     "bcn_freire",
     "bcn_1823_1833",
@@ -819,6 +852,19 @@
      "nota": "Perdió la elección ante Blanco y dominaba el Congreso."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1826": -14.6
+    },
+    "hechos": [
+     "Finanzas públicas sin base estable para sostener ocho provincias."
+    ]
+   },
    "fuentes": [
     "bcn_blanco",
     "mc_federalismo",
@@ -1039,6 +1085,20 @@
      "nombre": "Enrique Campino",
      "nota": "Coronel amotinado (fecha de muerte no verificada)."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1826": -14.6,
+     "1827": -2.92
+    },
+    "hechos": [
+     "Ensayo federal sin recursos; tropa con sueldos atrasados."
+    ]
    },
    "fuentes": [
     "bcn_eyzaguirre",
@@ -1269,6 +1329,19 @@
      "nombre": "Diego Portales",
      "nota": "Líder estanquero en ascenso, crítico del desorden liberal."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1827": -2.92
+    },
+    "hechos": [
+     "Desorden fiscal y militar tras el motín."
+    ]
    },
    "fuentes": [
     "bcn_freire",
@@ -1801,6 +1874,23 @@
      "nota": "General conservador que se levantó en 1829 y ganó en Lircay."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1827": -2.92,
+     "1828": -7.07,
+     "1829": -2.3
+    },
+    "hechos": [
+     "Ley de almacenes francos en Valparaíso (1828).",
+     "Deuda externa impaga del empréstito de 1822."
+    ]
+   },
    "fuentes": [
     "bcn_pinto",
     "mc_const_1828",
@@ -2122,6 +2212,20 @@
      "nombre": "José Joaquín Prieto",
      "nota": "Jefe del Ejército del Sur; jugable para dirigir la rebelión conservadora."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1829": -2.3,
+     "1830": -1.42
+    },
+    "hechos": [
+     "Guerra civil; gasto militar y comercio interrumpido."
+    ]
    },
    "fuentes": [
     "mc_guerra_civil",
@@ -2491,6 +2595,21 @@
      "nombre": "Ramón Freire",
      "nota": "Jefe liberal; jugable para ganar Lircay y salvar la Constitución de 1828."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1830": -1.42,
+     "1831": 1.09
+    },
+    "hechos": [
+     "Inicio del ordenamiento conservador de la hacienda y el ejército."
+    ]
    },
    "fuentes": [
     "bcn_ovalle",

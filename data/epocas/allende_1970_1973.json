@@ -15,6 +15,20 @@
   "escanos_total_senado": 50,
   "escanos_total_camara": 150
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "hierro",
+   "salitre"
+  ],
+  "moneda": "escudo",
+  "inflacion": "20,1% (1971), 77,8% (1972), 352,8% (1973) en promedio anual (FRED/Banco Mundial); 606,1% anual en 1973 según Memoria Chilena.",
+  "crisis": [
+   "Desabastecimiento y mercado negro",
+   "Paro de octubre de 1972",
+   "Polarización y violencia política en 1973"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -885,6 +899,21 @@
      "nombre": "Jorge Alessandri Rodríguez",
      "nota": "Segunda mayoría en 1970 (34,9%) y alternativa en el Congreso Pleno. El tercer candidato fue Radomiro Tomic (DC, 27,8%), también jugable."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "hierro",
+     "salitre"
+    ],
+    "inflacion": "Promedio anual: 20,1% (1971), 77,8% (1972) y 352,8% (1973) según FRED/Banco Mundial; Memoria Chilena da 606,1% anual en 1973.",
+    "inflacion_anual": null,
+    "hechos": [
+     "Nacionalización del cobre (11-07-1971) y de bancos e industrias (área de propiedad social).",
+     "Reforma agraria acelerada: unas 4.400 propiedades y más de 6,4 millones de ha expropiadas al 11-09-1973.",
+     "Aumento de importaciones de consumo en 1972-1973.",
+     "El gobierno terminó con el golpe de Estado del 11-09-1973."
+    ]
    },
    "fuentes": [
     "bcn_bio_allende",

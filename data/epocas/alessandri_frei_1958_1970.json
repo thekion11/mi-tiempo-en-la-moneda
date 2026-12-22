@@ -15,6 +15,20 @@
   "escanos_total_senado": 45,
   "escanos_total_camara": 147
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "hierro",
+   "salitre"
+  ],
+  "moneda": "peso hasta 1959; escudo desde 1960",
+  "inflacion": "33% (1959), 5,4% (1960), 45,3% (1963) según la BCN; sin cifras verificadas para 1964-1970.",
+  "crisis": [
+   "Terremoto de 1960",
+   "Crisis de balanza de pagos (1961) y devaluación (1962)",
+   "Polarización de fines de los 60"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -632,6 +646,20 @@
      "nombre": "Salvador Allende Gossens",
      "nota": "Segundo en 1958 con 28,5% frente a 31,2%; el jugador puede ganarle a Alessandri."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "salitre",
+     "hierro"
+    ],
+    "inflacion": "33% en 1959, 5,4% en 1960 y 45,3% en 1963 (BCN).",
+    "inflacion_anual": null,
+    "hechos": [
+     "Tipo de cambio fijo y apertura de importaciones.",
+     "Crisis de balanza de pagos en 1961; devaluación a fines de 1962.",
+     "Terremoto de 1960 obliga a reasignar el presupuesto."
+    ]
    },
    "fuentes": [
     "bcn_bio_alessandri_rodriguez",
@@ -1333,6 +1361,20 @@
      "nombre": "Salvador Allende Gossens",
      "nota": "Candidato del FRAP en 1964 (38,6%); el jugador puede ganar esa elección."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "hierro",
+     "salitre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "hechos": [
+     "Alza del precio del cobre desde 1966.",
+     "Reducción de aranceles a bienes de capital.",
+     "Exportaciones récord en 1969."
+    ]
    },
    "fuentes": [
     "bcn_bio_frei",

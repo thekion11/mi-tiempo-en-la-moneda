@@ -15,6 +15,16 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "fruta",
+   "celulosa"
+  ],
+  "moneda": "peso",
+  "inflacion": "14,7 % (1988, promedio anual)",
+  "crisis": []
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -620,6 +630,18 @@
      "nombre": "Patricio Aylwin Azócar",
      "nota": "Vocero de la Concertación de Partidos por el No (BCN). El jugador puede dirigir el No o tomar el lugar de Pinochet e intentar ganar el Sí."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa"
+    ],
+    "inflacion": "14,7 % (1988, promedio anual, Banco Mundial vía FRED)",
+    "inflacion_anual": null,
+    "hechos": [
+     "Economía en recuperación tras la crisis de 1982-1983."
+    ]
    },
    "fuentes": [
     "tricel_1988",

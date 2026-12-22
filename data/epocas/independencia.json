@@ -15,6 +15,20 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "trigo",
+   "cobre",
+   "plata"
+  ],
+  "moneda": "peso de plata",
+  "inflacion": null,
+  "crisis": [
+   "Guerra de independencia 1813-1818",
+   "Gasto de la escuadra y la Expedición Libertadora",
+   "Empréstito de Londres de 1822 sin servicio a tiempo"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -570,6 +584,21 @@
      "nota": "Militar joven y audaz que tomó el poder por la fuerza en 1811. Jugable para radicalizar antes la revolución."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1811": -9.24
+    },
+    "hechos": [
+     "21-02-1811: libertad de comercio con potencias amigas y neutrales.",
+     "06-08-1811: el Congreso niega fondos a la Regencia española."
+    ]
+   },
    "fuentes": [
     "bcn_1810",
     "bcn_1811_1823",
@@ -1046,6 +1075,22 @@
      "nota": "Jefe de los exaltados de Concepción, rival de Carrera. Jugable para un camino revolucionario más provincial."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1811": -9.24,
+     "1812": 8.36,
+     "1813": 1.92
+    },
+    "hechos": [
+     "Gastos militares crecientes ante la amenaza del virreinato.",
+     "Primera imprenta y periódico del país (1812)."
+    ]
+   },
    "fuentes": [
     "mc_carrera",
     "mc_patria_vieja",
@@ -1376,6 +1421,21 @@
      "nota": "Jefe militar desplazado del mando; jugable para retener el ejército."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1813": 1.92,
+     "1814": -2.08
+    },
+    "hechos": [
+     "Guerra contra la expedición del virrey en el sur; gasto militar alto.",
+     "Fundación del Instituto Nacional y la Biblioteca Nacional (1813)."
+    ]
+   },
    "fuentes": [
     "bcn_infante",
     "bcn_eyzaguirre",
@@ -1663,6 +1723,19 @@
      "nota": "Lo derrocó en julio de 1814."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08
+    },
+    "hechos": [
+     "Agotamiento fiscal por la guerra en el sur."
+    ]
+   },
    "fuentes": [
     "bcn_lastra",
     "mc_lircay_1814",
@@ -1913,6 +1986,19 @@
      "nombre": "Bernardo O'Higgins",
      "nota": "Jefe militar rival; jugable para unir a los patriotas antes de Rancagua."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08
+    },
+    "hechos": [
+     "Guerra civil patriota en medio de la invasión realista."
+    ]
    },
    "fuentes": [
     "mc_lircay_1814",
@@ -2291,6 +2377,20 @@
      "nota": "Prepara desde Cuyo el Ejército de los Andes; jugable para acelerar la liberación."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1814": -2.08,
+     "1815": -8.76
+    },
+    "hechos": [
+     "Se restablece el monopolio comercial.",
+     "Contribuciones y empréstitos forzosos a patriotas."
+    ]
+   },
    "fuentes": [
     "mc_reconquista",
     "wiki_osorio",
@@ -2633,6 +2733,20 @@
      "nombre": "Manuel Rodríguez",
      "nota": "Agente y guerrillero patriota; jugable para sublevar el campo."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1815": -8.76,
+     "1816": -1.32,
+     "1817": 25.65
+    },
+    "hechos": [
+     "Represión y confiscaciones aumentan la impopularidad del régimen."
+    ]
    },
    "fuentes": [
     "mc_reconquista",
@@ -3232,6 +3346,27 @@
      "nombre": "José Miguel Carrera",
      "nota": "Rival histórico desde el exilio (fusilado en 1821); en 1822-1823 el opositor efectivo fue Ramón Freire."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo",
+     "cobre",
+     "plata"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1817": 25.65,
+     "1818": 11.69,
+     "1819": -4.42,
+     "1820": -6.58,
+     "1821": -4.63,
+     "1822": -0.26,
+     "1823": 7.62
+    },
+    "hechos": [
+     "Gasto enorme en ejército, escuadra y Expedición Libertadora.",
+     "1822: primer empréstito en Londres, que no se pudo servir a tiempo."
+    ]
    },
    "fuentes": [
     "mc_ohiggins",

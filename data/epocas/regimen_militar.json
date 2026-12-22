@@ -15,6 +15,20 @@
   "escanos_total_senado": null,
   "escanos_total_camara": null
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "fruta",
+   "celulosa",
+   "harina de pescado"
+  ],
+  "moneda": "escudo hasta septiembre de 1975; luego peso",
+  "inflacion": "De 504,7 % (1974) a 17,0 % (1989), promedio anual (Banco Mundial vía FRED)",
+  "crisis": [
+   "Hiperinflación 1973-1975",
+   "Crisis de la deuda 1982-1983 (PIB −14,3 % en 1982)"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -735,6 +749,17 @@
      "nombre": "Gustavo Leigh Guzmán",
      "nota": "Rival interno dentro de la Junta: comandante de la FACh, fue removido en julio de 1978 (BCN). El jugador puede tomarlo para disputar el mando."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre"
+    ],
+    "inflacion": "352,8 % (1973); 504,7 % (1974); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Inflación anual promedio: 352,8 % (1973) y 504,7 % (1974) según Banco Mundial vía FRED.",
+     "La Junta legisla por decretos leyes."
+    ]
    },
    "fuentes": [
     "bcn_periodo_1973_1990",
@@ -1562,6 +1587,19 @@
      "nota": "Expresidente y figura del PDC; tras un apoyo inicial pasó a ser crítico del régimen (BCN). Murió en enero de 1982."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "productos forestales"
+    ],
+    "inflacion": "374,7 % (1975); 211,9 % (1976); 92,0 % (1977); 40,1 % (1978); 33,4 % (1979); 35,1 % (1980); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Ajuste y apertura comercial desde 1975.",
+     "Codelco formalizado por DL 1349 y 1350 (1976)."
+    ]
+   },
    "fuentes": [
     "bcn_periodo_1973_1990",
     "mc_vicaria",
@@ -2251,6 +2289,19 @@
      "nombre": "Gabriel Valdés Subercaseaux",
      "nota": "Presidente del PDC y articulador de la Alianza Democrática (1983); cabeza de la oposición moderada."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "harina de pescado"
+    ],
+    "inflacion": "19,7 % (1981); 9,9 % (1982); 27,3 % (1983); 19,9 % (1984); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "PIB −14,3 % en 1982; desempleo 23,7 % (Memoria Chilena).",
+     "Devaluación del peso de 18 % e intervención de más de cinco bancos."
+    ]
    },
    "fuentes": [
     "bcn_periodo_1973_1990",
@@ -3073,6 +3124,20 @@
      "nombre": "Patricio Aylwin Azócar",
      "nota": "Vocero de la Concertación por el No (1988) y ganador de la elección de 1989 (BCN). Puede tomarse para adelantar o cambiar la transición."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa",
+     "harina de pescado"
+    ],
+    "inflacion": "30,7 % (1985); 19,5 % (1986); 19,9 % (1987); 14,7 % (1988); 17,0 % (1989); promedio anual",
+    "inflacion_anual": null,
+    "hechos": [
+     "Privatización de empresas públicas (Chilectra, Compañía de Teléfonos).",
+     "Recuperación tras la crisis de 1982-1983."
+    ]
    },
    "fuentes": [
     "bcn_periodo_1973_1990",

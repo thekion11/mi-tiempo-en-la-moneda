@@ -15,6 +15,19 @@
   "escanos_total_senado": 45,
   "escanos_total_camara": 132
  },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "salitre",
+   "cobre"
+  ],
+  "moneda": "peso (patrón oro desde 1925, abandonado en 1931)",
+  "inflacion": null,
+  "crisis": [
+   "Caída del salitre frente al nitrato sintético",
+   "Gran Depresión 1929-1932: según la Sociedad de las Naciones, Chile fue el país más golpeado",
+   "Moratoria de la deuda externa (16-07-1931)"
+  ]
+ },
  "origen": {
   "dataset": "epoca-mis-anos-en-la-moneda v1",
   "corte_personajes": "2026-12-22",
@@ -330,6 +343,19 @@
      "nota": "Cabeza del movimiento militar que forzó la crisis; el jugador puede tomarlo para encabezar o frenar a los oficiales."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1924": 5.68
+    },
+    "hechos": [
+     "Proyectos sociales y la dieta parlamentaria trabados en el Congreso parlamentarista."
+    ]
+   },
    "fuentes": [
     "bcn_ruido_sables",
     "bcn_bio_alessandri_palma",
@@ -599,6 +625,20 @@
      "nota": "Líder de la oficialidad joven que terminó derrocando a la Junta."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1924": 5.68,
+     "1925": 8.6
+    },
+    "hechos": [
+     "Gobierno militar sin Congreso; tensión entre la Junta y los oficiales jóvenes."
+    ]
+   },
    "fuentes": [
     "bcn_ruido_sables",
     "archontology_1891_1932",
@@ -858,6 +898,19 @@
      "nombre": "Carlos Ibáñez del Campo",
      "nota": "Ministro de Guerra con poder propio; puede inclinar la transición."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "hechos": [
+     "Junta de transición mientras se espera el regreso de Alessandri."
+    ]
    },
    "fuentes": [
     "bcn_ruido_sables",
@@ -1202,6 +1255,19 @@
      "nota": "Ministro de Guerra que disputa el poder real."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "hechos": [
+     "Patrón oro y creación del Banco Central en 1925 por recomendación de la misión Kemmerer."
+    ]
+   },
    "fuentes": [
     "bcn_ruido_sables",
     "bcn_bio_alessandri_palma",
@@ -1525,6 +1591,19 @@
      "nombre": "José Santos Salas Morales",
      "nota": "Candidato de la Unión Social Republicana de Asalariados en 1925; el jugador puede ganar con él."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "hechos": [
+     "Ventas de salitre afectadas por cuotas de producción."
+    ]
    },
    "fuentes": [
     "wiki_en_barros",
@@ -1924,6 +2003,21 @@
      "nombre": "Carlos Ibáñez del Campo",
      "nota": "Ministro que concentró el poder; tomarlo permite cambiar el giro autoritario."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6,
+     "1926": -1.98,
+     "1927": -1.01
+    },
+    "hechos": [
+     "Cobre con buenos precios; salitre presionado por el nitrato sintético y las cuotas."
+    ]
    },
    "fuentes": [
     "bcn_bio_figueroa",
@@ -2527,6 +2621,25 @@
      "nota": "Principal conspirador contra Ibáñez desde el exilio; el jugador puede intentar derrocarlo o gobernar en su lugar."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1927": -1.01,
+     "1928": 0.0,
+     "1929": 7.4,
+     "1930": -5.18,
+     "1931": 0.0
+    },
+    "hechos": [
+     "Fuerte gasto público y préstamos en dólares hasta 1929.",
+     "Crisis de 1929: caen salitre y cobre desde 1930.",
+     "COSACH (1931), sociedad mixta del Estado y los Guggenheim."
+    ]
+   },
    "fuentes": [
     "bcn_bio_ibanez",
     "mc_dictadura_ibanez",
@@ -2800,6 +2913,20 @@
      "nombre": "Arturo Alessandri Palma",
      "nota": "Candidato derrotado en 1931; el jugador puede ganarle a Montero."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1931": 0.0
+    },
+    "hechos": [
+     "Control de cambios desde el 30 de julio de 1931.",
+     "Recortes de sueldos públicos."
+    ]
    },
    "fuentes": [
     "bcn_bio_montero",
@@ -3132,6 +3259,21 @@
      "nota": "Encabezó el movimiento que proclamó la República Socialista."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1931": 0.0,
+     "1932": 23.64
+    },
+    "hechos": [
+     "Exportaciones en su punto más bajo en cien años (1932).",
+     "91.222 cesantes inscritos en 1932."
+    ]
+   },
    "fuentes": [
     "bcn_bio_montero",
     "mc_gran_depresion",
@@ -3400,6 +3542,19 @@
      "nota": "Ibañista que desplazó a los socialistas el 16 de junio."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "hechos": [
+     "Peor momento de la Gran Depresión."
+    ]
+   },
    "fuentes": [
     "mc_republica_socialista",
     "archontology_1891_1932",
@@ -3659,6 +3814,19 @@
      "nota": "Desplazado por Dávila; el jugador puede intentar la revancha socialista."
     }
    },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": "Alta por emisión (sin cifra anual verificada).",
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "hechos": [
+     "Emisión monetaria que generó inflación y devaluación."
+    ]
+   },
    "fuentes": [
     "mc_republica_socialista",
     "mc_gran_depresion",
@@ -3911,6 +4079,19 @@
      "nombre": "Abraham Oyanedel Urrutia",
      "nota": "Civil que lo reemplazó y condujo las elecciones."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "hechos": [
+     "Cesantía en su máximo en octubre de 1932 (128.153 inscritos)."
+    ]
    },
    "fuentes": [
     "wiki_en_blanche",
@@ -4253,6 +4434,19 @@
      "nombre": "Marmaduke Grove Vallejo",
      "nota": "Candidato socialista de 1932, segundo lugar."
     }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "hechos": [
+     "128.153 cesantes inscritos en octubre de 1932."
+    ]
    },
    "fuentes": [
     "wiki_en_oyanedel",
