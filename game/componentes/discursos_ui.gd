@@ -45,7 +45,7 @@ static func nombre_anuncio(o: Dictionary) -> String:
 static func detalle_anuncio(o: Dictionary) -> String:
 	## Qué se sabe del anuncio (probabilidad, avance, costo) antes de elegirlo.
 	var t := String(tx("anuncios.%s.detalle" % o["tipo"]))
-	var vals := {"etapa": String(o.get("etapa", "")).to_lower(), "prob": roundi(100.0 * float(o.get("prob", 0.0))), "sem": int(o.get("semanas", 0)),
+	var vals := {"etapa": String(o.get("etapa", "")).to_lower(), "prob": roundi(100.0 * float(o.get("prob", 0.0))), "sem": Tema.cuantos(int(o.get("semanas", 0)), "semana", "semanas"),
 		"avance": roundi(100.0 * float(o.get("avance", 0.0))), "detalle": String(tx("medidas.%s.detalle" % o["ref"]))}
 	return _llenar(t, vals)
 
@@ -159,14 +159,14 @@ static func resumen_cuenta(motor: MotorTurno, r: Dictionary) -> String:
 
 
 static func compromisos_texto(motor: MotorTurno) -> String:
-	## «Anuncios de la Cuenta: 2 pendientes, 1 cumplido, 1 incumplido» ("" sin anuncios en este gobierno).
+	## «Anuncios de la Cuenta Pública. Pendientes: 2; cumplidos: 1; incumplidos: 1» ("" sin anuncios en este gobierno).
 	var ks := motor.mod.cuenta.compromisos()
 	if ks.is_empty():
 		return ""
 	var n := {"abierto": 0, "cumplido": 0, "incumplido": 0}
 	for k in ks:
 		n[String(k["est"])] = int(n.get(String(k["est"]), 0)) + 1
-	return Idioma.t("Anuncios de la Cuenta Pública: %d pendientes, %d cumplidos, %d incumplidos.") % [int(n["abierto"]), int(n["cumplido"]), int(n["incumplido"])]
+	return Idioma.t("Anuncios de la Cuenta Pública. Pendientes: %d; cumplidos: %d; incumplidos: %d.") % [int(n["abierto"]), int(n["cumplido"]), int(n["incumplido"])]
 
 
 # ---------------------------------------------------------------- punto de prensa
@@ -252,10 +252,8 @@ static func resumen_punto(motor: MotorTurno) -> String:
 	if cur.is_empty():
 		return ""
 	var dd := CadenaDebateUI._signo(float(cur["d"]))
-	var v := int(cur["v"])
-	if v >= 0:
-		var frase := _uno(tx("respuestas.%s.frases" % cur["r"][v]), Huella.fnv32("%d:%d:%s" % [motor.estado.semilla, v, cur["r"][v]]))
-		return _llenar(String(tx("punto.fin_viral")), {"frase": frase, "d": dd})
+	if int(cur["v"]) >= 0:
+		return _llenar(String(tx("punto.fin_viral")), {"frase": frase_viral(motor, int(cur["s"])), "d": dd})
 	return _llenar(String(tx("punto.fin_bien" if float(cur["d"]) >= 0.0 else "punto.fin_mal")), {"d": dd})
 
 
@@ -265,3 +263,21 @@ static func _cierre_punto(d: PantallaDia, fin: Callable) -> void:
 		CadenaDebateUI._hecho(d, resumen)
 		if fin.is_valid():
 			fin.call())
+
+
+static func frase_viral(motor: MotorTurno, semana: int) -> String:
+	## La frase del punto de prensa de esa semana que se volvió viral ("" si no hubo).
+	var cur: Dictionary = motor.estado.extra.get("punto", _NADA).get("cur", _NADA)
+	if cur.is_empty() or int(cur["s"]) != semana or int(cur["v"]) < 0:
+		return ""
+	var v := int(cur["v"])
+	return _uno(tx("respuestas.%s.frases" % cur["r"][v]), Huella.fnv32("%d:%d:%s" % [motor.estado.semilla, v, cur["r"][v]]))
+
+
+static func origen_tendencia(motor: MotorTurno, t: Dictionary) -> String:
+	## De dónde nació la tendencia: si es el traspié de tu frase viral en el punto de prensa de la semana pasada, la cita; si no, el de siempre.
+	if String(t.get("tipo", "")) == "traspie" and String(t.get("ref", "")) == "@traspie_voceria":
+		var f := frase_viral(motor, motor.eventos.semana_abs() - 1)
+		if f != "":
+			return _llenar(String(tx("punto.origen_viral")), {"frase": f})
+	return TextosTendencia.origen(t)

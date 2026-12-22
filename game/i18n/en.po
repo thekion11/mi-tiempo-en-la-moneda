@@ -12009,8 +12009,8 @@ msgstr "%s Total: approval %s, %d %% risk. %s"
 msgid "%s%s Aprobación %s, %d %% de riesgo."
 msgstr "%s%s Approval %s, %d %% risk."
 
-msgid "Anuncios de la Cuenta Pública: %d pendientes, %d cumplidos, %d incumplidos."
-msgstr "State of the Nation announcements: %d pending, %d kept, %d broken."
+msgid "Anuncios de la Cuenta Pública. Pendientes: %d; cumplidos: %d; incumplidos: %d."
+msgstr "State of the Nation announcements. Pending: %d; kept: %d; broken: %d."
 
 msgid "Aprobación %s con esta respuesta."
 msgstr "Approval %s with this answer."

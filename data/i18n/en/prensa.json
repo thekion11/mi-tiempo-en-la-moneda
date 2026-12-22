@@ -490,10 +490,10 @@
   "tendencia.resultado.apagada": "Last week {etiqueta} didn't go any further.",
   "discursos.nota": "Round 13 («Add them all», 16 Dec 2026). Texts for the State of the Nation with announcements (sim/cuenta_publica.gd) and the press conference (sim/punto_prensa.gd); figures in data/leyes.json › discursos. Marks: {ref} what is announced or asked, {medio} the outlet. Fictional journalists, outlets and quotes.",
   "discursos.anuncios.ley.texto": "Bill: {ref}",
-  "discursos.anuncios.ley.detalle": "In {etapa}: ~{prob} % chance to pass in ~{sem} weeks. If it fails or isn't law by next year's address, it costs you.",
-  "discursos.anuncios.ley.linea": "Before next June 1, {ref} will be the law of the land.",
+  "discursos.anuncios.ley.detalle": "In {etapa}: ~{prob} % chance to pass in ~{sem}. If it fails or isn't law by next year's address, it costs you.",
+  "discursos.anuncios.ley.linea": "Before next June 1, «{ref}» will be the law of the land.",
   "discursos.anuncios.obra.texto": "Project: {ref}",
-  "discursos.anuncios.obra.detalle": "It is {avance} % done with ~{sem} weeks to go. Helps in its region; if it isn't opened in time, it hurts.",
+  "discursos.anuncios.obra.detalle": "It is {avance} % done with ~{sem} to go. Helps in its region; if it isn't opened in time, it hurts.",
   "discursos.anuncios.obra.linea": "This year we will open {ref}. You can write that down.",
   "discursos.anuncios.promesa.texto": "Promise: {ref}",
   "discursos.anuncios.promesa.detalle": "Pending campaign promise. Keep it before next year's address and it helps; if not, it hurts more.",
@@ -524,7 +524,7 @@
   "discursos.cuenta.elegir": "Pick announcement {n} of up to {max}. So far: {lista}.",
   "discursos.cuenta.elegir_primero": "Pick the first announcement (up to {max}).",
   "discursos.cuenta.listo": "Finish the announcements",
-  "discursos.cuenta.compromisos": "{n} commitments are on record: they are checked until next year's address.",
+  "discursos.cuenta.compromisos": "Commitments on record: {n}. They are checked until next year's address.",
   "discursos.cuenta.cumplido": "You kept what you announced in the State of the Nation: {ref}.",
   "discursos.cuenta.incumplido": "You did not keep what you announced in the State of the Nation: {ref}.",
   "discursos.punto.intro": "The press room is packed. {n} questions are coming: weigh every phrase, the cameras don't forgive.",
@@ -602,6 +602,7 @@
   "discursos.reacciones.regular.2": "Hmm. Let's move on.",
   "discursos.reacciones.viral.0": "Did I hear that right? That's going to be a headline.",
   "discursos.reacciones.viral.1": "President, would you like to correct that?",
-  "discursos.reacciones.viral.2": "They're already posting it online."
+  "discursos.reacciones.viral.2": "They're already posting it online.",
+  "discursos.punto.origen_viral": "It started with your line at the press conference: «{frase}». The clipped video is everywhere."
  }
 }

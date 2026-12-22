@@ -1238,12 +1238,12 @@
   "anuncios": {
    "ley": {
     "texto": "Ley: {ref}",
-    "detalle": "En {etapa}: ~{prob} % de aprobarse en ~{sem} semanas. Si cae o no sale antes de la próxima Cuenta, te lo cobran.",
-    "linea": "Antes del próximo 1 de junio, {ref} será ley de la República."
+    "detalle": "En {etapa}: ~{prob} % de aprobarse en ~{sem}. Si cae o no sale antes de la próxima Cuenta, te lo cobran.",
+    "linea": "Antes del próximo 1 de junio, «{ref}» será ley de la República."
    },
    "obra": {
     "texto": "Obra: {ref}",
-    "detalle": "Va en {avance} % y faltan ~{sem} semanas. Suma en su región; si no se inaugura a tiempo, resta.",
+    "detalle": "Va en {avance} % y faltan ~{sem}. Suma en su región; si no se inaugura a tiempo, resta.",
     "linea": "Este año vamos a inaugurar {ref}. Pueden anotarlo."
    },
    "promesa": {
@@ -1295,7 +1295,7 @@
    "elegir": "Elige el anuncio {n} de hasta {max}. Llevas: {lista}.",
    "elegir_primero": "Elige el primer anuncio (hasta {max}).",
    "listo": "Terminar los anuncios",
-   "compromisos": "Quedan anotados {n} compromisos: se revisan hasta la próxima Cuenta Pública.",
+   "compromisos": "Compromisos anotados: {n}. Se revisan hasta la próxima Cuenta Pública.",
    "cumplido": "Cumpliste lo anunciado en la Cuenta Pública: {ref}.",
    "incumplido": "No cumpliste lo anunciado en la Cuenta Pública: {ref}."
   },
@@ -1303,7 +1303,8 @@
    "intro": "La sala de prensa está llena. Vienen {n} preguntas: piensa bien cada frase, que las cámaras no perdonan.",
    "fin_bien": "Buen punto de prensa: aprobación {d}.",
    "fin_viral": "Tu frase «{frase}» se recortó y ya corre por redes: aprobación {d}. Mira la tendencia de la semana que viene.",
-   "fin_mal": "Punto de prensa difícil: aprobación {d}."
+   "fin_mal": "Punto de prensa difícil: aprobación {d}.",
+   "origen_viral": "Nació de tu frase en el punto de prensa: «{frase}». El video recortado corre por todas partes."
   },
   "preguntas": {
    "escandalo": [
