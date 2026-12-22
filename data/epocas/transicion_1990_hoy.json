@@ -1,0 +1,6113 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "transicion_1990_hoy",
+ "titulo": "Transición y democracia (1990-hoy)",
+ "periodo": {
+  "desde": "1990-03-11",
+  "hasta": "2030-03-11"
+ },
+ "resumen": "Desde el retorno a la democracia en 1990, la Concertación gobernó veinte años con reformas graduales a la Constitución de 1980 y bajo tutela militar en los primeros años. Luego alternaron centroderecha e izquierda; el estallido social de 2019 abrió dos procesos constitucionales que fueron rechazados. En 2026 asumió un gobierno de derecha encabezado por el Partido Republicano.",
+ "regimen": {
+  "tipo": "republica_presidencial",
+  "constitucion": "Constitución de 1980 reformada (1989, 2005 y otras)",
+  "legislativo": "Congreso bicameral",
+  "escanos_total_senado": 50,
+  "escanos_total_camara": 155
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "litio",
+   "celulosa",
+   "fruta",
+   "salmón",
+   "vino"
+  ],
+  "moneda": "peso",
+  "inflacion": "De 26,0 % (1990) a 3-4 % en los 2000; repunte a 11,6 % en 2022 (promedio anual, Banco Mundial vía FRED)",
+  "crisis": [
+   "Crisis financiera internacional 2008-2009",
+   "Terremoto y tsunami 2010",
+   "Estallido social 2019",
+   "Pandemia 2020-2021"
+  ]
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_aylwin_1990",
+   "desde": "1990-03-11",
+   "hasta": "1994-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Patricio Aylwin Azócar",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "pdc_aylwin"
+   },
+   "bandos": [
+    {
+     "id": "pdc_aylwin",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 13,
+     "escanos_camara": 38,
+     "peso_pct": 28,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_aylwin",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 4,
+     "escanos_camara": 16,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pr_aylwin",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 5,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "ph_aylwin",
+     "nombre": "Partido Humanista",
+     "sigla": "PH",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": -0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 1,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_social"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ind_c_aylwin",
+     "nombre": "Independientes de la Concertación",
+     "sigla": "INDC",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 9,
+     "peso_pct": 7,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "izq_aylwin",
+     "nombre": "PAIS (Unidad para la Democracia)",
+     "sigla": "PAIS",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 2,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rn_aylwin",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 6,
+     "escanos_camara": 29,
+     "peso_pct": 22,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "udi_aylwin",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 2,
+     "escanos_camara": 11,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "ind_d_aylwin",
+     "nombre": "Independientes y designados de derecha",
+     "sigla": "INDD",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 17,
+     "escanos_camara": 9,
+     "peso_pct": 7,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ffaa_aylwin",
+     "nombre": "Fuerzas Armadas (Pinochet, Comandante en Jefe del Ejército hasta 1998)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Edgardo Boeninger Kausel",
+     "rol": "Ministro Secretario General de la Presidencia (1990-1994)"
+    },
+    {
+     "nombre": "Augusto Pinochet Ugarte",
+     "rol": "Comandante en Jefe del Ejército"
+    },
+    {
+     "nombre": "Jaime Guzmán Errázuriz",
+     "rol": "Senador UDI, asesinado el 1-abr-1991"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1990_rettig",
+     "fecha": "1990-04-25",
+     "titulo": "Comisión Nacional de Verdad y Reconciliación",
+     "descripcion": "El Presidente crea por decreto una comisión para establecer la verdad sobre los detenidos desaparecidos y ejecutados de la dictadura.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear la comisión con miembros de distintos sectores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Postergar el tema para no tensionar a las Fuerzas Armadas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La creó el Decreto 355, presidida por Raúl Rettig con ocho miembros, cuatro ligados a la derecha (Memoria Chilena).",
+     "fuente": "mc_rettig",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1990_enlace",
+     "fecha": "1990-12-19",
+     "fecha_aproximada": true,
+     "titulo": "Ejercicio de enlace",
+     "descripcion": "Unidades del Ejército se acuartelan y hacen maniobras durante tres días en un gesto de presión al gobierno civil.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Negociar en reserva con la comandancia",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Exigir públicamente la subordinación y arriesgar el choque",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El episodio se cerró sin quiebre institucional (CNN Chile lo describe como el primer riesgo para la democracia recuperada).",
+     "fuente": "cnn_roces_aylwin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1991_informe_rettig",
+     "fecha": "1991-02-08",
+     "titulo": "Entrega del Informe Rettig",
+     "descripcion": "La comisión entrega su informe: 2.279 personas calificadas como víctimas de violaciones de derechos humanos y de violencia política.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Presentar el informe al país y pedir perdón en nombre del Estado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Publicarlo sin acto oficial para bajar la tensión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El informe se entregó al Presidente el 8-feb-1991 (Memoria Chilena).",
+     "fuente": "mc_rettig",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1991_ley_presos",
+     "fecha": "1991-03-26",
+     "titulo": "Reforma sobre delitos políticos e indultos",
+     "descripcion": "Una reforma constitucional modifica las reglas sobre delitos terroristas, libertad provisional e indultos, abriendo salida a presos políticos.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la reforma negociada con la oposición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener las reglas heredadas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó la Ley 19.055 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1991_guzman",
+     "fecha": "1991-04-01",
+     "titulo": "Asesinato del senador Jaime Guzmán",
+     "descripcion": "El senador y fundador de la UDI es asesinado en Santiago. El gobierno debe responder a la violencia de grupos armados que siguieron activos tras 1990.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Crear una unidad de inteligencia civil y perseguir a los grupos armados",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en manos de las policías sin cambios",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno desarticuló al FPMR-Autónomo, el MIR-EGP y el Lautaro; cientos de militantes fueron juzgados (Memoria Chilena).",
+     "fuente": "mc_aylwin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1993_boinazo",
+     "fecha": "1993-05-28",
+     "fecha_aproximada": true,
+     "titulo": "El boinazo",
+     "descripcion": "Militares con boinas y armas se reúnen cerca de La Moneda para presionar por la investigación de los llamados pinocheques, que involucraba al hijo de Pinochet.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Buscar una salida política al caso",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Sostener la investigación judicial y exigir disciplina",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El caso de los pinocheques se cerró en 1995 tras presiones (CNN Chile).",
+     "fuente": "cnn_roces_aylwin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1993_ley_indigena",
+     "fecha": "1993-10-05",
+     "fecha_aproximada": true,
+     "titulo": "Ley Indígena y CONADI",
+     "descripcion": "Se dictan normas de protección de los pueblos indígenas y se crea la Corporación Nacional de Desarrollo Indígena.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la ley con fondo de tierras",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Aprobar solo el reconocimiento simbólico",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 19.253 y se creó la CONADI (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Patricio Aylwin Azócar",
+     "real": true,
+     "estilo": "Gobierno de acuerdos y gradualismo: negoció con la derecha y los militares, avanzó en verdad sobre derechos humanos y mantuvo el modelo económico con más gasto social."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa",
+     "harina de pescado"
+    ],
+    "inflacion": "26,0 % (1990); 21,8 % (1991); 15,4 % (1992); 12,7 % (1993); promedio anual",
+    "inflacion_anual": {
+     "1990": 26.0,
+     "1991": 21.8,
+     "1992": 15.4,
+     "1993": 12.7
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Se mantuvo el modelo económico con prudencia fiscal y apertura, sumando más gasto social (Memoria Chilena)."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1989-12-14"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_aylwin",
+    "bcn_boeninger",
+    "mc_rettig",
+    "mc_aylwin",
+    "cnn_roces_aylwin",
+    "wiki_elec_1989",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion",
+    "bcn_pinochet"
+   ]
+  },
+  {
+   "id": "gob_presidencia_1994",
+   "desde": "1994-03-11",
+   "hasta": "2000-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (1994-2000)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "pdc_1994"
+   },
+   "bandos": [
+    {
+     "id": "pdc_1994",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 13,
+     "escanos_camara": 37,
+     "peso_pct": 28,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_1994",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_1994",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 5,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pr_1994",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 1,
+     "escanos_camara": 2,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "ind_c_1994",
+     "nombre": "Independientes de la Concertación",
+     "sigla": "INDC",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 1,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rn_1994",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 9,
+     "escanos_camara": 29,
+     "peso_pct": 22,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_1994",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 3,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ucc_1994",
+     "nombre": "Unión de Centro Centro",
+     "sigla": "UCC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 2,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ind_d_1994",
+     "nombre": "Independientes y designados de derecha",
+     "sigla": "INDD",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 12,
+     "escanos_camara": 4,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ffaa_1994",
+     "nombre": "Fuerzas Armadas (Pinochet, Comandante en Jefe del Ejército hasta 1998)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Raúl Troncoso Castillo",
+     "rol": "Ministro del Interior (1998-2000)"
+    },
+    {
+     "nombre": "Augusto Pinochet Ugarte",
+     "rol": "Comandante en Jefe hasta 1998; luego senador vitalicio"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1994_carabineros",
+     "fecha": "1994-06-01",
+     "fecha_aproximada": true,
+     "titulo": "Petición de renuncia al general director de Carabineros",
+     "descripcion": "El Presidente pide la renuncia al general director de Carabineros, cuestionado en el caso Degollados. El general se niega y la ley no permite removerlo.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Insistir y promover una reforma para poder remover mandos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Aceptar la negativa y esperar el fallo judicial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El general director se negó; se retiró en 1995 tras ser exonerado por la Corte Suprema (Meganoticias).",
+     "fuente": "meganoticias_resena_3",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1995_condena_letelier",
+     "fecha": "1995-05-30",
+     "fecha_aproximada": true,
+     "titulo": "Condena de Contreras y Espinoza por el caso Letelier",
+     "descripcion": "La Corte Suprema condena al exjefe de la DINA y a su segundo como autores intelectuales del crimen de 1976. El gobierno debe garantizar el cumplimiento de la pena.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Hacer cumplir la condena en un penal especial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar condiciones con el Ejército para evitar tensiones",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fueron condenados a seis y siete años (Memoria Chilena).",
+     "fuente": "mc_letelier",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_1995_pinocheques",
+     "fecha": "1995-03-01",
+     "fecha_aproximada": true,
+     "titulo": "Cierre del caso pinocheques",
+     "descripcion": "La investigación sobre los cheques pagados por el Ejército al hijo de Pinochet llega a su fin bajo presión militar.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Cerrar el caso por razones de Estado",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener abierta la investigación",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El caso se cerró en 1995 (CNN Chile).",
+     "fuente": "cnn_roces_aylwin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1998_senador_vitalicio",
+     "fecha": "1998-03-11",
+     "titulo": "Pinochet senador vitalicio",
+     "descripcion": "Al dejar la comandancia del Ejército, Pinochet asume como senador vitalicio según la Constitución de 1980.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Respetar la norma constitucional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Apoyar una acusación constitucional en su contra",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Asumió el 11-mar-1998 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1998_filiacion",
+     "fecha": "1998-10-26",
+     "fecha_aproximada": true,
+     "titulo": "Ley de filiación",
+     "descripcion": "Una reforma elimina la distinción legal entre hijos legítimos e ilegítimos.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la igualdad de los hijos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergar por resistencia de sectores conservadores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó la Ley 19.585 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1998_londres",
+     "fecha": "1998-10-16",
+     "titulo": "Detención de Pinochet en Londres",
+     "descripcion": "Pinochet es detenido en Londres por una orden de un juez español. El gobierno debe fijar su postura ante la justicia extranjera.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Defender la jurisdicción chilena y pedir su regreso",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejar actuar a la justicia británica",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El ministro del Interior británico lo liberó el 2-mar-2000 por razones de salud (Memoria Chilena).",
+     "fuente": "mc_londres",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2000_regreso_pinochet",
+     "fecha": "2000-03-02",
+     "titulo": "Regreso de Pinochet a Chile",
+     "descripcion": "Liberado por razones humanitarias, Pinochet vuelve al país, donde enfrentará querellas por derechos humanos.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Dar garantías a los tribunales chilenos para procesarlo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Recibirlo con bajo perfil y no intervenir",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Volvió el 2-mar-2000 y luego enfrentó querellas (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (1994-2000)",
+     "real": false,
+     "estilo": "Gestión modernizadora con énfasis en infraestructura y economía; manejo prudente de las tensiones con los militares."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa",
+     "salmón"
+    ],
+    "inflacion": "11,4 % (1994); 8,2 % (1995); 7,4 % (1996); 6,1 % (1997); 5,1 % (1998); 3,3 % (1999); promedio anual",
+    "inflacion_anual": {
+     "1994": 11.4,
+     "1995": 8.2,
+     "1996": 7.4,
+     "1997": 6.1,
+     "1998": 5.1,
+     "1999": 3.3
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Inflación en baja continua."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1993-12-11"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_8",
+    "bcn_resena_14",
+    "mc_londres",
+    "mc_letelier",
+    "meganoticias_resena_3",
+    "cnn_roces_aylwin",
+    "wiki_elec_1993",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2000",
+   "desde": "2000-03-11",
+   "hasta": "2006-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (2000-2006)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "ppd_2000"
+   },
+   "bandos": [
+    {
+     "id": "pdc_2000",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 16,
+     "escanos_camara": 38,
+     "peso_pct": 32,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_2000",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 16,
+     "peso_pct": 13,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_2000",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 4,
+     "escanos_camara": 11,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pr_2000",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 4,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "rn_2000",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 8,
+     "escanos_camara": 23,
+     "peso_pct": 19,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_2000",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 17,
+     "peso_pct": 14,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ind_d_2000",
+     "nombre": "Independientes y designados de derecha",
+     "sigla": "INDD",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 13,
+     "escanos_camara": 7,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "otr_2000",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 4,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Augusto Pinochet Ugarte",
+     "rol": "Senador vitalicio hasta el 4-jul-2002"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_2001_pena_muerte",
+     "fecha": "2001-06-05",
+     "titulo": "Abolición de la pena de muerte en la ley común",
+     "descripcion": "Una ley reemplaza la pena de muerte por presidio perpetuo calificado en el derecho común; se mantiene en la justicia militar en tiempo de guerra.",
+     "categoria": "seguridad",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Abolirla en la ley común",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerla para delitos graves",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó la Ley 19.734 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2002_renuncia_pinochet",
+     "fecha": "2002-07-04",
+     "titulo": "Pinochet deja el Senado",
+     "descripcion": "Tras su regreso y los procesos judiciales, Pinochet renuncia a su escaño de senador vitalicio.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Impulsar el fin de los senadores vitalicios y designados",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "No reabrir el tema constitucional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue senador vitalicio hasta el 4-jul-2002 (BCN).",
+     "fuente": "bcn_pinochet",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2004_divorcio",
+     "fecha": "2004-05-17",
+     "fecha_aproximada": true,
+     "titulo": "Nueva ley de matrimonio civil con divorcio",
+     "descripcion": "Se regula el matrimonio civil e incorpora el divorcio.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el divorcio",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergar por presión de sectores conservadores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 19.947 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2004_auge",
+     "fecha": "2004-09-03",
+     "fecha_aproximada": true,
+     "titulo": "Garantías explícitas en salud (AUGE)",
+     "descripcion": "Se crea un régimen de garantías de acceso, oportunidad y protección financiera para un listado de enfermedades.",
+     "categoria": "salud",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar el régimen de garantías",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Ampliar solo el presupuesto de hospitales",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 19.966 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2004_valech",
+     "fecha": "2004-11-10",
+     "fecha_aproximada": true,
+     "titulo": "Informe sobre Prisión Política y Tortura (Valech)",
+     "descripcion": "La comisión presenta su informe: decenas de miles de personas sufrieron prisión política y tortura entre 1973 y 1990.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Publicarlo y otorgar reparaciones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Publicarlo sin reparaciones nuevas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Valech I reconoció a 28.459 personas (UDP); el Presidente esperó unas tres semanas antes de hacerlo público (archivo presidencial).",
+     "fuente": "arle_resena",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_2005_reforma_constitucional",
+     "fecha": "2005-08-26",
+     "titulo": "Reformas constitucionales de 2005",
+     "descripcion": "Un paquete de 58 reformas elimina senadores designados y vitalicios, reduce el mandato presidencial a cuatro años y permite al Presidente llamar a retiro a los comandantes en jefe.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar las reformas negociadas con la oposición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Exigir una nueva Constitución completa",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se publicó la Ley 20.050 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (2000-2006)",
+     "real": false,
+     "estilo": "Presidencialismo fuerte y agenda de reformas institucionales y de infraestructura, con regla fiscal y tratados comerciales."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón",
+     "vino"
+    ],
+    "inflacion": "3,8 % (2000); 3,6 % (2001); 2,5 % (2002); 2,8 % (2003); 1,1 % (2004); 3,1 % (2005); promedio anual",
+    "inflacion_anual": {
+     "2000": 3.8,
+     "2001": 3.6,
+     "2002": 2.5,
+     "2003": 2.8,
+     "2004": 1.1,
+     "2005": 3.1
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Inflación baja y estable."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2000-01-16"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_9",
+    "bcn_pinochet",
+    "arle_resena",
+    "udp_cifras_ddhh",
+    "wiki_elec_1997",
+    "wiki_elec_2001",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2006",
+   "desde": "2006-03-11",
+   "hasta": "2010-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidenta de la República (2006-2010)",
+    "cargo": "Presidenta de la República",
+    "real": false,
+    "bando": "ps_2006"
+   },
+   "bandos": [
+    {
+     "id": "pdc_2006",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 20,
+     "peso_pct": 17,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_2006",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 21,
+     "peso_pct": 18,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_2006",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pr_2006",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 7,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "ind_c_2006",
+     "nombre": "Independientes de la Concertación",
+     "sigla": "INDC",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 2,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "udi_2006",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 9,
+     "escanos_camara": 33,
+     "peso_pct": 28,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rn_2006",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 8,
+     "escanos_camara": 19,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "otr_2006",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 1,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2006_estudiantes",
+     "fecha": "2006-05-30",
+     "titulo": "Paro nacional de estudiantes secundarios",
+     "descripcion": "Cerca de 800 mil estudiantes secundarios paralizan exigiendo cambios a la educación.",
+     "categoria": "educacion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Crear un consejo asesor y anunciar una nueva ley de educación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el orden y esperar que el movimiento decaiga",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo un mensaje presidencial el 1 de junio y el movimiento terminó el 9 de junio (Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2006_gabinete",
+     "fecha": "2006-07-14",
+     "titulo": "Primer cambio de gabinete",
+     "descripcion": "A cuatro meses de asumir, la Presidenta cambia a los ministros de Interior, Economía y Educación.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Cambiar ministros para recuperar control",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Respaldar al equipo original",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hubo relevo del titular de Interior (Wikipedia).",
+     "fuente": "wiki_min_interior",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2006_cobre",
+     "fecha": "2006-05-15",
+     "fecha_aproximada": true,
+     "titulo": "Auge del precio del cobre",
+     "descripcion": "El cobre supera los US$3,5 por libra y genera excedentes fiscales sobre US$6.000 millones.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Ahorrar el excedente en fondos soberanos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Gastarlo en programas sociales inmediatos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se ahorró la mayor parte; unos US$42 mil millones entre 2004 y 2008 (Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2007_transantiago",
+     "fecha": "2007-03-01",
+     "fecha_aproximada": true,
+     "titulo": "Crisis del Transantiago",
+     "descripcion": "El nuevo sistema de buses de Santiago genera largas esperas y caída de la aprobación del gobierno.",
+     "categoria": "transportes",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Inyectar recursos y rediseñar recorridos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Defender el diseño y exigir a los operadores",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La aprobación cayó en marzo de 2007, atribuida en parte al Transantiago (Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2007_lge",
+     "fecha": "2007-04-09",
+     "titulo": "Proyecto de Ley General de Educación",
+     "descripcion": "El gobierno envía un proyecto para reemplazar la ley orgánica de educación heredada.",
+     "categoria": "educacion",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Negociar un acuerdo amplio con la oposición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Insistir en un proyecto sin concesiones",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Terminó en la Ley 20.370 (Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2009_estimulo",
+     "fecha": "2009-01-05",
+     "fecha_aproximada": true,
+     "titulo": "Plan de estímulo ante la crisis financiera",
+     "descripcion": "La crisis internacional golpea la economía. El gobierno anuncia un plan de más de US$4.000 millones con 11 medidas.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Usar los ahorros del cobre para el estímulo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la austeridad",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se lanzó el plan a inicios de enero de 2009 (Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2010_terremoto",
+     "fecha": "2010-02-27",
+     "titulo": "Terremoto y tsunami",
+     "descripcion": "Un gran terremoto y tsunami golpea el centro y sur del país a días del cambio de mando. Las alertas de tsunami no se emitieron a tiempo.",
+     "categoria": "seguridad",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Decretar estado de catástrofe con militares en las calles",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Coordinar solo con autoridades civiles",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las autoridades fueron criticadas por no emitir alertas de tsunami a tiempo; la Presidenta salió con 84 % de aprobación (Adimark, según Wikipedia).",
+     "fuente": "wiki_resena_7",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidenta de la República (2006-2010)",
+     "real": false,
+     "estilo": "Agenda de protección social con cercanía ciudadana; responsabilidad fiscal en el auge del cobre y uso de ahorros en la crisis."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón",
+     "vino"
+    ],
+    "inflacion": "3,4 % (2006); 4,4 % (2007); 8,7 % (2008); 0,4 % (2009); promedio anual",
+    "inflacion_anual": {
+     "2006": 3.4,
+     "2007": 4.4,
+     "2008": 8.7,
+     "2009": 0.4
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Cobre sobre US$3,5 la libra en mayo de 2006; gran ahorro fiscal (Wikipedia).",
+     "Plan de estímulo de más de US$4.000 millones ante la crisis de 2008-2009."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2006-01-15"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_10",
+    "bcn_resena_11",
+    "wiki_resena_7",
+    "wiki_elec_2005",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2010",
+   "desde": "2010-03-11",
+   "hasta": "2014-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (2010-2014)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "rn_2010"
+   },
+   "bandos": [
+    {
+     "id": "rn_2010",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 18,
+     "peso_pct": 15,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_2010",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 37,
+     "peso_pct": 31,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ind_d_2010",
+     "nombre": "Independientes de la Coalición por el Cambio",
+     "sigla": "INDD",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pdc_2010",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 9,
+     "escanos_camara": 19,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_2010",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 18,
+     "peso_pct": 15,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_2010",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 5,
+     "escanos_camara": 11,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pr_2010",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 5,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "pc_2010",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.85,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pri_2010",
+     "nombre": "Partido Regionalista Independiente",
+     "sigla": "PRI",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_obras"
+     ],
+     "region_fuerte": "losrios",
+     "lider": null
+    },
+    {
+     "id": "otr_2010",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 3,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2010_reconstruccion",
+     "fecha": "2010-03-11",
+     "titulo": "Asumir en plena emergencia",
+     "descripcion": "El gobierno asume doce días después del terremoto y tsunami del 27 de febrero, con miles de damnificados.",
+     "categoria": "vivienda",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Plan de reconstrucción financiado con alza transitoria de impuestos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Financiarlo con deuda y venta de activos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Primer cambio de coalición desde 1990 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2010_asignaciones",
+     "fecha": "2010-08-01",
+     "fecha_aproximada": true,
+     "titulo": "Regulación de asignaciones parlamentarias",
+     "descripcion": "Se regula el uso y control de las asignaciones de diputados y senadores.",
+     "categoria": "estado",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar control externo de los gastos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejar el control a cada cámara",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 20.447 (BCN; mes no indicado).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2011_estudiantes",
+     "fecha": "2011-06-01",
+     "fecha_aproximada": true,
+     "titulo": "Movilización estudiantil de 2011",
+     "descripcion": "Universitarios y secundarios ponen en el centro del debate el financiamiento y el acceso a la educación.",
+     "categoria": "educacion",
+     "tipo": "social",
+     "opciones": [
+      {
+       "texto": "Proponer un gran acuerdo con más becas y menos interés en créditos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Defender el sistema mixto y no ceder",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las movilizaciones marcaron el período (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2012_voto_voluntario",
+     "fecha": "2012-01-31",
+     "fecha_aproximada": true,
+     "titulo": "Inscripción automática y voto voluntario",
+     "descripcion": "Una ley inscribe automáticamente a todos los mayores de 18 años y hace voluntario el voto.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar inscripción automática con voto voluntario",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Inscripción automática con voto obligatorio",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 20.568 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2012_primarias",
+     "fecha": "2012-06-01",
+     "fecha_aproximada": true,
+     "titulo": "Ley de primarias",
+     "descripcion": "Se regulan primarias legales para nominar candidatos.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Primarias voluntarias para cada pacto",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Primarias obligatorias para todos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 20.640 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2013_hecho",
+     "fecha": "2013-04-01",
+     "fecha_aproximada": true,
+     "titulo": "Acusación constitucional contra el ministro de Educación",
+     "descripcion": "La Cámara acusa al ministro de Educación y el Senado resuelve el caso.",
+     "categoria": "educacion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Defender al ministro hasta el final",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar votos con la oposición",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Cámara la declaró admisible y el Senado la resolvió (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (2010-2014)",
+     "real": false,
+     "estilo": "Estilo gerencial y de metas, foco en crecimiento y reconstrucción; dificultades para manejar la movilización social."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "1,4 % (2010); 3,3 % (2011); 3,0 % (2012); 1,8 % (2013); promedio anual",
+    "inflacion_anual": {
+     "2010": 1.4,
+     "2011": 3.3,
+     "2012": 3.0,
+     "2013": 1.8
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Reconstrucción tras el terremoto de 2010."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2010-01-17"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_11",
+    "bcn_resena_8",
+    "wiki_elec_2009",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2014",
+   "desde": "2014-03-11",
+   "hasta": "2018-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidenta de la República (2014-2018)",
+    "cargo": "Presidenta de la República",
+    "real": false,
+    "bando": "ps_2014"
+   },
+   "bandos": [
+    {
+     "id": "pdc_2014",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 21,
+     "peso_pct": 18,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "ppd_2014",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_2014",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 15,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pr_2014",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 6,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "pc_2014",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.85,
+      "inst": -0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 0,
+     "escanos_camara": 6,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ind_c_2014",
+     "nombre": "IC, MAS e independientes de la Nueva Mayoría",
+     "sigla": "INDNM",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 4,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "udi_2014",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 8,
+     "escanos_camara": 29,
+     "peso_pct": 24,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rn_2014",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 6,
+     "escanos_camara": 19,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "otr_2014",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 3,
+     "escanos_camara": 5,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2014_tributaria",
+     "fecha": "2014-09-29",
+     "fecha_aproximada": true,
+     "titulo": "Reforma tributaria",
+     "descripcion": "El gobierno impulsa un alza de impuestos para financiar la reforma educacional.",
+     "categoria": "hacienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar la reforma original",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Pactarla con la oposición en el Senado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue una de las reformas del período (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2014_voto_exterior",
+     "fecha": "2014-05-01",
+     "fecha_aproximada": true,
+     "titulo": "Voto de chilenos en el exterior",
+     "descripcion": "Se permite votar desde el extranjero en presidenciales, primarias presidenciales y plebiscitos nacionales.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el voto en el exterior",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 20.748 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2015_gabinete",
+     "fecha": "2015-05-11",
+     "titulo": "Cambio de gabinete de mayo de 2015",
+     "descripcion": "En medio de cuestionamientos, la Presidenta cambia a sus ministros de Interior y Hacienda.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Gabinete de centro con foco en crecimiento",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el equipo y la agenda",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cambiaron los titulares de Interior y de Hacienda (Wikipedia).",
+     "fuente": "wiki_min_interior",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2015_binominal",
+     "fecha": "2015-05-05",
+     "titulo": "Fin del sistema binominal",
+     "descripcion": "Una ley reemplaza el binominal por un sistema proporcional: 155 diputados, Senado que crece a 50 y cuota de género.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar el sistema proporcional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Ajustes menores al binominal",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 20.840 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2016_financiamiento",
+     "fecha": "2016-04-01",
+     "fecha_aproximada": true,
+     "titulo": "Leyes de financiamiento electoral y partidos",
+     "descripcion": "Tras escándalos de financiamiento, se aprueban nuevas reglas para campañas y partidos.",
+     "categoria": "estado",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Prohibir aportes de empresas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Solo más transparencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobaron leyes de financiamiento electoral y de partidos en 2016 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2015_auc",
+     "fecha": "2015-04-21",
+     "fecha_aproximada": true,
+     "titulo": "Acuerdo de Unión Civil",
+     "descripcion": "Se crea una figura legal de convivencia para parejas de igual o distinto sexo.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el AUC",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue una de las reformas del período (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2017_tres_causales",
+     "fecha": "2017-09-23",
+     "fecha_aproximada": true,
+     "titulo": "Despenalización del aborto en tres causales",
+     "descripcion": "Se despenaliza la interrupción del embarazo en tres causales.",
+     "categoria": "salud",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar la ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Retirar el proyecto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue aprobada en el período (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidenta de la República (2014-2018)",
+     "real": false,
+     "estilo": "Programa de reformas estructurales (tributaria, educacional, electoral) con la Nueva Mayoría, incluido el PC."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "4,7 % (2014); 4,4 % (2015); 3,8 % (2016); 2,2 % (2017); promedio anual",
+    "inflacion_anual": {
+     "2014": 4.7,
+     "2015": 4.4,
+     "2016": 3.8,
+     "2017": 2.2
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Reforma tributaria de 2014."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2013-12-15"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_10",
+    "wiki_elec_2013",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2018",
+   "desde": "2018-03-11",
+   "hasta": "2022-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (2018-2022)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "rn_2018"
+   },
+   "bandos": [
+    {
+     "id": "rn_2018",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 36,
+     "peso_pct": 23,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_2018",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 9,
+     "escanos_camara": 30,
+     "peso_pct": 19,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "evo_2018",
+     "nombre": "Evolución Política (Evópoli)",
+     "sigla": "EVO",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 6,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ps_2018",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 19,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "ppd_2018",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pr_2018",
+     "nombre": "Partido Radical (PRSD desde 1994)",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_justicia"
+     ],
+     "region_fuerte": "atacama",
+     "lider": null
+    },
+    {
+     "id": "pc_2018",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.85,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pdc_2018",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 6,
+     "escanos_camara": 14,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "fa_2018",
+     "nombre": "Frente Amplio (coalición: RD, PH, PL, PEV, Igualdad, Poder)",
+     "sigla": "FA",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 20,
+     "peso_pct": 13,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_segpres",
+      "min_social"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "otr_2018",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 2,
+     "escanos_camara": 6,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2019_estallido",
+     "fecha": "2019-10-18",
+     "titulo": "Estallido social",
+     "descripcion": "Comienza una ola de protestas masivas. El INDH documenta graves violaciones de derechos humanos durante la respuesta del Estado.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Estado de emergencia con militares en las calles",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -7
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Agenda social inmediata y salida política",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El INDH documentó graves violaciones de derechos humanos en la respuesta estatal; el 15 de noviembre se firmó un acuerdo constitucional (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true,
+     "sensible": true
+    },
+    {
+     "id": "ev_2019_interior",
+     "fecha": "2019-10-28",
+     "titulo": "Salida del ministro del Interior y acusación constitucional",
+     "descripcion": "El ministro del Interior deja el cargo y es acusado constitucionalmente por la Cámara.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Defender al exministro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Tomar distancia y cambiar el gabinete político",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Un nuevo titular asumió Interior el 28-oct-2019; la acusación se tramitó en ambas cámaras (BCN).",
+     "fuente": "wiki_min_interior",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2019_acuerdo_paz",
+     "fecha": "2019-11-15",
+     "titulo": "Acuerdo por la Paz Social y la Nueva Constitución",
+     "descripcion": "Los partidos firman un acuerdo para un plebiscito sobre una nueva Constitución.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el acuerdo constitucional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ofrecer solo reformas a la Constitución vigente",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó y dio origen a la Ley 21.200 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2020_covid",
+     "fecha": "2020-03-18",
+     "fecha_aproximada": true,
+     "titulo": "Pandemia de COVID-19",
+     "descripcion": "Se declara estado de catástrofe; el Congreso habilita sesiones a distancia.",
+     "categoria": "salud",
+     "tipo": "desastre",
+     "opciones": [
+      {
+       "texto": "Cuarentenas estrictas y ayudas masivas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -7
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Cuarentenas dinámicas y ayuda focalizada",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se decretó estado de catástrofe en marzo de 2020 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2020_retiro",
+     "fecha": "2020-07-24",
+     "fecha_aproximada": true,
+     "titulo": "Primer retiro de fondos de pensiones",
+     "descripcion": "El Congreso aprueba un retiro excepcional de fondos de las AFP pese a la oposición del gobierno.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Oponerse y recurrir al Tribunal Constitucional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Dejar pasar la reforma",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.248 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2020_plebiscito",
+     "fecha": "2020-10-25",
+     "titulo": "Plebiscito de entrada",
+     "descripcion": "Postergado desde abril por la pandemia, el plebiscito pregunta si se quiere una nueva Constitución y quién la redacta.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Mantener neutralidad del gobierno",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Que ministros hagan campaña por una opción",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Apruebo 78,31 % y Convención Constitucional 79,18 %; participación 50,98 % (Wikipedia).",
+     "fuente": "wiki_plebiscito_2020",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2021_convencion",
+     "fecha": "2021-05-15",
+     "titulo": "Elección de convencionales",
+     "descripcion": "Se elige la Convención Constitucional con paridad de género y 17 escaños reservados a pueblos indígenas.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Lista unitaria de la centroderecha",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Listas separadas por partido",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Elecciones del 15 y 16 de mayo; instalación el 4 de julio (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2021_matrimonio",
+     "fecha": "2021-12-10",
+     "fecha_aproximada": true,
+     "titulo": "Matrimonio igualitario",
+     "descripcion": "Se aprueba el matrimonio entre personas del mismo sexo.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Patrocinar la ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Retirarle la urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.400 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2022_pgu",
+     "fecha": "2022-01-29",
+     "fecha_aproximada": true,
+     "titulo": "Pensión Garantizada Universal",
+     "descripcion": "Se crea una pensión básica financiada por el Estado para la mayoría de los adultos mayores.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar la PGU",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Mejorar solo el pilar solidario existente",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.419 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (2018-2022)",
+     "real": false,
+     "estilo": "Gestión tecnocrática; frente al estallido alternó estado de emergencia y acuerdo constitucional; en pandemia priorizó vacunación y ayudas."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "2,4 % (2018); 2,6 % (2019); 3,1 % (2020); 4,5 % (2021); promedio anual",
+    "inflacion_anual": {
+     "2018": 2.4,
+     "2019": 2.6,
+     "2020": 3.1,
+     "2021": 4.5
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Estallido social (2019) y pandemia (2020)."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2017-12-17"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_11",
+    "wiki_plebiscito_2020",
+    "wiki_elec_2017",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2022",
+   "desde": "2022-03-11",
+   "hasta": "2026-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (2022-2026)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "fa_2022"
+   },
+   "bandos": [
+    {
+     "id": "fa_2022",
+     "nombre": "Frente Amplio (CS, RD, Comunes)",
+     "sigla": "FA",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.1
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 1,
+     "escanos_camara": 23,
+     "peso_pct": 15,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_segpres",
+      "min_social"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "pc_2022",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.85,
+      "inst": -0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 12,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "frv_2022",
+     "nombre": "Federación Regionalista Verde Social",
+     "sigla": "FRV",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.0
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 2,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_ambiente"
+     ],
+     "region_fuerte": "aysen",
+     "lider": null
+    },
+    {
+     "id": "ps_2022",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 7,
+     "escanos_camara": 13,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "ppd_2022",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 6,
+     "escanos_camara": 7,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "otr_i_2022",
+     "nombre": "Otros partidos de izquierda y centroizquierda (PL, PR, regionalistas, humanistas)",
+     "sigla": "OTRI",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 9,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_social"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "pdc_2022",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": 5,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "rn_2022",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 11,
+     "escanos_camara": 25,
+     "peso_pct": 16,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_2022",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 9,
+     "escanos_camara": 23,
+     "peso_pct": 15,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "evo_2022",
+     "nombre": "Evolución Política (Evópoli)",
+     "sigla": "EVO",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 4,
+     "peso_pct": 3,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rep_2022",
+     "nombre": "Partido Republicano",
+     "sigla": "REP",
+     "ideologia": {
+      "eco": 0.8,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 15,
+     "peso_pct": 10,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "medioambiente"
+     ],
+     "ministerios_pedidos": [
+      "min_seguridad",
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "pdg_2022",
+     "nombre": "Partido de la Gente",
+     "sigla": "PDG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 6,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_economia"
+     ],
+     "region_fuerte": "antofagasta",
+     "lider": null
+    },
+    {
+     "id": "otr_2022",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 2,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2022_plebiscito_salida",
+     "fecha": "2022-09-04",
+     "titulo": "Plebiscito de salida de la Convención",
+     "descripcion": "Con voto obligatorio, el país vota la propuesta de la Convención Constitucional, que el gobierno respaldó.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Comprometer reformas al texto si gana el Apruebo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Respaldar el texto sin matices",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ganó el Rechazo con 61,87 % (7.886.434) frente a 38,13 %; participación 85,84 % (Wikipedia).",
+     "fuente": "wiki_plebiscito_2022",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2022_gabinete",
+     "fecha": "2022-09-06",
+     "titulo": "Cambio de gabinete tras el plebiscito",
+     "descripcion": "Dos días después de la derrota, la ministra del Interior deja el cargo y hay cambio de titular.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Incorporar a figuras de la ex Concertación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el núcleo generacional",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El relevo en Interior fue el 6-sep-2022 (Wikipedia).",
+     "fuente": "wiki_min_interior",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2022_acuerdo_chile",
+     "fecha": "2022-12-12",
+     "titulo": "Acuerdo por Chile",
+     "descripcion": "Los partidos pactan un segundo proceso constitucional con una Comisión Experta y un Consejo electo.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Respaldar el acuerdo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Exigir una nueva Convención electa sin expertos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó el 12-dic-2022 y se legisló en la Ley 21.533 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2023_voto_obligatorio",
+     "fecha": "2023-01-04",
+     "titulo": "Vuelta al voto obligatorio",
+     "descripcion": "Se restablece el voto obligatorio en elecciones y plebiscitos, salvo primarias.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar el voto obligatorio",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el voto voluntario",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.524 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2023_40_horas",
+     "fecha": "2023-04-26",
+     "fecha_aproximada": true,
+     "titulo": "Ley de 40 horas",
+     "descripcion": "La jornada laboral ordinaria baja gradualmente de 45 a 40 horas semanales.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Reducción gradual negociada con gremios",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergar por la situación económica",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.561 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2023_royalty",
+     "fecha": "2023-08-10",
+     "fecha_aproximada": true,
+     "titulo": "Royalty minero",
+     "descripcion": "Se aprueba un nuevo royalty a la gran minería del cobre.",
+     "categoria": "hacienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Royalty moderado acordado en el Senado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Royalty alto sin acuerdo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.591 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2023_plebiscito",
+     "fecha": "2023-12-17",
+     "titulo": "Plebiscito del segundo proceso",
+     "descripcion": "Se vota la propuesta del Consejo Constitucional, de mayoría republicana.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Mantener prescindencia del gobierno",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Llamar a votar en contra",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ganó En contra con 55,76 % (6.894.287) frente a 44,24 %; sigue vigente la Constitución de 1980 (Wikipedia; BCN).",
+     "fuente": "wiki_plebiscito_2023",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2025_pensiones",
+     "fecha": "2025-03-26",
+     "fecha_aproximada": true,
+     "titulo": "Reforma de pensiones",
+     "descripcion": "Tras años de negociación, se aprueba un sistema mixto con aporte del empleador y seguro social.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Acuerdo amplio con la oposición",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Insistir en el reparto puro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 21.735 en marzo de 2025 (BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2025_min_seguridad",
+     "fecha": "2025-04-01",
+     "titulo": "Ministerio de Seguridad Pública",
+     "descripcion": "Empieza a funcionar un ministerio separado de Interior a cargo de las policías.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear el ministerio",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener seguridad dentro de Interior",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Opera desde el 1-abr-2025 (Ley 21.730, BCN).",
+     "fuente": "bcn_periodo_1990",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (2022-2026)",
+     "real": false,
+     "estilo": "Gobierno de coalición de izquierda que tras la derrota de 2022 incorporó a la centroizquierda tradicional; reformas negociadas en pensiones, jornada laboral y royalty."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": "11,6 % (2022); 7,6 % (2023); 4,3 % (2024); 4,2 % (2025); promedio anual",
+    "inflacion_anual": {
+     "2022": 11.6,
+     "2023": 7.6,
+     "2024": 4.3,
+     "2025": 4.2
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Inflación alta en 2022 y descenso posterior."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2021-12-19"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_12",
+    "bcn_resena_13",
+    "wiki_plebiscito_2022",
+    "wiki_plebiscito_2023",
+    "wiki_elec_2021",
+    "wiki_min_interior",
+    "wiki_min_hacienda",
+    "fred_inflacion"
+   ]
+  },
+  {
+   "id": "gob_presidencia_2026",
+   "desde": "2026-03-11",
+   "hasta": "2030-03-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Presidente de la República (2026-2030)",
+    "cargo": "Presidente de la República",
+    "real": false,
+    "bando": "rep_2026"
+   },
+   "en_curso": true,
+   "bandos": [
+    {
+     "id": "rep_2026",
+     "nombre": "Partido Republicano",
+     "sigla": "REP",
+     "ideologia": {
+      "eco": 0.8,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 5,
+     "escanos_camara": 31,
+     "peso_pct": 20,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "medioambiente"
+     ],
+     "ministerios_pedidos": [
+      "min_seguridad",
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "udi_2026",
+     "nombre": "Unión Demócrata Independiente",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.75,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 5,
+     "escanos_camara": 18,
+     "peso_pct": 12,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "rn_2026",
+     "nombre": "Renovación Nacional",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 8,
+     "escanos_camara": 13,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    },
+    {
+     "id": "evo_2026",
+     "nombre": "Evolución Política (Evópoli)",
+     "sigla": "EVO",
+     "ideologia": {
+      "eco": 0.7,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 2,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_hacienda",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pnl_2026",
+     "nombre": "Partido Nacional Libertario",
+     "sigla": "PNL",
+     "ideologia": {
+      "eco": 0.95,
+      "inst": -0.1
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 1,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "medioambiente"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "psc_2026",
+     "nombre": "Partido Social Cristiano",
+     "sigla": "PSC",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 3,
+     "peso_pct": 2,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "dem_2026",
+     "nombre": "Demócratas",
+     "sigla": "DEM",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 2,
+     "escanos_camara": 1,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pdg_2026",
+     "nombre": "Partido de la Gente",
+     "sigla": "PDG",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": 0,
+     "escanos_camara": 14,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_economia"
+     ],
+     "region_fuerte": "antofagasta",
+     "lider": null
+    },
+    {
+     "id": "fa_2026",
+     "nombre": "Frente Amplio",
+     "sigla": "FA",
+     "ideologia": {
+      "eco": -0.6,
+      "inst": -0.1
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 2,
+     "escanos_camara": 17,
+     "peso_pct": 11,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_segpres",
+      "min_social"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "ps_2026",
+     "nombre": "Partido Socialista",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 7,
+     "escanos_camara": 11,
+     "peso_pct": 7,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "salud",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_social"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "pc_2026",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.85,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 3,
+     "escanos_camara": 11,
+     "peso_pct": 7,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "salud"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_educacion"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ppd_2026",
+     "nombre": "Partido por la Democracia",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 9,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "medioambiente"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_obras"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "pdc_2026",
+     "nombre": "Partido Demócrata Cristiano",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 3,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "otr_i_2026",
+     "nombre": "Otros partidos de izquierda y centroizquierda (PL, PR, regionalistas, humanistas)",
+     "sigla": "OTRI",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 4,
+     "escanos_camara": 8,
+     "peso_pct": 5,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_social"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "otr_2026",
+     "nombre": "Otros e independientes",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 2,
+     "escanos_camara": 1,
+     "peso_pct": 1,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [],
+   "eventos": [
+    {
+     "id": "ev_2026_mepco",
+     "fecha": "2026-03-23",
+     "titulo": "Cambio al MEPCO y alza de combustibles",
+     "descripcion": "Un decreto amplía de dos a cuatro semanas la ventana de cálculo del mecanismo de precios de combustibles, con fuerte alza de bencinas en plena subida internacional del petróleo.",
+     "categoria": "energia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Mantener el cambio por razones fiscales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      },
+      {
+       "texto": "Compensar con subsidios focalizados",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno mantuvo el decreto y anunció medidas como congelar pasajes y bajar la parafina (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_escudo",
+     "fecha": "2026-03-17",
+     "fecha_aproximada": true,
+     "titulo": "Plan Escudo Fronterizo",
+     "descripcion": "Comienzan obras de muros, zanjas y vigilancia en la frontera norte para frenar el ingreso irregular.",
+     "categoria": "seguridad",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Ejecutar el plan completo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Priorizar acuerdos de reconducción con países vecinos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las obras partieron en marzo de 2026 (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_plan_reconstruccion",
+     "fecha": "2026-04-17",
+     "titulo": "Plan de Reconstrucción Nacional",
+     "descripcion": "El gobierno presenta unas 40 medidas, con baja gradual del impuesto corporativo de 27 % a 23 % y simplificación de permisos.",
+     "categoria": "hacienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobar el paquete completo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Dividirlo y negociar por partes",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El paquete se discutía en el Congreso en mayo de 2026 (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_cambio_gabinete",
+     "fecha": "2026-05-19",
+     "fecha_aproximada": true,
+     "titulo": "Primer cambio de gabinete",
+     "descripcion": "A 69 días de asumir, el Presidente remueve a dos ministras y reparte sus carteras entre otros ministros.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Cambiar rápido para cortar la crisis",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Respaldar al equipo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cambió el titular de Seguridad y otro integrante del gabinete sumó la Segegob (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_temucuicui",
+     "fecha": "2026-05-19",
+     "titulo": "Operativo en Temucuicui",
+     "descripcion": "Un operativo conjunto de PDI, Carabineros y Ejército detiene a un dirigente prófugo desde 2021 en La Araucanía.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Mantener control territorial permanente",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Abrir una mesa de diálogo territorial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se reforzaron controles mixtos e inteligencia en la zona (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_bolivia",
+     "fecha": "2026-10-16",
+     "titulo": "Visita oficial a Bolivia",
+     "descripcion": "Primer viaje oficial de un presidente chileno a La Paz desde 1955; se firman cinco instrumentos de cooperación.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Agenda de cooperación sin tocar el tema marítimo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "No viajar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmaron cinco instrumentos bilaterales (Wikipedia).",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_2026_rebaja_penas",
+     "fecha": "2026-11-30",
+     "fecha_aproximada": true,
+     "titulo": "Juicio político por rebaja de penas",
+     "descripcion": "Decretos del ministro de Justicia rebajaron condenas a medio centenar de condenados, entre ellos exagentes de la dictadura condenados por lesa humanidad. El Congreso vota una acusación.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Respaldar al ministro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Revocar los decretos y pedir la renuncia",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso votaba la acusación a fines de noviembre de 2026 (Wikipedia); resultado no verificado.",
+     "fuente": "wiki_resena_8",
+     "cifras_ilustrativas": true,
+     "sensible": true,
+     "resultado_sin_verificar": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Presidente de la República (2026-2030)",
+     "real": false,
+     "estilo": "Gobierno de derecha centrado en seguridad, migración y recorte del gasto; recurre a decretos y a un paquete legislativo amplio con un Congreso sin mayoría propia en la Cámara."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "litio",
+     "celulosa",
+     "fruta",
+     "salmón"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Recorte de 3 % del presupuesto de todos los ministerios anunciado el 9-mar-2026 (meta: USD 6.000 millones).",
+     "Alza internacional del petróleo en 2026.",
+     "Aprobación según Wikipedia: de 57 % a 42 % en el primer mes y medio; 34 % en junio; 31 % en septiembre de 2026."
+    ]
+   },
+   "eleccion": {
+    "fecha": "2025-12-14"
+   },
+   "fuentes": [
+    "bcn_periodo_1990",
+    "bcn_resena_13",
+    "wiki_resena_8",
+    "wiki_elec_2025",
+    "wiki_min_interior",
+    "wiki_min_hacienda"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_periodo_1990",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1990-",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1990-2022",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_aylwin",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Patricio Aylwin Azócar",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Patricio_Aylwin_Azócar",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_8",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_9",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_10",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_11",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_12",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_13",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_boeninger",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Edgardo Boeninger Kausel",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Edgardo_Boeninger_Kausel",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_14",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_pinochet",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Augusto Pinochet Ugarte",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Augusto_Pinochet_Ugarte",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_rettig",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Informe Rettig",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94640.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_aylwin",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Gobierno de Patricio Aylwin (1990-1994)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92974.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_londres",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Detención en Londres",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92414.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_letelier",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Orlando Letelier del Solar (1932-1976)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-763.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "cnn_roces_aylwin",
+   "institucion": "CNN Chile",
+   "titulo": "Los roces que tuvo Aylwin con los militares",
+   "url": "https://www.cnnchile.com/pais/los-roces-que-tuvo-aylwin-con-los-militares/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "meganoticias_resena_3",
+   "institucion": "Meganoticias",
+   "titulo": "Muere a los 98 años (nombre omitido) (26-nov-2023)",
+   "url": "https://www.meganoticias.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria",
+   "url_recortada": true
+  },
+  {
+   "id": "arle_resena",
+   "institucion": "Archivo (nombre omitido), Universidad Diego Portales",
+   "titulo": "Mandatario recibe Informe de Prisión Política y Tortura (registro del 10-nov-2004)",
+   "url": "https://arle.udp.cl/index.php/mandatario-recibe-informe-de-prision-politica-y-tortura-2",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "udp_cifras_ddhh",
+   "institucion": "Observatorio de Justicia Transicional, Universidad Diego Portales",
+   "titulo": "Cifras de víctimas reconocidas por las comisiones oficiales (a agosto de 2013)",
+   "url": "https://derechoshumanos.udp.cl/cms/wp-content/uploads/2023/09/Cifras-DD-EP-exPP-reconocidos-a-Ago2013.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "wiki_elec_1989",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 1989",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_1989",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_1993",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 1993",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_1993",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_1997",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 1997",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_1997",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2001",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2001",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2001",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2005",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2005",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2005",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2009",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2009",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2009",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2013",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2013",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2013",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2017",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2017",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2017",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2021",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2021",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2021",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_elec_2025",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Elecciones parlamentarias de Chile de 2025",
+   "url": "https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2025",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_min_interior",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Anexo:Ministros del Interior de Chile",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Ministros_del_Interior_de_Chile",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_min_hacienda",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Anexo:Ministros de Hacienda de Chile",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Ministros_de_Hacienda_de_Chile",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_resena_7",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Primer gobierno de (nombre omitido)",
+   "url": "https://es.wikipedia.org/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria",
+   "url_recortada": true
+  },
+  {
+   "id": "wiki_plebiscito_2020",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "2020 Chilean national referendum",
+   "url": "https://en.wikipedia.org/wiki/2020_Chilean_national_referendum",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_plebiscito_2022",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "2022 Chilean constitutional referendum",
+   "url": "https://en.wikipedia.org/wiki/2022_Chilean_constitutional_referendum",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_plebiscito_2023",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "2023 Chilean constitutional referendum",
+   "url": "https://en.wikipedia.org/wiki/2023_Chilean_constitutional_referendum",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_resena_8",
+   "institucion": "Wikipedia (español)",
+   "titulo": "Gobierno de (nombre omitido)",
+   "url": "https://es.wikipedia.org/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria",
+   "url_recortada": true
+  },
+  {
+   "id": "fred_inflacion",
+   "institucion": "Banco Mundial vía FRED (Federal Reserve Bank of St. Louis)",
+   "titulo": "Inflation, consumer prices for Chile (FPCPITOTLZGCHL), % anual promedio",
+   "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  }
+ ]
+}

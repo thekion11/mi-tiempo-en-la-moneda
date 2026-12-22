@@ -13,7 +13,11 @@
   "coalicion_tension.gd": "1000.0: convierte el hash de la semana en una probabilidad entre 0 y 1 (azar propio).",
   "plebiscito.gd": "0.1: redondeo a un decimal; 1000.0: hash a probabilidad; 50.0: mayoría de los votos válidos; 86400: segundos de un día (fechas del calendario).",
   "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance",
-  "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance"
+  "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance",
+  "escenario.gd": "32: primer carácter imprimible de Unicode (los menores son de control y no se aceptan en textos de un escenario). No es balance.",
+  "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance.",
+  "epoca.gd": "32: primer carácter imprimible de Unicode (los menores son de control y se limpian de los textos del escenario de una época, igual que en escenario.gd). No es balance.",
+  "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance."
  },
  "aceptadas": {
   "datos.gd": [
@@ -144,7 +148,8 @@
    "16",
    "15",
    "14",
-   "13"
+   "13",
+   "20"
   ],
   "elecciones_vecinas.gd": [
    "86400"
@@ -227,6 +232,18 @@
   ],
   "mazo_nativo.gd": [
    "62"
+  ],
+  "escenario.gd": [
+   "32"
+  ],
+  "inicio_escenario.gd": [
+   "0.01"
+  ],
+  "epoca.gd": [
+   "32"
+  ],
+  "escenario_calendario.gd": [
+   "1001"
   ]
  }
 }

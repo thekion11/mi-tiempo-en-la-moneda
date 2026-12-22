@@ -1,0 +1,813 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "plebiscito_1988",
+ "titulo": "Plebiscito de 1988: Sí o No",
+ "periodo": {
+  "desde": "1988-08-30",
+  "hasta": "1988-11-08"
+ },
+ "resumen": "Escenario corto: desde la designación de Pinochet como candidato único hasta la proclamación del resultado. La oposición, unida en la Concertación de Partidos por el No, apostó por inscribirse y vigilar el voto con un recuento propio. El No ganó con 54,71 % de los votos escrutados y se abrió el camino a las elecciones de 1989.",
+ "regimen": {
+  "tipo": "regimen_militar",
+  "constitucion": "Constitución de 1980 (disposiciones transitorias)",
+  "legislativo": "Junta de Gobierno",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "cobre",
+   "fruta",
+   "celulosa"
+  ],
+  "moneda": "peso",
+  "inflacion": "14,7 % (1988, promedio anual)",
+  "crisis": []
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_plebiscito_1988",
+   "desde": "1988-08-30",
+   "hasta": "1988-11-08",
+   "como_llego": "nombramiento_constitucional",
+   "gobernante": {
+    "nombre": "Augusto Pinochet Ugarte",
+    "cargo": "Presidente de la República y candidato único de la opción Sí",
+    "real": true,
+    "bando": "si_gobierno_1988"
+   },
+   "bandos": [
+    {
+     "id": "no_pdc_1988",
+     "nombre": "Partido Demócrata Cristiano (Concertación por el No)",
+     "sigla": "PDC",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 22,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_segegob"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Patricio Aylwin Azócar"
+    },
+    {
+     "id": "no_ppd_ps_1988",
+     "nombre": "PPD y socialismo renovado (PS-Núñez)",
+     "sigla": "PPD",
+     "ideologia": {
+      "eco": -0.4,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 14,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "no_ps_almeyda_1988",
+     "nombre": "PS-Almeyda e Izquierda Unida (CoSoNo)",
+     "sigla": "PSA",
+     "ideologia": {
+      "eco": -0.7,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 7,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "economia"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Clodomiro Almeyda Medina"
+    },
+    {
+     "id": "no_centro_1988",
+     "nombre": "Radicales, humanistas y otros partidos del No",
+     "sigla": "PRH",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 7,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "no_pc_1988",
+     "nombre": "Partido Comunista (fuera de la Concertación)",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 6,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "economia",
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "si_gobierno_1988",
+     "nombre": "Gobierno y Ejército (opción Sí)",
+     "sigla": "SI",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Augusto Pinochet Ugarte"
+    },
+    {
+     "id": "si_udi_1988",
+     "nombre": "Unión Demócrata Independiente (Sí)",
+     "sigla": "UDI",
+     "ideologia": {
+      "eco": 0.8,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_segegob",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Jaime Guzmán Errázuriz"
+    },
+    {
+     "id": "si_rn_1988",
+     "nombre": "Renovación Nacional (Sí)",
+     "sigla": "RN",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "politica",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_economia",
+      "min_obras"
+     ],
+     "region_fuerte": "araucania",
+     "lider": "Sergio Onofre Jarpa Reyes"
+    },
+    {
+     "id": "junta_ffaa_1988",
+     "nombre": "Comandantes de Armada, FACh y Carabineros (Junta)",
+     "sigla": "JTA",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 4,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_defensa"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Fernando Matthei Aubel"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Patricio Aylwin Azócar",
+     "rol": "Vocero de la Concertación de Partidos por el No"
+    },
+    {
+     "nombre": "Clodomiro Almeyda Medina",
+     "rol": "Líder del PS-Almeyda"
+    },
+    {
+     "nombre": "Fernando Matthei Aubel",
+     "rol": "Comandante en Jefe de la FACh, miembro de la Junta"
+    },
+    {
+     "nombre": "José Toribio Merino Castro",
+     "rol": "Comandante en Jefe de la Armada, miembro de la Junta"
+    },
+    {
+     "nombre": "Jaime Guzmán Errázuriz",
+     "rol": "Líder de la UDI"
+    },
+    {
+     "nombre": "Sergio Onofre Jarpa Reyes",
+     "rol": "Presidente de RN"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1988_designacion",
+     "fecha": "1988-08-30",
+     "titulo": "Designación del candidato único",
+     "descripcion": "Los comandantes en jefe designan a Augusto Pinochet como candidato único para el plebiscito del 5 de octubre.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Proponer a Pinochet",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Proponer un candidato civil de consenso",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue designado Pinochet (Memoria Chilena).",
+     "fuente": "mc_plebiscito_1988",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_inscripcion",
+     "fecha": "1988-09-05",
+     "fecha_aproximada": true,
+     "titulo": "Cierre de los registros electorales",
+     "descripcion": "Al cerrar los registros hay más de siete millones de inscritos, cerca del 92 % de quienes podían votar.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Campaña masiva de inscripción y apoderados",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Concentrar recursos solo en la propaganda",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La inscripción fue masiva (Memoria Chilena); el PH reunió unos 30 mil apoderados (Emol).",
+     "fuente": "mc_plebiscito_1988",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_franja",
+     "fecha": "1988-09-05",
+     "titulo": "Franja televisiva del Sí y del No",
+     "descripcion": "Por primera vez en 15 años la oposición tiene espacio en televisión. La franja se emite hasta el 1 de octubre con alta sintonía.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Campaña optimista y de reconciliación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Campaña de denuncia y miedo al adversario",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La franja se emitió del 5 de septiembre al 1 de octubre (Memoria Chilena).",
+     "fuente": "mc_plebiscito_1988",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_recuento_paralelo",
+     "fecha": "1988-10-05",
+     "titulo": "Recuento paralelo del Comando por el No",
+     "descripcion": "Un sistema de recuento propio, con fax desde más de 22.000 mesas y un computador central, permite al No anticipar el resultado sin depender del gobierno.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Invertir en el recuento paralelo y difundirlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Confiar solo en los cómputos oficiales",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Comando informó 60 % para el No a las 22:00; el Ministerio del Interior entregó un primer cómputo favorable al Sí y luego calló unas cuatro horas.",
+     "fuente": "uchile_recuento",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_noche",
+     "fecha": "1988-10-06",
+     "titulo": "La noche del 5 de octubre",
+     "descripcion": "De madrugada el Ministerio del Interior reconoce 53,3 % para el No. El gobierno y la Junta deben decidir si aceptan el resultado.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Reconocer la derrota y seguir el itinerario constitucional",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "capital",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Retrasar el reconocimiento",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "cohesion",
+         "delta": -6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El resultado fue aceptado; el Tricel lo oficializó el 8 de noviembre.",
+     "fuente": "uchile_recuento",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_gabinete",
+     "fecha": "1988-10-21",
+     "titulo": "Cambio de gabinete tras la derrota",
+     "descripcion": "Cambia el titular del Ministerio del Interior; quien asume encabezará la negociación de reformas con la oposición.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Gabinete negociador",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Gabinete de continuidad",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El relevo en Interior se hizo el 21-oct-1988 (fuente secundaria).",
+     "fuente": "wiki_gabinete_pinochet",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1988_proclamacion",
+     "fecha": "1988-11-08",
+     "titulo": "Proclamación oficial del Tricel",
+     "descripcion": "El Tribunal Calificador fija el resultado: No 3.967.579 votos (54,71 %), Sí 3.119.110 (43,01 %), sobre 7.251.943 votos escrutados.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Convocar elecciones para diciembre de 1989 según la Constitución",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Exigir reformas antes de llamar a elecciones",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se cumplió el itinerario: elecciones el 14-dic-1989 (BCN).",
+     "fuente": "tricel_1988",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Augusto Pinochet Ugarte",
+     "real": true,
+     "estilo": "Candidato único del Sí: campaña centrada en el orden y los logros económicos, advertencias sobre el regreso al caos y control del aparato estatal y de los cómputos oficiales."
+    },
+    "contrincante": {
+     "nombre": "Patricio Aylwin Azócar",
+     "nota": "Vocero de la Concertación de Partidos por el No (BCN). El jugador puede dirigir el No o tomar el lugar de Pinochet e intentar ganar el Sí."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "fruta",
+     "celulosa"
+    ],
+    "inflacion": "14,7 % (1988, promedio anual, Banco Mundial vía FRED)",
+    "inflacion_anual": {
+     "1988": 14.7
+    },
+    "inflacion_fuente": "banco_mundial",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Economía en recuperación tras la crisis de 1982-1983."
+    ]
+   },
+   "fuentes": [
+    "tricel_1988",
+    "mc_plebiscito_1988",
+    "uchile_recuento",
+    "emol_partidos_no",
+    "bcn_aylwin",
+    "bcn_almeyda",
+    "bcn_jarpa",
+    "bcn_guzman",
+    "bcn_resena_3",
+    "bcn_resena_4",
+    "wiki_gabinete_pinochet",
+    "cooperativa_matthei",
+    "meganoticias_resena",
+    "mc_junta",
+    "bcn_pinochet",
+    "bcn_periodo_1973_1990",
+    "fred_inflacion"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "tricel_1988",
+   "institucion": "Tribunal Calificador de Elecciones",
+   "titulo": "Actas del plebiscito del 5 de octubre de 1988 (acta final del 8-nov-1988)",
+   "url": "https://tribunalcalificador.cl/wp-content/uploads/2020/11/SENTENCIA-PLEBISCITO-1988.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_plebiscito_1988",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Plebiscito del 5 de octubre de 1988",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96594.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "uchile_recuento",
+   "institucion": "Revista Bits de Ciencia, Departamento de Ciencias de la Computación, Universidad de Chile",
+   "titulo": "La hazaña del recuento paralelo del plebiscito",
+   "url": "https://dcc.uchile.cl/descarga/media/bits/pdfs/bits17.48-la-hazana-del-recuento-paralelo-del-plebiscito.pdf",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "emol_partidos_no",
+   "institucion": "Emol",
+   "titulo": "Triunfo del NO: el rol que jugaron los actuales partidos en el plebiscito de 1988 (31-ago-2018)",
+   "url": "https://www.emol.com/noticias/Nacional/2018/08/31/918961/Triunfo-del-NO-El-rol-que-jugaron-los-actuales-partidos-en-el-trascendental-plebiscito-de-1988.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "bcn_periodo_1973_1990",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1973-1990",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1973-1990",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_pinochet",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Augusto Pinochet Ugarte",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Augusto_Pinochet_Ugarte",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_aylwin",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Patricio Aylwin Azócar",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Patricio_Aylwin_Azócar",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_almeyda",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Clodomiro Almeyda Medina",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Clodomiro_Almeyda_Medina",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_jarpa",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Sergio Onofre Jarpa Reyes",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Sergio_Onofre_Jarpa_Reyes",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_guzman",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Jaime Guzmán Errázuriz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jaime_Guzmán_Errázuriz",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_resena_3",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "bcn_resena_4",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "(nombre omitido)",
+   "url": "https://www.bcn.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "academica",
+   "url_recortada": true
+  },
+  {
+   "id": "wiki_gabinete_pinochet",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Augusto Pinochet cabinet ministers",
+   "url": "https://en.wikipedia.org/wiki/Augusto_Pinochet_cabinet_ministers",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "cooperativa_matthei",
+   "institucion": "Radio Cooperativa",
+   "titulo": "A los 92 años murió el general (r) Fernando Matthei (19-nov-2017)",
+   "url": "https://www.cooperativa.cl/noticias/site/artic/20171119/pags-amp/20171119170036.html",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "meganoticias_resena",
+   "institucion": "Meganoticias",
+   "titulo": "Muere a los 98 años (nombre omitido) (26-nov-2023)",
+   "url": "https://www.meganoticias.cl/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria",
+   "url_recortada": true
+  },
+  {
+   "id": "mc_junta",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Junta Militar de Gobierno",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92407.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "fred_inflacion",
+   "institucion": "Banco Mundial vía FRED (Federal Reserve Bank of St. Louis)",
+   "titulo": "Inflation, consumer prices for Chile (FPCPITOTLZGCHL)",
+   "url": "https://fred.stlouisfed.org/data/FPCPITOTLZGCHL",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  }
+ ]
+}

@@ -11,8 +11,7 @@ var _respuestas: Array[Dictionary] = []
 var _paso: int = 0
 var _rapido: bool = true  # test rápido de 3 preguntas (data/ideologia.json › rapido); «test completo» lo desactiva
 var _contenido: VBoxContainer
-var _franja_perfil: Label
-var _franja_escanos: Label
+var _franja_perfil: Label; var _franja_escanos: Label
 var _barra: ColorRect
 var _titulo: Label
 var _nombre: LineEdit
@@ -117,7 +116,8 @@ func _actualizar_franja() -> void:
 	if op.has("escanos_fijos"):  # #83: propio e independiente parten con los escaños fijos de data (hoy 0), no con la proyección ideológica
 		_franja_escanos.text = tr("Parte con %d escaños propios") % int(op["escanos_fijos"])
 		return
-	_franja_escanos.text = tr("Proyección: %d de %d escaños en el Senado") % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
+	var total := int(datos["leyes"]["hemiciclo"]["total_senadores"])  # el Senado de la partida (el de la época con un escenario, §FD); «existente» hereda su bancada
+	_franja_escanos.text = tr("Proyección: %d de %d escaños en el Senado") % [GeneradorPartido.escanos_existente(base, op, total) if afiliacion == "existente" else mini(GeneradorPartido.escanos_para(ejes.x, ejes.y), total), total]
 
 
 func _avance(fraccion: float) -> void:
@@ -370,7 +370,7 @@ func _fundar() -> void:
 	if sigla == "":
 		sigla = nombre.substr(0, 3)
 	var region := String(_region.get_item_metadata(_region.selected))
-	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"])
+	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"], int(datos["leyes"]["hemiciclo"]["total_senadores"]))
 	partido["dificultad"] = String(_dificultad.get_item_metadata(_dificultad.selected))
 	SelectorDuracion.aplicar(partido, _duracion)
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])

@@ -46,7 +46,7 @@ func inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, 
 	rng = RandomNumberGenerator.new()
 	rng.seed = estado.semilla
 	catalogo_cartas.assign(p_cartas)
-	catalogo_eventos.assign(p_eventos)
+	eventos.cargar_catalogo(p_eventos)  # asigna catalogo_eventos e invalida el índice de eventos
 	catalogo_leyes = Partida.leyes_motor(p_leyes, bool(p_extra.get("compartir_leyes", false)))  # copia: las pruebas ajustan las leyes de su motor
 	catalogo_ministros.clear()
 	for m in p_ministros:

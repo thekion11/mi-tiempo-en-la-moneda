@@ -52,8 +52,10 @@ static func _guardar(d: Dictionary) -> void:
 		f.store_string(JSON.stringify(d, "\t"))
 
 
-static func partida_empezada() -> void:
-	## Una partida nueva (Main._iniciar_campana). Continuar un guardado no cuenta.
+static func partida_empezada(partido: Dictionary = {}) -> void:
+	## Una partida nueva (Main._iniciar_campana). Continuar un guardado no cuenta, ni una partida con escenario (§FD: logros aparte).
+	if Escenario.hay(partido.get("escenario")):
+		return
 	var d := cargar()
 	d["partidas_empezadas"] = int(d["partidas_empezadas"]) + 1
 	_guardar(d)

@@ -65,7 +65,7 @@ static func incendios(motor: MotorTurno, iso: String) -> Array:
 	var ahora := motor.eventos.semana_abs()
 	var oc: Dictionary = motor.estado.eventos_ocurridos
 	for id: String in oc.keys():
-		if not id.contains("incendio") or ahora - int(oc[id]) > SEMANAS_INCENDIO:
+		if not id.contains("incendio") or EscenarioEventos.de_escenario(id) or ahora - int(oc[id]) > SEMANAS_INCENDIO:  # ids de escenario: no
 			continue
 		var reg := ""
 		for evt in motor.catalogo_eventos:

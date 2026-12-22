@@ -1,0 +1,114 @@
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "congreso_fragmentado",
+  "titulo": "Congreso fragmentado",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Diecinueve partidos y ninguno grande: cada ley necesita sumar a muchos, con su precio.",
+  "ficcion": true,
+  "partidos": {
+    "cambiar": {
+      "laborismo_austral": {
+        "color": "#C0392B"
+      },
+      "convergencia_progresista": {
+        "color": "#D35400"
+      },
+      "comunidad_solidaria": {
+        "color": "#2E86C1"
+      },
+      "frente_obrero_popular": {
+        "color": "#922B21"
+      },
+      "horizonte_comun": {
+        "color": "#8E44AD",
+        "escanos_camara": 10
+      },
+      "sociedad_abierta": {
+        "color": "#16A085"
+      },
+      "liga_laica": {
+        "color": "#E67E22"
+      },
+      "territorios_verdes": {
+        "color": "#27AE60"
+      },
+      "compromiso_civico": {
+        "color": "#1F618D"
+      },
+      "gremio_solidario": {
+        "color": "#154360",
+        "escanos_camara": 11,
+        "escanos_senado": 3
+      },
+      "vanguardia_civica": {
+        "color": "#5DADE2"
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "escanos_camara": 16,
+        "escanos_senado": 3
+      },
+      "liga_libertad": {
+        "color": "#B7950B"
+      },
+      "plataforma_voz": {
+        "color": "#7F8C8D",
+        "escanos_camara": 8
+      },
+      "concilio_familia": {
+        "color": "#6C3483"
+      }
+    },
+    "agregar": [
+      {
+        "id": "movimiento_brujula",
+        "basado_en": "sociedad_abierta",
+        "nombre": "Movimiento Brújula",
+        "sigla": "MBR",
+        "color": "#48C9B0",
+        "alias_bloque": "Independiente (sin pacto)",
+        "region_fuerte": "metropolitana",
+        "lider_nombre": "Valentina Orrego Pinto",
+        "escanos_camara": 7,
+        "escanos_senado": 1
+      },
+      {
+        "id": "accion_cordillera",
+        "basado_en": "territorios_verdes",
+        "nombre": "Acción Cordillera",
+        "sigla": "ACO",
+        "color": "#52BE80",
+        "alias_bloque": "Pacto Costa y Cordillera",
+        "region_fuerte": "ohiggins",
+        "lider_nombre": "Tomás Riquelme Araya",
+        "escanos_camara": 6,
+        "escanos_senado": 1
+      },
+      {
+        "id": "red_de_vecinos",
+        "basado_en": "plataforma_voz",
+        "nombre": "Red de Vecinos",
+        "sigla": "RDV",
+        "color": "#AAB7B8",
+        "alias_bloque": "Independiente (sin pacto)",
+        "region_fuerte": "valparaiso",
+        "lider_nombre": "Marisol Cárcamo Fuentes",
+        "escanos_camara": 6,
+        "escanos_senado": 1
+      },
+      {
+        "id": "partido_del_manana",
+        "basado_en": "vanguardia_civica",
+        "nombre": "Partido del Mañana",
+        "sigla": "PDM",
+        "color": "#85C1E9",
+        "alias_bloque": "Bloque del Faro",
+        "region_fuerte": "biobio",
+        "lider_nombre": "Ignacio Saavedra Lagos",
+        "escanos_camara": 5,
+        "escanos_senado": 1
+      }
+    ]
+  }
+}

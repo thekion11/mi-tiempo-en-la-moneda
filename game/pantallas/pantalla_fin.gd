@@ -145,6 +145,9 @@ func _ready() -> void:
 	if relato != null:
 		lista.add_child(relato)
 	lista.add_child(SeccionDesenlace.logros(motor, nuevos))
+	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
+	if historia != null:
+		lista.add_child(historia)
 	if not est.carrera.is_empty():
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:

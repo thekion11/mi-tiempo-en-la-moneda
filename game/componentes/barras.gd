@@ -326,9 +326,9 @@ static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
 	## Segunda línea de la tarjeta «Próximo evento»: los votos firmes y el mínimo si la votación los trae fijos; si se calculan ese día
 	## (votos_firmes_base nulo, como la Ley de Presupuestos) o no hay votación, la descripción del evento.
 	var v: Variant = prox.get("votacion", null)
-	if v == null or v.get("votos_firmes_base", null) == null:
+	if v == null or v.get("votos_firmes_base", null) == null or motor.legal.sin_congreso():  # sin Congreso (§FD) no hay votos que contar
 		return Idioma.t(String(prox["descripcion"]))
-	return Idioma.t("%d votos firmes · mínimo %d") % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
+	return Idioma.t("%d votos firmes · mínimo %d") % [EscenarioCamaras.firmes(int(v["votos_firmes_base"]), motor.catalogo_leyes["hemiciclo"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
 
 
 static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
