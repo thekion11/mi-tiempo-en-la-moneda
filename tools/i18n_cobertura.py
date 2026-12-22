@@ -73,7 +73,10 @@ FUENTES = {
                             "compartir_final.diario", "compartir_final.titulares.*.*",
                             "empresas_estado.episodios.tipos.*.titulo", "empresas_estado.episodios.tipos.*.texto",
                             "empresas_estado.episodios.tipos.*.opciones.*.nombre", "empresas_estado.episodios.tipos.*.opciones.*.texto",
-                            "empresas_estado.episodios.tipos.*.ignorar.texto"]),
+                            "empresas_estado.episodios.tipos.*.ignorar.texto",
+                            "modo_historia.calificaciones.*.nombre", "modo_historia.caido.nombre", "modo_historia.escenarios.*.nombre",
+                            "modo_historia.escenarios.*.resumen", "modo_historia.escenarios.*.contexto",
+                            "modo_historia.escenarios.*.objetivos.*.texto", "modo_historia.escenarios.*.objetivos.*.pista"]),
     # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
                                       "perfiles.*.titulo", "perfiles.*.cv"]),
