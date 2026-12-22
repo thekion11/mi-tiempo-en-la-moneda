@@ -47,6 +47,10 @@ func _partida(datos: Dictionary) -> void:
 	Bots.jugar_previa(m)
 	var guard := 0
 	var re := RegEx.create_from_string("(^|[ (])(de|a|De) el ")
+	var ult := {}  # plantilla de redes -> semana en que salió
+	var rep := []
+	var en_region := ""
+	var sin_rep := int(datos["leyes"]["redes"]["sin_repetir_semanas"])
 	while guard < 400:
 		guard += 1
 		for ev in m.ultimos_eventos:
@@ -60,6 +64,16 @@ func _partida(datos: Dictionary) -> void:
 				if dentro.length() > int(datos["leyes"]["director_eventos"]["largo_titulo_consecuencia"]):
 					cortes.append(tit)
 		if m.estado.etapa == "gobierno":
+			var sem := m.eventos.semana_abs()
+			for p in m.redes.muro():
+				var pid := String(p["pid"])
+				if ult.has(pid) and sem - int(ult[pid]) < sin_rep:
+					rep.append("%s (semanas %d y %d)" % [pid, int(ult[pid]), sem])
+				ult[pid] = sem
+				if re.search(String(p["texto"])) != null or String(p["texto"]).contains("{"):
+					malos.append(String(p["texto"]))
+				if pid.begins_with("reg_") and en_region == "":
+					en_region = String(p["texto"])
 			for t in m.mod.prensa.titulares(m.mod.prensa.ultima()):
 				var s := TextosPrensa.titular(t, "")
 				if re.search(s) != null:
@@ -74,7 +88,15 @@ func _partida(datos: Dictionary) -> void:
 		m.terminar_turno()
 	_check(malos.is_empty(), "%d textos con «de el» o «a el», p. ej. %s" % [malos.size(), str(malos.slice(0, 3))])
 	_check(cortes.is_empty(), "títulos de consecuencia más largos que el límite: %s" % str(cortes.slice(0, 3)))
-	print("partida: %d títulos de consecuencia recortados por palabra" % n_cons)
+	print("partida: %d títulos de consecuencia recortados por palabra; %d plantillas de redes distintas" % [n_cons, ult.size()])
+	_check(rep.is_empty(), "plantillas de redes repetidas antes de %d semanas: %s" % [sin_rep, str(rep.slice(0, 3))])
+	_check(ult.size() >= 60, "un mandato muestra al menos 60 plantillas de redes distintas (%d)" % ult.size())
+	_check(en_region != "", "salió al menos una publicación con la región de la semana")
+	if en_region != "":
+		Idioma.aplicar("en")
+		var en := Idioma.t(en_region)
+		_check(en != en_region, "la publicación con región se traduce al inglés («%s» -> «%s»)" % [en_region, en])
+		Idioma.aplicar("es")
 
 
 func _balance_ingles() -> void:

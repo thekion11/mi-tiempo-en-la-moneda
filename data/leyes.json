@@ -2045,6 +2045,9 @@
     "nota": "§CR (2-dic-2026, pedido del usuario: «agregar redes sociales interativas»). Muro semanal de publicaciones FICTICIAS: autores, usuarios y textos inventados; no representan a personas ni cuentas reales. Cada semana se eligen `publicaciones_por_semana` plantillas que cumplen su condición `cuando` (etapas, un indicador bajo o alto según la foto del inicio de la semana, o que haya un evento de pantalla completa: {evento} se reemplaza por su título) con un autor de uno de los tipos de la plantilla. El jugador puede hacer `max_interacciones_semana` interacciones por semana: responder a una publicación (respuestas: el efecto depende del tono de la publicación) o publicar algo propio (publicar). Con probabilidad `riesgo` sale mal y se aplica `mal` en vez del efecto. indicadores_foto: los que mira el muro. Cifras ilustrativas, pequeñas a propósito.",
     "activo": true,
     "publicaciones_por_semana": 3,
+    "sin_repetir_semanas": 8,
+    "ventana_carta_turnos": 2,
+    "nota_variantes": "R1-contenido (22-dic-2026): 123 plantillas (antes 26; «Editorial: el gobierno confunde anunciar con hacer.» salía unas 70 veces por mandato). Una plantilla no vuelve a salir antes de sin_repetir_semanas (si no alcanzan las frescas, salen las más viejas). Condiciones nuevas en «cuando»: «cat» (categoría de la última carta jugada en las últimas ventana_carta_turnos semanas), «ministro» (hay un ministro de esa cartera: marca {ministro}) y «region» (la semana trae un hecho con región o la carta es regional: marca {region}).",
     "max_interacciones_semana": 1,
     "texto_motivo": "Redes sociales",
     "indicadores_foto": [
@@ -2453,6 +2456,1379 @@
           ]
         },
         "texto": "Editorial: el gobierno confunde anunciar con hacer."
+      },
+      {
+        "id": "cat_salud_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "salud"
+        },
+        "texto": "Anuncian otro plan de salud. La lista de espera ya tiene su propio código postal."
+      },
+      {
+        "id": "cat_salud_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "salud"
+        },
+        "texto": "Lo de salud de esta semana va en la dirección correcta. Falta que llegue al consultorio."
+      },
+      {
+        "id": "cat_salud_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "salud"
+        },
+        "texto": "¿La medida de salud incluye a los que estamos en Fonasa o es solo para la foto?"
+      },
+      {
+        "id": "cat_salud_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "salud"
+        },
+        "texto": "Pedí hora para entender el plan de salud. Me la dieron para marzo."
+      },
+      {
+        "id": "cat_edu_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "educacion"
+        },
+        "texto": "Otra reforma educacional anunciada antes de evaluar la anterior."
+      },
+      {
+        "id": "cat_edu_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "educacion"
+        },
+        "texto": "Como apoderada, lo de educación me da esperanza. Ojalá dure más que el año escolar."
+      },
+      {
+        "id": "cat_edu_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "educacion"
+        },
+        "texto": "¿Alguien le preguntó a los profesores antes de anunciar lo de educación?"
+      },
+      {
+        "id": "cat_edu_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "educacion"
+        },
+        "texto": "El plan educacional tiene más etapas que una prueba de admisión."
+      },
+      {
+        "id": "cat_seg_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "seguridad"
+        },
+        "texto": "Más anuncios de seguridad. En mi pasaje seguimos con la reja con candado."
+      },
+      {
+        "id": "cat_seg_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "seguridad"
+        },
+        "texto": "Al menos se ve una decisión en seguridad. Llevábamos años esperando algo."
+      },
+      {
+        "id": "cat_seg_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "seguridad"
+        },
+        "texto": "¿Cuántos policías más en la calle significa la medida de esta semana? Nadie da la cifra."
+      },
+      {
+        "id": "cat_seg_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "seguridad"
+        },
+        "texto": "Plan de seguridad nuevo: ahora los portonazos tendrán que sacar número."
+      },
+      {
+        "id": "cat_viv_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "vivienda"
+        },
+        "texto": "Prometen viviendas por miles. Los comités las esperan desde hace una década."
+      },
+      {
+        "id": "cat_viv_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "vivienda"
+        },
+        "texto": "Mi comité de vivienda por fin tiene fecha. No lo creo hasta ver las llaves, pero es algo."
+      },
+      {
+        "id": "cat_viv_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "vivienda"
+        },
+        "texto": "¿Lo de vivienda sirve para los que arrendamos o solo para los que ya postularon?"
+      },
+      {
+        "id": "cat_viv_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "vivienda"
+        },
+        "texto": "Con el precio de los arriendos, el plan de vivienda debería incluir una carpa."
+      },
+      {
+        "id": "cat_tra_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "transportes"
+        },
+        "texto": "Anuncian transporte nuevo y el bus de mi recorrido sigue pasando cada 40 minutos."
+      },
+      {
+        "id": "cat_tra_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "transportes"
+        },
+        "texto": "Si lo del transporte se cumple, me ahorro una hora al día. Ojalá."
+      },
+      {
+        "id": "cat_tra_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "transportes"
+        },
+        "texto": "¿El proyecto de transporte tiene financiamiento o es un trazado en una servilleta?"
+      },
+      {
+        "id": "cat_tra_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "transportes"
+        },
+        "texto": "El tren llegará a mi ciudad. Mis nietos me mandarán una foto."
+      },
+      {
+        "id": "cat_obr_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "obras"
+        },
+        "texto": "Otra primera piedra. Ya podríamos hacer un muro con todas las primeras piedras."
+      },
+      {
+        "id": "cat_obr_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "obras"
+        },
+        "texto": "La obra de mi sector por fin avanza. Se nota el movimiento de camiones."
+      },
+      {
+        "id": "cat_obr_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "obras"
+        },
+        "texto": "¿Cuándo se termina la obra anunciada? El letrero no dice fecha."
+      },
+      {
+        "id": "cat_obr_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "obras"
+        },
+        "texto": "Las obras públicas avanzan a ritmo de trámite notarial."
+      },
+      {
+        "id": "cat_eco_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "economia"
+        },
+        "texto": "Medida económica nueva. Los gremios ya pidieron reunión, los almaceneros también."
+      },
+      {
+        "id": "cat_eco_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "economia"
+        },
+        "texto": "Buena señal para las pymes. Ahora falta que el banco la lea igual."
+      },
+      {
+        "id": "cat_eco_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "economia"
+        },
+        "texto": "¿En qué me cambia el sueldo lo que anunciaron? Pregunto en serio."
+      },
+      {
+        "id": "cat_eco_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "economia"
+        },
+        "texto": "Los economistas ya opinaron de la medida. Tres a favor, tres en contra y dos piden más datos."
+      },
+      {
+        "id": "cat_hac_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "hacienda"
+        },
+        "texto": "Hacienda ajusta otra vez. Siempre se ajusta donde menos se ve."
+      },
+      {
+        "id": "cat_hac_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "hacienda"
+        },
+        "texto": "Cuidar la caja no da votos, pero evita sustos. Bien por la responsabilidad."
+      },
+      {
+        "id": "cat_hac_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "hacienda"
+        },
+        "texto": "¿Qué partidas del presupuesto se recortan? El comunicado no las nombra."
+      },
+      {
+        "id": "cat_hac_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "hacienda"
+        },
+        "texto": "En Hacienda descubrieron una planilla nueva. Esta tiene colores."
+      },
+      {
+        "id": "cat_ene_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "energia"
+        },
+        "texto": "Hablan de transición energética y la cuenta de la luz sube igual."
+      },
+      {
+        "id": "cat_ene_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "energia"
+        },
+        "texto": "Que el país apueste por energía propia es buena noticia. Era hora."
+      },
+      {
+        "id": "cat_ene_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "energia"
+        },
+        "texto": "¿Y las comunidades donde van a poner las plantas? ¿Alguien les preguntó?"
+      },
+      {
+        "id": "cat_ene_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "energia"
+        },
+        "texto": "Plan energético ambicioso. Por ahora la única energía renovable es la del vocero."
+      },
+      {
+        "id": "cat_amb_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "medioambiente"
+        },
+        "texto": "Medida ambiental anunciada en un salón con aire acondicionado al máximo."
+      },
+      {
+        "id": "cat_amb_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "medioambiente"
+        },
+        "texto": "Por fin algo concreto por el medio ambiente. Los humedales lo agradecen."
+      },
+      {
+        "id": "cat_amb_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "medioambiente"
+        },
+        "texto": "¿Quién fiscaliza la medida ambiental? La superintendencia ya no da abasto."
+      },
+      {
+        "id": "cat_amb_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "medioambiente"
+        },
+        "texto": "El plan ambiental viene impreso en 300 páginas. Por los árboles."
+      },
+      {
+        "id": "cat_soc_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "social"
+        },
+        "texto": "Un bono más. Ayuda este mes; el próximo mes volvemos a lo mismo."
+      },
+      {
+        "id": "cat_soc_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "social"
+        },
+        "texto": "A mi mamá le llegó el beneficio. Para ella sí hizo una diferencia."
+      },
+      {
+        "id": "cat_soc_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "social"
+        },
+        "texto": "¿Cómo se postula al beneficio? La página se cae cada cinco minutos."
+      },
+      {
+        "id": "cat_soc_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "social"
+        },
+        "texto": "Requisito para el beneficio nuevo: tener paciencia con el formulario."
+      },
+      {
+        "id": "cat_pol_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "politica"
+        },
+        "texto": "Mucha reforma política y poca solución para la gente. El Congreso hablando de sí mismo."
+      },
+      {
+        "id": "cat_pol_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "politica"
+        },
+        "texto": "Ordenar las reglas del juego no es glamoroso, pero hace falta."
+      },
+      {
+        "id": "cat_pol_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "politica"
+        },
+        "texto": "¿Tiene los votos la reforma o es para marcar posición?"
+      },
+      {
+        "id": "cat_pol_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "politica"
+        },
+        "texto": "Reforma política en marcha. Los asesores ya están armando sus propios partidos."
+      },
+      {
+        "id": "cat_des_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "descentralizacion"
+        },
+        "texto": "Descentralizar, dicen, pero la decisión se sigue tomando en Santiago."
+      },
+      {
+        "id": "cat_des_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "descentralizacion"
+        },
+        "texto": "Que las regiones decidan sus platas es justo. Desde aquí se ve distinto."
+      },
+      {
+        "id": "cat_des_3",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "descentralizacion"
+        },
+        "texto": "¿Los recursos llegan al gobierno regional o se quedan en un oficio?"
+      },
+      {
+        "id": "cat_des_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "cat": "descentralizacion"
+        },
+        "texto": "Descentralización: ahora el trámite se hace en región, pero la firma sigue en Santiago."
+      },
+      {
+        "id": "min_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "Pregunta para {ministro}: ¿cuándo viene a explicar la medida en terreno?"
+      },
+      {
+        "id": "min_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "{ministro} se la jugó esta semana. Así se hace."
+      },
+      {
+        "id": "min_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "Pedimos una entrevista con {ministro}. Nos ofrecieron un comunicado."
+      },
+      {
+        "id": "min_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "{ministro} dio una conferencia de prensa. Dijo mucho; todavía estamos buscando qué."
+      },
+      {
+        "id": "min_5",
+        "tono": "critica",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "Mientras {ministro} sale en la tele, en mi barrio nadie sabe de la medida."
+      },
+      {
+        "id": "min_6",
+        "tono": "apoyo",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "Escuché a {ministro} en la radio. Por primera vez entendí de qué se trataba."
+      },
+      {
+        "id": "min_7",
+        "tono": "pregunta",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "{ministro} tendrá que venir a la comisión. Hay preguntas que no se responden con un video."
+      },
+      {
+        "id": "min_8",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "ministro": true
+        },
+        "texto": "Rumor de pasillo: {ministro} ya tiene un discurso para cada día de la semana."
+      },
+      {
+        "id": "reg_1",
+        "tono": "critica",
+        "autores": [
+          "ciudadano",
+          "opositor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "Desde {region}: nos acordamos del gobierno cuando hay cámaras."
+      },
+      {
+        "id": "reg_2",
+        "tono": "apoyo",
+        "autores": [
+          "aliado",
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "En {region} se agradece que por fin miren para acá."
+      },
+      {
+        "id": "reg_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "¿Qué pasa con {region}? El gobierno regional pide respuestas y La Moneda no contesta."
+      },
+      {
+        "id": "reg_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "Santiago descubrió que existe {region}. Bienvenidos."
+      },
+      {
+        "id": "reg_5",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "Radio local en {region}: los anuncios llegan, los recursos no."
+      },
+      {
+        "id": "reg_6",
+        "tono": "apoyo",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "Mi familia en {region} dice que esta vez sí se vio movimiento."
+      },
+      {
+        "id": "reg_7",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "¿Alguien de {region} sabe si llegó la ayuda prometida?"
+      },
+      {
+        "id": "reg_8",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ],
+          "region": true
+        },
+        "texto": "Visita oficial a {region}: tres horas, dos fotos y un almuerzo."
+      },
+      {
+        "id": "gen_5",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Llevan meses diciendo que la próxima semana se anuncia. Ya perdimos la cuenta de las semanas."
+      },
+      {
+        "id": "gen_6",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Gobernar es más lento que tuitear. Paciencia, que los cambios vienen."
+      },
+      {
+        "id": "gen_7",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Pregunta para La Moneda: ¿cuál es la prioridad de este mes? Hay tres versiones."
+      },
+      {
+        "id": "gen_8",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Cadena nacional anunciada para las 21:00. Hora de calentar el té."
+      },
+      {
+        "id": "gen_9",
+        "tono": "critica",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "El gobierno habla de cifras. Yo hablo del precio del pan."
+      },
+      {
+        "id": "gen_10",
+        "tono": "apoyo",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "No todo está mal. En la municipalidad me atendieron rápido y bien."
+      },
+      {
+        "id": "gen_11",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Análisis: el gobierno tiene buena agenda y mala ejecución. O al revés, según el día."
+      },
+      {
+        "id": "gen_12",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Nueva comisión de expertos para estudiar las comisiones de expertos."
+      },
+      {
+        "id": "gen_13",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "¿Alguien leyó la letra chica del anuncio de ayer? Pregunto antes de entusiasmarme."
+      },
+      {
+        "id": "gen_14",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "El oficialismo celebra. La calle todavía no se entera de qué."
+      },
+      {
+        "id": "apr_baja_4",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Encuesta tras encuesta, el gobierno sigue sin encontrar el piso."
+      },
+      {
+        "id": "apr_baja_5",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40
+        },
+        "texto": "Las encuestas bajan, pero las convicciones no se miden en porcentajes."
+      },
+      {
+        "id": "apr_baja_6",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40
+        },
+        "texto": "Si casi nadie aprueba, ¿quién está tomando las decisiones?"
+      },
+      {
+        "id": "apr_alta_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "alto": 55
+        },
+        "texto": "El gobierno sube en las encuestas. Los asesores ya pidieron aumento."
+      },
+      {
+        "id": "apr_alta_5",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "alto": 55
+        },
+        "texto": "Con esta aprobación, ¿se atreverán con las reformas difíciles o prefieren cuidarla?"
+      },
+      {
+        "id": "fis_baja_3",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "La caja fiscal está tan vacía que hace eco."
+      },
+      {
+        "id": "fis_baja_4",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Gastaron como si no hubiera mañana. Y mañana llegó."
+      },
+      {
+        "id": "fis_alta_1",
+        "tono": "critica",
+        "autores": [
+          "opositor",
+          "ciudadano"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "alto": 70,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Las cuentas fiscales están sanas y los hospitales no. Algo no cuadra."
+      },
+      {
+        "id": "fis_alta_2",
+        "tono": "apoyo",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "alto": 70,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Las cuentas públicas en orden. Las calificadoras toman nota."
+      },
+      {
+        "id": "coh_baja_3",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "cohesion",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "¿Quién manda en la coalición? Cada partido da una respuesta distinta."
+      },
+      {
+        "id": "coh_baja_4",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "ind": "cohesion",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Ni sus socios los defienden. Mala señal."
+      },
+      {
+        "id": "cap_bajo_1",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "capital",
+          "bajo": 30,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "En el Congreso ya nadie le contesta el teléfono al gobierno."
+      },
+      {
+        "id": "cap_bajo_2",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "ind": "capital",
+          "bajo": 30,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "El capital político del gobierno cotiza a la baja. Se aceptan ofertas."
+      },
+      {
+        "id": "camp_5",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Debate de propuestas: muchas cifras redondas y pocas explicaciones."
+      },
+      {
+        "id": "camp_6",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "¿Cuál de las promesas de campaña se va a cumplir primero? Elijo creer en una."
+      },
+      {
+        "id": "camp_7",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Temporada de candidatos que toman micro. Duran hasta el día de la elección."
+      },
+      {
+        "id": "opo_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "Desde la oposición todo se ve más fácil. Qué curioso."
+      },
+      {
+        "id": "opo_5",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "La oposición critica mucho y propone poco. Le toca demostrar que aprendió."
+      },
+      {
+        "id": "opo_6",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "¿La oposición tiene un plan o solo un listado de reclamos?"
       }
     ],
     "respuestas": [

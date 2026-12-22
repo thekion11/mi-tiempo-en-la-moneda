@@ -46,8 +46,52 @@ func foto(eventos: Array) -> void:
 				and not bool(ev.get("memoria", false)):  # un aviso de memoria (EscenarioEventos) no es tema de publicaciones ni de bromas
 			f["titular"] = String(ev["titulo"])
 			break
-	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
+	_contexto(f, eventos)
+	var sem := _m.eventos.semana_abs()
+	var rec := {}  # plantilla -> semana en que salió, solo las de las últimas sin_repetir_semanas (R1-contenido)
+	var rec_ant: Dictionary = _m.estado.redes.get("rec", {})
+	for k in rec_ant:
+		if sem - int(rec_ant[k]) < int(_cfg().get("sin_repetir_semanas", 0)) and int(rec_ant[k]) != sem:
+			rec[k] = int(rec_ant[k])
+	_m.estado.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
+	for p in muro():
+		rec[String(p["pid"])] = sem
 	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
+
+
+func _contexto(f: Dictionary, eventos: Array) -> void:
+	## Lo que las plantillas con variantes miran de la semana (R1-contenido): «cat», la categoría de la última carta jugada (en las
+	## últimas ventana_carta_turnos semanas de la misma etapa); «ministro», el alias del ministro de esa cartera en el gabinete; «region»,
+	## cómo se nombra la región del primer evento con región de la semana o, si no hay, la de esa carta («el Maule»).
+	var _m: MotorTurno = _ref.get_ref()
+	var est := _m.estado
+	var carta: Dictionary = {}
+	var ra := est.registro_acciones
+	for i in range(ra.size() - 1, -1, -1):
+		var a: Dictionary = ra[i]
+		if String(a["etapa"]) != est.etapa or int(a["turno"]) < est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0)):
+			break
+		if String(a["tipo"]) == "carta":
+			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), {})
+			break
+	f["cat"] = String(carta.get("categoria", ""))
+	f["ministro"] = ""
+	if f["cat"] != "":
+		var g: Array = est.gabinete.duplicate()
+		g.sort()
+		for id in g:
+			var mi: Dictionary = _m.catalogo_ministros.get(String(id), {})
+			if String(mi.get("categoria_afin", "")) == String(f["cat"]):
+				f["ministro"] = String(mi.get("alias", ""))
+				break
+	var rid := ""
+	for ev in eventos:
+		if ev.get("region") is String and String(ev["region"]) != "":
+			rid = String(ev["region"])
+			break
+	if rid == "" and carta.get("meta") is Dictionary:
+		rid = String((carta["meta"] as Dictionary).get("region_id", "")) if (carta["meta"] as Dictionary).get("region_id") is String else ""
+	f["region"] = String(_m.mod.voz.datos.get("regiones", {}).get(rid, {}).get("lugar", "")) if rid != "" else ""
 
 
 func _foto() -> Dictionary:
@@ -67,6 +111,11 @@ func _cumple(cuando: Dictionary, f: Dictionary) -> bool:
 			return false
 	if bool(cuando.get("evento", false)) and String(f.get("titular", "")) == "":
 		return false
+	if cuando.has("cat") and String(f.get("cat", "")) != String(cuando["cat"]):
+		return false
+	for k in ["ministro", "region"]:
+		if bool(cuando.get(k, false)) and String(f.get(k, "")) == "":
+			return false
 	return true
 
 
@@ -81,19 +130,29 @@ func muro() -> Array[Dictionary]:
 	var cfg := _cfg()
 	var e := _m.estado
 	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, _m.eventos.semana_abs()])
-	var candidatas: Array = (cfg["plantillas"] as Array).filter(func(p: Dictionary) -> bool: return _cumple(p.get("cuando", {}), f))
+	var todas: Array = (cfg["plantillas"] as Array).filter(func(p: Dictionary) -> bool: return _cumple(p.get("cuando", {}), f))
+	var rec: Dictionary = e.redes.get("rec", {})  # sin repetir plantilla en sin_repetir_semanas: primero las frescas, después las más viejas
+	var sem := _m.eventos.semana_abs()  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
+	var candidatas: Array = todas.filter(func(p: Dictionary) -> bool: return int(rec.get(String(p["id"]), sem)) == sem)
+	var viejas: Array = todas.filter(func(p: Dictionary) -> bool: return int(rec.get(String(p["id"]), sem)) != sem)
+	viejas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(rec[String(a["id"])]) < int(rec[String(b["id"])]))
 	var autores: Array = (cfg["autores"] as Array).duplicate()
 	var hechas: Array = e.redes.get("hechas", [])
-	while res.size() < int(cfg["publicaciones_por_semana"]) and not candidatas.is_empty():
-		var p: Dictionary = candidatas.pop_at(_azar.randi_range(0, candidatas.size() - 1))
+	while res.size() < int(cfg["publicaciones_por_semana"]) and not (candidatas.is_empty() and viejas.is_empty()):
+		var p: Dictionary = candidatas.pop_at(_azar.randi_range(0, candidatas.size() - 1)) if not candidatas.is_empty() else viejas.pop_front()
 		var del_tipo: Array = autores.filter(func(a: Dictionary) -> bool: return (p["autores"] as Array).has(String(a["tipo"])))
 		if del_tipo.is_empty():
 			continue
 		var a: Dictionary = del_tipo[_azar.randi_range(0, del_tipo.size() - 1)]
 		autores.erase(a)
 		res.append({"idx": res.size(), "autor": String(a["nombre"]), "usuario": String(a["usuario"]), "tipo": String(a["tipo"]), "tono": String(p["tono"]),
-				"texto": String(p["texto"]).replace("{evento}", String(f["titular"])), "respondida": hechas.has(res.size())})
+				"texto": _texto(String(p["texto"]), f), "respondida": hechas.has(res.size()), "pid": String(p["id"])})
 	return res
+
+
+static func _texto(t: String, f: Dictionary) -> String:
+	## Texto de la plantilla con las marcas de la semana puestas y las contracciones del español («a el Maule» -> «al Maule»).
+	return TextoEs.contraer(t.replace("{evento}", String(f.get("titular", ""))).replace("{ministro}", String(f.get("ministro", ""))).replace("{region}", String(f.get("region", ""))))
 
 
 func usadas_semana() -> int:
@@ -157,7 +216,7 @@ func interactuar(idx: int, accion_id: String) -> Dictionary:
 	var mal := _azar.randf() < float(a["riesgo"])
 	if mal:
 		efectos = a["mal"]
-	e.redes = {"semana": semana, "usadas": usadas + 1, "hechas": hechas, "foto": _foto()}
+	e.redes = {"semana": semana, "usadas": usadas + 1, "hechas": hechas, "foto": _foto(), "rec": e.redes.get("rec", {})}
 	e.registrar_entrada("red", {"idx": idx, "accion": accion_id})
 	for ef in efectos:
 		if String(ef["ind"]) == "aprobacion":
