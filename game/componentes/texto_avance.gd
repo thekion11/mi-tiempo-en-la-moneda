@@ -30,7 +30,7 @@ static func boton(texto: String, al_avanzar: Callable) -> Control:
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for e in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#D65545") if e != "pressed" else Color("#A92F27"), Color("#B7332A"), 32, Color("#F4F0E4"), 3))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 	var cc := CenterContainer.new()
 	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -222,12 +222,15 @@ static func boton_redondo(tipo: String) -> Button:
 	for e in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78"), Color("#0F2F4A"), 27, Color("#4C84AE"), 2))
 	b.add_theme_stylebox_override("disabled", Tema.caja_degradada(Color("#0F2A40"), Color("#0A1E31"), 27, Color("#25506F"), 2))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: con teclado se ve qué botón tiene el foco (antes, nada)
 	var centro := CenterContainer.new()
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	centro.add_child(Icono.crear(tipo, Tema.TEXTO, 24.0))
 	b.add_child(centro)
+	b.ready.connect(func() -> void:  # ronda 6: un botón solo con ícono se anuncia al lector de pantalla con su descripción
+		if b.accessibility_name == "" and b.tooltip_text != "":
+			b.accessibility_name = Idioma.t(b.tooltip_text))
 	return b
 
 

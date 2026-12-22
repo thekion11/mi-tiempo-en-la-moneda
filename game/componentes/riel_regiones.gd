@@ -40,7 +40,7 @@ func construir(regiones: Array) -> void:
 	cabecera.add_theme_color_override("font_pressed_color", Tema.ORO)
 	for e in ["normal", "hover", "pressed"]:
 		cabecera.add_theme_stylebox_override(e, Tema.caja(Color(0.04, 0.13, 0.21, 0.92), 12, Color("#2B5D86"), 1))
-	cabecera.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	cabecera.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 	cabecera.tooltip_text = "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
 	cabecera.pressed.connect(alternar_orden)
 	col.add_child(cabecera)
@@ -51,7 +51,7 @@ func construir(regiones: Array) -> void:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(48.0, 48.0)  # #222: 48×48 dp en el riel (sobre el mínimo general de 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 		var fila := HBoxContainer.new()
 		fila.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		fila.offset_left = 10.0
