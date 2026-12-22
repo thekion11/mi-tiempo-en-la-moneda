@@ -95,7 +95,22 @@ func _cobrar(costo: int) -> Dictionary:
 		return {"ok": false, "razon": "solo_en_gobierno"}
 	if costo > _m.estado.internos_actual:
 		return {"ok": false, "razon": "movimientos_insuficientes", "costo": costo}
+	if costo_capital() > 0.0 and _m.estado.ind("capital") < costo_capital():  # R1-equilibrio: los internos ya no son gratis
+		return {"ok": false, "razon": "internos_sin_capital", "costo": costo_capital()}
 	return {"ok": true}
+
+
+func costo_capital() -> float:
+	## Capital político que cuesta cada movimiento interno (leyes.json › movimientos_internos.costo_capital; R1-equilibrio, 22-dic-2026).
+	return float((_ref.get_ref() as MotorTurno).catalogo_leyes["movimientos_internos"].get("costo_capital", 0.0))
+
+
+func _pagar(costo: int) -> void:
+	## Descuenta los movimientos internos y su capital político (ya verificados en _cobrar).
+	var _m: MotorTurno = _ref.get_ref()
+	_m.estado.internos_actual -= costo
+	if costo_capital() > 0.0:
+		_m.fx.sumar_ind("capital", -costo_capital(), "movimientos internos")
 
 
 func metas_disponibles() -> Array[Dictionary]:
@@ -131,7 +146,7 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	if not bool(cobro["ok"]):
 		return cobro
 	_m.estado.registrar_entrada("meta", {"meta": meta_id})
-	_m.estado.internos_actual -= int(meta["costo_mov"])
+	_pagar(int(meta["costo_mov"]))
 	for ef in meta["efectos"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.metas_cumplidas[meta_id] = _m.estado.turno_actual
@@ -157,7 +172,7 @@ func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	if is_equal_approx(nuevo, actual):
 		return {"ok": false, "razon": "sin_efecto"}
 	_m.estado.registrar_entrada("sector", {"sector": sector, "dir": direccion})
-	_m.estado.internos_actual -= int(cfg["costo"])
+	_pagar(int(cfg["costo"]))
 	_m.estado.indices_sector[sector] = nuevo
 	for ef in cfg["efectos_subir" if direccion > 0 else "efectos_bajar"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
@@ -175,7 +190,7 @@ func reducir_errores() -> Dictionary:
 	if _m.estado.ind("riesgo_ejecucion") <= float(_m.catalogo_leyes["limites_indicadores"]["min"]):
 		return {"ok": false, "razon": "sin_efecto"}
 	_m.estado.registrar_entrada("errores", {})
-	_m.estado.internos_actual -= int(cfg["costo"])
+	_pagar(int(cfg["costo"]))
 	_m.fx.sumar_ind("riesgo_ejecucion", float(cfg["delta_riesgo"]))
 	_m.estado.registrar_accion("reducir_errores", {"riesgo": snappedf(_m.estado.ind("riesgo_ejecucion"), 0.01)}, true)
 	return {"ok": true, "riesgo": _m.estado.ind("riesgo_ejecucion")}
@@ -194,7 +209,7 @@ func acelerar_proyecto(idx: int) -> Dictionary:
 	if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 		return {"ok": false, "razon": "sin_efecto"}
 	_m.estado.registrar_entrada("acelerar", {"idx": idx})
-	_m.estado.internos_actual -= int(cfg["costo"])
+	_pagar(int(cfg["costo"]))
 	obra["dias_avanzados"] = mini(int(obra["dias_avanzados"]) + int(cfg["dias"]), int(obra["dias_totales"]))
 	obra["fase"] = MotorObras.fase_de(obra)
 	_m.estado.registrar_accion("acelerar_proyecto", {"obra": obra["id"], "dias_avanzados": obra["dias_avanzados"]}, true)

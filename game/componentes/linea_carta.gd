@@ -21,7 +21,8 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var costo := motor.costo_carta(c, "")
 	var cabeza := Idioma.t("[b]%s[/b] · cuesta %s · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
-		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
+		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) \
+				and int(motor.catalogo_leyes["delegacion"].get("costo_mov", 0)) == 0  # R1-equilibrio: si delegar cuesta movimientos, sin movimientos tampoco se puede
 		return cabeza + Idioma.t("[b]Sin movimientos:[/b] ") + (Idioma.t("delega esta carta en un ministro (no gasta movimientos) o termina la semana.") if delega else Idioma.t("termina la semana; se renuevan al empezar la próxima."))
 	if est.etapa == "campana":
 		return cabeza + Idioma.t("[b]Promesa:[/b] %s de aprobación en la región elegida; queda como meta del gobierno.") % Tema.dec_signo(ManoUI.valor_campana(motor, c))

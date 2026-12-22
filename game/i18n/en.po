@@ -1110,9 +1110,6 @@ msgid "Si creas una constructora o un banco de suelo, las obras avanzan más rá
 msgstr "If you create a construction company or a land bank, public works move faster and with fewer delays."
 
 #: game/componentes/despacho.gd:134
-msgid "Esta semana puedes delegar hasta %d cartas en tus ministros sin gastar movimientos; cada uno puede fallar según su competencia."
-msgstr "This week you can delegate up to %d cards to your ministers without spending moves; each one may fail depending on their competence."
-
 #: game/componentes/despacho.gd:136
 msgid "Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación."
 msgstr "State visits are missions with a goal: pick a country and do what it asks to improve relations."
@@ -6562,9 +6559,6 @@ msgid "Partida con trucos: no gana logros."
 msgstr "Game with cheats: no achievements."
 
 #: game/componentes/seccion_logros.gd:15
-msgid "%d de %d · +%s de aprobación por semana"
-msgstr "%d of %d · +%s approval per week"
-
 #: game/componentes/seccion_logros.gd:18
 msgid "Logrado · "
 msgstr "Achieved · "
@@ -7278,9 +7272,6 @@ msgid "Delegación"
 msgstr "Delegation"
 
 #: game/componentes/tutorial.gd:26
-msgid "Suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar). Hasta {deleg} por semana."
-msgstr "Drop a card on the left icon and a minister carries it out without spending moves (it may fail). Up to {deleg} per week."
-
 #: game/componentes/tutorial.gd:27
 msgid "En Gabinete › Internos tienes movimientos propios: buscar metas, acelerar obras, reducir errores y empujar una promesa canjeando una carta."
 msgstr "In Cabinet › Internal you have moves of your own: seek goals, speed up works, reduce errors and push a promise by swapping a card."
@@ -12646,3 +12637,33 @@ msgstr "Who they were"
 
 msgid "Jugaste como %s (%s)."
 msgstr "You played as %s (%s)."
+
+msgid "Suelta una carta sobre el ícono izquierdo y un ministro la ejecuta por {deleg_mov} movimiento, menos que jugarla (puede fallar). Hasta {deleg} por semana."
+msgstr "Drop a card on the left icon and a minister carries it out for {deleg_mov} move, less than playing it (it may fail). Up to {deleg} per week."
+
+msgid "Esta semana puedes delegar hasta %d cartas en tus ministros; cada una cuesta %s, menos que jugarla, y puede fallar según su competencia."
+msgstr "This week you can delegate up to %d cards to your ministers; each one costs %s, less than playing it, and may fail depending on their competence."
+
+msgid "%d de %d · %s"
+msgstr "%d of %d · %s"
+
+msgid "cada logro suma +%s de aprobación una vez"
+msgstr "each achievement adds +%s approval once"
+
+msgid "+%s de aprobación por semana"
+msgstr "+%s approval per week"
+
+msgid "Delegar · %s · %s de riesgo"
+msgstr "Delegate · %s · %s risk"
+
+msgid "Cada interacción cuesta %s."
+msgstr "Each interaction costs %s."
+
+msgid "Cada uno cuesta además %s de capital político, el mismo que te da votos en el Congreso."
+msgstr "Each one also costs %s of political capital, the same capital that wins you votes in Congress."
+
+msgid "Cada movimiento interno cuesta capital político y hoy no te alcanza: júntalo (se recupera cada semana) antes de usarlo."
+msgstr "Each internal move costs political capital and you do not have enough today: build it up (it recovers every week) before using it."
+
+msgid "Interactuar en redes cuesta un movimiento y ya no te quedan esta semana: vuelve la próxima."
+msgstr "Interacting on social media costs a move and you have none left this week: come back next week."

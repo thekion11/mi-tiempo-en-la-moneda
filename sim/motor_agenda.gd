@@ -232,7 +232,7 @@ func en_tramite() -> Array[Dictionary]:
 
 func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary:
 	## Mensaje del Ejecutivo: presenta una ley del catálogo (aunque no esté en la mano) con una urgencia. Cuesta los movimientos de la carta
-	## (nada si se delega en un ministro, con su riesgo de fallo) más el capital de la urgencia. Devuelve {ok, razon, corrector, ...}.
+	## (delegacion.costo_mov si se delega en un ministro, con su riesgo de fallo) más el capital de la urgencia. Devuelve {ok, razon, corrector, ...}.
 	var _m: MotorTurno = _ref.get_ref()
 	if not _m._cartas_por_id.has(carta_id):
 		return {"ok": false, "razon": "carta_inexistente"}
@@ -254,7 +254,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		var v := _m.gabinete.validar_delegacion(ministro_id)
 		if not bool(v["ok"]):
 			return v
-	var costo := 0 if delegar else _m.costo_carta(carta, ministro_id)
+	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegar else _m.costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta lo mismo que en la mano
 	if costo > _m.estado.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.ind("capital") < float(urg["costo_capital"]):

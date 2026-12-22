@@ -114,12 +114,19 @@ func _accion(lista: Array, id: String) -> Dictionary:
 	return {}
 
 
+func costo_mov() -> int:
+	## Movimientos que cuesta cada interacción (leyes.json › redes.costo_mov; R1-equilibrio, 22-dic-2026: antes era gratis y siempre convenía).
+	return int(_cfg().get("costo_mov", 0))
+
+
 func verificar(idx: int, accion_id: String) -> Dictionary:
 	## ¿Se puede hacer esta interacción ahora? `idx` = publicación del muro a la que respondes, o −1 para publicar algo tuyo. {ok} o {ok:false, razon}.
 	if not activa():
 		return {"ok": false, "razon": "redes_apagadas"}
 	if restantes() <= 0:
 		return {"ok": false, "razon": "redes_tope_semana"}
+	if costo_mov() > (_ref.get_ref() as MotorTurno).estado.pa_actual:  # R1-equilibrio: interactuar ya no es gratis
+		return {"ok": false, "razon": "redes_sin_movimientos", "costo": costo_mov()}
 	if idx < 0:
 		return {"ok": true} if not _accion(_cfg()["publicar"], accion_id).is_empty() else {"ok": false, "razon": "redes_accion_invalida"}
 	var posts := muro()
@@ -158,6 +165,7 @@ func interactuar(idx: int, accion_id: String) -> Dictionary:
 	if mal:
 		efectos = a["mal"]
 	e.redes = {"semana": semana, "usadas": usadas + 1, "hechas": hechas, "foto": _foto()}
+	e.pa_actual -= costo_mov()
 	e.registrar_entrada("red", {"idx": idx, "accion": accion_id})
 	for ef in efectos:
 		if String(ef["ind"]) == "aprobacion":

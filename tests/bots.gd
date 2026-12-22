@@ -5,6 +5,7 @@ extends RefCounted
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
+const RESERVA_CAPITAL := 35.0  # R1-equilibrio: capital bajo el cual un bot competente no gasta en internos
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
 
@@ -29,6 +30,14 @@ static func _valor(carta: Dictionary, estado: EstadoSimulacion) -> float:
 	if carta.has("obra"):
 		v *= 0.5  # la aprobación de una obra llega tarde (a su inauguración)
 	return v
+
+
+static func _valor_ley(motor: MotorTurno, carta: Dictionary, v: float) -> float:
+	## R1-equilibrio (22-dic-2026): un proyecto de ley rinde según la probabilidad de que el Congreso lo apruebe (la interfaz la muestra)
+	## y, si cae, cuesta capital. El jugador competente lo pesa; antes los bots presentaban todo a ciegas.
+	var pr := motor.legal.prob_aprobacion(motor.estado, String(carta["requisitos"]["ley"]))
+	var p := float(pr["senado"]) * float(pr["camara"])
+	return v * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(carta["costo_pa"])
 
 
 static func _valor_opcion(op: Dictionary) -> float:
@@ -63,18 +72,22 @@ static func _opcion(ev: Dictionary, politica: String, rng: RandomNumberGenerator
 
 
 static func _legislar(motor: MotorTurno) -> void:
+	## R1-equilibrio: presenta con urgencia suma solo si le queda capital sobre la reserva, y pesa la probabilidad de aprobación
+	## (como _valor_ley); antes presentaba a ciegas cada semana y se quedaba sin capital.
+	var urg := "suma" if motor.estado.ind("capital") >= RESERVA_CAPITAL + float(motor.agenda.urgencia("suma")["costo_capital"]) else "simple"
 	var mejor := ""
 	var mejor_v := 0.0
 	for e in motor.agenda.agenda_catalogo():
 		var c: Dictionary = motor._cartas_por_id[e["carta_id"]]
 		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
 			continue  # sin caja fiscal no se presenta
-		var v := _valor(c, motor.estado)
+		var p := motor.agenda.prob_estimada(String(c["requisitos"]["ley"]), motor.agenda.urgencia(urg))
+		var v := _valor(c, motor.estado) * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(c["costo_pa"])
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v
 			mejor = String(e["carta_id"])
 	if mejor != "":
-		motor.agenda.presentar(mejor, "suma")
+		motor.agenda.presentar(mejor, urg)
 
 
 static func _estrat_presupuesto(motor: MotorTurno) -> void:
@@ -124,6 +137,8 @@ static func _delegar(motor: MotorTurno) -> void:
 static func _internos(motor: MotorTurno) -> void:
 	## Movimientos internos: bajar errores si el riesgo es alto, cumplir la meta más barata y acelerar la obra más avanzada.
 	var est := motor.estado
+	if est.ind("capital") < RESERVA_CAPITAL:
+		return  # R1-equilibrio: los internos cuestan capital; el jugador competente no lo gasta por debajo de su reserva (el Congreso lo pide)
 	if est.ind("riesgo_ejecucion") > 30.0:
 		motor.reducir_errores()
 	var metas := motor.movimientos.metas_disponibles()
@@ -205,6 +220,8 @@ static func _extras(motor: MotorTurno) -> void:
 				mejor_m = String(mid)
 		if not bool(motor.delegar_carta(0, mejor_m)["ok"]):
 			break
+	if est.ind("capital") < RESERVA_CAPITAL:
+		return  # R1-equilibrio: ver _internos
 	if est.ind("riesgo_ejecucion") > 25.0:
 		motor.reducir_errores()
 	if not est.obras_en_curso.is_empty():
@@ -231,6 +248,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 	if est.etapa == "gobierno" and motor.mod.ley_presupuestos.pendiente():  # revisión 22-dic (A13): no presentarla ya cuesta
 		_ley_presupuestos(motor, politica, rng)
 	var max_jugadas := 12
+	var usa_redes := politica == "completo" or politica == "experto"
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:
 			return
@@ -287,6 +305,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 				continue  # el jugador competente no satura la capacidad de ejecución con obras simultáneas
 			var v := rng.randf() if politica == "azar" else _valor(c, est)
+			if est.etapa == "gobierno" and politica != "azar" and c["requisitos"]["ley"] != null:
+				v = _valor_ley(motor, c, v)
 			if v > mejor_v:
 				mejor_v = v
 				mejor = i
@@ -298,6 +318,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		if est.etapa == "campana" and not motor.regiones.catalogo.is_empty():
 			region = String(motor.regiones.catalogo[rng.randi_range(0, motor.regiones.catalogo.size() - 1)]["id"]) if politica == "azar" else _region_objetivo(motor)
 		motor.jugar_carta(mejor, "", region)
+	if usa_redes and est.etapa == "gobierno" and motor.redes.restantes() > 0 and est.pa_actual >= motor.redes.costo_mov():
+		motor.redes.interactuar(-1, "logro")  # R1-equilibrio: el bot completo publica un logro con los movimientos que le sobran
 	for pid in est.propuestas_abiertas.duplicate():
 		if est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 			break

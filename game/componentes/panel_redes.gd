@@ -25,7 +25,12 @@ static func texto_resultado(r: Dictionary) -> String:
 
 static func texto_cupo(motor: MotorTurno) -> String:
 	var n := motor.redes.restantes()
-	return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.") if n == 0 else Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, Idioma.t("interacción"), "interacciones")
+	if n == 0:
+		return Idioma.t("Esta semana ya interactuaste. El muro cambia la próxima semana.")
+	var txt := Idioma.t("Te queda %s esta semana: responde a una publicación o publica algo tuyo.") % Tema.cuantos(n, Idioma.t("interacción"), "interacciones")
+	if motor.redes.costo_mov() > 0:  # R1-equilibrio: interactuar cuesta movimientos
+		txt += " " + Idioma.t("Cada interacción cuesta %s.") % Tema.cuantos(motor.redes.costo_mov(), Idioma.t("movimiento"), Idioma.t("movimientos"))
+	return txt
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
