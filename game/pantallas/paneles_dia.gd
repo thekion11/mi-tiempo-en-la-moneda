@@ -121,7 +121,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		var v := VBoxContainer.new()
 		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
 		v.add_child(barra)
-		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación %s · mínimo %d senadores y %d diputados") % [donde, _cuando_vota(motor, int(p["dia_votacion"])), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
 		der.add_child(_tarjeta(v))
 	var mis := SeccionMisLeyes.crear(motor)  # §FB #113 y #96: «Mis leyes» y los proyectos que cayeron, con su razón
 	if mis != null:
@@ -219,3 +219,9 @@ static func _boton_facultades(motor: MotorTurno) -> Control:
 		if p != null:
 			(p as PantallaDia)._abrir_baul())
 	return b
+
+
+static func _cuando_vota(motor: MotorTurno, dia_votacion: int) -> String:
+	## F11: «esta semana» o «en 3 semanas» en vez del número de día absoluto.
+	var faltan := ceili(float(dia_votacion - motor.estado.dia_actual) / float(maxi(1, motor.estado.dias_por_turno)))
+	return Idioma.t("esta semana") if faltan <= 0 else Idioma.t("en %s") % Tema.cuantos(faltan, "semana", "semanas")

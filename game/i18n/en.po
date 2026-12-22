@@ -8790,8 +8790,8 @@ msgid "PLAN MAESTRO DE TRANSPORTE · SECTRA"
 msgstr "TRANSPORT MASTER PLAN · SECTRA"
 
 #: game/pantallas/panel_sectra.gd:122
-msgid "En trámite hasta el día %d"
-msgstr "In progress until day %d"
+msgid "En trámite: faltan %s"
+msgstr "In progress: %s to go"
 
 #: game/pantallas/panel_sectra.gd:125
 msgid "Impulsar a %s · cuesta %d mov."
@@ -8838,8 +8838,8 @@ msgid "Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se 
 msgstr "None. Cards with a law enter through one chamber, move to the other and are voted in both; then the Constitutional Court may step in."
 
 #: game/pantallas/paneles_dia.gd:124
-msgid "Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados"
-msgstr "Today in the %s · vote on day %d · minimum %d senators and %d deputies"
+msgid "Hoy en la %s · votación %s · mínimo %d senadores y %d diputados"
+msgstr "Today in the %s · vote %s · minimum %d senators and %d deputies"
 
 #: game/pantallas/paneles_dia.gd:138
 msgid "Obras en curso"
@@ -9453,8 +9453,8 @@ msgid "Guardaste %d %s: esta semana tienes %d."
 msgstr "You saved %d %s: this week you have %d."
 
 #: game/pantallas/pantalla_dia.gd:417
-msgid "Obra aprobada: %d días de construcción."
-msgstr "Project approved: %d days of construction."
+msgid "Obra aprobada: %s de construcción."
+msgstr "Project approved: %s of construction."
 
 #: game/pantallas/pantalla_dia.gd:90
 msgid "Campaña · Sem. %d/%d"
@@ -11300,3 +11300,7 @@ msgstr "You don't have enough political capital or treasury for that answer: cho
 
 msgid "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste."
 msgstr "You lack political capital for this card: build it up (it recovers every week) or choose one that doesn't spend it."
+
+#: game/pantallas/paneles_dia.gd
+msgid "en %s"
+msgstr "in %s"

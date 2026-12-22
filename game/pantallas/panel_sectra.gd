@@ -119,7 +119,7 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 		btn.text = "En ejecución como obra"
 		btn.disabled = true
 	elif int(st["hasta"]) > 0:
-		btn.text = Idioma.t("En trámite hasta el día %d") % int(st["hasta"])
+		btn.text = Idioma.t("En trámite: faltan %s") % Tema.cuantos(maxi(1, ceili(float(int(st["hasta"]) - motor.estado.dia_actual) / float(maxi(1, motor.estado.dias_por_turno)))), "semana", "semanas")  # F11
 		btn.disabled = true
 	else:
 		btn.text = Idioma.t("Impulsar a %s · cuesta %d mov.") % [Idioma.t(String(ETAPAS[etapa + 1])).to_lower(), costo]

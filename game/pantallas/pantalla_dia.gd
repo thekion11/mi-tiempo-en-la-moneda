@@ -415,7 +415,7 @@ func _abrir_panel(cual: String) -> void:
 func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: Dictionary = {}) -> void:
 	var r := motor.aprobar_propuesta(pid, variante, _region, custom, nombres)
 	if bool(r["ok"]):
-		_avisar(tr("Obra aprobada: %d días de construcción.") % int(r["dias"]))
+		_avisar(tr("Obra aprobada: %s de construcción.") % Tema.cuantos(ceili(float(r["dias"]) / float(maxi(1, motor.estado.dias_por_turno))), "semana", "semanas"))  # F11: semanas, no días
 		accion_hecha.emit()
 		_refrescar()
 		_abrir_panel("congreso")
