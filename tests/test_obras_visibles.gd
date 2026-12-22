@@ -139,12 +139,16 @@ func _correr() -> void:
 	var m2 := AyudaV2.gobierno(d, 20261217)
 	m2.obras.iniciar(m2.estado, "Obra de control", 140, "maule", "", [])
 	var e2 := ObrasVista.estimacion(m2, m2.estado.obras_en_curso[0])
+	var prob0 := ObrasVista.prob_semana(m2, m2.estado.obras_en_curso[0])
 	var reales := 0
 	while not m2.estado.obras_en_curso.is_empty() and reales < 80:
 		m2.terminar_turno()
 		reales += 1
 	var ret := int(m2.estado.obras_terminadas[0]["retrasos"]) if not m2.estado.obras_terminadas.is_empty() else 99
-	_check(absi(reales - int(e2["semanas"])) <= 2 + ret, "la estimación (%d semanas) se cumple: %d semanas reales, %d retrasos" % [int(e2["semanas"]), reales, ret])
+	# La estimación es la media (ya descuenta los retrasos esperados, p por semana): la tolerancia crece con lo que la partida se
+	# apartó de esa media hacia arriba o hacia abajo (antes solo hacia arriba, + ret; con 0 retrasos la obra llegaba antes y fallaba).
+	var desvio := absf(float(ret) - prob0 * float(reales))
+	_check(absf(float(reales - int(e2["semanas"]))) <= 2.0 + desvio, "la estimación (%d semanas) se cumple: %d semanas reales, %d retrasos (esperados %.1f)" % [int(e2["semanas"]), reales, ret, prob0 * float(reales)])
 	_check(semanas_est >= 30, "el hospital de 210 días estima al menos 30 semanas (%d)" % semanas_est)
 
 	# --- Cambio de etapa: onda dorada en el mapa y «pasó a» en la línea ---
