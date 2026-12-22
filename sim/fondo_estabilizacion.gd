@@ -65,6 +65,22 @@ func amanecer() -> void:
 	var dc: Dictionary = c["deuda"]
 	if _m.economia.tiene("deuda"):
 		_m.economia.ajustar({"deuda": (float(dc["ancla"]) - e.ind("fiscal")) * float(dc["peso"])})
+		_riesgo_pais(_m, dc)
+
+
+func _riesgo_pais(_m: MotorTurno, dc: Dictionary) -> void:
+	## Revisión 22-dic (A10): sobre el umbral, la deuda cuesta. Intereses que salen de la caja y desconfianza que resta aprobación, ambos con tope.
+	var rp: Dictionary = dc.get("riesgo_pais", {})
+	if rp.is_empty():
+		return
+	var sobre := _m.economia.valor("deuda") - float(rp["umbral"])
+	if sobre <= 0.0:
+		return
+	var texto := String(rp["texto_motivo"])
+	_m.fx.sumar_ind("fiscal", -minf(sobre * float(rp["intereses_por_punto"]), float(rp["tope_intereses"])), texto)
+	var apr := minf(sobre * float(rp["aprobacion_por_punto"]), float(rp["tope_aprobacion"]))
+	_m.fx.delta_aprobacion(-apr, "")
+	_m.fx.anotar("aprobacion", texto, -apr)
 
 
 func resumen() -> Dictionary:

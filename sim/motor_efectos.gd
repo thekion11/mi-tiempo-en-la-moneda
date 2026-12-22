@@ -10,6 +10,8 @@ var _max: float = 100.0
 var _max_viv: float = 100.0
 var _piso: float = 0.0
 var _rend: float = 1.0
+var _coh_tramo: float = 1.0  # cohesión: tramo bajo el techo donde las subidas rinden menos (leyes.json › dinamica)
+var _coh_piso: float = 1.0
 var _derrame: float = 0.0
 var _motivos: Dictionary = {}  # «indicador|causa» -> cambio acumulado en la semana; solo salida para la UI (fuera del guardado y de la huella)
 var causa_en_curso: String = ""  # quien aplica efectos de una carta o de una decisión la fija para anotarlos en los motivos (solo salida)
@@ -29,6 +31,8 @@ func configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Reg
 	var din: Dictionary = p_leyes["dinamica"]
 	_piso = float(din["piso_rendimiento_decreciente"])
 	_rend = float(din["rendimiento_decreciente"])
+	_coh_tramo = float(din["cohesion_tramo_decreciente"])
+	_coh_piso = float(din["cohesion_piso_decreciente"])
 	_derrame = float(p_leyes["campana"]["derrame_regional"])
 
 
@@ -54,6 +58,8 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	else:  # = sumar_ind(nombre, delta) para un indicador que no es la aprobación y sin causa, en línea (§EX)
 		if nombre == "fiscal" and antes + delta > _max:
 			_desborde(antes + delta - maxf(antes, _max))
+		elif nombre == "cohesion" and delta > 0.0:  # revisión 22-dic (A7): cerca del techo, las cartas y eventos suman menos cohesión
+			delta *= clampf((_max - antes) / _coh_tramo, _coh_piso, 1.0)
 		ind[nombre] = clampf(antes + delta, _min, _max_viv if nombre == "viviendas_anio" else _max)
 	if causa_en_curso != "" and motivos_activos:
 		var k := nombre + "|" + causa_en_curso

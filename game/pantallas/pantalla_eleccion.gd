@@ -65,7 +65,7 @@ static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
 static func veredicto(res: Dictionary) -> Array:
 	## [título, color, texto del botón]
 	if res["electo"]:
-		return [Idioma.t("Eres Presidente electo") if int(res["ronda"]) == 1 else Idioma.t("Ganas la segunda vuelta"), Tema.bien(), Idioma.t("Asumir el gobierno")]
+		return [Idioma.t("Ganaste la Presidencia") if int(res["ronda"]) == 1 else Idioma.t("Ganas la segunda vuelta"), Tema.bien(), Idioma.t("Asumir el gobierno")]
 	if res["balotaje"]:
 		return [Idioma.t("Vas a segunda vuelta"), Tema.ORO, Idioma.t("Ir a la segunda vuelta")]
 	return [Idioma.t("No alcanzaste la presidencia"), FilasUI.ROJO_TEXTO, Idioma.t("Ver resultado final")]

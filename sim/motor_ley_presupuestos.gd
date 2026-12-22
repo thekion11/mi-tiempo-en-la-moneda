@@ -203,6 +203,7 @@ func aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictio
 func amanecer() -> void:
 	## Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	_omision(_m)
 	if not _m.estado.extra.has("lp") or _m.estado.etapa != "gobierno":
 		return
 	var s := _dia_unix()
@@ -221,6 +222,36 @@ func amanecer() -> void:
 			_m.fx.sumar_ind("riesgo_ejecucion", falta * float(mb["riesgo_por_punto"]), String(mb["texto_motivo"]))
 	if cambio:
 		_m.estado.extra["lp"] = st
+
+
+func _omision(_m: MotorTurno) -> void:
+	## Revisión 22-dic (A13): si el plazo cierra sin que el gobierno haya ingresado la ley, rige la inercia pero con costo (antes no presentarla
+	## dominaba a la orientación neutra, que sí arriesga la meta de balance). Una vez por año; estado en estado.extra["lp_pend"] = año pendiente.
+	var c: Dictionary = _cfg().get("sin_presentar", {})
+	var e := _m.estado
+	if c.is_empty() or e.etapa != "gobierno":
+		return
+	var v := ventana()
+	if bool(v["abierta"]):
+		if bool(v["presentada"]):
+			e.extra.erase("lp_pend")
+		else:
+			e.extra["lp_pend"] = int(v["anio"])
+		return
+	if not e.extra.has("lp_pend"):
+		return
+	var anio := int(e.extra["lp_pend"])
+	e.extra.erase("lp_pend")
+	if not registro(anio).is_empty() or not _m.mod.debate_lp.registro(anio).is_empty():
+		return
+	var texto := String(c["texto_motivo"])
+	for ef in c["efectos"]:
+		if String(ef["ind"]) == "aprobacion":
+			_m.fx.delta_aprobacion(float(ef["delta"]), "")
+			_m.fx.anotar("aprobacion", texto, float(ef["delta"]))
+		else:
+			_m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]), texto)
+	e.registrar_accion("ley_presupuestos_omitida", {"anio": anio})
 
 
 func evento() -> Dictionary:

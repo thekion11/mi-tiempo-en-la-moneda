@@ -57,7 +57,7 @@ func configurar(p_carta: Dictionary, p_costo: int) -> void:
 	accessibility_name = nombre_accesible(carta, costo)  # lector de pantalla: la carta es un dibujo sin texto propio
 	if Disposicion.escritorio:  # Windows: cursor de mano y una pista al pasar el ratón; el clic derecho abre la ficha completa (ManoUI)
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tooltip_text = tr("%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa") % [String(carta.get("titulo", "")), costo]
+		tooltip_text = tr("%s · cuesta %d mov.\nClic derecho (mantenido): ver la ficha completa") % [String(carta.get("titulo", "")), costo]
 	_preparar_arte()
 	queue_redraw()
 

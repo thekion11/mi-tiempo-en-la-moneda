@@ -957,6 +957,7 @@
 - `costo_fiscal_carta(carta: Dictionary) -> float` — costo_fiscal(carta["efectos"]) con caché por carta (se consulta al robar y al jugar cada carta; los efectos del catálogo no cambian).
 - `presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary` — Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
 - `presupuesto_carta(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — presupuesto(carta["efectos"], estado) con el costo fiscal de la carta en caché.
+- `sin_version(r: Dictionary) -> Dictionary` — El rechazo de presupuesto sin la propuesta de versión viable, para leyes, obras y propuestas, que no se juegan a escala (revisión 22-dic, F8).
 
 ## `MotorLeyPresupuestos` (`sim/motor_ley_presupuestos.gd`)
 
