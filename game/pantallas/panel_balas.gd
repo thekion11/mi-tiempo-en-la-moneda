@@ -68,7 +68,7 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	tv.add_child(Tema.etiqueta("Recursos extraordinarios: no cuestan movimientos sino capital político, y cada una sirve una vez por mandato.", 11, Tema.TEXTO_SUAVE))
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	if int(b["semanas_espera"]) > 0:
-		tv.add_child(Tema.etiqueta(Idioma.t("La próxima se puede usar en %d %s.") % [int(b["semanas_espera"]), "semana" if int(b["semanas_espera"]) == 1 else "semanas"], 11, Tema.ORO, false, 600))
+		tv.add_child(Tema.etiqueta(Idioma.t("La próxima se puede usar en %d %s.") % [int(b["semanas_espera"]), Idioma.t("semana" if int(b["semanas_espera"]) == 1 else "semanas")], 11, Tema.ORO, false, 600))
 	cab.add_child(tv)
 	var x := Tema.boton("×", Color(0, 0, 0, 0), Tema.TEXTO, 22, Tema.TACTIL)
 	x.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)

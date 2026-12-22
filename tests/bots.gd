@@ -166,6 +166,16 @@ static func _presupuesto(motor: MotorTurno) -> void:
 			motor.presupuesto.asignar(String(f["slot"]), String((f["niveles_posibles"] as Array).back()))
 
 
+static func _ley_presupuestos(motor: MotorTurno, politica: String, rng: RandomNumberGenerator) -> void:
+	## Azar elige una orientación al azar; el resto ajusta a la caja: austera si está baja, expansiva si sobra, neutra en medio.
+	var orden: Array = motor.catalogo_leyes["ley_presupuestos"]["orden"]
+	var f := motor.estado.ind("fiscal")
+	var o := "austero" if f < 25.0 else ("expansivo" if f > 60.0 else "neutro")
+	if politica == "azar":
+		o = String(orden[rng.randi() % orden.size()])
+	motor.mod.ley_presupuestos.presentar(o)
+
+
 static func _extras(motor: MotorTurno) -> void:
 	## Política "completo": además de jugar cartas como el codicioso usa asesores, coalición, delegación y movimientos internos.
 	var est := motor.estado
@@ -218,6 +228,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			if bool(o["disponible"]):
 				libres.append(int(o["idx"]))
 		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else libres[0])
+	if est.etapa == "gobierno" and motor.mod.ley_presupuestos.pendiente():  # revisión 22-dic (A13): no presentarla ya cuesta
+		_ley_presupuestos(motor, politica, rng)
 	var max_jugadas := 12
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:

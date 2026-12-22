@@ -2214,16 +2214,12 @@ msgid "Esta semana: %s (%s)"
 msgstr "This week: %s (%s)"
 
 #: game/componentes/hitos.gd:113
-msgid "%s %s para %s (%s)"
-msgstr "%s %s until %s (%s)"
+msgid "Faltan %s para %s (%s)"
+msgstr "%s until %s (%s)"
 
 #: game/componentes/hitos.gd:113
-msgid "Falta"
-msgstr "Falta"
-
-#: game/componentes/hitos.gd:113
-msgid "Faltan"
-msgstr "Faltan"
+msgid "Falta %s para %s (%s)"
+msgstr "%s until %s (%s)"
 
 #: game/componentes/hitos.gd:119
 msgid "Próximo hito: %s."
@@ -9589,8 +9585,8 @@ msgid "Asumir el gobierno"
 msgstr "Take office"
 
 #: game/pantallas/pantalla_eleccion.gd:68
-msgid "Eres Presidente electo"
-msgstr "You are President-elect"
+msgid "Ganaste la Presidencia"
+msgstr "You won the Presidency"
 
 #: game/pantallas/pantalla_eleccion.gd:68
 msgid "Ganas la segunda vuelta"

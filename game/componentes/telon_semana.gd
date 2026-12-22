@@ -164,7 +164,7 @@ func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	h.add_child(v)
 	var delta := roundi(d) - roundi(a)
 	var bueno := (delta > 0) != invertido
-	var txt := "= 0" if delta == 0 else Tema.signo(float(delta))
+	var txt := "=" if delta == 0 else Tema.signo(float(delta))
 	var dl := Tema.etiqueta_corta(txt, 14, Tema.TEXTO_SUAVE if delta == 0 else (Tema.bien() if bueno else Tema.mal()), true)
 	dl.custom_minimum_size = Vector2(58, 0)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

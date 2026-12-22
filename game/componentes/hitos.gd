@@ -110,7 +110,7 @@ static func texto(motor: MotorTurno) -> String:
 	var nombre := Idioma.t(String(h["nombre"]))
 	if n == 0:
 		return Idioma.t("Esta semana: %s (%s)") % [nombre, fecha_corta(String(h["fecha_iso"]))]
-	return Idioma.t("%s %s para %s (%s)") % [Idioma.t("Falta") if n == 1 else Idioma.t("Faltan"), Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]
+	return (Idioma.t("Falta %s para %s (%s)") if n == 1 else Idioma.t("Faltan %s para %s (%s)")) % [Tema.cuantos(n, "semana", "semanas"), nombre, fecha_corta(String(h["fecha_iso"]))]  # revisión 22-dic (F44): sin «Faltan» suelto en inglés
 
 
 static func linea_asistente(motor: MotorTurno) -> Array:
