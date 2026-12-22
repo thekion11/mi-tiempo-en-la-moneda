@@ -14,6 +14,7 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 	if clave != m._segs_clave or not is_same(m._segs_de, m._tendencia):  # los segmentos solo cambian con el tamaño o la tendencia, no cada cuadro
 		m._segs_clave = clave
 		m._segs_de = m._tendencia
+		m._segs_pendientes = {}
 		for sg in [1, -1]:
 			var acum := PackedVector2Array()
 			for id in m._tendencia.keys():
@@ -21,11 +22,21 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 					for pts in m._contornos(id):
 						if pts.size() >= 9:
 							acum.append_array(m._segmentos(pts))
-			m._segs_tendencia[sg] = acum
-	for signo in [1, -1]:  # regiones que suben y que bajan: una llamada de dibujo por color
-		var segs: PackedVector2Array = m._segs_tendencia.get(signo, PackedVector2Array())
-		if not segs.is_empty():
-			v.draw_multiline(segs, Color(Tema.bien() if signo > 0 else Tema.mal(), 0.25 + 0.55 * pulso), 2.0 + 1.5 * pulso, false)
+			if not acum.is_empty():
+				m._segs_pendientes[sg] = acum
+				v.draw_multiline(acum, _color_tendencia(sg, pulso), 2.0 + 1.5 * pulso, false)
+			if m._trazos.has(sg):
+				(m._trazos[sg] as TrazoTendencia).visible = false
+		if not m._segs_pendientes.is_empty():
+			v.queue_redraw.call_deferred()  # al armarse un panel el tamaño cambia varias veces: la malla espera a que se repita
+	else:
+		for sg: int in m._segs_pendientes:
+			if not m._trazos.has(sg):
+				m._trazos[sg] = TrazoTendencia.crear(v)
+			(m._trazos[sg] as TrazoTendencia).poner(m._segs_pendientes[sg])
+		m._segs_pendientes = {}
+		for signo: int in m._trazos:  # regiones que suben y que bajan: una malla por color, el latido solo cambia grosor y opacidad
+			(m._trazos[signo] as TrazoTendencia).latir(m._cam(), _color_tendencia(signo, pulso), 2.0 + 1.5 * pulso)
 	if m.bastion != "" and m._banda_y.has(m.bastion):
 		var cb := m.centro(m.bastion) + Vector2(0.0, 12.0)
 		var k := fmod(m._t, 2.2) / 2.2
@@ -54,3 +65,7 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 			v.draw_rect(Rect2(c2 + Vector2(-3.5, 1), Vector2(7, 5)), Tema.TEXTO)
 	m._fuegos = FuegosMapa.dibujar(v, m._fuegos, m._t, m.centro)  # obras terminadas (fuegos_mapa.gd)
 	v.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+static func _color_tendencia(signo: int, pulso: float) -> Color:
+	return Color(Tema.bien() if signo > 0 else Tema.mal(), 0.25 + 0.55 * pulso)
