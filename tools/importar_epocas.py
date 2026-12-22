@@ -21,7 +21,6 @@ import epocas_cartas as ecar
 import epocas_ddhh as ddhh
 import epocas_eventos_genericos as eg
 import epocas_propias as ep  # cartas y eventos genéricos escritos para las épocas (escenario.propias)
-
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
 CAMPOS_BANDO = ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "region_fuerte"]
 
