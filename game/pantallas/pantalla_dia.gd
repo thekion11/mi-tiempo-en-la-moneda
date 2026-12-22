@@ -61,6 +61,7 @@ func _ready() -> void:
 	_capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_capa)
 	_toast = Toast.new()
+	_toast.ancla = _mano.get_parent()  # R1: cinta de una línea sobre la mano, fuera del mapa (detalle en el registro de la semana)
 	_capa.add_child(_toast)
 	if not reabrir:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
