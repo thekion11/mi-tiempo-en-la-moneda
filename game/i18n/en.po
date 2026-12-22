@@ -11834,9 +11834,6 @@ msgstr "Current pace: %s days of work per week; %s chance of delay each week."
 msgid "desde %s"
 msgstr "from %s"
 
-msgid "en %s"
-msgstr "in %s"
-
 msgid "en curso"
 msgstr "in progress"
 

@@ -740,6 +740,8 @@
 ## `MotorCampana` (`sim/motor_campana.gd`)
 
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+- `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+- `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
 - `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
@@ -1300,6 +1302,7 @@
 - `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
 - `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
 - `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 - `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).

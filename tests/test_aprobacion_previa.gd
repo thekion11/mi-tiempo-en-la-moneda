@@ -126,7 +126,7 @@ func _init() -> void:
 	# 6) el telón de fin de semana no dice «= 0» cuando la aprobación se movió menos de un punto
 	_check(TelonSemana.texto_delta(45.0, 45.4).ends_with("0,4") and TelonSemana.texto_delta(45.4, 45.0).ends_with("0,4") and TelonSemana.texto_delta(45.4, 45.0) != TelonSemana.texto_delta(45.0, 45.4),
 			"el telón muestra +0,4 / −0,4 en vez de «= 0» (%s, %s)" % [TelonSemana.texto_delta(45.0, 45.4), TelonSemana.texto_delta(45.4, 45.0)])
-	_check(TelonSemana.texto_delta(45.0, 45.01) == "= 0" and TelonSemana.texto_delta(44.0, 46.0) == "+2", "sin cambio real dice «= 0» y con cambio entero, el entero")
+	_check(TelonSemana.texto_delta(45.0, 45.01) == "=" and TelonSemana.texto_delta(44.0, 46.0) == "+2", "sin cambio real dice «=» y con cambio entero, el entero")
 	for x in [m2, m3, m4, m5]:
 		x.cerrar()
 	if rep != null:
