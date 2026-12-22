@@ -183,5 +183,5 @@ func cifras() -> Dictionary:
 	return {"regiones": _m.regiones.catalogo.size(), "provincias": prov, "comunas": com, "municipios": mun,
 		"gobernadores": _m.mod.voz.gob.size(), "delegados": _m.mod.delegados.iniciales.size(), "delegados_provinciales": prov - regs.size(),
 		"diputados": int(_m.catalogo_leyes["hemiciclo"]["total_diputados"]), "senadores": int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]),
-		"distritos": (_m.catalogo_leyes.get("distritos_electorales", _NADA).get("distritos", []) as Array).size(),
-		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size()}
+		"distritos": (_m.catalogo_leyes.get("distritos_electorales", _NADA).get("distritos", []) as Array).size() if bool(_m.catalogo_leyes.get("distritos_electorales", _NADA).get("activo", true)) else 0,  # apagados en un Congreso de la época
+		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size(), "sin_congreso": _m.legal.sin_congreso()}

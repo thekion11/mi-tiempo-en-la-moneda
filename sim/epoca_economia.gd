@@ -83,5 +83,6 @@ static func _indicador(datos: Dictionary, id: String) -> Dictionary:
 
 
 static func _cifra(x: float) -> String:
-	## Cifra con coma decimal, como en los textos del paquete («352,8»).
-	return String.num(x).replace(".", ",")
+	## Cifra con coma decimal y al menos un decimal, como en los textos del paquete y en Tema («352,8», «26,0»; «2,22» conserva los dos).
+	var t := String.num(x)
+	return (t if t.contains(".") else "%.1f" % x).replace(".", ",")

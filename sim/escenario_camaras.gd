@@ -21,6 +21,7 @@ const CAMPO := "congreso"
 const SIN := "sin_congreso"
 const CLAVES := ["senadores", "diputados"]
 const TOTALES := {"senadores": "total_senadores", "diputados": "total_diputados"}
+const BASES := {"senadores": "total_senadores_hoy", "diputados": "total_diputados_hoy"}  # tamaño de hoy, para escalar votos fijos de los datos
 const CUPOS := {"senadores": ["senadores_por_region"], "diputados": ["diputados_por_region", "diputados_por_region_2029"]}
 
 
@@ -123,8 +124,11 @@ static func leyes(l: Dictionary, e: Dictionary) -> Dictionary:
 			t["puede_ir_tc"] = false
 			t["control_preventivo_tc"] = false
 		ce["activo"] = false
+		for t in tipos:  # decreto: se promulga en los días del decreto supremo, no en el trámite de una ley
+			t["dias_tramitacion_base"] = _dias_decreto(l)
 	else:
 		for k in CLAVES:
+			hc[BASES[k]] = int(l["hemiciclo"][TOTALES[k]])
 			hc[TOTALES[k]] = int(e[CAMPO][k])
 			for clave in CUPOS[k]:
 				if ce.get(clave) is Dictionary:
@@ -137,6 +141,39 @@ static func leyes(l: Dictionary, e: Dictionary) -> Dictionary:
 	d["tipos_ley"] = tipos
 	d["congreso_electo"] = ce
 	return d
+
+
+static func firmes(votos: int, hc: Dictionary, camara: String = "senadores") -> int:
+	## Votos firmes de un evento de los datos (votos_firmes_base, pensados para el Senado de hoy) en la cámara de la partida: llevados a la
+	## misma fracción cuando el escenario trae su propio Congreso y topados en el tamaño de la cámara. En una partida normal, los mismos.
+	var n := int(hc.get(TOTALES[camara], votos))
+	var hoy := int(hc.get(BASES[camara], 0))
+	var v := roundi(float(votos) * float(n) / float(hoy)) if hoy > 0 else votos
+	return clampi(v, 0, n)
+
+
+static func eventos_con_congreso(datos: Dictionary) -> Array:
+	## Ids de los eventos del juego que solo tienen sentido con un Congreso (en el orden del catálogo): acusaciones constitucionales
+	## (votacion.modo «acusacion») y votaciones del gobierno rival donde decide tu bancada (opciones con «congreso»). Epoca.a_escenario
+	## los suma a «quitar_eventos» en las épocas sin Congreso. Los eventos con una votación de ley sí quedan: se aplican como decreto.
+	var out: Array = []
+	for ev in datos.get("eventos", []):
+		var v: Variant = ev.get("votacion")
+		var ops: Variant = ev.get("opciones", [])
+		if (v is Dictionary and String(v.get("modo", "")) == "acusacion") or (ops is Array and (ops as Array).any(func(o: Variant) -> bool: return o is Dictionary and o.has("congreso"))):
+			out.append(String(ev["id"]))
+	return out
+
+
+static func _dias_decreto(l: Dictionary) -> int:
+	## Días de tramitación de un decreto supremo (tipos_ley de los datos; el menor si no está: un decreto nunca tarda más que una ley).
+	var menor := -1
+	for t in l.get("tipos_ley", []):
+		var d := int(t.get("dias_tramitacion_base", 0))
+		if String(t.get("id", "")) == "decreto_supremo":
+			return d
+		menor = d if menor < 0 else mini(menor, d)
+	return maxi(0, menor)
 
 
 static func _escalar(cupos: Dictionary, total: int) -> Dictionary:

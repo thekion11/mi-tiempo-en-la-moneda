@@ -73,13 +73,15 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			var d: Dictionary = cfg["duraciones"][id]
 			c_dur.add_child(boton.call(String(d["nombre"]), Idioma.t("%d semanas antes de la próxima campaña") % int(d["semanas"]), "duracion", String(id), int(d["semanas"]) == int(v["semanas"])))
 		col.add_child(FilasUI.tarjeta(c_dur))
+	var sin := motor.legal.sin_congreso()  # época sin Congreso (§FD): sin comisiones ni bancada
 	# Comisiones.
 	var c_com := FilasUI.col(6)
 	c_com.add_child(Tema.etiqueta_corta(Idioma.t("COMISIONES (%d DE %d)") % [(v["comisiones"] as Array).size(), int(cfg["max_comisiones"])], 10, Tema.ORO, true))
 	for c in cfg["comisiones"]:
 		var tuya := (v["comisiones"] as Array).has(String(c["id"]))
 		c_com.add_child(boton.call(String(c["nombre"]) + (Idioma.t(" (la presides)") if tuya else ""), "%s%s" % [String(c["descripcion"]), "" if tuya else Idioma.t(" Negociarla cuesta %s de capital.") % Tema.dec(float(cfg["costo_comision"]), 0)], "comision", String(c["id"]), tuya))
-	col.add_child(FilasUI.tarjeta(c_com))
+	if not sin:
+		col.add_child(FilasUI.tarjeta(c_com))
 	# Mesa con el gobierno.
 	var c_mesa := FilasUI.col(6)
 	c_mesa.add_child(Tema.etiqueta_corta(Idioma.t("MESA CON EL GOBIERNO (QUEDAN %d)") % int(v["mesas_restantes"]), 10, Tema.ORO, true))
@@ -100,5 +102,6 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	for b in cfg["bancada"]:
 		var costo_b := float(b["costo_capital"])
 		c_ban.add_child(boton.call(String(b["nombre"]), "%s%s" % [texto_efectos(b["efectos"]), (Idioma.t(" · cuesta %s de capital") % Tema.dec(costo_b, 0)) if costo_b > 0.0 else ""], "bancada", String(b["id"])))
-	col.add_child(FilasUI.tarjeta(c_ban))
+	if not sin:
+		col.add_child(FilasUI.tarjeta(c_ban))
 	return col

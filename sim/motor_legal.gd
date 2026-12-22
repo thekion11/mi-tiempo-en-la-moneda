@@ -141,8 +141,8 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 	var n_dip := int(b["n_dip"])
 	var ruido := int(b["ruido"])
 	var sen: int
-	if votos_firmes_senado >= 0:
-		sen = votos_firmes_senado
+	if votos_firmes_senado >= 0:  # votos fijos de un evento: llevados al Senado de la época y topados en él (EscenarioCamaras.firmes)
+		sen = EscenarioCamaras.firmes(votos_firmes_senado, h)
 	else:
 		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo) + int(bono.get("senado", 0)), 0, n_sen)
 	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo) + int(bono.get("camara", 0)), 0, n_dip)

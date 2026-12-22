@@ -73,17 +73,27 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		var x: Variant = inds[id]
 		var d: Dictionary = defs[String(id)]
 		var lo := float(d["min"])
-		var hi := float(d.get("max", INF))
+		var hi := techo(d)
 		var ok := x is Dictionary and not (x as Dictionary).is_empty()
 		if ok:
 			for k in (x as Dictionary).keys():
 				var v: Variant = x[k]
 				ok = ok and String(k) in CLAVES_IND and _num(v) and float(v) >= lo and float(v) <= hi
 		if not ok:
-			if is_finite(hi):
-				out.append("«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s." % [String(id), String.num(lo), String.num(hi)])
-			else:
-				out.append("«economia.indicadores.%s» lleva «inicial» o «media», números desde %s." % [String(id), String.num(lo)])
+			out.append("«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s." % [String(id), String.num(lo), String.num(hi)])
+
+
+static func techo(d: Dictionary) -> float:
+	## Máximo de un indicador para un escenario: su «max» de data/leyes.json o, si no lo trae (crecimiento, listas de espera), un techo de
+	## seguridad que sale de sus propios datos: la media más su distancia al mínimo dividida por la reversión semanal (lo que el motor
+	## tarda en desandar; con reversión nula, la media más esa distancia). Sin literales (CLAUDE.md §3) y sin reglas.json (es seguridad:
+	## no cambia lo que se reproduce). Hoy: crecimiento 202 y listas de espera 212.400; un 1e300 no entra.
+	if d.has("max"):
+		return float(d["max"])
+	var media := float(d.get("media", d["min"]))
+	var dist := absf(media - float(d["min"]))
+	var r := float(d.get("reversion", 0.0))
+	return media + (dist / r if r > 0.0 else dist)
 
 
 static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:

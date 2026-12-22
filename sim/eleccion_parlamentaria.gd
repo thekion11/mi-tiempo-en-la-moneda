@@ -56,6 +56,7 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 	var heredado := roundi(float(escanos_afiliacion) * float(cfg["senado_heredado_fraccion"]) * float(no_renovados) / float(maxi(1, total_senadores)))
 	if prev_reg.is_empty() and bool(previo.get("fijo", false)):  # bancada fija de un escenario (InicioEscenario): no trae regiones; la mitad que
 		heredado = roundi(float(previo.get("senadores", 0)) * float(no_renovados) / float(maxi(1, total_senadores)))  # no se vota conserva su parte
+	heredado = clampi(heredado, 0, no_renovados)  # nunca más que la mitad que no se vota (una bancada mayor que el Senado de la época)
 	var por_region := {}
 	var dip := 0
 	var sen := 0
