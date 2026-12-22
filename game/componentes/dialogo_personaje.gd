@@ -126,8 +126,7 @@ func _armar() -> void:
 	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_lista)
 	_saltar = Tema.boton_secundario("Saltar", Tema.CREMA, Tema.TACTIL)
-	_saltar.name = "Saltar"
-	_saltar.custom_minimum_size = Vector2(104, Tema.TACTIL)
+	_saltar.name = "Saltar"; _saltar.custom_minimum_size = Vector2(104, Tema.TACTIL)
 	_saltar.pressed.connect(saltar)
 	add_child(_saltar)
 	_burbuja.resized.connect(_colocar)
@@ -402,7 +401,6 @@ func _colocar() -> void:
 	_cola.queue_redraw()
 	var arriba := Tema.margen_superior(12.0)
 	_saltar.size = _saltar.custom_minimum_size
-	_saltar.position = Vector2(w - m - _saltar.size.x, arriba)
 	if _scroll.visible:
 		var tope := arriba + Tema.TACTIL + 12.0
 		var fin := _burbuja.position.y - 12.0
@@ -413,6 +411,8 @@ func _colocar() -> void:
 		var alto := minf(contenido, minf(max_vis, maxf(fin - tope, Tema.TACTIL + 20.0)))
 		_scroll.position = Vector2(bx, fin - alto)
 		_scroll.size = Vector2(bw, alto)
+	var sobre := (_scroll.position.y if _scroll.visible else _burbuja.position.y) - _saltar.size.y - 8.0  # F4: sobre la burbuja, no tapa el contador
+	_saltar.position = Vector2(bx + bw - _saltar.size.x, maxf(arriba, sobre))
 
 
 func _dibujar_cola() -> void:

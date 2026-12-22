@@ -74,7 +74,7 @@ func _correr() -> void:
 		var l2: float = Tema.OCEANO.srgb_to_linear().get_luminance()
 		_check((l1 + 0.05) / (l2 + 0.05) >= 4.5, "daltonismo: contraste suficiente sobre el océano (%s)" % c)
 	Ajustes.daltonico = previo
-	_check(Tema.bien() == Tema.SUBE and Tema.mal() == Tema.BAJA, "sin daltonismo se mantiene la paleta congelada")
+	_check(Tema.bien() == Tema.SUBE and Tema.mal() == Tema.BAJA_TEXTO, "sin daltonismo se mantiene la paleta congelada (coral aclarado para texto, F21)")
 	var main: Node = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
