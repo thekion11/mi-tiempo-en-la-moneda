@@ -2,8 +2,9 @@
 """Cartas propias de un escenario (sim/escenario_cartas_propias.gd › EscenarioCartasPropias; docs/ESCENARIOS.md › «Cartas propias» y
 docs/EPOCAS.md › «Cartas y eventos de la época»): campo «cartas», una lista de cartas en un subconjunto estricto del formato de las cartas
 del juego. Mismas reglas que GDScript: seguridad con los datos del juego (ids con «esc_c_» que no chocan, categoría y costo del juego, ley
-de leyes.tipos_ley, efectos con un indicador de las cartas del juego y no más fuertes que la carta más fuerte del catálogo, `alcance` y
-`campana` solo en la aprobación, semanas del diferido y probabilidad del riesgo dentro de las del catálogo) y política de reglas.json
+de leyes.tipos_ley, efectos con un indicador de las cartas del juego y no más fuertes que la carta más fuerte del catálogo del mismo costo,
+indicador y alcance, `alcance` y `campana` solo en la aprobación, la campaña acotada por costo y alcance, semanas del diferido y
+probabilidad del riesgo dentro de las del catálogo) y política de reglas.json
 (max_cartas, largos, max_efectos_carta, patron_id_carta). Las cartas propias de uso libre cuentan para el piso del mazo: `pozos` las da a
 validar_escenarios_cartas.quitar, que llama a `errores` (así tools/validar_escenarios.py no crece). `juego` es catalogo_juego().
 """
@@ -27,16 +28,25 @@ def _entero(v) -> bool:
     return _num(v) and float(v) == int(v)
 
 
+def clave(costo: int, ind: str, alcance: str) -> str:
+    """= EscenarioCartasPropias.clave: costo, indicador («» para la campaña) y alcance («» si el efecto no lo trae)."""
+    return f"{costo}|{ind}|{alcance}"
+
+
 def cotas(juego: dict) -> dict:
-    """= EscenarioCartasPropias.cotas: ids, categorías, mayor |delta| por indicador (efectos, riesgo y diferido), mayor valor en campaña,
-    semanas del diferido más largo y probabilidad del riesgo más alta del catálogo del juego."""
+    """= EscenarioCartasPropias.cotas: ids, categorías, mayor |delta| por costo, indicador y alcance (efectos, riesgo y diferido), mayor
+    valor en campaña por costo y alcance (sin alcance, el mayor |delta| de la aprobación sin alcance de ese costo), semanas del diferido
+    más largo y probabilidad del riesgo más alta del catálogo del juego."""
     cartas = juego["cartas"]
     if _COTAS.get("n") == len(cartas) and _COTAS.get("lista") is cartas:
         return _COTAS["c"]
-    c = {"ids": set(), "categorias": set(), "delta": {}, "campana": 0.0, "semanas": 0, "prob": 0.0}
+    c = {"ids": set(), "categorias": set(), "delta": {}, "campana": {}, "semanas": 0, "prob": 0.0}
+    costos = set()
     for carta in cartas:
         c["ids"].add(carta["id"])
         c["categorias"].add(carta["categoria"])
+        costo = int(carta["costo_pa"])
+        costos.add(costo)
         listas = [carta["efectos"]] + [carta[s]["efectos"] for s in ("riesgo", "diferido") if isinstance(carta.get(s), dict)]
         if isinstance(carta.get("diferido"), dict):
             c["semanas"] = max(c["semanas"], int(carta["diferido"]["semanas"]))
@@ -44,22 +54,31 @@ def cotas(juego: dict) -> dict:
             c["prob"] = max(c["prob"], float(carta["riesgo"]["prob"]))
         for efs in listas:
             for ef in efs:
-                c["delta"][ef["ind"]] = max(c["delta"].get(ef["ind"], 0.0), abs(float(ef["delta"])))
+                alc = ef.get("alcance", "")
+                k = clave(costo, ef["ind"], alc)
+                c["delta"][k] = max(c["delta"].get(k, 0.0), abs(float(ef["delta"])))
                 if "campana" in ef:
-                    c["campana"] = max(c["campana"], abs(float(ef["campana"])))
+                    kc = clave(costo, "", alc)
+                    c["campana"][kc] = max(c["campana"].get(kc, 0.0), abs(float(ef["campana"])))
+    for costo in costos:
+        c["campana"].setdefault(clave(costo, "", ""), c["delta"].get(clave(costo, "aprobacion", ""), 0.0))
     _COTAS.update(n=len(cartas), lista=cartas, c=c)
     return c
 
 
-def _efectos(efs: list, quien: str, reglas: dict, cc: dict, err: list) -> None:
+def _efectos(efs: list, quien: str, reglas: dict, cc: dict, costo: int, err: list) -> None:
     if len(efs) > reglas["max_efectos_carta"]:
         err.append(f"carta «{quien}»: más de {reglas['max_efectos_carta']} efectos en una lista")
     for ef in efs:
-        ok = isinstance(ef, dict) and isinstance(ef.get("ind"), str) and ef["ind"] in cc["delta"] and _num(ef.get("delta")) and set(ef) <= CLAVES_EFECTO \
-            and abs(float(ef["delta"])) <= cc["delta"][ef["ind"]]
+        ok = isinstance(ef, dict) and isinstance(ef.get("ind"), str) and _num(ef.get("delta")) and set(ef) <= CLAVES_EFECTO \
+            and ("alcance" not in ef or isinstance(ef["alcance"], str))
+        alc = ef.get("alcance", "") if ok else ""
+        if ok:
+            k = clave(costo, ef["ind"], alc)
+            ok = k in cc["delta"] and abs(float(ef["delta"])) <= cc["delta"][k]
         if ok and ("alcance" in ef or "campana" in ef):
             cp = ef.get("campana", 0.0)
-            ok = ef["ind"] == "aprobacion" and ("alcance" not in ef or ef["alcance"] in ALCANCES) and _num(cp) and abs(float(cp)) <= cc["campana"]
+            ok = ef["ind"] == "aprobacion" and ("alcance" not in ef or alc in ALCANCES) and _num(cp) and abs(float(cp)) <= cc["campana"].get(clave(costo, "", alc), 0.0)
         if not ok:
             err.append(f"carta «{quien}»: cada efecto va como {{ind, delta}} con un indicador de las cartas del juego y un delta no mayor que el de la "
                        "carta más fuerte (alcance y campana solo en la aprobación)")
@@ -87,10 +106,11 @@ def _carta(c, quien: str, reglas: dict, leyes: dict, cc: dict, vistos: set, text
         m = texto(c.get(campo), reglas[tope], reglas, oblig)
         if m:
             err.append(f"carta «{quien}»: «{campo}» {m}")
+    costo = int(c["costo_pa"]) if _entero(c.get("costo_pa")) else -1  # costo inválido: ninguna cota (ya hay un error)
     if not isinstance(c.get("efectos"), list) or not c["efectos"]:
         err.append(f"carta «{quien}»: «efectos» debe ser una lista con al menos un efecto")
     else:
-        _efectos(c["efectos"], quien, reglas, cc, err)
+        _efectos(c["efectos"], quien, reglas, cc, costo, err)
     if "requisitos" in c:
         q = c["requisitos"]
         tipos = {t["id"] for t in leyes["tipos_ley"]}
@@ -105,14 +125,14 @@ def _carta(c, quien: str, reglas: dict, leyes: dict, cc: dict, vistos: set, text
             m = texto(d.get("texto"), reglas["max_texto_carta"], reglas, False)
             if m:
                 err.append(f"carta «{quien}»: «diferido.texto» {m}")
-            _efectos(d["efectos"], quien, reglas, cc, err)
+            _efectos(d["efectos"], quien, reglas, cc, costo, err)
     if "riesgo" in c:
         r = c["riesgo"]
         if not isinstance(r, dict) or set(r) != {"prob", "efectos"} or not _num(r["prob"]) or not 0 < float(r["prob"]) <= cc["prob"] \
                 or not isinstance(r["efectos"], list) or not r["efectos"]:
             err.append(f"carta «{quien}»: «riesgo» va como {{prob, efectos}}, con una probabilidad mayor que 0 y hasta {cc['prob']}")
         else:
-            _efectos(r["efectos"], quien, reglas, cc, err)
+            _efectos(r["efectos"], quien, reglas, cc, costo, err)
 
 
 def errores(e: dict, reglas: dict, leyes: dict, juego: dict, texto, err: list) -> bool:
@@ -151,11 +171,12 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
     cc = cotas(juego)
     bien = carta_ejemplo()
     un_id = juego["cartas"][0]["id"]
-    mas = max(cc["delta"].values()) + 1
+    mas = max(cc["campana"].values()) + 1
+    cota = lambda costo, ind, alc="": cc["delta"][clave(costo, ind, alc)]  # noqa: E731
     malos_carta = [{"id": "carta_sin_prefijo"}, {"id": "esc_c_"}, {"id": un_id}, {"id": "esc_c_Mayus"}, {"categoria": "magia"}, {"categoria": 3},
                    {"costo_pa": 0}, {"costo_pa": leyes["mano"]["costo_max"] + 1}, {"costo_pa": 1.5}, {"titulo": ""}, {"titulo": "x" * 61},
                    {"titulo": "<b>x</b>"}, {"sabor": 3}, {"fuente": "ver http://x"}, {"efectos": []}, {"efectos": "x"},
-                   {"efectos": [{"ind": "suerte", "delta": 1}]}, {"efectos": [{"ind": "capital", "delta": cc["delta"]["capital"] + 1}]},
+                   {"efectos": [{"ind": "suerte", "delta": 1}]}, {"efectos": [{"ind": "capital", "delta": cota(1, "capital") + 0.5}]},
                    {"efectos": [{"ind": "capital", "delta": float("nan")}]}, {"efectos": [{"ind": "capital", "delta": 1, "alcance": "nacional"}]},
                    {"efectos": [{"ind": "aprobacion", "delta": 1, "alcance": "comunal"}]}, {"efectos": [{"ind": "aprobacion", "delta": 1, "campana": mas}]},
                    {"efectos": [{"ind": "capital", "delta": 1, "region": "maule"}]}, {"efectos": [{"ind": "capital", "delta": 1}] * 7},
@@ -163,7 +184,14 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
                    {"requisitos": {"ley": None}}, {"diferido": {"semanas": 0, "efectos": [{"ind": "capital", "delta": 1}]}},
                    {"diferido": {"semanas": cc["semanas"] + 1, "efectos": [{"ind": "capital", "delta": 1}]}}, {"diferido": {"semanas": 4, "efectos": []}},
                    {"riesgo": {"prob": 0, "efectos": [{"ind": "capital", "delta": -1}]}}, {"riesgo": {"prob": cc["prob"] + 0.1, "efectos": [{"ind": "capital", "delta": -1}]}},
-                   {"riesgo": {"prob": 0.3}}, {"obra": {"x": 1}}, {"disponibilidad": {"anio_desde": 1}}, {"abre_propuesta_comite": "prop_x"}]
+                   {"riesgo": {"prob": 0.3}}, {"obra": {"x": 1}}, {"disponibilidad": {"anio_desde": 1}}, {"abre_propuesta_comite": "prop_x"},
+                   # revisión de PR #262: la cota es la del mismo costo y alcance (antes, la mayor del indicador en todo el catálogo)
+                   {"efectos": [{"ind": "aprobacion", "delta": cota(3, "aprobacion", "regional"), "alcance": "nacional", "campana": 1}]},
+                   {"efectos": [{"ind": "aprobacion", "delta": cota(1, "aprobacion", "nacional") + 0.5, "alcance": "nacional", "campana": 1}]},
+                   {"efectos": [{"ind": "aprobacion", "delta": cota(1, "aprobacion", "regional") + 0.5, "alcance": "regional", "campana": 1}]},
+                   {"costo_pa": 1, "diferido": {"semanas": 4, "efectos": [{"ind": "aprobacion", "delta": cota(1, "aprobacion", "nacional") + 0.5, "alcance": "nacional"}]}},
+                   {"efectos": [{"ind": "aprobacion", "delta": 1, "alcance": "regional", "campana": cc["campana"][clave(1, "", "regional")] + 0.5}]},
+                   {"efectos": [{"ind": "capital", "delta": cota(3, "capital")}]}]
     malos_raiz = [{"cartas": "x"}, {"cartas": [3]}, {"cartas": [bien, bien]}, {"cartas": [dict(bien, id=f"esc_c_{i}") for i in range(61)]}]
     buenos = [{"cartas": [bien]}, {"cartas": [dict(bien, requisitos={"ley": "ley_simple", "quorum": "ley_simple"})]},
               {"cartas": [dict(bien, diferido={"semanas": 4, "texto": "Llega.", "efectos": [{"ind": "cohesion", "delta": 1}]},

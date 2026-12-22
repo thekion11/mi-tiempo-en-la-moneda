@@ -452,7 +452,8 @@
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae cartas propias.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
-- `static cotas(datos: Dictionary) -> Dictionary` — Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| de cada indicador (en efectos, riesgo y diferido), el mayor
+- `static cotas(datos: Dictionary) -> Dictionary` — Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| por costo, indicador y alcance (en efectos, riesgo y diferido;
+- `static clave(costo: int, ind: String, alcance: String) -> String` — Clave de `cotas`: costo, indicador («» para la campaña) y alcance («» si el efecto no lo trae).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `cartas` (ver la cabecera) y, después, los del mazo (EscenarioCartas.errores), con las cartas propias válidas contando
 - `static cartas(e: Dictionary) -> Array` — Cartas propias del escenario en el formato completo del catálogo (supone el escenario ya validado), en su orden. Se reutiliza la
 - `static pozos(e: Dictionary, leyes: Dictionary) -> Array` — Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier

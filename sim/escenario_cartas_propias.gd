@@ -8,9 +8,11 @@ extends RefCounted
 ##   «institución: título», sin enlaces). Nada de obras, propuestas del Comité, metas ni disponibilidad: son cartas de uso libre o leyes.
 ## - Seguridad (sin reglas.json; con los datos del juego, que están en la huella): ids únicos con prefijo que no chocan con una carta del
 ##   juego; categoría de una carta del juego; costo entre mano.costo_min y mano.costo_max; ley de leyes.tipos_ley (y quórum = ley); cada
-##   efecto con un indicador que usan las cartas del juego y un delta no mayor que el mayor de ese indicador en el catálogo (`cotas`:
-##   efectos, riesgo y diferido); `alcance` y `campana` solo en la aprobación; semanas del diferido y probabilidad del riesgo dentro de
-##   las del catálogo. Así una carta de escenario nunca pide más que la carta más fuerte del juego (sin números nuevos en sim/).
+##   efecto con un indicador que usan las cartas del juego y un delta no mayor que el mayor del catálogo para el mismo costo, indicador y
+##   alcance (`cotas`: efectos, riesgo y diferido; revisión de PR #262: antes la cota era la del indicador sin mirar costo ni alcance, y
+##   una aprobación nacional de costo 1 aceptaba el mayor valor regional de costo 3); `alcance` y `campana` solo en la aprobación, con la
+##   campaña acotada por costo y alcance; semanas del diferido y probabilidad del riesgo dentro de las del catálogo. Así una carta de
+##   escenario nunca pide más que la carta más fuerte del juego de su mismo costo y alcance (sin números nuevos en sim/).
 ## - Política (reglas.json): cuántas cartas (max_cartas), largo de título, textos y fuente, cuántos efectos, patrón del id.
 ## - Se aplican en Escenario.aplicar: EscenarioCartas.armar las agrega al final de la copia de la lista de cartas y arma sus índices.
 ##   Cuentan para el piso del mazo (EscenarioCartas.errores recibe sus pozos): una carta propia de uso libre llena la mano como una del juego.
@@ -38,15 +40,20 @@ static func forma_valida(e: Dictionary) -> bool:
 
 
 static func cotas(datos: Dictionary) -> Dictionary:
-	## Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| de cada indicador (en efectos, riesgo y diferido), el mayor
-	## valor en campaña, las semanas del diferido más largo y la probabilidad del riesgo más alta. Se calcula una vez por lista de cartas.
+	## Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| por costo, indicador y alcance (en efectos, riesgo y diferido;
+	## clave `clave(costo, ind, alcance)`, alcance "" si no lo trae), el mayor valor en campaña por costo y alcance (`clave(costo, "", alcance)`;
+	## sin alcance, el mayor |delta| de la aprobación sin alcance de ese costo), las semanas del diferido más largo y la probabilidad del
+	## riesgo más alta. Se calcula una vez por lista de cartas.
 	var cartas: Array = datos.get("cartas", [])
 	if _cotas.size() == 3 and is_same(_cotas[0], cartas) and int(_cotas[1]) == cartas.size():
 		return _cotas[2]
-	var c := {"ids": {}, "categorias": {}, "delta": {}, "campana": 0.0, "semanas": 0, "prob": 0.0}
+	var c := {"ids": {}, "categorias": {}, "delta": {}, "campana": {}, "semanas": 0, "prob": 0.0}
+	var costos := {}
 	for carta in cartas:
 		c["ids"][String(carta["id"])] = true
 		c["categorias"][String(carta["categoria"])] = true
+		var costo := int(carta["costo_pa"])
+		costos[costo] = true
 		var listas: Array = [carta["efectos"]]
 		for s in SECCIONES:
 			if carta.get(s) is Dictionary:
@@ -57,12 +64,23 @@ static func cotas(datos: Dictionary) -> Dictionary:
 			c["prob"] = maxf(float(c["prob"]), float(carta["riesgo"]["prob"]))
 		for efs in listas:
 			for ef in efs:
-				var ind := String(ef["ind"])
-				c["delta"][ind] = maxf(float(c["delta"].get(ind, 0.0)), absf(float(ef["delta"])))
+				var alc := String(ef.get("alcance", ""))
+				var k := clave(costo, String(ef["ind"]), alc)
+				c["delta"][k] = maxf(float(c["delta"].get(k, 0.0)), absf(float(ef["delta"])))
 				if ef.has("campana"):
-					c["campana"] = maxf(float(c["campana"]), absf(float(ef["campana"])))
+					var kc := clave(costo, "", alc)
+					c["campana"][kc] = maxf(float(c["campana"].get(kc, 0.0)), absf(float(ef["campana"])))
+	for costo in costos:
+		var sin := clave(costo, "", "")
+		if not (c["campana"] as Dictionary).has(sin):
+			c["campana"][sin] = float(c["delta"].get(clave(costo, APROBACION, ""), 0.0))
 	_cotas = [cartas, cartas.size(), c]
 	return c
+
+
+static func clave(costo: int, ind: String, alcance: String) -> String:
+	## Clave de `cotas`: costo, indicador («» para la campaña) y alcance («» si el efecto no lo trae).
+	return "%d|%s|%s" % [costo, ind, alcance]
 
 
 static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
@@ -113,10 +131,11 @@ static func _errores_carta(c: Variant, quien: String, datos: Dictionary, r: Dict
 		var m := Escenario._texto_ok(d.get(par[0]), int(r.get(par[1], 0)), par[2], r, politica)
 		if m != "":
 			out.append("Carta «%s»: «%s» %s." % [quien, String(par[0]), m])
+	var costo := int(d["costo_pa"]) if Escenario._entero(d.get("costo_pa")) else -1  # costo inválido: ninguna cota (ya hay un error)
 	if not (d.get("efectos") is Array) or (d["efectos"] as Array).is_empty():
 		out.append("Carta «%s»: «efectos» debe ser una lista con al menos un efecto." % quien)
 	else:
-		_errores_efectos(d["efectos"], quien, r, out, politica, cc)
+		_errores_efectos(d["efectos"], quien, r, out, politica, cc, costo)
 	if d.has("requisitos"):
 		var q: Variant = d["requisitos"]
 		var tipos := {}
@@ -135,7 +154,7 @@ static func _errores_carta(c: Variant, quien: String, datos: Dictionary, r: Dict
 			var m := Escenario._texto_ok(df.get("texto"), int(r.get("max_texto_carta", 0)), false, r, politica)
 			if m != "":
 				out.append("Carta «%s»: «%s» %s." % [quien, "diferido.texto", m])
-			_errores_efectos(df["efectos"], quien, r, out, politica, cc)
+			_errores_efectos(df["efectos"], quien, r, out, politica, cc, costo)
 	if d.has("riesgo"):
 		var rg: Variant = d["riesgo"]
 		if not (rg is Dictionary) or (rg as Dictionary).size() != 2 or not ((rg.get("prob") is int) or (rg.get("prob") is float)) \
@@ -143,24 +162,27 @@ static func _errores_carta(c: Variant, quien: String, datos: Dictionary, r: Dict
 				or not (rg.get("efectos") is Array) or (rg["efectos"] as Array).is_empty():
 			out.append("Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s." % [quien, String.num(float(cc["prob"]))])
 		else:
-			_errores_efectos(rg["efectos"], quien, r, out, politica, cc)
+			_errores_efectos(rg["efectos"], quien, r, out, politica, cc, costo)
 
 
-static func _errores_efectos(efs: Array, quien: String, r: Dictionary, out: Array[String], politica: bool, cc: Dictionary) -> void:
-	## Cada efecto: {ind, delta} (y en la aprobación, `alcance` y `campana`) con un indicador de las cartas del juego y un delta finito no
-	## mayor que el mayor de ese indicador en el catálogo.
+static func _errores_efectos(efs: Array, quien: String, r: Dictionary, out: Array[String], politica: bool, cc: Dictionary, costo: int) -> void:
+	## Cada efecto: {ind, delta} (y en la aprobación, `alcance` y `campana`) con un delta finito no mayor que el mayor del catálogo para el
+	## mismo costo, indicador y alcance, y una campaña no mayor que la mayor del catálogo para ese costo y alcance.
 	if politica and efs.size() > int(r.get("max_efectos_carta", 0)):
 		out.append("Carta «%s»: más de %d efectos en una lista." % [quien, int(r.get("max_efectos_carta", 0))])
 	var lim: Dictionary = cc["delta"]
 	for ef in efs:
-		var ok: bool = ef is Dictionary and ef.get("ind") is String and lim.has(String(ef["ind"])) and ((ef.get("delta") is int) or (ef.get("delta") is float)) \
-				and not (ef as Dictionary).keys().any(func(k: Variant) -> bool: return not (String(k) in CLAVES_EFECTO))
+		var ok: bool = ef is Dictionary and ef.get("ind") is String and ((ef.get("delta") is int) or (ef.get("delta") is float)) \
+				and not (ef as Dictionary).keys().any(func(k: Variant) -> bool: return not (String(k) in CLAVES_EFECTO)) \
+				and (not ef.has("alcance") or ef.get("alcance") is String)
+		var alc := String(ef.get("alcance", "")) if ok else ""
+		var k := clave(costo, String(ef["ind"]), alc) if ok else ""
 		if ok:
-			ok = is_finite(float(ef["delta"])) and absf(float(ef["delta"])) <= float(lim[String(ef["ind"])])
+			ok = lim.has(k) and is_finite(float(ef["delta"])) and absf(float(ef["delta"])) <= float(lim[k])
 		if ok and (ef.has("alcance") or ef.has("campana")):
 			var cp: Variant = ef.get("campana", 0.0)
-			ok = String(ef["ind"]) == APROBACION and (not ef.has("alcance") or Escenario._s(ef["alcance"]) in ALCANCES) \
-					and ((cp is int) or (cp is float)) and is_finite(float(cp)) and absf(float(cp)) <= float(cc["campana"])
+			ok = String(ef["ind"]) == APROBACION and (not ef.has("alcance") or alc in ALCANCES) \
+					and ((cp is int) or (cp is float)) and is_finite(float(cp)) and absf(float(cp)) <= float((cc["campana"] as Dictionary).get(clave(costo, "", alc), 0.0))
 		if not ok:
 			out.append("Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación)." % quien)
 			return

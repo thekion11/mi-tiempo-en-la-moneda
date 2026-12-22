@@ -52,6 +52,10 @@ func _con(c: Dictionary, cambios: Dictionary) -> Dictionary:
 	return x
 
 
+func _cota(cc: Dictionary, costo: int, ind: String, alcance: String) -> float:
+	return float(cc["delta"][EscenarioCartasPropias.clave(costo, ind, alcance)])
+
+
 func _formato(datos: Dictionary) -> void:
 	## (1) Formato: buena, malas (política y seguridad), Partida.crear y Python.
 	var base: Dictionary = Datos.leer_json("res://data/escenarios/chile_2025.json")
@@ -66,7 +70,14 @@ func _formato(datos: Dictionary) -> void:
 		[{"categoria": "magia"}, "categoría desconocida", true], [{"costo_pa": 0}, "«costo_pa» va de", true], [{"costo_pa": 1.5}, "«costo_pa» va de", true],
 		[{"titulo": ""}, "«titulo» no puede quedar vacío", false], [{"titulo": 3}, "«titulo» debe ser texto", true], [{"fuente": "ver http://x"}, "no puede llevar", false],
 		[{"efectos": []}, "«efectos» debe ser una lista", true], [{"efectos": [{"ind": "suerte", "delta": 1}]}, "cada efecto va como", true],
-		[{"efectos": [{"ind": "capital", "delta": float(cc["delta"]["capital"]) + 1.0}]}, "cada efecto va como", true],
+		[{"efectos": [{"ind": "capital", "delta": _cota(cc, 1, "capital", "") + 0.5}]}, "cada efecto va como", true],
+		# revisión de PR #262: cota por costo y alcance (antes una aprobación nacional de costo 1 aceptaba el mayor valor regional de costo 3)
+		[{"efectos": [{"ind": "aprobacion", "delta": _cota(cc, 3, "aprobacion", "regional"), "alcance": "nacional", "campana": 1}]}, "cada efecto va como", true],
+		[{"efectos": [{"ind": "aprobacion", "delta": _cota(cc, 1, "aprobacion", "nacional") + 0.5, "alcance": "nacional", "campana": 1}]}, "cada efecto va como", true],
+		[{"efectos": [{"ind": "aprobacion", "delta": _cota(cc, 1, "aprobacion", "regional") + 0.5, "alcance": "regional", "campana": 1}]}, "cada efecto va como", true],
+		[{"efectos": [{"ind": "aprobacion", "delta": 1, "alcance": "regional", "campana": float(cc["campana"][EscenarioCartasPropias.clave(1, "", "regional")]) + 0.5}]}, "cada efecto va como", true],
+		[{"efectos": [{"ind": "capital", "delta": _cota(cc, 3, "capital", "")}]}, "cada efecto va como", true],
+		[{"diferido": {"semanas": 4, "efectos": [{"ind": "aprobacion", "delta": _cota(cc, 1, "aprobacion", "nacional") + 0.5, "alcance": "nacional"}]}}, "cada efecto va como", true],
 		[{"efectos": [{"ind": "capital", "delta": NAN}]}, "cada efecto va como", true], [{"efectos": [{"ind": "capital", "delta": 1, "alcance": "nacional"}]}, "cada efecto va como", true],
 		[{"efectos": [{"ind": "aprobacion", "delta": 1, "alcance": "comunal"}]}, "cada efecto va como", true],
 		[{"efectos": [{"ind": "capital", "delta": 1, "region": "maule"}]}, "cada efecto va como", true],
@@ -82,6 +93,9 @@ func _formato(datos: Dictionary) -> void:
 		_check(errs.any(func(t: String) -> bool: return t.contains(String(caso[1]))), "error esperado «%s» con %s (hay %s)" % [caso[1], str(caso[0]).left(60), str(errs.slice(0, 2))])
 		if bool(caso[2]):
 			_check(not Escenario.errores(e, datos, false).is_empty(), "la seguridad también rechaza %s" % str(caso[0]).left(60))
+	var fuerte := base.duplicate(true)
+	fuerte["cartas"] = [_con(c, {"costo_pa": 3, "efectos": [{"ind": "aprobacion", "delta": _cota(cc, 3, "aprobacion", "nacional"), "alcance": "nacional", "campana": 1}]})]
+	_check(Escenario.errores(fuerte, datos).is_empty(), "la aprobación nacional más fuerte de costo 3 pasa en una carta de costo 3: %s" % str(Escenario.errores(fuerte, datos)))
 	var raiz := [[{"cartas": "x"}, "«cartas» debe ser una lista"], [{"cartas": [c, c]}, "el id debe empezar"]]
 	var muchas: Array = []
 	for i in range(int(Escenario.reglas(datos)["max_cartas"]) + 1):
