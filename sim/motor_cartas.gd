@@ -26,7 +26,7 @@ func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 		if mi["categoria_afin"] == carta["categoria"]:
 			costo -= int(mi["reduccion_costo_pa"])
 	var mano: Dictionary = _m.catalogo_leyes["mano"]
-	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"]))  # DISENO_V2 §4: cada carta cuesta de 1 a 3 movimientos
+	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"])) + _m.mod.giras.recargo_carta(carta)  # DISENO_V2 §4: de 1 a 3 movimientos (más de gira, r13)
 
 
 func descartar_mano() -> void:

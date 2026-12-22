@@ -11993,3 +11993,219 @@ msgstr "BITTER"
 
 msgid "VS"
 msgstr "VS"
+
+msgid "De gira · %d sem"
+msgstr "On tour · %d wk"
+
+msgid " Mientras estés fuera tienes un movimiento interno menos por semana y las cartas que van al Congreso cuestan más."
+msgstr " While you are away you have one internal move less per week and cards that go to Congress cost more."
+
+msgid "%s dijo esta semana: «%s»"
+msgstr "%s said this week: «%s»"
+
+msgid " Tus errores lo hacen crecer; tus aciertos lo achican."
+msgstr " Your mistakes make him grow; your successes shrink him."
+
+msgid " Cada semana fuera sube el apoyo en las regiones y deja pendientes en Santiago."
+msgstr " Each week away raises support in the regions and leaves pending work in Santiago."
+
+msgid "Su fuerza, qué lo movió y lo que dijo."
+msgstr "His strength, what moved it and what he said."
+
+msgid "Ver su ficha y la prensa"
+msgstr "See his profile and the press"
+
+msgid "Planear una gira"
+msgstr "Plan a tour"
+
+msgid "Ver la gira"
+msgstr "See the tour"
+
+msgid "Regiones, semanas fuera y lo que cuesta en Santiago."
+msgstr "Regions, weeks away and what it costs in Santiago."
+
+msgid "Tu rival: %s"
+msgstr "Your rival: %s"
+
+msgid "Fuerza %d de 100 · %s."
+msgstr "Strength %d of 100 · %s."
+
+msgid "Giras regionales"
+msgstr "Regional tours"
+
+msgid "Planear una gira aquí"
+msgstr "Plan a tour here"
+
+msgid "GIRA REGIONAL"
+msgstr "REGIONAL TOUR"
+
+msgid "Visitar regiones sube el apoyo local, pero cada semana fuera de Santiago se nota en La Moneda."
+msgstr "Visiting the regions raises local support, but every week away from Santiago is felt at La Moneda."
+
+msgid "Regiones (hasta %d): %d elegidas"
+msgstr "Regions (up to %d): %d chosen"
+
+msgid "Semanas fuera de Santiago"
+msgstr "Weeks away from Santiago"
+
+msgid "Partir de gira"
+msgstr "Set off on tour"
+
+msgid "Partiste de gira por %s."
+msgstr "You set off on tour through %s."
+
+msgid "Lo que ganas en %s"
+msgstr "What you gain in %s"
+
+msgid "Aprobación %s en cada región (rinde menos si recorres varias)"
+msgstr "Approval %s in each region (less if you visit several)"
+
+msgid "Relación %s con su gobernador y algo menos con sus alcaldes"
+msgstr "Relationship %s with its governor and somewhat less with its mayors"
+
+msgid "Lo que cuesta en Santiago"
+msgstr "What it costs in Santiago"
+
+msgid "%s menos (uno por semana)"
+msgstr "%s fewer (one per week)"
+
+msgid "Las cartas que van al Congreso cuestan %s más mientras estés fuera"
+msgstr "Cards that go to Congress cost %s more while you are away"
+
+msgid "Pendientes acumulados: al volver, capital %s y cohesión %s"
+msgstr "Pending work piles up: when you return, capital %s and cohesion %s"
+
+msgid "%s aprovecha tu ausencia para ganar terreno"
+msgstr "%s uses your absence to gain ground"
+
+msgid "Estás de gira"
+msgstr "You are on tour"
+
+msgid "Pendientes acumulados en Santiago: %s. Al volver se pagan en capital y cohesión."
+msgstr "Pending work piled up in Santiago: %s. When you return it is paid in capital and cohesion."
+
+msgid "Mientras estés fuera tienes un movimiento interno menos por semana y las cartas que van al Congreso cuestan más."
+msgstr "While you are away you have one internal move less per week and cards that go to Congress cost more."
+
+msgid "Volver a Santiago"
+msgstr "Return to Santiago"
+
+msgid "Volviste a Santiago: capital %s y cohesión %s por los pendientes."
+msgstr "You returned to Santiago: capital %s and cohesion %s for the pending work."
+
+msgid "De gira por %s: semana %d de %d. Vuelves en %s."
+msgstr "On tour through %s: week %d of %d. You return in %s."
+
+msgid "Acabas de volver: podrás partir de nuevo en %s."
+msgstr "You just returned: you can set off again in %s."
+
+msgid "Puedes salir de gira: elige hasta 3 regiones y de 1 a 3 semanas."
+msgstr "You can go on tour: choose up to 3 regions and 1 to 3 weeks."
+
+msgid "Las giras regionales se hacen durante el gobierno, desde su tercera semana."
+msgstr "Regional tours happen during government, from its third week."
+
+msgid "Ya estás de gira: vuelve a Santiago antes de planear otra."
+msgstr "You are already on tour: return to Santiago before planning another."
+
+msgid "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas."
+msgstr "You just returned from a tour: pending work in Santiago keeps you for a few weeks."
+
+msgid "Elige de 1 a 3 regiones distintas (no la Metropolitana) y de 1 a 3 semanas."
+msgstr "Choose 1 to 3 different regions (not the Metropolitan Region) and 1 to 3 weeks."
+
+msgid "No estás de gira: ya estás en Santiago."
+msgstr "You are not on tour: you are already in Santiago."
+
+msgid "debate perdido"
+msgstr "debate lost"
+
+msgid "ruptura de la coalición"
+msgstr "coalition breakup"
+
+msgid "semana de gira"
+msgstr "week on tour"
+
+msgid "TU RIVAL"
+msgstr "YOUR RIVAL"
+
+msgid "crisis bien manejada"
+msgstr "crisis well handled"
+
+msgid "ley aprobada"
+msgstr "law passed"
+
+msgid "obra inaugurada"
+msgstr "project opened"
+
+msgid "promesas atrasadas"
+msgstr "overdue promises"
+
+msgid "Fuerza %d de 100 · %s"
+msgstr "Strength %d of 100 · %s"
+
+msgid "debate ganado"
+msgstr "debate won"
+
+msgid "promesa cumplida"
+msgstr "promise kept"
+
+msgid "%s en 4 semanas"
+msgstr "%s in 4 weeks"
+
+msgid "%s · semana %d"
+msgstr "%s · week %d"
+
+msgid "Qué lo movió"
+msgstr "What moved him"
+
+msgid "Tus errores lo hacen crecer y tus aciertos lo achican: escándalos, leyes rechazadas y crisis mal manejadas lo fortalecen; leyes aprobadas, obras y promesas cumplidas lo debilitan."
+msgstr "Your mistakes make him grow and your successes shrink him: scandals, rejected laws and badly handled crises strengthen him; passed laws, projects and kept promises weaken him."
+
+msgid "Personaje ficticio; cifras ilustrativas."
+msgstr "Fictional character; illustrative figures."
+
+msgid "fijada"
+msgstr "pinned"
+
+msgid "Tu rival"
+msgstr "Your rival"
+
+msgid "Amenaza"
+msgstr "Threat"
+
+msgid "Débil"
+msgstr "Weak"
+
+msgid "En pie"
+msgstr "Standing"
+
+msgid "Fuerte"
+msgstr "Strong"
+
+msgid "choque en el gabinete"
+msgstr "cabinet clash"
+
+msgid "crisis mal manejada"
+msgstr "crisis badly handled"
+
+msgid "escándalo"
+msgstr "scandal"
+
+msgid "ley rechazada"
+msgstr "law rejected"
+
+msgid "te restaría %s puntos de voto"
+msgstr "it would cost you %s points of the vote"
+
+msgid "te sumaría %s puntos de voto"
+msgstr "it would add %s points to your vote"
+
+msgid "Es tu rival en esta elección presidencial: hoy %s."
+msgstr "He is your rival in this presidential election: today %s."
+
+msgid "Será tu rival en la próxima elección presidencial: con esta fuerza %s."
+msgstr "He will be your rival in the next presidential election: at this strength %s."
+
+msgid "renuncia"
+msgstr "resignation"

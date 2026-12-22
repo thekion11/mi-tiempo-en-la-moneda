@@ -63,6 +63,8 @@ static func crear(motor: MotorTurno) -> Control:
 	## Pestaña «Prensa»: portada, titulares de los demás medios, columna, influencia y ediciones anteriores.
 	var col := FilasUI.col(10)
 	col.name = "PanelPrensa"
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza y su declaración, arriba de la portada
+		col.add_child(TarjetaRival.crear(motor))
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
 		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))

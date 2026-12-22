@@ -298,6 +298,7 @@ func resolver_eleccion() -> Dictionary:
 	var sin_prom := float(camp["penal_sin_promesas"]) if _m.estado.promesas_campana.size() < int(camp["min_promesas"]) else 0.0  # U3: sin compromisos pierdes votos
 	var opo: Dictionary = _m.catalogo_leyes["oposicion"]
 	var efecto_rival := float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - _m.estado.ind("rival")) if _m.estado.ciclo > 1 else 0.0  # un rival débil te ayuda
+	efecto_rival += _m.mod.nemesis.efecto_eleccion()  # el rival con nombre que dejó tu gobierno (r13): fuerte te resta, débil te suma
 	var lim: Dictionary = _m.catalogo_leyes["limites_indicadores"]
 	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival  # choque nacional (una sola tirada) − penalización + rival: igual en todas las regiones
 	var pisos: Dictionary = _m.piso.pisos()  # voto duro (D-BW): ninguna región vota por debajo de su piso ideológico

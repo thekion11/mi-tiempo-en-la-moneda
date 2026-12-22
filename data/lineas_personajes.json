@@ -1259,5 +1259,126 @@
    "titulo": "Salen {a} y {b} del gabinete",
    "descripcion": "Cortaste la pelea de raíz. Asumen los mejores candidatos disponibles en {cargo_a} y {cargo_b}."
   }
+ },
+ "nemesis": {
+  "nota": "Rival de oposición con nombre (sim/rival_nemesis.gd; dueño, 16-dic-2026: «un líder que reacciona a tus decisiones y crece si te equivocas»). Declaraciones a la prensa y publicaciones en el muro, por hecho. Placeholders: {ref} (ley, obra, crisis o persona), {n} (promesas). Personaje ficticio.",
+  "usuario": "@GEcheverriaL",
+  "medio": "Declaración a la prensa",
+  "prensa": {
+   "escandalo": [
+    "Otro escándalo en el gobierno. Esto ya no es mala suerte: es una forma de gobernar.",
+    "Pedimos explicaciones hoy, no en tres semanas. El país no puede esperar a que el gobierno se ponga de acuerdo consigo mismo."
+   ],
+   "ley_rechazada": [
+    "El Congreso le dijo que no a «{ref}». Les advertimos que el proyecto venía mal hecho.",
+    "La derrota de «{ref}» no es de la oposición: es de un gobierno que no sabe sumar votos."
+   ],
+   "crisis_mal": [
+    "La gente vio cómo el gobierno llegó tarde a «{ref}». Eso no se olvida.",
+    "En «{ref}» faltó conducción. Nosotros habríamos estado en terreno desde la primera hora."
+   ],
+   "choque": [
+    "Ni sus propios ministros se ponen de acuerdo. ¿Cómo quieren que les crea el país?",
+    "Un gabinete que se pelea en público es un gabinete que dejó de gobernar."
+   ],
+   "renuncia": [
+    "La salida de {ref} confirma lo que dijimos: este equipo no da el ancho.",
+    "Una renuncia más. El gobierno se está quedando sin gente y sin rumbo."
+   ],
+   "ruptura": [
+    "La coalición de gobierno se desarma. Nosotros ofrecemos un proyecto que sí se mantiene unido.",
+    "Hasta sus socios los abandonan. Eso dice todo."
+   ],
+   "gira": [
+    "El Presidente anda de gira mientras en Santiago los problemas se acumulan.",
+    "Mucha foto en regiones, pero los pendientes siguen en el escritorio de La Moneda."
+   ],
+   "debate_perdido": [
+    "Anoche quedó claro quién tiene un plan para Chile.",
+    "El gobierno no tuvo respuestas en el debate. Nosotros sí."
+   ],
+   "promesas_atrasadas": [
+    "Un año más y {n} promesas siguen en el papel. La gente lleva la cuenta, y nosotros también.",
+    "Van {n} compromisos sin cumplir. El gobierno prometió mucho y entregó poco."
+   ],
+   "ley_aprobada": [
+    "Aprobamos «{ref}» porque mejoramos el proyecto. El mérito es del Congreso.",
+    "Bien por «{ref}». Llegó tarde, pero llegó."
+   ],
+   "obra": [
+    "Celebramos «{ref}». Era un proyecto que venía de antes y que la región esperaba hace años.",
+    "La inauguración de «{ref}» es una buena noticia. Ahora falta todo lo demás."
+   ],
+   "crisis_bien": [
+    "Reconozco que en «{ref}» el gobierno respondió a tiempo. Así se hace.",
+    "En «{ref}» hubo conducción. No siempre es así, pero esta vez sí."
+   ],
+   "promesa_cumplida": [
+    "Por fin cumplen una promesa. Veremos si es la primera de muchas o la última.",
+    "Una promesa cumplida. Que no se acostumbren a los aplausos."
+   ],
+   "debate_ganado": [
+    "No fue nuestra mejor noche. Volveremos con más fuerza.",
+    "El gobierno ganó un debate, no la discusión. Seguimos."
+   ]
+  },
+  "muro": {
+   "escandalo": [
+    "Otro escándalo y el gobierno mira para el lado. Chile merece algo mejor.",
+    "¿Cuántos escándalos más necesita La Moneda para pedir disculpas?"
+   ],
+   "ley_rechazada": [
+    "«{ref}» se cayó en el Congreso. Proyectos improvisados, resultados improvisados.",
+    "El gobierno perdió «{ref}». Les tendimos la mano y no la tomaron."
+   ],
+   "crisis_mal": [
+    "En «{ref}» el gobierno llegó tarde. Nosotros estuvimos con la gente.",
+    "La emergencia de «{ref}» mostró un gobierno sin conducción."
+   ],
+   "choque": [
+    "Ministros peleando en televisión. Así no se gobierna.",
+    "El gabinete está más ocupado peleando que trabajando."
+   ],
+   "renuncia": [
+    "Se va {ref}. Un gabinete que se desarma semana a semana.",
+    "Otra renuncia en el gobierno. ¿Quién sigue?"
+   ],
+   "ruptura": [
+    "La coalición de gobierno se quebró. Nosotros sí sabemos sumar.",
+    "Ni sus aliados les creen ya."
+   ],
+   "gira": [
+    "Mucha gira y poca gestión. Los problemas están en Santiago, Presidente.",
+    "Mientras recorre regiones, en La Moneda se apilan los pendientes."
+   ],
+   "debate_perdido": [
+    "Gracias a todos los que vieron el debate. Ganó un proyecto con ideas.",
+    "Anoche Chile vio la diferencia."
+   ],
+   "promesas_atrasadas": [
+    "Un año de gobierno y {n} promesas sin cumplir. Llevamos la cuenta.",
+    "{n} promesas pendientes. ¿Para cuándo?"
+   ],
+   "ley_aprobada": [
+    "Aprobada «{ref}», con los cambios que propusimos. Oposición que construye.",
+    "«{ref}» es ley gracias a los votos de la oposición."
+   ],
+   "obra": [
+    "Se inauguró «{ref}». Bien por la región, que la esperó demasiado.",
+    "Llegó «{ref}». Ahora, que no se olviden de las demás regiones."
+   ],
+   "crisis_bien": [
+    "Esta vez el gobierno respondió bien. Lo reconocemos.",
+    "Buena respuesta en «{ref}». Así debería ser siempre."
+   ],
+   "promesa_cumplida": [
+    "Una promesa cumplida. Faltan todas las demás.",
+    "Bien por cumplir una. Seguimos fiscalizando."
+   ],
+   "debate_ganado": [
+    "No fue nuestra noche. Seguimos trabajando.",
+    "Perdimos un debate, no las convicciones."
+   ]
+  }
  }
 }
