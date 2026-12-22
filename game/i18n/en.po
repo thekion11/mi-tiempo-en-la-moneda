@@ -11525,8 +11525,8 @@ msgstr "This week, before the election weeks, is just for your party: build the 
 msgid "Ese cargo no existe en tu organigrama: créalo primero en la semana del partido."
 msgstr "That post isn't in your org chart: create it first during party week."
 
-msgid "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo."
-msgstr "That post can't report to that boss: it would end up reporting to itself."
+msgid "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo. Elige otra jefatura."
+msgstr "That post can't report to that boss: it would end up reporting to itself. Choose another boss."
 
 msgid "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo."
 msgstr "Other posts report to that one: move them to another boss before removing it."

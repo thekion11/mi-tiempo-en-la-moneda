@@ -241,7 +241,7 @@ const TEXTOS := {
 	"cargo_ocupado": "Ese cargo ya está ocupado: elige otro cargo para esa figura.",
 	"cargo_no_creado": "Ese cargo no existe en tu organigrama: créalo primero en la semana del partido.",
 	"cargo_con_dependientes": "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo.",
-	"organigrama_ciclo": "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo.",
+	"organigrama_ciclo": "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo. Elige otra jefatura.",
 	"capital_rostro": "No te alcanza el capital político para un rostro nacional: elige una figura local o un dirigente.",
 	"sin_lista": "Esa región no tiene lista inscrita: inscribe candidaturas antes de elegir el cabeza de lista.",
 	"rostros_agotados": "Ya usaste todos los rostros nacionales del partido: elige una figura local o un dirigente.",
