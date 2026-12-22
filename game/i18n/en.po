@@ -578,8 +578,8 @@ msgid "Ninguna carta coincide con «%s»."
 msgstr "No card matches “%s”."
 
 #: game/componentes/buscador_cartas.gd:86
-msgid "%s · cuesta %d"
-msgstr "%s · costs %d"
+msgid "%s · cuesta %d mov."
+msgstr "%s · costs %d moves"
 
 #: game/componentes/buscador_cartas.gd:93
 msgid "Hay %d cartas más: escribe algo más preciso."
@@ -934,8 +934,8 @@ msgid "Carta %s. Cuesta %s.%s"
 msgstr "Card %s. Costs %s.%s"
 
 #: game/componentes/carta_ui.gd:57
-msgid "%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa"
-msgstr "%s · costs %d\nRight-click (hold): see the full sheet"
+msgid "%s · cuesta %d mov.\nClic derecho (mantenido): ver la ficha completa"
+msgstr "%s · costs %d moves\nRight-click (hold): see the full sheet"
 
 #: game/componentes/cerrar_fuera.gd:11
 msgid "Toca fuera otra vez para cerrar sin decidir."
@@ -8318,8 +8318,8 @@ msgid "Modificar trazado"
 msgstr "Edit route"
 
 #: game/pantallas/panel_comite.gd:265
-msgid "Aprobar · cuesta %d"
-msgstr "Approve · costs %d"
+msgid "Aprobar · cuesta %d mov."
+msgstr "Approve · costs %d moves"
 
 #: game/pantallas/panel_comite.gd:292
 msgid "Nombrar la línea y sus estaciones (opcional)"
@@ -8794,8 +8794,8 @@ msgid "En trámite hasta el día %d"
 msgstr "In progress until day %d"
 
 #: game/pantallas/panel_sectra.gd:125
-msgid "Impulsar a %s · cuesta %d"
-msgstr "Push to %s · costs %d"
+msgid "Impulsar a %s · cuesta %d mov."
+msgstr "Push to %s · costs %d moves"
 
 #: game/pantallas/panel_sectra.gd:13
 msgid "Proyectos reales publicados por SECTRA (sectra.gob.cl). Impulsa uno por etapa; en ejecución se vuelve obra."
