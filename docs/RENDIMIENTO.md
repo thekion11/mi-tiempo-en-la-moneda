@@ -272,3 +272,34 @@ Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equi
 - Crisis de gabinete (~40) y jefes de instituciones (~45) no se portaron: la mitad de su costo es ponerse al día con el índice del registro
   (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
   sin un bucle que leer en C++.
+
+## Interfaz (22-dic-2026, rama `wt/optimiza`): sitio para más animaciones
+
+Solo presentación (`game/`); `sim/` y `data/` no cambian, así que el tiempo por semana es el mismo. Mínimos de 3 rondas alternadas
+(antes y después), `tests/medir_interfaz.gd`, 4 núcleos compartidos: las diferencias de menos de ~10 % son ruido.
+
+| Medición | Antes | Después |
+|---|---|---|
+| Armar «Congreso» y pintar 2 cuadros | 88,2 ms | 65,6 ms (−26 %) |
+| Armar «Gabinete» | 37,9 ms | 27,5 ms (−27 %) |
+| Gabinete › Coalición | 42,5 ms | 24,1 ms (−43 %) |
+| Gabinete › Internos | 41,5 ms | 24,2 ms (−42 %) |
+| Gabinete › Equipo | 26,2 ms | 15,8 ms (−40 %) |
+| Gabinete › Remover / Nombramientos / Cambio | 36,4 / 25,5 / 29,1 ms | 27,3 / 19,2 / 23,6 ms |
+| Comité | 10,5 ms | 8,5 ms (−19 %) |
+| Nación, telón, refrescar el día, elegir carta o región, pantalla del día | — | sin diferencia clara |
+| Mapa con las 16 regiones latiendo: CPU de render por cuadro (mediana de 5 rondas) | 3,4 ms | 2,5 ms |
+| Ídem: GDScript por repintado de la capa viva | ~54 µs | ~16 µs |
+| 800 retratos nuevos (tandas de 100) | ~125 ms por tanda | ~70 ms por tanda |
+
+- **Etiquetas con ajuste de línea** (`Tema.etiqueta`): nacían de ancho 0 y Godot las partía letra por letra antes de recibir su ancho real.
+  Nacen con un ancho provisional que el contenedor reemplaza. Quien mide su alto al entrar (burbujas de `DialogoPersonaje` y
+  `AvisoPersonaje`, `RanuraTecnologia`, la franja de Nación) lo quita con `offset_right = 0.0`: sin eso la burbuja cambiaba 12 px.
+- **Regiones que laten** (`TrazoTendencia`): una malla por color; el latido mueve grosor (sombreador) y opacidad. Las llamadas de dibujo no bajan.
+- **Retratos** (`PersonajePixel`): una textura por cara y gesto, compartida; el vaivén ya no la recalcula.
+
+Comprobado: 42.733 controles con la misma posición, tamaño y número de líneas (4 altos y letras, vertical y horizontal) y capturas con reloj
+fijo iguales, salvo ±1 nivel de color en los contornos que laten y 1 px en «Cerrar» de los créditos (la hoja ahora entra ya con su alto).
+
+**Descartado por no rendir:** ancho provisional en botones, compartir cajas de estilo en botones, guardar en memoria las preferencias del
+tutorial (~0,4 ms por panel) y separar las anclas del mapa (~0,02 ms por repintado).
