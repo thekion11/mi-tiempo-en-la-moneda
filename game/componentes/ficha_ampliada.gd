@@ -111,7 +111,7 @@ func _ready() -> void:
 	v.add_child(Tema.etiqueta("Suelta para cerrar", 11, Tema.GRIS_CLARO))
 	_ajustar_alto.call_deferred(marco, hoja)
 	if Movimiento.activo():
-		marco.scale = Vector2.ONE * 0.6
+		marco.scale = Vector2.ONE * (0.6 if Movimiento.intenso() else 1.0)  # «Reducir movimiento»: solo el fundido
 		marco.modulate.a = 0.0
 		velo.modulate.a = 0.0
 		var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
