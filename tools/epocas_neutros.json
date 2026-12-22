@@ -33,6 +33,22 @@
   },
   "largo_id": 31,
   "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego y los hechos del gobierno llegan como eventos. Cifras ilustrativas.",
+  "congreso": {
+   "nota": "Congreso de la época (sim/escenario_camaras.gd › EscenarioCamaras.de_epoca, docs/EPOCAS.md): sin Congreso que funcione se gobierna por decreto («sin_congreso»). Por tipo de régimen: la Colonia (Cabildos y Real Audiencia, sin legislativo electo), la Independencia (juntas, directorios y la restauración colonial; el Primer Congreso de 1811 duró meses y los senados de O'Higgins fueron designados) y el régimen militar de 1973 a 1990 (la Junta de Gobierno legislaba por decreto ley). Por gobierno, los de 1924-1932 con el Congreso disuelto: la Junta de septiembre de 1924, la de enero de 1925 y Alessandri en 1925 (Congreso disuelto el 11-sep-1924 hasta la elección de noviembre de 1925; decretos leyes) y la República Socialista, Dávila y Blanche en 1932 (disuelto el 6-jun-1932 hasta la elección del 30-oct-1932). Con Congreso, las cámaras son las del régimen de la época (escanos_total_senado y escanos_total_camara); sin esas cifras, las del juego.",
+   "sin_congreso_tipos": [
+    "colonia",
+    "junta / directorio / restauracion_colonial",
+    "regimen_militar"
+   ],
+   "sin_congreso_gobiernos": [
+    "gob_junta_altamirano_1924",
+    "gob_junta_bello_1925",
+    "gob_alessandri_1925",
+    "gob_republica_socialista_1932",
+    "gob_davila_1932",
+    "gob_blanche_1932"
+   ]
+  },
   "inicio": "gobierno",
   "eventos": {
    "etapa": "gobierno",

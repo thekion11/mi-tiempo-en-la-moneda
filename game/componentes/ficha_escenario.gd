@@ -112,6 +112,10 @@ static func _partido(pid: String, orig: Dictionary, cambiar: Dictionary, agregar
 static func _congreso(esc: Dictionary, orig: Dictionary, quitar: Array, cambiar: Dictionary, agregar: Array, gobierno: bool) -> Array[String]:
 	## Líneas del Congreso: escaños fijos (suma de los partidos del escenario) o elegido por región, y la bancada propia si empieza en el gobierno.
 	var out: Array[String] = []
+	if EscenarioCamaras.es_sin(esc):  # Congreso de la época (EscenarioCamaras): sin Congreso o con cámaras propias
+		out.append(_t("- Sin Congreso en esta época: se gobierna por decreto"))
+	elif esc.get(EscenarioCamaras.CAMPO) is Dictionary:
+		out.append(_t("- Cámaras de la época: %d senadores y %d diputados") % [int(esc[EscenarioCamaras.CAMPO]["senadores"]), int(esc[EscenarioCamaras.CAMPO]["diputados"])])
 	var fz: Variant = esc.get(EscenarioCongreso.CAMPO)
 	if fz is Dictionary and not (fz as Dictionary).is_empty():
 		out.append(_t("- Congreso: elegido por región con D'Hondt (fuerza de los partidos en %d regiones)") % (fz as Dictionary).size())

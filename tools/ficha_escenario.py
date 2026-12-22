@@ -96,6 +96,10 @@ def ficha(e: dict, coalicion: list) -> str:
             lineas.append(f"- Quitados: los {len(orig)} partidos del juego")
         else:
             lineas.append(f"- Quitados ({len(quitar)}): " + "; ".join(orig[q]["nombre"] for q in quitar))
+    if e.get("sin_congreso") is True:  # Congreso de la época (EscenarioCamaras): sin Congreso o con cámaras propias
+        lineas.append("- Sin Congreso en esta época: se gobierna por decreto")
+    elif isinstance(e.get("congreso"), dict):
+        lineas.append(f"- Cámaras de la época: {int(e['congreso']['senadores'])} senadores y {int(e['congreso']['diputados'])} diputados")
     fz = e.get("fuerza_regional")
     if fz:
         lineas.append(f"- Congreso: elegido por región con D'Hondt (fuerza de los partidos en {len(fz)} regiones)")

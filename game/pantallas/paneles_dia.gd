@@ -58,6 +58,15 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 	col.add_child(FilasUI.nota(Idioma.t("Asistencia a las votaciones: %s de presentes (supuesto ilustrativo).") % Tema.pct(float(motor.catalogo_leyes["congreso"]["asistencia_presentes"]) * 100.0)))  # #106
 
 
+static func _sin_congreso() -> PanelContainer:
+	## Estado de la pestaña Congreso en una época sin Congreso (Colonia, juntas, régimen militar): se gobierna por decreto.
+	var v := FilasUI.col(6)
+	v.name = "SinCongreso"
+	v.add_child(FilasUI.titulo(Idioma.t("Sin Congreso en esta época")))
+	v.add_child(Tema.etiqueta(Idioma.t("No hay Congreso que funcione: las leyes se dictan por decreto, sin votación ni Tribunal Constitucional, y no hay elección parlamentaria."), 12, Tema.TEXTO_SUAVE))
+	return _tarjeta(v)
+
+
 static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable()) -> Control:
 	var est := motor.estado
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
@@ -89,16 +98,20 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		dos.add_child(col)
 		dos.add_child(der)
 		raiz = dos
-	col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
-	var pres := SeccionMisLeyes.presidencias(motor)  # §FB #100: presidencias de cada cámara (nombres ficticios)
-	if pres != null:
-		col.add_child(pres)
-	_camara_bloques(motor, true, String(nombres["camara"]), col)
-	_camara_bloques(motor, false, String(nombres["senado"]), col)
-	var electo := PantallaCongresoElecto.vista(motor, true)  # §DR: resultado de la elección parlamentaria, regiones tocables
+	var decreto := motor.legal.sin_congreso()  # escenario sin Congreso (EscenarioCamaras): se gobierna por decreto
+	if decreto:
+		col.add_child(_sin_congreso())
+	else:
+		col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
+		var pres := SeccionMisLeyes.presidencias(motor)  # §FB #100: presidencias de cada cámara (nombres ficticios)
+		if pres != null:
+			col.add_child(pres)
+		_camara_bloques(motor, true, String(nombres["camara"]), col)
+		_camara_bloques(motor, false, String(nombres["senado"]), col)
+	var electo := PantallaCongresoElecto.vista(motor, true) if not decreto else null  # §DR: resultado de la elección parlamentaria, regiones tocables
 	if electo != null:
 		col.add_child(_tarjeta(electo))
-	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() else null  # bancadas y negociación de votos (15-dic-2026)
+	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() and not decreto else null  # bancadas y negociación de votos (15-dic-2026)
 	if bancadas != null:
 		col.add_child(bancadas)
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
@@ -121,7 +134,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		var v := VBoxContainer.new()
 		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
 		v.add_child(barra)
-		v.add_child(Tema.etiqueta(Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("Decreto · se promulga el día %d") % int(p["dia_votacion"]) if decreto else Idioma.t("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados") % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
 		der.add_child(_tarjeta(v))
 	var mis := SeccionMisLeyes.crear(motor)  # §FB #113 y #96: «Mis leyes» y los proyectos que cayeron, con su razón
 	if mis != null:

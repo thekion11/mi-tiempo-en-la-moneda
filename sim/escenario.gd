@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; congreso y sin_congreso: EscenarioCamaras
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -112,7 +112,7 @@ static func forma_valida(esc: Variant) -> bool:
 	if e.has(EscenarioCongreso.CAMPO) and not (e[EscenarioCongreso.CAMPO] is Dictionary):
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
-			or not EscenarioCartas.forma_valida(e):
+			or not EscenarioCartas.forma_valida(e) or not EscenarioCamaras.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -145,12 +145,13 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 		out.append("«ficcion» debe ser verdadero o falso.")
 	if not out.is_empty():
 		return out
-	_errores_partidos(e.get("partidos", {}), datos, r, out, politica)
+	_errores_partidos(e.get("partidos", {}), EscenarioCamaras.datos_con(datos, e), r, out, politica)  # escaños contra el Congreso del escenario
 	if out.is_empty():
 		_errores_finales(e, datos, r, out, politica)
 	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario y eventos del juego que quita (épocas)
 	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
 	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita o conserva (épocas) y piso del mazo
+	EscenarioCamaras.errores(e, datos, out)  # Congreso de la época: tamaño de las cámaras o sin Congreso
 	return out
 
 
@@ -268,12 +269,13 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 		sen += int(p.get("escanos_senado", 0))
 		cam += int(p.get("escanos_camara", 0))
 	out.append_array(EscenarioCongreso.errores(e, final, datos, politica))
-	var hc: Dictionary = datos["leyes"]["hemiciclo"]
+	var dt := EscenarioCamaras.datos_con(datos, e)  # sumas y bancada contra el Congreso del escenario (el de hoy sin `congreso`)
+	var hc: Dictionary = dt["leyes"]["hemiciclo"]
 	if sen > int(hc["total_senadores"]):
 		out.append("Los partidos suman %d senadores y el Senado tiene %d." % [sen, int(hc["total_senadores"])])
 	if cam > int(hc["total_diputados"]):
 		out.append("Los partidos suman %d diputados y la Cámara tiene %d." % [cam, int(hc["total_diputados"])])
-	InicioEscenario.errores(e, datos, final, out)  # inicio en el gobierno, bancada propia y gabinete sugerido (Fase 4)
+	InicioEscenario.errores(e, dt, final, out)  # inicio en el gobierno, bancada propia y gabinete sugerido (Fase 4)
 	EscenarioModos.errores(e, final, r, out, politica)  # modos de época: jugar como, rival real e historia siguiente
 	var mins: Variant = e.get("ministros", {})
 	if not (mins is Dictionary):
@@ -358,7 +360,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		_poner(q, c)
 		final.append(q)
 	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)
-		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO])
+		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO], e)
 	return final
 
 
@@ -382,6 +384,7 @@ static func aplicar(datos: Dictionary, esc: Variant) -> Dictionary:
 	if EscenarioCalendario.hay(e):
 		d["leyes"] = EscenarioCalendario.leyes(datos["leyes"], e)  # fechas de la época sobre una copia de las leyes
 	d["leyes"] = EscenarioModos.leyes(d["leyes"], e, d["coalicion"])  # el rival real del escenario como rival de la campaña (sin rival, las mismas leyes)
+	d["leyes"] = EscenarioCamaras.leyes(d["leyes"], e)  # Congreso de la época (tamaño o sin Congreso) sobre una copia de las leyes
 	var quitados := {}
 	for q in (e.get("partidos", {}) as Dictionary).get("quitar", []):
 		quitados[String(q)] = true

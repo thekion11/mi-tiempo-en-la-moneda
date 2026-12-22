@@ -1,6 +1,6 @@
 extends SceneTree
 ## Motor de épocas, primer bloque (§FD Fase 6, docs/EPOCAS.md): los 79 gobiernos de data/epocas/ dan escenarios válidos del formato de
-## docs/ESCENARIOS.md (con nombres históricos y con nombres genéricos), los escaños suman el Congreso del juego, el resultado es
+## docs/ESCENARIOS.md (con nombres históricos y con nombres genéricos), los escaños suman el Congreso del juego (o el de la época), el resultado es
 ## determinista, ningún texto generado nombra a una persona no utilizable (viva o fallecida hace menos de 5 años) y una partida con el
 ## gobierno de 1990 se juega varias semanas y su guardado se reproduce igual. data/epocas/ no entra en la huella de los datos.
 
@@ -113,7 +113,9 @@ func _todos(datos: Dictionary, vetados: Array) -> void:
 				for a in esc["partidos"]["agregar"]:
 					sen += int(a["escanos_senado"])
 					cam += int(a["escanos_camara"])
-				_check(sen == total_sen and cam == total_cam, "%s: los escaños suman %d/%d (dan %d/%d)" % [gid, total_sen, total_cam, sen, cam])
+				var tp := EscenarioCamaras.totales_partidos(datos, esc)  # el Congreso de la época (tests/test_epocas_congreso.gd); sin él, 44/149
+				_check(sen == int(tp["senado"]) and cam == int(tp["camara"]), "%s: los escaños suman %d/%d (dan %d/%d)" % [gid, int(tp["senado"]), int(tp["camara"]), sen, cam])
+				_check(esc.has("congreso") or (sen == total_sen and cam == total_cam), "%s: sin cámaras propias suman las del juego" % gid)
 				_check((esc["partidos"]["quitar"] as Array).size() == (datos["coalicion"] as Array).size(), "%s: quita los partidos del juego" % gid)
 				var textos: Array = []
 				_textos(esc, textos)
