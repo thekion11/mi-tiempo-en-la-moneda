@@ -292,7 +292,7 @@ static func lineas_legado(motor: MotorTurno) -> Array[String]:
 	if int(r["gobiernos"]) == 0:
 		return []
 	var ultimo: Dictionary = r["filas"][int(r["gobiernos"]) - 1]
-	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
+	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [Idioma.t(String(ultimo["nombre"])), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), Idioma.t(String(r["nivel"]))]]
 	var b := float(r["bono"])
 	if not is_zero_approx(b):
 		res.append(Idioma.t("Tu próxima campaña parte con %s%s de aprobación por tu legado.") % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])

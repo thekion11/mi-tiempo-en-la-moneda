@@ -62,7 +62,7 @@ static func debe_bienvenida() -> bool:
 ## Las dos líneas de la bienvenida: saludo y meta en una frase.
 static func lineas_bienvenida() -> Array:
 	var nombre := String(Elenco.de("asistente")["nombre"])
-	return [Elenco.linea("asistente", BIENVENIDA_SALUDO % nombre), Elenco.linea("asistente", BIENVENIDA_META)]
+	return [Elenco.linea("asistente", Idioma.t(BIENVENIDA_SALUDO) % nombre), Elenco.linea("asistente", Idioma.t(BIENVENIDA_META))]  # R1: se traduce antes de poner el nombre
 
 
 ## Abre la bienvenida sobre `capa` (el menú) si toca, y la marca como vista. `al_empezar` va en la opción «Empezar una partida».

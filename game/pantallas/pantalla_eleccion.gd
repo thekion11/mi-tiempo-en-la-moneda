@@ -16,7 +16,11 @@ static func nota_umbral(umbral: float) -> String:
 	var margen := umbral - MAYORIA_ABSOLUTA
 	if absf(margen) < 0.05:
 		return Idioma.t("Regla real: mayoría absoluta, más del 50 % (Art. 26 CPR).")
-	return Idioma.t("Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego %s %s %s por dificultad.") % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
+	var cifra := Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1)
+	var uno := is_equal_approx(absf(margen), 1.0)  # R1: una frase entera por caso (antes «the game suma 1 punto by difficulty»)
+	if margen > 0.0:
+		return Idioma.t("Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s punto por dificultad." if uno else "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s puntos por dificultad.") % cifra
+	return Idioma.t("Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s punto por dificultad." if uno else "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s puntos por dificultad.") % cifra
 
 
 static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
@@ -106,7 +110,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var leyenda := Idioma.t("Marca dorada: umbral de victoria (%.0f %%). %s") % [umbral, nota_umbral(umbral)]
 	if ronda == 1:
 		leyenda += Idioma.t(" Marca clara: piso para la segunda vuelta (%.0f %%).") % piso
-	leyenda += " " + NOTA_VOTO
+	leyenda += " " + Idioma.t(NOTA_VOTO)
 	tarjeta.add_child(Tema.etiqueta(leyenda, 11, Tema.TEXTO_SUAVE))
 	if por_region.is_empty():
 		tarjeta.add_child(Tema.etiqueta(Idioma.t("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada.") % ruido, 11, Tema.TEXTO_SUAVE))

@@ -585,6 +585,18 @@
   "ley_presupuestos.debate.demandas.2.texto": "The joint committee proposes cutting %s to make the numbers add up.",
   "ley_presupuestos.debate.demandas.0.titular": "Minister leans on Finance for more money for %s",
   "ley_presupuestos.debate.demandas.1.titular": "Opposition names its price: more cash for %s",
-  "ley_presupuestos.debate.demandas.2.titular": "Joint committee trims %s while Finance weighs it up"
+  "ley_presupuestos.debate.demandas.2.titular": "Joint committee trims %s while Finance weighs it up",
+  "legado_carrera.tramos.0.nombre": "A remembered government",
+  "legado_carrera.tramos.1.nombre": "A decent government",
+  "legado_carrera.tramos.2.nombre": "A government that left no mark",
+  "legado_carrera.caido.nombre": "A fallen government",
+  "legado_carrera.niveles.0.nombre": "Statesman",
+  "legado_carrera.niveles.1.nombre": "National figure",
+  "legado_carrera.niveles.2.nombre": "Former President",
+  "legado_carrera.niveles.3.nombre": "Former head of government",
+  "personaje.estilos.conciliador.reaccion": "Loyal ministers, a somewhat more willing Congress and friendly press.",
+  "personaje.estilos.ejecutivo.reaccion": "Very loyal ministers; Congress and opposition unchanged; neutral press.",
+  "personaje.estilos.carismatico.reaccion": "Very favorable press; a slightly more willing Congress.",
+  "personaje.estilos.confrontacional.reaccion": "Less loyal ministers, Congress and opposition less willing to negotiate, harsh press."
  }
 }

@@ -47,7 +47,7 @@ static func lista(ed: PantallaEditorEscenario) -> void:
 	ed.cuerpo.add_child(Tema.etiqueta("Toca un partido para cambiarlo o quitarlo.", 11, Tema.TEXTO_SUAVE))
 	for i in cat.size():
 		var p: Dictionary = cat[i]
-		var b := Tema.boton("%s · %s\n%s" % [String(p["sigla"]), Idioma.t(String(p["nombre"])), ed.tr("%d senadores · %d diputados") % [int(p.get("escanos_senado", 0)), int(p.get("escanos_camara", 0))]], Tema.PANEL, Tema.TEXTO, 13, 60)
+		var b := Tema.boton("%s · %s\n%s" % [String(p["sigla"]), Idioma.t(String(p["nombre"])), "%s · %s" % [Tema.cuantos(int(p.get("escanos_senado", 0)), "senador", "senadores"), Tema.cuantos(int(p.get("escanos_camara", 0)), "diputado", "diputados")]], Tema.PANEL, Tema.TEXTO, 13, 60)
 		b.name = "Partido_" + String(p["id"])
 		Tema.estilo_tarjeta(b)
 		b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, color_en(ed, p, i), 3))

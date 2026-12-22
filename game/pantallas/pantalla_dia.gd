@@ -207,11 +207,11 @@ func _jugar() -> void:
 	_leer_reposicion(n_reg)
 	var msg := (tr("«%s» en marcha.") % String(vuelo["carta"].get("titulo", "")) if vuelo.has("carta") else tr("Carta jugada.")) if not r.get("previa", false) else tr("Lista de candidaturas preparada: +%s de voto en la región (etapa previa).") % Tema.dec(float(r["sube"]))
 	if r.get("promesa", false):
-		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
+		var donde := ""  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
 			if rg["id"] == _region:
-				donde = tr("en ") + Idioma.t(String(rg["nombre"]))
-		msg = tr("Promesa %s: +%s de aprobación%s") % [donde, Tema.dec(float(r["delta_aprobacion"])), tr(". Toca el mapa para dirigir la próxima") if donde == "nacional" else ""]
+				donde = String(rg["nombre"])
+		msg = AvisoTextos.promesa(donde, float(r["delta_aprobacion"]))  # R1: una frase entera por caso (antes «Promise nacional» en inglés)
 	elif r.get("escandalo", false):
 		msg = tr("Polémica ministerial: pierdes aprobación y capital.")
 	elif r.get("propuesta") != null:

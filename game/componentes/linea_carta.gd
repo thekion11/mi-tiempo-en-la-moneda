@@ -37,7 +37,7 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 
 static func _costo_txt(c: Dictionary, costo: int) -> String:
 	## «2 mov.», y si la carta gasta capital político o caja, también eso (revisión 16-dic, F3 y F14).
-	var t := Idioma.t("%d mov.") % costo
+	var t := AvisoTextos.movs(costo)
 	var cap := MotorCartas.costo_capital(c)
 	if cap > 0.0:
 		t += Idioma.t(" + %s capital") % Tema.dec(cap, 0 if is_equal_approx(cap, roundf(cap)) else 1)
