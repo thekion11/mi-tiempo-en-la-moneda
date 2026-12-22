@@ -11,7 +11,7 @@ static var abierta := ""  # id de la época cuyos gobiernos se muestran ("" = la
 
 static func llenar(pe: PantallaEscenarios, lista: VBoxContainer) -> void:
 	var ind := Epoca.indice()
-	lista.add_child(Tema.etiqueta("Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos de hoy que no calzan con la época. Las cartas y la economía siguen siendo las de hoy.", 11, Tema.CREMA))
+	lista.add_child(Tema.etiqueta("Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario, su inflación y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos ni las cartas de hoy que no calzan con la época. En las épocas antiguas el mazo es corto.", 11, Tema.CREMA))
 	if abierta == "":
 		for e in ind.get("epocas", []):
 			lista.add_child(_tarjeta_epoca(pe, e))

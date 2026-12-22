@@ -12199,8 +12199,8 @@ msgstr "%d governments"
 msgid "%s a %s · %d bandos · %d hechos de la época"
 msgstr "%s to %s · %d factions · %d events of the era"
 
-msgid "Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos de hoy que no calzan con la época. Las cartas y la economía siguen siendo las de hoy."
-msgstr "You live that government from La Moneda: its parties, its Congress, its calendar and its events, with what really happened, without today's events that do not fit the era. The cards and the economy are still today's."
+msgid "Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario, su inflación y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos ni las cartas de hoy que no calzan con la época. En las épocas antiguas el mazo es corto."
+msgstr "You live that government from La Moneda: its parties, its Congress, its calendar, its inflation and its events, with what really happened, without today's events and cards that do not fit the era. In the oldest eras the deck is short."
 
 msgid "- Eventos del juego que quita: %d"
 msgstr "- Game events it removes: %d"
