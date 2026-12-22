@@ -42,6 +42,12 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 		refs["luna"].visible = true
 		refs["luna"].text = elec
 		apagado = Tema.ORO
+	var gira: Dictionary = motor.mod.giras.activa() if est.etapa == "gobierno" else {}
+	refs["luna"].set_meta("gira", not gira.is_empty())
+	if not gira.is_empty():  # de gira (r13): la píldora lo dice antes que la luna de miel, porque cambia lo que cuestan las cartas
+		refs["luna"].visible = true
+		refs["luna"].text = Idioma.t("De gira · %d sem") % (int(gira["semanas"]) - int(gira["hechas"]) + 1)
+		apagado = Tema.ORO
 	((refs["luna"] as Label).get_theme_stylebox("normal") as StyleBoxFlat).bg_color = apagado
 	var fila_luna := (refs["luna"] as Control).get_parent() as Control
 	fila_luna.custom_minimum_size.y = Tema.TACTIL if bool(refs["luna"].visible) else 0.0  # la píldora se toca: la fila mide 44 px mientras está
@@ -62,6 +68,9 @@ static func conectar_pildora(refs: Dictionary, motor: MotorTurno, avisar: Callab
 	## Tocar la píldora junto a la fecha explica lo que muestra: la luna de miel o las elecciones de mitad de mandato.
 	(refs["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			if bool((refs["luna"] as Control).get_meta("gira", false)):
+				avisar.call(PanelGira.estado_corto(motor) + Idioma.t(" Mientras estés fuera tienes un movimiento interno menos por semana y las cartas que van al Congreso cuestan más."))
+				return
 			if String(refs["luna"].text).begins_with("Elecciones"):
 				avisar.call(Idioma.t("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías."))
 				return

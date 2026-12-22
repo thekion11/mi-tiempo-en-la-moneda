@@ -54,6 +54,8 @@ var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15
 var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var giras: GirasRegionales  # giras regionales: apoyo local a cambio de semanas fuera de Santiago (16-dic-2026, r13)
+var nemesis: RivalNemesis  # rival de oposición con nombre que crece con tus errores (16-dic-2026, r13)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -109,6 +111,8 @@ func _init(p_motor: MotorTurno) -> void:
 	bancadas = Bancadas.new(p_motor)
 	tension = CoalicionTension.new(p_motor)
 	plebiscito = MotorPlebiscito.new(p_motor)
+	giras = GirasRegionales.new(p_motor)
+	nemesis = RivalNemesis.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -135,6 +139,7 @@ func amanecer_gobierno() -> void:
 	remocion.amanecer()
 	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
+	giras.amanecer()  # gira regional en curso: otra semana fuera (un movimiento interno menos) o la vuelta con los pendientes
 	choques.amanecer()  # después de la crisis (no se pelean durante un cambio) y antes de la profundidad (lee portazos y salidas)
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
@@ -143,6 +148,7 @@ func amanecer_gobierno() -> void:
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	nemesis.amanecer()  # el rival con nombre lee la semana pasada (después de la sala de crisis, los choques y la gira)
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
@@ -216,6 +222,8 @@ func reproducir(ent: Dictionary) -> void:
 		tension.reproducir(ent)
 	elif String(ent["modulo"]) == "pleb":
 		plebiscito.reproducir(ent)
+	elif String(ent["modulo"]) == GirasRegionales.MODULO:
+		giras.reproducir(ent)
 	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
 		personal.reproducir(ent)
 

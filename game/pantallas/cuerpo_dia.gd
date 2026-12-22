@@ -73,7 +73,7 @@ static func construir(d: PantallaDia) -> Control:
 			d._abrir_urbano()
 		else:  # issue #18: ficha propia de la región (aprobación, piso, obras y alcaldías); desde ella se puede ir a Nación
 			d._on_region(id)
-			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
+			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"), func(t: String) -> void: PanelGira.tras_gira(d, t))))
 	d._mapa.add_child(d._riel)
 	var accesos := _accesos(d)
 	d._mapa.add_child(accesos)
