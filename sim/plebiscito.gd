@@ -67,7 +67,7 @@ func candidatos() -> Array[Dictionary]:
 	## Medidas que hoy se pueden llevar a votación popular: [{carta_id, titulo, tipo, origen ("tramite" o "rechazada"), ok, razon, costo}].
 	var _m: MotorTurno = _ref.get_ref()
 	var res: Array[Dictionary] = []
-	if cfg().is_empty() or _m.estado.etapa != "gobierno":
+	if cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.legal.sin_congreso():  # sin Congreso (decreto ley, §FD): nada en trámite que votar
 		return res
 	var vistos := {}
 	for lista in [_m.estado.agenda, _m.estado.proyectos_ley]:
@@ -114,7 +114,7 @@ func verificar(tipo: String, carta_id: String) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	if cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno"}
-	if not cfg()["tipos"].has(tipo) or not _m._cartas_por_id.has(carta_id) or _tipo_de(_m._cartas_por_id[carta_id]) != tipo:
+	if not cfg()["tipos"].has(tipo) or not _m._cartas_por_id.has(carta_id) or _tipo_de(_m._cartas_por_id[carta_id]) != tipo or _m.legal.sin_congreso():
 		return {"ok": false, "razon": "plebiscito_invalido"}
 	if not actual().is_empty():
 		return {"ok": false, "razon": "plebiscito_en_curso"}

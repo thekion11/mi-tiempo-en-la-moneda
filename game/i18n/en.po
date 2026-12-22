@@ -11680,9 +11680,6 @@ msgstr "«economia.indicadores»: unknown indicator «%s»."
 msgid "«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s."
 msgstr "«economia.indicadores.%s» takes «inicial» or «media», numbers from %s to %s."
 
-msgid "«economia.indicadores.%s» lleva «inicial» o «media», números desde %s."
-msgstr "«economia.indicadores.%s» takes «inicial» or «media», numbers from %s up."
-
 msgid "- Indicadores económicos de la época: %d"
 msgstr "- Economic indicators of the era: %d"
 
@@ -12449,3 +12446,9 @@ msgstr "1988 plebiscite: Yes or No"
 
 msgid "Transición y democracia (1990-hoy)"
 msgstr "Transition and democracy (1990-today)"
+
+msgid "Congreso: %d diputados y %d senadores, elegidos por región"
+msgstr "Congress: %d deputies and %d senators, elected by region"
+
+msgid "En esta época no hay Congreso: no hay comisiones ni bancada; usa la mesa con el gobierno o la crítica."
+msgstr "There is no Congress in this era: no committees and no caucus; use the table with the government or criticism."

@@ -190,7 +190,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
 	_m.economia.choque_evento(String(evt["id"]))
-	if evt.has("opciones") and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
+	if evt.has("opciones") and not _m.legal.sin_congreso() and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
 	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala
 		var pz: Dictionary = evt["plazo"]
@@ -347,6 +347,8 @@ func prob_bloqueo() -> float:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Probabilidad de que tu postura prospere en el Congreso (oposición): bancada propia y aliados del Senado más la cohesión del partido.
 	var c: Dictionary = _m.catalogo_leyes["oposicion"]["congreso"]
+	if _m.legal.sin_congreso():  # época sin Congreso (§FD): no hay votación que bloquear, la postura queda en el mínimo
+		return float(c["min"])
 	var ce: Dictionary = _m.estado.extra.get("congreso", {})
 	var propios := float(ce.get("senadores", _m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))) + float(ce.get("pacto_senadores", 0)) + float(_m.estado.apoyo_coalicion["senado"])  # #190: bancada elegida si la hubo
 	var p := float(c["base"]) + float(c["peso_escanos"]) * propios / float(_m.catalogo_leyes["hemiciclo"]["total_senadores"]) + float(c["peso_cohesion"]) * (_m.estado.ind("cohesion") - 50.0)

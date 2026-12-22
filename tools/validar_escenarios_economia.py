@@ -1,6 +1,6 @@
 """Campo «economia» de un escenario (sim/escenario_economia.gd › EscenarioEconomia; docs/ESCENARIOS.md y docs/EPOCAS.md): mismas reglas que
 GDScript, para tools/validar_escenarios.py. {"indicadores": {id: {"inicial"?, "media"?}}, "informe": bool, "contexto": texto}: ids de
-data/leyes.json › economia › indicadores, números finitos dentro de su [min, max] (sin «max», sin techo), contexto de hasta
+data/leyes.json › economia › indicadores, números finitos dentro de su [min, max] (sin «max», el techo de seguridad de techo()), contexto de hasta
 max_contexto_economia caracteres con las reglas de texto del formato."""
 import math
 
@@ -10,6 +10,16 @@ CLAVES_IND = {"inicial", "media"}
 
 def _num(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def techo(d: dict) -> float:
+    """EscenarioEconomia.techo: «max» o, sin él, media + (media - min) / reversión (con reversión nula, media + esa distancia)."""
+    if "max" in d:
+        return float(d["max"])
+    media = float(d.get("media", d["min"]))
+    dist = abs(media - float(d["min"]))
+    r = float(d.get("reversion", 0.0))
+    return media + (dist / r if r > 0 else dist)
 
 
 def errores(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
@@ -40,7 +50,7 @@ def errores(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
         if i not in defs:
             err.append(f"«economia.indicadores»: indicador desconocido «{i}»")
             continue
-        lo, hi = float(defs[i]["min"]), float(defs[i].get("max", math.inf))
+        lo, hi = float(defs[i]["min"]), techo(defs[i])
         if not isinstance(x, dict) or not x or any(k not in CLAVES_IND or not _num(v) or not lo <= v <= hi for k, v in x.items()):
             err.append(f"«economia.indicadores.{i}» lleva «inicial» o «media», números de {lo} a {hi}")
 
@@ -49,16 +59,18 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
     """Casos malos y buenos del campo «economia» (como tests/test_epocas_economia.gd)."""
     leyes, reglas = args[5], args[0]
     ind = next(d for d in leyes["economia"]["indicadores"] if d["id"] == "inflacion")
-    sin_max = next(d["id"] for d in leyes["economia"]["indicadores"] if "max" not in d)
+    sm = next(d for d in leyes["economia"]["indicadores"] if "max" not in d)
+    sin_max = sm["id"]
     malos = [{"economia": []}, {"economia": {"tasa": 1}}, {"economia": {"informe": "no"}}, {"economia": {"contexto": 3}},
              {"economia": {"contexto": "x" * (reglas["max_contexto_economia"] + 1)}}, {"economia": {"contexto": "ver www.x.cl"}},
              {"economia": {"indicadores": []}}, {"economia": {"indicadores": {"suerte": {"inicial": 1}}}},
              {"economia": {"indicadores": {"inflacion": {}}}}, {"economia": {"indicadores": {"inflacion": 5}}},
              {"economia": {"indicadores": {"inflacion": {"inicial": ind["max"] + 1}}}}, {"economia": {"indicadores": {"inflacion": {"media": ind["min"] - 1}}}},
              {"economia": {"indicadores": {"inflacion": {"inicial": "5"}}}}, {"economia": {"indicadores": {"inflacion": {"inicial": True}}}},
-             {"economia": {"indicadores": {"inflacion": {"inicial": float("nan")}}}}, {"economia": {"indicadores": {"inflacion": {"tope": 5}}}}]
+             {"economia": {"indicadores": {"inflacion": {"inicial": float("nan")}}}}, {"economia": {"indicadores": {"inflacion": {"tope": 5}}}},
+             {"economia": {"indicadores": {sin_max: {"inicial": 1e300}}}}, {"economia": {"indicadores": {sin_max: {"media": techo(sm) + 1}}}}]
     buenos = [{"economia": {}}, {"economia": {"informe": False, "contexto": "Inflación de 1938: 2,22 %."}},
-              {"economia": {"indicadores": {"inflacion": {"inicial": ind["max"], "media": ind["min"]}, sin_max: {"inicial": 1e6}}}}]
+              {"economia": {"indicadores": {"inflacion": {"inicial": ind["max"], "media": ind["min"]}, sin_max: {"inicial": techo(sm)}}}}]
     fallos = []
     for c in malos:
         if not validar(dict(base, **c), *args):

@@ -376,8 +376,11 @@ func _eleccion(datos: Dictionary) -> void:
 			if HojaInicio.sugerido(esc) != "gobierno" or not Escenario.errores(HojaInicio.con_inicio(esc, "campana"), datos).is_empty():
 				_check(false, "época %s: sugiere el gobierno y la campaña valida (%s)" % [String(g["id"]), str(Escenario.errores(HojaInicio.con_inicio(esc, "campana"), datos))])
 	_check(n >= 79, "se revisaron los gobiernos de todas las épocas (%d)" % n)
-	var ep0: Dictionary = Epoca.indice()["epocas"][0]
-	var esc_ep := HojaInicio.con_inicio(Epoca.a_escenario(datos, Epoca.cargar(String(ep0["id"])), String(ep0["gobiernos"][0]["id"])), "campana")
+	var esc_ep: Dictionary = {}  # la primera época con Congreso (las épocas sin Congreso empiezan en la campaña sin etapa previa: test_epocas_revision)
+	for ep in Epoca.indice()["epocas"]:
+		var c := Epoca.a_escenario(datos, Epoca.cargar(String(ep["id"])), String(ep["gobiernos"][0]["id"]))
+		if esc_ep.is_empty() and not EscenarioCamaras.es_sin(c):
+			esc_ep = HojaInicio.con_inicio(c, "campana")
 	var me := Partida.crear(datos, 41, _partido(datos, esc_ep))
 	_check(me.estado.etapa == "previa" and me.coalicion.partidos.size() == (esc_ep["partidos"]["agregar"] as Array).size(), "una época jugada desde la campaña: etapa previa con los bandos de la época")
 	Bots.jugar_previa(me)

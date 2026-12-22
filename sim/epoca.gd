@@ -122,6 +122,10 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		fuera = ff[1]
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
+	if not con_congreso:  # sin Congreso: fuera las acusaciones y las votaciones de la oposición en el Congreso (sin repetir ni mover)
+		for id in EscenarioCamaras.eventos_con_congreso(datos):
+			if not fuera.has(id) and not (esc.get("mover_eventos", {}) as Dictionary).has(id):
+				fuera.append(id)
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
 	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera)

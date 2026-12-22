@@ -41,6 +41,21 @@ def hemiciclo(e: dict, hc: dict) -> dict:
     return dict(hc, **{total: int(e["congreso"][k]) for k, total in CLAVES})
 
 
+def partidos(total_partidos: int, total_hoy: int, total_epoca: int) -> int:
+    """EscenarioCamaras.partidos: la misma fracción de la cámara que hoy, hacia abajo."""
+    return total_partidos * total_epoca // max(1, total_hoy)
+
+
+def suma_partidos(e: dict, final: dict, coalicion_base, clave: str, hc_hoy: dict, hc: dict) -> int:
+    """Escaños de los partidos que se suman a la bancada propia (InicioEscenario._errores_bancada): con «fuerza_regional» los del juego
+    (data/coalicion.json) llevados al Congreso del escenario como EscenarioCamaras.totales_partidos; sin ella, los de los partidos finales."""
+    if not e.get("fuerza_regional"):
+        return sum(int(p.get(clave, 0)) for p in final.values())
+    total = "total_senadores" if clave == "escanos_senado" else "total_diputados"
+    suma = sum(int(p.get(clave, 0)) for p in coalicion_base)
+    return partidos(suma, hc_hoy[total], hc[total]) if hc is not hc_hoy else suma
+
+
 def autoprueba(validar, base: dict, args: tuple) -> list:
     """Casos malos (deben dar error) y buenos (no deben) de los dos campos (como tests/test_epocas_congreso.gd)."""
     hc = args[4]
@@ -50,6 +65,12 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
              {"sin_congreso": "si"}, {"sin_congreso": 1}, {"sin_congreso": True, "congreso": {"senadores": 20, "diputados": 72}},
              {"congreso": {"senadores": 1, "diputados": 1}}]  # el último: los partidos del juego no caben en cámaras de 1
     buenos = [{"sin_congreso": True}, {"sin_congreso": False}, {"congreso": {"senadores": hc["total_senadores"], "diputados": hc["total_diputados"]}}]
+    # paridad con GDScript (revisión del 22-dic-2026): con fuerza por región y un Congreso de 20/72, los partidos reparten 17/69 (44×20/50 y
+    # 149×72/155, hacia abajo), así que una bancada de 3/3 cabe; antes se sumaban los 44/149 de hoy y se rechazaba lo que el juego acepta.
+    fz = {"inicio": "gobierno", "congreso": {"senadores": 20, "diputados": 72}, "bancada_propia": {"senadores": 3, "diputados": 3},
+          "fuerza_regional": {"metropolitana": {p["id"]: 10 for p in args[1][:2]}}}
+    buenos.append(fz)
+    malos.append(dict(fz, bancada_propia={"senadores": 4, "diputados": 3}))  # 17 + 4 = 21 de 20
     fallos = []
     for c in malos:
         if not validar(dict(json.loads(json.dumps(base)), **c), *args):

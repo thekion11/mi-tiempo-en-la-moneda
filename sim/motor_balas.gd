@@ -80,7 +80,7 @@ func objetivos(def: Dictionary) -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var accion := String(def["accion"])
-	if accion != "adelantar_votacion" and accion != "saltar_congreso":
+	if (accion != "adelantar_votacion" and accion != "saltar_congreso") or _m.legal.sin_congreso():  # decreto ley (§FD): nada que adelantar
 		return res
 	var e := _m.estado
 	var vedados: Array = def.get("tipos_vedados", [])

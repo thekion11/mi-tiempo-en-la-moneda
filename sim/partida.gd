@@ -43,10 +43,11 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 		partido = partido.duplicate()
 		partido.erase("escenario")  # vacío o inseguro (§FD): no se aplica y el guardado no dice que lo trae
 		esc = null
-	if InicioEscenario.es_gobierno(esc):
+	if InicioEscenario.es_gobierno(esc) or (esc is Dictionary and EscenarioCamaras.es_sin(esc)):  # sin Congreso: no hay candidaturas parlamentarias
 		partido = InicioEscenario.sin_etapa_previa(partido)  # empieza en el gobierno (§FD, Fase 4): sin etapa previa que preparar
 	esc = EscenarioEventos.para_partido(esc, partido, datos["leyes"])  # partida corta: los hechos caben en su gobierno (el guardado lleva el original)
 	var motor := armar(datos, semilla, compartir_leyes, esc)
+	partido = GeneradorPartido.con_tope_senado(partido, int(motor.catalogo_leyes["hemiciclo"]["total_senadores"]))  # bancada ≤ Senado de la época
 	motor.aplicar_partido_inicial(partido)
 	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
