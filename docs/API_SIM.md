@@ -1669,6 +1669,12 @@
 - `volumen() -> int` — Publicaciones de la tendencia en miles (ilustrativo; varía con la semana).
 - `reacciones(n: int = 3) -> Array` — Cómo reaccionan los medios con periodista a la tendencia y a tu respuesta: [{medio, personaje, tono}] (el más crítico, el más afín y
 
+## `TextoEs` (`sim/texto_es.gd`)
+
+- `static contraer(t: String) -> String` — Contracciones del español en un texto ya armado. Idempotente.
+- `static contraer_evento(e: Dictionary) -> void` — Aplica `contraer` al título y a la descripción de un evento de la semana (solo si cambian).
+- `static recortar(t: String, n: int) -> String` — `t` en a lo más `n` letras: corta en el último espacio (nunca a mitad de palabra), sin dejar al final una preposición, un artículo
+
 ## `TextosPrensa` (`sim/textos_prensa.gd`)
 
 - `static datos() -> Dictionary` — Contenido de data/prensa.json ({} si falta).

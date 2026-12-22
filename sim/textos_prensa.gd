@@ -73,7 +73,7 @@ static func titular(t: Dictionary, estilo: String) -> String:
 		rt = "«%s»" % rt  # título de una ley o de un evento en medio de la frase: entre comillas, como en la prensa
 	s = s.replace("{ref}", rt).replace("{cifra}", cifra(float(t.get("cifra", 0.0)), r))
 	s = s.replace("{cat}", String(datos().get("categorias", _NADA).get(String(t.get("cat", "")), "")))
-	return _mayuscula(s)
+	return _mayuscula(TextoEs.contraer(s))
 
 
 static func columna(c: Dictionary) -> Dictionary:
