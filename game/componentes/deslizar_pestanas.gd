@@ -42,7 +42,7 @@ func en_zona(pos: Vector2) -> bool:
 
 func _libre() -> bool:
 	## Nada abierto encima (evento, votación, tutorial, hoja), igual que los atajos de teclado.
-	return dia.motor != null and not dia._capa.get_children().any(func(h: Node) -> bool: return h != dia._toast)
+	return dia.motor != null and not TransicionVista.abiertos(dia._capa, dia._toast)
 
 
 func _input(ev: InputEvent) -> void:
