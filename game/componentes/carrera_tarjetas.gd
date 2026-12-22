@@ -35,8 +35,11 @@ static func situacion(p: PantallaCarrera) -> Array:
 	for ti in v.st["titulos"]:
 		l.append(CarreraTextos.tr_f("Título: %s (promedio %s).", [CarreraTextos.nombre_carrera(v, String(ti["carrera"])), Tema.dec(float(ti["promedio"]), 1)]))
 	var w := String(v.st["trabajo"])
-	l.append(Idioma.t("Sin trabajo.") if w == "" else CarreraTextos.tr_f("Trabajas: %s.", [Idioma.t(String(v.trabajo(w)["nombre"]))]))
-	l.append(CarreraTextos.tr_f("Militancia: %s.", [CarreraTextos.partido(p.datos, String(v.st["partido"]))]))
+	var nivel := CarreraPrivado.nivel_nombre(v)
+	if w == "emprender":
+		nivel = CarreraHistoria3.empresa(v, int(v.st["empresa"]))
+	l.append(Idioma.t("Sin trabajo.") if w == "" else CarreraTextos.tr_f("Trabajas: %s.", [Idioma.t(String(v.trabajo(w)["nombre"])) + ("" if nivel == "" else " (%s)" % nivel.to_lower())]))
+	l.append(CarreraTextos.tr_f("Militancia: %s.", [CarreraTextos.partido(p.datos, String(v.st["partido"]), v)]) + ("" if String(v.st["partido_cargo"]) == "" else " " + CarreraTextos.tr_f("Cargo en el partido: %s.", [Idioma.t(String(v.cat["partido_interno"]["cargos"][String(v.st["partido_cargo"])]["nombre"])).to_lower()])))
 	var anios := floori(CarreraRed.anios_residencia(v))
 	l.append(CarreraTextos.tr_f("Vives en %s (distrito %d) hace %d años.", [CarreraTextos.region(p.datos, v.region()), int(CarreraListas.distrito(v)[0]), anios]))
 	var c := String(v.st["cargo"])
@@ -51,7 +54,7 @@ static func situacion(p: PantallaCarrera) -> Array:
 	grilla.columns = 3 if Disposicion.activa() else 2
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
-	for a in [["estudios", "Estudios"], ["trabajo", "Empleo"], ["partido", "Partido"], ["red", "Tu red"], ["region", "Región"], ["candidaturas", "Candidaturas"]]:
+	for a in [["estudios", "Estudios"], ["trabajo", "Empleo"], ["partido", "Partido"], ["red", "Tu red"], ["region", "Región"], ["gobierno", "Gobierno"], ["candidaturas", "Candidaturas"], ["retiro", "Retiro"]]:
 		var b := Tema.boton_secundario(Idioma.t(String(a[1])), Tema.ORO if a[0] == "candidaturas" else Tema.CREMA)
 		b.name = "Hoja_%s" % a[0]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

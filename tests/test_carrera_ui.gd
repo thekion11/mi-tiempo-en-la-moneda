@@ -141,6 +141,73 @@ func _correr() -> void:
 		await _cuadros(2)
 		_tactil_y_dentro(p._hoja, "mandato " + String(obj[0]))
 		p.cerrar_hoja()
+	# 3c) Fase 3 (§R15c): oferta del gobierno, interpelación, ministerio, ADP, partido propio, distrito, retiro y epílogo.
+	var f3 := CarreraVida.crear(main.datos["carrera_vida"], main.datos["coalicion"], 31, {"nombre": "Fase Tres", "region": "metropolitana", "origen": "medios"})
+	f3.estudiar("derecho", "universidad", "gratuidad")
+	f3.st["t"] = CarreraGobierno.inicio(f3, 1)
+	f3.st["oferta"] = {"cargo": "ministro", "cartera": "salud", "k": 1}
+	p.vida = f3
+	p._redibujar()
+	await _cuadros(2)
+	var acepta: Button = p.find_child("Oferta_aceptar", true, false)
+	_check(acepta != null and p._pie.disabled, "la oferta del gobierno aparece como tarjeta y el pie espera la respuesta")
+	_tactil_y_dentro(p, "oferta")
+	if acepta != null:
+		acepta.pressed.emit()
+		await _cuadros(2)
+	_check(String(f3.st["cargo"]) == "ministro", "aceptar la oferta te hace ministro")
+	f3.st["interpelacion"] = "salud"
+	p._redibujar()
+	await _cuadros(2)
+	var ip: Button = p.find_child("Interpelacion_datos", true, false)
+	_check(ip != null and p._pie.disabled, "la interpelación aparece y bloquea el pie")
+	_tactil_y_dentro(p, "interpelación")
+	if ip != null:
+		ip.pressed.emit()
+		await _cuadros(2)
+	_check(String(f3.st["interpelacion"]) == "" and p.find_child("Foco_agenda", true, false) != null, "tras responder, el ministro elige su foco (agenda del ministerio)")
+	_tactil_y_dentro(p, "ministro")
+	for h in ["gobierno", "retiro", "partido", "trabajo", "region", "candidaturas"]:
+		p.abrir_hoja(h)
+		await _cuadros(2)
+		_tactil_y_dentro(p._hoja, "hoja " + h)
+	p.cerrar_hoja()
+	CarreraGobierno.salir(f3, "crisis")
+	f3.st["red"] = 80.0
+	f3.st["reputacion"] = 70.0
+	f3.st["ahorros"] = 20.0
+	f3.st["t"] = int(f3.st["t"]) + 2
+	p.abrir_hoja("fundar")
+	await _cuadros(2)
+	_tactil_y_dentro(p._hoja, "fundar")
+	(p._hoja.find_child("NombrePartido", true, false) as LineEdit).text = "Movimiento Austral"
+	(p._hoja.find_child("SiglaPartido", true, false) as LineEdit).text = "mau"
+	(p._hoja.find_child("Orientacion_centro", true, false) as Button).pressed.emit()
+	await _cuadros(2)
+	_check(CarreraPartido.fundando(f3) and String(f3.st["partido_propio"]["sigla"]) == "MAU" and p.vida.focos_validos().has("firmas"), "fundar desde la hoja empieza a juntar firmas (con su foco)")
+	p.abrir_hoja("distritos", "valparaiso")
+	await _cuadros(2)
+	_tactil_y_dentro(p._hoja, "distritos")
+	var dis: Button = p._hoja.find_child("Distrito_7", true, false)
+	_check(dis != null, "al mudarte a Valparaíso eliges entre sus distritos")
+	if dis != null:
+		dis.pressed.emit()
+		await _cuadros(2)
+	_check(f3.region() == "valparaiso" and int(CarreraListas.distrito(f3)[0]) == 7, "la mudanza deja el distrito elegido")
+	p.abrir_hoja("retiro")
+	await _cuadros(2)
+	(p._hoja.find_child("Retirarme", true, false) as Button).pressed.emit()
+	await _cuadros(2)
+	_check(f3.terminada() and p._cuerpo.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "EPÍLOGO DE TU VIDA"), "al retirarte ves el epílogo de tu vida")
+	_check(Coleccion.cargar()["logros"].has("vida_ministro"), "el logro «Al gabinete» queda en la colección")
+	var gal := GaleriaFinales.crear(main.datos["leyes"], main.datos["carrera_vida"]["logros"])
+	root.add_child(gal)
+	await _cuadros(2)
+	_check(gal.find_child("Ficha_vida_ministro", true, false) != null, "la galería muestra los logros de tu vida")
+	gal.queue_free()
+	var sec := CarreraTarjetasVida.seccion_fin({"vida": CarreraEpilogo.resumen(f3)}, main.datos["carrera_vida"], "fin_mandato", false)
+	_check(sec != null and sec.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Expresidente de la República"), "al terminar el mandato presidencial, el epílogo de la vida dice «Expresidente»")
+	sec.free()
 	p.vida = vida_orig
 	p.guardar.emit()  # votar guardó la vida del bot: se vuelve a guardar la original
 	p._redibujar()

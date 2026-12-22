@@ -11,10 +11,12 @@ static func region(datos: Dictionary, id: String) -> String:
 	return id
 
 
-static func partido(datos: Dictionary, id: String) -> String:
-	## «SIGLA · Nombre» del partido ficticio, o «Independiente».
+static func partido(datos: Dictionary, id: String, v: CarreraVida = null) -> String:
+	## «SIGLA · Nombre» del partido ficticio (o de tu partido propio, con la vida), o «Independiente».
 	if id == "":
 		return Idioma.t("Independiente")
+	if id == "propio" and v != null and not (v.st["partido_propio"] as Dictionary).is_empty():
+		return "%s · %s" % [String(v.st["partido_propio"]["sigla"]), String(v.st["partido_propio"]["nombre"])]
 	for p in datos["coalicion"]:
 		if String(p["id"]) == id:
 			return "%s · %s" % [String(p["sigla"]), Idioma.t(String(p["nombre"]))]
@@ -107,7 +109,7 @@ static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> 
 		"renuncia":
 			txt = tr_f("Dejaste tu trabajo: %s.", [Idioma.t(String(v.trabajo(a).get("nombre", a)))])
 		"afiliacion":
-			txt = Idioma.t("Quedaste como independiente.") if a == "" else tr_f("Te afiliaste a %s.", [partido(datos, a)])
+			txt = Idioma.t("Quedaste como independiente.") if a == "" else tr_f("Te afiliaste a %s.", [partido(datos, a, v)])
 		"evento":
 			txt = rellenar(Idioma.t(String(v.evento(a)["opciones"][int(b)]["cronica"])), h.get("n", {}))
 		"polemica":

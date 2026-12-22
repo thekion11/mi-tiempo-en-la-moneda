@@ -699,7 +699,7 @@
    },
    "gestion": {
     "nombre": "Gestión del ministerio",
-    "texto": "Equipos, presupuesto y metas: el Presidente lo nota.",
+    "texto": "Equipos, presupuesto y metas: La Moneda lo nota.",
     "efectos": {
      "gestion": 5.0,
      "bienestar": -3.0
@@ -2632,7 +2632,7 @@
     ]
    },
    "titulo": "Una filtración desde tu equipo",
-   "texto": "Un correo interno de tu equipo aparece en la prensa y molesta al Presidente.",
+   "texto": "Un correo interno de tu equipo aparece en la prensa y molesta en La Moneda.",
    "opciones": [
     {
      "texto": "Abrir un sumario",
@@ -3792,7 +3792,7 @@
     },
     "asumir": {
      "nombre": "Reconocer errores y anunciar cambios",
-     "texto": "Seguro, pero el Presidente lo anota.",
+     "texto": "Seguro, pero La Moneda lo anota.",
      "base": 100.0,
      "por_gestion": 0.0,
      "por_reputacion": 0.0,
@@ -3841,7 +3841,7 @@
    },
    {
     "id": "segpres",
-    "nombre": "Secretaría General de la Presidencia",
+    "nombre": "la Secretaría General de la Presidencia",
     "afin": [
      "derecho",
      "constitucion",
@@ -4100,21 +4100,21 @@
     "nombre": "Pequeña empresa",
     "sueldo": 2.0,
     "crecer": 12.0,
-    "valor": 6.0,
+    "valor": 25.0,
     "riesgo": 0.1
    },
    {
     "nombre": "Mediana empresa",
     "sueldo": 3.4,
     "crecer": 30.0,
-    "valor": 18.0,
+    "valor": 80.0,
     "riesgo": 0.12
    },
    {
     "nombre": "Gran empresa",
     "sueldo": 5.5,
     "crecer": 0.0,
-    "valor": 45.0,
+    "valor": 200.0,
     "riesgo": 0.1
    }
   ],

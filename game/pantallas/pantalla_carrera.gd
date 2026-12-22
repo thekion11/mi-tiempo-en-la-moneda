@@ -22,6 +22,7 @@ var _hoja: Control
 var _nombre: LineEdit
 var _region: OptionButton
 var _toast: Toast
+var _logros_nuevos: Variant = null  # logros de la vida que el epílogo guardó por primera vez (se calcula una sola vez)
 
 
 func _ready() -> void:
@@ -104,13 +105,19 @@ func _vida() -> void:
 		_tarjeta(CarreraTarjetas.evento(self), Tema.ORO)
 	elif String(vida.st["votacion"]) != "":
 		_tarjeta(CarreraTarjetas.votacion(self), Tema.ORO)
+	elif not (vida.st["oferta"] as Dictionary).is_empty():
+		_tarjeta(CarreraTarjetasVida.oferta(self), Tema.ORO)
+	elif String(vida.st["interpelacion"]) != "":
+		_tarjeta(CarreraTarjetasVida.interpelacion(self), Tema.ORO)
 	var res: Dictionary = vida.st["resultado"]
 	if not res.is_empty() and int(res["t"]) >= int(vida.st["t"]) - 1:
 		_tarjeta(CarreraTarjetas.resultado(self, res))
 	if CarreraPolitica.en_campana(vida) and String(vida.st["pendiente"]) == "":
 		_tarjeta(CarreraTarjetas.campana(self), Tema.ORO)
 	_tarjeta(CarreraTarjetas.indicadores(self))
-	if not (vida.st["mandato"] as Dictionary).is_empty():
+	if CarreraTarjetasVida.GOBIERNO.has(String(vida.st["cargo"])):
+		_tarjeta(CarreraTarjetasVida.mandato(self))
+	elif not (vida.st["mandato"] as Dictionary).is_empty():
 		_tarjeta(CarreraTarjetas.mandato(self))
 	_tarjeta(CarreraTarjetas.situacion(self))
 	if vida.bloqueo() == "":
@@ -129,6 +136,12 @@ func _tarjeta(hijos: Array, borde: Color = Color(0, 0, 0, 0)) -> void:
 
 func _tarjeta_fin() -> void:
 	var pres := String(vida.st["fin"]) == "presidencia"
+	if not pres:  # §R15c: retiro (cuando quisiste o a los 80): epílogo de la vida y sus logros
+		var r := CarreraEpilogo.resumen(vida)
+		if _logros_nuevos == null:
+			_logros_nuevos = CarreraTarjetasVida.registrar_logros(r, datos["carrera_vida"])
+		_tarjeta(CarreraTarjetasVida.epilogo(r, datos["carrera_vida"], _logros_nuevos), Tema.ORO)
+		return
 	var t := Idioma.t("Tu candidatura presidencial está inscrita") if pres else Idioma.t("Tu carrera terminó")
 	var d := Idioma.t("Tu historia, tu partido y tu reputación te acompañan a la campaña presidencial. Si ganas, gobiernas el mandato de siempre.") if pres else Idioma.t("Te retiras de la vida pública. Tu historia queda escrita.")
 	_tarjeta([Tema.etiqueta(t, 17, Tema.ORO, true), Tema.etiqueta(d, 13, Tema.TEXTO)], Tema.ORO)
@@ -163,6 +176,12 @@ func _pintar_pie() -> void:
 			_pie.disabled = true
 		"votacion_pendiente":
 			_pie.text = Idioma.t("Vota primero el proyecto en sala")
+			_pie.disabled = true
+		"oferta_pendiente":
+			_pie.text = Idioma.t("Responde la oferta del gobierno")
+			_pie.disabled = true
+		"interpelacion_pendiente":
+			_pie.text = Idioma.t("Responde la interpelación")
 			_pie.disabled = true
 		"en_campana":
 			_pie.text = Idioma.t("Juega tu campaña")
@@ -219,7 +238,8 @@ func abrir_hoja(tipo: String, a: String = "", b: String = "") -> void:
 	var col := FilasUI.col(10)
 	mc.add_child(col)
 	var titulos := {"estudios": "Estudios", "pagos": "Financiamiento", "trabajo": "Empleo", "partido": "Partido", "candidaturas": "Candidaturas",
-		"red": "Tu red", "region": "Región", "comision": "Comisiones", "proyecto": "Proyecto regional"}
+		"red": "Tu red", "region": "Región", "comision": "Comisiones", "proyecto": "Proyecto regional", "gobierno": "Gobierno", "fundar": "Tu propio partido",
+		"retiro": "Retiro", "distritos": "Distrito"}
 	col.add_child(Tema.etiqueta(Idioma.t(String(titulos[tipo])), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	var lista := FilasUI.col(8)
 	col.add_child(FilasUI.scroll(lista))
@@ -230,15 +250,25 @@ func abrir_hoja(tipo: String, a: String = "", b: String = "") -> void:
 		"pagos":
 			filas = CarreraHojas.pagos(vida, a, b, hacer)
 		"trabajo":
-			filas = CarreraHojas.trabajos(vida, hacer)
+			filas = CarreraHojasVida.empresa(vida, hacer)
+			filas.append_array(CarreraHojas.trabajos(vida, hacer))
 		"partido":
-			filas = CarreraHojas.partidos(vida, datos, hacer)
+			filas = CarreraHojasVida.partido(vida, hacer, abrir_hoja)
+			filas.append_array(CarreraHojas.partidos(vida, datos, hacer))
 		"candidaturas":
 			filas = CarreraHojasCargo.candidaturas(vida, hacer)
 		"red":
 			filas = CarreraHojasCargo.red(vida, datos)
 		"region":
-			filas = CarreraHojasCargo.region(vida, datos, hacer)
+			filas = CarreraHojasCargo.region(vida, datos, hacer, abrir_hoja)
+		"distritos":
+			filas = CarreraHojasVida.distritos(vida, datos, a, hacer)
+		"gobierno":
+			filas = CarreraHojasVida.gobierno(vida, datos, hacer)
+		"fundar":
+			filas = CarreraHojasVida.fundar(vida, hacer)
+		"retiro":
+			filas = CarreraHojasVida.retiro(vida, datos, hacer)
 		"comision":
 			filas = CarreraHojasCargo.comisiones(vida, hacer)
 		"proyecto":

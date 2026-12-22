@@ -40,7 +40,7 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 			return CarreraTextos.tr_f("Votaste %s: %s.", [CarreraTextos.voto_txt(b).to_lower(), CarreraTextos.ley_nombre(v, a)])
 		"renuncia_cargo":
 			return CarreraTextos.tr_f("Renunciaste a tu cargo de %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
-	return k
+	return CarreraHistoria3.linea(v, k, a, b)
 
 
 static func capitulo(edad: int) -> String:
@@ -64,4 +64,5 @@ static func resumen(v: CarreraVida, datos: Dictionary) -> Array[String]:
 	var r: Dictionary = v.st["rival"]
 	if not r.is_empty():
 		l.append(CarreraTextos.tr_f("Tu rival, %s: %d duelos, ganaste %d.", [String(r["nombre"]), int(r["duelos"]), int(r["ganados"])]))
+	l.append_array(CarreraHistoria3.resumen(v))
 	return l

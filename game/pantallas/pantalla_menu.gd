@@ -84,7 +84,7 @@ func _ready() -> void:
 	fila_rp.add_child(rp)
 	var colec := Tema.boton_secundario("Colección", Tema.ORO)
 	colec.name = "Coleccion"
-	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
+	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"], datos.get("carrera_vida", {}).get("logros", []))))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
 	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana

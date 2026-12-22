@@ -80,6 +80,8 @@ static func presidencia(main: Node, res: Dictionary) -> void:
 	p.afiliacion = String(res["afiliacion"]) if String(res["afiliacion"]) != "existente" or not base.is_empty() else "independiente"
 	p.base = base
 	p.personaje = res["personaje"]
+	if not (res.get("partido_propio", {}) as Dictionary).is_empty():  # §R15c: tu propio partido de la carrera llega con su nombre y sigla
+		p.textos_previos = [String(res["partido_propio"]["nombre"]), String(res["partido_propio"]["sigla"])]
 	p.fundado.connect(func(partido: Dictionary) -> void:
 		CarreraPresidencia.aplicar_a_partido(partido, res)
 		borrar(Ajustes.ranura)

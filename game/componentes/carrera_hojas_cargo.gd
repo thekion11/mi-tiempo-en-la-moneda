@@ -33,6 +33,8 @@ static func candidaturas(v: CarreraVida, hacer: Callable) -> Array[Control]:
 			col.add_child(Tema.etiqueta(terr, 12, Tema.CREMA))
 		if not bool(c["jugable"]):
 			col.add_child(Tema.etiqueta(CarreraTextos.tr_f("Llega en la fase %d del modo carrera.", [int(c["fase"])]), 12, Tema.CREMA))
+		elif c.has("nombramiento"):  # §R15c: no se postula; lo da el gobierno de turno o un concurso (hoja «Gobierno»)
+			col.add_child(Tema.etiqueta(Idioma.t("No se postula: te nombra el gobierno de turno. Mira la hoja «Gobierno».") if String(c["nombramiento"]) == "gobierno" else Idioma.t("Se gana por concurso público: mira la hoja «Gobierno»."), 12, Tema.CREMA))
 		elif cargo == "presidente":
 			_presidente(v, col, hacer)
 		else:
@@ -125,11 +127,15 @@ static func red(v: CarreraVida, datos: Dictionary) -> Array[Control]:
 	return out
 
 
-static func region(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Array[Control]:
+static func region(v: CarreraVida, datos: Dictionary, hacer: Callable, abrir: Callable) -> Array[Control]:
 	## Cambiarse de región: costo, contactos locales, trabajo y plazo de residencia de dos años.
 	var out: Array[Control] = []
 	var r: Dictionary = v.cat["residencia"]
 	out.append(Tema.etiqueta(CarreraTextos.tr_f("Vives en %s hace %d años. Mudarte cuesta %s, conservas parte de tu red, pierdes tus contactos de barrio y tu trabajo, y debes vivir %d años en la nueva región para postular allá (salvo a senador o Presidente).", [CarreraTextos.region(datos, v.region()), floori(CarreraRed.anios_residencia(v)), CarreraTextos.plata(float(r["costo"])), int(r["anios_requisito"])]), 12, Tema.TEXTO_SUAVE))
+	if CarreraListas.distritos(v, v.region()).size() > 1:  # §R15c: cambiarte de distrito sin dejar tu región
+		var cd := CarreraHojas.fila([[Idioma.t("Cambiarte de distrito en tu región"), 14, Tema.TEXTO, true], [CarreraTextos.tr_f("Hoy: distrito %d", [int(CarreraListas.distrito(v)[0])]), 11, Tema.TEXTO_SUAVE]], String(v.st["cargo"]) == "", abrir.bind("distritos", v.region()), 56)
+		cd.name = "CambiarDistrito"
+		out.append(cd)
 	for reg in datos["regiones"]:
 		var id := String(reg["id"])
 		if id == v.region():
@@ -139,7 +145,8 @@ static func region(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Array[
 		for d in dis:
 			esc += int(d[1])
 		var l2 := CarreraTextos.tr_f("%d diputados · %d senadores", [esc, int(v.cat["senado"]["escanos"].get(id, 0))])
-		var b := CarreraHojas.fila([[CarreraTextos.region(datos, id), 14, Tema.TEXTO, true], [l2, 11, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return CarreraRed.mudarse(v, id)), 56)
+		var al_tocar: Callable = abrir.bind("distritos", id) if dis.size() > 1 else hacer.bind(func() -> Dictionary: return CarreraRed.mudarse(v, id))
+		var b := CarreraHojas.fila([[CarreraTextos.region(datos, id), 14, Tema.TEXTO, true], [l2 + (" · " + CarreraTextos.tr_f("%d distritos: eliges el tuyo", [dis.size()]) if dis.size() > 1 else ""), 11, Tema.TEXTO_SUAVE]], true, al_tocar, 56)
 		b.name = "Mudarse_%s" % id
 		out.append(b)
 	return out
