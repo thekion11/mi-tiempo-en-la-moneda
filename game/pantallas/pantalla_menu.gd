@@ -21,7 +21,10 @@ const AVISO_FICCION := "Obra de ficción satírica: los nombres parodiados no re
 func _ready() -> void:
 	## Dirección visual v4 (lienzo de Claude Design, artboard «Menú principal»): insignia, cinta tricolor,
 	## motas de ambiente, botón principal con halo y secundarios en grilla. Mismos textos y acciones que antes.
-	add_child(Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg")))  # portada nueva (vector plano); si falta, usa la de la categoría
+	var fondo := Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg"))  # portada nueva (vector plano); si falta, usa la de la categoría
+	add_child(fondo)
+	if fondo.has_node("Ilustracion"):
+		ActosFin.acercar(fondo.get_node("Ilustracion") as Control, 9.0)
 	add_child(Particulas.new())
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -37,7 +40,9 @@ func _ready() -> void:
 	add_child(col)
 	var marca := HBoxContainer.new()
 	marca.add_theme_constant_override("separation", 10)
-	marca.add_child(Barras.insignia())
+	var ins := Barras.insignia()
+	VidaIconos.insignia(ins)
+	marca.add_child(ins)
 	var sup := Tema.etiqueta_corta("SIMULADOR POLÍTICO POR TURNOS", 11, Tema.ORO, true)
 	sup.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	marca.add_child(sup)

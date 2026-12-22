@@ -4,13 +4,13 @@ extends Control
 ## y «confeti» oro, rojo y crema al ganar la elección. Solo presentación: su azar no toca la semilla de la partida.
 ## §DT-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): el confeti tiene estilos. «eleccion» (papelitos que caen), «metas»
 ## (chispas doradas que saltan desde abajo, al cumplir una meta de «Buscar metas») y «legado» (serpentinas largas que bajan lento,
-## al cumplir una meta de legado de la campaña).
+## al cumplir una meta de legado de la campaña). «ceniza»: motas grises escasas y lentas en un final malo (ActosFin).
 ## Con Ajustes › Animaciones apagado o en modo headless no se dibuja ni procesa nada.
 
 var modo: String = "motas"  # "motas" | "confeti"
 var cantidad: int = 22
 var duracion: float = 3.2  # confeti: segundos emitiendo; luego se apaga solo
-var estilo: String = "eleccion"  # confeti: "eleccion" | "metas" | "legado" | "tricolor"
+var estilo: String = "eleccion"  # confeti: "eleccion" | "metas" | "legado" | "tricolor" | "ceniza"
 ## «tricolor» (ítem 55, ganar la elección): azul, blanco y rojo de la bandera con los tonos de la paleta congelada (PANEL, CREMA,
 ## ROJO, como la banda de CambioMando); el azul lleva filo crema para verse sobre el océano y una de cada ocho piezas es la estrella.
 
@@ -40,6 +40,9 @@ func _nueva(inicial: bool) -> Dictionary:
 	if modo == "confeti" and estilo == "legado":  # serpentinas: tiras largas que bajan lento y se mecen
 		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.4, -20.0) if inicial else -40.0), "vel": Vector2(_rng.randf_range(-12.0, 12.0), _rng.randf_range(70.0, 120.0)),
 			"giro": _rng.randf_range(-1.5, 1.5), "ang": _rng.randf_range(-0.4, 0.4), "tam": Vector2(3.0, _rng.randf_range(22.0, 34.0)), "color": [Tema.ORO, Tema.CREMA][_rng.randi_range(0, 1)]}
+	if modo == "confeti" and estilo == "ceniza":  # repartida por la pantalla desde el comienzo: cae muy lento
+		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-20.0, h * 0.7) if inicial else -8.0), "vel": Vector2(_rng.randf_range(-8.0, 8.0), _rng.randf_range(26.0, 48.0)),
+			"giro": _rng.randf_range(-1.2, 1.2), "ang": _rng.randf_range(0.0, TAU), "tam": Vector2.ONE * _rng.randf_range(2.5, 4.5), "color": Tema.TEXTO_SUAVE}
 	if modo == "confeti":
 		var col: Color = ([Tema.PANEL, Tema.CREMA, Tema.ROJO] if estilo == "tricolor" else [Tema.ORO, Tema.ROJO, Tema.CREMA])[_rng.randi_range(0, 2)]
 		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.3, -10.0) if inicial else -14.0),
@@ -69,10 +72,10 @@ func _process(delta: float) -> void:
 			p["fase"] = float(p["fase"]) + delta
 			vivas.append(p if p["pos"].y > h * 0.2 else _nueva(false))
 	_p = vivas
-	if _p.is_empty():
+	if _p.is_empty() or (estilo == "ceniza" and _t > duracion + 2.0):  # la ceniza se desvanece: no espera a llegar abajo
 		queue_free()
 		return
-	if modo == "confeti" or Movimiento.toca_redibujar(self, delta):  # el confeti cae rápido: cada cuadro; las motas, a 30 Hz
+	if (modo == "confeti" and estilo != "ceniza") or Movimiento.toca_redibujar(self, delta):  # el confeti cae rápido: cada cuadro; las motas, a 30 Hz
 		queue_redraw()
 
 
@@ -85,6 +88,8 @@ func _draw() -> void:
 			if estilo == "metas":
 				draw_circle(Vector2.ZERO, t.x * 2.0, Color(p["color"], 0.25))
 				draw_circle(Vector2.ZERO, t.x, p["color"])
+			elif estilo == "ceniza":
+				draw_rect(Rect2(-t * 0.5, t), Color(p["color"], 0.5 * clampf(_t, 0.0, 1.0) * clampf((duracion + 2.0 - _t) / 2.0, 0.0, 1.0)))
 			elif estilo == "tricolor":
 				_pieza_tricolor(t, p["color"], bool(p["estrella"]))
 			else:
