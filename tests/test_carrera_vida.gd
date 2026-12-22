@@ -23,6 +23,9 @@ static func jugar_bot(v: CarreraVida, partido: String, objetivo_alcalde: bool) -
 			v.decidir(String(v.st["pendiente"]), 0)
 			registro["eventos"] += 1
 			continue
+		if not (v.st["oferta"] as Dictionary).is_empty():  # fase 3: este bot sigue la vía electoral
+			CarreraGobierno.responder(v, "rechazar")
+			continue
 		if CarreraPolitica.en_campana(v):
 			var acc := "propaganda" if float(v.st["ahorros"]) >= 1.5 else ("alianza" if int(v.st["candidatura"]["semana"]) % 2 == 0 else "puerta")
 			CarreraPolitica.campana(v, acc)
@@ -32,6 +35,8 @@ static func jugar_bot(v: CarreraVida, partido: String, objetivo_alcalde: bool) -
 			continue
 		if bool(CarreraPolitica.requisitos(v, "presidente", "partido")["ok"]):
 			CarreraPresidencia.ir_a_presidencia(v, "partido")
+			break
+		if String(CarreraPolitica.requisitos(v, "presidente", "partido")["razon"]) == "sin_apoyo_partido" and bool(CarreraPolitica.primaria(v, "presidente").get("gano", false)):
 			break
 		if bool(CarreraPolitica.requisitos(v, "presidente", "independiente")["ok"]) and v.edad() >= 38:
 			CarreraPresidencia.ir_a_presidencia(v, "independiente")
@@ -87,7 +92,7 @@ func _init() -> void:
 	# 3) Requisitos legales de los cargos.
 	_check(String(CarreraPolitica.requisitos(v, "presidente", "independiente")["razon"]) == "edad", "a los 18 no se puede postular a Presidente (35 años, art. 25)")
 	_check(String(CarreraPolitica.requisitos(v, "diputado")["razon"]) == "edad", "a los 18 no se puede ir a diputado (21 años, art. 48)")
-	_check(String(CarreraPolitica.requisitos(v, "ministro")["razon"]) == "cargo_no_jugable", "ministro es por nombramiento (fase 3)")
+	_check(String(CarreraPolitica.requisitos(v, "ministro")["razon"]) == "por_nombramiento", "ministro es por nombramiento (fase 3): no se inscribe")
 	_check(String(CarreraPolitica.requisitos(v, "concejal")["razon"]) == "fuera_de_plazo", "segundo semestre: no es plazo de inscripción")
 	_check(int(cat["cargos"]["diputado"]["edad_min"]) == 21 and int(cat["cargos"]["senador"]["edad_min"]) == 35 and int(cat["cargos"]["presidente"]["edad_min"]) == 35, "edades de la Constitución: 21, 35 y 35")
 	for c in cat["cargos"]:

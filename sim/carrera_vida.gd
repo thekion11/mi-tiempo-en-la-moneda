@@ -6,11 +6,12 @@ extends RefCounted
 ## institución, financiamiento y notas de 1,0 a 7,0), trabajo en el sector privado o público, militancia o independencia, foco del semestre y
 ## eventos de vida con decisión. La política (candidaturas, campaña, elección, cargo y salto a la presidencia) vive en CarreraPolitica;
 ## la fase 2 suma CarreraRed (contactos, rival, residencia), CarreraEventos, CarreraListas (elecciones por listas y segunda vuelta)
-## y CarreraMandato (Congreso y gobierno regional).
+## y CarreraMandato (Congreso y gobierno regional); la fase 3, CarreraGobierno (gobiernos ficticios, ministros y subsecretarios),
+## CarreraAdp, CarreraPrivado, CarreraPartido, CarreraEpilogo y CarreraHerencia, enlazadas por CarreraCiclo.
 ## Determinista y sin nodos: misma semilla + mismas entradas = misma vida (CarreraGuardado.reproducir). El azar sale de Huella.fnv32 de la
 ## semilla, el semestre y una clave: no hay generador con estado. Cifras ilustrativas en data/carrera_vida.json; estado en `st`.
 
-const VERSION := 2
+const VERSION := 3
 const STATS := ["reputacion", "red", "bienestar", "apoyo_partido", "gestion"]
 const ESCALA_AZAR := 4294967296.0  # 2^32: FNV-1a de 32 bits a [0, 1)
 
@@ -51,6 +52,7 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		"region": v.inicio["region"], "residencia_t": -int(p_cat["edad_inicio"]) * int(p_cat["semestres_por_anio"]), "contactos": [],
 		"contactos_n": 0, "rival": {}, "votacion": "", "votos": [], "discolo_n": 0, "mandato": {}, "ex_cargo": {}, "primaria_perdida": {},
 		"obras": [], "leyes": []}
+	v.st.merge(CarreraCiclo.estado_inicial())
 	v.cronica("inicio", v.inicio["region"], origen)
 	return v
 
@@ -123,8 +125,8 @@ func region() -> String:
 
 
 func info_partido(id: String) -> Dictionary:
-	## Ficha del partido ficticio ({} si no se pasaron fichas o no existe).
-	return info_partidos.get(id, {})
+	## Ficha del partido ficticio ({} si no se pasaron fichas o no existe); «propio»: tu partido (CarreraPartido.ficha).
+	return CarreraPartido.ficha(self) if id == "propio" else info_partidos.get(id, {})
 
 
 func evento(id: String) -> Dictionary:
@@ -149,7 +151,7 @@ func promedio() -> float:
 func focos_validos() -> Dictionary:
 	## Focos que se pueden elegir este semestre: los del cargo si ejerces uno con focos propios; si no, los de la vida civil.
 	var c := String(st["cargo"])
-	return cat["focos_cargo"][c] if (cat["focos_cargo"] as Dictionary).has(c) else cat["focos"]
+	return cat["focos_cargo"][c] if (cat["focos_cargo"] as Dictionary).has(c) else CarreraCiclo.focos(self, cat["focos"])
 
 
 func bloqueo() -> String:
@@ -160,6 +162,9 @@ func bloqueo() -> String:
 		return "decision_pendiente"
 	if String(st["votacion"]) != "":
 		return "votacion_pendiente"
+	var b3 := CarreraCiclo.bloqueo(self)
+	if b3 != "":
+		return b3
 	if CarreraPolitica.en_campana(self):
 		return "en_campana"
 	return ""
@@ -187,10 +192,12 @@ func avanzar_semestre(foco: String) -> Dictionary:
 	_semestre_estudios(foco)
 	_semestre_dinero()
 	CarreraRed.al_semestre(self, foco, f)
+	CarreraCiclo.al_cerrar(self, foco)
 	_anotar("v_semestre", {"foco": foco})
 	st["t"] = int(st["t"]) + 1
 	CarreraPolitica.al_cambiar_semestre(self)
 	CarreraMandato.al_iniciar_semestre(self)
+	CarreraCiclo.al_abrir(self)
 	CarreraEventos.sortear(self)
 	if edad() >= int(cat["edad_fin"]) and not terminada():
 		st["fin"] = "retiro"
@@ -241,7 +248,7 @@ func requisito_trabajo(id: String) -> String:
 	var c := String(st["cargo"])
 	if c != "" and not bool(cat["cargos"][c].get("compatible_trabajo", true)):
 		return "cargo_exclusivo"
-	return ""
+	return CarreraPrivado.requisito(self, w)
 
 
 func tomar_trabajo(id: String) -> Dictionary:
@@ -257,6 +264,7 @@ func tomar_trabajo(id: String) -> Dictionary:
 		cronica("trabajo", id, "")
 	else:
 		cronica("renuncia", String(st["trabajo"]), "")
+	CarreraPrivado.al_tomar(self, id)
 	st["trabajo"] = id
 	_anotar("v_trabajo", {"id": id})
 	return {"ok": true}
@@ -268,10 +276,11 @@ func afiliar(id_partido: String) -> Dictionary:
 		return _no("fin")
 	if id_partido == String(st["partido"]):
 		return _no("sin_cambio")
-	if id_partido != "" and not partidos.has(id_partido):
+	if id_partido != "" and not partidos.has(id_partido) and not (id_partido == "propio" and CarreraPartido.inscrito(self)):
 		return _no("partido_invalido")
 	st["partido"] = id_partido
 	st["apoyo_partido"] = 0.0
+	CarreraPartido.al_afiliar(self)
 	cronica("afiliacion", id_partido, "")
 	_anotar("v_afiliar", {"partido": id_partido})
 	return {"ok": true}

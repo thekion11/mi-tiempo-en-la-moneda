@@ -49,6 +49,12 @@ static func cumple(v: CarreraVida, c: Dictionary) -> bool:
 		return false
 	if c.has("flag") and not flags.has(String(c["flag"])):
 		return false
+	if (c.has("empresa_min") and (String(st["trabajo"]) != "emprender" or int(st["empresa"]) < int(c["empresa_min"]))) or (c.has("trabajo") and String(st["trabajo"]) != String(c["trabajo"])):
+		return false
+	if (c.has("partido_cargo") and String(st["partido_cargo"]) != String(c["partido_cargo"])) or (c.has("partido_propio") and bool(c["partido_propio"]) != (String(st["partido"]) == "propio")):
+		return false
+	if c.has("cargos_min") and (st["cargos"] as Array).size() < int(c["cargos_min"]):
+		return false
 	return not (c.has("sin_flag") and flags.has(String(c["sin_flag"])))
 
 
@@ -95,13 +101,23 @@ static func decidir(v: CarreraVida, id_evento: String, idx: int) -> Dictionary:
 		CarreraRed.cambiar_vinculo(v, String(t), float(o["vinculo"][t]))
 	if o.has("rival"):
 		CarreraRed.ajustar_rival(v, float(o["rival"]))
-	if o.has("mandato") and (v.st["mandato"] as Dictionary).has("avance"):
-		v.st["mandato"]["avance"] = maxf(float(v.st["mandato"]["avance"]) + float(o["mandato"].get("avance", 0.0)), 0.0)
+	for k in o.get("mandato", {}):  # avance del proyecto, respaldo del Presidente o cumplimiento del convenio, si el cargo los tiene
+		if (v.st["mandato"] as Dictionary).has(k):
+			var x := maxf(float(v.st["mandato"][k]) + float(o["mandato"][k]), 0.0)
+			v.st["mandato"][k] = x if k == "avance" else minf(x, 100.0)
+	if o.has("empresa"):
+		v.st["empresa"] = clampi(int(v.st["empresa"]) + int(o["empresa"]), 0, (v.cat["empresa"]["niveles"] as Array).size() - 1)
+	if bool(o.get("renuncia_cargo", false)) and String(v.st["cargo"]) != "":
+		v.cronica("renuncia_cargo", String(v.st["cargo"]), "")
+		CarreraGobierno.dejar_cargo(v)
 	v.st["pendiente"] = ""
 	v.cronica("evento", id_evento, str(idx), nom)
 	if o.has("quita_contacto"):
 		CarreraRed.quitar(v, String(o["quita_contacto"]))
 	if o.has("contacto"):
 		CarreraRed.agregar(v, String(o["contacto"]))
+	if bool(o.get("retira", false)):
+		CarreraGobierno.dejar_cargo(v)
+		v.st["fin"] = "retiro"
 	v.anotar("v_decision", {"evento": id_evento, "idx": idx})
 	return {"ok": true}

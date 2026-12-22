@@ -144,15 +144,19 @@ static func residencia_ok(v: CarreraVida, t_eleccion: int) -> bool:
 	return anios_residencia(v, t_eleccion) >= float(v.cat["residencia"]["anios_requisito"])
 
 
-static func mudarse(v: CarreraVida, region: String) -> Dictionary:
+static func mudarse(v: CarreraVida, region: String, distrito: int = 0) -> Dictionary:
 	## Cambio de región de residencia: cuesta plata y bienestar, conserva parte de la red, pierde los contactos locales y el
-	## trabajo, y el plazo de residencia parte de cero.
+	## trabajo, y el plazo de residencia parte de cero. `distrito` (opcional) elige tu distrito en la región nueva; dentro de tu
+	## misma región, cambiarte de distrito cuesta menos y no reinicia la residencia ni te hace perder contactos ni trabajo.
 	var r := ""
+	var ds: Array = CarreraListas.distritos(v, region).map(func(d: Array) -> int: return int(d[0]))
 	if v.terminada():
 		r = "fin"
 	elif not (v.cat["core_escanos"] as Dictionary).has(region):
 		r = "region_invalida"
-	elif region == v.region():
+	elif distrito != 0 and not ds.has(distrito):
+		r = "distrito_invalido"
+	elif region == v.region() and (distrito == 0 or distrito == int(CarreraListas.distrito(v)[0])):
 		r = "sin_cambio"
 	elif String(v.st["cargo"]) != "":
 		r = "cargo_te_ata"
@@ -162,6 +166,12 @@ static func mudarse(v: CarreraVida, region: String) -> Dictionary:
 		return {"ok": false, "razon": r}
 	var cfg: Dictionary = v.cat["residencia"]
 	var antes := v.region()
+	if region == antes:  # cambio de distrito dentro de tu región
+		v.aplicar({"ahorros": -float(cfg["costo"]) * 0.5, "bienestar": float(cfg["bienestar"]) * 0.5})
+		v.cronica("cambio_distrito", str(distrito), str(int(CarreraListas.distrito(v)[0])))
+		v.st["distrito"] = distrito
+		v.anotar("v_mudarse", {"region": region, "distrito": distrito})
+		return {"ok": true}
 	v.aplicar({"ahorros": -float(cfg["costo"]), "bienestar": float(cfg["bienestar"])})
 	v.st["red"] = float(v.st["red"]) * float(cfg["red_conserva"])
 	for c in (v.st["contactos"] as Array).duplicate():
@@ -172,11 +182,12 @@ static func mudarse(v: CarreraVida, region: String) -> Dictionary:
 		v.cronica("renuncia", String(v.st["trabajo"]), "")
 		v.st["trabajo"] = ""
 	v.st["region"] = region
+	v.st["distrito"] = distrito
 	v.st["residencia_t"] = int(v.st["t"])
 	if not (v.st["flags"] as Array).has("mudado"):
 		v.st["flags"].append("mudado")
 	v.cronica("mudanza", region, antes)
-	v.anotar("v_mudarse", {"region": region})
+	v.anotar("v_mudarse", {"region": region, "distrito": distrito})
 	return {"ok": true}
 
 

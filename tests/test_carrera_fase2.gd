@@ -48,6 +48,12 @@ static func bot(v: CarreraVida, objetivo: String, max_edad: int = 64, extra: int
 		if String(v.st["pendiente"]) != "":
 			v.decidir(String(v.st["pendiente"]), 0)
 			continue
+		if not (v.st["oferta"] as Dictionary).is_empty():  # fase 3: estos bots siguen la vía electoral
+			CarreraGobierno.responder(v, "rechazar")
+			continue
+		if String(v.st["interpelacion"]) != "":
+			CarreraGobierno.interpelar(v, "asumir")
+			continue
 		if String(v.st["votacion"]) != "":
 			var b := CarreraMandato.bancada(v, String(v.st["votacion"]))
 			CarreraMandato.votar(v, String(v.st["votacion"]), b if b != "" else "a_favor")

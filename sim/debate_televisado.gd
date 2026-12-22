@@ -75,6 +75,9 @@ func _rival_de(pid: String) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	if pid == "":
 		var rc: Dictionary = cfg()["rival_campana"]
+		var rv: Dictionary = _m.estado.partido.get("vida", {}).get("rival", {})  # §R15c: tu rival de generación del modo carrera
+		if not rv.is_empty():
+			return {"id": "", "nombre": String(rv["nombre"]), "cargo": String(rc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rv["competencia"])}
 		return {"id": "", "nombre": String(rc["nombre"]), "cargo": String(rc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rc["competencia"])}
 	var f := _m.mod.profundidad.ficha(pid)
 	var p := _m.mod.agendas.personaje(pid)

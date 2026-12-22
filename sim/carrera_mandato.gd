@@ -37,6 +37,10 @@ static func foco(v: CarreraVida, f: Dictionary) -> void:
 			_proyecto(v, m)
 		"consejo":
 			m["consejo"] = clampf(float(m["consejo"]) + float(v.cat["gobierno_regional"]["consejo_foco"]), 0.0, 100.0)
+		"agenda", "respaldo", "congreso":
+			CarreraGobierno.foco(v, m, String(f["mandato"]))
+		"convenio", "convenio_medio":
+			CarreraAdp.foco(v, m, String(f["mandato"]))
 
 
 static func _mocion(v: CarreraVida, m: Dictionary) -> void:

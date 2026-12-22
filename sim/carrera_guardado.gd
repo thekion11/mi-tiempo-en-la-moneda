@@ -1,6 +1,6 @@
 class_name CarreraGuardado
 extends RefCounted
-## Guardado por eventos del modo «Carrera desde cero» (§R15; versión 2 con la fase 2): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
+## Guardado por eventos del modo «Carrera desde cero» (§R15; versión 2 con la fase 2, 3 con la fase 3): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
 ## antes de reproducir (igual que ValidarGuardado para la partida de gobierno) y reproducción exacta. tools/check_entradas.py revisa que
 ## cada tipo que anotan CarreraVida y CarreraPolitica esté en ENTRADAS y en el `match` de reproducir.
 
@@ -11,7 +11,8 @@ const ENTRADAS := {
 	"v_semestre": {"foco": S}, "v_estudiar": {"carrera": S, "institucion": S, "pago": S}, "v_trabajo": {"id": S}, "v_afiliar": {"partido": S},
 	"v_decision": {"evento": S, "idx": I}, "v_postular": {"cargo": S}, "v_campana": {"accion": S}, "v_presidencial": {"via": S},
 	"v_mudarse": {"region": S}, "v_renunciar": {}, "v_primaria": {"cargo": S}, "v_votar": {"ley": S, "voto": S}, "v_comision": {"id": S},
-	"v_proyecto": {"id": S},
+	"v_proyecto": {"id": S}, "v_nombramiento": {"respuesta": S}, "v_interpelacion": {"respuesta": S}, "v_adp": {"servicio": S},
+	"v_empresa": {"accion": S}, "v_interna": {"cargo": S}, "v_fundar": {"nombre": S, "sigla": S, "orientacion": S}, "v_retirarse": {},
 }
 
 
@@ -69,7 +70,7 @@ static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> Carre
 			"v_presidencial":
 				CarreraPresidencia.ir_a_presidencia(v, String(e["via"]))
 			"v_mudarse":
-				CarreraRed.mudarse(v, String(e["region"]))
+				CarreraRed.mudarse(v, String(e["region"]), int(e.get("distrito", 0)))
 			"v_renunciar":
 				CarreraPolitica.renunciar(v)
 			"v_primaria":
@@ -80,4 +81,18 @@ static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> Carre
 				CarreraMandato.elegir_comision(v, String(e["id"]))
 			"v_proyecto":
 				CarreraMandato.elegir_proyecto(v, String(e["id"]))
+			"v_nombramiento":
+				CarreraGobierno.responder(v, String(e["respuesta"]))
+			"v_interpelacion":
+				CarreraGobierno.interpelar(v, String(e["respuesta"]))
+			"v_adp":
+				CarreraAdp.postular(v, String(e["servicio"]))
+			"v_empresa":
+				CarreraPrivado.empresa(v, String(e["accion"]))
+			"v_interna":
+				CarreraPartido.competir(v, String(e["cargo"]))
+			"v_fundar":
+				CarreraPartido.fundar(v, String(e["nombre"]), String(e["sigla"]), String(e["orientacion"]))
+			"v_retirarse":
+				CarreraEpilogo.retirarse(v)
 	return v

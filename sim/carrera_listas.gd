@@ -8,10 +8,25 @@ extends RefCounted
 ## dos primeros (art. 111 de la Constitución). Votos, listas rivales y compañeros de lista, ilustrativos (data › listas, balotaje).
 
 
+static func distritos(v: CarreraVida, region: String) -> Array:
+	## [[número, escaños], …] de los distritos de una región (Ley 20.840).
+	return v.cat["distritos"].get(region, [[0, 3]])
+
+
 static func distrito(v: CarreraVida) -> Array:
-	## [número, escaños] del distrito donde vives (fijo para esta semilla y esta región).
-	var ds: Array = v.cat["distritos"].get(v.region(), [[0, 3]])
+	## [número, escaños] del distrito donde vives: el que elegiste al mudarte o, si no, uno fijo para esta semilla y esta región.
+	var ds := distritos(v, v.region())
+	for d in ds:
+		if int(d[0]) == int(v.st["distrito"]):
+			return d
 	return ds[Huella.fnv32("%d|distrito|%s" % [v.semilla, v.region()]) % ds.size()]
+
+
+static func concejales(v: CarreraVida) -> int:
+	## Concejales de tu comuna (6, 8 o 10 según sus electores, Ley 18.695): comuna ficticia, fija para tu región y tu distrito.
+	var k: Dictionary = v.cat["concejo"]
+	var op: Array = k["por_region"].get(v.region(), k["opciones"])
+	return int(op[Huella.fnv32("%d|concejo|%s|%d" % [v.semilla, v.region(), int(distrito(v)[0])]) % op.size()])
 
 
 static func escanos(v: CarreraVida, cargo: String) -> int:
@@ -23,6 +38,8 @@ static func escanos(v: CarreraVida, cargo: String) -> int:
 			return int(v.cat["senado"]["escanos"].get(v.region(), 2))
 		"core":
 			return int(v.cat["core_escanos"].get(v.region(), 4))
+		"concejal":
+			return concejales(v)
 	return 1
 
 
@@ -45,7 +62,7 @@ static func base_lista(v: CarreraVida) -> float:
 	var b := float(info["escanos_camara"]) / float(l["total_camara"]) * 100.0 * float(l["pacto_factor"])
 	if String(info.get("region_fuerte", "")) == v.region():
 		b += float(l["bono_region_fuerte"])
-	return b
+	return b + CarreraPartido.bono_lista(v)
 
 
 static func fuerza(v: CarreraVida, cargo: String, con_ruido: bool) -> float:

@@ -2,7 +2,8 @@ class_name CarreraPresidencia
 extends RefCounted
 ## Salto del modo «Carrera desde cero» (§R15) a la partida presidencial de siempre: inscripción de la candidatura (directa por el
 ## partido, como independiente, fundando partido propio o tras ganar la primaria) y lo que la vida deja a la campaña: personaje
-## (biografía, rasgos, estilo y habilidad para MotorPersonaje), afiliación y bonos acotados de aprobación y capital.
+## (biografía, rasgos, estilo y habilidad para MotorPersonaje), afiliación, bonos acotados de aprobación y capital y, desde la
+## fase 3, la herencia de CarreraHerencia (figuras, esqueletos, reputación, rival del debate y cohesión) y el resumen de la vida.
 
 
 static func ir_a_presidencia(v: CarreraVida, via: String) -> Dictionary:
@@ -18,8 +19,7 @@ static func ir_a_presidencia(v: CarreraVida, via: String) -> Dictionary:
 
 static func cerrar(v: CarreraVida, via: String) -> void:
 	## Cierra la vida civil con la candidatura presidencial inscrita (directa o tras ganar la primaria).
-	if String(v.st["cargo"]) != "":
-		v.st["ex_cargo"] = {"cargo": String(v.st["cargo"]), "hasta": int(v.st["t"])}
+	CarreraGobierno.dejar_cargo(v)
 	v.st["fin"] = "presidencia"
 	v.st["presidencial"] = {"via": via, "partido": String(v.st["partido"])}
 	v.cronica("presidencia", via, String(v.st["partido"]))
@@ -63,12 +63,15 @@ static func resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionar
 	personaje["habilidad"] = MotorPersonaje.habilidad_propuesta(etapas, cfg_pj, leyes["habilidades"])
 	var ap := (float(v.st["reputacion"]) - float(pc["centro"])) * float(pc["por_reputacion"]) + float(pc["bono_cargo"].get(mayor, 0.0))
 	var cap := (float(v.st["red"]) - float(pc["centro"])) * float(pc["por_red"])
-	return {"afiliacion": {"partido": "existente", "independiente": "independiente", "propio": "propio"}.get(via, "independiente"),
-		"partido_base": String(v.st["presidencial"].get("partido", "")), "personaje": personaje,
+	var vida := CarreraEpilogo.resumen(v)
+	vida["rival"] = CarreraHerencia.rival(v)
+	var propio := String(v.st["presidencial"].get("partido", "")) == "propio"
+	return {"afiliacion": "propio" if propio else {"partido": "existente", "independiente": "independiente", "propio": "propio"}.get(via, "independiente"),
+		"partido_base": "" if propio else String(v.st["presidencial"].get("partido", "")), "personaje": personaje,
+		"partido_propio": vida["partido_propio"],
 		"bono_aprobacion": snappedf(clampf(ap, -float(pc["tope_aprobacion"]), float(pc["tope_aprobacion"])), 0.1),
 		"bono_capital": snappedf(clampf(cap, -float(pc["tope_capital"]), float(pc["tope_capital"])), 0.1),
-		"vida": {"edad": v.edad(), "semestres": int(v.st["t"]), "cargos": (v.st["cargos"] as Array).map(func(c: Dictionary) -> String: return String(c["cargo"])),
-			"titulos": (v.st["titulos"] as Array).map(func(ti: Dictionary) -> String: return String(ti["carrera"])), "region": String(v.inicio["region"])}}
+		"herencia": {"personaje": CarreraHerencia.personaje(v), "cohesion": CarreraHerencia.cohesion(v)}, "vida": vida}
 
 
 static func _rasgos(v: CarreraVida, cfg_pj: Dictionary) -> Array:
@@ -94,3 +97,4 @@ static func aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void:
 	ind["aprobacion"] = clampf(float(ind["aprobacion"]) + float(resumen["bono_aprobacion"]), 0.0, 100.0)
 	ind["capital"] = clampf(float(ind["capital"]) + float(resumen["bono_capital"]), 0.0, 100.0)
 	partido["vida"] = (resumen["vida"] as Dictionary).duplicate(true)
+	CarreraHerencia.aplicar(partido, resumen)

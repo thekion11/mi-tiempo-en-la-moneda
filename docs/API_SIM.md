@@ -89,6 +89,34 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
 
+## `CarreraAdp` (`sim/carrera_adp.gd`)
+
+- `static servicio(v: CarreraVida, id: String) -> Dictionary` — Ficha de un servicio del catálogo ({} si no existe).
+- `static abiertos(v: CarreraVida) -> Array` — Ids de los servicios con concurso abierto este semestre (fijos para esta semilla y este semestre).
+- `static requisitos(v: CarreraVida, id: String) -> Dictionary` — {ok, razon}: ¿puede postular hoy a ese concurso?
+- `static postular(v: CarreraVida, id: String) -> Dictionary` — Postula al concurso; se resuelve al cerrar el semestre.
+- `static merito(v: CarreraVida, con_ruido: bool) -> float` — Puntaje de mérito del concurso: títulos, magíster, experiencia, gestión, cargos y reputación (no cuenta la militancia).
+- `static al_cerrar(v: CarreraVida) -> void` — Cierre del semestre: se resuelve el concurso (nómina y elección de la autoridad) y se decide la renovación del jefe de servicio.
+- `static al_iniciar_semestre(v: CarreraVida) -> void` — Al empezar el semestre: el convenio se exige de nuevo; si va mal o cambia el gobierno a otro bloque, te pueden pedir la renuncia.
+- `static foco(v: CarreraVida, m: Dictionary, tipo: String) -> void` — El foco del semestre suma al cumplimiento del convenio de desempeño.
+
+## `CarreraCiclo` (`sim/carrera_ciclo.gd`)
+
+- `static estado_inicial() -> Dictionary` — Claves de la fase 3 en `st` de una vida nueva.
+- `static bloqueo(v: CarreraVida) -> String` — Decisión de la fase 3 que impide avanzar ("" si no hay).
+- `static al_cerrar(v: CarreraVida, foco: String) -> void` — Antes de pasar al semestre siguiente.
+- `static al_abrir(v: CarreraVida) -> void` — Al empezar el semestre nuevo (después de que terminan los cargos vencidos).
+- `static focos(v: CarreraVida, base: Dictionary) -> Dictionary` — Los focos del semestre: mientras fundas tu partido se suma «juntar firmas» (data › partido_propio › foco).
+
+## `CarreraEpilogo` (`sim/carrera_epilogo.gd`)
+
+- `static retirarse(v: CarreraVida) -> Dictionary` — Te retiras de la vida pública cuando quieras (sin campaña ni decisiones pendientes): la vida termina con su epílogo.
+- `static resumen(v: CarreraVida) -> Dictionary` — Resumen de la vida para el epílogo, los logros y la partida presidencial (solo datos, sin textos).
+- `static cumple(req: Dictionary, vida: Dictionary) -> bool` — ¿El resumen de la vida cumple los requisitos de un logro o de un destino del epílogo?
+- `static logros(vida: Dictionary, cat: Dictionary) -> Array[String]` — Ids de los logros de la vida que cumple el resumen (en el orden de data › logros).
+- `static destino(vida: Dictionary, cat: Dictionary) -> Dictionary` — El destino del epílogo: el primero de data › epilogo › destinos cuyos requisitos se cumplen.
+- `static con_gobierno(vida: Dictionary, etapa: String) -> Dictionary` — El resumen de la vida con el final de la partida presidencial: ganaste si llegaste a gobernar; «mandato», cómo terminó.
+
 ## `CarreraEventos` (`sim/carrera_eventos.gd`)
 
 - `static sortear(v: CarreraVida) -> void` — Con la probabilidad del semestre, deja pendiente un evento no visto cuya condición se cumple.
@@ -96,15 +124,45 @@
 - `static nombres(v: CarreraVida) -> Dictionary` — Nombres para rellenar los textos con {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico} y {rival}.
 - `static decidir(v: CarreraVida, id_evento: String, idx: int) -> Dictionary` — Resuelve el evento pendiente con la opción `idx`: efectos, marcas, contactos, rival y una línea en la historia.
 
+## `CarreraGobierno` (`sim/carrera_gobierno.gd`)
+
+- `static ciclo(v: CarreraVida, t: int = -1) -> int` — Índice del gobierno ficticio que gobierna en el semestre `t` (−1: el que ya estaba cuando cumpliste 18).
+- `static inicio(v: CarreraVida, k: int) -> int` — Semestre en que asume el gobierno `k` (el primero del año siguiente a su elección).
+- `static fin(v: CarreraVida, k: int) -> int` — Último semestre del gobierno `k`.
+- `static bloque(v: CarreraVida, k: int) -> String` — Bloque del gobierno `k`: cada elección sigue el mismo o cambia (data › gobierno › cambio_bloque), con pesos por bloque.
+- `static presidente(v: CarreraVida) -> Dictionary` — {nombre, bloque, partido, k}: presidente ficticio del gobierno de hoy.
+- `static presidente_de(v: CarreraVida, k: int) -> Dictionary` — {nombre, bloque, partido, k}: presidente ficticio del gobierno `k`; su partido es el más grande del bloque.
+- `static afinidad(v: CarreraVida) -> String` — «mismo» si militas en un partido del bloque de gobierno de hoy, «otro» si en uno de otro bloque, «independiente» si no.
+- `static aprobacion(v: CarreraVida, t: int = -1) -> float` — Aprobación ilustrativa del gobierno de turno: parte alta y se desgasta, con ruido por semestre.
+- `static puntaje(v: CarreraVida) -> float` — Qué tanto le sirves al gobierno de turno (0 a 100 aprox.): reputación, red, partido y bloque, títulos, cargos y contactos.
+- `static cartera(v: CarreraVida, k: int) -> String` — Ministerio que te ofrecerían: el que más calza con tus títulos y tu comisión (empate: azar fijo de este gobierno).
+- `static ficha_cartera(v: CarreraVida, id: String) -> Dictionary` — Ficha de un ministerio del catálogo ({} si no existe).
+- `static al_iniciar_semestre(v: CarreraVida) -> void` — Al empezar el semestre: gestión del cargo (respaldo, salida, interpelación) y, al asumir o en el ajuste, la oferta del gobierno.
+- `static responder(v: CarreraVida, respuesta: String) -> Dictionary` — Acepta o rechaza la oferta del gobierno. Aceptar: dejas tu cargo electo (art. 58 y 59 para parlamentarios) y tu trabajo.
+- `static dejar_cargo(v: CarreraVida) -> void` — Deja el cargo actual (sin crónica): queda como ex cargo (inhabilidades) y, si fiscalizaba un sector, corre la de la Ley 18.575.
+- `static salir(v: CarreraVida, motivo: String) -> void` — El Presidente te pide la renuncia (baja confianza, ajuste de gabinete o crisis): dejas el cargo con costo de reputación.
+- `static foco(v: CarreraVida, m: Dictionary, tipo: String) -> void` — Consecuencias del foco del semestre en un ministerio o subsecretaría: agenda, respaldo del Presidente o negociación.
+- `static resultado_interpelacion(v: CarreraVida, opcion: String) -> bool` — ¿Esa respuesta sale bien? Depende de tu gestión o tu reputación y del azar fijo de este semestre.
+- `static interpelar(v: CarreraVida, opcion: String) -> Dictionary` — Respuesta a la interpelación: aplica el resultado (reputación, partido y respaldo del Presidente) y lo anota en la historia.
+
 ## `CarreraGuardado` (`sim/carrera_guardado.gd`)
 
 - `static entrada_valida(e: Variant) -> bool` — ¿La entrada tiene un tipo conocido y sus claves con el tipo esperado?
 - `static valido(g: Variant) -> bool` — ¿El guardado tiene versión conocida, semilla entera, inicio con textos y entradas válidas?
 - `static reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> CarreraVida` — Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido). `partidos`: los mismos ids
 
+## `CarreraHerencia` (`sim/carrera_herencia.gd`)
+
+- `static personaje(v: CarreraVida) -> Dictionary` — Extras para partido.personaje: relaciones, nombres y papeles de las figuras, pasado (ids y definiciones) y reputación inicial.
+- `static rival(v: CarreraVida) -> Dictionary` — Tu rival de generación como contendor presidencial: nombre, partido y competencia según su fuerza ({} si nunca apareció).
+- `static cohesion(v: CarreraVida) -> float` — Cohesión inicial que suma tu liderazgo partidario (el mayor entre vicepresidencia, presidencia y fundador).
+- `static aplicar(partido: Dictionary, res: Dictionary) -> void` — Escribe la herencia en el partido de la partida: extras del personaje (si lo hay) y cohesión inicial (acotada a 0..100).
+
 ## `CarreraListas` (`sim/carrera_listas.gd`)
 
-- `static distrito(v: CarreraVida) -> Array` — [número, escaños] del distrito donde vives (fijo para esta semilla y esta región).
+- `static distritos(v: CarreraVida, region: String) -> Array` — [[número, escaños], …] de los distritos de una región (Ley 20.840).
+- `static distrito(v: CarreraVida) -> Array` — [número, escaños] del distrito donde vives: el que elegiste al mudarte o, si no, uno fijo para esta semilla y esta región.
+- `static concejales(v: CarreraVida) -> int` — Concejales de tu comuna (6, 8 o 10 según sus electores, Ley 18.695): comuna ficticia, fija para tu región y tu distrito.
 - `static escanos(v: CarreraVida, cargo: String) -> int` — Escaños en juego en tu territorio: distrito (diputado), región (senador) o circunscripción provincial (consejero).
 - `static renueva_senado(v: CarreraVida, a: int) -> bool` — ¿Tu región elige senadores en la elección presidencial y parlamentaria del año `a` de la carrera? (Mitades alternadas.)
 - `static base_lista(v: CarreraVida) -> float` — Votos de partida de tu lista: el pacto de tu partido según su tamaño (y su región fuerte) o una lista de independientes.
@@ -126,6 +184,22 @@
 - `static votar(v: CarreraVida, id: String, voto: String) -> Dictionary` — Vota el proyecto que está en sala. Votar contra tu bancada más de una vez te marca como díscolo (la bancada lo recuerda).
 - `static elegir_comision(v: CarreraVida, id: String) -> Dictionary` — Integra una comisión del Congreso (cambiarla reinicia tu moción).
 - `static elegir_proyecto(v: CarreraVida, id: String) -> Dictionary` — Elige el proyecto regional emblemático (cambiarlo pierde el avance).
+
+## `CarreraPartido` (`sim/carrera_partido.gd`)
+
+- `static inscrito(v: CarreraVida) -> bool` — ¿Tu partido propio ya está inscrito?
+- `static fundando(v: CarreraVida) -> bool` — ¿Estás juntando firmas para tu partido?
+- `static ficha(v: CarreraVida) -> Dictionary` — Ficha de tu partido propio con el formato de data/coalicion.json (ideología, escaños ilustrativos y región fuerte).
+- `static al_afiliar(v: CarreraVida) -> void` — Al cambiar de partido: la antigüedad parte de cero y pierdes tus cargos partidarios.
+- `static interna_abierta(v: CarreraVida) -> bool` — ¿Este semestre hay elección interna en los partidos? (Segundo semestre, cada dos años.)
+- `static requisitos(v: CarreraVida, cargo: String) -> Dictionary` — {ok, razon}: ¿puede competir hoy por ese cargo de su partido?
+- `static competir(v: CarreraVida, cargo: String) -> Dictionary` — Elección interna: votan los militantes (tu apoyo, tu red, tu reputación, un operador cercano y haber sido de la directiva).
+- `static requisitos_fundar(v: CarreraVida) -> String` — Razón por la que aún no puede fundar su partido ("" si puede).
+- `static fundar(v: CarreraVida, nombre: String, sigla: String, orientacion: String) -> Dictionary` — Empieza a juntar firmas para tu partido (nombre, sigla y orientación tuyos); se inscribe al llegar a la meta de firmas.
+- `static al_cerrar(v: CarreraVida, foco: String) -> void` — Cierre del semestre: firmas para tu partido (con tu red y, si es tu foco, mucho más) y piso de apoyo de la presidencia.
+- `static al_iniciar_semestre(v: CarreraVida) -> void` — El cargo partidario dura hasta la siguiente elección interna: si no lo vuelves a ganar, lo pierdes.
+- `static nominacion(v: CarreraVida) -> float` — Cuánto baja el apoyo que necesitas para que tu partido te nomine por tu cargo en la directiva.
+- `static bono_lista(v: CarreraVida) -> float` — Votos que suma a tu lista presidir tu partido.
 
 ## `CarreraPolitica` (`sim/carrera_politica.gd`)
 
@@ -154,6 +228,15 @@
 - `static resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionary` — Lo que la carrera deja a la partida presidencial: afiliación y partido, personaje (biografía por etapas, rasgos y estilo para
 - `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera a los indicadores iniciales del partido (acotados a 0..100) y anota la vida en partido.vida.
 
+## `CarreraPrivado` (`sim/carrera_privado.gd`)
+
+- `static requisito(v: CarreraVida, w: Dictionary) -> String` — Razón propia de la fase 3 por la que no puede tomar ese trabajo ("" si puede): puerta giratoria, red mínima o cargo previo.
+- `static al_tomar(v: CarreraVida, id: String) -> void` — Al cambiar de trabajo: el ascenso parte de cero, el emprendimiento se cierra si lo dejas, y una puerta giratoria o el lobby
+- `static al_dejar_cargo(v: CarreraVida) -> void` — Al dejar un cargo que fiscaliza un sector (un ministerio o un servicio): corre la inhabilidad de la puerta giratoria.
+- `static nivel_nombre(v: CarreraVida) -> String` — Nombre de tu nivel en el trabajo actual («Gerencia», «Jefatura de división»…; "" si es el inicial o no hay ascensos).
+- `static al_cerrar(v: CarreraVida, foco: String) -> void` — Cierre del semestre: experiencia, ascenso y sueldo extra por nivel, y lo que rinde tu empresa.
+- `static empresa(v: CarreraVida, accion: String) -> Dictionary` — Tu emprendimiento: «crecer» (inviertes tus ahorros; puede salir bien o mal) o «vender» (cobras su valor y dejas de emprender).
+
 ## `CarreraRed` (`sim/carrera_red.gd`)
 
 - `static nombre_persona(v: CarreraVida, clave: String) -> String` — Nombre ficticio fijo para esta semilla y esta clave (lista de nombres × lista de apellidos).
@@ -169,7 +252,7 @@
 - `static anios_residencia(v: CarreraVida, t: int = -1) -> float` — Años viviendo en la región actual al semestre `t` (por defecto, el actual).
 - `static arraigo(v: CarreraVida) -> float` — Votos que da llevar años en la región (con tope).
 - `static residencia_ok(v: CarreraVida, t_eleccion: int) -> bool` — ¿Tendrá los años de residencia que pide la ley el día de la elección?
-- `static mudarse(v: CarreraVida, region: String) -> Dictionary` — Cambio de región de residencia: cuesta plata y bienestar, conserva parte de la red, pierde los contactos locales y el
+- `static mudarse(v: CarreraVida, region: String, distrito: int = 0) -> Dictionary` — Cambio de región de residencia: cuesta plata y bienestar, conserva parte de la red, pierde los contactos locales y el
 - `static crear_rival(v: CarreraVida) -> void` — Con tu primera candidatura aparece un rival de tu generación, de otro partido ficticio.
 - `static presion(v: CarreraVida, modo: String) -> float` — Votos que el rival le resta a tu elección (o le suma al rival), según su fuerza y el tipo de elección.
 - `static duelo(v: CarreraVida, gano: bool, cargo: String) -> void` — Después de una elección en que compitió el rival: su fuerza baja si le ganaste y sube si te ganó (y se queda con el cargo).
@@ -189,7 +272,7 @@
 - `carrera(id: String) -> Dictionary` — Ficha de una carrera del catálogo ({} si no existe).
 - `trabajo(id: String) -> Dictionary` — Ficha de un trabajo del catálogo ({} si no existe).
 - `region() -> String` — Región donde vive hoy (cambia con CarreraRed.mudarse).
-- `info_partido(id: String) -> Dictionary` — Ficha del partido ficticio ({} si no se pasaron fichas o no existe).
+- `info_partido(id: String) -> Dictionary` — Ficha del partido ficticio ({} si no se pasaron fichas o no existe); «propio»: tu partido (CarreraPartido.ficha).
 - `evento(id: String) -> Dictionary` — Ficha de un evento de vida ({} si no existe).
 - `promedio() -> float` — Promedio de notas de la carrera en curso (0 si aún no hay notas).
 - `focos_validos() -> Dictionary` — Focos que se pueden elegir este semestre: los del cargo si ejerces uno con focos propios; si no, los de la vida civil.
@@ -1205,6 +1288,8 @@
 - `pasado() -> Array` — Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
 - `revelados() -> Array` — Esqueletos que ya salieron a la luz.
 - `reputacion() -> float` — Reputación 0 (quemado) a 100 (limpio): parte de reputacion_ini, baja por cada esqueleto y más por cada uno revelado.
+- `esqueleto(id: String) -> Dictionary` — Ficha de un esqueleto: la de leyes.json o, si llegó desde el modo carrera (§R15c), la escrita en partido.personaje.pasado_def.
+- `figura(id: String) -> Dictionary` — Ficha de una figura del entorno; si llegó desde el modo carrera (§R15c) lleva el nombre y el papel de tu contacto o tu rival.
 - `figuras() -> Array` — Las figuras ficticias de tu personaje (ids): las de partido.personaje.relaciones o las sorteadas con la semilla.
 - `relacion(id: String) -> float` — Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
 - `verificar_gesto(id: String, tipo: String) -> Dictionary` — ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.

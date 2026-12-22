@@ -49,6 +49,8 @@ static func requisitos(v: CarreraVida, cargo: String, via: String = "") -> Dicti
 		r = "fin"
 	elif not bool(c["jugable"]):
 		r = "cargo_no_jugable"
+	elif c.has("nombramiento"):
+		r = "por_nombramiento"
 	elif not (v.st["candidatura"] as Dictionary).is_empty():
 		r = "ya_candidato"
 	elif v.edad(t_e) < int(c["edad_min"]):
@@ -83,7 +85,7 @@ static func apoyo_requerido(v: CarreraVida, c: Dictionary) -> float:
 	## Apoyo del partido que pide la nominación directa; una mentoría cercana lo rebaja.
 	var m := CarreraRed.contacto(v, "mentor")
 	var rebaja := 0.0 if m.is_empty() else float(v.cat["contactos"]["tipos"]["mentor"]["nominacion"]) * float(m["vinculo"]) / 100.0
-	return float(c["apoyo_partido_min"]) - rebaja
+	return float(c["apoyo_partido_min"]) - rebaja - CarreraPartido.nominacion(v)
 
 
 static func _nominacion(v: CarreraVida, c: Dictionary, via: String) -> String:
@@ -275,8 +277,8 @@ static func _asumir(v: CarreraVida, cargo: String) -> void:
 		v.st["terminos"] = int(v.st["terminos"]) + 1
 	else:
 		if String(v.st["cargo"]) != "":  # deja el cargo anterior al asumir el nuevo
-			v.st["ex_cargo"] = {"cargo": String(v.st["cargo"]), "hasta": int(v.st["t"])}
 			v.cronica("fin_cargo", String(v.st["cargo"]), "")
+			CarreraGobierno.dejar_cargo(v)
 		v.st["terminos"] = 1
 		v.st["gestion"] = 0.0
 		v.st["cargos"].append({"cargo": cargo, "t": int(v.st["t"])})
@@ -292,11 +294,11 @@ static func al_cambiar_semestre(v: CarreraVida) -> void:
 	## Al pasar de semestre: el cargo termina si pasó su periodo sin reelección.
 	if String(v.st["cargo"]) != "" and int(v.st["t"]) > int(v.st["cargo_hasta"]):
 		v.cronica("fin_cargo", String(v.st["cargo"]), "")
-		v.st["ex_cargo"] = {"cargo": String(v.st["cargo"]), "hasta": int(v.st["t"]) - 1}
-		v.st["cargo"] = ""
-		v.st["terminos"] = 0
-		v.st["mandato"] = {}
-		v.st["votacion"] = ""
+		CarreraGobierno.dejar_cargo(v)
+		v.st["ex_cargo"]["hasta"] = int(v.st["t"]) - 1
+		var exr: Dictionary = v.st["ex_regula"]
+		if int(exr.get("hasta", -1)) == int(v.st["t"]):  # dejó el cargo al cerrar el semestre anterior
+			exr["hasta"] = int(v.st["t"]) - 1
 
 
 static func renunciar(v: CarreraVida) -> Dictionary:
@@ -306,10 +308,6 @@ static func renunciar(v: CarreraVida) -> Dictionary:
 	if String(v.st["cargo"]) == "":
 		return {"ok": false, "razon": "sin_cargo"}
 	v.cronica("renuncia_cargo", String(v.st["cargo"]), "")
-	v.st["ex_cargo"] = {"cargo": String(v.st["cargo"]), "hasta": int(v.st["t"])}
-	v.st["cargo"] = ""
-	v.st["terminos"] = 0
-	v.st["mandato"] = {}
-	v.st["votacion"] = ""
+	CarreraGobierno.dejar_cargo(v)
 	v.anotar("v_renunciar", {})
 	return {"ok": true}
