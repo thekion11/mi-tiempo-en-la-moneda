@@ -216,7 +216,7 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	var glo := Tema.boton_secundario("Glosario  ›", Tema.CREMA, 44)  # §FB #80 y #256: en el teléfono no hay menú de pausa
 	glo.name = "AbrirGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(capa, motor.catalogo_leyes))
-	col.add_child(glo)
+	col.add_child(PantallaEnciclopedia.junto(glo, capa))
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: árbol de habilidades; se compra entre gobiernos (pantalla final)
 		col.add_child(SeccionHabilidades.crear(motor, false))
 	return FilasUI.scroll(col)

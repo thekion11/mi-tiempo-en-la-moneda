@@ -76,15 +76,15 @@ func _ready() -> void:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
-	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
+	var rp := Tema.boton_secundario(tr("Partida rápida (como la última)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
+	var fila_rp := HBoxContainer.new()  # «Enciclopedia» (cartas, épocas, glosario y la colección de finales y logros) junto a la partida rápida: no agrega una fila
 	fila_rp.add_theme_constant_override("separation", 8)
 	fila_rp.add_child(rp)
-	var colec := Tema.boton_secundario("Colección", Tema.ORO)
-	colec.name = "Coleccion"
-	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
+	var colec := Tema.boton_secundario("Enciclopedia", Tema.ORO)
+	colec.name = "Enciclopedia"
+	colec.pressed.connect(func() -> void: PantallaEnciclopedia.abrir(self, datos))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
 	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
