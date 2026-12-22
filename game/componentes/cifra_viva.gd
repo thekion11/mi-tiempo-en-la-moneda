@@ -141,6 +141,8 @@ static func _destellar(c: Control, color: Color, dur: float = 0.6) -> void:
 
 static func _flotar(c: Control, delta: float, bueno: bool) -> void:
 	_quitar_flotante(c)  # dos cambios seguidos: no se enciman
+	if not _a_la_vista(c):
+		return
 	var ancla := Control.new()  # bajo el elemento: la variación sube hasta su borde sin cruzarse con el rótulo ni con la cifra
 	ancla.top_level = true
 	ancla.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -153,6 +155,17 @@ static func _flotar(c: Control, delta: float, bueno: bool) -> void:
 	var tw := ancla.create_tween()
 	tw.tween_interval(1.25)
 	tw.tween_callback(ancla.queue_free)
+
+
+static func _a_la_vista(c: Control) -> bool:
+	## Dentro de una lista desplazada, lo que quedó fuera de su ventana no tiene dónde flotar: saldría encima de otra parte de la pantalla.
+	var r := c.get_global_rect()
+	var p := c.get_parent()
+	while p != null:
+		if p is ScrollContainer and not (p as Control).get_global_rect().has_point(Vector2(r.get_center().x, r.end.y)):
+			return false
+		p = p.get_parent()
+	return true
 
 
 static func _quitar_flotante(c: Control) -> void:
