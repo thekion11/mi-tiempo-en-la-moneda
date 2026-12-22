@@ -70,8 +70,9 @@ func procesar_semana() -> Array[Dictionary]:
 		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
 		var choques := _m.mod.choques.eventos_semana()  # choques entre ministros (r12): portazos y salidas; no gastan fichas (el choque nuevo, abajo)
 		var cobrar := urgentes + _m.mod.tension.eventos_semana()  # + ultimátums de la coalición
+		cobrar.append_array(_m.mod.movil.eventos_semana() + _m.mod.casos.eventos_semana())  # movilizaciones de gremios y casos de corrupción (r14)
 		cobrar.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
-		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, cumbres
+		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
 		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
 		ocurridos.append_array(_m.mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla
 	else:
@@ -259,6 +260,8 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
 	if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
+	if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
+	if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 	_indice()

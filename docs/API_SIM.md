@@ -89,6 +89,34 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
 
+## `CasosCorrupcion` (`sim/casos_corrupcion.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › casos_corrupcion ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `abierto() -> Dictionary` — Caso abierto: {id, min, slot, caso, medio, pj, origen, desde, pend, vence, inv, fin} (más la culpa oculta) o {}.
+- `azar(sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
+- `amanecer() -> void` — Cada semana de gobierno (después de la profundidad de personajes): seguimientos que vencen, la semana del caso abierto o, si no hay,
+- `puede_caer(id: String) -> bool` — ¿Puede abrirse un caso sobre este ministro? (en el gabinete, sin arco de escándalo abierto ni vivido en este gobierno)
+- `prob_semanal() -> float` — Probabilidad de un caso por sorteo esta semana: la suma del riesgo de escándalo de los ministros que pueden caer, por un factor, con tope.
+- `prob_culpa(id: String, origen: String) -> float` — Probabilidad (oculta) de que el ministro sea responsable: base más su riesgo de escándalo, más si viene de un escándalo, por su rasgo.
+- `efectos_opcion(opcion: String) -> Array` — Efectos inmediatos de una opción (lo que muestra la carta).
+- `riesgo_opcion(opcion: String, act: Dictionary) -> Dictionary` — Lo que puede salir mal, con la probabilidad a priori de que sea responsable (no la culpa oculta): defenderlo y que vuelvan las
+- `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (caso que se abre, resultados y seguimientos); se entregan una vez.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al caso abierto (índice en OPCIONES): la aplica y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un caso.
+
+## `CasosTextos` (`sim/casos_textos.gd`)
+
+- `static nombre_caso(n: int) -> String` — Nombre ficticio del caso número `n` de la partida.
+- `static medio(n: int) -> String` — Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos).
+- `static periodista(m: MotorTurno, n: int) -> Dictionary` — Periodista del elenco ampliado que destapa el caso: {id, nombre, cargo, rol}.
+- `static valores(m: MotorTurno, act: Dictionary) -> Dictionary` — Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}.
+- `static ref_limpio(m: MotorTurno, act: Dictionary) -> String` — Titular corto para la prensa cuando la investigación no halla responsabilidad («Caso X: sin responsables en el Ministerio de …»).
+- `static ministro(m: MotorTurno, act: Dictionary, animo: String) -> Dictionary` — Lo que la escena muestra de quien dirige el ministerio del caso: {id, nombre, cargo, partido, rol, animo}.
+- `static evento(m: MotorTurno, cc: CasosCorrupcion, act: Dictionary) -> Dictionary` — Aviso con decisión del caso abierto `act` (CasosCorrupcion.abierto()).
+- `static resultado(m: MotorTurno, act: Dictionary, como: String) -> Dictionary` — Aviso sin decisión: el resultado de la auditoría o la comisión («limpio» o «culpable»).
+- `static seguimiento(m: MotorTurno, s: Dictionary) -> Dictionary` — Aviso sin decisión: pruebas nuevas («reaparece») o el caso se archiva («archiva_def», «archiva_sac»).
+
 ## `CharlaPersonajes` (`sim/charla_personajes.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › personajes_profundidad › charla ({} si no existe: no hay respuestas).
@@ -105,8 +133,7 @@
 - `cfg() -> Dictionary` — Sección leyes.json › choques_ministros ({} si no existe: el módulo queda apagado).
 - `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
 - `pendiente() -> Dictionary` — Choque abierto esperando tu respuesta: {id, a, b, slot_a, slot_b, tipo, duro, vence} o {}.
-- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros y vencimiento del choque abierto (se deja pasar). El sorteo
-- `abrir_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una semana que
+- `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros, vencimiento del choque abierto (se deja pasar) y sorteo de
 - `probabilidad() -> float` — Probabilidad de que se abra un choque esta semana: base, más por cada punto de aprobación bajo el umbral, por más partidos en el
 - `partido_de(id: String) -> String` — Partido de un ministro del gabinete: el aliado dueño de la cuota de su ministerio; si no, el de su ficha («independiente» o "").
 - `partidos_en_gabinete() -> int` — Partidos distintos con ministros en el gabinete (sin contar independientes).
@@ -198,26 +225,6 @@
 - `semanas_restantes() -> int` — Semanas que quedan de la crisis abierta (-1 si no hay).
 - `previa() -> Dictionary` — Lo que costaría confirmar ahora el cambio en curso: {n, capital, aprobacion, cohesion} (sin aplicar nada).
 
-## `CuentaPublica` (`sim/cuenta_publica.gd`)
-
-- `cfg() -> Dictionary` — leyes.json › discursos › cuenta_publica ({} si no hay sección o está apagada).
-- `activo() -> bool` — ¿Hay Cuenta Pública con anuncios en esta partida? (necesita la cadena nacional).
-- `st() -> Dictionary` — Estado del módulo (se crea vacío al primer uso).
-- `disponible() -> bool` — ¿Toca armar ahora la Cuenta Pública? (la cadena de la Cuenta está ofrecida y vigente).
-- `medida(id: String) -> Dictionary` — Datos numéricos de una medida del Ejecutivo ({} si no existe).
-- `credibilidad() -> float` — Multiplicador de los anuncios por lo cumplido e incumplido de las Cuentas anteriores de este gobierno.
-- `opciones() -> Array[Dictionary]` — Anuncios posibles ahora: [{id, tipo, ref, nombre, region, aprob, semanas, prob, avance, fiscal}] (leyes, obras, promesas y medidas;
-- `verificar(ids: Array, _tono_id: String, cierre_id: String) -> Dictionary` — ¿Se puede dar la Cuenta Pública con estos anuncios? {ok, motivo, costo, gratis} o {ok: false, razon}.
-- `vista(ids: Array, tono_id: String, cierre_id: String) -> Dictionary` — Lo que se espera del discurso: la vista de la cadena (tema «balance») con los anuncios sumados: {ok, aprob, riesgo, mal, sectores,
-- `emitir(ids: Array, tono_id: String, cierre_id: String) -> Dictionary` — Da la Cuenta Pública: el resultado de la cadena ({ok, salio_mal, delta, cambios, reacciones…}) más {anuncios, cred, compromisos},
-- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cuenta».
-- `compromisos(solo_abiertos := false) -> Array` — Compromisos de las Cuentas de este gobierno: [{k, ref, nombre, reg, vence, est}] (est: abierto, cumplido o incumplido).
-- `plazo() -> int` — Semanas de plazo de un anuncio dado ahora: hasta la próxima Cuenta (plazo_semanas) o el fin del mandato, lo que llegue antes.
-- `resueltos_semana() -> Array` — Compromisos de este gobierno que se cumplieron o incumplieron en esta semana: [{k, ref, nombre, est, …}] (ronda 14).
-- `por_vencer(semanas: int) -> Array` — Compromisos abiertos de este gobierno cuyo plazo vence en `semanas` o menos: [{k, ref, nombre, vence, …}] (la prensa pregunta).
-- `incumplidos() -> int` — Anuncios de la Cuenta Pública incumplidos en este gobierno (la prensa ya no te cree igual: más riesgo en el punto de prensa).
-- `amanecer() -> void` — Amanecer de gobierno: revisa los compromisos abiertos (ley aprobada o caída, obra terminada, promesa cumplida, plazo vencido) y aplica
-
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
@@ -292,7 +299,6 @@
 - `static condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary` — Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
 - `static partido(cond: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
-- `static empujar(motor: MotorTurno, eco: Variant) -> void` — Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
 - `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
 - `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
 - `static texto_rango(info: Dictionary) -> String` — «del 14 al 20 de diciembre de 2026» (o «del 28 de diciembre de 2026 al 3 de enero de 2027») para una semana de `semana_iso`.
@@ -522,22 +528,6 @@
 - `static aplicar_personalizacion(partido: Dictionary, simbolo: String, lema: String, base_social: String, cfg: Dictionary) -> void` — §CU: símbolo y lema del partido (solo apariencia; el lema se limpia y se acorta) y base social, que suma a los indicadores iniciales
 - `static construir_partido( nombre: String, sigla: String, region_bastion: String, respuestas: Array[Dictionary], catalogo_ideologia: Dictionary ) -> Dictionary` — Arma el diccionario del partido del jugador (ejes, perfil, escaños, indicadores iniciales) desde su nombre, región y respuestas.
 
-## `GirasRegionales` (`sim/giras_regionales.gd`)
-
-- `cfg() -> Dictionary` — Sección leyes.json › giras ({} si no existe: el módulo queda apagado).
-- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
-- `activa() -> Dictionary` — La gira en curso: {regs, semanas, hechas, pend, sem} o {} si estás en Santiago.
-- `recargo_carta(carta: Dictionary) -> int` — Movimientos extra de una carta mientras estás de gira: las que van al Congreso (requisitos › ley) cuestan más.
-- `factor(n: int) -> float` — Cuánto rinde cada región según cuántas recorres (1, 2 o 3).
-- `pendientes_semana(n: int) -> float` — Pendientes que se acumulan en Santiago por cada semana de gira con `n` regiones.
-- `vista_previa(regs: Array, semanas: int) -> Dictionary` — Lo que costaría y daría una gira (solo lectura): {aprob_region, aprob_total, relacion, internos, recargo, pendientes, capital, cohesion}.
-- `verificar(regs: Array, semanas: int) -> Dictionary` — ¿Se puede partir de gira ahora a esas regiones por esas semanas? {ok, razon}.
-- `semanas_para_poder() -> int` — Semanas que faltan para poder partir de nuevo (0 si ya se puede o hay una gira en curso).
-- `iniciar(regs: Array, semanas: int) -> Dictionary` — Parte de gira (entrada «ext»): esta semana ya cuenta como la primera fuera.
-- `volver() -> Dictionary` — Vuelve antes a Santiago (entrada «ext»): se pagan los pendientes acumulados hasta hoy.
-- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
-- `amanecer() -> void` — Cada semana de gobierno: sigue la gira (otra semana fuera) o vuelve si ya se cumplieron las semanas; un periodo nuevo la corta sin costo.
-
 ## `GrafoTrazado` (`sim/grafo_trazado.gd`)
 
 - `cargar(d: Dictionary) -> void` — Carga el grafo urbano (nodos y aristas) y prepara posiciones y adyacencias.
@@ -688,17 +678,13 @@
 - `repetida(id: String) -> bool` — = EmpresasPropiedad.carta_repetida (MotorMazo._robar).
 - `gasto(carta: Dictionary) -> bool` — = ¿es gasto? de MotorMazo._omitir_caja.
 
-## `ModoHistoria` (`sim/modo_historia.gd`)
+## `MesaGremio` (`sim/mesa_gremio.gd`)
 
-- `static escenarios(leyes: Dictionary) -> Array` — Escenarios del modo historia en el orden de los datos ([] si la sección no existe).
-- `static escenario(leyes: Dictionary, id: String) -> Dictionary` — Escenario `id` de leyes.json › modo_historia; {} si no existe.
-- `static id_de(estado: EstadoSimulacion) -> String` — Escenario de la partida ('' si no es del modo historia): lo lleva escrito el partido inicial.
-- `static partido(esc: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del escenario: partido propio con su ideología, habilidad y dificultad, partida corta sin etapa previa, los
-- `static aplicar_inicio(motor: MotorTurno, partido_ini: Dictionary) -> void` — Punto de partida de un escenario, leído del partido guardado: la partida empieza en la semana 1 de gobierno (sin etapa previa
-- `static objetivo(motor: MotorTurno, o: Dictionary, terminado: bool) -> Dictionary` — Estado de un objetivo: {id, tipo, texto, pista, estado (logrado | en_camino | pendiente | fallido), fraccion 0..1, actual, meta,
-- `static objetivos(motor: MotorTurno, leyes: Dictionary) -> Array[Dictionary]` — Objetivos del escenario de la partida con su estado ([] si no es del modo historia o el escenario ya no existe).
-- `static calificacion(leyes: Dictionary, cumplidos: int, total: int, caido: bool) -> Dictionary` — {estrellas, nombre} según la fracción de objetivos cumplidos (leyes.json › modo_historia › calificaciones); un gobierno caído vale 0.
-- `static resultado(motor: MotorTurno, leyes: Dictionary) -> Dictionary` — Resumen del escenario: {id, nombre, cumplidos, en_camino, total, semana, semanas, terminado, estrellas, calificacion}.
+- `static prob_acuerdo(mv: Movilizaciones, act: Dictionary) -> float` — Probabilidad de que la mesa termine en acuerdo: base, más por punto de relación del dirigente sobre lo neutro, menos por fase.
+- `static efectos_acuerdo(mv: Movilizaciones, act: Dictionary) -> Array` — Lo que cuesta y deja el acuerdo: sus efectos, la caja de la concesión (por la fuerza del gremio) y, si la ley rige, parte de la reversión.
+- `static juntar(efs: Array) -> Array` — Un efecto por indicador (suma los repetidos, en el orden en que aparecen): la carta no muestra «Capital ↓» y «Capital ↑» a la vez.
+- `static abrir(mv: Movilizaciones, act: Dictionary, sem: int) -> void` — Se sienta a la mesa: la escalada se congela hasta que la mesa cierre.
+- `static semana(mv: Movilizaciones, m: MotorTurno, c: Dictionary, st: Dictionary, sem: int) -> void` — Una semana con la mesa abierta: si aún no cierra, la protesta sigue a medio costo; si cierra, acuerdo o fracaso.
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
@@ -1370,6 +1356,40 @@
 - `usar(id: String) -> Dictionary` — Usa la vocería. {ok, salio_mal, delta} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo vocería.
 
+## `Movilizaciones` (`sim/movilizaciones.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › movilizaciones ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
+- `activa() -> Dictionary` — Movilización en curso: {id, g, carta, ley, fase, desde, sem_fase, pend, vence, postura, resistidas} o {}.
+- `gremio(g: String) -> Dictionary` — Datos de un gremio (leyes.json › movilizaciones › gremios).
+- `gremio_de(carta: String) -> String` — Gremio al que golpea una ley ("" si ninguno): el primero de la sección que la tiene en su lista.
+- `relacion_lider(g: String) -> float` — Relación del dirigente del gremio contigo (relacion_neutra si el gremio no tiene dirigente en el elenco).
+- `probabilidad(g: String, aprobada: bool) -> float` — Probabilidad de que el gremio se movilice por una ley (aprobada o en trámite).
+- `bonos() -> int` — Bonos pagados a gremios en este gobierno (con tope): cada uno encarece el siguiente y hace más probable movilizarse.
+- `azar(sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
+- `amanecer() -> void` — Cada semana de gobierno: avanza la movilización en curso (ley, plazo, desgaste, escalada y costo) o, si no hay, mira las leyes de la
+- `leyes_semana_pasada(_m: MotorTurno) -> Array` — [[carta, aprobada], …] de las leyes aprobadas (votación) o presentadas al Congreso (agenda) en el turno anterior de gobierno.
+- `prob_desgaste(semanas_resistidas: int) -> float` — Probabilidad de que el gremio se desgaste y levante la movilización tras `semanas_resistidas` semanas en que resististe.
+- `costo_semana(act: Dictionary) -> Array` — Efectos de una semana en la fase actual (por la fuerza del gremio), sin el componente regional.
+- `costo_regional(act: Dictionary) -> float` — Aprobación que pierde cada región del gremio por semana en la fase actual.
+- `efectos_opcion(opcion: String, act: Dictionary) -> Array` — Efectos inmediatos de una opción en la fase actual (lo que muestra la carta; el cambio de ley y la represión fallida van aparte).
+- `reversion(carta: String) -> Array` — Lo que se devuelve al suavizar una ley vigente: una fracción de sus efectos con el signo contrario (sin la aprobación).
+- `riesgo_opcion(opcion: String, act: Dictionary) -> Dictionary` — Lo que puede salir mal (para la carta y los bots): si resistes o reprimes y el gremio sigue, dos semanas de la fase siguiente.
+- `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (movilización que empieza o escala, y cómo terminó); se entregan una vez.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a la fase abierta (índice en OPCIONES): la aplica y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a una movilización.
+- `avisar(ev: Dictionary) -> void` — Suma un aviso a los de la semana (lo usa la mesa de negociación).
+
+## `MovilizacionesTextos` (`sim/movilizaciones_textos.gd`)
+
+- `static datos_gremio(g: String) -> Dictionary` — Textos del gremio: {nombre, corto, fases: [3]}.
+- `static nombre_gremio(g: String) -> String` — Nombre del gremio para los textos («los camioneros»).
+- `static fases(g: String) -> Array` — Nombres de las tres fases del gremio (marcha, paro y paro nacional, o los suyos).
+- `static ref_prensa(g: String, fase: int) -> String` — Titular corto para la prensa: el de la fase (0 a 2) o, con fase -1, el del acuerdo («Paro en los puertos», «Acuerdo con los portuarios»).
+- `static lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary` — Quien habla por el gremio: su dirigente del elenco ampliado o, si no tiene, su vocero de data/figuras_entorno.json («gremio:<id>»).
+- `static evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictionary` — Aviso con decisión de la fase abierta de la movilización `act` (Movilizaciones.activa()).
+- `static fin(m: MotorTurno, act: Dictionary, como: String) -> Dictionary` — Aviso breve sin decisión: el gremio se desgastó, el paro nacional se agotó, la ley cayó en el Congreso o la mesa terminó.
+
 ## `Nativo` (`sim/nativo.gd`)
 
 - `static disponible(clase: String) -> bool` — ¿Hay ruta nativa para `clase` en esta plataforma y con la versión esperada? (falso con forzar_gdscript o SIM_SIN_NATIVO=1).
@@ -1491,22 +1511,6 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «personajes» (respuesta a un arco o charla con respuesta, CharlaPersonajes).
 - `destacados(n: int) -> Array[String]` — Hasta `n` ministros del gabinete con algo que decir (ánimo no neutral o un recuerdo reciente), los más recientes primero.
 
-## `PuntoPrensa` (`sim/punto_prensa.gd`)
-
-- `cfg() -> Dictionary` — leyes.json › discursos › punto_prensa ({} si no hay sección o está apagada).
-- `activo() -> bool` — ¿Hay punto de prensa en esta partida? (necesita la prensa con sus medios).
-- `actual() -> Dictionary` — Punto de prensa abierto esta semana: {s, p, r, v, d} ({} si no hay).
-- `pendiente() -> int` — Índice de la próxima pregunta sin responder del punto abierto (-1 si no hay punto o ya se respondió todo).
-- `espera() -> int` — Semanas que faltan para poder citar otro punto de prensa (0 = ya se puede).
-- `verificar() -> Dictionary` — ¿Se puede citar un punto de prensa ahora? {ok, costo} o {ok: false, razon[, semanas]}.
-- `temas_semana() -> Array[Dictionary]` — Temas posibles de las preguntas, de más a menos peso: [{t, r, c}] con los hechos de esta semana y la anterior (HechosPrensa) y los
-- `preguntas() -> Array[Dictionary]` — Las preguntas que traería un punto de prensa ahora: [{t, r, c, m (medio), per (periodista)}] (entre preguntas_min y preguntas_max:
-- `abrir() -> Dictionary` — Cita el punto de prensa: cobra el movimiento y fija las preguntas. {ok, preguntas} o {ok: false, razon}.
-- `respuesta(id: String) -> Dictionary` — Datos de una forma de responder ({} si no existe).
-- `vista(i: int, resp: String) -> Dictionary` — Lo que se espera de responder la pregunta `i` con `resp`: {ok, aprob, riesgo, mal, relacion, postura} o {ok: false, razon}.
-- `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
-- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
-
 ## `Regiones` (`sim/regiones.gd`)
 
 - `cargar(p_regiones: Array) -> void` — Carga las regiones y calcula los pesos por población.
@@ -1577,23 +1581,6 @@
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `releer_configuracion() -> void` — La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
-
-## `RivalNemesis` (`sim/rival_nemesis.gd`)
-
-- `cfg() -> Dictionary` — Sección leyes.json › rival_nemesis ({} si no existe: el módulo queda apagado).
-- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera semana de gobierno).
-- `activo() -> bool` — ¿El rival existe en esta partida? (sección activa y ya pasó una semana de gobierno).
-- `id() -> String` — Id del personaje del elenco ampliado que hace de rival.
-- `ficha() -> Dictionary` — {id, nombre, rol} del rival.
-- `fuerza() -> float` — Fuerza del rival (0 a 100).
-- `nivel() -> String` — «debil», «en_pie», «fuerte» o «amenaza» según los umbrales de leyes.json › rival_nemesis › niveles.
-- `visible() -> bool` — ¿Se muestra? En gobierno, y en la campaña que sigue a tu gobierno (es tu rival en esa elección).
-- `rival_eleccion() -> String` — Id del rival si te enfrenta en la elección en curso (la campaña que sigue a tu gobierno); "" si no.
-- `efecto_eleccion() -> float` — Puntos de voto que te suma (+) o resta (−) el rival en la elección en curso: su fuerza frente a la neutra, con tope.
-- `serie() -> Array` — Fuerza al final de cada una de las últimas semanas (la más reciente al final).
-- `causas() -> Array` — Lo último que lo movió: [{sem, clave, delta, ref}], lo más reciente al final.
-- `reaccion() -> Dictionary` — Su última reacción: {sem, clave, delta, ref, n} o {}.
-- `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, ajusta la fuerza y deja una reacción si hubo algo pesado.
 
 ## `SalaCrisis` (`sim/sala_crisis.gd`)
 

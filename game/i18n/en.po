@@ -12498,3 +12498,47 @@ msgstr "gave you %s points"
 
 msgid "Tu rival, %s, llegó con fuerza %d de 100: %s de voto."
 msgstr "Your rival, %s, arrived with strength %d out of 100: %s of the vote."
+msgid "CASO DE CORRUPCIÓN"
+msgstr "CORRUPTION CASE"
+
+msgid "CASO ABIERTO"
+msgstr "OPEN CASE"
+
+msgid "SIN RESPONSABILIDAD"
+msgstr "CLEARED"
+
+msgid "CON RESPONSABILIDAD"
+msgstr "RESPONSIBLE"
+
+msgid "PRUEBAS NUEVAS"
+msgstr "NEW EVIDENCE"
+
+msgid "ARCHIVADO"
+msgstr "CLOSED"
+
+msgid "MOVILIZACIÓN"
+msgstr "MOBILIZATION"
+
+msgid "SEMANA %d"
+msgstr "WEEK %d"
+
+msgid "Por la ley «%s» · %s"
+msgstr "Over the law «%s» · %s"
+
+msgid "en trámite"
+msgstr "in Congress"
+
+msgid "ya rige"
+msgstr "in force"
+
+msgid "Cada semana sin acuerdo: %s"
+msgstr "Each week without a deal: %s"
+
+msgid "y %s en sus %d regiones"
+msgstr "and %s in its %d regions"
+
+msgid "Gremios, dirigentes y cifras ilustrativos y ficticios."
+msgstr "Groups, leaders and figures are illustrative and fictional."
+
+msgid "Bonos pagados a gremios en este gobierno: %d. El próximo sale más caro."
+msgstr "Bonuses paid to groups in this government: %d. The next one costs more."

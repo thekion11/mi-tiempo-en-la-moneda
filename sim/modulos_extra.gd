@@ -39,6 +39,8 @@ var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (1
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
 var choques: ChoquesMinistros  # choques entre ministros y presión de la aprobación baja sobre su lealtad (16-dic-2026)
+var movil: Movilizaciones  # gremios que se movilizan cuando una ley los golpea: marcha, paro y paro nacional (r13, 16-dic-2026)
+var casos: CasosCorrupcion  # casos de corrupción con decisión: defender, sacar o investigar (r13, 16-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
@@ -96,6 +98,8 @@ func _init(p_motor: MotorTurno) -> void:
 	profundidad = ProfundidadPersonajes.new(p_motor)
 	crisis_gab = CrisisGabinete.new(p_motor)
 	choques = ChoquesMinistros.new(p_motor)
+	movil = Movilizaciones.new(p_motor)
+	casos = CasosCorrupcion.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
@@ -141,12 +145,14 @@ func amanecer_gobierno() -> void:
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
 	giras.amanecer()  # gira regional en curso: otra semana fuera (un movimiento interno menos) o la vuelta con los pendientes
 	choques.amanecer()  # después de la crisis (no se pelean durante un cambio) y antes de la profundidad (lee portazos y salidas)
+	movil.amanecer()  # leyes de la semana pasada que golpean a un gremio y la movilización en curso
 	voz.amanecer()  # voces regionales: pase cada pocas semanas (trato, efectos, delegados y cola de eventos)
 	autoridades.amanecer()  # jefes de instituciones: lo nuevo del registro empuja sus agendas
 	exterior.amanecer()  # tensiones con los vecinos, decisiones vencidas y rondas de tratados
 	cuenta.amanecer()  # anuncios de la Cuenta Pública cumplidos, caídos o vencidos (solo si hay compromisos abiertos)
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
+	casos.amanecer()  # después de la profundidad: no abre un caso sobre quien ya tiene abierto su arco de escándalo
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
 	nemesis.amanecer()  # el rival con nombre lee la semana pasada (después de la sala de crisis, los choques y la gira)
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
@@ -198,6 +204,10 @@ func reproducir(ent: Dictionary) -> void:
 		crisis_gab.reproducir(ent)
 	elif String(ent["modulo"]) == "choques":
 		choques.reproducir(ent)
+	elif String(ent["modulo"]) == Movilizaciones.MODULO:
+		movil.reproducir(ent)
+	elif String(ent["modulo"]) == CasosCorrupcion.MODULO:
+		casos.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":
