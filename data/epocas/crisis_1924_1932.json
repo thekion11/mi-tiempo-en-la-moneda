@@ -42,7 +42,8 @@
    "gobernante": {
     "nombre": "Arturo Alessandri Palma",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1924"
    },
    "bandos": [
     {
@@ -371,7 +372,8 @@
    "gobernante": {
     "nombre": "Luis Altamirano Talavera",
     "cargo": "Presidente de la Junta de Gobierno",
-    "real": true
+    "real": true,
+    "bando": "militares_1924j"
    },
    "bandos": [
     {
@@ -653,7 +655,8 @@
    "gobernante": {
     "nombre": "Emilio Bello Codesido",
     "cargo": "Presidente de la Junta de Gobierno",
-    "real": true
+    "real": true,
+    "bando": "liberales_1925j"
    },
    "bandos": [
     {
@@ -927,7 +930,8 @@
    "gobernante": {
     "nombre": "Arturo Alessandri Palma",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1925a"
    },
    "bandos": [
     {
@@ -1283,7 +1287,8 @@
    "gobernante": {
     "nombre": "Luis Barros Borgoño",
     "cargo": "Vicepresidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1925"
    },
    "bandos": [
     {
@@ -1621,7 +1626,8 @@
    "gobernante": {
     "nombre": "Emiliano Figueroa Larraín",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1925"
    },
    "bandos": [
     {
@@ -2035,7 +2041,8 @@
    "gobernante": {
     "nombre": "Carlos Ibáñez del Campo",
     "cargo": "Vicepresidente (abril-julio 1927) y Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "militares_1925"
    },
    "bandos": [
     {
@@ -2657,7 +2664,8 @@
    "gobernante": {
     "nombre": "Juan Esteban Montero Rodríguez",
     "cargo": "Vicepresidente de la República (27-07 a 20-08 y desde 15-11-1931)",
-    "real": true
+    "real": true,
+    "bando": "radicales_1931"
    },
    "bandos": [
     {
@@ -2943,7 +2951,8 @@
    "gobernante": {
     "nombre": "Juan Esteban Montero Rodríguez",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1931m"
    },
    "bandos": [
     {
@@ -3288,7 +3297,8 @@
    "gobernante": {
     "nombre": "Arturo Puga Osorio",
     "cargo": "Presidente de la Junta de Gobierno de la República Socialista",
-    "real": true
+    "real": true,
+    "bando": "socialistas_1932j"
    },
    "bandos": [
     {
@@ -3570,7 +3580,8 @@
    "gobernante": {
     "nombre": "Carlos Dávila Espinoza",
     "cargo": "Presidente de la Junta y luego Presidente Provisional (desde 8-07-1932)",
-    "real": true
+    "real": true,
+    "bando": "ibanistas_1932d"
    },
    "bandos": [
     {
@@ -3842,7 +3853,8 @@
    "gobernante": {
     "nombre": "Bartolomé Blanche Espejo",
     "cargo": "Presidente Provisional",
-    "real": true
+    "real": true,
+    "bando": "militares_1932b"
    },
    "bandos": [
     {
@@ -4107,7 +4119,8 @@
    "gobernante": {
     "nombre": "Abraham Oyanedel Urrutia",
     "cargo": "Vicepresidente de la República (presidente de la Corte Suprema)",
-    "real": true
+    "real": true,
+    "bando": null
    },
    "bandos": [
     {

@@ -42,7 +42,8 @@
    "gobernante": {
     "nombre": "Arturo Alessandri Palma",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberales_1932"
    },
    "bandos": [
     {
@@ -656,7 +657,8 @@
    "gobernante": {
     "nombre": "Pedro Aguirre Cerda",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1937"
    },
    "bandos": [
     {
@@ -1224,7 +1226,8 @@
    "gobernante": {
     "nombre": "Jerónimo Méndez Arancibia",
     "cargo": "Vicepresidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1941"
    },
    "bandos": [
     {
@@ -1540,7 +1543,8 @@
    "gobernante": {
     "nombre": "Juan Antonio Ríos Morales",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1941"
    },
    "bandos": [
     {
@@ -1982,7 +1986,8 @@
    "gobernante": {
     "nombre": "Alfredo Duhalde Vásquez",
     "cargo": "Vicepresidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1945"
    },
    "bandos": [
     {
@@ -2340,7 +2345,8 @@
    "gobernante": {
     "nombre": "Gabriel González Videla",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "radicales_1945"
    },
    "bandos": [
     {
@@ -2917,7 +2923,8 @@
    "gobernante": {
     "nombre": "Carlos Ibáñez del Campo",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "agrario_laborista_1953"
    },
    "bandos": [
     {

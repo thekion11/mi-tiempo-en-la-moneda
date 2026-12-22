@@ -163,6 +163,18 @@ def apellidos_en_ids(denegados: dict) -> set:
     return {sin_tildes(p).lower() for p in denegados.get("apellidos_en_ids", [])}
 
 
+def bando_gobernante(g: dict, curado: dict, importados: list):
+    """Id importado del bando del gobernante (modos «Jugar como» y «Enfrentar al presidente real», sim/epoca_modos.gd): el «bando» de la
+    fuente si es el id de un bando o el único cuyo id empieza con él y «_»; si no, el de tools/epocas_neutros.json › bando_gobernante (null:
+    sin bando). None si no se resuelve (el importador avisa)."""
+    ids = [b["id"] for b in g["bandos"]]
+    v = curado[g["id"]] if g["id"] in curado else g["gobernante"].get("bando")
+    if g["id"] not in curado and v not in ids:
+        pref = [i for i in ids if isinstance(v, str) and i.startswith(v + "_")]
+        v = pref[0] if len(pref) == 1 else None
+    return importados[ids.index(v)]["id"] if v in ids else None
+
+
 def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> list:
     """Errores de un paquete de época generado (lo que exige --verificar)."""
     err = []
@@ -180,6 +192,8 @@ def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> li
             err.append(f"{gid}: fuentes del gobierno vacías o desconocidas")
         if not g.get("bandos"):
             err.append(f"{gid}: sin bandos")
+        if g.get("gobernante", {}).get("bando") is not None and g["gobernante"]["bando"] not in [b.get("id") for b in g.get("bandos", [])]:
+            err.append(f"{gid}: el bando del gobernante «{g['gobernante']['bando']}» no es un bando del gobierno")
         siglas = set()
         for b in g.get("bandos", []):
             s = b.get("sigla", "")

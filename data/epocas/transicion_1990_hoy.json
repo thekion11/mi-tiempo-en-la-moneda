@@ -47,7 +47,8 @@
    "gobernante": {
     "nombre": "Patricio Aylwin Azócar",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pdc_aylwin"
    },
    "bandos": [
     {
@@ -695,7 +696,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (1994-2000)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "pdc_1994"
    },
    "bandos": [
     {
@@ -1323,7 +1325,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (2000-2006)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "ppd_2000"
    },
    "bandos": [
     {
@@ -1839,7 +1842,8 @@
    "gobernante": {
     "nombre": "Presidenta de la República (2006-2010)",
     "cargo": "Presidenta de la República",
-    "real": false
+    "real": false,
+    "bando": "ps_2006"
    },
    "bandos": [
     {
@@ -2387,7 +2391,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (2010-2014)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "rn_2010"
    },
    "bandos": [
     {
@@ -2947,7 +2952,8 @@
    "gobernante": {
     "nombre": "Presidenta de la República (2014-2018)",
     "cargo": "Presidenta de la República",
-    "real": false
+    "real": false,
+    "bando": "ps_2014"
    },
    "bandos": [
     {
@@ -3526,7 +3532,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (2018-2022)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "rn_2018"
    },
    "bandos": [
     {
@@ -4223,7 +4230,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (2022-2026)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "fa_2022"
    },
    "bandos": [
     {
@@ -4989,7 +4997,8 @@
    "gobernante": {
     "nombre": "Presidente de la República (2026-2030)",
     "cargo": "Presidente de la República",
-    "real": false
+    "real": false,
+    "bando": "rep_2026"
    },
    "en_curso": true,
    "bandos": [

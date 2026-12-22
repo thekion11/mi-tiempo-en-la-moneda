@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Ramón Freire Serrano",
     "cargo": "Director Supremo",
-    "real": true
+    "real": true,
+    "bando": "pipiolos_1823"
    },
    "bandos": [
     {
@@ -592,7 +593,8 @@
    "gobernante": {
     "nombre": "Manuel Blanco Encalada",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pipiolos_1826"
    },
    "bandos": [
     {
@@ -879,7 +881,8 @@
    "gobernante": {
     "nombre": "Agustín Eyzaguirre Arechavala",
     "cargo": "Vicepresidente a cargo del Ejecutivo",
-    "real": true
+    "real": true,
+    "bando": "pelucones_1826b"
    },
    "bandos": [
     {
@@ -1114,7 +1117,8 @@
    "gobernante": {
     "nombre": "Ramón Freire Serrano",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pipiolos_1827a"
    },
    "bandos": [
     {
@@ -1357,7 +1361,8 @@
    "gobernante": {
     "nombre": "Francisco Antonio Pinto Díaz",
     "cargo": "Vicepresidente y luego Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "pipiolos_1827b"
    },
    "bandos": [
     {
@@ -1908,7 +1913,8 @@
    "gobernante": {
     "nombre": "Francisco Ramón Vicuña Larraín",
     "cargo": "Vicepresidente a cargo del Ejecutivo (presidente del Senado)",
-    "real": true
+    "real": true,
+    "bando": "pipiolos_1829"
    },
    "bandos": [
     {
@@ -2243,7 +2249,8 @@
    "gobernante": {
     "nombre": "José Tomás Ovalle Bezanilla",
     "cargo": "Vicepresidente y presidente provisional",
-    "real": true
+    "real": true,
+    "bando": "pelucones_1830"
    },
    "bandos": [
     {

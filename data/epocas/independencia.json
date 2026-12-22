@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "Mateo de Toro y Zambrano",
     "cargo": "Presidente de la Primera Junta Nacional de Gobierno",
-    "real": true
+    "real": true,
+    "bando": "moderados_1810"
    },
    "bandos": [
     {
@@ -616,7 +617,8 @@
    "gobernante": {
     "nombre": "José Miguel Carrera Verdugo",
     "cargo": "Presidente de la Junta y jefe militar",
-    "real": true
+    "real": true,
+    "bando": "carrerinos_1811"
    },
    "bandos": [
     {
@@ -1108,7 +1110,8 @@
    "gobernante": {
     "nombre": "José Miguel Infante Rojas",
     "cargo": "Presidente de la Junta Gubernativa (por turnos)",
-    "real": true
+    "real": true,
+    "bando": "moderados_1813"
    },
    "bandos": [
     {
@@ -1453,7 +1456,8 @@
    "gobernante": {
     "nombre": "Francisco de la Lastra y de la Sotta",
     "cargo": "Director Supremo",
-    "real": true
+    "real": true,
+    "bando": "moderados_1814"
    },
    "bandos": [
     {
@@ -1750,7 +1754,8 @@
    "gobernante": {
     "nombre": "José Miguel Carrera Verdugo",
     "cargo": "Presidente de la Junta",
-    "real": true
+    "real": true,
+    "bando": "carrerinos_1814b"
    },
    "bandos": [
     {
@@ -2015,7 +2020,8 @@
    "gobernante": {
     "nombre": "Mariano Osorio",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "realistas_1814c"
    },
    "bandos": [
     {
@@ -2405,7 +2411,8 @@
    "gobernante": {
     "nombre": "Francisco Casimiro Marcó del Pont",
     "cargo": "Gobernador y capitán general",
-    "real": true
+    "real": true,
+    "bando": "realistas_1815"
    },
    "bandos": [
     {
@@ -2763,7 +2770,8 @@
    "gobernante": {
     "nombre": "Bernardo O'Higgins Riquelme",
     "cargo": "Director Supremo",
-    "real": true
+    "real": true,
+    "bando": "ohigginianos_1817"
    },
    "bandos": [
     {

@@ -118,6 +118,7 @@ class Ids:
 
     def __init__(self, neutros: dict):
         self.fijos = neutros.get("ids", {})
+        self.bando_gob = neutros.get("bando_gobernante", {})  # bando del gobernante cuando la fuente lo da como texto libre
         self.palabras = neutros.get("reemplazo_ids", {})
         self.vetados = ec.apellidos_en_ids({"apellidos_en_ids": list(neutros.get("apellidos_sueltos", {}).keys())})
         self.usados: set = set()
@@ -217,6 +218,9 @@ def gobierno(g: dict, reg: dict, limpiar, validos: dict, ids, cuenta: dict, avis
         out["en_curso"] = True
     usadas: set = set()
     out["bandos"] = [bando(b, reg, limpiar, validos, usadas, g["id"], cuenta, avisos, ids, g["desde"][:4]) for b in g["bandos"]]
+    out["gobernante"]["bando"] = ec.bando_gobernante(g, ids.bando_gob, out["bandos"])  # modos de época (sim/epoca_modos.gd)
+    if out["gobernante"]["bando"] is None and g["id"] not in ids.bando_gob:
+        avisos.append(f"{g['id']}: bando del gobernante sin resolver («{gob.get('bando')}»): súmalo a epocas_neutros.json › bando_gobernante")
     figuras = []
     for f in g.get("figuras_clave", []):
         if utilizable(reg, f.get("nombre"), avisos):
@@ -356,7 +360,7 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))

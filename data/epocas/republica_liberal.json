@@ -43,7 +43,8 @@
    "gobernante": {
     "nombre": "José Joaquín Pérez Mascayano",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "fusion_1862"
    },
    "bandos": [
     {
@@ -606,7 +607,8 @@
    "gobernante": {
     "nombre": "Federico Errázuriz Zañartu",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_1871"
    },
    "bandos": [
     {
@@ -1071,7 +1073,8 @@
    "gobernante": {
     "nombre": "Aníbal Pinto Garmendia",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "alianza_liberal_1876"
    },
    "bandos": [
     {
@@ -1680,7 +1683,8 @@
    "gobernante": {
     "nombre": "Domingo Santa María González",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_1881"
    },
    "bandos": [
     {
@@ -2184,7 +2188,8 @@
    "gobernante": {
     "nombre": "José Manuel Balmaceda Fernández",
     "cargo": "Presidente de la República",
-    "real": true
+    "real": true,
+    "bando": "liberal_gobiernista_1886"
    },
    "bandos": [
     {

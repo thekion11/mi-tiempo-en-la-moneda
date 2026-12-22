@@ -39,7 +39,8 @@
    "gobernante": {
     "nombre": "Augusto Pinochet Ugarte",
     "cargo": "Presidente de la República y candidato único de la opción Sí",
-    "real": true
+    "real": true,
+    "bando": "si_gobierno_1988"
    },
    "bandos": [
     {
