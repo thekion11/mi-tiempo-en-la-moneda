@@ -53,6 +53,8 @@ static func _moderadora(motor: MotorTurno, texto: String) -> Dictionary:
 
 
 static func _signo(x: float) -> String:
+	if absf(x) < 0.05:  # ronda 14: nada de «−0,0» (esquivar una pregunta rinde casi cero)
+		return Tema.dec(0.0)
 	return ("+" if x >= 0.0 else "−") + Tema.dec(absf(x))
 
 

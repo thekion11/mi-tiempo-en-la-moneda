@@ -57,12 +57,41 @@ func _linea(dia: PantallaDia, n: int) -> void:
 	var d := _dlg(dia)
 	if d == null:
 		return
-	while d.linea_actual() < n:
+	var vueltas := 0
+	while d.linea_actual() < mini(n, d._lineas.size() - 1) and vueltas < 50:
+		vueltas += 1
 		d.tocar()
 		if d.escribiendo():
 			d.tocar()
 	if d.escribiendo():
 		d.tocar()
+
+
+func _a_la_cuenta(d: Dictionary, partido: Dictionary, semilla: int) -> MotorTurno:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 13
+	var m := Partida.crear(d, semilla, partido)
+	Bots.jugar_previa(m)
+	for _s in range(int(d["leyes"]["hemiciclo"]["semanas_campana"])):
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	if not Bots.elegir(m, d, "codicioso", rng):
+		m.cerrar()
+		return null
+	var presento := false
+	for _s in range(30):
+		if m.mod.cuenta.disponible():
+			return m
+		if not presento and m.estado.turno_actual >= 4:
+			for pr in m.estado.promesas_pendientes():
+				m.estado.pa_actual = maxi(m.estado.pa_actual, 10)
+				if bool(m.agenda.presentar(String(pr["carta_id"]), "simple")["ok"]):
+					presento = true
+					break
+		Bots.jugar_turno(m, "humano", rng)
+		m.terminar_turno()
+	m.cerrar()
+	return null
 
 
 func _correr() -> void:
@@ -77,26 +106,15 @@ func _correr() -> void:
 	for p in d["ideologia"]["preguntas"]:
 		resp.append(p["opciones"][1])
 	var partido := GeneradorPartido.construir_partido("Movimiento Cívico Austral", "MCA", "metropolitana", resp, d["ideologia"])
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5
-	var m := Partida.crear(d, 41, partido)
-	Bots.jugar_previa(m)
-	for _s in range(int(d["leyes"]["hemiciclo"]["semanas_campana"])):
-		Bots.jugar_turno(m, "codicioso", rng)
-		m.terminar_turno()
-	Bots.elegir(m, d, "codicioso", rng)
-	var presento := false
-	for _s in range(30):
-		if m.mod.cuenta.disponible():
+	var m: MotorTurno = null
+	for semilla in [41, 42, 43, 44, 45]:  # la primera partida que gana la elección y llega a la Cuenta Pública
+		m = _a_la_cuenta(d, partido, semilla)
+		if m != null:
 			break
-		if not presento and m.estado.turno_actual >= 4:
-			for pr in m.estado.promesas_pendientes():
-				m.estado.pa_actual = maxi(m.estado.pa_actual, 10)
-				if bool(m.agenda.presentar(String(pr["carta_id"]), "simple")["ok"]):
-					presento = true
-					break
-		Bots.jugar_turno(m, "humano", rng)
-		m.terminar_turno()
+		print("captura_discursos: la semilla %d no llega a la Cuenta Pública" % semilla)
+	if m == null:
+		quit(1)
+		return
 	var aviso := {}
 	for ev in m.ultimos_eventos:
 		if ev.has("cadena"):
@@ -185,4 +203,37 @@ func _correr() -> void:
 	await _elegir(dia, 0)
 	await _linea(dia, 0)
 	await _guardar("discursos_12_cierre_punto")
+	if _dlg(dia) != null:
+		_dlg(dia).cerrar()
+	await process_frame
+	# Ronda 14: lo anunciado se cobra. Un anuncio vence incumplido, el asistente lo cuenta, la vocera avisa en la sala de prensa y la Cuenta
+	# siguiente lo recuerda (aquí se abre directo, sin esperar al año siguiente).
+	var abiertos := m.mod.cuenta.compromisos(true)
+	if not abiertos.is_empty():
+		abiertos[0]["vence"] = m.eventos.semana_abs() - 1
+		m.mod.cuenta.amanecer()
+	if abiertos.size() > 1:
+		abiertos[1]["vence"] = m.eventos.semana_abs() + 4
+	AsistenteSemana.abrir(dia)
+	await _linea(dia, 1)
+	await _guardar("discursos_13_asistente_incumplido")
+	if _dlg(dia) != null:
+		_dlg(dia).cerrar()
+	await process_frame
+	m.estado.extra["punto"]["ult"] = -1000
+	m.estado.extra["punto"]["cur"] = {}
+	m.estado.pa_actual = maxi(m.estado.pa_actual, 4)
+	DiscursosUI.punto(dia, func() -> void: pass)
+	await _linea(dia, 1)
+	await _opciones(dia)
+	await _guardar("discursos_14_punto_riesgo")
+	await _elegir(dia, 0)
+	await _opciones(dia)
+	await _guardar("discursos_15_pregunta_pendiente")
+	if _dlg(dia) != null:
+		_dlg(dia).cerrar()
+	await process_frame
+	DiscursosUI.cuenta(dia, func() -> void: pass)
+	await _linea(dia, 1)
+	await _guardar("discursos_16_rendicion")
 	quit()

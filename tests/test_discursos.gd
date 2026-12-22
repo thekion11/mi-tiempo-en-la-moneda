@@ -230,6 +230,44 @@ func _replay_cuenta(datos: Dictionary, g: Dictionary, h: String) -> void:
 	m.cerrar()
 
 
+func _ronda14(datos: Dictionary, g: Dictionary) -> void:
+	## Ronda 14 (22-dic-2026): lo anunciado se recuerda y se cobra. La prensa pregunta por lo que está por vencer, lo incumplido sube el
+	## riesgo de frase viral, el asistente cuenta lo que se resolvió esta semana y la Cuenta siguiente recuerda lo anunciado.
+	var pp_cfg: Dictionary = datos["leyes"]["discursos"]["punto_prensa"]
+	var m := Partida.reproducir(datos, g)
+	var cu := m.mod.cuenta
+	var pp := m.mod.punto
+	var no_medida: Array = cu.opciones().filter(func(o: Dictionary) -> bool: return String(o["tipo"]) == "promesa")
+	_check(not no_medida.is_empty(), "hay promesas para anunciar")
+	if no_medida.is_empty():
+		m.cerrar()
+		return
+	var ids: Array = [String(no_medida[0]["id"])]
+	_check(bool(cu.emitir(ids, "tecnico", "breve").get("ok", false)), "Cuenta con una promesa")
+	_check(cu.por_vencer(int(pp_cfg["aviso_anuncio_semanas"])).is_empty(), "recién anunciado no está por vencer")
+	_check(DiscursosUI.compromisos_texto(m).contains(String(no_medida[0]["titulo"]) if no_medida[0].has("titulo") else String(no_medida[0]["nombre"])), "el Despacho nombra lo pendiente con su plazo")
+	var k: Dictionary = cu.compromisos(true)[0]
+	k["vence"] = m.eventos.semana_abs() + 5
+	_check(cu.por_vencer(int(pp_cfg["aviso_anuncio_semanas"])).size() == 1, "a 5 semanas del plazo está por vencer")
+	var temas := pp.temas_semana()
+	_check(temas.any(func(t: Dictionary) -> bool: return String(t["t"]) == "anuncio_pendiente" and String(t["r"]) == String(k["nombre"])), "la prensa pregunta por el anuncio que vence")
+	k["vence"] = m.eventos.semana_abs() - 1
+	cu.amanecer()
+	_check(String(k["est"]) == "incumplido" and cu.incumplidos() == 1, "la promesa no cumplida vence incumplida")
+	_check(cu.resueltos_semana().size() == 1 and DiscursosUI.linea_resueltos(m).contains(String(k["nombre"])), "el asistente cuenta el anuncio incumplido de la semana")
+	_check(DiscursosUI.rendicion(m).contains(String(k["nombre"])), "la próxima Cuenta recuerda lo anunciado")
+	_check(DiscursosUI.riesgo_incumplidos(m) != "", "la vocera avisa que lo incumplido sube el riesgo")
+	m.estado.pa_actual = maxi(m.estado.pa_actual, 5)
+	_check(bool(pp.abrir().get("ok", false)), "punto de prensa tras el incumplimiento")
+	var con := float(pp.vista(0, "frase")["riesgo"])
+	k["est"] = "abierto"
+	var sin := float(pp.vista(0, "frase")["riesgo"])
+	k["est"] = "incumplido"
+	_check(absf(con - sin - float(pp_cfg["riesgo_por_incumplido"])) < 0.001 or con >= 1.0, "cada anuncio incumplido sube el riesgo de frase viral (%.2f vs %.2f)" % [con, sin])
+	_check(float(pp.vista(0, "datos")["riesgo"]) == 0.0, "responder con datos sigue sin riesgo")
+	m.cerrar()
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_datos(datos)
@@ -251,5 +289,6 @@ func _init() -> void:
 	_cuenta(datos, g)
 	_replay_cuenta(datos, g, h)
 	_punto(datos, g, h, rng)
+	_ronda14(datos, g)
 	print("test_discursos: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

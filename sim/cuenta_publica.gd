@@ -223,8 +223,7 @@ func _ejecutar(ids: Array, tono_id: String, cierre_id: String, v: Dictionary, vi
 		for rid in vi["por_region"]:
 			_m.regiones.aplicar_delta(e, float(vi["por_region"][rid]), String(rid), 0.0)
 	var sem := _m.eventos.semana_abs()
-	var resto := maxi(1, (e.duracion_mandato_dias - e.dia_actual) / e.dias_por_turno)
-	var vence := sem + mini(int(c["plazo_semanas"]), resto)
+	var vence := sem + plazo()
 	var nuevos: Array = []
 	for o in lista:
 		if String(o["tipo"]) == "medida":
@@ -263,6 +262,29 @@ func compromisos(solo_abiertos := false) -> Array:
 	if not _m.estado.extra.has("cuenta"):
 		return []
 	return (st()["comp"] as Array).filter(func(k: Dictionary) -> bool: return int(k["c"]) == _m.estado.ciclo and (not solo_abiertos or String(k["est"]) == "abierto"))
+
+
+func plazo() -> int:
+	## Semanas de plazo de un anuncio dado ahora: hasta la próxima Cuenta (plazo_semanas) o el fin del mandato, lo que llegue antes.
+	var e := (_ref.get_ref() as MotorTurno).estado
+	return mini(int(cfg()["plazo_semanas"]), maxi(1, (e.duracion_mandato_dias - e.dia_actual) / e.dias_por_turno))
+
+
+func resueltos_semana() -> Array:
+	## Compromisos de este gobierno que se cumplieron o incumplieron en esta semana: [{k, ref, nombre, est, …}] (ronda 14).
+	var sem := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+	return compromisos().filter(func(k: Dictionary) -> bool: return int(k.get("sr", -1)) == sem)
+
+
+func por_vencer(semanas: int) -> Array:
+	## Compromisos abiertos de este gobierno cuyo plazo vence en `semanas` o menos: [{k, ref, nombre, vence, …}] (la prensa pregunta).
+	var sem := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+	return compromisos(true).filter(func(k: Dictionary) -> bool: return int(k["vence"]) - sem <= semanas)
+
+
+func incumplidos() -> int:
+	## Anuncios de la Cuenta Pública incumplidos en este gobierno (la prensa ya no te cree igual: más riesgo en el punto de prensa).
+	return compromisos().filter(func(k: Dictionary) -> bool: return String(k["est"]) == "incumplido").size()
 
 
 func amanecer() -> void:
@@ -319,6 +341,7 @@ func _resolver(_m: MotorTurno, k: Dictionary, est: String) -> void:
 	var c := cfg()
 	var t: Dictionary = c["tipos"][String(k["k"])]
 	k["est"] = est
+	k["sr"] = _m.eventos.semana_abs()  # semana en que se resolvió (el asistente de la semana lo cuenta)
 	var ok := est == "cumplido"
 	_m.fx.sumar_ind("aprobacion", float(t["cumple"] if ok else t["incumple"]), String(c["texto_cumplido" if ok else "texto_incumplido"]))
 	_m.estado.registrar_accion("anuncio_cuenta", {"tipo": String(k["k"]), "nombre": String(k["nombre"]), "cumplido": ok}, true)

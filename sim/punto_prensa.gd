@@ -9,6 +9,8 @@ extends RefCounted
 ## el contraataque pueden salir mal: la frase se recorta y se viraliza; el traspié queda en el registro como el de la vocería, así que
 ## la tendencia del muro de la semana siguiente y los titulares de la prensa lo recogen (TendenciaRedes, HechosPrensa). Cifras en
 ## leyes.json › discursos › punto_prensa; textos en data/prensa.json › discursos.
+## Ronda 14 (22-dic-2026): también pregunta por los anuncios de la Cuenta Pública que están por vencer, y cada anuncio incumplido
+## sube el riesgo de que la frase o el contraataque se recorten (lo que anuncias se recuerda y se cobra).
 ## Estado: estado.extra["punto"] = {ult, cur: {s, p: [{t, r, c, m, per}], r: [respuestas], v: índice viral o -1, d}}. Abrir y cada
 ## respuesta son entradas «ext» (módulo «punto»); el azar es propio (Huella de la semilla, la semana y la pregunta).
 
@@ -109,6 +111,10 @@ func temas_semana() -> Array[Dictionary]:
 		if String(a["tipo"]) == "anuncio_cuenta" and not bool(a["detalle"]["cumplido"]):
 			lista.append([float(temas["anuncio_incumplido"]["peso"]), i, {"t": "anuncio_incumplido", "r": String(a["detalle"]["nombre"]), "c": ""}])
 			i += 1
+	if _m.mod.cuenta.activo():  # ronda 14: lo anunciado que está por vencer también se pregunta
+		for k in _m.mod.cuenta.por_vencer(int(c["aviso_anuncio_semanas"])):
+			lista.append([float(temas["anuncio_pendiente"]["peso"]), i, {"t": "anuncio_pendiente", "r": String(k["nombre"]), "c": ""}])
+			i += 1
 	lista.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1]))
 	var res: Array[Dictionary] = []
 	for x in lista:
@@ -206,6 +212,8 @@ func vista(i: int, resp: String) -> Dictionary:
 		riesgo += float(c["temas"].get(String(q["t"]), _NADA).get("riesgo", 0.0)) + float(c["riesgo_por_hostilidad"]) * maxf(0.0, -post)
 		if _m.estado.ind("aprobacion") < float(c["umbral_credibilidad"]):
 			riesgo += float(c["riesgo_extra_baja_credibilidad"])
+		if _m.mod.cuenta.activo():  # ronda 14: cada anuncio incumplido de la Cuenta Pública hace que la prensa te lea con más malicia
+			riesgo += minf(float(c["tope_riesgo_incumplidos"]), float(c["riesgo_por_incumplido"]) * _m.mod.cuenta.incumplidos())
 	return {"ok": true, "aprob": float(r["aprob"]) + float(r["por_postura"]) * post, "riesgo": clampf(riesgo, 0.0, 1.0), "mal": float(r["mal"]),
 		"relacion": float(r["relacion"]), "postura": post}
 

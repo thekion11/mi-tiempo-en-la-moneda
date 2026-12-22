@@ -211,6 +211,10 @@
 - `emitir(ids: Array, tono_id: String, cierre_id: String) -> Dictionary` — Da la Cuenta Pública: el resultado de la cadena ({ok, salio_mal, delta, cambios, reacciones…}) más {anuncios, cred, compromisos},
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cuenta».
 - `compromisos(solo_abiertos := false) -> Array` — Compromisos de las Cuentas de este gobierno: [{k, ref, nombre, reg, vence, est}] (est: abierto, cumplido o incumplido).
+- `plazo() -> int` — Semanas de plazo de un anuncio dado ahora: hasta la próxima Cuenta (plazo_semanas) o el fin del mandato, lo que llegue antes.
+- `resueltos_semana() -> Array` — Compromisos de este gobierno que se cumplieron o incumplieron en esta semana: [{k, ref, nombre, est, …}] (ronda 14).
+- `por_vencer(semanas: int) -> Array` — Compromisos abiertos de este gobierno cuyo plazo vence en `semanas` o menos: [{k, ref, nombre, vence, …}] (la prensa pregunta).
+- `incumplidos() -> int` — Anuncios de la Cuenta Pública incumplidos en este gobierno (la prensa ya no te cree igual: más riesgo en el punto de prensa).
 - `amanecer() -> void` — Amanecer de gobierno: revisa los compromisos abiertos (ley aprobada o caída, obra terminada, promesa cumplida, plazo vencido) y aplica
 
 ## `Datos` (`sim/datos.gd`)

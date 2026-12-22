@@ -42,11 +42,13 @@ static func nombre_anuncio(o: Dictionary) -> String:
 	return _llenar(String(tx("anuncios.%s.texto" % o["tipo"])), {"ref": ref})
 
 
-static func detalle_anuncio(o: Dictionary) -> String:
-	## Qué se sabe del anuncio (probabilidad, avance, costo) antes de elegirlo.
+static func detalle_anuncio(o: Dictionary, plazo: int = 1 << 30) -> String:
+	## Qué se sabe del anuncio (probabilidad, avance, costo) antes de elegirlo; con `plazo` (semanas), avisa si no alcanza a tiempo.
 	var t := String(tx("anuncios.%s.detalle" % o["tipo"]))
 	var vals := {"etapa": String(o.get("etapa", "")).to_lower(), "prob": roundi(100.0 * float(o.get("prob", 0.0))), "sem": Tema.cuantos(int(o.get("semanas", 0)), "semana", "semanas"),
 		"avance": roundi(100.0 * float(o.get("avance", 0.0))), "detalle": String(tx("medidas.%s.detalle" % o["ref"]))}
+	if String(o["tipo"]) in ["ley", "obra"] and int(o.get("semanas", 0)) > plazo:  # ronda 14: no alcanza antes de la próxima Cuenta
+		t += " " + String(tx("anuncios.fuera_plazo"))
 	return _llenar(t, vals)
 
 
@@ -75,13 +77,16 @@ static func cuenta(d: PantallaDia, fin: Callable, elegidos: Array = []) -> void:
 		if elegidos.has(o["id"]):
 			continue
 		var id := String(o["id"])
-		var det := detalle_anuncio(o) + " " + Idioma.t("Suma %s al decirlo.") % CadenaDebateUI._signo(float(o["aprob"]) * cred)
+		var det := detalle_anuncio(o, cu.plazo()) + " " + Idioma.t("Suma %s al decirlo.") % CadenaDebateUI._signo(float(o["aprob"]) * cred)
 		if float(o.get("fiscal", 0.0)) != 0.0:
 			det += " " + Idioma.t("Fiscal %s.") % CadenaDebateUI._signo(float(o["fiscal"]))
 		ops.append({"texto": nombre_anuncio(o), "detalle": det, "accion": func() -> void: cuenta(d, fin, elegidos + [id])})
 	var lineas: Array = []
 	if elegidos.is_empty():
 		lineas.append(CadenaDebateUI._vocera(String(tx("cuenta.intro")) + " " + _llenar(String(tx("cuenta.credibilidad")), {"cred": roundi(100.0 * cred)})))
+		var antes := rendicion(motor)  # ronda 14: lo anunciado el año pasado, con cómo terminó
+		if antes != "":
+			lineas.append(CadenaDebateUI._vocera(antes))
 		lineas.append(CadenaDebateUI._vocera(_llenar(String(tx("cuenta.elegir_primero")), {"max": maximo})))
 	else:
 		var nombres: Array = []
@@ -158,6 +163,48 @@ static func resumen_cuenta(motor: MotorTurno, r: Dictionary) -> String:
 	return t
 
 
+static func _estado_compromiso(motor: MotorTurno, k: Dictionary) -> String:
+	## «"Ley X", cumplido» / «"Obra Y", todavía pendiente (vence en 3 semanas)».
+	var est := String(k["est"])
+	if est == "abierto":
+		return _llenar(String(tx("cuenta.est_abierto")), {"ref": String(k["nombre"]), "sem": _semanas_faltan(motor, k)})
+	return _llenar(String(tx("cuenta.est_%s" % est)), {"ref": String(k["nombre"])})
+
+
+static func _semanas_faltan(motor: MotorTurno, k: Dictionary) -> String:
+	var n := maxi(0, int(k["vence"]) - motor.eventos.semana_abs())
+	return Tema.cuantos(n, "semana", "semanas")
+
+
+static func rendicion(motor: MotorTurno) -> String:
+	## Ronda 14: lo que anunciaste en las Cuentas anteriores de este gobierno y cómo terminó ("" si es la primera). Hasta 4, los más nuevos.
+	var ks := motor.mod.cuenta.compromisos()
+	if ks.is_empty():
+		return ""
+	var partes: Array = []
+	for k in ks.slice(maxi(0, ks.size() - 4)):
+		partes.append(_estado_compromiso(motor, k))
+	return _llenar(String(tx("cuenta.anterior")), {"lista": "; ".join(partes)})
+
+
+static func linea_resueltos(motor: MotorTurno) -> String:
+	## Ronda 14: los anuncios de la Cuenta Pública que se cumplieron o incumplieron esta semana ("" si ninguno). Para el asistente de la semana.
+	var partes: Array = []
+	for k in motor.mod.cuenta.resueltos_semana():
+		partes.append(_llenar(String(tx("cuenta.%s" % ("cumplido" if String(k["est"]) == "cumplido" else "incumplido"))), {"ref": String(k["nombre"])}))
+	return " ".join(partes)
+
+
+static func riesgo_incumplidos(motor: MotorTurno) -> String:
+	## Ronda 14: aviso de que los anuncios incumplidos suben el riesgo de frase viral ("" si no hay incumplidos).
+	var n := motor.mod.cuenta.incumplidos()
+	if n <= 0 or not motor.mod.cuenta.activo():
+		return ""
+	var c := motor.mod.punto.cfg()
+	var r := minf(float(c["tope_riesgo_incumplidos"]), float(c["riesgo_por_incumplido"]) * n)
+	return _llenar(String(tx("cuenta.riesgo")), {"n": n, "r": roundi(100.0 * r)})
+
+
 static func compromisos_texto(motor: MotorTurno) -> String:
 	## «Anuncios de la Cuenta Pública. Pendientes: 2; cumplidos: 1; incumplidos: 1» ("" sin anuncios en este gobierno).
 	var ks := motor.mod.cuenta.compromisos()
@@ -166,7 +213,15 @@ static func compromisos_texto(motor: MotorTurno) -> String:
 	var n := {"abierto": 0, "cumplido": 0, "incumplido": 0}
 	for k in ks:
 		n[String(k["est"])] = int(n.get(String(k["est"]), 0)) + 1
-	return Idioma.t("Anuncios de la Cuenta Pública. Pendientes: %d; cumplidos: %d; incumplidos: %d.") % [int(n["abierto"]), int(n["cumplido"]), int(n["incumplido"])]
+	var t := Idioma.t("Anuncios de la Cuenta Pública. Pendientes: %d; cumplidos: %d; incumplidos: %d.") % [int(n["abierto"]), int(n["cumplido"]), int(n["incumplido"])]
+	var abiertos := motor.mod.cuenta.compromisos(true)
+	abiertos.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["vence"]) < int(b["vence"]))
+	var plazos: Array = []
+	for k in abiertos.slice(0, 2):  # ronda 14: los que vencen primero, con su plazo
+		plazos.append(_llenar(String(tx("cuenta.plazo_item")), {"ref": String(k["nombre"]), "sem": _semanas_faltan(motor, k)}))
+	if not plazos.is_empty():
+		t += " " + _llenar(String(tx("cuenta.pendiente")), {"lista": "; ".join(plazos)})
+	return t
 
 
 # ---------------------------------------------------------------- punto de prensa
@@ -192,7 +247,11 @@ static func punto(d: PantallaDia, fin: Callable) -> void:
 			return
 		d._refrescar()
 		var n := (r["preguntas"] as Array).size()
-		CadenaDebateUI._paso(d, [CadenaDebateUI._vocera(_llenar(String(tx("punto.intro")), {"n": n}))],
+		var intro: Array = [CadenaDebateUI._vocera(_llenar(String(tx("punto.intro")), {"n": n}))]
+		var rz := riesgo_incumplidos(motor)  # ronda 14: lo incumplido se cobra en la sala de prensa
+		if rz != "":
+			intro.append(CadenaDebateUI._vocera(rz))
+		CadenaDebateUI._paso(d, intro,
 			[{"texto": Idioma.t("Salir a la sala"), "detalle": Idioma.t("Las cámaras están encendidas."), "accion": func() -> void: _pregunta(d, fin)}], fin)
 		return
 	_pregunta(d, fin)

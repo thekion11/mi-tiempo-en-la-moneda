@@ -1306,7 +1306,8 @@
     "texto": "Medida: {ref}",
     "detalle": "{detalle} Rige de inmediato y no queda pendiente.",
     "linea": "{linea}"
-   }
+   },
+   "fuera_plazo": "Ojo: con este ritmo no alcanza antes de la próxima Cuenta."
   },
   "medidas": {
    "bono_invierno": {
@@ -1348,7 +1349,14 @@
    "listo": "Terminar los anuncios",
    "compromisos": "Compromisos anotados: {n}. Se revisan hasta la próxima Cuenta Pública.",
    "cumplido": "Cumpliste lo anunciado en la Cuenta Pública: {ref}.",
-   "incumplido": "No cumpliste lo anunciado en la Cuenta Pública: {ref}."
+   "incumplido": "No cumpliste lo anunciado en la Cuenta Pública: {ref}.",
+   "anterior": "De la Cuenta pasada: {lista}. El país se acuerda.",
+   "est_cumplido": "«{ref}», cumplido",
+   "est_incumplido": "«{ref}», incumplido",
+   "est_abierto": "«{ref}», todavía pendiente (vence en {sem})",
+   "pendiente": "Próximos plazos: {lista}.",
+   "riesgo": "Ya incumpliste {n} de lo que anunciaste en la Cuenta Pública: la prensa te lee con más malicia (riesgo de frase viral +{r} %).",
+   "plazo_item": "«{ref}», en {sem}"
   },
   "punto": {
    "intro": "La sala de prensa está llena. Vienen {n} preguntas: piensa bien cada frase, que las cámaras no perdonan.",
@@ -1381,6 +1389,11 @@
    "anuncio_incumplido": [
     "{medio}: En la Cuenta Pública prometió «{ref}» y no se cumplió. ¿Por qué deberíamos creerle ahora?",
     "{medio}: «{ref}» quedó en el papel. ¿Quién responde?"
+   ],
+   "anuncio_pendiente": [
+    "{medio}: En la Cuenta Pública anunció «{ref}» y el plazo se acaba. ¿Va a cumplir o no?",
+    "{medio}: Quedan pocas semanas para «{ref}». ¿Lo da por perdido?",
+    "{medio}: ¿Qué le falta a «{ref}» para cumplir lo que dijo el 1 de junio?"
    ],
    "renuncia": [
     "{medio}: ¿Por qué se fue {ref} de su gabinete?",

@@ -53,6 +53,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var mano := Idioma.t("tienes %s y %s en la mano") % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
 	var abre := "%s: %s%s." % [semana, mano, Idioma.t(", %d con estrella cumplen promesas de campaña") % promesas if promesas > 0 else ""]
 	out.append(Elenco.linea("asistente", VozEscrita.adornar("elenco:asistente", abre, motor.eventos.semana_abs())))  # con su voz (15-dic-2026)
+	var cuenta := DiscursosUI.linea_resueltos(motor) if e.etapa == "gobierno" else ""  # ronda 14: lo anunciado en la Cuenta Pública se cobra
+	if cuenta != "":
+		out.append(Elenco.linea("vocera", cuenta))
 	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
 	if sug != "":
 		out.append(Elenco.linea("asistente", sug))
