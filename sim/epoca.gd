@@ -10,8 +10,9 @@ extends RefCounted
 ## regla de fechas parciales que sus hechos; EscenarioCalendario) y los eventos genéricos de hoy fuera (`quitar_eventos`: los de
 ## indice.json › escenario.eventos_genericos cuyo «desde» es posterior al año en que empieza el gobierno; tools/epocas_eventos_genericos.json),
 ## y los anclados a una fecha civil (Fiestas Patrias, Cuenta Pública…) en esa fecha de la época (`mover_eventos`; EpocaEventos.fechas_fijas).
-## Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`: indice.json › escenario.cartas, copia de
-## tools/epocas_cartas.json; cartas_fuera), con el piso del mazo de EscenarioCartas para que la mano nunca quede corta.
+## Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`, o la lista blanca `conservar_cartas` si es más
+## corta: indice.json › escenario.cartas, copia de tools/epocas_cartas.json; cartas_fuera), con el piso del mazo de EscenarioCartas para
+## que la mano nunca quede corta.
 ## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
 ## Personas reales: los paquetes solo traen nombres de personas fallecidas hace 5 años o más (corte 2026-12-22); el resto ya viene como
 ## descripción neutra. Nombres de partido: `nombres_reales` (por omisión true) usa los nombres históricos de los bandos; con false, nombres
@@ -125,8 +126,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
 	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera)
-	if not cartas.is_empty():
-		esc[EscenarioCartas.CAMPO] = cartas  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo
+	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
+		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
+		esc[String(lc[0])] = lc[1]
 	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
 	if not evs.is_empty():
 		esc["eventos"] = evs

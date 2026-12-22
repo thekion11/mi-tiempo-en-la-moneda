@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas: EscenarioCartas
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -150,7 +150,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 		_errores_finales(e, datos, r, out, politica)
 	EscenarioEventos.errores(e, datos, r, out, politica)  # eventos propios del escenario y eventos del juego que quita (épocas)
 	EscenarioCalendario.errores(e, datos, r, out, politica)  # calendario de la época
-	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita (épocas) y piso del mazo
+	EscenarioCartas.errores(e, datos, out)  # cartas del juego que quita o conserva (épocas) y piso del mazo
 	return out
 
 

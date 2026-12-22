@@ -136,9 +136,9 @@ func _tarjeta(e: Dictionary) -> Control:
 	m.add_child(cab)
 	v.add_child(m)
 	cab.add_child(Tema.etiqueta(Idioma.t(str(e.get("titulo", id))), 16, Tema.ORO, true))
-	var errs := Escenario.errores(e, datos)
+	var errs := Escenario.errores(e, datos)  # revisado: el catálogo de partidos basta para contarlos (aplicar armaría también eventos y mazo)
 	var autor := str(e.get("autor", ""))
-	var resumen := (tr("%d partidos") % (Escenario.aplicar(datos, e).get("coalicion", []) as Array).size()) if errs.is_empty() else tr("Borrador: %d cosas por corregir en «Revisar»") % errs.size()
+	var resumen := (tr("%d partidos") % Escenario.catalogo_partidos(datos, e).size()) if errs.is_empty() else tr("Borrador: %d cosas por corregir en «Revisar»") % errs.size()
 	cab.add_child(Tema.etiqueta(resumen + ((" · " + tr("de %s") % autor) if autor != "" else ""), 11, Tema.TEXTO_SUAVE if errs.is_empty() else Tema.BAJA))
 	var desc := str(e.get("descripcion", ""))
 	if desc != "":

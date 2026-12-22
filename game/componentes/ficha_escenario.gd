@@ -74,8 +74,10 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Eventos del juego que quita: %d") % (esc[EscenarioEventos.QUITAR] as Array).size())
 	if esc.get(EscenarioEventos.MOVER) is Dictionary and not (esc[EscenarioEventos.MOVER] as Dictionary).is_empty():
 		l.append(_t("- Eventos del juego en fechas de la época: %d") % (esc[EscenarioEventos.MOVER] as Dictionary).size())
-	if EscenarioCartas.hay(esc):
+	if esc.get(EscenarioCartas.CAMPO) is Array and not (esc[EscenarioCartas.CAMPO] as Array).is_empty():
 		l.append(_t("- Cartas del juego que quita: %d") % (esc[EscenarioCartas.CAMPO] as Array).size())
+	elif esc.get(EscenarioCartas.CONSERVAR) is Array:  # lista blanca (las épocas antiguas): las únicas cartas del juego que entran
+		l.append(_t("- Cartas del juego que conserva: %d") % (esc[EscenarioCartas.CONSERVAR] as Array).size())
 	if EscenarioCalendario.hay(esc):
 		l.append(_t("- Calendario de la época: el mandato empieza el %s") % str(esc[EscenarioCalendario.CAMPO].get("inicio_mandato", "")))
 	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))

@@ -8,6 +8,8 @@ extends SceneTree
 ## mazo, al descarte ni a la mesa, con la mano siempre llena, y la oposición también llena su mano. (5) El guardado y la instantánea de una
 ## época se reproducen igual, también sin data/epocas. (6) Campos malos rechazados en GDScript (y en Python, que lo corre la prueba).
 ## (7) La ficha de la galería cuenta las cartas quitadas igual en el juego y en tools/ficha_escenario.py.
+## Con la revisión independiente (rama feat/fix-mazo) cada época escribe la lista más corta (`quitar_cartas` o la lista blanca
+## `conservar_cartas`); el resto de la revisión está en tests/test_epocas_mazo_revision.gd.
 
 const MUESTRA := [1541, 1833, 1891, 1938, 1970, 1990, 2010]
 
@@ -60,6 +62,7 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 	for c in datos["cartas"]:
 		por_id[String(c["id"])] = c
 	var muestra := {}
+	var tamanos: Array = []
 	var maximo := int(Escenario.reglas(datos)["max_bytes"])
 	var n := 0
 	for ep in Epoca.indice()["epocas"]:
@@ -68,11 +71,19 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 			n += 1
 			var esc := Epoca.a_escenario(datos, p, String(g["id"]))
 			var anio := int(String(esc.get("calendario", {}).get("inicio_mandato", "2026")).left(4))
-			var q: Array = esc.get(EscenarioCartas.CAMPO, [])
+			var q: Array = EscenarioCartas.quitadas(datos, esc)
 			var fuera := {}
 			for x in q:
 				fuera[String(x)] = true
-			_check(Escenario.errores(esc, datos).is_empty() and fuera.size() == q.size(), "%s: escenario válido y sin cartas repetidas" % g["id"])
+			var cp := EscenarioCartas.campo(esc)
+			var lista: Array = esc.get(cp, []) if cp != "" else []
+			var sin_rep := {}
+			for x in lista:
+				sin_rep[String(x)] = true
+			_check(Escenario.errores(esc, datos).is_empty() and sin_rep.size() == lista.size(), "%s: escenario válido y sin cartas repetidas" % g["id"])
+			_check(not (esc.has(EscenarioCartas.CAMPO) and esc.has(EscenarioCartas.CONSERVAR)), "%s: un solo campo del mazo" % g["id"])
+			_check(cp == "" or lista.size() <= mini(q.size(), (datos["cartas"] as Array).size() - q.size()), "%s: escribe la lista más corta (%s, %d)" % [g["id"], cp, lista.size()])
+			tamanos.append(JSON.stringify(esc).length())
 			_check(JSON.stringify(esc).length() <= maximo, "%s: cabe en %d bytes" % [g["id"], maximo])
 			_check(EscenarioCartas.faltan(datos, q).is_empty(), "%s: el mazo queda sobre el piso" % g["id"])
 			var quitados_ev := {}
@@ -90,15 +101,20 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 			for id in q:  # las que vuelven por el piso son de uso libre y de su pozo
 				_check(por_id.has(String(id)), "%s: «%s» es una carta del juego" % [g["id"], id])
 	_check(n == 79, "los 79 gobiernos (%d)" % n)
+	tamanos.sort()
+	print("los 79 escenarios: el más grande pesa %d bytes y la mediana %d (de %d)" % [tamanos[-1], tamanos[tamanos.size() / 2], maximo])
+	_check(int(tamanos[-1]) * 3 < maximo * 2, "con la lista más corta, el escenario más grande pesa menos de dos tercios de max_bytes (%d)" % int(tamanos[-1]))
 	var esc_1541 := Epoca.a_escenario(datos, Epoca.epoca_de("gob_valdivia_1541"), "gob_valdivia_1541")
 	var sin_piso: Array = []
 	for c in datos["cartas"]:
 		if desde.has(String(c["id"])) and int(desde[String(c["id"])]) > 1541:
 			sin_piso.append(String(c["id"]))
 	_check(not EscenarioCartas.faltan(datos, sin_piso).is_empty(), "sin el piso, la Colonia se quedaría sin mano: el piso hace falta")
-	var vuelven: Array = sin_piso.filter(func(id: String) -> bool: return not (esc_1541[EscenarioCartas.CAMPO] as Array).has(id))
-	_check(vuelven.size() == 2 * int(datos["leyes"]["mano"]["tamano"]) and vuelven.all(func(id: String) -> bool: return EscenarioCartas.libre(por_id[id])),
-			"en la Colonia vuelven solo las cartas de uso libre del piso: %s" % str(vuelven))
+	var q_1541 := EscenarioCartas.quitadas(datos, esc_1541)
+	var vuelven: Array = sin_piso.filter(func(id: String) -> bool: return not q_1541.has(id))
+	_check(vuelven.size() == 2 * int(datos["leyes"]["mano"]["tamano"]) and vuelven.all(func(id: String) -> bool: return EscenarioCartas.libre(por_id[id]) and not EscenarioCartas._gasto(por_id[id], datos["leyes"])),
+			"en la Colonia vuelven solo las cartas de uso libre del piso, ninguna de gasto: %s" % str(vuelven))
+	_check(esc_1541.has(EscenarioCartas.CONSERVAR) and not esc_1541.has(EscenarioCartas.CAMPO), "la Colonia usa la lista blanca (%d cartas)" % (esc_1541.get(EscenarioCartas.CONSERVAR, []) as Array).size())
 	_check(Epoca.a_escenario(datos, Epoca.epoca_de("gob_valdivia_1541"), "gob_valdivia_1541") == esc_1541, "el escenario es determinista")
 	var cfg: Dictionary = Epoca.indice()["escenario"]
 	for a in MUESTRA:  # un gobierno que empezara ese año (sin la regla del largo del mandato)
@@ -115,7 +131,7 @@ func _copia(datos: Dictionary) -> void:
 	var ix: IndicesCartas = datos["indices_cartas"]
 	var esc := Epoca.a_escenario(datos, Epoca.epoca_de("gob_jorge_montt_1891"), "gob_jorge_montt_1891")
 	var d := Escenario.aplicar(datos, esc)
-	var q: Array = esc[EscenarioCartas.CAMPO]
+	var q: Array = EscenarioCartas.quitadas(datos, esc)
 	_check((d["cartas"] as Array).size() == n - q.size() and not is_same(d["cartas"], datos["cartas"]), "la partida usa una lista nueva sin las quitadas")
 	_check((datos["cartas"] as Array).size() == n and is_same(datos["indices_cartas"], ix) and ix.n == n, "los datos y sus índices no cambian")
 	_check((d["indices_cartas"] as IndicesCartas).n == (d["cartas"] as Array).size() and not (d["indices_cartas"] as IndicesCartas).por_id.has(String(q[0])), "índices propios de la lista")
@@ -134,7 +150,7 @@ func _largo(datos: Dictionary, gob: String, semanas: int, semilla: int) -> Motor
 	## (4) Bots juegan la época: ninguna carta quitada aparece y la mano siempre se llena.
 	var esc := Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)
 	var quitadas := {}
-	for id in esc[EscenarioCartas.CAMPO]:
+	for id in EscenarioCartas.quitadas(datos, esc):
 		quitadas[String(id)] = true
 	var m := Partida.crear(datos, semilla, _partido(datos, esc))
 	var e := m.estado
@@ -187,7 +203,7 @@ func _oposicion(datos: Dictionary) -> void:
 	e.mano.clear()
 	e.etapa = "oposicion"
 	m.mazo.robar(int(datos["leyes"]["mano"]["tamano"]))
-	var q: Array = esc[EscenarioCartas.CAMPO]
+	var q: Array = EscenarioCartas.quitadas(datos, esc)
 	var buenas := e.mano.filter(func(c: Dictionary) -> bool: return String(c["categoria"]) == "oposicion" and not q.has(String(c["id"])))
 	_check(e.mano.size() == int(datos["leyes"]["mano"]["tamano"]) and buenas.size() == e.mano.size(), "la oposición de 1541 llena su mano con sus cartas (%d)" % e.mano.size())
 
@@ -260,7 +276,9 @@ func _fichas(datos: Dictionary) -> void:
 	for gob in ["gob_valdivia_1541", "gob_jorge_montt_1891", "gob_presidencia_2026"]:
 		var esc: Dictionary = JSON.parse_string(JSON.stringify(Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)))  # como un archivo importado
 		var t := FichaEscenario.texto(esc, datos)
-		_check(t.contains("- Cartas del juego que quita: %d\n" % (esc.get(EscenarioCartas.CAMPO, []) as Array).size()), "%s: la ficha cuenta las cartas quitadas" % gob)
+		var linea := ("- Cartas del juego que conserva: %d\n" % (esc[EscenarioCartas.CONSERVAR] as Array).size()) if esc.has(EscenarioCartas.CONSERVAR) \
+				else ("- Cartas del juego que quita: %d\n" % (esc.get(EscenarioCartas.CAMPO, []) as Array).size())
+		_check(t.contains(linea), "%s: la ficha cuenta las cartas quitadas o conservadas («%s»)" % [gob, linea.strip_edges()])
 		var ruta := "user://epocas_mazo/%s.json" % gob
 		var f := FileAccess.open(ruta, FileAccess.WRITE)
 		f.store_string(JSON.stringify(esc))
@@ -272,7 +290,8 @@ func _fichas(datos: Dictionary) -> void:
 	var salida2: Array = []
 	var rc2 := OS.execute("python3", [ProjectSettings.globalize_path("res://tools/validar_escenarios.py")], salida2, true)
 	_check(rc2 == 0, "tools/validar_escenarios.py y sus pruebas negativas de quitar_cartas pasan: %s" % "".join(salida2).left(400))
-	var plantillas := ["«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d."]
+	var plantillas := ["«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d.",
+		"«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d.", "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."]
 	_check(plantillas.all(func(p: String) -> bool: return ErroresEscenario.PLANTILLAS.has(p)), "los mensajes nuevos tienen plantilla traducible")
 
 

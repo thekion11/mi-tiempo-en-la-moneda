@@ -28,7 +28,7 @@ var d_k := PackedInt32Array()  # su clase: posición en k_* (misma categoría y 
 var k_cat := PackedInt32Array()  # por clase: índice de la categoría en `cats`
 var k_desde := PackedInt32Array()  # por clase: disponibilidad.anio_desde (o el mínimo entero si no tiene)
 var k_hasta := PackedInt32Array()  # por clase: disponibilidad.anio_hasta (o el máximo entero si no tiene)
-var _k_de: Dictionary = {}  # "categoría|desde|hasta" -> clase (solo al construir)
+var _k_de: Dictionary = {}  # Vector3i(categoría, desde, hasta) -> clase (solo al construir)
 var d_rara := PackedInt32Array()  # -1, o posición en d_marca/d_ev/d_fmin/d_meta si pide evento, fiscal mínimo o meta
 var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta
 var d_ev := PackedStringArray()
@@ -51,37 +51,46 @@ static func tipo_real(c: Dictionary) -> bool:
 
 static func construir(cartas: Array) -> IndicesCartas:
 	## Construye los índices de solo lectura del catálogo de cartas (por id, reales, diseñadas y por condición de disponibilidad).
+	## Las posiciones de las categorías se buscan en diccionarios (antes, Array.find por carta): mismos índices, ~2 ms menos por cada mil
+	## cartas (lo arma cada partida de una época que cambia el mazo, EscenarioCartas.armar).
 	var x := IndicesCartas.new()
 	x.n = cartas.size()
+	var pos_cat := {}  # categoría -> posición en cats
+	var pos_rcat := {}  # categoría -> posición en r_cats
 	for c in cartas:
 		var id: String = c["id"]
 		x.por_id[id] = c
 		var real := tipo_real(c)
 		x.es_real[id] = real
 		var ca := String(c["categoria"])
-		if not x.cats.has(ca):
+		var icat: Variant = pos_cat.get(ca)
+		if icat == null:
+			icat = x.cats.size()
+			pos_cat[ca] = icat
 			x.cats.append(ca)
-		var inf := x.cats.find(ca) * 2 + (1 if c.get("disponibilidad", null) != null else 0)
+		var d: Variant = c.get("disponibilidad", null)
+		var inf: int = int(icat) * 2 + (1 if d != null else 0)
 		x.info[id] = inf
 		if real:
 			x.reales.append(c)
 			x.r_ids.append(id)
-			var cat := String(c["categoria"])
-			if not x.r_cats.has(cat):
-				x.r_cats.append(cat)
-			x.r_cat.append(x.r_cats.find(cat))
-			x.r_cond.append(1 if c.get("disponibilidad", null) != null else 0)
+			var ir: Variant = pos_rcat.get(ca)
+			if ir == null:
+				ir = x.r_cats.size()
+				pos_rcat[ca] = ir
+				x.r_cats.append(ca)
+			x.r_cat.append(int(ir))
+			x.r_cond.append(1 if d != null else 0)
 		else:
 			x.no_reales.append(c)
 			x.nr_ids.append(id)
 			x.nr_info.append(inf)
-		x._precalcular_disp(c, id, x.cats.find(ca))
+		x._precalcular_disp(c, id, int(icat))
 		var pr: Variant = c.get("abre_propuesta_comite", null)
 		if pr != null:
 			if not x.por_propuesta.has(pr):
 				x.por_propuesta[pr] = []
 			x.por_propuesta[pr].append(id)
-		var d: Variant = c.get("disponibilidad", null)
 		if d == null:
 			continue
 		for k in d.keys():
@@ -103,20 +112,22 @@ static func construir(cartas: Array) -> IndicesCartas:
 func _precalcular_disp(c: Dictionary, id: String, icat: int) -> void:
 	## Arreglos d_* y k_*: lo que MotorGabinete.disponible lee de la carta (categoría, años, evento, fiscal y meta), convertido como allí.
 	var d: Variant = c.get("disponibilidad", null)
-	var dd: Dictionary = d if d != null else {}
+	var dd: Dictionary = d if d != null else _NADA_D
 	d_ix[id] = d_k.size()
 	d_cartas.append(c)
 	var desde: Variant = dd.get("anio_desde", null)
 	var hasta: Variant = dd.get("anio_hasta", null)
 	var de := int(desde) if desde != null else -2147483648
 	var ha := int(hasta) if hasta != null else 2147483647
-	var kk := "%d|%d|%d" % [icat, de, ha]
-	if not _k_de.has(kk):
-		_k_de[kk] = k_cat.size()
+	var kk := Vector3i(icat, de, ha)  # clase: misma categoría y mismos años (antes un texto "c|d|h": el mismo agrupamiento, sin formatear)
+	var k: Variant = _k_de.get(kk)
+	if k == null:
+		k = k_cat.size()
+		_k_de[kk] = k
 		k_cat.append(icat)
 		k_desde.append(de)
 		k_hasta.append(ha)
-	d_k.append(int(_k_de[kk]))
+	d_k.append(int(k))
 	var ev: Variant = dd.get("evento", null)
 	var fmin: Variant = dd.get("fiscal_min", null)
 	var meta: Variant = dd.get("meta", null)

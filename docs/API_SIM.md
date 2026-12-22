@@ -401,13 +401,16 @@
 
 ## `EscenarioCartas` (`sim/escenario_cartas.gd`)
 
-- `static hay(e: Dictionary) -> bool` — true si el escenario quita cartas.
-- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
-- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de `quitar_cartas` (seguridad, sin reglas.json): lista de ids de cartas del juego, sin repetir, a lo más tantos como cartas
+- `static campo(e: Dictionary) -> String` — Campo del mazo que trae el escenario: CONSERVAR, CAMPO o "" (ninguno; con los dos, CAMPO: errores lo rechaza).
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas o trae una lista blanca (aunque traiga todas).
+- `static forma_valida(e: Dictionary) -> bool` — Tipo de los campos y que no vengan los dos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
 - `static libre(c: Dictionary) -> bool` — ¿Carta de uso libre que siempre puede volver a la mano? No única (= FichasCartas: sin «unica», ley, obra, propuesta del Comité ni
 - `static faltan(datos: Dictionary, quitar: Array) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
+- `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
+- `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
 - `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
-- `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las de `quitar_cartas`, en
+- `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
 
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 

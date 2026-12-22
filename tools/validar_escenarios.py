@@ -16,12 +16,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa, errores as errores_modos  # noqa: E402  (jugador, rival e historia_siguiente)
 import validar_escenarios_catalogo as catalogo  # noqa: E402  (quitar_eventos y mover_eventos)
-import validar_escenarios_cartas as cartas_esc  # noqa: E402  (quitar_cartas: mazo por época)
+import validar_escenarios_cartas as cartas_esc  # noqa: E402  (quitar_cartas y conservar_cartas: mazo por época)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
-        "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas"}  # jugador, rival e historia: _modos.py; quitar_cartas: _cartas.py
+        "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
+        "conservar_cartas"}  # jugador, rival e historia: _modos.py; quitar_cartas y conservar_cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
