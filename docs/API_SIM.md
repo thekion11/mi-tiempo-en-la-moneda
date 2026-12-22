@@ -198,6 +198,26 @@
 - `semanas_restantes() -> int` — Semanas que quedan de la crisis abierta (-1 si no hay).
 - `previa() -> Dictionary` — Lo que costaría confirmar ahora el cambio en curso: {n, capital, aprobacion, cohesion} (sin aplicar nada).
 
+## `CuentaPublica` (`sim/cuenta_publica.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › discursos › cuenta_publica ({} si no hay sección o está apagada).
+- `activo() -> bool` — ¿Hay Cuenta Pública con anuncios en esta partida? (necesita la cadena nacional).
+- `st() -> Dictionary` — Estado del módulo (se crea vacío al primer uso).
+- `disponible() -> bool` — ¿Toca armar ahora la Cuenta Pública? (la cadena de la Cuenta está ofrecida y vigente).
+- `medida(id: String) -> Dictionary` — Datos numéricos de una medida del Ejecutivo ({} si no existe).
+- `credibilidad() -> float` — Multiplicador de los anuncios por lo cumplido e incumplido de las Cuentas anteriores de este gobierno.
+- `opciones() -> Array[Dictionary]` — Anuncios posibles ahora: [{id, tipo, ref, nombre, region, aprob, semanas, prob, avance, fiscal}] (leyes, obras, promesas y medidas;
+- `verificar(ids: Array, _tono_id: String, cierre_id: String) -> Dictionary` — ¿Se puede dar la Cuenta Pública con estos anuncios? {ok, motivo, costo, gratis} o {ok: false, razon}.
+- `vista(ids: Array, tono_id: String, cierre_id: String) -> Dictionary` — Lo que se espera del discurso: la vista de la cadena (tema «balance») con los anuncios sumados: {ok, aprob, riesgo, mal, sectores,
+- `emitir(ids: Array, tono_id: String, cierre_id: String) -> Dictionary` — Da la Cuenta Pública: el resultado de la cadena ({ok, salio_mal, delta, cambios, reacciones…}) más {anuncios, cred, compromisos},
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cuenta».
+- `compromisos(solo_abiertos := false) -> Array` — Compromisos de las Cuentas de este gobierno: [{k, ref, nombre, reg, vence, est}] (est: abierto, cumplido o incumplido).
+- `plazo() -> int` — Semanas de plazo de un anuncio dado ahora: hasta la próxima Cuenta (plazo_semanas) o el fin del mandato, lo que llegue antes.
+- `resueltos_semana() -> Array` — Compromisos de este gobierno que se cumplieron o incumplieron en esta semana: [{k, ref, nombre, est, …}] (ronda 14).
+- `por_vencer(semanas: int) -> Array` — Compromisos abiertos de este gobierno cuyo plazo vence en `semanas` o menos: [{k, ref, nombre, vence, …}] (la prensa pregunta).
+- `incumplidos() -> int` — Anuncios de la Cuenta Pública incumplidos en este gobierno (la prensa ya no te cree igual: más riesgo en el punto de prensa).
+- `amanecer() -> void` — Amanecer de gobierno: revisa los compromisos abiertos (ley aprobada o caída, obra terminada, promesa cumplida, plazo vencido) y aplica
+
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
@@ -1454,6 +1474,22 @@
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta del jugador a un arco (la llama MotorEventos.decidir con los ids «pjp_»). Mismo formato de resultado.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «personajes» (respuesta a un arco o charla con respuesta, CharlaPersonajes).
 - `destacados(n: int) -> Array[String]` — Hasta `n` ministros del gabinete con algo que decir (ánimo no neutral o un recuerdo reciente), los más recientes primero.
+
+## `PuntoPrensa` (`sim/punto_prensa.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › discursos › punto_prensa ({} si no hay sección o está apagada).
+- `activo() -> bool` — ¿Hay punto de prensa en esta partida? (necesita la prensa con sus medios).
+- `actual() -> Dictionary` — Punto de prensa abierto esta semana: {s, p, r, v, d} ({} si no hay).
+- `pendiente() -> int` — Índice de la próxima pregunta sin responder del punto abierto (-1 si no hay punto o ya se respondió todo).
+- `espera() -> int` — Semanas que faltan para poder citar otro punto de prensa (0 = ya se puede).
+- `verificar() -> Dictionary` — ¿Se puede citar un punto de prensa ahora? {ok, costo} o {ok: false, razon[, semanas]}.
+- `temas_semana() -> Array[Dictionary]` — Temas posibles de las preguntas, de más a menos peso: [{t, r, c}] con los hechos de esta semana y la anterior (HechosPrensa) y los
+- `preguntas() -> Array[Dictionary]` — Las preguntas que traería un punto de prensa ahora: [{t, r, c, m (medio), per (periodista)}] (entre preguntas_min y preguntas_max:
+- `abrir() -> Dictionary` — Cita el punto de prensa: cobra el movimiento y fija las preguntas. {ok, preguntas} o {ok: false, razon}.
+- `respuesta(id: String) -> Dictionary` — Datos de una forma de responder ({} si no existe).
+- `vista(i: int, resp: String) -> Dictionary` — Lo que se espera de responder la pregunta `i` con `resp`: {ok, aprob, riesgo, mal, relacion, postura} o {ok: false, razon}.
+- `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
 
 ## `Regiones` (`sim/regiones.gd`)
 
