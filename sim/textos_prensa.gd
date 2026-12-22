@@ -85,7 +85,8 @@ static func columna(c: Dictionary) -> Dictionary:
 	var tits: Array = col.get("titulo", _NADA).get(String(c["tono"]), [""])
 	var cuerpos: Array = col.get("cuerpo", _NADA).get(String(c["tono"]), [""])
 	var h := int(c["h"])
-	return {"titulo": _mayuscula(String(tits[h % tits.size()]).replace("{tema}", tema)), "cuerpo": _mayuscula(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema)), "tema": tema}
+	return {"titulo": _mayuscula(TextoEs.contraer(String(tits[h % tits.size()]).replace("{tema}", tema))),
+		"cuerpo": _mayuscula(TextoEs.contraer(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema))), "tema": tema}  # «de el gabinete» -> «del gabinete»
 
 
 static func encuestadora(id: String) -> Dictionary:

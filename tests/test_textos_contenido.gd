@@ -51,6 +51,8 @@ func _partida(datos: Dictionary) -> void:
 	var rep := []
 	var en_region := ""
 	var sin_rep := int(datos["leyes"]["redes"]["sin_repetir_semanas"])
+	var cols := {}  # columnas de opinión vistas (título + cuerpo)
+	var tit_col := {}
 	while guard < 400:
 		guard += 1
 		for ev in m.ultimos_eventos:
@@ -74,6 +76,13 @@ func _partida(datos: Dictionary) -> void:
 					malos.append(String(p["texto"]))
 				if pid.begins_with("reg_") and en_region == "":
 					en_region = String(p["texto"])
+			var col := TextosPrensa.columna(m.mod.prensa.ultima().get("columna", {}))
+			if not col.is_empty() and not cols.has(String(col["titulo"]) + String(col["cuerpo"])):
+				cols[String(col["titulo"]) + String(col["cuerpo"])] = true
+				tit_col[String(col["titulo"])] = int(tit_col.get(String(col["titulo"]), 0)) + 1
+				for k in ["titulo", "cuerpo"]:
+					if re.search(String(col[k])) != null:
+						malos.append(String(col[k]))
 			for t in m.mod.prensa.titulares(m.mod.prensa.ultima()):
 				var s := TextosPrensa.titular(t, "")
 				if re.search(s) != null:
@@ -89,6 +98,8 @@ func _partida(datos: Dictionary) -> void:
 	_check(malos.is_empty(), "%d textos con «de el» o «a el», p. ej. %s" % [malos.size(), str(malos.slice(0, 3))])
 	_check(cortes.is_empty(), "títulos de consecuencia más largos que el límite: %s" % str(cortes.slice(0, 3)))
 	print("partida: %d títulos de consecuencia recortados por palabra; %d plantillas de redes distintas" % [n_cons, ult.size()])
+	print("columnas: %d distintas, %d títulos distintos" % [cols.size(), tit_col.size()])
+	_check(tit_col.size() >= 20, "las columnas de un mandato traen al menos 20 títulos distintos (%d)" % tit_col.size())
 	_check(rep.is_empty(), "plantillas de redes repetidas antes de %d semanas: %s" % [sin_rep, str(rep.slice(0, 3))])
 	_check(ult.size() >= 60, "un mandato muestra al menos 60 plantillas de redes distintas (%d)" % ult.size())
 	_check(en_region != "", "salió al menos una publicación con la región de la semana")
