@@ -61,7 +61,7 @@ func _escenario(datos: Dictionary) -> Dictionary:
 		for g in p["gobiernos"]:
 			var esc_g := Epoca.a_escenario(datos, p, String(g["id"]))
 			for ev in esc_g.get("eventos", []):
-				todos += 1
+				todos += 0 if String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO) else 1  # los genéricos de la época (esc_g_) no son hechos
 				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= dur, "%s: día dentro del mandato" % ev["id"])
 			for ev in g["eventos"]:
 				if bool(ev.get("sensible", false)):

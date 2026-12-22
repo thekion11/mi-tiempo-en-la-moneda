@@ -130,6 +130,7 @@ func _copia(datos: Dictionary) -> void:
 	var n := (datos["cartas"] as Array).size()
 	var ix: IndicesCartas = datos["indices_cartas"]
 	var esc := Epoca.a_escenario(datos, Epoca.epoca_de("gob_jorge_montt_1891"), "gob_jorge_montt_1891")
+	esc.erase(EscenarioCartasPropias.CAMPO)  # solo las cartas del juego (las propias: tests/test_epocas_cartas_propias.gd)
 	var d := Escenario.aplicar(datos, esc)
 	var q: Array = EscenarioCartas.quitadas(datos, esc)
 	_check((d["cartas"] as Array).size() == n - q.size() and not is_same(d["cartas"], datos["cartas"]), "la partida usa una lista nueva sin las quitadas")
