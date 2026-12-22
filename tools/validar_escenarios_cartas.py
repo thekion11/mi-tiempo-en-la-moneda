@@ -8,6 +8,8 @@ y sin condición de evento, caja o meta) de las categorías de `gabinete.categor
 circulen el año 1. Mismas reglas y mensajes que GDScript, para tools/validar_escenarios.py (que lo importa; se separó por el límite de
 450 líneas). `juego` es validar_escenarios.catalogo_juego().
 """
+import validar_escenarios_cartas_propias as propias  # «cartas»: cartas propias del escenario (cuentan para el piso)
+
 TIPOS_REALES = {"proyecto_publico", "proyecto_de_ley", "reforma_constitucional", "propuesta_constitucional"}  # = IndicesCartas.TIPOS_REALES
 RARAS = ("evento", "fiscal_min", "meta")
 OPOSICION = "oposicion"
@@ -54,8 +56,9 @@ def pozos(c: dict, leyes: dict) -> list:
     return [a for a in range(1, int(gab["anios_mandato"]) + 1) if _en_anio(d, a)]
 
 
-def faltan(cartas: list, leyes: dict, quitar) -> list:
-    """= EscenarioCartas.faltan: [[año (0 = oposición), cartas que quedan, mínimo]] de los pozos bajo el piso."""
+def faltan(cartas: list, leyes: dict, quitar, extra=()) -> list:
+    """= EscenarioCartas.faltan: [[año (0 = oposición), cartas que quedan, mínimo]] de los pozos bajo el piso; `extra`, los pozos de las
+    cartas propias del escenario (validar_escenarios_cartas_propias.pozos)."""
     minimo = int(leyes["mano"]["tamano"])
     fuera = {str(x) for x in quitar}
     cuenta: dict = {}
@@ -63,6 +66,9 @@ def faltan(cartas: list, leyes: dict, quitar) -> list:
         if c["id"] not in fuera:
             for p in pozos(c, leyes):
                 cuenta[p] = cuenta.get(p, 0) + 1
+    for ps in extra:
+        for p in ps:
+            cuenta[p] = cuenta.get(p, 0) + 1
     orden = list(range(1, int(leyes["gabinete"]["anios_mandato"]) + 1)) + [0]
     return [[p, cuenta.get(p, 0), minimo] for p in orden if cuenta.get(p, 0) < minimo]
 
@@ -76,8 +82,10 @@ def quitadas(e: dict, cartas: list) -> list:
     return [c["id"] for c in cartas if c["id"] in fuera]
 
 
-def quitar(e: dict, leyes: dict, juego: dict, err: list) -> None:
-    """«quitar_cartas» o «conservar_cartas»: uno solo, ids de cartas del juego, sin repetir, acotada por el catálogo, y el piso del mazo."""
+def quitar(e: dict, leyes: dict, juego: dict, err: list, reglas: dict = None, texto=None) -> None:
+    """«quitar_cartas» o «conservar_cartas»: uno solo, ids de cartas del juego, sin repetir, acotada por el catálogo, y el piso del mazo.
+    Con `reglas` y `texto` (validar_escenarios._texto), antes las cartas propias («cartas»), que si son válidas cuentan para el piso."""
+    extra = propias.pozos(e, leyes, pozos) if reglas is not None and propias.errores(e, reglas, leyes, juego, texto, err) else []
     if CAMPO not in e and CONSERVAR not in e:
         return
     if CAMPO in e and CONSERVAR in e:
@@ -100,7 +108,7 @@ def quitar(e: dict, leyes: dict, juego: dict, err: list) -> None:
             err.append(f"no se puede {verbo} la carta «{x}»: no es una carta del juego o está repetida")
             return
         vistos.add(x)
-    for p, n, minimo in faltan(cartas, leyes, quitadas(e, cartas)):
+    for p, n, minimo in faltan(cartas, leyes, quitadas(e, cartas), extra):
         err.append(f"«{campo}» deja {n} cartas siempre disponibles para el año {p} del mandato y la mano necesita {minimo}" if p
                    else f"«{campo}» deja {n} cartas para la oposición y la mano necesita {minimo}")
 
@@ -122,8 +130,11 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
              {CONSERVAR: opo}, {CONSERVAR: libres_pol}, {CONSERVAR: ids + [ids[0]]}, {CONSERVAR: libres_pol + opo[:tamano - 1]},
              {CONSERVAR: libres_pol[:tamano - 1] + gastos + opo},  # las de gasto no cuentan para el piso
              {CAMPO: [], CONSERVAR: ids}]
+    opo_propia = dict(propias.carta_ejemplo(), id="esc_c_opo", categoria=OPOSICION)  # una carta propia de la oposición llena su pozo
+    malos.append({CONSERVAR: libres_pol + opo[:tamano - 1], "cartas": [dict(opo_propia, requisitos={"ley": "ley_simple", "quorum": "ley_simple"})]})
     buenos = [{CAMPO: []}, {CAMPO: [reales[0]]}, {CAMPO: reales}, {CAMPO: libres_pol[:-tamano]},
-              {CONSERVAR: ids}, {CONSERVAR: libres_pol + opo}, {CONSERVAR: libres_pol[-tamano:] + opo[:tamano]}]
+              {CONSERVAR: ids}, {CONSERVAR: libres_pol + opo}, {CONSERVAR: libres_pol[-tamano:] + opo[:tamano]},
+              {CONSERVAR: libres_pol + opo[:tamano - 1], "cartas": [opo_propia]}]
     fallos = []
     for c in malos:
         if not validar(dict(base, **c), *args):
@@ -134,4 +145,4 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
             fallos.append(f"autoprueba de cartas: {str(c)[:80]} se rechaza: {err[:2]}")
     if sorted(quitadas({CONSERVAR: ids[3:]}, cartas)) != sorted(ids[:3]) or quitadas({CAMPO: ids[:3]}, cartas) != ids[:3]:
         fallos.append("autoprueba de cartas: quitadas no da el complemento de conservar_cartas")
-    return fallos
+    return fallos + propias.autoprueba(validar, base, args)

@@ -382,6 +382,11 @@
 - `static gobierno_del_escenario(esc_id: String) -> String` — Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
 - `static de_epoca(esc: Variant) -> bool` — true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
 
+## `EpocaPropias` (`sim/epoca_propias.gd`)
+
+- `static cartas(cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Cartas propias para el gobierno `g` que empieza el `inicio` (AAAA-MM-DD): copias de las de indice.json › escenario.propias.cartas
+- `static eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, hechos: Array, r: Dictionary) -> Array` — Eventos genéricos de la época para el gobierno `g` (ver la cabecera): copias con id, tipo, etapa y día; `hechos` son los eventos que
+
 ## `Escenario` (`sim/escenario.gd`)
 
 - `static reglas(datos: Dictionary = {}) -> Dictionary` — Límites del formato (data/escenarios/reglas.json): los de `datos` si Datos.cargar_todo los trajo; si no, los del disco (una vez).
@@ -422,15 +427,24 @@
 ## `EscenarioCartas` (`sim/escenario_cartas.gd`)
 
 - `static campo(e: Dictionary) -> String` — Campo del mazo que trae el escenario: CONSERVAR, CAMPO o "" (ninguno; con los dos, CAMPO: errores lo rechaza).
-- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas o trae una lista blanca (aunque traiga todas).
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas, trae una lista blanca (aunque traiga todas) o trae cartas propias.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo de los campos y que no vengan los dos (la usa Escenario.forma_valida, que no tiene los catálogos).
-- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String], extra: Array = []) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
 - `static libre(c: Dictionary) -> bool` — ¿Carta de uso libre que siempre puede volver a la mano? No única (= FichasCartas: sin «unica», ley, obra, propuesta del Comité ni
 - `static faltan(datos: Dictionary, quitar: Array) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
 - `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
 - `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
 - `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
 - `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
+
+## `EscenarioCartasPropias` (`sim/escenario_cartas_propias.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae cartas propias.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static cotas(datos: Dictionary) -> Dictionary` — Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| de cada indicador (en efectos, riesgo y diferido), el mayor
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `cartas` (ver la cabecera) y, después, los del mazo (EscenarioCartas.errores), con las cartas propias válidas contando
+- `static cartas(e: Dictionary) -> Array` — Cartas propias del escenario en el formato completo del catálogo (supone el escenario ya validado), en su orden. Se reutiliza la
+- `static pozos(e: Dictionary, leyes: Dictionary) -> Array` — Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier
 
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 
@@ -819,6 +833,8 @@
 ## `MotorCampana` (`sim/motor_campana.gd`)
 
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+- `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+- `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
 - `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
@@ -1386,6 +1402,7 @@
 - `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
 - `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
 - `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 - `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).

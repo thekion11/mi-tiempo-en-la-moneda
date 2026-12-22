@@ -2726,6 +2726,6487 @@
     "pnac_captura_plusvalias": 2014,
     "pnac_planificacion_integrada": 2014
    }
+  },
+  "propias": {
+   "nota": "Copia de tools/epocas_cartas_propias.json y tools/epocas_eventos_propios.json (contenido curado con su fuente; ver esos archivos). Epoca.a_escenario lleva al escenario de cada gobierno las cartas («cartas») y los eventos genéricos («eventos», id «esc_g_…») cuyo rango de años toca el período del gobierno (sim/epoca_propias.gd).",
+   "cartas": [
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_cabildo_abierto",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Convocar a cabildo abierto",
+      "sabor": "Los vecinos principales deliberan con el gobernador: se gana respaldo y se cede algo de mando.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+       }
+      ],
+      "dato_real": "El Cabildo de Santiago se instaló en marzo de 1541. En momentos graves se abría a los vecinos: así se reunió el cabildo abierto del 18 de septiembre de 1810.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+     }
+    },
+    {
+     "desde": 1609,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_real_audiencia",
+      "categoria": "estado",
+      "costo_pa": 2,
+      "titulo": "Consultar a la Real Audiencia",
+      "sabor": "Los oidores revisan tus órdenes: todo va más lento, pero con más respaldo.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       }
+      ],
+      "dato_real": "La Real Audiencia funcionó en Concepción entre 1567 y 1575 y se restableció en Santiago en 1609; era tribunal superior y aconsejaba al gobernador.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Real Audiencia"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1640,
+     "carta": {
+      "id": "esc_c_col_tasa_encomienda",
+      "categoria": "social",
+      "costo_pa": 2,
+      "titulo": "Tasar el trabajo de la encomienda",
+      "sabor": "Una ordenanza limita lo que los encomenderos pueden exigir a los pueblos indígenas. Ellos no lo aceptarán sin pelear.",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1.5
+        }
+       ]
+      },
+      "dato_real": "La Tasa de Santillán (1559), la de Gamboa (1580) y la de Esquilache (1620) intentaron limitar el trabajo forzado de los indígenas encomendados; se cumplieron mal.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Encomienda"
+     }
+    },
+    {
+     "desde": 1641,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_parlamento",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Convocar un parlamento en la frontera",
+      "sabor": "Gobernador y lonkos se sientan frente a frente: paz, comercio y límites se negocian, no se imponen.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "La paz pactada en el parlamento se sostiene en la frontera.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "Desde el Parlamento de Quilín (1641) la Corona y los lonkos mapuche pactaron en parlamentos la frontera del Biobío, el comercio y el trato de los cautivos.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Frontera araucana"
+     }
+    },
+    {
+     "desde": 1600,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_real_situado",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Pedir el Real Situado a Lima",
+      "sabor": "La plata del virreinato paga al ejército de la frontera. Llega tarde y mermada, pero llega.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
+       }
+      ],
+      "dato_real": "Desde 1600 la Corona envió desde Lima el Real Situado, una asignación anual en plata para pagar al ejército permanente de la frontera.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Real situado"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_fuertes_biobio",
+      "categoria": "seguridad",
+      "costo_pa": 2,
+      "titulo": "Reforzar los fuertes del Biobío",
+      "sabor": "Empalizadas, soldados y caminos de socorro en la línea de frontera. Cuesta caro y no garantiza la paz.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3,
+        "alcance": "nacional",
+        "campana": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "La línea de fuertes del Biobío, consolidada tras la rebelión de 1598, marcó la frontera entre el reino y el territorio mapuche durante dos siglos.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Guerra de Arauco (1550-1656)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_comercio_lima",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Embarcar trigo y sebo hacia el Callao",
+      "sabor": "Las bodegas de Valparaíso se llenan: el comercio con Lima sostiene a las haciendas del valle central.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Las ventas al Perú dejan derechos para la caja real.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 0.5
+        }
+       ]
+      },
+      "dato_real": "Desde fines del siglo XVII el trigo chileno abasteció a Lima; junto al sebo, los cueros y el cobre fue la base del comercio del reino con el Perú.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Comercio en las relaciones fronterizas"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_hospital",
+      "categoria": "salud",
+      "costo_pa": 1,
+      "titulo": "Dotar el hospital de San Juan de Dios",
+      "sabor": "Camas, médicos y medicinas para los pobres de la ciudad. Es poco, pero es lo que hay.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "El hospital atiende mejor y la ciudad lo nota.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "El hospital de Nuestra Señora del Socorro, después de San Juan de Dios, se fundó en Santiago hacia 1552 y fue por siglos el principal de la ciudad.",
+      "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)"
+     }
+    },
+    {
+     "desde": 1738,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_universidad_san_felipe",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Abrir cátedras en la Universidad de San Felipe",
+      "sabor": "Leyes, cánones, medicina y matemáticas en Santiago: los criollos ya no tienen que viajar a Lima.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "La Real Universidad de San Felipe se creó por real cédula de 1738 y se inauguró el 11 de marzo de 1747; fue la primera universidad estatal del reino.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Universidad de San Felipe"
+     }
+    },
+    {
+     "desde": 1743,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_casa_moneda",
+      "categoria": "hacienda",
+      "costo_pa": 3,
+      "titulo": "Acuñar en la Casa de Moneda",
+      "sabor": "Moneda propia en Santiago: menos dependencia de Lima y una caja real más ordenada.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 4
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
+       }
+      ],
+      "diferido": {
+       "semanas": 20,
+       "texto": "La moneda propia ordena el comercio y la caja real.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "La Casa de Moneda de Santiago se autorizó en 1743 y empezó a acuñar en 1749; desde 1772 pasó a la Corona y en 1805 se trasladó al palacio de Toesca.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Casa de Moneda"
+     }
+    },
+    {
+     "desde": 1737,
+     "hasta": 1796,
+     "carta": {
+      "id": "esc_c_col_villas",
+      "categoria": "descentralizacion",
+      "costo_pa": 2,
+      "titulo": "Fundar villas en el valle central",
+      "sabor": "Reunir a la población dispersa en villas con plaza, cabildo e iglesia. Más orden, más gasto.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "Entre 1737 y 1765 los gobernadores fundaron villas como San Felipe, Los Ángeles, Talca, Cauquenes, Rancagua, Curicó y Copiapó para concentrar a la población rural.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Políticas de asentamiento de nuevos poblados"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_tajamares",
+      "categoria": "obras",
+      "costo_pa": 2,
+      "titulo": "Levantar tajamares en el Mapocho",
+      "sabor": "Muros de cal y ladrillo contra las crecidas del río. La ciudad respira tranquila en invierno.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "Las crecidas del Mapocho dañaron Santiago muchas veces; los tajamares de cal y ladrillo se terminaron a fines del siglo XVIII bajo Ambrosio O'Higgins.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
+     }
+    },
+    {
+     "desde": 1780,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_camino_valparaiso",
+      "categoria": "transportes",
+      "costo_pa": 2,
+      "titulo": "Abrir el camino carretero a Valparaíso",
+      "sabor": "Carretas en vez de mulas por las cuestas de Zapata y Lo Prado: el puerto queda a días y no a semanas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 30,
+       "texto": "El camino al puerto abarata el comercio.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "El camino carretero de Santiago a Valparaíso, por las cuestas de Lo Prado y Zapata, se terminó en 1797 bajo el gobierno de Ambrosio O'Higgins.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
+     }
+    },
+    {
+     "desde": 1773,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_intendencias",
+      "categoria": "estado",
+      "costo_pa": 2,
+      "titulo": "Organizar las intendencias",
+      "sabor": "Santiago y Concepción con un intendente cada una: el gobierno llega más lejos y cobra mejor.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "La reforma borbónica de intendencias dividió el reino en las intendencias de Santiago y Concepción en 1786, para ordenar la administración y la recaudación.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
+     }
+    },
+    {
+     "desde": 1787,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_abolir_encomienda",
+      "categoria": "social",
+      "costo_pa": 3,
+      "titulo": "Abolir la encomienda",
+      "sabor": "Los pueblos indígenas dejan de servir a un encomendero. Los vecinos poderosos lo resienten.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ],
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Ambrosio O'Higgins suprimió las encomiendas en 1789 y la Corona lo confirmó en 1791; la institución ya estaba en franca decadencia.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Decadencia de la encomienda"
+     }
+    },
+    {
+     "desde": 1790,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_consulado",
+      "categoria": "economia",
+      "costo_pa": 1,
+      "titulo": "Reunir al Tribunal del Consulado",
+      "sabor": "Comerciantes y hacendados discuten caminos, puertos y aranceles con el gobierno.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "dato_real": "El Real Tribunal del Consulado de Santiago se creó en 1795 para juzgar pleitos de comercio y fomentar la economía; Manuel de Salas fue su síndico.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Manuel de Salas Corvalán (1754-1841)"
+     }
+    },
+    {
+     "desde": 1790,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_academia_san_luis",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Fundar una academia de oficios",
+      "sabor": "Matemáticas, dibujo y minería para los jóvenes: hacer en Chile lo que se compra afuera.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "Los primeros alumnos de la academia salen a trabajar.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "La Real Academia de San Luis, impulsada por Manuel de Salas, abrió en 1797 para enseñar aritmética, geometría y dibujo con un sentido práctico.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Fundación de la Real Academia de San Luis"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_visita_reino",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Visitar las ciudades del reino",
+      "sabor": "El gobernador recorre villas y puertos: escucha quejas y reparte promesas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 2,
+       "texto": "Las villas visitadas recuerdan al gobernador.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 0.3,
+         "alcance": "nacional",
+         "campana": 0.3
+        }
+       ]
+      },
+      "dato_real": "Los gobernadores visitaban el reino para conocer sus necesidades; la visita de Ambrosio O'Higgins al norte en 1788-1789 terminó con la supresión de las encomiendas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Ambrosio O'Higgins"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_acuerdo_obispo",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Acordar con el obispo",
+      "sabor": "Sin el apoyo de la Iglesia no se gobierna el reino. Con él, todo cuesta un poco menos.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "El obispado de Santiago se creó en 1561 y el de La Imperial, después Concepción, en 1563; Iglesia y gobierno compartían la educación, la caridad y la vida pública.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_milicias",
+      "categoria": "seguridad",
+      "costo_pa": 1,
+      "titulo": "Alistar las milicias del reino",
+      "sabor": "Vecinos armados por compañías: cuestan poco y protegen las costas, pero no son soldados de oficio.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -0.5
+       }
+      ],
+      "dato_real": "Además del ejército de la frontera, el reino tenía milicias de vecinos organizadas por compañías, reformadas en la segunda mitad del siglo XVIII.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Ejército español"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_alcabala",
+      "categoria": "hacienda",
+      "costo_pa": 1,
+      "titulo": "Cobrar la alcabala y el almojarifazgo",
+      "sabor": "Impuestos a las ventas y a lo que entra por los puertos: nadie los paga con gusto.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1,
+        "alcance": "nacional",
+        "campana": -1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1.5,
+         "alcance": "nacional",
+         "campana": -1.5
+        }
+       ]
+      },
+      "dato_real": "La Real Hacienda cobraba en Chile la alcabala sobre las ventas y el almojarifazgo sobre el comercio de los puertos; los vecinos negociaban rebajas y la evasión era común.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+     }
+    },
+    {
+     "desde": 1753,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_estanco",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Administrar el estanco del tabaco",
+      "sabor": "Solo la Corona vende tabaco y naipes. La caja real gana; los contrabandistas también.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
+       }
+      ],
+      "dato_real": "El estanco del tabaco se estableció en Chile en 1753: la Corona se reservó el monopolio de su venta, una de las rentas más importantes de fines de la Colonia.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_bando",
+      "categoria": "estado",
+      "costo_pa": 1,
+      "titulo": "Publicar un bando de buen gobierno",
+      "sabor": "Reglas para el aseo de las calles, el abasto y el orden de la ciudad, pregonadas en la plaza.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "Los gobernadores dictaban bandos de buen gobierno sobre policía urbana, abasto, juegos y orden público, que se pregonaban en la plaza mayor.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1700,
+     "carta": {
+      "id": "esc_c_col_fundar_ciudad",
+      "categoria": "descentralizacion",
+      "costo_pa": 2,
+      "titulo": "Fundar una ciudad",
+      "sabor": "Plaza, solares, cabildo e iglesia: una nueva ciudad afirma la presencia de la Corona, en tierras de otros pueblos.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1.5
+        }
+       ]
+      },
+      "dato_real": "En el siglo XVI se fundaron La Serena (1544), Concepción (1550), Valdivia (1552) y otras ciudades; varias del sur fueron destruidas tras la rebelión de 1598.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Guerra de Arauco (1550-1656)"
+     }
+    },
+    {
+     "desde": 1593,
+     "hasta": 1767,
+     "carta": {
+      "id": "esc_c_col_misiones",
+      "categoria": "social",
+      "costo_pa": 1,
+      "titulo": "Apoyar las misiones de la frontera",
+      "sabor": "Misioneros recorren la Araucanía, aprenden mapudungun y median en conflictos.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "Las misiones ganan confianza en la frontera.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "Desde 1593 los jesuitas misionaron en la frontera y en Chiloé; uno de ellos, Luis de Valdivia, impulsó la guerra defensiva. Fueron expulsados en 1767.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Frontera araucana"
+     }
+    },
+    {
+     "desde": 1600,
+     "hasta": 1660,
+     "carta": {
+      "id": "esc_c_col_guerra_defensiva",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Ensayar la guerra defensiva",
+      "sabor": "Suspender las entradas militares al sur del Biobío y confiar en la frontera y en las misiones.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       }
+      ],
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Entre 1612 y 1626, por iniciativa del jesuita Luis de Valdivia, la Corona ordenó la guerra defensiva: no avanzar más allá del Biobío y buscar la paz por las misiones.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Guerra de Arauco (1550-1656)"
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_comercio_libre",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Abrir los puertos al comercio libre",
+      "sabor": "Barcos de todas las banderas en Valparaíso, Coquimbo y Talcahuano: más comercio y más derechos de aduana.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los derechos de aduana engrosan la caja.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 0.5
+        }
+       ]
+      },
+      "dato_real": "El 21 de febrero de 1811 la Junta de Gobierno decretó la libertad de comercio y abrió los puertos de Valdivia, Talcahuano, Valparaíso y Coquimbo a las naciones amigas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823"
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_congreso",
+      "categoria": "politica",
+      "costo_pa": 3,
+      "titulo": "Convocar un Congreso Nacional",
+      "sabor": "Diputados de todas las provincias deliberan sobre la nueva nación. Nada será tan rápido como antes.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "El Congreso da legitimidad a las nuevas leyes.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.5,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      "dato_real": "El primer Congreso Nacional se instaló en Santiago el 4 de julio de 1811 con diputados elegidos por los partidos del reino; lo disolvió José Miguel Carrera en diciembre de ese año.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Primer Congreso Nacional"
+     }
+    },
+    {
+     "desde": 1811,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_periodico",
+      "categoria": "social",
+      "costo_pa": 1,
+      "titulo": "Publicar un periódico del gobierno",
+      "sabor": "La imprenta llega a Santiago: decretos, noticias y las ideas de la emancipación circulan por primera vez.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "El periódico gana lectores en las provincias.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "La Aurora de Chile, el primer periódico del país, apareció el 13 de febrero de 1812 en la imprenta traída de Estados Unidos; la dirigió fray Camilo Henríquez.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Aurora de Chile (1812-1813)"
+     }
+    },
+    {
+     "desde": 1812,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_instituto",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Dotar al Instituto Nacional",
+      "sabor": "Un solo establecimiento reúne colegios, seminario y cátedras: formar a quienes gobernarán la república.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "El Instituto Nacional se inauguró el 10 de agosto de 1813, junto con la Biblioteca Nacional; cerró durante la Reconquista y se reabrió en 1819.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): El Instituto Nacional"
+     }
+    },
+    {
+     "desde": 1813,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_biblioteca",
+      "categoria": "social",
+      "costo_pa": 1,
+      "titulo": "Abrir la Biblioteca Nacional al público",
+      "sabor": "Libros donados por los vecinos y heredados de la universidad colonial, a disposición de quien quiera leer.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "La biblioteca suma lectores y donaciones.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "La Biblioteca Nacional se fundó en 1813 con los libros de la Universidad de San Felipe y donaciones de particulares, para que el pueblo se instruyera.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): El Instituto Nacional"
+     }
+    },
+    {
+     "desde": 1811,
+     "hasta": 1823,
+     "carta": {
+      "id": "esc_c_ind_libertad_vientres",
+      "categoria": "social",
+      "costo_pa": 2,
+      "titulo": "Declarar la libertad de vientres",
+      "sabor": "Ningún niño nacerá esclavo en Chile. Los dueños de esclavos se quejarán.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -0.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "El 15 de octubre de 1811 el Congreso declaró libres a los hijos de esclavos nacidos en Chile; la esclavitud se abolió por completo en 1823.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Primer Congreso Nacional"
+     }
+    },
+    {
+     "desde": 1814,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_ejercito",
+      "categoria": "seguridad",
+      "costo_pa": 2,
+      "titulo": "Organizar un ejército de línea",
+      "sabor": "Oficiales formados en una academia y soldados con paga regular, en vez de milicias improvisadas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3,
+        "alcance": "nacional",
+        "campana": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       }
+      ],
+      "dato_real": "En 1817, tras Chacabuco, se fundó la Academia Militar para formar oficiales del ejército de la nueva república.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823"
+     }
+    },
+    {
+     "desde": 1817,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_escuadra",
+      "categoria": "seguridad",
+      "costo_pa": 3,
+      "titulo": "Armar la Escuadra Nacional",
+      "sabor": "Barcos comprados a crédito y tripulaciones de varias naciones para dominar el Pacífico.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1.5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1,
+         "alcance": "nacional",
+         "campana": -1
+        }
+       ]
+      },
+      "dato_real": "La primera Escuadra Nacional zarpó de Valparaíso en octubre de 1818 y capturó la fragata española María Isabel; en 1820 llevó al Perú a la Expedición Libertadora.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823"
+     }
+    },
+    {
+     "desde": 1821,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_emprestito",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Contratar un empréstito en Londres",
+      "sabor": "Libras esterlinas para pagar la guerra y la escuadra. Habrá que pagarlas con intereses durante décadas.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1,
+        "alcance": "nacional",
+        "campana": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1.5,
+         "alcance": "nacional",
+         "campana": -1.5
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "En 1822 Chile contrató en Londres un empréstito de un millón de libras; para pagarlo se creó el estanco del tabaco (1824) y el servicio se suspendió por años.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833"
+     }
+    },
+    {
+     "desde": 1821,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_escuelas_mutuas",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Abrir escuelas de enseñanza mutua",
+      "sabor": "Los alumnos más avanzados enseñan a los demás: más niños leen con pocos maestros.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los primeros alumnos de las escuelas mutuas aprenden a leer.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "Desde 1821 se abrieron en Santiago escuelas del método lancasteriano o de enseñanza mutua, en que monitores elegidos entre los alumnos enseñaban a los demás.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): El Instituto Nacional"
+     }
+    },
+    {
+     "desde": 1819,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_cementerio",
+      "categoria": "salud",
+      "costo_pa": 1,
+      "titulo": "Abrir el Cementerio General",
+      "sabor": "Se acaba la costumbre de enterrar a los muertos en las iglesias: la ciudad gana en higiene.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "dato_real": "El Cementerio General de Santiago se inauguró en 1821, por iniciativa de Bernardo O'Higgins, para terminar con los entierros dentro de las iglesias.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Los cementerios en el siglo XIX"
+     }
+    },
+    {
+     "desde": 1823,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_asambleas",
+      "categoria": "descentralizacion",
+      "costo_pa": 2,
+      "titulo": "Dar poder a las asambleas provinciales",
+      "sabor": "Concepción y Coquimbo eligen a sus propias autoridades. Santiago pierde control y gana aliados.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1.5
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Las leyes federales de 1826 dividieron el país en ocho provincias con asambleas y gobernadores elegidos; el ensayo duró poco y se abandonó en 1827.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833"
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_caudillos",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Negociar con los jefes provinciales",
+      "sabor": "Los generales y notables de Concepción y Coquimbo pesan tanto como Santiago. Mejor sentarse a la mesa.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
+       }
+      ],
+      "dato_real": "Entre 1810 y 1830 el poder de los jefes militares y de las asambleas de Concepción y Coquimbo decidió más de un cambio de gobierno en Santiago.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833"
+     }
+    },
+    {
+     "desde": 1817,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_aduana",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Ordenar la Aduana de Valparaíso",
+      "sabor": "Inspectores, aranceles claros y almacenes para el comercio de tránsito: la principal renta del Estado.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "La aduana ordenada recauda más.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "En los primeros años de la república la aduana fue la principal fuente de ingresos del Estado; en la década de 1820 se habilitaron almacenes francos en Valparaíso.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833"
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "carta": {
+      "id": "esc_c_ind_cabildos_provincia",
+      "categoria": "descentralizacion",
+      "costo_pa": 1,
+      "titulo": "Repartir fondos a los cabildos de provincia",
+      "sabor": "Las villas reciben algo para sus caminos y escuelas. Agradecen y piden más.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 1.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "Tras 1810 los cabildos de cada ciudad siguieron administrando la policía, el abasto y las escuelas de primeras letras con escasos fondos propios.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823"
+     }
+    },
+    {
+     "desde": 1840,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_universidad",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Fortalecer la Universidad de Chile",
+      "sabor": "Facultades que supervisan la enseñanza del país, estudian su geografía y escriben sus leyes.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 20,
+       "texto": "Los primeros egresados llegan a la administración.",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "La Universidad de Chile se creó por ley de 19 de noviembre de 1842 y se instaló el 17 de septiembre de 1843, con Andrés Bello como rector; supervisaba toda la enseñanza.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Creación de la Universidad de Chile"
+     }
+    },
+    {
+     "desde": 1840,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_escuela_normal",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Formar preceptores en la Escuela Normal",
+      "sabor": "Maestros formados para enseñar, no vecinos que leen un poco más que sus alumnos.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "Los nuevos preceptores llegan a las escuelas.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "La Escuela Normal de Preceptores se fundó en 1842, dirigida por Domingo Faustino Sarmiento; la de Preceptoras se abrió en 1854.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Universidad de Chile (1842-1990)"
+     }
+    },
+    {
+     "desde": 1855,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_instruccion_primaria",
+      "categoria": "educacion",
+      "costo_pa": 3,
+      "titulo": "Ley de instrucción primaria gratuita",
+      "sabor": "Escuelas fiscales gratuitas en cada departamento, pagadas por el Estado.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -3
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "La Ley Orgánica de Instrucción Primaria del 24 de noviembre de 1860 estableció la enseñanza primaria gratuita a cargo del Estado, aunque no obligatoria.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Universidad de Chile (1842-1990)"
+     }
+    },
+    {
+     "desde": 1845,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_artes_oficios",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Abrir una escuela de artes y oficios",
+      "sabor": "Mecánicos, herreros y carpinteros formados en Chile para las máquinas que llegan de Europa.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "Los primeros técnicos salen a los talleres.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 0.5,
+         "alcance": "nacional",
+         "campana": 0.5
+        }
+       ]
+      },
+      "dato_real": "La Escuela de Artes y Oficios se fundó en Santiago en 1849 para formar obreros calificados; con los años se convirtió en un centro de enseñanza técnica.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Universidad de Chile (1842-1990)"
+     }
+    },
+    {
+     "desde": 1849,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_ferrocarril",
+      "categoria": "transportes",
+      "costo_pa": 3,
+      "titulo": "Tender una línea de ferrocarril",
+      "sabor": "Rieles entre la mina y el puerto, o entre el valle y la capital. Caro, lento de construir y transformador.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 78,
+       "texto": "El tren abarata la carga y une las provincias.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3,
+         "alcance": "nacional",
+         "campana": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        }
+       ]
+      },
+      "dato_real": "El ferrocarril de Caldera a Copiapó, el primero de Chile, se inauguró en 1851; el de Valparaíso a Santiago se terminó en 1863.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Ferrocarril Caldera-Copiapó"
+     }
+    },
+    {
+     "desde": 1850,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_telegrafo",
+      "categoria": "transportes",
+      "costo_pa": 1,
+      "titulo": "Extender el telégrafo",
+      "sabor": "Un mensaje de Valparaíso llega a Santiago en minutos. El gobierno sabe antes lo que pasa.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "dato_real": "La primera línea telegráfica de Chile, entre Santiago y Valparaíso, empezó a funcionar en 1852; en las décadas siguientes cubrió el territorio.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Ferrocarril Caldera-Copiapó"
+     }
+    },
+    {
+     "desde": 1855,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_credito_hipotecario",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Crédito hipotecario para la agricultura",
+      "sabor": "Préstamos a largo plazo con la tierra como garantía: los fundos se modernizan.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 18,
+       "texto": "Las haciendas que pidieron crédito producen más.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "La Caja de Crédito Hipotecario se creó en 1855 para dar préstamos a largo plazo garantizados con propiedades, sobre todo agrícolas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1845,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_colonizacion",
+      "categoria": "descentralizacion",
+      "costo_pa": 2,
+      "titulo": "Traer colonos al sur",
+      "sabor": "Familias europeas en Valdivia y Llanquihue: nuevos pueblos e industrias, en tierras que también reclaman las comunidades huilliche.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -0.5
+       }
+      ],
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1.5
+        }
+       ]
+      },
+      "dato_real": "Desde 1846 llegaron colonos alemanes a Valdivia y desde 1852 a Llanquihue, al amparo de la ley de colonización de 1845; Puerto Montt se fundó en 1853.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Colonización alemana en Valdivia, Osorno y Llanquihue (1823-1910)"
+     }
+    },
+    {
+     "desde": 1843,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_estadistica",
+      "categoria": "estado",
+      "costo_pa": 1,
+      "titulo": "Levantar un censo y estadísticas",
+      "sabor": "Saber cuántos son, dónde viven y qué producen: gobernar con números y no con rumores.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "dato_real": "La Oficina Central de Estadística se creó en 1843; desde entonces los censos nacionales se levantaron con regularidad, como los de 1854, 1865, 1875 y 1885.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1833,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_facultades",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Pedir facultades extraordinarias",
+      "sabor": "El Congreso suspende garantías y el gobierno manda sin trabas. La oposición no lo olvidará.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "La Constitución de 1833 permitía al Congreso dar facultades extraordinarias al Presidente y declarar estado de sitio; se usaron en 1837, 1851, 1859 y otras crisis.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_amnistia",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Dictar una ley de amnistía",
+      "sabor": "Los vencidos de la última revuelta vuelven a sus casas y a sus escaños. La paz cuesta algo de autoridad.",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "Tras las guerras civiles de 1851 y 1859, las leyes de amnistía de 1857 y 1861 permitieron el regreso de los vencidos y abrieron un ciclo de conciliación.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1870,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_obras_urbanas",
+      "categoria": "obras",
+      "costo_pa": 2,
+      "titulo": "Transformar la ciudad",
+      "sabor": "Paseos, avenidas, canalización del río y agua potable: la capital quiere parecerse a París.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "Como intendente de Santiago (1872-1875), Benjamín Vicuña Mackenna transformó el cerro Santa Lucía en paseo, trazó el Camino de Cintura y canalizó el Mapocho.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1880,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_derecho_salitre",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Gravar la exportación del salitre",
+      "sabor": "Cada quintal que sale por Iquique o Antofagasta deja su parte al fisco. La caja se llena; la dependencia también.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 5
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 20,
+       "texto": "El salitre llena las arcas fiscales.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "Desde 1880 el derecho de exportación del salitre fue la principal renta del Estado: llegó a aportar cerca de la mitad de los ingresos ordinarios del fisco.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)"
+     }
+    },
+    {
+     "desde": 1885,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_plan_obras",
+      "categoria": "obras",
+      "costo_pa": 3,
+      "titulo": "Plan de obras públicas con el salitre",
+      "sabor": "Puentes, ferrocarriles, escuelas, cárceles y hospitales en todo el país, pagados con la renta salitrera.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 78,
+       "texto": "Las obras terminadas cambian la vida de las provincias.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.5,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "En 1887 se creó el Ministerio de Industria y Obras Públicas; el plan de obras de esos años incluyó el viaducto del Malleco, inaugurado en 1890.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1885,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_pedagogico",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Fundar un instituto pedagógico",
+      "sabor": "Profesores de liceo formados con métodos modernos y maestros contratados en Europa.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "El Instituto Pedagógico de la Universidad de Chile se fundó en 1889, con profesores contratados en Alemania, para formar a los profesores de liceo.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Universidad de Chile (1842-1990)"
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1891,
+     "carta": {
+      "id": "esc_c_rep_mineria",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Fomentar la minería del Norte Chico",
+      "sabor": "Plata de Chañarcillo y cobre de Tamaya: caminos, puertos y crédito para los mineros.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Las exportaciones mineras dejan derechos al fisco.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 0.5
+        }
+       ]
+      },
+      "dato_real": "El descubrimiento de la plata de Chañarcillo en 1832 abrió un ciclo minero; hacia 1860-1870 Chile fue el principal productor de cobre del mundo.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1825,
+     "hasta": 1861,
+     "carta": {
+      "id": "esc_c_rep_parlamento",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Parlamentar con los lonkos",
+      "sabor": "La frontera del Biobío se respeta en un parlamento: comercio, paz y reconocimiento mutuo.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "La paz de la frontera se sostiene.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "El Tratado de Tapihue (1825) reconoció la frontera del Biobío entre la república y el territorio mapuche; los parlamentos siguieron hasta la ocupación iniciada en 1861.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Frontera araucana"
+     }
+    },
+    {
+     "desde": 1805,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_vacuna",
+      "categoria": "salud",
+      "costo_pa": 1,
+      "titulo": "Campaña de vacuna contra la viruela",
+      "sabor": "Vacunadores recorren barrios y pueblos. Muchos desconfían, pero la epidemia retrocede.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "Menos contagios en los barrios vacunados.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "La vacuna contra la viruela llegó a Chile en 1805 y una Junta de Vacuna la difundió desde 1808; aun así, las epidemias golpearon con fuerza hasta comienzos del siglo XX.",
+      "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)"
+     }
+    },
+    {
+     "desde": 1832,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_rep_beneficencia",
+      "categoria": "salud",
+      "costo_pa": 2,
+      "titulo": "Fondos para la beneficencia",
+      "sabor": "Hospitales, hospicios y casas de huérfanos que administran vecinos notables con plata pública y privada.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los hospitales atienden a más enfermos.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        }
+       ]
+      },
+      "dato_real": "Durante el siglo XIX las juntas de beneficencia, formadas por vecinos notables, administraron hospitales y hospicios con fondos públicos y donaciones.",
+      "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)"
+     }
+    },
+    {
+     "desde": 1812,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_rep_prensa_opositora",
+      "categoria": "oposicion",
+      "costo_pa": 1,
+      "titulo": "Lanzar un periódico de oposición",
+      "sabor": "Hojas impresas que se leen en voz alta en cafés y plazas. El gobierno no queda bien parado.",
+      "efectos": [
+       {
+        "ind": "rival",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       }
+      ],
+      "riesgo": {
+       "prob": 0.45,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "En el siglo XIX la prensa fue el gran arma de la oposición: periódicos como El Araucano, El Ferrocarril o El Mercurio fueron leídos y discutidos en las tertulias.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1812,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_rep_tertulia",
+      "categoria": "oposicion",
+      "costo_pa": 2,
+      "titulo": "Reunir una tertulia de notables",
+      "sabor": "En un salón de Santiago se arman alianzas, se reparten candidaturas y se prepara la próxima elección.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "rival",
+        "delta": 0.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+       }
+      ],
+      "dato_real": "Las tertulias y clubes políticos, como el Club de la Reforma de 1849, fueron los espacios donde se organizaron los partidos del siglo XIX.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
+     }
+    },
+    {
+     "desde": 1892,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_comuna",
+      "categoria": "descentralizacion",
+      "costo_pa": 1,
+      "titulo": "Traspasar servicios a las comunas",
+      "sabor": "Policía, aseo y elecciones en manos de los municipios: el poder local crece y los caciques también.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 1.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "La Ley de Comuna Autónoma del 22 de diciembre de 1891 entregó a las municipalidades la policía de seguridad, la higiene y la organización de las elecciones.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1906,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_habitaciones",
+      "categoria": "vivienda",
+      "costo_pa": 2,
+      "titulo": "Sanear conventillos",
+      "sabor": "Los consejos de habitaciones declaran inhabitables los conventillos peores y apoyan viviendas higiénicas.",
+      "efectos": [
+       {
+        "ind": "viviendas_anio",
+        "delta": 3000
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 5.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los barrios saneados lo agradecen.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "La Ley 1.838 de 1906 creó los Consejos de Habitaciones Obreras, que podían declarar insalubres los conventillos y fomentar la construcción de viviendas higiénicas.",
+      "fuente": "BCN Ley Chile: Ley 1.838 sobre habitaciones para obreros (1906)"
+     }
+    },
+    {
+     "desde": 1907,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_oficina_trabajo",
+      "categoria": "social",
+      "costo_pa": 1,
+      "titulo": "Encargar estudios a la Oficina del Trabajo",
+      "sabor": "Estadísticas de salarios, huelgas y accidentes: por fin se sabe cómo viven los obreros.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+       }
+      ],
+      "dato_real": "La Oficina del Trabajo se creó en 1907 para reunir estadísticas laborales y estudiar las condiciones de los obreros; fue la base de la legislación social posterior.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_escuelas",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Construir escuelas primarias",
+      "sabor": "Edificios propios en vez de casas arrendadas: más niños pueden ir a clases.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       }
+      ],
+      "dato_real": "En 1920 la Ley 3.654 hizo obligatoria la educación primaria; hasta entonces una parte importante de los niños en edad escolar no asistía a ninguna escuela.",
+      "fuente": "BCN Ley Chile: Ley 3.654 de educación primaria obligatoria (1920)"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_alcantarillado",
+      "categoria": "obras",
+      "costo_pa": 2,
+      "titulo": "Alcantarillado y agua potable",
+      "sabor": "Zanjas por toda la ciudad durante años. Después, menos tifus y menos muertes de niños.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 36,
+       "texto": "Bajan las enfermedades en los barrios con alcantarillado.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1.5,
+         "alcance": "nacional",
+         "campana": 1.5
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -1.5,
+         "alcance": "nacional",
+         "campana": -1.5
+        }
+       ]
+      },
+      "dato_real": "El alcantarillado de Santiago se construyó entre 1905 y 1910; junto con el agua potable, redujo las epidemias que hacían de la ciudad una de las más insalubres de América.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_longitudinal",
+      "categoria": "transportes",
+      "costo_pa": 3,
+      "titulo": "Ferrocarril longitudinal y al altiplano",
+      "sabor": "Rieles de Iquique a Puerto Montt y de Arica a La Paz: el Estado une el territorio.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 78,
+       "texto": "El tren integra el norte salitrero y el sur agrícola.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3,
+         "alcance": "nacional",
+         "campana": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        }
+       ]
+      },
+      "dato_real": "El Longitudinal Norte se terminó en 1913, el mismo año en que se inauguró el ferrocarril de Arica a La Paz comprometido en el tratado de 1904 con Bolivia.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1900,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_puerto",
+      "categoria": "obras",
+      "costo_pa": 3,
+      "titulo": "Construir el puerto de Valparaíso",
+      "sabor": "Un molo de abrigo y malecones para que los barcos atraquen sin lanchas. Obra de décadas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -3.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 52,
+       "texto": "El puerto nuevo mueve más carga.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3,
+         "alcance": "nacional",
+         "campana": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Las obras del puerto de Valparaíso empezaron en 1912 y el molo de abrigo se terminó en 1930; antes, la carga se movía en lanchas desde los barcos fondeados.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_par_delegacion_obrera",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Recibir a una delegación obrera",
+      "sabor": "Dirigentes de las mancomunales llegan a La Moneda con un pliego. Escucharlos ya es noticia.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 2,
+       "texto": "Los obreros recuerdan la audiencia.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 0.3,
+         "alcance": "nacional",
+         "campana": 0.3
+        }
+       ]
+      },
+      "dato_real": "Entre 1890 y 1920 huelgas, mancomunales y sociedades de resistencia pusieron la cuestión social en el centro del debate público.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1924,
+     "carta": {
+      "id": "esc_c_par_rotativa",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Rearmar el gabinete",
+      "sabor": "Una nueva combinación de partidos ocupa los ministerios. Durará lo que dure la mayoría.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
+       }
+      ],
+      "riesgo": {
+       "prob": 0.3,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "En el parlamentarismo los gabinetes caían por un voto de censura y duraban pocos meses: hubo más de cien entre 1891 y 1924.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1910,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_caja_ahorros",
+      "categoria": "economia",
+      "costo_pa": 1,
+      "titulo": "Ampliar la Caja de Ahorros",
+      "sabor": "Libretas para obreros y empleados: el ahorro popular financia crédito barato.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 18,
+       "texto": "Los depósitos crecen y financian crédito.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "La Caja Nacional de Ahorros se formó en 1910 al unir las cajas de ahorro existentes y extendió el ahorro y el crédito a obreros y empleados.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_par_higiene",
+      "categoria": "salud",
+      "costo_pa": 2,
+      "titulo": "Vacunación y desinfección en los conventillos",
+      "sabor": "Brigadas sanitarias casa por casa. Llegan tarde para muchos, pero llegan.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 6,
+       "texto": "Bajan los contagios en los conventillos.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "La Ley de Higiene Pública de 1892 creó el Consejo Superior de Higiene, base de la salud pública; el primer Código Sanitario se dictó en 1918.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)"
+     }
+    },
+    {
+     "desde": 1924,
+     "hasta": 1938,
+     "carta": {
+      "id": "esc_c_cri_seguro_obrero",
+      "categoria": "social",
+      "costo_pa": 3,
+      "titulo": "Ampliar el Seguro Obrero",
+      "sabor": "Enfermedad, invalidez y vejez cubiertas con aportes de obreros, patrones y Estado.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los primeros asegurados reciben atención.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        }
+       ]
+      },
+      "dato_real": "La Ley 4.054 del 8 de septiembre de 1924 creó el seguro obligatorio de enfermedad, invalidez y vejez para los obreros y la Caja de Seguro Obrero.",
+      "fuente": "BCN Ley Chile: Ley 4.054 sobre seguro obrero obligatorio (1924)"
+     }
+    },
+    {
+     "desde": 1925,
+     "hasta": 1931,
+     "carta": {
+      "id": "esc_c_cri_patron_oro",
+      "categoria": "hacienda",
+      "costo_pa": 2,
+      "titulo": "Defender el patrón oro",
+      "sabor": "El Banco Central cuida la moneda y el crédito se encarece. Estabilidad a cambio de paciencia.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1,
+        "alcance": "nacional",
+        "campana": -1
+       }
+      ],
+      "dato_real": "El Banco Central se creó en 1925 por recomendación de la misión Kemmerer y mantuvo el patrón oro hasta que la Gran Depresión lo hizo imposible en 1931-1932.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1927,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_cri_contraloria",
+      "categoria": "estado",
+      "costo_pa": 2,
+      "titulo": "Pedir una auditoría a la Contraloría",
+      "sabor": "Los contadores del Estado revisan cada decreto y cada pago. A algunos no les gustará.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": 0.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1.1,
+        "alcance": "nacional",
+        "campana": -0.5
+       }
+      ],
+      "dato_real": "La Contraloría General de la República se creó en 1927 para controlar la legalidad de los decretos y fiscalizar el uso de los fondos públicos.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1927,
+     "hasta": 1932,
+     "carta": {
+      "id": "esc_c_cri_obras_credito",
+      "categoria": "obras",
+      "costo_pa": 3,
+      "titulo": "Obras públicas con crédito externo",
+      "sabor": "Caminos, puertos y canales de regadío pagados con préstamos de Nueva York. Mientras dure el crédito.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 78,
+       "texto": "Los caminos y canales terminados sirven por décadas.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.5,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Entre 1927 y 1930 el gobierno financió con préstamos externos un gran plan de caminos, puertos y regadío; la crisis de 1929 cortó el crédito y obligó a suspender la deuda en 1931.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1925,
+     "hasta": 1940,
+     "carta": {
+      "id": "esc_c_cri_codigo_trabajo",
+      "categoria": "social",
+      "costo_pa": 2,
+      "titulo": "Reunir las leyes sociales en un Código del Trabajo",
+      "sabor": "Contratos, sindicatos, jornada y accidentes en un solo cuerpo legal.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -0.5
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "El Código del Trabajo de 1931 (DFL 178) reunió las leyes sociales de 1924 y las posteriores sobre contrato, sindicatos, jornada y accidentes.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1929,
+     "hasta": 1935,
+     "carta": {
+      "id": "esc_c_cri_cesantes",
+      "categoria": "social",
+      "costo_pa": 2,
+      "titulo": "Albergues y ollas para los cesantes",
+      "sabor": "Galpones, comida caliente y pasajes de vuelta: la crisis del salitre dejó a miles sin trabajo.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3,
+        "alcance": "nacional",
+        "campana": 3
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "Con la caída del salitre y la Gran Depresión, decenas de miles de cesantes del norte llegaron a Santiago y otras ciudades entre 1930 y 1932; se les atendió en albergues.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1927,
+     "hasta": 1958,
+     "carta": {
+      "id": "esc_c_cri_credito_minero",
+      "categoria": "economia",
+      "costo_pa": 1,
+      "titulo": "Crédito para la pequeña minería",
+      "sabor": "Préstamos y poderes de compra para que los pirquineros vendan su mineral a precio justo.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 18,
+       "texto": "Los mineros pagan sus créditos y producen más.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        }
+       ]
+      },
+      "dato_real": "La Caja de Crédito Minero se creó en 1927 para financiar a la pequeña y mediana minería y comprarle sus minerales.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1925,
+     "hasta": 1958,
+     "carta": {
+      "id": "esc_c_cri_arancel",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Subir el arancel para proteger la industria",
+      "sabor": "Los productos importados pagan más en la aduana. Las fábricas nacionales celebran; los consumidores, no.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1,
+        "alcance": "nacional",
+        "campana": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -1.5
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -1.5
+        }
+       ]
+      },
+      "dato_real": "En 1928 se aprobó un nuevo arancel aduanero que elevó los derechos de importación para proteger a la industria nacional.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1939,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_corfo",
+      "categoria": "estado",
+      "costo_pa": 3,
+      "titulo": "Encargar un plan a la CORFO",
+      "sabor": "La Corporación de Fomento presta, invierte y crea empresas donde los privados no llegan.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -5
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 40,
+       "texto": "Las empresas fomentadas empiezan a producir.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "La CORFO se creó en 1939 por la Ley 6.334, tras el terremoto de Chillán; de ella nacieron ENDESA (1944), ENAP (1950) y la siderúrgica de Huachipato (1950).",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Corporación de Fomento a la Producción (1939-1952)"
+     }
+    },
+    {
+     "desde": 1936,
+     "hasta": 1958,
+     "carta": {
+      "id": "esc_c_pre_caja_habitacion",
+      "categoria": "vivienda",
+      "costo_pa": 2,
+      "titulo": "Poblaciones de la Caja de la Habitación",
+      "sabor": "Casas obreras con agua y alcantarillado, pagadas en cuotas.",
+      "efectos": [
+       {
+        "ind": "viviendas_anio",
+        "delta": 3000
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 5.5,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "La Caja de la Habitación Popular se creó en 1936 para construir y financiar viviendas para obreros y empleados.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1938,
+     "hasta": 1958,
+     "carta": {
+      "id": "esc_c_pre_medicina_preventiva",
+      "categoria": "salud",
+      "costo_pa": 2,
+      "titulo": "Exámenes de medicina preventiva",
+      "sabor": "Controles para detectar a tiempo la tuberculosis, la sífilis y las enfermedades del corazón.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "La Ley 6.174 de Medicina Preventiva, de 1938, obligó a examinar periódicamente a los trabajadores asegurados para detectar a tiempo enfermedades crónicas.",
+      "fuente": "BCN Ley Chile: Ley 6.174 de medicina preventiva (1938)"
+     }
+    },
+    {
+     "desde": 1937,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_escuelas",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Plan de construcción de escuelas",
+      "sabor": "Escuelas sólidas y luminosas en barrios y campos: gobernar es educar.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       }
+      ],
+      "dato_real": "La Sociedad Constructora de Establecimientos Educacionales se creó en 1937 y levantó cientos de escuelas; Pedro Aguirre Cerda resumió su programa en la frase «gobernar es educar».",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1944,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_electrificacion",
+      "categoria": "energia",
+      "costo_pa": 2,
+      "titulo": "Plan de electrificación de ENDESA",
+      "sabor": "Centrales hidroeléctricas y líneas que llevan luz a provincias que nunca la tuvieron.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 52,
+       "texto": "Las centrales nuevas abastecen a la industria.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1.5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "ENDESA, filial de la CORFO, se creó en 1944 para ejecutar el Plan de Electrificación del país, con centrales como Pilmaiquén, Sauce Andes y Abanico.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Corporación de Fomento a la Producción (1939-1952)"
+     }
+    },
+    {
+     "desde": 1952,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_sns",
+      "categoria": "salud",
+      "costo_pa": 3,
+      "titulo": "Ampliar el Servicio Nacional de Salud",
+      "sabor": "Hospitales, consultorios y médicos en una sola red pública para obreros y sus familias.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       }
+      ],
+      "requisitos": {
+       "ley": "quorum_calificado",
+       "quorum": "quorum_calificado"
+      },
+      "dato_real": "La Ley 10.383 de 1952 creó el Servicio Nacional de Salud, que reunió los hospitales de la beneficencia y la atención del Seguro Obrero en una red pública.",
+      "fuente": "BCN Ley Chile: Ley 10.383 que crea el Servicio Nacional de Salud (1952)"
+     }
+    },
+    {
+     "desde": 1953,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_banco_estado",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Crédito del Banco del Estado",
+      "sabor": "Préstamos para pequeños agricultores, comerciantes y artesanos que la banca privada no atiende.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "Los créditos llegan a los pequeños productores.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      "dato_real": "El Banco del Estado de Chile se formó en 1953 al unir la Caja Nacional de Ahorros, la Caja de Crédito Hipotecario y otras cajas de crédito públicas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1947,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_ute",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Escuelas técnicas e industriales",
+      "sabor": "Técnicos para las fábricas, las minas y las centrales que impulsa el Estado.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 26,
+       "texto": "Los técnicos egresados llegan a la industria.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 0.5,
+         "alcance": "nacional",
+         "campana": 0.5
+        }
+       ]
+      },
+      "dato_real": "La Universidad Técnica del Estado se creó en 1947 a partir de la Escuela de Artes y Oficios y de las escuelas industriales y de minas del país.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1932,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_precios",
+      "categoria": "economia",
+      "costo_pa": 1,
+      "titulo": "Fijar precios de primera necesidad",
+      "sabor": "Pan, leche y parafina con precio máximo. Alivia el bolsillo; a veces vacía las estanterías.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -0.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "En 1932 se creó el Comisariato General de Subsistencias y Precios, que fijó precios de artículos de primera necesidad durante décadas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1939,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_reconstruccion",
+      "categoria": "obras",
+      "costo_pa": 2,
+      "titulo": "Reconstruir tras el terremoto",
+      "sabor": "Casas, hospitales y escuelas de nuevo en pie, esta vez con normas antisísmicas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "Tras el terremoto de Chillán de 1939 se creó la Corporación de Reconstrucción y Auxilio; desde entonces cada gran sismo obligó a planes de reconstrucción y a normas más estrictas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)"
+     }
+    },
+    {
+     "desde": 1928,
+     "hasta": 1962,
+     "carta": {
+      "id": "esc_c_pre_colonizacion_agricola",
+      "categoria": "economia",
+      "costo_pa": 2,
+      "titulo": "Parcelar tierras con la Caja de Colonización",
+      "sabor": "La Caja compra fundos, los divide en parcelas y las vende a plazo a campesinos y colonos.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       }
+      ],
+      "dato_real": "La Caja de Colonización Agrícola se creó en 1928 para comprar y subdividir tierras y formar colonias de pequeños propietarios agrícolas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1937,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_pre_sueldo_vital",
+      "categoria": "social",
+      "costo_pa": 3,
+      "titulo": "Fijar un sueldo vital",
+      "sabor": "Un piso para los sueldos de los empleados, fijado cada año por comisiones con el costo de la vida.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 12,
+       "texto": "Los empleados notan el piso en su sueldo.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2,
+         "alcance": "nacional",
+         "campana": -2
+        }
+       ]
+      },
+      "dato_real": "Desde 1937 la ley fijó un sueldo vital para los empleados particulares, calculado por comisiones según el costo de la vida en cada provincia.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1964,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_junaeb",
+      "categoria": "educacion",
+      "costo_pa": 2,
+      "titulo": "Becas y alimentación escolar",
+      "sabor": "Desayuno, almuerzo, útiles y becas para que los niños pobres no dejen la escuela.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ],
+      "dato_real": "La Junta Nacional de Auxilio Escolar y Becas, JUNAEB, se creó en 1964 para dar alimentación, útiles y becas a los estudiantes de menores recursos.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Familia y alimentación en Chile (1911-2016)"
+     }
+    },
+    {
+     "desde": 1959,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_dfl2",
+      "categoria": "vivienda",
+      "costo_pa": 2,
+      "titulo": "Plan habitacional con el DFL 2",
+      "sabor": "Casas de hasta 140 metros cuadrados con exenciones de impuestos: construir se vuelve negocio.",
+      "efectos": [
+       {
+        "ind": "viviendas_anio",
+        "delta": 8000
+       },
+       {
+        "ind": "capital",
+        "delta": -3
+       }
+      ],
+      "dato_real": "El DFL 2 de 1959 dio franquicias tributarias a las viviendas económicas y, con la CORVI, impulsó un fuerte aumento de la construcción de casas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1962,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_reforma_agraria",
+      "categoria": "economia",
+      "costo_pa": 3,
+      "titulo": "Expropiar latifundios para la reforma agraria",
+      "sabor": "La CORA expropia fundos mal explotados y forma asentamientos campesinos. Los dueños protestan.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 26,
+       "texto": "Los asentamientos dan su primera cosecha.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      "dato_real": "La Ley 15.020 de 1962 inició la reforma agraria y la Ley 16.640 de 1967 la profundizó: la CORA expropió latifundios y formó asentamientos campesinos.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Reforma Agraria (1962-1973)"
+     }
+    },
+    {
+     "desde": 1964,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_sindicatos_campesinos",
+      "categoria": "social",
+      "costo_pa": 2,
+      "titulo": "Sindicalización campesina",
+      "sabor": "Inquilinos y peones pueden formar sindicatos y negociar con el patrón.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "riesgo": {
+       "prob": 0.35,
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "La Ley 16.625 de 1967 permitió la sindicalización campesina: en pocos años los sindicatos agrícolas reunieron a más de cien mil trabajadores.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Sindicatos Campesinos (1967-1973)"
+     }
+    },
+    {
+     "desde": 1958,
+     "hasta": 1970,
+     "carta": {
+      "id": "esc_c_ale_chilenizacion",
+      "categoria": "estado",
+      "costo_pa": 3,
+      "titulo": "Comprar parte de la gran minería del cobre",
+      "sabor": "El Estado se asocia con las empresas norteamericanas y toma la mayoría en las grandes minas.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -5
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "requisitos": {
+       "ley": "quorum_calificado",
+       "quorum": "quorum_calificado"
+      },
+      "diferido": {
+       "semanas": 40,
+       "texto": "La participación estatal en el cobre deja utilidades.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "La Ley 16.425 de 1966, la «chilenización», permitió al Estado comprar el 51 % de El Teniente y participar en otras grandes minas de cobre.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)"
+     }
+    },
+    {
+     "desde": 1964,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_juntas_vecinos",
+      "categoria": "descentralizacion",
+      "costo_pa": 1,
+      "titulo": "Apoyar a las juntas de vecinos",
+      "sabor": "Centros de madres, juntas vecinales y clubes deportivos con reconocimiento legal.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 5.5,
+        "alcance": "nacional",
+        "campana": 2.5
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ],
+      "diferido": {
+       "semanas": 8,
+       "texto": "Las juntas vecinales se organizan.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "La Ley 16.880 de 1968 reconoció a las juntas de vecinos y organizaciones comunitarias, fruto de la Promoción Popular del gobierno de la época.",
+      "fuente": "BCN Ley Chile: Ley 16.880 sobre juntas de vecinos y organizaciones comunitarias (1968)"
+     }
+    },
+    {
+     "desde": 1964,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_reforma_educacional",
+      "categoria": "educacion",
+      "costo_pa": 3,
+      "titulo": "Extender la educación básica a ocho años",
+      "sabor": "Más años de escuela, nuevos programas y miles de salas construidas en poco tiempo.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -3
+       }
+      ],
+      "dato_real": "La reforma educacional de 1965 extendió la educación básica a ocho años, renovó los programas y construyó miles de salas de clases.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1964,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_minvu",
+      "categoria": "politica",
+      "costo_pa": 3,
+      "titulo": "Crear un Ministerio de la Vivienda",
+      "sabor": "Un solo ministerio para planificar ciudades y viviendas, en vez de una docena de cajas y corporaciones.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "diferido": {
+       "semanas": 52,
+       "texto": "El nuevo ministerio ordena la política urbana.",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "El Ministerio de Vivienda y Urbanismo se creó en 1965 por la Ley 16.391, reuniendo a la CORVI y a otros organismos del sector.",
+      "fuente": "BCN Ley Chile: Ley 16.391 que crea el Ministerio de la Vivienda y Urbanismo (1965)"
+     }
+    },
+    {
+     "desde": 1967,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_odeplan",
+      "categoria": "estado",
+      "costo_pa": 1,
+      "titulo": "Planificar con la Oficina de Planificación",
+      "sabor": "Metas a varios años y proyectos evaluados antes de gastar.",
+      "efectos": [
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "La Oficina de Planificación Nacional, ODEPLAN, se creó en 1967 para preparar los planes de desarrollo y evaluar la inversión pública.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_ale_junji",
+      "categoria": "educacion",
+      "costo_pa": 3,
+      "titulo": "Jardines infantiles para todos",
+      "sabor": "Salas cuna y jardines públicos: las madres pueden trabajar y los niños aprenden antes.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -3
+       }
+      ],
+      "requisitos": {
+       "ley": "ley_simple",
+       "quorum": "ley_simple"
+      },
+      "dato_real": "La Ley 17.301 de 1970 creó la Junta Nacional de Jardines Infantiles, JUNJI, para crear y supervisar jardines infantiles.",
+      "fuente": "BCN Ley Chile: Ley 17.301 que crea la Junta Nacional de Jardines Infantiles (1970)"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_nacionalizacion",
+      "categoria": "estado",
+      "costo_pa": 3,
+      "titulo": "Nacionalizar la gran minería del cobre",
+      "sabor": "Las grandes minas pasan por completo al Estado. Las empresas extranjeras reclamarán compensación.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -5
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ],
+      "requisitos": {
+       "ley": "reforma_constitucional",
+       "quorum": "reforma_constitucional"
+      },
+      "diferido": {
+       "semanas": 40,
+       "texto": "El cobre nacionalizado deja sus excedentes en Chile.",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2,
+         "alcance": "nacional",
+         "campana": 2
+        }
+       ]
+      },
+      "dato_real": "La reforma constitucional de la Ley 17.450, del 16 de julio de 1971, nacionalizó la gran minería del cobre; el Congreso la aprobó por unanimidad.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_leche",
+      "categoria": "salud",
+      "costo_pa": 2,
+      "titulo": "Medio litro de leche para cada niño",
+      "sabor": "Leche diaria y gratuita para niños y embarazadas en consultorios y escuelas.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "diferido": {
+       "semanas": 6,
+       "texto": "Las familias reciben la leche cada semana.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1,
+         "alcance": "nacional",
+         "campana": 1
+        }
+       ]
+      },
+      "dato_real": "El Programa Nacional de Leche, desde 1971, entregó medio litro diario de leche a niños y embarazadas a través de los consultorios.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Programa Nacional de Leche (1970-1973)"
+     }
+    },
+    {
+     "desde": 1971,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_quimantu",
+      "categoria": "social",
+      "costo_pa": 1,
+      "titulo": "Libros a bajo precio con la editora del Estado",
+      "sabor": "Tirajes enormes a precio de una cajetilla: los libros llegan a los quioscos.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ],
+      "diferido": {
+       "semanas": 10,
+       "texto": "Los libros baratos llegan a las casas.",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      "dato_real": "La Editora Nacional Quimantú se creó en 1971 sobre la antigua Zig-Zag y publicó millones de libros a bajo precio en colecciones populares.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Editora Nacional Quimantú (1971-1973)"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_area_social",
+      "categoria": "estado",
+      "costo_pa": 3,
+      "titulo": "Pasar empresas al área social",
+      "sabor": "Compra de acciones, requisición o intervención: el Estado toma el control de bancos e industrias.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": -3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.45,
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      "dato_real": "Entre 1971 y 1973 el Estado tomó el control de bancos e industrias por compra de acciones, requisición o intervención; el Congreso no llegó a acuerdo sobre la ley de las tres áreas.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1972,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_jap",
+      "categoria": "economia",
+      "costo_pa": 1,
+      "titulo": "Apoyar a las juntas de abastecimiento",
+      "sabor": "Vecinos organizados reparten productos escasos a precio oficial y vigilan el mercado negro.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2,
+        "alcance": "nacional",
+        "campana": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -0.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ],
+      "dato_real": "Las Juntas de Abastecimiento y Precios, creadas en 1972, distribuyeron productos de primera necesidad en los barrios en medio de la escasez y el mercado negro.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_reajuste",
+      "categoria": "social",
+      "costo_pa": 3,
+      "titulo": "Reajustar sueldos sobre la inflación",
+      "sabor": "Más poder de compra de inmediato. La inflación puede volver más rápido de lo que se espera.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4,
+        "alcance": "nacional",
+        "campana": 5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -3.5
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ],
+      "riesgo": {
+       "prob": 0.4,
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      "dato_real": "En 1971 los sueldos y salarios se reajustaron por sobre la inflación del año anterior; el consumo creció con fuerza, pero la inflación se disparó en 1972 y 1973.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_cut",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Firmar un convenio con la CUT",
+      "sabor": "La central sindical participa en la conducción de las empresas del área social.",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       }
+      ],
+      "dato_real": "En 1970 el gobierno y la Central Única de Trabajadores firmaron un convenio para la participación de los trabajadores en la dirección de las empresas del área social.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    },
+    {
+     "desde": 1970,
+     "hasta": 1972,
+     "carta": {
+      "id": "esc_c_up_dialogo",
+      "categoria": "politica",
+      "costo_pa": 3,
+      "titulo": "Buscar un acuerdo con la oposición de centro",
+      "sabor": "Conversaciones largas sobre las áreas de la economía y las reformas pendientes. Nadie quiere ceder primero.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2,
+        "alcance": "nacional",
+        "campana": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       }
+      ],
+      "diferido": {
+       "semanas": 12,
+       "texto": "El diálogo baja la tensión por un tiempo.",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2.5,
+         "alcance": "nacional",
+         "campana": 2.5
+        }
+       ]
+      },
+      "dato_real": "En 1972 y 1973 el gobierno y la Democracia Cristiana conversaron sobre la reforma de las áreas de la economía y la crisis institucional, sin llegar a un acuerdo.",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
+     }
+    }
+   ],
+   "eventos": [
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_terremoto",
+      "titulo": "Terremoto en el reino",
+      "descripcion": "Un sismo derriba templos y casas de adobe. La gente duerme en las plazas y pide auxilio al gobernador.",
+      "familia": "naturaleza",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+      "opciones": [
+       {
+        "texto": "Reconstruir con fondos de la caja real",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -4
+         },
+         {
+          "ind": "cohesion",
+          "delta": 3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Pedir socorro al virrey y al Rey",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_viruela",
+      "titulo": "Epidemia de viruela",
+      "descripcion": "La viruela se extiende por la ciudad y los pueblos de indios. Los hospitales no dan abasto.",
+      "familia": "salud",
+      "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)",
+      "opciones": [
+       {
+        "texto": "Aislar a los enfermos en un lazareto",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Ordenar rogativas y procesiones",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1570,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_corsarios",
+      "titulo": "Corsarios frente a la costa",
+      "descripcion": "Velas enemigas aparecen frente a Valparaíso. Ya ha pasado antes: los corsarios saquean puertos y barcos.",
+      "familia": "seguridad",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)",
+      "opciones": [
+       {
+        "texto": "Fortificar el puerto y armar milicias",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Llevar los bienes tierra adentro",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_crecida",
+      "titulo": "Crecida del Mapocho",
+      "descripcion": "Tras días de lluvia el río se desborda y entra en las calles bajas de Santiago.",
+      "familia": "naturaleza",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados",
+      "opciones": [
+       {
+        "texto": "Reparar las defensas con trabajo de los vecinos",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Esperar a que pase el invierno",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1600,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_situado",
+      "titulo": "El situado no llega",
+      "descripcion": "El barco con la plata de Lima para pagar al ejército se retrasa. La tropa de la frontera reclama sus pagas.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Real situado",
+      "opciones": [
+       {
+        "texto": "Pedir préstamos a los comerciantes",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 3
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "Atrasar las pagas de la tropa",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 3
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1680,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_comercio_ilicito",
+      "titulo": "Navíos extranjeros ofrecen mercaderías",
+      "descripcion": "Barcos de otras naciones fondean en caletas apartadas y venden telas y herramientas más baratas que las de Lima.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Comercio en las relaciones fronterizas",
+      "opciones": [
+       {
+        "texto": "Tolerar el comercio",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Perseguir el contrabando",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "capital",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1600,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_cautivos",
+      "titulo": "Cautivos en la frontera",
+      "descripcion": "Hay cautivos de ambos lados del Biobío. Sus familias piden que el gobierno haga algo.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Frontera araucana",
+      "opciones": [
+       {
+        "texto": "Negociar un canje en un parlamento",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Pagar rescates con fondos de la caja",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_mala_cosecha",
+      "titulo": "Mala cosecha de trigo",
+      "descripcion": "Las heladas arruinan la cosecha. El pan sube de precio y el cabildo pide medidas.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Comercio en las relaciones fronterizas",
+      "opciones": [
+       {
+        "texto": "Fijar el precio del pan y prohibir embarques",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Dejar que el precio suba",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1609,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_pleito",
+      "titulo": "Pleito entre el Cabildo y la Audiencia",
+      "descripcion": "Regidores y oidores se disputan quién manda en el abasto y la policía de la ciudad. Ambos esperan tu apoyo.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Real Audiencia",
+      "opciones": [
+       {
+        "texto": "Apoyar al Cabildo",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Apoyar a la Audiencia",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_residencia",
+      "titulo": "Se anuncia un juicio de residencia",
+      "descripcion": "Al término del mandato un juez revisará tus actos y escuchará a quien quiera acusarte.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)",
+      "opciones": [
+       {
+        "texto": "Rendir cuentas con todos los papeles",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Buscar protectores en Lima y Madrid",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1700,
+     "hasta": 1810,
+     "evento": {
+      "id": "col_bandidaje",
+      "titulo": "Bandidos en los caminos",
+      "descripcion": "Asaltos en las cuestas y en los vados del valle central. Los arrieros no quieren viajar.",
+      "familia": "seguridad",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados",
+      "opciones": [
+       {
+        "texto": "Organizar rondas de milicianos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Ofrecer perdón a quien se entregue",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_contribucion",
+      "titulo": "Contribución extraordinaria para la guerra",
+      "descripcion": "No hay con qué pagar a la tropa ni armar la escuadra. Hacienda propone una contribución extraordinaria.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+      "opciones": [
+       {
+        "texto": "Cobrarla a los vecinos acomodados",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 4
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Emitir vales del Estado",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1813,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_reclutamiento",
+      "titulo": "Faltan soldados",
+      "descripcion": "Los batallones están incompletos y llegan noticias de una nueva expedición enemiga.",
+      "familia": "seguridad",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+      "opciones": [
+       {
+        "texto": "Decretar una leva forzosa",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Pagar un enganche a los voluntarios",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1812,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_prensa",
+      "titulo": "Un periódico ataca al gobierno",
+      "descripcion": "Una hoja impresa acusa al gobierno de tiranía y circula de mano en mano.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Aurora de Chile (1812-1813)",
+      "opciones": [
+       {
+        "texto": "Tolerar la crítica",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Cerrar la imprenta",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_provincias",
+      "titulo": "Las provincias reclaman su lugar",
+      "descripcion": "Concepción y Coquimbo acusan a Santiago de decidirlo todo y amenazan con desconocer al gobierno.",
+      "familia": "politica",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+      "opciones": [
+       {
+        "texto": "Darles más representación",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "Mantener el peso de Santiago",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1823,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_cuota_londres",
+      "titulo": "Vence una cuota del empréstito",
+      "descripcion": "Los acreedores de Londres esperan el pago y la caja apenas alcanza para los sueldos.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+      "opciones": [
+       {
+        "texto": "Pagar con la renta de aduanas",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "capital",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Suspender el pago",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1817,
+     "hasta": 1826,
+     "evento": {
+      "id": "ind_corsarios",
+      "titulo": "Corsarios realistas en el Pacífico",
+      "descripcion": "Buques con patente del virrey capturan barcos mercantes chilenos.",
+      "familia": "seguridad",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+      "opciones": [
+       {
+        "texto": "Mandar a la escuadra a perseguirlos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Que los mercantes viajen en convoy",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1814,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_motin",
+      "titulo": "Motín por sueldos impagos",
+      "descripcion": "Un batallón se niega a obedecer hasta recibir sus pagas atrasadas.",
+      "familia": "seguridad",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+      "opciones": [
+       {
+        "texto": "Pagar con un préstamo de emergencia",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Castigar a los cabecillas",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1831,
+     "evento": {
+      "id": "ind_requisas",
+      "titulo": "Requisar caballos y ganado",
+      "descripcion": "El ejército necesita caballos, mulas y reses para la campaña. Los hacendados esconden lo que pueden.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+      "opciones": [
+       {
+        "texto": "Requisar con recibo para pagar después",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Comprar a precio de mercado",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1932,
+     "evento": {
+      "id": "temporal",
+      "titulo": "Temporal en el valle central",
+      "descripcion": "Una semana de lluvias corta caminos y puentes y deja familias sin techo.",
+      "familia": "naturaleza",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+      "opciones": [
+       {
+        "texto": "Socorrer a los damnificados con fondos públicos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Encargar la ayuda a los vecinos y la Iglesia",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1972,
+     "evento": {
+      "id": "terremoto",
+      "titulo": "Terremoto",
+      "descripcion": "Un sismo destruye casas, templos y edificios públicos en varias ciudades. Hay muertos y miles de damnificados.",
+      "familia": "naturaleza",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+      "opciones": [
+       {
+        "texto": "Plan de reconstrucción con fondos fiscales",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -4
+         },
+         {
+          "ind": "cohesion",
+          "delta": 3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Ayuda de emergencia y que cada uno reconstruya",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1891,
+     "evento": {
+      "id": "rep_elecciones",
+      "titulo": "Los intendentes piden instrucciones",
+      "descripcion": "Se acercan las elecciones y los intendentes preguntan qué candidatos debe apoyar el gobierno.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Intervenir: la lista oficial debe ganar",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "Prescindencia: que gane quien tenga votos",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1924,
+     "evento": {
+      "id": "rep_cobre",
+      "titulo": "Cae el precio de los metales en Londres",
+      "descripcion": "El cobre y la plata valen menos; los mineros despiden gente y las rentas de aduana bajan.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Recortar el gasto público",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "Pedir un préstamo para mantener las obras",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1850,
+     "hasta": 1924,
+     "evento": {
+      "id": "rep_colera",
+      "titulo": "Brote de cólera",
+      "descripcion": "Los primeros casos aparecen en un puerto y se extienden por los barrios sin agua potable.",
+      "familia": "salud",
+      "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)",
+      "opciones": [
+       {
+        "texto": "Cordones sanitarios y lazaretos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "No cerrar puertos para no frenar el comercio",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1870,
+     "hasta": 1932,
+     "evento": {
+      "id": "rep_huelga_puerto",
+      "titulo": "Huelga de lancheros y estibadores",
+      "descripcion": "Los trabajadores del puerto paran por salarios pagados en fichas y jornadas eternas. La carga se acumula.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Mediar y pedir un aumento a las empresas",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Mandar a la policía a reabrir el puerto",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1891,
+     "evento": {
+      "id": "rep_patronato",
+      "titulo": "Choque con la Iglesia por el patronato",
+      "descripcion": "El arzobispo rechaza un nombramiento del gobierno y los conservadores lo respaldan.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Leyes laicas",
+      "opciones": [
+       {
+        "texto": "Defender el patronato del Estado",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "Ceder y buscar un acuerdo",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1861,
+     "hasta": 1883,
+     "evento": {
+      "id": "rep_araucania",
+      "titulo": "La ocupación de la Araucanía",
+      "descripcion": "El Ejército avanza la frontera y levanta fuertes y pueblos en el territorio mapuche. Las comunidades pierden la mayor parte de sus tierras y son radicadas en reducciones; el despojo y la violencia marcan su memoria hasta hoy.",
+      "familia": "memoria",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Ocupación militar y colonización de la Araucanía (1851-1883)",
+      "memoria": true,
+      "efectos_base": []
+     }
+    },
+    {
+     "desde": 1879,
+     "hasta": 1884,
+     "evento": {
+      "id": "rep_guerra_finanzas",
+      "titulo": "Cómo pagar la guerra",
+      "descripcion": "La guerra en el norte exige barcos, fusiles y miles de soldados. Hacienda presenta dos caminos.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Emitir billetes de curso forzoso",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Crear impuestos de guerra",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 3
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1972,
+     "evento": {
+      "id": "sequia",
+      "titulo": "Sequía en el norte y el valle central",
+      "descripcion": "Dos inviernos sin lluvia secan los esteros. Se pierden siembras y animales.",
+      "familia": "naturaleza",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Obras de riego y pozos con fondos públicos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Rebajar impuestos a los agricultores",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1860,
+     "hasta": 1932,
+     "evento": {
+      "id": "rep_banco",
+      "titulo": "Corrida contra un banco",
+      "descripcion": "Los depositantes hacen fila para retirar su dinero. Si el banco cae, otros pueden seguirlo.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Declarar la inconvertibilidad de los billetes",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Dejarlo caer",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1861,
+     "hasta": 1924,
+     "evento": {
+      "id": "rep_leyes_periodicas",
+      "titulo": "El Congreso amenaza las leyes periódicas",
+      "descripcion": "La mayoría del Congreso anuncia que no aprobará el presupuesto ni las contribuciones si no cambias el gabinete.",
+      "familia": "politica",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Negociar un gabinete con la mayoría",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         }
+        ]
+       },
+       {
+        "texto": "Desafiar al Congreso",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "cohesion",
+          "delta": -3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1831,
+     "hasta": 1932,
+     "evento": {
+      "id": "rep_incendio",
+      "titulo": "Incendio en el centro de la ciudad",
+      "descripcion": "El fuego consume una manzana entera antes de que los vecinos logren apagarlo con baldes.",
+      "familia": "seguridad",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+      "opciones": [
+       {
+        "texto": "Apoyar a los cuerpos de bomberos voluntarios",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Exigir construcciones de material sólido",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "evento": {
+      "id": "par_huelga",
+      "titulo": "Huelga en las salitreras",
+      "descripcion": "Los trabajadores de varias oficinas paran: exigen pago en moneda y no en fichas, y precios justos en las pulperías.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Mediar con el intendente y las compañías",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Declarar estado de sitio en la provincia",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "evento": {
+      "id": "par_carestia",
+      "titulo": "Sube el precio de la carne",
+      "descripcion": "El impuesto al ganado argentino encarece la carne. Las organizaciones obreras convocan a un mitin.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Suprimir el impuesto al ganado",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Mantenerlo para proteger a los criadores",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "capital",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1924,
+     "evento": {
+      "id": "par_censura",
+      "titulo": "El Senado censura al gabinete",
+      "descripcion": "Un voto de censura deja sin ministros al gobierno en plena discusión del presupuesto.",
+      "familia": "politica",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+      "opciones": [
+       {
+        "texto": "Formar un gabinete de la nueva mayoría",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Nombrar un gabinete de administración",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "evento": {
+      "id": "par_salitre",
+      "titulo": "Cae la demanda de salitre",
+      "descripcion": "Los compradores europeos reducen sus pedidos y las oficinas apagan las calderas.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Emitir papel moneda",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Recortar las obras públicas",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1924,
+     "evento": {
+      "id": "par_cohecho",
+      "titulo": "Denuncias de compra de votos",
+      "descripcion": "Los diarios publican cuánto se pagó por cada voto en la última elección.",
+      "familia": "politica",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+      "opciones": [
+       {
+        "texto": "Patrocinar una ley contra el cohecho",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         }
+        ]
+       },
+       {
+        "texto": "No intervenir",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1891,
+     "hasta": 1932,
+     "evento": {
+      "id": "par_viruela",
+      "titulo": "Viruela en los conventillos",
+      "descripcion": "La epidemia avanza por los barrios obreros donde varias familias comparten un mismo patio.",
+      "familia": "salud",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Vacunación casa por casa",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         }
+        ]
+       },
+       {
+        "texto": "Desinfectar y clausurar los conventillos peores",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1900,
+     "hasta": 1932,
+     "evento": {
+      "id": "par_mancomunales",
+      "titulo": "Las mancomunales piden reconocimiento",
+      "descripcion": "Las sociedades obreras del norte quieren que el gobierno las reconozca como interlocutoras.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Recibir a sus dirigentes",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Ignorarlas",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1900,
+     "hasta": 1958,
+     "evento": {
+      "id": "par_tranvias",
+      "titulo": "Alza de la tarifa de los tranvías",
+      "descripcion": "La compañía de tranvías eléctricos anuncia un alza. Los pasajeros amenazan con boicotear el servicio.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+      "opciones": [
+       {
+        "texto": "Congelar la tarifa",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Autorizar el alza",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "fiscal",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1929,
+     "hasta": 1935,
+     "evento": {
+      "id": "cri_cesantes",
+      "titulo": "Llegan los cesantes del salitre",
+      "descripcion": "Trenes repletos de familias del norte llegan a Santiago sin trabajo ni techo.",
+      "familia": "social",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Albergues y ollas comunes",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "cohesion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Pagarles el regreso al norte",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1924,
+     "hasta": 1932,
+     "evento": {
+      "id": "cri_arriendos",
+      "titulo": "Huelga de arrendatarios",
+      "descripcion": "Inquilinos de conventillos dejan de pagar el arriendo y exigen rebajas y reparaciones.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+      "opciones": [
+       {
+        "texto": "Rebajar por decreto los arriendos insalubres",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Respaldar a los propietarios",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1940,
+     "hasta": 1972,
+     "evento": {
+      "id": "pre_inflacion",
+      "titulo": "La inflación se come los sueldos",
+      "descripcion": "Los precios suben mes a mes y los gremios exigen un reajuste general.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Reajuste general de sueldos",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Congelar precios y sueldos",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         },
+         {
+          "ind": "fiscal",
+          "delta": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1932,
+     "hasta": 1972,
+     "evento": {
+      "id": "pre_huelga_cobre",
+      "titulo": "Huelga en una mina de cobre",
+      "descripcion": "Los mineros de una gran mina paran por salarios y seguridad. La producción se detiene.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)",
+      "opciones": [
+       {
+        "texto": "Mediar entre la empresa y el sindicato",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Decretar la reanudación de faenas",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1945,
+     "hasta": 1972,
+     "evento": {
+      "id": "pre_toma",
+      "titulo": "Una toma de terreno en la periferia",
+      "descripcion": "Cientos de familias sin casa ocupan un sitio eriazo al amanecer y levantan sus banderas.",
+      "familia": "vivienda",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Urbanizar y entregar sitios",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "cohesion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Ordenar el desalojo",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1932,
+     "hasta": 1972,
+     "evento": {
+      "id": "pre_precio_cobre",
+      "titulo": "Sube el precio del cobre",
+      "descripcion": "El cobre se vende caro en los mercados internacionales y llegan más ingresos al fisco.",
+      "familia": "economia",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)",
+      "opciones": [
+       {
+        "texto": "Ahorrar el ingreso extra",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 3
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Gastarlo en obras y programas sociales",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 3
+         },
+         {
+          "ind": "fiscal",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1950,
+     "hasta": 1972,
+     "evento": {
+      "id": "pre_micros",
+      "titulo": "Paro de los dueños de micros",
+      "descripcion": "Los empresarios del transporte paran exigiendo una tarifa más alta. La ciudad se queda sin locomoción.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Subir el pasaje",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "fiscal",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Subsidiar a los empresarios",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": -2
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1965,
+     "hasta": 1972,
+     "evento": {
+      "id": "ale_toma_fundo",
+      "titulo": "Campesinos se toman un fundo",
+      "descripcion": "Inquilinos y afuerinos ocupan un fundo y exigen su expropiación inmediata.",
+      "familia": "social",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La Reforma Agraria (1962-1973)",
+      "opciones": [
+       {
+        "texto": "Acelerar la expropiación por la vía legal",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -1
+         }
+        ]
+       },
+       {
+        "texto": "Ordenar el desalojo",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         },
+         {
+          "ind": "cohesion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1967,
+     "hasta": 1972,
+     "evento": {
+      "id": "ale_reforma_universitaria",
+      "titulo": "Estudiantes toman la universidad",
+      "descripcion": "Los estudiantes ocupan la casa central y exigen cogobierno y una universidad abierta al país.",
+      "familia": "social",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Apoyar la reforma universitaria",
+        "efectos": [
+         {
+          "ind": "cohesion",
+          "delta": 2
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Exigir que se respete a las autoridades",
+        "efectos": [
+         {
+          "ind": "capital",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "desde": 1971,
+     "hasta": 1972,
+     "evento": {
+      "id": "up_desabastecimiento",
+      "titulo": "Faltan productos en los almacenes",
+      "descripcion": "Colas largas por aceite, azúcar y cigarrillos, mientras crece el mercado negro.",
+      "familia": "economia",
+      "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+      "opciones": [
+       {
+        "texto": "Repartir a través de las juntas vecinales",
+        "efectos": [
+         {
+          "ind": "aprobacion",
+          "delta": -1
+         },
+         {
+          "ind": "cohesion",
+          "delta": 1
+         },
+         {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+         }
+        ]
+       },
+       {
+        "texto": "Liberar los precios",
+        "efectos": [
+         {
+          "ind": "fiscal",
+          "delta": 1
+         },
+         {
+          "ind": "aprobacion",
+          "delta": -3
+         },
+         {
+          "ind": "capital",
+          "delta": -1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  },
  "epocas": [

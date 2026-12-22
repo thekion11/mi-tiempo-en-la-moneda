@@ -51,6 +51,8 @@ func _hash_partida(datos: Dictionary, esc: Dictionary, semanas: int) -> Array:
 func _lista_blanca(datos: Dictionary) -> void:
 	## (8) conservar_cartas juega igual que quitar_cartas con las mismas cartas; un campo a la vez; casos malos de la lista blanca.
 	var esc_c := Epoca.a_escenario(datos, Epoca.epoca_de("gob_jorge_montt_1891"), "gob_jorge_montt_1891")
+	esc_c.erase(EscenarioCartasPropias.CAMPO)  # solo el mazo del juego: con las cartas y eventos propios de la época, la lista de
+	esc_c["eventos"] = (esc_c["eventos"] as Array).filter(func(ev: Dictionary) -> bool: return not String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO))  # quitadas larga (que la época nunca escribe) pasa de max_bytes
 	_check(esc_c.has(EscenarioCartas.CONSERVAR), "1891 usa la lista blanca")
 	var esc_q := esc_c.duplicate(true)
 	esc_q.erase(EscenarioCartas.CONSERVAR)
