@@ -133,7 +133,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_corrector.custom_minimum_size = Vector2(250, 0)
 	fila_corr.add_child(d._lbl_corrector)
 	var b_cambio := Tema.boton("Cambiar", Tema.PANEL, Tema.CREMA, 11, 44)
-	b_cambio.custom_minimum_size.x = 76
+	b_cambio.custom_minimum_size.x = maxf(76.0, b_cambio.custom_minimum_size.x)  # R1: con letra grande, lo que pida la palabra
 	b_cambio.tooltip_text = "Cambiar la carta elegida por otra del mazo (1 movimiento)"
 	b_cambio.pressed.connect(func() -> void: AccionesRapidas.cambiar_carta(d))
 	fila_corr.add_child(b_cambio)

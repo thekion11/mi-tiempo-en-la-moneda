@@ -41,6 +41,16 @@ func _correr() -> void:
 	falso.free()
 	var portada: Array = main._pantalla.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
 	_check(not portada.has("Informe de prueba") and not portada.has(tr("Cartera de proyectos")) and portada.has(tr("Extras")), "la portada del menú no muestra herramientas de prueba (%s)" % [portada])
+	Ajustes.escala_prueba = 1.5  # letra máxima: los botones crecen (a la mitad) y nunca quedan más angostos que su palabra
+	var bg := Tema.boton("Colección", Tema.PANEL, Tema.TEXTO, 14, 48)
+	var palabra := Tema.fuente_titulo().get_string_size("Colección", HORIZONTAL_ALIGNMENT_LEFT, -1, bg.get_theme_font_size("font_size")).x
+	_check(bg.get_theme_font_size("font_size") == roundi(14.0 * 1.25) and bg.autowrap_mode == TextServer.AUTOWRAP_WORD and bg.custom_minimum_size.x >= palabra, "letra grande en botones (%d px, ancho %.0f ≥ %.0f)" % [bg.get_theme_font_size("font_size"), bg.custom_minimum_size.x, palabra])
+	bg.free()
+	Ajustes.escala_prueba = 1.0
+	var bn := Tema.boton("Colección", Tema.PANEL, Tema.TEXTO, 14, 48)
+	_check(bn.get_theme_font_size("font_size") == 14 and bn.autowrap_mode == TextServer.AUTOWRAP_OFF, "letra normal: botones como antes")
+	bn.free()
+	Ajustes.escala_prueba = 0.0
 	Idioma.aplicar("en")
 	_check(AvisoTextos.movs(1) == "1 move" and AvisoTextos.movs(2) == "2 moves", "«1 move» en inglés")
 	_check(Tema.cuantos(1, "senador", "senadores") == "1 senator", "«1 senator» en inglés")
