@@ -38,7 +38,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 		al_hecho.call(texto_resultado(mv.decidir("promulgar"))))
 	v.add_child(prom)
 	var ok := bool(mv.verificar_veto()["ok"])
-	var linea := Idioma.t("Cuesta %s de capital · %d %% de que insistan con dos tercios") % [Tema.dec(float(cfg["costo_capital_veto"])), roundi(100.0 * float(p["prob_insistencia"]))] if ok else Razones.texto(mv.verificar_veto())
+	var linea := Idioma.t("Cuesta %s de capital (recuperas %s si el veto se sostiene) · %d %% de que insistan con dos tercios") % [Tema.dec(float(cfg["costo_capital_veto"])), Tema.dec(float(cfg["capital_si_cae"])), roundi(100.0 * float(p["prob_insistencia"]))] if ok else Razones.texto(mv.verificar_veto())
 	var vet := Tema.boton(Idioma.t("Vetar\n%s") % linea, FilasUI.HONDO if ok else Tema.PANEL, Tema.TEXTO if ok else Tema.TEXTO_SUAVE, 12, 52)
 	vet.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vet.disabled = not ok
@@ -47,5 +47,7 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 		Feedback.sonar("decision")
 		al_hecho.call(texto_resultado(mv.decidir("vetar"))))
 	v.add_child(vet)
+	if mv.tercio_oficialista():
+		v.add_child(Tema.etiqueta(Idioma.t("Tu bancada y tu coalición tienen más de un tercio en las dos Cámaras: a la oposición sola no le alcanza para insistir."), 11, Tema.bien()))
 	v.add_child(FilasUI.nota("Art. 73 y 75 de la Constitución: veto dentro de 30 días; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos."))
 	return FilasUI.tarjeta(v)

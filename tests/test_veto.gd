@@ -37,6 +37,11 @@ func _init() -> void:
 		guarda += 1
 	var p := mv.pendiente()
 	_check(not p.is_empty(), "llega una moción del Congreso")
+	var coal_antes: Dictionary = m.estado.apoyo_coalicion.duplicate()
+	var prob_antes := mv.prob_insistencia()
+	m.estado.apoyo_coalicion = {"camara": int(m.catalogo_leyes["hemiciclo"]["total_diputados"]), "senado": int(m.catalogo_leyes["hemiciclo"]["total_senadores"])}
+	_check(mv.tercio_oficialista() and mv.prob_insistencia() <= prob_antes, "B5: con un tercio en las dos Cámaras les cuesta insistir")
+	m.estado.apoyo_coalicion = coal_antes
 	m.estado.indicadores["capital"] = maxf(m.estado.ind("capital"), 20.0)
 	var cap := m.estado.ind("capital")
 	var r := mv.decidir("vetar")
