@@ -76,7 +76,7 @@ func _lista_blanca(datos: Dictionary) -> void:
 		[{"conservar_cartas": muchos}, "«conservar_cartas» trae"],
 		[{"conservar_cartas": []}, "«conservar_cartas» deja 0 cartas siempre disponibles para el año 1"],
 		[{"conservar_cartas": dentro.slice(0, 3)}, "«conservar_cartas» deja"],
-		[{"conservar_cartas": dentro, "quitar_cartas": []}, EscenarioCartas.JUNTOS],
+		[{"conservar_cartas": dentro, "quitar_cartas": []}, "no pueden ir juntos"],
 	]
 	for c in casos:
 		var e := base.duplicate(true)

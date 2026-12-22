@@ -30,18 +30,6 @@ const CAMPO := "quitar_cartas"
 const CONSERVAR := "conservar_cartas"
 const OPOSICION := "oposicion"  # la categoría que circula en la oposición (MotorGabinete.disponible)
 const RARAS := ["evento", "fiscal_min", "meta"]  # condiciones de disponibilidad que pueden no cumplirse nunca
-const _MSG := {  # mensajes de cada campo (plantillas de game/componentes/errores_escenario.gd)
-	CAMPO: ["«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» trae %d cartas y el juego tiene %d.",
-		"No se puede quitar la carta «%s»: no es una carta del juego o está repetida.",
-		"«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
-		"«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d."],
-	CONSERVAR: ["«conservar_cartas» debe ser una lista de ids de cartas del juego.", "«conservar_cartas» trae %d cartas y el juego tiene %d.",
-		"No se puede conservar la carta «%s»: no es una carta del juego o está repetida.",
-		"«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
-		"«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d."],
-}
-const JUNTOS := "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."
-
 static var _cache: Array = []  # [cartas de los datos, campo, ids de la lista, lista resultante, sus índices]: la última lista armada
 static var _tabla: Array = []  # [cartas de los datos, cuántas, clave de las leyes, ids del juego, pozos de las cartas del piso]
 static var _memo: Array = []  # [tabla, campo, ids de la lista, errores]: la última lista revisada
@@ -64,17 +52,21 @@ static func forma_valida(e: Dictionary) -> bool:
 
 static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void:
 	## Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
-	## cartas tiene el juego, y que deje el piso del mazo (ver la cabecera).
+	## cartas tiene el juego, y que deje el piso del mazo (ver la cabecera). Cada mensaje va escrito entero (plantillas de
+	## game/componentes/errores_escenario.gd, que tests/test_escenario_pulido.gd busca en el código).
 	var cp := campo(e)
 	if cp == "":
 		return
 	if e.has(CAMPO) and e.has(CONSERVAR):
-		out.append(JUNTOS)
+		out.append("«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo.")
 		return
-	var msg: Array = _MSG[cp]
+	var qc := cp == CAMPO
 	var q: Variant = e[cp]
 	if not (q is Array):
-		out.append(String(msg[0]))
+		if qc:
+			out.append("«quitar_cartas» debe ser una lista de ids de cartas del juego.")
+		else:
+			out.append("«conservar_cartas» debe ser una lista de ids de cartas del juego.")
 		return
 	var t := _tabla_de(datos)
 	if _memo.size() == 4 and is_same(_memo[0], t) and _memo[1] == cp and (is_same(_memo[2], q) or _memo[2] == q):
@@ -85,16 +77,30 @@ static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> voi
 	var del_juego: Dictionary = t[3]
 	var vistos := {}
 	if (q as Array).size() > n:
-		errs.append(String(msg[1]) % [(q as Array).size(), n])
+		if qc:
+			errs.append("«quitar_cartas» trae %d cartas y el juego tiene %d." % [(q as Array).size(), n])
+		else:
+			errs.append("«conservar_cartas» trae %d cartas y el juego tiene %d." % [(q as Array).size(), n])
 	else:
 		for x in q:
 			if not (x is String) or not del_juego.has(x) or vistos.has(x):
-				errs.append(String(msg[2]) % str(x))
+				if qc:
+					errs.append("No se puede quitar la carta «%s»: no es una carta del juego o está repetida." % str(x))
+				else:
+					errs.append("No se puede conservar la carta «%s»: no es una carta del juego o está repetida." % str(x))
 				break  # una basta: la lista puede ser larga
 			vistos[x] = true
 	if errs.is_empty():
-		for f in _faltan(datos, vistos, cp == CONSERVAR):
-			errs.append(String(msg[3]) % [int(f[1]), int(f[0]), int(f[2])] if int(f[0]) > 0 else String(msg[4]) % [int(f[1]), int(f[2])])
+		for f in _faltan(datos, vistos, not qc):
+			var anio := int(f[0])
+			if anio > 0 and qc:
+				errs.append("«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d." % [int(f[1]), anio, int(f[2])])
+			elif anio > 0:
+				errs.append("«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d." % [int(f[1]), anio, int(f[2])])
+			elif qc:
+				errs.append("«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d." % [int(f[1]), int(f[2])])
+			else:
+				errs.append("«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d." % [int(f[1]), int(f[2])])
 	_memo = [t, cp, (q as Array).duplicate(), errs]
 	out.append_array(errs)
 

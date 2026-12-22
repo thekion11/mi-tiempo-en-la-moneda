@@ -291,9 +291,7 @@ func _fichas(datos: Dictionary) -> void:
 	var rc2 := OS.execute("python3", [ProjectSettings.globalize_path("res://tools/validar_escenarios.py")], salida2, true)
 	_check(rc2 == 0, "tools/validar_escenarios.py y sus pruebas negativas de quitar_cartas pasan: %s" % "".join(salida2).left(400))
 	var plantillas := ["«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d.",
-		EscenarioCartas.JUNTOS]
-	for msgs in EscenarioCartas._MSG.values():
-		plantillas.append_array(msgs)
+		"«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d.", "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."]
 	_check(plantillas.all(func(p: String) -> bool: return ErroresEscenario.PLANTILLAS.has(p)), "los mensajes nuevos tienen plantilla traducible")
 
 
