@@ -222,11 +222,11 @@ func _repetir_ultima() -> void:
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
-	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not partido.has("desafio") else null  # como el guardado: aparte y se renombra (el desafío no es «la última configuración»)
+	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)) and not partido.has("historia"); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)

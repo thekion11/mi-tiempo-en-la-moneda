@@ -8,6 +8,7 @@
   "oposicion": "-1000 en motor_oposicion.gd: «nunca» para la semana de la última mesa (no es balance)",
   "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance",
   "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)",
+  "modo_historia": "modo_historia.gd (ronda 13-14): 0.0001 es la tolerancia al comparar la fracción de objetivos cumplidos con el mínimo de cada calificación (2/3 frente a 0,66); no es balance",
   "desafio_semanal": "desafio_semanal.gd (15-dic-2026): constantes del calendario gregoriano para la semana ISO (algoritmo days_from_civil de H. Hinnant: 400, 399, 146096, 146097, 36524, 1460, 365, 153, 719468, -3, 9, 10, 6), FNV-1a de 32 bits (2166136261, 16777619) y el tope de 2.000.000.000 de las semillas de main.gd; no son balance",
   "bancadas.gd": "0.01: tolerancia del reparto de votos por bancada; 50.0: punto medio de la escala de satisfacción 0..100 (como en motor_coalicion.gd).",
   "coalicion_tension.gd": "1000.0: convierte el hash de la semana en una probabilidad entre 0 y 1 (azar propio).",
@@ -19,6 +20,9 @@
  "aceptadas": {
   "datos.gd": [
    "64"
+  ],
+  "modo_historia.gd": [
+   "0.0001"
   ],
   "desafio_semanal.gd": [
    "-3",

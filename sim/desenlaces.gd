@@ -113,6 +113,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["crecimiento"] = float(vals.get("crecimiento", m.economia.media("crecimiento"))) - m.economia.media("crecimiento")
 	var total := e.promesas_campana.size()
 	r["promesas"] = total
+	r["modo_historia"] = ModoHistoria.id_de(e) != ""  # sin campaña no hubo promesas: los finales que dependen de cuántas hiciste no corren
 	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
 	r["legado"] = m.mandato.fraccion_legado()
 	r["obras"] = m.mandato.obras_periodo()  # solo las del periodo (revisión 16-dic, C3)
@@ -240,6 +241,8 @@ static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictiona
 static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 	## Id del primer final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar).
 	for f in leyes["desenlaces"]["lista"]:
+		if bool(r.get("modo_historia", false)) and f.has("promesas_max"):
+			continue
 		if String(f["motivo"]) == String(r["motivo"]) and cumple(f, r, leyes["legado_carrera"]):
 			return String(f["id"])
 	return ""

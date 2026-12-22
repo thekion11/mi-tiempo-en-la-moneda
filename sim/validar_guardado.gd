@@ -50,7 +50,7 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
 		if p.has(k) and not (p[k] is String):
 			return false
-	return not p.has("desafio") or _desafio_valido(p["desafio"])
+	return (not p.has("desafio") or _desafio_valido(p["desafio"])) and (not p.has("historia") or _historia_valida(p["historia"]))
 
 
 static func _desafio_valido(d: Variant) -> bool:
@@ -59,6 +59,24 @@ static func _desafio_valido(d: Variant) -> bool:
 		return false
 	var eco: Variant = d.get("economia", {})
 	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
+
+
+static func _historia_valida(h: Variant) -> bool:
+	## Modo historia (ModoHistoria.partido): id como texto, «economia» con números finitos y obras heredadas con nombre, región,
+	## días totales positivos, avance entre 0 y 1 y efectos como lista.
+	if not (h is Dictionary) or not (h.get("id") is String) or not _desafio_valido({"semana": "", "modificador": "", "economia": h.get("economia", {})}):
+		return false
+	var obras: Variant = h.get("obras", [])
+	return obras is Array and (obras as Array).all(_obra_valida)
+
+
+static func _obra_valida(o: Variant) -> bool:
+	if not (o is Dictionary) or not (o.get("id") is String) or not (o.get("nombre") is String) or not (o.get("region") is String):
+		return false
+	var av: Variant = o.get("avance", 0.0)
+	var efs: Variant = o.get("efectos_final", [])
+	return _numero(o.get("dias_totales")) and float(o["dias_totales"]) >= 1.0 and _numero(av) and float(av) >= 0.0 and float(av) <= 1.0 \
+		and efs is Array and (efs as Array).all(func(ef: Variant) -> bool: return ef is Dictionary and ef.get("ind") is String and _numero(ef.get("delta")) and is_finite(float(ef["delta"])))
 
 
 static func entrada_valida(e: Variant) -> bool:

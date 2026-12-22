@@ -39,6 +39,7 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 	var motor := armar(datos, semilla, compartir_leyes)
 	motor.aplicar_partido_inicial(partido)
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
+	ModoHistoria.aplicar_inicio(motor, partido)  # modo historia: empieza gobernando, con la economía y las obras del escenario (sin «historia» no hace nada)
 	motor.iniciar_turno()
 	return motor
 
