@@ -123,6 +123,8 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Eventos del juego en fechas de la época: {len(e['mover_eventos'])}")
     if e.get("quitar_cartas"):
         lineas.append(f"- Cartas del juego que quita: {len(e['quitar_cartas'])}")
+    elif isinstance(e.get("conservar_cartas"), list):  # lista blanca (las épocas antiguas): las únicas cartas del juego que entran
+        lineas.append(f"- Cartas del juego que conserva: {len(e['conservar_cartas'])}")
     if e.get("calendario"):
         lineas.append(f"- Calendario de la época: el mandato empieza el {e['calendario']['inicio_mandato']}")
     lineas.append(f"- Tamaño: {_kb(bytes_texto(e))}")

@@ -11654,6 +11654,24 @@ msgstr "«quitar_cartas» leaves %d always-available cards for year %d of the te
 msgid "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d."
 msgstr "«quitar_cartas» leaves %d cards for the opposition and the hand needs %d."
 
+msgid "«conservar_cartas» debe ser una lista de ids de cartas del juego."
+msgstr "«conservar_cartas» must be a list of game card ids."
+
+msgid "«conservar_cartas» trae %d cartas y el juego tiene %d."
+msgstr "«conservar_cartas» has %d cards and the game has %d."
+
+msgid "No se puede conservar la carta «%s»: no es una carta del juego o está repetida."
+msgstr "Cannot keep card «%s»: it is not a game card or it is repeated."
+
+msgid "«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d."
+msgstr "«conservar_cartas» leaves %d always-available cards for year %d of the term and the hand needs %d."
+
+msgid "«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d."
+msgstr "«conservar_cartas» leaves %d cards for the opposition and the hand needs %d."
+
+msgid "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."
+msgstr "«quitar_cartas» and «conservar_cartas» cannot go together: use only one."
+
 msgid "«calendario» debe ser un objeto."
 msgstr "«calendario» must be an object."
 
@@ -12136,6 +12154,9 @@ msgstr "- Game events it removes: %d"
 
 msgid "- Cartas del juego que quita: %d"
 msgstr "- Game cards it removes: %d"
+
+msgid "- Cartas del juego que conserva: %d"
+msgstr "- Game cards it keeps: %d"
 
 msgid "- Eventos del juego en fechas de la época: %d"
 msgstr "- Game events on the era's dates: %d"

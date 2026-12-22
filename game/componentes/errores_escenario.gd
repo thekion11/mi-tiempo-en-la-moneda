@@ -48,6 +48,11 @@ const PLANTILLAS: Array[String] = [
 	"No se puede quitar la carta «%s»: no es una carta del juego o está repetida.",
 	"«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
 	"«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d.",
+	"«conservar_cartas» debe ser una lista de ids de cartas del juego.", "«conservar_cartas» trae %d cartas y el juego tiene %d.",
+	"No se puede conservar la carta «%s»: no es una carta del juego o está repetida.",
+	"«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
+	"«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d.",
+	"«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
