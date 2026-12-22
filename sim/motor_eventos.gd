@@ -282,6 +282,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):

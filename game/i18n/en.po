@@ -12652,3 +12652,114 @@ msgstr "The game was updated and your save was adapted to the new version: pick 
 
 msgid "El juego se actualizó: tu partida sigue, pero %d de tus %d decisiones ya no aplican con el contenido nuevo y quedaron fuera. Tu archivo anterior quedó guardado aparte."
 msgstr "The game was updated: your save carries on, but %d of your %d decisions no longer apply with the new content and were left out. Your previous file was saved separately."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); por la dificultad, el juego te exige %s más."
+msgstr "Real rule: an absolute majority, more than 50 %% (Art. 26 of the Constitution); because of the difficulty, the game asks you for %s more."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); por la dificultad, el juego te exige %s menos."
+msgstr "Real rule: an absolute majority, more than 50 %% (Art. 26 of the Constitution); because of the difficulty, the game asks you for %s less."
+
+msgid "1 punto"
+msgstr "1 point"
+
+msgid "%s puntos"
+msgstr "%s points"
+
+msgid "abierta"
+msgstr "open"
+
+msgid "oculta"
+msgstr "hidden"
+
+msgid "visible"
+msgstr "visible"
+
+msgid "propuesta"
+msgstr "proposal"
+
+msgid "propuestas"
+msgstr "proposals"
+
+msgid "obra"
+msgstr "project"
+
+msgid "obras"
+msgstr "projects"
+
+msgid "tuyo"
+msgstr "yours"
+
+msgid "opositor"
+msgstr "from the opposition"
+
+msgid "medio"
+msgstr "medium"
+
+msgid "Revisa las condiciones del ministerio e inténtalo con otro nivel."
+msgstr "Check the ministry's conditions and try another level."
+
+msgid "%d %% de riesgo"
+msgstr "%d %% risk"
+
+msgid "Deja %s para el día de la elección en la región."
+msgstr "It leaves %s in the region for election day."
+
+msgid "Deja %s para el día de la elección."
+msgstr "It leaves %s for election day."
+
+msgid "Rival: %s. %s"
+msgstr "Rival: %s. %s"
+
+msgid "Salió mal: llegó poca gente o hubo incidentes."
+msgstr "It went badly: few people turned up or there was trouble."
+
+msgid "Tu campaña ya dejó %s para el día de la elección: lo de cada semana sube y baja, esto se queda."
+msgstr "Your campaign has already banked %s for election day: the weekly numbers go up and down, this stays."
+
+msgid "deja %s para la elección"
+msgstr "banks %s for the election"
+
+msgid "tu lista ayuda"
+msgstr "your list helps"
+
+msgid "ya fuiste: rinde menos"
+msgstr "you were already here: it yields less"
+
+msgid "%d en trámite; %d se votan en las próximas dos semanas."
+msgstr "%d going through Congress; %d are voted on in the next two weeks."
+
+msgid "Cámara: %d de %d votos a favor esperados (mayoría: %d)."
+msgstr "Chamber: %d of %d votes expected in favour (majority: %d)."
+
+msgid "ESTA SEMANA EN EL CONGRESO"
+msgstr "THIS WEEK IN CONGRESS"
+
+msgid "Ocultar las cámaras"
+msgstr "Hide the chambers"
+
+msgid "Senado: %d de %d votos a favor esperados (mayoría: %d)."
+msgstr "Senate: %d of %d votes expected in favour (majority: %d)."
+
+msgid "Sin proyectos en trámite: presenta uno más abajo o juega una carta con ley."
+msgstr "No bills going through: submit one below or play a card with a law."
+
+msgid "Ver las dos cámaras"
+msgstr "Show both chambers"
+
+msgid "Personajes"
+msgstr "Characters"
+
+msgid "La aprobación quedó bajo %.0f %%."
+msgstr "Approval ended up below %.0f %%."
+
+msgid "Rival: %s."
+msgstr "Rival: %s."
+
+msgid "Sacaste %s: para ganar hacía falta %s y para pasar a segunda vuelta, %s. Te faltaron %s para la segunda vuelta.%s"
+msgstr "You got %s: you needed %s to win and %s to reach a runoff. You were %s short of the runoff.%s"
+
+msgid "Tu campaña dejó %s para hoy (spots, terreno, debates y apoyos)."
+msgstr "Your campaign banked %s for today (ads, fieldwork, debates and endorsements)."
+
+msgid "Ver la regla y el detalle"
+msgstr "See the rule and the details"

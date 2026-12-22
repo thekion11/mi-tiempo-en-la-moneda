@@ -46,12 +46,50 @@ static func texto_momento(motor: MotorTurno) -> String:
 	return Idioma.t("%s: %s.") % [donde, ", ".join(partes)]
 
 
+static func _queda(r: Dictionary) -> String:
+	## §R9: lo que la acción deja para el día de la elección (la huella), además del efecto de la semana.
+	var h: Dictionary = r.get("huella", {})
+	var v := float(h.get("nac", 0.0)) + float(h.get("reg", 0.0))
+	if absf(v) < 0.05:
+		return ""
+	return " " + (Idioma.t("Deja %s para el día de la elección en la región.") if absf(float(h.get("reg", 0.0))) > absf(float(h.get("nac", 0.0))) else Idioma.t("Deja %s para el día de la elección.")) % Tema.dec_signo(v)
+
+
 static func texto_resultado(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
 	if r.has("salio_mal"):
-		return "%s %s." % [Idioma.t("El spot salió mal:") if bool(r["salio_mal"]) else Idioma.t("Spot al aire:"), PanelRedes.texto_efectos(r["efectos"])]
-	return Idioma.t("Hecho: %s.") % PanelRedes.texto_efectos(r["efectos"])
+		return "%s %s.%s" % [Idioma.t("El spot salió mal:") if bool(r["salio_mal"]) else Idioma.t("Spot al aire:"), PanelRedes.texto_efectos(r["efectos"]), _queda(r)]
+	if bool(r.get("salio_mal_terreno", false)):
+		return Idioma.t("Salió mal: llegó poca gente o hubo incidentes.") + _queda(r)
+	return Idioma.t("Hecho: %s.") % PanelRedes.texto_efectos(r["efectos"]) + _queda(r)
+
+
+static func texto_huella(motor: MotorTurno) -> String:
+	## §R9: cabecera del panel: el rival de esta campaña y lo que tu campaña ya dejó para el día de la elección.
+	var cd := motor.mod.campana_dec
+	var riv := cd.rival()
+	var total := cd.nacional() + cd.equivalente_nacional()
+	var pts := Idioma.t("%s puntos") % Tema.dec_signo(total)
+	var t := Idioma.t("Tu campaña ya dejó %s para el día de la elección: lo de cada semana sube y baja, esto se queda.") % pts
+	if not riv.is_empty():
+		t = Idioma.t("Rival: %s. %s") % [String(riv["nombre"]), Idioma.t(String(riv["perfil"]))] + "\n" + t
+	return t
+
+
+static func texto_terreno(motor: MotorTurno, a: Dictionary, region: String) -> String:
+	## §R9: lo que dejaría la acción en la región elegida, su riesgo y si ya fuiste.
+	var pv := motor.mod.campana_dec.previa_terreno(a, region if bool(a["regional"]) else "")
+	if pv.is_empty():
+		return ""
+	var partes: Array[String] = [Idioma.t("deja %s para la elección") % Tema.dec_signo(float(pv["huella"]))]
+	if float(pv["riesgo"]) > 0.0:
+		partes.append(Idioma.t("%d %% de riesgo") % roundi(100.0 * float(pv["riesgo"])))
+	if int(pv["visitas"]) > 0:
+		partes.append(Idioma.t("ya fuiste: rinde menos"))
+	if bool(pv["lista"]):
+		partes.append(Idioma.t("tu lista ayuda"))
+	return " · ".join(partes)
 
 
 static func crear(motor: MotorTurno, regiones: Array, al_cambiar: Callable) -> Control:
@@ -76,9 +114,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		if al_cambiar.is_valid():
 			al_cambiar.call(texto_resultado(r))
 		rearmar.call()
-	var fondo := Tema.etiqueta(Idioma.t("Presupuesto de campaña: %s de %s") % [Tema.dec(float(v["fondo"])), Tema.dec(float(cfg["fondo_inicial"]))], 13, Tema.ORO, false, 600)
+	var fondo := Tema.etiqueta(Idioma.t("Presupuesto de campaña: %s de %s") % [Tema.dec(float(v["fondo"])), Tema.dec(float(cfg["fondo_inicial"]) * motor.mod.campana_dec.fondo_factor())], 13, Tema.ORO, false, 600)
 	fondo.name = "Fondo"
 	col.add_child(fondo)
+	if motor.mod.campana_dec.activo():
+		var hu := Tema.etiqueta(texto_huella(motor), 12, Tema.TEXTO)
+		hu.name = "HuellaCampana"
+		col.add_child(hu)
 	# --- Spot de la franja ---
 	col.add_child(FilasUI.titulo("Spot para la franja de TV"))
 	var puede_spot := int(v["spots_restantes"]) > 0 and not bool(v["spot_esta_semana"])
@@ -94,7 +136,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 			grilla.add_theme_constant_override("v_separation", 6)
 			for op in cfg["spot"][parte[0]]:
 				var elegido := String(sel[parte[1]]) == String(op["id"])
-				var b := Tema.boton("%s\n%s" % [String(op["nombre"]), Idioma.t(String(TONOS[op["tono"]]))], Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
+				var b := Tema.boton("%s\n%s" % [Idioma.t(String(op["nombre"])), Idioma.t(String(TONOS[op["tono"]]))], Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				b.set_meta("parte", "%s:%s" % [parte[1], op["id"]])
@@ -129,11 +171,11 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 			elegir.add_item("%s · %d %%" % [NombreRegion.largo(String(regiones[i]["nombre"])), roundi(float(motor.estado.aprobacion_regional.get(regiones[i]["id"], 0.0)))], i)
 			if String(regiones[i]["id"]) == String(sel["region"]):
 				elegir.select(i)
-		elegir.item_selected.connect(func(i: int) -> void: sel["region"] = String(regiones[i]["id"]))
+		elegir.item_selected.connect(func(i: int) -> void: sel["region"] = String(regiones[i]["id"]); rearmar.call())  # §R9: cada acción muestra lo que deja en esa región
 		col.add_child(elegir)
 		for a in cfg["terreno"]:
 			var ok := bool(motor.mod.campana.verificar_terreno(String(a["id"]), String(sel["region"]))["ok"])
-			var b := Tema.boton(Idioma.t("%s · cuesta %s\n%s %s (%s)") % [String(a["nombre"]), Tema.dec(float(a["costo_fondo"])), String(a["descripcion"]), PanelRedes.texto_efectos(a["efectos"]), Idioma.t("en la región elegida") if bool(a["regional"]) else Idioma.t("en todo el país")], FilasUI.HONDO, Tema.TEXTO, 12, 56)
+			var b := Tema.boton(Idioma.t("%s · cuesta %s\n%s %s (%s)") % [Idioma.t(String(a["nombre"])), Tema.dec(float(a["costo_fondo"])), Idioma.t(String(a["descripcion"])), PanelRedes.texto_efectos(a["efectos"]), Idioma.t("en la región elegida") if bool(a["regional"]) else Idioma.t("en todo el país")] + ("\n" + texto_terreno(motor, a, String(sel["region"])) if motor.mod.campana_dec.activo() else ""), FilasUI.HONDO, Tema.TEXTO, 12, 56)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.set_meta("terreno", String(a["id"]))
 			b.disabled = not ok

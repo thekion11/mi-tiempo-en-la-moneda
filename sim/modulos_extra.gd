@@ -50,6 +50,7 @@ var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15
 var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -101,6 +102,7 @@ func _init(p_motor: MotorTurno) -> void:
 	bancadas = Bancadas.new(p_motor)
 	tension = CoalicionTension.new(p_motor)
 	plebiscito = MotorPlebiscito.new(p_motor)
+	campana_dec = CampanaDecisiones.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
@@ -200,8 +202,10 @@ func reproducir(ent: Dictionary) -> void:
 		tension.reproducir(ent)
 	elif String(ent["modulo"]) == "pleb":
 		plebiscito.reproducir(ent)
+	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
+		campana_dec.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana()
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + campana_dec.eventos_semana()  # §R9: decisiones de campaña

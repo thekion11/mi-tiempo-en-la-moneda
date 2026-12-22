@@ -66,7 +66,8 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	if Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1:
+	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
+	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
 		AsistenteSemana._visto = AsistenteSemana.clave(motor)  # tras el tutorial no se repite el resumen de la misma semana (revisión 16-dic, F4)
 		tut.leyes = motor.catalogo_leyes
@@ -170,7 +171,7 @@ func _avanzar() -> void:
 	_confirmar_fin = false
 	_terminar_turno()
 	if not urnas and int(ah["se_guardan"]) > 0 and not Movimiento.activo():  # con animaciones lo dice el telón
-		_avisar(tr("Se guardan %d %s para la próxima semana.") % [int(ah["se_guardan"]), "movimiento" if int(ah["se_guardan"]) == 1 else "movimientos"])
+		_avisar(tr("Se guardan %d %s para la próxima semana.") % [int(ah["se_guardan"]), tr("movimiento" if int(ah["se_guardan"]) == 1 else "movimientos")])
 
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -290,7 +291,7 @@ func _terminar_turno() -> void:
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	var telon := func() -> void: TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", func() -> void: Noticiero.mostrar(_capa, _cola_eventos, _siguiente_evento), est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
-			tr("Guardaste %d %s: esta semana tienes %d.") % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
+			tr("Guardaste %d %s: esta semana tienes %d.") % [guardados, tr("movimiento" if guardados == 1 else "movimientos"), est.pa_actual] if guardados > 0 else "", guardados)
 	var ri := IntermediasUI.recien_resuelta(motor, t0)  # elecciones de mitad de mandato: primero la noche electoral, después el resumen de la semana
 	if ri.is_empty(): telon.call()
 	else: _capa.add_child(PantallaIntermedias.crear(motor, datos["regiones"], ri, telon, geo))
@@ -409,6 +410,7 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
+	var av := AvisoPersonaje.actual(_capa); if av != null: av.cerrar()  # §R9: la burbuja del panel anterior no tapa el nuevo
 	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
 
 

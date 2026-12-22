@@ -156,6 +156,7 @@ static func cabecera(refs: Dictionary) -> Control:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)
+		cap.add_theme_font_size_override("font_size", Tema.tam_corta(10, 1.1))  # §R9: la cabecera crece con la letra grande
 		refs["captions"][par[0]] = cap
 		if par[0] == "capital":  # el ícono propio del capital político, el mismo del baúl y la agenda
 			var ic := Icono.crear("capital", Tema.ORO, 12.0)
@@ -164,6 +165,7 @@ static func cabecera(refs: Dictionary) -> Control:
 			h.add_child(ic)
 		h.add_child(cap)
 		var val := Tema.etiqueta_corta("", 13, Tema.TEXTO, true)
+		val.add_theme_font_size_override("font_size", Tema.tam_corta(13))
 		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		h.add_child(val)

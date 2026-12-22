@@ -32,7 +32,7 @@ func _st() -> Dictionary:
 	var st: Dictionary = _m.estado.extra.get("campana", {})
 	if int(st.get("ciclo", -1)) == _m.estado.ciclo:
 		return st
-	return {"ciclo": _m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]), "spots": 0, "usos": {}}
+	return {"ciclo": _m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]) * _m.mod.campana_dec.fondo_factor(), "spots": 0, "usos": {}}  # §R9: el independiente tiene menos presupuesto
 
 
 func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
@@ -142,7 +142,11 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionar
 	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
 	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]) * float(v["momento"]), "")  # C9: el momento de la campaña
 	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
-	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "salio_mal": mal, "efectos": efectos}
+	var aprob := 0.0
+	for h in efectos:
+		aprob += float(h["delta"]) if String(h["ind"]) == "aprobacion" else 0.0
+	var huella := _m.mod.campana_dec.al_spot(aprob, mal)  # §R9: lo que deja hasta el día de la elección
+	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "salio_mal": mal, "efectos": efectos, "huella": huella}
 
 
 func terreno(accion: String, region: String) -> Dictionary:
@@ -158,8 +162,9 @@ func terreno(accion: String, region: String) -> Dictionary:
 	st["usos"]["terreno"] = e.turno_actual
 	e.extra["campana"] = st
 	var efectos := _aplicar(a["efectos"], 1.0, region if bool(a["regional"]) else "")
-	e.registrar_accion("terreno_campana", {"accion": accion, "region": region})
-	return {"ok": true, "efectos": efectos}
+	var r9 := (_ref.get_ref() as MotorTurno).mod.campana_dec.al_terreno(a, region)  # §R9: huella, riesgo y decisión de la semana siguiente
+	e.registrar_accion("terreno_campana", {"accion": accion, "region": region, "mal": bool(r9.get("mal", false))})
+	return {"ok": true, "efectos": efectos, "salio_mal_terreno": bool(r9.get("mal", false)), "huella": r9.get("huella", {})}
 
 
 func reproducir(ent: Dictionary) -> void:

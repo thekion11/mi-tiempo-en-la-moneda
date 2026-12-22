@@ -97,6 +97,9 @@ static func reiniciar() -> void:
 	_escribir(d)
 
 
+var _hoja: PanelContainer  # §R9: la hoja se mueve para no tapar el elemento de cada paso
+
+
 func _ready() -> void:
 	set_meta("atras", _cerrar)  # botón Atrás de Android: salta el tutorial
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -110,6 +113,7 @@ func _ready() -> void:
 	_marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_marco)
 	var hoja := PanelContainer.new()
+	_hoja = hoja
 	hoja.add_theme_stylebox_override("panel", Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2))
 	hoja.position = Vector2(16, 120)
 	hoja.custom_minimum_size = Vector2(358, 250)  # tamaño fijo: los botones no cambian de sitio entre pasos
@@ -157,8 +161,24 @@ func _mostrar() -> void:
 			_marco.size = r.size
 			_marco.global_position = r.position  # global: sigue alineado aunque la pantalla esté entrando (Movimiento.entrar_pantalla)
 		_marco.visible = true
+		_ubicar_hoja(r)
 	else:
 		_marco.visible = false
+
+
+func _ubicar_hoja(r: Rect2) -> void:
+	## §R9: la hoja del tutorial nunca tapa lo que explica: va arriba si el elemento está abajo y abajo si está arriba; en el escritorio
+	## ancho, además, del lado contrario.
+	if _hoja == null:
+		return
+	var area := get_viewport_rect().size
+	var x := 16.0
+	if area.x > 900.0 and r.get_center().x < area.x * 0.5:
+		x = area.x - _hoja.size.x - 16.0
+	var y := 120.0
+	if r.get_center().y < area.y * 0.5 or Rect2(Vector2(x, y), _hoja.size).intersects(r):
+		y = maxf(120.0, minf(area.y - _hoja.size.y - 16.0, r.end.y + 16.0)) if r.end.y + 16.0 + _hoja.size.y <= area.y else maxf(16.0, r.position.y - _hoja.size.y - 16.0)
+	_hoja.global_position = Vector2(x, y)
 
 
 static func _bono_rapidez(leyes: Dictionary, ind: String) -> float:

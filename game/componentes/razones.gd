@@ -311,7 +311,7 @@ const TEXTOS := {
 static func texto(r: Dictionary) -> String:
 	var t := String(TEXTOS.get(String(r.get("razon", "")), Idioma.t("No se pudo realizar la acción: vuelve a intentarlo.")))
 	if String(r.get("razon", "")) == "pa_insuficiente" and r.has("costo"):  # con la cifra: cuánto pide la carta
-		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), "movimiento" if int(r["costo"]) == 1 else "movimientos", t]
+		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), Idioma.t("movimiento" if int(r["costo"]) == 1 else "movimientos"), t]
 	if String(r.get("razon", "")) == "capital_carta_insuficiente" and r.has("costo"):
 		t = Idioma.t("Esta carta pide %s de capital político y tienes %s. %s") % [Tema.dec(float(r["costo"])), Tema.dec(float(r.get("hay", 0.0))), t]
 	if String(r.get("razon", "")) == "en_espera_tras_rechazo" and int(r.get("semanas", 0)) > 0:  # §FB #112: cuánto falta (Art. 68 si cayó en la cámara de origen)

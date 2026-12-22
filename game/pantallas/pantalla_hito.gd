@@ -100,7 +100,7 @@ static func texto_gobernador(ajuste: float) -> String:
 	if is_zero_approx(ajuste):
 		return ""
 	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
-	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % [Idioma.t("tuyo") if ajuste < 0.0 else Idioma.t("opositor"), "−" if ajuste < 0.0 else "+", p]
 
 
 static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:

@@ -176,10 +176,25 @@ func continuar_carrera() -> Dictionary:
 	e.registrar_entrada("continuar", {})
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	if previa == "derrota_electoral":
+		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó
 	var dias := 0 if previa == "derrota_electoral" else turnos_jugados * e.dias_por_turno
 	_abrir_periodo("campana" if previa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") else "oposicion", dias)
 	return {"ok": true, "etapa": e.etapa}
+
+
+func _castigo_derrota() -> void:
+	## §R9: perder cuesta. Según el margen de la derrota, la campaña siguiente parte con menos aprobación (campana_r9.derrota) y la
+	## oposición empieza con el partido revuelto (cohesión). Antes, tras perder se ganaba la siguiente elección 33 de 36 veces.
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	var der: Dictionary = _m.catalogo_leyes.get("campana_r9", {}).get("derrota", {})
+	if der.is_empty():
+		return
+	var margen := maxf(0.0, float(e.ultima_eleccion.get("umbral", 0.0)) - float(e.resultado_final.get("voto_final", 0.0)))
+	e.extra["castigo_derrota"] = minf(float(der["castigo_base"]) + float(der["castigo_por_punto"]) * margen, float(der["castigo_max"]))
+	e.extra["cohesion_derrota"] = float(der["cohesion_oposicion"])
 
 
 func puede_segundo_mandato() -> bool:
@@ -210,7 +225,7 @@ func amanecer_oposicion() -> void:
 	## Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
 	var o: Dictionary = _m.catalogo_leyes["oposicion"]
 	var rival := _m.estado.ind("rival")
-	_m.fx.sumar_ind("rival", (float(o["rival_media"]) - rival) * float(o["rival_reversion"]) + _m.rng.randf_range(-float(o["rival_ruido"]), float(o["rival_ruido"])))
+	_m.fx.sumar_ind("rival", (float(_m.estado.extra.get("rival_media", o["rival_media"])) - rival) * float(o["rival_reversion"]) + _m.rng.randf_range(-float(o["rival_ruido"]), float(o["rival_ruido"])))
 	var ancla := float(o["ancla_base"]) + float(o["peso_rival"]) * (50.0 - _m.estado.ind("rival"))
 	if _m.regiones.pesos.is_empty():
 		_m.fx.sumar_ind("aprobacion", (ancla - _m.estado.ind("aprobacion")) * float(o["reversion_aprobacion"]))
@@ -269,16 +284,33 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	if etapa == "campana":  # el ahorro de movimientos se conserva al cambiar de periodo (BL)  # nueva campaña: la aprobación vuelve a la base del partido, con parte de lo ganado antes
 		var base := float(e.partido["indicadores_iniciales"]["aprobacion"]) + float(nivel()["aprobacion_inicial"])
 		var legado := float(LegadoCarrera.resumen(e.carrera, _m.catalogo_leyes["legado_carrera"])["bono"])  # lo que dejaron tus gobiernos anteriores (§CQ)
-		e.indicadores["aprobacion"] = clampf(base + legado + float(_m.catalogo_leyes["oposicion"]["herencia_campana"]) * (e.ind("aprobacion") - base), 0.0, 100.0)
+		var castigo := float(e.extra.get("castigo_derrota", 0.0))  # §R9: la derrota anterior pesa en esta campaña
+		e.extra.erase("castigo_derrota")
+		e.indicadores["aprobacion"] = clampf(base + legado - castigo + float(_m.catalogo_leyes["oposicion"]["herencia_campana"]) * (e.ind("aprobacion") - base), 0.0, 100.0)
 		for k in ["capital", "cohesion", "fiscal", "riesgo_ejecucion"]:  # el resto de los indicadores también vuelve a su punto de partida
 			e.indicadores[k] = float(e.partido["indicadores_iniciales"][k])
 		var camp: Dictionary = _m.catalogo_leyes["campana"]
 		_m.regiones.inicializar(e, e.ind("aprobacion"), String(e.partido.get("region_bastion", "")), float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))
 	if etapa == "oposicion":
 		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_inicial"])  # el nuevo gobierno parte con luna de miel
+		_rival_de_periodo()
 	elif etapa == "campana" and previa != "oposicion":  # campaña de reelección tras tu propio gobierno: no hay gobierno rival que juzgar (antes valía 0 y daba ~4 puntos de voto gratis)
 		e.indicadores["rival"] = float(_m.catalogo_leyes["oposicion"]["rival_neutro"])
 	e.registrar_accion("periodo_nuevo", {"etapa": etapa, "ciclo": e.ciclo})
+
+
+func _rival_de_periodo() -> void:
+	## §R9: el gobierno rival no es siempre igual de malo: su media varía por periodo (semilla y ciclo), y la derrota revuelve tu partido.
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	var der: Dictionary = _m.catalogo_leyes.get("campana_r9", {}).get("derrota", {})
+	if der.is_empty():
+		return
+	var u := float(Huella.fnv32("%d:rival_media:%d" % [e.semilla, e.ciclo]) % 10001) / 10000.0 * 2.0 - 1.0
+	e.extra["rival_media"] = float(_m.catalogo_leyes["oposicion"]["rival_media"]) + u * float(der["rival_media_variacion"])
+	if e.extra.has("cohesion_derrota"):
+		e.indicadores["cohesion"] = clampf(e.ind("cohesion") + float(e.extra["cohesion_derrota"]), 0.0, 100.0)
+		e.extra.erase("cohesion_derrota")
 
 
 func nivel() -> Dictionary:
@@ -305,17 +337,17 @@ func resolver_eleccion() -> Dictionary:
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])
 	var camp: Dictionary = _m.catalogo_leyes["campana"]
 	var sin_prom := float(camp["penal_sin_promesas"]) if _m.estado.promesas_campana.size() < int(camp["min_promesas"]) else 0.0  # U3: sin compromisos pierdes votos
-	var opo: Dictionary = _m.catalogo_leyes["oposicion"]
-	var efecto_rival := float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - _m.estado.ind("rival")) if _m.estado.ciclo > 1 else 0.0  # un rival débil te ayuda
+	var efecto_rival := efecto_rival_voto()  # un rival débil te ayuda (con tope, §R9)
 	var lim: Dictionary = _m.catalogo_leyes["limites_indicadores"]
-	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival  # choque nacional (una sola tirada) − penalización + rival: igual en todas las regiones
+	var cd := _m.mod.campana_dec  # §R9: huella de la campaña, rival de campaña y dificultad de la campaña
+	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival + cd.ajuste_voto()  # choque nacional (una sola tirada) − penalización + rival + huella: igual en todas las regiones
 	var pisos: Dictionary = _m.piso.pisos()  # voto duro (D-BW): ninguna región vota por debajo de su piso ideológico
-	var voto_final := clampf(maxf(_m.estado.ind("aprobacion") + desplaza, _m.piso.nacional()), float(lim["min"]), float(lim["max"]))
+	var voto_final := clampf(maxf(_m.estado.ind("aprobacion") + desplaza + cd.equivalente_nacional(), _m.piso.nacional()), float(lim["min"]), float(lim["max"]))
 	var detalle := {}
 	if not _m.regiones.pesos.is_empty():  # desglose por región (peso = población); el voto nacional decide igual que antes: aprobación nacional + desplazamiento (= Σ peso · voto salvo topes por región)
 		var ajuste_nacional := _m.estado.ind("aprobacion") - _m.regiones.promedio(_m.estado)  # lo que la aprobación nacional se aparte del promedio regional (en juego normal es 0) se reparte por igual
 		var r_reg := float(camp.get("ruido_eleccion_regional", 0.0))  # 0 si la fila no existe en leyes.json (data/ congelado)
-		detalle = VotoRegional.calcular(_m.regiones, _m.estado.aprobacion_regional, desplaza + ajuste_nacional, float(lim["min"]), float(lim["max"]), umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral, pisos)
+		detalle = VotoRegional.calcular(_m.regiones, cd.aprobacion_con_huella(_m.estado.aprobacion_regional), desplaza + ajuste_nacional, float(lim["min"]), float(lim["max"]), umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral, pisos)
 		if r_reg > 0.0:
 			voto_final = float(detalle["voto_nacional"])  # con ruido regional el voto es la suma ponderada por población; con 0 sigue el cálculo de siempre (idéntico bit a bit)
 	var ronda := _m.estado.ronda_electoral
@@ -343,6 +375,18 @@ func resolver_eleccion() -> Dictionary:
 		_m.estado.etapa = "derrota_electoral"
 		_m.estado.resultado_final = {"motivo": "derrota_electoral", "voto_final": voto_final, "puntaje": 0}
 	return {"ok": true, "electo": electo, "balotaje": balotaje, "ronda": ronda, "voto_final": voto_final, "umbral": umbral, "regiones": detalle.get("regiones", []), "regiones_ganadas": int(detalle.get("regiones_ganadas", 0)), "gano_por": String(detalle.get("gano_por", "")), "total_habitantes_miles": float(detalle.get("total_habitantes_miles", 0.0)), "votos_estimados_miles": float(detalle.get("votos_estimados_miles", 0.0))}
+
+
+func efecto_rival_voto() -> float:
+	## Votos que te da (o quita) el gobierno rival en las campañas posteriores a la primera: peso_rival_voto · (rival_neutro − su aprobación),
+	## con tope (§R9: un rival hundido por tus cartas de oposición daba hasta 5 puntos y la segunda campaña se ganaba 97 de cada 100 veces).
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.estado.ciclo <= 1:
+		return 0.0
+	var opo: Dictionary = _m.catalogo_leyes["oposicion"]
+	var ef := float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - _m.estado.ind("rival"))
+	var der: Dictionary = _m.catalogo_leyes.get("campana_r9", {}).get("derrota", {})
+	return minf(ef, float(der["tope_efecto_rival"])) if der.has("tope_efecto_rival") else ef
 
 
 func elegir_congreso(filas: Array) -> Dictionary:
