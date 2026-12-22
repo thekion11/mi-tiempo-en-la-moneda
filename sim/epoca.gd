@@ -10,6 +10,8 @@ extends RefCounted
 ## regla de fechas parciales que sus hechos; EscenarioCalendario) y los eventos genéricos de hoy fuera (`quitar_eventos`: los de
 ## indice.json › escenario.eventos_genericos cuyo «desde» es posterior al año en que empieza el gobierno; tools/epocas_eventos_genericos.json),
 ## y los anclados a una fecha civil (Fiestas Patrias, Cuenta Pública…) en esa fecha de la época (`mover_eventos`; EpocaEventos.fechas_fijas).
+## Mazo por época: las cartas posteriores al inicio del gobierno fuera (`quitar_cartas`: indice.json › escenario.cartas, copia de
+## tools/epocas_cartas.json; cartas_fuera), con el piso del mazo de EscenarioCartas para que la mano nunca quede corta.
 ## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
 ## Personas reales: los paquetes solo traen nombres de personas fallecidas hace 5 años o más (corte 2026-12-22); el resto ya viene como
 ## descripción neutra. Nombres de partido: `nombres_reales` (por omisión true) usa los nombres históricos de los bandos; con false, nombres
@@ -122,6 +124,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 			esc["mover_eventos"] = ff[0]
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
+	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera)
+	if not cartas.is_empty():
+		esc[EscenarioCartas.CAMPO] = cartas  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo
 	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
 	if not evs.is_empty():
 		esc["eventos"] = evs
@@ -144,6 +149,27 @@ static func genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios
 		if (desde.has(id) and int(desde[id]) > anio) or (anios > 0 and largo.has(id) and int(largo[id]) != anios):
 			out.append(id)
 	return out
+
+
+static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array:
+	## Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
+	## (indice.json › escenario.cartas, copia de tools/epocas_cartas.json) y las que se desbloquean con un evento que la partida no tiene
+	## (los de `eventos_fuera` y los de fecha real de hoy, que quita `quitar_eventos_reales`), salvo las que vuelven por el piso del mazo
+	## (EscenarioCartas.reservar: las de uso libre más antiguas que hagan falta). Las que no tienen año son atemporales y se quedan.
+	var desde: Dictionary = (cfg.get("cartas", {}) as Dictionary).get("desde", {})
+	var sin_evento := {}
+	for id in eventos_fuera:
+		sin_evento[String(id)] = true
+	for ev in datos.get("eventos", []):
+		if (ev as Dictionary).get("meta") is Dictionary and (ev["meta"] as Dictionary).has("fecha_real"):
+			sin_evento[String(ev["id"])] = true
+	var out: Array = []
+	for c in datos.get("cartas", []):
+		var id := String(c["id"])
+		var ev: Variant = (c["disponibilidad"] as Dictionary).get("evento") if c.get("disponibilidad") is Dictionary else null
+		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))):
+			out.append(id)
+	return EscenarioCartas.reservar(datos, out, desde)
 
 
 static func anios_mandato(g: Dictionary) -> int:

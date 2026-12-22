@@ -359,6 +359,7 @@
 - `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
 - `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
 - `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios := 0) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
+- `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 - `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
 
 ## `EpocaEventos` (`sim/epoca_eventos.gd`)
@@ -385,7 +386,7 @@
 - `static forma_valida(esc: Variant) -> bool` — Revisión estructural sin los catálogos (la usa ValidarGuardado): objeto, formato y versión conocidos, solo claves conocidas y tamaño.
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
 - `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
-- `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales y eventos copiados y cambiados.
+- `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
 
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
 
@@ -397,6 +398,16 @@
 - `static correr(fecha: String, n: int) -> String` — La fecha `n` días después (o antes, con `n` negativo).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `calendario` (ver la cabecera: seguridad siempre; política con `politica`).
 - `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con el calendario del escenario (supone el escenario ya validado): copia de primer nivel con las secciones que cambian copiadas.
+
+## `EscenarioCartas` (`sim/escenario_cartas.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario quita cartas.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de `quitar_cartas` (seguridad, sin reglas.json): lista de ids de cartas del juego, sin repetir, a lo más tantos como cartas
+- `static libre(c: Dictionary) -> bool` — ¿Carta de uso libre que siempre puede volver a la mano? No única (= FichasCartas: sin «unica», ley, obra, propuesta del Comité ni
+- `static faltan(datos: Dictionary, quitar: Array) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
+- `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
+- `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las de `quitar_cartas`, en
 
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 

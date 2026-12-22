@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import epocas_comun as ec
+import epocas_cartas as ecar
 import epocas_eventos_genericos as eg
 
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
@@ -295,7 +296,7 @@ def indice(paquetes: list, neutros: dict) -> dict:
             "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Generado por tools/importar_epocas.py: no editar a mano. Fuera de "
                     "Datos.cargar_todo y de la huella: sim/epoca.gd lo lee aparte. «escenario» son los textos y pesos con que Epoca.a_escenario "
                     "arma un escenario del formato de docs/ESCENARIOS.md para cada gobierno.",
-            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos()), "epocas": eps}
+            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos(), cartas=ecar.copia_indice()), "epocas": eps}
 
 
 def genericos() -> dict:
@@ -364,12 +365,13 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
+    err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"])
     gen = esc.get("eventos_genericos", {})
     if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
