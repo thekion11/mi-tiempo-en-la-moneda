@@ -1389,7 +1389,7 @@
   }
  },
  "movilizaciones": {
-  "nota": "Movilizaciones de gremios (sim/movilizaciones.gd; dueño, 16-dic-2026). Placeholders: {gremio} (plural, con artículo), {corto} (plural), {fase}, {fase_min}, {ley}. Gremios, dirigentes y voceros ficticios.",
+  "nota": "Movilizaciones de gremios (sim/movilizaciones.gd; dueño, 16-dic-2026). Placeholders: {gremio} (plural, con artículo), {corto} (plural), {fase}, {fase_min}, {ley}. «prensa» (3) y «acuerdo_prensa» son los titulares cortos que lee la prensa. Gremios, dirigentes y voceros ficticios.",
   "fases": [
    "Marcha",
    "Paro",
@@ -1403,7 +1403,13 @@
      "Campaña en contra",
      "Inversiones congeladas",
      "Faenas detenidas"
-    ]
+    ],
+    "prensa": [
+     "Campaña minera contra el royalty",
+     "Mineras congelan sus inversiones",
+     "Faenas mineras detenidas"
+    ],
+    "acuerdo_prensa": "Acuerdo con las mineras"
    },
    "empresarios": {
     "nombre": "los gremios empresariales",
@@ -1412,7 +1418,13 @@
      "Campaña de avisos",
      "Inversión congelada",
      "Paro empresarial"
-    ]
+    ],
+    "prensa": [
+     "Campaña empresarial contra la reforma",
+     "Empresarios congelan la inversión",
+     "Paro empresarial"
+    ],
+    "acuerdo_prensa": "Acuerdo con los gremios empresariales"
    },
    "comercio": {
     "nombre": "los comerciantes de barrio",
@@ -1421,7 +1433,13 @@
      "Cacerolazo",
      "Cierre de locales",
      "Cierre nacional del comercio"
-    ]
+    ],
+    "prensa": [
+     "Cacerolazo del comercio de barrio",
+     "Comercio cierra sus locales",
+     "Cierre nacional del comercio"
+    ],
+    "acuerdo_prensa": "Acuerdo con los comerciantes"
    },
    "camioneros": {
     "nombre": "los camioneros",
@@ -1430,7 +1448,13 @@
      "Caravana lenta",
      "Paro de camiones",
      "Paro nacional de camiones"
-    ]
+    ],
+    "prensa": [
+     "Caravana lenta de camioneros",
+     "Paro de camiones",
+     "Paro nacional de camiones"
+    ],
+    "acuerdo_prensa": "Acuerdo con los camioneros"
    },
    "portuarios": {
     "nombre": "los portuarios",
@@ -1439,7 +1463,13 @@
      "Marcha portuaria",
      "Paro en los puertos",
      "Paro nacional portuario"
-    ]
+    ],
+    "prensa": [
+     "Marcha portuaria",
+     "Paro en los puertos",
+     "Paro nacional portuario"
+    ],
+    "acuerdo_prensa": "Acuerdo con los portuarios"
    },
    "agricultores": {
     "nombre": "los agricultores y regantes",
@@ -1448,7 +1478,13 @@
      "Tractorazo",
      "Corte de rutas rurales",
      "Paro agrícola nacional"
-    ]
+    ],
+    "prensa": [
+     "Tractorazo de los agricultores",
+     "Agricultores cortan rutas rurales",
+     "Paro agrícola nacional"
+    ],
+    "acuerdo_prensa": "Acuerdo con los agricultores"
    },
    "profesores": {
     "nombre": "los profesores",
@@ -1457,7 +1493,13 @@
      "Marcha docente",
      "Paro docente",
      "Paro nacional indefinido"
-    ]
+    ],
+    "prensa": [
+     "Marcha docente",
+     "Paro docente",
+     "Paro nacional docente"
+    ],
+    "acuerdo_prensa": "Acuerdo con los profesores"
    },
    "salud": {
     "nombre": "los funcionarios de la salud",
@@ -1466,7 +1508,13 @@
      "Marcha de delantales",
      "Paro de la salud",
      "Paro nacional de la salud"
-    ]
+    ],
+    "prensa": [
+     "Marcha de la salud",
+     "Paro de la salud",
+     "Paro nacional de la salud"
+    ],
+    "acuerdo_prensa": "Acuerdo con los funcionarios de la salud"
    },
    "estudiantes": {
     "nombre": "los estudiantes",
@@ -1475,7 +1523,13 @@
      "Marcha estudiantil",
      "Tomas y paros",
      "Paro nacional estudiantil"
-    ]
+    ],
+    "prensa": [
+     "Marcha estudiantil",
+     "Tomas y paros estudiantiles",
+     "Paro nacional estudiantil"
+    ],
+    "acuerdo_prensa": "Acuerdo con los estudiantes"
    },
    "trabajadores": {
     "nombre": "las centrales sindicales",
@@ -1484,7 +1538,13 @@
      "Marcha sindical",
      "Paro sectorial",
      "Paro nacional"
-    ]
+    ],
+    "prensa": [
+     "Marcha sindical",
+     "Paro sectorial",
+     "Paro nacional de las centrales"
+    ],
+    "acuerdo_prensa": "Acuerdo con las centrales sindicales"
    }
   },
   "titulo": {
@@ -1538,6 +1598,7 @@
    ]
   },
   "opciones": {
+   "negociar": "Abrir una mesa de negociación",
    "cambiar_tramite": "Retirar el proyecto",
    "cambiar_aprobada": "Suavizar la ley",
    "compensar": "Compensar con un bono",
@@ -1556,6 +1617,14 @@
    "ley_caida": {
     "titulo": "{gremio} celebran: cayó «{ley}»",
     "descripcion": "El Congreso rechazó «{ley}» y {gremio} levantan la movilización. Lo cuentan como un triunfo propio."
+   },
+   "acuerdo": {
+    "titulo": "Acuerdo en la mesa con {gremio}",
+    "descripcion": "En la mesa, {gremio} firman un acuerdo y levantan la movilización. Cediste algo en «{ley}», pero menos que si la cambiabas de golpe."
+   },
+   "mesa_fracasa": {
+    "titulo": "Fracasa la mesa con {gremio}",
+    "descripcion": "La mesa de negociación sobre «{ley}» terminó sin acuerdo: {gremio} se levantan de la mesa y endurecen la protesta."
    }
   }
  },
@@ -1577,19 +1646,19 @@
   ],
   "medio_generico": "Un medio digital",
   "titulo": [
-   "{caso}: la investigación llega a {cargo}",
+   "{caso}: la investigación llega al {cargo}",
    "{medio} destapa el {caso}",
-   "El {caso} salpica a {cargo}"
+   "El {caso} salpica al {cargo}"
   ],
   "titulares": [
-   "{caso}: la trama que salpica a {cargo}",
-   "Documentos comprometen a {cargo} en el {caso}",
+   "{caso}: la trama que salpica al {cargo}",
+   "Documentos comprometen al {cargo} en el {caso}",
    "Pagos irregulares en {cargo}: así funcionaba el {caso}",
    "{cargo} en la mira por el {caso}"
   ],
   "descripcion": {
    "escandalo": [
-    "El tropiezo de la semana pasada era la punta del iceberg: {medio} publica el {caso} y apunta a {cargo}. Todos esperan tu decisión.",
+    "El tropiezo de la semana pasada era la punta del iceberg: {medio} publica el {caso} y apunta al {cargo}. Todos esperan tu decisión.",
     "Tras el escándalo, {medio} revela facturas y correos del {caso} en {cargo}. La oposición pide cabezas."
    ],
    "azar": [
@@ -1621,7 +1690,7 @@
    "limpio": {
     "titulo": "{caso}: no hay responsabilidad en {cargo}",
     "descripcion": "{quien} no encontró responsabilidad de quien dirige {cargo}. Sale fortalecido y tu decisión de investigar se valora.",
-    "titular": "{quien} despeja a {cargo} en el {caso}"
+    "titular": "{quien} despeja al {cargo} en el {caso}"
    },
    "culpable": {
     "titulo": "{caso}: hay responsabilidad en {cargo}",
@@ -1636,7 +1705,7 @@
   },
   "archiva_def": {
    "titulo": "Se archiva el {caso}",
-   "descripcion": "La investigación judicial del {caso} se archiva sin cargos. Tu respaldo a {cargo} resultó correcto.",
+   "descripcion": "La investigación judicial del {caso} se archiva sin cargos. Tu respaldo al {cargo} resultó correcto.",
    "titular": "Archivan el {caso}: no hubo delito"
   },
   "archiva_sac": {
@@ -1644,6 +1713,7 @@
    "descripcion": "La justicia archiva el {caso}: no hubo responsabilidad en {cargo}. Sacar a quien lo dirigía fue apresurado y su partido lo recuerda.",
    "titular": "Sin cargos en el {caso}: ¿una salida apresurada?"
   },
-  "nota_ficcion": "Caso ficticio de la partida: no alude a hechos ni a personas reales."
+  "nota_ficcion": "Caso ficticio de la partida: no alude a hechos ni a personas reales.",
+  "prensa_limpio": "{caso}: sin responsables en {cargo}"
  }
 }

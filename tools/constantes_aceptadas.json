@@ -15,7 +15,7 @@
   "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance",
   "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance",
   "listas_parlamentarias": "listas_parlamentarias.gd (R12-candidatos): 1000.0 es la clave de orden de las regiones que ya no pueden sumar escaños (van al final); 12 es el valor por defecto de pasos de la bisección si falta leyes.json › etapa_previa › delegacion › pasos_estimacion (precisión de la estimación, no balance)",
-  "conflictos": "movilizaciones.gd y casos_corrupcion.gd (r13): 0.01 es el redondeo de presentación de los costos; 21, 31 y 6 son sales del sorteo determinista con Huella.mezcla32 (no son balance)."
+  "conflictos": "movilizaciones.gd y casos_corrupcion.gd (r13) y mesa_gremio.gd (r14): 0.01 es el redondeo de presentación de los costos; 21, 31, 41 y 6 son sales del sorteo determinista con Huella.mezcla32 (no son balance)."
  },
  "aceptadas": {
   "datos.gd": [
@@ -245,7 +245,12 @@
    "31"
   ],
   "casos_corrupcion.gd": [
-   "6"
+   "6",
+   "0.01"
+  ],
+  "mesa_gremio.gd": [
+   "0.01",
+   "41"
   ]
  }
 }

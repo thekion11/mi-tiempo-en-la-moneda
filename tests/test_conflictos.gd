@@ -2,7 +2,7 @@ extends SceneTree
 ## Conflictos (dueño, 16-dic-2026, «Súmalas todas»): (a) «Paros y marchas: gremios que se movilizan si una ley los golpea, y negocias o
 ## resistes» (sim/movilizaciones.gd) y (b) «Escándalos de corrupción: un ministro aparece en un caso y eliges entre defenderlo, sacarlo o
 ## investigar» (sim/casos_corrupcion.gd). Prueba: qué leyes golpean a qué gremio y la probabilidad; una ley aprobada abre una marcha con
-## aviso y cuatro cartas; sin acuerdo escala a paro y paro nacional y se agota; cambiar la ley (retirarla en trámite o suavizarla vigente),
+## aviso y cinco cartas (con negociar, que prueba test_conflictos_mesa.gd); sin acuerdo escala a paro y paro nacional y se agota; cambiar la ley (retirarla en trámite o suavizarla vigente),
 ## compensar, resistir (desgaste) y reprimir; la ley que cae en el Congreso termina la movilización. Casos: un escándalo abre un caso (y
 ## cuenta como el escándalo del ministro en el gobierno), defender, sacar, auditoría y comisión con resultado según la culpa oculta, el
 ## silencio al vencer el plazo y las pruebas nuevas. Replay idéntico, partidas de bots y las escenas a 390 y 1280 px sin desbordes.
@@ -120,13 +120,14 @@ func _abre_y_escala(datos: Dictionary) -> void:
 	var act := m.mod.movil.activa()
 	_check(not act.is_empty() and String(act["g"]) == "portuarios" and int(act["fase"]) == 0, "la ley aprobada abre una marcha de los portuarios")
 	var ev := _evento(m, "mov_")
-	_check(not ev.is_empty() and ev.has("movilizacion") and (ev["opciones"] as Array).size() == 4, "aviso con la escena y cuatro cartas")
+	_check(not ev.is_empty() and ev.has("movilizacion") and (ev["opciones"] as Array).size() == 5, "aviso con la escena y cinco cartas")
 	if not ev.is_empty():
 		var mvz: Dictionary = ev["movilizacion"]
 		_check((mvz["fases"] as Array).size() == 3 and String(mvz["lider"]["id"]) == "araya", "la escena trae las fases y al vocero portuario")
-		_check(String(ev["opciones"][0]["texto"]) == String(FichasPersonajes.lineas()["movilizaciones"]["opciones"]["cambiar_aprobada"]),
+		_check(String(ev["opciones"][1]["texto"]) == String(FichasPersonajes.lineas()["movilizaciones"]["opciones"]["cambiar_aprobada"]),
 			"con la ley vigente, la primera carta es suavizarla")
-		_check(ev["opciones"][2].has("riesgo") and ev["opciones"][3].has("riesgo"), "resistir y reprimir muestran su riesgo")
+		_check(ev["opciones"][0].has("riesgo") and ev["opciones"][3].has("riesgo") and ev["opciones"][4].has("riesgo"),
+			"negociar, resistir y reprimir muestran su riesgo")
 	# un segundo golpe no abre otra mientras hay una en curso
 	_ley(m, "hac_reforma_tributaria")
 	var fases_vistas := [int(act["fase"])]
@@ -205,7 +206,7 @@ func _tramite(datos: Dictionary) -> void:
 	var act := m.mod.movil.activa()
 	_check(not act.is_empty() and String(act["ley"]) == "tramite", "una ley en trámite también moviliza")
 	var ev := _evento(m, "mov_")
-	_check(not ev.is_empty() and String(ev["opciones"][0]["texto"]) == String(FichasPersonajes.lineas()["movilizaciones"]["opciones"]["cambiar_tramite"]),
+	_check(not ev.is_empty() and String(ev["opciones"][1]["texto"]) == String(FichasPersonajes.lineas()["movilizaciones"]["opciones"]["cambiar_tramite"]),
 		"con la ley en trámite, la primera carta es retirarla")
 	m.eventos.decidir(String(act["id"]), Movilizaciones.OPCIONES.find("cambiar"))
 	_check(not m.estado.agenda.any(func(p: Dictionary) -> bool: return String(p["carta_id"]) == "cur_economia_cabotaje"), "retirar saca el proyecto de la agenda")

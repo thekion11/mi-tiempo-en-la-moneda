@@ -9,15 +9,16 @@ extends RefCounted
 ## 2. Escalada: marcha, paro y paro nacional; cada `semanas_por_fase` semanas sin acuerdo sube una fase. Cada semana cuesta lo de su fase
 ##    (aprobación nacional y de las regiones del gremio, riesgo de ejecución, caja, cohesión) por la fuerza del gremio. El paro nacional se
 ##    agota solo tras `semanas_paro_nacional` semanas. Si la ley en trámite cae en el Congreso, el gremio se declara ganador y se va.
-## 3. Respuesta (en cada fase, cuatro cartas): cambiar la ley (retirar el proyecto si sigue en trámite o revertir parte de sus efectos si ya
+## 3. Respuesta (en cada fase, cinco cartas): negociar (mesa con resultado incierto, sim/mesa_gremio.gd), cambiar la ley (retirar el proyecto si sigue en trámite o revertir parte de sus efectos si ya
 ##    rige), compensar con un bono (caja según la fase), resistir (cada semana que resistes el gremio se puede desgastar y terminar) o
 ##    reprimir (aprobación según la fase; puede terminar o hacerlo escalar de inmediato). Sin respuesta en `plazo_semanas`, resistes.
 ## Cada respuesta es una entrada «ext» (módulo «movil»). Estado: estado.extra["movil"] = {act: {id, g, carta, ley (aprobada | tramite),
-## fase, desde, sem_fase, pend, vence, postura, resistidas}, ult, ciclo, vistas: {carta: 1}, gremios: {g: semana en que terminó}, n, hist}.
+## fase, desde, sem_fase, pend, vence, postura, resistidas, mesa}, ult, ciclo, vistas: {carta: 1}, gremios: {g: semana en que terminó}, n, hist}.
+## La prensa (HechosPrensa) lee del registro «movilizacion» las claves «prensa» (tipo de hecho) y «ref» (titular corto del gremio).
 ## Sorteos sin el RNG del motor (Huella.mezcla32 de la semilla, la semana y una sal).
 
 const MODULO := "movil"
-const OPCIONES := ["cambiar", "compensar", "resistir", "reprimir"]
+const OPCIONES := ["negociar", "cambiar", "compensar", "resistir", "reprimir"]
 const _NADA := {}
 const _VACIO: Array = []
 
@@ -89,7 +90,15 @@ func probabilidad(g: String, aprobada: bool) -> float:
 	var r := float(p["aprobada"] if aprobada else p["en_tramite"])
 	r += float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
 	r += float(p["por_punto_relacion"]) * maxf(0.0, float(p["relacion_neutra"]) - relacion_lider(g))
+	r += float(cfg()["opciones"]["compensar"]["precedente"]["prob"]) * float(bonos())  # pagar bonos enseña que movilizarse rinde
 	return clampf(r * float(gremio(g).get("fuerza", 1.0)), 0.0, float(p["tope"]))
+
+
+func bonos() -> int:
+	## Bonos pagados a gremios en este gobierno (con tope): cada uno encarece el siguiente y hace más probable movilizarse.
+	var e := estado()
+	var n := int(e.get("bonos", 0)) if int(e["ciclo"]) == (_ref.get_ref() as MotorTurno).estado.ciclo else 0
+	return mini(n, int(cfg()["opciones"]["compensar"]["precedente"]["tope"]))
 
 
 func azar(sem: int, sal: int) -> float:
@@ -113,6 +122,7 @@ func amanecer() -> void:
 		e["ult"] = -1000
 		e["vistas"] = {}
 		e["gremios"] = {}
+		e["bonos"] = 0
 		e["ciclo"] = _m.estado.ciclo
 	var sem := _m.eventos.semana_abs()
 	if not e.is_empty() and not (e["act"] as Dictionary).is_empty():
@@ -163,11 +173,12 @@ func leyes_semana_pasada(_m: MotorTurno) -> Array:
 
 func _abrir(_m: MotorTurno, c: Dictionary, st: Dictionary, g: String, carta: String, aprobada: bool, sem: int) -> void:
 	var act := {"id": "", "g": g, "carta": carta, "ley": "aprobada" if aprobada else "tramite", "fase": 0, "desde": sem, "sem_fase": sem,
-		"pend": true, "vence": sem + int(c["plazo_semanas"]), "postura": "", "resistidas": 0}
+		"pend": true, "vence": sem + int(c["plazo_semanas"]), "postura": "", "resistidas": 0, "mesa": 0}
 	act["id"] = "mov_%d_0" % sem
 	st["act"] = act
 	st["n"] = int(st["n"]) + 1
-	_m.estado.registrar_accion("movilizacion", {"fase": "abre", "g": g, "carta": carta, "ley": act["ley"]}, true)
+	_m.estado.registrar_accion("movilizacion", {"fase": "abre", "g": g, "carta": carta, "ley": act["ley"], "prensa": "crisis",
+		"ref": MovilizacionesTextos.ref_prensa(g, 0)}, true)
 	_costo(_m, act)
 	_eventos.append(MovilizacionesTextos.evento(_m, self, act))
 
@@ -182,6 +193,9 @@ func _semana(_m: MotorTurno, c: Dictionary, st: Dictionary, sem: int) -> void:
 			_relacion(_m, act, float(c["ley_caida_relacion"]))
 			_terminar(_m, st, sem, "ley_caida")
 			return
+	if int(act.get("mesa", 0)) > 0:
+		MesaGremio.semana(self, _m, c, st, sem)
+		return
 	if bool(act["pend"]) and sem >= int(act["vence"]):
 		act["pend"] = false
 		act["postura"] = "resistir"
@@ -215,7 +229,8 @@ func _escalar(_m: MotorTurno, c: Dictionary, act: Dictionary, sem: int) -> void:
 	act["vence"] = sem + int(c["plazo_semanas"])
 	act["postura"] = ""
 	act["id"] = "mov_%d_%d" % [sem, int(act["fase"])]
-	_m.estado.registrar_accion("movilizacion", {"fase": "escala", "g": act["g"], "nivel": act["fase"]}, true)
+	_m.estado.registrar_accion("movilizacion", {"fase": "escala", "g": act["g"], "nivel": act["fase"], "prensa": "crisis",
+		"ref": MovilizacionesTextos.ref_prensa(String(act["g"]), int(act["fase"]))}, true)
 	_eventos.append(MovilizacionesTextos.evento(_m, self, act))
 
 
@@ -282,13 +297,14 @@ func efectos_opcion(opcion: String, act: Dictionary) -> Array:
 	var efs: Array = (o.get("efectos", _VACIO) as Array).duplicate(true)
 	var fase := int(act["fase"])
 	var f := float(gremio(String(act["g"])).get("fuerza", 1.0))
-	if opcion == "compensar":
-		efs.append({"ind": "fiscal", "delta": snappedf(float(o["fiscal_por_fase"][fase]) * f, 0.01)})
+	if opcion == "compensar":  # cada bono anterior de este gobierno encarece este (precedente)
+		var k := 1.0 + float(o["precedente"]["costo"]) * float(bonos())
+		efs.append({"ind": "fiscal", "delta": snappedf(float(o["fiscal_por_fase"][fase]) * f * k, 0.01)})
 	elif opcion == "reprimir":
 		efs.push_front({"ind": "aprobacion", "delta": float(o["aprobacion_por_fase"][fase])})
 	elif opcion == "cambiar" and String(act["ley"]) == "aprobada":
 		efs.append_array(reversion(String(act["carta"])))
-	return efs
+	return MesaGremio.juntar(efs)
 
 
 func reversion(carta: String) -> Array:
@@ -305,7 +321,9 @@ func reversion(carta: String) -> Array:
 func riesgo_opcion(opcion: String, act: Dictionary) -> Dictionary:
 	## Lo que puede salir mal (para la carta y los bots): si resistes o reprimes y el gremio sigue, dos semanas de la fase siguiente.
 	var p := 0.0
-	if opcion == "resistir":
+	if opcion == "negociar":
+		p = 1.0 - MesaGremio.prob_acuerdo(self, act)
+	elif opcion == "resistir":
 		p = 1.0 - prob_desgaste(int(act["resistidas"]) + 1)
 	elif opcion == "reprimir":
 		p = 1.0 - float(cfg()["opciones"]["reprimir"]["prob_termina"][int(act["fase"])])
@@ -360,12 +378,15 @@ func _resolver(idx: int) -> Dictionary:
 	act["pend"] = false
 	var mal := false
 	match op:
+		"negociar":
+			MesaGremio.abrir(self, act, sem)
 		"cambiar":
 			if String(act["ley"]) == "tramite" and _en_agenda(_m, String(act["carta"])):
 				_retirar(_m, String(act["carta"]))
 			_regional(_m, g, float(o["regional"]), _causa(act))
 			_terminar(_m, st, sem, "cambio")
 		"compensar":
+			st["bonos"] = int(st.get("bonos", 0)) + 1
 			_regional(_m, g, float(o["regional"]), _causa(act))
 			_terminar(_m, st, sem, "bono")
 		"resistir":
@@ -380,7 +401,10 @@ func _resolver(idx: int) -> Dictionary:
 					_escalar(_m, c, act, sem)
 				else:
 					act["sem_fase"] = sem  # el paro nacional se alarga
-	_m.estado.registrar_accion("movilizacion", {"fase": "respuesta", "g": g, "opcion": op, "nivel": act["fase"], "mal": mal}, true)
+	var reg := {"fase": "respuesta", "g": g, "opcion": op, "nivel": act["fase"], "mal": mal}
+	if mal:  # la represión que no resulta es noticia
+		reg.merge({"prensa": "respuesta_fallida", "ref": MovilizacionesTextos.ref_prensa(g, int(act["fase"]))})
+	_m.estado.registrar_accion("movilizacion", reg, true)
 	return {"ok": true, "renuncia": {}, "efectos": efs, "salio_mal": mal, "efectos_riesgo": [], "futuro": 0, "congreso": false, "rapida": []}
 
 
@@ -401,6 +425,14 @@ func _terminar(_m: MotorTurno, st: Dictionary, sem: int, como: String) -> void:
 	h.append({"g": g, "carta": act["carta"], "como": como, "sem": sem, "fase": act["fase"]})
 	while h.size() > 5:
 		h.pop_front()
-	_m.estado.registrar_accion("movilizacion", {"fase": "fin", "g": g, "carta": act["carta"], "como": como}, true)
-	if como in ["desgaste", "agotado", "ley_caida"]:
+	var reg := {"fase": "fin", "g": g, "carta": act["carta"], "como": como}
+	if como in ["cambio", "bono", "acuerdo"]:  # el acuerdo también es noticia
+		reg.merge({"prensa": "evento_bueno", "ref": MovilizacionesTextos.ref_prensa(g, -1)})
+	_m.estado.registrar_accion("movilizacion", reg, true)
+	if como in ["desgaste", "agotado", "ley_caida", "acuerdo"]:
 		_eventos.append(MovilizacionesTextos.fin(_m, act, como))
+
+
+func avisar(ev: Dictionary) -> void:
+	## Suma un aviso a los de la semana (lo usa la mesa de negociación).
+	_eventos.append(ev)

@@ -100,6 +100,7 @@
 - `prob_semanal() -> float` — Probabilidad de un caso por sorteo esta semana: la suma del riesgo de escándalo de los ministros que pueden caer, por un factor, con tope.
 - `prob_culpa(id: String, origen: String) -> float` — Probabilidad (oculta) de que el ministro sea responsable: base más su riesgo de escándalo, más si viene de un escándalo, por su rasgo.
 - `efectos_opcion(opcion: String) -> Array` — Efectos inmediatos de una opción (lo que muestra la carta).
+- `riesgo_opcion(opcion: String, act: Dictionary) -> Dictionary` — Lo que puede salir mal, con la probabilidad a priori de que sea responsable (no la culpa oculta): defenderlo y que vuelvan las
 - `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (caso que se abre, resultados y seguimientos); se entregan una vez.
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta al caso abierto (índice en OPCIONES): la aplica y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a un caso.
@@ -110,6 +111,7 @@
 - `static medio(n: int) -> String` — Nombre de un medio ficticio de data/prensa.json (o el genérico de los textos).
 - `static periodista(m: MotorTurno, n: int) -> Dictionary` — Periodista del elenco ampliado que destapa el caso: {id, nombre, cargo, rol}.
 - `static valores(m: MotorTurno, act: Dictionary) -> Dictionary` — Valores de los textos de un caso: {caso, medio, cargo (el ministerio)}.
+- `static ref_limpio(m: MotorTurno, act: Dictionary) -> String` — Titular corto para la prensa cuando la investigación no halla responsabilidad («Caso X: sin responsables en el Ministerio de …»).
 - `static ministro(m: MotorTurno, act: Dictionary, animo: String) -> Dictionary` — Lo que la escena muestra de quien dirige el ministerio del caso: {id, nombre, cargo, partido, rol, animo}.
 - `static evento(m: MotorTurno, cc: CasosCorrupcion, act: Dictionary) -> Dictionary` — Aviso con decisión del caso abierto `act` (CasosCorrupcion.abierto()).
 - `static resultado(m: MotorTurno, act: Dictionary, como: String) -> Dictionary` — Aviso sin decisión: el resultado de la auditoría o la comisión («limpio» o «culpable»).
@@ -675,6 +677,14 @@
 - `rng() -> RandomNumberGenerator` — El RNG de la partida: el núcleo repone el mazo (= MotorMazo._reponer y MotorCartas.reales_para_mazo) y baraja con él.
 - `repetida(id: String) -> bool` — = EmpresasPropiedad.carta_repetida (MotorMazo._robar).
 - `gasto(carta: Dictionary) -> bool` — = ¿es gasto? de MotorMazo._omitir_caja.
+
+## `MesaGremio` (`sim/mesa_gremio.gd`)
+
+- `static prob_acuerdo(mv: Movilizaciones, act: Dictionary) -> float` — Probabilidad de que la mesa termine en acuerdo: base, más por punto de relación del dirigente sobre lo neutro, menos por fase.
+- `static efectos_acuerdo(mv: Movilizaciones, act: Dictionary) -> Array` — Lo que cuesta y deja el acuerdo: sus efectos, la caja de la concesión (por la fuerza del gremio) y, si la ley rige, parte de la reversión.
+- `static juntar(efs: Array) -> Array` — Un efecto por indicador (suma los repetidos, en el orden en que aparecen): la carta no muestra «Capital ↓» y «Capital ↑» a la vez.
+- `static abrir(mv: Movilizaciones, act: Dictionary, sem: int) -> void` — Se sienta a la mesa: la escalada se congela hasta que la mesa cierre.
+- `static semana(mv: Movilizaciones, m: MotorTurno, c: Dictionary, st: Dictionary, sem: int) -> void` — Una semana con la mesa abierta: si aún no cierra, la protesta sigue a medio costo; si cierra, acuerdo o fracaso.
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
@@ -1355,6 +1365,7 @@
 - `gremio_de(carta: String) -> String` — Gremio al que golpea una ley ("" si ninguno): el primero de la sección que la tiene en su lista.
 - `relacion_lider(g: String) -> float` — Relación del dirigente del gremio contigo (relacion_neutra si el gremio no tiene dirigente en el elenco).
 - `probabilidad(g: String, aprobada: bool) -> float` — Probabilidad de que el gremio se movilice por una ley (aprobada o en trámite).
+- `bonos() -> int` — Bonos pagados a gremios en este gobierno (con tope): cada uno encarece el siguiente y hace más probable movilizarse.
 - `azar(sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
 - `amanecer() -> void` — Cada semana de gobierno: avanza la movilización en curso (ley, plazo, desgaste, escalada y costo) o, si no hay, mira las leyes de la
 - `leyes_semana_pasada(_m: MotorTurno) -> Array` — [[carta, aprobada], …] de las leyes aprobadas (votación) o presentadas al Congreso (agenda) en el turno anterior de gobierno.
@@ -1367,15 +1378,17 @@
 - `eventos_semana() -> Array[Dictionary]` — Avisos de la semana (movilización que empieza o escala, y cómo terminó); se entregan una vez.
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a la fase abierta (índice en OPCIONES): la aplica y la registra (entrada «ext»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta a una movilización.
+- `avisar(ev: Dictionary) -> void` — Suma un aviso a los de la semana (lo usa la mesa de negociación).
 
 ## `MovilizacionesTextos` (`sim/movilizaciones_textos.gd`)
 
-- `static datos_gremio(g: String) -> Dictionary` — Textos del gremio: {nombre, corto, fases: [3], vocero?: {nombre, cargo, retrato}}.
+- `static datos_gremio(g: String) -> Dictionary` — Textos del gremio: {nombre, corto, fases: [3]}.
 - `static nombre_gremio(g: String) -> String` — Nombre del gremio para los textos («los camioneros»).
 - `static fases(g: String) -> Array` — Nombres de las tres fases del gremio (marcha, paro y paro nacional, o los suyos).
-- `static lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary` — Quien habla por el gremio: su dirigente del elenco ampliado o el vocero de los datos. {id, nombre, cargo, rol, animo, linea, retrato}.
+- `static ref_prensa(g: String, fase: int) -> String` — Titular corto para la prensa: el de la fase (0 a 2) o, con fase -1, el del acuerdo («Paro en los puertos», «Acuerdo con los portuarios»).
+- `static lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary` — Quien habla por el gremio: su dirigente del elenco ampliado o, si no tiene, su vocero de data/figuras_entorno.json («gremio:<id>»).
 - `static evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictionary` — Aviso con decisión de la fase abierta de la movilización `act` (Movilizaciones.activa()).
-- `static fin(m: MotorTurno, act: Dictionary, como: String) -> Dictionary` — Aviso sin decisión: el gremio se desgastó, el paro nacional se agotó o la ley cayó en el Congreso.
+- `static fin(m: MotorTurno, act: Dictionary, como: String) -> Dictionary` — Aviso breve sin decisión: el gremio se desgastó, el paro nacional se agotó, la ley cayó en el Congreso o la mesa terminó.
 
 ## `Nativo` (`sim/nativo.gd`)
 

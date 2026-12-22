@@ -59,6 +59,11 @@ static func valores(m: MotorTurno, act: Dictionary) -> Dictionary:
 		"cargo": String(m.catalogo_ministros.get(String(act["slot"]), _NADA).get("cartera", ""))}
 
 
+static func ref_limpio(m: MotorTurno, act: Dictionary) -> String:
+	## Titular corto para la prensa cuando la investigación no halla responsabilidad («Caso X: sin responsables en el Ministerio de …»).
+	return _mayuscula(_llenar(String(_l().get("prensa_limpio", "")), valores(m, act)))
+
+
 static func ministro(m: MotorTurno, act: Dictionary, animo: String) -> Dictionary:
 	## Lo que la escena muestra de quien dirige el ministerio del caso: {id, nombre, cargo, partido, rol, animo}.
 	var id := String(act["min"])
@@ -77,7 +82,11 @@ static func evento(m: MotorTurno, cc: CasosCorrupcion, act: Dictionary) -> Dicti
 	var ops: Array = []
 	var txt: Dictionary = l.get("opciones", _NADA)
 	for o in CasosCorrupcion.OPCIONES:
-		ops.append({"texto": String(txt.get(o, o)), "efectos": cc.efectos_opcion(String(o))})
+		var op := {"texto": String(txt.get(o, o)), "efectos": cc.efectos_opcion(String(o))}
+		var r := cc.riesgo_opcion(String(o), act)
+		if not r.is_empty():
+			op["riesgo"] = r
+		ops.append(op)
 	var pj := periodista(m, n)
 	pj["linea"] = _de(l.get("linea_periodista"), n)
 	var mi := ministro(m, act, "preocupado")
@@ -105,6 +114,6 @@ static func seguimiento(m: MotorTurno, s: Dictionary) -> Dictionary:
 	var t: Dictionary = _l().get(String(s["tipo"]), _NADA)
 	var v := valores(m, s)
 	return {"id": "caso_seg_%s_%d" % [String(s["tipo"]), m.eventos.semana_abs()], "titulo": _mayuscula(_llenar(String(t.get("titulo", "")), v)),
-		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": false,
+		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": String(s["tipo"]) != "reaparece",  # archivar es un aviso breve; las pruebas nuevas, pantalla completa
 		"caso": {"nombre": v["caso"], "medio": v["medio"], "titular": _mayuscula(_llenar(String(t.get("titular", "")), v)), "ministro": {},
 			"periodista": {}, "estado": String(s["tipo"]), "nota": String(_l().get("nota_ficcion", ""))}}

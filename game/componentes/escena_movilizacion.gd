@@ -32,6 +32,12 @@ static func crear(mv: Dictionary) -> Control:
 	costo.name = "Costo"
 	costo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caja.add_child(costo)
+	if int(mv.get("bonos", 0)) > 0:  # precedente: cada bono del gobierno encarece el siguiente (leyes.json › movilizaciones › opciones › compensar)
+		var pre := Tema.etiqueta(Idioma.t("Bonos pagados a gremios en este gobierno: %d. El próximo sale más caro.") % int(mv["bonos"]), 11,
+			Tema.TEXTO_SUAVE, false, 600)
+		pre.name = "Precedente"
+		pre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caja.add_child(pre)
 	caja.add_child(FilasUI.nota(Idioma.t("Gremios, dirigentes y cifras ilustrativos y ficticios.")))
 	return caja
 

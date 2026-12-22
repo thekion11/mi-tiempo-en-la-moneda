@@ -12114,3 +12114,6 @@ msgstr "and %s in its %d regions"
 
 msgid "Gremios, dirigentes y cifras ilustrativos y ficticios."
 msgstr "Groups, leaders and figures are illustrative and fictional."
+
+msgid "Bonos pagados a gremios en este gobierno: %d. El próximo sale más caro."
+msgstr "Bonuses paid to groups in this government: %d. The next one costs more."

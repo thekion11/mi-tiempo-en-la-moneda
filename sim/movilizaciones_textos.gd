@@ -40,6 +40,15 @@ static func fases(g: String) -> Array:
 	return f if f is Array and (f as Array).size() == 3 else _l().get("fases", ["", "", ""])
 
 
+static func ref_prensa(g: String, fase: int) -> String:
+	## Titular corto para la prensa: el de la fase (0 a 2) o, con fase -1, el del acuerdo («Paro en los puertos», «Acuerdo con los portuarios»).
+	var d := datos_gremio(g)
+	if fase < 0:
+		return String(d.get("acuerdo_prensa", ""))
+	var p: Variant = d.get("prensa")
+	return String(p[fase]) if p is Array and fase < (p as Array).size() else String(fases(g)[fase])
+
+
 static func lider(m: MotorTurno, mv: Movilizaciones, g: String, linea: String) -> Dictionary:
 	## Quien habla por el gremio: su dirigente del elenco ampliado o, si no tiene, su vocero de data/figuras_entorno.json («gremio:<id>»).
 	## {id, nombre, cargo, rol, animo, linea, retrato}.
@@ -85,15 +94,15 @@ static func evento(m: MotorTurno, mv: Movilizaciones, act: Dictionary) -> Dictio
 		"movilizacion": {"g": g, "nombre": String(datos_gremio(g).get("corto", g)), "fases": fs, "fase": fase,
 			"lider": lider(m, mv, g, _elegir(m, l.get("lineas", _NADA).get(k), "mov_l")), "ley": v["ley"], "tramite": tramite,
 			"semanas": m.eventos.semana_abs() - int(act["desde"]) + 1, "costo": costo, "regional": mv.costo_regional(act),
-			"regiones": (mv.gremio(g).get("regiones", []) as Array).size()}}
+			"regiones": (mv.gremio(g).get("regiones", []) as Array).size(), "bonos": mv.bonos()}}
 
 
 static func fin(m: MotorTurno, act: Dictionary, como: String) -> Dictionary:
-	## Aviso sin decisión: el gremio se desgastó, el paro nacional se agotó o la ley cayó en el Congreso.
+	## Aviso breve sin decisión: el gremio se desgastó, el paro nacional se agotó, la ley cayó en el Congreso o la mesa terminó.
 	var t: Dictionary = _l().get("fin", _NADA).get(como, _NADA)
 	var carta: Dictionary = m._cartas_por_id.get(String(act["carta"]), _NADA)
 	var v := {"gremio": nombre_gremio(String(act["g"])), "corto": String(datos_gremio(String(act["g"])).get("corto", act["g"])),
 		"ley": String(carta.get("titulo", act["carta"]))}
 	var t0 := _llenar(String(t.get("titulo", "")), v)
 	return {"id": "mov_fin_%s_%d" % [como, m.eventos.semana_abs()], "titulo": t0.left(1).to_upper() + t0.substr(1),
-		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "18:00", "votacion": null, "efectos": [], "menor": false}
+		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "18:00", "votacion": null, "efectos": [], "menor": true}  # aviso breve: el desenlace no gasta una pantalla (ritmo de eventos)

@@ -13,6 +13,8 @@ extends RefCounted
 ##    justicia lo sobresee después), auditoría de la Contraloría (3 semanas, acierta 75 %) o comisión independiente (5 semanas, 97 %). Sin
 ##    respuesta en plazo, guardas silencio (como defender sin respaldo y con más costo). Un responsable que se confirma o vuelve sale del
 ##    gabinete (asume el mejor candidato) y su partido se molesta.
+## La prensa (HechosPrensa) lee del registro «caso_corrupcion» las claves «prensa» y «ref»: el caso abierto es un escándalo del ministerio y
+## un resultado sin responsabilidad, una buena noticia; la salida de un responsable llega como renuncia.
 ## Cada respuesta es una entrada «ext» (módulo «casos»). Estado: estado.extra["casos"] = {act: {id, min, slot, caso, medio, pj, culpa,
 ## origen, desde, pend, vence, inv, fin}, seg: [{min, caso, tipo, sem}], ult, ciclo, n, hist}.
 
@@ -132,6 +134,9 @@ func prob_semanal() -> float:
 
 
 func _sorteo(_m: MotorTurno, c: Dictionary, sem: int) -> String:
+	## Caso por sorteo: es opcional como los eventos al azar, así que solo sale si el cupo compartido de la semana tiene fichas (ritmo).
+	if float(_m.eventos.ritmo.st().get("f", 0.0)) < float(c["prob_semanal"]["fichas_min"]):
+		return ""
 	var u := azar(sem, 1)
 	if u >= float(c["prob_semanal"]["tope"]) or u >= prob_semanal():
 		return ""
@@ -175,7 +180,8 @@ func _abrir(_m: MotorTurno, c: Dictionary, id: String, origen: String, sem: int)
 	_marcar_vivido(_m, id)
 	if origen == "azar":  # el caso sale en la prensa: cuenta como escándalo del ministro (prensa, fiscalía, crisis de gabinete, finales)
 		_m.estado.registrar_accion("escandalo_ministro", {"ministro": id, "caso": true}, true)
-	_m.estado.registrar_accion("caso_corrupcion", {"fase": "abre", "min": id, "origen": origen}, true)
+	_m.estado.registrar_accion("caso_corrupcion", {"fase": "abre", "min": id, "origen": origen, "prensa": "escandalo",
+		"ref": String(_m.catalogo_ministros.get(String(act["slot"]), _NADA).get("cartera", ""))}, true)  # la prensa lo cubre (HechosPrensa)
 	var v := _m.mod.profundidad.estado_de(id, true)
 	if not v.is_empty():
 		v["animo"] = "preocupado"
@@ -229,6 +235,7 @@ func _resultado(_m: MotorTurno, c: Dictionary, st: Dictionary, act: Dictionary, 
 		_cerrar(_m, st, sem, "culpable")
 		return
 	_aplicar(_m, r["limpio_" + tipo], "resultado de la investigación de un caso")
+	_m.estado.registrar_accion("caso_corrupcion", {"fase": "limpio", "min": act["min"], "prensa": "evento_bueno", "ref": CasosTextos.ref_limpio(_m, act)}, true)
 	_m.mod.profundidad.hecho(String(act["min"]), "respaldo", "", true, float(c["opciones"]["defender"].get("veces_limpio", 0.5)))
 	if bool(act["culpa"]):
 		_seguir(_m, c, st, act, sem, "reaparece")
@@ -309,6 +316,21 @@ func _cerrar(_m: MotorTurno, st: Dictionary, sem: int, como: String) -> void:
 func efectos_opcion(opcion: String) -> Array:
 	## Efectos inmediatos de una opción (lo que muestra la carta).
 	return (cfg()["opciones"][opcion]["efectos"] as Array).duplicate(true)
+
+
+func riesgo_opcion(opcion: String, act: Dictionary) -> Dictionary:
+	## Lo que puede salir mal, con la probabilidad a priori de que sea responsable (no la culpa oculta): defenderlo y que vuelvan las
+	## pruebas, investigar y que se confirme, o sacarlo y que resulte inocente. Para la carta («con riesgo») y los bots.
+	var c := cfg()
+	var p := prob_culpa(String(act["min"]), String(act["origen"]))
+	match opcion:
+		"defender":
+			return {"prob": snappedf(p * float(c["reaparece"]["prob"]), 0.01), "efectos": (c["reaparece"]["efectos"] as Array).duplicate(true)}
+		"auditoria", "comision":
+			return {"prob": snappedf(p * float(c["opciones"][opcion]["acierto"]), 0.01), "efectos": (c["resultado"]["culpable_" + opcion] as Array).duplicate(true)}
+		"sacar":
+			return {"prob": snappedf(1.0 - p, 0.01), "efectos": (c["archiva"]["sacado"] as Array).duplicate(true)}
+	return {}
 
 
 func eventos_semana() -> Array[Dictionary]:

@@ -85,7 +85,7 @@ class NucleoPrensa : public RefCounted {
 	Variant k_resultado, k_mocion, k_ministro, k_cartera, k_alias, k_nuevo, k_entra, k_nombre, k_aplicado, k_votacion, k_efectos_base;
 	Variant k_ind, k_delta, k_evento, k_mal, k_exito, k_pais, k_dir, k_cursor, k_ciclo, k_foto, k_cats, k_ediciones, k_apr, k_fiscal;
 	Variant k_eco, k_semana, k_turno, k_hechos, k_posturas, k_columna, k_efecto, k_medio, k_autor, k_tema, k_tono, k_h, k_aprobacion;
-	Variant k_enc, k_aprob, k_real, k_temas, k_encuestas_prensa, k_cohesion, k_capital;
+	Variant k_enc, k_aprob, k_real, k_temas, k_encuestas_prensa, k_cohesion, k_capital, k_prensa;
 	Variant s_vacio;
 	String s_tranquila;
 
@@ -96,6 +96,7 @@ class NucleoPrensa : public RefCounted {
 	std::vector<Hecho> leer(const Array &reg, int64_t desde, Dictionary &cats, const Dictionary &cartas, const Dictionary &ministros, const Dictionary &partidos,
 			const Dictionary &eventos, const Dictionary &paises) const;
 	String ministro(const Dictionary &ministros, const Variant &id) const;
+	int ht_de(const String &nombre) const; // TipoHecho de un nombre («crisis» -> HT_CRISIS), -1 si no existe
 	int tipo_evento(const Dictionary &evt) const;
 	Dictionary foto(const Dictionary &indicadores, const Dictionary &vals) const;
 	void hechos_foto(std::vector<Hecho> &hechos, const Dictionary &f, const Dictionary &hoy) const;
