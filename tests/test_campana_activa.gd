@@ -43,7 +43,12 @@ func _init() -> void:
 	# 3) Grabar un spot coherente sin riesgo: aplica el efecto del mensaje por la coherencia y gasta presupuesto.
 	var ap := e.ind("aprobacion")
 	var r := c.grabar_spot("amanecer", "futuro", "himno")
-	var esperado := float(s["mensajes"][2]["efectos"][0]["delta"]) * float(s["coherencia"]["3"])
+	var mo := c.momento()
+	_check(String(mo["situacion"]) in ["detras", "adelante"] and is_equal_approx(c.factor_momento("futuro"), float((mo["mult"] as Dictionary).get("esperanza", 1.0))), "C9: el momento da el factor del tono del mensaje")
+	_check(is_equal_approx(c.factor_momento("historia"), 1.0), "C9: la cercanía no depende del momento")
+	var sit_otra := "adelante" if String(mo["situacion"]) == "detras" else "detras"
+	_check(float(s["momento"][sit_otra].get("esperanza", 1.0)) != float(s["momento"][String(mo["situacion"])].get("esperanza", 1.0)), "C9: adelante y detrás premian tonos distintos")
+	var esperado := float(s["mensajes"][2]["efectos"][0]["delta"]) * float(s["coherencia"]["3"]) * c.factor_momento("futuro")
 	_check(bool(r["ok"]) and not bool(r["salio_mal"]) and is_equal_approx(float(r["efectos"][0]["delta"]), esperado), "el spot coherente rinde mensaje × coherencia")
 	_check(e.ind("aprobacion") > ap, "el spot sube la aprobación nacional (%.2f -> %.2f)" % [ap, e.ind("aprobacion")])
 	_check(is_equal_approx(float(c.vista()["fondo"]), float(cfg["fondo_inicial"]) - float(s["costo_fondo"])) and bool(c.vista()["spot_esta_semana"]), "gasta presupuesto y marca la semana")

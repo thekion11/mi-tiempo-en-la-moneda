@@ -13,10 +13,11 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	var cfg: Dictionary = motor.catalogo_leyes["campana_activa"]["spot"]
 	if String(sel["a"]) == "" or String(sel["b"]) == "" or String(sel["c"]) == "":
 		return Idioma.t("Elige una apertura, un mensaje y un cierre. Si comparten tono, el mensaje rinde más.")
-	var c := motor.mod.campana.coherencia(String(sel["a"]), String(sel["b"]), String(sel["c"]))
+	var coh := motor.mod.campana.coherencia(String(sel["a"]), String(sel["b"]), String(sel["c"]))
+	var c := coh * motor.mod.campana.factor_momento(String(sel["b"]))  # C9: el momento de la campaña
 	var iguales := 1
 	for k in cfg["coherencia"].keys():
-		if is_equal_approx(float(cfg["coherencia"][k]), c):
+		if is_equal_approx(float(cfg["coherencia"][k]), coh):
 			iguales = int(k)
 	var efectos: Array = []
 	var riesgo := 0.0
@@ -29,6 +30,20 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 			riesgo = float(x.get("riesgo", 0.0))
 	var base := Idioma.t("%s · rinde ×%s · %s") % [Idioma.t("Las 3 partes comparten tono") if iguales == 3 else (Idioma.t("2 de 3 partes comparten tono") if iguales == 2 else Idioma.t("Cada parte va por su lado")), Tema.dec(c), PanelRedes.texto_efectos(efectos)]
 	return base if riesgo <= 0.0 else Idioma.t("%s · %d %% de riesgo de que el ataque se devuelva") % [base, roundi(100.0 * riesgo)]
+
+
+static func texto_momento(motor: MotorTurno) -> String:
+	## C9: «Vas detrás en la encuesta: los mensajes de Cambio rinden ×1,5 y los de Esperanza ×0,7.»
+	var mo := motor.mod.campana.momento()
+	var partes: Array[String] = []
+	var tonos: Array = (mo["mult"] as Dictionary).keys()
+	tonos.sort()
+	for t in tonos:
+		partes.append(Idioma.t("los de %s rinden ×%s") % [Idioma.t(String(TONOS.get(t, t))), Tema.dec(float(mo["mult"][t]))])
+	var donde := Idioma.t("Vas detrás en la encuesta") if String(mo["situacion"]) == "detras" else Idioma.t("Vas adelante en la encuesta")
+	if bool(mo["cohesion_baja"]):
+		donde += Idioma.t(" y tu coalición está desordenada")
+	return Idioma.t("%s: %s.") % [donde, ", ".join(partes)]
 
 
 static func texto_resultado(r: Dictionary) -> String:
@@ -69,6 +84,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 	var puede_spot := int(v["spots_restantes"]) > 0 and not bool(v["spot_esta_semana"])
 	col.add_child(Tema.etiqueta(Idioma.t("Te %s. Cuesta %s del presupuesto.") % [Idioma.t("queda 1 spot") if int(v["spots_restantes"]) == 1 else Idioma.t("quedan %d spots") % int(v["spots_restantes"]), Tema.dec(float(cfg["spot"]["costo_fondo"]))] if puede_spot else (Idioma.t("Ya grabaste un spot esta semana: vuelve la próxima.") if int(v["spots_restantes"]) > 0 else Idioma.t("Ya grabaste todos los spots de esta campaña.")), 12, Tema.TEXTO_SUAVE))
 	if puede_spot:
+		col.add_child(Tema.etiqueta(texto_momento(motor), 12, Tema.ORO))
 		for parte in PARTES:
 			var cuerpo := FilasUI.col(6)
 			cuerpo.add_child(Tema.etiqueta_corta(String(parte[2]), 12, Tema.TEXTO, false, 600))

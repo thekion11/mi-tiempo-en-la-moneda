@@ -1604,3 +1604,16 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - **E16, eventos anuales:** los años 3 y 4 de incendios, receso, vuelta a clases, aniversarios de FACh y Carabineros, Glorias Navales, temporal, Te Deum evangélico, ONU, licenciaturas, Teletón y Año Nuevo tienen su propia descripción (23 textos, con traducción). La Cuenta Pública no se toca: la cubre el hilo de mejoras.
 - **C8:** la píldora de elecciones intermedias usa `intermedias.avisar_semanas` en vez de un 8 escrito en el código.
 - **F42:** Ajustes muestra «Vibración» solo en Android, el único lugar donde el juego vibra.
+
+## §R5 Revisión a fondo, ronda 5 (22-dic-2026)
+
+**Origen:** el dueño pidió seguir la revisión sin parar hacia el 10/10 («une, voy a dormir no pares», 22-dic-2026); cada ronda va en un PR borrador para su sí.
+
+- **F11, semanas en vez de días:** el aviso de obra aprobada dice «N semanas de construcción», el Congreso dice «votación esta semana / en N semanas» y SECTRA «En trámite: faltan N semanas», en vez de un número de día absoluto. Las urgencias y los plazos constitucionales siguen en días porque así los fija la ley.
+- **E20, orden de las opciones:** en 2 de cada 3 eventos la mejor opción venía primero y la primera carta iba destacada. Ahora el orden en pantalla se baraja con el id del evento (`OverlaysDia.orden_opciones`): siempre el mismo para un evento y sin tocar el azar de la partida; la simulación recibe el índice del dato. Ninguna carta va destacada. «si eliges la opción n» usa el número que se ve.
+- **C9, spot de campaña** (`leyes.json › campana_activa.spot.momento`): el mensaje que conviene depende del momento. Detrás en la última encuesta, los mensajes de cambio rinden ×1,5 y los de esperanza ×0,7; adelante, esperanza ×1,3 y cambio ×0,8; con la cohesión bajo 50, los de orden ×1,5. «Tu historia personal» baja de +2 a +1,5 de aprobación, porque ganaba siempre. El panel muestra el momento y la previa del spot ya lo incluye.
+- **B5, veto** (`leyes.json › veto`): si tu bancada y la coalición suman al menos un tercio de las dos Cámaras, la probabilidad de insistencia se multiplica por 0,3 (la oposición sola no junta dos tercios). Un veto que se sostiene devuelve 2 de capital (costo neto 1). Antes promulgar convenía siempre.
+- **F46, habilidades:** los nodos que aún no se pueden comprar por requisito o experiencia se ven atenuados, con «Bloqueada ·» y la razón al pasar el cursor.
+- **F37, Mundo:** la lista dice que la cifra es la relación (0 a 100) y, cuando se ve el nombre oficial, el corto va debajo, así se entiende el orden alfabético.
+- **Medido y dejado:** A19 (las metas se completan todas): cuestan movimientos internos, que se reponen a 3 por semana sin ahorro, así que no pueden costar más de 3; son la progresión del primer año y están bien así.
+- Huellas de oro: sin cambio (los bots no graban spots ni vetan). Partida de muestra regenerada.

@@ -63,7 +63,21 @@ func prob_insistencia() -> float:
 	## Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
 	var c := _cfg()
 	var p := float(c["prob_insistencia_base"]) + float(c["prob_insistencia_por_aprobacion"]) * (50.0 - (_ref.get_ref() as MotorTurno).estado.ind("aprobacion"))
+	if tercio_oficialista():
+		p *= float(c["tercio_bloqueo"]["factor"])  # B5: la oposición sola no junta dos tercios
 	return clampf(p, float(c["prob_insistencia_min"]), float(c["prob_insistencia_max"]))
+
+
+func tercio_oficialista() -> bool:
+	## B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
+	var _m: MotorTurno = _ref.get_ref()
+	var fr := float(_cfg()["tercio_bloqueo"]["fraccion"])
+	for camara in [true, false]:
+		var comp := _m.legal.composicion(_m.estado, camara)
+		var bloque := int(comp["propios"]) + int(_m.estado.apoyo_coalicion["camara" if camara else "senado"])
+		if float(bloque) < fr * float(comp["total"]):
+			return false
+	return true
 
 
 func verificar_veto() -> Dictionary:
@@ -111,6 +125,8 @@ func _aplicar(p: Dictionary, accion: String) -> String:
 			resultado = "insistida"
 			_m.fx.sumar_ind("capital", float(c["capital_si_insisten"]), String(c["texto_motivo"]))
 			_m.fx.delta_aprobacion(float(c["aprobacion_si_insisten"]), "")
+		else:
+			_m.fx.sumar_ind("capital", float(c["capital_si_cae"]), String(c["texto_motivo"]))  # B5: el veto se sostiene
 	if resultado != "vetada":
 		_efectos(mo)
 	if not _m.estado.extra.has("veto"):

@@ -6790,8 +6790,8 @@ msgid "Promulgar"
 msgstr "Enact"
 
 #: game/componentes/seccion_veto.gd:41
-msgid "Cuesta %s de capital · %d %% de que insistan con dos tercios"
-msgstr "Costs %s capital · %d %% chance they insist with two thirds"
+msgid "Cuesta %s de capital (recuperas %s si el veto se sostiene) · %d %% de que insistan con dos tercios"
+msgstr "Costs %s capital (you get %s back if the veto holds) · %d %% chance they insist with two thirds"
 
 #: game/componentes/seccion_veto.gd:42
 msgid "Vetar\n%s"
@@ -8790,8 +8790,8 @@ msgid "PLAN MAESTRO DE TRANSPORTE · SECTRA"
 msgstr "TRANSPORT MASTER PLAN · SECTRA"
 
 #: game/pantallas/panel_sectra.gd:122
-msgid "En trámite hasta el día %d"
-msgstr "In progress until day %d"
+msgid "En trámite: faltan %s"
+msgstr "In progress: %s to go"
 
 #: game/pantallas/panel_sectra.gd:125
 msgid "Impulsar a %s · cuesta %d mov."
@@ -8838,8 +8838,8 @@ msgid "Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se 
 msgstr "None. Cards with a law enter through one chamber, move to the other and are voted in both; then the Constitutional Court may step in."
 
 #: game/pantallas/paneles_dia.gd:124
-msgid "Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados"
-msgstr "Today in the %s · vote on day %d · minimum %d senators and %d deputies"
+msgid "Hoy en la %s · votación %s · mínimo %d senadores y %d diputados"
+msgstr "Today in the %s · vote %s · minimum %d senators and %d deputies"
 
 #: game/pantallas/paneles_dia.gd:138
 msgid "Obras en curso"
@@ -9453,8 +9453,8 @@ msgid "Guardaste %d %s: esta semana tienes %d."
 msgstr "You saved %d %s: this week you have %d."
 
 #: game/pantallas/pantalla_dia.gd:417
-msgid "Obra aprobada: %d días de construcción."
-msgstr "Project approved: %d days of construction."
+msgid "Obra aprobada: %s de construcción."
+msgstr "Project approved: %s of construction."
 
 #: game/pantallas/pantalla_dia.gd:90
 msgid "Campaña · Sem. %d/%d"
@@ -11300,3 +11300,39 @@ msgstr "You don't have enough political capital or treasury for that answer: cho
 
 msgid "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste."
 msgstr "You lack political capital for this card: build it up (it recovers every week) or choose one that doesn't spend it."
+
+#: game/pantallas/paneles_dia.gd
+msgid "en %s"
+msgstr "in %s"
+
+#: game/componentes/panel_campana.gd
+msgid "los de %s rinden ×%s"
+msgstr "%s messages yield ×%s"
+
+#: game/componentes/panel_campana.gd
+msgid "Vas detrás en la encuesta"
+msgstr "You trail in the poll"
+
+#: game/componentes/panel_campana.gd
+msgid "Vas adelante en la encuesta"
+msgstr "You lead in the poll"
+
+#: game/componentes/panel_campana.gd
+msgid " y tu coalición está desordenada"
+msgstr " and your coalition is in disarray"
+
+#: game/componentes/panel_campana.gd
+msgid "%s: %s."
+msgstr "%s: %s."
+
+#: game/componentes/seccion_veto.gd
+msgid "Tu bancada y tu coalición tienen más de un tercio en las dos Cámaras: a la oposición sola no le alcanza para insistir."
+msgstr "Your caucus and coalition hold more than a third of both chambers: the opposition alone cannot insist."
+
+#: game/componentes/seccion_habilidades.gd
+msgid "Bloqueada · %s"
+msgstr "Locked · %s"
+
+#: game/componentes/panel_mundo.gd
+msgid "la cifra es tu relación (0 a 100)"
+msgstr "the number is your relationship (0 to 100)"

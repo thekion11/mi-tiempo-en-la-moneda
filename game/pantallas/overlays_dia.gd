@@ -338,8 +338,9 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		if ev.get("opciones", null) != null and al_decidir.is_valid():  # decisión del jugador: no gasta movimientos
 			var ops: Array = ev["opciones"]
 			cuerpo.add_child(_centrada(Idioma.t("Elige una carta"), 12, Tema.ORO, true))  # §FB: las opciones son cartas, no un formulario
-			for k in range(ops.size()):
-				var ob := CartaOpcion.crear(ops[k], k, k == 0)
+			for pos in range(ops.size()):
+				var k: int = orden_opciones(String(ev.get("id", "")), ops.size())[pos]  # E20: la mejor opción no siempre va primero
+				var ob := CartaOpcion.crear(ops[k], k, false, pos)
 				ob.pressed.connect(func() -> void:
 					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
 					estado.erase("armar")
@@ -403,3 +404,19 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")),
 				"votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"], "oficialismo": motor.legal.oficialismo(motor.estado)}})  # §FB #65
 	return evs
+
+
+static func orden_opciones(id: String, n: int) -> Array[int]:
+	## E20: en 2 de cada 3 eventos la mejor opción venía primero y la primera carta iba destacada. El orden se baraja con el id del evento,
+	## así es el mismo cada vez que sale ese evento y no depende del azar de la partida. El índice que se decide sigue siendo el del dato.
+	var orden: Array[int] = []
+	for i in range(n):
+		orden.append(i)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(id)
+	for i in range(n - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var t := orden[i]
+		orden[i] = orden[j]
+		orden[j] = t
+	return orden
