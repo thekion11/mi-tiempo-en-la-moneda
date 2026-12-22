@@ -11527,6 +11527,126 @@ msgstr "Scenario: %s · Change"
 msgid "Escenarios: otros partidos y otro Congreso"
 msgstr "Scenarios: other parties and another Congress"
 
+msgid "¿Desde dónde quieres jugar?"
+msgstr "Where do you want to start?"
+
+msgid "Sugerencia del autor"
+msgstr "Author's suggestion"
+
+msgid "Jugar desde la campaña"
+msgstr "Play from the campaign"
+
+msgid "Jugar desde el gobierno"
+msgstr "Play from government"
+
+msgid "Empiezas antes de la elección: etapa previa, campaña y votación. Si ganas, gobiernas."
+msgstr "You start before the election: pre-campaign, campaign and vote. If you win, you govern."
+
+msgid "Empiezas en la primera semana de gobierno, como si acabaras de ganar: nombras a tu gabinete y gobiernas."
+msgstr "You start in the first week of government, as if you had just won: you name your cabinet and govern."
+
+msgid "Escenario: %s · desde gobierno · Cambiar"
+msgstr "Scenario: %s · from government · Change"
+
+msgid "Escenario: %s · desde campaña · Cambiar"
+msgstr "Scenario: %s · from campaign · Change"
+
+msgid "Copiar ficha"
+msgstr "Copy card"
+
+msgid "Ficha copiada. Mándala junto al texto del escenario para presentarlo."
+msgstr "Card copied. Send it along with the scenario text to introduce it."
+
+msgid " KB"
+msgstr " KB"
+
+msgid "%s (%s, basado en %s)"
+msgstr "%s (%s, based on %s)"
+
+msgid "- Cambiados (%d): %s"
+msgstr "- Changed (%d): %s"
+
+msgid "- Congreso: elegido por región con D'Hondt (fuerza de los partidos en %d regiones)"
+msgstr "- Congress: elected by region with D'Hondt (party strength in %d regions)"
+
+msgid "- Congreso: escaños fijos, %d senadores y %d diputados entre los partidos"
+msgstr "- Congress: fixed seats, %d senators and %d deputies among the parties"
+
+msgid "- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)"
+msgstr "- Starts: in government, week 1 (the campaign can be chosen)"
+
+msgid "- Empieza: en la campaña (se puede elegir el gobierno)"
+msgstr "- Starts: in the campaign (government can be chosen)"
+
+msgid "- Eventos propios: %d"
+msgstr "- Own events: %d"
+
+msgid "- Gabinete sugerido: %d ministerios"
+msgstr "- Suggested cabinet: %d ministries"
+
+msgid "- Gabinete sugerido: ninguno (relleno automático)"
+msgstr "- Suggested cabinet: none (automatic fill)"
+
+msgid "- Ministros con cambios: %d"
+msgstr "- Ministers changed: %d"
+
+msgid "- Nuevos (%d): %s"
+msgstr "- New (%d): %s"
+
+msgid "- Partidos: %d"
+msgstr "- Parties: %d"
+
+msgid "- Quitados (%d): %s"
+msgstr "- Removed (%d): %s"
+
+msgid "- Quitados: los %d partidos del juego"
+msgstr "- Removed: the game's %d parties"
+
+msgid "- Sin los eventos reales de 2025-2026"
+msgstr "- Without the real 2025-2026 events"
+
+msgid "- Tamaño: %s"
+msgstr "- Size: %s"
+
+msgid "- Tipo: %s"
+msgstr "- Type: %s"
+
+msgid "- Tu bancada: %d senadores y %d diputados"
+msgstr "- Your caucus: %d senators and %d deputies"
+
+msgid "- Tu bancada: sale de la elección parlamentaria"
+msgstr "- Your caucus: comes from the parliamentary election"
+
+msgid "Autor: %s"
+msgstr "Author: %s"
+
+msgid "Cómo jugarlo: Nueva partida → Escenarios → Importar. Pega el texto del escenario (o el contenido del archivo .json) y juégalo desde «Importados»."
+msgstr "How to play it: New game → Scenarios → Import. Paste the scenario text (or the contents of the .json file) and play it from \"Imported\"."
+
+msgid "ficción"
+msgstr "fiction"
+
+msgid "hechos reales"
+msgstr "real events"
+
+msgid "ideología"
+msgstr "ideology"
+
+msgid "jefe de bancada"
+msgstr "caucus leader"
+
+msgid "región fuerte"
+msgstr "stronghold region"
+
+msgid "sin firma"
+msgstr "unsigned"
+
+msgid "sin indicar"
+msgstr "not stated"
+
+msgid "época histórica de Chile"
+msgstr "historical era of Chile"
+
 msgid "%d partidos · Senado: %d de %d · Cámara: %d de %d"
 msgstr "%d parties · Senate: %d of %d · Chamber: %d of %d"
 

@@ -1,0 +1,114 @@
+class_name FichaEscenario
+extends RefCounted
+## Ficha de un escenario para compartir (docs/ESCENARIOS.md «Galería», §FD): la tarjeta que el dueño pone en la galería del devlog de
+## itch.io y que un jugador manda junto al texto del escenario. Botón «Copiar ficha» de las tarjetas «Míos» e «Importados».
+## Es el mismo texto que imprime tools/ficha_escenario.py (tests/test_ficha_escenario.gd las compara con tests/datos/fichas/): si cambia
+## una, cambia la otra. Solo presentación: lee el escenario y los datos del juego, no toca la partida.
+
+const PREFIJO_EPOCA := "ep_"  # Epoca.PREFIJO
+const CAMPOS := {"nombre": "nombre", "sigla": "sigla", "alias_bloque": "bloque", "color": "color", "ideologia": "ideología",
+	"region_fuerte": "región fuerte", "lider_nombre": "jefe de bancada", "escanos_senado": "senadores", "escanos_camara": "diputados"}
+const COMO_JUGAR := "Cómo jugarlo: Nueva partida → Escenarios → Importar. Pega el texto del escenario (o el contenido del archivo .json) y juégalo desde «Importados»."
+
+
+static func _t(s: String) -> String:
+	return Idioma.t(s)
+
+
+static func texto(esc: Dictionary, datos: Dictionary) -> String:
+	## La ficha en Markdown sencillo (se lee bien como texto plano); "" si el escenario tiene algo por corregir (no se presenta un borrador).
+	if not Escenario.errores(esc, datos).is_empty():
+		return ""
+	var orig := {}
+	for p in datos.get("coalicion", []):
+		orig[String(p["id"])] = p
+	var ps: Dictionary = esc.get("partidos", {})
+	var quitar: Array = ps.get("quitar", [])
+	var cambiar: Dictionary = ps.get("cambiar", {})
+	var agregar: Array = ps.get("agregar", [])
+	var autor := str(esc.get("autor", ""))
+	var l: Array[String] = ["## " + str(esc["titulo"]), _t("Autor: %s") % (autor if autor != "" else _t("sin firma"))]
+	var desc := str(esc.get("descripcion", "")).strip_edges()
+	if desc != "":
+		l.append(desc)
+	l.append("")
+	var tipo := "sin indicar"
+	if str(esc.get("id", "")).begins_with(PREFIJO_EPOCA):
+		tipo = "época histórica de Chile"
+	elif esc.has("ficcion"):
+		tipo = "ficción" if bool(esc["ficcion"]) else "hechos reales"
+	l.append(_t("- Tipo: %s") % _t(tipo))
+	var gobierno := InicioEscenario.es_gobierno(esc)
+	l.append(_t("- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)") if gobierno else _t("- Empieza: en la campaña (se puede elegir el gobierno)"))
+	l.append(_t("- Partidos: %d") % (orig.size() - quitar.size() + agregar.size()))
+	if not cambiar.is_empty():
+		var items: Array[String] = []
+		for pid in cambiar.keys():
+			var c: Dictionary = cambiar[pid]
+			var campos: Array[String] = []
+			for k in c.keys():
+				campos.append(_t(String(CAMPOS[String(k)])))
+			items.append("%s (%s)" % [str(c.get("nombre", orig[String(pid)]["nombre"])), ", ".join(campos)])
+		l.append(_t("- Cambiados (%d): %s") % [cambiar.size(), "; ".join(items)])
+	if not agregar.is_empty():
+		var items: Array[String] = []
+		for a in agregar:
+			items.append(_t("%s (%s, basado en %s)") % [str(a["nombre"]), str(a["sigla"]), str(orig[String(a["basado_en"])]["nombre"])])
+		l.append(_t("- Nuevos (%d): %s") % [agregar.size(), "; ".join(items)])
+	if not quitar.is_empty():
+		if quitar.size() == orig.size():
+			l.append(_t("- Quitados: los %d partidos del juego") % orig.size())
+		else:
+			l.append(_t("- Quitados (%d): %s") % [quitar.size(), "; ".join(quitar.map(func(q: Variant) -> String: return str(orig[String(q)]["nombre"])))])
+	l.append_array(_congreso(esc, orig, quitar, cambiar, agregar, gobierno))
+	var g: Variant = esc.get("gabinete_sugerido", {})
+	l.append(_t("- Gabinete sugerido: %d ministerios") % (g as Dictionary).size() if g is Dictionary and not (g as Dictionary).is_empty() else _t("- Gabinete sugerido: ninguno (relleno automático)"))
+	if esc.get("ministros") is Dictionary and not (esc["ministros"] as Dictionary).is_empty():
+		l.append(_t("- Ministros con cambios: %d") % (esc["ministros"] as Dictionary).size())
+	if esc.get("eventos") is Array and not (esc["eventos"] as Array).is_empty():
+		l.append(_t("- Eventos propios: %d") % (esc["eventos"] as Array).size())
+	if esc.get("quitar_eventos_reales") == true:
+		l.append(_t("- Sin los eventos reales de 2025-2026"))
+	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
+	l.append("")
+	l.append(_t(COMO_JUGAR))
+	return "\n".join(l) + "\n"
+
+
+static func _congreso(esc: Dictionary, orig: Dictionary, quitar: Array, cambiar: Dictionary, agregar: Array, gobierno: bool) -> Array[String]:
+	## Líneas del Congreso: escaños fijos (suma de los partidos del escenario) o elegido por región, y la bancada propia si empieza en el gobierno.
+	var out: Array[String] = []
+	var fz: Variant = esc.get(EscenarioCongreso.CAMPO)
+	if fz is Dictionary and not (fz as Dictionary).is_empty():
+		out.append(_t("- Congreso: elegido por región con D'Hondt (fuerza de los partidos en %d regiones)") % (fz as Dictionary).size())
+	else:
+		var sen := 0
+		var cam := 0
+		for pid in orig.keys():
+			if pid in quitar:
+				continue
+			var c: Dictionary = cambiar.get(pid, {})
+			sen += int(c.get("escanos_senado", orig[pid].get("escanos_senado", 0)))
+			cam += int(c.get("escanos_camara", orig[pid].get("escanos_camara", 0)))
+		for a in agregar:
+			sen += int(a.get("escanos_senado", 0))
+			cam += int(a.get("escanos_camara", 0))
+		out.append(_t("- Congreso: escaños fijos, %d senadores y %d diputados entre los partidos") % [sen, cam])
+	if gobierno:
+		var b: Variant = esc.get("bancada_propia")
+		out.append(_t("- Tu bancada: %d senadores y %d diputados") % [int(b["senadores"]), int(b["diputados"])] if b is Dictionary
+				else _t("- Tu bancada: sale de la elección parlamentaria"))
+	return out
+
+
+static func bytes_texto(esc: Dictionary) -> int:
+	## Bytes del texto que comparte «Copiar texto» (AlmacenEscenarios.texto).
+	return AlmacenEscenarios.texto(esc).to_utf8_buffer().size()
+
+
+static func copiar(esc: Dictionary, datos: Dictionary) -> bool:
+	## Copia la ficha al portapapeles; false si el escenario tiene algo por corregir.
+	var t := texto(esc, datos)
+	if t != "":
+		DisplayServer.clipboard_set(t)
+	return t != ""

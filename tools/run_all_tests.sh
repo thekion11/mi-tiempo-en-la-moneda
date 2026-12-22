@@ -28,6 +28,7 @@ paso "test_validate" python3 tools/test_validate.py
 paso "validar_metro" python3 tools/validar_metro.py --verificar
 paso "validar_trenes" python3 tools/validar_trenes.py
 paso "validar_escenarios" python3 tools/validar_escenarios.py
+paso "ficha_escenario" python3 tools/ficha_escenario.py --verificar
 paso "epocas" python3 tools/importar_epocas.py --verificar
 paso "informe_alcanzabilidad" python3 tools/informe_alcanzabilidad.py
 "$GODOT" --headless --import --path . > /tmp/import.log 2>&1
