@@ -1595,6 +1595,29 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 
 **Medición después (mismas 16 partidas):** aprobación final experto 69-80, humano 59-62, codicioso 34-64, azar 31-46; cohesión del experto 74-86; deuda sigue en ~74 % en el experto pero ahora cuesta. Huellas de oro regeneradas (`tests/oro/huellas.json`, `ORO` de la integral y de 30 días); 4 semanas no cambia. Muestra del año 3 regenerada.
 
+## §R4 Revisión a fondo, ronda 4 (22-dic-2026)
+
+**Origen:** el dueño unió la ronda 3 (PR #258) y pidió seguir sin parar («une, voy a dormir no pares», 22-dic-2026).
+
+- **Traducción al inglés completa:** 16 textos de interfaz de las rondas 2 y 3 (avisos de carta sin capital o caja, etapa previa, promesa, costos) en `game/i18n/en.po`, y 51 titulares y columnas nuevos de la ronda 2 en `data/i18n/en/prensa.json`. «Three weeks of {tema}» corrige la traducción vieja de «Un mes de». Capa sellada (`tools/i18n_cobertura.py --sellar`): 100 % en interfaz y datos.
+- **E15, conversaciones del gabinete** (`data/lineas_personajes.json › situaciones`): 4 líneas nuevas por ánimo en cada una de las 8 situaciones (128 en total, de 8 a 12 por ánimo), con su traducción. Solo presentación: las huellas de oro no cambian.
+- **E16, eventos anuales:** los años 3 y 4 de incendios, receso, vuelta a clases, aniversarios de FACh y Carabineros, Glorias Navales, temporal, Te Deum evangélico, ONU, licenciaturas, Teletón y Año Nuevo tienen su propia descripción (23 textos, con traducción). La Cuenta Pública no se toca: la cubre el hilo de mejoras.
+- **C8:** la píldora de elecciones intermedias usa `intermedias.avisar_semanas` en vez de un 8 escrito en el código.
+- **F42:** Ajustes muestra «Vibración» solo en Android, el único lugar donde el juego vibra.
+
+## §R5 Revisión a fondo, ronda 5 (22-dic-2026)
+
+**Origen:** el dueño pidió seguir la revisión sin parar hacia el 10/10 («une, voy a dormir no pares», 22-dic-2026); cada ronda va en un PR borrador para su sí.
+
+- **F11, semanas en vez de días:** el aviso de obra aprobada dice «N semanas de construcción», el Congreso dice «votación esta semana / en N semanas» y SECTRA «En trámite: faltan N semanas», en vez de un número de día absoluto. Las urgencias y los plazos constitucionales siguen en días porque así los fija la ley.
+- **E20, orden de las opciones:** en 2 de cada 3 eventos la mejor opción venía primero y la primera carta iba destacada. Ahora el orden en pantalla se baraja con el id del evento (`OverlaysDia.orden_opciones`): siempre el mismo para un evento y sin tocar el azar de la partida; la simulación recibe el índice del dato. Ninguna carta va destacada. «si eliges la opción n» usa el número que se ve.
+- **C9, spot de campaña** (`leyes.json › campana_activa.spot.momento`): el mensaje que conviene depende del momento. Detrás en la última encuesta, los mensajes de cambio rinden ×1,5 y los de esperanza ×0,7; adelante, esperanza ×1,3 y cambio ×0,8; con la cohesión bajo 50, los de orden ×1,5. «Tu historia personal» baja de +2 a +1,5 de aprobación, porque ganaba siempre. El panel muestra el momento y la previa del spot ya lo incluye.
+- **B5, veto** (`leyes.json › veto`): si tu bancada y la coalición suman al menos un tercio de las dos Cámaras, la probabilidad de insistencia se multiplica por 0,3 (la oposición sola no junta dos tercios). Un veto que se sostiene devuelve 2 de capital (costo neto 1). Antes promulgar convenía siempre.
+- **F46, habilidades:** los nodos que aún no se pueden comprar por requisito o experiencia se ven atenuados, con «Bloqueada ·» y la razón al pasar el cursor.
+- **F37, Mundo:** la lista dice que la cifra es la relación (0 a 100) y, cuando se ve el nombre oficial, el corto va debajo, así se entiende el orden alfabético.
+- **Medido y dejado:** A19 (las metas se completan todas): cuestan movimientos internos, que se reponen a 3 por semana sin ahorro, así que no pueden costar más de 3; son la progresión del primer año y están bien así.
+- Huellas de oro: sin cambio (los bots no graban spots ni vetan). Partida de muestra regenerada.
+
 ## FD. Editor de escenarios: decisiones, maqueta y núcleo de datos (rama `feat/editor-escenarios`, 22-dic-2026)
 - Origen: sugerencia del jugador DanMata en itch.io (18-dic-2026): editar partidos, ministros, parlamentarios y resultados electorales, recrear gobiernos históricos y armar historia alternativa. El dueño pidió «planificarla muy muy bien».
 - **Decisiones del dueño (22-dic-2026)**, a las preguntas del plan: nivel «Chile alternativo actual» y además gobiernos históricos de todas las épocas, desde la Colonia («me gustaría poder vivir también cada gobierno de Chile incluso siendo colonia»); nombres: los que escriba el jugador, y escenarios del juego con personajes reales solo si murieron hace al menos 5 años («desde los 5 años de muerto»); régimen militar como época completa jugable y también el plebiscito de 1988; escenarios de muestra: los siete; compartir por archivo y texto «con galería mía» (curada por el dueño en el devlog de itch.io); logros de escenario aparte; el jugador elige si parte en campaña o en el gobierno, y en una época histórica puede enfrentar al presidente real o jugar como un personaje real fallecido; **amplía el alcance congelado** para el editor («15 si»). Pidió avanzar sin pausa, con revisión propia y hasta 4 tareas en paralelo.

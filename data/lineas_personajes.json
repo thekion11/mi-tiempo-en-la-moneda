@@ -10,7 +10,11 @@
     "Seguimos con lo nuestro. La semana viene tranquila, pero no me confío.",
     "Tengo un par de ideas para mi cartera. Se las presento cuando tenga un rato.",
     "Todo en orden por mi lado. Eso sí, la calle está atenta a lo que haga el gobierno.",
-    "Revisé los números de la semana. Ni para celebrar ni para preocuparse."
+    "Revisé los números de la semana. Ni para celebrar ni para preocuparse.",
+    "Buenos días. Le dejo el resumen de mi cartera; nada que no podamos manejar.",
+    "Pasé a saludar. Mi equipo sigue con lo planificado.",
+    "Semana normal en mi área. Le aviso si algo cambia.",
+    "Tengo la agenda al día. Si quiere revisar algo, estoy disponible."
    ],
    "contento": [
     "¡Qué buena semana! Se nota que el equipo está tirando para el mismo lado.",
@@ -20,7 +24,11 @@
     "Hoy hasta el café de La Moneda me supo mejor. Vamos bien.",
     "Mi equipo anda motivado, y eso en este trabajo vale oro.",
     "Si seguimos así, este gobierno va a dejar huella. Cuente conmigo.",
-    "Qué gusto saludarle. Traigo buenas noticias y más ganas que nunca."
+    "Qué gusto saludarle. Traigo buenas noticias y más ganas que nunca.",
+    "Le traigo puras buenas noticias, para variar.",
+    "Mi equipo me pidió que le diera las gracias. Se nota el respaldo.",
+    "Hace tiempo no veía a mi cartera tan entusiasmada. Vamos bien.",
+    "Qué distinto se trabaja cuando hay confianza. Cuente conmigo."
    ],
    "molesto": [
     "Le hablo con franqueza: en este gabinete no se escucha a nadie.",
@@ -30,7 +38,11 @@
     "No quiero insistir de más, pero mis advertencias siguen sin respuesta.",
     "Se lo digo con respeto: mi paciencia tiene un límite.",
     "Mi equipo pregunta para qué trabajamos si al final se decide en otra parte.",
-    "Si me necesita, aquí estoy. Pero no espere que aplauda."
+    "Si me necesita, aquí estoy. Pero no espere que aplauda.",
+    "Vengo a cumplir, pero no a fingir que todo está bien.",
+    "Le pido una cosa: que la próxima decisión de mi área pase por mí.",
+    "Mi equipo se siente pasado a llevar. Y yo también.",
+    "Seré breve, porque igual no me van a escuchar."
    ],
    "preocupado": [
     "Me preocupa cómo viene la semana; hay señales que no me gustan.",
@@ -40,7 +52,11 @@
     "Me cuesta dormir con lo que está pasando. Necesitamos un plan.",
     "Ojo con lo que viene, que no está el horno para bollos.",
     "Mi equipo anda con los nervios de punta. Cualquier error ahora se paga caro.",
-    "Le pido que mire esto con atención: si se nos escapa, después no hay vuelta."
+    "Le pido que mire esto con atención: si se nos escapa, después no hay vuelta.",
+    "Antes de empezar, quiero dejar una alerta sobre la mesa.",
+    "Hay ruido en mi sector. Todavía no es incendio, pero huele a humo.",
+    "Le pido que no perdamos de vista lo que pasa en regiones.",
+    "Los indicadores de mi área bajaron. Quiero que lo sepa por mí."
    ]
   },
   "delegacion_bien": {
@@ -52,7 +68,11 @@
     "Tarea cumplida con «{carta}». ¿Qué sigue?",
     "Todo en orden con «{carta}». Mi equipo lo hizo bien.",
     "«{carta}» está hecha. Seguimos con lo demás.",
-    "Sin sorpresas: «{carta}» ya corre."
+    "Sin sorpresas: «{carta}» ya corre.",
+    "«{carta}» quedó resuelta dentro del plazo.",
+    "Le confirmo: «{carta}» ya está operando.",
+    "«{carta}» lista. Mañana le mando los detalles.",
+    "Con «{carta}» cumplimos lo que prometimos."
    ],
    "contento": [
     "¡Salió impecable! «{carta}» ya está funcionando.",
@@ -62,7 +82,11 @@
     "Misión cumplida con «{carta}». Cuando quiera, me pasa otra.",
     "«{carta}» salió mejor de lo esperado. Vamos con todo.",
     "Le cuento con orgullo: «{carta}» ya está en la calle.",
-    "Así da gusto: «{carta}» lista y con aplausos."
+    "Así da gusto: «{carta}» lista y con aplausos.",
+    "¡«{carta}» salió de primera! Mi equipo está celebrando.",
+    "Le dije que podía confiar en mí: «{carta}» ya es un hecho.",
+    "«{carta}» quedó mejor de lo que planeamos. Qué orgullo.",
+    "Otra tarea cumplida: «{carta}». Así da gusto trabajar."
    ],
    "molesto": [
     "Hice «{carta}», como me pidió. Ojalá esta vez se note.",
@@ -72,7 +96,11 @@
     "Ahí tiene «{carta}». Espero que ahora sí me escuche.",
     "Hecho lo de «{carta}». Profesionalismo ante todo, aunque no esté de acuerdo.",
     "«{carta}» quedó andando. Mi equipo trabajó el doble con lo poco que nos dieron.",
-    "Salió «{carta}». Lo hice por el país, no por esta forma de trabajar."
+    "Salió «{carta}». Lo hice por el país, no por esta forma de trabajar.",
+    "«{carta}» está hecha. No me pregunte cómo, con lo que nos dieron.",
+    "Cumplí con «{carta}». Ahora espero que se me tome en cuenta.",
+    "Ahí quedó «{carta}». Sin aplausos, pero quedó.",
+    "«{carta}» funcionando, aunque nadie me preguntó si era el momento."
    ],
    "preocupado": [
     "«{carta}» salió, pero quedaron cabos sueltos que quiero revisar.",
@@ -82,7 +110,11 @@
     "Cumplimos con «{carta}». Ahora toca cuidar que no se desarme.",
     "«{carta}» quedó lista a tiempo. Con la tormenta que hay, eso ya es mucho.",
     "Salió «{carta}», pero la inquietud no se me quita.",
-    "«{carta}» funcionando. Igual le pido un ojo encima las próximas semanas."
+    "«{carta}» funcionando. Igual le pido un ojo encima las próximas semanas.",
+    "«{carta}» salió, pero hay que vigilar cómo la recibe la gente.",
+    "Listo «{carta}». Le pido paciencia: los resultados tardan.",
+    "«{carta}» quedó en marcha, con más riesgos de los que me gustaría.",
+    "Cumplimos con «{carta}», aunque el clima no ayuda nada."
    ]
   },
   "delegacion_mal": {
@@ -94,7 +126,11 @@
     "Tuvimos problemas con «{carta}». Mi equipo ya está corrigiendo.",
     "Con «{carta}» nos fue mal. No hay excusas.",
     "«{carta}» rindió menos de lo previsto. Aprendemos y seguimos.",
-    "Me enredé con «{carta}». Fue un error de mi equipo y mío."
+    "Me enredé con «{carta}». Fue un error de mi equipo y mío.",
+    "«{carta}» no salió como debía. Ya estoy corrigiendo.",
+    "Le debo un mal resultado con «{carta}». Lo asumo.",
+    "«{carta}» tuvo problemas en la ejecución. Le explico qué pasó.",
+    "No logramos lo esperado con «{carta}». Revisaremos el proceso."
    ],
    "contento": [
     "Esta vez «{carta}» no salió, pero no voy a bajar los brazos.",
@@ -104,7 +140,11 @@
     "«{carta}» no resultó, pero ya tengo un plan para enmendarlo.",
     "Mala suerte con «{carta}». Mañana volvemos con más fuerza.",
     "«{carta}» quedó coja. Lo asumo y lo arreglo, cuente con eso.",
-    "No todo sale: «{carta}» fue una lección. La próxima será distinta."
+    "No todo sale: «{carta}» fue una lección. La próxima será distinta.",
+    "Se nos complicó «{carta}», pero el equipo ya está en la revancha.",
+    "«{carta}» falló, y lo siento. No va a volver a pasar.",
+    "Un traspié con «{carta}». Seguimos con el mismo ánimo.",
+    "Fallamos en «{carta}», pero aprendimos mucho. La próxima sale."
    ],
    "molesto": [
     "«{carta}» no salió. Y con lo poco que me escuchan, no me sorprende.",
@@ -114,7 +154,11 @@
     "Lo de «{carta}» salió mal. Pero no me cargue a mí toda la cuenta.",
     "«{carta}» se enredó. Quizás la próxima vez me consulte antes.",
     "Fallamos con «{carta}». Con estas condiciones de trabajo, era cosa de tiempo.",
-    "«{carta}» no prosperó. Me la encargó tarde y sin recursos."
+    "«{carta}» no prosperó. Me la encargó tarde y sin recursos.",
+    "«{carta}» salió mal, y no fue por mi equipo.",
+    "Se cayó «{carta}». Era evidente con el poco apoyo que tuvimos.",
+    "«{carta}» no resultó. La próxima vez, escúcheme antes.",
+    "Fracasó «{carta}». No voy a cargar solo con esto."
    ],
    "preocupado": [
     "«{carta}» salió mal y temo que esto escale. Hay que actuar rápido.",
@@ -124,7 +168,11 @@
     "Lo de «{carta}» se nos fue de las manos. Necesito su apoyo.",
     "«{carta}» quedó a medias y el ambiente está pesado. Cuidado con lo que viene.",
     "Fallé con «{carta}». Me preocupa más el daño que el error.",
-    "«{carta}» salió torcida. Expliquémosla antes de que la expliquen otros."
+    "«{carta}» salió torcida. Expliquémosla antes de que la expliquen otros.",
+    "«{carta}» salió mal y la oposición ya lo está usando.",
+    "Lo de «{carta}» puede crecer. Le pido que actuemos hoy.",
+    "«{carta}» se complicó y temo por lo que viene.",
+    "No resultó «{carta}». Hay que salir a explicar antes de que nos pase la cuenta."
    ]
   },
   "consulta": {
@@ -136,7 +184,11 @@
     "Hay una decisión que me supera. Prefiero que la tome usted.",
     "Le dejo esta carpeta. Si me da luz verde, partimos mañana.",
     "Me gustaría su opinión sobre una iniciativa que venimos preparando.",
-    "Tengo una idea madura y quiero su respaldo antes de presentarla."
+    "Tengo una idea madura y quiero su respaldo antes de presentarla.",
+    "Tengo una propuesta para mi cartera. Usted decide.",
+    "Le traigo un proyecto con números. ¿Lo revisamos?",
+    "Necesito su visto bueno para avanzar con esto.",
+    "Antes de comprometerme, quiero su opinión sobre esta iniciativa."
    ],
    "contento": [
     "Vengo con un proyecto que me entusiasma de verdad. ¿Lo vemos?",
@@ -146,7 +198,11 @@
     "Tengo un proyecto listo y con viento a favor. Aprovechemos.",
     "Sé que confía en mi trabajo. Esta propuesta lo va a confirmar.",
     "Hay una oportunidad que no quiero dejar pasar. ¿La conversamos?",
-    "Tengo energía para algo grande. Le presento el proyecto."
+    "Tengo energía para algo grande. Le presento el proyecto.",
+    "Tengo algo bueno entre manos. ¿Me da cinco minutos?",
+    "Mi equipo preparó una propuesta que puede ser un golazo.",
+    "Viene el momento justo para este proyecto. ¿Lo aprovechamos?",
+    "Le traigo una idea que me tiene entusiasmado. Véala."
    ],
    "molesto": [
     "Le traigo otra propuesta. Ojalá esta vez no termine en un cajón.",
@@ -156,7 +212,11 @@
     "Le pido algo simple: que lo lea antes de decir que no.",
     "Mi equipo ya no sabe qué contestar cuando preguntan por nuestros proyectos.",
     "Si no me apoya en esto, dígamelo de frente.",
-    "Una vez más, le pido su decisión. Y espero que sea pronto."
+    "Una vez más, le pido su decisión. Y espero que sea pronto.",
+    "Otra vez le traigo esta propuesta. Espero que ahora la lea.",
+    "Le consulto por cortesía, porque igual se decide en otra parte.",
+    "Necesito un sí o un no. Mi equipo está cansado de esperar.",
+    "Esta propuesta lleva demasiado tiempo en espera. Decida."
    ],
    "preocupado": [
     "Necesito su decisión ya: si esperamos, este problema crece.",
@@ -166,7 +226,11 @@
     "No es el mejor momento, lo sé, pero esto no aguanta otra semana.",
     "Si no actuamos ahora, después va a ser mucho más caro.",
     "Le pido que me ayude a resolver esto antes de que se nos escape.",
-    "Tengo una alerta y una propuesta. Usted decide cuál escuchamos primero."
+    "Tengo una alerta y una propuesta. Usted decide cuál escuchamos primero.",
+    "Tengo un tema delicado y necesito su decisión pronto.",
+    "Si no resolvemos esto esta semana, se nos complica todo.",
+    "Le traigo una propuesta para evitar un problema mayor.",
+    "Hay una alerta en mi área y una forma de atajarla. ¿La vemos?"
    ]
   },
   "crisis": {
@@ -178,7 +242,11 @@
     "Cada semana de crisis nos cuesta. Busquemos una salida concreta.",
     "Esto no se arregla con discursos. Necesitamos resultados rápidos.",
     "Hay que salir de esta. Tengo un par de ideas si las quiere oír.",
-    "En crisis, el orden es lo primero. Mi cartera no va a fallar."
+    "En crisis, el orden es lo primero. Mi cartera no va a fallar.",
+    "Con la crisis encima, mi cartera va a funcionar al mínimo indispensable.",
+    "Hay que cerrar filas y comunicar una sola voz.",
+    "Mi equipo está listo para lo que haga falta en esta crisis.",
+    "Propongo un plan corto y claro para salir de esta."
    ],
    "contento": [
     "Aunque estemos en crisis, confío en que salimos. Ya lo hemos hecho antes.",
@@ -188,7 +256,11 @@
     "Calma: tengo un plan y ganas de sobra.",
     "De las crisis también se sale con más fuerza. Pongámonos a trabajar.",
     "Mi equipo está firme. Usted dígame dónde empujar.",
-    "Esto se pone difícil, pero tengo fe en lo que estamos haciendo."
+    "Esto se pone difícil, pero tengo fe en lo que estamos haciendo.",
+    "Esta crisis la vamos a pasar. Ya verá.",
+    "En las malas se conoce a los equipos, y este es bueno.",
+    "Mantengamos la calma: tenemos con qué responder.",
+    "Estoy con usted. Salgamos juntos de esta."
    ],
    "molesto": [
     "Esta crisis se veía venir. Lo advertí más de una vez.",
@@ -198,7 +270,11 @@
     "Le ayudo a salir de esta, pero después conversamos en serio.",
     "Si hubiéramos hecho caso a tiempo, no estaríamos así.",
     "Sigo en mi puesto, pero la paciencia del equipo se está acabando.",
-    "Ojalá esta crisis sirva para que se escuche más al gabinete."
+    "Ojalá esta crisis sirva para que se escuche más al gabinete.",
+    "Esta crisis tiene causas que avisé hace semanas.",
+    "Ayudo, pero quiero que conste que lo advertí.",
+    "Ahora sí me piden opinión. Ojalá no sea tarde.",
+    "No es momento de reproches, pero después tenemos que hablar."
    ],
    "preocupado": [
     "La crisis se está profundizando. Esto me tiene con el alma en un hilo.",
@@ -208,7 +284,11 @@
     "Si esto sigue, vamos a perder lo poco que hemos ganado.",
     "Le pido una reunión de urgencia con el comité político.",
     "Me preocupa que la crisis se coma todo lo que hemos construido.",
-    "Estamos al borde. Un paso en falso y no hay vuelta atrás."
+    "Estamos al borde. Un paso en falso y no hay vuelta atrás.",
+    "La crisis no da tregua y la gente lo siente.",
+    "Me preocupa que perdamos el control de la agenda.",
+    "Cada día que pasa sin salida nos cuesta más.",
+    "Necesitamos un gesto fuerte, y pronto."
    ]
   },
   "sin_caja": {
@@ -220,7 +300,11 @@
     "Propongo revisar gastos antes de comprometer más recursos.",
     "Hacienda tiene razón esta vez: sin caja, hay que frenar.",
     "Con el fisco así, cada peso cuenta. Prioricemos.",
-    "No es el momento de grandes anuncios. Ajustémonos."
+    "No es el momento de grandes anuncios. Ajustémonos.",
+    "Con la caja así, propongo congelar lo que no sea urgente.",
+    "Hacienda pide prudencia y tiene razón. Mi área se ajusta.",
+    "Sin recursos, prioricemos lo que la gente ve primero.",
+    "La caja manda. Postergo mis proyectos hasta que se recupere."
    ],
    "contento": [
     "La caja está baja, pero con creatividad se pueden hacer cosas sin gastar.",
@@ -230,7 +314,11 @@
     "La caja vacía no nos va a detener. Trabajemos con lo que hay.",
     "Me gusta el desafío: hacer más con menos.",
     "Ajustemos el cinturón con buena cara. Esto pasa.",
-    "Hay formas de avanzar sin gastar. Le propongo un par."
+    "Hay formas de avanzar sin gastar. Le propongo un par.",
+    "Con poca plata también se gobierna. Tengo un par de ideas.",
+    "Buena gestión no siempre es más gasto. Déjeme mostrárselo.",
+    "La caja se va a recuperar. Mientras, trabajemos con lo que hay.",
+    "Me gustan los desafíos: hagamos más con menos."
    ],
    "molesto": [
     "Nos quedamos sin caja y ahora todos miran a mi área para recortar.",
@@ -240,7 +328,11 @@
     "Se gastó a manos llenas y ahora nos piden milagros.",
     "Si hubieran escuchado a tiempo, la caja no estaría así.",
     "No voy a cargar con los errores de otros en las cuentas.",
-    "La caja vacía tiene nombre y apellido. No es el mío."
+    "La caja vacía tiene nombre y apellido. No es el mío.",
+    "La caja está vacía y ahora todos ajustan menos los que gastaron.",
+    "Advertí del gasto, y aquí estamos.",
+    "No me pidan recortar más sin revisar a los demás.",
+    "Sin caja y sin explicaciones. Así es difícil trabajar."
    ],
    "preocupado": [
     "La caja está bajo la zona crítica. Cada semana así nos cuesta aprobación.",
@@ -250,7 +342,11 @@
     "Si llega una crisis con la caja así, no vamos a tener cómo responder.",
     "Le pido que revisemos impuestos, subsidios y empresas. Algo hay que mover.",
     "La caja no aguanta más gasto. Frenemos antes de chocar.",
-    "Hago números toda la noche y no cuadran."
+    "Hago números toda la noche y no cuadran.",
+    "Si sigue bajando la caja, no vamos a poder pagar lo comprometido.",
+    "Con la caja en este nivel, cualquier imprevisto nos derriba.",
+    "La deuda sube y los mercados empiezan a notarlo.",
+    "Necesitamos un plan fiscal antes de que nos lo exijan."
    ]
   },
   "ley_aprobada": {
@@ -262,7 +358,11 @@
     "Tenemos ley: «{ley}». Mi equipo ya trabaja en el reglamento.",
     "Aprobada «{ley}». Un paso más en el programa.",
     "«{ley}» superó la votación. Toca contarla bien.",
-    "Se despachó «{ley}». Sigamos con la agenda."
+    "Se despachó «{ley}». Sigamos con la agenda.",
+    "«{ley}» ya es ley. Le preparo el plan de implementación.",
+    "Aprobada «{ley}». Ahora a cumplir los plazos.",
+    "Pasó «{ley}». Le aviso cuando esté el reglamento.",
+    "«{ley}» salió del Congreso sin cambios mayores."
    ],
    "contento": [
     "¡Se aprobó «{ley}»! Esto es lo que vinimos a hacer.",
@@ -272,7 +372,11 @@
     "«{ley}» aprobada. Hoy celebramos; mañana, a trabajar.",
     "Valió cada reunión: «{ley}» ya es una realidad.",
     "Con «{ley}» aprobada, mi área entra en otra etapa. Vamos con todo.",
-    "Qué alegría: «{ley}» salió del Congreso. La gente lo va a notar."
+    "Qué alegría: «{ley}» salió del Congreso. La gente lo va a notar.",
+    "¡«{ley}» es ley! Mi equipo no lo puede creer.",
+    "Qué día: «{ley}» aprobada. Gracias por empujarla.",
+    "«{ley}» pasó con buena votación. Esto se celebra.",
+    "Con «{ley}» le cumplimos a la gente. Estoy feliz."
    ],
    "molesto": [
     "Se aprobó «{ley}», pero no gracias a cómo se manejó el gabinete.",
@@ -282,7 +386,11 @@
     "«{ley}» aprobada. No crea que se me olvidan las trabas del camino.",
     "Salió «{ley}». Mi equipo hizo el trabajo pesado, para que conste.",
     "Se aprobó «{ley}», a pesar de todo.",
-    "«{ley}» es ley. Ahora espero un poco más de respaldo para lo que viene."
+    "«{ley}» es ley. Ahora espero un poco más de respaldo para lo que viene.",
+    "«{ley}» pasó, pero el camino fue innecesariamente difícil.",
+    "Se aprobó «{ley}». Ojalá se reconozca el trabajo de mi equipo.",
+    "«{ley}» es ley, aunque nos costó más de la cuenta.",
+    "Salió «{ley}». La próxima vez, coordinemos mejor."
    ],
    "preocupado": [
     "Se aprobó «{ley}», pero implementarla con estas condiciones me preocupa.",
@@ -292,7 +400,11 @@
     "«{ley}» salió, pero no puedo celebrar con lo que está pasando.",
     "Ya es ley «{ley}». Hay que cuidar que no se desarme en la implementación.",
     "«{ley}» aprobada. Ojalá alcance el tiempo para que dé frutos.",
-    "Pasó «{ley}». Mi preocupación ahora es cómo la financiamos."
+    "Pasó «{ley}». Mi preocupación ahora es cómo la financiamos.",
+    "«{ley}» se aprobó, pero aplicarla no va a ser fácil.",
+    "Tenemos «{ley}», pero falta la plata para implementarla bien.",
+    "Aprobada «{ley}». Ojo con los recursos en su contra.",
+    "Pasó «{ley}», pero la gente todavía no la conoce."
    ]
   },
   "ley_rechazada": {
@@ -304,7 +416,11 @@
     "«{ley}» no prosperó. Toca negociar mejor la próxima vez.",
     "Rechazada «{ley}». Podemos reingresarla con cambios.",
     "No salió «{ley}». Aprendamos de esta derrota.",
-    "Se cayó «{ley}». Hay que contar los votos antes de votar."
+    "Se cayó «{ley}». Hay que contar los votos antes de votar.",
+    "«{ley}» no consiguió los votos. Hay que reordenar la estrategia.",
+    "Se cayó «{ley}». Propongo revisar qué cambiar antes de reingresarla.",
+    "El Congreso dijo que no a «{ley}». Busquemos nuevos apoyos.",
+    "Perdimos «{ley}». Toca conversar con las bancadas."
    ],
    "contento": [
     "Se cayó «{ley}», pero el equipo está firme. La volvemos a presentar.",
@@ -314,7 +430,11 @@
     "Rechazaron «{ley}», pero la gente sabe quién la empujó.",
     "Calma: «{ley}» vuelve, y con más fuerza.",
     "No salió «{ley}», pero el debate nos dejó bien parados.",
-    "Se cayó «{ley}». Ya tengo en mente cómo destrabarla."
+    "Se cayó «{ley}». Ya tengo en mente cómo destrabarla.",
+    "Se cayó «{ley}», pero el equipo sigue de pie.",
+    "«{ley}» no pasó hoy. Pasará mañana.",
+    "Rechazaron «{ley}», pero ganamos el debate en la calle.",
+    "Una derrota con «{ley}» no borra lo que hemos avanzado."
    ],
    "molesto": [
     "Se cayó «{ley}». Le pedí más apoyo y no llegó.",
@@ -324,7 +444,11 @@
     "«{ley}» se cayó y me toca dar la cara sin respaldo.",
     "Si hubiéramos negociado a tiempo, «{ley}» habría pasado.",
     "Se perdió «{ley}». No me pida que finja que no me importa.",
-    "Rechazada «{ley}». Lo vi venir y lo dije."
+    "Rechazada «{ley}». Lo vi venir y lo dije.",
+    "Se cayó «{ley}» y era evitable.",
+    "«{ley}» perdió por falta de conducción. Lo dije.",
+    "Rechazada «{ley}». Mi equipo hizo su parte; otros no.",
+    "Otra derrota con «{ley}». Hay que cambiar la forma de negociar."
    ],
    "preocupado": [
     "Se cayó «{ley}». Me preocupa el mensaje que eso da.",
@@ -334,7 +458,11 @@
     "Se cayó «{ley}». Tenemos que reordenar la agenda antes de que sea tarde.",
     "El rechazo de «{ley}» me inquieta: perdimos votos que creíamos seguros.",
     "«{ley}» se perdió. ¿Qué le decimos ahora a la gente?",
-    "Rechazada «{ley}». Esto puede arrastrar otras leyes que vienen."
+    "Rechazada «{ley}». Esto puede arrastrar otras leyes que vienen.",
+    "Se cayó «{ley}» y eso debilita al gobierno.",
+    "Perder «{ley}» nos deja sin margen para lo que viene.",
+    "«{ley}» no pasó. Me preocupa cómo lo va a leer la prensa.",
+    "Rechazada «{ley}». Los votos que contábamos no aparecieron."
    ]
   }
  },

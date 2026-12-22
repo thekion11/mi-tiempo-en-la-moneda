@@ -17,7 +17,9 @@ static func linea_evento(evt: Dictionary) -> String:
 		var vd: Dictionary = v
 		var t := Idioma.t("Dura %s: las cartas de %s rinden más") % [Tema.cuantos(int(vd["semanas"]), "semana", "semanas"), BloqueoCarta.nombre_cat(String(vd.get("categoria", ""))).to_lower()]
 		if vd.has("opcion"):
-			t += Idioma.t(" si eliges la opción %d") % (int(vd["opcion"]) + 1)
+			var n_ops: int = (evt.get("opciones", []) as Array).size() if evt.get("opciones", null) is Array else 0
+			var en_pantalla := OverlaysDia.orden_opciones(String(evt.get("id", "")), n_ops).find(int(vd["opcion"]))  # E20: el número que se ve
+			t += Idioma.t(" si eliges la opción %d") % ((en_pantalla if en_pantalla >= 0 else int(vd["opcion"])) + 1)
 		partes.append(t)
 	var pz: Variant = evt.get("plazo", null)
 	if pz is Dictionary:

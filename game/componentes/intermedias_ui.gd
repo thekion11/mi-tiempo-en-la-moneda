@@ -33,12 +33,12 @@ static func recien_resuelta(motor: MotorTurno, turno_cerrado: int) -> Dictionary
 
 
 static func aviso(motor: MotorTurno) -> String:
-	## Texto de la píldora del día desde 8 semanas antes: «Elecciones regionales en 5 sem».
+	## Texto de la píldora del día desde `intermedias.avisar_semanas` semanas antes (8): «Elecciones regionales en 5 sem».
 	var p := proxima(motor)
 	if p.is_empty():
 		return ""
 	var n := int(p["semanas_restantes"])
-	if n < 0 or n > 8:
+	if n < 0 or n > int(motor.catalogo_leyes["intermedias"].get("avisar_semanas", 8)):  # revisión 22-dic (C8): el dato existía pero no se leía
 		return ""
 	return Idioma.t("Elecciones regionales esta semana") if n == 0 else Idioma.t("Elecciones regionales en %d sem") % n
 

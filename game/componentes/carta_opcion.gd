@@ -11,8 +11,9 @@ signal pressed
 const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "viviendas_anio": "Viviendas", "tension": "Tensión con el vecino"}
 
 
-static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcion:
-	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?}) en la posición `k` (desde 0).
+static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1) -> CartaOpcion:
+	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?}) con índice `k` en el dato (desde 0); `pos` es el lugar en que se
+	## muestra (el número «OPCIÓN n»), por defecto el mismo `k`.
 	var c := CartaOpcion.new()
 	c.name = "CartaOpcion%d" % k
 	c.custom_minimum_size = Vector2(0, 72)
@@ -41,7 +42,7 @@ static func crear(op: Dictionary, k: int, destacada: bool = false) -> CartaOpcio
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", 4)
-	var marcas: Array[String] = [Idioma.t("OPCIÓN %d") % (k + 1)]
+	var marcas: Array[String] = [Idioma.t("OPCIÓN %d") % ((k if pos < 0 else pos) + 1)]
 	if op.has("riesgo"):
 		marcas.append(Idioma.t("CON RIESGO"))
 	if op.has("diferido") or op.has("cadena"):
