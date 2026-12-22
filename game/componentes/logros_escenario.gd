@@ -57,14 +57,15 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 				return false
 			return not c.has("aprobacion_min") or aprob >= float(c["aprobacion_min"])
 		"epoca":
-			var id := String(esc.get("id", ""))
-			return id.begins_with(String(c.get("prefijo", ""))) and not Epoca.epoca_de(id.trim_prefix(String(c.get("prefijo", "")))).is_empty()  # un gobierno real del índice, no una copia ni un id inventado
+			return String(esc.get("id", "")).begins_with(String(c.get("prefijo", ""))) and EpocaModos.de_epoca(esc)  # un gobierno real del índice, no una copia ni un id inventado
 	return false
 
 
 static func _en_modo(esc: Dictionary, modo: String) -> bool:
-	## Modos de época (EscenarioModos): «jugar_como» si el escenario trae `jugador`; «enfrentar» si trae `rival`.
-	return not (EscenarioModos.jugador(esc) if modo == EpocaModos.JUGAR_COMO else EscenarioModos.rival(esc) if modo == EpocaModos.ENFRENTAR else {}).is_empty()
+	## Modos de época (EscenarioModos): «jugar_como» si el escenario trae `jugador`; «enfrentar» si trae `rival`. Solo en un escenario de
+	## las épocas (EpocaModos.de_epoca, como «Viaje en el tiempo»): uno de la comunidad con esos campos no da «Cambiaste la historia» ni
+	## «Mejor que el original».
+	return EpocaModos.de_epoca(esc) and not (EscenarioModos.jugador(esc) if modo == EpocaModos.JUGAR_COMO else EscenarioModos.rival(esc) if modo == EpocaModos.ENFRENTAR else {}).is_empty()
 
 
 static func _de_leyes(leyes: Dictionary, ruta: Variant) -> float:

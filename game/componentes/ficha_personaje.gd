@@ -21,7 +21,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var v := FilasUI.col(8)
 	mc.add_child(v)
 	v.add_child(Tema.etiqueta("Tu personaje", 22, Tema.TEXTO, true))
-	v.add_child(FilasUI.nota("Personaje histórico: lo que hagas es ficción. Cifras ilustrativas." if EscenarioModos.nombre_jugador(motor.estado.partido) != "" else "Personaje ficticio. Cifras ilustrativas."))  # §FD, «Jugar como»
+	v.add_child(FilasUI.nota(nota(motor.estado.partido)))
 	var col := FilasUI.col(8)
 	v.add_child(FilasUI.scroll(col))
 	_contenido(col, motor, avisar, func() -> void:
@@ -32,6 +32,16 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	b.pressed.connect(cerrar)
 	v.add_child(b)
 	return raiz
+
+
+static func nota(partido: Dictionary) -> String:
+	## §FD, «Jugar como»: «Personaje histórico» solo con el nombre del gobernante en un escenario de las épocas (EpocaModos.de_epoca); con un
+	## nombre de un escenario de la comunidad (puede ser inventado), una nota neutra; sin nombre de escenario, el personaje es ficticio.
+	if EscenarioModos.nombre_jugador(partido) == "":
+		return "Personaje ficticio. Cifras ilustrativas."
+	if EpocaModos.de_epoca(partido.get("escenario")):
+		return "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
+	return "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
 
 
 static func _linea(col: VBoxContainer, titulo: String, texto: String) -> void:

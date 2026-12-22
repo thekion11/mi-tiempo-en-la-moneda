@@ -64,7 +64,12 @@ static func lista(errs: Array) -> Array[String]:
 	return out
 
 
-static func _traducir(msg: String, plantillas: Array[String]) -> String:
+static func traducir(msg: String, plantillas: Array[String], piezas: Array[String]) -> String:
+	## El mismo mecanismo con otra lista de plantillas y piezas (TextosEpoca: lo que vino después en la historia real).
+	return _traducir(msg, plantillas, piezas)
+
+
+static func _traducir(msg: String, plantillas: Array[String], piezas: Array[String] = PIEZAS) -> String:
 	if Idioma.actual == "es":
 		return msg
 	var exacto := Idioma.t(msg)
@@ -81,14 +86,14 @@ static func _traducir(msg: String, plantillas: Array[String]) -> String:
 			if String(c[2][i]) == "d":
 				args.append(int(v))
 			else:
-				args.append(_traducir(v, PIEZAS) if bool(c[3][i]) else v)
+				args.append(_traducir(v, piezas, piezas) if bool(c[3][i]) else v)
 		return destino % args
 	return msg
 
 
 static func _lista(plantillas: Array[String]) -> Array:
 	## Plantillas compiladas, de la de más texto fijo a la de menos (la más precisa calza primero; a igual largo, por la plantilla, para que el orden no dependa del ordenamiento).
-	var clave := "piezas" if plantillas == PIEZAS else "plantillas"
+	var clave := plantillas.hash()  # una entrada por lista (las de aquí y las de TextosEpoca)
 	if _compiladas.has(clave):
 		return _compiladas[clave]
 	var marca := RegEx.create_from_string("%[sd]")

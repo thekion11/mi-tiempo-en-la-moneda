@@ -18,7 +18,7 @@ static func resultado(motor: MotorTurno) -> String:
 	var rv := EscenarioModos.rival(esc)
 	var gano := e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "eleccion_presidencial" and bool(a["detalle"].get("electo", false)))
 	if not rv.is_empty():
-		partes.append((Idioma.t("Le ganaste la elección a %s.") if gano else Idioma.t("%s ganó la elección, como en la historia real.")) % Idioma.t(String(rv.get("nombre", ""))))
+		partes.append((Idioma.t("Le ganaste la elección a %s.") if gano else Idioma.t("Perdiste la elección frente a %s, como en la historia real.")) % TextosEpoca.nombre(Escenario._s(rv.get("nombre"))))  # el rival va dentro de la frase: un nombre o «la candidatura que ganó la elección real»
 	match e.etapa:
 		"fin_mandato":
 			partes.append(Idioma.t("Terminaste el mandato con %s %% de aprobación.") % Tema.dec(float(r.get("aprobacion", e.ind("aprobacion")))))
@@ -37,7 +37,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var v := FilasUI.col(6)
 	v.name = "CambiarLaHistoria"
 	v.add_child(FilasUI.titulo("Cambiar la historia"))
-	for par in [["Tu partida", resultado(motor)], ["La historia real", hist]]:
+	for par in [["Tu partida", resultado(motor)], ["La historia real", TextosEpoca.historia(hist)]]:
 		var c := FilasUI.col(2)
 		c.add_child(Tema.etiqueta(String(par[0]), 11, Tema.ORO, false, 600))
 		var t := Tema.etiqueta(String(par[1]), 12, Tema.TEXTO)

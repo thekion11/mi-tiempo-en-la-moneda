@@ -12,6 +12,7 @@ const IND := {"aprobacion": "aprobación", "capital": "capital", "cohesion": "co
 
 var leyes: Dictionary = {}
 var pj: Dictionary = {}
+var nombre_fijo := ""  # §FD, «Jugar como» un gobernante con nombre: la interfaz te muestra con el suyo (EscenarioModos), no se pide otro
 var _botones: Dictionary = {}  # grupo -> {id: Button}
 var _nombre: LineEdit
 var _propuesta: Label
@@ -19,9 +20,11 @@ var _continuar: Button
 var _aviso: Label
 
 
-static func crear(p_leyes: Dictionary) -> PasoPersonaje:
+static func crear(p_leyes: Dictionary, p_nombre_fijo := "") -> PasoPersonaje:
+	## `p_nombre_fijo`: el nombre del gobernante de «Jugar como» (EscenarioModos.nombre_en); con él, el paso lo muestra en vez del campo.
 	var p := PasoPersonaje.new()
 	p.leyes = p_leyes
+	p.nombre_fijo = p_nombre_fijo
 	var cfg: Dictionary = p_leyes["personaje"]
 	var hab := String(p_leyes["habilidades"]["defecto"])
 	p.pj = {"nombre": "", "etapas": MotorPersonaje.trayectoria_de(hab, cfg), "rasgos": (cfg["rasgos"].keys() as Array).slice(0, int(cfg["rasgos_min"])),
@@ -51,9 +54,16 @@ func _construir() -> void:
 	var col := FilasUI.col(8)
 	add_child(FilasUI.scroll(col))
 	col.add_child(Tema.etiqueta("Tu nombre", 12, Tema.TEXTO_SUAVE))
-	_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
-	_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
-	col.add_child(_nombre)
+	if nombre_fijo != "":  # «Jugar como»: el nombre del gobernante (el campo se ignoraría), largo como sea (no se corta a largo_nombre_max)
+		var nf := Tema.etiqueta(nombre_fijo, 15, Tema.ORO, true)
+		nf.name = "NombreFijo"
+		nf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(nf)
+		col.add_child(FilasUI.nota("Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."))
+	else:
+		_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
+		_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
+		col.add_child(_nombre)
 	for et in ETAPAS:
 		var ops := {}
 		for id in _cfg()["etapas"][et[0]]:
@@ -160,5 +170,5 @@ func _listo() -> void:
 	if not bool(MotorPersonaje.validar(pj, _cfg())["ok"]):
 		return
 	var out := pj.duplicate(true)
-	out["nombre"] = _nombre.text.strip_edges()
+	out["nombre"] = "" if _nombre == null else _nombre.text.strip_edges()  # con nombre fijo, vacío: manda el del escenario (Animo.nombre_jugador)
 	listo.emit(out)

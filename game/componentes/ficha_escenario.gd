@@ -28,9 +28,9 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 	var agregar: Array = ps.get("agregar", [])
 	var autor := str(esc.get("autor", ""))
 	var l: Array[String] = ["## " + str(esc["titulo"]), _t("Autor: %s") % (autor if autor != "" else _t("sin firma"))]
-	var desc := str(esc.get("descripcion", "")).strip_edges()
-	if desc != "":
-		l.append(desc)
+	var desc := str(esc.get("descripcion", ""))
+	if not Escenario.en_blanco(desc):  # la misma regla de blancos que tools/ficha_escenario.py
+		l.append(desc.strip_edges())
 	l.append("")
 	var tipo := "sin indicar"
 	if str(esc.get("id", "")).begins_with(PREFIJO_EPOCA):
@@ -87,13 +87,14 @@ static func _modos(esc: Dictionary, orig: Dictionary, cambiar: Dictionary, agreg
 	var out: Array[String] = []
 	var j := EscenarioModos.jugador(esc)
 	if not j.is_empty():
-		var nom := str(j.get("nombre", ""))
+		var nom := EscenarioModos.nombre_en(esc)
 		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("el gobernante de la época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
 	var rv := EscenarioModos.rival(esc)
 	if not rv.is_empty():
-		out.append(_t("- Rival: %s (%s)") % [str(rv["nombre"]), _partido(str(rv["partido"]), orig, cambiar, agregar)] if rv.has("partido") else _t("- Rival: %s") % str(rv["nombre"]))
+		var rn := TextosEpoca.nombre(str(rv["nombre"]))  # el rival genérico se traduce; un nombre queda igual
+		out.append(_t("- Rival: %s (%s)") % [rn, _partido(str(rv["partido"]), orig, cambiar, agregar)] if rv.has("partido") else _t("- Rival: %s") % rn)
 	if EscenarioModos.historia(esc) != "":
-		out.append(_t("- Historia real después: %s") % EscenarioModos.historia(esc))
+		out.append(_t("- Historia real después: %s") % TextosEpoca.historia(EscenarioModos.historia(esc)))
 	return out
 
 
