@@ -874,7 +874,7 @@
 - `reales_para_mazo(ya: Variant = null) -> Array[String]` — Una carta por proyecto público real: en cada mazo circula un subconjunto sorteado con la semilla (leyes.json › mano.reales_en_mazo).
 - `es_unica(carta: Dictionary) -> bool` — true si la carta solo puede ejecutarse una vez en el gobierno.
 - `vista_carta(idx: int, ministro_id: String = "") -> Dictionary` — Datos de una carta de la mano para la interfaz: costo, corrector de realismo y si alcanzan los movimientos.
-- `jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary` — `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
+- `jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary` — `delegada`: la carta la ejecuta un ministro del gabinete por delegacion.costo_mov movimientos (menos que jugarla), pero puede salir mal (DISENO_V2 §5).
 - `static costo_capital(carta: Dictionary) -> float` — Capital político que la carta resta al jugarla (suma de sus efectos inmediatos negativos de capital); 0 si no resta.
 - `aprobar_propuesta(prop_id: String, variante_id: String, region_id: String = "", custom: Dictionary = {}, nombres: Dictionary = {}) -> Dictionary` — Aprueba una propuesta del Comité con una variante (A/B/C) o una personalizada y arranca su obra; registra la entrada.
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo (sim/lineas_jugador.gd).
@@ -1142,7 +1142,9 @@
 
 - `desbloqueados() -> Dictionary` — {id: semana absoluta en que se desbloqueó}.
 - `catalogo() -> Array` — Lista de logros con su estado: [{id, nombre, texto, logrado, semana}].
-- `bono_semanal() -> float` — Aprobación que suman los logros cada semana (0 en una partida con trucos).
+- `unico() -> bool` — R1-equilibrio (22-dic-2026): con modo «unico» cada logro suma su bono una sola vez, al desbloquearse, en vez de cada semana.
+- `bono_de(id: String) -> float` — Bono de aprobación de un logro: el de las promesas o el común.
+- `bono_semanal() -> float` — Aprobación que suman los logros cada semana (0 en una partida con trucos y en modo «unico», donde suman una sola vez).
 - `revisar() -> Array[String]` — Desbloquea los logros cuyas condiciones se cumplen ahora. Devuelve los ids nuevos.
 - `amanecer() -> void` — Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
 
@@ -1191,6 +1193,7 @@
 - `bono_aprobacion() -> int` — DISENO_V2 §11: movimientos extra por cada umbral de aprobación superado (tramos en leyes.json › bono_movimientos).
 - `fijar_movimientos() -> void` — Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 - `ahorro_movimientos() -> Dictionary` — Salida para la UI (solo lectura): {disponibles, ingreso, tope, tope_efectivo, se_guardan, se_pierden}. `ingreso` = base + bono + asesores de esta semana;
+- `costo_capital() -> float` — Capital político que cuesta cada movimiento interno (leyes.json › movimientos_internos.costo_capital; R1-equilibrio, 22-dic-2026).
 - `metas_disponibles() -> Array[Dictionary]` — Metas que el jugador puede intentar ahora (sector con ministro, requisito previo cumplido, sin cumplir).
 - `buscar_meta(meta_id: String) -> Dictionary` — Movimiento interno: cumple una meta (aplica sus efectos y desbloquea cartas); devuelve {ok, razon}.
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
@@ -1303,6 +1306,7 @@
 - `muro() -> Array[Dictionary]` — Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida}]. Las mismas para la misma semilla, semana y
 - `usadas_semana() -> int` — Interacciones hechas en la semana en curso.
 - `restantes() -> int` — Interacciones que quedan esta semana.
+- `costo_mov() -> int` — Movimientos que cuesta cada interacción (leyes.json › redes.costo_mov; R1-equilibrio, 22-dic-2026: antes era gratis y siempre convenía).
 - `verificar(idx: int, accion_id: String) -> Dictionary` — ¿Se puede hacer esta interacción ahora? `idx` = publicación del muro a la que respondes, o −1 para publicar algo tuyo. {ok} o {ok:false, razon}.
 - `interactuar(idx: int, accion_id: String) -> Dictionary` — Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
 
@@ -1398,7 +1402,7 @@
 - `robar_mano(n: int = 5) -> void: mazo.robar(n)` — Atajo de MotorMazo.robar.
 - `carta_disponible(carta: Dictionary) -> bool` — true si el gabinete y las condiciones permiten que la carta circule.
 - `elegir_gabinete(ids: Array) -> Dictionary` — Nombra el gabinete (solo en campaña o en la primera semana de gobierno).
-- `delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary` — Juega una carta delegándola en un ministro (sin gastar movimientos, con riesgo de fallo).
+- `delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary` — Juega una carta delegándola en un ministro (por delegacion.costo_mov movimientos, con riesgo de fallo).
 - `prob_fallo_delegacion(idx: int, ministro_id: String) -> float` — Probabilidad de fallo de delegar la carta de la mano en ese ministro.
 - `buscar_meta(meta_id: String) -> Dictionary` — Atajo de MotorMovimientos.buscar_meta.
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Atajo de MotorMovimientos.ajustar_sector.

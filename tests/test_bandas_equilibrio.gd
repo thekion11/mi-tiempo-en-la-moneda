@@ -1,0 +1,46 @@
+extends SceneTree
+## Bandas de diseño del equilibrio (R1-equilibrio, 22-dic-2026), con tolerancia porque n es chico y otras ramas cambian el ritmo de eventos:
+## en normal gobernar puede fallar (el jugador casual cae a veces en crisis: meta 10-20 %), en fácil el azar gana casi siempre pero no siempre
+## (meta 70-90 %) y hacer todo cada semana no domina (el bot completo supera al codicioso por a lo más unos 8 puntos de aprobación).
+## La banda del Congreso vive en tests/test_congreso_banda.gd y la escalera de dificultad en tests/test_balance.gd.
+
+var _fallos := 0
+
+
+func _check(cond: bool, msg: String) -> void:
+	if not cond:
+		_fallos += 1
+		print("FALLO DE BANDA: ", msg)
+
+
+func _medir(datos: Dictionary, politica: String, n: int, dificultad: String) -> Dictionary:
+	var electos := 0
+	var crisis := 0
+	var ap := 0.0
+	for i in range(n):
+		var m := Bots.partida_completa(datos, 5000 + i, politica, dificultad)
+		var e := m.estado
+		if e.etapa != "derrota_electoral":
+			electos += 1
+			ap += e.ind("aprobacion")
+			crisis += 1 if e.etapa == "crisis" else 0
+		m.cerrar()
+	return {"electos": float(electos) / n, "crisis": float(crisis) / maxf(1.0, float(electos)), "aprobacion": ap / maxf(1.0, float(electos))}
+
+
+func _init() -> void:
+	var t0 := Time.get_ticks_msec()
+	var datos := Datos.cargar_todo()
+	var hum := _medir(datos, "humano", 30, "normal")
+	var azar_f := _medir(datos, "azar", 30, "facil")
+	var cod := _medir(datos, "codicioso", 20, "normal")
+	var comp := _medir(datos, "completo", 20, "normal")
+	print("humano normal=%s\nazar fácil=%s\ncodicioso normal=%s\ncompleto normal=%s" % [hum, azar_f, cod, comp])
+	_check(hum["crisis"] >= 0.03 and hum["crisis"] <= 0.35, "normal: el jugador casual cae a veces en crisis (meta 10-20 %%; %.2f)" % hum["crisis"])
+	_check(azar_f["electos"] >= 0.60 and azar_f["electos"] <= 0.97, "fácil: el azar gana casi siempre, no siempre (meta 70-90 %%; %.2f)" % azar_f["electos"])
+	_check(comp["aprobacion"] - cod["aprobacion"] <= 14.0, "hacer todo cada semana no domina (meta: a lo más ~8 puntos; %.1f)" % (comp["aprobacion"] - cod["aprobacion"]))
+	_check(comp["aprobacion"] >= cod["aprobacion"] - 5.0, "usar las mecánicas no debe restar (%.1f)" % (comp["aprobacion"] - cod["aprobacion"]))
+	print("tiempo: %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	if _fallos == 0:
+		print("BANDAS DE EQUILIBRIO OK")
+	quit(0 if _fallos == 0 else 1)

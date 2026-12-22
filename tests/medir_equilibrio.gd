@@ -102,7 +102,7 @@ func _init() -> void:
 		ap.sort()
 		fis.sort()
 		pts.sort()
-		var med := func(L: Array) -> float: return float(L[L.size() / 2]) if not L.is_empty() else -1.0
+		var med := func(lista: Array) -> float: return float(lista[lista.size() / 2]) if not lista.is_empty() else -1.0
 		var tasa := func(k: String) -> String:
 			var v := int(acc.get("v_" + k, 0))
 			return "%.0f%% (%d)" % [100.0 * int(acc.get("ok_" + k, 0)) / maxf(1.0, float(v)), v]

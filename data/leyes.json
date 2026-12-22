@@ -132,7 +132,7 @@
   "congreso": {
     "plazo_un_cierre_dias": 7,
     "nota_plazo_un_cierre": "§ED (8-dic-2026, dueño: «2 en un cierre»): un proyecto de la mano cuyo plazo de tramitación es de a lo más estos días (el decreto supremo, 7) se resuelve en el cierre de la misma semana en que se presenta, no en dos cierres.",
-    "apoyo_base": 0.10,
+    "apoyo_base": 0.09,
     "peso_capital": 0.0012,
     "peso_cohesion": 0.0008,
     "nota_apoyo": "Revisión a fondo 22-dic-2026 (B2): el Congreso aprobaba el 95 % de todo con cualquier forma de jugar (antes 0,25 + 0,004 × capital + 0,003 × cohesión). Ahora la base es menor y el capital político pesa más que la cohesión del partido propio, que poco mueve a la oposición. Cifras ILUSTRATIVAS. R1-equilibrio (22-dic-2026): seguía aprobando el 94 % porque la bancada propia sale grande de la elección y el apoyo del resto rondaba 0,6. Ahora el resto apoya poco (0,08 + 0,0012 × capital + 0,0008 × cohesión, más la luna de miel), el ruido sube de 2 a 3 votos y un rechazo cuesta 1 de capital (antes 2): el Senado decide y la composición pesa (con mayoría propia se aprueba casi todo; fragmentado, poco; los aliados satisfechos suman). Meta 60-75 % en una partida normal; tests/test_congreso_banda.gd lo vigila.",
@@ -2996,11 +2996,11 @@
   },
   "dificultad": {
     "defecto": "normal",
-    "nota_r1": "R1-equilibrio (22-dic-2026): en fácil hasta el bot que juega al azar ganaba el 100 % de las elecciones. umbral_delta de fácil pasa de -5 a -3 y aprobacion_inicial de 6 a 3: el azar gana cerca del 87 % y el bot casual el 100 %.", "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DT-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
+    "nota_r1": "R1-equilibrio (22-dic-2026): en fácil hasta el bot que juega al azar ganaba el 100 % de las elecciones. umbral_delta de fácil pasa de -5 a -3 y aprobacion_inicial de 6 a 3: el azar gana cerca del 87 % y el bot casual el 100 %. En difícil el gobierno se suaviza (desgaste 1,1 -> 1,0; regen_capital y regen_fiscal 0,7 -> 0,85; desgaste_cohesion 1,2 -> 1,1) porque el capital ahora mueve al Congreso y con los valores de antes el bot codicioso caía en crisis el 53 % de las veces; ahora, cerca del 35-40 % (normal: cerca del 15 %).", "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DT-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
     "niveles": {
       "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -3.0, "aprobacion_inicial": 3.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.3, "regen_fiscal": 1.3, "desgaste_cohesion": 0.75}},
       "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0, "gobierno": {"regen_capital": 1.0, "regen_fiscal": 1.0, "desgaste_cohesion": 1.0}},
-      "dificil": {"nombre": "Difícil", "descripcion": "Parte con menos apoyo, el cargo desgasta más, ganar exige más votos y gobernar rinde menos.", "umbral_delta": 2.2, "aprobacion_inicial": -3.5, "desgaste": 1.1, "gobierno": {"regen_capital": 0.7, "regen_fiscal": 0.7, "desgaste_cohesion": 1.2}}
+      "dificil": {"nombre": "Difícil", "descripcion": "Parte con menos apoyo, el cargo desgasta más, ganar exige más votos y gobernar rinde menos.", "umbral_delta": 2.2, "aprobacion_inicial": -3.5, "desgaste": 1.0, "gobierno": {"regen_capital": 0.85, "regen_fiscal": 0.85, "desgaste_cohesion": 1.1}}
     }
   },
   "calendario": {
@@ -3106,6 +3106,8 @@
   },
   "delegacion": {
     "max_por_turno": 4,
+    "costo_mov": 1,
+    "nota_costo": "R1-equilibrio (22-dic-2026): delegar cuesta costo_mov movimientos (menos que jugar la carta, que cuesta 1 a 3), también al presentar por la agenda. Antes era gratis y hacer todo cada semana dominaba (+20 de aprobación del bot completo sobre el codicioso).",
     "prob_fallo_base": 0.3,
     "peso_riesgo_escandalo": 1.5,
     "peso_riesgo_ejecucion": 0.4,
