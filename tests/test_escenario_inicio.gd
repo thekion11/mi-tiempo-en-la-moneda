@@ -261,12 +261,12 @@ func _logros(datos: Dictionary) -> void:
 	var desbloqueados: Array = []
 	Coleccion.al_desbloquear = func(tipo: String, id: String) -> void: desbloqueados.append(tipo + ":" + id)
 	_check(LogrosEscenario.catalogo().size() >= 4 and LogrosEscenario.catalogo().size() <= 8, "entre 4 y 8 logros de escenario (7 con los de los modos de época)")
-	var epoca := _con(_muestra("chile_2025"), {"id": "ep_gob_aylwin_1990", "inicio": "gobierno"})  # el id de un gobierno real del índice de épocas
+	var epoca := _con(_muestra("chile_2025"), {"id": "ep_aylwin_1990", "inicio": "gobierno"})  # el id del escenario de un gobierno real del índice de épocas (Epoca.a_escenario)
 	var m := Partida.crear(datos, 21, _partido(datos, epoca))
 	Estadisticas.partida_empezada(m.estado.partido)
 	_check(int(Estadisticas.cargar()["partidas_empezadas"]) == 0, "una partida con escenario no cuenta en las estadísticas")
 	_check(LogrosEscenario.revisar(m) == ["esc_epoca"], "jugar un escenario de época da su logro (y nada más al empezar)")
-	var copia_ep := Partida.crear(datos, 22, _partido(datos, _con(_muestra("chile_2025"), {"id": "ep_gob_aylwin_1990_copia"})))
+	var copia_ep := Partida.crear(datos, 22, _partido(datos, _con(_muestra("chile_2025"), {"id": "ep_aylwin_1990_copia"})))
 	_check(not LogrosEscenario.revisar(copia_ep).has("esc_epoca"), "una copia editada o un id inventado no da el logro de época")
 	copia_ep.cerrar()
 	_check(LogrosEscenario.revisar(m).is_empty(), "revisar otra vez no repite")
