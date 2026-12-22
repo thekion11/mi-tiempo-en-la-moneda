@@ -6,3 +6,4 @@ extends "res://tests/primera_ejecucion.gd"
 
 func _init() -> void:
 	estricto = true
+	super()  # el _init del padre no se llama solo: sin esto la prueba quedaba esperando para siempre

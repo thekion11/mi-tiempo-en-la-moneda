@@ -93,6 +93,12 @@ func _mejor(d: Dictionary, estilo: String, peor: bool) -> String:
 	return res
 
 
+func _rival(m: MotorTurno, d: Dictionary) -> Dictionary:
+	## §R9: el rival de campaña cambia con la semilla (CampanaDecisiones.rival); en el primer ciclo con escenario, el del escenario.
+	var r := m.mod.campana_dec.rival()
+	return r if not r.is_empty() else d["rival_campana"]
+
+
 func _campana(datos: Dictionary, semilla: int, modo: String, rng: RandomNumberGenerator) -> MotorTurno:
 	## Previa y campaña con el bot; el debate presidencial se responde según `modo` (mejor, peor o nada). Devuelve el motor al llegar al gobierno.
 	var m := Partida.crear(datos, semilla, _partido(datos))
@@ -101,7 +107,7 @@ func _campana(datos: Dictionary, semilla: int, modo: String, rng: RandomNumberGe
 	for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 		for ev in m.ultimos_eventos:
 			if ev.has("debate"):
-				_check(String(ev["debate"]["motivo"]) == "campana" and String(ev["descripcion"]).contains(String(d["rival_campana"]["nombre"])), "debate de campaña con el rival")
+				_check(String(ev["debate"]["motivo"]) == "campana" and String(ev["descripcion"]).contains(String(_rival(m, d)["nombre"])), "debate de campaña con el rival")
 				var ap := m.estado.ind("aprobacion")
 				var fin := {}
 				while modo != "nada" and not m.mod.debate.pendiente().is_empty():
