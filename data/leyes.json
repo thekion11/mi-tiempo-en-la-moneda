@@ -8040,7 +8040,7 @@
       "neg_4": {
         "rama": "negociacion",
         "nombre": "Pacto de gobernabilidad",
-        "texto": "El Congreso te apoya más: +3 % de los votos que no son tuyos en cada votación.",
+        "texto": "El Congreso te apoya más: +3 % de apoyo de los parlamentarios que no son de tu bancada en cada votación.",
         "costo": 3,
         "req": [
           "neg_3"

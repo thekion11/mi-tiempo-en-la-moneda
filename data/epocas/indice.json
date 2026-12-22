@@ -2724,7 +2724,22 @@
     "pnac_planes_adaptacion": 2021,
     "pnac_zonas_interes_social": 2014,
     "pnac_captura_plusvalias": 2014,
-    "pnac_planificacion_integrada": 2014
+    "pnac_planificacion_integrada": 2014,
+    "dil_bono_invierno": 2008,
+    "dil_cierre_termoelectrica": 2019,
+    "dil_peaje_puerto": 1990,
+    "dil_royalty_salmon": 1990,
+    "dil_militarizar_macrozona": 2021,
+    "dil_recorte_ministerios": 1990,
+    "dil_obras_apuradas": 1990,
+    "dil_perdonazo_multas": 1990,
+    "dil_congelar_pasaje": 2007,
+    "dil_aguas_consumo": 2022,
+    "dil_cupos_universidades": 1990,
+    "dil_servicios_regiones": 1990,
+    "dil_impuesto_tabaco": 1990,
+    "dil_retiro_frontera": 2018,
+    "dil_vender_acciones": 1998
    }
   },
   "propias": {

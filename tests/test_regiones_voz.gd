@@ -117,7 +117,8 @@ func _trato() -> void:
 	_check(ra > rb + 5.0, "obra y gira suben la relación del gobernador del Maule (%.1f frente a %.1f)" % [ra, rb])
 	_check(float(_st(a)["a"][a.mod.voz.na * i_maule]) > float(_st(b)["a"][b.mod.voz.na * i_maule]), "y también la de sus alcaldes")
 	_check(float(_st(a)["g"][i_anto]) < float(_st(b)["g"][i_anto]) - 2.0, "el royalty minero baja la relación en Antofagasta (%.1f frente a %.1f)" % [float(_st(a)["g"][i_anto]), float(_st(b)["g"][i_anto])])
-	_check(a.estado.aprobacion_regional["maule"] > b.estado.aprobacion_regional["maule"], "mejor relación, más aprobación en la región")
+	# §R8: se compara la región contra su propio país (la aprobación nacional también la mueven otros sistemas semana a semana)
+	_check(a.estado.aprobacion_regional["maule"] - a.estado.ind("aprobacion") > b.estado.aprobacion_regional["maule"] - b.estado.ind("aprobacion"), "mejor relación, más aprobación en la región")
 	_check(ini_maule > 0.0, "la relación parte de la afinidad")
 	# abandono: sin ninguna atención en 40 semanas, la relación media cae
 	var m0 := 0.0

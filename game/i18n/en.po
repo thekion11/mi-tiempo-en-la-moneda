@@ -12746,23 +12746,23 @@ msgstr "Backlash the following week: %s"
 msgid " · alguien se molesta"
 msgstr " · someone gets upset"
 
-msgid "Esa preparación no existe."
-msgstr "That preparation doesn't exist."
+msgid "Esa preparación no existe: elige el informe en derecho o negociar con la oposición."
+msgstr "That preparation doesn't exist: choose the legal opinion or negotiating with the opposition."
 
 msgid "Esa preparación sigue vigente: espera a que termine para repetirla."
 msgstr "That preparation is still in effect: wait until it ends to repeat it."
 
-msgid "No te alcanza el capital político para negociar con la oposición."
-msgstr "You don't have enough political capital to negotiate with the opposition."
+msgid "No te alcanza el capital político para negociar con la oposición: junta capital y vuelve a intentarlo."
+msgstr "You don't have enough political capital to negotiate with the opposition: build up capital and try again."
 
 msgid "Solo puedes prepararte ante el Tribunal Constitucional en gobierno y con Congreso."
 msgstr "You can only prepare for the Constitutional Court while in government and with a Congress."
 
-msgid "Tu equipo ya cumplió todas las metas que puede este año: el próximo año podrás buscar más."
-msgstr "Your team has already completed all the goals it can this year: next year you can pursue more."
+msgid "Tu equipo ya cumplió todas las metas que puede este año: espera al próximo año para buscar más."
+msgstr "Your team has already completed all the goals it can this year: wait until next year to pursue more."
 
 msgid "Una reforma vigente renunció a esta facultad: usa otra de la reserva."
 msgstr "A reform in force gave up this power: use another one from the reserve."
 
-msgid "Ya cumpliste la meta rival: este camino quedó cerrado para tu gobierno."
-msgstr "You already completed the rival goal: this path is closed for your government."
+msgid "Ya cumpliste la meta rival: este camino quedó cerrado. Elige otra meta de la lista."
+msgstr "You already completed the rival goal: this path is closed. Choose another goal from the list."

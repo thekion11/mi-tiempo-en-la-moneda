@@ -10592,7 +10592,8 @@
       {
         "ind": "aprobacion",
         "delta": 2.0,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       },
       {
         "ind": "fiscal",
@@ -10635,7 +10636,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.0,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       },
       {
         "ind": "cohesion",
@@ -10713,7 +10715,8 @@
       {
         "ind": "aprobacion",
         "delta": 0.5,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -10743,7 +10746,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.5,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -10787,7 +10791,8 @@
       {
         "ind": "aprobacion",
         "delta": 0.3,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -10815,7 +10820,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.5,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -10853,7 +10859,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.0,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       },
       {
         "ind": "fiscal",
@@ -10891,7 +10898,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.5,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       },
       {
         "ind": "fiscal",
@@ -10933,7 +10941,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.0,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       },
       {
         "ind": "cohesion",
@@ -10967,7 +10976,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.2,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -11006,7 +11016,8 @@
       {
         "ind": "aprobacion",
         "delta": 1.5,
-        "alcance": "regional"
+        "alcance": "regional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -11040,7 +11051,8 @@
       {
         "ind": "aprobacion",
         "delta": 0.4,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -11095,7 +11107,7 @@
   },
   {
     "id": "dil_vender_acciones",
-    "categoria": "estado",
+    "categoria": "hacienda",
     "costo_pa": 2,
     "titulo": "Vender la participación en una sanitaria",
     "efectos": [
@@ -11106,7 +11118,8 @@
       {
         "ind": "aprobacion",
         "delta": -1.0,
-        "alcance": "nacional"
+        "alcance": "nacional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
