@@ -11256,3 +11256,192 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
+
+msgid "%d partidos"
+msgstr "%d parties"
+
+msgid "%d senadores · %d diputados"
+msgstr "%d senators · %d deputies"
+
+msgid "Alias"
+msgstr "Nickname"
+
+msgid "Archivo listo: %s"
+msgstr "File ready: %s"
+
+msgid "Autor (opcional)"
+msgstr "Author (optional)"
+
+msgid "Aún no importas escenarios. Pega el texto que te compartió otro jugador con «Importar»."
+msgstr "You haven't imported any scenarios yet. Paste the text another player shared with you using \"Import\"."
+
+msgid "Aún no tienes escenarios propios. Copia uno del juego o crea uno nuevo."
+msgstr "You don't have scenarios of your own yet. Copy one from the game or create a new one."
+
+msgid "Bloque"
+msgstr "Bloc"
+
+msgid "Borrar"
+msgstr "Delete"
+
+msgid "Color %s"
+msgstr "Color %s"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Copiar texto"
+msgstr "Copy text"
+
+msgid "De qué trata el escenario"
+msgstr "What the scenario is about"
+
+msgid "Del juego"
+msgstr "Built-in"
+
+msgid "Descargar archivo"
+msgstr "Download file"
+
+msgid "Descripción (opcional)"
+msgstr "Description (optional)"
+
+msgid "Diputados"
+msgstr "Deputies"
+
+msgid "Economía: izquierda ↔ derecha"
+msgstr "Economy: left ↔ right"
+
+msgid "Editar escenario"
+msgstr "Edit scenario"
+
+msgid "Editar una copia"
+msgstr "Edit a copy"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Escenario borrado."
+msgstr "Scenario deleted."
+
+msgid "Escenario de la comunidad: Mis Años en La Moneda no lo respalda. Puede contener nombres reales."
+msgstr "Community scenario: Mis Años en La Moneda does not endorse it. It may contain real names."
+
+msgid "Escenarios"
+msgstr "Scenarios"
+
+msgid "General"
+msgstr "General"
+
+msgid "Guardado en «Míos»."
+msgstr "Saved in \"Mine\"."
+
+msgid "Guardar y jugar"
+msgstr "Save and play"
+
+msgid "Guardar"
+msgstr "Save"
+
+msgid "Hay %d cosas por corregir antes de jugar:"
+msgstr "There are %d things to fix before you can play:"
+
+msgid "Importado: %s"
+msgstr "Imported: %s"
+
+msgid "Importados"
+msgstr "Imported"
+
+msgid "Importar un escenario"
+msgstr "Import a scenario"
+
+msgid "Importar"
+msgstr "Import"
+
+msgid "Instituciones: cambio ↔ orden"
+msgstr "Institutions: change ↔ order"
+
+msgid "Jefe de bancada"
+msgstr "Caucus leader"
+
+msgid "Juega con otros partidos, otro Congreso u otro gabinete. Los del juego usan nombres ficticios."
+msgstr "Play with other parties, another Congress or another cabinet. The built-in ones use fictional names."
+
+msgid "Listo"
+msgstr "Done"
+
+msgid "Los nombres que escribas aparecen tal cual en tu partida. Si compartes el escenario, quien lo importe verá un aviso de que es de la comunidad."
+msgstr "The names you type appear exactly as written in your game. If you share the scenario, whoever imports it will see a notice that it comes from the community."
+
+msgid "Mi escenario"
+msgstr "My scenario"
+
+msgid "Míos"
+msgstr "Mine"
+
+msgid "No se pudo guardar el archivo."
+msgstr "The file could not be saved."
+
+msgid "No se pudo guardar el escenario en este equipo."
+msgstr "The scenario could not be saved on this device."
+
+msgid "Nuevo escenario"
+msgstr "New scenario"
+
+msgid "Partidos"
+msgstr "Parties"
+
+msgid "Pega el texto completo del escenario, desde la primera llave hasta la última."
+msgstr "Paste the whole scenario text, from the first brace to the last."
+
+msgid "Pegar"
+msgstr "Paste"
+
+msgid "Quitar uno"
+msgstr "Remove one"
+
+msgid "Región bastión"
+msgstr "Stronghold region"
+
+msgid "Revisar e importar"
+msgstr "Check and import"
+
+msgid "Revisar"
+msgstr "Review"
+
+msgid "Senado: %d de %d escaños · Cámara: %d de %d"
+msgstr "Senate: %d of %d seats · Chamber: %d of %d"
+
+msgid "Senadores"
+msgstr "Senators"
+
+msgid "Sigla (2 a 5 letras)"
+msgstr "Acronym (2 to 5 letters)"
+
+msgid "Sumar uno"
+msgstr "Add one"
+
+msgid "Texto copiado. Pégalo en un comentario o mensaje para compartir el escenario."
+msgstr "Text copied. Paste it in a comment or message to share the scenario."
+
+msgid "Tienes cambios sin guardar. Toca «Volver» otra vez para salir sin guardarlos, o guárdalos en «Revisar»."
+msgstr "You have unsaved changes. Tap \"Back\" again to leave without saving, or save them in \"Review\"."
+
+msgid "Toca un partido para cambiarlo. Agregar y quitar partidos llega en la próxima versión."
+msgstr "Tap a party to change it. Adding and removing parties comes in the next version."
+
+msgid "Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."
+msgstr "Tap \"Delete\" again to delete this scenario. This cannot be undone."
+
+msgid "Todo en orden: el escenario se puede jugar y compartir."
+msgstr "All good: the scenario can be played and shared."
+
+msgid "Título"
+msgstr "Title"
+
+msgid "de %s"
+msgstr "by %s"
+
+msgid " (copia)"
+msgstr " (copy)"
+
+msgid "El texto no es un escenario: pega el texto completo, desde la primera llave."
+msgstr "The text is not a scenario: paste the whole text, starting from the first brace."

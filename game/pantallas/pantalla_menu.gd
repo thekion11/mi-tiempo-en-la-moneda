@@ -5,6 +5,7 @@ signal nueva
 signal continuar
 signal repetir
 signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal escenarios  # §FD: elegir, editar, compartir e importar escenarios
 signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
 var hay_guardado: bool = false
@@ -112,6 +113,7 @@ func _ready() -> void:
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
+		[tr("Escenarios"), Tema.ORO, func() -> void: escenarios.emit()],
 		[tr("Cartera de proyectos"), Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
 		[tr("Informe de prueba"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
 		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
@@ -121,6 +123,8 @@ func _ready() -> void:
 		acciones = acciones.filter(func(a: Array) -> bool: return String(a[0]) != tr("Informe de prueba"))
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
+		if a[0] == tr("Escenarios"):
+			b.name = "Escenarios"
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
