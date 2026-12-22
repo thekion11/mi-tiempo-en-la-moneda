@@ -1617,3 +1617,17 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - **F37, Mundo:** la lista dice que la cifra es la relación (0 a 100) y, cuando se ve el nombre oficial, el corto va debajo, así se entiende el orden alfabético.
 - **Medido y dejado:** A19 (las metas se completan todas): cuestan movimientos internos, que se reponen a 3 por semana sin ahorro, así que no pueden costar más de 3; son la progresión del primer año y están bien así.
 - Huellas de oro: sin cambio (los bots no graban spots ni vetan). Partida de muestra regenerada.
+
+## §R6 Revisión a fondo, ronda 6: accesibilidad y jugabilidad (22-dic-2026)
+
+**Origen:** el dueño pidió «mejorar todo el juego mucho más, más profundidad, accesibilidad, jugabilidad» (22-dic-2026). Esta ronda cubre accesibilidad y jugabilidad; mecánicas y contenido nuevos van en otra tarea.
+
+- **F21, contraste:** el coral de «bajó / en contra» (`Tema.mal()`) daba 3,6:1 sobre el panel. Para texto se usa `Tema.BAJA_TEXTO` (#EE9483, el mismo coral mezclado 25 % con blanco): 4,8:1. El coral original sigue en barras, rostros y fondos.
+- **Teclado:** los botones redondos de ícono, el botón central de Nación, las tarjetas del partido, las baldosas del Gabinete y el riel de regiones tenían el foco de teclado invisible; ahora usan `Tema.foco()` (filo dorado en escritorio, nada en el teléfono).
+- **Lector de pantalla:** los botones que son solo un ícono (Metro, Mundo, Continente, buscar cartas, equipo, redes) se anuncian con su descripción (`accessibility_name` desde su texto de ayuda).
+- **F11, días absolutos:** la cabecera de un evento ya no dice «DÍA 213», la tarjeta del próximo evento dice «esta semana / en N semanas» y la obra en construcción «Semana N de M».
+- **F4, tutorial:** «Saltar» de la asistente iba en la esquina de arriba y tapaba el contador de movimientos; ahora va justo sobre la burbuja (o sobre sus opciones).
+- **F6, botón principal:** el botón central de Nación decía «Avanzar» y el del mapa «Terminar semana»; ahora el de Nación dice «Terminar · N sin usar» (o «Siguiente»), con el mismo verbo.
+- **A17, habilidades y tecnologías:** los nodos de habilidad duplican su efecto (3-5 % → 6-10 % del desgaste o la recuperación semanal; tope 30 %, antes 15 %), con sus textos en español e inglés. Las tecnologías terminadas triplican su efecto inmediato y el titular de la investigación da +0,6 de aprobación (antes +0,3). Los bots no compran habilidades ni investigan: las huellas de oro no cambian.
+- **Medido y dejado:** A4 (la aprobación de los bots termina en 31-80 según el estilo, ya escalonada tras la ronda 3), F22 (letra de 10 px: con «Tamaño de letra» en Ajustes sube hasta ×1,5).
+- Partida de muestra regenerada.
