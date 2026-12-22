@@ -167,10 +167,9 @@ func motivos_de(nombre: String) -> Dictionary:
 	var explicado := 0.0
 	for k in _motivos.keys():
 		var partes: PackedStringArray = String(k).split("|")
-		if partes[0] == nombre:
+		if partes[0] == nombre and absf(float(_motivos[k])) >= minimo:  # las causas muy chicas no se listan: quedan en «otros», y la tabla cuadra
 			explicado += float(_motivos[k])
-			if absf(float(_motivos[k])) >= minimo:
-				filas.append({"causa": partes[1], "delta": float(_motivos[k])})
+			filas.append({"causa": partes[1], "delta": float(_motivos[k])})
 	if nombre == "aprobacion" and regiones.piso_frenado >= minimo:
 		filas.append({"causa": String(leyes["piso_ideologico"]["texto_motivo"]), "delta": regiones.piso_frenado})
 		explicado += regiones.piso_frenado
