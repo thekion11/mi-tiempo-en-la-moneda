@@ -1,0 +1,81 @@
+class_name HojaInicio
+extends RefCounted
+## Dónde empieza la partida, elegido por el jugador en cada partida (§FD; dueño, 22-dic-2026: un escenario puede empezar directo en el
+## gobierno «pero uno decide»). Al tocar «Jugar» en una tarjeta de escenario (Del juego, Míos, Importados y los gobiernos de Épocas) se
+## abre esta hoja con «Jugar desde la campaña» y «Jugar desde el gobierno»; el `inicio` del escenario sale marcado como sugerencia del autor.
+## La elección se escribe en la copia del escenario que viaja en partido.escenario (con EditorInicio.poner_inicio), así el guardado, el
+## replay, la instantánea, «Volver a jugar» y los logros de escenario la ven sin nada nuevo. Solo presentación: no toca sim/.
+
+const OPCIONES := [
+	["campana", "Jugar desde la campaña", "Empiezas antes de la elección: etapa previa, campaña y votación. Si ganas, gobiernas."],
+	["gobierno", "Jugar desde el gobierno", "Empiezas en la primera semana de gobierno, como si acabaras de ganar: nombras a tu gabinete y gobiernas."],
+]
+
+
+static func sugerido(esc: Variant) -> String:
+	## El inicio que trae el escenario («campana» si no dice nada).
+	return "gobierno" if InicioEscenario.es_gobierno(esc) else "campana"
+
+
+static func con_inicio(esc: Dictionary, inicio: String) -> Dictionary:
+	## Copia del escenario que empieza donde eligió el jugador. Si eligió lo sugerido, la copia es idéntica al escenario; si eligió la
+	## campaña en un escenario de gobierno, se va también la bancada propia (solo sirve al empezar en el gobierno).
+	var c := esc.duplicate(true)
+	if inicio in ["campana", "gobierno"] and inicio != sugerido(esc):
+		EditorInicio.poner_inicio(c, inicio)
+	return c
+
+
+static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable) -> Control:
+	## Hoja sobre `padre`; al elegir llama a `al_elegir` con la copia del escenario (con_inicio) y se cierra. Atrás o «Cancelar» la cierran.
+	var capa := ColorRect.new()
+	capa.name = "HojaInicio"
+	capa.color = Color(Tema.OCEANO, 0.97)
+	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	capa.set_meta("atras", capa.queue_free)
+	padre.add_child(capa)
+	var mc := MarginContainer.new()
+	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for lado in ["left", "right"]:
+		mc.add_theme_constant_override("margin_" + lado, 20)
+	mc.add_theme_constant_override("margin_top", roundi(Tema.margen_superior(40.0)))
+	mc.add_theme_constant_override("margin_bottom", 20)
+	capa.add_child(mc)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	mc.add_child(sc)
+	var c := VBoxContainer.new()
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	c.add_theme_constant_override("separation", 10)
+	sc.add_child(c)
+	c.add_child(Tema.etiqueta("¿Desde dónde quieres jugar?", 20, Tema.TEXTO, true))
+	c.add_child(Tema.etiqueta(Idioma.t(str(esc.get("titulo", ""))), 14, Tema.ORO, true))
+	var sug := sugerido(esc)
+	var primero: Button = null
+	for op in OPCIONES:
+		var id := String(op[0])
+		var marcado := id == sug
+		var caja := VBoxContainer.new()
+		caja.add_theme_constant_override("separation", 4)
+		if marcado:
+			caja.add_child(Tema.etiqueta("Sugerencia del autor", 11, Tema.ORO, false, 600))
+		var b := Tema.boton(String(op[1]), Tema.ORO, Tema.TINTA, 15, 52) if marcado else Tema.boton_secundario(String(op[1]), Tema.CREMA, 52)
+		b.name = "JugarDesde_" + id
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.x = 0.0
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(func() -> void:
+			capa.queue_free()
+			al_elegir.call(con_inicio(esc, id)))
+		caja.add_child(b)
+		if marcado:
+			primero = b
+		caja.add_child(Tema.etiqueta(String(op[2]), 11, Tema.TEXTO_SUAVE))
+		c.add_child(caja)
+	var cerrar := Tema.boton("Cancelar", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	cerrar.name = "CancelarInicio"
+	cerrar.pressed.connect(capa.queue_free)
+	c.add_child(cerrar)
+	if Disposicion.escritorio and primero != null:  # con teclado, Enter elige la sugerencia
+		primero.grab_focus.call_deferred()
+	return capa

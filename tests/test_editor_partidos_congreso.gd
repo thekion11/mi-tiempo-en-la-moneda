@@ -139,7 +139,12 @@ func _correr() -> void:
 	if not gob.is_empty():
 		_boton(gob[0], "Jugar").pressed.emit()
 		await _cuadros(2)
-	_check(main._pantalla is PantallaAfiliacion and String(FlujoEscenarios.elegido.get("id", "")).begins_with("ep_") and not ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).any(func(q: Dictionary) -> bool: return String(q["id"]) == "liga_laica"), "jugar un gobierno lleva a la afiliación con los bandos de la época")
+		var hoja: Node = pe.find_child("HojaInicio", false, false)  # el jugador elige dónde empieza; la época sugiere el gobierno
+		_check(hoja != null, "jugar un gobierno pregunta desde dónde se juega")
+		if hoja != null:
+			_boton(hoja, "JugarDesde_gobierno").pressed.emit()
+			await _cuadros(2)
+	_check(main._pantalla is PantallaAfiliacion and InicioEscenario.es_gobierno(FlujoEscenarios.elegido) and String(FlujoEscenarios.elegido.get("id", "")).begins_with("ep_") and not ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).any(func(q: Dictionary) -> bool: return String(q["id"]) == "liga_laica"), "jugar un gobierno lleva a la afiliación con los bandos de la época")
 	FlujoEscenarios.abrir(main)
 	await _cuadros(2)
 	pe = main._pantalla as PantallaEscenarios

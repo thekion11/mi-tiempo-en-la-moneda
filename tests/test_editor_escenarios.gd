@@ -175,6 +175,11 @@ func _menu_y_partida() -> void:
 	var tarjeta: Node = main._pantalla.find_children("Escenario_congreso_fragmentado", "PanelContainer", true, false)[0]
 	_boton(tarjeta, "Jugar").pressed.emit()
 	await _cuadros(2)
+	var hoja: Node = main._pantalla.find_child("HojaInicio", false, false)  # el jugador elige dónde empieza (HojaInicio)
+	_check(hoja != null, "Jugar pregunta si la partida empieza en la campaña o en el gobierno")
+	if hoja != null:
+		_boton(hoja, "JugarDesde_campana").pressed.emit()
+		await _cuadros(2)
 	_check(main._pantalla is PantallaAfiliacion and ((main._pantalla as PantallaAfiliacion).datos["coalicion"] as Array).size() == 19, "Jugar lleva a la afiliación con los partidos del escenario")
 	_check(_boton(main._pantalla, "Escenarios").text.contains("Congreso fragmentado"), "la afiliación muestra el escenario elegido")
 	# Android mata la app mientras se arma el partido: al volver sigue el escenario

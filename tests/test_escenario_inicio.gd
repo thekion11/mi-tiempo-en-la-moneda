@@ -2,6 +2,7 @@ extends SceneTree
 ## Editor de escenarios, Fase 4 (§FD): inicio directo en el gobierno, bancada propia y gabinete sugerido. Una partida con «inicio»:
 ## «gobierno» parte en la semana 1 de gobierno con el gabinete por confirmar (como tras ganar la elección), se juega con los bots, el guardado
 ## valida y se reproduce igual, la instantánea la restaura igual, y un escenario sin «inicio» se comporta exactamente como antes.
+## El jugador elige el inicio en cada partida (HojaInicio, «pero uno decide»): las dos opciones dan su partida, validan y se reproducen igual.
 
 var fallos := 0
 
@@ -328,9 +329,114 @@ func _correr() -> void:
 	await _galeria(datos)
 	await _editor(datos)
 	await _interfaz()
+	_eleccion(datos)
+	await _hoja(datos)
 	if fallos > 0:
 		print("test_escenario_inicio: %d fallos" % fallos)
 		quit(1)
 		return
 	print("test_escenario_inicio OK")
 	quit(0)
+
+
+func _eleccion(datos: Dictionary) -> void:
+	## HojaInicio.con_inicio: la copia del escenario empieza donde eligió el jugador; valida siempre, se juega y se reproduce igual.
+	for e in AlmacenEscenarios.del_juego():
+		_check(HojaInicio.sugerido(e) == "campana" and HojaInicio.con_inicio(e, "campana") == e, "«%s»: lo sugerido deja el escenario idéntico" % String(e["id"]))
+		_check(Escenario.errores(HojaInicio.con_inicio(e, "gobierno"), datos).is_empty(), "«%s»: elegir el gobierno valida" % String(e["id"]))
+	var con_bancada := _con(_muestra("chile_2025"), {"inicio": "gobierno", "bancada_propia": {"senadores": 6, "diputados": 6}})
+	var a_camp := HojaInicio.con_inicio(con_bancada, "campana")
+	_check(not a_camp.has("inicio") and not a_camp.has("bancada_propia") and Escenario.errores(a_camp, datos).is_empty() and con_bancada.has("bancada_propia"),
+			"elegir la campaña en un escenario de gobierno quita la bancada fija de la copia (no del original) y valida")
+	for inicio in ["campana", "gobierno"]:
+		var esc := HojaInicio.con_inicio(_muestra("congreso_fragmentado"), inicio)
+		var m := Partida.crear(datos, 31, _partido(datos, esc))
+		var en_gob: bool = inicio == "gobierno"
+		_check(m.estado.etapa == ("gobierno" if en_gob else "previa") and m.coalicion.partidos.size() == 19, "eligió %s: la partida empieza ahí (%s)" % [inicio, m.estado.etapa])
+		if en_gob:
+			m.elegir_gabinete(m.estado.gabinete.duplicate())
+		else:
+			Bots.jugar_previa(m)
+		_jugar(m, 31, 4)
+		var gj: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado("h")))
+		_check(ValidarGuardado.guardado_valido(gj) and String(gj["partido"]["escenario"].get("inicio", "campana")) == inicio, "eligió %s: el guardado lo dice y valida" % inicio)
+		var r := Partida.reproducir(datos, gj)
+		_check(r != null and _foto(r) == _foto(m), "eligió %s: el replay es idéntico" % inicio)
+		var m2 := Partida.crear(datos, 31, _partido(datos, esc))
+		_check(LogrosEscenario.cumple(m2, {"tipo": "fin_mandato", "inicio": "gobierno"}) == false, "eligió %s: al empezar no hay logro de fin de mandato" % inicio)
+		m2.mandato.finalizar("fin_mandato")
+		_check(LogrosEscenario.cumple(m2, {"tipo": "fin_mandato", "inicio": "gobierno"}) == en_gob, "eligió %s: «Directo a La Moneda» solo si empezó en el gobierno" % inicio)
+	# épocas: sugieren el gobierno; la campaña también sirve, en los 79 gobiernos
+	var n := 0
+	for ep in Epoca.indice().get("epocas", []):
+		var paquete := Epoca.cargar(String(ep["id"]))
+		for g in ep.get("gobiernos", []):
+			var esc := Epoca.a_escenario(datos, paquete, String(g["id"]))
+			n += 1
+			if HojaInicio.sugerido(esc) != "gobierno" or not Escenario.errores(HojaInicio.con_inicio(esc, "campana"), datos).is_empty():
+				_check(false, "época %s: sugiere el gobierno y la campaña valida (%s)" % [String(g["id"]), str(Escenario.errores(HojaInicio.con_inicio(esc, "campana"), datos))])
+	_check(n >= 79, "se revisaron los gobiernos de todas las épocas (%d)" % n)
+	var ep0: Dictionary = Epoca.indice()["epocas"][0]
+	var esc_ep := HojaInicio.con_inicio(Epoca.a_escenario(datos, Epoca.cargar(String(ep0["id"])), String(ep0["gobiernos"][0]["id"])), "campana")
+	var me := Partida.crear(datos, 41, _partido(datos, esc_ep))
+	_check(me.estado.etapa == "previa" and me.coalicion.partidos.size() == (esc_ep["partidos"]["agregar"] as Array).size(), "una época jugada desde la campaña: etapa previa con los bandos de la época")
+	Bots.jugar_previa(me)
+	_jugar(me, 41, 3)
+	var rj := Partida.reproducir(datos, JSON.parse_string(JSON.stringify(me.estado.exportar_guardado("h"))))
+	_check(rj != null and _foto(rj) == _foto(me), "una época desde la campaña se reproduce igual")
+
+
+func _hoja(datos: Dictionary) -> void:
+	## La hoja de la interfaz: «Jugar» la abre con la sugerencia del autor marcada; las dos opciones miden 44 px y caben a 390 px con letra máxima.
+	Ajustes.escala_prueba = 1.5
+	root.content_scale_size = Vector2i(390, 693)
+	var pe := PantallaEscenarios.new()
+	pe.datos = datos
+	pe.set_anchors_preset(Control.PRESET_FULL_RECT)  # como Main._cambiar
+	PantallaEscenarios.pestana = "juego"
+	root.add_child(pe)
+	await _cuadros(3)
+	var elegidos: Array = []
+	pe.jugar.connect(func(e: Dictionary) -> void: elegidos.append(e))
+	var tarjeta: Node = pe.find_children("Escenario_chile_2025", "PanelContainer", true, false)[0]
+	_boton(tarjeta, "Jugar").pressed.emit()
+	await _cuadros(3)
+	var hoja: Node = pe.find_child("HojaInicio", false, false)
+	_check(hoja != null and elegidos.is_empty(), "«Jugar» abre la hoja del inicio y todavía no juega")
+	if hoja == null:
+		pe.queue_free()
+		return
+	for id in ["campana", "gobierno"]:
+		var b := _boton(hoja, "JugarDesde_" + id)
+		_check(b != null and b.size.y >= 44.0 and b.size.x >= 300.0 and b.get_global_rect().position.x >= 0.0 and b.get_global_rect().end.x <= 390.0 and b.get_global_rect().end.y <= 693.0,
+				"«%s» mide al menos 44 px y cabe en 390×693 con letra máxima (%s)" % [id, str(b.get_global_rect()) if b != null else "sin botón"])
+	var sug: Node = _boton(hoja, "JugarDesde_campana").get_parent()
+	_check(sug.get_child(0) is Label and (sug.get_child(0) as Label).text == "Sugerencia del autor", "la campaña sale como sugerencia del autor en un escenario sin «inicio»")
+	_boton(hoja, "CancelarInicio").pressed.emit()
+	await _cuadros(2)
+	_check(pe.find_child("HojaInicio", false, false) == null and elegidos.is_empty(), "Cancelar cierra la hoja sin jugar")
+	_boton(tarjeta, "Jugar").pressed.emit()
+	await _cuadros(2)
+	_boton(pe.find_child("HojaInicio", false, false), "JugarDesde_gobierno").pressed.emit()
+	await _cuadros(2)
+	_check(elegidos.size() == 1 and String(elegidos[0].get("inicio", "")) == "gobierno" and String(elegidos[0]["id"]) == "chile_2025", "elegir el gobierno juega una copia que empieza en el gobierno")
+	# Épocas: el gobierno viene sugerido; la campaña es la alternativa
+	var ep0: Dictionary = Epoca.indice()["epocas"][0]
+	ListaEpocas.abierta = String(ep0["id"])
+	pe._ir("epocas")
+	await _cuadros(3)
+	var gob: Node = pe.find_children("Gobierno_" + String(ep0["gobiernos"][0]["id"]), "PanelContainer", true, false)[0]
+	_boton(gob, "Jugar").pressed.emit()
+	await _cuadros(3)
+	hoja = pe.find_child("HojaInicio", false, false)
+	_check(hoja != null and _boton(hoja, "JugarDesde_gobierno").get_parent().get_child(0) is Label, "en una época, el gobierno sale como sugerencia")
+	if hoja != null:
+		_boton(hoja, "JugarDesde_campana").pressed.emit()
+		await _cuadros(2)
+	_check(elegidos.size() == 2 and not (elegidos[1] as Dictionary).has("inicio") and Escenario.errores(elegidos[1], datos).is_empty(), "una época jugada desde la campaña sale sin «inicio» y valida")
+	ListaEpocas.abierta = ""
+	PantallaEscenarios.pestana = "juego"
+	pe.queue_free()
+	Ajustes.escala_prueba = 0.0
+	root.content_scale_size = Vector2i(390, 844)
+	await _cuadros(2)

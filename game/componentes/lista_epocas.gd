@@ -2,7 +2,7 @@ class_name ListaEpocas
 extends RefCounted
 ## §FD, Fase 6: pestaña «Épocas» de la lista de escenarios. Primero las 13 épocas de Chile (data/epocas/indice.json); al abrir una,
 ## sus gobiernos. «Jugar» arma con Epoca.a_escenario el escenario de ese gobierno (sus bandos y su Congreso) y sigue como cualquier
-## escenario; «Editar una copia» lo abre en el editor. Una época cambia los partidos y el Congreso, empieza en el gobierno y trae los
+## escenario; «Editar una copia» lo abre en el editor. Una época cambia los partidos y el Congreso, sugiere empezar en el gobierno (HojaInicio: el jugador elige) y trae los
 ## hechos del gobierno como eventos (bloque 2); el calendario, las cartas y la economía siguen siendo los de hoy (docs/EPOCAS.md), y la
 ## pantalla lo dice.
 
@@ -71,7 +71,7 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	j.pressed.connect(func() -> void:
 		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
 		if Escenario.errores(esc, pe.datos).is_empty():
-			pe.jugar.emit(esc)
+			pe.elegir_inicio(esc)  # la época sugiere el gobierno; el jugador puede partir en la campaña
 		else:
 			pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta.")))
 	fila.add_child(j)

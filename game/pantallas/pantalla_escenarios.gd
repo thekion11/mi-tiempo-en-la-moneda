@@ -152,7 +152,7 @@ func _tarjeta(e: Dictionary) -> Control:
 	var j := Tema.boton(tr("Jugar"), Tema.ORO, Tema.TINTA, 14, 44)
 	j.name = "Jugar"
 	j.disabled = not errs.is_empty()  # un borrador se corrige antes de jugarlo
-	j.pressed.connect(func() -> void: jugar.emit(e))
+	j.pressed.connect(elegir_inicio.bind(e))
 	acciones.add_child(j)
 	var ed := Tema.boton_secundario(tr("Editar") if pestana == "mios" else tr("Editar una copia"), Tema.CREMA, 44)
 	ed.name = "Editar"
@@ -183,6 +183,11 @@ func _tarjeta(e: Dictionary) -> Control:
 	for b in acciones.get_children():
 		(b as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return panel
+
+
+func elegir_inicio(e: Dictionary) -> void:
+	## «Jugar»: el jugador elige si parte en la campaña o en el gobierno (HojaInicio); la copia elegida sigue como siempre.
+	HojaInicio.abrir(self, e, func(c: Dictionary) -> void: jugar.emit(c))
 
 
 func _borrar(id: String) -> void:

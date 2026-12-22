@@ -11527,6 +11527,30 @@ msgstr "Scenario: %s · Change"
 msgid "Escenarios: otros partidos y otro Congreso"
 msgstr "Scenarios: other parties and another Congress"
 
+msgid "¿Desde dónde quieres jugar?"
+msgstr "Where do you want to start?"
+
+msgid "Sugerencia del autor"
+msgstr "Author's suggestion"
+
+msgid "Jugar desde la campaña"
+msgstr "Play from the campaign"
+
+msgid "Jugar desde el gobierno"
+msgstr "Play from government"
+
+msgid "Empiezas antes de la elección: etapa previa, campaña y votación. Si ganas, gobiernas."
+msgstr "You start before the election: pre-campaign, campaign and vote. If you win, you govern."
+
+msgid "Empiezas en la primera semana de gobierno, como si acabaras de ganar: nombras a tu gabinete y gobiernas."
+msgstr "You start in the first week of government, as if you had just won: you name your cabinet and govern."
+
+msgid "Escenario: %s · desde gobierno · Cambiar"
+msgstr "Scenario: %s · from government · Change"
+
+msgid "Escenario: %s · desde campaña · Cambiar"
+msgstr "Scenario: %s · from campaign · Change"
+
 msgid "%d partidos · Senado: %d de %d · Cámara: %d de %d"
 msgstr "%d parties · Senate: %d of %d · Chamber: %d of %d"
 

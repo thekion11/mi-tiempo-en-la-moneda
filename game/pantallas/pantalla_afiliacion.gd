@@ -53,7 +53,10 @@ func _tarjetas() -> void:
 func _boton_escenarios() -> Button:
 	## §FD: sin escenario, una entrada discreta a la lista; con uno elegido, su título y la opción de cambiarlo.
 	var esc: Variant = FlujoEscenarios.elegido
-	var t := tr("Escenario: %s · Cambiar") % str((esc as Dictionary).get("titulo", "")) if Escenario.hay(esc) else tr("Escenarios: otros partidos y otro Congreso")
+	var t := tr("Escenarios: otros partidos y otro Congreso")
+	if Escenario.hay(esc):  # con el inicio que eligió el jugador al tocar «Jugar» (HojaInicio)
+		var fmt := tr("Escenario: %s · desde gobierno · Cambiar") if InicioEscenario.es_gobierno(esc) else tr("Escenario: %s · desde campaña · Cambiar")
+		t = fmt % str((esc as Dictionary).get("titulo", ""))
 	var b := Tema.boton_secundario(t, Tema.ORO, 46)
 	b.name = "Escenarios"
 	b.clip_text = true
