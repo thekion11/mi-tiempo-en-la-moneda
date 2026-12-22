@@ -1,0 +1,68 @@
+class_name CarreraGuardado
+extends RefCounted
+## Guardado por eventos del modo «Carrera desde cero» (§R15): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
+## antes de reproducir (igual que ValidarGuardado para la partida de gobierno) y reproducción exacta. tools/check_entradas.py revisa que
+## cada tipo que anotan CarreraVida y CarreraPolitica esté en ENTRADAS y en el `match` de reproducir.
+
+const S := TYPE_STRING
+const I := TYPE_INT
+## tipo de entrada -> {clave: tipo} obligatorias (los números JSON llegan como float: cuentan como entero si no tienen decimales)
+const ENTRADAS := {
+	"v_semestre": {"foco": S}, "v_estudiar": {"carrera": S, "institucion": S, "pago": S}, "v_trabajo": {"id": S}, "v_afiliar": {"partido": S},
+	"v_decision": {"evento": S, "idx": I}, "v_postular": {"cargo": S}, "v_campana": {"accion": S}, "v_presidencial": {"via": S},
+}
+
+
+static func entrada_valida(e: Variant) -> bool:
+	## ¿La entrada tiene un tipo conocido y sus claves con el tipo esperado?
+	if not (e is Dictionary) or not (e.get("tipo") is String) or not ENTRADAS.has(String(e["tipo"])):
+		return false
+	var req: Dictionary = ENTRADAS[String(e["tipo"])]
+	for k in req:
+		var x: Variant = e.get(k)
+		if int(req[k]) == I:
+			if not ((x is int) or ((x is float) and x == floorf(x))):
+				return false
+		elif typeof(x) != int(req[k]):
+			return false
+	return true
+
+
+static func valido(g: Variant) -> bool:
+	## ¿El guardado tiene versión conocida, semilla entera, inicio con textos y entradas válidas?
+	if not (g is Dictionary) or not (g.get("entradas") is Array) or not (g.get("inicio") is Dictionary):
+		return false
+	var ver: Variant = g.get("version")
+	var sem: Variant = g.get("semilla")
+	if not ((ver is int) or (ver is float)) or int(ver) < 1 or int(ver) > CarreraVida.VERSION or not ((sem is int) or ((sem is float) and sem == floorf(sem))):
+		return false
+	for k in ["nombre", "region", "origen"]:
+		if not (g["inicio"].get(k) is String):
+			return false
+	return (g["entradas"] as Array).all(func(e: Variant) -> bool: return entrada_valida(e))
+
+
+static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> CarreraVida:
+	## Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido).
+	if not valido(g):
+		return null
+	var v := CarreraVida.crear(cat, partidos, int(g["semilla"]), g["inicio"])
+	for e in g["entradas"]:
+		match String(e["tipo"]):
+			"v_semestre":
+				v.avanzar_semestre(String(e["foco"]))
+			"v_estudiar":
+				v.estudiar(String(e["carrera"]), String(e["institucion"]), String(e["pago"]))
+			"v_trabajo":
+				v.tomar_trabajo(String(e["id"]))
+			"v_afiliar":
+				v.afiliar(String(e["partido"]))
+			"v_decision":
+				v.decidir(String(e["evento"]), int(e["idx"]))
+			"v_postular":
+				CarreraPolitica.postular(v, String(e["cargo"]))
+			"v_campana":
+				CarreraPolitica.campana(v, String(e["accion"]))
+			"v_presidencial":
+				CarreraPolitica.ir_a_presidencia(v, String(e["via"]))
+	return v

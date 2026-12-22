@@ -89,6 +89,58 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
 
+## `CarreraGuardado` (`sim/carrera_guardado.gd`)
+
+- `static entrada_valida(e: Variant) -> bool` — ¿La entrada tiene un tipo conocido y sus claves con el tipo esperado?
+- `static valido(g: Variant) -> bool` — ¿El guardado tiene versión conocida, semilla entera, inicio con textos y entradas válidas?
+- `static reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> CarreraVida` — Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido).
+
+## `CarreraPolitica` (`sim/carrera_politica.gd`)
+
+- `static es_anio_eleccion(v: CarreraVida, tipo: String, a: int) -> bool` — ¿El año `a` de la carrera tiene elección de ese tipo («municipal» o «presidencial»)?
+- `static inscripcion_abierta(v: CarreraVida, tipo: String) -> bool` — ¿Este semestre es el de inscripción de candidaturas de ese tipo de elección?
+- `static proxima_inscripcion(v: CarreraVida, tipo: String) -> int` — Semestre (t) de la próxima inscripción de ese tipo, desde el actual inclusive.
+- `static en_campana(v: CarreraVida) -> bool` — ¿Hay una candidatura cuya elección es este semestre? (Bloquea avanzar hasta jugar las semanas.)
+- `static requisitos(v: CarreraVida, cargo: String, via: String = "") -> Dictionary` — {ok, razon}: ¿puede inscribir esta candidatura ahora? `via` solo para la presidencia: «partido», «independiente» o «propio».
+- `static postular(v: CarreraVida, cargo: String) -> Dictionary` — Inscribe una candidatura local (concejal o alcalde); la campaña se juega en el semestre de la elección.
+- `static campana(v: CarreraVida, accion: String) -> Dictionary` — Una semana de campaña con una acción; en la última semana se vota.
+- `static voto(v: CarreraVida, cargo: String, con_ruido: bool) -> float` — Porcentaje de votos del jugador (sin ruido: la proyección que ve en campaña).
+- `static meta(v: CarreraVida, cargo: String, con_ruido: bool) -> float` — Lo que hay que superar: el umbral de un escaño de concejal o el voto del rival principal a alcalde.
+- `static al_cambiar_semestre(v: CarreraVida) -> void` — Al pasar de semestre: el cargo termina si pasó su periodo sin reelección.
+- `static ir_a_presidencia(v: CarreraVida, via: String) -> Dictionary` — Inscribe la candidatura presidencial (35 años al día de la elección, art. 25 de la Constitución) y cierra la vida civil:
+- `static cargo_mayor(v: CarreraVida) -> String` — El cargo más alto que ejerció ("" si ninguno), según data › orden_cargos.
+- `static resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionary` — Lo que la carrera deja a la partida presidencial: afiliación y partido, personaje (biografía por etapas, rasgos y estilo para
+- `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera a los indicadores iniciales del partido (acotados a 0..100) y anota la vida en partido.vida.
+
+## `CarreraVida` (`sim/carrera_vida.gd`)
+
+- `static crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary) -> CarreraVida` — Vida nueva a los 18 años: nombre acortado, región y origen familiar (bajos, medios o altos; uno desconocido cae en «medios»).
+- `edad(t: int = -1) -> int` — Edad en años cumplidos en el semestre `t` (por defecto, el actual).
+- `anio(t: int = -1) -> int` — Año de la carrera (0 = el año en que cumples 18).
+- `semestre_anio() -> int` — 0 = primer semestre (marzo a julio, inscripción de candidaturas); 1 = segundo (agosto a diciembre, elecciones).
+- `azar(clave: String) -> float` — Número en [0, 1) fijo para esta semilla, este semestre y esta clave (no consume ningún generador).
+- `terminada() -> bool` — ¿La vida ya terminó (salto a la presidencia o retiro)?
+- `estudiando() -> bool` — ¿Está cursando una carrera?
+- `nivel_titulo() -> String` — Mayor título obtenido: «ninguno», «tecnico» o «profesional» (orden de data › niveles).
+- `tiene_titulo_de(carrera: String) -> bool` — ¿Se tituló de esa carrera?
+- `carrera(id: String) -> Dictionary` — Ficha de una carrera del catálogo ({} si no existe).
+- `trabajo(id: String) -> Dictionary` — Ficha de un trabajo del catálogo ({} si no existe).
+- `evento(id: String) -> Dictionary` — Ficha de un evento de vida ({} si no existe).
+- `promedio() -> float` — Promedio de notas de la carrera en curso (0 si aún no hay notas).
+- `focos_validos() -> Dictionary` — Focos que se pueden elegir este semestre: los del cargo si ejerces uno con focos propios; si no, los de la vida civil.
+- `bloqueo() -> String` — Razón que impide avanzar o decidir (vacía si no hay): vida terminada, decisión pendiente o campaña en curso.
+- `avanzar_semestre(foco: String) -> Dictionary` — Cierra el semestre con su foco: estudios y notas, sueldo y gastos, cargo, eventos de vida y salto al siguiente.
+- `estudiar(id_carrera: String, institucion: String, pago: String) -> Dictionary` — Matrícula en una carrera, institución y financiamiento (gratuidad solo con un origen que la permite; «familia» solo si la familia paga).
+- `pago_disponible(pago: String) -> bool` — ¿Ese financiamiento está al alcance de este personaje?
+- `requisito_trabajo(id: String) -> String` — Razón por la que no puede tomar ese trabajo ("" si puede).
+- `tomar_trabajo(id: String) -> Dictionary` — Toma un trabajo del catálogo o, con "", renuncia al actual.
+- `afiliar(id_partido: String) -> Dictionary` — Milita en un partido ficticio o, con "", pasa a independiente (pierde el apoyo acumulado en el partido).
+- `decidir(id_evento: String, idx: int) -> Dictionary` — Resuelve el evento de vida pendiente con la opción `idx`.
+- `aplicar(ef: Dictionary) -> void` — Efectos de la política (campaña, resultado de una elección): mismas reglas que los de la vida civil.
+- `cronica(k: String, a: String, b: String) -> void` — Agrega un hecho a «Tu historia» (lo redacta la interfaz con su plantilla por tipo `k`).
+- `anotar(tipo: String, datos: Dictionary) -> void` — Entrada de una acción política válida (CarreraPolitica); los tipos están en CarreraGuardado.ENTRADAS.
+- `exportar(huella: String) -> Dictionary` — Guardado por eventos: versión, semilla, inicio, huella de data/carrera_vida.json y entradas.
+
 ## `CharlaPersonajes` (`sim/charla_personajes.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › personajes_profundidad › charla ({} si no existe: no hay respuestas).
@@ -689,6 +741,8 @@
 ## `MotorCampana` (`sim/motor_campana.gd`)
 
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+- `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
+- `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
 - `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
@@ -1249,6 +1303,7 @@
 - `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
 - `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
 - `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
 - `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
