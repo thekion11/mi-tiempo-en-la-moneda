@@ -111,7 +111,7 @@ for _ep in sorted((RAIZ / "data" / "epocas").glob("*.json")):
     _n = "epocas/" + _ep.name
     if _ep.name == "indice.json":
         FUENTES[_n] = ("", "", ["epocas.*.titulo", "escenario.titulo", "escenario.descripcion", "escenario.descripcion_sin_congreso", "escenario.generico.nombre",
-                                "escenario.otros.nombre", "escenario.nombre_generico", "escenario.lider_neutro", "escenario.modos.*", "escenario.modos.como_llego.*",
+                                "escenario.otros.nombre", "escenario.nombre_generico", "escenario.lider_neutro",  # escenario.modos.* no: los traduce game/componentes/textos_epoca.gd con en.po (por plantilla)
                                 "escenario.economia.inflacion", "escenario.economia.inflacion_tope", "escenario.economia.inflacion_baja", "escenario.economia.texto",
                                 "escenario.economia.exportaciones", "escenario.economia.moneda", "escenario.economia.sin_informe",
                                 "escenario.propias.cartas.*.carta.titulo", "escenario.propias.cartas.*.carta.sabor", "escenario.propias.cartas.*.carta.dato_real",

@@ -12729,7 +12729,7 @@ msgid "%d en trámite; %d se votan en las próximas dos semanas."
 msgstr "%d going through Congress; %d are voted on in the next two weeks."
 
 msgid "Cámara: %d de %d votos a favor esperados (mayoría: %d)."
-msgstr "Chamber: %d of %d votes expected in favour (majority: %d)."
+msgstr "Chamber: %d of %d votes expected in favor (majority: %d)."
 
 msgid "ESTA SEMANA EN EL CONGRESO"
 msgstr "THIS WEEK IN CONGRESS"
@@ -12738,7 +12738,7 @@ msgid "Ocultar las cámaras"
 msgstr "Hide the chambers"
 
 msgid "Senado: %d de %d votos a favor esperados (mayoría: %d)."
-msgstr "Senate: %d of %d votes expected in favour (majority: %d)."
+msgstr "Senate: %d of %d votes expected in favor (majority: %d)."
 
 msgid "Sin proyectos en trámite: presenta uno más abajo o juega una carta con ley."
 msgstr "No bills going through: submit one below or play a card with a law."
