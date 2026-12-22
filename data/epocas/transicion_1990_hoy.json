@@ -2914,7 +2914,7 @@
     "presidente_real": {
      "nombre": "Presidente de la República (2010-2014)",
      "real": false,
-     "estilo": "Estilo gerencial y de metas, foco en crecimiento y reconstrucción; dificultades para manejar la movilización social. Murió en 2024: utilizable desde 2029."
+     "estilo": "Estilo gerencial y de metas, foco en crecimiento y reconstrucción; dificultades para manejar la movilización social."
     },
     "contrincante": null
    },
@@ -4191,7 +4191,7 @@
     "presidente_real": {
      "nombre": "Presidente de la República (2018-2022)",
      "real": false,
-     "estilo": "Gestión tecnocrática; frente al estallido alternó estado de emergencia y acuerdo constitucional; en pandemia priorizó vacunación y ayudas. Murió en 2024: utilizable desde 2029."
+     "estilo": "Gestión tecnocrática; frente al estallido alternó estado de emergencia y acuerdo constitucional; en pandemia priorizó vacunación y ayudas."
     },
     "contrincante": null
    },

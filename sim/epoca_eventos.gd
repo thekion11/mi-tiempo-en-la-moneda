@@ -17,6 +17,8 @@ extends RefCounted
 ##   corte de personajes; se compara el último día posible de la fecha: «2025» = 2025-12-31; un rango, su segundo año; sin fecha, el inicio
 ##   del gobierno) y los marcados `resultado_sin_verificar` por tools/importar_epocas.py. La historia reciente no está asentada: lo que pasó
 ##   puede cambiar o no conocerse, y sus protagonistas viven.
+## - Fechas fijas (fechas_fijas, revisión del 22-dic-2026): los eventos genéricos del juego anclados a una fecha civil van a esa fecha de la
+##   época en vez de al día del mandato contado desde el 11 de marzo.
 
 
 static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array:
@@ -63,6 +65,56 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 				e["opciones"] = ops
 		out.append(e)
 	return out
+
+
+static func fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array:
+	## Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
+	## tools/epocas_eventos_genericos.json: {dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) en un gobierno que empieza el `inicio` (AAAA-MM-DD).
+	## Devuelve [mover, quitar]: `mover` = {id: día} con el día de la k-ésima vez que llega la fecha desde el inicio (incluido), solo si
+	## cambia; `quitar` = `fuera` más los que caen después del mandato (hemiciclo.duracion_mandato_dias), en el orden del catálogo. Los de
+	## `fuera` no se mueven. Ejemplo: Fiestas Patrias del año 1 en el gobierno que empieza el 24-dic-1938 cae el 18-sep-1939 (día 269).
+	var fijas: Dictionary = (cfg.get("eventos_genericos", {}) as Dictionary).get("fecha_fija", {})
+	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var d0 := EscenarioCalendario.dias(inicio)
+	var ya := {}
+	for id in fuera:
+		ya[String(id)] = true
+	var mover := {}
+	var quitar: Array = []
+	for ev in datos.get("eventos", []):
+		var id := String(ev["id"])
+		if ya.has(id):
+			quitar.append(id)
+			continue
+		if not (fijas.get(id) is Dictionary):
+			continue
+		var dia := _fecha_fija(fijas[id], d0, int(inicio.left(4))) - d0 + 1
+		if dia > dur:
+			quitar.append(id)
+		elif dia != int(ev["dia_objetivo"]):
+			mover[id] = dia
+	return [mover, quitar]
+
+
+static func _fecha_fija(ff: Dictionary, d0: int, anio0: int) -> int:
+	## Días desde 1970 de la `vez`-ésima vez que llega la fecha desde el día `d0` (incluido). Cada año trae una sola, así que se encuentra en
+	## a lo más vez + 1 años.
+	var vez := maxi(int(ff.get("vez", 1)), 1)
+	var n := 0
+	for anio in range(anio0, anio0 + vez + 1):
+		var md := String(ff.get("dia", "01-01"))
+		var por: Dictionary = ff.get("por_anio", {})
+		var desde := 0
+		for k in por.keys():
+			if int(k) <= anio and int(k) >= desde:  # la clave más reciente que no pase del año
+				desde = int(k)
+				md = String(por[k])
+		var d := DesafioSemanal.dias_civiles(anio, int(md.left(2)), int(md.right(2)))
+		if d >= d0:
+			n += 1
+			if n == vez:
+				return d
+	return d0  # no se llega: en vez + 1 años la fecha llega al menos vez veces
 
 
 static func fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool:

@@ -358,17 +358,20 @@
 - `static gobierno(epoca: Dictionary, gob_id: String) -> Dictionary` — Gobierno de la época por su id; {} si no está.
 - `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
 - `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
-- `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
+- `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios := 0) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
+- `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
 
 ## `EpocaEventos` (`sim/epoca_eventos.gd`)
 
 - `static eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array` — Eventos del escenario para el gobierno `g` de `epoca`, en el formato de EscenarioEventos. `cfg` = indice.json › escenario.
+- `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
 - `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
 
 ## `EpocaModos` (`sim/epoca_modos.gd`)
 
 - `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
 - `static info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Dictionary` — Modos que ofrece el gobierno `gob_id` para su escenario `esc` (el de Epoca.a_escenario): {jugar_como: {nombre ("" si no es
+- `static sin_notas(t: String) -> String` — El estilo sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»): nunca
 - `static con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictionary` — Copia del escenario con el modo elegido: «jugar_como» empieza en el gobierno con `jugador`; «enfrentar» empieza en la campaña (sin
 - `static historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictionary) -> String` — Lo que vino después en la historia real, como texto para el escenario ("" sin un gobierno siguiente ni «en curso»).
 
@@ -378,6 +381,7 @@
 - `static hay(esc: Variant) -> bool` — true si `esc` es un escenario no vacío (un partido sin escenario guarda {} o nada).
 - `static forma_valida(esc: Variant) -> bool` — Revisión estructural sin los catálogos (la usa ValidarGuardado): objeto, formato y versión conocidos, solo claves conocidas y tamaño.
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
+- `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales y eventos copiados y cambiados.
 
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
@@ -402,8 +406,8 @@
 ## `EscenarioEventos` (`sim/escenario_eventos.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
-- `static forma_valida(e: Dictionary) -> bool` — Tipos de los tres campos (la usa Escenario.forma_valida, que no tiene los catálogos).
-- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `eventos` y `quitar_eventos_reales` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los cuatro campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `eventos`, `quitar_eventos_reales`, `quitar_eventos` y `mover_eventos` (ver la cabecera: seguridad siempre; política con `politica`).
 - `static dias_etapa(leyes: Dictionary, etapa: String) -> int` — Días de una etapa, el tope de «dia_objetivo» (el día vuelve a 1 al empezar cada etapa): la previa (etapa_previa.semanas), la campaña
 - `static de_escenario(id: String) -> bool` — ¿Es un evento propio de un escenario? Sus ids («esc_» + lo que quiera el autor) no disparan las mecánicas que buscan palabras en el id
 - `static para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant` — El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.

@@ -11,12 +11,13 @@ extends RefCounted
 ## (fechas reales de 2026 a 2029) y cumbres del continente (membresías de 1994, 1996 y 2012). La Ley de Presupuestos y el plebiscito
 ## siguen: sus años salen del inicio del mandato. Sin desplazamiento (la fecha del juego), las leyes no cambian.
 ## Fechas con DesafioSemanal.dias_civiles y fecha_civil (calendario gregoriano, cualquier año; sin el reloj ni la zona horaria).
-## Seguridad: objeto con solo `inicio_mandato`, una fecha AAAA-MM-DD que existe, de un año mayor que 1000 y no posterior al inicio del
+## Seguridad: objeto con solo `inicio_mandato`, una fecha AAAA-MM-DD que existe, desde el año 1001 (ANIO_MIN) y no posterior al inicio del
 ## mandato del juego. Política (reglas.json): año desde `anio_min_calendario` (1541, el primer gobierno de las épocas).
 
 const CAMPO := "calendario"
 const CLAVES := ["inicio_mandato"]
 const PATRON := "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+const ANIO_MIN := 1001  # seguridad: el primer año aceptado (el mensaje dice el mismo; tools/validar_escenarios.py usa el mismo)
 const SECCIONES_FECHAS := ["calendario", "etapa_previa"]  # secciones de leyes.json con fechas «fecha_…» que se corren
 
 
@@ -64,10 +65,10 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		if not (String(k) in CLAVES):
 			out.append("«calendario»: campo desconocido «%s»." % String(k))
 	var hoy := String(datos["leyes"]["calendario"]["fecha_inicio_mandato"])
-	var minimo := int(r.get("anio_min_calendario", 0)) if politica else 0
+	var minimo := maxi(int(r.get("anio_min_calendario", 0)) if politica else 0, ANIO_MIN)
 	var f: Variant = (c as Dictionary).get("inicio_mandato")
-	if not fecha_valida(f) or int(String(f).left(4)) <= 1000 or String(f) > hoy or int(String(f).left(4)) < minimo:
-		out.append("«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s." % [maxi(minimo, 1000), hoy])
+	if not fecha_valida(f) or int(String(f).left(4)) < minimo or String(f) > hoy:
+		out.append("«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s." % [minimo, hoy])
 
 
 static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:

@@ -1,5 +1,5 @@
 {
- "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto.",
+ "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años.",
  "anio_desconocido": 1990,
  "eventos": {
   "evt_senado_energia_d36": {
@@ -28,35 +28,83 @@
   },
   "evt_cuenta_publica_a1": {
    "desde": 1833,
-   "razon": "Discurso anual del Presidente ante el Congreso: desde la Constitución de 1833 (texto sin fecha ni artículo)."
+   "razon": "Discurso anual del Presidente ante el Congreso: desde la Constitución de 1833 (texto sin fecha ni artículo).",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 1,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
   },
   "evt_presupuesto_a1": {
    "desde": 1833,
-   "razon": "Ley anual de presupuestos: desde la Constitución de 1833."
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 1
+   }
   },
   "evt_cuenta_publica_a2": {
    "desde": 2017,
-   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo."
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 2,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
   },
   "evt_presupuesto_a2": {
    "desde": 1833,
-   "razon": "Ley anual de presupuestos: desde la Constitución de 1833."
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 2
+   }
   },
   "evt_cuenta_publica_a3": {
    "desde": 2017,
-   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo."
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 3,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
   },
   "evt_presupuesto_a3": {
    "desde": 1833,
-   "razon": "Ley anual de presupuestos: desde la Constitución de 1833."
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 3
+   }
   },
   "evt_presupuesto_a4": {
    "desde": 1833,
-   "razon": "Ley anual de presupuestos: desde la Constitución de 1833."
+   "razon": "Ley anual de presupuestos: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "09-30",
+    "vez": 4
+   }
   },
   "evt_cuenta_publica_a4": {
    "desde": 2017,
-   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo."
+   "razon": "Cita el 1 de junio y el art. 24 vigente; de 1925 a 2016 la cuenta fue el 21 de mayo.",
+   "fecha_fija": {
+    "dia": "06-01",
+    "vez": 4,
+    "por_anio": {
+     "1925": "05-21",
+     "2017": "06-01"
+    }
+   }
   },
   "evt_franja": {
    "desde": 1988,
@@ -116,35 +164,67 @@
   },
   "evt_fiestas_patrias_a1": {
    "desde": 1833,
-   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República."
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 1
+   }
   },
   "evt_fiestas_patrias_a2": {
    "desde": 1833,
-   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República."
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 2
+   }
   },
   "evt_fiestas_patrias_a3": {
    "desde": 1833,
-   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República."
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 3
+   }
   },
   "evt_fiestas_patrias_a4": {
    "desde": 1833,
-   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República."
+   "razon": "Fiestas Patrias con Te Deum y Parada Militar: tradición de la República.",
+   "fecha_fija": {
+    "dia": "09-18",
+    "vez": 4
+   }
   },
   "evt_vota_presupuesto_a1": {
    "desde": 1833,
-   "razon": "Votación anual del presupuesto: desde la Constitución de 1833."
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 1
+   }
   },
   "evt_vota_presupuesto_a2": {
    "desde": 1833,
-   "razon": "Votación anual del presupuesto: desde la Constitución de 1833."
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 2
+   }
   },
   "evt_vota_presupuesto_a3": {
    "desde": 1833,
-   "razon": "Votación anual del presupuesto: desde la Constitución de 1833."
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 3
+   }
   },
   "evt_vota_presupuesto_a4": {
    "desde": 1833,
-   "razon": "Votación anual del presupuesto: desde la Constitución de 1833."
+   "razon": "Votación anual del presupuesto: desde la Constitución de 1833.",
+   "fecha_fija": {
+    "dia": "11-27",
+    "vez": 4
+   }
   },
   "evt_encuesta_camp": {
    "desde": 1958,
@@ -232,19 +312,35 @@
   },
   "evt_presup_decision_a1": {
    "desde": 1925,
-   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925."
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 1
+   }
   },
   "evt_presup_decision_a2": {
    "desde": 1925,
-   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925."
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 2
+   }
   },
   "evt_presup_decision_a3": {
    "desde": 1925,
-   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925."
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 3
+   }
   },
   "evt_presup_decision_a4": {
    "desde": 1925,
-   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925."
+   "razon": "«El Congreso solo podrá reducirlo»: regla del siglo XX; por prudencia, desde 1925.",
+   "fecha_fija": {
+    "dia": "10-06",
+    "vez": 4
+   }
   },
   "evt_elecciones_a2": {
    "desde": 2021,
@@ -671,8 +767,8 @@
    "razon": "Endeudamiento de los hogares y créditos de consumo: era moderna."
   },
   "evt_eco_paro_camioneros": {
-   "desde": 1990,
-   "razon": "Precio del diésel y peajes de las autopistas: era moderna."
+   "desde": 1995,
+   "razon": "Peajes de las autopistas: concesiones viales interurbanas con peaje desde mediados de los noventa (régimen de concesiones del MOP de 1991)."
   },
   "evt_soc_listas_espera": {
    "desde": 1990,
@@ -735,16 +831,16 @@
    "razon": "Plazo de evt_ext_puente_caido."
   },
   "evt_ext_gripe_aviar": {
-   "desde": 1990,
-   "razon": "Influenza aviar en planteles: era moderna."
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
   },
   "evt_cad_precio_huevos": {
-   "desde": 1990,
-   "razon": "Cadena de evt_ext_gripe_aviar."
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
   },
   "evt_cad_bioseguridad": {
-   "desde": 1990,
-   "razon": "Cadena de evt_cad_precio_huevos."
+   "desde": 2002,
+   "razon": "Influenza aviar en planteles: el primer brote en Chile fue el de 2002 (H7N3, informado por el SAG)."
   },
   "evt_ext_alza_litio": {
    "desde": 2010,
@@ -760,67 +856,131 @@
   },
   "evt_salario_minimo_a1": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024)."
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 1
+   }
   },
   "evt_dia_trabajador_a1": {
    "desde": 2004,
-   "razon": "Feriado irrenunciable de la Ley 19.973 (2004)."
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 1
+   }
   },
   "evt_pueblos_indigenas_a1": {
    "desde": 2021,
-   "razon": "Feriado de la Ley 21.357 (2021)."
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 1
+   }
   },
   "evt_navidad_a1": {
    "desde": 2024,
-   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante."
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 1
+   }
   },
   "evt_salario_minimo_a2": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024)."
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 2
+   }
   },
   "evt_dia_trabajador_a2": {
    "desde": 2004,
-   "razon": "Feriado irrenunciable de la Ley 19.973 (2004)."
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 2
+   }
   },
   "evt_pueblos_indigenas_a2": {
    "desde": 2021,
-   "razon": "Feriado de la Ley 21.357 (2021)."
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 2
+   }
   },
   "evt_navidad_a2": {
    "desde": 2024,
-   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante."
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 2
+   }
   },
   "evt_salario_minimo_a3": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024)."
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 3
+   }
   },
   "evt_dia_trabajador_a3": {
    "desde": 2004,
-   "razon": "Feriado irrenunciable de la Ley 19.973 (2004)."
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 3
+   }
   },
   "evt_pueblos_indigenas_a3": {
    "desde": 2021,
-   "razon": "Feriado de la Ley 21.357 (2021)."
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 3
+   }
   },
   "evt_navidad_a3": {
    "desde": 2024,
-   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante."
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 3
+   }
   },
   "evt_salario_minimo_a4": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024)."
+   "razon": "Cita la Ley 21.578 (sueldo mínimo de julio de 2024).",
+   "fecha_fija": {
+    "dia": "04-21",
+    "vez": 4
+   }
   },
   "evt_dia_trabajador_a4": {
    "desde": 2004,
-   "razon": "Feriado irrenunciable de la Ley 19.973 (2004)."
+   "razon": "Feriado irrenunciable de la Ley 19.973 (2004).",
+   "fecha_fija": {
+    "dia": "05-01",
+    "vez": 4
+   }
   },
   "evt_pueblos_indigenas_a4": {
    "desde": 2021,
-   "razon": "Feriado de la Ley 21.357 (2021)."
+   "razon": "Feriado de la Ley 21.357 (2021).",
+   "fecha_fija": {
+    "dia": "06-21",
+    "vez": 4
+   }
   },
   "evt_navidad_a4": {
    "desde": 2024,
-   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante."
+   "razon": "Cita las leyes de reajuste con aguinaldo de 2024 en adelante.",
+   "fecha_fija": {
+    "dia": "12-24",
+    "vez": 4
+   }
   },
   "evt_censo_2024": {
    "desde": 2024,
@@ -847,12 +1007,12 @@
    "razon": "Plazo de evt_cri_ciberataque."
   },
   "evt_cri_incendio": {
-   "desde": 1990,
-   "razon": "Incendio con aviones cisterna arrendados: era moderna."
+   "desde": 2017,
+   "razon": "Opción de arrendar aviones cisterna: el arriendo de grandes aviones cisterna se generalizó con los megaincendios de enero de 2017 (criterio conservador)."
   },
   "evt_cad_incendio_urbano": {
-   "desde": 1990,
-   "razon": "Plazo de evt_cri_incendio."
+   "desde": 2017,
+   "razon": "Opción de arrendar aviones cisterna: el arriendo de grandes aviones cisterna se generalizó con los megaincendios de enero de 2017 (criterio conservador)."
   },
   "evt_inf26_ajuste_fiscal": {
    "desde": 2025,
@@ -876,159 +1036,312 @@
   },
   "evt_incendios_temporada_a2": {
    "desde": 2021,
-   "razon": "Nombra a Senapred (desde 2021)."
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 2
+   }
   },
   "evt_receso_legislativo_a2": {
    "desde": 1990,
-   "razon": "Semana distrital de febrero del Congreso: desde 1990."
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 2
+   }
   },
   "evt_vuelta_clases_a2": {
    "desde": 1990,
-   "razon": "Transporte y alimentación escolar al empezar el año: era moderna."
+   "razon": "Transporte y alimentación escolar al empezar el año: era moderna.",
+   "fecha_fija": {
+    "dia": "03-04",
+    "vez": 2
+   }
   },
   "evt_aniversario_fach_a2": {
    "desde": 1930,
-   "razon": "Fuerza Aérea de Chile: desde 1930."
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 2
+   }
   },
   "evt_aniversario_carabineros_a2": {
    "desde": 2025,
-   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025)."
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 2
+   }
   },
   "evt_glorias_navales_a2": {
    "desde": 1880,
-   "razon": "Homenaje a los héroes de Iquique (combate de 1879)."
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 2
+   }
   },
   "evt_temporal_invierno_a2": {
    "desde": 2021,
-   "razon": "Una opción coordina desde Senapred (desde 2021)."
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 2
+   }
   },
   "evt_te_deum_evangelico_a2": {
    "desde": 1975,
-   "razon": "Te Deum evangélico: desde 1975."
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 2
+   }
   },
   "evt_asamblea_onu_a2": {
    "desde": 2010,
-   "razon": "Discursos sobre cambio climático y litio."
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 2
+   }
   },
   "evt_licenciaturas_a2": {
    "desde": 1990,
-   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna."
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 2
+   }
   },
   "evt_teleton_a2": {
    "desde": 1978,
-   "razon": "Teletón: desde 1978."
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 2
+   }
   },
   "evt_anio_nuevo_a2": {
    "desde": 2008,
-   "razon": "Una opción es un saludo en redes."
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 2
+   }
   },
   "evt_cumbre_apec_a2": {
    "desde": 1994,
-   "razon": "Chile es miembro de APEC desde 1994."
+   "razon": "Chile es miembro de APEC desde 1994.",
+   "fecha_fija": {
+    "dia": "11-14",
+    "vez": 2
+   }
   },
   "evt_incendios_temporada_a3": {
    "desde": 2021,
-   "razon": "Nombra a Senapred (desde 2021)."
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 3
+   }
   },
   "evt_receso_legislativo_a3": {
    "desde": 1990,
-   "razon": "Semana distrital de febrero del Congreso: desde 1990."
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 3
+   }
   },
   "evt_vuelta_clases_a3": {
    "desde": 1990,
-   "razon": "Transporte y alimentación escolar al empezar el año: era moderna."
+   "razon": "Transporte y alimentación escolar al empezar el año: era moderna.",
+   "fecha_fija": {
+    "dia": "03-04",
+    "vez": 3
+   }
   },
   "evt_aniversario_fach_a3": {
    "desde": 1930,
-   "razon": "Fuerza Aérea de Chile: desde 1930."
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 3
+   }
   },
   "evt_aniversario_carabineros_a3": {
    "desde": 2025,
-   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025)."
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 3
+   }
   },
   "evt_glorias_navales_a3": {
    "desde": 1880,
-   "razon": "Homenaje a los héroes de Iquique (combate de 1879)."
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 3
+   }
   },
   "evt_temporal_invierno_a3": {
    "desde": 2021,
-   "razon": "Una opción coordina desde Senapred (desde 2021)."
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 3
+   }
   },
   "evt_te_deum_evangelico_a3": {
    "desde": 1975,
-   "razon": "Te Deum evangélico: desde 1975."
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 3
+   }
   },
   "evt_asamblea_onu_a3": {
    "desde": 2010,
-   "razon": "Discursos sobre cambio climático y litio."
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 3
+   }
   },
   "evt_licenciaturas_a3": {
    "desde": 1990,
-   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna."
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 3
+   }
   },
   "evt_teleton_a3": {
    "desde": 1978,
-   "razon": "Teletón: desde 1978."
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 3
+   }
   },
   "evt_anio_nuevo_a3": {
    "desde": 2008,
-   "razon": "Una opción es un saludo en redes."
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 3
+   }
   },
   "evt_cumbre_celac_a3": {
    "desde": 2011,
-   "razon": "CELAC: desde 2011."
+   "razon": "CELAC: desde 2011.",
+   "fecha_fija": {
+    "dia": "04-10",
+    "vez": 3
+   }
   },
   "evt_incendios_temporada_a4": {
    "desde": 2021,
-   "razon": "Nombra a Senapred (desde 2021)."
+   "razon": "Nombra a Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "01-10",
+    "vez": 4
+   }
   },
   "evt_receso_legislativo_a4": {
    "desde": 1990,
-   "razon": "Semana distrital de febrero del Congreso: desde 1990."
+   "razon": "Semana distrital de febrero del Congreso: desde 1990.",
+   "fecha_fija": {
+    "dia": "02-02",
+    "vez": 4
+   }
   },
   "evt_aniversario_fach_a4": {
    "desde": 1930,
-   "razon": "Fuerza Aérea de Chile: desde 1930."
+   "razon": "Fuerza Aérea de Chile: desde 1930.",
+   "fecha_fija": {
+    "dia": "03-21",
+    "vez": 4
+   }
   },
   "evt_aniversario_carabineros_a4": {
    "desde": 2025,
-   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025)."
+   "razon": "Una opción envía a quien encabeza el Ministerio de Seguridad (2025).",
+   "fecha_fija": {
+    "dia": "04-27",
+    "vez": 4
+   }
   },
   "evt_glorias_navales_a4": {
    "desde": 1880,
-   "razon": "Homenaje a los héroes de Iquique (combate de 1879)."
+   "razon": "Homenaje a los héroes de Iquique (combate de 1879).",
+   "fecha_fija": {
+    "dia": "05-21",
+    "vez": 4
+   }
   },
   "evt_temporal_invierno_a4": {
    "desde": 2021,
-   "razon": "Una opción coordina desde Senapred (desde 2021)."
+   "razon": "Una opción coordina desde Senapred (desde 2021).",
+   "fecha_fija": {
+    "dia": "07-08",
+    "vez": 4
+   }
   },
   "evt_te_deum_evangelico_a4": {
    "desde": 1975,
-   "razon": "Te Deum evangélico: desde 1975."
+   "razon": "Te Deum evangélico: desde 1975.",
+   "fecha_fija": {
+    "dia": "09-13",
+    "vez": 4
+   }
   },
   "evt_asamblea_onu_a4": {
    "desde": 2010,
-   "razon": "Discursos sobre cambio climático y litio."
+   "razon": "Discursos sobre cambio climático y litio.",
+   "fecha_fija": {
+    "dia": "09-22",
+    "vez": 4
+   }
   },
   "evt_licenciaturas_a4": {
    "desde": 1990,
-   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna."
+   "razon": "Escuelas matrices de las Fuerzas Armadas y de Orden: era moderna.",
+   "fecha_fija": {
+    "dia": "12-10",
+    "vez": 4
+   }
   },
   "evt_teleton_a4": {
    "desde": 1978,
-   "razon": "Teletón: desde 1978."
+   "razon": "Teletón: desde 1978.",
+   "fecha_fija": {
+    "dia": "12-01",
+    "vez": 4
+   }
   },
   "evt_anio_nuevo_a4": {
    "desde": 2008,
-   "razon": "Una opción es un saludo en redes."
+   "razon": "Una opción es un saludo en redes.",
+   "fecha_fija": {
+    "dia": "12-31",
+    "vez": 4
+   }
   },
   "evt_cumbre_mercosur_a4": {
    "desde": 1996,
-   "razon": "Chile, Estado asociado del Mercosur desde 1996."
+   "razon": "Chile, Estado asociado del Mercosur desde 1996.",
+   "fecha_fija": {
+    "dia": "07-02",
+    "vez": 4
+   }
   },
   "evt_mitad_mandato_a3": {
-   "desde": 2006,
-   "razon": "«Dos años de gobierno» como mitad: mandato de 4 años desde 2006 (de 1994 a 2006 fue de 6)."
+   "desde": 1990,
+   "razon": "«Dos años de gobierno» como mitad: solo en mandatos de 4 años (1990-1994 y desde 2006; de 1994 a 2006 fueron de 6).",
+   "mandato_anios": 4
   },
   "evt_eco_litio_record": {
    "desde": 2010,

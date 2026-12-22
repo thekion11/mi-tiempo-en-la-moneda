@@ -159,13 +159,13 @@ func catalogo() -> Array:
 	## Los partidos como quedan con el escenario. Si el escenario tiene algo por corregir (un nombre vacío mientras se escribe), la
 	## lista igual muestra los partidos que se agregaron y quitaron, siempre que cada agregado se base en un partido del juego.
 	if Escenario.errores(escenario, datos, false).is_empty():  # no pasa por Escenario.aplicar: con un error avisaría en el registro en cada toque
-		return Escenario._catalogo(datos, escenario)
+		return Escenario.catalogo_partidos(datos, escenario)
 	var bases := {}
 	for p in datos.get("coalicion", []):
 		bases[String(p["id"])] = true
 	var ps: Variant = escenario.get("partidos")
 	if ps is Dictionary and (ps.get("agregar", []) as Array).all(func(a: Variant) -> bool: return a is Dictionary and bases.has(str(a.get("basado_en", "")))):
-		return Escenario._catalogo(datos, escenario)
+		return Escenario.catalogo_partidos(datos, escenario)
 	return datos.get("coalicion", []) as Array
 
 

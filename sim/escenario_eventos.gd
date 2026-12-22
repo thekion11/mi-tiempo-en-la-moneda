@@ -19,13 +19,20 @@ extends RefCounted
 ## - Partida corta (partido.duracion = «corta»): a_corta comprime los días de los eventos de gobierno a las semanas del gobierno corto.
 ## - `quitar_eventos`: lista de ids de eventos del juego (data/eventos.json y los reales) que no entran en la copia del catálogo. Las épocas
 ##   quitan así los eventos genéricos de hoy (tools/epocas_eventos_genericos.json; Epoca.a_escenario); un jugador también puede usarlo.
-##   Seguridad: lista de textos, ids del catálogo del juego y sin repetir (su largo queda acotado por el catálogo). Política: max_quitar_eventos.
+##   Seguridad: lista de textos, ids del catálogo del juego y sin repetir; a lo más tantos como eventos tiene el juego (sin tope en reglas.json).
 ##   Quitar un evento no rompe nada: lo que lo busca por id (seguimientos de cadena, cartas, balas de plata, choques económicos) mira lo que
 ##   ocurrió, y un seguimiento cuyo evento falta no se dispara (MotorEventos._cumplir_pendientes).
+## - `mover_eventos`: objeto {id de un evento programado del juego: día nuevo}. Las épocas mueven así los eventos genéricos anclados a una
+##   fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto…) a esa fecha de la época (EpocaEventos.fechas_fijas). Se aplica en la copia
+##   del catálogo con COPIAS de esos eventos (el catálogo normal y el índice compartido, IndiceEventos, no cambian). Seguridad: ids de
+##   eventos programados del juego, que no se quitan (`quitar_eventos`), y días de 1 al largo de la etapa del evento (dias_etapa); a lo
+##   más tantos como eventos tiene el juego. En la partida corta (a_corta) no se comprimen: van atados al calendario y los que caen después
+##   del gobierno corto simplemente no llegan.
 
 const CAMPO := "eventos"
 const QUITAR_REALES := "quitar_eventos_reales"
 const QUITAR := "quitar_eventos"
+const MOVER := "mover_eventos"
 const PREFIJO := "esc_"  # separa los eventos de escenario de los del juego y de los que MotorEventos.decidir deriva por prefijo
 const HORA := "10:00"  # hora que muestra la hoja del evento si el escenario no trae una
 const CLAVES := ["id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
@@ -39,12 +46,13 @@ const PATRON_FECHA := "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?$"  # 1990-0
 static func hay(e: Dictionary) -> bool:
 	## true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
 	return (e.get(CAMPO) is Array and not (e[CAMPO] as Array).is_empty()) or (e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES])) \
-			or (e.get(QUITAR) is Array and not (e[QUITAR] as Array).is_empty())
+			or (e.get(QUITAR) is Array and not (e[QUITAR] as Array).is_empty()) or (e.get(MOVER) is Dictionary and not (e[MOVER] as Dictionary).is_empty())
 
 
 static func forma_valida(e: Dictionary) -> bool:
-	## Tipos de los tres campos (la usa Escenario.forma_valida, que no tiene los catálogos).
-	return (not e.has(CAMPO) or e[CAMPO] is Array) and (not e.has(QUITAR_REALES) or e[QUITAR_REALES] is bool) and (not e.has(QUITAR) or e[QUITAR] is Array)
+	## Tipos de los cuatro campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+	return (not e.has(CAMPO) or e[CAMPO] is Array) and (not e.has(QUITAR_REALES) or e[QUITAR_REALES] is bool) and (not e.has(QUITAR) or e[QUITAR] is Array) \
+			and (not e.has(MOVER) or e[MOVER] is Dictionary)
 
 
 static func _calza(patron: String, valor: Variant) -> bool:
@@ -52,11 +60,13 @@ static func _calza(patron: String, valor: Variant) -> bool:
 
 
 static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
-	## Errores de `eventos` y `quitar_eventos_reales` (ver la cabecera: seguridad siempre; política con `politica`).
+	## Errores de `eventos`, `quitar_eventos_reales`, `quitar_eventos` y `mover_eventos` (ver la cabecera: seguridad siempre; política con `politica`).
 	if e.has(QUITAR_REALES) and not (e[QUITAR_REALES] is bool):
 		out.append("«quitar_eventos_reales» debe ser verdadero o falso.")
 	if e.has(QUITAR):
-		_errores_quitar(e[QUITAR], datos, r, out, politica)
+		_errores_quitar(e[QUITAR], datos, out)
+	if e.has(MOVER):
+		_errores_mover(e, datos, out)
 	if not e.has(CAMPO):
 		return
 	var lista: Variant = e[CAMPO]
@@ -80,13 +90,15 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		_errores_evento(lista[i], i + 1, datos, r, out, politica, del_juego, familias, vistos)
 
 
-static func _errores_quitar(q: Variant, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
-	## `quitar_eventos`: lista de ids de eventos del catálogo del juego, sin repetir (seguridad); a lo más max_quitar_eventos (política).
+static func _errores_quitar(q: Variant, datos: Dictionary, out: Array[String]) -> void:
+	## `quitar_eventos`: lista de ids de eventos del catálogo del juego, sin repetir; a lo más tantos como eventos tiene el juego (crece con el
+	## catálogo: la Colonia quita 269 de 310). Sin política propia en reglas.json.
 	if not (q is Array):
 		out.append("«quitar_eventos» debe ser una lista de ids de eventos del juego.")
 		return
-	if politica and (q as Array).size() > int(r.get("max_quitar_eventos", 0)):
-		out.append("«quitar_eventos» trae %d eventos y el máximo es %d." % [(q as Array).size(), int(r.get("max_quitar_eventos", 0))])
+	if (q as Array).size() > (datos.get("eventos", []) as Array).size():
+		out.append("«quitar_eventos» trae %d eventos y el juego tiene %d." % [(q as Array).size(), (datos.get("eventos", []) as Array).size()])
+		return
 	var del_juego := {}
 	for ev in datos.get("eventos", []):
 		del_juego[String(ev["id"])] = true
@@ -96,6 +108,33 @@ static func _errores_quitar(q: Variant, datos: Dictionary, r: Dictionary, out: A
 			out.append("No se puede quitar el evento «%s»: no es un evento del juego o está repetido." % str(x))
 			return  # uno basta: la lista puede ser larga
 		vistos[String(x)] = true
+
+
+static func _errores_mover(e: Dictionary, datos: Dictionary, out: Array[String]) -> void:
+	## `mover_eventos`: {id: día} con ids de eventos programados del juego que no se quitan y días dentro de la etapa de cada evento.
+	var m: Variant = e[MOVER]
+	if not (m is Dictionary):
+		out.append("«mover_eventos» debe ser un objeto {id de un evento del juego: día}.")
+		return
+	var cat := {}
+	for ev in datos.get("eventos", []):
+		cat[String(ev["id"])] = ev
+	if (m as Dictionary).size() > cat.size():
+		out.append("«mover_eventos» trae %d eventos y el juego tiene %d." % [(m as Dictionary).size(), cat.size()])
+		return
+	var quitados := {}
+	for x in (e[QUITAR] if e.get(QUITAR) is Array else []):
+		quitados[str(x)] = true
+	for k in (m as Dictionary).keys():
+		var ev: Dictionary = cat.get(k, {}) if k is String else {}
+		if ev.is_empty() or String(ev.get("tipo", "")) != "programado" or quitados.has(String(k)):
+			out.append("No se puede mover el evento «%s»: no es un evento programado del juego o se quita." % str(k))
+			return  # uno basta: el objeto puede ser largo
+		var dur := dias_etapa(datos["leyes"], String(ev.get("etapa", "gobierno")))
+		var d: Variant = m[k]
+		if not Escenario._entero(d) or int(d) < 1 or int(d) > dur:
+			out.append("«mover_eventos»: el día del evento «%s» va de 1 a %d." % [String(k), dur])
+			return
 
 
 static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool, del_juego: Dictionary, familias: Dictionary, vistos: Dictionary) -> void:
@@ -228,15 +267,21 @@ static func a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary:
 
 static func catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	## Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
-	## `quitar_eventos_reales` ni los de `quitar_eventos`) y los del escenario al final, en el formato completo del catálogo. Copia nueva; `datos` no cambia.
+	## `quitar_eventos_reales` ni los de `quitar_eventos`; copias con su día nuevo los de `mover_eventos`) y los del escenario al final, en el formato completo del catálogo. Copia nueva; `datos` no cambia.
 	var base: Array = datos.get("eventos", [])
 	var out: Array = []
 	var reales: bool = e.get(QUITAR_REALES) is bool and bool(e[QUITAR_REALES])
 	var quitar := {}
 	for id in e.get(QUITAR, []):
 		quitar[String(id)] = true
+	var mover: Dictionary = e.get(MOVER, {})
 	for ev in base:
 		if quitar.has(String(ev["id"])) or (reales and (ev as Dictionary).get("meta") is Dictionary and (ev["meta"] as Dictionary).has("fecha_real")):
+			continue
+		if mover.has(String(ev["id"])):  # copia: el evento del juego lo comparten el catálogo normal y el índice compartido (IndiceEventos)
+			var x: Dictionary = (ev as Dictionary).duplicate()
+			x["dia_objetivo"] = int(mover[String(ev["id"])])
+			out.append(x)
 			continue
 		out.append(ev)
 	for ev in e.get(CAMPO, []):

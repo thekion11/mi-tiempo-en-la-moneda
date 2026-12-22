@@ -70,7 +70,7 @@
    "nota": "sim/epoca_modos.gd: rival_generico (rival del modo «Enfrentar al presidente real» cuando su nombre no es utilizable), historia* y como_llego (texto de «historia_siguiente»: el gobierno que vino después) y tolerancia_dias (un gobierno siguiente puede empezar hasta tantos días antes de que termine este, por las fechas parciales; así un gobierno que se superpone, como el plebiscito de 1988 dentro del de 1985-1990, no cuenta como el siguiente)."
   },
   "eventos_genericos": {
-   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales.",
+   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos que solo quedan en los gobiernos de ese largo.",
    "desde": {
     "evt_senado_energia_d36": 1990,
     "evt_sequia_norte": 1925,
@@ -236,7 +236,7 @@
     "evt_eco_remate_cobre": 1987,
     "evt_eco_cierre_planta": 2002,
     "evt_eco_deuda_hogares": 1990,
-    "evt_eco_paro_camioneros": 1990,
+    "evt_eco_paro_camioneros": 1995,
     "evt_soc_listas_espera": 1990,
     "evt_soc_toma_liceos": 1990,
     "evt_soc_campamentos": 1990,
@@ -252,9 +252,9 @@
     "evt_cad_marea_negra": 1950,
     "evt_ext_puente_caido": 1950,
     "evt_cad_pueblos_aislados": 1950,
-    "evt_ext_gripe_aviar": 1990,
-    "evt_cad_precio_huevos": 1990,
-    "evt_cad_bioseguridad": 1990,
+    "evt_ext_gripe_aviar": 2002,
+    "evt_cad_precio_huevos": 2002,
+    "evt_cad_bioseguridad": 2002,
     "evt_ext_alza_litio": 2010,
     "evt_ext_credito_multilateral": 1960,
     "evt_ext_gremio_vivienda": 1951,
@@ -280,8 +280,8 @@
     "evt_cad_apagon_largo": 1990,
     "evt_cri_ciberataque": 2010,
     "evt_cad_datos_filtrados": 2010,
-    "evt_cri_incendio": 1990,
-    "evt_cad_incendio_urbano": 1990,
+    "evt_cri_incendio": 2017,
+    "evt_cad_incendio_urbano": 2017,
     "evt_inf26_ajuste_fiscal": 2025,
     "evt_inf26_cotizacion_empleador": 2025,
     "evt_inf26_desempleo": 2025,
@@ -325,7 +325,7 @@
     "evt_teleton_a4": 1978,
     "evt_anio_nuevo_a4": 2008,
     "evt_cumbre_mercosur_a4": 1996,
-    "evt_mitad_mandato_a3": 2006,
+    "evt_mitad_mandato_a3": 1990,
     "evt_eco_litio_record": 2010,
     "evt_interpelacion_seguridad": 2025,
     "evt_interpelacion_salud": 2005,
@@ -341,6 +341,323 @@
     "evt_cad_banos_t_recorte": 2020,
     "evt_cad_banos_t_sobreprecio": 2020,
     "evt_cad_banos_t_abandono": 2020
+   },
+   "fecha_fija": {
+    "evt_cuenta_publica_a1": {
+     "dia": "06-01",
+     "vez": 1,
+     "por_anio": {
+      "1925": "05-21",
+      "2017": "06-01"
+     }
+    },
+    "evt_presupuesto_a1": {
+     "dia": "09-30",
+     "vez": 1
+    },
+    "evt_cuenta_publica_a2": {
+     "dia": "06-01",
+     "vez": 2,
+     "por_anio": {
+      "1925": "05-21",
+      "2017": "06-01"
+     }
+    },
+    "evt_presupuesto_a2": {
+     "dia": "09-30",
+     "vez": 2
+    },
+    "evt_cuenta_publica_a3": {
+     "dia": "06-01",
+     "vez": 3,
+     "por_anio": {
+      "1925": "05-21",
+      "2017": "06-01"
+     }
+    },
+    "evt_presupuesto_a3": {
+     "dia": "09-30",
+     "vez": 3
+    },
+    "evt_presupuesto_a4": {
+     "dia": "09-30",
+     "vez": 4
+    },
+    "evt_cuenta_publica_a4": {
+     "dia": "06-01",
+     "vez": 4,
+     "por_anio": {
+      "1925": "05-21",
+      "2017": "06-01"
+     }
+    },
+    "evt_fiestas_patrias_a1": {
+     "dia": "09-18",
+     "vez": 1
+    },
+    "evt_fiestas_patrias_a2": {
+     "dia": "09-18",
+     "vez": 2
+    },
+    "evt_fiestas_patrias_a3": {
+     "dia": "09-18",
+     "vez": 3
+    },
+    "evt_fiestas_patrias_a4": {
+     "dia": "09-18",
+     "vez": 4
+    },
+    "evt_vota_presupuesto_a1": {
+     "dia": "11-27",
+     "vez": 1
+    },
+    "evt_vota_presupuesto_a2": {
+     "dia": "11-27",
+     "vez": 2
+    },
+    "evt_vota_presupuesto_a3": {
+     "dia": "11-27",
+     "vez": 3
+    },
+    "evt_vota_presupuesto_a4": {
+     "dia": "11-27",
+     "vez": 4
+    },
+    "evt_presup_decision_a1": {
+     "dia": "10-06",
+     "vez": 1
+    },
+    "evt_presup_decision_a2": {
+     "dia": "10-06",
+     "vez": 2
+    },
+    "evt_presup_decision_a3": {
+     "dia": "10-06",
+     "vez": 3
+    },
+    "evt_presup_decision_a4": {
+     "dia": "10-06",
+     "vez": 4
+    },
+    "evt_salario_minimo_a1": {
+     "dia": "04-21",
+     "vez": 1
+    },
+    "evt_dia_trabajador_a1": {
+     "dia": "05-01",
+     "vez": 1
+    },
+    "evt_pueblos_indigenas_a1": {
+     "dia": "06-21",
+     "vez": 1
+    },
+    "evt_navidad_a1": {
+     "dia": "12-24",
+     "vez": 1
+    },
+    "evt_salario_minimo_a2": {
+     "dia": "04-21",
+     "vez": 2
+    },
+    "evt_dia_trabajador_a2": {
+     "dia": "05-01",
+     "vez": 2
+    },
+    "evt_pueblos_indigenas_a2": {
+     "dia": "06-21",
+     "vez": 2
+    },
+    "evt_navidad_a2": {
+     "dia": "12-24",
+     "vez": 2
+    },
+    "evt_salario_minimo_a3": {
+     "dia": "04-21",
+     "vez": 3
+    },
+    "evt_dia_trabajador_a3": {
+     "dia": "05-01",
+     "vez": 3
+    },
+    "evt_pueblos_indigenas_a3": {
+     "dia": "06-21",
+     "vez": 3
+    },
+    "evt_navidad_a3": {
+     "dia": "12-24",
+     "vez": 3
+    },
+    "evt_salario_minimo_a4": {
+     "dia": "04-21",
+     "vez": 4
+    },
+    "evt_dia_trabajador_a4": {
+     "dia": "05-01",
+     "vez": 4
+    },
+    "evt_pueblos_indigenas_a4": {
+     "dia": "06-21",
+     "vez": 4
+    },
+    "evt_navidad_a4": {
+     "dia": "12-24",
+     "vez": 4
+    },
+    "evt_incendios_temporada_a2": {
+     "dia": "01-10",
+     "vez": 2
+    },
+    "evt_receso_legislativo_a2": {
+     "dia": "02-02",
+     "vez": 2
+    },
+    "evt_vuelta_clases_a2": {
+     "dia": "03-04",
+     "vez": 2
+    },
+    "evt_aniversario_fach_a2": {
+     "dia": "03-21",
+     "vez": 2
+    },
+    "evt_aniversario_carabineros_a2": {
+     "dia": "04-27",
+     "vez": 2
+    },
+    "evt_glorias_navales_a2": {
+     "dia": "05-21",
+     "vez": 2
+    },
+    "evt_temporal_invierno_a2": {
+     "dia": "07-08",
+     "vez": 2
+    },
+    "evt_te_deum_evangelico_a2": {
+     "dia": "09-13",
+     "vez": 2
+    },
+    "evt_asamblea_onu_a2": {
+     "dia": "09-22",
+     "vez": 2
+    },
+    "evt_licenciaturas_a2": {
+     "dia": "12-10",
+     "vez": 2
+    },
+    "evt_teleton_a2": {
+     "dia": "12-01",
+     "vez": 2
+    },
+    "evt_anio_nuevo_a2": {
+     "dia": "12-31",
+     "vez": 2
+    },
+    "evt_cumbre_apec_a2": {
+     "dia": "11-14",
+     "vez": 2
+    },
+    "evt_incendios_temporada_a3": {
+     "dia": "01-10",
+     "vez": 3
+    },
+    "evt_receso_legislativo_a3": {
+     "dia": "02-02",
+     "vez": 3
+    },
+    "evt_vuelta_clases_a3": {
+     "dia": "03-04",
+     "vez": 3
+    },
+    "evt_aniversario_fach_a3": {
+     "dia": "03-21",
+     "vez": 3
+    },
+    "evt_aniversario_carabineros_a3": {
+     "dia": "04-27",
+     "vez": 3
+    },
+    "evt_glorias_navales_a3": {
+     "dia": "05-21",
+     "vez": 3
+    },
+    "evt_temporal_invierno_a3": {
+     "dia": "07-08",
+     "vez": 3
+    },
+    "evt_te_deum_evangelico_a3": {
+     "dia": "09-13",
+     "vez": 3
+    },
+    "evt_asamblea_onu_a3": {
+     "dia": "09-22",
+     "vez": 3
+    },
+    "evt_licenciaturas_a3": {
+     "dia": "12-10",
+     "vez": 3
+    },
+    "evt_teleton_a3": {
+     "dia": "12-01",
+     "vez": 3
+    },
+    "evt_anio_nuevo_a3": {
+     "dia": "12-31",
+     "vez": 3
+    },
+    "evt_cumbre_celac_a3": {
+     "dia": "04-10",
+     "vez": 3
+    },
+    "evt_incendios_temporada_a4": {
+     "dia": "01-10",
+     "vez": 4
+    },
+    "evt_receso_legislativo_a4": {
+     "dia": "02-02",
+     "vez": 4
+    },
+    "evt_aniversario_fach_a4": {
+     "dia": "03-21",
+     "vez": 4
+    },
+    "evt_aniversario_carabineros_a4": {
+     "dia": "04-27",
+     "vez": 4
+    },
+    "evt_glorias_navales_a4": {
+     "dia": "05-21",
+     "vez": 4
+    },
+    "evt_temporal_invierno_a4": {
+     "dia": "07-08",
+     "vez": 4
+    },
+    "evt_te_deum_evangelico_a4": {
+     "dia": "09-13",
+     "vez": 4
+    },
+    "evt_asamblea_onu_a4": {
+     "dia": "09-22",
+     "vez": 4
+    },
+    "evt_licenciaturas_a4": {
+     "dia": "12-10",
+     "vez": 4
+    },
+    "evt_teleton_a4": {
+     "dia": "12-01",
+     "vez": 4
+    },
+    "evt_anio_nuevo_a4": {
+     "dia": "12-31",
+     "vez": 4
+    },
+    "evt_cumbre_mercosur_a4": {
+     "dia": "07-02",
+     "vez": 4
+    }
+   },
+   "mandato_anios": {
+    "evt_mitad_mandato_a3": 4
    }
   }
  },

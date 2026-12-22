@@ -175,6 +175,18 @@ def bando_gobernante(g: dict, curado: dict, importados: list):
     return importados[ids.index(v)]["id"] if v in ids else None
 
 
+NOTAS_DATASET = ("utilizable", "murió en")  # notas del dataset sobre la regla de personas: nunca llegan a un texto del juego
+
+
+def sin_notas(texto):
+    """El texto sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»); None
+    queda None. Se corta por oraciones («. »): una oración con una de las NOTAS_DATASET (sin distinguir mayúsculas) se quita entera."""
+    if not isinstance(texto, str):
+        return texto
+    oraciones = re.split(r"(?<=\.)\s+", texto.strip())
+    return " ".join(o for o in oraciones if not any(n in o.lower() for n in NOTAS_DATASET)).strip()
+
+
 def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> list:
     """Errores de un paquete de época generado (lo que exige --verificar)."""
     err = []
@@ -192,6 +204,9 @@ def revisar_paquete(p: dict, validos: dict, regex: list, ids_vetados: set) -> li
             err.append(f"{gid}: fuentes del gobierno vacías o desconocidas")
         if not g.get("bandos"):
             err.append(f"{gid}: sin bandos")
+        estilo = ((g.get("rival_historico") or {}).get("presidente_real") or {}).get("estilo")
+        if isinstance(estilo, str) and any(n in estilo.lower() for n in NOTAS_DATASET):
+            err.append(f"{gid}: el estilo del presidente real trae una nota del dataset («utilizable» o «Murió en»)")
         if g.get("gobernante", {}).get("bando") is not None and g["gobernante"]["bando"] not in [b.get("id") for b in g.get("bandos", [])]:
             err.append(f"{gid}: el bando del gobernante «{g['gobernante']['bando']}» no es un bando del gobierno")
         siglas = set()
