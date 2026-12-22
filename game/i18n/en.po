@@ -12072,3 +12072,108 @@ msgstr "BITTER"
 
 msgid "VS"
 msgstr "VS"
+
+msgid "%d de %d estrellas"
+msgstr "%d of %d stars"
+
+msgid "%s · %d de %d objetivos cumplidos"
+msgstr "%s · %d of %d goals met"
+
+msgid "Aprobada"
+msgstr "Passed"
+
+msgid "Avance de la obra: %d %%"
+msgstr "Works progress: %d %%"
+
+msgid "Cumplido"
+msgstr "Met"
+
+msgid "Empezar el año"
+msgstr "Start the year"
+
+msgid "En trámite en el Congreso"
+msgstr "Going through Congress"
+
+msgid "Escenario ficticio; cifras ilustrativas. Los objetivos de cierre se deciden en la última semana del año."
+msgstr "Fictional scenario; illustrative figures. End-of-year goals are decided in the last week of the year."
+
+msgid "Hoy: %s %% · piso: %s %%"
+msgstr "Today: %s %% · floor: %s %%"
+
+msgid "Hoy: %s %% · tu semana más baja: %s %% · piso: %s %%"
+msgstr "Today: %s %% · your lowest week: %s %% · floor: %s %%"
+
+msgid "Hoy: %s · meta: %s %s"
+msgstr "Today: %s · goal: %s %s"
+
+msgid "MODO HISTORIA"
+msgstr "STORY MODE"
+
+msgid "No cumplido"
+msgstr "Not met"
+
+msgid "Objetivo cumplido: %s"
+msgstr "Goal met: %s"
+
+msgid "Objetivos"
+msgstr "Goals"
+
+msgid "Objetivos del escenario del modo historia"
+msgstr "Goals of the story mode scenario"
+
+msgid "Pendiente"
+msgstr "Pending"
+
+msgid "Semana %d de %d · %d cumplidos y %d en camino de %d"
+msgstr "Week %d of %d · %d met and %d on track out of %d"
+
+msgid "Todavía no la presentas"
+msgstr "Not submitted yet"
+
+msgid "Tu mejor resultado en este escenario sigue siendo de %d de %d estrellas."
+msgstr "Your best result in this scenario is still %d of %d stars."
+
+msgid "Tu mejor resultado en este escenario."
+msgstr "Your best result in this scenario."
+
+msgid "Vas bien"
+msgstr "On track"
+
+msgid "o menos"
+msgstr "or less"
+
+msgid "o más"
+msgstr "or more"
+
+msgid "Escenarios cortos: gobiernas un año desde la primera semana, con un punto de partida y objetivos fijos. Cada objetivo cumplido suma hacia tres estrellas."
+msgstr "Short scenarios: you govern for one year from the first week, with a set starting point and fixed goals. Every goal you meet counts towards three stars."
+
+msgid "Escenarios ficticios: los gobiernos, los partidos y las cifras son inventados. Tus mejores resultados se guardan solo en este dispositivo."
+msgstr "Fictional scenarios: the governments, parties and figures are made up. Your best results are saved on this device only."
+
+msgid "Jugar este año"
+msgstr "Play this year"
+
+msgid "Jugar un escenario reemplaza la partida guardada en esta ranura."
+msgstr "Playing a scenario replaces the game saved in this slot."
+
+msgid "OBJETIVOS"
+msgstr "GOALS"
+
+msgid "Partida: %s (%s) · %s"
+msgstr "Start: %s (%s) · %s"
+
+msgid "Tu mejor resultado: %d de %d objetivos (%s)"
+msgstr "Your best result: %d of %d goals (%s)"
+
+msgid "Un año en La Moneda"
+msgstr "A year in La Moneda"
+
+msgid "Modo historia: un año con objetivos"
+msgstr "Story mode: one year with goals"
+
+msgid "Objetivos cumplidos"
+msgstr "Goals met"
+
+msgid "Completaste el año del escenario «%s» con %s %% de aprobación."
+msgstr "You completed the year of the «%s» scenario with %s %% approval."

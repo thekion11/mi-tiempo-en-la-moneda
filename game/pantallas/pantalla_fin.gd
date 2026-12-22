@@ -108,6 +108,8 @@ func _ready() -> void:
 				detalle += tr(" Ganaste en %d de %d regiones, donde vive el %d %% del país.") % [int(ue.get("regiones_ganadas", 0)), (ue["regiones"] as Array).size(), roundi(hab / maxf(1.0, float(ue.get("total_habitantes_miles", 1.0))) * 100.0)]
 		"crisis":
 			detalle = tr("Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d.") % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
+		_ when ModoHistoria.id_de(est) != "":  # modo historia: el escenario es un año fijo; la nota del Art. 25 no viene al caso
+			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else tr("los 4 años"), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
@@ -124,7 +126,7 @@ func _ready() -> void:
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
 	var bo := Tema.boton(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ROJO, Tema.TEXTO, 14, 48)
 	bo.pressed.connect(func() -> void: continuar.emit())
-	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
+	if motor.mandato.puede_segundo_mandato() and ModoHistoria.id_de(est) == "":  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
@@ -136,6 +138,9 @@ func _ready() -> void:
 		else:
 			lista.add_child(bs)
 	var resumen: Control = null
+	if ModoHistoria.id_de(est) != "":  # modo historia (ronda 13): el escenario termina con su año; primero, las estrellas y los objetivos
+		bo.visible = false
+		lista.add_child(ObjetivosHistoria.seccion_fin(motor, datos["leyes"]))
 	if horizontal:
 		col.add_child(bo)
 	else:
@@ -158,7 +163,8 @@ func _ready() -> void:
 	var fila1 := HBoxContainer.new()
 	fila1.add_theme_constant_override("separation", 8)
 	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
-	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]))
+	var rh := ModoHistoria.resultado(motor, datos["leyes"]) if ModoHistoria.id_de(est) != "" else {}  # modo historia: sin campaña no hay promesas
+	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]) if rh.is_empty() else _dato(Idioma.t("Objetivos cumplidos"), tr("%d de %d") % [int(rh["cumplidos"]), int(rh["total"])]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)

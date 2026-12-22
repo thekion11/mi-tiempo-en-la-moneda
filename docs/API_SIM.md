@@ -272,6 +272,7 @@
 - `static condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary` — Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
 - `static partido(cond: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
+- `static empujar(motor: MotorTurno, eco: Variant) -> void` — Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
 - `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
 - `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
 - `static texto_rango(info: Dictionary) -> String` — «del 14 al 20 de diciembre de 2026» (o «del 28 de diciembre de 2026 al 3 de enero de 2027») para una semana de `semana_iso`.
@@ -650,6 +651,18 @@
 - `rng() -> RandomNumberGenerator` — El RNG de la partida: el núcleo repone el mazo (= MotorMazo._reponer y MotorCartas.reales_para_mazo) y baraja con él.
 - `repetida(id: String) -> bool` — = EmpresasPropiedad.carta_repetida (MotorMazo._robar).
 - `gasto(carta: Dictionary) -> bool` — = ¿es gasto? de MotorMazo._omitir_caja.
+
+## `ModoHistoria` (`sim/modo_historia.gd`)
+
+- `static escenarios(leyes: Dictionary) -> Array` — Escenarios del modo historia en el orden de los datos ([] si la sección no existe).
+- `static escenario(leyes: Dictionary, id: String) -> Dictionary` — Escenario `id` de leyes.json › modo_historia; {} si no existe.
+- `static id_de(estado: EstadoSimulacion) -> String` — Escenario de la partida ('' si no es del modo historia): lo lleva escrito el partido inicial.
+- `static partido(esc: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del escenario: partido propio con su ideología, habilidad y dificultad, partida corta sin etapa previa, los
+- `static aplicar_inicio(motor: MotorTurno, partido_ini: Dictionary) -> void` — Punto de partida de un escenario, leído del partido guardado: la partida empieza en la semana 1 de gobierno (sin etapa previa
+- `static objetivo(motor: MotorTurno, o: Dictionary, terminado: bool) -> Dictionary` — Estado de un objetivo: {id, tipo, texto, pista, estado (logrado | en_camino | pendiente | fallido), fraccion 0..1, actual, meta,
+- `static objetivos(motor: MotorTurno, leyes: Dictionary) -> Array[Dictionary]` — Objetivos del escenario de la partida con su estado ([] si no es del modo historia o el escenario ya no existe).
+- `static calificacion(leyes: Dictionary, cumplidos: int, total: int, caido: bool) -> Dictionary` — {estrellas, nombre} según la fracción de objetivos cumplidos (leyes.json › modo_historia › calificaciones); un gobierno caído vale 0.
+- `static resultado(motor: MotorTurno, leyes: Dictionary) -> Dictionary` — Resumen del escenario: {id, nombre, cumplidos, en_camino, total, semana, semanas, terminado, estrellas, calificacion}.
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 

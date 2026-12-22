@@ -231,6 +231,10 @@ static func _accesos(d: PantallaDia) -> Control:
 	equipo.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # si la pastilla crece (inglés), crece hacia la izquierda y no tapa el riel
 	b_de.custom_minimum_size = Vector2(48, 48)
 	b_de.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var b_ob := ObjetivosHistoria.pastilla(d)  # modo historia (ronda 13): los objetivos del escenario, siempre a la vista
+	if b_ob != null:
+		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
+		equipo.add_child(b_ob)
 	equipo.add_child(b_re)  # Redes arriba: lo primero que se ve sobre Argentina
 	equipo.add_child(b_de)
 	d._mapa.add_child(equipo)
