@@ -176,6 +176,13 @@ func _tarjeta(e: Dictionary) -> Control:
 	ar.visible = not OS.has_feature("android")  # en Android la carpeta del juego es privada: se comparte con «Copiar texto»
 	acciones.add_child(ar)
 	if pestana != "juego":
+		var fi := Tema.boton_secundario(tr("Copiar ficha"), Tema.CREMA, 44)  # tarjeta para la galería o para mandar junto al texto
+		fi.name = "CopiarFicha"
+		fi.disabled = not errs.is_empty()
+		fi.pressed.connect(func() -> void:
+			if FichaEscenario.copiar(e, datos):
+				avisar(tr("Ficha copiada. Mándala junto al texto del escenario para presentarlo.")))
+		acciones.add_child(fi)
 		var bo := Tema.boton_secundario(tr("Borrar"), Tema.BAJA, 44)
 		bo.name = "Borrar"
 		bo.pressed.connect(_borrar.bind(id))
