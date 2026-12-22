@@ -168,7 +168,8 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		boton.visible = editable
 		for slot in puestos.keys():
 			var actual: String = del_cargo.call(slot)
-			(puestos[slot] as TableroGabinete.Puesto).pintar("vacio" if actual == "" else ("auto" if auto.has(actual) else "elegido"), slot == estado["slot"], actual)
+			(puestos[slot] as TableroGabinete.Puesto).pintar("vacio" if actual == "" else ("auto" if auto.has(actual) else "elegido"), slot == estado["slot"], actual,
+					String(motor.catalogo_ministros.get(actual, {}).get("alias", "")))
 		for h in baraja.get_children():
 			h.queue_free()
 		var s_slot := String(estado["slot"])

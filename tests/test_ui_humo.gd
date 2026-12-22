@@ -255,7 +255,7 @@ func _eleccion(main: Node, dia: Node, regional: Dictionary) -> void:
 		reales[0].queue_free()
 		await process_frame
 	var casos := [
-		{"electo": true, "balotaje": false, "ronda": 1, "voto_final": 62.0, "umbral": 51.0, "boton": "Asumir el gobierno", "texto": "Presidente electo"},
+		{"electo": true, "balotaje": false, "ronda": 1, "voto_final": 62.0, "umbral": 51.0, "boton": "Asumir el gobierno", "texto": "Ganaste la Presidencia"},
 		{"electo": false, "balotaje": true, "ronda": 1, "voto_final": 44.0, "umbral": 51.0, "boton": "Ir a la segunda vuelta", "texto": "segunda vuelta"},
 		{"electo": true, "balotaje": false, "ronda": 2, "voto_final": 53.0, "umbral": 51.0, "boton": "Asumir el gobierno", "texto": "segunda vuelta"},
 		{"electo": false, "balotaje": false, "ronda": 2, "voto_final": 40.0, "umbral": 51.0, "boton": "Ver resultado final", "texto": "No alcanzaste"},

@@ -1581,6 +1581,19 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - Se respetan decisiones previas del dueño: logros sin tope (P07-02), opciones de eventos con flechas y sin cifras (30-nov-2026), «Informe de prueba» en el menú, paleta congelada (el coral queda en 3,6:1 sobre panel), sin tope de agenda con mayoría (§FB). Quedan anotadas en la lista para su decisión.
 - Huellas de oro regeneradas (`tests/oro/huellas.json`, `test_prueba_oro_completa`, `test_prueba_oro_30_dias`) y muestra del año 3 regenerada; `tests/bots.gd` aprende a no jugar cartas sin capital y a valorar bajar al rival.
 
+## §R3 Revisión a fondo, ronda 3 (22-dic-2026)
+
+**Origen:** el dueño pidió seguir la revisión a fondo hacia el 10/10 («sigue», 22-dic-2026). Lista completa y estados en `revision-a-fondo.md` (carpeta del proyecto).
+
+**Medición antes (16 partidas de bots en normal, main a8ca862):** la caja fiscal quedaba en 0-10 desde el año 2 y la deuda en 72-76 % del PIB sin ningún efecto; la cohesión del experto quedaba pegada en 95-99; el Congreso aprobaba el 95 % de los proyectos con cualquier forma de jugar; no presentar la Ley de Presupuestos no costaba nada.
+
+- **A10, riesgo país por la deuda** (`sim/fondo_estabilizacion.gd › _riesgo_pais`, `leyes.json › fondo_estabilizacion › deuda › riesgo_pais`): sobre 60 % del PIB, cada punto cobra 0,02 de caja por semana en intereses (tope 0,8) y resta 0,03 de aprobación (tope 1,0), con motivo «Riesgo país por la deuda». ILUSTRATIVO.
+- **A13, Ley de Presupuestos sin ingresar** (`sim/motor_ley_presupuestos.gd › _omision`, `leyes.json › ley_presupuestos › sin_presentar`): si el plazo cierra sin proyecto ingresado ni debate abierto, rige la inercia con −2 de aprobación, −4 de capital y +3 de riesgo de ejecución, una vez por año (`estado.extra["lp_pend"]`). Los bots ahora presentan la ley (austera con caja bajo 25, expansiva sobre 60, neutra en medio; el azar al azar).
+- **A7, cohesión con techo blando** (`sim/motor_efectos.gd › aplicar_efecto`, `leyes.json › dinamica › cohesion_tramo_decreciente` 40 y `cohesion_piso_decreciente` 0,15): una subida de cohesión por carta o evento rinde (100 − cohesión) / 40, entre 0,15 y 1. Los motivos con causa (`sumar_ind`) no cambian.
+- **B2, Congreso menos dócil** (`leyes.json › congreso`): `apoyo_base` 0,25 → 0,1, `peso_capital` 0,004 → 0,005, `peso_cohesion` 0,003 → 0,002. El capital político pesa más que la cohesión del partido propio. `arrastre_lista` sigue en 0,8 (§CG).
+- **Textos:** «Eres Presidente electo» → «Ganaste la Presidencia» (sin género fijo, F43); la cuenta de semanas del próximo hito se traduce como una frase («Faltan %s para %s (%s)»), y «semana/semanas» se traducen en balas, agenda, ranuras y rechazos (F44); el telón muestra «=» en vez de «= 0» (F40).
+
+**Medición después (mismas 16 partidas):** aprobación final experto 69-80, humano 59-62, codicioso 34-64, azar 31-46; cohesión del experto 74-86; deuda sigue en ~74 % en el experto pero ahora cuesta. Huellas de oro regeneradas (`tests/oro/huellas.json`, `ORO` de la integral y de 30 días); 4 semanas no cambia. Muestra del año 3 regenerada.
 
 ## FD. Editor de escenarios: decisiones, maqueta y núcleo de datos (rama `feat/editor-escenarios`, 22-dic-2026)
 - Origen: sugerencia del jugador DanMata en itch.io (18-dic-2026): editar partidos, ministros, parlamentarios y resultados electorales, recrear gobiernos históricos y armar historia alternativa. El dueño pidió «planificarla muy muy bien».

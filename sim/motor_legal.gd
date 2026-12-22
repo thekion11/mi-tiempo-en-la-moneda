@@ -295,6 +295,13 @@ func presupuesto_carta(carta: Dictionary, estado: EstadoSimulacion) -> Dictionar
 	return _presupuesto(costo_fiscal_carta(carta), estado)
 
 
+func sin_version(r: Dictionary) -> Dictionary:
+	## El rechazo de presupuesto sin la propuesta de versión viable, para leyes, obras y propuestas, que no se juegan a escala (revisión 22-dic, F8).
+	r["mensaje"] = r["mensaje_base"]
+	r["corrector"]["mensaje"] = r["mensaje_base"]
+	return r
+
+
 func _presupuesto(c: float, estado: EstadoSimulacion) -> Dictionary:
 	var caja := float(estado.indicadores.get("fiscal", 0.0))
 	if c <= 0.0 or c <= caja:
@@ -302,10 +309,11 @@ func _presupuesto(c: float, estado: EstadoSimulacion) -> Dictionary:
 	var msg := "La caja fiscal tiene %s puntos y esta acción pide %s." % [_coma(caja), _coma(c)]
 	var alt := "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
 	var ratio := caja / c
+	var base := msg  # sin la propuesta de versión viable: MotorCartas la usa cuando la carta no se puede jugar a escala (revisión 22-dic, F8)
 	if ratio >= float(leyes["dinamica"]["ratio_obra_min"]):  # versión viable: lo que la caja alcanza a pagar
 		msg += " Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar." % roundi(ratio * 100.0)
 	return {"ok": false, "razon": "fiscal_insuficiente", "ratio": ratio, "costo_fiscal": c, "fiscal": caja,
-			"corrector": {"aplica": true, "mensaje": msg, "alternativa": alt}, "mensaje": msg, "alternativa": alt}
+			"corrector": {"aplica": true, "mensaje": msg, "alternativa": alt}, "mensaje": msg, "alternativa": alt, "mensaje_base": base}
 
 
 static func _coma(x: float) -> String:

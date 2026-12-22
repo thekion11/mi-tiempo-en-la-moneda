@@ -125,6 +125,7 @@ class Puesto extends Button:
 	## Acepta que le suelten la carta de uno de sus candidatos.
 	var slot := ""
 	var al_soltar: Callable  # func(id_ministro)
+	var estado := ""  # "elegido" | "auto" | "vacio": lo último que pintó pintar() (la baldosa muestra el nombre, no el estado)
 	var _nombre: Label
 	var _estado: Label
 	var _cara: PersonajePixel
@@ -160,20 +161,22 @@ class Puesto extends Button:
 				_cara.escala = e
 				custom_minimum_size.y = 72.0 + 24.0 * (e - 1))
 
-	func pintar(estado: String, activo: bool, id_ministro: String = "") -> void:
-		## estado: "elegido" | "auto" | "vacio"; `id_ministro`: quien ocupa el puesto (su cara arriba del nombre).
+	func pintar(p_estado: String, activo: bool, id_ministro: String = "", alias: String = "") -> void:
+		## p_estado: "elegido" | "auto" | "vacio"; `id_ministro`: quien ocupa el puesto (su cara arriba del nombre); `alias`: su nombre corto,
+		## que reemplaza al «elegido» de antes en la baldosa (revisión 22-dic, F20: todas decían lo mismo).
+		estado = p_estado
 		_cara.visible = id_ministro != ""
 		if id_ministro != "" and _cara.id != id_ministro:
 			_cara.id = id_ministro
 			_cara.emocion_de_estado()
-		var fondo := Tema.ORO if estado == "elegido" else Color(Tema.PANEL, 0.6)
-		var borde := Tema.ORO if activo else (Color("#8FA6BA") if estado == "auto" else Color("#2A6290"))
+		var fondo := Tema.ORO if p_estado == "elegido" else Color(Tema.PANEL, 0.6)
+		var borde := Tema.ORO if activo else (Color("#8FA6BA") if p_estado == "auto" else Color("#2A6290"))
 		var caja := Tema.caja(fondo, 10, borde, 3 if activo else 1)
 		for e in ["normal", "hover", "pressed", "disabled"]:
 			add_theme_stylebox_override(e, caja)
-		_nombre.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO)
-		_estado.add_theme_color_override("font_color", Tema.TINTA if estado == "elegido" else Tema.TEXTO_SUAVE)
-		_estado.text = {"elegido": "elegido", "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[estado]
+		_nombre.add_theme_color_override("font_color", Tema.TINTA if p_estado == "elegido" else Tema.TEXTO)
+		_estado.add_theme_color_override("font_color", Tema.TINTA if p_estado == "elegido" else Tema.TEXTO_SUAVE)
+		_estado.text = {"elegido": alias, "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[p_estado]
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()

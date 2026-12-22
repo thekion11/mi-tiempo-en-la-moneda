@@ -214,7 +214,7 @@ func _correr() -> void:
 		_check(suyo._can_drop_data(Vector2.ZERO, datos_arrastre) and not ajeno._can_drop_data(Vector2.ZERO, datos_arrastre), "la carta solo se suelta en el puesto de su ministerio")
 		suyo._drop_data(Vector2.ZERO, datos_arrastre)
 		await _cuadros(1)
-		_check(suyo._estado.text == "elegido", "soltar la carta en su puesto la nombra (%s)" % suyo._estado.text)
+		_check(suyo.estado == "elegido" and suyo._estado.text != "", "soltar la carta en su puesto la nombra (%s, %s)" % [suyo.estado, suyo._estado.text])
 		_check(tablero.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("Nombraste a")), "al nombrar se ve la reacción con el efecto")
 	tablero.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))

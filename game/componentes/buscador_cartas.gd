@@ -83,7 +83,7 @@ static func crear(motor: MotorTurno) -> Control:
 			var c: Dictionary = res[i]
 			var col := FilasUI.col(1)
 			col.add_child(Tema.etiqueta(String(c.get("titulo", "")), 13, Tema.TEXTO, true))
-			col.add_child(Tema.etiqueta(Idioma.t("%s · cuesta %d") % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
+			col.add_child(Tema.etiqueta(Idioma.t("%s · cuesta %d mov.") % [BloqueoCarta.nombre_cat(String(c.get("categoria", ""))), motor.costo_carta(c, "")], 11, Tema.TEXTO_SUAVE))
 			var e := estado(motor, c)
 			col.add_child(Tema.etiqueta(String(e[0]), 11, e[1], false, 600))
 			var tj := FilasUI.tarjeta(col)

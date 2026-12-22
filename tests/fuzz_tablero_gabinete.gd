@@ -83,13 +83,9 @@ func _candidatos(panel: Node) -> Array:
 func _estados(panel: Node) -> Dictionary:
 	## slot -> «elegido» | «automático» | «vacío», leído de los puestos pintados.
 	var r := {}
-	for p in _puestos(panel):
-		var est := ""
-		for l in p.find_children("*", "Label", true, false):
-			var t := (l as Label).text
-			if t == "elegido" or t == "automático" or t == "vacío":
-				est = t
-		r[(p as TableroGabinete.Puesto).slot] = est
+	for p in _puestos(panel):  # la baldosa muestra el nombre del ministro; el estado pintado queda en Puesto.estado (revisión 22-dic, F20)
+		var pu := p as TableroGabinete.Puesto
+		r[pu.slot] = {"elegido": "elegido", "auto": "automático", "vacio": "vacío"}.get(pu.estado, "")
 	return r
 
 
