@@ -9,7 +9,10 @@ al final de «eventos», con id «esc_g_…».
 
 Revisión: cada carta y cada evento debe pasar el validador de escenarios (tools/validar_escenarios.py: el mismo formato y las mismas
 cotas que GDScript) dentro de un escenario de prueba; años enteros de 1541 a 2030 con desde ≤ hasta; ids únicos; dato real y fuente en
-cada carta y fuente en cada evento; sin enlaces. Las menciones de personas no utilizables las revisa importar_epocas.py --verificar sobre
+cada carta y fuente en cada evento; sin enlaces. Balance de las épocas (revisión de PR #262; las cotas del validador son de seguridad y
+quedan por encima): la aprobación que suma una carta propia no pasa de los topes de abajo, porque en los mazos chicos de las épocas cada
+carta vuelve decenas de veces por mandato (el bot experto llegaba a 80-87 en 1541 y 91-96 en 1831, frente a 69-80 en una partida normal);
+y las cartas de obras, vivienda, transportes y descentralización dan aprobación regional (docs/DECISIONES.md §CA). Las menciones de personas no utilizables las revisa importar_epocas.py --verificar sobre
 indice.json (recorre todos sus textos).
 
 Uso:
@@ -29,6 +32,15 @@ EVENTOS = TOOLS / "epocas_eventos_propios.json"
 INDICE = ve.DATA / "epocas" / "indice.json"
 ANIO_MIN, ANIO_MAX = 1541, 2030
 PREFIJO_EVENTO = "esc_g_"  # = EpocaPropias.PREFIJO_EVENTO
+# Topes de aprobación positiva de una carta propia (política de contenido, fuera de sim/): por costo, en efectos nacionales y regionales,
+# en el diferido, y para una carta «gratis» (sin ningún costo: caja, capital, cohesión o aprobación negativos, riesgo de ejecución o rival
+# positivos, sección de riesgo o ley), la suma de toda su aprobación hasta GRATIS × el tope nacional. «campana» no pasa del delta.
+TOPE_NACIONAL = {1: 1.0, 2: 2.0, 3: 3.0}
+TOPE_REGIONAL = {1: 1.1, 2: 2.2, 3: 3.3}
+TOPE_DIFERIDO = 1.0
+GRATIS = 0.5
+CATEGORIAS_REGIONALES = ("obras", "vivienda", "transportes", "descentralizacion")
+NACIONALES_PERMITIDAS = {"esc_c_ale_juntas_vecinos"}  # Ley 16.880 (1968): organizaciones comunitarias de todo el país
 MUESTRA = (1541, 1600, 1700, 1788, 1810, 1823, 1833, 1861, 1891, 1910, 1925, 1938, 1958, 1970)
 
 
@@ -56,6 +68,41 @@ def evento_escenario(x: dict, dia: int = 1) -> dict:
     return dict(x, id=PREFIJO_EVENTO + str(x.get("id", "")), tipo="programado", etapa="gobierno", dia_objetivo=dia)
 
 
+def _costo(e: dict) -> bool:
+    i, v = e.get("ind"), e.get("delta", 0)
+    return (i in ("fiscal", "capital", "cohesion", "aprobacion") and v < 0) or (i in ("riesgo_ejecucion", "rival") and v > 0)
+
+
+def balance(c: dict) -> list:
+    """Errores de balance de una carta propia (topes de aprobación de la cabecera)."""
+    err = []
+    k = c.get("costo_pa")
+    if k not in TOPE_NACIONAL:
+        return err  # el validador ya dice que el costo no sirve
+    dif = c["diferido"]["efectos"] if isinstance(c.get("diferido"), dict) else []
+    secciones = (("efectos", c.get("efectos") or []), ("diferido", dif))
+    positivos = []
+    for sec, efs in secciones:
+        for e in efs:
+            if e.get("ind") != "aprobacion" or not isinstance(e.get("delta"), (int, float)) or e["delta"] <= 0:
+                continue
+            positivos.append(e)
+            regional = e.get("alcance") == "regional"
+            tope = TOPE_DIFERIDO if sec == "diferido" else (TOPE_REGIONAL if regional else TOPE_NACIONAL)[k]
+            if e["delta"] > tope + 1e-9:
+                err.append(f"aprobación {'regional' if regional else 'nacional'} de {e['delta']:g} en «{sec}» con costo {k} (tope {tope:g})")
+            if isinstance(e.get("campana"), (int, float)) and e["campana"] > e["delta"] + 1e-9:
+                err.append(f"«campana» ({e['campana']:g}) mayor que la aprobación ({e['delta']:g})")
+            if sec == "efectos" and not regional and c.get("categoria") in CATEGORIAS_REGIONALES and c.get("id") not in NACIONALES_PERMITIDAS:
+                err.append(f"una carta de {c.get('categoria')} da aprobación regional (§CA), no nacional")
+    todos = (c.get("efectos") or []) + dif
+    gratis = not any(_costo(e) for e in todos) and not isinstance(c.get("riesgo"), dict) and not (c.get("requisitos") or {}).get("ley")
+    nac = sum(e["delta"] for e in positivos if e.get("alcance") != "regional")
+    if gratis and nac > GRATIS * TOPE_NACIONAL[k] + 1e-9:
+        err.append(f"carta sin ningún costo con {nac:g} de aprobación (tope {GRATIS * TOPE_NACIONAL[k]:g})")
+    return err
+
+
 def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
     """Errores de los dos archivos curados (ver la cabecera)."""
     err: list = []
@@ -80,6 +127,7 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
             if clave == "carta":
                 if not str(c.get("dato_real", "")).strip() or not str(c.get("fuente", "")).strip():
                     err.append(f"{donde}: cada carta lleva su hecho real («dato_real») y su fuente")
+                err += [f"{donde}: {m}" for m in balance(c)]
                 e = dict(base, cartas=[c])
             else:
                 if not str(c.get("fuente", "")).strip():
@@ -125,6 +173,18 @@ def autoprueba(ctx: tuple) -> list:
         "evento con fecha real": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], meta={"fecha_real": "1650"}))]}),
         "evento con delta grande": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], opciones=[{"texto": "a", "efectos": [{"ind": "capital", "delta": 20}]}]))]}),
         "entrada con clave desconocida": (None, {"eventos": [dict(e0, otra=1)]}),
+        "aprobación nacional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
+                                                                                                   {"ind": "aprobacion", "delta": 2.5, "alcance": "nacional", "campana": 1}]))]}, None),
+        "aprobación regional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
+                                                                                                   {"ind": "aprobacion", "delta": 4.4, "alcance": "regional", "campana": 1}]))]}, None),
+        "aprobación en el diferido sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], diferido={"semanas": 4, "texto": "Más.", "efectos": [
+            {"ind": "aprobacion", "delta": 2.5, "alcance": "nacional", "campana": 1}]}))]}, None),
+        "campaña mayor que la aprobación": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "capital", "delta": -1},
+                                                                                                 {"ind": "aprobacion", "delta": 0.5, "alcance": "nacional", "campana": 1}]))]}, None),
+        "carta gratis con aprobación llena": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "cohesion", "delta": 1},
+                                                                                                   {"ind": "aprobacion", "delta": 1, "alcance": "nacional", "campana": 1}]))]}, None),
+        "obra con aprobación nacional": ({"cartas": [dict(c0, carta=dict(c0["carta"], categoria="obras", efectos=[{"ind": "fiscal", "delta": -1},
+                                                                                                             {"ind": "aprobacion", "delta": 0.5, "alcance": "nacional", "campana": 0.5}]))]}, None),
     }
     fallos = []
     for nombre, (c, e) in casos.items():
