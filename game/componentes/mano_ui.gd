@@ -201,6 +201,9 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		var costo := motor.costo_carta(est.mano[i], ministro)
 		c.promesa = prom.has(id)  # §FB: estrella de promesa de campaña
 		c.nueva = cintas.has(id)
+		c.etapa = est.etapa
+		c.valor_campana = ManoUI.valor_campana(motor, est.mano[i]) if est.etapa == "campana" else 0.0
+		c.aviso = ManoUI.aviso_recursos(motor, est.mano[i])
 		c.configurar(est.mano[i], costo)
 		c.elegida = i == sel
 		c.atenuada = i != sel or costo > est.pa_actual
@@ -251,6 +254,29 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 			tw.tween_property(c, "position", destino, 0.25)
 		if i == sel:
 			Movimiento.mecer(c, destino.y, 3.0, 0.8)  # la elegida se mece suave tras posarse; el resto queda quieta
+
+
+static func valor_campana(motor: MotorTurno, carta: Dictionary) -> float:
+	## Aprobación que suma la carta como promesa de campaña (lo mismo que MotorCartas._jugar_en_campana, sin el bono de habilidad).
+	var camp: Dictionary = motor.catalogo_leyes["campana"]
+	var ef_apr := 0.0
+	for ef in carta.get("efectos", []):
+		if String(ef["ind"]) == "aprobacion":
+			ef_apr += float(ef.get("campana", ef["delta"]))
+	return maxf(float(camp["piso_aprobacion_carta"]), float(camp["aprobacion_base_por_carta"]) + ef_apr)
+
+
+static func aviso_recursos(motor: MotorTurno, carta: Dictionary) -> String:
+	## «Sin capital» o «Sin caja» si en el gobierno la carta no se puede pagar hoy (revisión 16-dic, F3).
+	var est := motor.estado
+	if est.etapa != "gobierno":
+		return ""
+	if MotorCartas.costo_capital(carta) > est.ind("capital"):
+		return Idioma.t("Sin capital")
+	var caja := motor.legal.presupuesto(carta["efectos"], est)
+	if not caja.is_empty() and not motor.cartas._version_viable(carta, caja):
+		return Idioma.t("Sin caja")
+	return ""
 
 
 static func promesas_pendientes(p_motor: MotorTurno) -> Dictionary:

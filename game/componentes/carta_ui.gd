@@ -18,6 +18,9 @@ var costo: int = 0
 var elegida: bool = false
 var atenuada: bool = false
 var promesa: bool = false  # §FB: la carta cumple una promesa de campaña pendiente (estrella negra y plateada en el borde)
+var etapa: String = "gobierno"  # F2: en previa y campaña la carta no muestra los efectos de gobierno
+var valor_campana: float = 0.0  # aprobación que suma como promesa en campaña
+var aviso: String = ""  # F3: «Sin capital» o «Sin caja» si no se puede pagar
 var nueva: bool = false  # mejora #70: primera vez que la ves en tu mano (cinta roja «¡Nueva!» sobre la ilustración; PrimeraVez.cartas_nuevas)
 static var _shader: Shader
 var _arte: TextureRect
@@ -254,14 +257,26 @@ func _pintar(ci: CanvasItem) -> void:
 	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
 	var y := h - 40.0
-	var n := 0
-	for ef in carta["efectos"]:
-		if n >= 2:
-			break
-		var delta := float(ef["delta"])
-		var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
-		_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
-		n += 1
+	if etapa == "previa":  # en la etapa previa la carta solo prepara la lista de una región (F2, revisión 16-dic)
+		_chip_efecto(ci, Rect2(6, y, w - 12, 17), 1.0, Idioma.t("Prepara tu lista"))
+		_chip_efecto(ci, Rect2(6, y + 19.0, w - 12, 17), 1.0, Idioma.t("+ voto regional"))
+	elif etapa == "campana":  # en campaña cuenta como promesa: solo su aprobación de campaña
+		_chip_efecto(ci, Rect2(6, y, w - 12, 17), valor_campana, "%s %s" % [Tema.dec_signo(valor_campana), _nombre_ind("aprobacion")])
+		_chip_efecto(ci, Rect2(6, y + 19.0, w - 12, 17), 1.0, Idioma.t("Promesa"))
+	else:
+		var efs := chips_ordenados(carta["efectos"])
+		for n in range(mini(2, efs.size())):
+			var ef: Dictionary = efs[n]
+			var delta := float(ef["delta"])
+			var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
+			var txt := "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))]
+			if n == 1 and efs.size() > 2:
+				txt += " · +%d" % (efs.size() - 2)  # hay más efectos en la ficha (F3)
+			_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), -delta if String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else delta, txt)
+	if aviso != "":  # sin capital o sin caja: la carta lo dice antes de jugarla (F3)
+		var ra := Rect2(6, arte.end.y - 18.0, w - 12, 15)
+		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 6), ra)
+		ci.draw_string(Tema.fuente_texto(800), ra.position + Vector2(0, 11.0), aviso, HORIZONTAL_ALIGNMENT_CENTER, ra.size.x, 10, Tema.CREMA)
 	if promesa:
 		estrella_promesa(ci, Vector2(w - 11.0, h * 0.5 + 6.0), 10.0)
 	if atenuada:
@@ -312,6 +327,23 @@ static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
 static func _lineas(f: Font, texto: String, ancho: float, tam: int) -> int:
 	var h := f.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, ancho, tam).y
 	return roundi(h / maxf(1.0, f.get_height(tam)))
+
+
+static func chips_ordenados(efectos: Array) -> Array:
+	## Efectos en el orden en que se muestran en la carta: aprobación, luego lo que cuesta capital o caja, luego el resto por tamaño (F3).
+	var l := efectos.duplicate()
+	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _prioridad_chip(a) > _prioridad_chip(b))
+	return l
+
+
+static func _prioridad_chip(ef: Dictionary) -> float:
+	var ind := String(ef["ind"])
+	var d := float(ef["delta"])
+	if ind == "aprobacion":
+		return 1000.0 + absf(d)
+	if (ind == "capital" or ind == "fiscal") and d < 0.0:
+		return 500.0 + absf(d)
+	return minf(absf(d), 99.0) if ind != "viviendas_anio" else 1.0
 
 
 static func _nombre_ind(ind: String) -> String:

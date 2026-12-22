@@ -9137,6 +9137,9 @@ msgstr "Your caucus has its own majority: %d of %d (majority: %d)."
 msgid "Sin mayoría propia: te faltan %d para %d de %d. Necesitas aliados."
 msgstr "No majority of your own: you're %d short of %d of %d. You need allies."
 
+msgid "Sin mayoría propia: te falta 1 para %d de %d. Necesitas aliados."
+msgstr "No majority of your own: you're 1 short of %d of %d. You need allies."
+
 #: game/pantallas/pantalla_congreso_electo.gd:111
 msgid "%d escaños"
 msgstr "%d seats"
@@ -9514,7 +9517,7 @@ msgid "La aprobación quedó bajo %.0f %%%s."
 msgstr "Approval ended up below %.0f %%%s."
 
 #: game/pantallas/pantalla_eleccion.gd:130
-msgid "Voto por región, de la más poblada a la menos"
+msgid "Voto por región, de la más poblada a la menos poblada"
 msgstr "Vote by region, from most to least populated"
 
 #: game/pantallas/pantalla_eleccion.gd:167
@@ -10190,7 +10193,7 @@ msgid "Votos ilustrativos: salen de tu partida"
 msgstr "Illustrative votes: they come from your game"
 
 #: game/pantallas/pantalla_intermedias.gd:149
-msgid "Por región, de la más poblada a la menos"
+msgid "Por región, de la más poblada a la menos poblada"
 msgstr "By region, from most to least populated"
 
 #: game/pantallas/pantalla_intermedias.gd:149
@@ -10510,8 +10513,8 @@ msgid "Color de tu emblema"
 msgstr "Color of your emblem"
 
 #: game/pantallas/pantalla_partido.gd:353
-msgid "Iniciar Campaña · %d Semanas"
-msgstr "Start Campaign · %d Weeks"
+msgid "Iniciar Campaña"
+msgstr "Start Campaign"
 
 #: game/pantallas/pantalla_partido.gd:362
 msgid " puntos"

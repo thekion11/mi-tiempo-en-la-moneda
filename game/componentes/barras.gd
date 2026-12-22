@@ -105,6 +105,8 @@ static func cabecera(refs: Dictionary) -> Control:
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	refs["fecha"].clip_text = false  # la fecha es corta y va entera; el evento a su lado es el que se recorta
+	refs["fecha"].size_flags_horizontal = Control.SIZE_EXPAND_FILL  # la fecha comparte el ancho con el evento: antes el evento se quedaba con todo y la fecha medía 1 px (revisión 16-dic, F1)
+	refs["fecha"].size_flags_stretch_ratio = 0.8
 	var titulo := HBoxContainer.new()  # «Día 29» y, en las primeras semanas de gobierno, la píldora de la luna de miel
 	titulo.add_theme_constant_override("separation", 6)
 	refs["dia"].size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -418,7 +420,7 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 			Movimiento.destello(chip, Tema.ROJO, 1.2)
 		elif not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
 			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
-		l.add_theme_color_override("font_color", Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO)
+		l.add_theme_color_override("font_color", Tema.mal() if fiscal_malo else (Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO))  # caja crítica: la cifra también en rojo (F9)
 
 
 static func distintivos(nav: Control, motor: MotorTurno) -> void:

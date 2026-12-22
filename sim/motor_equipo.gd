@@ -72,7 +72,10 @@ func _factor(id: String, _ef: Dictionary, positivo: bool) -> float:
 
 func movimientos_extra() -> int:
 	## Movimientos adicionales por turno que dan los asesores contratados.
-	return (_ref.get_ref() as MotorTurno).estado.asesores.size() * int(_cfg()["movimientos_extra"])
+	var n := (_ref.get_ref() as MotorTurno).estado.asesores.size() * int(_cfg()["movimientos_extra"])
+	if (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":  # revisión 16-dic (C2): sin costos fuera del gobierno, el bono se acota
+		n = mini(n, int(_cfg().get("max_movimientos_campana", n)))
+	return n
 
 
 func mult_categoria(categoria: String) -> float:

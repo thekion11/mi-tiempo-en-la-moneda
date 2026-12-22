@@ -154,6 +154,8 @@ func amanecer() -> void:
 	ids.sort()
 	for id in ids:
 		var t := definicion(String(id))
+		if _m.estado.ind("fiscal") < float(t["costo_fiscal_semanal"]):
+			continue  # revisión 16-dic (A3): sin caja para la semana, el programa se pausa (no avanza gratis)
 		_m.fx.sumar_ind("fiscal", -float(t["costo_fiscal_semanal"]), String(c["texto_motivo"]))
 		_azar.seed = Huella.fnv32("%d:%d:%d:%s:tec" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, String(id)])
 		if _azar.randf() < float(c["prob_retraso_semanal"]):

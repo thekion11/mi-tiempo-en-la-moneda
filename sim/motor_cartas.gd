@@ -160,6 +160,10 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		if not sin_caja.is_empty():
 			if not _version_viable(carta, sin_caja): return sin_caja
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
+	if gob:
+		var cap_costo := costo_capital(carta)  # revisión 16-dic (A1): con capital 0 las cartas que lo restan salían gratis
+		if cap_costo > 0.0 and float(e.indicadores.get("capital", 0.0)) < cap_costo:
+			return {"ok": false, "razon": "capital_carta_insuficiente", "costo": cap_costo, "hay": float(e.indicadores.get("capital", 0.0))}
 	var fiscal_antes := float(e.indicadores.get("fiscal", 0.0))
 	e.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
 	e.pa_actual -= costo
@@ -175,7 +179,8 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja, f)
 		if escala_caja < 1.0:
 			res["version_viable"] = escala_caja
-	_m.coalicion.carta_jugada(carta)
+	if not bool(res.get("anulada", false)):  # una delegación anulada no hizo nada: no suma a la coalición (revisión 16-dic, D2)
+		_m.coalicion.carta_jugada(carta)
 	var lm: Dictionary = _m.catalogo_leyes["mano"]
 	if bool(lm["continua"]):
 		if float(e.indicadores.get("fiscal", 0.0)) < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
@@ -188,6 +193,15 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	res["costo"] = costo
 	e.registrar_accion("carta", {"id": carta["id"], "costo": costo, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
 	return res
+
+
+static func costo_capital(carta: Dictionary) -> float:
+	## Capital político que la carta resta al jugarla (suma de sus efectos inmediatos negativos de capital); 0 si no resta.
+	var c := 0.0
+	for ef in carta.get("efectos", []):
+		if String(ef.get("ind", "")) == "capital" and float(ef.get("delta", 0.0)) < 0.0:
+			c -= float(ef["delta"])
+	return c
 
 
 func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:

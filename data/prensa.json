@@ -125,11 +125,11 @@
    "ley_rechazada": {
     "favorable": [
      "Revés en el Congreso: {ref} no logra los votos",
-     "{ref} se cae, pero el gobierno insistirá"
+     "Se cae {ref}, pero el gobierno insistirá"
     ],
     "neutral": [
      "El Congreso rechaza {ref}",
-     "{ref} no reúne los votos necesarios"
+     "El proyecto {ref} no reúne los votos necesarios"
     ],
     "hostil": [
      "Portazo del Congreso: se cae {ref}",
@@ -153,15 +153,21 @@
    "escandalo": {
     "favorable": [
      "El {ref} enfrenta cuestionamientos y da explicaciones",
-     "La Moneda respalda a su equipo en el {ref}"
+     "La Moneda respalda a su equipo en el {ref}",
+     "El {ref} responde punto por punto a las acusaciones",
+     "Desde el {ref} piden esperar los resultados de la investigación"
     ],
     "neutral": [
      "Polémica en el {ref}",
-     "Cuestionan a la autoridad del {ref}"
+     "Cuestionan a la autoridad del {ref}",
+     "Las dudas que rodean al {ref}",
+     "El {ref} bajo la lupa"
     ],
     "hostil": [
      "Escándalo en el {ref} sacude al gobierno",
-     "Crece la presión sobre el {ref}"
+     "Crece la presión sobre el {ref}",
+     "Otro golpe para el gobierno: ahora el {ref}",
+     "El {ref}, en el ojo del huracán"
     ]
    },
    "renuncia": {
@@ -381,11 +387,11 @@
     ],
     "neutral": [
      "Ingresa al Congreso {ref}",
-     "{ref} inicia su trámite"
+     "Inicia su trámite el proyecto {ref}"
     ],
     "hostil": [
      "Otro proyecto más: ingresa {ref} sin los votos asegurados",
-     "{ref} llega al Congreso entre dudas"
+     "El proyecto {ref} llega al Congreso entre dudas"
     ]
    },
    "carta": {
@@ -515,13 +521,19 @@
    },
    "escandalo": {
     "favorable": [
-     "El {ref} entrega su versión"
+     "El {ref} entrega su versión",
+     "El {ref} aclara su actuación y abre sus registros",
+     "Explicaciones desde el {ref}"
     ],
     "neutral": [
-     "Cuestionamientos al {ref}"
+     "Cuestionamientos al {ref}",
+     "Las preguntas pendientes del {ref}",
+     "Qué se sabe del caso en el {ref}"
     ],
     "hostil": [
-     "El caso del {ref} deja en evidencia la improvisación del gobierno"
+     "El caso del {ref} deja en evidencia la improvisación del gobierno",
+     "El {ref} y el costo de no fiscalizar",
+     "Un caso que el {ref} no supo prevenir"
     ]
    },
    "impuestos_sube": {
@@ -572,13 +584,19 @@
    },
    "escandalo": {
     "favorable": [
-     "El {ref} anuncia una auditoría"
+     "El {ref} anuncia una auditoría",
+     "El {ref} pone su versión sobre la mesa",
+     "Autoridades del {ref} se allanan a la investigación"
     ],
     "neutral": [
-     "Documentos abren preguntas en el {ref}"
+     "Documentos abren preguntas en el {ref}",
+     "Correos internos complican al {ref}",
+     "Lo que dicen los papeles del {ref}"
     ],
     "hostil": [
-     "Investigación: las cuentas que no cuadran en el {ref}"
+     "Investigación: las cuentas que no cuadran en el {ref}",
+     "Exclusivo: la trama detrás del {ref}",
+     "Los nombres que salpican al {ref}"
     ]
    },
    "impuestos_baja": {
@@ -611,7 +629,7 @@
      "Qué significa {ref} para la gente"
     ],
     "hostil": [
-     "{ref} llega tarde y se queda corta"
+     "La medida {ref} llega tarde y se queda corta"
     ]
    },
    "crisis": {
@@ -640,13 +658,13 @@
    },
    "ley_aprobada": {
     "favorable": [
-     "¡Pasó! {ref} es ley"
+     "¡Pasó! Ya es ley {ref}"
     ],
     "neutral": [
      "¡Se aprobó {ref}!"
     ],
     "hostil": [
-     "¡Pasó la aplanadora! {ref} sale a la fuerza"
+     "¡Pasó la aplanadora! Sale a la fuerza {ref}"
     ]
    },
    "ley_rechazada": {
@@ -657,18 +675,24 @@
      "¡Chao! Se cayó {ref}"
     ],
     "hostil": [
-     "¡Paliza en el Congreso! {ref} al tacho"
+     "¡Paliza en el Congreso! Al tacho {ref}"
     ]
    },
    "escandalo": {
     "favorable": [
-     "¡Desde el {ref} salen a dar la cara!"
+     "¡Desde el {ref} salen a dar la cara!",
+     "¡El {ref} se defiende con todo!",
+     "¡Sacan la cara por el {ref}!"
     ],
     "neutral": [
-     "¡Polémica total en el {ref}!"
+     "¡Polémica total en el {ref}!",
+     "¡Lío grande en el {ref}!",
+     "¡Nadie habla de otra cosa que del {ref}!"
     ],
     "hostil": [
-     "¡Escándalo! El caso que remece al {ref}"
+     "¡Escándalo! El caso que remece al {ref}",
+     "¡Quedó la grande en el {ref}!",
+     "¡Se les cayó el teatro en el {ref}!"
     ]
    },
    "renuncia": {
@@ -843,7 +867,7 @@
      "Aprobada {ref}: certeza para los inversionistas"
     ],
     "neutral": [
-     "{ref} es ley: el impacto económico"
+     "Ya es ley {ref}: el impacto económico"
     ],
     "hostil": [
      "{ref}: el costo fiscal que nadie calculó"
@@ -851,7 +875,7 @@
    },
    "carta": {
     "favorable": [
-     "{ref} apunta a destrabar inversiones"
+     "La medida {ref} apunta a destrabar inversiones"
     ],
     "neutral": [
      "{ref}: lo que cuesta y lo que rinde"
@@ -875,13 +899,13 @@
   "institucional": {
    "ley_aprobada": {
     "favorable": [
-     "Nueva ley: {ref} fue aprobada"
+     "Se aprobó la ley {ref}"
     ],
     "neutral": [
      "Lo que tiene que saber de {ref}"
     ],
     "hostil": [
-     "{ref} fue aprobada en medio de la polémica"
+     "La ley {ref} se aprobó en medio de la polémica"
     ]
    },
    "crisis": {
@@ -908,13 +932,19 @@
    },
    "escandalo": {
     "favorable": [
-     "Gobierno entrega explicaciones por el caso del {ref}"
+     "Gobierno entrega explicaciones por el caso del {ref}",
+     "El {ref} informa medidas tras los cuestionamientos",
+     "El {ref} remite antecedentes a la Contraloría"
     ],
     "neutral": [
-     "Caso en el {ref}: lo que se sabe"
+     "Caso en el {ref}: lo que se sabe",
+     "Caso del {ref}: los próximos pasos",
+     "Cronología del caso en el {ref}"
     ],
     "hostil": [
-     "Caso del {ref}: crecen las preguntas sin respuesta"
+     "Caso del {ref}: crecen las preguntas sin respuesta",
+     "El caso del {ref} llega al Congreso",
+     "Piden la comparecencia de las autoridades del {ref}"
     ]
    },
    "obra_terminada": {
@@ -954,7 +984,7 @@
    },
    "ley_aprobada": {
     "favorable": [
-     "{ref} también llega a regiones"
+     "La ley {ref} también llega a regiones"
     ],
     "neutral": [
      "Se aprueba {ref}: el efecto en el sur"
@@ -991,29 +1021,50 @@
   "titulo": {
    "favorable": [
     "El rumbo correcto en {tema}",
-    "Lo que el gobierno está haciendo bien en {tema}"
+    "Lo que el gobierno está haciendo bien en {tema}",
+    "Una buena noticia en {tema}",
+    "{tema}: por fin una señal clara",
+    "Lo que funciona en {tema}",
+    "Un acierto que merece seguirse en {tema}"
    ],
    "neutral": [
     "Preguntas abiertas sobre {tema}",
-    "Un mes de {tema}: balance provisorio"
+    "Tres semanas de {tema}: balance provisorio",
+    "{tema}: entre el anuncio y la ejecución",
+    "La letra chica de {tema}",
+    "Lo que falta por ver en {tema}",
+    "{tema}, sin euforia ni drama"
    ],
    "hostil": [
     "El problema de fondo con {tema}",
-    "Las cuentas que no cierran en {tema}"
+    "Las cuentas que no cierran en {tema}",
+    "{tema}: el costo de improvisar",
+    "Otra promesa en duda: {tema}",
+    "Nadie se hace cargo de {tema}",
+    "{tema} y el arte de no decidir"
    ]
   },
   "cuerpo": {
    "favorable": [
     "Hay que reconocerlo: en {tema} el gobierno ha mostrado oficio. Falta, pero el camino se ve.",
-    "Con todo lo que se critica, en {tema} hubo decisiones sensatas. Ojalá no se pierdan en la próxima polémica."
+    "Con todo lo que se critica, en {tema} hubo decisiones sensatas. Ojalá no se pierdan en la próxima polémica.",
+    "Es justo decirlo: en {tema} el gobierno escuchó y corrigió a tiempo. No es poco en estos días.",
+    "En {tema} hubo método y paciencia. Si se sostiene, será de lo mejor del periodo.",
+    "Lejos del ruido, en {tema} se ven resultados concretos. Ese es el estándar que se le debe pedir al resto."
    ],
    "neutral": [
     "En {tema} hay avances y tropiezos. El gobierno tiene semanas para demostrar que hay un plan detrás de los anuncios.",
-    "Ni tan bien ni tan mal: en {tema} el gobierno va al día, pero sin brillo."
+    "Ni tan bien ni tan mal: en {tema} el gobierno va al día, pero sin brillo.",
+    "En {tema} conviven buenas intenciones y plazos que se alargan. Lo que viene dirá cuál pesa más.",
+    "Sobre {tema} hay más preguntas que respuestas. El gobierno debería explicar mejor qué busca.",
+    "En {tema} no hay ni triunfo ni desastre: hay un trabajo a medio camino que conviene seguir de cerca."
    ],
    "hostil": [
     "En {tema} se repite el patrón: mucho anuncio, poca ejecución. El país no puede esperar otro mes así.",
-    "Lo de {tema} ya no es un tropiezo aislado: es una forma de gobernar. Y la cuenta la pagan otros."
+    "Lo de {tema} ya no es un tropiezo aislado: es una forma de gobernar. Y la cuenta la pagan otros.",
+    "En {tema} el gobierno confunde moverse con avanzar. Los anuncios se acumulan y los resultados no llegan.",
+    "Lo de {tema} habla de un equipo que reacciona tarde y explica peor.",
+    "En {tema} se pidió paciencia, y la paciencia se agotó. Ya no basta con prometer la próxima etapa."
    ]
   },
   "temas": {

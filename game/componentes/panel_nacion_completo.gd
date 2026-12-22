@@ -53,7 +53,10 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	vn.add_child(_selector(pn, motor, al_cambiar, regiones, vista_inicial))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
-	banner.add_child(Tema.etiqueta(texto_evento, 12, Tema.TEXTO))
+	var lin_ev := Tema.etiqueta(texto_evento, 12, Tema.TEXTO)
+	lin_ev.max_lines_visible = 2  # un título de consecuencia largo con letra ×1,5 no empuja el panel fuera de la pantalla
+	lin_ev.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	banner.add_child(lin_ev)
 	var mb := MarginContainer.new()
 	mb.add_theme_constant_override("margin_left", 12)
 	mb.add_theme_constant_override("margin_right", 12)

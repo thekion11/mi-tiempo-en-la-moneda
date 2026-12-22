@@ -203,19 +203,21 @@ static func impacto_opciones(ops: Array) -> Control:
 	return v
 
 
-static func _fila_efectos(efectos: Array) -> HBoxContainer:
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
-	var nombres := {"aprobacion": Idioma.t("Aprobación"), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Credibilidad fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año")}
+static func _fila_efectos(efectos: Array) -> GridContainer:
+	var fila := GridContainer.new()  # rejilla: con 4 o más efectos, 2 columnas para que las palabras no se partan (revisión 16-dic, F10)
+	fila.columns = 2 if efectos.size() >= 4 else maxi(1, efectos.size())
+	fila.add_theme_constant_override("h_separation", 8)
+	fila.add_theme_constant_override("v_separation", 6)
+	var nombres := {"aprobacion": Idioma.t("Aprobación"), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Caja fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año"), "rival": Idioma.t("Rival")}
 	for ef in efectos:
 		var d := float(ef["delta"])
-		var bueno := d >= 0.0 if ef["ind"] != "riesgo_ejecucion" else d <= 0.0
+		var bueno := d >= 0.0 if not String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else d <= 0.0
 		var cp := PanelContainer.new()
 		cp.add_theme_stylebox_override("panel", Tema.caja(Color("#14405F"), 10))
 		cp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var cvv := VBoxContainer.new()
 		cvv.add_theme_constant_override("separation", 0)
-		cvv.add_child(Tema.etiqueta(String(nombres[ef["ind"]]), 10, Tema.TEXTO_SUAVE))
+		cvv.add_child(Tema.etiqueta(String(nombres.get(String(ef["ind"]), String(ef["ind"]))), 10, Tema.TEXTO_SUAVE))
 		cvv.add_child(Tema.etiqueta(Tema.signo(d), 16, Tema.bien() if bueno else Tema.mal(), true))
 		cp.add_child(cvv)
 		fila.add_child(cp)

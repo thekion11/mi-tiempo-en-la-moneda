@@ -209,7 +209,7 @@ func amanecer() -> void:
 		_m.fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * coh, motivo)
 	var apr := mod("aprobacion_desgaste")
 	if apr != 0.0:
-		_m.fx.delta_aprobacion(float(d["desgaste_aprobacion_semanal"]) * apr, "")
+		_m.fx.delta_aprobacion(-float(d["desgaste_aprobacion_semanal"]) * apr, "")  # mod negativo = menos desgaste: devuelve parte del desgaste (revisión 16-dic: antes restaba)
 	var cap := mod("capital_regen")
 	if cap != 0.0:
 		_m.fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * cap, motivo)

@@ -187,7 +187,9 @@ func elegir_en_cupo(grupo: Dictionary) -> Dictionary:
 	if grupo.is_empty():
 		return {}
 	var _m: MotorTurno = _ref.get_ref()
-	return _elegir_tipo(grupo, _m.catalogo_leyes["director_eventos"], _m.eventos.semana_abs(), true)  # el cupo es para una pantalla: un aviso breve solo si no hay otra
+	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
+	var solo_pantalla := _m.rng.randf() >= float(cfg["cupo_compartido"].get("prob_aviso_breve", 0.0))  # revisión 16-dic (E1): a veces vale un aviso breve; si no, nunca salían
+	return _elegir_tipo(grupo, cfg, _m.eventos.semana_abs(), solo_pantalla)  # el cupo es para una pantalla: un aviso breve solo si no hay otra
 
 
 func _elegir_tipo(grupo: Dictionary, cfg: Dictionary, ahora: int, forzado: bool) -> Dictionary:

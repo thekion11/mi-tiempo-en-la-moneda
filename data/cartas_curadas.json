@@ -7,7 +7,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.5
       },
       {
         "ind": "cohesion",
@@ -893,7 +893,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 3
+        "delta": 5
       },
       {
         "ind": "aprobacion",
@@ -970,7 +970,7 @@
   {
     "id": "cur_hacienda_cobro_morosos",
     "categoria": "hacienda",
-    "costo_pa": 2,
+    "costo_pa": 1,
     "titulo": "Cobro a deudores morosos del fisco",
     "efectos": [
       {
@@ -1150,7 +1150,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 4.5
+        "delta": 5.5
       },
       {
         "ind": "aprobacion",
@@ -1855,7 +1855,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.4,
+        "delta": 2.5,
         "alcance": "regional",
         "campana": 2.0
       },
@@ -2783,7 +2783,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5,
+        "delta": 3.5,
         "alcance": "nacional",
         "campana": 2.5
       },
@@ -3743,7 +3743,7 @@
       },
       {
         "ind": "fiscal",
-        "delta": -1.0
+        "delta": -1.5
       },
       {
         "ind": "cohesion",
@@ -4671,17 +4671,13 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 5.5,
+        "delta": 3.5,
         "alcance": "regional",
         "campana": 2.5
       },
       {
         "ind": "cohesion",
         "delta": 1.0
-      },
-      {
-        "ind": "viviendas_anio",
-        "delta": 1200
       }
     ],
     "requisitos": {
@@ -6181,7 +6177,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0,
+        "delta": 2,
         "alcance": "nacional",
         "campana": 1.0
       },
@@ -6566,7 +6562,7 @@
       },
       {
         "ind": "fiscal",
-        "delta": -2.5
+        "delta": -1
       },
       {
         "ind": "riesgo_ejecucion",
@@ -6926,7 +6922,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -2.0
+        "delta": -1.5
       },
       {
         "ind": "capital",
@@ -6937,6 +6933,10 @@
         "delta": 2.2,
         "alcance": "regional",
         "campana": 1.0
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
       }
     ],
     "requisitos": {
@@ -7181,7 +7181,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.2,
+        "delta": 3.3,
         "alcance": "regional",
         "campana": 1.0
       },
@@ -7461,11 +7461,7 @@
       },
       {
         "ind": "fiscal",
-        "delta": -1.0
-      },
-      {
-        "ind": "capital",
-        "delta": 1.0
+        "delta": -1.5
       }
     ],
     "requisitos": {
@@ -8146,6 +8142,12 @@
       {
         "ind": "riesgo_ejecucion",
         "delta": 3
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 3.5,
+        "alcance": "regional",
+        "campana": 0.0
       }
     ],
     "requisitos": {
@@ -8377,7 +8379,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 2.2,
+        "delta": 3.3,
         "alcance": "regional",
         "campana": 1.0
       }
@@ -8655,7 +8657,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5,
+        "delta": 3.5,
         "alcance": "nacional",
         "campana": 2.5
       },

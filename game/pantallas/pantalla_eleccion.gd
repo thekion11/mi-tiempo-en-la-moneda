@@ -127,7 +127,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		_lista_aprobacion(lista, regiones, regional)
 		cuerpo.add_child(lista)
 	else:
-		cuerpo.add_child(FilasUI.titulo("Voto por región, de la más poblada a la menos"))
+		cuerpo.add_child(FilasUI.titulo("Voto por región, de la más poblada a la menos poblada"))
 		_lista_poblacion(lista, regiones, por_region, umbral)
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 10)

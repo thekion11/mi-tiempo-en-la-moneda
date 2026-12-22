@@ -124,16 +124,24 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 	_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
 	var st: Dictionary = _st().duplicate(true)
 	st["rel"][iso] = float(st["rel"].get(iso, 0.0)) + float(o["relacion_exito" if exito else "relacion_fracaso"])
+	var tope := float(_m.catalogo_leyes["limites_indicadores"]["max"])
+	st["rel"][iso] = clampf(float(st["rel"][iso]), -tope, tope)  # la relación guardada no crece sin fin
 	st["ultima"] = _m.eventos.semana_abs()
 	st["visitas"] = int(st["visitas"]) + 1
+	var hist: Array = st.get("hist", {}).get(iso, []).filter(func(w: int) -> bool: return _m.eventos.semana_abs() - w < int(_cfg()["visita"]["ventana_repetida"]))  # revisión 16-dic (A16)
+	var factor := pow(float(_cfg()["visita"].get("rendimiento_repetida", 1.0)), float(hist.size())) if exito else 1.0  # volver al mismo país rinde cada vez menos
+	hist.append(_m.eventos.semana_abs())
+	if not st.has("hist"):
+		st["hist"] = {}
+	st["hist"][iso] = hist
 	e.extra["mundo"] = st
 	var hechos: Array = []
 	for ef in o["exito" if exito else "fracaso"]:
-		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * factor}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
 		_m.fx.aplicar_efecto(e2, 1.0, "")
-		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
+		hechos.append({"ind": ef["ind"], "delta": float(e2["delta"])})
 	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
 	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
 

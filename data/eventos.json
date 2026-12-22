@@ -1434,7 +1434,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.08,
     "titulo": "Terremoto en la zona central",
     "descripcion": "Un sismo fuerte deja daños en viviendas y rutas. Debes decidir cómo responder.",
     "votacion": null,
@@ -1523,7 +1523,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.08,
     "titulo": "Cae el precio del cobre",
     "descripcion": "El cobre baja y los ingresos fiscales se resienten.",
     "votacion": null,
@@ -1768,7 +1768,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.08,
     "titulo": "Hacienda pide un ajuste",
     "descripcion": "Tu ministro de Hacienda propone recortar gasto para cuidar la caja fiscal.",
     "votacion": null,
@@ -1845,7 +1845,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.08,
     "titulo": "Salud pide más presupuesto",
     "descripcion": "El Ministerio de Salud advierte por las listas de espera.",
     "votacion": null,
@@ -2727,7 +2727,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.08,
     "titulo": "La Contraloría objeta un decreto",
     "descripcion": "Dice que el decreto excede las facultades del Ejecutivo.",
     "votacion": null,
@@ -2780,12 +2780,8 @@
         "texto": "Pedir un dictamen aclaratorio",
         "efectos": [
           {
-            "ind": "capital",
-            "delta": -1
-          },
-          {
-            "ind": "fiscal",
-            "delta": -1
+            "ind": "riesgo_ejecucion",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -2986,11 +2982,11 @@
         "efectos": [
           {
             "ind": "capital",
-            "delta": -1
+            "delta": -2
           },
           {
-            "ind": "fiscal",
-            "delta": -1
+            "ind": "aprobacion",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -3007,7 +3003,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.08,
     "titulo": "La Fiscalía abre una investigación que roza a tu coalición",
     "descripcion": "Un partido aliado queda en el centro de la polémica.",
     "votacion": null,
@@ -3078,7 +3074,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.08,
     "titulo": "Un reportaje critica a tu gobierno",
     "descripcion": "Un medio importante publica un reportaje duro sobre tu gestión.",
     "votacion": null,
@@ -3185,6 +3181,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -3535,6 +3535,10 @@
         "texto": "No pronunciarte",
         "efectos": [
           {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
             "ind": "aprobacion",
             "delta": -1
           }
@@ -3843,7 +3847,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.08,
     "titulo": "Trabajo pide mediar en una huelga de un sector clave",
     "descripcion": "Una huelga larga afecta el abastecimiento.",
     "votacion": null,
@@ -4072,6 +4076,10 @@
           {
             "ind": "fiscal",
             "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -4188,6 +4196,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -4288,12 +4300,12 @@
         "texto": "Mantener toda la agenda",
         "efectos": [
           {
-            "ind": "cohesion",
-            "delta": -1
+            "ind": "aprobacion",
+            "delta": 0.5
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": -2
           }
         ],
         "relacion": 0
@@ -4464,10 +4476,6 @@
           {
             "ind": "aprobacion",
             "delta": 1
-          },
-          {
-            "ind": "fiscal",
-            "delta": -1
           }
         ],
         "relacion": 0
@@ -4660,11 +4668,11 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": -1
           }
         ]
       }
@@ -5160,7 +5168,8 @@
       "nombre": "Debate parlamentario clave",
       "ronda": 1,
       "rondas": 2
-    }
+    },
+    "fuera_ritmo": true
   },
   {
     "tipo": "programado",
@@ -5220,7 +5229,8 @@
       "nombre": "Debate parlamentario clave",
       "ronda": 2,
       "rondas": 2
-    }
+    },
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_entrevista",
@@ -5275,7 +5285,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_acusacion",
@@ -5346,7 +5357,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_presupuesto",
@@ -5405,7 +5417,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_congreso_partido",
@@ -5464,7 +5477,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_encuesta",
@@ -5515,14 +5529,15 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_filtracion",
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.3,
     "titulo": "Se filtra una conversación interna de tu partido",
     "descripcion": "Los medios publican diferencias entre tus dirigentes.",
     "votacion": null,
@@ -5577,7 +5592,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.04,
+    "peso_sorteo": 0.3,
     "titulo": "Se abre una comisión investigadora",
     "descripcion": "Puedes liderarla o dejarla pasar.",
     "votacion": null,
@@ -5672,11 +5687,11 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": -1
+            "delta": -2
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
@@ -6441,7 +6456,7 @@
     "requiere": {
       "relacion": {
         "actor": "min_hacienda",
-        "max": 30
+        "max": 40
       }
     },
     "actor": {
@@ -6509,7 +6524,7 @@
     "requiere": {
       "relacion": {
         "actor": "contraloria",
-        "max": 30
+        "max": 40
       }
     },
     "actor": {
@@ -6569,7 +6584,7 @@
     "requiere": {
       "relacion": {
         "actor": "medios",
-        "min": 70
+        "min": 60
       }
     },
     "actor": {
@@ -6959,12 +6974,12 @@
         "texto": "Cambiar la estrategia comunicacional",
         "efectos": [
           {
-            "ind": "capital",
+            "ind": "rival",
             "delta": -1
           },
           {
-            "ind": "aprobacion",
-            "delta": 1
+            "ind": "cohesion",
+            "delta": 0.5
           }
         ]
       },
@@ -6974,6 +6989,10 @@
           {
             "ind": "rival",
             "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -7332,7 +7351,8 @@
           }
         ]
       }
-    ]
+    ],
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_congreso_pensiones",
@@ -7447,7 +7467,8 @@
           }
         ]
       }
-    ]
+    ],
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_congreso_tributaria",
@@ -7562,7 +7583,8 @@
           }
         ]
       }
-    ]
+    ],
+    "fuera_ritmo": true
   },
   {
     "id": "evt_opo_congreso_seguridad",
@@ -7677,7 +7699,8 @@
           }
         ]
       }
-    ]
+    ],
+    "fuera_ritmo": true
   },
   {
     "id": "evt_soc_paro_portuario",
@@ -11276,7 +11299,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.05,
+    "peso_sorteo": 0.12,
     "titulo": "Apagón en el Norte Grande",
     "descripcion": "Una falla en una subestación deja sin luz a tres regiones del norte; hospitales y faenas funcionan con generadores.",
     "votacion": null,
@@ -11387,7 +11410,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.05,
+    "peso_sorteo": 0.12,
     "titulo": "Ciberataque a los servicios del Estado",
     "descripcion": "Un secuestro de datos bloquea trámites en línea y amenaza con publicar información de ciudadanos.",
     "votacion": null,
@@ -11494,7 +11517,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
-    "peso_sorteo": 0.05,
+    "peso_sorteo": 0.12,
     "titulo": "Incendio forestal fuera de control",
     "descripcion": "El viento empuja un incendio hacia las casas de una comuna rural y las brigadas no dan abasto.",
     "votacion": null,
@@ -11713,7 +11736,7 @@
           },
           {
             "ind": "aprobacion",
-            "delta": -1
+            "delta": 1
           }
         ],
         "riesgo": {
@@ -11792,7 +11815,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "10:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.1,
     "titulo": "Cae la producción de la cuprífera estatal",
     "descripcion": "La mayor mina subterránea del país produce mucho menos tras un accidente y la empresa anota pérdidas.",
     "votacion": null,
@@ -11856,7 +11879,7 @@
     "tipo": "aleatorio_semilla",
     "dia_objetivo": null,
     "hora_etiqueta": "10:00",
-    "peso_sorteo": 0.03,
+    "peso_sorteo": 0.1,
     "titulo": "Una petrolera retira su megaproyecto de hidrógeno verde",
     "descripcion": "El proyecto en Magallanes no llega a decisión de inversión y la región pierde su gran apuesta.",
     "votacion": null,
@@ -12139,8 +12162,8 @@
             "delta": 1
           },
           {
-            "ind": "cohesion",
-            "delta": -1
+            "ind": "aprobacion",
+            "delta": -0.5
           }
         ]
       }
@@ -12788,8 +12811,8 @@
             "delta": 1
           },
           {
-            "ind": "cohesion",
-            "delta": -1
+            "ind": "aprobacion",
+            "delta": -0.5
           }
         ]
       }
@@ -13398,8 +13421,8 @@
             "delta": 1
           },
           {
-            "ind": "cohesion",
-            "delta": -1
+            "ind": "aprobacion",
+            "delta": -0.5
           }
         ]
       }
@@ -14240,7 +14263,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 2
+            "delta": 1
           },
           {
             "ind": "fiscal",
@@ -14327,7 +14350,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 2
+            "delta": 1
           },
           {
             "ind": "fiscal",
@@ -14545,11 +14568,7 @@
         "efectos": [
           {
             "ind": "fiscal",
-            "delta": -2
-          },
-          {
-            "ind": "aprobacion",
-            "delta": 1
+            "delta": -3
           }
         ]
       },
@@ -14558,7 +14577,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": -2
+            "delta": -3
           },
           {
             "ind": "fiscal",
@@ -14571,10 +14590,14 @@
         "efectos": [
           {
             "ind": "capital",
-            "delta": -1
+            "delta": -2
           },
           {
             "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
             "delta": -1
           }
         ]
@@ -14785,11 +14808,7 @@
         "efectos": [
           {
             "ind": "fiscal",
-            "delta": -2
-          },
-          {
-            "ind": "aprobacion",
-            "delta": 1
+            "delta": -3
           }
         ]
       },
@@ -14798,7 +14817,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": -2
+            "delta": -3
           },
           {
             "ind": "fiscal",
@@ -14811,10 +14830,14 @@
         "efectos": [
           {
             "ind": "capital",
-            "delta": -1
+            "delta": -2
           },
           {
             "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
             "delta": -1
           }
         ]
