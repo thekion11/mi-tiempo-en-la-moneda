@@ -129,7 +129,7 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
+		Movimiento.presion(n); Movimiento.sobrevolar(n as BaseButton); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 

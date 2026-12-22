@@ -21,6 +21,7 @@ static var musica: bool = musica_por_defecto(OS.get_name())  # música ambiente 
 static var avisos_largos: bool = false  # los avisos breves (Toast) duran el doble (#219)
 static var rapidas: bool = false  # animaciones rápidas: el telón y el noticiero entre semanas corren al doble de velocidad (dueño, 8-dic-2026: «solo las de animaciones rapidas»)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
+static var reducir_elegido: bool = false  # el jugador tocó «Reducir movimiento»: desde ahí manda su elección y no la del sistema
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
 static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Ciencia, Fondos e Instituciones (§EG, solo presentación)
 static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
@@ -45,7 +46,18 @@ static func musica_por_defecto(so: String) -> bool:
 	return so != "Android"
 
 
+static func reducir_del_sistema() -> bool:
+	## El teléfono o el PC pide menos animaciones («Quitar animaciones» en Android, «Efectos de animación» en Windows).
+	## Devuelve −1 si el sistema no lo informa: se toma como «no».
+	return DisplayServer.get_name() != "headless" and DisplayServer.accessibility_should_reduce_animation() == 1
+
+
+static func lector_activo() -> bool:
+	return DisplayServer.get_name() != "headless" and DisplayServer.accessibility_screen_reader_active() == 1
+
+
 static func cargar() -> void:
+	reducir = reducir_del_sistema()
 	if not FileAccess.file_exists(RUTA):
 		_aplicar_idioma()
 		return
@@ -60,7 +72,8 @@ static func cargar() -> void:
 		ranura = clampi(int(d.get("ranura", 1)), 1, Ranuras.CANTIDAD)
 		daltonico = bool(d.get("daltonico", false))
 		musica = bool(d.get("musica", musica_por_defecto(OS.get_name())))
-		reducir = bool(d.get("reducir", false))
+		reducir_elegido = bool(d.get("reducir_elegido", false))
+		reducir = bool(d.get("reducir", false)) or (not reducir_elegido and reducir_del_sistema())
 		avisos_largos = bool(d.get("avisos_largos", false))
 		rapidas = bool(d.get("rapidas", false))
 		mostrar_todo = bool(d.get("mostrar_todo", false))
@@ -87,7 +100,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "reducir_elegido": reducir_elegido, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
 
 
@@ -131,7 +144,9 @@ static func poner(clave: String, valor: bool) -> void:
 		"musica":
 			musica = valor
 			Musica.al_cambiar_ajuste()
-		"reducir": reducir = valor
+		"reducir":
+			reducir = valor
+			reducir_elegido = true
 		"avisos_largos": avisos_largos = valor
 		"rapidas": rapidas = valor
 		"mostrar_todo": mostrar_todo = valor
