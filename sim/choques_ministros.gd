@@ -83,18 +83,22 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var nada: Array[Dictionary] = []
-	if c.is_empty() or _m.estado.etapa != "gobierno" or not pendiente().is_empty():
+	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return nada
 	var st := estado()
+	if not (st["pend"] as Dictionary).is_empty():
+		return nada
 	var sem := _m.eventos.semana_abs()
 	if _m.estado.turno_actual < int(c["primera_semana"]) or sem - int(st["ult"]) < int(c["separacion_semanas"]):
 		return nada
+	var espera := bool(st.get("espera", false))
+	var u := 0.0 if espera else azar(_m, sem, 1)
+	if not espera and u >= _cota(_m, c["prob"]):  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
+		return nada
 	if not _m.mod.crisis_gab.cambio().is_empty():
 		return nada  # con un cambio de gabinete en curso nadie se pelea en público
-	if not bool(st.get("espera", false)):
-		var u := azar(_m, sem, 1)
-		if u >= _cota(_m, c["prob"]) or u >= probabilidad():  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
-			return nada
+	if not espera and u >= probabilidad():
+		return nada
 	if RitmoEventos.pantallas(ocurridos) > 0:
 		_st()["espera"] = true  # el sorteo salió pero la semana ya tiene otro evento: el choque estalla la próxima semana libre
 		return nada
