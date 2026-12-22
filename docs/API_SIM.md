@@ -374,11 +374,14 @@
 - `static sin_notas(t: String) -> String` — El estilo sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»): nunca
 - `static con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictionary` — Copia del escenario con el modo elegido: «jugar_como» empieza en el gobierno con `jugador`; «enfrentar» empieza en la campaña (sin
 - `static historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictionary) -> String` — Lo que vino después en la historia real, como texto para el escenario ("" sin un gobierno siguiente ni «en curso»).
+- `static gobierno_del_escenario(esc_id: String) -> String` — Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
+- `static de_epoca(esc: Variant) -> bool` — true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
 
 ## `Escenario` (`sim/escenario.gd`)
 
 - `static reglas(datos: Dictionary = {}) -> Dictionary` — Límites del formato (data/escenarios/reglas.json): los de `datos` si Datos.cargar_todo los trajo; si no, los del disco (una vez).
 - `static hay(esc: Variant) -> bool` — true si `esc` es un escenario no vacío (un partido sin escenario guarda {} o nada).
+- `static en_blanco(s: String) -> bool` — true si el texto no tiene nada visible: vacío o solo caracteres de código 32 o menor y espacios de Unicode (ESPACIOS). Misma regla en
 - `static forma_valida(esc: Variant) -> bool` — Revisión estructural sin los catálogos (la usa ValidarGuardado): objeto, formato y versión conocidos, solo claves conocidas y tamaño.
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
 - `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
@@ -418,6 +421,7 @@
 
 - `static jugador(esc: Variant) -> Dictionary` — El campo `jugador` del escenario ({} si no lo trae).
 - `static rival(esc: Variant) -> Dictionary` — El campo `rival` del escenario ({} si no lo trae).
+- `static nombre_en(esc: Variant) -> String` — `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
 - `static nombre_jugador(partido: Dictionary) -> String` — Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
 - `static historia(esc: Variant) -> String` — Lo que vino después en la historia real ("" si el escenario no lo trae).
 - `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).

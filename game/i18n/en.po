@@ -12196,8 +12196,8 @@ msgstr "You governed as %s."
 msgid "Le ganaste la elección a %s."
 msgstr "You beat %s in the election."
 
-msgid "%s ganó la elección, como en la historia real."
-msgstr "%s won the election, as in real history."
+msgid "Perdiste la elección frente a %s, como en la historia real."
+msgstr "You lost the election to %s, as in real history."
 
 msgid "Terminaste el mandato con %s %% de aprobación."
 msgstr "You finished the term with %s %% approval."
@@ -12246,3 +12246,111 @@ msgstr "Finish a term playing as the ruler of the era with the approval needed t
 
 msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
 msgstr "Historical figure: what you do is fiction. Illustrative figures."
+
+msgid "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
+msgstr "Scenario character: what you do is fiction. Illustrative figures."
+
+msgid "Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
+msgstr "You play as the ruler of the era: their name is already set. You choose the rest of your character."
+
+msgid "la candidatura que ganó la elección real"
+msgstr "the candidacy that won the real election"
+
+msgid "En la historia real, después vino %s: %s."
+msgstr "In real history, next came %s: %s."
+
+msgid "En la historia real, después vino %s: %s. Con ese gobierno empezó otra época: %s."
+msgstr "In real history, next came %s: %s. That government began another era: %s."
+
+msgid "En esta colección, lo siguiente es %s; entre medio hubo otros gobernantes."
+msgstr "In this collection, next comes %s; other rulers came in between."
+
+msgid "En esta colección, lo siguiente es %s; entre medio hubo otros gobernantes. Con ese gobierno empezó otra época: %s."
+msgstr "In this collection, next comes %s; other rulers came in between. That government began another era: %s."
+
+msgid "el gobierno de %s, desde %d"
+msgstr "the government of %s, from %d"
+
+msgid "la presidencia %s"
+msgstr "the %s presidency"
+
+msgid "En la historia real, este gobierno sigue en curso: lo que viene después aún no se escribe."
+msgstr "In real history, this government is still in office: what comes next is not yet written."
+
+msgid "llegó por elección popular"
+msgstr "they came to power in a popular election"
+
+msgid "llegó por elección indirecta"
+msgstr "they came to power in an indirect election"
+
+msgid "llegó por sucesión"
+msgstr "they came to power by succession"
+
+msgid "lo nombró el rey"
+msgstr "the king appointed them"
+
+msgid "llegó como junta de gobierno"
+msgstr "it came to power as a government junta"
+
+msgid "llegó con un golpe de Estado"
+msgstr "they came to power in a coup d'état"
+
+msgid "llegó por nombramiento constitucional"
+msgstr "they came to power by constitutional appointment"
+
+msgid "lo proclamó el cabildo"
+msgstr "the town council (cabildo) proclaimed them"
+
+msgid "lo nombró el virrey"
+msgstr "the viceroy appointed them"
+
+msgid "llegó por nombramiento"
+msgstr "they came to power by appointment"
+
+msgid "llegó por conquista militar"
+msgstr "they came to power by military conquest"
+
+msgid "llegó por un cabildo abierto"
+msgstr "they came to power through an open town council (cabildo abierto)"
+
+msgid "llegó por otra vía"
+msgstr "they came to power by another route"
+
+msgid "Reino de Chile (Colonia)"
+msgstr "Kingdom of Chile (Colony)"
+
+msgid "Independencia (Patria Vieja, Reconquista y Patria Nueva)"
+msgstr "Independence (Old Homeland, Reconquest and New Homeland)"
+
+msgid "Organización de la República (ensayos constitucionales)"
+msgstr "Organization of the Republic (constitutional trials)"
+
+msgid "República conservadora (los decenios)"
+msgstr "Conservative Republic (the decades)"
+
+msgid "República liberal"
+msgstr "Liberal Republic"
+
+msgid "República parlamentaria"
+msgstr "Parliamentary Republic"
+
+msgid "Crisis del parlamentarismo y años de inestabilidad (1924-1932)"
+msgstr "Crisis of parliamentarism and years of instability (1924-1932)"
+
+msgid "República presidencial: Alessandri, gobiernos radicales e Ibáñez (1932-1958)"
+msgstr "Presidential Republic: Alessandri, Radical governments and Ibáñez (1932-1958)"
+
+msgid "De Alessandri a Frei: estabilización y reformas (1958-1970)"
+msgstr "From Alessandri to Frei: stabilization and reforms (1958-1970)"
+
+msgid "Unidad Popular: el gobierno de Allende (1970-1973)"
+msgstr "Popular Unity: the Allende government (1970-1973)"
+
+msgid "Régimen militar (1973-1990)"
+msgstr "Military regime (1973-1990)"
+
+msgid "Plebiscito de 1988: Sí o No"
+msgstr "1988 plebiscite: Yes or No"
+
+msgid "Transición y democracia (1990-hoy)"
+msgstr "Transition and democracy (1990-today)"

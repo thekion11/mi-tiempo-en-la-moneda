@@ -47,8 +47,11 @@
    "nota_fecha_corte": "Regla de sim/epoca_eventos.gd › EpocaEventos.fuera (revisión del 22-dic-2026): los hechos posteriores a esta fecha (al menos un año antes del corte del dataset, 2026-12-22) y los de resultado sin verificar no entran como eventos del escenario; siguen en el paquete. La historia reciente no está asentada."
   },
   "modos": {
-   "rival_generico": "Candidatura oficialista de la época",
-   "historia": "En la historia real, después vino el gobierno de {gobernante}, desde {anio}: {como}.",
+   "rival_generico": "la candidatura que ganó la elección real",
+   "historia": "En la historia real, después vino {siguiente}: {como}.",
+   "historia_salto": "En esta colección, lo siguiente es {siguiente}; entre medio hubo otros gobernantes.",
+   "siguiente": "el gobierno de {gobernante}, desde {anio}",
+   "siguiente_sin_nombre": "la presidencia {periodo}",
    "historia_otra_epoca": " Con ese gobierno empezó otra época: {epoca}.",
    "historia_en_curso": "En la historia real, este gobierno sigue en curso: lo que viene después aún no se escribe.",
    "como_llego": {
@@ -67,7 +70,7 @@
    },
    "como_llego_otro": "llegó por otra vía",
    "tolerancia_dias": 366,
-   "nota": "sim/epoca_modos.gd: rival_generico (rival del modo «Enfrentar al presidente real» cuando su nombre no es utilizable), historia* y como_llego (texto de «historia_siguiente»: el gobierno que vino después) y tolerancia_dias (un gobierno siguiente puede empezar hasta tantos días antes de que termine este, por las fechas parciales; así un gobierno que se superpone, como el plebiscito de 1988 dentro del de 1985-1990, no cuenta como el siguiente)."
+   "nota": "sim/epoca_modos.gd: rival_generico (rival del modo «Enfrentar al presidente real» cuando su nombre no es utilizable; en minúscula y con artículo porque va dentro de una frase, y sin «oficialista»: de 2010 a 2026 ganó la oposición), historia, historia_salto (el siguiente empieza más de tolerancia_dias después y ningún gobierno de la colección cubre el hueco, como en la Colonia), historia_otra_epoca, historia_en_curso, siguiente y siguiente_sin_nombre (el gobierno que vino después: por su gobernante si es utilizable, si no por su período) y como_llego (texto de «historia_siguiente»). Estas plantillas se traducen en game/componentes/textos_epoca.gd (TextosEpoca) y game/i18n/en.po: si cambias una, cámbiala también allí (tests/test_epocas_modos_revision.gd lo revisa). tolerancia_dias: un gobierno siguiente puede empezar hasta tantos días antes de que termine este, por las fechas parciales; así un gobierno que se superpone, como el plebiscito de 1988 dentro del de 1985-1990, no cuenta como el siguiente."
   },
   "eventos_genericos": {
    "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos que solo quedan en los gobiernos de ese largo.",

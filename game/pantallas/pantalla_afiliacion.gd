@@ -57,7 +57,7 @@ func _jugar_como() -> bool:
 	var pid := Escenario._s(EscenarioModos.jugador(FlujoEscenarios.elegido).get("partido"))
 	for p in datos.get("coalicion", []):
 		if pid != "" and String(p["id"]) == pid:
-			var nom := Escenario._s(EscenarioModos.jugador(FlujoEscenarios.elegido).get("nombre"))
+			var nom := EscenarioModos.nombre_en(FlujoEscenarios.elegido)  # en blanco cuenta como sin nombre
 			var b := Tema.boton("%s\n%s · %s" % [Idioma.t("Juegas como %s") % nom if nom != "" else Idioma.t("Juegas como el gobernante de la época"), p["sigla"], Idioma.t(String(p["nombre"]))], Tema.PANEL, Tema.TEXTO, 14, 104)
 			b.name = "JugarComo"
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -127,7 +127,7 @@ func paso_personaje(k: String, base: Dictionary) -> void:
 		return
 	for h in _col.get_children():
 		h.queue_free()
-	var p := PasoPersonaje.crear(datos["leyes"])
+	var p := PasoPersonaje.crear(datos["leyes"], EscenarioModos.nombre_en(FlujoEscenarios.elegido))  # «Jugar como» con nombre: no se pide otro
 	p.listo.connect(func(pj: Dictionary) -> void:
 		personaje = pj
 		elegida.emit(k, base))

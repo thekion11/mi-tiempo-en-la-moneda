@@ -8,10 +8,14 @@ extends RefCounted
 ##   tools/importar_epocas.py), nombre: el gobernante si su nombre es utilizable (gobernante.real)}; si no es utilizable, sin nombre: juegas
 ##   con el tuyo y la interfaz dice «el gobernante de la época». Sin bando conocido (un gobierno) no se ofrece.
 ## - «Enfrentar al presidente real»: solo los gobiernos que traen `eleccion` (la fecha de la elección real: los 9 de la transición). Empieza
-##   en la campaña con `rival` = {nombre: el presidente real si es utilizable, si no indice.json › escenario.modos.rival_generico; partido:
-##   su bando; estilo: rival_historico.presidente_real.estilo}.
+##   en la campaña con `rival` = {nombre: el presidente real si es utilizable, si no indice.json › escenario.modos.rival_generico («la
+##   candidatura que ganó la elección real»: en 2010-2026 ganó la oposición, así que no se dice «oficialista»); partido: su bando; estilo:
+##   rival_historico.presidente_real.estilo, solo si el nombre es utilizable (el estilo describe a la persona)}.
 ## - `historia_siguiente` (Epoca.a_escenario, en todos los gobiernos): el primer gobierno que empieza cuando este termina (con la
-##   tolerancia de escenario.modos.tolerancia_dias para las fechas parciales), su forma de llegar y, si cambia, la época.
+##   tolerancia de escenario.modos.tolerancia_dias para las fechas parciales), su forma de llegar y, si cambia, la época. Si empieza más de
+##   tolerancia_dias después y ningún gobierno de la colección cubre el hueco (la Colonia: de 2 a 91 años), la plantilla «historia_salto»
+##   dice que entre medio hubo otros gobernantes. Un gobernante siguiente no utilizable (gobernante.real false) se nombra por su período
+##   («la presidencia 1994-2000», «siguiente_sin_nombre»), no por su descripción. Las plantillas se traducen en game/ (TextosEpoca).
 ## Personas reales: solo las que el paquete marca utilizables (fallecidas hace 5 años o más). Determinista: sin azar ni reloj.
 
 const JUGAR_COMO := "jugar_como"
@@ -60,7 +64,8 @@ static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dict
 	var prd: Dictionary = pr if pr is Dictionary else {}
 	var real_pr := real and bool(prd.get("real", false))
 	out[ENFRENTAR] = {"nombre": Epoca._texto(String(prd.get("nombre", "")) if real_pr else String(_cfg().get("rival_generico", "")), int(r.get("max_alias", 0)), r),
-		"real": real_pr, "partido": pid, "partido_nombre": pn, "estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r)}
+		"real": real_pr, "partido": pid, "partido_nombre": pn,
+		"estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r) if real_pr else ""}  # sin nombre, sin su estilo
 	return out
 
 
@@ -106,15 +111,16 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 	var r := Escenario.reglas(datos)
 	if bool(g.get("en_curso", false)):
 		return Epoca._texto(String(cfg.get("historia_en_curso", "")), int(r.get("max_historia_siguiente", 0)), r)
+	var tol := int(cfg.get("tolerancia_dias", 0))
 	var desde := EpocaEventos._dias(String(g["desde"]), ce)
-	var hasta := EpocaEventos._dias(String(g["hasta"]), ce) - int(cfg.get("tolerancia_dias", 0))
+	var fin := EpocaEventos._dias(String(g["hasta"]), ce)
 	var sig := {}
 	var ep_sig := {}
 	var dia_sig := 0
 	for e in Epoca.indice().get("epocas", []):
 		for x in e.get("gobiernos", []):
 			var d := EpocaEventos._dias(String(x["desde"]), ce)
-			if d > desde and d >= hasta and (sig.is_empty() or d < dia_sig):
+			if d > desde and d >= fin - tol and (sig.is_empty() or d < dia_sig):
 				sig = x
 				ep_sig = e
 				dia_sig = d
@@ -122,8 +128,47 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 		return ""
 	var gs := Epoca.gobierno(Epoca.cargar(String(ep_sig["id"])), String(sig["id"]))
 	var como: Dictionary = cfg.get("como_llego", {})
-	var t := String(cfg.get("historia", "")).format({"gobernante": String(sig["gobernante"]), "anio": String(sig["desde"]).left(4),
+	var t := String(cfg.get("historia_salto" if _hueco(fin, dia_sig, tol, ce) else "historia", "")).format({"siguiente": _siguiente(cfg, sig, gs),
 		"como": String(como.get(String(gs.get("como_llego", "")), cfg.get("como_llego_otro", "")))})
 	if String(ep_sig["id"]) != String(epoca.get("id", "")):
 		t += String(cfg.get("historia_otra_epoca", "")).format({"epoca": String(ep_sig.get("titulo", ""))})
 	return Epoca._texto(t, int(r.get("max_historia_siguiente", 0)), r)
+
+
+static func _siguiente(cfg: Dictionary, x: Dictionary, gs: Dictionary) -> String:
+	## «el gobierno de Patricio Aylwin Azócar, desde 1990» o, si su nombre no es utilizable (gobernante.real), «la presidencia 1994-2000».
+	var d := String(x["desde"]).left(4)
+	var h := String(x.get("hasta", "")).left(4)
+	if bool((gs.get("gobernante", {}) as Dictionary).get("real", false)):
+		return String(cfg.get("siguiente", "")).format({"gobernante": String(x["gobernante"]), "anio": d})
+	return String(cfg.get("siguiente_sin_nombre", "")).format({"periodo": d if h == "" or h == d else d + "-" + h})
+
+
+static func _hueco(fin: int, dia_sig: int, tol: int, ce: Dictionary) -> bool:
+	## true si el gobierno siguiente empieza más de `tol` días después de `fin` y ningún gobierno de la colección cubre ese tiempo (el
+	## plebiscito de 1988 termina en noviembre, pero el gobierno de 1985-1990 sigue hasta marzo de 1990: no es un hueco).
+	if dia_sig - fin <= tol:
+		return false
+	for e in Epoca.indice().get("epocas", []):
+		for x in e.get("gobiernos", []):
+			if EpocaEventos._dias(String(x["desde"]), ce) <= fin and EpocaEventos._dias(String(x["hasta"]), ce) >= dia_sig - tol:
+				return false
+	return true
+
+
+static func gobierno_del_escenario(esc_id: String) -> String:
+	## Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
+	## una copia con otro id o un id inventado). Para lo que solo vale en una época real: logros de los modos y la nota de la ficha.
+	var cfg: Dictionary = Epoca.indice().get("escenario", {})
+	if esc_id == "" or not esc_id.begins_with(Epoca.PREFIJO):
+		return ""
+	for e in Epoca.indice().get("epocas", []):
+		for x in e.get("gobiernos", []):
+			if Epoca._id(Epoca.PREFIJO + String(x["id"]).trim_prefix("gob_"), {}, cfg) == esc_id:
+				return String(x["id"])
+	return ""
+
+
+static func de_epoca(esc: Variant) -> bool:
+	## true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
+	return Escenario.hay(esc) and gobierno_del_escenario(Escenario._s((esc as Dictionary).get("id"))) != ""

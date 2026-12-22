@@ -45,7 +45,7 @@ static func _rival_linea(motor: MotorTurno, texto: String, emocion: String, riv:
 	var r := riv if not riv.is_empty() else motor.mod.debate.rival()
 	if String(r.get("id", "")) != "":
 		return _del_elenco(motor, String(r["id"]), texto, emocion)
-	return {"quien": String(r.get("nombre", "El rival")), "rol": "oposicion", "cargo": String(r.get("cargo", "")), "texto": texto, "emocion": emocion}
+	return {"quien": TextosEpoca.titulo(String(r.get("nombre", "El rival"))), "rol": "oposicion", "cargo": String(r.get("cargo", "")), "texto": texto, "emocion": emocion}
 
 
 static func _moderadora(motor: MotorTurno, texto: String) -> Dictionary:
@@ -130,7 +130,7 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 static func estado_corto(motor: MotorTurno) -> String:
 	## Línea de estado para la carta del Despacho.
 	if not motor.mod.debate.pendiente().is_empty():
-		return Idioma.t("Tienes un debate pendiente con %s.") % AgendasElenco.nombre_corto(String(motor.mod.debate.rival()["nombre"]))
+		return Idioma.t("Tienes un debate pendiente con %s.") % TextosEpoca.corto(String(motor.mod.debate.rival()["nombre"]))
 	var v := motor.mod.cadena.verificar()
 	if bool(v["ok"]):
 		return Idioma.t("El país espera tu mensaje: la cadena es gratis.") if bool(v["gratis"]) else Idioma.t("Puedes pedir una cadena nacional (%s de capital).") % Tema.dec(float(v["costo"]), 0)

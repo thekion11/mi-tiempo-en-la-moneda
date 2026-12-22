@@ -18,6 +18,10 @@ const CAMPOS_MINISTRO := ["alias", "partido"]
 const TEXTOS := ["nombre", "alias_bloque", "lider_nombre"]
 const RUTA_REGLAS := "res://data/escenarios/reglas.json"
 const SIN_MILITANCIA := "independiente"  # el valor que ya usa data/ministros.json para los ministros sin partido
+## Espacios de Unicode que, además de los caracteres de código 32 o menor, dejan un texto «en blanco» (en_blanco). La misma lista que
+## tools/validar_escenarios.py › ESPACIOS: los de str.isspace de Python por encima de 32 (NEL, sin separación, ogham, los de U+2000 a
+## U+200A, separadores de línea y párrafo, estrecho, matemático e ideográfico).
+const ESPACIOS := "\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
 
 static var _reglas_disco: Dictionary = {}
 
@@ -43,6 +47,15 @@ static func _s(v: Variant) -> String:
 	return v if v is String else ""
 
 
+static func en_blanco(s: String) -> bool:
+	## true si el texto no tiene nada visible: vacío o solo caracteres de código 32 o menor y espacios de Unicode (ESPACIOS). Misma regla en
+	## Python (validar_escenarios._en_blanco): strip_edges de Godot solo quita los de código 32 o menor y str.strip de Python, más.
+	for i in range(s.length()):
+		if s.unicode_at(i) > 32 and not ESPACIOS.contains(s[i]):
+			return false
+	return true
+
+
 static func _entero(v: Variant) -> bool:
 	return (v is int) or ((v is float) and is_finite(float(v)) and float(v) == floorf(float(v)))
 
@@ -57,7 +70,7 @@ static func _texto_ok(t: Variant, maximo: int, obligatorio: bool, r: Dictionary,
 	if not politica:
 		return ""
 	var s: String = t
-	if s.strip_edges() == "":
+	if en_blanco(s):
 		return "no puede quedar vacío" if obligatorio else ""
 	if s.length() > maximo:
 		return "tiene más de %d caracteres" % maximo

@@ -153,6 +153,16 @@ def _entero(v) -> bool:
     return _num(v) and float(v).is_integer()
 
 
+# Espacios de Unicode por encima del código 32 (sim/escenario.gd › ESPACIOS, la misma lista): con los de código 32 o menor dejan un
+# texto «en blanco». Son los de str.isspace; se fijan a mano para que GDScript y Python digan lo mismo.
+ESPACIOS = "\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+
+
+def _en_blanco(t: str) -> bool:
+    """Escenario.en_blanco: vacío o solo caracteres de código 32 o menor y ESPACIOS."""
+    return all(ord(c) <= 32 or c in ESPACIOS for c in t)
+
+
 def _invisible(c: str, reglas: dict) -> bool:
     u = ord(c)
     return u < 32 or any(a <= u <= b for a, b in reglas.get("caracteres_invisibles", []))
@@ -163,7 +173,7 @@ def _texto(t, maximo: int, reglas: dict, obligatorio: bool = True) -> str:
         return ""
     if not isinstance(t, str):
         return "debe ser texto"
-    if not t.strip():
+    if _en_blanco(t):
         return "no puede quedar vacío" if obligatorio else ""
     if len(t) > maximo:
         return f"tiene más de {maximo} caracteres"

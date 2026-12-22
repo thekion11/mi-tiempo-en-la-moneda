@@ -7,7 +7,8 @@ extends RefCounted
 ## - `jugador`: {partido, nombre?}. Juegas en ese partido del escenario (la afiliación «entrar a un partido» con él; la interfaz lo fija) y,
 ##   con `nombre`, la interfaz te muestra con ese nombre (Animo.nombre_jugador, tu ficha). Sin `nombre`, juegas con el tuyo.
 ## - `rival`: {nombre, partido?, estilo?}. El rival de la campaña (el de los debates, leyes.json › cadena_debates.debate.rival_campana)
-##   pasa a llamarse así, con el nombre de su partido como cargo; se aplica sobre la COPIA de las leyes (Escenario.aplicar). La elección
+##   pasa a llamarse así, con el nombre de su partido como cargo; se aplica sobre la COPIA de las leyes (Escenario.aplicar). Solo en la
+##   primera campaña (estado.ciclo 1): en las de la carrera que siguen vuelve el rival del juego (rival_campana.original). La elección
 ##   sigue siendo tu voto contra el umbral (el juego no modela un voto por candidato). `estilo` es texto: cómo gobernó o hizo campaña.
 ## - `historia_siguiente`: texto de lo que vino después en la historia real; la pantalla final lo compara con tu resultado.
 ## Nombres: el jugador escribe los que quiera en su escenario (decisión del dueño: «solo los que escribe el jugador»): aquí no se puede saber
@@ -31,9 +32,15 @@ static func rival(esc: Variant) -> Dictionary:
 	return (esc as Dictionary).get(RIVAL, {}) if Escenario.hay(esc) and (esc as Dictionary).get(RIVAL) is Dictionary else {}
 
 
+static func nombre_en(esc: Variant) -> String:
+	## `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
+	var n := Escenario._s(jugador(esc).get("nombre"))
+	return "" if Escenario.en_blanco(n) else n
+
+
 static func nombre_jugador(partido: Dictionary) -> String:
 	## Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
-	return Escenario._s(jugador(partido.get("escenario")).get("nombre"))
+	return nombre_en(partido.get("escenario"))
 
 
 static func historia(esc: Variant) -> String:
@@ -65,7 +72,7 @@ static func errores(e: Dictionary, final: Array, r: Dictionary, out: Array[Strin
 		var pid: Variant = (c as Dictionary).get("partido")
 		if (bool(par[2]) or (c as Dictionary).has("partido")) and not (pid is String and ids.has(String(pid))):
 			out.append("«%s.partido» debe ser un partido del escenario." % campo)
-		var m := Escenario._texto_ok((c as Dictionary).get("nombre"), int(r.get("max_alias", 0)), campo == RIVAL, r, politica)
+		var m := Escenario._texto_ok((c as Dictionary).get("nombre"), int(r.get("max_alias", 0)), campo == RIVAL or (c as Dictionary).get("nombre") != null, r, politica)  # si está, no en blanco (null = no está)
 		if m != "":
 			out.append("«%s.nombre» %s." % [campo, m])
 		if campo == RIVAL:
@@ -88,6 +95,7 @@ static func leyes(leyes_d: Dictionary, e: Dictionary, final: Array) -> Dictionar
 	var c: Dictionary = (cd as Dictionary).duplicate()
 	var deb: Dictionary = (c["debate"] as Dictionary).duplicate()
 	var rc: Dictionary = (deb.get("rival_campana", {}) as Dictionary).duplicate()
+	rc["original"] = {"nombre": rc.get("nombre", ""), "cargo": rc.get("cargo", "")}  # el de las campañas siguientes (DebateTelevisado._rival_de)
 	rc["nombre"] = String(rv["nombre"])
 	for p in final:
 		if String(p["id"]) == Escenario._s(rv.get("partido")):
