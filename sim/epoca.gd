@@ -3,8 +3,10 @@ extends RefCounted
 ## Motor de épocas, primer bloque (docs/EPOCAS.md, docs/DECISIONES.md §FD Fase 6, 22-dic-2026): lee los paquetes de época de data/epocas/
 ## (generados por tools/importar_epocas.py desde el dataset de 13 épocas y 79 gobiernos) y arma, para un gobierno, un escenario del
 ## formato ya existente (docs/ESCENARIOS.md): quita los 15 partidos del juego y agrega los bandos de la época, cada uno basado en el partido
-## del juego de ideología más cercana, con sus escaños escalados al Congreso del juego. No toca el formato de escenario ni el guardado: el
-## escenario viaja en partido.escenario como cualquier otro. data/epocas/ está fuera de Datos.cargar_todo y de la huella.
+## del juego de ideología más cercana, con sus escaños escalados al Congreso del juego. Bloque 2: empieza en el gobierno y trae los hechos
+## del gobierno como eventos programados dentro del escenario (sim/epoca_eventos.gd, sim/escenario_eventos.gd), sin los eventos con fecha
+## de 2025-2026. El escenario viaja en partido.escenario como cualquier otro: si data/epocas cambia, el guardado se reproduce igual.
+## data/epocas/ está fuera de Datos.cargar_todo y de la huella.
 ## Personas reales: los paquetes solo traen nombres de personas fallecidas hace 5 años o más (corte 2026-12-22); el resto ya viene como
 ## descripción neutra. Nombres de partido: `nombres_reales` (por omisión true) usa los nombres históricos de los bandos; con false, nombres
 ## genéricos («Bancada 3 (Oposición)»). Decisión pendiente del dueño (docs/EPOCAS.md). Todo es determinista: sin azar ni reloj.
@@ -93,7 +95,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"epoca": String(epoca.get("titulo", ""))}
 	var reg: Dictionary = epoca.get("regimen", {})
 	var con_congreso := _num(reg.get("escanos_total_camara")) or _num(reg.get("escanos_total_senado"))
-	return {
+	var esc := {
 		"formato": String(r.get("formato", "")), "version": int(r.get("version", 0)),
 		"id": _id(PREFIJO + String(g["id"]).trim_prefix("gob_"), {}, cfg),
 		"titulo": _texto(String(cfg.get("titulo", "")).format(vals), int(r.get("max_titulo", 0)), r),
@@ -101,7 +103,14 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"descripcion": _texto(String(cfg.get("descripcion" if con_congreso else "descripcion_sin_congreso", "")).format(vals), int(r.get("max_descripcion", 0)), r),
 		"ficcion": false,
 		"partidos": {"quitar": quitar, "agregar": agregar},
+		"quitar_eventos_reales": true,  # las leyes y hechos con fecha de 2025-2026 no caben en otra época (EscenarioEventos)
 	}
+	if cfg.get("inicio") is String:
+		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
+	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
+	if not evs.is_empty():
+		esc["eventos"] = evs
+	return esc
 
 
 static func _generico(cfg: Dictionary, n: int) -> Dictionary:

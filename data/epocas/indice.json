@@ -14,7 +14,7 @@
   "sigla_generica": "B{n}",
   "autor": "Mis Años en La Moneda",
   "titulo": "{gobernante} ({periodo})",
-  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego. Pesos y escaños ilustrativos donde la fuente no da cifras.",
+  "descripcion": "{epoca}. {gobernante}, {periodo}: bandos de la época con sus escaños escalados al Congreso del juego y los hechos del gobierno como eventos. Pesos, escaños y efectos ilustrativos donde la fuente no da cifras.",
   "generico": {
    "id": "independientes",
    "nombre": "Independientes y fuerzas sin bancada",
@@ -35,7 +35,15 @@
    "region_fuerte": "metropolitana"
   },
   "largo_id": 31,
-  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego. Cifras ilustrativas."
+  "descripcion_sin_congreso": "{epoca}. {gobernante}, {periodo}: sin Congreso en la época; la influencia estimada de cada bando se convierte en escaños del juego y los hechos del gobierno llegan como eventos. Cifras ilustrativas.",
+  "inicio": "gobierno",
+  "eventos": {
+   "etapa": "gobierno",
+   "dia_mitad_mes": 15,
+   "mes_mitad_anio": 7,
+   "dia_mitad_anio": 2,
+   "fuente": "{institucion}: {titulo}"
+  }
  },
  "epocas": [
   {

@@ -2,15 +2,16 @@ class_name ListaEpocas
 extends RefCounted
 ## §FD, Fase 6: pestaña «Épocas» de la lista de escenarios. Primero las 13 épocas de Chile (data/epocas/indice.json); al abrir una,
 ## sus gobiernos. «Jugar» arma con Epoca.a_escenario el escenario de ese gobierno (sus bandos y su Congreso) y sigue como cualquier
-## escenario; «Editar una copia» lo abre en el editor. Por ahora una época cambia los partidos y el Congreso: el calendario, las cartas
-## y los eventos siguen siendo los de hoy (docs/EPOCAS.md), y la pantalla lo dice.
+## escenario; «Editar una copia» lo abre en el editor. Una época cambia los partidos y el Congreso, empieza en el gobierno y trae los
+## hechos del gobierno como eventos (bloque 2); el calendario, las cartas y la economía siguen siendo los de hoy (docs/EPOCAS.md), y la
+## pantalla lo dice.
 
 static var abierta := ""  # id de la época cuyos gobiernos se muestran ("" = la lista de épocas)
 
 
 static func llenar(pe: PantallaEscenarios, lista: VBoxContainer) -> void:
 	var ind := Epoca.indice()
-	lista.add_child(Tema.etiqueta("Por ahora una época cambia los partidos y el Congreso de ese gobierno. El calendario, las cartas y los eventos siguen siendo los de hoy.", 11, Tema.CREMA))
+	lista.add_child(Tema.etiqueta("Vives ese gobierno desde La Moneda: sus partidos, su Congreso y sus hechos como eventos, con lo que pasó en la realidad. El calendario, las cartas y la economía siguen siendo los de hoy.", 11, Tema.CREMA))
 	if abierta == "":
 		for e in ind.get("epocas", []):
 			lista.add_child(_tarjeta_epoca(pe, e))

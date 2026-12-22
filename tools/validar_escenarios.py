@@ -13,12 +13,121 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido"}
+RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
+        "eventos", "quitar_eventos_reales"}
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
 SIN_MILITANCIA = "independiente"
+# Eventos propios del escenario (sim/escenario_eventos.gd › EscenarioEventos): mismas claves, prefijo, patrones y etapas.
+PREFIJO_EVENTO = "esc_"
+CLAVES_EVENTO = {"id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
+                 "efectos_base", "opciones", "historia", "meta"}
+PATRON_HORA = r"[0-2][0-9]:[0-5][0-9]"
+PATRON_FECHA = r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?"
+
+
+def indicadores_juego() -> set:
+    """Indicadores del juego: las claves de EstadoSimulacion.IND_DEFECTO (se leen del código, no se copian)."""
+    src = (ROOT / "sim" / "estado_simulacion.gd").read_text(encoding="utf-8")
+    cuerpo = re.search(r"IND_DEFECTO := \{(.*?)\n\}", src, re.S).group(1)
+    return set(re.findall(r'"([a-z_]+)"\s*:', cuerpo))
+
+
+def etapas_juego() -> set:
+    """Etapas con turnos: MotorTurno.ETAPAS_JUEGO (sim/motor_turno.gd)."""
+    src = (ROOT / "sim" / "motor_turno.gd").read_text(encoding="utf-8")
+    return set(re.findall(r'"([a-z]+)"', re.search(r"ETAPAS_JUEGO := \[(.*?)\]", src).group(1)))
+
+
+def catalogo_juego() -> dict:
+    """Ids y familias de los eventos del juego y categorías de las cartas (lo que Datos.cargar_todo junta)."""
+    eventos = json.loads((DATA / "eventos.json").read_text(encoding="utf-8")) + json.loads((DATA / "juego_eventos_reales.json").read_text(encoding="utf-8"))
+    cartas = []
+    for n in ("cartas.json", "cartas_reales.json", "cartas_curadas.json"):
+        cartas += json.loads((DATA / n).read_text(encoding="utf-8"))
+    familias = {e.get("familia", "") for e in eventos} | {c.get("categoria", "") for c in cartas}
+    return {"ids": {e["id"] for e in eventos}, "familias": familias - {""}, "indicadores": indicadores_juego(), "etapas": etapas_juego()}
+
+
+def _efectos(efs, quien: str, reglas: dict, leyes: dict, juego: dict, err: list) -> None:
+    if not isinstance(efs, list):
+        err.append(f"{quien}: los efectos van en una lista")
+        return
+    if len(efs) > reglas["max_efectos_evento"]:
+        err.append(f"{quien}: más de {reglas['max_efectos_evento']} efectos en una lista")
+    lim = leyes["limites_indicadores"]
+    tope = min(lim["max"] - lim["min"], reglas["max_delta_evento"])
+    for ef in efs:
+        if not isinstance(ef, dict) or set(ef) != {"ind", "delta"} or ef.get("ind") not in juego["indicadores"] or not _num(ef.get("delta")) or abs(ef["delta"]) > tope:
+            err.append(f"{quien}: cada efecto va como {{ind, delta}} con un indicador del juego y un delta de -{tope:g} a {tope:g}")
+            return
+
+
+def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None:
+    """Campos de EscenarioEventos: «eventos» y «quitar_eventos_reales» (seguridad y política juntas, como Escenario.errores(esc, datos))."""
+    if "quitar_eventos_reales" in e and not isinstance(e["quitar_eventos_reales"], bool):
+        err.append("«quitar_eventos_reales» debe ser verdadero o falso")
+    if "eventos" not in e:
+        return
+    lista = e["eventos"]
+    if not isinstance(lista, list):
+        err.append("«eventos» debe ser una lista")
+        return
+    if len(lista) > reglas["max_eventos"]:
+        err.append(f"el escenario trae {len(lista)} eventos y el máximo es {reglas['max_eventos']}")
+    dur = leyes["hemiciclo"]["duracion_mandato_dias"]
+    vistos: set = set()
+    for n, ev in enumerate(lista, 1):
+        quien = f"evento {n}"
+        if not isinstance(ev, dict):
+            err.append(f"{quien}: debe ser un objeto")
+            continue
+        err += [f"{quien}: campo desconocido «{k}»" for k in ev if k not in CLAVES_EVENTO]
+        eid = ev.get("id")
+        if not isinstance(eid, str) or len(eid) <= len(PREFIJO_EVENTO) or not eid.startswith(PREFIJO_EVENTO) or eid in vistos or eid in juego["ids"] \
+                or not re.fullmatch(reglas["patron_id_evento"].strip("^$"), eid):
+            err.append(f"{quien}: id no válido o repetido «{eid}»")
+        else:
+            quien = f"evento «{eid}»"
+        vistos.add(eid if isinstance(eid, str) else "")
+        if ev.get("tipo") != "programado":
+            err.append(f"{quien}: el tipo debe ser «programado»")
+        if ev.get("etapa") not in juego["etapas"]:
+            err.append(f"{quien}: etapa desconocida")
+        if not _entero(ev.get("dia_objetivo")) or not 1 <= ev["dia_objetivo"] <= dur:
+            err.append(f"{quien}: «dia_objetivo» va de 1 a {dur}")
+        if "hora_etiqueta" in ev and not (isinstance(ev["hora_etiqueta"], str) and re.fullmatch(PATRON_HORA, ev["hora_etiqueta"])):
+            err.append(f"{quien}: la hora va como HH:MM")
+        if ev.get("votacion") is not None:
+            err.append(f"{quien}: un evento de escenario no lleva votación")
+        m = ev.get("meta")
+        if "meta" in ev and not (isinstance(m, dict) and list(m) == ["fecha_real"] and isinstance(m["fecha_real"], str) and re.fullmatch(PATRON_FECHA, m["fecha_real"])):
+            err.append(f"{quien}: «meta» solo lleva «fecha_real»")
+        for campo, tope, oblig in (("titulo", "max_titulo_evento", True), ("descripcion", "max_texto_evento", True), ("historia", "max_texto_evento", False), ("fuente", "max_fuente_evento", False)):
+            t = _texto(ev.get(campo), reglas[tope], reglas, oblig)
+            if t:
+                err.append(f"{quien}: «{campo}» {t}")
+        if "familia" in ev and ev["familia"] not in juego["familias"]:
+            err.append(f"{quien}: familia desconocida")
+        if "efectos_base" in ev:
+            _efectos(ev["efectos_base"], quien, reglas, leyes, juego, err)
+        if "opciones" in ev:
+            ops = ev["opciones"]
+            if not isinstance(ops, list) or not ops:
+                err.append(f"{quien}: «opciones» debe ser una lista con al menos una opción")
+                continue
+            if len(ops) > reglas["max_opciones_evento"]:
+                err.append(f"{quien}: más de {reglas['max_opciones_evento']} opciones")
+            for op in ops:
+                if not isinstance(op, dict) or any(k not in ("texto", "efectos") for k in op):
+                    err.append(f"{quien}: cada opción lleva solo «texto» y «efectos»")
+                    continue
+                t = _texto(op.get("texto"), reglas["max_opcion_evento"], reglas)
+                if t:
+                    err.append(f"{quien}: el texto de una opción {t}")
+                _efectos(op.get("efectos"), quien, reglas, leyes, juego, err)
 
 
 def _num(v) -> bool:
@@ -95,7 +204,7 @@ def _inicio(e: dict, final: dict, ministros: list, hc: dict, err: list, coalicio
             err.append(f"gabinete sugerido: «{mid}» no es un candidato a «{slot}»")
 
 
-def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict) -> list:
+def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict, leyes: dict = None, juego: dict = None) -> list:
     err: list = []
     if not isinstance(e, dict):
         return ["no es un objeto JSON"]
@@ -194,6 +303,8 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"ministro «{mid}»: partido «{c['partido']}» no está en el escenario")
         if "alias" in c and _texto(c["alias"], reglas["max_alias"], reglas):
             err.append(f"ministro «{mid}»: alias no válido")
+    if leyes is not None and juego is not None:
+        _eventos(e, reglas, leyes, juego, err)
     return err
 
 
@@ -202,12 +313,14 @@ def main() -> int:
     coalicion = json.loads((DATA / "coalicion.json").read_text(encoding="utf-8"))
     ministros = json.loads((DATA / "ministros.json").read_text(encoding="utf-8"))
     regiones = {r["id"] for r in json.loads((DATA / "regiones.json").read_text(encoding="utf-8"))}
-    hc = json.loads((DATA / "leyes.json").read_text(encoding="utf-8"))["hemiciclo"]
+    leyes = json.loads((DATA / "leyes.json").read_text(encoding="utf-8"))
+    hc = leyes["hemiciclo"]
+    juego = catalogo_juego()
     archivos = [Path(a) for a in sys.argv[1:]] or sorted(p for p in (DATA / "escenarios").glob("*.json") if p.name not in NO_ESCENARIOS)
     fallos = 0
     for f in archivos:
         e = json.loads(f.read_text(encoding="utf-8"))
-        err = validar(e, reglas, coalicion, ministros, regiones, hc)
+        err = validar(e, reglas, coalicion, ministros, regiones, hc, leyes, juego)
         if not sys.argv[1:] and isinstance(e, dict) and e.get("id") != f.stem:
             err.append("el id no coincide con el nombre del archivo")
         for x in err:

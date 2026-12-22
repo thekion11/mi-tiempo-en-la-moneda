@@ -43,6 +43,8 @@ Dos niveles de revisión (`sim/escenario.gd`):
 | `inicio` (Fase 4) | `"campana"` (lo de siempre; es lo mismo que no ponerlo) o `"gobierno"`: la partida empieza en la semana 1 de gobierno. |
 | `bancada_propia` (Fase 4) | Solo con `"inicio": "gobierno"`: `{"senadores": n, "diputados": n}`, tu bancada al asumir. Cada cifra va de 0 al total de su cámara y, sumada a los escaños de los partidos del escenario, no pasa de 50 senadores ni de 155 diputados (con los 15 partidos del juego quedan 6 y 6 libres). |
 | `gabinete_sugerido` (Fase 4) | `{"<ministerio>": "<ministro>"}` con ids de `data/ministros.json` (el ministro debe ser candidato a ese ministerio). |
+| `eventos` (épocas, bloque 2) | Lista de eventos programados propios del escenario, en el formato del catálogo del juego (ver «Eventos propios» abajo). Hasta 40. |
+| `quitar_eventos_reales` (épocas, bloque 2) | `true` quita de la partida los eventos con fecha real de hoy (`meta.fecha_real`, las leyes y hechos de 2025-2026 de `data/juego_eventos_reales.json`). Los eventos genéricos sin fecha se quedan. |
 
 `lider_nombre` cambia al jefe de la bancada (`lider` del catálogo, el que muestran las bancadas). Quien preside el partido es otra persona, de `data/figuras_entorno.json`; un partido agregado no tiene presidente propio y el panel de la coalición lo omite.
 
@@ -57,6 +59,37 @@ Decisión del dueño (22-dic-2026): «el jugador elige: campaña o directo en el
 - `gabinete_sugerido` vale para los dos inicios: el gabinete parte con esos ministros y el relleno automático de siempre en los demás ministerios; el selector los muestra ya elegidos y se pueden cambiar.
 - Guardado: sigue en la versión 20. Los campos nuevos viven dentro de `partido.escenario`; una versión del juego sin la Fase 4 rechaza el escenario (campo desconocido) y con él el guardado, en vez de jugarlo distinto.
 - Editor: `game/componentes/editor_inicio.gd › EditorInicio.construir(ed, escenario, al_cambiar)` agrega a la pestaña General «Empieza en campaña» / «Empieza en el gobierno» y, en el gobierno, la bancada (− y +, hasta lo que dejan libre los partidos; «Que la elija la elección» la quita). Falta enchufarlo en `PantallaEditorEscenario._general` y un selector del gabinete sugerido en la pestaña Gabinete.
+
+## Eventos propios (épocas, bloque 2)
+Para vivir un gobierno histórico (`docs/EPOCAS.md`), un escenario puede traer sus propios eventos. Viajan **dentro** del escenario, y por lo tanto dentro del guardado: si `data/epocas/` cambia después, la partida se reproduce igual. `sim/escenario_eventos.gd › EscenarioEventos` los valida y `Escenario.aplicar` los agrega al final de la **copia** del catálogo de eventos (la huella no cambia; sin `eventos` ni `quitar_eventos_reales`, el catálogo es el mismo objeto de los datos y el índice de eventos se sigue compartiendo).
+
+```json
+"eventos": [{
+  "id": "esc_ev_1990_enlace", "tipo": "programado", "etapa": "gobierno", "dia_objetivo": 283,
+  "titulo": "Ejercicio de enlace", "descripcion": "Unidades del Ejército se acuartelan…", "familia": "seguridad",
+  "fuente": "CNN Chile: …",
+  "opciones": [{"texto": "Negociar en reserva con la comandancia", "efectos": [{"ind": "riesgo_ejecucion", "delta": -2}]}],
+  "historia": "El episodio se cerró sin quiebre institucional…",
+  "meta": {"fecha_real": "1990-12-19"}
+}]
+```
+
+| Campo del evento | Regla (seguridad: siempre; política: al jugar o importar, `reglas.json`) |
+|---|---|
+| `id` | Empieza con `esc_` (seguridad), sin repetirse ni chocar con un evento del juego; política: `patron_id_evento`. |
+| `tipo`, `etapa` | Solo `"programado"`; etapa de las que tienen turnos (`MotorTurno.ETAPAS_JUEGO`: previa, campana, gobierno, oposicion). |
+| `dia_objetivo` | Entero de 1 a `hemiciclo.duracion_mandato_dias` (1.460). El día 1 es el primer día de la etapa (en el gobierno, el 11 de marzo del calendario del juego). |
+| `hora_etiqueta` | Opcional, `HH:MM` (si falta, «10:00»). |
+| `titulo`, `descripcion` | Obligatorios; textos con las reglas de siempre (`max_titulo_evento` 80, `max_texto_evento` 320). |
+| `historia` | Opcional: lo que pasó en la realidad. Con opciones se muestra en una hoja propia **después** de decidir; sin opciones, junto al aviso. |
+| `fuente` | Opcional, texto (`max_fuente_evento` 200); sale en la línea de tiempo de la pantalla final. |
+| `familia` | Opcional; política: una familia de los eventos del juego o una categoría de las cartas. |
+| `efectos_base`, `opciones[].efectos` | `{ind, delta}`: un indicador del juego (`EstadoSimulacion.IND_DEFECTO`) y un delta finito dentro del rango de `leyes.limites_indicadores`; política: `max_delta_evento` (±8, el mismo tope del dataset de épocas) y `max_efectos_evento`. |
+| `opciones` | Si está, al menos una (seguridad: una lista vacía dejaría la hoja sin salida); política: `max_opciones_evento` (4). Cada opción lleva solo `texto` y `efectos`. |
+| `meta` | Opcional, solo `fecha_real` (AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA). Como los eventos reales del juego: el evento ocurre solo en el primer periodo de la carrera y aparece en «Línea de tiempo: eventos reales que viviste». |
+| `votacion` | Solo `null` (un evento de escenario no vota leyes). Cualquier otra clave del catálogo (`plazo`, `ventana`, `cadena`, `actor`, `requiere`…) se rechaza: un escenario importado no puede programar mecánicas. |
+
+Pruebas: `tests/test_epocas_eventos.gd` (partida de 1990, replay, instantánea y 24 errores esperados) y `python3 tools/validar_escenarios.py` (las mismas reglas en Python).
 
 ## Logros de escenario (Fase 4)
 Decisión del dueño: «logros de escenario aparte». Una partida con escenario no suma a la colección normal (finales, logros del gobierno, logros para rejugar y Steam, que se engancha a la colección) ni al contador anónimo (`Estadisticas`). Suma a una lista corta propia, `data/escenarios/logros.json` (fuera de la huella; condiciones `gana_eleccion`, `fin_mandato` con `inicio` y `aprobacion_min`, y `epoca` por prefijo de id, «ep_»), guardada en `user://logros_escenario.json` (`game/componentes/logros_escenario.gd`). Se revisan al abrir el gabinete tras ganar (o al empezar en el gobierno) y en la pantalla de fin; la colección («Finales y logros» del menú) los muestra en su sección «Logros de escenario». Las partidas con trucos no suman. Los logros dentro del gobierno (`MotorLogros`, aprobación por semana) siguen funcionando en la partida: son parte de la simulación.
