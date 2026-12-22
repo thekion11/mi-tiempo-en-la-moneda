@@ -80,7 +80,9 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	for c in cfg["comisiones"]:
 		var tuya := (v["comisiones"] as Array).has(String(c["id"]))
 		c_com.add_child(boton.call(String(c["nombre"]) + (Idioma.t(" (la presides)") if tuya else ""), "%s%s" % [String(c["descripcion"]), "" if tuya else Idioma.t(" Negociarla cuesta %s de capital.") % Tema.dec(float(cfg["costo_comision"]), 0)], "comision", String(c["id"]), tuya))
-	if not sin:
+	if sin:
+		c_com.free()  # sin Congreso no se muestra (y no queda huérfana)
+	else:
 		col.add_child(FilasUI.tarjeta(c_com))
 	# Mesa con el gobierno.
 	var c_mesa := FilasUI.col(6)
@@ -102,6 +104,8 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	for b in cfg["bancada"]:
 		var costo_b := float(b["costo_capital"])
 		c_ban.add_child(boton.call(String(b["nombre"]), "%s%s" % [texto_efectos(b["efectos"]), (Idioma.t(" · cuesta %s de capital") % Tema.dec(costo_b, 0)) if costo_b > 0.0 else ""], "bancada", String(b["id"])))
-	if not sin:
+	if sin:
+		c_ban.free()
+	else:
 		col.add_child(FilasUI.tarjeta(c_ban))
 	return col

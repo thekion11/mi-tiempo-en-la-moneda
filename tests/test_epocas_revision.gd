@@ -24,6 +24,16 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
+func _textos(n: Node, acc: Array) -> Array:
+	if n is Label:
+		acc.append((n as Label).text)
+	elif n is Button:
+		acc.append((n as Button).text)
+	for h in n.get_children():
+		_textos(h, acc)
+	return acc
+
+
 func _respuestas(datos: Dictionary) -> Array[Dictionary]:
 	var r: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
@@ -144,6 +154,13 @@ func _decreto(datos: Dictionary) -> void:
 	_check(lentos == 0, "ningún decreto ley espera más de %d días (%d)" % [dias, lentos])
 	_check(String(m.oposicion.verificar("comision", "x").get("razon", "")) in ["opo_fuera_de_etapa", "opo_sin_congreso"], "comisiones de la oposición no disponibles")
 	_check(m.eventos.prob_bloqueo() == float(m.catalogo_leyes["oposicion"]["congreso"]["min"]), "sin Congreso, la postura de la oposición queda en el mínimo")
+	m.estado.etapa = "oposicion"  # como tras perder la reelección
+	_check(String(m.oposicion.verificar("comision", String(m.catalogo_leyes["oposicion_activa"]["comisiones"][0]["id"]))["razon"]) == "opo_sin_congreso" and String(m.oposicion.verificar("bancada", String(m.catalogo_leyes["oposicion_activa"]["bancada"][0]["id"]))["razon"]) == "opo_sin_congreso", "oposición sin Congreso: ni comisiones ni bancada")
+	var panel := PanelesDia.congreso(m)
+	root.add_child(panel)
+	var tx := "\n".join(PackedStringArray(_textos(panel, [])))
+	panel.queue_free()
+	_check(tx.contains("Sin Congreso en esta época") and not tx.contains("COMISIONES") and not tx.contains("TU BANCADA") and not tx.contains("miembros"), "pestaña Congreso en la oposición sin Congreso: sin comisiones, bancada ni hemiciclo")
 	m.cerrar()
 	var normal := datos["leyes"]["tipos_ley"] as Array
 	_check(int(normal[1]["dias_tramitacion_base"]) > dias, "las leyes de los datos conservan su trámite")
@@ -199,5 +216,7 @@ func _correr() -> void:
 	_eventos(datos)
 	_techo(datos)
 	_normal(datos)
+	for _i in range(2):  # lo que la interfaz liberó con queue_free se libera antes de salir
+		await process_frame
 	print("test_epocas_revision: ", "OK" if fallos == 0 else "%d fallos" % fallos)
 	quit(1 if fallos > 0 else 0)
