@@ -56,6 +56,14 @@ Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, President
 - `godot --headless --path . -s tests/test_escenario.gd`: muestras válidas, 14 errores esperados, aplicar sin tocar `datos`, partida con el catálogo del escenario, determinismo, replay e instantánea.
 - `godot --headless --path . -s tests/test_nombres_partido.gd`: marcas `{sigla}` y `{partido}` resueltas en español e inglés.
 
+- `godot --headless --path . -s tests/test_editor_escenarios.gd`: almacén (copiar, guardar, borrar, importar), escenario elegido en la afiliación, la partida, la sesión y «Volver a jugar», editor y tamaños de pantalla.
+
+## En el juego (Fase 2)
+- Entrada: en «¿Cómo entras a la política?», el botón «Escenarios». Con uno elegido, el botón muestra su título y «Cambiar».
+- Lista: pestañas «Del juego» (solo lectura, se editan como copia), «Míos» e «Importados». Cada escenario: Jugar, Editar (o Editar una copia), Copiar texto, Descargar archivo (web y escritorio) y Borrar (propios, con doble toque).
+- Importar: se pega el texto; se revisa con `Escenario.errores` antes de guardarlo en `user://escenarios/importados/`. Un id que ya existe recibe otro.
+- Editor: General, Partidos, Gabinete y Revisar. Guarda en `user://escenarios/mios/` aunque falte corregir algo (borrador); jugar exige que no haya errores.
+
 ## Nombres reales
 El juego no trae nombres reales de personas vivas. Decisión del dueño: los escenarios del juego pueden traer personajes reales solo si fallecieron hace al menos 5 años, con fecha y fuente; el jugador puede escribir los nombres que quiera en su copia. Al importar un escenario ajeno se mostrará el aviso «Escenario de la comunidad: Mis Años en La Moneda no lo respalda».
 
