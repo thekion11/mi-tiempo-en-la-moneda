@@ -145,7 +145,19 @@ static func _realce_raton(b: BaseButton, encima: bool) -> void:
 	var tw := b.create_tween()
 	b.set_meta("_tw_luz", tw)
 	tw.tween_property(b, "self_modulate", luz, RAPIDO)
-	_escalar(b, 1.03 if encima else 1.0, RAPIDO, false)
+	_escalar(b, 1.03 if encima and _cabe(b, 0.015) else 1.0, RAPIDO, false)
+
+
+static func _cabe(c: Control, crece: float) -> bool:
+	## ¿Puede crecer esa fracción por lado sin que lo corte una lista desplazable o una caja que recorta? (Si no, solo se aclara.)
+	var r := c.get_global_rect()
+	r = r.grow_individual(r.size.x * crece, r.size.y * crece, r.size.x * crece, r.size.y * crece)
+	var p := c.get_parent()
+	while p is Control:
+		if (p is ScrollContainer or (p as Control).clip_contents) and not (p as Control).get_global_rect().grow(1.0).encloses(r):
+			return false
+		p = p.get_parent()
+	return true
 
 
 static func deslizar(c: Control, desde: Vector2, demora: float = 0.0, dur: float = BASE) -> void:
