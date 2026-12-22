@@ -109,7 +109,7 @@ static func resultado(m: MotorTurno, act: Dictionary, como: String) -> Dictionar
 	v_es["quien"] = String(_l(true).get("quien_" + String(act["inv"]), ""))
 	return {"id": "caso_res_%d" % m.eventos.semana_abs(), "titulo": _mayuscula(_llenar(String(t.get("titulo", "")), v)),
 		"titulo_es": _mayuscula(_llenar(String(_l(true).get("resultado", _NADA).get(como, _NADA).get("titulo", "")), v_es)),
-		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": false,
+		"descripcion": _llenar(String(t.get("descripcion", "")), v), "hora": "12:00", "votacion": null, "efectos": [], "menor": como == "limpio",  # ritmo (ronda 14): sin responsables es un aviso breve; si cae el ministro, pantalla completa
 		"caso": {"nombre": v["caso"], "medio": v["medio"], "titular": _mayuscula(_llenar(String(t.get("titular", "")), v)),
 			"ministro": ministro(m, act, "contento" if como == "limpio" else "triste"), "periodista": {}, "estado": como,
 			"nota": String(_l().get("nota_ficcion", ""))}}

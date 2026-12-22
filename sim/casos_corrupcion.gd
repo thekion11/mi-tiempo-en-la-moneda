@@ -90,8 +90,9 @@ func amanecer() -> void:
 	if quien == "":
 		quien = _sorteo(_m, c, sem)
 		origen = "azar"
-	if quien != "":
+	if quien != "" and _m.eventos.ritmo.hay_lugar(Movilizaciones.CUPO):  # comparte las cuotas del cupo de eventos (ritmo, ronda 14)
 		_abrir(_m, c, quien, origen, sem)
+		_m.eventos.ritmo.contar(Movilizaciones.CUPO)
 
 
 func puede_caer(id: String) -> bool:

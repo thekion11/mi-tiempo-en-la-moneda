@@ -95,8 +95,8 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 	var u := 0.0 if espera else azar(_m, sem, 1)
 	if not espera and u >= _cota(_m, c["prob"]):  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
 		return nada
-	if not _m.mod.crisis_gab.cambio().is_empty():
-		return nada  # con un cambio de gabinete en curso nadie se pelea en público
+	if not _m.mod.crisis_gab.cambio().is_empty() or _m.eventos.ritmo.conflicto_abierto():
+		return nada  # con un cambio de gabinete en curso nadie se pelea en público, ni con otro conflicto abierto (ritmo, ronda 14)
 	if not espera and u >= probabilidad():
 		return nada
 	if RitmoEventos.pantallas(ocurridos) > 0:

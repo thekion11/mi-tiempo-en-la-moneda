@@ -144,6 +144,36 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 	return res
 
 
+func hay_lugar(fuente: String) -> bool:
+	## Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
+	## abrirse algo hoy? Con al menos una ficha y la fuente no adelantada frente a su cuota (cuotas › fuente; sin cuota, sin límite).
+	var cu: Dictionary = cfg()["cuotas"]
+	if conflicto_abierto():
+		return false
+	if not cu.has(fuente):
+		return true
+	var s := st()
+	var n: Dictionary = s["n"]
+	var total := 1.0
+	for k in n:
+		total += float(n[k])
+	return float(cu[fuente]) * total - float(n.get(fuente, 0)) > 0.0
+
+
+func conflicto_abierto() -> bool:
+	## ¿Hay un conflicto en curso? Una movilización, un caso de corrupción, un choque entre ministros esperando respuesta o una crisis de
+	## gabinete: mientras dura, no empieza otro (ritmo, ronda 14).
+	var _m: MotorTurno = _ref.get_ref()
+	return not _m.mod.movil.activa().is_empty() or not _m.mod.casos.abierto().is_empty() or not _m.mod.choques.pendiente().is_empty() \
+			or not _m.mod.crisis_gab.crisis().is_empty()
+
+
+func contar(fuente: String) -> void:
+	## Anota en el cupo un evento de una fuente que abrió sola (hay_lugar); sus fichas se cobran con lo urgente de la semana.
+	var n: Dictionary = st()["n"]
+	n[fuente] = int(n.get(fuente, 0)) + 1
+
+
 func cerrar_semana(ocurridos: Array) -> void:
 	## Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 	if pantallas(ocurridos) > 0:

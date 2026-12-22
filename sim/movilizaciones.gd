@@ -18,6 +18,7 @@ extends RefCounted
 ## Sorteos sin el RNG del motor (Huella.mezcla32 de la semilla, la semana y una sal).
 
 const MODULO := "movil"
+const CUPO := "conflicto"  # comparte las cuotas del cupo de eventos con los casos de corrupción (RitmoEventos.hay_lugar)
 const OPCIONES := ["negociar", "cambiar", "compensar", "resistir", "reprimir"]
 const _NADA := {}
 const _VACIO: Array = []
@@ -142,8 +143,9 @@ func amanecer() -> void:
 		st["vistas"][ley[0]] = 1
 		if sem - int(st["gremios"].get(g, -1000)) < int(c["enfriamiento_gremio"]):
 			continue
-		if azar(sem, Huella.fnv32(String(ley[0])) & 0xFFFF) < probabilidad(g, bool(ley[1])):
+		if azar(sem, Huella.fnv32(String(ley[0])) & 0xFFFF) < probabilidad(g, bool(ley[1])) and _m.eventos.ritmo.hay_lugar(CUPO):
 			_abrir(_m, c, st, g, String(ley[0]), bool(ley[1]), sem)
+			_m.eventos.ritmo.contar(CUPO)
 			return
 
 

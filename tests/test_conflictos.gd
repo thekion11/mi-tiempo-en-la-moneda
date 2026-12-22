@@ -386,7 +386,7 @@ func _replay(datos: Dictionary) -> void:
 func _bots(datos: Dictionary) -> void:
 	var mov := 0
 	var cas := 0
-	for s in [8201, 8202]:
+	for s in range(8201, 8207):  # ronda 14 (ritmo): comparten la cuota «conflicto» del cupo y uno a la vez; salen menos (1 a 3 por mandato cada uno)
 		var m := Bots.partida_completa(datos, s, "humano")
 		_check(m != null, "la partida de bots termina")
 		if m == null:

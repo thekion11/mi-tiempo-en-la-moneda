@@ -304,7 +304,7 @@ func _ignorada(_m: MotorTurno, st: Dictionary, sem: int) -> void:
 	var t_es: Dictionary = FichasPersonajes.lineas_es().get("entrevista", _NADA).get("crisis", _NADA).get("ignorada", _NADA)
 	_eventos.append({"id": "crisis_gab_fin_%d" % sem, "titulo": String(t.get("titulo", "Crisis de gabinete")), "titulo_es": String(t_es.get("titulo", "Crisis de gabinete")),
 		"descripcion": String(t.get("descripcion", "")),
-		"hora": "09:30", "votacion": null, "efectos": efs, "menor": false})
+		"hora": "09:30", "votacion": null, "efectos": efs, "menor": true})  # ritmo (ronda 14): la crisis que pasó sin cambios es un aviso breve, como el cierre de una movilización
 
 
 func cerrar_crisis(sem: int) -> void:
