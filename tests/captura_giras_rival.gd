@@ -107,10 +107,25 @@ func _correr() -> void:
 	PanelPrensa.pestana_inicial = 1
 	Despacho.ir_nacion(dia, 2)
 	await _guardar("rival_1_prensa")
+	for h in dia._zona_panel.get_children():
+		h.free()  # sin la caché de paneles: que se arme de nuevo en el muro
 	PanelPrensa.pestana_inicial = 0
 	Despacho.ir_nacion(dia, 2)
 	await _guardar("rival_2_muro")
+	var pub := dia.find_child("PublicacionRival", true, false) as Control
+	if pub != null:
+		var sc3: Node = pub.get_parent()
+		while sc3 != null and not sc3 is ScrollContainer:
+			sc3 = sc3.get_parent()
+		if sc3 != null:
+			(sc3 as ScrollContainer).scroll_vertical = maxi(0, int(pub.global_position.y - (sc3 as ScrollContainer).global_position.y) - 20)
+	await _guardar("rival_2b_muro_fijada")
 	await _limpiar(dia)
 	Despacho.hablar(dia, {"id": "rival", "rol": "vocera", "categoria": "", "titulo": "Tu rival"})
 	await _guardar("rival_3_despacho")
+	await _limpiar(dia)
+	var res := PantallaEleccion.con_poblacion(m, {"electo": false, "balotaje": true, "ronda": 1, "voto_final": 47.2, "umbral": 50.0, "rival_nemesis": -1.6})
+	var el: Control = PantallaEleccion.crear(m, d["regiones"], m.estado.aprobacion_regional.duplicate(), res, func() -> void: pass)
+	dia._capa.add_child(el)
+	await _guardar("rival_4_eleccion")
 	quit()

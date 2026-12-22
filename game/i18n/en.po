@@ -12178,23 +12178,23 @@ msgstr "On tour through %s: week %d of %d. You return in %s."
 msgid "Acabas de volver: podrás partir de nuevo en %s."
 msgstr "You just returned: you can set off again in %s."
 
-msgid "Puedes salir de gira: elige hasta 3 regiones y de 1 a 3 semanas."
-msgstr "You can go on tour: choose up to 3 regions and 1 to 3 weeks."
+msgid "Puedes salir de gira: elige hasta %d regiones y de 1 a %d semanas."
+msgstr "You can go on tour: choose up to %d regions and 1 to %d weeks."
 
-msgid "Las giras regionales se hacen durante el gobierno, desde su tercera semana."
-msgstr "Regional tours happen during government, from its third week."
+msgid "Las giras regionales se hacen durante el gobierno: espera a su tercera semana."
+msgstr "Regional tours happen during government: wait for its third week."
 
 msgid "Ya estás de gira: vuelve a Santiago antes de planear otra."
 msgstr "You are already on tour: return to Santiago before planning another."
 
-msgid "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas."
-msgstr "You just returned from a tour: pending work in Santiago keeps you for a few weeks."
+msgid "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas. Espera a que se despejen para planear otra."
+msgstr "You just got back from a tour: pending work in Santiago keeps you for a few weeks. Wait for it to clear before planning another."
 
 msgid "Elige de 1 a 3 regiones distintas (no la Metropolitana) y de 1 a 3 semanas."
 msgstr "Choose 1 to 3 different regions (not the Metropolitan Region) and 1 to 3 weeks."
 
-msgid "No estás de gira: ya estás en Santiago."
-msgstr "You are not on tour: you are already in Santiago."
+msgid "No estás de gira: ya estás en Santiago. Elige regiones en «Planear una gira» si quieres salir."
+msgstr "You are not on tour: you are already in Santiago. Choose regions in «Plan a tour» if you want to go."
 
 msgid "debate perdido"
 msgstr "debate lost"
@@ -12288,3 +12288,12 @@ msgstr "He will be your rival in the next presidential election: at this strengt
 
 msgid "renuncia"
 msgstr "resignation"
+
+msgid "te restó %s puntos"
+msgstr "cost you %s points"
+
+msgid "te sumó %s puntos"
+msgstr "gave you %s points"
+
+msgid "Tu rival, %s, llegó con fuerza %d de 100: %s de voto."
+msgstr "Your rival, %s, arrived with strength %d out of 100: %s of the vote."

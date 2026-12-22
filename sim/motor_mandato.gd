@@ -307,7 +307,8 @@ func resolver_eleccion() -> Dictionary:
 	var sin_prom := float(camp["penal_sin_promesas"]) if _m.estado.promesas_campana.size() < int(camp["min_promesas"]) else 0.0  # U3: sin compromisos pierdes votos
 	var opo: Dictionary = _m.catalogo_leyes["oposicion"]
 	var efecto_rival := float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - _m.estado.ind("rival")) if _m.estado.ciclo > 1 else 0.0  # un rival débil te ayuda
-	efecto_rival += _m.mod.nemesis.efecto_eleccion()  # el rival con nombre que dejó tu gobierno (r13): fuerte te resta, débil te suma
+	var efecto_nemesis := _m.mod.nemesis.efecto_eleccion()  # el rival con nombre que dejó tu gobierno (r14): fuerte te resta, débil te suma
+	efecto_rival += efecto_nemesis
 	var lim: Dictionary = _m.catalogo_leyes["limites_indicadores"]
 	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival  # choque nacional (una sola tirada) − penalización + rival: igual en todas las regiones
 	var pisos: Dictionary = _m.piso.pisos()  # voto duro (D-BW): ninguna región vota por debajo de su piso ideológico
@@ -326,6 +327,8 @@ func resolver_eleccion() -> Dictionary:
 	detalle["voto_blando_nacional"] = voto_final - float(detalle["voto_duro_nacional"])
 	detalle["umbral"] = umbral
 	detalle["ronda"] = ronda
+	if _m.mod.nemesis.rival_eleccion() != "":
+		detalle["rival_nemesis"] = efecto_nemesis  # para la pantalla: cuánto pesó tu rival con nombre
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
 	var ce: Dictionary = EleccionParlamentaria.con_distritos(_m.catalogo_leyes.get("congreso_electo", {}), _m.catalogo_leyes)  # etapa 6: por distrito
 	if ronda == 1 and bool(ce.get("activo", false)) and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta

@@ -119,7 +119,10 @@ static func crear(motor: MotorTurno) -> PanelContainer:
 	fuerza.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(fuerza)
 	if absf(t) >= 0.5:
-		fila.add_child(Tema.etiqueta(Idioma.t("%s en 4 semanas") % Tema.dec_signo(t, 0 if absf(t) >= 10.0 else 1), 11, Tema.mal() if t > 0.0 else Tema.bien()))
+		var tend := Tema.etiqueta_corta(Idioma.t("%s en 4 semanas") % Tema.dec_signo(t, 0 if absf(t) >= 10.0 else 1), 11, Tema.mal() if t > 0.0 else Tema.bien())
+		tend.name = "Tendencia"
+		tend.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fila.add_child(tend)
 	col.add_child(fila)
 	col.add_child(barra(f, nm.cfg()["niveles"]))
 	var reac := nm.reaccion()

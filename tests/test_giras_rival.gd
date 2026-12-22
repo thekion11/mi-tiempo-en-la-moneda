@@ -177,6 +177,11 @@ func _rival_eleccion(datos: Dictionary) -> void:
 	m.mod.debate._st()["pend"] = {}
 	var evs := m.mod.debate.eventos_semana([{"id": "evt_debate"}])
 	_check(not evs.is_empty() and String(m.mod.debate.pendiente().get("rival", "")) == nm.id(), "el debate presidencial de esa campaña es contra él")
+	m.estado.extra[RivalNemesis.CLAVE]["f"] = 90.0
+	m.estado.turno_actual = int(datos["leyes"]["hemiciclo"]["semanas_campana"]) + 1
+	var r1 := m.mandato.resolver_eleccion()
+	var ue := m.estado.ultima_eleccion
+	_check(bool(r1["ok"]) and ue.has("rival_nemesis") and float(ue["rival_nemesis"]) < 0.0, "el voto lleva el peso del rival y la pantalla lo puede mostrar: %s" % str(ue.get("rival_nemesis")))
 
 
 func _partida(datos: Dictionary) -> MotorTurno:
@@ -273,6 +278,13 @@ func _interfaz(datos: Dictionary) -> void:
 	(pg.find_child("Partir", true, false) as Button).pressed.emit()
 	await process_frame
 	_check(not m.mod.giras.activa().is_empty(), "el botón «Partir de gira» inicia la gira")
+	var res := {"electo": false, "balotaje": true, "ronda": 1, "voto_final": 47.0, "umbral": 50.0, "rival_nemesis": -1.5}
+	var el: Control = PantallaEleccion.crear(m, datos["regiones"], m.estado.aprobacion_regional.duplicate(), res, func() -> void: pass)
+	root.add_child(el)
+	await process_frame
+	var lr := el.find_child("LineaRival", true, false) as Label
+	_check(lr != null and lr.text.contains("Echeverría"), "la pantalla de la elección dice cuánto pesó tu rival con nombre")
+	el.queue_free()
 	_check(not is_instance_valid(pg) or pg.is_queued_for_deletion(), "la hoja se cierra al partir")
 
 

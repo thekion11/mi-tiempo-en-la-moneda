@@ -52,7 +52,7 @@ static func estado_corto(m: MotorTurno) -> String:
 	var w := g.semanas_para_poder()
 	if w > 0:
 		return Idioma.t("Acabas de volver: podrás partir de nuevo en %s.") % Tema.cuantos(w, "semana", "semanas")
-	return Idioma.t("Puedes salir de gira: elige hasta 3 regiones y de 1 a 3 semanas.")
+	return Idioma.t("Puedes salir de gira: elige hasta %d regiones y de 1 a %d semanas.") % [int(g.cfg()["max_regiones"]), int(g.cfg()["max_semanas"])]
 
 
 func _ready() -> void:
