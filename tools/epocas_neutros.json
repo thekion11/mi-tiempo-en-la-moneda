@@ -39,7 +39,9 @@
    "dia_mitad_mes": 15,
    "mes_mitad_anio": 7,
    "dia_mitad_anio": 2,
-   "fuente": "{institucion}: {titulo}"
+   "fuente": "{institucion}: {titulo}",
+   "fecha_corte": "2025-12-22",
+   "nota_fecha_corte": "Regla de sim/epoca_eventos.gd › EpocaEventos.fuera (revisión del 22-dic-2026): los hechos posteriores a esta fecha (al menos un año antes del corte del dataset, 2026-12-22) y los de resultado sin verificar no entran como eventos del escenario; siguen en el paquete. La historia reciente no está asentada."
   }
  },
  "apellidos_sueltos": {

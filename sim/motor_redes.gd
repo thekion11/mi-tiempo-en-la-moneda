@@ -42,7 +42,8 @@ func foto(eventos: Array) -> void:
 	for k in _cfg()["indicadores_foto"]:
 		f[k] = float(est.indicadores.get(String(k), 0.0))
 	for ev in eventos:
-		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos"):
+		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos") \
+				and not bool(ev.get("memoria", false)):  # un aviso de memoria (EscenarioEventos) no es tema de publicaciones ni de bromas
 			f["titular"] = String(ev["titulo"])
 			break
 	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}

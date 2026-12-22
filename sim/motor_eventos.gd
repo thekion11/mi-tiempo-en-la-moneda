@@ -27,6 +27,18 @@ var _n_catalogo: int = -1
 var _cat_extremos: Array = [null, null]  # primer y último evento del catálogo indexado (identidad: ver _al_dia)
 
 
+func invalidar_indice() -> void:
+	## El catálogo cambió (lo cargó MotorTurno.inicializar o le sumó eventos AgendasElenco.cargar): la próxima consulta rearma el índice.
+	## Es la invalidación explícita en los puntos que cambian el catálogo; _al_dia queda como respaldo para cambios directos (pruebas).
+	_n_catalogo = -1
+
+
+func cargar_catalogo(eventos: Array) -> void:
+	## Catálogo de eventos del motor (MotorTurno.inicializar): lo asigna e invalida el índice.
+	(_ref.get_ref() as MotorTurno).catalogo_eventos.assign(eventos)
+	invalidar_indice()
+
+
 func _al_dia(cat: Array[Dictionary]) -> bool:
 	## ¿El índice es del catálogo actual? Tamaño y los mismos objetos en las puntas (O(1): mult_ventana se consulta por cada carta).
 	## Solo el tamaño no basta: otro catálogo del mismo largo (un escenario con eventos propios, épocas bloque 2) reusaría un índice ajeno.
@@ -201,6 +213,8 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		aplicar = false
 	elif evt.has("historia"):  # evento de época sin decisión: lo que pasó se lee junto al aviso (con decisión, después: decidir)
 		res["historia"] = evt["historia"]
+	if bool(evt.get("memoria", false)):
+		res["memoria"] = true  # aviso de memoria (EscenarioEventos): las redes, la cadena nacional, la prensa y el noticiero no lo usan
 	var v: Variant = evt.get("votacion", null)
 	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
 		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
@@ -226,7 +240,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	_m.estado.registrar_accion("evento", {"id": evt["id"], "aplicado": aplicar}, true)
 	director.registrar(evt, semana_abs())  # deja constancia en lo ocurrido y en el historial del director
 	_m.mazo.incorporar(_m.mazo.ids_con_disponibilidad("evento", String(evt["id"])))  # desbloquea cartas ligadas a este evento
-	_m.mazo.por_hecho(evt)  # §FB: el hecho trae al tope del mazo una carta para responderlo
+	_m.mazo.por_hecho(evt)  # §FB: el hecho trae al tope del mazo una carta para responderlo (no un aviso de memoria: MazoAuxiliar)
 	return res
 
 
