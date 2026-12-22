@@ -274,7 +274,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		col.add_child(ic)
 		if es_activo:
-			b.draw.connect(func() -> void: b.draw_rect(Rect2(b.size.x * 0.5 - 14.0, 0, 28, 3), Tema.ORO))
+			VidaIconos.pestana(b, ic)  # filo dorado arriba y salto del ícono
 		var l := Tema.etiqueta_corta(par[0], 11, tinta, false, 600)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(l)
