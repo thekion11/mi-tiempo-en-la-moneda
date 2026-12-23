@@ -32,13 +32,13 @@ FUENTES = {
     "cartas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
     "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
     "eventos.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto", "votacion.nota"]),
-    "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion"]),
+    "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto"]),
     "elenco_ampliado.json": ("personajes", "id", ["rol", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
     "lineas_personajes.json": ("", "", ["**"]),
     "desenlaces.json": ("", "", ["**"]),
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
-    "ministros.json": ("", "id", ["cartera", "rasgo", "frase", "bio"]),
-    "asesores.json": ("", "id", ["perfil"]),
+    "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio"]),
+    "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
@@ -84,7 +84,14 @@ FUENTES = {
                                    "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*",
                                    "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*",
                                    "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui",
-                                   "lineas.*.*.*", "regiones.*.obras.*", "alcaldes.*.obra"]),
+                                   "lineas.*.*.*", "regiones.*.obras.*", "regiones.*.identidad", "alcaldes.*.obra"]),
+    # §R10: sabor de las cartas de proyectos reales, fichas de países y acuerdos, encuestadoras, y el mundo en inglés.
+    "sabores_reales.json": ("", "", ["temas.*.lineas.*", "categorias.*.*", "tipos.*.*", "estado.*.*", "sectores.*.*", "modos.*.*", "etapas.*"]),
+    "textos_mundo.json": ("", "", ["**"]),
+    "encuestas_textos.json": ("", "", ["**"]),
+    "mundo.json": ("", "", ["paises.*.nombre", "paises.*.nombre_oficial", "paises.*.continente", "paises.*.subregion", "paises.*.grupo_onu",
+                            "organismos.*.nombre", "organismos.*.que_hace"]),
+    "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
 }
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
