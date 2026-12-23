@@ -1,13 +1,14 @@
 class_name Hitos
 extends RefCounted
 ## Próximo hito fijo del calendario y semanas que faltan (§FB, docs/MEJORAS_PRUEBA_03DIC.md #37): «Faltan 3 semanas para la Cuenta Pública».
-## Hitos: Cuenta Pública (1 de junio, art. 24 CPR), plazo de la Ley de Presupuestos (MotorLeyPresupuestos.ventana(); ingreso el 30 de
+## Hitos: Cuenta Pública (1 de junio, art. 24 CPR; en una época, el día de sus eventos: 21 de mayo de 1925 a 2016), plazo de la Ley de Presupuestos (MotorLeyPresupuestos.ventana(); ingreso el 30 de
 ## septiembre, art. 67 CPR), elecciones (presidencial en la campaña; regionales y municipales con MotorIntermedias.proxima()), fin del mandato,
 ## cierre de la inscripción y comienzo de la campaña en la etapa previa, y Fiestas Patrias (18 de septiembre; Feriados). Solo lee el motor:
 ## las fechas salen del mismo reloj que la cabecera (Barras.fecha_iso) y las cifras del juego, de data/leyes.json.
 
 const CUENTA_PUBLICA := "06-01"  # art. 24 inciso final de la Constitución (fuentes.json#cpr_texto_bcn_2025_10_07)
 const FIESTAS_PATRIAS := "09-18"  # feriado legal (Feriados.FIESTAS)
+const EVENTO_CP := "evt_cuenta_publica_"  # eventos de la Cuenta Pública del catálogo: en una época pueden ir el 21 de mayo (mover_eventos)
 const DIA := 86400
 
 
@@ -64,7 +65,7 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			var f := Barras.fecha_iso(leyes, "campana", total + 1, e.dia_actual, e.ciclo, e.dias_carrera)
 			out.append(_hito("eleccion", Idioma.t("la segunda vuelta presidencial") if ronda2 else Idioma.t("la elección presidencial"), total - e.turno_actual, f))
 		"gobierno":
-			var cp := _anual(ini, CUENTA_PUBLICA)
+			var cp := _cuenta_publica(motor, ini)
 			out.append(_hito("cuenta_publica", Idioma.t("la Cuenta Pública"), sem.call(cp), _iso(cp)))
 			var v := motor.mod.ley_presupuestos.ventana()
 			var lp: Dictionary = leyes["ley_presupuestos"]
@@ -87,6 +88,24 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	out = out.filter(func(h: Dictionary) -> bool: return int(h["semanas"]) >= 0)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["semanas"]) < int(b["semanas"]))
 	return out
+
+
+static func _cuenta_publica(motor: MotorTurno, ini: int) -> int:
+	## Próxima Cuenta Pública en el gobierno, en segundos: la de los eventos «evt_cuenta_publica_…» del catálogo del motor que aún no pasan
+	## (en una época de 1925 a 2016 van el 21 de mayo: EpocaEventos.fechas_fijas); si no queda ninguno, la próxima vez que llega el día de
+	## esos eventos (o el 1 de junio si no hay). En una partida normal da lo mismo que antes: sus eventos caen el 1 de junio.
+	var e := motor.estado
+	var proxima := -1
+	var mmdd := CUENTA_PUBLICA
+	for ev in motor.catalogo_eventos:
+		if not String(ev["id"]).begins_with(EVENTO_CP) or String(ev.get("tipo", "")) != "programado" or String(ev.get("etapa", "gobierno")) != "gobierno":
+			continue
+		var f := Barras.fecha_iso(motor.catalogo_leyes, "gobierno", e.turno_actual, int(ev["dia_objetivo"]), e.ciclo, e.dias_carrera)
+		var u := _unix(f)
+		if u >= ini and (proxima < 0 or u < proxima):
+			proxima = u
+		mmdd = f.substr(5, 5)
+	return proxima if proxima >= 0 else _anual(ini, mmdd)
 
 
 static func proximo(motor: MotorTurno) -> Dictionary:

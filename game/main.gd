@@ -162,8 +162,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 	col.add_child(Tema.etiqueta("No se pudieron cargar los datos del juego", 20, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta(tr("Faltan archivos de la instalación (%s). Actualiza o reinstala Mis Años en La Moneda desde Google Play.") % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
 	var b := Barras.boton_jugar()
-	b.text = "Cerrar el juego"
-	b.pressed.connect(func() -> void: get_tree().quit())
+	b.text = "Cerrar el juego"; b.pressed.connect(func() -> void: get_tree().quit())
 	col.add_child(b)
 
 
@@ -179,7 +178,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
 	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
-	m.nueva.connect(mostrar_afiliacion)
+	m.nueva.connect(mostrar_afiliacion); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
 	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
@@ -188,7 +187,7 @@ func mostrar_menu(aviso: String = "") -> void:
 
 func mostrar_afiliacion() -> void:
 	var a := PantallaAfiliacion.new()
-	a.datos = datos
+	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self))  # §FD: con escenario, sus partidos
 	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 
@@ -196,7 +195,7 @@ func mostrar_afiliacion() -> void:
 func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}, personaje: Dictionary = {}) -> void:
 	var p := PantallaPartido.new()
 	p.personaje = personaje  # V3-20
-	p.datos = datos
+	p.datos = FlujoEscenarios.datos(datos)
 	p.afiliacion = afiliacion
 	p.base = base
 	p.fundado.connect(_iniciar_campana)
@@ -221,6 +220,7 @@ func _repetir_ultima() -> void:
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
+	partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:
@@ -230,7 +230,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
-	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada()  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo
+	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada(motor.estado.partido)  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo (sin escenario, §FD)
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego
@@ -332,7 +332,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
-		mostrar_partido())
+		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida
 	_cambiar(f)
 
 

@@ -52,6 +52,7 @@ func cargar(elenco: Variant) -> void:
 	for evt in r[0]:
 		_m.catalogo_eventos.append(evt)
 		_por_evento[String(evt["id"])] = evt
+	_m.eventos.invalidar_indice()  # el catálogo creció: el índice de MotorEventos se rearma en la próxima consulta
 	_agendas.assign(r[1])
 
 

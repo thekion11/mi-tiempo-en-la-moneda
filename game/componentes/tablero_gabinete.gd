@@ -134,7 +134,7 @@ class Puesto extends Button:
 		slot = p_slot
 		custom_minimum_size = Vector2(Tema.TACTIL, 72)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 		var v := VBoxContainer.new()
 		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		v.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -16,7 +16,7 @@ static func pendiente_confirmar(g: MotorGabinete) -> bool:
 			return false
 		if tipo == "eleccion":
 			return true
-	return false  # sin votación en el historial (partida creada directamente en gobierno) no hay nada que confirmar
+	return InicioEscenario.es_gobierno(est.partido.get("escenario")) and est.ciclo == 1  # escenario que empieza en el gobierno (§FD): su primer gabinete; sin él, nada que confirmar
 
 
 static func efecto_semanal_de(g: MotorGabinete, ids: Array) -> Dictionary:

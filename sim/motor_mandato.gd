@@ -330,12 +330,11 @@ func resolver_eleccion() -> Dictionary:
 	if _m.mod.nemesis.rival_eleccion() != "":
 		detalle["rival_nemesis"] = efecto_nemesis  # para la pantalla: cuánto pesó tu rival con nombre
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
-	var ce: Dictionary = EleccionParlamentaria.con_distritos(_m.catalogo_leyes.get("congreso_electo", {}), _m.catalogo_leyes)  # etapa 6: por distrito
-	if ronda == 1 and bool(ce.get("activo", false)) and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta
-		var afil := int(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))
-		_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(detalle["regiones"], ce, _m.estado.ciclo, afil, int(h["total_senadores"]), _m.estado.extra.get("congreso", {}), _m.mod.previa.listas_para_eleccion())
-		detalle["congreso"] = _m.estado.extra["congreso"]
-		detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(detalle["congreso"])  # aporte estatal por voto (§EB)
+	if ronda == 1 and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta
+		var cong := elegir_congreso(detalle["regiones"])
+		if not cong.is_empty():
+			detalle["congreso"] = cong
+			detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(cong)  # aporte estatal por voto (§EB)
 	var balotaje := ronda == 1 and not electo and voto_final >= float(h["umbral_pasa_balotaje"])
 	_m.estado.registrar_accion("eleccion_presidencial", {"voto_final": voto_final, "umbral": umbral, "electo": electo,
 			"ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})
@@ -343,15 +342,35 @@ func resolver_eleccion() -> Dictionary:
 	if balotaje:
 		_m.estado.ronda_electoral = 2
 	elif electo:
-		if _m.estado.ciclo > 1:  # reloj único: las semanas de campaña ya jugadas cuentan antes de que parta el gobierno
-			_m.estado.dias_carrera += e_dias_oposicion()
-		_m.estado.etapa = "gobierno"
-		_m.estado.turno_actual = 1
-		_m.estado.dia_actual = 1
+		asumir_gobierno()
 	else:
 		_m.estado.etapa = "derrota_electoral"
 		_m.estado.resultado_final = {"motivo": "derrota_electoral", "voto_final": voto_final, "puntaje": 0}
 	return {"ok": true, "electo": electo, "balotaje": balotaje, "ronda": ronda, "voto_final": voto_final, "umbral": umbral, "regiones": detalle.get("regiones", []), "regiones_ganadas": int(detalle.get("regiones_ganadas", 0)), "gano_por": String(detalle.get("gano_por", "")), "total_habitantes_miles": float(detalle.get("total_habitantes_miles", 0.0)), "votos_estimados_miles": float(detalle.get("votos_estimados_miles", 0.0))}
+
+
+func elegir_congreso(filas: Array) -> Dictionary:
+	## Elección parlamentaria conjunta de la 1ª vuelta (#190; etapa 6, por distrito): con leyes.json › congreso_electo activo, el Congreso sale del
+	## voto por región (`filas`: [{id, voto}]) y queda en estado.extra["congreso"]; devuelve ese resultado, o {} si la elección conjunta está apagada.
+	## La usan la elección presidencial y el inicio en el gobierno de un escenario (InicioEscenario, §FD), como si se hubiera votado con el Presidente.
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
+	var ce: Dictionary = EleccionParlamentaria.con_distritos(_m.catalogo_leyes.get("congreso_electo", {}), _m.catalogo_leyes)
+	if not bool(ce.get("activo", false)):
+		return {}
+	var afil := int(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))
+	_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(filas, ce, _m.estado.ciclo, afil, int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]), _m.estado.extra.get("congreso", {}), _m.mod.previa.listas_para_eleccion())
+	return _m.estado.extra["congreso"]
+
+
+func asumir_gobierno() -> void:
+	## Transición al gobierno tras ganar la elección: etapa «gobierno», semana 1 y día 1 (después del primer ciclo, las semanas de campaña ya
+	## jugadas cuentan antes en el reloj único de la carrera). El gabinete queda por confirmar (GabineteVistas.pendiente_confirmar).
+	var e := (_ref.get_ref() as MotorTurno).estado
+	if e.ciclo > 1:  # reloj único: las semanas de campaña ya jugadas cuentan antes de que parta el gobierno
+		e.dias_carrera += e_dias_oposicion()
+	e.etapa = "gobierno"
+	e.turno_actual = 1
+	e.dia_actual = 1
 
 
 func _dec(v) -> String:

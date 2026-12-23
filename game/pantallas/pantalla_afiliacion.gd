@@ -3,6 +3,7 @@ extends Control
 ## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios.
 
 signal elegida(afiliacion: String, base: Dictionary)
+signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
 
 var datos: Dictionary = {}
 var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
@@ -27,6 +28,8 @@ func _tarjetas() -> void:
 	for h in _col.get_children():
 		h.queue_free()
 	_col.add_child(Tema.etiqueta("¿Cómo entras a la política?", 22, Tema.TEXTO, true))
+	if _jugar_como():
+		return
 	var ops: Dictionary = datos["leyes"]["afiliacion"]["opciones"]
 	var fila: BoxContainer = _col
 	if Disposicion.activa():  # escritorio ancho: las tres opciones lado a lado
@@ -45,7 +48,44 @@ func _tarjetas() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_elegir.bind(k))
 		fila.add_child(b)
+	_col.add_child(_boton_escenarios())
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _jugar_como() -> bool:
+	## §FD, «Jugar como» (EscenarioModos.jugador): entras al partido del gobernante de la época; la única tarjeta es ese partido. true si la hay.
+	var pid := Escenario._s(EscenarioModos.jugador(FlujoEscenarios.elegido).get("partido"))
+	for p in datos.get("coalicion", []):
+		if pid != "" and String(p["id"]) == pid:
+			var nom := EscenarioModos.nombre_en(FlujoEscenarios.elegido)  # en blanco cuenta como sin nombre
+			var cargo := EscenarioModos.cargo_en(FlujoEscenarios.elegido)  # una figura de la época (EpocaFiguras): quién era al empezar
+			var b := Tema.boton("%s\n%s%s · %s" % [Idioma.t("Juegas como %s") % nom if nom != "" else Idioma.t("Juegas como el gobernante de la época"), cargo + "\n" if cargo != "" else "", p["sigla"], Idioma.t(String(p["nombre"]))], Tema.PANEL, Tema.TEXTO, 14, 104)
+			b.name = "JugarComo"
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			Tema.estilo_tarjeta(b)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(paso_personaje.bind("existente", p))
+			_col.add_child(b)
+			_col.add_child(_boton_escenarios())
+			Movimiento.escalonar(_col, 0.05, 0.07)
+			return true
+	return false
+
+
+func _boton_escenarios() -> Button:
+	## §FD: sin escenario, una entrada discreta a la lista; con uno elegido, su título y la opción de cambiarlo.
+	var esc: Variant = FlujoEscenarios.elegido
+	var t := tr("Escenarios: otros partidos y otro Congreso")
+	if Escenario.hay(esc):  # con el inicio que eligió el jugador al tocar «Jugar» (HojaInicio)
+		var fmt := tr("Escenario: %s · desde gobierno · Cambiar") if InicioEscenario.es_gobierno(esc) else tr("Escenario: %s · desde campaña · Cambiar")
+		t = fmt % Idioma.t(str((esc as Dictionary).get("titulo", "")))
+	var b := Tema.boton_secundario(t, Tema.ORO, 46)
+	b.name = "Escenarios"
+	b.custom_minimum_size.x = 0.0
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo pasa a otra línea: «Cambiar» no se corta
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func() -> void: escenarios.emit())
+	return b
 
 
 func _tarjeta_horizontal(nombre: String, descripcion: String, k: String) -> Button:
@@ -88,7 +128,7 @@ func paso_personaje(k: String, base: Dictionary) -> void:
 		return
 	for h in _col.get_children():
 		h.queue_free()
-	var p := PasoPersonaje.crear(datos["leyes"])
+	var p := PasoPersonaje.crear(datos["leyes"], EscenarioModos.nombre_en(FlujoEscenarios.elegido))  # «Jugar como» con nombre: no se pide otro
 	p.listo.connect(func(pj: Dictionary) -> void:
 		personaje = pj
 		elegida.emit(k, base))
@@ -109,9 +149,14 @@ func _lista_partidos() -> void:
 	lista.add_theme_constant_override("separation", 8)
 	sc.add_child(lista)
 	_col.add_child(sc)
+	var rival := Escenario._s(EscenarioModos.rival(FlujoEscenarios.elegido).get("partido"))  # §FD: el partido del presidente real es el de tu rival
 	for p in datos["coalicion"]:
+		if String(p["id"]) == rival:
+			continue
 		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], Idioma.t(String(p["nombre"])), Idioma.t(String(p["alias_bloque"]))], Tema.PANEL, Tema.TEXTO, 13, 60)
 		Tema.estilo_tarjeta(b)
+		if str(p.get("color", "")).begins_with("#") and Color.html_is_valid(str(p["color"])):  # §FD: el color que le dio el escenario
+			b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, Color(str(p["color"])), 3))
 		b.pressed.connect(paso_personaje.bind("existente", p))
 		lista.add_child(b)
 	Movimiento.escalonar(_col, 0.0, 0.05)

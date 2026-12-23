@@ -224,7 +224,7 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 	return fila
 
 
-static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
+static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, _dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
 	## Evento del día. Si trae votación, se muestra cámara por cámara en el orden de tramitación (origen -> revisora).
 	## Evento regional (§FB #33): con `al_ir`, un botón secundario «Ir a la región» que, al continuar o decidir, lleva el mapa a `region`.
 	var ir := {"si": false}
@@ -288,8 +288,6 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("%s · RONDA %d DE %d") % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
 		if ev.has("informe"):
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
-		if dia > 0:
-			cab += Idioma.t(" · DÍA %d") % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
@@ -310,7 +308,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			if ef != null and not ef.is_empty() and not decide:
 				cuerpo.add_child(_fila_efectos(ef))
 			var desc := Idioma.t(String(ev["descripcion"])).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
-			cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
+			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
+				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
+			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad
+				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
@@ -406,6 +407,9 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 	for vt in motor.votaciones_semana:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
+		if motor.legal.sin_congreso():  # época sin Congreso (EscenarioCamaras): se promulga por decreto, sin hemiciclo
+			evs.append({"titulo": Idioma.t(String(carta["titulo"])), "hora": Idioma.t("DECRETO"), "descripcion": Idioma.t("Promulgado por decreto: en esta época no hay Congreso."), "efectos": carta["efectos"], "votacion": null})
+			continue
 		evs.append({"titulo": Idioma.t(String(carta["titulo"])), "hora": Idioma.t("VOTACIÓN"), "descripcion": Idioma.t(String(tipo["nombre"])),
 				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")),
 				"votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"], "oficialismo": motor.legal.oficialismo(motor.estado)}})  # §FB #65

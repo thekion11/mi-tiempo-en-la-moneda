@@ -3,9 +3,11 @@ extends RefCounted
 ## Fachada: crea una partida lista para jugar y la reproduce desde un guardado por eventos.
 
 
-static func armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno:
+static func armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno:
 	## Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 	## de `datos` sin copiarlo (solo la reproducción de un guardado: la simulación no escribe en las leyes; ver docs/RENDIMIENTO.md).
+	## Con `escenario` (editor de escenarios, §FD) los catálogos de coalición, ministros y voces regionales salen de una copia cambiada.
+	var datos := Escenario.aplicar(datos_juego, escenario)
 	var estado := EstadoSimulacion.new()
 	estado.configurar(semilla, int(datos["leyes"]["hemiciclo"]["dias_por_turno"]), datos["leyes"])
 	var motor := MotorTurno.new()
@@ -36,8 +38,18 @@ static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
 
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
-	var motor := armar(datos, semilla, compartir_leyes)
+	var esc: Variant = EstadoSimulacion.normalizar(partido.get("escenario"))  # normalizado como el partido del guardado: replay idéntico
+	if partido.has("escenario") and (not Escenario.hay(esc) or not Escenario.errores(esc, datos, false).is_empty()):
+		partido = partido.duplicate()
+		partido.erase("escenario")  # vacío o inseguro (§FD): no se aplica y el guardado no dice que lo trae
+		esc = null
+	if InicioEscenario.es_gobierno(esc) or (esc is Dictionary and EscenarioCamaras.es_sin(esc)):  # sin Congreso: no hay candidaturas parlamentarias
+		partido = InicioEscenario.sin_etapa_previa(partido)  # empieza en el gobierno (§FD, Fase 4): sin etapa previa que preparar
+	esc = EscenarioEventos.para_partido(esc, partido, datos["leyes"])  # partida corta: los hechos caben en su gobierno (el guardado lleva el original)
+	var motor := armar(datos, semilla, compartir_leyes, esc)
+	partido = GeneradorPartido.con_tope_senado(partido, int(motor.catalogo_leyes["hemiciclo"]["total_senadores"]))  # bancada ≤ Senado de la época
 	motor.aplicar_partido_inicial(partido)
+	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	ModoHistoria.aplicar_inicio(motor, partido)  # modo historia: empieza gobernando, con la economía y las obras del escenario (sin «historia» no hace nada)
 	motor.iniciar_turno()

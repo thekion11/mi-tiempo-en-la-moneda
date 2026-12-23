@@ -299,7 +299,7 @@ func _correr() -> void:
 		var ovtv: Control = OverlaysDia.evento(evtv, func() -> void: pass, {}, 3, func(_i: int) -> void: pass)
 		root.add_child(ovtv)
 		await _cuadros(2)
-		var cabs: Array = ovtv.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.ends_with("DÍA 3"))
+		var cabs: Array = ovtv.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("EVENTO ·") or l.text.contains("RONDA"))  # F11: la cabecera ya no muestra el día absoluto
 		_check(not cabs.is_empty() and cabs[0].get_global_rect().position.y >= Tema.margen_superior() + 36.0, "TV «%s»: la cabecera queda bajo la insignia (%s)" % [String(evtv["id"]), cabs[0].get_global_rect() if not cabs.is_empty() else "sin cabecera"])
 		ovtv.queue_free()
 	# fin del mandato: el puntaje en pantalla es el del motor y los hitos no usan punto decimal

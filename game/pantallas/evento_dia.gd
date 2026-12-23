@@ -37,7 +37,10 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 			func(i: int) -> void:
 				var a := d.motor.estado.indicadores.duplicate()
 				Feedback.sonar("decision")
-				d._avisar(Barras.texto_decision(d.motor.eventos.decidir(String(ev["id"]), i), a, d.motor.estado.indicadores))
+				var res := d.motor.eventos.decidir(String(ev["id"]), i)
+				d._avisar(Barras.texto_decision(res, a, d.motor.estado.indicadores))
+				if bool(res.get("ok", false)) and String(res.get("historia", "")) != "":  # época: lo que pasó en la realidad, en la hoja siguiente
+					d._cola_eventos.push_front({"id": String(ev["id"]) + "_historia", "titulo": ev["titulo"], "descripcion": "", "hora": ev["hora"], "votacion": null, "efectos": [], "historia": res["historia"]})
 				var re := d.motor.mod.agendas.reaccion(String(ev["id"]), i)  # el personaje del elenco reacciona a tu respuesta
 				if re.is_empty():
 					re = d.motor.mod.voz.reaccion(String(ev["id"]), i)  # o el gobernador o alcalde que encabezó el evento

@@ -64,6 +64,7 @@ const TEXTOS := {
 	"opo_sin_capital": "No te alcanza el capital político: usa cartas que lo suban o espera el aporte de tus comisiones.",
 	"opo_duracion_tarde": "La duración se elige en las primeras semanas de oposición: ya quedó fijada.",
 	"opo_tope_comisiones": "Ya presides el máximo de comisiones de este periodo.",
+	"opo_sin_congreso": "En esta época no hay Congreso: no hay comisiones ni bancada; usa la mesa con el gobierno o la crítica.",
 	"opo_tope_mesas": "Ya usaste todas las mesas con el gobierno de este periodo.",
 	"opo_ya_esta_semana": "Ya lo hiciste hace poco: vuelve a intentarlo en unas semanas.",
 	"inst_fuera_de_etapa": "Las reformas a las instituciones se proponen desde el gobierno: vuelve cuando estés en La Moneda.",

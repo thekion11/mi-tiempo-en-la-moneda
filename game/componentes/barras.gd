@@ -222,12 +222,15 @@ static func boton_redondo(tipo: String) -> Button:
 	for e in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78"), Color("#0F2F4A"), 27, Color("#4C84AE"), 2))
 	b.add_theme_stylebox_override("disabled", Tema.caja_degradada(Color("#0F2A40"), Color("#0A1E31"), 27, Color("#25506F"), 2))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: con teclado se ve qué botón tiene el foco (antes, nada)
 	var centro := CenterContainer.new()
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	centro.add_child(Icono.crear(tipo, Tema.TEXTO, 24.0))
 	b.add_child(centro)
+	b.ready.connect(func() -> void:  # ronda 6: un botón solo con ícono se anuncia al lector de pantalla con su descripción
+		if b.accessibility_name == "" and b.tooltip_text != "":
+			b.accessibility_name = Idioma.t(b.tooltip_text))
 	return b
 
 
@@ -314,7 +317,7 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 		refs["ev_titulo"].text = Idioma.t("Semana tranquila")
 		refs["ev_sub"].text = "No hay eventos programados."
 		return
-	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · DÍA %d") % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
+	refs["ev_hora"].text = Idioma.t("• PRÓXIMO · %s · %s") % [String(prox["hora_etiqueta"]), PanelesDia._cuando_vota(motor, int(prox["dia_objetivo"])).to_upper()]  # F11: semanas, no el día absoluto
 	refs["ev_titulo"].text = Idioma.t(String(prox["titulo"]))
 	refs["ev_sub"].text = sub_proximo(prox, motor)
 
@@ -323,9 +326,9 @@ static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
 	## Segunda línea de la tarjeta «Próximo evento»: los votos firmes y el mínimo si la votación los trae fijos; si se calculan ese día
 	## (votos_firmes_base nulo, como la Ley de Presupuestos) o no hay votación, la descripción del evento.
 	var v: Variant = prox.get("votacion", null)
-	if v == null or v.get("votos_firmes_base", null) == null:
+	if v == null or v.get("votos_firmes_base", null) == null or motor.legal.sin_congreso():  # sin Congreso (§FD) no hay votos que contar
 		return Idioma.t(String(prox["descripcion"]))
-	return Idioma.t("%d votos firmes · mínimo %d") % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
+	return Idioma.t("%d votos firmes · mínimo %d") % [EscenarioCamaras.firmes(int(v["votos_firmes_base"]), motor.catalogo_leyes["hemiciclo"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
 
 
 static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:

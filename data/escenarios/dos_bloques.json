@@ -1,0 +1,64 @@
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "dos_bloques",
+  "titulo": "Dos bloques",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Dos grandes bloques y casi nada al medio: cada votación se gana o se pierde por pocos votos.",
+  "ficcion": true,
+  "partidos": {
+    "quitar": [
+      "sociedad_abierta",
+      "plataforma_voz",
+      "comunidad_solidaria"
+    ],
+    "cambiar": {
+      "laborismo_austral": {
+        "color": "#C0392B",
+        "escanos_camara": 22,
+        "escanos_senado": 9
+      },
+      "convergencia_progresista": {
+        "color": "#D35400"
+      },
+      "frente_obrero_popular": {
+        "color": "#922B21"
+      },
+      "horizonte_comun": {
+        "color": "#8E44AD"
+      },
+      "liga_laica": {
+        "color": "#E67E22"
+      },
+      "territorios_verdes": {
+        "color": "#27AE60",
+        "alias_bloque": "Bloque de la Aurora"
+      },
+      "compromiso_civico": {
+        "color": "#1F618D"
+      },
+      "gremio_solidario": {
+        "color": "#154360",
+        "escanos_camara": 21
+      },
+      "vanguardia_civica": {
+        "color": "#5DADE2"
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "alias_bloque": "Bloque del Faro",
+        "escanos_camara": 38
+      },
+      "liga_libertad": {
+        "color": "#B7950B",
+        "alias_bloque": "Bloque del Faro"
+      },
+      "concilio_familia": {
+        "color": "#6C3483",
+        "alias_bloque": "Bloque del Faro",
+        "escanos_camara": 4,
+        "escanos_senado": 2
+      }
+    }
+  }
+}

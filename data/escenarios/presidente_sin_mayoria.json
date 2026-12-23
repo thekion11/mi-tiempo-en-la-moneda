@@ -1,0 +1,63 @@
+{
+  "formato": "escenario-mis-anos-en-la-moneda",
+  "version": 1,
+  "id": "presidente_sin_mayoria",
+  "titulo": "Presidente sin mayoría",
+  "autor": "Mis Años en La Moneda",
+  "descripcion": "Un centro independiente fuerte decide cada votación: ningún bloque tiene la mitad del Congreso.",
+  "ficcion": true,
+  "partidos": {
+    "cambiar": {
+      "laborismo_austral": {
+        "color": "#C0392B"
+      },
+      "convergencia_progresista": {
+        "color": "#D35400"
+      },
+      "comunidad_solidaria": {
+        "color": "#2E86C1"
+      },
+      "frente_obrero_popular": {
+        "color": "#922B21"
+      },
+      "horizonte_comun": {
+        "color": "#8E44AD",
+        "escanos_camara": 12
+      },
+      "sociedad_abierta": {
+        "color": "#16A085"
+      },
+      "liga_laica": {
+        "color": "#E67E22"
+      },
+      "territorios_verdes": {
+        "color": "#27AE60"
+      },
+      "compromiso_civico": {
+        "color": "#1F618D",
+        "escanos_senado": 6
+      },
+      "gremio_solidario": {
+        "color": "#154360"
+      },
+      "vanguardia_civica": {
+        "color": "#5DADE2"
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "escanos_camara": 20
+      },
+      "liga_libertad": {
+        "color": "#B7950B"
+      },
+      "plataforma_voz": {
+        "color": "#7F8C8D",
+        "escanos_camara": 30,
+        "escanos_senado": 8
+      },
+      "concilio_familia": {
+        "color": "#6C3483"
+      }
+    }
+  }
+}

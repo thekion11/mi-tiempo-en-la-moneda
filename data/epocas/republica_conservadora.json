@@ -1,0 +1,1991 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "republica_conservadora",
+ "titulo": "República conservadora (los decenios)",
+ "periodo": {
+  "desde": "1831-09-18",
+  "hasta": "1861-09-18"
+ },
+ "resumen": "Tras la victoria pelucona en Lircay (1830), tres presidentes gobiernan diez años cada uno con un Ejecutivo fuerte, prensa vigilada y elecciones controladas desde La Moneda. Es la época de la Constitución de 1833, la guerra contra la Confederación Perú-Boliviana, la plata de Chañarcillo y el cobre de Tamaya. El orden se resquebraja en los años 1850: dos revoluciones liberales, la cuestión del sacristán y el quiebre del bando conservador en 1857.",
+ "regimen": {
+  "tipo": "republica_presidencial",
+  "constitucion": "Constitución de 1833 (promulgada el 25 de mayo de 1833)",
+  "legislativo": "Congreso bicameral (Senado y Cámara de Diputados)",
+  "escanos_total_senado": 20,
+  "escanos_total_camara": 72
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "plata",
+   "cobre",
+   "trigo"
+  ],
+  "moneda": "peso de plata",
+  "inflacion": null,
+  "crisis": [
+   "Crisis económica de 1857-1858, que alimentó la oposición a Montt y la revolución de 1859"
+  ]
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_prieto_1831",
+   "desde": "1831-09-18",
+   "hasta": "1841-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "José Joaquín Prieto Vial",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "pelucones_1831"
+   },
+   "bandos": [
+    {
+     "id": "pelucones_1831",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 31,
+     "peso_pct": 85,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion",
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_defensa",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Diego Portales Palazuelos"
+    },
+    {
+     "id": "estanqueros_1831",
+     "nombre": "Estanqueros (círculo de Portales)",
+     "sigla": "EST",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": null,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Diego Portales Palazuelos"
+    },
+    {
+     "id": "pipiolos_1831",
+     "nombre": "Pipiolos (liberales derrotados en Lircay)",
+     "sigla": "PIP",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 7,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "descentralizacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "biobio",
+     "lider": "Ramón Freire Serrano"
+    },
+    {
+     "id": "iglesia_1831",
+     "nombre": "Iglesia y clero",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Diego Portales Palazuelos",
+     "rol": "Ministro del Interior y Relaciones Exteriores y de Guerra y Marina (1830-1831 y 1835-1837)"
+    },
+    {
+     "nombre": "Manuel Rengifo Cárdenas",
+     "rol": "Ministro de Hacienda (1831-1835), 'padre de la Hacienda Pública'"
+    },
+    {
+     "nombre": "Manuel Bulnes Prieto",
+     "rol": "General en jefe de la segunda expedición al Perú, vencedor en Yungay"
+    },
+    {
+     "nombre": "Andrés Bello López",
+     "rol": "Senador (1837-1864), redactor del Código Civil"
+    },
+    {
+     "nombre": "Andrés de Santa Cruz",
+     "rol": "Protector de la Confederación Perú-Boliviana (enemigo externo)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1831_rengifo_hacienda",
+     "fecha": "1831-06-19",
+     "titulo": "Rengifo ordena la Hacienda",
+     "descripcion": "El nuevo ministro de Hacienda propone bajar las patentes, sanear las oficinas fiscales y crear una gran aduana en Valparaíso para financiar al Estado.",
+     "categoria": "hacienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Apoyar el plan de Rengifo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener los impuestos coloniales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Rengifo aplicó la reforma y la Aduana de Valparaíso se volvió su obra más recordada.",
+     "fuente": "bcn_rengifo",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1832_chanarcillo",
+     "fecha": "1832",
+     "titulo": "La plata de Chañarcillo",
+     "descripcion": "Un cateador descubre un enorme yacimiento de plata cerca de Copiapó y miles de buscadores llegan al norte chico.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Dejar la explotación a los privados sin nuevas cargas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Gravar la plata para obras públicas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La plata se explotó con capital privado chileno y Copiapó se volvió un centro comercial.",
+     "fuente": "memoria_chilena_mineria_cobre_plata",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1833_constitucion",
+     "fecha": "1833-05-25",
+     "titulo": "La Constitución de 1833",
+     "descripcion": "La Gran Convención termina un texto que concentra el poder en el Presidente, con voto censitario y reelección inmediata.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Promulgar el texto autoritario",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Suavizarlo con garantías para los pipiolos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Prieto promulgó la Constitución el 25 de mayo de 1833; rigió, reformada, hasta 1925.",
+     "fuente": "memoria_chilena_constitucion_1833",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1835_regreso_portales",
+     "fecha": "1835-09-21",
+     "titulo": "Portales vuelve al gabinete",
+     "descripcion": "Ante la amenaza exterior y los complots, Prieto llama de nuevo a Portales a Guerra y Marina y luego a Interior.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Darle facultades amplias",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar con un gabinete más amplio",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Portales asumió Guerra y Marina el 21 de septiembre de 1835 e Interior en noviembre, con gran poder real.",
+     "fuente": "bcn_portales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1836_guerra_confederacion",
+     "fecha": "1836-12-28",
+     "titulo": "Guerra a la Confederación Perú-Boliviana",
+     "descripcion": "La unión de Perú y Bolivia bajo Santa Cruz amenaza el comercio de Valparaíso. Declarar la guerra es impopular.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Declarar la guerra",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Buscar un acuerdo comercial",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno declaró la guerra el 28 de diciembre de 1836.",
+     "fuente": "memoria_chilena_prieto",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1837_motin_quillota",
+     "fecha": "1837-06-03",
+     "titulo": "Motín de Quillota",
+     "descripcion": "El regimiento Maipú se amotina mientras Portales lo revista; el coronel José Antonio Vidaurre lo toma prisionero y los sublevados rechazan la guerra.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Aplastar el motín sin negociar",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar la liberación del ministro",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Portales fue asesinado el 6 de junio de 1837 en Valparaíso; el motín fracasó y su muerte unió a la opinión en favor de la guerra.",
+     "fuente": "memoria_chilena_portales",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1837_paucarpata",
+     "fecha": "1837-11-16",
+     "titulo": "El Tratado de Paucarpata",
+     "descripcion": "La primera expedición, al mando de Blanco Encalada, firma la paz en el Perú sin dar batalla.",
+     "categoria": "politica",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Rechazar el tratado y preparar otra expedición",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Aceptar la paz",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno y la opinión rechazaron el tratado; en 1838 salió una segunda expedición al mando de Bulnes.",
+     "fuente": "memoria_chilena_guerra_confederacion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1839_yungay",
+     "fecha": "1839-01-20",
+     "titulo": "Victoria de Yungay",
+     "descripcion": "Bulnes derrota a Santa Cruz en Yungay, días después del triunfo naval de Casma. La Confederación se disuelve en marzo.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Capitalizar la victoria y la figura de Bulnes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 6
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Desmovilizar rápido para ahorrar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La victoria se volvió símbolo nacional y catapultó a Bulnes a la presidencia.",
+     "fuente": "memoria_chilena_guerra_confederacion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1839_indulto",
+     "fecha": "1839-05-31",
+     "titulo": "Indulto a los vencidos de Lircay",
+     "descripcion": "Con la guerra ganada, se propone indultar y reincorporar a los oficiales pipiolos dados de baja tras 1830.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Decretar el indulto general",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la exclusión",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se decretó el indulto general y la reincorporación de los oficiales el 31 de mayo de 1839.",
+     "fuente": "bcn_periodo_1833_1891",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1838_obras_publicas",
+     "fecha": "1838-11-20",
+     "titulo": "Dirección General de Obras Públicas",
+     "descripcion": "El Congreso discute crear una dirección central para caminos, puentes y edificios fiscales.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Crearla con fondos de aduana",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejar las obras a los cabildos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó la ley de Dirección General de Obras Públicas el 20 de noviembre de 1838.",
+     "fuente": "bcn_periodo_1833_1891",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Joaquín Prieto Vial",
+     "real": true,
+     "estilo": "General que delega la conducción política en un ministro fuerte (Portales), usa facultades extraordinarias, controla la prensa y purga a los oficiales desleales; prioriza orden y Hacienda sana."
+    },
+    "contrincante": {
+     "nombre": "Ramón Freire Serrano",
+     "nota": "Caudillo pipiolo vencido en Lircay (1830); cabeza simbólica de la oposición liberal. Solo se verificaron sus años (1787-1851)."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "plata",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1831": 1.09,
+     "1832": -4.26,
+     "1833": -1.43,
+     "1834": 0.03,
+     "1835": -0.01,
+     "1836": 7.55,
+     "1837": -5.87,
+     "1838": -1.97,
+     "1839": 9.74,
+     "1840": 0.61,
+     "1841": -4.5
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja",
+    "hechos": [
+     "Rengifo reduce patentes, ordena las oficinas fiscales y crea la Aduana de Valparaíso.",
+     "1832: Juan Godoy descubre la plata de Chañarcillo, al sur de Copiapó.",
+     "1831: el horno de reverbero de Charles Lambert permite fundir sulfuros de cobre antes desechados."
+    ]
+   },
+   "fuentes": [
+    "memoria_chilena_prieto",
+    "memoria_chilena_portales",
+    "bcn_portales",
+    "bcn_rengifo",
+    "memoria_chilena_guerra_confederacion",
+    "memoria_chilena_constitucion_1833",
+    "bcn_periodo_1833_1891",
+    "memoria_chilena_mineria_cobre_plata",
+    "bcn_elecciones_1837"
+   ]
+  },
+  {
+   "id": "gob_bulnes_1841",
+   "desde": "1841-09-18",
+   "hasta": "1851-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Manuel Bulnes Prieto",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "pelucones_1841"
+   },
+   "bandos": [
+    {
+     "id": "pelucones_1841",
+     "nombre": "Pelucones (conservadores)",
+     "sigla": "PEL",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": 47,
+     "peso_pct": 80,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "educacion",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda",
+      "min_defensa"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Montt Torres"
+    },
+    {
+     "id": "liberales_1841",
+     "nombre": "Liberales (pipiolos y Partido Progresista)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 9,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "educacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "Francisco Antonio Pinto Díaz"
+    },
+    {
+     "id": "iglesia_1841",
+     "nombre": "Iglesia y clero",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Manuel Montt Torres",
+     "rol": "Ministro y sucesor designado del oficialismo"
+    },
+    {
+     "nombre": "Antonio Varas de la Barra",
+     "rol": "Ministro de Justicia, Culto e Instrucción Pública (1845-1846)"
+    },
+    {
+     "nombre": "José Joaquín Pérez Mascayano",
+     "rol": "Ministro del Interior y Relaciones Exteriores (1849-1850)"
+    },
+    {
+     "nombre": "Manuel Antonio Tocornal Grez",
+     "rol": "Ministro de Justicia, Culto e Instrucción Pública (1849-1850)"
+    },
+    {
+     "nombre": "Andrés Bello López",
+     "rol": "Senador y primer rector de la Universidad de Chile"
+    },
+    {
+     "nombre": "José Victorino Lastarria Santander",
+     "rol": "Diputado liberal y subsecretario del Interior (1843-1844)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1841_amnistia",
+     "fecha": "1841",
+     "titulo": "Amnistía y reconciliación",
+     "descripcion": "El nuevo presidente puede cerrar las heridas de Lircay con una amnistía y gestos hacia O'Higgins y San Martín.",
+     "categoria": "politica",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Amnistiar a los militares vencidos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la mano dura pelucona",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Bulnes dictó la amnistía a los militares caídos en Lircay como señal de reconciliación.",
+     "fuente": "memoria_chilena_bulnes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1842_universidad",
+     "fecha": "1842-11-19",
+     "titulo": "Fundar la Universidad de Chile",
+     "descripcion": "Se propone una universidad estatal con facultades de ciencias, medicina y humanidades, dirigida por Andrés Bello.",
+     "categoria": "educacion",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crearla por ley",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejar la enseñanza superior a la Iglesia",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La ley del 19 de noviembre de 1842 creó la Universidad de Chile; Bello fue su primer rector.",
+     "fuente": "memoria_chilena_bulnes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1845_reforma_educativa",
+     "fecha": "1845-04-10",
+     "titulo": "Varas en Instrucción Pública",
+     "descripcion": "El joven Antonio Varas asume Justicia, Culto e Instrucción y propone contratar intelectuales extranjeros y abrir escuelas técnicas.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Contratar profesores europeos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Formar solo profesores nacionales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno contrató intelectuales extranjeros y fundó instituciones como la Escuela de Artes y Oficios.",
+     "fuente": "bcn_varas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1846_elecciones",
+     "fecha": "1846-03-29",
+     "titulo": "Elecciones parlamentarias de 1846",
+     "descripcion": "La oposición liberal compite en Valparaíso y se abstiene en Santiago. El gobierno puede intervenir a fondo o tolerar algunas derrotas.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Intervención oficial total",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Dejar competir a la oposición",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El oficialismo ganó con 20.709 votos contra 3.608; en Valparaíso el candidato oficial sacó 597 votos contra 520 de Pedro Félix Vicuña.",
+     "fuente": "bcn_elecciones_1846",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1849_gabinete_apertura",
+     "fecha": "1849-06-12",
+     "titulo": "Gabinete de apertura",
+     "descripcion": "Para descomprimir, Bulnes puede nombrar en Interior a José Joaquín Pérez, un moderado aceptable para los liberales.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Abrir el gabinete a moderados",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Gabinete pelucón puro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pérez fue ministro del Interior del 12 de junio de 1849 al 19 de abril de 1850, con Tocornal en Justicia.",
+     "fuente": "bcn_perez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1850_colonizacion_sur",
+     "fecha": "1850",
+     "titulo": "Colonizar el sur",
+     "descripcion": "Se discute traer inmigrantes europeos a Valdivia, Osorno y Llanquihue y expandir la soberanía hacia el sur.",
+     "categoria": "descentralizacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Financiar la colonización",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Bulnes inició la colonización del sur; Ignacio Domeyko publicó en 1850 una memoria sobre el tema.",
+     "fuente": "memoria_chilena_bulnes",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1851_ferrocarril_copiapo",
+     "fecha": "1851",
+     "titulo": "Ferrocarril Caldera-Copiapó",
+     "descripcion": "Mineros de Copiapó proponen el primer ferrocarril del país para sacar la plata al puerto, con su propio capital.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Dar concesión y facilidades",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Exigir participación del Estado",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La línea se inauguró en 1851 financiada íntegramente con capital regional.",
+     "fuente": "memoria_chilena_mineria_cobre_plata",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1851_revolucion_inicio",
+     "fecha": "1851-09-07",
+     "titulo": "Estalla la revolución de 1851",
+     "descripcion": "La elección de Montt desata levantamientos liberales: La Serena el 7 de septiembre y Concepción el 13, con el general De la Cruz a la cabeza.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Reprimir con el ejército",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Ofrecer negociar con los alzados",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno respondió militarmente; Bulnes, ya ex presidente, dirigió las tropas que vencieron en Loncomilla.",
+     "fuente": "memoria_chilena_revolucion_1851",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Manuel Bulnes Prieto",
+     "real": true,
+     "estilo": "Héroe militar que gobierna como pacificador: amnistía, educación y expansión territorial, pero sin soltar el control electoral; delega en ministros jóvenes y técnicos."
+    },
+    "contrincante": {
+     "nombre": "Francisco Antonio Pinto Díaz",
+     "nota": "Candidato liberal derrotado por Bulnes en 1841; ex presidente pipiolo."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "plata",
+     "cobre",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1841": -4.5,
+     "1842": -7.15,
+     "1843": -3.53,
+     "1844": 4.5,
+     "1845": 1.93,
+     "1846": -1.01,
+     "1847": 7.42,
+     "1848": -16.93,
+     "1849": -6.9,
+     "1850": 2.97,
+     "1851": -6.71
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja",
+    "hechos": [
+     "1845: se eliminan los derechos de exportación del cobre si se funde con carbón nacional.",
+     "1848: el mineral de Tres Puntas sostiene la producción de plata.",
+     "1851: se inaugura el ferrocarril Caldera-Copiapó, financiado con capital regional."
+    ]
+   },
+   "fuentes": [
+    "memoria_chilena_bulnes",
+    "bcn_varas",
+    "bcn_perez",
+    "bcn_tocornal",
+    "bcn_bello",
+    "bcn_lastarria",
+    "bcn_pinto_diaz",
+    "bcn_elecciones_1846",
+    "memoria_chilena_mineria_cobre_plata",
+    "memoria_chilena_revolucion_1851"
+   ]
+  },
+  {
+   "id": "gob_montt_1851",
+   "desde": "1851-09-18",
+   "hasta": "1861-09-18",
+   "como_llego": "eleccion_indirecta",
+   "gobernante": {
+    "nombre": "Manuel Montt Torres",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "nacional_1857"
+   },
+   "bandos": [
+    {
+     "id": "nacional_1857",
+     "nombre": "Partido Nacional (montt-varista)",
+     "sigla": "NAC",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 55,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "seguridad",
+      "obras",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Antonio Varas de la Barra"
+    },
+    {
+     "id": "conservador_1857",
+     "nombre": "Partido Conservador (ultramontanos)",
+     "sigla": "CON",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "oposicion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Manuel Antonio Tocornal Grez"
+    },
+    {
+     "id": "liberales_1851",
+     "nombre": "Liberales (fusionistas)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.0
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "oposicion",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_interior"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": "José Victorino Lastarria Santander"
+    },
+    {
+     "id": "liberales_rojos_1858",
+     "nombre": "Liberales rojos (núcleo del futuro Partido Radical)",
+     "sigla": "RAD",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": -0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 0,
+     "escanos_camara": 14,
+     "peso_pct": 10,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "descentralizacion",
+      "educacion",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "estado"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion"
+     ],
+     "region_fuerte": "atacama",
+     "lider": "Pedro León Gallo Goyenechea"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Antonio Varas de la Barra",
+     "rol": "Ministro del Interior y Relaciones Exteriores (1851-1856 y 1860-1861), mano derecha de Montt"
+    },
+    {
+     "nombre": "José María de la Cruz Prieto",
+     "rol": "General, candidato derrotado en 1851 y jefe de la revolución en Concepción"
+    },
+    {
+     "nombre": "Pedro León Gallo Goyenechea",
+     "rol": "Jefe de la revolución de 1859 en Copiapó"
+    },
+    {
+     "nombre": "José Tomás Urmeneta García-Abello",
+     "rol": "Minero del cobre (Tamaya) y senador"
+    },
+    {
+     "nombre": "Rafael Valentín Valdivieso",
+     "rol": "Arzobispo de Santiago, protagonista de la cuestión del sacristán"
+    },
+    {
+     "nombre": "Andrés Bello López",
+     "rol": "Senador, autor del Código Civil (1855)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1851_loncomilla",
+     "fecha": "1851-12-08",
+     "titulo": "Loncomilla y las facultades extraordinarias",
+     "descripcion": "Bulnes vence a De la Cruz en Loncomilla. El gobierno pide al Congreso prorrogar facultades extraordinarias para perseguir a los alzados.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Pedir facultades extraordinarias",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Pacificar con amnistía parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso prorrogó por catorce meses las facultades extraordinarias de Montt; Bilbao, Arcos y otros liberales partieron al exilio.",
+     "fuente": "memoria_chilena_revolucion_1851",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1852_tamaya",
+     "fecha": "1852",
+     "titulo": "El cobre de Tamaya",
+     "descripcion": "Urmeneta descubre Tamaya y funda grandes fundiciones. El cobre puede ser la nueva base fiscal.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Mantener sin derechos el cobre fundido en Chile",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Reponer un impuesto de exportación",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se mantuvo la exención de 1845 para el cobre fundido con carbón nacional y la producción creció hasta su cima en los años 1870.",
+     "fuente": "memoria_chilena_mineria_cobre_plata",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1854_sociedades_anonimas",
+     "fecha": "1854",
+     "titulo": "Leyes de Municipalidades y Sociedades Anónimas",
+     "descripcion": "El gobierno propone ordenar los municipios y dar marco legal a las sociedades anónimas para atraer capital.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobar ambas leyes",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Solo la de municipios, bajo control del intendente",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgaron la Ley de Municipalidades y la de Sociedades Anónimas en 1854.",
+     "fuente": "memoria_chilena_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1855_codigo_civil",
+     "fecha": "1855",
+     "titulo": "El Código Civil de Bello",
+     "descripcion": "Tras quince años de trabajo, Andrés Bello entrega un Código Civil que reemplaza el derecho colonial.",
+     "categoria": "estado",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobarlo íntegro",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Abrir un largo debate artículo por artículo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Código se aprobó en 1855 y rigió desde 1857; lo adoptaron Ecuador y Colombia.",
+     "fuente": "bcn_bello",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1856_sacristan",
+     "fecha": "1856",
+     "titulo": "La cuestión del sacristán",
+     "descripcion": "Un conflicto por la expulsión de un empleado de la Catedral enfrenta al arzobispo Valdivieso con canónigos que recurren a la Corte Suprema. El arzobispo pide a Montt desconocer el fallo.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Respetar el fallo y el patronato",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Ceder ante el arzobispo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montt sostuvo que no podía pasar sobre un fallo judicial; el conflicto partió al bando pelucón y dio origen a conservadores y nacionales.",
+     "fuente": "memoria_chilena_sacristan",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1857_partido_nacional",
+     "fecha": "1857",
+     "titulo": "Quiebre pelucón y Partido Nacional",
+     "descripcion": "Los conservadores ultramontanos rompen con el gobierno. Montt y Varas deben decidir si forman un partido propio.",
+     "categoria": "comite",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Fundar el Partido Nacional",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Reconciliarse con el clero",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En 1857 se fundaron el Partido Conservador y el Partido Nacional montt-varista, que apoyó al gobierno.",
+     "fuente": "memoria_chilena_partido_conservador",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1858_elecciones",
+     "fecha": "1858-03-28",
+     "titulo": "Elecciones de 1858 y crisis económica",
+     "descripcion": "En plena crisis económica, la fusión y los liberales rojos atacan al gobierno; el periódico La Asamblea Constituyente pide una nueva Constitución.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Intervenir y cerrar La Asamblea Constituyente",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Tolerar la prensa opositora",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montt intervino en las elecciones y clausuró el periódico; aun así entraron 14 diputados liberales radicales de 72.",
+     "fuente": "bcn_elecciones_1858",
+     "cifras_ilustrativas": false
+    },
+    {
+     "id": "ev_1859_revolucion",
+     "fecha": "1859-03-14",
+     "titulo": "Revolución de 1859",
+     "descripcion": "Pedro León Gallo se alza en Copiapó, vence en Los Loros y marcha al sur. La fusión teme su anticlericalismo.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Aplastarla con apoyo de la fusión",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Negociar una reforma constitucional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Gallo fue derrotado en Cerro Grande (29 de abril de 1859) y partió al exilio; de su movimiento nació el Partido Radical.",
+     "fuente": "bcn_gallo",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1860_ley_bancos",
+     "fecha": "1860",
+     "titulo": "Ley de Bancos",
+     "descripcion": "La banca privada pide un marco legal para emitir billetes y prestar con más libertad.",
+     "categoria": "hacienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Libertad de emisión bancaria",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Emisión controlada por el Estado",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se promulgó la Ley de Bancos de 1860.",
+     "fuente": "memoria_chilena_montt",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1861_sucesion",
+     "fecha": "1861",
+     "titulo": "¿Varas o un candidato de consenso?",
+     "descripcion": "Los nacionales proclaman a Antonio Varas, pero el país está cansado del decenio y la fusión crece.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Imponer a Varas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Aceptar a José Joaquín Pérez",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La candidatura de Varas fracasó y Montt aceptó a Pérez como candidato de consenso.",
+     "fuente": "bcn_varas",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Manuel Montt Torres",
+     "real": true,
+     "estilo": "Civil, jurista y autoritario: modernizador en leyes, bancos y obras, pero implacable con la oposición (facultades extraordinarias, intervención electoral, clausura de prensa). No cede ante el clero ni ante los revolucionarios."
+    },
+    "contrincante": {
+     "nombre": "José María de la Cruz Prieto",
+     "nota": "Rival de Montt en la elección de julio de 1851; se alzó en Concepción y fue vencido en Loncomilla. Alternativa: Pedro León Gallo para el escenario de 1859."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "cobre",
+     "plata",
+     "trigo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1851": -6.71,
+     "1852": 12.0,
+     "1853": 10.65,
+     "1854": 10.41,
+     "1855": 6.55,
+     "1856": 1.67,
+     "1857": 1.69,
+     "1858": -7.53,
+     "1859": -2.6,
+     "1860": 5.64,
+     "1861": -5.9
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": "baja (1851-1859); media (1860-1861)",
+    "hechos": [
+     "1852: Urmeneta descubre Tamaya y funda fundiciones en Guayacán y Tongoy.",
+     "Auge exportador: ferrocarriles, telégrafo y vapores; leyes de Sociedades Anónimas (1854) y de Bancos (1860).",
+     "1857-1858: crisis económica con graves efectos políticos."
+    ]
+   },
+   "fuentes": [
+    "memoria_chilena_montt",
+    "bcn_varas",
+    "bcn_de_la_cruz",
+    "bcn_gallo",
+    "bcn_urmeneta",
+    "bcn_bello",
+    "memoria_chilena_revolucion_1851",
+    "memoria_chilena_revolucion_1859",
+    "memoria_chilena_sacristan",
+    "memoria_chilena_partido_conservador",
+    "memoria_chilena_fusion",
+    "bcn_elecciones_1852",
+    "bcn_elecciones_1858",
+    "memoria_chilena_mineria_cobre_plata"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_periodo_1833_1891",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1833-1891",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_partido_conservador",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El Partido Conservador (1823-1921)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-604.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_prieto",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "José Joaquín Prieto Vial (1786-1854)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-661.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_bulnes",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Manuel Bulnes Prieto (1799-1866)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3587.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_montt",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Manuel Montt Torres (1809-1880)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3591.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_portales",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Diego Portales Palazuelos (1793-1837)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3358.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_portales",
+   "institucion": "BCN, Reseñas biográficas",
+   "titulo": "Diego Portales Palazuelos",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Diego_Portales_Palazuelos",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_guerra_confederacion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La guerra contra la Confederación Perú-Boliviana (1837-1839)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-639.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_constitucion_1833",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La Constitución de 1833",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3506.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_revolucion_1851",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Revolución de 1851",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96177.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_revolucion_1859",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Revolución de 1859",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-95553.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_sacristan",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Cuestión del sacristán",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-95554.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_fusion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Fusión Liberal-Conservadora",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96625.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "memoria_chilena_mineria_cobre_plata",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Minería del cobre y la plata (1820-1880)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-727.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_rengifo",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Rengifo Cárdenas",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Rengifo_C%C3%A1rdenas",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_varas",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Antonio Varas de la Barra",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Antonio_Varas_de_la_Barra",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_perez",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Joaquín Pérez Mascayano",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Joaqu%C3%ADn_P%C3%A9rez_Mascayano",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_tocornal",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Manuel Antonio Tocornal Grez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Antonio_Tocornal_Grez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bello",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Andrés Bello",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Andr%C3%A9s_Bello",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_lastarria",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Victorino Lastarria Santander",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Victorino_Lastarria_Santander",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_pinto_diaz",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Francisco Antonio Pinto Díaz",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Francisco_Antonio_Pinto_D%C3%ADaz",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_de_la_cruz",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José María De la Cruz Prieto",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jose_Mar%C3%ADa_De_la_Cruz_Prieto",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_gallo",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "Pedro León Gallo Goyenechea",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Pedro_Le%C3%B3n_Gallo_Goyenechea",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_urmeneta",
+   "institucion": "BCN, Reseñas parlamentarias",
+   "titulo": "José Tomás Urmeneta García-Abello",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Tom%C3%A1s_Urmeneta_Garc%C3%ADa-Abello",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1837",
+   "institucion": "BCN, Procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 1837",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62597&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1846",
+   "institucion": "BCN, Procesos eleccionarios (cita a Urzúa Valenzuela 1992)",
+   "titulo": "Elecciones parlamentarias de 1846",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62714&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1852",
+   "institucion": "BCN, Procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 1852",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62716&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elecciones_1858",
+   "institucion": "BCN, Procesos eleccionarios (cita a Heise 1982)",
+   "titulo": "Elecciones parlamentarias de 1858",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62718&periodo=1833-1891",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  }
+ ]
+}

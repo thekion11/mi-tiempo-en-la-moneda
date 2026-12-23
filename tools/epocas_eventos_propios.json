@@ -1,0 +1,2173 @@
+{
+ "nota": "Eventos genéricos escritos para las épocas antiguas (docs/EPOCAS.md › «Cartas y eventos de la época»): situaciones que se repiten en un período (terremotos, epidemias, huelgas, crisis), no hechos fechados. Cada entrada lleva «desde» y «hasta»: Epoca.a_escenario los suma a «eventos» de los gobiernos cuyo período toca el rango, con id «esc_g_…», programados a lo largo del mandato (EpocaPropias). Los conflictos con pueblos originarios y la violencia del Estado van como avisos de memoria (sin opciones ni puntos). tools/epocas_propias.py los revisa.",
+ "eventos": [
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_terremoto",
+    "titulo": "Terremoto en el reino",
+    "descripcion": "Un sismo derriba templos y casas de adobe. La gente duerme en las plazas y pide auxilio al gobernador.",
+    "familia": "naturaleza",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+    "opciones": [
+     {
+      "texto": "Reconstruir con fondos de la caja real",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "cohesion",
+        "delta": 3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Pedir socorro al virrey y al Rey",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_viruela",
+    "titulo": "Epidemia de viruela",
+    "descripcion": "La viruela se extiende por la ciudad y los pueblos de indios. Los hospitales no dan abasto.",
+    "familia": "salud",
+    "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)",
+    "opciones": [
+     {
+      "texto": "Aislar a los enfermos en un lazareto",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Ordenar rogativas y procesiones",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1570,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_corsarios",
+    "titulo": "Corsarios frente a la costa",
+    "descripcion": "Velas enemigas aparecen frente a Valparaíso. Ya ha pasado antes: los corsarios saquean puertos y barcos.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)",
+    "opciones": [
+     {
+      "texto": "Fortificar el puerto y armar milicias",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Llevar los bienes tierra adentro",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_crecida",
+    "titulo": "Crecida del Mapocho",
+    "descripcion": "Tras días de lluvia el río se desborda y entra en las calles bajas de Santiago.",
+    "familia": "naturaleza",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados",
+    "opciones": [
+     {
+      "texto": "Reparar las defensas con trabajo de los vecinos",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Esperar a que pase el invierno",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1600,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_situado",
+    "titulo": "El situado no llega",
+    "descripcion": "El barco con la plata de Lima para pagar al ejército se retrasa. La tropa de la frontera reclama sus pagas.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Real situado",
+    "opciones": [
+     {
+      "texto": "Pedir préstamos a los comerciantes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Atrasar las pagas de la tropa",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1680,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_comercio_ilicito",
+    "titulo": "Navíos extranjeros ofrecen mercaderías",
+    "descripcion": "Barcos de otras naciones fondean en caletas apartadas y venden telas y herramientas más baratas que las de Lima.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Comercio en las relaciones fronterizas",
+    "opciones": [
+     {
+      "texto": "Tolerar el comercio",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Perseguir el contrabando",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1600,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_cautivos",
+    "titulo": "Cautivos en la frontera",
+    "descripcion": "Hay cautivos de ambos lados del Biobío. Sus familias piden que el gobierno haga algo.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Frontera araucana",
+    "opciones": [
+     {
+      "texto": "Negociar un canje en un parlamento",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Pagar rescates con fondos de la caja",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_mala_cosecha",
+    "titulo": "Mala cosecha de trigo",
+    "descripcion": "Las heladas arruinan la cosecha. El pan sube de precio y el cabildo pide medidas.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Comercio en las relaciones fronterizas",
+    "opciones": [
+     {
+      "texto": "Fijar el precio del pan y prohibir embarques",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Dejar que el precio suba",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1609,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_pleito",
+    "titulo": "Pleito entre el Cabildo y la Audiencia",
+    "descripcion": "Regidores y oidores se disputan quién manda en el abasto y la policía de la ciudad. Ambos esperan tu apoyo.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Real Audiencia",
+    "opciones": [
+     {
+      "texto": "Apoyar al Cabildo",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Apoyar a la Audiencia",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_residencia",
+    "titulo": "Se anuncia un juicio de residencia",
+    "descripcion": "Al término del mandato un juez revisará tus actos y escuchará a quien quiera acusarte.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)",
+    "opciones": [
+     {
+      "texto": "Rendir cuentas con todos los papeles",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Buscar protectores en Lima y Madrid",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1700,
+   "hasta": 1810,
+   "evento": {
+    "id": "col_bandidaje",
+    "titulo": "Bandidos en los caminos",
+    "descripcion": "Asaltos en las cuestas y en los vados del valle central. Los arrieros no quieren viajar.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados",
+    "opciones": [
+     {
+      "texto": "Organizar rondas de milicianos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Ofrecer perdón a quien se entregue",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_contribucion",
+    "titulo": "Contribución extraordinaria para la guerra",
+    "descripcion": "No hay con qué pagar a la tropa ni armar la escuadra. Hacienda propone una contribución extraordinaria.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+    "opciones": [
+     {
+      "texto": "Cobrarla a los vecinos acomodados",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 4
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Emitir vales del Estado",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_reclutamiento",
+    "titulo": "Faltan soldados",
+    "descripcion": "Los batallones están incompletos y llegan noticias de una nueva expedición enemiga.",
+    "familia": "seguridad",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+    "opciones": [
+     {
+      "texto": "Decretar una leva forzosa",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Pagar un enganche a los voluntarios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1812,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_prensa",
+    "titulo": "Un periódico ataca al gobierno",
+    "descripcion": "Una hoja impresa acusa al gobierno de tiranía y circula de mano en mano.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Aurora de Chile (1812-1813)",
+    "opciones": [
+     {
+      "texto": "Tolerar la crítica",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Cerrar la imprenta",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_provincias",
+    "titulo": "Las provincias reclaman su lugar",
+    "descripcion": "Concepción y Coquimbo acusan a Santiago de decidirlo todo y amenazan con desconocer al gobierno.",
+    "familia": "politica",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+    "opciones": [
+     {
+      "texto": "Darles más representación",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Mantener el peso de Santiago",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1823,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_cuota_londres",
+    "titulo": "Vence una cuota del empréstito",
+    "descripcion": "Los acreedores de Londres esperan el pago y la caja apenas alcanza para los sueldos.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+    "opciones": [
+     {
+      "texto": "Pagar con la renta de aduanas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Suspender el pago",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1817,
+   "hasta": 1826,
+   "evento": {
+    "id": "ind_corsarios",
+    "titulo": "Corsarios realistas en el Pacífico",
+    "descripcion": "Buques con patente del virrey capturan barcos mercantes chilenos.",
+    "familia": "seguridad",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+    "opciones": [
+     {
+      "texto": "Mandar a la escuadra a perseguirlos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Que los mercantes viajen en convoy",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1814,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_motin",
+    "titulo": "Motín por sueldos impagos",
+    "descripcion": "Un batallón se niega a obedecer hasta recibir sus pagas atrasadas.",
+    "familia": "seguridad",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1823-1833",
+    "opciones": [
+     {
+      "texto": "Pagar con un préstamo de emergencia",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Castigar a los cabecillas",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1831,
+   "evento": {
+    "id": "ind_requisas",
+    "titulo": "Requisar caballos y ganado",
+    "descripcion": "El ejército necesita caballos, mulas y reses para la campaña. Los hacendados esconden lo que pueden.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823",
+    "opciones": [
+     {
+      "texto": "Requisar con recibo para pagar después",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Comprar a precio de mercado",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1932,
+   "evento": {
+    "id": "temporal",
+    "titulo": "Temporal en el valle central",
+    "descripcion": "Una semana de lluvias corta caminos y puentes y deja familias sin techo.",
+    "familia": "naturaleza",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+    "opciones": [
+     {
+      "texto": "Socorrer a los damnificados con fondos públicos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Encargar la ayuda a los vecinos y la Iglesia",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1972,
+   "evento": {
+    "id": "terremoto",
+    "titulo": "Terremoto",
+    "descripcion": "Un sismo destruye casas, templos y edificios públicos en varias ciudades. Hay muertos y miles de damnificados.",
+    "familia": "naturaleza",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Los terremotos en Chile (1570-2010)",
+    "opciones": [
+     {
+      "texto": "Plan de reconstrucción con fondos fiscales",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "cohesion",
+        "delta": 3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Ayuda de emergencia y que cada uno reconstruya",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1831,
+   "hasta": 1891,
+   "evento": {
+    "id": "rep_elecciones",
+    "titulo": "Los intendentes piden instrucciones",
+    "descripcion": "Se acercan las elecciones y los intendentes preguntan qué candidatos debe apoyar el gobierno.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Intervenir: la lista oficial debe ganar",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Prescindencia: que gane quien tenga votos",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1831,
+   "hasta": 1924,
+   "evento": {
+    "id": "rep_cobre",
+    "titulo": "Cae el precio de los metales en Londres",
+    "descripcion": "El cobre y la plata valen menos; los mineros despiden gente y las rentas de aduana bajan.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Recortar el gasto público",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Pedir un préstamo para mantener las obras",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1850,
+   "hasta": 1924,
+   "evento": {
+    "id": "rep_colera",
+    "titulo": "Brote de cólera",
+    "descripcion": "Los primeros casos aparecen en un puerto y se extienden por los barrios sin agua potable.",
+    "familia": "salud",
+    "fuente": "Pedro Ferrer, Historia general de la medicina en Chile (1904)",
+    "opciones": [
+     {
+      "texto": "Cordones sanitarios y lazaretos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "No cerrar puertos para no frenar el comercio",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1870,
+   "hasta": 1932,
+   "evento": {
+    "id": "rep_huelga_puerto",
+    "titulo": "Huelga de lancheros y estibadores",
+    "descripcion": "Los trabajadores del puerto paran por salarios pagados en fichas y jornadas eternas. La carga se acumula.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Mediar y pedir un aumento a las empresas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Mandar a la policía a reabrir el puerto",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1831,
+   "hasta": 1891,
+   "evento": {
+    "id": "rep_patronato",
+    "titulo": "Choque con la Iglesia por el patronato",
+    "descripcion": "El arzobispo rechaza un nombramiento del gobierno y los conservadores lo respaldan.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Leyes laicas",
+    "opciones": [
+     {
+      "texto": "Defender el patronato del Estado",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Ceder y buscar un acuerdo",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1861,
+   "hasta": 1883,
+   "evento": {
+    "id": "rep_araucania",
+    "titulo": "La ocupación de la Araucanía",
+    "descripcion": "El Ejército avanza la frontera y levanta fuertes y pueblos en el territorio mapuche. Las comunidades pierden la mayor parte de sus tierras y son radicadas en reducciones; el despojo y la violencia marcan su memoria hasta hoy.",
+    "familia": "memoria",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Ocupación militar y colonización de la Araucanía (1851-1883)",
+    "memoria": true,
+    "efectos_base": []
+   }
+  },
+  {
+   "desde": 1879,
+   "hasta": 1884,
+   "evento": {
+    "id": "rep_guerra_finanzas",
+    "titulo": "Cómo pagar la guerra",
+    "descripcion": "La guerra en el norte exige barcos, fusiles y miles de soldados. Hacienda presenta dos caminos.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Emitir billetes de curso forzoso",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Crear impuestos de guerra",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1831,
+   "hasta": 1972,
+   "evento": {
+    "id": "sequia",
+    "titulo": "Sequía en el norte y el valle central",
+    "descripcion": "Dos inviernos sin lluvia secan los esteros. Se pierden siembras y animales.",
+    "familia": "naturaleza",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Obras de riego y pozos con fondos públicos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Rebajar impuestos a los agricultores",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1860,
+   "hasta": 1932,
+   "evento": {
+    "id": "rep_banco",
+    "titulo": "Corrida contra un banco",
+    "descripcion": "Los depositantes hacen fila para retirar su dinero. Si el banco cae, otros pueden seguirlo.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Declarar la inconvertibilidad de los billetes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Dejarlo caer",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1861,
+   "hasta": 1924,
+   "evento": {
+    "id": "rep_leyes_periodicas",
+    "titulo": "El Congreso amenaza las leyes periódicas",
+    "descripcion": "La mayoría del Congreso anuncia que no aprobará el presupuesto ni las contribuciones si no cambias el gabinete.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Negociar un gabinete con la mayoría",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Desafiar al Congreso",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1831,
+   "hasta": 1932,
+   "evento": {
+    "id": "rep_incendio",
+    "titulo": "Incendio en el centro de la ciudad",
+    "descripcion": "El fuego consume una manzana entera antes de que los vecinos logren apagarlo con baldes.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico",
+    "opciones": [
+     {
+      "texto": "Apoyar a los cuerpos de bomberos voluntarios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Exigir construcciones de material sólido",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1932,
+   "evento": {
+    "id": "par_huelga",
+    "titulo": "Huelga en las salitreras",
+    "descripcion": "Los trabajadores de varias oficinas paran: exigen pago en moneda y no en fichas, y precios justos en las pulperías.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Mediar con el intendente y las compañías",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Declarar estado de sitio en la provincia",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1932,
+   "evento": {
+    "id": "par_carestia",
+    "titulo": "Sube el precio de la carne",
+    "descripcion": "El impuesto al ganado argentino encarece la carne. Las organizaciones obreras convocan a un mitin.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Suprimir el impuesto al ganado",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Mantenerlo para proteger a los criadores",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1924,
+   "evento": {
+    "id": "par_censura",
+    "titulo": "El Senado censura al gabinete",
+    "descripcion": "Un voto de censura deja sin ministros al gobierno en plena discusión del presupuesto.",
+    "familia": "politica",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+    "opciones": [
+     {
+      "texto": "Formar un gabinete de la nueva mayoría",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Nombrar un gabinete de administración",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1932,
+   "evento": {
+    "id": "par_salitre",
+    "titulo": "Cae la demanda de salitre",
+    "descripcion": "Los compradores europeos reducen sus pedidos y las oficinas apagan las calderas.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Emitir papel moneda",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Recortar las obras públicas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1924,
+   "evento": {
+    "id": "par_cohecho",
+    "titulo": "Denuncias de compra de votos",
+    "descripcion": "Los diarios publican cuánto se pagó por cada voto en la última elección.",
+    "familia": "politica",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+    "opciones": [
+     {
+      "texto": "Patrocinar una ley contra el cohecho",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "No intervenir",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1932,
+   "evento": {
+    "id": "par_viruela",
+    "titulo": "Viruela en los conventillos",
+    "descripcion": "La epidemia avanza por los barrios obreros donde varias familias comparten un mismo patio.",
+    "familia": "salud",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Vacunación casa por casa",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       }
+      ]
+     },
+     {
+      "texto": "Desinfectar y clausurar los conventillos peores",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1900,
+   "hasta": 1932,
+   "evento": {
+    "id": "par_mancomunales",
+    "titulo": "Las mancomunales piden reconocimiento",
+    "descripcion": "Las sociedades obreras del norte quieren que el gobierno las reconozca como interlocutoras.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Recibir a sus dirigentes",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Ignorarlas",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1900,
+   "hasta": 1958,
+   "evento": {
+    "id": "par_tranvias",
+    "titulo": "Alza de la tarifa de los tranvías",
+    "descripcion": "La compañía de tranvías eléctricos anuncia un alza. Los pasajeros amenazan con boicotear el servicio.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+    "opciones": [
+     {
+      "texto": "Congelar la tarifa",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Autorizar el alza",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1929,
+   "hasta": 1935,
+   "evento": {
+    "id": "cri_cesantes",
+    "titulo": "Llegan los cesantes del salitre",
+    "descripcion": "Trenes repletos de familias del norte llegan a Santiago sin trabajo ni techo.",
+    "familia": "social",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Albergues y ollas comunes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Pagarles el regreso al norte",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1924,
+   "hasta": 1932,
+   "evento": {
+    "id": "cri_arriendos",
+    "titulo": "Huelga de arrendatarios",
+    "descripcion": "Inquilinos de conventillos dejan de pagar el arriendo y exigen rebajas y reparaciones.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La cuestión social en Chile (1880-1920)",
+    "opciones": [
+     {
+      "texto": "Rebajar por decreto los arriendos insalubres",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Respaldar a los propietarios",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1940,
+   "hasta": 1972,
+   "evento": {
+    "id": "pre_inflacion",
+    "titulo": "La inflación se come los sueldos",
+    "descripcion": "Los precios suben mes a mes y los gremios exigen un reajuste general.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Reajuste general de sueldos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Congelar precios y sueldos",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1932,
+   "hasta": 1972,
+   "evento": {
+    "id": "pre_huelga_cobre",
+    "titulo": "Huelga en una mina de cobre",
+    "descripcion": "Los mineros de una gran mina paran por salarios y seguridad. La producción se detiene.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)",
+    "opciones": [
+     {
+      "texto": "Mediar entre la empresa y el sindicato",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Decretar la reanudación de faenas",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1945,
+   "hasta": 1972,
+   "evento": {
+    "id": "pre_toma",
+    "titulo": "Una toma de terreno en la periferia",
+    "descripcion": "Cientos de familias sin casa ocupan un sitio eriazo al amanecer y levantan sus banderas.",
+    "familia": "vivienda",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Urbanizar y entregar sitios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Ordenar el desalojo",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1932,
+   "hasta": 1972,
+   "evento": {
+    "id": "pre_precio_cobre",
+    "titulo": "Sube el precio del cobre",
+    "descripcion": "El cobre se vende caro en los mercados internacionales y llegan más ingresos al fisco.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La nacionalización de la gran minería del cobre (1964-1971)",
+    "opciones": [
+     {
+      "texto": "Ahorrar el ingreso extra",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Gastarlo en obras y programas sociales",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1950,
+   "hasta": 1972,
+   "evento": {
+    "id": "pre_micros",
+    "titulo": "Paro de los dueños de micros",
+    "descripcion": "Los empresarios del transporte paran exigiendo una tarifa más alta. La ciudad se queda sin locomoción.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Subir el pasaje",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Subsidiar a los empresarios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1965,
+   "hasta": 1972,
+   "evento": {
+    "id": "ale_toma_fundo",
+    "titulo": "Campesinos se toman un fundo",
+    "descripcion": "Inquilinos y afuerinos ocupan un fundo y exigen su expropiación inmediata.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reforma Agraria (1962-1973)",
+    "opciones": [
+     {
+      "texto": "Acelerar la expropiación por la vía legal",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Ordenar el desalojo",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1967,
+   "hasta": 1972,
+   "evento": {
+    "id": "ale_reforma_universitaria",
+    "titulo": "Estudiantes toman la universidad",
+    "descripcion": "Los estudiantes ocupan la casa central y exigen cogobierno y una universidad abierta al país.",
+    "familia": "social",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Apoyar la reforma universitaria",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Exigir que se respete a las autoridades",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1971,
+   "hasta": 1972,
+   "evento": {
+    "id": "up_desabastecimiento",
+    "titulo": "Faltan productos en los almacenes",
+    "descripcion": "Colas largas por aceite, azúcar y cigarrillos, mientras crece el mercado negro.",
+    "familia": "economia",
+    "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973",
+    "opciones": [
+     {
+      "texto": "Repartir a través de las juntas vecinales",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Liberar los precios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

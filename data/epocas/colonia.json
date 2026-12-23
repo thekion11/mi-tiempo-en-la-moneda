@@ -1,0 +1,4743 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "colonia",
+ "titulo": "Reino de Chile (Colonia)",
+ "periodo": {
+  "desde": "1541-02-12",
+  "hasta": "1810-09-18"
+ },
+ "resumen": "Desde la fundación de Santiago hasta la Primera Junta, Chile fue una gobernación del imperio español dependiente del virreinato del Perú. El gobernador mandaba con amplios poderes, pero debía negociar con el Cabildo, la Real Audiencia, la Iglesia y los hacendados, y convivir con un pueblo mapuche que mantuvo su autonomía al sur del Biobío. Se seleccionaron diez gobiernos representativos de cada etapa.",
+ "regimen": {
+  "tipo": "colonia",
+  "constitucion": null,
+  "legislativo": "No había legislativo electo: Cabildos (vecinos) y Real Audiencia como contrapesos.",
+  "escanos_total_senado": null,
+  "escanos_total_camara": null
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "oro (siglo XVI)",
+   "sebo, cueros y charqui (siglo XVII)",
+   "trigo a Lima (desde fines del XVII)",
+   "cobre (siglo XVIII)"
+  ],
+  "moneda": "peso de plata (real de a ocho)",
+  "inflacion": null,
+  "crisis": [
+   "Alzamiento general mapuche de 1598",
+   "Terremoto de Santiago de 1647",
+   "Contrabando y monopolio limeño",
+   "Separación de Cuyo (1776)"
+  ]
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_valdivia_1541",
+   "desde": "1541-06-11",
+   "hasta": "1553-12-25",
+   "como_llego": "proclamacion_cabildo",
+   "gobernante": {
+    "nombre": "Pedro de Valdivia",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "conquistadores_1541"
+   },
+   "bandos": [
+    {
+     "id": "conquistadores_1541",
+     "nombre": "Hueste conquistadora y primeros encomenderos",
+     "sigla": "HUE",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.2
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 45,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Francisco de Aguirre"
+    },
+    {
+     "id": "cabildo_1541",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "disidentes_1541",
+     "nombre": "Disidentes y conspiradores (Sancho de la Hoz)",
+     "sigla": "DIS",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Pedro Sancho de la Hoz"
+    },
+    {
+     "id": "pueblos_valle_1541",
+     "nombre": "Pueblos originarios del valle central",
+     "sigla": "PVC",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Michimalonco"
+    },
+    {
+     "id": "mapuche_1541",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": "Lautaro"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Inés de Suárez",
+     "rol": "Compañera de Valdivia, figura en la defensa de Santiago (1541)"
+    },
+    {
+     "nombre": "Francisco de Aguirre",
+     "rol": "Capitán y regidor del primer Cabildo"
+    },
+    {
+     "nombre": "Jerónimo de Alderete",
+     "rol": "Capitán de la expedición"
+    },
+    {
+     "nombre": "Pedro Sancho de la Hoz",
+     "rol": "Rival con provisión real para el sur; conspiró contra Valdivia"
+    },
+    {
+     "nombre": "Michimalonco",
+     "rol": "Lonko que dirigió el ataque a Santiago (11-09-1541)"
+    },
+    {
+     "nombre": "Lautaro",
+     "rol": "Toqui mapuche, vencedor en Tucapel"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1541_cabildo_gobernador",
+     "fecha": "1541-06-11",
+     "titulo": "El Cabildo ofrece el título de gobernador",
+     "descripcion": "Los vecinos de Santiago presionan para que Valdivia deje de actuar como teniente de Pizarro y asuma como gobernador elegido por el Cabildo.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Aceptar el título del Cabildo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Esperar un nombramiento del rey",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Valdivia aceptó el título que le ofrecía el Cabildo.",
+     "fuente": "wiki_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1541_ataque_santiago",
+     "fecha": "1541-09-11",
+     "titulo": "Ataque de Michimalonco a Santiago",
+     "descripcion": "Una ofensiva coordinada de los pueblos del valle destruye buena parte de la ciudad recién fundada mientras Valdivia está ausente.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Reconstruir y fortificar la ciudad",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Buscar acuerdos con los lonkos del valle",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Los españoles resistieron el asedio y reconstruyeron Santiago.",
+     "fuente": "wiki_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1541_marga_marga",
+     "fecha": "1541",
+     "precision_fecha": "año o mes",
+     "titulo": "Lavaderos de oro de Marga Marga",
+     "descripcion": "Los lavaderos y el astillero sostienen la economía de la colonia con trabajo indígena forzado, y crece el descontento.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Intensificar la extracción",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Reducir la carga de trabajo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Un alzamiento destruyó lavaderos y astillero; Valdivia ejecutó a supuestos conspiradores.",
+     "fuente": "wiki_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1544_la_serena",
+     "fecha": "1544",
+     "precision_fecha": "año o mes",
+     "titulo": "Fundar La Serena",
+     "descripcion": "Una ciudad en el norte aseguraría el camino terrestre y marítimo con Perú.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar la ciudad",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Concentrar fuerzas en el valle central",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Juan Bohón fundó La Serena en 1544.",
+     "fuente": "mc_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1547_viaje_peru",
+     "fecha": "1547",
+     "precision_fecha": "año o mes",
+     "titulo": "Apoyar a La Gasca contra Gonzalo Pizarro",
+     "descripcion": "Valdivia puede dejar Chile para sumarse al ejército real en Perú y ganar el favor de la Corona.",
+     "categoria": "politica",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Viajar al Perú",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Quedarse a gobernar Chile",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Viajó, apoyó a La Gasca y volvió con el título confirmado.",
+     "fuente": "mc_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1548_juicio_lima",
+     "fecha": "1548-09",
+     "precision_fecha": "año o mes",
+     "titulo": "Juicio en Lima",
+     "descripcion": "Acusaciones de sus enemigos obligan a Valdivia a responder ante La Gasca, que condiciona su absolución.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Aceptar las condiciones y romper con Inés de Suárez",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Desafiar al tribunal",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue absuelto y confirmado gobernador; debió terminar su relación con Inés de Suárez.",
+     "fuente": "mc_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1550_campana_sur",
+     "fecha": "1550",
+     "precision_fecha": "año o mes",
+     "titulo": "Campaña al sur del Biobío",
+     "descripcion": "Valdivia decide avanzar sobre territorio mapuche fundando fuertes y ciudades.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Fundar ciudades y fuertes al sur",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "texto": "Consolidar lo ganado al norte del Biobío",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Concepción, La Imperial, Valdivia y fuertes como Arauco, Tucapel y Purén (1550-1552).",
+     "fuente": "mc_valdivia",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1553_tucapel",
+     "fecha": "1553-12-25",
+     "titulo": "Tucapel",
+     "descripcion": "Fuerzas mapuche dirigidas por Lautaro atacan el fuerte de Tucapel y Valdivia acude con una columna pequeña.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Acudir de inmediato con la escolta",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Esperar refuerzos",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Valdivia fue capturado y muerto tras la batalla.",
+     "fuente": "mc_valdivia",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Pedro de Valdivia",
+     "real": true,
+     "estilo": "Conquistador expansivo y audaz: funda ciudades rápido, reparte encomiendas para ganar lealtades y subestima la resistencia mapuche."
+    },
+    "contrincante": {
+     "nombre": "Lautaro",
+     "nota": "Toqui mapuche que conocía la táctica española; derrotó a Valdivia en Tucapel. Jugable para defender el territorio mapuche y cambiar la historia de la conquista."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "oro de lavaderos"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Lavaderos de oro con trabajo indígena forzado (Marga Marga, 1541).",
+     "Reparto de encomiendas y mercedes de tierra a los conquistadores.",
+     "Dependencia total de abastecimiento desde Perú."
+    ]
+   },
+   "fuentes": [
+    "mc_valdivia",
+    "wiki_valdivia",
+    "wiki_lautaro",
+    "mc_gobernadores"
+   ]
+  },
+  {
+   "id": "gob_hurtado_1557",
+   "desde": "1557-04-23",
+   "hasta": "1561-02",
+   "como_llego": "nombramiento_virreinal",
+   "gobernante": {
+    "nombre": "García Hurtado de Mendoza",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "hueste_1557"
+   },
+   "bandos": [
+    {
+     "id": "hueste_1557",
+     "nombre": "Hueste virreinal llegada del Perú",
+     "sigla": "HVP",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Alonso de Reinoso"
+    },
+    {
+     "id": "vecinos_1557",
+     "nombre": "Antiguos conquistadores y encomenderos (bandos de Villagra y Aguirre)",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Francisco de Villagra"
+    },
+    {
+     "id": "iglesia_1557",
+     "nombre": "Iglesia y obispado",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 5,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1557",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": "Caupolicán"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Rodrigo de Quiroga",
+     "rol": "Capitán; quedó como gobernador interino al partir Hurtado"
+    },
+    {
+     "nombre": "Francisco de Villagra",
+     "rol": "Conquistador rival, arrestado y enviado a Perú en 1557"
+    },
+    {
+     "nombre": "Francisco de Aguirre",
+     "rol": "Conquistador rival, arrestado en La Serena en 1557"
+    },
+    {
+     "nombre": "Alonso de Reinoso",
+     "rol": "Capitán que ordenó la ejecución de Caupolicán"
+    },
+    {
+     "nombre": "Caupolicán",
+     "rol": "Toqui mapuche, ejecutado en 1558"
+    },
+    {
+     "nombre": "Galvarino",
+     "rol": "Guerrero mapuche mutilado tras Lagunillas y ejecutado tras Millarapue"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1557_arresto_rivales",
+     "fecha": "1557-04",
+     "precision_fecha": "año o mes",
+     "titulo": "Arrestar a Aguirre y Villagra",
+     "descripcion": "Al llegar a La Serena, el joven gobernador encuentra a dos viejos conquistadores que disputan el mando.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Arrestarlos y enviarlos al Perú",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Integrarlos a su consejo",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Los hizo apresar y embarcar.",
+     "fuente": "wiki_hurtado",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1557_lagunillas",
+     "fecha": "1557-11-07",
+     "titulo": "Lagunillas",
+     "descripcion": "Primer gran choque de la campaña al sur; el ejército se salva por el empuje de sus capitanes.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Seguir la ofensiva",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Fortificarse y negociar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Siguió la ofensiva hacia el sur.",
+     "fuente": "wiki_hurtado",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1557_galvarino",
+     "fecha": "1557-11-30",
+     "titulo": "Castigo de prisioneros",
+     "descripcion": "Tras Millarapue, el gobernador debe decidir qué hacer con los prisioneros mapuche.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Castigo ejemplar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Liberarlos como gesto de paz",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Unos 30 prisioneros, entre ellos Galvarino, fueron ahorcados.",
+     "fuente": "wiki_hurtado",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1558_canete_osorno",
+     "fecha": "1558",
+     "precision_fecha": "año o mes",
+     "titulo": "Fundar Cañete y Osorno",
+     "descripcion": "Nuevas ciudades consolidarían el dominio español en el sur.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar ambas ciudades",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Fundar solo una y reforzarla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Cañete y Osorno en 1558.",
+     "fuente": "mc_hurtado",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1558_caupolican",
+     "fecha": "1558-02",
+     "precision_fecha": "año o mes",
+     "titulo": "Captura de Caupolicán",
+     "descripcion": "Tras una delación, los españoles capturan al toqui en Antihuala.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Ejecución pública",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Retenerlo como rehén para negociar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Caupolicán fue condenado y ejecutado por orden de Alonso de Reinoso.",
+     "fuente": "wiki_caupolican",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1559_refundaciones",
+     "fecha": "1559",
+     "precision_fecha": "año o mes",
+     "titulo": "Refundar Concepción y Angol",
+     "descripcion": "Ciudades destruidas en la guerra pueden volver a poblarse.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Repoblarlas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Esperar a pacificar la zona",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Refundó Concepción y Angol en 1559.",
+     "fuente": "mc_hurtado",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1559_tasa_santillan",
+     "fecha": "1559",
+     "precision_fecha": "año o mes",
+     "titulo": "Tasa de Santillán",
+     "descripcion": "Se propone regular el trabajo indígena con una mita por turnos en vez del servicio sin límites.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aplicar la tasa",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla para no enojar a los encomenderos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La tasa fue publicada antes de su salida a Perú.",
+     "fuente": "wiki_hurtado",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "García Hurtado de Mendoza",
+     "real": true,
+     "estilo": "Joven, autoritario y respaldado por su padre virrey: aparta a los viejos caudillos, castiga con dureza y funda ciudades para mostrar resultados."
+    },
+    "contrincante": {
+     "nombre": "Caupolicán",
+     "nota": "Toqui mapuche que dirigió la resistencia en 1557-1558; jugable para cambiar el desenlace de la campaña."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "oro de lavaderos"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Tasa de Santillán: sistema de mita rotativa para el trabajo indígena.",
+     "Hurtado fue sometido a juicio de residencia por repartir encomiendas de forma arbitraria."
+    ]
+   },
+   "fuentes": [
+    "mc_hurtado",
+    "wiki_hurtado",
+    "wiki_caupolican",
+    "mc_gobernadores"
+   ]
+  },
+  {
+   "id": "gob_onez_loyola_1592",
+   "desde": "1592-09-23",
+   "hasta": "1598-12-23",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Martín García Óñez de Loyola",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "ejercito_1592"
+   },
+   "bandos": [
+    {
+     "id": "encomenderos_1592",
+     "nombre": "Encomenderos y hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ejercito_1592",
+     "nombre": "Ejército de la frontera",
+     "sigla": "EJF",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "jesuitas_1592",
+     "nombre": "Compañía de Jesús",
+     "sigla": "SJ",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Luis de Valdivia"
+    },
+    {
+     "id": "cabildo_1592",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1592",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": "Pelantaro"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Beatriz Clara Coya",
+     "rol": "Esposa del gobernador, de linaje inca"
+    },
+    {
+     "nombre": "Pelantaro",
+     "rol": "Lonko que dirigió el ataque de Curalaba"
+    },
+    {
+     "nombre": "Richard Hawkins",
+     "rol": "Corsario inglés que atacó Valparaíso"
+    },
+    {
+     "nombre": "Luis de Valdivia",
+     "rol": "Jesuita llegado en 1593; luego promotor de la guerra defensiva"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1593_pedir_refuerzos",
+     "fecha": "1593",
+     "precision_fecha": "año o mes",
+     "titulo": "Ejército sin recursos",
+     "descripcion": "El gobernador reúne apenas unos 110 hombres en Santiago y pide ayuda al virrey.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Exigir un impuesto extraordinario a los vecinos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Esperar refuerzos del Perú",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Esperó refuerzos que llegaron tarde y en número insuficiente.",
+     "fuente": "wiki_onez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1593_ordenes",
+     "fecha": "1593",
+     "precision_fecha": "año o mes",
+     "titulo": "Llegada de jesuitas y agustinos",
+     "descripcion": "Nuevas órdenes religiosas llegan con proyectos de colegios y misiones.",
+     "categoria": "educacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Darles tierras y apoyo para misiones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Limitar su influencia",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las órdenes se instalaron; los jesuitas abrieron un colegio en Santiago en 1594.",
+     "fuente": "mc_jesuitas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1594_hawkins",
+     "fecha": "1594",
+     "precision_fecha": "año o mes",
+     "titulo": "Corsario en Valparaíso",
+     "descripcion": "El inglés Richard Hawkins ataca Valparaíso y el virreinato desvía su atención a la defensa naval.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Fortificar el puerto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Priorizar la frontera sur",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El ataque retrasó los refuerzos que esperaba Chile.",
+     "fuente": "wiki_onez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1594_campanas_sur",
+     "fecha": "1594",
+     "precision_fecha": "año o mes",
+     "titulo": "Campañas al sur con poca tropa",
+     "descripcion": "El gobernador puede salir a campaña con una fuerza pequeña o quedarse defendiendo las ciudades.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Salir a campaña",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Defender las ciudades",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Hizo campañas al sur con fuerzas reducidas.",
+     "fuente": "wiki_onez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1598_escolta",
+     "fecha": "1598-12-21",
+     "titulo": "Viaje desde La Imperial",
+     "descripcion": "Debe recorrer la zona de guerra con unos 50 jinetes y 300 auxiliares.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Viajar con escolta pequeña para ganar tiempo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Esperar una columna mayor",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Salió con escolta pequeña.",
+     "fuente": "wiki_onez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1598_curalaba",
+     "fecha": "1598-12-23",
+     "titulo": "Curalaba",
+     "descripcion": "Al amanecer, fuerzas mapuche al mando de Pelantaro atacan el campamento del gobernador.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Resistir en el campamento",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Intentar replegarse a Angol",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Murieron casi todos los españoles, incluido el gobernador; siguió un alzamiento general.",
+     "fuente": "wiki_curalaba",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Martín García Óñez de Loyola",
+     "real": true,
+     "estilo": "Militar con prestigio en Perú pero con pocos recursos: confía en campañas pequeñas y subestima la coordinación mapuche."
+    },
+    "contrincante": {
+     "nombre": "Pelantaro",
+     "nota": "Lonko vencedor en Curalaba (fecha de muerte no verificada). Jugable para dirigir el alzamiento de 1598."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "oro",
+     "sebo y cueros (incipiente)"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Recursos escasos y refuerzos del Perú tardíos.",
+     "La caída de las ciudades del sur cortó gran parte de la mano de obra de las encomiendas y provocó crisis."
+    ]
+   },
+   "fuentes": [
+    "wiki_onez",
+    "wiki_curalaba",
+    "mc_jesuitas",
+    "mc_mundo_rural"
+   ]
+  },
+  {
+   "id": "gob_ribera_1601",
+   "desde": "1601-02-11",
+   "hasta": "1605",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Alonso de Ribera",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "ejercito_1601"
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1601",
+     "nombre": "Ejército de la frontera",
+     "sigla": "EJF",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Alonso de Ribera"
+    },
+    {
+     "id": "encomenderos_1601",
+     "nombre": "Encomenderos y hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "jesuitas_1601",
+     "nombre": "Compañía de Jesús",
+     "sigla": "SJ",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Luis de Valdivia"
+    },
+    {
+     "id": "cabildo_1601",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1601",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Alonso García Ramón",
+     "rol": "Sucesor en 1605, partidario de la guerra frontal"
+    },
+    {
+     "nombre": "Luis de Valdivia",
+     "rol": "Jesuita, promotor de la guerra defensiva"
+    },
+    {
+     "nombre": "Luis de Velasco",
+     "rol": "Virrey del Perú que debía enviar fondos para la guerra"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1601_linea_frontera",
+     "fecha": "1601",
+     "precision_fecha": "año o mes",
+     "titulo": "Línea fortificada en el Biobío",
+     "descripcion": "Ribera propone dejar de perseguir a los mapuche por todo el sur y avanzar con una línea de fuertes.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Construir la línea de fuertes",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener campañas de castigo",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Levantó una línea fortificada entre 1601 y 1603.",
+     "fuente": "mc_ribera",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1602_mensura",
+     "fecha": "1602",
+     "precision_fecha": "año o mes",
+     "titulo": "Mensura General de Tierras",
+     "descripcion": "Se miden y deslindan tierras del valle central y de los pueblos de indios.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Mensura que favorece a los hacendados",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Proteger las tierras de los pueblos de indios",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La mensura institucionalizó la gran propiedad y fijó deslindes a los pueblos de indios.",
+     "fuente": "mc_mundo_rural",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1603_real_situado",
+     "fecha": "1603",
+     "precision_fecha": "año o mes",
+     "titulo": "Real Situado",
+     "descripcion": "El virreinato ofrece un subsidio anual para pagar un ejército en la frontera.",
+     "categoria": "hacienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aceptar y depender de Lima",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 6
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Financiar con contribuciones locales",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó el Real Situado.",
+     "fuente": "mc_mundo_rural",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1603_ejercito_permanente",
+     "fecha": "1603",
+     "precision_fecha": "año o mes",
+     "titulo": "Ejército profesional",
+     "descripcion": "Ribera quiere un ejército pagado de unos 1.500 hombres en vez de milicias de vecinos.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear el ejército permanente",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Seguir con levas de vecinos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Impulsó un ejército permanente financiado por el situado.",
+     "fuente": "wiki_ribera",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1604_ciudades_sur",
+     "fecha": "1604",
+     "precision_fecha": "año o mes",
+     "titulo": "Ciudades del sur sitiadas",
+     "descripcion": "Tras el alzamiento, las ciudades del sur quedan aisladas.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Expedición de socorro",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Evacuarlas hacia el norte del Biobío",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El dominio español al sur del Biobío se perdió y la frontera quedó en ese río.",
+     "fuente": "mc_mundo_rural",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1605_remocion",
+     "fecha": "1605",
+     "precision_fecha": "año o mes",
+     "titulo": "Malos resultados y remoción",
+     "descripcion": "En la corte se critica la lentitud de la línea de fuertes.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Acelerar con una campaña ofensiva",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Defender el plan ante el rey",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El rey lo removió y lo envió a Tucumán; lo reemplazó García Ramón.",
+     "fuente": "mc_ribera",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Alonso de Ribera",
+     "real": true,
+     "estilo": "Veterano de Flandes, metódico: prefiere frontera fija, fuertes y soldados pagados a la guerra de saqueo."
+    },
+    "contrincante": {
+     "nombre": "Luis de Valdivia",
+     "nota": "Jesuita que propuso la guerra defensiva (evangelizar en vez de combatir); rival de política en el segundo gobierno de Ribera."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "sebo",
+     "cueros",
+     "charqui"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "1602: Mensura General de Tierras que consolida la gran propiedad del valle central.",
+     "1603: se aprueba el Real Situado, subsidio anual al ejército de la frontera.",
+     "La demanda de Potosí impulsa la exportación ganadera a Perú."
+    ]
+   },
+   "fuentes": [
+    "mc_ribera",
+    "wiki_ribera",
+    "mc_mundo_rural",
+    "wiki_luis_valdivia"
+   ]
+  },
+  {
+   "id": "gob_baides_1639",
+   "desde": "1639-04-26",
+   "hasta": "1646-05-08",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Francisco López de Zúñiga, marqués de Baides",
+    "cargo": "Gobernador, capitán general y presidente de la Real Audiencia",
+    "real": true,
+    "bando": "ejercito_1639"
+   },
+   "bandos": [
+    {
+     "id": "ejercito_1639",
+     "nombre": "Ejército de la frontera",
+     "sigla": "EJF",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "encomenderos_1639",
+     "nombre": "Encomenderos y hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "jesuitas_1639",
+     "nombre": "Compañía de Jesús",
+     "sigla": "SJ",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 12,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "audiencia_1639",
+     "nombre": "Real Audiencia",
+     "sigla": "AUD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 8,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1639",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Butapichún",
+     "rol": "Lonko rebelde que se sometió tras la campaña de 1640"
+    },
+    {
+     "nombre": "Lientur",
+     "rol": "Lonko rebelde que se sometió tras la campaña de 1640"
+    },
+    {
+     "nombre": "Hendrik Brouwer",
+     "rol": "Comandante de la escuadra holandesa que ocupó Valdivia en 1643"
+    },
+    {
+     "nombre": "Marqués de Mancera",
+     "rol": "Virrey del Perú que envió la flota a Valdivia"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1640_campana",
+     "fecha": "1640-01",
+     "precision_fecha": "año o mes",
+     "titulo": "Campaña contra Antegueno",
+     "descripcion": "Baides sale contra un grupo rebelde; los jesuitas ofrecen mediar para liberar cautivos españoles.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Campaña con mediación jesuita",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Maloca para capturar prisioneros",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Con ayuda jesuita se sometieron varios lonkos y se liberaron cautivos.",
+     "fuente": "wiki_baides",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1641_quilin",
+     "fecha": "1641",
+     "precision_fecha": "año o mes",
+     "titulo": "Parlamento de Quilín",
+     "descripcion": "Españoles y linajes mapuche entre el Biobío y el Cruces se reúnen para pactar la paz.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Reconocer el Biobío como frontera y la autonomía mapuche",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": -5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Exigir vasallaje sin concesiones",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se celebró el parlamento; la paz no duró por la inestabilidad de las alianzas entre linajes.",
+     "fuente": "ortiz_quilin",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1641_buenos_aires",
+     "fecha": "1641",
+     "precision_fecha": "año o mes",
+     "titulo": "Socorro a Buenos Aires",
+     "descripcion": "Hay temor a una invasión portuguesa desde Brasil y Buenos Aires pide ayuda.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Enviar 200 soldados",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Negarse para proteger la frontera",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Envió 200 soldados armados.",
+     "fuente": "wiki_baides",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1643_holandeses",
+     "fecha": "1643-05",
+     "precision_fecha": "año o mes",
+     "titulo": "Holandeses en Valdivia",
+     "descripcion": "Una escuadra holandesa de cinco naves entra a Chiloé y ocupa Valdivia buscando aliarse con los mapuche.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Pedir ayuda al virrey",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Atacar solo con fuerzas locales",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Pidió ayuda al virrey Mancera.",
+     "fuente": "wiki_baides",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1645_valdivia",
+     "fecha": "1645-02",
+     "precision_fecha": "año o mes",
+     "titulo": "Repoblar Valdivia",
+     "descripcion": "La flota del virrey llega cuando los holandeses ya se fueron; hay que decidir si ocupar el puerto.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fortificar Valdivia con 700 hombres",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Dejarla abandonada",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Valdivia quedó guarnecida con 700 hombres.",
+     "fuente": "wiki_baides",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1642_esclavitud",
+     "fecha": "1642",
+     "precision_fecha": "año o mes",
+     "titulo": "Cautivos como esclavos",
+     "descripcion": "Los hacendados presionan para seguir capturando mapuche como esclavos de guerra.",
+     "categoria": "social",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Mantener las capturas",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Suspenderlas para sostener la paz",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La esclavitud de cautivos siguió vigente hasta su prohibición en 1683.",
+     "fuente": "mc_mundo_rural",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco López de Zúñiga, marqués de Baides",
+     "real": true,
+     "estilo": "Pragmático: combina campañas con diplomacia jesuita y parlamentos; atiende amenazas externas pidiendo ayuda al virrey."
+    },
+    "contrincante": {
+     "nombre": "Butapichún",
+     "nota": "Lonko rebelde que terminó sometiéndose (fecha de muerte no verificada). Jugable para negociar desde el lado mapuche."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "sebo",
+     "cueros",
+     "charqui"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Esclavitud legal de cautivos de guerra mapuche (desde 1608), principal mano de obra de las haciendas.",
+     "Dependencia del Real Situado para el ejército.",
+     "Amenaza de potencias rivales (holandeses) en el Pacífico."
+    ]
+   },
+   "fuentes": [
+    "wiki_baides",
+    "ortiz_quilin",
+    "mc_mundo_rural"
+   ]
+  },
+  {
+   "id": "gob_manso_1737",
+   "desde": "1737-11-15",
+   "hasta": "1744-06",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "José Antonio Manso de Velasco",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "borbonicos_1737"
+   },
+   "bandos": [
+    {
+     "id": "borbonicos_1737",
+     "nombre": "Administración borbónica",
+     "sigla": "BOR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "obras",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "José Antonio Manso de Velasco"
+    },
+    {
+     "id": "hacendados_1737",
+     "nombre": "Hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "comerciantes_1737",
+     "nombre": "Comerciantes peninsulares",
+     "sigla": "PEN",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "cabildo_1737",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "iglesia_1737",
+     "nombre": "Iglesia y obispado",
+     "sigla": "IGL",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1737",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Domingo Ortiz de Rozas",
+     "rol": "Gobernador siguiente (1746-1755)"
+    },
+    {
+     "nombre": "Marqués de Villagarcía",
+     "rol": "Virrey del Perú al que sucedió Manso en 1745"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1739_los_angeles",
+     "fecha": "1739",
+     "precision_fecha": "año o mes",
+     "titulo": "Fundar Los Ángeles",
+     "descripcion": "Una villa en la frontera apoyaría al ejército y a los colonos.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar la villa",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Reforzar solo los fuertes",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Los Ángeles en 1739.",
+     "fuente": "wiki_manso",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1740_san_felipe",
+     "fecha": "1740",
+     "precision_fecha": "año o mes",
+     "titulo": "Política de villas",
+     "descripcion": "La Corona quiere agrupar a la población rural dispersa en villas con cabildo, iglesia y plaza.",
+     "categoria": "vivienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Obligar a los campesinos a avecindarse",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Ofrecer solares gratis y exenciones",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó San Felipe (1740) y siguió con varias villas.",
+     "fuente": "wiki_manso",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1742_villas_centro",
+     "fecha": "1742",
+     "precision_fecha": "año o mes",
+     "titulo": "Talca, Cauquenes, San Fernando y Melipilla",
+     "descripcion": "Nuevas villas ordenarían el comercio de trigo y la administración del valle central.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar las cuatro",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Ir de a una",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Talca, Cauquenes, San Fernando y Melipilla en 1742.",
+     "fuente": "wiki_manso",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1743_rancagua_curico",
+     "fecha": "1743",
+     "precision_fecha": "año o mes",
+     "titulo": "Rancagua y Curicó",
+     "descripcion": "Los hacendados temen perder control de sus inquilinos si se crean villas cerca de sus tierras.",
+     "categoria": "descentralizacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Fundarlas igual",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con los hacendados el trazado",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Rancagua y Curicó en 1743.",
+     "fuente": "wiki_manso",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1744_copiapo",
+     "fecha": "1744",
+     "precision_fecha": "año o mes",
+     "titulo": "Copiapó",
+     "descripcion": "El norte minero pide una villa para ordenar la población.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar Copiapó",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Postergar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Copiapó en 1744, antes de partir al virreinato del Perú.",
+     "fuente": "wiki_manso",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1740_navios_registro",
+     "fecha": "1740",
+     "precision_fecha": "año o mes",
+     "titulo": "Navíos de registro",
+     "descripcion": "Tras el saqueo de Portobelo, la Corona permite barcos sueltos que llegan por el cabo de Hornos.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Facilitar su llegada a Chile",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Proteger a los comerciantes de Lima",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Los navíos de registro terminaron con el sistema de flotas y galeones.",
+     "fuente": "mc_comercio",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "José Antonio Manso de Velasco",
+     "real": true,
+     "estilo": "Administrador ilustrado y constructor de villas: busca orden territorial y recaudación, negocia con hacendados sin romper con ellos."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Desde fines del siglo XVII el valle central abastece de trigo a Perú.",
+     "1739: saqueo inglés de Portobelo; en los 1740 llegan los navíos de registro.",
+     "Población rural dispersa que la Corona quiere agrupar en villas."
+    ]
+   },
+   "fuentes": [
+    "wiki_manso",
+    "mc_ilustrados",
+    "mc_comercio",
+    "mc_mundo_rural"
+   ]
+  },
+  {
+   "id": "gob_guill_1762",
+   "desde": "1762",
+   "hasta": "1768-08-24",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Antonio de Guill y Gonzaga",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "borbonicos_1762"
+   },
+   "bandos": [
+    {
+     "id": "borbonicos_1762",
+     "nombre": "Administración borbónica",
+     "sigla": "BOR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Antonio de Guill y Gonzaga"
+    },
+    {
+     "id": "jesuitas_1762",
+     "nombre": "Compañía de Jesús",
+     "sigla": "SJ",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "hacendados_1762",
+     "nombre": "Hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "ejercito_1762",
+     "nombre": "Ejército de la frontera",
+     "sigla": "EJF",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1762",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": "Curiñancu"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Curiñancu",
+     "rol": "Toqui que encabezó la rebelión de 1766"
+    },
+    {
+     "nombre": "Carlos III",
+     "rol": "Rey que ordenó la expulsión de los jesuitas (31-03-1767)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1764_nacimiento",
+     "fecha": "1764",
+     "precision_fecha": "año o mes",
+     "titulo": "Parlamento de Nacimiento",
+     "descripcion": "El gobernador propone que los mapuche vivan en pueblos al estilo español.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Imponer la reducción a pueblos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Mantener la convivencia de frontera",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Impulsó la política de pueblos, que llevó a la rebelión de 1766.",
+     "fuente": "mc_parlamentos",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1766_rebelion",
+     "fecha": "1766",
+     "precision_fecha": "año o mes",
+     "titulo": "Rebelión de Curiñancu",
+     "descripcion": "El intento de forzar pueblos provoca un alzamiento que se prolongará años.",
+     "categoria": "seguridad",
+     "tipo": "guerra",
+     "opciones": [
+      {
+       "texto": "Campaña militar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Abandonar el plan de pueblos y negociar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La rebelión se extendió hasta 1774.",
+     "fuente": "mc_parlamentos",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1765_fundaciones",
+     "fecha": "1765",
+     "precision_fecha": "año o mes",
+     "titulo": "Villas en la frontera",
+     "descripcion": "Se proponen Rere, Tucapel Nuevo y Yumbel para asentar colonos.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundarlas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Concentrar recursos en Chiloé",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Rere y Tucapel Nuevo (1765) y Yumbel (1766).",
+     "fuente": "wiki_guill",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1767_expulsion_jesuitas",
+     "fecha": "1767-08-27",
+     "titulo": "Expulsión de los jesuitas",
+     "descripcion": "Llega la orden de Carlos III de expulsar a la Compañía de Jesús de los dominios españoles.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Cumplir la orden con rigor",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Cumplirla con demoras y trato humano",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La orden se ejecutó; unos 181 jesuitas de Chile partieron al exilio, sobre todo a Italia.",
+     "fuente": "mc_jesuitas",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1767_temporalidades",
+     "fecha": "1767",
+     "precision_fecha": "año o mes",
+     "titulo": "Destino de las haciendas jesuitas",
+     "descripcion": "Las haciendas y obrajes de los jesuitas quedan en manos de la Corona.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Rematarlas a hacendados criollos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlas como bienes de la Corona",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Las mejores haciendas terminaron en manos de la élite criolla.",
+     "fuente": "mc_mundo_rural",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1768_chiloe",
+     "fecha": "1768",
+     "precision_fecha": "año o mes",
+     "titulo": "Fortalecer Chiloé",
+     "descripcion": "Chonchi y Ancud consolidarían el control del sur insular.",
+     "categoria": "seguridad",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Fundar Ancud",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Reforzar solo con milicias",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fundó Chonchi (1767) y Ancud (1768).",
+     "fuente": "wiki_guill",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Antonio de Guill y Gonzaga",
+     "real": true,
+     "estilo": "Reformista rígido: aplica órdenes de la Corona sin matices, funda villas y presiona a los mapuche a vivir en pueblos."
+    },
+    "contrincante": {
+     "nombre": "Curiñancu",
+     "nota": "Toqui de la rebelión de 1766 (fecha de muerte no verificada)."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "1765: termina la exclusividad del puerto de Sevilla para el comercio americano.",
+     "Talcahuano declarado puerto de registro.",
+     "Las haciendas jesuitas expropiadas pasan a manos de la élite criolla."
+    ]
+   },
+   "fuentes": [
+    "wiki_guill",
+    "mc_parlamentos",
+    "mc_jesuitas",
+    "mc_mundo_rural",
+    "mc_ilustrados"
+   ]
+  },
+  {
+   "id": "gob_jauregui_1773",
+   "desde": "1773",
+   "hasta": "1780-07",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Agustín de Jáuregui y Aldecoa",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "borbonicos_1773"
+   },
+   "bandos": [
+    {
+     "id": "borbonicos_1773",
+     "nombre": "Administración borbónica",
+     "sigla": "BOR",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Agustín de Jáuregui"
+    },
+    {
+     "id": "comerciantes_1773",
+     "nombre": "Comerciantes peninsulares",
+     "sigla": "PEN",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "hacendados_1773",
+     "nombre": "Hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "cabildo_1773",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1773",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Tomás Álvarez de Acevedo",
+     "rol": "Gobernador interino en 1780"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1774_tapihue",
+     "fecha": "1774",
+     "precision_fecha": "año o mes",
+     "titulo": "Parlamento de Tapihue",
+     "descripcion": "Tras años de rebelión, se puede pactar la paz con los lonkos.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Pactar la paz con regalos y ferias",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Seguir la guerra",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El parlamento puso fin a varias hostilidades.",
+     "fuente": "mc_parlamentos",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1776_cuyo",
+     "fecha": "1776",
+     "precision_fecha": "año o mes",
+     "titulo": "Pérdida de Cuyo",
+     "descripcion": "La Corona crea el virreinato del Río de la Plata y Mendoza, San Juan y San Luis dejan de ser parte de Chile.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Protestar ante la Corona",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Acatar y buscar nuevas rutas comerciales",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Cuyo fue separado de Chile.",
+     "fuente": "wiki_jauregui",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1777_bandidaje",
+     "fecha": "1777",
+     "precision_fecha": "año o mes",
+     "titulo": "Bandidaje rural",
+     "descripcion": "Asaltos en los caminos afectan el comercio de trigo.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Milicias que se arman a su costo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Tropa pagada por la Real Hacienda",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ordenó milicias que debían costear sus armas y uniformes.",
+     "fuente": "wiki_jauregui",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1777_censo",
+     "fecha": "1777",
+     "precision_fecha": "año o mes",
+     "titulo": "Primer censo general",
+     "descripcion": "Contar a la población permitiría planificar impuestos y milicias.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Hacer el censo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "No gastar en eso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se hizo el censo de 1777-1778: 259.646 habitantes.",
+     "fuente": "wiki_jauregui",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1778_libre_comercio",
+     "fecha": "1778",
+     "precision_fecha": "año o mes",
+     "titulo": "Libre comercio de 1778",
+     "descripcion": "La Corona abre el comercio entre puertos españoles y americanos para frenar el contrabando.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aplicarlo de inmediato",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Proteger a los comerciantes locales",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aplicó; el mercado se llenó de productos europeos y bajaron los precios.",
+     "fuente": "mc_comercio",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Agustín de Jáuregui",
+     "real": true,
+     "estilo": "Administrador conciliador: prefiere parlamentos y orden fiscal antes que campañas; acata las reformas de la Corona."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros",
+     "cobre (menor)"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "1776: Cuyo pasa al virreinato del Río de la Plata.",
+     "1777-1778: primer censo general, 259.646 habitantes.",
+     "1778: decreto de libre comercio entre puertos españoles y americanos."
+    ]
+   },
+   "fuentes": [
+    "wiki_jauregui",
+    "mc_parlamentos",
+    "mc_comercio",
+    "mc_ilustrados"
+   ]
+  },
+  {
+   "id": "gob_ambrosio_ohiggins_1788",
+   "desde": "1788-05",
+   "hasta": "1796-05-16",
+   "como_llego": "nombramiento_real",
+   "gobernante": {
+    "nombre": "Ambrosio O'Higgins, marqués de Osorno",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "borbonicos_1788"
+   },
+   "bandos": [
+    {
+     "id": "borbonicos_1788",
+     "nombre": "Administración borbónica ilustrada",
+     "sigla": "BOR",
+     "ideologia": {
+      "eco": 0.1,
+      "inst": 0.8
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "obras",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Ambrosio O'Higgins"
+    },
+    {
+     "id": "encomenderos_1788",
+     "nombre": "Encomenderos y hacendados criollos",
+     "sigla": "ENC",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "comerciantes_1788",
+     "nombre": "Comerciantes peninsulares",
+     "sigla": "PEN",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "audiencia_1788",
+     "nombre": "Real Audiencia",
+     "sigla": "AUD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "mapuche_1788",
+     "nombre": "Pueblo mapuche (lof y ayllarewe al sur del Biobío)",
+     "sigla": "MAP",
+     "ideologia": {
+      "eco": -0.2,
+      "inst": -0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Gabriel de Avilés",
+     "rol": "Gobernador sucesor (1796-1799)"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1788_visita_norte",
+     "fecha": "1788",
+     "precision_fecha": "año o mes",
+     "titulo": "Visita al norte",
+     "descripcion": "El gobernador quiere recorrer personalmente las provincias del norte.",
+     "categoria": "descentralizacion",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Hacer la visita y fundar villas",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar desde Santiago",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Visitó el norte entre 1788 y 1790 y fundó villas como Vallenar e Illapel.",
+     "fuente": "mc_ambrosio",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1791_encomienda",
+     "fecha": "1791",
+     "precision_fecha": "año o mes",
+     "titulo": "Abolir la encomienda",
+     "descripcion": "La encomienda indígena sobrevive como privilegio de algunas familias.",
+     "categoria": "social",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Abolirla y pasar el tributo a la Corona",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerla para no enfrentar a los encomenderos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Abolió la encomienda en 1791.",
+     "fuente": "mc_ambrosio",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1792_tajamares",
+     "fecha": "1792",
+     "precision_fecha": "año o mes",
+     "titulo": "Tajamares del Mapocho",
+     "descripcion": "Las crecidas del Mapocho amenazan Santiago.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Construir tajamares",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Postergar la obra",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Inició los tajamares de Santiago.",
+     "fuente": "mc_gobernadores",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1792_osorno",
+     "fecha": "1792",
+     "precision_fecha": "año o mes",
+     "titulo": "Repoblar Osorno",
+     "descripcion": "La antigua ciudad abandonada podría repoblarse con colonos.",
+     "categoria": "obras",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Repoblar Osorno",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "No avanzar al sur",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Impulsó la repoblación de Osorno (1792-1796).",
+     "fuente": "mc_ambrosio",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1793_negrete",
+     "fecha": "1793",
+     "precision_fecha": "año o mes",
+     "titulo": "Parlamento de Negrete",
+     "descripcion": "Un gran parlamento consolidaría la paz con los mapuche, a alto costo.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Hacer el parlamento con todos los agasajos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "rival",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Un parlamento austero",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Fue el parlamento más costoso de la época.",
+     "fuente": "mc_parlamentos",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1795_camino_valparaiso",
+     "fecha": "1795",
+     "precision_fecha": "año o mes",
+     "titulo": "Camino Santiago-Valparaíso",
+     "descripcion": "Un camino carretero por Lo Prado y Zapata abarataría el comercio.",
+     "categoria": "transportes",
+     "tipo": "obra",
+     "opciones": [
+      {
+       "texto": "Construirlo",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mejorar solo tramos críticos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Comenzó el camino en 1795.",
+     "fuente": "wiki_ambrosio",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Ambrosio O'Higgins",
+     "real": true,
+     "estilo": "Ilustrado y constructor: visita provincias, hace obras públicas y parlamentos, y se enfrenta a los privilegios de los encomenderos."
+    },
+    "contrincante": null
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "sebo",
+     "cueros",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "1791: abolición de la encomienda; el tributo pasa a la Corona.",
+     "Obras públicas: camino Santiago-Valparaíso y tajamares del Mapocho.",
+     "Censo de la población indígena (1791-1796)."
+    ]
+   },
+   "fuentes": [
+    "mc_ambrosio",
+    "wiki_ambrosio",
+    "mc_parlamentos",
+    "mc_gobernadores",
+    "mc_ilustrados"
+   ]
+  },
+  {
+   "id": "gob_garcia_carrasco_1808",
+   "desde": "1808-04-22",
+   "hasta": "1810-07-16",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Francisco Antonio García Carrasco",
+    "cargo": "Gobernador y capitán general",
+    "real": true,
+    "bando": "militares_1808"
+   },
+   "bandos": [
+    {
+     "id": "audiencia_1808",
+     "nombre": "Real Audiencia",
+     "sigla": "AUD",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.9
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "politica"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "cabildo_1808",
+     "nombre": "Cabildo de Santiago (vecinos)",
+     "sigla": "CAB",
+     "ideologia": {
+      "eco": 0.2,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "obras",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": null
+    },
+    {
+     "id": "juntistas_1808",
+     "nombre": "Criollos juntistas",
+     "sigla": "JUN",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": -0.2
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "politica",
+      "descentralizacion"
+     ],
+     "categorias_rechazadas": [
+      "estado"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "metropolitana",
+     "lider": "Juan Martínez de Rozas"
+    },
+    {
+     "id": "peninsulares_1808",
+     "nombre": "Comerciantes peninsulares",
+     "sigla": "PEN",
+     "ideologia": {
+      "eco": 0.3,
+      "inst": 0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "economia",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "militares_1808",
+     "nombre": "Oficiales y tropa leal",
+     "sigla": "MIL",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [],
+     "region_fuerte": "biobio",
+     "lider": "Francisco Antonio García Carrasco"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Juan Martínez de Rozas",
+     "rol": "Líder criollo de Concepción"
+    },
+    {
+     "nombre": "José Antonio de Rojas",
+     "rol": "Criollo arrestado en mayo de 1810"
+    },
+    {
+     "nombre": "Juan Antonio Ovalle",
+     "rol": "Procurador arrestado en mayo de 1810"
+    },
+    {
+     "nombre": "Bernardo de Vera y Pintado",
+     "rol": "Criollo arrestado en mayo de 1810"
+    },
+    {
+     "nombre": "Mateo de Toro y Zambrano",
+     "rol": "Brigadier, conde de la Conquista; sucesor interino"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1808_audiencia",
+     "fecha": "1808-04",
+     "precision_fecha": "año o mes",
+     "titulo": "Reconocimiento de la Audiencia",
+     "descripcion": "La Real Audiencia duda en reconocer al nuevo gobernador.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Amenazar a la Audiencia",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Negociar con los oidores",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Amenazó a la Audiencia, lo que dejó un antagonismo duradero.",
+     "fuente": "wiki_garcia_carrasco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1808_scorpion",
+     "fecha": "1808",
+     "precision_fecha": "año o mes",
+     "titulo": "Escándalo de la fragata Scorpion",
+     "descripcion": "Un barco contrabandista inglés es asaltado y se acusa al entorno del gobernador.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Investigar y sancionar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Encubrir el caso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -6
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El caso le costó el poco prestigio que tenía.",
+     "fuente": "wiki_garcia_carrasco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1809_junta_central",
+     "fecha": "1809",
+     "precision_fecha": "año o mes",
+     "titulo": "Diputado a la Junta Central",
+     "descripcion": "La Junta Suprema Central invita a elegir un diputado americano.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Promover la elección",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Ignorar la invitación",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La invitación fue recibida con indiferencia.",
+     "fuente": "wiki_garcia_carrasco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1810_arrestos",
+     "fecha": "1810-05-25",
+     "titulo": "Arresto de criollos",
+     "descripcion": "Denuncias de conspiración apuntan a Rojas, Ovalle y Vera y Pintado.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Arrestarlos y enviarlos al Perú",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Vigilarlos sin arrestar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ordenó los arrestos y su envío al virrey Abascal, lo que encendió la oposición criolla.",
+     "fuente": "wiki_garcia_carrasco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1810_renuncia",
+     "fecha": "1810-07-16",
+     "titulo": "Presión de la Audiencia y el Cabildo",
+     "descripcion": "Ante la agitación, la Audiencia pide al Cabildo obtener la renuncia del gobernador.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar en favor de Toro y Zambrano",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -6
+        },
+        {
+         "ind": "cohesion",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con la tropa",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Renunció y entregó el mando a Mateo de Toro y Zambrano.",
+     "fuente": "bcn_1810",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Francisco Antonio García Carrasco",
+     "real": true,
+     "estilo": "Militar torpe en política: actúa por sospechas, choca con la Audiencia y el Cabildo y reprime a criollos sin pruebas."
+    },
+    "contrincante": {
+     "nombre": "Juan Martínez de Rozas",
+     "nota": "Líder criollo de Concepción, cerebro del movimiento juntista. Jugable para adelantar o cambiar el camino a la Junta."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "trigo a Lima",
+     "cobre",
+     "sebo"
+    ],
+    "inflacion": null,
+    "inflacion_anual": null,
+    "inflacion_fuente": null,
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Desde 1800 España abrió el comercio colonial a barcos neutrales.",
+     "El contrabando inglés crece en la costa."
+    ]
+   },
+   "fuentes": [
+    "wiki_garcia_carrasco",
+    "mc_primera_junta",
+    "bcn_1810",
+    "wiki_rozas",
+    "wiki_toro"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "mc_gobernadores",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Gobernadores de Chile (1540-1810)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-638.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_ilustrados",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Gobernadores Ilustrados",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94302.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_valdivia",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Pedro de Valdivia (ca. 1500-1553)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-767.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_hurtado",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "García Hurtado de Mendoza",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94304.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_ribera",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Alonso de Ribera (1560-1617)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94299.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_ambrosio",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Ambrosio O'Higgins",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94300.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_comercio",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Del monopolio a la apertura comercial",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-594.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_mundo_rural",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Formación del mundo rural chileno",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3423.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_jesuitas",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La Compañía de Jesús en Chile",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-677.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_parlamentos",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Parlamentos hispano-mapuches (siglo XVIII)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92253.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "mc_primera_junta",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primera Junta de Gobierno (1810)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-593.html",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "bcn_1810",
+   "institucion": "Biblioteca del Congreso Nacional (BCN), Historia Política",
+   "titulo": "Periodo 1810-1811",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1810-1811",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "ortiz_quilin",
+   "institucion": "Cuadernos de Historia, Universidad de Chile (Carlos Ortiz Aguilera, 2015)",
+   "titulo": "El parlamento de Quilín del año 1641: una aproximación a las relaciones interlinajes a partir de la vida fronteriza",
+   "url": "https://revistaschilenas.uchile.cl/handle/2250/39367?show=full",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "wiki_valdivia",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Pedro de Valdivia",
+   "url": "https://es.wikipedia.org/wiki/Pedro_de_Valdivia",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_hurtado",
+   "institucion": "Wikipedia (es)",
+   "titulo": "García Hurtado de Mendoza",
+   "url": "https://es.wikipedia.org/wiki/Garc%C3%ADa_Hurtado_de_Mendoza",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_lautaro",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Lautaro",
+   "url": "https://es.wikipedia.org/wiki/Lautaro",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_caupolican",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Caupolicán",
+   "url": "https://es.wikipedia.org/wiki/Caupolic%C3%A1n",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_onez",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Martín García Óñez de Loyola",
+   "url": "https://es.wikipedia.org/wiki/Mart%C3%ADn_Garc%C3%ADa_%C3%93%C3%B1ez_de_Loyola",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_curalaba",
+   "institucion": "Wikipedia (en)",
+   "titulo": "Battle of Curalaba",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Curalaba",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_ribera",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Alonso de Ribera",
+   "url": "https://es.wikipedia.org/wiki/Alonso_de_Ribera",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_luis_valdivia",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Luis de Valdivia",
+   "url": "https://es.wikipedia.org/wiki/Luis_de_Valdivia",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_baides",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Francisco López de Zúñiga y Meneses",
+   "url": "https://es.wikipedia.org/wiki/Francisco_L%C3%B3pez_de_Z%C3%BA%C3%B1iga_y_Meneses",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_manso",
+   "institucion": "Wikipedia (es)",
+   "titulo": "José Antonio Manso de Velasco",
+   "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Antonio_Manso_de_Velasco",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_guill",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Antonio de Guill y Gonzaga",
+   "url": "https://es.wikipedia.org/wiki/Antonio_de_Guill_y_Gonzaga",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_jauregui",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Agustín de Jáuregui",
+   "url": "https://es.wikipedia.org/wiki/Agust%C3%ADn_de_J%C3%A1uregui",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_ambrosio",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Ambrosio O'Higgins",
+   "url": "https://es.wikipedia.org/wiki/Ambrosio_O%27Higgins",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_garcia_carrasco",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Francisco Antonio García Carrasco",
+   "url": "https://es.wikipedia.org/wiki/Francisco_Antonio_Garc%C3%ADa_Carrasco",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_rozas",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Juan Martínez de Rozas",
+   "url": "https://es.wikipedia.org/wiki/Juan_Mart%C3%ADnez_de_Rozas",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_toro",
+   "institucion": "Wikipedia (es)",
+   "titulo": "Mateo de Toro y Zambrano",
+   "url": "https://es.wikipedia.org/wiki/Mateo_de_Toro_y_Zambrano",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

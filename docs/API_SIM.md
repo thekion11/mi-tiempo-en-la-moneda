@@ -461,6 +461,153 @@
 - `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
 - `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
+## `Epoca` (`sim/epoca.gd`)
+
+- `static indice() -> Dictionary` — Índice de épocas y gobiernos (data/epocas/indice.json) con la configuración del escenario; {} si no está.
+- `static cargar(id: String) -> Dictionary` — Paquete de una época por su id («transicion_1990_hoy»); {} si no existe en el índice.
+- `static gobierno(epoca: Dictionary, gob_id: String) -> Dictionary` — Gobierno de la época por su id; {} si no está.
+- `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
+- `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
+- `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios := 0) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
+- `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
+- `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
+
+## `EpocaEconomia` (`sim/epoca_economia.gd`)
+
+- `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: Dictionary, r: Dictionary, anio: int) -> Dictionary` — Campo «economia» del escenario del gobierno `g` que empieza el año `anio` ({} si no hay datos).
+
+## `EpocaEventos` (`sim/epoca_eventos.gd`)
+
+- `static eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array` — Eventos del escenario para el gobierno `g` de `epoca`, en el formato de EscenarioEventos. `cfg` = indice.json › escenario.
+- `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
+- `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
+
+## `EpocaFiguras` (`sim/epoca_figuras.gd`)
+
+- `static todo() -> Dictionary` — data/epocas/figuras.json ({} si falta o está dañado).
+- `static tipos() -> Array` — [[id, etiqueta]] en el orden en que se agrupan en la interfaz.
+- `static de_gobierno(gob_id: String) -> Array` — Figuras jugables en el gobierno `gob_id`, agrupadas por tipo (orden de tipos) y, dentro, en el orden del archivo:
+- `static partido_de(esc: Dictionary, bando: String) -> String` — Id, dentro del escenario de Epoca.a_escenario, del bando `bando` del paquete ("" si no quedó en el escenario).
+- `static opciones(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Array` — Lo que ofrece «Jugar como…» en el gobierno: cada figura de de_gobierno cuyo bando está en el escenario `esc`, con `partido` y
+- `static con_figura(esc: Dictionary, op: Dictionary) -> Dictionary` — Copia del escenario para jugar como la figura `op` (una de opciones): desde la campaña, con `jugador` y, si lo trae, `rival`.
+- `static por_epoca() -> Array` — Para la vista «Personajes»: [{epoca: {id, titulo}, figuras: [{figura, nombre, nacimiento, fallecimiento, resena, fuente,
+- `static vida(f: Dictionary) -> String` — «1908-1973» (los años de nacimiento y muerte; «?» si no se sabe cuándo nació).
+
+## `EpocaModos` (`sim/epoca_modos.gd`)
+
+- `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
+- `static info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Dictionary` — Modos que ofrece el gobierno `gob_id` para su escenario `esc` (el de Epoca.a_escenario): {jugar_como: {nombre ("" si no es
+- `static sin_notas(t: String) -> String` — El estilo sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»): nunca
+- `static con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictionary` — Copia del escenario con el modo elegido: «jugar_como» empieza en el gobierno con `jugador`; «enfrentar» empieza en la campaña (sin
+- `static historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictionary) -> String` — Lo que vino después en la historia real, como texto para el escenario ("" sin un gobierno siguiente ni «en curso»).
+- `static gobierno_del_escenario(esc_id: String) -> String` — Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
+- `static de_epoca(esc: Variant) -> bool` — true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
+
+## `EpocaPropias` (`sim/epoca_propias.gd`)
+
+- `static cartas(cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Cartas propias para el gobierno `g` que empieza el `inicio` (AAAA-MM-DD): copias de las de indice.json › escenario.propias.cartas
+- `static eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, hechos: Array, r: Dictionary) -> Array` — Eventos genéricos de la época para el gobierno `g` (ver la cabecera): copias con id, tipo, etapa y día; `hechos` son los eventos que
+
+## `Escenario` (`sim/escenario.gd`)
+
+- `static reglas(datos: Dictionary = {}) -> Dictionary` — Límites del formato (data/escenarios/reglas.json): los de `datos` si Datos.cargar_todo los trajo; si no, los del disco (una vez).
+- `static hay(esc: Variant) -> bool` — true si `esc` es un escenario no vacío (un partido sin escenario guarda {} o nada).
+- `static en_blanco(s: String) -> bool` — true si el texto no tiene nada visible: vacío o solo caracteres de código 32 o menor y espacios de Unicode (ESPACIOS). Misma regla en
+- `static forma_valida(esc: Variant) -> bool` — Revisión estructural sin los catálogos (la usa ValidarGuardado): objeto, formato y versión conocidos, solo claves conocidas y tamaño.
+- `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
+- `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
+- `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
+
+## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static dias(iso: String) -> int` — Días desde el 1-ene-1970 de una fecha AAAA-MM-DD (negativos antes de 1970).
+- `static iso(n: int) -> String` — Fecha AAAA-MM-DD del día `n` desde el 1-ene-1970.
+- `static fecha_valida(v: Variant) -> bool` — ¿Es una fecha AAAA-MM-DD que existe? (el 30 de febrero no: al ida y vuelta cambia).
+- `static correr(fecha: String, n: int) -> String` — La fecha `n` días después (o antes, con `n` negativo).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `calendario` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con el calendario del escenario (supone el escenario ya validado): copia de primer nivel con las secciones que cambian copiadas.
+
+## `EscenarioCamaras` (`sim/escenario_camaras.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el Congreso (tamaño propio o sin Congreso).
+- `static es_sin(e: Dictionary) -> bool` — true si el escenario no tiene Congreso (se gobierna por decreto).
+- `static sin_congreso(leyes: Dictionary) -> bool` — true si las leyes de la partida (catalogo_leyes) son las de un escenario sin Congreso.
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de `congreso` y `sin_congreso` (seguridad; no dependen de reglas.json).
+- `static valido(e: Dictionary, datos: Dictionary) -> bool` — true si `congreso` y `sin_congreso` no tienen errores (o no están).
+- `static datos_con(datos: Dictionary, e: Dictionary) -> Dictionary` — `datos` con el hemiciclo del escenario (copia de los niveles que cambian), para medir los escaños de los partidos contra el
+- `static partidos(total_partidos: int, total_hoy: int, total_epoca: int) -> int` — Escaños que reparten los partidos en una cámara de `total_epoca`: la misma fracción que hoy (los partidos del juego suman 44 de 50
+- `static totales_partidos(datos: Dictionary, e: Dictionary) -> Dictionary` — {senado, camara}: escaños que reparten los partidos del escenario (los del juego en una partida normal o sin `congreso`).
+- `static leyes(l: Dictionary, e: Dictionary) -> Dictionary` — Leyes de la partida con el Congreso del escenario (copia; `l` no cambia). Sin los campos, las mismas leyes.
+- `static firmes(votos: int, hc: Dictionary, camara: String = "senadores") -> int` — Votos firmes de un evento de los datos (votos_firmes_base, pensados para el Senado de hoy) en la cámara de la partida: llevados a la
+- `static eventos_con_congreso(datos: Dictionary) -> Array` — Ids de los eventos del juego que solo tienen sentido con un Congreso (en el orden del catálogo): acusaciones constitucionales
+- `static de_epoca(datos: Dictionary, cfg: Dictionary, epoca: Dictionary, g: Dictionary) -> Dictionary` — Campos del Congreso para un gobierno de una época: {"sin_congreso": true} si la época o el gobierno no tienen Congreso
+
+## `EscenarioCartas` (`sim/escenario_cartas.gd`)
+
+- `static campo(e: Dictionary) -> String` — Campo del mazo que trae el escenario: CONSERVAR, CAMPO o "" (ninguno; con los dos, CAMPO: errores lo rechaza).
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el mazo: quita cartas, trae una lista blanca (aunque traiga todas) o trae cartas propias.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo de los campos y que no vengan los dos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String], extra: Array = []) -> void` — Errores del mazo (seguridad, sin reglas.json): un solo campo, lista de ids de cartas del juego, sin repetir, a lo más tantos como
+- `static libre(c: Dictionary) -> bool` — ¿Carta de uso libre que siempre puede volver a la mano? No única (= FichasCartas: sin «unica», ley, obra, propuesta del Comité ni
+- `static faltan(datos: Dictionary, quitar: Array) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
+- `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
+- `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
+- `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
+- `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
+
+## `EscenarioCartasPropias` (`sim/escenario_cartas_propias.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae cartas propias.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static cotas(datos: Dictionary) -> Dictionary` — Lo que permite el catálogo del juego: ids, categorías, el mayor |delta| por costo, indicador y alcance (en efectos, riesgo y diferido;
+- `static clave(costo: int, ind: String, alcance: String) -> String` — Clave de `cotas`: costo, indicador («» para la campaña) y alcance («» si el efecto no lo trae).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `cartas` (ver la cabecera) y, después, los del mazo (EscenarioCartas.errores), con las cartas propias válidas contando
+- `static cartas(e: Dictionary) -> Array` — Cartas propias del escenario en el formato completo del catálogo (supone el escenario ya validado), en su orden. Se reutiliza la
+- `static pozos(e: Dictionary, leyes: Dictionary) -> Array` — Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier
+
+## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae fuerza por región (Congreso «elegido»).
+- `static errores(e: Dictionary, final: Array, datos: Dictionary, politica: bool) -> Array[String]` — Forma de `fuerza_regional`: regiones del juego, partidos del escenario y números de 0 a 100. Con `politica`, además, cada
+- `static resultado(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> Dictionary` — {partido_id: {"senado": n, "camara": n}} con la fuerza por región. `final` es el catálogo del escenario ya armado; `e`, el escenario
+- `static restos_mayores(pesos: Array, total: int) -> Array[int]` — Reparte `total` en proporción a `pesos` (enteros) con el método de restos mayores. Empates: el índice menor.
+- `static aplicar(datos: Dictionary, final: Array, fz: Dictionary, e: Dictionary = {}) -> void` — Pone en el catálogo `final` los escaños que da la fuerza por región.
+
+## `EscenarioEconomia` (`sim/escenario_economia.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario trae una economía propia.
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `economia` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static techo(d: Dictionary) -> float` — Máximo de un indicador para un escenario: su «max» de data/leyes.json o, si no lo trae (crecimiento, listas de espera), un techo de
+- `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con la economía del escenario (supone el escenario ya validado): copia de primer nivel con `economia`, su lista de indicadores
+
+## `EscenarioEventos` (`sim/escenario_eventos.gd`)
+
+- `static hay(e: Dictionary) -> bool` — true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los cuatro campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `eventos`, `quitar_eventos_reales`, `quitar_eventos` y `mover_eventos` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static dias_etapa(leyes: Dictionary, etapa: String) -> int` — Días de una etapa, el tope de «dia_objetivo» (el día vuelve a 1 al empezar cada etapa): la previa (etapa_previa.semanas), la campaña
+- `static de_escenario(id: String) -> bool` — ¿Es un evento propio de un escenario? Sus ids («esc_» + lo que quiera el autor) no disparan las mecánicas que buscan palabras en el id
+- `static para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant` — El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.
+- `static a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary` — Partida corta (MotorMandato.es_corta: leyes.partida_corta.semanas_gobierno): copia del escenario con los días de sus eventos de
+- `static catalogo(datos: Dictionary, e: Dictionary) -> Array` — Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
+
+## `EscenarioModos` (`sim/escenario_modos.gd`)
+
+- `static jugador(esc: Variant) -> Dictionary` — El campo `jugador` del escenario ({} si no lo trae).
+- `static rival(esc: Variant) -> Dictionary` — El campo `rival` del escenario ({} si no lo trae).
+- `static nombre_en(esc: Variant) -> String` — `jugador.nombre` del escenario ("" si no trae uno o está en blanco, Escenario.en_blanco: se usa el tuyo).
+- `static nombre_jugador(partido: Dictionary) -> String` — Nombre con que juegas por el escenario del partido ("" si no trae uno: se usa el tuyo).
+- `static cargo_en(esc: Variant) -> String` — `jugador.cargo` ("" si no lo trae: el gobernante o un escenario sin figura).
+- `static resena_en(esc: Variant) -> String` — `jugador.resena` ("" si no la trae).
+- `static historia(esc: Variant) -> String` — Lo que vino después en la historia real ("" si el escenario no lo trae).
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, final: Array, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de los tres campos con el catálogo final del escenario (ver la cabecera).
+- `static leyes(leyes_d: Dictionary, e: Dictionary, final: Array) -> Dictionary` — Leyes con el rival del escenario como rival de la campaña (copia de las secciones que cambian; supone el escenario validado).
+
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.
@@ -554,6 +701,7 @@
 
 - `static ampliado() -> Array` — Personajes de data/elenco_ampliado.json › personajes ([] si el archivo no existe o no trae la lista).
 - `static entorno() -> Dictionary` — Figuras de data/figuras_entorno.json por id: quien preside cada partido de la coalición («coalicion:<partido>»), la directiva de tu
+- `static figura(m: MotorTurno, id: String) -> Dictionary` — Figura de entorno() con sus textos (rol, rasgo, bio, líneas) llenados con los partidos de la partida de `m` (NombresPartido);
 - `static lineas() -> Dictionary` — Bancos de líneas de diálogo (data/lineas_personajes.json); {} si falta. Solo presentación: no entra en la huella.
 - `static lineas_es() -> Dictionary` — Los mismos bancos de líneas en español, sin la copia traducida: para los textos que entran al estado (la «ref» de un hecho en
 - `static eje(valor: Variant) -> Dictionary` — Ideología como {eco, inst} en −1..1: acepta un diccionario {eco, inst}, un número 0..100 (eje económico) o uno en −1..1.
@@ -601,7 +749,9 @@
 - `static perfil_para(eco: float, inst: float, catalogo: Dictionary) -> String` — Perfil 2D mostrado en vivo en la franja crema. Primer perfil que calza; si ninguno, arquetipo por eje económico.
 - `static arquetipo_para(eco: float, catalogo: Dictionary) -> String` — Arquetipo de partido (texto del catálogo de ideología) para un eje económico dado.
 - `static escanos_para(eco: float, inst: float) -> int` — Escaños propios según la distancia al centro; los números viven en data/ideologia.json › escanos.
-- `static construir_partido_afiliado(afiliacion: String, base: Dictionary, nombre: String, sigla: String, region_bastion: String, respuestas: Array[Dictionary], catalogo_ideologia: Dictionary, cfg: Dictionary) -> Dictionary` — Partido según la afiliación (PR-01): propio, independiente o existente (base = partido de data/coalicion.json). Todo número viene de cfg (leyes.json "afiliacion").
+- `static construir_partido_afiliado(afiliacion: String, base: Dictionary, nombre: String, sigla: String, region_bastion: String, respuestas: Array[Dictionary], catalogo_ideologia: Dictionary, cfg: Dictionary, tope_senado: int = 0) -> Dictionary` — Partido según la afiliación (PR-01): propio, independiente o existente (base = partido de data/coalicion.json). Todo número viene de cfg (leyes.json "afiliacion").
+- `static escanos_existente(base: Dictionary, op: Dictionary, tope_senado: int = 0) -> int` — Escaños propios de quien entra a un partido: su bancada del Senado por escanos_mult (al menos escanos_min) y, con `tope_senado` > 0,
+- `static con_tope_senado(partido: Dictionary, total_senadores: int) -> Dictionary` — El partido con sus escaños propios topados en el Senado de la partida (copia solo si cambia: una partida normal recibe el mismo).
 - `static aplicar_habilidad(partido: Dictionary, habilidad: String, color: String, cfg: Dictionary) -> void` — PR-16/PR-15: la habilidad suma a los indicadores iniciales (datos en leyes.json «habilidades»); el color es solo apariencia (debe estar en la paleta).
 - `static aplicar_personalizacion(partido: Dictionary, simbolo: String, lema: String, base_social: String, cfg: Dictionary) -> void` — §CU: símbolo y lema del partido (solo apariencia; el lema se limpia y se acorta) y base social, que suma a los indicadores iniciales
 - `static construir_partido( nombre: String, sigla: String, region_bastion: String, respuestas: Array[Dictionary], catalogo_ideologia: Dictionary ) -> Dictionary` — Arma el diccionario del partido del jugador (ejes, perfil, escaños, indicadores iniciales) desde su nombre, región y respuestas.
@@ -684,6 +834,14 @@
 ## `InformeEconomia` (`sim/informe_economia.gd`)
 
 - `static ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary, valores: Variant = null, fiscal: Variant = null) -> Dictionary` — Devuelve las secciones extra del informe: {resumen: [{tema, estado, plantilla, cifras}], tabla: [{id, nombre, unidad, decimales, rangos}],
+
+## `InicioEscenario` (`sim/inicio_escenario.gd`)
+
+- `static es_gobierno(esc: Variant) -> bool` — true si el escenario empieza en el gobierno.
+- `static forma_valida(e: Dictionary) -> bool` — Tipos de los campos de inicio (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, final: Array, out: Array[String]) -> void` — Errores de los campos de inicio (seguridad: tipos, ids y sumas de escaños con el catálogo final del escenario).
+- `static sin_etapa_previa(partido: Dictionary) -> Dictionary` — Partido de una partida que empieza en el gobierno: sin etapa previa ni semana del partido (no hay campaña que preparar).
+- `static aplicar(motor: MotorTurno, esc: Variant) -> void` — Después de aplicar el partido y antes del primer turno (Partida.crear): gabinete sugerido e inicio en el gobierno.
 
 ## `Instantanea` (`sim/instantanea.gd`)
 
@@ -978,6 +1136,8 @@
 - `carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 - `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 - `recaudacion_semanal() -> float` — §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
+- `informe_visible() -> bool` — ¿Se publica el informe trimestral? Un escenario de época anterior a 1960 lo oculta (EscenarioEconomia: cita instituciones y series de hoy).
+- `contexto() -> String` — Texto de la economía de la época que trae el escenario, con su fuente ("" sin escenario): solo presentación (Hacienda).
 - `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 - `proyeccion(id: String, semanas: int = 0) -> Dictionary` — Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
 - `informe(diferir: bool = false) -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
@@ -1033,6 +1193,8 @@
 
 ## `MotorEventos` (`sim/motor_eventos.gd`)
 
+- `invalidar_indice() -> void` — El catálogo cambió (lo cargó MotorTurno.inicializar o le sumó eventos AgendasElenco.cargar): la próxima consulta rearma el índice.
+- `cargar_catalogo(eventos: Array) -> void` — Catálogo de eventos del motor (MotorTurno.inicializar): lo asigna e invalida el índice.
 - `semana_abs() -> int` — Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
 - `procesar_semana() -> Array[Dictionary]` — Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y, en gobierno, reparte el ritmo de las fuentes
 - `nativo() -> Object` — NucleoEventos (ruta nativa del paso de eventos, docs/NATIVO.md) o null; se decide una vez por motor.
@@ -1147,6 +1309,7 @@
 - `tipo(id: String) -> Dictionary` — Definición de un tipo de ley (quórum, trámite, TC); {} si no existe.
 - `apoyo_base(estado: EstadoSimulacion) -> float` — Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
 - `prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+- `sin_congreso() -> bool` — true en un escenario sin Congreso (EscenarioCamaras): se gobierna por decreto, sin acuerdos del Senado ni acusaciones.
 - `prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
 - `acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary` — Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
 - `votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary` — Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
@@ -1208,6 +1371,8 @@
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
 - `mult_gobierno(clave: String) -> float` — §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 - `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
+- `elegir_congreso(filas: Array) -> Dictionary` — Elección parlamentaria conjunta de la 1ª vuelta (#190; etapa 6, por distrito): con leyes.json › congreso_electo activo, el Congreso sale del
+- `asumir_gobierno() -> void` — Transición al gobierno tras ganar la elección: etapa «gobierno», semana 1 y día 1 (después del primer ciclo, las semanas de campaña ya
 
 ## `MotorMazo` (`sim/motor_mazo.gd`)
 
@@ -1510,9 +1675,17 @@
 - `static disponible(clase: String) -> bool` — ¿Hay ruta nativa para `clase` en esta plataforma y con la versión esperada? (falso con forzar_gdscript o SIM_SIN_NATIVO=1).
 - `static crear(clase: String) -> Object` — Instancia de la clase nativa, o null si no hay ruta nativa (ver disponible()).
 
+## `NombresPartido` (`sim/nombres_partido.gd`)
+
+- `static original() -> Dictionary` — Partidos de data/coalicion.json por id, tal como están en el disco ({} si falta el archivo). Respaldo de resolver().
+- `static tiene_marcas(texto: String) -> bool` — ¿El texto trae {sigla} o {partido}?
+- `static resolver(texto: String, partido_id: String, catalogo: Dictionary) -> String` — Llena {sigla} y {partido} con la sigla y el nombre de `partido_id` en `catalogo` (id -> partido, p. ej. motor.coalicion.partidos).
+- `static resolver_todo(valor: Variant, partido_id: String, catalogo: Dictionary) -> Variant` — resolver() aplicado a cada texto de un valor (textos, listas y diccionarios anidados); devuelve una copia y no toca el original.
+- `static figura(f: Dictionary, catalogo: Dictionary) -> Dictionary` — Copia de una figura (o de su ficha) con sus textos llenados según su campo «partido»; la misma figura si no tiene partido.
+
 ## `Partida` (`sim/partida.gd`)
 
-- `static armar(datos: Dictionary, semilla: int, compartir_leyes := false) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
+- `static armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 - `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.

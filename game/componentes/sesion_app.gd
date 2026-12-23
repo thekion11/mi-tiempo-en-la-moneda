@@ -66,11 +66,14 @@ static func capturar(main: Node) -> Dictionary:
 		s["borrador"] = (p as PantallaPartido).borrador()
 	elif p is PantallaAfiliacion:
 		s["pantalla"] = "afiliacion"
+	if s["pantalla"] in ["partido", "afiliacion"] and Escenario.hay(FlujoEscenarios.elegido):
+		s["escenario"] = FlujoEscenarios.elegido  # §FD: la partida que se está armando sigue en su escenario
 	return s
 
 
 static func retomar(main: Node, s: Dictionary) -> bool:
 	## Vuelve a la pantalla de la sesión `s` (de leer()). Devuelve false si no había nada que retomar.
+	FlujoEscenarios.elegir(s.get("escenario"), main.get("datos"))  # §FD: sin escenario (o con uno que ya no pasa la revisión) queda la partida normal
 	match String(s.get("pantalla", "menu")):
 		"dia", "partida":
 			if not FileAccess.file_exists(String(main.get("RUTA_GUARDADO"))):
@@ -89,7 +92,7 @@ static func retomar(main: Node, s: Dictionary) -> bool:
 			if not (b is Dictionary):
 				return false
 			var p := PantallaPartido.new()
-			p.datos = main.get("datos")
+			p.datos = FlujoEscenarios.datos(main.get("datos"))
 			p.retomar(b)
 			p.fundado.connect(Callable(main, "_iniciar_campana"))
 			main.call("_cambiar", p)

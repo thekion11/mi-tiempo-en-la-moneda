@@ -291,6 +291,16 @@ func recaudacion_semanal() -> float:
 	return minf(base * clampf(act, float(r["actividad_min"]), float(r["actividad_max"])), float(r["tope_semanal"]))
 
 
+func informe_visible() -> bool:
+	## ¿Se publica el informe trimestral? Un escenario de época anterior a 1960 lo oculta (EscenarioEconomia: cita instituciones y series de hoy).
+	return bool(_cfg().get(EscenarioEconomia.VISIBLE, true))
+
+
+func contexto() -> String:
+	## Texto de la economía de la época que trae el escenario, con su fuente ("" sin escenario): solo presentación (Hacienda).
+	return String(_cfg().get(EscenarioEconomia.CONTEXTO, ""))
+
+
 func toca_informe() -> bool:
 	## ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
@@ -375,7 +385,7 @@ func descripcion_informe(inf: Dictionary) -> String:
 
 func evento_informe() -> Dictionary:
 	## Si esta semana toca informe, el aviso que acompaña a los eventos de la semana (no entra al catálogo ni al reloj del director); si no, {}.
-	if not toca_informe():
+	if not toca_informe() or not informe_visible():
 		return {}
 	var cfg := _cfg()
 	var inf := informe(diferir_informe)

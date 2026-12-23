@@ -134,6 +134,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	var hay := (motor.estado.economia.get("serie", []) as Array).size() > 1  # se publica cada economia › semanas_informe semanas: antes no hay informe
 	var sem_inf := int(motor.catalogo_leyes["economia"]["semanas_informe"])  # auditoría 14-dic: la cifra sale de los datos, no del texto
 	inf.disabled = not hay
+	inf.visible = motor.economia.informe_visible()  # una época anterior a 1960 no publica el informe (EscenarioEconomia)
 	inf.tooltip_text = "" if hay else Idioma.t("El primer informe trimestral llega a las %d semanas.") % sem_inf
 	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
 	accesos.add_child(inf)
@@ -143,7 +144,12 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		var lh := Tema.etiqueta(hito, 11, Tema.ORO, false, 600)
 		lh.name = "ProximoHito"
 		c.add_child(lh)
-	if not hay:
+	var ctx := motor.economia.contexto()  # economía de la época con su fuente (escenarios de época; solo texto)
+	if ctx != "":
+		var nc := FilasUI.nota(Idioma.t("La economía de la época: %s") % ctx)
+		nc.name = "ContextoEconomico"
+		c.add_child(nc)
+	if not hay and inf.visible:
 		c.add_child(FilasUI.nota(Idioma.t("El informe económico sale cada trimestre; el primero llega a las %d semanas.") % sem_inf))
 	if motor.estado.etapa != "gobierno":
 		var n := Tema.etiqueta("Los impuestos, la Ley de Presupuestos, los subsidios y los fondos a ministerios se manejan al gobernar.", 12, Tema.TEXTO_SUAVE)

@@ -80,7 +80,7 @@ static func leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionar
 			"evento":
 				if bool(d.get("aplicado", true)):
 					var evt: Dictionary = m.eventos._por_id.get(String(d["id"]), _NADA)
-					if not evt.is_empty() and evt.get("votacion") == null:
+					if not evt.is_empty() and evt.get("votacion") == null and not bool(evt.get("memoria", false)):  # un aviso de memoria no es nota de prensa
 						h = _hecho(_tipo_evento(evt, umbral), String(evt.get("titulo", "")))
 			"decision":
 				if bool(d.get("mal", false)):
