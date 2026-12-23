@@ -24,6 +24,7 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+## Sección sistemas_r8 de leyes.json (TC, combinaciones, castigos, vecinos, empresas).
 func cfg() -> Dictionary:
 	return (_ref.get_ref() as MotorTurno).catalogo_leyes["sistemas_r8"]
 
@@ -151,6 +152,7 @@ func reproducir(ent: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ Paso semanal
+## Paso semanal: aplica comercio, vecinos y empresas antes del turno.
 func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	if _m.estado.etapa != "gobierno":
