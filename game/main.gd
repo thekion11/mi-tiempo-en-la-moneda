@@ -187,7 +187,7 @@ func mostrar_menu(aviso: String = "") -> void:
 
 func mostrar_afiliacion() -> void:
 	var a := PantallaAfiliacion.new()
-	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self))  # §FD: con escenario, sus partidos
+	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self)); a.volver.connect(mostrar_menu)  # §FD, §R13
 	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 

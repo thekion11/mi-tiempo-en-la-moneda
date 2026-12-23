@@ -123,7 +123,7 @@ func _refrescar() -> void:
 
 func _actualizar_region() -> void:
 	PanelesDia.pintar_region(_r, motor, datos, _region); _mapa.seleccion = _region  # contorno y línea siguen a la región elegida
-	_riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = Accesible.region_resumen(motor.estado.aprobacion_regional, datos["regiones"])  # §R11
+	_riel.huella = motor.mod.campana_dec.regional() if motor.estado.etapa == "campana" else {}; _riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = Accesible.region_resumen(motor.estado.aprobacion_regional, datos["regiones"])  # §R11
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 

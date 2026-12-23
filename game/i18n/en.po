@@ -13394,3 +13394,21 @@ msgstr "Defeat in the primaries"
 
 msgid "Perdiste las primarias internas de tu partido: sacaste %s %% de los votos de la militancia y el candidato será %s. Tu carrera sigue en la oposición."
 msgstr "You lost your party's internal primaries: you got %s %% of the members' votes and the candidate will be %s. Your career goes on in the opposition."
+
+msgid "Bancada: en tu primera elección conservas %d senadores de la mitad del Senado que no se vota; los diputados y la otra mitad los decide tu votación (hoy el partido tiene %d senadores y %d diputados)."
+msgstr "Caucus: in your first election you keep %d senators in the half of the Senate that isn't up for a vote; the deputies and the other half are decided by your vote (today the party has %d senators and %d deputies)."
+
+msgid "La cifra dorada junto a cada región, a la derecha del mapa, es lo que ya dejaste ahí."
+msgstr "The gold figure next to each region, to the right of the map, is what you've already left there."
+
+msgid "Huella de tu campaña: %s puntos de voto"
+msgstr "Your campaign footprint: %s vote points"
+
+msgid "Si sale bien: %s puntos de voto estimados el día de la elección."
+msgstr "If it goes well: an estimated %s vote points on election day."
+
+msgid "Riesgo de que salga mal: %s (%s puntos)."
+msgstr "Risk that it backfires: %s (%s points)."
+
+msgid "Tu campaña aún no deja nada fijo para el día de la elección: lo que hagas cada semana se irá sumando aquí."
+msgstr "Your campaign hasn't banked anything for election day yet: what you do each week will add up here."

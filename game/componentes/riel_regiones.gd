@@ -23,6 +23,10 @@ const TEXTO_ORDEN := {"norte_sur": "Orden: norte a sur", "aprobacion": "Orden: a
 static var orden := "norte_sur"  # #19 (dueño, 9-dic-2026): norte-sur por defecto; se recuerda mientras la app está abierta
 
 
+var huella: Dictionary = {}  # §R13: región -> puntos de voto que tu campaña ya dejó ahí (CampanaDecisiones.regional); vacío fuera de campaña
+var _huellas: Dictionary = {}  # id -> Label con «▲ +1,2» (la huella de campaña de la región)
+
+
 func construir(regiones: Array) -> void:
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var col := VBoxContainer.new()
@@ -67,7 +71,12 @@ func construir(regiones: Array) -> void:
 		var flecha := Icono.crear("up", Tema.TEXTO, 12.0)
 		flecha.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		flecha.visible = false
+		var hu := Tema.etiqueta_corta("", 10, Tema.ORO, true)
+		hu.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		hu.visible = false
+		_huellas[id] = hu
 		fila.add_child(nombre)
+		fila.add_child(hu)
 		fila.add_child(flecha)
 		fila.add_child(valor)
 		_flechas[id] = flecha
@@ -106,6 +115,11 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 		else:
 			(_valores[id] as Label).text = Tema.pct(v)
 		(_valores[id] as Label).add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
+		var h := float(huella.get(id, 0.0))  # §R13: dónde ya dejaste huella de campaña (dorado: suma; gris: resta)
+		(_huellas[id] as Label).visible = absf(h) >= 0.05
+		(_huellas[id] as Label).text = Tema.dec_signo(h)
+		(_huellas[id] as Label).add_theme_color_override("font_color", Tema.ORO if h > 0.0 else Tema.TEXTO_SUAVE)
+		(_botones[id] as Button).accessibility_description = Idioma.t("Huella de tu campaña: %s puntos de voto") % Tema.dec_signo(h) if absf(h) >= 0.05 else ""
 		var on: bool = id == seleccion
 		var caja := Tema.caja(Color(0.07, 0.2, 0.32, 0.92) if not on else Tema.PANEL, 12, Tema.ORO if on else Color("#2B5D86"), 2 if on else 1)
 		for e in ["normal", "hover", "pressed"]:

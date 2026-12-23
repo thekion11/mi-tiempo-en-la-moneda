@@ -126,10 +126,9 @@ func _ready() -> void:
 		col.add_child(et)
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
-	var bo := Tema.boton(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ROJO, Tema.TEXTO, 14, 48)
-	bo.pressed.connect(func() -> void: continuar.emit())
+	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
 	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
-		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
+		var bs := _secundario(Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48))
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
 		bs.pressed.connect(func() -> void:
@@ -140,10 +139,6 @@ func _ready() -> void:
 		else:
 			lista.add_child(bs)
 	var resumen: Control = null
-	if horizontal:
-		col.add_child(bo)
-	else:
-		lista.add_child(bo)
 	lista.add_child(_compartir())  # ideas 8 y 11 del dueño: resultado del desafío de la semana e imagen para compartir
 	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
 	if relato != null:
@@ -220,37 +215,55 @@ func _ready() -> void:
 		der.offset_top = 40
 		der.offset_bottom = -113
 		add_child(der)
-	else:
-		col.add_child(FilasUI.scroll(lista))
+	else:  # §R13: teléfono: lo que sigue al título (detalle, epílogo y resumen) va en un solo desplazamiento que usa todo el alto
+		col.offset_top = 170
+		var cuerpo := FilasUI.col(8)
+		while col.get_child_count() > 2:
+			var n := col.get_child(2)
+			col.remove_child(n)
+			cuerpo.add_child(n)
+		cuerpo.add_child(lista)
+		col.add_child(FilasUI.scroll(cuerpo))
 	Movimiento.escalonar(col, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.3, 0.04, 10)
 	var derrota := est.etapa == "derrota_electoral"
-	var b := FilasUI.boton_pie(tr("Intentar de nuevo") if derrota else tr("Volver al inicio"))
-	b.pressed.connect(func() -> void: (reintentar if derrota else otra_vez).emit())
+	var b := FilasUI.boton_pie(texto_principal)  # §R13: un solo botón principal (antes, tres grandes compitiendo: rojo, amarillo y rojo)
+	b.name = "SeguirCarrera"
+	b.pressed.connect(func() -> void: continuar.emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
 		b.anchor_right = 0.4
 		b.offset_left = 20.0
 		b.offset_right = -12.0
 		resumen.offset_bottom = -53.0
-	if derrota:
-		col.offset_bottom = -163.0
-		var sec := Tema.boton("Volver al inicio", Color.TRANSPARENT, Tema.TEXTO, 13, 44)
-		for e in ["normal", "hover", "pressed", "focus"]:
-			sec.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
-		sec.anchor_top = 1.0
-		sec.anchor_bottom = 1.0
-		sec.anchor_right = 1.0
-		sec.offset_left = 16.0
-		sec.offset_right = -16.0
-		sec.offset_top = -157.0
-		sec.offset_bottom = -113.0
-		if horizontal:
-			sec.anchor_right = 0.4
-			sec.offset_left = 20.0
-			sec.offset_right = -12.0
-		sec.pressed.connect(func() -> void: otra_vez.emit())
-		add_child(sec)
+	col.offset_bottom = -163.0
+	var fila := HBoxContainer.new()  # los secundarios, discretos y lado a lado sobre el pie
+	fila.add_theme_constant_override("separation", 8)
+	fila.anchor_top = 1.0
+	fila.anchor_bottom = 1.0
+	fila.anchor_right = 0.4 if horizontal else 1.0
+	fila.offset_left = 20.0 if horizontal else 16.0
+	fila.offset_right = -12.0 if horizontal else -16.0
+	fila.offset_top = -157.0
+	fila.offset_bottom = -113.0
+	var pares := [[tr("Intentar de nuevo"), reintentar]] if derrota else []
+	pares.append([tr("Volver al inicio"), otra_vez])
+	for par in pares:
+		var sec := _secundario(Tema.boton(String(par[0]), Color.TRANSPARENT, Tema.TEXTO, 13, 44))
+		sec.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var senal: Signal = par[1]
+		sec.pressed.connect(func() -> void: senal.emit())
+		fila.add_child(sec)
+	add_child(fila)
+
+
+static func _secundario(b: Button) -> Button:
+	## §R13: botón secundario de la pantalla de fin: sin relleno, con borde fino (el principal es el del pie).
+	for e in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
+	b.add_theme_color_override("font_color", Tema.TEXTO)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return b
 
 
 func _avisar(t: String) -> void:
@@ -281,7 +294,7 @@ func _compartir() -> Control:
 				_avisar(Idioma.t("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar.")))
 			v.add_child(cp)
 			v.add_child(FilasUI.nota(Idioma.t("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte.")))
-	v.add_child(ImagenFinal.boton(self, motor, datos, _avisar))
+	v.add_child(_secundario(ImagenFinal.boton(self, motor, datos, _avisar)))
 	return v
 
 

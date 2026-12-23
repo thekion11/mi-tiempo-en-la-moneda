@@ -1257,6 +1257,15 @@
   "primarias_partido.retadores.2.perfil": "Popular mayor who asks to \"give the party a new face\".",
   "primarias_partido.retadores.3.perfil": "Former student leader who talks about loyalty to the grassroots.",
   "primarias_partido.retadores.4.perfil": "Former minister who believes the party owes him a candidacy.",
-  "primarias_partido.retadores.5.perfil": "Economist from the moderate wing, the business community's favorite."
+  "primarias_partido.retadores.5.perfil": "Economist from the moderate wing, the business community's favorite.",
+  "afiliacion.opciones.propio.pros.0": "Your ideology and your name, owing nothing to anyone",
+  "afiliacion.opciones.propio.pros.1": "You choose all your positions in the test",
+  "afiliacion.opciones.propio.contras.0": "You start with no seats of your own and no campaign machine",
+  "afiliacion.opciones.independiente.pros.0": "Your groundwork pays off 30 % more",
+  "afiliacion.opciones.independiente.pros.1": "Angry allies cost you half as much",
+  "afiliacion.opciones.independiente.contras.0": "Smaller campaign budget and no caucus of your own",
+  "afiliacion.opciones.existente.pros.0": "You inherit its caucus and its campaign machine",
+  "afiliacion.opciones.existente.pros.1": "You only confirm 3 positions",
+  "afiliacion.opciones.existente.contras.0": "The party will ask for its share during the campaign"
  }
 }

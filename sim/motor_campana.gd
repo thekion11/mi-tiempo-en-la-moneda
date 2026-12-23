@@ -193,6 +193,24 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String, publico := "
 	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "mult": float(v["mult"]), "salio_mal": mal, "efectos": efectos, "huella": huella, "publico": publico, "publico_nombre": String(pu.get("nombre", ""))}
 
 
+func estimar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary:
+	## §R13: vista previa del spot antes de grabarlo (solo lectura): {votos (puntos de voto que dejaría hasta la elección si sale bien),
+	## riesgo (probabilidad de que salga mal), votos_mal}. {} si no se puede grabar. Estimación: no cuenta topes ni regiones.
+	var v := verificar_spot(apertura, mensaje, cierre, publico)
+	if not bool(v["ok"]):
+		return {}
+	var s: Dictionary = _cfg()["spot"]
+	var suma := func(efectos: Array, escala: float) -> float:
+		var t := 0.0
+		for ef in efectos:
+			t += float(ef["delta"]) * escala if String(ef["ind"]) == "aprobacion" else 0.0
+		return t
+	var cd := (_ref.get_ref() as MotorTurno).mod.campana_dec
+	var k := float(cd.cfg()["huella"]["spot"]) if cd.activo() else 1.0
+	return {"votos": float(suma.call(Datos.por_id(s["mensajes"], mensaje)["efectos"], float(v["mult"]))) * k,
+		"riesgo": float(Datos.por_id(s["cierres"], cierre).get("riesgo", 0.0)), "votos_mal": float(suma.call(s["mal"], 1.0)) * k}
+
+
 func _regiones_bajas(n: int, excluir: Array) -> Array[String]:
 	## Las n regiones (sin las de `excluir`) con menos aprobación, en orden estable (empate: por id).
 	var e := (_ref.get_ref() as MotorTurno).estado
