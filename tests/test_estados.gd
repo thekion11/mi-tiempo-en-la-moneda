@@ -51,12 +51,12 @@ func _correr() -> void:
 	var corr := dia._lbl_corrector.get_parsed_text()
 	_check(corr.contains("Sin movimientos") and corr.contains("termina la semana"), "sin movimientos en campaña se explica qué hacer (%s)" % corr)
 	_check(dia._btn_jugar.text == "Siguiente semana" and not dia._btn_jugar.disabled, "sin movimientos el botón principal avanza la semana")
-	# 0 movimientos en gobierno: delegar sigue siendo posible
+	# 0 movimientos en gobierno: delegar ya cuesta 1 movimiento (R1-equilibrio), así que no se ofrece
 	est.etapa = "gobierno"
 	dia._refrescar()
 	await _cuadros(1)
 	corr = dia._lbl_corrector.get_parsed_text()
-	_check(corr.contains("delega esta carta"), "sin movimientos en gobierno se ofrece delegar (%s)" % corr)
+	_check(not corr.contains("delega esta carta"), "sin movimientos en gobierno no se ofrece delegar, que cuesta un movimiento (%s)" % corr)
 	# crisis: con la aprobación bajo el umbral, la cabecera cuenta las semanas que quedan antes de la caída
 	var din: Dictionary = main.datos["leyes"]["dinamica"]
 	est.indicadores["aprobacion"] = float(din["umbral_crisis_aprobacion"]) - 1.0
