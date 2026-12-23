@@ -2,7 +2,9 @@ extends SceneTree
 ## Guardia de las intermedias (§R13, 23-dic-2026): el resultado no debe ser todo o nada. Con las rondas 7 a 11 juntas, 14 de 24
 ## partidas terminaban con 0-1 o 16 de 16 gobernadores (el experto sacaba 16 de 16 en 9 de 12). Ahora la aprobación de la región pesa
 ## con leyes.json › intermedias.pendiente_regional y el candidato local pesa más. Con 24 partidas (12 del bot humano y 12 del experto):
-## a lo más 3 extremos, y gobernar mejor sigue rindiendo (el experto saca en promedio más gobernadores que el humano).
+## a lo más 3 extremos, y gobernar mejor sigue rindiendo. Integración de las rondas 12 a 14: con la deuda que cuesta (§R12) el experto, que gasta
+## hasta la deuda, ya no gobierna mejor que el humano a mitad de mandato (9,3 contra 9,8 gobernadores); se compara el bot «sistemas», el que
+## mejor gobierna desde §R12 (11,9), contra el humano.
 
 const N := 12
 const SEMILLA0 := 300
@@ -60,7 +62,9 @@ func _init() -> void:
 	print("INTERMEDIAS: humano %s (media %.1f), experto %s (media %.1f), extremos %d" % [str(hum), _media(hum), str(exp), _media(exp), extremos])
 	_check(hum.size() + exp.size() >= 18, "al menos 18 de 24 partidas llegan a votar las intermedias (%d)" % (hum.size() + exp.size()))
 	_check(extremos <= 3, "a lo más 3 partidas con 0-1 o 16 de 16 gobernadores (%d)" % extremos)
-	_check(_media(exp) > _media(hum), "gobernar mejor da más gobernadores")
+	var sis := _gobernadores(datos, "sistemas")
+	print("INTERMEDIAS: sistemas %s (media %.1f)" % [str(sis), _media(sis)])
+	_check(_media(sis) > _media(hum), "gobernar mejor da más gobernadores (sistemas %.1f, humano %.1f)" % [_media(sis), _media(hum)])
 	if _fallos == 0:
 		print("INTERMEDIAS EXTREMOS OK")
 	quit(0 if _fallos == 0 else 1)

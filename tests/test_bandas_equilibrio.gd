@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bandas de diseño del equilibrio (R1-equilibrio, 22-dic-2026), con tolerancia porque n es chico y otras ramas cambian el ritmo de eventos:
-## en normal gobernar puede fallar (el jugador casual cae a veces en crisis: meta 10-20 %), en fácil el azar gana casi siempre pero no siempre
-## (meta 70-90 %) y hacer todo cada semana no domina: las acciones de cada semana del bot completo (delegar, internos y redes) suman a lo más
+## en normal gobernar puede fallar (R1: el casual caía en crisis 10-20 %; con §R14, a lo más 1 de cada 10), en fácil el azar sin campaña gana a
+## veces (R1: 70-90 %; con la campaña de §R13, cerca de 35 %) y hacer todo cada semana no domina: las acciones de cada semana del bot completo (delegar, internos y redes) suman a lo más
 ## unos 8 puntos de aprobación sobre la misma estrategia sin ellas (coalición, asesores y cuotas). Antes se comparaba el completo con el codicioso,
 ## pero esa brecha es el valor de la coalición (R1-integración, 23-dic-2026: unos 11 puntos de media en 200 partidas, de 2 a 18 según las 20
 ## semillas; ver docs/DECISIONES.md › R1-integración).
@@ -42,8 +42,11 @@ func _init() -> void:
 	var coal := _medir(datos, "completo", 20, "normal")
 	Bots.sin_extras_semanales = false
 	print("humano normal=%s\nazar fácil=%s\ncodicioso normal=%s\ncompleto normal=%s\ncompleto sin acciones semanales=%s" % [hum, azar_f, cod, comp, coal])
-	_check(hum["crisis"] >= 0.03 and hum["crisis"] <= 0.35, "normal: el jugador casual cae a veces en crisis (meta 10-20 %%; %.2f)" % hum["crisis"])
-	_check(azar_f["electos"] >= 0.60 and azar_f["electos"] <= 0.97, "fácil: el azar gana casi siempre, no siempre (meta 70-90 %%; %.2f)" % azar_f["electos"])
+	# Integración de las rondas 12 a 14 (23-dic-2026), dos metas de otras rondas que reemplazan las de R1 (docs/DECISIONES.md › §R12-R14):
+	# - §R14 pide que el casual caiga a lo más 1 de cada 10 gobiernos en normal (R1 pedía 10-20 %): queda el techo de R1 y sin piso.
+	# - §R13 hace la campaña más difícil: en fácil el azar sin campaña gana cerca del 35 % (guardia tests/test_dificultad_campana.gd).
+	_check(hum["crisis"] <= 0.35, "normal: el jugador casual no cae casi siempre (techo 35 %%; %.2f)" % hum["crisis"])
+	_check(azar_f["electos"] >= 0.15 and azar_f["electos"] <= 0.55, "fácil: el azar sin campaña gana a veces (meta de §R13 cerca de 35 %%; %.2f)" % azar_f["electos"])
 	_check(comp["aprobacion"] - coal["aprobacion"] <= 8.0, "hacer todo cada semana no domina: las acciones semanales suman a lo más ~8 puntos sobre la misma estrategia (%.1f)" % (comp["aprobacion"] - coal["aprobacion"]))
 	_check(comp["aprobacion"] >= cod["aprobacion"] - 5.0, "usar las mecánicas no debe restar (%.1f)" % (comp["aprobacion"] - cod["aprobacion"]))
 	print("tiempo: %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))

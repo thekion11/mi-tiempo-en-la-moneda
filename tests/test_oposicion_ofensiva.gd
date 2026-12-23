@@ -132,6 +132,7 @@ func _init() -> void:
 		g += 1
 		e.indicadores["cohesion"] = 100.0  # §R13: que gane las primarias internas (las prueba tests/test_primarias.gd)
 		e.opo["pri"] = 7.0
+		e.extra["castigo_derrota"] = 0.0  # integración 12-14: con la oposición de main la derrota anterior dejaba el voto en 49,8 (umbral 50)
 		m.terminar_turno()
 	_check(e.etapa == "campana", "después de la oposición viene la campaña")
 	m.mod.campana_dec.eventos_semana()

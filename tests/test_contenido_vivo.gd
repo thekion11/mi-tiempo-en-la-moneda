@@ -1,6 +1,6 @@
 extends SceneTree
-## Contenido escrito que sí sale (R1-contenido, 22-dic-2026; base: tests/analisis_contenido_muerto.gd). En 3 mandatos completos del bot
-## «humano» (dificultad normal), cada familia de eventos aleatorios de gobierno que antes casi no salía (ministerio, medios, vecino,
+## Contenido escrito que sí sale (R1-contenido, 22-dic-2026; base: tests/analisis_contenido_muerto.gd). En mandatos completos del bot
+## «humano» (dificultad normal; cinco desde la integración de las rondas 12 a 14), cada familia de eventos aleatorios de gobierno que antes casi no salía (ministerio, medios, vecino,
 ## comisión) debe salir al menos una vez por mandato en promedio, y lo mismo los eventos que abren una cadena (sin contar los programados)
 ## y la familia «cadena». Antes del cupo propio de la reserva (data/leyes.json › director_eventos › cupo_compartido › reserva) salían
 ## ministerio 0,4, cadena 1,2, medios 0,6 y vecino 0,8 por mandato. También comprueba que sin la reserva se vuelve a lo de antes (la
@@ -8,7 +8,7 @@ extends SceneTree
 ## más del cupo compartido y no suma eventos (tests/test_ritmo.gd y tests/test_regiones_voz.gd siguen midiendo el total y las voces).
 
 const FAMILIAS := ["ministerio", "medios", "vecino", "comision", "cadena"]
-const PARTIDAS := 3
+const PARTIDAS := 5  # integración 12-14: con 3 mandatos la cifra de raíces saltaba de 0,7 a 2,7 según la semilla (con 8: 1,4 aquí y 2,3 en main)
 
 var _fallos := 0
 
@@ -56,7 +56,7 @@ func _mandato(datos: Dictionary, semilla: int) -> Dictionary:
 			break
 		Bots.jugar_turno(m, "humano", rng)
 		m.terminar_turno()
-	var res := {"raiz": 0, "brecha": brecha}
+	var res := {"raiz": 0, "brecha": brecha, "gobierna": not vistos.is_empty()}
 	for f in FAMILIAS:
 		res[f] = 0
 	for id in vistos:
@@ -75,8 +75,15 @@ func _medir(datos: Dictionary) -> Dictionary:
 	var suma := {"raiz": 0.0, "brecha": 1000}
 	for f in FAMILIAS:
 		suma[f] = 0.0
-	for i in range(PARTIDAS):
+	var jugadas := 0
+	var i := 0
+	while jugadas < PARTIDAS and i < PARTIDAS * 4:  # integración 12-14: con la campaña de §R13 el humano puede perder la elección; se cuentan mandatos
 		var r := _mandato(datos, 7300 + i * 13)
+		i += 1
+		if not bool(r["gobierna"]):
+			continue
+		jugadas += 1
+		r.erase("gobierna")
 		for k in r:
 			if k == "brecha":
 				suma[k] = mini(int(suma[k]), int(r[k]))

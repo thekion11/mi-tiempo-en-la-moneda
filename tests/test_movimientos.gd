@@ -30,7 +30,7 @@ func _init() -> void:
 	var gana := 0.0
 	for ef in m.movimientos.metas["meta_salud_1"]["efectos"]:
 		gana += float(ef["delta"]) if String(ef["ind"]) == "capital" else 0.0
-	_check(absf(est.ind("capital") - (cap - m.movimientos.costo_capital_meta() + gana)) < 0.01, "la meta aplica sus efectos (§R12: y cobra su capital)")
+	_check(absf(est.ind("capital") - (cap - m.movimientos.costo_capital_meta() - m.movimientos.costo_capital() + gana)) < 0.01, "la meta aplica sus efectos (§R12: y cobra su capital; R1: más el de su movimiento interno)")
 	_check(m.carta_disponible(m._cartas_por_id["t_desbloqueo"]) and r["desbloqueadas"].has("t_desbloqueo"), "la meta desbloquea la carta")
 	_check(String(m.buscar_meta("meta_salud_1")["razon"]) == "meta_cumplida", "no se cumple dos veces")
 	est.gabinete.assign(AyudaV2.ministros_de(datos, ["salud"], 1))

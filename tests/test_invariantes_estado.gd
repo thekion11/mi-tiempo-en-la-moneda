@@ -25,6 +25,18 @@ func _unicos(a: Array) -> bool:
 	return true
 
 
+func _mov_poderes(e: EstadoSimulacion, L: Dictionary) -> int:
+	## §R14: un poder del árbol (Golpe de timón) da movimientos en la semana en que se usa, por sobre el tope de ahorro.
+	var n := 0
+	for i in range(e.registro_acciones.size() - 1, -1, -1):
+		var a: Dictionary = e.registro_acciones[i]
+		if int(a["turno"]) != e.turno_actual or String(a["etapa"]) != e.etapa:
+			break
+		if String(a["tipo"]) == "habilidad" and String(a["detalle"].get("accion", "")) == "poder":
+			n += int(L["puntos_habilidad"]["nodos"][String(a["detalle"]["id"])]["poder"].get("movimientos", 0))
+	return n
+
+
 func revisar(m: MotorTurno, ctx: String) -> void:
 	var e := m.estado
 	var L: Dictionary = m.catalogo_leyes
@@ -36,7 +48,7 @@ func revisar(m: MotorTurno, ctx: String) -> void:
 		_check(e.dia_actual == 1 + (e.turno_actual - 1) * e.dias_por_turno, "%s: día %d no coincide con el turno %d" % [ctx, e.dia_actual, e.turno_actual])
 	_check(FINALES.has(e.etapa) == not e.resultado_final.is_empty(), "%s: resultado final y etapa incoherentes (%s)" % [ctx, e.etapa])
 	var bono := int(e.bono_mov.get("aprobacion", 0)) + int(e.bono_mov.get("asesores", 0))
-	var tope := maxi(int(L["mano"]["tope_ahorro"]), e.pa_maximo + bono)
+	var tope := maxi(int(L["mano"]["tope_ahorro"]), e.pa_maximo + bono) + _mov_poderes(e, L)
 	_check(e.pa_actual >= 0 and e.pa_actual <= tope, "%s: movimientos %d fuera de 0..%d (tope de ahorro %d, ingreso %d)" % [ctx, e.pa_actual, tope, int(L["mano"]["tope_ahorro"]), e.pa_maximo + bono])
 	for c in e.mano:
 		_check(ids.has(String(c["id"])), "%s: carta de la mano fuera del catálogo" % ctx)
