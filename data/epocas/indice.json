@@ -10278,11 +10278,11 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 45
+        "bajo": 50
        },
        {
         "ind": "cohesion",
-        "bajo": 35
+        "bajo": 40
        }
       ],
       "titulo": "Golpe de Estado del 11 de septiembre de 1973",
@@ -10298,7 +10298,7 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 56
+        "bajo": 70
        }
       ],
       "titulo": "El No ganó el plebiscito",

@@ -25,9 +25,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
-	var fuera := EscenarioCascara.regiones_fuera(d.motor.estado.partido.get("escenario"))  # R2: territorio de la época
-	for id in fuera:
-		d._mapa.atenuadas[String(id)] = true  # región que no era parte de Chile al empezar el gobierno: apagada y sin aprobación
+	var fuera := TerritorioEpoca.aplicar(d._mapa, d.motor)  # R2: territorio de la época (regiones apagadas y sin rótulo de ciudad)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
 		d._mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	d._mapa.region_tocada.connect(d._on_region)

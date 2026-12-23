@@ -161,6 +161,18 @@ Campo opcional de la raíz (`sim/escenario_legitimidad.gd › EscenarioLegitimid
 - Textos: `texto_deriva` y `presiones[].texto` hasta `max_texto_presion` (salen en los motivos de la semana), fuentes hasta `max_fuente_evento`, `epilogo` hasta `max_epilogo_legitimidad` (la pantalla final lo muestra en lugar del epílogo del juego).
 - Con el campo no se dan los logros de escenario marcados `celebra` en `data/escenarios/logros.json`.
 
+## Cáscara de época, duración y finales (R2-epocas_cascara)
+Campos opcionales de la raíz, autocontenidos (`sim/escenario_cascara.gd`, `sim/escenario_finales.gd`, `sim/escenario_calendario.gd`; Python: `tools/validar_escenarios_cascara.py`; épocas: `docs/EPOCAS.md` › «Cáscara de época»):
+```json
+"cascara": {"ministerios": [{"id": "min_interior"}, {"id": "min_defensa", "cartera": "Ministerio de Guerra y Marina", "corto": "Guerra"}, …],
+            "absorbe": {"min_educacion": "min_justicia", …}, "regiones_fuera": ["aysen"], "ocultar": ["mundo", "redes"], "quitar_elenco": ["fiscal_alarcon"]},
+"calendario": {"inicio_mandato": "1886-09-18", "fin_mandato": "1891-09-18"},
+"finales": [{"id": "guerra_civil_1891", "semana": 259, "si": [{"ind": "aprobacion", "bajo": 45}], "titulo": "…", "texto": "…", "evitado": "…", "fuente": "…"}]
+```
+- `cascara.ministerios`: los cargos que existen (ids de ministerio del juego, sin repetir; deben estar Interior y Hacienda), con `cartera` y `corto` juntos o sin ellos (nombre de hoy). `absorbe`: cada cargo ausente va a uno presente. `regiones_fuera` deja al menos una región. `ocultar`: de `continente`, `mundo`, `empresas`, `ciencia`, `comite`, `instituciones`, `nombramientos`, `fees`, `redes`. `quitar_elenco`: ids del elenco ampliado. Un `gabinete_sugerido` solo con cargos que existen. Política: `max_cartera` y `max_corto_cartera`.
+- `calendario.fin_mandato`: fecha que existe, posterior al inicio y a lo más `max_dias_mandato` días (política). El mandato pasa a las semanas enteras entre las dos fechas; los días de los eventos y las semanas de las presiones se miden contra él.
+- `finales`: hasta `max_finales`; `semana` de 1 a las semanas del mandato; `si` con indicadores del juego y umbrales dentro de los límites; textos hasta `max_titulo_evento`, `max_texto_final` y `max_fuente_evento`. Solo valen en el primer periodo.
+
 ## Galería
 Decisión del dueño: compartir por archivo y texto «con galería mía», curada por él en el devlog de itch.io. Cada escenario elegido para la galería va con su **ficha**: una tarjeta corta en Markdown que se lee bien como texto plano.
 - `python3 tools/ficha_escenario.py archivo.json [más.json | carpeta]`: imprime la ficha de cada escenario. Antes lo valida con las funciones de `tools/validar_escenarios.py` (se importan, no se copian) y **se niega** con un escenario que tiene errores (los lista y sale con 1).
