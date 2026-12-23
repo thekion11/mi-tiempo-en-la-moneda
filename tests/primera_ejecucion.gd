@@ -57,6 +57,8 @@ func _captura(nombre: String) -> void:
 func _pulsar(prefijo: String) -> bool:
 	for b in _botones():
 		var t := String(b.get("text"))
+		if t == "":  # §R13: botón sin texto que cubre una tarjeta (afiliación): se busca por su nombre accesible, como lo lee un lector de pantalla
+			t = String((b as Control).accessibility_name)
 		if t.begins_with(prefijo):
 			(b as BaseButton).pressed.emit()
 			return true

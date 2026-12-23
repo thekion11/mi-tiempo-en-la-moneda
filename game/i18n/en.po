@@ -13467,3 +13467,8 @@ msgstr "promise"
 msgid "promesas"
 msgstr "promises"
 
+msgid "Esa ambición de promesas no existe en esta partida: elige pequeñas, medianas o grandes."
+msgstr "That promise ambition doesn't exist in this game: choose small, medium or big."
+
+msgid "La ambición de tus promesas se elige durante la campaña."
+msgstr "You choose how ambitious your promises are during the campaign."

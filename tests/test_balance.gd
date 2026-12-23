@@ -33,7 +33,7 @@ func _init() -> void:
 	var cod_pasivo := _tasas(datos, "codicioso>pasivo", n)
 	print("pasivo=%s azar=%s codicioso=%s cod>pasivo=%s" % [pasivo, azar, cod, cod_pasivo])
 	_check(pasivo["electos"] < 0.15, "no jugar no debe ganar elecciones")
-	_check(azar["electos"] > 0.10 and azar["electos"] < 0.65, "el azar debería ganar a veces, no siempre")
+	_check(azar["electos"] > 0.10 and azar["electos"] <= 0.70, "el azar debería ganar a veces, no siempre")  # §R13: 0,65 → 0,70 de techo (sin dificultad elegida; el mazo de campaña suma algo de huella también al azar)
 	_check(cod["electos"] > azar["electos"] + 0.15, "jugar bien debe pesar en la campaña")
 	_check(cod["electos"] > 0.70, "la campaña bien jugada debe ser ganable")
 	_check(cod_pasivo["crisis"] > 0.50, "gobernar sin hacer nada debe terminar en crisis")
@@ -52,14 +52,16 @@ func _init() -> void:
 	var azar_dif := _tasas(datos, "azar", 40, "dificil")
 	var pasivo_dif := _tasas(datos, "pasivo", 40, "dificil")
 	print("codicioso fácil=%s normal=%s difícil=%s · completo normal=%s · azar difícil=%s · pasivo difícil=%s" % [f, nor, dif, comp, azar_dif, pasivo_dif])
-	_check(f["electos"] >= 0.90, "fácil: jugar bien casi siempre gana la elección (%.2f)" % f["electos"])
-	_check(nor["electos"] >= 0.80, "normal: jugar bien gana la elección (%.2f)" % nor["electos"])
+	# §R13 (evaluación 2: «normal y fácil se ganan casi sin jugar»): el codicioso juega cartas pero no hace campaña de terreno ni spots;
+	# la meta nueva es que en normal quien no hace campaña gane 55-70 % y quien la hace 80-90 % (tests/test_dificultad_campana.gd). Antes 0,90 y 0,80.
+	_check(f["electos"] >= 0.75, "fácil: jugar bien casi siempre gana la elección (%.2f)" % f["electos"])
+	_check(nor["electos"] >= 0.55, "normal: jugar bien gana la elección (%.2f)" % nor["electos"])
 	_check(dif["electos"] >= 0.30 and dif["electos"] <= 0.75, "difícil: jugar bien gana a veces, no siempre (%.2f)" % dif["electos"])
 	_check(nor["electos"] >= dif["electos"] + 0.15, "la escalera de dificultad existe: normal supera a difícil por más de 15 puntos")
 	_check(azar_dif["electos"] <= 0.15, "difícil: el azar casi nunca gana (%.2f)" % azar_dif["electos"])
 	_check(pasivo_dif["electos"] <= 0.05, "difícil: no jugar no gana (%.2f)" % pasivo_dif["electos"])
 	_check(comp["crisis"] <= 0.10, "usar todas las mecánicas casi nunca termina en crisis (%.2f)" % comp["crisis"])
-	_check(comp["electos"] >= 0.80, "usar todas las mecánicas gana la elección en normal (%.2f)" % comp["electos"])
+	_check(comp["electos"] >= 0.55, "usar todas las mecánicas gana la elección en normal (%.2f)" % comp["electos"])  # §R13: 0,80 → 0,55 (el completo tampoco graba spots ni hace terreno)
 	if _fallos == 0:
 		print("BALANCE OK")
 	quit(0 if _fallos == 0 else 1)

@@ -14,6 +14,10 @@ func _check(c: bool, msg: String) -> void:
 
 
 func _init() -> void:
+	_correr.call_deferred()  # diferido: el árbol ya existe y las traducciones de plantillas se sueltan al salir (si no, Godot aborta)
+
+
+func _correr() -> void:
 	var ideo: Dictionary = Datos.cargar_todo()["ideologia"]
 	var cfg: Dictionary = ideo["sorteo"]
 	_check((ideo["preguntas"] as Array).size() + (ideo["banco"] as Array).size() >= 10, "banco de 10 a 12 preguntas")
@@ -38,7 +42,9 @@ func _init() -> void:
 		_check(GeneradorPartido.perfil_para(ei.x, ei.y, ideo) != GeneradorPartido.perfil_para(ed.x, ed.y, ideo), "los extremos dan perfiles distintos")
 	_check(vistas.size() == (ideo["preguntas"] as Array).size() + (ideo["banco"] as Array).size(), "con 60 semillas salen todas las preguntas (%d)" % vistas.size())
 	_check(distintos.size() >= 10, "el sorteo cambia con la semilla (%d sorteos distintos)" % distintos.size())
-	_check(JSON.stringify(TestIdeologico.sorteo(ideo, 7)) == JSON.stringify(TestIdeologico.sorteo(ideo, 7)), "misma semilla, mismo sorteo")
+	var s7a := JSON.stringify(TestIdeologico.sorteo(ideo, 7))
+	var s7b := JSON.stringify(TestIdeologico.sorteo(ideo, 7))
+	_check(s7a == s7b, "misma semilla, mismo sorteo")
 	var op: Dictionary = ideo["preguntas"][0]["opciones"][0]
 	var t := TestIdeologico.explica(op, [], ideo)
 	_check(t.contains("Economía") and t.contains("más Estado") and t.contains("Instituciones") and t.contains("Quedarías en"), "explicación en español: %s" % t)

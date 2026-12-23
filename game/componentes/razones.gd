@@ -281,6 +281,8 @@ const TEXTOS := {
 	"plebiscito_fuera_de_mandato": "La votación caería después del fin de tu mandato: conviene convocarlo antes.",
 	"sin_plebiscito": "No hay un plebiscito en campaña: convoca uno primero.",
 	"campana_semana_usada": "Ya hiciste la acción de campaña de esta semana: vuelve la próxima.",
+	"ambicion_desconocida": "Esa ambición de promesas no existe en esta partida: elige pequeñas, medianas o grandes.",  # §R13
+	"solo_en_campana": "La ambición de tus promesas se elige durante la campaña.",  # §R13
 	"ya_asignado": "Esa cuota ya la tiene otro partido aliado: quítasela primero o entrega otra.",
 	"fuera_del_gabinete": "Ese ministro no está en tu gabinete: entrega un cargo que sí tengas.",
 	"asesor_no_contratado": "Ese asesor no está contratado: contrátalo primero.",

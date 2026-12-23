@@ -42,8 +42,14 @@ func _tarjetas() -> void:
 		_col.add_child(fila)
 	if fila != _col:
 		_col.alignment = BoxContainer.ALIGNMENT_CENTER  # escritorio: el grupo queda centrado en la ventana, no pegado arriba con la mitad vacía
+	else:  # teléfono: las tarjetas en un desplazable que usa el alto; Escenarios y Volver quedan siempre a la vista (letra máxima)
+		fila = FilasUI.col(12)
+		fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var sc := FilasUI.scroll(fila)
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_col.add_child(sc)
 	for k in ["propio", "independiente", "existente"]:
-		if fila != _col:
+		if fila is HBoxContainer:
 			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
 		fila.add_child(_tarjeta_vertical(ops[k], k))
