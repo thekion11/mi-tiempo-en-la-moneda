@@ -55,9 +55,16 @@ static func separar_fuente(texto: String) -> Array:
 static func con_fuente(texto: String, tam: int = 12, color: Color = Tema.TEXTO_SUAVE) -> Control:
 	## Etiqueta con las citas de artículos plegadas en «Fuente»; sin citas, una etiqueta común.
 	var p := separar_fuente(Idioma.t(texto))
+	var out: Control
 	if String(p[1]) == "":
 		var l := Tema.etiqueta(texto, tam, color)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 0.0
-		return l
-	return crear(String(p[0]), Idioma.t("Fuente"), String(p[1]), tam, color)
+		out = l
+	else:
+		out = crear(String(p[0]), Idioma.t("Fuente"), String(p[1]), tam, color)
+	if RegEx.create_from_string("(?i)ficti|ilustrativ").search(texto) != null:  # integración con main: el rótulo legal sigue siendo nota al pie
+		for l in [out] + out.find_children("*", "Label", true, false):
+			if l is Label:
+				(l as Label).set_meta("nota_legal", true)
+	return out

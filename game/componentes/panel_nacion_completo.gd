@@ -97,7 +97,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		fila.add_child(b)
 	var cont := MapaContinente.new()
 	cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 293.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento
+	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 301.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento (integración: la cabecera de main es más alta)
 	cont.visible = false
 	var vec: Dictionary = datos_vecinos()
 	var preparar_cont := func(_c: Variant = null) -> void:  # oculto al abrir: se prepara en el cuadro siguiente (o al tocar Continente)
