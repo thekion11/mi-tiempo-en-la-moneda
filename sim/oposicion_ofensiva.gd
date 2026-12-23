@@ -212,6 +212,8 @@ static func actuar(m: MotorTurno, st: Dictionary, accion: String, id: String, su
 			exito = suerte.call("ali:" + id, p) if o.has("prob") else true
 			efectos = (o["efectos"] as Array) + ([] if exito else o.get("mal", []))
 			_legar(m, "alianza", float(o["huella"]) if exito else float(o.get("mal_huella", 0.0)))
+	if accion != "alianza":  # §R13: lo que sale bien o mal pesa en tus primarias internas (la acusación que cae en el Senado no suma ni resta)
+		PrimariasPartido.registrar_accion(m, st, accion, exito, accion == "acusar" and bool(detalle.get("camara", false)) and not exito)
 	return {"exito": exito, "efectos": efectos, "detalle": detalle}
 
 

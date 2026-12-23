@@ -63,6 +63,8 @@ func _pulsar(prefijo: String) -> bool:
 	var traducido := tr(prefijo)
 	for b in _botones():
 		var t := String(b.get("text"))
+		if t == "":  # §R13: botón sin texto que cubre una tarjeta (afiliación): se busca por su nombre accesible, como lo lee un lector de pantalla
+			t = String((b as Control).accessibility_name)
 		if t.begins_with(prefijo) or t.begins_with(traducido) or b.atr(t).begins_with(traducido):
 			(b as BaseButton).pressed.emit()
 			return true

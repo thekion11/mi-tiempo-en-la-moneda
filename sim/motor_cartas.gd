@@ -213,11 +213,12 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 			ef_apr += float(ef.get("campana", ef["delta"]))  # `campana`: valor de la aprobación en campaña (independiente del alcance y del tamaño que tiene en el gobierno)
 	var ya := _m.estado.promesas_campana.any(func(p: Dictionary) -> bool: return p["carta_id"] == carta["id"])
 	var delta := maxf(float(camp["piso_aprobacion_carta"]), (float(camp["aprobacion_base_por_carta"]) + ef_apr) * float(_m._h("bono_aprobacion_promesa")))
+	delta *= AmbicionPromesas.mult_aprobacion(_m)  # §R13: promesas pequeñas, medianas o grandes
 	if ya:
 		delta *= float(_m.catalogo_leyes["repeticion_promesa"])
 	else:
 		_m.estado.promesas_campana.append({"carta_id": carta["id"], "titulo": carta["titulo"],
-				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false})
+				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false, "ambicion": AmbicionPromesas.nivel(_m)})
 	var a0 := float(_m.estado.indicadores.get("aprobacion", 0.0))
 	_m.fx.delta_aprobacion(delta, region_id, true)
 	_m.fx.anotar("aprobacion", "promesa «%s»" % String(carta["titulo"]), float(_m.estado.indicadores.get("aprobacion", 0.0)) - a0)  # panel «¿Por qué pasó esto?»: solo salida
@@ -428,7 +429,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 			tc = _m.legal.resolver_tc(String(p["tipo_ley"]))
 			ok = not bool(tc["cae"])
 			if not ok:
-				_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]), "el Tribunal Constitucional derribó una ley")
+				_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 		else:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
 		if ok:

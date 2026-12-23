@@ -130,6 +130,8 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	var umbral := float(e.ultima_eleccion.get("umbral", float(m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"])))
 	r["voto"] = float(e.resultado_final.get("voto_final", 0.0))
 	r["margen_voto"] = maxf(0.0, umbral - float(r["voto"])) if motivo == "derrota_electoral" else 0.0
+	r["primarias"] = 1 if bool(e.resultado_final.get("primarias", false)) else 0  # §R13: perdiste las primarias internas de tu partido
+	r["retador"] = String(e.ultima_eleccion.get("retador", "")) if int(r["primarias"]) == 1 else ""
 	var caidas := 0
 	for c in e.carrera:
 		caidas += 1 if String(c.get("resultado", "")) in ["crisis", "derrota_electoral"] else 0
@@ -238,11 +240,38 @@ static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictiona
 
 
 static func elegir(r: Dictionary, leyes: Dictionary) -> String:
-	## Id del primer final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar).
-	for f in leyes["desenlaces"]["lista"]:
-		if String(f["motivo"]) == String(r["motivo"]) and cumple(f, r, leyes["legado_carrera"]):
+	## Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
+	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero.
+	var cfg: Dictionary = leyes["desenlaces"]
+	var mejor := ""
+	var mejor_v := -INF
+	for f in cfg["lista"]:
+		if String(f["motivo"]) != String(r["motivo"]) or not cumple(f, r, leyes["legado_carrera"]):
+			continue
+		if String(r["motivo"]) != "fin_mandato" or (cfg.get("prioridad", []) as Array).has(String(f["id"])):
 			return String(f["id"])
-	return ""
+		var v := _destaca(f, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))
+		if v > mejor_v:
+			mejor_v = v
+			mejor = String(f["id"])
+	return mejor
+
+
+static func _destaca(f: Dictionary, r: Dictionary, escalas: Dictionary, bono: float) -> float:
+	## Cuánto sobresale el gobierno en el rasgo del final: lo que pasa su primera condición numérica (campo_min o campo_max) dividido
+	## por la escala del campo, más `bono` (desenlaces › bono_condicion) por cada condición adicional (los finales más exigentes ganan el empate). Sin condición numérica:
+	## −1 (el final genérico solo gana si no hay otro).
+	var extra := bono * float(f.size() - 3)  # id, motivo y la primera condición no suman
+	for k in f:
+		var clave := String(k)
+		if not (clave.ends_with("_min") or clave.ends_with("_max")) or clave.begins_with("tramo_"):
+			continue
+		var campo := clave.substr(0, clave.length() - 4)
+		var umbral := float(f[k])
+		var esc := float(escalas.get(campo, maxf(absf(umbral), 1.0)))
+		var margen := float(r[campo]) - umbral if clave.ends_with("_min") else umbral - float(r[campo])
+		return margen / esc + extra
+	return -1.0
 
 
 static func calcular(m: MotorTurno) -> Dictionary:

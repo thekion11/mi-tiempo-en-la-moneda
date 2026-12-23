@@ -46,7 +46,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		main.mostrar_afiliacion()
 		await process_frame
 		var af: Node = main._pantalla
-		_check(af.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return b.name != "Escenarios").size() == 3, "afiliación: tres tarjetas (más la entrada a Escenarios, §FD)")
+		_check(af.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return not (String(b.name) in ["Escenarios", "VolverMenu"])).size() == 3, "afiliación: tres tarjetas (más Escenarios, §FD, y Volver, §R13)")
 		af._elegir("existente")
 		await process_frame
 		await process_frame
@@ -349,8 +349,9 @@ func _fin_y_cartera(main: Node, dia: Node) -> void:
 		for clave in ["Puntaje final", "Promesas cumplidas", "Leyes aprobadas", "Obras terminadas", "Línea de tiempo"]:
 			_check(t.contains(clave), "el fin de partida debe mostrar: " + clave)
 		_check(not t.contains("votos"), "el fin de partida no debe hablar de votos")
-		var vb := _boton(pf, "Volver al inicio")
+		var vb := pf.find_child("SeguirCarrera", true, false) as Button  # §R13: el único botón principal es «Seguir tu carrera»
 		_check(vb != null and vb.get_global_rect() == Rect2(16, 739, 358, 52), "el botón principal del fin debe estar en la posición fija (%s)" % (vb.get_global_rect() if vb != null else Rect2()))
+		_check(_boton(pf, "Volver al inicio") != null, "el fin ofrece «Volver al inicio» como secundario")
 		_check_tactil(pf, "fin de partida")
 	est.etapa = "derrota_electoral"
 	est.resultado_final = {"motivo": "derrota_electoral", "voto_final": 40.0, "puntaje": 0}

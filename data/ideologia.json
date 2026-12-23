@@ -305,5 +305,207 @@
     },
     "riesgo_ejecucion": 18.0,
     "viviendas_anio": 55000.0
+  },
+  "banco": [
+    {
+      "id": "preg_educacion",
+      "texto": "Para mejorar la educación escolar, tu apuesta es:",
+      "opciones": [
+        {
+          "etiqueta": "Educación pública gratuita y fin del financiamiento compartido",
+          "delta_eco": -0.3,
+          "delta_inst": -0.12
+        },
+        {
+          "etiqueta": "Más recursos a la educación pública y apoyo a los profesores",
+          "delta_eco": -0.12,
+          "delta_inst": -0.02
+        },
+        {
+          "etiqueta": "Evaluación docente exigente y recursos según resultados",
+          "delta_eco": 0.02,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Subvención por alumno y libertad para elegir colegio",
+          "delta_eco": 0.15,
+          "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Bono escolar a las familias y colegios particulares con más libertad",
+          "delta_eco": 0.3,
+          "delta_inst": 0.12
+        }
+      ],
+      "arte": "educacion"
+    },
+    {
+      "id": "preg_salud",
+      "texto": "Sobre el sistema de salud, ¿qué priorizas?",
+      "opciones": [
+        {
+          "etiqueta": "Un fondo único público para toda la población",
+          "delta_eco": -0.3,
+          "delta_inst": -0.1
+        },
+        {
+          "etiqueta": "Fortalecer Fonasa y la atención primaria",
+          "delta_eco": -0.12,
+          "delta_inst": 0.0
+        },
+        {
+          "etiqueta": "Plan universal con prestadores públicos y privados",
+          "delta_eco": 0.0,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Isapres reguladas con un fondo de compensación",
+          "delta_eco": 0.15,
+          "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Libertad de elegir seguro y subsidio a la demanda",
+          "delta_eco": 0.28,
+          "delta_inst": 0.08
+        }
+      ],
+      "arte": "salud"
+    },
+    {
+      "id": "preg_agua",
+      "texto": "En una cuenca con sequía, el agua debe ser:",
+      "opciones": [
+        {
+          "etiqueta": "Un bien público administrado por las comunidades",
+          "delta_eco": -0.25,
+          "delta_inst": -0.2
+        },
+        {
+          "etiqueta": "Prioridad al consumo humano, con derechos revisables",
+          "delta_eco": -0.12,
+          "delta_inst": -0.05
+        },
+        {
+          "etiqueta": "Una autoridad de cuenca técnica que reparta según escasez",
+          "delta_eco": 0.0,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Mercado de derechos con más fiscalización",
+          "delta_eco": 0.12,
+          "delta_inst": 0.15
+        },
+        {
+          "etiqueta": "Derechos de propiedad firmes para invertir en riego",
+          "delta_eco": 0.25,
+          "delta_inst": 0.12
+        }
+      ],
+      "arte": "medioambiente_agua"
+    },
+    {
+      "id": "preg_trabajo",
+      "texto": "En el mercado laboral, tu prioridad es:",
+      "opciones": [
+        {
+          "etiqueta": "Negociación por rama y sindicatos más fuertes",
+          "delta_eco": -0.3,
+          "delta_inst": -0.12
+        },
+        {
+          "etiqueta": "Subir el sueldo mínimo y reducir la jornada",
+          "delta_eco": -0.12,
+          "delta_inst": -0.02
+        },
+        {
+          "etiqueta": "Capacitación y subsidios a la contratación",
+          "delta_eco": 0.02,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Flexibilidad pactada entre empresa y trabajadores",
+          "delta_eco": 0.15,
+          "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Menos costos de contratar y despedir para crear empleo",
+          "delta_eco": 0.28,
+          "delta_inst": 0.1
+        }
+      ],
+      "arte": "trabajo"
+    },
+    {
+      "id": "preg_litio",
+      "texto": "Sobre el litio y la minería, ¿qué modelo prefieres?",
+      "opciones": [
+        {
+          "etiqueta": "Empresa nacional del litio con control estatal total",
+          "delta_eco": -0.32,
+          "delta_inst": -0.1
+        },
+        {
+          "etiqueta": "Alianzas con el Estado como socio mayoritario",
+          "delta_eco": -0.15,
+          "delta_inst": 0.02
+        },
+        {
+          "etiqueta": "Contratos públicos licitados con royalty alto",
+          "delta_eco": 0.0,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Concesiones privadas con reglas ambientales claras",
+          "delta_eco": 0.15,
+          "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Apertura a la inversión privada con impuestos bajos",
+          "delta_eco": 0.3,
+          "delta_inst": 0.1
+        }
+      ],
+      "arte": "energia"
+    },
+    {
+      "id": "preg_protesta",
+      "texto": "Ante protestas masivas que bloquean las calles:",
+      "opciones": [
+        {
+          "etiqueta": "Abrir un proceso constituyente o un plebiscito",
+          "delta_eco": -0.05,
+          "delta_inst": -0.35
+        },
+        {
+          "etiqueta": "Mesas de diálogo con los movimientos sociales",
+          "delta_eco": -0.05,
+          "delta_inst": -0.12
+        },
+        {
+          "etiqueta": "Un acuerdo con todos los partidos en el Congreso",
+          "delta_eco": 0.0,
+          "delta_inst": 0.12
+        },
+        {
+          "etiqueta": "Orden público primero y reformas después",
+          "delta_eco": 0.03,
+          "delta_inst": 0.25
+        },
+        {
+          "etiqueta": "Estado de excepción y ley de seguridad",
+          "delta_eco": 0.06,
+          "delta_inst": 0.35
+        }
+      ],
+      "arte": "politica_reforma"
+    }
+  ],
+  "sorteo": {
+    "nota": "§R13 (23-dic-2026, evaluación 2: «sortear 6 de un banco de 10-12 preguntas por partida»): el test del partido propio y del independiente toma las preguntas `fijas` y completa `total` con otras sorteadas de preguntas + banco (game/componentes/test_ideologico.gd; cada sesión guarda su sorteo). Las preguntas del banco tienen la misma escala que las seis de siempre, así que el perfil cae en el mismo rango. Quien entra a un partido existente sigue confirmando las primeras de `preguntas`. Bajo cada respuesta, el test dice qué mueve (eje económico e institucional) y a qué perfil te acerca.",
+    "total": 6,
+    "fijas": [
+      "preg_rol_estado",
+      "preg_regla_fiscal"
+    ]
   }
 }

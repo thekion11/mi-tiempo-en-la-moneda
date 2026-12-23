@@ -161,13 +161,13 @@ func _probar_saltar(capa: Control) -> void:
 	var cerro := [0]
 	var d := DialogoPersonaje.abrir(capa, _lineas())
 	d.cerrado.connect(func() -> void: cerro[0] += 1)
-	(d.get_node("Saltar") as Button).pressed.emit()
+	(d.find_child("Saltar", true, false) as Button).pressed.emit()
 	_check(cerro[0] == 1, "«Saltar» sin opciones cierra")
 	var corrio := [0]
 	var d2 := DialogoPersonaje.abrir(capa, _lineas(), [{"texto": "Bien", "accion": func() -> void: corrio[0] += 1}])
 	d2.saltar()
 	_check(d2.con_opciones() and d2.linea_actual() == 2 and not d2.escribiendo(), "«Saltar» con opciones va a la última línea y a las opciones")
-	_check((d2.get_node("Saltar") as Button).text == "Cerrar", "con opciones a la vista «Saltar» pasa a «Cerrar»")
+	_check((d2.find_child("Saltar", true, false) as Button).text == "Cerrar", "con opciones a la vista «Saltar» pasa a «Cerrar»")
 	d2.saltar()
 	_check(corrio[0] == 0 and d2.is_queued_for_deletion(), "«Cerrar» cierra sin elegir")
 	var d3 := DialogoPersonaje.abrir(capa, _lineas())
@@ -201,17 +201,18 @@ func _probar_tamanos() -> void:
 		await process_frame
 		var r := Rect2(Vector2.ZERO, tam)
 		for n in ["Burbuja", "Personaje0", "Saltar", "Opciones"]:
-			var c := d.get_node(n) as Control
+			var c := d.find_child(n, true, false) as Control
 			var g := c.get_global_rect()
 			_check(r.grow(1.0).encloses(g), "%s cabe en %s (%s)" % [n, tam, g])
 		var burbuja := (d.get_node("Burbuja") as Control).get_global_rect()
 		var pers := (d.get_node("Personaje0") as Control).get_global_rect()
 		_check(burbuja.end.y <= pers.position.y + 1.0, "la burbuja queda sobre el personaje en %s" % tam)
 		_check(burbuja.size.x <= DialogoPersonaje.ANCHO_MAX + 0.5, "la burbuja no pasa de su ancho máximo en %s" % tam)
-		var sb := (d.get_node("Saltar") as Control).get_global_rect()
-		_check(sb.size.y >= Tema.TACTIL - 0.5, "«Saltar» mide al menos %d px" % int(Tema.TACTIL))
+		var sb := (d.find_child("Saltar", true, false) as Control).get_global_rect()
+		_check(burbuja.encloses(sb), "§R13: «Saltar» va dentro de la burbuja en %s" % tam)
+		_check((d.find_child("Saltar", true, false) as Control).size.y >= Tema.TACTIL - 0.5, "«Saltar» mide al menos %d px (%s; la burbuja entra con una escala breve)" % [int(Tema.TACTIL), sb])
 		var sc := d.get_node("Opciones") as ScrollContainer
-		_check(sc.get_global_rect().position.y >= sb.end.y - 0.5, "las opciones no tapan «Saltar» en %s" % tam)
+		_check(sc.get_global_rect().end.y <= sb.position.y + 0.5, "las opciones no tapan «Saltar» en %s" % tam)
 		d.cerrar()
 		capa.queue_free()
 		await process_frame

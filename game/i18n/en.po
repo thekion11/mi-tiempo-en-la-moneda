@@ -4850,12 +4850,12 @@ msgid "Ese programa ya está en curso o completado: elige otro."
 msgstr "That program is already under way or completed: choose another."
 
 #: game/componentes/razones.gd:116
-msgid "Primero completa la tecnología que este programa necesita."
-msgstr "First complete the technology this program needs."
+msgid "Primero completa lo que este programa necesita: otra tecnología o un nodo del árbol de habilidades (lo dice la ficha)."
+msgstr "First complete what this program needs: another technology or a node of the skill tree (the card says which)."
 
 #: game/componentes/razones.gd:117
-msgid "Ya tienes un programa de investigación en curso: espera a que termine o cancélalo."
-msgstr "You already have a research program under way: wait for it to finish or cancel it."
+msgid "Todos tus cupos de investigación están ocupados: espera a que termine un programa o cancélalo."
+msgstr "All your research slots are taken: wait for a program to finish or cancel one."
 
 #: game/componentes/razones.gd:118
 msgid "Ese programa no está en curso: elige uno en curso para cancelarlo."
@@ -7837,7 +7837,7 @@ msgstr "Choose a card"
 
 #: game/pantallas/overlays_dia.gd:351
 msgid "Pasa %s"
-msgstr "%s happens"
+msgstr "Moves on %s"
 
 #: game/pantallas/overlays_dia.gd:370
 msgid "Ir a la región"
@@ -14601,3 +14601,376 @@ msgstr "REAL DATA"
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
 
+
+
+msgid "No tienes el capital político que cuesta esta meta: recupéralo y vuelve a intentarlo."
+msgstr "You don't have the political capital this goal costs: build it back up and try again."
+
+msgid "Además cuesta %s de capital político."
+msgstr "It also costs %s political capital."
+
+msgid "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir."
+msgstr "You specialized in the rival branch: the advanced level of this one is now closed. Forgetting your skills opens it again."
+
+msgid "Esta habilidad está oculta: sigue jugando; se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno."
+msgstr "This skill is hidden: keep playing; it reveals itself when your career meets all its signs in a single government."
+
+msgid "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): revisa la ficha y complétalo primero."
+msgstr "Your career still lacks something this node asks for (for example, two branches up to level 4): check the card and complete it first."
+
+msgid "Ese poder no es tuyo: primero compra su nodo de maestría en el árbol de habilidades."
+msgstr "That power isn't yours: first buy its mastery node in the skill tree."
+
+msgid "Los poderes se usan gobernando: espera a asumir."
+msgstr "Powers are used while governing: wait until you take office."
+
+msgid "Ese poder se está recargando: vuelve a usarlo cuando termine la recarga (lo dice el poder)."
+msgstr "That power is recharging: use it again when it's ready (the power says when)."
+
+msgid " · en efecto %s más"
+msgstr " · in effect %s more"
+
+msgid "Abre: %s."
+msgstr "Opens: %s."
+
+msgid "Nivel %d · %s"
+msgstr "Level %d · %s"
+
+msgid "Personaje maximizado: %d de %d habilidades · faltan %s"
+msgstr "Maxed-out character: %d of %d skills · %s to go"
+
+msgid "Personaje maximizado: tienes todas las habilidades."
+msgstr "Maxed-out character: you have every skill."
+
+msgid "Poder: %s."
+msgstr "Power: %s."
+
+msgid "Requiere: %s."
+msgstr "Requires: %s."
+
+msgid "Señales: %d de %d."
+msgstr "Signs: %d of %d."
+
+msgid "Sinergias"
+msgstr "Synergies"
+
+msgid "Tus poderes"
+msgstr "Your powers"
+
+msgid "Usar · cuesta %s"
+msgstr "Use · costs %s"
+
+msgid "Vuelve en %s"
+msgstr "Back in %s"
+
+msgid "El nodo «%s» abre un tercer programa a la vez y la rama Frontera."
+msgstr "The \"%s\" node opens a third program at a time and the Frontier branch."
+
+msgid "Requiere: %s"
+msgstr "Requires: %s"
+
+msgid "Metropolitana de Santiago"
+msgstr "Santiago Metropolitan Region"
+
+msgid "Arica y Parinacota"
+msgstr "Arica and Parinacota"
+
+msgid "Magallanes y la Antártica Chilena"
+msgstr "Magallanes and Chilean Antarctica"
+
+msgid "La Araucanía"
+msgstr "La Araucanía"
+
+msgid "Tarapacá"
+msgstr "Tarapacá"
+
+msgid "Atacama"
+msgstr "Atacama"
+
+msgid "O'Higgins"
+msgstr "O'Higgins"
+
+msgid "Maule"
+msgstr "Maule"
+
+msgid "Ñuble"
+msgstr "Ñuble"
+
+msgid "Biobío"
+msgstr "Biobío"
+
+msgid "Los Ríos"
+msgstr "Los Ríos"
+
+msgid "Los Lagos"
+msgstr "Los Lagos"
+
+msgid "Diario de papel"
+msgstr "Print newspaper"
+
+msgid "Diario económico"
+msgstr "Business newspaper"
+
+msgid "Diario popular"
+msgstr "Tabloid"
+
+msgid "Medio digital"
+msgstr "Digital outlet"
+
+msgid "Radio regional"
+msgstr "Regional radio"
+
+msgid "Televisión pública"
+msgstr "Public television"
+
+msgid "antisistema"
+msgstr "anti-establishment"
+
+msgid "de la calle"
+msgstr "street-level"
+
+msgid "de terreno"
+msgstr "hands-on"
+
+msgid "del aparato"
+msgstr "party machine"
+
+msgid "disciplinado"
+msgstr "disciplined"
+
+msgid "hecho a pulso"
+msgstr "self-made"
+
+msgid "mediático"
+msgstr "media-savvy"
+
+msgid "parlamentario"
+msgstr "parliamentarian"
+
+msgid "tecnócrata"
+msgstr "technocrat"
+
+msgid "Gobierno recordado"
+msgstr "Remembered government"
+
+msgid "Gobierno correcto"
+msgstr "Decent government"
+
+msgid "Gobierno sin huella"
+msgstr "Forgettable government"
+
+msgid "Estadista"
+msgstr "Statesman"
+
+msgid "Figura nacional"
+msgstr "National figure"
+
+msgid "Ex Presidente"
+msgstr "Former President"
+
+msgid "Ex gobernante"
+msgstr "Former ruler"
+
+msgid "Ley 21.419"
+msgstr "Law 21.419"
+
+msgid "Ley 21.091"
+msgstr "Law 21.091"
+
+msgid "Ley 18.020"
+msgstr "Law 18.020"
+
+msgid "Ley 20.743"
+msgstr "Law 20.743"
+
+msgid "Ley 21.667"
+msgstr "Law 21.667"
+
+msgid "Ley 18.778"
+msgstr "Law 18.778"
+
+msgid "Ley 20.378"
+msgstr "Law 20.378"
+
+msgid "Decreto Supremo 49 (V. y U.); monto por glosa de la Ley de Presupuestos"
+msgstr "Supreme Decree 49 (Housing and Urban Planning); amount set by a Budget Law item"
+
+msgid "Decreto Supremo 52 (V. y U.); monto por glosa de la Ley de Presupuestos"
+msgstr "Supreme Decree 52 (Housing and Urban Planning); amount set by a Budget Law item"
+
+msgid "Programa por glosa de la Ley de Presupuestos (Junaeb)"
+msgstr "Program set by a Budget Law item (Junaeb)"
+
+msgid "El retador es débil"
+msgstr "The challenger is weak"
+
+msgid "El retador es fuerte"
+msgstr "The challenger is strong"
+
+msgid "La derrota anterior te pesa"
+msgstr "Your last defeat weighs on you"
+
+msgid "Lo que hiciste en la oposición"
+msgstr "What you did in opposition"
+
+msgid "PRIMARIAS DE TU PARTIDO · EN %s"
+msgstr "YOUR PARTY'S PRIMARIES · IN %s"
+
+msgid "Si pierdes las primarias, otro será el candidato y tu carrera sigue en la oposición."
+msgstr "If you lose the primaries, someone else will be the candidate and your career goes on in the opposition."
+
+msgid "Te disputa la candidatura %s: %s"
+msgstr "%s is challenging you for the nomination: %s"
+
+msgid "Tu alianza agrada a las bases"
+msgstr "Your alliance pleases the grassroots"
+
+msgid "Tu alianza molesta a las bases"
+msgstr "Your alliance upsets the grassroots"
+
+msgid "Tu aprobación te ayuda"
+msgstr "Your approval helps you"
+
+msgid "Tu aprobación te pesa"
+msgstr "Your approval weighs on you"
+
+msgid "Tu partido está dividido"
+msgstr "Your party is divided"
+
+msgid "Tu partido está unido"
+msgstr "Your party is united"
+
+msgid "Tus acciones que salieron mal en la oposición"
+msgstr "Your moves that went wrong in opposition"
+
+msgid "Vas cómodo: la militancia te prefiere."
+msgstr "You're comfortably ahead: the members prefer you."
+
+msgid "Vas en riesgo de perder la candidatura."
+msgstr "You're at risk of losing the nomination."
+
+msgid "Vas peleado: cualquier tropiezo te puede costar la candidatura."
+msgstr "It's a close race: any slip could cost you the nomination."
+
+msgid "Alianza"
+msgstr "Alliance"
+
+msgid "Fiscalizar"
+msgstr "Oversight"
+
+msgid "Leyes"
+msgstr "Bills"
+
+msgid "Postura"
+msgstr "Stance"
+
+msgid "el gobierno se desgasta %s"
+msgstr "the government weakens %s"
+
+msgid "el gobierno se fortalece %s"
+msgstr "the government strengthens %s"
+
+msgid "Lista %s y aliados (%s)"
+msgstr "%s and allies list (%s)"
+
+msgid "izquierda"
+msgstr "left"
+
+msgid "centroizquierda"
+msgstr "center-left"
+
+msgid "centro"
+msgstr "center"
+
+msgid "centroderecha"
+msgstr "center-right"
+
+msgid "derecha"
+msgstr "right"
+
+msgid "Partidos ficticios o del escenario; el reparto entre listas rivales es ilustrativo."
+msgstr "Fictional or scenario parties; the split among rival lists is illustrative."
+
+msgid "Derrota en las primarias"
+msgstr "Defeat in the primaries"
+
+msgid "Perdiste las primarias internas de tu partido: sacaste %s %% de los votos de la militancia y el candidato será %s. Tu carrera sigue en la oposición."
+msgstr "You lost your party's internal primaries: you got %s %% of the members' votes and the candidate will be %s. Your career goes on in the opposition."
+
+msgid "Bancada: en tu primera elección conservas %d senadores de la mitad del Senado que no se vota; los diputados y la otra mitad los decide tu votación (hoy el partido tiene %d senadores y %d diputados)."
+msgstr "Caucus: in your first election you keep %d senators in the half of the Senate that isn't up for a vote; the deputies and the other half are decided by your vote (today the party has %d senators and %d deputies)."
+
+msgid "La cifra dorada junto a cada región, a la derecha del mapa, es lo que ya dejaste ahí."
+msgstr "The gold figure next to each region, to the right of the map, is what you've already left there."
+
+msgid "Huella de tu campaña: %s puntos de voto"
+msgstr "Your campaign footprint: %s vote points"
+
+msgid "Si sale bien: %s puntos de voto estimados el día de la elección."
+msgstr "If it goes well: an estimated %s vote points on election day."
+
+msgid "Riesgo de que salga mal: %s (%s puntos)."
+msgstr "Risk that it backfires: %s (%s points)."
+
+msgid "Tu campaña aún no deja nada fijo para el día de la elección: lo que hagas cada semana se irá sumando aquí."
+msgstr "Your campaign hasn't banked anything for election day yet: what you do each week will add up here."
+
+msgid "Economía: %s"
+msgstr "Economy: %s"
+
+msgid "Instituciones: %s"
+msgstr "Institutions: %s"
+
+msgid "Quedarías en: %s"
+msgstr "You'd land on: %s"
+
+msgid "casi no se mueve"
+msgstr "barely moves"
+
+msgid "%s hacia %s"
+msgstr "%s toward %s"
+
+msgid "mucho"
+msgstr "strongly"
+
+msgid "algo"
+msgstr "somewhat"
+
+msgid "un poco"
+msgstr "slightly"
+
+msgid "más Estado"
+msgstr "more state"
+
+msgid "más mercado"
+msgstr "more market"
+
+msgid "el cambio desde abajo"
+msgstr "change from below"
+
+msgid "el orden y la gradualidad"
+msgstr "order and gradual change"
+
+msgid "Tus promesas"
+msgstr "Your promises"
+
+msgid "votos ×%s · costo ×%s"
+msgstr "votes ×%s · cost ×%s"
+
+msgid "Aún no prometes nada: cada carta que juegas en la campaña es una promesa."
+msgstr "You haven't promised anything yet: every card you play in the campaign is a promise."
+
+msgid "Llevas %s. Si no cumples ninguna, en cada evaluación del legado te costarían %s de capital y %s de aprobación."
+msgstr "You have %s. If you keep none of them, each legacy review would cost you %s capital and %s approval."
+
+msgid "promesa"
+msgstr "promise"
+
+msgid "promesas"
+msgstr "promises"
+
+msgid "Esa ambición de promesas no existe en esta partida: elige pequeñas, medianas o grandes."
+msgstr "That promise ambition doesn't exist in this game: choose small, medium or big."
+
+msgid "La ambición de tus promesas se elige durante la campaña."
+msgstr "You choose how ambitious your promises are during the campaign."

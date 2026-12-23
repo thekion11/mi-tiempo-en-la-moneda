@@ -69,9 +69,11 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	var est := _m.estado
 	var carta: Dictionary = {}
 	var ra := est.registro_acciones
+	var etapa := est.etapa
+	var desde := est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0))  # leído una vez, no en cada acción (§R12-R14 rendimiento)
 	for i in range(ra.size() - 1, -1, -1):
 		var a: Dictionary = ra[i]
-		if String(a["etapa"]) != est.etapa or int(a["turno"]) < est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0)):
+		if String(a["etapa"]) != etapa or int(a["turno"]) < desde:
 			break
 		if String(a["tipo"]) == "carta":
 			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), {})
@@ -109,17 +111,34 @@ var _comp_src: Array = []  # la lista de plantillas compilada (si los datos camb
 var _comp: Array = []  # [[etapas o null, categoría, entrada], …] en el orden del catálogo
 var _grupos: Dictionary = {}  # "etapa|categoría|falta" -> [entrada] en el orden del catálogo
 var _gemelos: Array = []  # por autor: posiciones anteriores con el mismo contenido
+# La última compilación, compartida entre motores (§R12-R14 rendimiento: cada guardado reproducido arma un motor nuevo y compilar las
+# plantillas costaba ~1 % de la reproducción). Vale solo para la misma lista de plantillas y de autores (las mismas leyes compartidas).
+static var _s_src: Variant = null
+static var _s_aut: Variant = null
+static var _s_comp: Array = []
+static var _s_grupos: Dictionary = {}
+static var _s_gemelos: Array = []
 
 
 func _grupo(etapa: String, cat: String, falta: int) -> Array:
 	## Plantillas que pueden salir en esta etapa con la carta de esta categoría y sin lo que `falta` esta semana (bits de C_PIDE), en el orden
 	## del catálogo: las demás ni se miran.
 	var src: Array = _cfg()["plantillas"]
+	if (not is_same(src, _comp_src) or _comp.size() != src.size()) and is_same(src, _s_src) and is_same(_cfg()["autores"], _s_aut) \
+			and _s_comp.size() == src.size():
+		_comp_src = src  # otro motor con las mismas leyes (reproducir un guardado las comparte): la misma compilación (§R12-R14 rendimiento)
+		_comp = _s_comp
+		_grupos = _s_grupos
+		_gemelos = _s_gemelos
 	if not is_same(src, _comp_src) or _comp.size() != src.size():
 		_comp_src = src
 		_comp = []
 		_grupos = {}
 		var autores: Array = _cfg()["autores"]
+		_s_src = src
+		_s_aut = autores
+		_s_comp = _comp
+		_s_grupos = _grupos
 		_gemelos = []
 		for i in range(autores.size()):  # autores iguales a uno anterior (no los hay en los datos; se respeta lo que hacía Array.erase)
 			_gemelos.append(PackedInt32Array(range(i).filter(func(k: int) -> bool: return autores[k] == autores[i])))
@@ -134,6 +153,7 @@ func _grupo(etapa: String, cat: String, falta: int) -> Array:
 			_comp.append([cu["etapas"] if cu.has("etapas") else null, String(cu["cat"]) if cu.has("cat") else "", [p, String(p["id"]),
 					String(cu["ind"]) if ind else "", float(cu["bajo"]) if ind and cu.has("bajo") else NAN,
 					float(cu["alto"]) if ind and cu.has("alto") else NAN, pide, pueden]])
+		_s_gemelos = _gemelos
 	var clave := "%s|%s|%d" % [etapa, cat, falta]
 	var l: Variant = _grupos.get(clave)
 	if l == null:

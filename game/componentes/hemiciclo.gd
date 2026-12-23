@@ -69,6 +69,11 @@ func _contados() -> int:
 
 
 func animar(duracion: float = 1.3) -> void:
+	## Los asientos caen y el número cuenta hasta su valor; sin animaciones (o en las capturas), todo al instante (§R13: la captura de la
+	## elección parlamentaria mostraba «9» mientras el título decía 59).
+	if not Movimiento.activo():
+		progreso = 1.0
+		return
 	progreso = 0.0
 	create_tween().tween_property(self, "progreso", 1.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 

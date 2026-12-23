@@ -1,5 +1,5 @@
 extends SceneTree
-## R1-pantallas (22-dic-2026): pantalla final con un solo botón rojo (el del pie; «Seguir tu carrera» es secundario), el texto
+## R1-pantallas (22-dic-2026): pantalla final con un solo botón rojo (el del pie; con §R13 es «Seguir tu carrera» y «Volver al inicio» es secundario), el texto
 ## entero se desplaza (con letra ×1,5 el resumen ya no queda sin alto) y el desglose del puntaje suma el puntaje del motor.
 
 var _fallos := 0
@@ -46,17 +46,19 @@ func _correr() -> void:
 		_check(rojos.size() <= 1, "un solo botón rojo (×%.1f): %s" % [escala, rojos])
 		_check(f.find_child("DesglosePuntaje", true, false) != null, "el desglose del puntaje está en la pantalla")
 		var seguir: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Seguir tu carrera: pasar a la oposición")
-		var pie: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Volver al inicio")
-		if seguir.size() == 1 and pie.size() == 1:
-			var sc := (seguir[0] as Control).get_parent()
+		var volver: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Volver al inicio")
+		var des := f.find_child("DesglosePuntaje", true, false)
+		if seguir.size() == 1 and volver.size() == 1 and des != null:
+			var sc := des.get_parent()  # el área que se desplaza: la que contiene el desglose
 			while sc != null and not (sc is ScrollContainer):
 				sc = sc.get_parent()
-			_check(sc != null, "«Seguir tu carrera» va dentro del texto que se desplaza (×%.1f)" % escala)
+			_check(sc != null, "el texto del final (con el desglose) se desplaza (×%.1f)" % escala)
+			_check(not (sc as Node).is_ancestor_of(seguir[0] as Node) if sc != null else false, "§R13: «Seguir tu carrera» es el botón del pie, fuera del texto que se desplaza (×%.1f)" % escala)
 			_check((seguir[0] as Control).size.y >= 44.0, "«Seguir tu carrera» mide al menos 44 px (×%.1f)" % escala)
-			if sc != null:  # el área que se desplaza termina sobre el botón del pie: nunca se pisan
-				_check((sc as Control).get_global_rect().end.y <= (pie[0] as Control).get_global_rect().position.y + 0.5, "el texto termina sobre el botón del pie (×%.1f)" % escala)
+			if sc != null:  # el área que se desplaza termina sobre los botones secundarios y el del pie: nunca se pisan
+				_check((sc as Control).get_global_rect().end.y <= (volver[0] as Control).get_global_rect().position.y + 0.5, "el texto termina sobre los botones (×%.1f)" % escala)
 		else:
-			_check(false, "faltan los botones del final (%d, %d)" % [seguir.size(), pie.size()])
+			_check(false, "faltan los botones del final o el desglose (%d, %d)" % [seguir.size(), volver.size()])
 		f.queue_free()
 		await process_frame
 	var d := AyudaV2.gobierno(datos, 12)
