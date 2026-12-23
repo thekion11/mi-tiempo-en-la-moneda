@@ -102,6 +102,7 @@ const TEXTOS := {
 	"sala_en_curso": "Ya hay una crisis en curso: termina sus decisiones primero.",
 	"sala_accion_invalida": "Esa acción no existe en la sala de crisis: elige una de las tarjetas de la hora en curso.",
 	"sala_sin_crisis": "No hay una crisis abierta en la sala: sigue con tu semana.",
+	"sin_crisis": "No hay una crisis abierta en la sala: sigue con tu semana.",  # §R7: la sala se vació al cerrar un periodo
 	"sala_etapa_invalida": "Esa decisión ya pasó: elige entre las tarjetas de la hora que marca el reloj.",
 	"sala_requiere": "Esa opción necesita una decisión anterior: primero declara el estado de catástrofe o convoca un acuerdo.",
 	"inst_muy_pronto": "El Congreso acaba de votar una reforma institucional: espera unas semanas antes de la próxima.",
