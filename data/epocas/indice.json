@@ -9296,6 +9296,1018 @@
      ]
     }
    }
+  },
+  "cascara": {
+   "nota": "Copia de tools/epocas_cascara.json (ver su nota): ministerios, territorio, sistemas, elenco, duración, Congreso y finales históricos por época (sim/epoca_cascara.gd). Generado por tools/importar_epocas.py.",
+   "ministerios": {
+    "min_interior": {
+     "si_falta": [],
+     "nombres": [
+      {
+       "desde": 1541,
+       "cartera": "Escribanía de Gobierno",
+       "corto": "Gobierno"
+      },
+      {
+       "desde": 1810,
+       "cartera": "Secretaría de Gobierno",
+       "corto": "Gobierno"
+      },
+      {
+       "desde": 1837,
+       "cartera": "Ministerio del Interior y Relaciones Exteriores",
+       "corto": "Interior"
+      },
+      {
+       "desde": 1871,
+       "cartera": "Ministerio del Interior",
+       "corto": "Interior"
+      },
+      {
+       "desde": 2011,
+       "cartera": "Ministerio del Interior y Seguridad Pública",
+       "corto": "Interior"
+      },
+      {
+       "desde": 2025,
+       "cartera": "Ministerio del Interior",
+       "corto": "Interior"
+      }
+     ]
+    },
+    "min_hacienda": {
+     "si_falta": [],
+     "nombres": [
+      {
+       "desde": 1541,
+       "cartera": "Real Hacienda (oficiales reales)",
+       "corto": "Hacienda"
+      },
+      {
+       "desde": 1810,
+       "cartera": "Secretaría de Hacienda",
+       "corto": "Hacienda"
+      },
+      {
+       "desde": 1837,
+       "cartera": "Ministerio de Hacienda",
+       "corto": "Hacienda"
+      }
+     ]
+    },
+    "min_defensa": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1541,
+       "cartera": "Maestre de campo general del Reino",
+       "corto": "Maestre"
+      },
+      {
+       "desde": 1810,
+       "cartera": "Secretaría de Guerra",
+       "corto": "Guerra"
+      },
+      {
+       "desde": 1837,
+       "cartera": "Ministerio de Guerra y Marina",
+       "corto": "Guerra"
+      },
+      {
+       "desde": 1924,
+       "cartera": "Ministerio de Guerra",
+       "corto": "Guerra"
+      },
+      {
+       "desde": 1932,
+       "cartera": "Ministerio de Defensa Nacional",
+       "corto": "Defensa"
+      }
+     ]
+    },
+    "min_justicia": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1541,
+       "cartera": "Justicia mayor del Reino",
+       "corto": "Justicia"
+      },
+      {
+       "desde": 1810,
+       "cartera": "",
+       "corto": ""
+      },
+      {
+       "desde": 1837,
+       "cartera": "Ministerio de Justicia, Culto e Instrucción Pública",
+       "corto": "Justicia"
+      },
+      {
+       "desde": 1887,
+       "cartera": "Ministerio de Justicia e Instrucción Pública",
+       "corto": "Justicia"
+      },
+      {
+       "desde": 1927,
+       "cartera": "Ministerio de Justicia",
+       "corto": "Justicia"
+      },
+      {
+       "desde": 2016,
+       "cartera": "Ministerio de Justicia y Derechos Humanos",
+       "corto": "Justicia"
+      }
+     ]
+    },
+    "min_exteriores": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1871,
+       "cartera": "Ministerio de Relaciones Exteriores y Colonización",
+       "corto": "Exteriores"
+      },
+      {
+       "desde": 1887,
+       "cartera": "Ministerio de Relaciones Exteriores, Culto y Colonización",
+       "corto": "Exteriores"
+      },
+      {
+       "desde": 1927,
+       "cartera": "Ministerio de Relaciones Exteriores",
+       "corto": "Exteriores"
+      }
+     ]
+    },
+    "min_obras": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1887,
+       "cartera": "Ministerio de Industria y Obras Públicas",
+       "corto": "Industria"
+      },
+      {
+       "desde": 1927,
+       "cartera": "Ministerio de Fomento",
+       "corto": "Fomento"
+      },
+      {
+       "desde": 1942,
+       "cartera": "Ministerio de Obras Públicas y Vías de Comunicación",
+       "corto": "Obras"
+      },
+      {
+       "desde": 1953,
+       "cartera": "Ministerio de Obras Públicas",
+       "corto": "Obras"
+      }
+     ]
+    },
+    "min_educacion": {
+     "si_falta": [
+      "min_justicia",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1927,
+       "cartera": "Ministerio de Educación Pública",
+       "corto": "Educación"
+      },
+      {
+       "desde": 1990,
+       "cartera": "Ministerio de Educación",
+       "corto": "Educación"
+      }
+     ]
+    },
+    "min_salud": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1924,
+       "cartera": "Ministerio de Higiene, Asistencia y Previsión Social",
+       "corto": "Higiene"
+      },
+      {
+       "desde": 1927,
+       "cartera": "Ministerio de Bienestar Social",
+       "corto": "Bienestar"
+      },
+      {
+       "desde": 1932,
+       "cartera": "Ministerio de Salubridad Pública",
+       "corto": "Salubridad"
+      },
+      {
+       "desde": 1959,
+       "cartera": "Ministerio de Salud Pública",
+       "corto": "Salud"
+      },
+      {
+       "desde": 1990,
+       "cartera": "Ministerio de Salud",
+       "corto": "Salud"
+      }
+     ]
+    },
+    "min_trabajo": {
+     "si_falta": [
+      "min_salud",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1932,
+       "cartera": "Ministerio del Trabajo",
+       "corto": "Trabajo"
+      },
+      {
+       "desde": 1959,
+       "cartera": "Ministerio del Trabajo y Previsión Social",
+       "corto": "Trabajo"
+      }
+     ]
+    },
+    "min_agricultura": {
+     "si_falta": [
+      "min_economia",
+      "min_obras",
+      "min_hacienda"
+     ],
+     "nombres": [
+      {
+       "desde": 1924,
+       "cartera": "Ministerio de Agricultura, Industria y Colonización",
+       "corto": "Agricultura"
+      },
+      {
+       "desde": 1930,
+       "cartera": "Ministerio de Agricultura",
+       "corto": "Agricultura"
+      }
+     ]
+    },
+    "min_economia": {
+     "si_falta": [
+      "min_obras",
+      "min_hacienda"
+     ],
+     "nombres": [
+      {
+       "desde": 1942,
+       "cartera": "Ministerio de Economía y Comercio",
+       "corto": "Economía"
+      },
+      {
+       "desde": 1953,
+       "cartera": "Ministerio de Economía",
+       "corto": "Economía"
+      },
+      {
+       "desde": 1960,
+       "cartera": "Ministerio de Economía, Fomento y Reconstrucción",
+       "corto": "Economía"
+      },
+      {
+       "desde": 2011,
+       "cartera": "Ministerio de Economía, Fomento y Turismo",
+       "corto": "Economía"
+      }
+     ]
+    },
+    "min_mineria": {
+     "si_falta": [
+      "min_economia",
+      "min_obras",
+      "min_hacienda"
+     ],
+     "nombres": [
+      {
+       "desde": 1953,
+       "cartera": "Ministerio de Minería",
+       "corto": "Minería"
+      }
+     ]
+    },
+    "min_vivienda": {
+     "si_falta": [
+      "min_obras",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1965,
+       "cartera": "Ministerio de Vivienda y Urbanismo",
+       "corto": "Vivienda"
+      }
+     ]
+    },
+    "min_transportes": {
+     "si_falta": [
+      "min_obras",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1974,
+       "cartera": "Ministerio de Transportes",
+       "corto": "Transportes"
+      },
+      {
+       "desde": 1977,
+       "cartera": "Ministerio de Transportes y Telecomunicaciones",
+       "corto": "Transportes"
+      }
+     ]
+    },
+    "min_bienes": {
+     "si_falta": [
+      "min_hacienda"
+     ],
+     "nombres": [
+      {
+       "desde": 1930,
+       "cartera": "Ministerio de Tierras y Colonización",
+       "corto": "Tierras"
+      },
+      {
+       "desde": 1977,
+       "cartera": "Ministerio de Bienes Nacionales",
+       "corto": "Bienes"
+      }
+     ]
+    },
+    "min_energia": {
+     "si_falta": [
+      "min_mineria",
+      "min_economia",
+      "min_obras",
+      "min_hacienda"
+     ],
+     "nombres": [
+      {
+       "desde": 2010,
+       "cartera": "Ministerio de Energía",
+       "corto": "Energía"
+      }
+     ]
+    },
+    "min_ambiente": {
+     "si_falta": [
+      "min_segpres",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2010,
+       "cartera": "Ministerio del Medio Ambiente",
+       "corto": "Ambiente"
+      }
+     ]
+    },
+    "min_segpres": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1990,
+       "cartera": "Ministerio Secretaría General de la Presidencia",
+       "corto": "Segpres"
+      }
+     ]
+    },
+    "min_segegob": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1976,
+       "cartera": "Ministerio Secretaría General de Gobierno",
+       "corto": "Segegob"
+      }
+     ]
+    },
+    "min_social": {
+     "si_falta": [
+      "min_trabajo",
+      "min_salud",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 1990,
+       "cartera": "Ministerio de Planificación y Cooperación",
+       "corto": "Mideplan"
+      },
+      {
+       "desde": 2011,
+       "cartera": "Ministerio de Desarrollo Social",
+       "corto": "Social"
+      },
+      {
+       "desde": 2019,
+       "cartera": "Ministerio de Desarrollo Social y Familia",
+       "corto": "Social"
+      }
+     ]
+    },
+    "min_deporte": {
+     "si_falta": [
+      "min_educacion",
+      "min_justicia",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2013,
+       "cartera": "Ministerio del Deporte",
+       "corto": "Deporte"
+      }
+     ]
+    },
+    "min_mujer": {
+     "si_falta": [
+      "min_social",
+      "min_trabajo",
+      "min_salud",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2016,
+       "cartera": "Ministerio de la Mujer y la Equidad de Género",
+       "corto": "Mujer"
+      }
+     ]
+    },
+    "min_cultura": {
+     "si_falta": [
+      "min_educacion",
+      "min_justicia",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2018,
+       "cartera": "Ministerio de las Culturas, las Artes y el Patrimonio",
+       "corto": "Culturas"
+      }
+     ]
+    },
+    "min_ciencia": {
+     "si_falta": [
+      "min_educacion",
+      "min_economia",
+      "min_justicia",
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2019,
+       "cartera": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+       "corto": "Ciencia"
+      }
+     ]
+    },
+    "min_seguridad": {
+     "si_falta": [
+      "min_interior"
+     ],
+     "nombres": [
+      {
+       "desde": 2025,
+       "cartera": "Ministerio de Seguridad Pública",
+       "corto": "Seguridad"
+      }
+     ]
+    }
+   },
+   "regiones": {
+    "arica": {
+     "tramos": [
+      [
+       1880,
+       null
+      ]
+     ]
+    },
+    "tarapaca": {
+     "tramos": [
+      [
+       1879,
+       null
+      ]
+     ]
+    },
+    "antofagasta": {
+     "tramos": [
+      [
+       1879,
+       null
+      ]
+     ]
+    },
+    "atacama": {
+     "tramos": [
+      [
+       1541,
+       null
+      ]
+     ]
+    },
+    "coquimbo": {
+     "tramos": [
+      [
+       1544,
+       null
+      ]
+     ]
+    },
+    "valparaiso": {
+     "tramos": [
+      [
+       1541,
+       null
+      ]
+     ]
+    },
+    "metropolitana": {
+     "tramos": [
+      [
+       1541,
+       null
+      ]
+     ]
+    },
+    "ohiggins": {
+     "tramos": [
+      [
+       1541,
+       null
+      ]
+     ]
+    },
+    "maule": {
+     "tramos": [
+      [
+       1541,
+       null
+      ]
+     ]
+    },
+    "nuble": {
+     "tramos": [
+      [
+       1550,
+       null
+      ]
+     ]
+    },
+    "biobio": {
+     "tramos": [
+      [
+       1550,
+       null
+      ]
+     ]
+    },
+    "araucania": {
+     "tramos": [
+      [
+       1552,
+       1599
+      ],
+      [
+       1883,
+       null
+      ]
+     ]
+    },
+    "losrios": {
+     "tramos": [
+      [
+       1552,
+       1599
+      ],
+      [
+       1645,
+       null
+      ]
+     ]
+    },
+    "loslagos": {
+     "tramos": [
+      [
+       1558,
+       1767
+      ],
+      [
+       1826,
+       null
+      ]
+     ]
+    },
+    "aysen": {
+     "tramos": [
+      [
+       1927,
+       null
+      ]
+     ]
+    },
+    "magallanes": {
+     "tramos": [
+      [
+       1843,
+       null
+      ]
+     ]
+    }
+   },
+   "sistemas": {
+    "continente": {
+     "desde": 2010
+    },
+    "mundo": {
+     "desde": 1945
+    },
+    "empresas": {
+     "desde": 1939
+    },
+    "ciencia": {
+     "desde": 1967
+    },
+    "comite": {
+     "desde": 1968
+    },
+    "instituciones": {
+     "desde": 1981
+    },
+    "nombramientos": {
+     "desde": 2003
+    },
+    "fees": {
+     "desde": 2007
+    },
+    "redes": {
+     "desde": 2008
+    }
+   },
+   "elenco": {
+    "irarrazabal": {
+     "desde": 1833
+    },
+    "fuentealba": {
+     "desde": 1990
+    },
+    "echeverria": {
+     "desde": 1857
+    },
+    "antileo": {
+     "desde": 1990
+    },
+    "llanquileo": {
+     "desde": 1925
+    },
+    "benavente": {
+     "desde": 1827
+    },
+    "henriquez": {
+     "desde": 2000
+    },
+    "riquelme": {
+     "desde": 1990
+    },
+    "mosquetti": {
+     "desde": 1925
+    },
+    "ortuzar": {
+     "desde": 2000
+    },
+    "baeza": {
+     "desde": 1962
+    },
+    "correa": {
+     "desde": 1933
+    },
+    "wiegand": {
+     "desde": 1883
+    },
+    "ibanez": {
+     "desde": 1951
+    },
+    "moraga": {
+     "desde": 1938
+    },
+    "toledo": {
+     "desde": 1953
+    },
+    "carrasco": {
+     "desde": 1909
+    },
+    "painemal": {
+     "desde": 1952
+    },
+    "araya": {
+     "desde": 1890
+    },
+    "bahamondes": {
+     "desde": 1892
+    },
+    "gajardo": {
+     "desde": 1891
+    },
+    "rivas": {
+     "desde": 1891
+    },
+    "catrileo": {
+     "desde": 1891
+    },
+    "sepulveda": {
+     "desde": 1891
+    },
+    "riesco": {
+     "desde": 1990
+    },
+    "pizarro": {
+     "desde": 1987
+    },
+    "valdes": {
+     "desde": 1925
+    },
+    "garrido": {
+     "desde": 1857
+    },
+    "quintana": {
+     "desde": 1857
+    },
+    "mella": {
+     "desde": 1857
+    },
+    "valenzuela": {
+     "desde": 1906
+    },
+    "huaiquil": {
+     "desde": 1948
+    },
+    "escobar": {
+     "desde": 1944
+    },
+    "kreuz": {
+     "desde": 1978
+    },
+    "mardones": {
+     "desde": 1997
+    },
+    "altamirano": {
+     "desde": 1976
+    },
+    "navarro": {
+     "desde": 1842
+    },
+    "contralor_montecinos": {
+     "desde": 1927
+    },
+    "bc_wenzel": {
+     "desde": 1925
+    },
+    "fiscal_alarcon": {
+     "desde": 1999
+    },
+    "suprema_fuenzalida": {
+     "desde": 1823
+    },
+    "tc_echenique": {
+     "tramos": [
+      [
+       1970,
+       1973
+      ],
+      [
+       1981,
+       null
+      ]
+     ]
+    },
+    "servel_pacheco": {
+     "desde": 1986
+    },
+    "cplt_bernales": {
+     "desde": 2009
+    },
+    "defensora_reyes": {
+     "desde": 2001
+    },
+    "indh_aillapan": {
+     "desde": 2010
+    },
+    "carab_urzua": {
+     "desde": 1927
+    },
+    "pdi_lazcano": {
+     "desde": 1933
+    },
+    "emco_brito": {
+     "desde": 2010
+    }
+   },
+   "elenco_grupos": {
+    "delegados": {
+     "desde": 2021
+    }
+   },
+   "elenco_sin_congreso": [
+    "oposicion"
+   ],
+   "min_semanas": 8,
+   "congreso": {
+    "gob_freire_1823": {
+     "senadores": 9,
+     "diputados": 56
+    },
+    "gob_blanco_encalada_1826": {
+     "senadores": 9,
+     "diputados": 56
+    },
+    "gob_eyzaguirre_1826": {
+     "senadores": 9,
+     "diputados": 56
+    },
+    "gob_freire_1827": {
+     "senadores": 9,
+     "diputados": 56
+    },
+    "gob_pinto_1827": {
+     "senadores": 16,
+     "diputados": 56
+    },
+    "gob_guerra_civil_1829": {
+     "senadores": 16,
+     "diputados": 56
+    },
+    "gob_ovalle_1830": {
+     "senadores": 16,
+     "diputados": 56
+    },
+    "gob_perez_1861": {
+     "senadores": 20,
+     "diputados": 72
+    },
+    "gob_errazuriz_zanartu_1871": {
+     "senadores": 20,
+     "diputados": 96
+    },
+    "gob_pinto_1876": {
+     "senadores": 36,
+     "diputados": 108
+    },
+    "gob_santa_maria_1881": {
+     "senadores": 36,
+     "diputados": 109
+    },
+    "gob_balmaceda_1886": {
+     "senadores": 38,
+     "diputados": 115
+    }
+   },
+   "finales": {
+    "gob_balmaceda_1886": [
+     {
+      "id": "guerra_civil_1891",
+      "fecha": "1891-08-28",
+      "fin_constitucional": "1891-09-18",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 45
+       },
+       {
+        "ind": "cohesion",
+        "bajo": 35
+       }
+      ],
+      "titulo": "Derrota en la guerra civil de 1891",
+      "texto": "El Congreso desconoció tu gobierno, la Escuadra se sublevó en enero y el ejército constitucional desembarcó en Quintero. El 28 de agosto, en Placilla, tus tropas fueron derrotadas y entregaste el mando. En la historia real, José Manuel Balmaceda se asiló en la legación argentina y se quitó la vida el 19 de septiembre de 1891, al día siguiente del fin de su periodo.",
+      "evitado": "Llegaste a Placilla con respaldo suficiente: el Congreso no logró derrotar a tu gobierno y terminaste el periodo. En la historia real, el ejército gobiernista cayó el 28 de agosto de 1891 y comenzó la república parlamentaria.",
+      "fuente": "Memoria Chilena: Guerra Civil de 1891"
+     }
+    ],
+    "gob_alessandri_1920": [
+     {
+      "id": "golpe_1924",
+      "fecha": "1924-09-11",
+      "fin_constitucional": "1925-12-23",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 45
+       },
+       {
+        "ind": "capital",
+        "bajo": 25
+       }
+      ],
+      "titulo": "Golpe militar de septiembre de 1924",
+      "texto": "Tras el «ruido de sables» de los oficiales jóvenes en el Senado, el 3 y 4 de septiembre, el Congreso aprobó en un día las leyes sociales que estaban detenidas. Igual pediste permiso para salir del país y el 11 de septiembre una Junta Militar tomó el gobierno y disolvió el Congreso.",
+      "evitado": "Tu gobierno resistió la presión de los militares y terminaste el periodo. En la historia real, una Junta Militar asumió el 11 de septiembre de 1924 y Arturo Alessandri volvió en marzo de 1925.",
+      "fuente": "Biblioteca del Congreso Nacional: El «Ruido de sables» y las Fuerzas Armadas (minisitio Constitución de 1925)"
+     }
+    ],
+    "gob_alessandri_1924": [
+     {
+      "id": "golpe_1924",
+      "fecha": "1924-09-11",
+      "fin_constitucional": "1925-12-23",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 45
+       },
+       {
+        "ind": "capital",
+        "bajo": 25
+       }
+      ],
+      "titulo": "Golpe militar de septiembre de 1924",
+      "texto": "Con el «ruido de sables» los oficiales jóvenes exigieron leyes y cambios. Pediste permiso para salir del país y el 11 de septiembre una Junta Militar tomó el gobierno y disolvió el Congreso.",
+      "evitado": "Tu gobierno resistió la presión de los militares y seguiste en La Moneda. En la historia real, una Junta Militar asumió el 11 de septiembre de 1924 y Arturo Alessandri volvió en marzo de 1925.",
+      "fuente": "Biblioteca del Congreso Nacional: El «Ruido de sables» y las Fuerzas Armadas (minisitio Constitución de 1925)"
+     }
+    ],
+    "gob_ibanez_1927": [
+     {
+      "id": "renuncia_1931",
+      "fecha": "1931-07-26",
+      "fin_constitucional": "1933-07-21",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 45
+       },
+       {
+        "ind": "fiscal",
+        "bajo": 25
+       }
+      ],
+      "titulo": "Renuncia de julio de 1931",
+      "texto": "La Gran Depresión derrumbó el salitre y el cobre, las exportaciones cayeron y el desempleo subió. Las protestas de estudiantes y colegios profesionales llenaron las calles y el 26 de julio de 1931 renunciaste y partiste al exilio en Argentina.",
+      "evitado": "Tu gobierno resistió la crisis de 1931 y siguió hasta el fin del periodo constitucional. En la historia real, Carlos Ibáñez del Campo renunció el 26 de julio de 1931.",
+      "fuente": "Biblioteca del Congreso Nacional: Reseña biográfica: Carlos Ibáñez del Campo"
+     }
+    ],
+    "gob_allende_1970": [
+     {
+      "id": "golpe_1973",
+      "fecha": "1973-09-11",
+      "fin_constitucional": "1976-11-03",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 50
+       },
+       {
+        "ind": "cohesion",
+        "bajo": 40
+       }
+      ],
+      "titulo": "Golpe de Estado del 11 de septiembre de 1973",
+      "texto": "Las Fuerzas Armadas y Carabineros derrocaron al gobierno. La Moneda fue bombardeada y el Presidente Salvador Allende murió en el palacio. Una Junta Militar disolvió el Congreso y gobernó hasta 1990. Lo que siguió incluyó graves violaciones a los derechos humanos, documentadas por las comisiones Rettig y Valech.",
+      "evitado": "Tu gobierno llegó a septiembre de 1973 con respaldo y el quiebre no ocurrió en tu partida: el periodo sigue hasta su fin constitucional. En la historia real, el golpe del 11 de septiembre de 1973 puso fin a la democracia por 17 años.",
+      "fuente": "Memoria Chilena: Golpe de Estado del 11 de septiembre de 1973"
+     }
+    ],
+    "gob_plebiscito_1988": [
+     {
+      "id": "plebiscito_1988",
+      "fecha": "1988-10-05",
+      "si": [
+       {
+        "ind": "aprobacion",
+        "bajo": 70
+       }
+      ],
+      "titulo": "El No ganó el plebiscito",
+      "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
+      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990.",
+      "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
+     }
+    ]
+   }
   }
  },
  "epocas": [

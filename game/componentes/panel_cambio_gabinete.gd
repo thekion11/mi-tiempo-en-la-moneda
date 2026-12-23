@@ -99,7 +99,7 @@ static func _fila_ministro(motor: MotorTurno, mid: String, tope: int, abrir: But
 	h.add_child(FichaPersonaje.cara(mid, String(mi.get("alias", "")), "ministro", 2, "cara"))
 	var v := FilasUI.col(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(Tema.etiqueta(TableroGabinete.corto(slot, String(mi.get("cartera", ""))), 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(TableroGabinete.corto(slot, String(mi.get("cartera", "")), String(mi.get("corto", ""))), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(String(mi.get("alias", mid)), 13, Tema.TEXTO, false, 600))
 	if not f.is_empty():
 		v.add_child(Tema.etiqueta(Idioma.t("Lealtad %d · %s") % [roundi(float(f["lealtad"])), String(f.get("animo", "neutral"))], 11, Tema.TEXTO_SUAVE))

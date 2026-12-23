@@ -98,7 +98,10 @@ func _ready() -> void:
 	var sobrio := FinLegitimidad.aplica(motor)  # R1-dictadura: escenario medido por legitimidad, final sin celebración ni epílogo del juego
 	RotuloIndicador.fijar(est.partido.get("escenario"))
 	var epi := {"id": "", "titulo": "", "texto": ""} if sobrio else motor.mandato.epilogo()
-	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
+	var fh := EscenarioFinales.historico(motor)  # R2: final histórico de la época (golpe, guerra civil, renuncia, plebiscito)
+	var tit := Tema.etiqueta(Idioma.t(String(fh["titulo"])) if not fh.is_empty() else String(titulos.get(est.etapa, "Fin")), 22 if not fh.is_empty() else 30, Tema.TEXTO, true)
+	tit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(tit)
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
 	Estadisticas.al_terminar(motor, nuevos, self)  # contador anónimo (y envío solo con permiso y URL configurada)
 	if String(epi["id"]) != "":
@@ -119,10 +122,12 @@ func _ready() -> void:
 		"crisis":
 			detalle = tr("Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d.") % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_:
-			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else tr("los 4 años"), Tema.dec(float(r.get("aprobacion", 0.0)))]
+			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
+	if not fh.is_empty():
+		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % String(fh["fuente"])]
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "" and not sobrio:  # R1-dictadura: «tu candidato ganó, el proyecto continúa» no corre para la Junta
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)

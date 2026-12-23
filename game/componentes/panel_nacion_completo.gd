@@ -66,6 +66,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	for o in motor.estado.obras_en_curso:
 		obras_n[o["region"]] = int(obras_n.get(o["region"], 0)) + 1
 	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n)
+	TerritorioEpoca.aplicar(pn._mapa, motor)  # R2: territorio de la época
 	return vn
 
 

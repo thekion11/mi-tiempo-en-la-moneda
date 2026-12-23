@@ -215,7 +215,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			acciones["refrescar"].call())
 		filtros.add_child(bf)
 	for slot in por_cargo.keys():
-		var p := TableroGabinete.Puesto.new(String(slot), TableroGabinete.corto(String(slot), String(motor.catalogo_ministros[por_cargo[slot][0]]["cartera"])))
+		var p := TableroGabinete.Puesto.new(String(slot), TableroGabinete.corto(String(slot), String(motor.catalogo_ministros[por_cargo[slot][0]]["cartera"]), String(motor.catalogo_ministros[por_cargo[slot][0]].get("corto", ""))))
 		p.al_soltar = acciones["nombrar"]
 		p.pressed.connect(func() -> void:
 			estado["slot"] = String(slot)

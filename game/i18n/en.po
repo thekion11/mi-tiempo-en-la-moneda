@@ -12814,3 +12814,261 @@ msgstr "Works completed (%d)"
 
 msgid "De dónde sale tu puntaje"
 msgstr "Where your score comes from"
+
+msgid "tu mandato"
+msgstr "your term"
+
+msgid "Como en la historia real: %s."
+msgstr "As in real history: %s."
+
+msgid "«calendario.fin_mandato» va como AAAA-MM-DD: una fecha que exista y posterior al inicio del mandato."
+msgstr "«calendario.fin_mandato» goes as YYYY-MM-DD: a date that exists and comes after the start of the term."
+
+msgid "«calendario.fin_mandato»: el mandato dura a lo más %d días."
+msgstr "«calendario.fin_mandato»: the term lasts at most %d days."
+
+msgid "«cascara» debe ser un objeto."
+msgstr "«cascara» must be an object."
+
+msgid "«cascara»: campo desconocido «%s»."
+msgstr "«cascara»: unknown field «%s»."
+
+msgid "«cascara.%s» debe ser una lista."
+msgstr "«cascara.%s» must be a list."
+
+msgid "«cascara.%s»: «%s» no existe o está repetido."
+msgstr "«cascara.%s»: «%s» does not exist or is repeated."
+
+msgid "«cascara.absorbe» debe ser un objeto."
+msgstr "«cascara.absorbe» must be an object."
+
+msgid "«cascara.absorbe»: «%s» existe en la época y no se absorbe."
+msgstr "«cascara.absorbe»: «%s» exists in the era and is not absorbed."
+
+msgid "«cascara.absorbe»: el cargo ausente «%s» necesita un cargo de la época que lleve sus cartas."
+msgstr "«cascara.absorbe»: the missing post «%s» needs a post of the era to carry its cards."
+
+msgid "«cascara.absorbe»: cargo desconocido «%s»."
+msgstr "«cascara.absorbe»: unknown post «%s»."
+
+msgid "«cascara.regiones_fuera» debe dejar al menos una región."
+msgstr "«cascara.regiones_fuera» must leave at least one region."
+
+msgid "«gabinete_sugerido»: el cargo «%s» no existe en la época del escenario."
+msgstr "«gabinete_sugerido»: the post «%s» does not exist in the scenario's era."
+
+msgid "«cascara.ministerios» debe ser una lista con al menos un cargo."
+msgstr "«cascara.ministerios» must be a list with at least one post."
+
+msgid "%s debe ser un objeto."
+msgstr "%s must be an object."
+
+msgid "%s: el cargo «%s» no existe o está repetido."
+msgstr "%s: the post «%s» does not exist or is repeated."
+
+msgid "«cascara.ministerios» debe incluir «%s»."
+msgstr "«cascara.ministerios» must include «%s»."
+
+msgid "«finales» debe ser una lista."
+msgstr "«finales» must be a list."
+
+msgid "«finales» admite hasta %d."
+msgstr "«finales» allows up to %d."
+
+msgid "%s: falta el id o está repetido."
+msgstr "%s: the id is missing or repeated."
+
+msgid "%s: «semana» va de 1 a %d."
+msgstr "%s: «semana» goes from 1 to %d."
+
+msgid "%s: «si» lleva al menos una condición."
+msgstr "%s: «si» needs at least one condition."
+
+msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
+msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
+
+msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
+msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
+
+msgid "Bienestar"
+msgstr "Welfare"
+
+msgid "Fomento"
+msgstr "Development"
+
+msgid "Guerra"
+msgstr "War"
+
+msgid "Higiene"
+msgstr "Hygiene"
+
+msgid "Industria"
+msgstr "Industry"
+
+msgid "Maestre"
+msgstr "Field Marshal"
+
+msgid "Mideplan"
+msgstr "Planning"
+
+msgid "Salubridad"
+msgstr "Health"
+
+msgid "Tierras"
+msgstr "Lands"
+
+msgid "Escribanía de Gobierno"
+msgstr "Government Notary"
+
+msgid "Justicia mayor del Reino"
+msgstr "Chief Justice of the Realm"
+
+msgid "Maestre de campo general del Reino"
+msgstr "Field Marshal General of the Realm"
+
+msgid "Real Hacienda (oficiales reales)"
+msgstr "Royal Treasury (royal officials)"
+
+msgid "Secretaría de Gobierno"
+msgstr "Secretariat of Government"
+
+msgid "Secretaría de Guerra"
+msgstr "Secretariat of War"
+
+msgid "Secretaría de Hacienda"
+msgstr "Secretariat of Finance"
+
+msgid "Ministerio de Agricultura, Industria y Colonización"
+msgstr "Ministry of Agriculture, Industry and Colonization"
+
+msgid "Ministerio de Bienestar Social"
+msgstr "Ministry of Social Welfare"
+
+msgid "Ministerio de Economía y Comercio"
+msgstr "Ministry of Economy and Trade"
+
+msgid "Ministerio de Economía, Fomento y Reconstrucción"
+msgstr "Ministry of Economy, Development and Reconstruction"
+
+msgid "Ministerio de Educación Pública"
+msgstr "Ministry of Public Education"
+
+msgid "Ministerio de Fomento"
+msgstr "Ministry of Development"
+
+msgid "Ministerio de Guerra"
+msgstr "Ministry of War"
+
+msgid "Ministerio de Guerra y Marina"
+msgstr "Ministry of War and Navy"
+
+msgid "Ministerio de Higiene, Asistencia y Previsión Social"
+msgstr "Ministry of Hygiene, Assistance and Social Security"
+
+msgid "Ministerio de Industria y Obras Públicas"
+msgstr "Ministry of Industry and Public Works"
+
+msgid "Ministerio de Justicia e Instrucción Pública"
+msgstr "Ministry of Justice and Public Instruction"
+
+msgid "Ministerio de Justicia, Culto e Instrucción Pública"
+msgstr "Ministry of Justice, Worship and Public Instruction"
+
+msgid "Ministerio de Obras Públicas y Vías de Comunicación"
+msgstr "Ministry of Public Works and Communication Routes"
+
+msgid "Ministerio de Planificación y Cooperación"
+msgstr "Ministry of Planning and Cooperation"
+
+msgid "Ministerio de Relaciones Exteriores y Colonización"
+msgstr "Ministry of Foreign Affairs and Colonization"
+
+msgid "Ministerio de Relaciones Exteriores, Culto y Colonización"
+msgstr "Ministry of Foreign Affairs, Worship and Colonization"
+
+msgid "Ministerio de Salubridad Pública"
+msgstr "Ministry of Public Health"
+
+msgid "Ministerio de Salud Pública"
+msgstr "Ministry of Public Health"
+
+msgid "Ministerio de Tierras y Colonización"
+msgstr "Ministry of Lands and Colonization"
+
+msgid "Ministerio del Interior y Relaciones Exteriores"
+msgstr "Ministry of the Interior and Foreign Affairs"
+
+msgid "Ministerio del Interior y Seguridad Pública"
+msgstr "Ministry of the Interior and Public Security"
+
+msgid "Ministerio de Transportes"
+msgstr "Ministry of Transport"
+
+msgid "Ministerio del Trabajo"
+msgstr "Ministry of Labor"
+
+msgid "Ministerio de Economía"
+msgstr "Ministry of Economy"
+
+msgid "Ministerio de Desarrollo Social"
+msgstr "Ministry of Social Development"
+
+msgid "Ministerio de Justicia"
+msgstr "Ministry of Justice"
+
+msgid "Ministerio de Salud"
+msgstr "Ministry of Health"
+
+msgid "Ministerio de Educación"
+msgstr "Ministry of Education"
+
+msgid "Derrota en la guerra civil de 1891"
+msgstr "Defeat in the 1891 civil war"
+
+msgid "El Congreso desconoció tu gobierno, la Escuadra se sublevó en enero y el ejército constitucional desembarcó en Quintero. El 28 de agosto, en Placilla, tus tropas fueron derrotadas y entregaste el mando. En la historia real, José Manuel Balmaceda se asiló en la legación argentina y se quitó la vida el 19 de septiembre de 1891, al día siguiente del fin de su periodo."
+msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and took his own life on 19 September 1891, the day after his term ended."
+
+msgid "Llegaste a Placilla con respaldo suficiente: el Congreso no logró derrotar a tu gobierno y terminaste el periodo. En la historia real, el ejército gobiernista cayó el 28 de agosto de 1891 y comenzó la república parlamentaria."
+msgstr "You reached Placilla with enough support: Congress could not defeat your government and you finished your term. In real history, the government army fell on 28 August 1891 and the parliamentary republic began."
+
+msgid "Golpe militar de septiembre de 1924"
+msgstr "Military coup of September 1924"
+
+msgid "Tras el «ruido de sables» de los oficiales jóvenes en el Senado, el 3 y 4 de septiembre, el Congreso aprobó en un día las leyes sociales que estaban detenidas. Igual pediste permiso para salir del país y el 11 de septiembre una Junta Militar tomó el gobierno y disolvió el Congreso."
+msgstr "After the young officers' «rattling of sabers» in the Senate on 3 and 4 September, Congress passed the stalled social laws in a single day. You still asked for leave to go abroad, and on 11 September a Military Junta took over the government and dissolved Congress."
+
+msgid "Tu gobierno resistió la presión de los militares y terminaste el periodo. En la historia real, una Junta Militar asumió el 11 de septiembre de 1924 y Arturo Alessandri volvió en marzo de 1925."
+msgstr "Your government withstood the military's pressure and you finished your term. In real history, a Military Junta took power on 11 September 1924 and Arturo Alessandri returned in March 1925."
+
+msgid "Con el «ruido de sables» los oficiales jóvenes exigieron leyes y cambios. Pediste permiso para salir del país y el 11 de septiembre una Junta Militar tomó el gobierno y disolvió el Congreso."
+msgstr "With the «rattling of sabers» the young officers demanded laws and changes. You asked for leave to go abroad, and on 11 September a Military Junta took over the government and dissolved Congress."
+
+msgid "Tu gobierno resistió la presión de los militares y seguiste en La Moneda. En la historia real, una Junta Militar asumió el 11 de septiembre de 1924 y Arturo Alessandri volvió en marzo de 1925."
+msgstr "Your government withstood the military's pressure and you stayed in La Moneda. In real history, a Military Junta took power on 11 September 1924 and Arturo Alessandri returned in March 1925."
+
+msgid "Renuncia de julio de 1931"
+msgstr "Resignation of July 1931"
+
+msgid "La Gran Depresión derrumbó el salitre y el cobre, las exportaciones cayeron y el desempleo subió. Las protestas de estudiantes y colegios profesionales llenaron las calles y el 26 de julio de 1931 renunciaste y partiste al exilio en Argentina."
+msgstr "The Great Depression crushed nitrate and copper, exports fell and unemployment rose. Protests by students and professional associations filled the streets, and on 26 July 1931 you resigned and went into exile in Argentina."
+
+msgid "Tu gobierno resistió la crisis de 1931 y siguió hasta el fin del periodo constitucional. En la historia real, Carlos Ibáñez del Campo renunció el 26 de julio de 1931."
+msgstr "Your government withstood the 1931 crisis and lasted until the end of the constitutional term. In real history, Carlos Ibáñez del Campo resigned on 26 July 1931."
+
+msgid "Golpe de Estado del 11 de septiembre de 1973"
+msgstr "Coup d'état of 11 September 1973"
+
+msgid "Las Fuerzas Armadas y Carabineros derrocaron al gobierno. La Moneda fue bombardeada y el Presidente Salvador Allende murió en el palacio. Una Junta Militar disolvió el Congreso y gobernó hasta 1990. Lo que siguió incluyó graves violaciones a los derechos humanos, documentadas por las comisiones Rettig y Valech."
+msgstr "The Armed Forces and Carabineros overthrew the government. La Moneda was bombed and President Salvador Allende died in the palace. A Military Junta dissolved Congress and ruled until 1990. What followed included grave human rights violations, documented by the Rettig and Valech commissions."
+
+msgid "Tu gobierno llegó a septiembre de 1973 con respaldo y el quiebre no ocurrió en tu partida: el periodo sigue hasta su fin constitucional. En la historia real, el golpe del 11 de septiembre de 1973 puso fin a la democracia por 17 años."
+msgstr "Your government reached September 1973 with support and the breakdown did not happen in your game: the term continues to its constitutional end. In real history, the coup of 11 September 1973 ended democracy for 17 years."
+
+msgid "El No ganó el plebiscito"
+msgstr "The No won the plebiscite"
+
+msgid "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias."
+msgstr "On 5 October 1988 the No won with 55.99% and the Yes got 44.01%, of the valid votes. The regime acknowledged the result in the early hours of 6 October, and presidential and parliamentary elections were held in December 1989."
+
+msgid "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990."
+msgstr "The plebiscite turned out differently in your game. In real history the No won with 55.99% and Chile returned to democracy in March 1990."

@@ -17,13 +17,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa, errores as errores_modos  # noqa: E402  (jugador, rival e historia_siguiente)
 import validar_escenarios_catalogo as catalogo, validar_escenarios_cartas as cartas_esc  # noqa: E402  (quitar_eventos y mover_eventos; quitar_cartas y conservar_cartas)
 import validar_escenarios_congreso as congreso  # noqa: E402  (congreso y sin_congreso: Congreso de la época)
-import validar_escenarios_economia as economia_esc, validar_escenarios_legitimidad as legitimidad_esc  # noqa: E402  (economia y legitimidad de la época)
+import validar_escenarios_economia as economia_esc, validar_escenarios_legitimidad as legitimidad_esc, validar_escenarios_cascara as cascara_esc  # noqa: E402  (economia, legitimidad y cáscara)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
-        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
+        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -241,7 +241,7 @@ def _calendario(e: dict, reglas: dict, leyes: dict, err: list) -> None:
     if not isinstance(c, dict):
         err.append("«calendario» debe ser un objeto")
         return
-    err += [f"«calendario»: campo desconocido «{k}»" for k in c if k != "inicio_mandato"]
+    err += [f"«calendario»: campo desconocido «{k}»" for k in c if k not in ("inicio_mandato", "fin_mandato")]
     f = c.get("inicio_mandato")
     hoy = leyes["calendario"]["fecha_inicio_mandato"]
     try:
@@ -356,13 +356,13 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         if "alias" in c and _texto(c["alias"], reglas["max_alias"], reglas):
             err.append(f"ministro «{mid}»: alias no válido")
     if leyes is not None and juego is not None:
-        _eventos(e, reglas, leyes, juego, err)
+        _eventos(e, reglas, leyes := cascara_esc.leyes_con(e, leyes), juego, err)  # días contra el mandato del escenario (calendario.fin_mandato)
         catalogo.quitar(e, juego, err)
         catalogo.mover(e, leyes, juego, err)
         cartas_esc.quitar(e, leyes, juego, err, reglas, _texto)
         _calendario(e, reglas, leyes, err)
-        economia_esc.errores(e, reglas, leyes, _texto, err)
-        legitimidad_esc.errores(e, reglas, leyes, _texto, err)
+        economia_esc.errores(e, reglas, leyes, _texto, err), legitimidad_esc.errores(e, reglas, leyes, _texto, err)
+        cascara_esc.errores(e, reglas, leyes, ministros, regiones, _texto, err)
     return err
 
 
@@ -438,7 +438,7 @@ def main() -> int:
     base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
     for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
-            + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args):
+            + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

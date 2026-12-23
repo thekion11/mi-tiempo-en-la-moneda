@@ -49,11 +49,10 @@ func _escenario(datos: Dictionary) -> Dictionary:
 	var paquete := Epoca.gobierno(Epoca.cargar(EPOCA_1990), GOB_1990)
 	_check((esc.get("eventos", []) as Array).size() == (paquete["eventos"] as Array).size(), "un evento por cada hecho del gobierno")
 	var r := _evento(esc, SENSIBLE)
-	_check(int(r.get("dia_objetivo", 0)) == 45 and String(r.get("meta", {}).get("fecha_real", "")) == "1990-04-25", "la Comisión Rettig cae el día 45 (1990-03-11 a 1990-04-25, comprimido a 4 años del juego): %s" % str(r.get("dia_objetivo")))
+	_check(int(r.get("dia_objetivo", 0)) == 46 and String(r.get("meta", {}).get("fecha_real", "")) == "1990-04-25", "la Comisión Rettig cae el día 46 (1990-03-11 a 1990-04-25; R2: el mandato dura lo que duró, sin comprimir): %s" % str(r.get("dia_objetivo")))
 	_check(not r.has("opciones") and (r.get("efectos_base", []) as Array).is_empty() and String(r.get("historia", "")) != "", "un hecho sensible es un aviso con lo que pasó, sin opciones ni efectos")
 	var d := _evento(esc, DECIDE)
 	_check((d.get("opciones", []) as Array).size() == 2 and String(d.get("historia", "")) != "" and String(d.get("fuente", "")) != "", "un hecho con opciones las trae tal cual, con lo que pasó y su fuente")
-	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
 	var sensibles := 0
 	var todos := 0
 	for e in Epoca.indice()["epocas"]:
@@ -62,7 +61,7 @@ func _escenario(datos: Dictionary) -> Dictionary:
 			var esc_g := Epoca.a_escenario(datos, p, String(g["id"]))
 			for ev in esc_g.get("eventos", []):
 				todos += 0 if String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO) else 1  # los genéricos de la época (esc_g_) no son hechos
-				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= dur, "%s: día dentro del mandato" % ev["id"])
+				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= EscenarioCalendario.dias_mandato(esc_g, datos["leyes"]), "%s: día dentro del mandato" % ev["id"])
 			for ev in g["eventos"]:
 				if bool(ev.get("sensible", false)):
 					sensibles += 1

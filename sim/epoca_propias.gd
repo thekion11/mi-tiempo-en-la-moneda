@@ -50,11 +50,14 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 	for ev in hechos:
 		ocupados[(int(ev["dia_objetivo"]) - 1) / dpt] = true
 	var out: Array = []
+	sel = sel.slice(0, maxi(0, dur / dpt - ocupados.size()))  # R2: un gobierno de pocas semanas (calendario.fin_mandato) no trae más de uno por semana
 	var n := sel.size()
 	for k in range(n):
 		var dia := 1 + (2 * k + 1) * dur / (2 * n)
 		while ocupados.has((dia - 1) / dpt) and dia + dpt <= dur:
 			dia += dpt
+		while ocupados.has((dia - 1) / dpt) and dia - dpt >= 1:  # al final del mandato no hay semana libre adelante: busca atrás
+			dia -= dpt
 		ocupados[(dia - 1) / dpt] = true
 		var ev: Dictionary = (sel[k] as Dictionary).duplicate(true)
 		ev["id"] = PREFIJO_EVENTO + String(ev["id"])

@@ -21,7 +21,10 @@ const NOMBRES_IND := {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": 
 const CORTOS_EN := {"min_exteriores": "Foreign", "min_obras": "Works", "min_bienes": "Assets", "min_ambiente": "Environ."}  # i18n: no
 
 
-static func corto(slot: String, cartera: String) -> String:
+static func corto(slot: String, cartera: String, de_epoca: String = "") -> String:
+	## Nombre corto del cargo. `de_epoca`: el de la cáscara de época del escenario («Guerra y Marina», EscenarioCascara), que manda si viene.
+	if de_epoca != "":
+		return Idioma.t(de_epoca)
 	if Idioma.ingles() and CORTOS_EN.has(slot):
 		return String(CORTOS_EN[slot])  # en inglés el nombre largo no cabe en la ficha
 	return Idioma.t(String(CORTOS.get(slot, cartera.replace("Ministerio de ", "").replace("Ministerio del ", ""))))

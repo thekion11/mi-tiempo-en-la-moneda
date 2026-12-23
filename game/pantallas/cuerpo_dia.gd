@@ -25,6 +25,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
+	var fuera := TerritorioEpoca.aplicar(d._mapa, d.motor)  # R2: territorio de la época (regiones apagadas y sin rótulo de ciudad)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
 		d._mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	d._mapa.region_tocada.connect(d._on_region)
@@ -57,7 +58,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.leyenda = horizontal  # rápida #25: en vertical el riel ya dice el porcentaje; en horizontal sobra espacio y la escala de color ayuda
 	d._mapa.margen_leyenda = 190.0  # a la izquierda del riel (178 px)
 	d._riel = RielRegiones.new()  # riel de las 16 regiones (pedido del usuario del 27-nov, «Mapa A + riel»)
-	d._riel.construir(d.datos["regiones"])
+	d._riel.construir((d.datos["regiones"] as Array).filter(func(r: Dictionary) -> bool: return not fuera.has(String(r["id"]))))
 	d._riel.anchor_left = 1.0
 	d._riel.anchor_right = 1.0
 	d._riel.anchor_bottom = 1.0
@@ -191,6 +192,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_tr.name = "BotonTransporte"
 	b_tr.tooltip_text = "Transporte público (Metro y trenes)"
 	b_tr.pressed.connect(d._abrir_urbano)
+	b_tr.visible = Desbloqueos.visible(d.motor, "comite")  # R2: sin Metro ni trenes de hoy antes de 1968 (cáscara de época)
 	var b_mu := Barras.boton_redondo("globe")
 	b_mu.name = "AccesoMundo"
 	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DW

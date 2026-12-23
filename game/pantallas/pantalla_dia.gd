@@ -55,7 +55,7 @@ func _ready() -> void:
 	Barras.conectar_ayudas(_r, _avisar); PanelPorQue.conectar(_r, func() -> Control: return _capa, func() -> MotorTurno: return motor)  # rayo: movimientos; chips: «¿Por qué pasó esto?»
 	_raiz = raiz
 	_nav = Barras.nav(_abrir_panel, false, "", Callable(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete"))
-	raiz.add_child(_nav)
+	raiz.add_child(_nav); DistintivosNav.comite(_nav, motor)  # sin Comité del Metro en las épocas anteriores a 1968
 	_capa = Control.new()
 	_capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
