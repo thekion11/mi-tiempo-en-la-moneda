@@ -72,7 +72,7 @@ func hitos_actuales() -> int:
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return 0
 	if total == 0:
-		return puntos_semestres() + puntos_brillo()
+		return _semestres_y_brillo(_m, c)
 	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
 	for p in _m.estado.promesas_campana:
 		if bool(p.get("cumplida", false)):
@@ -82,7 +82,19 @@ func hitos_actuales() -> int:
 	for u in c["umbrales_hito"]:
 		if prop >= float(u):
 			n += int(c["por_hito"])
-	return mini(n, int(c["tope_hitos_mandato"])) + puntos_semestres() + puntos_brillo()
+	return mini(n, int(c["tope_hitos_mandato"])) + _semestres_y_brillo(_m, c)
+
+
+func _semestres_y_brillo(_m: MotorTurno, c: Dictionary) -> int:
+	## = puntos_semestres() + puntos_brillo() en gobierno, sin resolver de nuevo el motor ni la configuración (§R12-R14 rendimiento).
+	var n := 0
+	if c.has("semanas_semestre"):
+		n = mini(_m.estado.turno_actual / int(c["semanas_semestre"]), int(c["tope_semestres_mandato"])) * int(c["por_semestre"])
+	var sb: Dictionary = c.get("semestre_brillante", _VACIO)
+	if not sb.is_empty():
+		var br: Array = _m.estado.extra.get("habilidad", _SIN_EXT).get("brillo", _VACIO).get(str(_m.estado.ciclo), _VACIA)
+		n += mini(br.size(), int(sb["tope_mandato"])) * int(sb["por_semestre"])
+	return n
 
 
 func puntos_semestres() -> int:
@@ -124,6 +136,7 @@ func fijar_externos(fuente: String, n: int) -> void:
 
 
 const _VACIO := {}
+const _VACIA: Array = []
 
 
 func brillo_actual() -> int:
@@ -283,7 +296,8 @@ func amanecer() -> void:
 	var c := _cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return
-	_brillo(c)
+	if _m.estado.turno_actual > 0 and not (c.get("semestre_brillante", _VACIO) as Dictionary).is_empty() and _m.estado.turno_actual % int(c["semanas_semestre"]) == 0:
+		_brillo(c)  # solo al cerrar un semestre (las demás semanas _brillo no hace nada)
 	var h := hitos_actuales()
 	var clave := str(_m.estado.ciclo)
 	var x: Dictionary = _m.estado.extra.get("habilidad", _SIN_EXT)  # = _ext(), resuelto una vez

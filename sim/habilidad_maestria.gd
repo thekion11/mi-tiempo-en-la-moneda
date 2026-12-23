@@ -94,10 +94,11 @@ func senales() -> Dictionary:
 
 func amanecer() -> void:
 	## Cada semana de gobierno (desde MotorHabilidades.amanecer): revela la habilidad oculta si se cumplen todas sus condiciones.
-	_avisos = []
+	_avisos.clear()  # eventos_semana entrega una copia: vaciar basta (sin armar un arreglo nuevo cada semana)
 	var _m: MotorTurno = _ref.get_ref()
-	var oc: Dictionary = _cfg().get("oculta", _VACIO)
-	if oc.is_empty() or revelada() or _m.estado.etapa != "gobierno" or _m.mod.trucos.con_trucos():
+	var oc: Dictionary = _m.catalogo_leyes.get("puntos_habilidad", _VACIO).get("oculta", _VACIO)  # = _cfg().get("oculta")
+	if oc.is_empty() or (_m.estado.extra.get("habilidad", _VACIO) as Dictionary).has("revelada") or _m.estado.etapa != "gobierno" \
+			or _m.mod.trucos.con_trucos():  # = revelada(), resuelto aquí (§R12-R14 rendimiento)
 		return
 	for c in oc.get("condiciones", []):  # = senales() completa, pero corta en la primera que falta (cumple no cambia nada; §R12-R14 rendimiento)
 		if not cumple(c):

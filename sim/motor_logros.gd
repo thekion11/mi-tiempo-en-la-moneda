@@ -57,12 +57,15 @@ func bono_de(id: String) -> float:
 func bono_semanal() -> float:
 	## Aprobación que suman los logros cada semana (0 en una partida con trucos y en modo «unico», donde suman una sola vez).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	if _m.mod.trucos.con_trucos() or unico():
+	if _m.mod.trucos.con_trucos():
+		return 0.0
+	var st := sin_tope()  # una sola vez (= lo que preguntan unico() y la condición del rendimiento; §R12-R14 rendimiento)
+	var c := _cfg()
+	if String(c.get("modo", "semanal")) == "unico" and not st:  # = unico()
 		return 0.0
 	var ya := desbloqueados()
-	var c := _cfg()
 	var rd: Dictionary = c.get("rendimiento", _VACIO)
-	if (int(rd.get("semanas_completo", 0)) > 0 or float(rd.get("tope_semanal", 0.0)) > 0.0 or float(rd.get("factor_por_logro", 1.0)) < 1.0) and not sin_tope():
+	if (int(rd.get("semanas_completo", 0)) > 0 or float(rd.get("tope_semanal", 0.0)) > 0.0 or float(rd.get("factor_por_logro", 1.0)) < 1.0) and not st:
 		return _bono_decreciente(ya, c, rd)
 	var clave := [c["bono_promesas"], c["id_promesas"], c["bono_por_logro"], ya.size()]
 	if _b_ya != null and is_same(ya, _b_ya) and clave == _b_clave:
@@ -100,6 +103,10 @@ func _bono_decreciente(ya: Dictionary, c: Dictionary, rd: Dictionary) -> float:
 	var ahora := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var sc := int(rd.get("semanas_completo", 0))
 	var fk := float(rd.get("factor_por_logro", 1.0))  # §R14: el k-ésimo logro (por orden de llegada) rinde fk^k de su bono
+	var clave := [c["bono_promesas"], c["id_promesas"], c["bono_por_logro"], sc, fk, rd.get("factor_despues", 1.0), rd.get("incluye_promesas", false),
+			rd.get("tope_semanal", 0.0), ya.size()]
+	if is_same(ya, _d_ya) and clave == _d_clave and ahora >= _d_desde and (_d_hasta < 0 or ahora < _d_hasta):
+		return _d_total  # mismos logros, misma configuración y ningún logro cruzó semanas_completo: la misma suma (§R12-R14 rendimiento)
 	if not is_same(ya, _o_ya) or ya.size() != _o_n:  # el orden de llegada solo cambia con un logro nuevo (revisar() deja otro diccionario)
 		_o_orden = ya.keys()
 		_o_orden.sort_custom(func(x: Variant, y: Variant) -> bool: return int(ya[x]) < int(ya[y]) or (int(ya[x]) == int(ya[y]) and String(x) < String(y)))
@@ -119,7 +126,24 @@ func _bono_decreciente(ya: Dictionary, c: Dictionary, rd: Dictionary) -> float:
 			k += 1
 		total += b
 	var tope := float(rd.get("tope_semanal", 0.0))
-	return minf(total, tope) if tope > 0.0 else total
+	_d_ya = ya
+	_d_clave = clave
+	_d_desde = ahora
+	_d_hasta = -1  # -1: sin límite (con semanas_completo 0 la suma no depende de la semana); si no, vale hasta que el próximo logro cruce ese plazo
+	if sc > 0:
+		for id in ya:
+			var cruza := int(ya[id]) + sc
+			if cruza > ahora and (_d_hasta < 0 or cruza < _d_hasta):
+				_d_hasta = cruza
+	_d_total = minf(total, tope) if tope > 0.0 else total
+	return _d_total
+
+
+var _d_ya: Variant = null  # caché de _bono_decreciente: diccionario de logros, configuración y semanas [_d_desde, _d_hasta) en que la suma no cambia
+var _d_clave: Array = []
+var _d_desde := 0
+var _d_hasta := 0
+var _d_total := 0.0
 
 
 var _b_ya: Variant = null  # caché de bono_semanal: diccionario de logros, su tamaño y la suma

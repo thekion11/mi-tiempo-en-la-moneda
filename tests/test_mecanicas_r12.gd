@@ -157,6 +157,10 @@ func _init() -> void:
 	e.extra["logros"] = {"primer_anio": m.eventos.semana_abs() - 100, "primera_obra": m.eventos.semana_abs()}
 	var b1 := m.mod.logros.bono_semanal()
 	_check(absf(b1 - 1.25 * float(leyes["logros"]["bono_por_logro"])) < 0.001, "encendido: un logro viejo rinde un cuarto (%.2f)" % b1)
+	_check(m.mod.logros.bono_semanal() == b1, "la caché del rendimiento da la misma suma la misma semana")
+	e.turno_actual += 26  # el logro nuevo también cruza semanas_completo: la caché no debe dar la suma vieja (§R12-R14 rendimiento)
+	var b2 := m.mod.logros.bono_semanal()
+	_check(absf(b2 - 0.5 * float(leyes["logros"]["bono_por_logro"])) < 0.001, "al pasar el plazo los dos logros rinden un cuarto (%.2f)" % b2)
 	LiberarMotor.liberar(m)
 	if _fallos == 0:
 		print("MECANICAS R12 OK")

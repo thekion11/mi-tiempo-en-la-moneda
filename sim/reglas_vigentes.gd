@@ -50,13 +50,24 @@ func _fuentes() -> Array:
 	return res
 
 
+const _VACIO := {}
+const _VACIA: Array = []
+var _sin_fuentes := false  # la caché es la de ninguna fuente activa (reformas, nodos, tecnologías y poderes vacíos)
+
+
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
-	var hab: Dictionary = ex.get("habilidad", {})
-	var f := hash([ex.get("inst", {}).get("vigentes", {}), hab.get("nodos", []), ex.get("tec", {}).get("completas", []),
-			_m.mod.maestria.firma_temporales() if hab.has("temp") else []])
-	if _hay_firma and f == _firma:
+	var hab: Dictionary = ex.get("habilidad", _VACIO)
+	var vig: Dictionary = (ex.get("inst", _VACIO) as Dictionary).get("vigentes", _VACIO)
+	var nod: Array = hab.get("nodos", _VACIA)
+	var com: Array = (ex.get("tec", _VACIO) as Dictionary).get("completas", _VACIA)
+	var temp := hab.has("temp")
+	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp  # lo común (los bots no compran nodos ni investigan)
+	if vacio and _hay_firma and _sin_fuentes:
+		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
+	var f := 0 if vacio else hash([vig, nod, com, _m.mod.maestria.firma_temporales() if temp else []])
+	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}
 	for fuente in _fuentes():
@@ -73,6 +84,7 @@ func _todas() -> Dictionary:
 				suma[k] = float(suma.get(k, 0.0)) + float(v)
 	_cache = suma
 	_firma = f
+	_sin_fuentes = vacio
 	_hay_firma = true
 	return suma
 

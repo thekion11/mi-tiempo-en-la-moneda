@@ -2136,3 +2136,30 @@ Primer gobierno de esas carreras, igual antes y después: experto 60,6 y sistema
 Lo que pesa en el replay fue poco (+3,9 % de instrucciones por semana sobre main; queda +1,3 %, casi todo por las cartas de más que juega la delegación de §R14). El tiempo real no sirve para comparar: en este equipo las mismas tres versiones cambian de orden entre una ronda y la siguiente, y en el CI main dio 1,18 ms a las 09:35 y 1,86 ms a las 05:19 (mismo código de prueba), y en la corrida que falló todo el trabajo «nativo» fue más lento (`test_nativo` 12 s contra 7, `test_instantanea` 30 s contra 11). Para comparar vale callgrind.
 
 **Pruebas sin regenerar nada:** `test_determinismo`, `test_prueba_oro_30_dias`, `_4_semanas`, `_completa` y `test_partida_muestra` pasan sin la extensión (`SIM_SIN_NATIVO=1`, como el trabajo «pruebas») y, con ella, `test_nativo`, `test_instantanea`, determinismo y oro; barrido de las 368 pruebas de `tests/` (sin `test_rendimiento`) sin la extensión: todas pasan (el cambio de `ExigenciaGobierno` se probó después con las pruebas de exigencia, legado, logros, habilidades, oro y muestra).
+
+### §R12-R14 rendimiento, segunda parte: reproducir el historial (23-dic-2026)
+
+**Origen:** en el CI la rama dio 421 ms al reproducir el historial (tope 400; main ~261 ms en un equipo rápido). En este equipo, con la extensión (`template_debug`), `test_rendimiento` de a una: main 390fcae turno medio 2,06 ms y peor reproducción 468-486 ms («10 partidas largas»); la rama (194dfdf) 2,07-2,24 ms y 537-558 ms («12 partidas largas»).
+
+**Qué creció** (callgrind con la extensión, instrucciones solo mientras se reproducen las semillas 102, 103 y 104, que en las dos versiones llegan a las 208 semanas; mismas huellas):
+
+| | main | rama antes | rama ahora |
+|---|---|---|---|
+| Instrucciones por semana | 10,76 M | 11,21 M (+4,2 %) | **11,05 M (+2,7 %)** |
+| Entradas del guardado (3 partidas) | 3.986 | 4.258 (+6,8 %) | 4.258 |
+| Instrucciones por entrada | 1,75 M | 1,71 M (−2,4 %) | **1,68 M (−3,9 %)** |
+
+1. **Más partidas largas (comportamiento):** con el equilibrio de las rondas 12-14 el gobierno del bot «codicioso» ya no cae: en main 10 de las 12 semillas pasan de 150 semanas y 7 llegan a 208; en la rama las 12 llegan a 208. El «peor» de la prueba es el máximo de 12 mandatos completos en vez de 7 (y el tiempo de este equipo varía ±15 % entre corridas: el máximo de más muestras sale más alto).
+2. **Más entradas por mandato (comportamiento):** 1.339 → 1.454 entradas por partida de 208 semanas (+8,6 %): la delegación de 4 por semana (§R14) juega 4,10 cartas por semana contra 3,81 y ejecuta 3,81 contra 2,47. Cada carta cuesta lo mismo que en main.
+3. **Costo de código:** lo que corre cada semana de las rondas 12-14 (tope de los logros, habilidad oculta, semestre brillante, legado) y dos costos que ya estaban en main: la firma de `ReglasVigentes` (~14 veces por semana) y la compilación de las 123 plantillas de redes, que se rehacía en cada motor (cada guardado reproducido arma uno).
+
+**Cambios** (mismo resultado, mismo orden de operaciones; nada regenerado):
+- `MotorRedes._grupo`: la compilación de las plantillas se comparte entre motores con la misma lista de plantillas y de autores (reproducir un guardado comparte las leyes): −0,7 %.
+- `ReglasVigentes._todas`: sin reformas, nodos, tecnologías ni poderes (lo común) devuelve la suma vacía sin calcular la firma; si no, la misma firma que antes.
+- `MotorRedes._contexto`: el umbral de semanas de la carta se lee una vez, no en cada acción del registro.
+- `MotorLogros`: la suma del rendimiento decreciente se guarda mientras sean los mismos logros, la misma configuración y ningún logro cruce `semanas_completo` (prueba nueva en `test_mecanicas_r12`: al pasar el plazo la suma cambia); `bono_semanal` pregunta una vez por el tope.
+- `MotorHabilidades`: los puntos por semestre y por semestre brillante se suman sin resolver de nuevo el motor; `_brillo` solo se llama al cerrar un semestre. `HabilidadMaestria.amanecer` vacía sus avisos en vez de armar un arreglo nuevo.
+
+**Medido:** callgrind, 3 partidas: 7,361 → 7,253 G instrucciones (main 7,066 G; incluye ~0,095 G de leer los guardados). Tiempo real, el mismo guardado (semilla 102) reproducido 6 veces de a una, tres rondas (mediana, ms): main 473 / 474 / 539; rama antes 528 / 512 / 511; rama ahora 569 / 492 / 513 (la ronda más tranquila: +8 % antes, +4 % ahora). `test_rendimiento` de a una en este equipo: main 2,09-2,26 ms y 462-497 ms; rama antes 2,29-2,64 ms y 610-808 ms; rama ahora 2,32-2,68 ms y 604-731 ms: el tiempo real de este equipo no permite ver diferencias de pocos por ciento (los dos procesos a la vez, mismo guardado: main 565 ms, rama antes 600, rama ahora 590).
+
+**Pendiente:** el «peor» de `test_rendimiento` no vuelve al de main con cambios de código: la rama reproduce 12 mandatos completos con 8,6 % más entradas cada uno. Por entrada ya cuesta menos que main; por semana queda +2,7 %. Si el tope de 400 ms sigue fallando en el CI, las opciones son del dueño: subir el tope (como se hizo con el del turno el 7 y el 15-dic) o medir el replay por entrada.
