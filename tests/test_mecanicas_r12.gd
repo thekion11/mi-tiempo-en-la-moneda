@@ -2,7 +2,7 @@ extends SceneTree
 ## §R12 (revisión 23-dic-2026, «mecánicas y balance»): deuda que cuesta (tramo alto del riesgo país, crisis de deuda con secuela y con
 ## caja baja), delegación sin anular, metas con costo de capital, habilidades que se excluyen, costo oculto en la sala de crisis,
 ## caída en el TC que cuesta aprobación, renuncia tras posponer consultas seguidas e interruptor
-## de rendimiento de los logros apagado por defecto (P07-02: sin tope).
+## de rendimiento de los logros (apagado y encendido; §R14 lo deja encendido por decisión del dueño).
 
 var _fallos := 0
 
@@ -52,7 +52,7 @@ func _init() -> void:
 	LiberarMotor.liberar(m)
 	# 3. Delegación: tope 2, el fallo nunca anula la carta y rinde a escala 0,6.
 	var d: Dictionary = leyes["delegacion"]
-	_check(int(d["max_por_turno"]) == 2 and float(d["prob_anula_si_falla"]) == 0.0 and float(d["escala_si_falla"]) == 0.6, "delegación: 2 por semana, sin anular, escala 0,6")
+	_check(int(d["max_por_turno"]) == 4 and float(d["prob_anula_si_falla"]) == 0.0 and float(d["escala_si_falla"]) == 0.6, "delegación: 4 por semana (§R14 vuelve a §FB), sin anular, escala 0,6")
 	m = AyudaV2.gobierno(datos, 32)
 	e = m.estado
 	var afin := 0.0
@@ -140,11 +140,13 @@ func _init() -> void:
 				hay = true
 		_check(hay, "el costo oculto queda pendiente y empieza semanas después")
 	LiberarMotor.liberar(m)
-	# 10. Interruptor de los logros: apagado no cambia nada; encendido, el bono baja con el tiempo.
-	var rd: Dictionary = leyes["logros"]["rendimiento"]
-	_check(int(rd["semanas_completo"]) == 0 and float(rd["tope_semanal"]) == 0.0, "el rendimiento decreciente de los logros viene apagado (decisión del dueño, P07-02)")
+	# 10. Interruptor de los logros: apagado no cambia nada; encendido, el bono baja con el tiempo (§R14: el dueño lo encendió).
 	m = AyudaV2.gobierno(datos, 36)
 	e = m.estado
+	var apagado: Dictionary = leyes["logros"].duplicate(true)
+	apagado["rendimiento"] = {"semanas_completo": 0, "factor_despues": 1.0, "incluye_promesas": false, "tope_semanal": 0.0}
+	m.catalogo_leyes["logros"] = apagado
+	m.mod.logros._cfg_c = apagado
 	e.extra["logros"] = {"primer_anio": 1, "primera_obra": 1}
 	var b0 := m.mod.logros.bono_semanal()
 	_check(absf(b0 - 2.0 * float(leyes["logros"]["bono_por_logro"])) < 0.001, "apagado: cada logro suma su bono completo")

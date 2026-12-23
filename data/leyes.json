@@ -892,10 +892,10 @@
     "visita": {
       "costo_movimientos": 1,
       "costo_capital": 1.0,
-      "semanas_entre_visitas": 8, "rendimiento_repetida": 0.5, "ventana_repetida": 52, "nota_repetida": "Revisión 16-dic-2026 (A16): el éxito de una visita al mismo país rinde por 0,5 elevado al número de visitas a ese país en las últimas 52 semanas (antes se podía visitar el mismo país cada 2 semanas, unas 80 veces por mandato, por +144 de caja).",
+      "semanas_entre_visitas": 3, "rendimiento_repetida": 0.4, "ventana_repetida": 104, "nota_repetida": "Revisión 16-dic-2026 (A16): el éxito de una visita al mismo país rinde por 0,5 elevado al número de visitas a ese país en las últimas 52 semanas (antes se podía visitar el mismo país cada 2 semanas, unas 80 veces por mandato, por +144 de caja).",
       "exito_min": 0.15,
       "exito_max": 0.9,
-      "objetivos": [{"id": "comercio", "nombre": "Abrir mercados", "descripcion": "Una gira con empresas para vender más y atraer inversión.", "exito_base": 0.5, "exito_por_relacion": 0.012, "exito": [{"ind": "fiscal", "delta": 4.0}, {"ind": "capital", "delta": 2.0}], "fracaso": [{"ind": "capital", "delta": -1.5}], "relacion_exito": 10, "relacion_fracaso": 1, "texto_exito": "La visita a {pais} cerró con anuncios de comercio e inversión.", "texto_fracaso": "La visita a {pais} terminó sin anuncios: las conversaciones siguen."}, {"id": "cooperacion", "nombre": "Acuerdo de cooperación", "descripcion": "Un acuerdo en ciencia, energía o seguridad que ayuda a ejecutar mejor en casa.", "exito_base": 0.55, "exito_por_relacion": 0.012, "exito": [{"ind": "riesgo_ejecucion", "delta": -4.0}, {"ind": "aprobacion", "delta": 1.0}], "fracaso": [{"ind": "capital", "delta": -1.5}], "relacion_exito": 12, "relacion_fracaso": 1, "texto_exito": "Chile y {pais} firmaron un acuerdo de cooperación.", "texto_fracaso": "El acuerdo con {pais} quedó para más adelante."}, {"id": "gesto", "nombre": "Gesto político", "descripcion": "Una visita para acercar posiciones: casi siempre mejora la relación, sin anuncios.", "exito_base": 0.8, "exito_por_relacion": 0.006, "exito": [{"ind": "cohesion", "delta": 1.0}], "fracaso": [{"ind": "aprobacion", "delta": -0.5}], "relacion_exito": 16, "relacion_fracaso": -2, "texto_exito": "La visita a {pais} acercó a los dos gobiernos.", "texto_fracaso": "La visita a {pais} dejó una polémica y pocas fotos."}], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): una visita cada 8 semanas (antes 2: lo óptimo era visitar un país nuevo cada 2 semanas, 65 visitas por mandato) y cada una pesa el doble (comercio: +4 de caja y +2 de capital; cooperación: −4 de riesgo y +1 de aprobación; gesto: +1 de cohesión; la relación sube más). Unas 15-25 visitas por mandato. Cifras ILUSTRATIVAS."
+      "objetivos": [{"id": "comercio", "nombre": "Abrir mercados", "descripcion": "Una gira con empresas para vender más y atraer inversión.", "exito_base": 0.5, "exito_por_relacion": 0.012, "exito": [{"ind": "fiscal", "delta": 4.0}, {"ind": "capital", "delta": 2.0}], "fracaso": [{"ind": "capital", "delta": -1.5}], "relacion_exito": 10, "relacion_fracaso": 1, "texto_exito": "La visita a {pais} cerró con anuncios de comercio e inversión.", "texto_fracaso": "La visita a {pais} terminó sin anuncios: las conversaciones siguen."}, {"id": "cooperacion", "nombre": "Acuerdo de cooperación", "descripcion": "Un acuerdo en ciencia, energía o seguridad que ayuda a ejecutar mejor en casa.", "exito_base": 0.55, "exito_por_relacion": 0.012, "exito": [{"ind": "riesgo_ejecucion", "delta": -4.0}, {"ind": "aprobacion", "delta": 1.0}], "fracaso": [{"ind": "capital", "delta": -1.5}], "relacion_exito": 12, "relacion_fracaso": 1, "texto_exito": "Chile y {pais} firmaron un acuerdo de cooperación.", "texto_fracaso": "El acuerdo con {pais} quedó para más adelante."}, {"id": "gesto", "nombre": "Gesto político", "descripcion": "Una visita para acercar posiciones: casi siempre mejora la relación, sin anuncios.", "exito_base": 0.8, "exito_por_relacion": 0.006, "exito": [{"ind": "cohesion", "delta": 1.0}], "fracaso": [{"ind": "aprobacion", "delta": -0.5}], "relacion_exito": 16, "relacion_fracaso": -2, "texto_exito": "La visita a {pais} acercó a los dos gobiernos.", "texto_fracaso": "La visita a {pais} dejó una polémica y pocas fotos."}], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): una visita cada 8 semanas (antes 2: lo óptimo era visitar un país nuevo cada 2 semanas, 65 visitas por mandato) y cada una pesa el doble (comercio: +4 de caja y +2 de capital; cooperación: −4 de riesgo y +1 de aprobación; gesto: +1 de cohesión; la relación sube más). Unas 15-25 visitas por mandato. Cifras ILUSTRATIVAS.", "nota_r14": "§R14 (revisión 23-dic-2026): las visitas vuelven a ser fáciles, como pidió el dueño en §DF («buscar alianzas con países de forma más fácil»): una cada 3 semanas (§R12 la había subido a 8). Para que no sea repetir siempre la misma: volver al mismo país rinde 0,4 elevado al número de visitas a ese país en los últimos 2 años (antes 0,5 en 1 año). Cifras ILUSTRATIVAS."
     }
   },
   "diplomacia": {
@@ -4419,7 +4419,7 @@
     "nota": "Reglas de DISENO_V2 §1-2. El alias asigna cartas sin ministerio propio (Subdere depende de Interior)."
   },
   "delegacion": {
-    "max_por_turno": 2,
+    "max_por_turno": 4,
     "prob_fallo_base": 0.05,
     "peso_riesgo_escandalo": 1.0,
     "peso_riesgo_ejecucion": 0.2,
@@ -4433,7 +4433,7 @@
     "recargo_por_deslealtad": 0.005,
     "nota_r7": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): un encargo delegado que fracasa daña la relación con ese ministro: baja lealtad_si_falla la lealtad de su cartera (la misma de las consultas, que pesa en su presupuesto) y cada punto de lealtad negativa suma recargo_por_deslealtad a la probabilidad de que vuelva a fallar. Cifras ILUSTRATIVAS.",
     "nota": "Probabilidad de fallo = base + riesgo_escandalo*peso + (riesgo_ejecucion/100)*peso - bono_ejecucion*peso (+ recargo fuera de área), acotada. Cifras ilustrativas de balance. §FB (Dueño, 12-dic-2026 (nota 7,5/10, docs/DECISIONES.md §FB): «falta poder delegar mas cosas»): de 2 a 4 delegaciones por semana.",
-    "prob_anula_si_falla": 0.0, "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): delegar era una trampa (la evaluación del 23-dic midió que sin delegar el experto sacaba más aprobación, 5 escándalos en vez de 30 y el doble de caja: 344 cartas anuladas por mandato). Ahora: a lo más 2 delegaciones por semana (antes 4, §FB), un ministro de su área falla 10-15 % de las veces y uno fuera de su área ~30 %, la carta fallida nunca se anula: rinde a escala 0,6 (antes 0,4 y anulada el 75 % de las veces), y el fallo trae escándalo el 10 % de las veces. El ministro de su área sigue ejecutando mejor (escala 1 + su bono de ejecución, visible en el panel). Cifras ILUSTRATIVAS."
+    "prob_anula_si_falla": 0.0, "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): delegar era una trampa (la evaluación del 23-dic midió que sin delegar el experto sacaba más aprobación, 5 escándalos en vez de 30 y el doble de caja: 344 cartas anuladas por mandato). Ahora: a lo más 2 delegaciones por semana (antes 4, §FB), un ministro de su área falla 10-15 % de las veces y uno fuera de su área ~30 %, la carta fallida nunca se anula: rinde a escala 0,6 (antes 0,4 y anulada el 75 % de las veces), y el fallo trae escándalo el 10 % de las veces. El ministro de su área sigue ejecutando mejor (escala 1 + su bono de ejecución, visible en el panel). Cifras ILUSTRATIVAS.", "nota_r14": "§R14 (revisión 23-dic-2026): vuelve a 4 delegaciones por semana, como pidió el dueño en §FB (12-dic-2026: «falta poder delegar mas cosas»); se mantiene de §R12 que la carta fallida nunca se anula y rinde a escala 0,6."
   },
   "movimientos_internos": {
     "por_turno": 3,
@@ -7777,7 +7777,7 @@
       {"id": "coalicion_unida", "nombre": "Coalición unida", "texto": "La cohesión llegó a 90.", "condicion": {"tipo": "ind_min", "ind": "cohesion", "valor": 90.0}},
       {"id": "primer_anio", "nombre": "Primer año", "texto": "Cumpliste 52 semanas de gobierno.", "condicion": {"tipo": "semanas_gobierno", "valor": 52}},
       {"id": "mitad_mandato", "nombre": "Medio mandato", "texto": "Cumpliste 104 semanas de gobierno.", "condicion": {"tipo": "semanas_gobierno", "valor": 104}}
-    ], "rendimiento": {"semanas_completo": 0, "factor_despues": 1.0, "incluye_promesas": false, "tope_semanal": 0.0, "nota": "§R12 (revisión 23-dic-2026): INTERRUPTOR APAGADO, para que el dueño decida con cifras (P07-02: «sin tope»). Con estos valores no cambia nada. Para probar el rendimiento decreciente: semanas_completo 26 y factor_despues 0,25 (cada logro rinde 0,4 sus primeras 26 semanas y 0,1 después); o un tope total con tope_semanal (p. ej. 4). incluye_promesas aplica el rendimiento también a «Palabra cumplida». Las mediciones están en docs/DECISIONES.md §R12."}
+    ], "rendimiento": {"semanas_completo": 0, "factor_despues": 1.0, "incluye_promesas": false, "tope_semanal": 0.0, "nota": "§R14 (dueño, 23-dic-2026: «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope»): reemplaza P07-02 («sin tope»). Tope encendido: el k-ésimo logro, por orden de llegada, rinde factor_por_logro^k de su bono (0,4; 0,3; 0,225; ...: con muchos logros el total tiende a 1,6 por semana en vez de crecer sin fin); «Palabra cumplida» no entra (incluye_promesas false). semanas_completo y factor_despues (rendimiento en el tiempo, §R12) y tope_semanal (tope total) quedan disponibles en 0 y 1. La habilidad oculta «Leyenda viva» (puntos_habilidad › nodos › pj_leyenda, mods.logros_sin_tope) quita el tope. Mediciones en docs/DECISIONES.md §R14.", "factor_por_logro": 0.75}
   },
   "trucos": {
     "nota": "P07-01 (dueño, 7-dic-2026: «falta agregar una consola de trucos para subir cada estadística de forma artificial»; «la consola de trucos es por ahora solo de prueba, quizás más adelante sea fija»; «debe estar escondida, y debe poder abrirse de forma secreta»). Se abre con toques_para_abrir toques seguidos sobre la cabecera «Semana N» dentro de ventana_s segundos. No aparece en ningún menú. Marca la partida como «con trucos» desde el primer uso.",
@@ -8229,7 +8229,7 @@
   "tecnologias": {
     "nota": "Investigación de tecnologías (sistemas v3, B; dueño, 4-dic-2026: «junto a investigacion de tecnologias» y «3) autorizo»). El gobierno financia programas de I+D que tras varias semanas desbloquean cartas (pasan al tope del mazo) y dan un empuje pequeño a la economía. Costos, plazos, bonos y nombres son CIFRAS ILUSTRATIVAS del juego (0,05 de fiscal ≈ US$16 M por semana con la unidad fiscal). Cancelar no devuelve lo gastado. bono.recurrente (8-dic-2026, §DU): fiscal_semanal suma a la caja cada semana de gobierno y rendimiento_empresas sube la parte positiva del aporte de gestión de las empresas del Estado; siguen vigentes en los gobiernos siguientes de la carrera. §R8 (revisión ronda 8): reglas: efectos que duran mientras la tecnología esté completa (sim/reglas_vigentes.gd): economia_semanal empuja cada semana un indicador económico (con la reversión de la economía, unas 25 veces el empuje en el valor de equilibrio: 0,004 de exportaciones ≈ +0,1 punto), y algunas abren opciones (movimiento interno extra, delegación más segura, obras más rápidas, mejor posición ante el TC).",
     "cupos_base": 1,
-    "cupos_max": 2,
+    "cupos_max": 3,
     "prob_retraso_semanal": 0.1,
     "aprobacion_titular": 0.6,
     "texto_motivo": "investigación tecnológica",
@@ -8263,14 +8263,14 @@
             "ind": "aprobacion",
             "delta": 0.2
           }
-        ]
+        ], "frontera": [{"ind": "aprobacion", "delta": 0.4}, {"ind": "fiscal", "delta": 0.1}]
       }
     },
     "ramas": {
       "energia": "Energía",
       "mineria": "Minería",
       "digital": "Estado digital",
-      "agro": "Agro y agua"
+      "agro": "Agro y agua", "frontera": "Frontera"
     },
     "catalogo": [
       {
@@ -8774,8 +8774,8 @@
         "reglas": {
           "economia_semanal": {"exportaciones": 0.01}
         }
-      }
-    ], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): investigar era una lista que se terminaba (el bot «sistemas» completaba 18 de 22 en un mandato, sin efecto medible). Ahora cada tecnología tarda 2,5 veces más y cuesta 1,5 veces más por semana, y su empuje económico (al completarse y cada semana) es el doble: caben unas 5-8 por mandato y hay que elegir cuáles. Cifras ILUSTRATIVAS."
+      }, {"id": "red_hidrogeno", "rama": "energia", "nombre": "Red nacional de hidrógeno", "texto": "Ductos y puertos para mover y exportar hidrógeno verde: la industria del sur y del norte se conecta.", "semanas": 48, "costo_fiscal_semanal": 0.09, "requisitos": ["hidrogeno_verde", "red_inteligente"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.06, "inversion": 0.3}, "efectos": [], "recurrente": {"fiscal_semanal": 0.05}}, "reglas": {"economia_semanal": {"exportaciones": 0.02, "crecimiento": 0.006}}}, {"id": "corredor_electrico", "rama": "energia", "nombre": "Corredor eléctrico norte-sur", "texto": "Una línea de alta tensión que lleva la energía limpia del norte al centro. Las obras avanzan un 10 % más rápido.", "semanas": 40, "costo_fiscal_semanal": 0.075, "requisitos": ["red_inteligente", "geotermia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "aprobacion", "delta": 1.0}]}, "reglas": {"velocidad_obras": 0.1, "economia_semanal": {"crecimiento": 0.006}}}, {"id": "cobre_verde", "rama": "mineria", "nombre": "Cobre verde certificado", "texto": "Cobre con huella baja y trazable que se vende con premio: las empresas mineras del Estado rinden más.", "semanas": 44, "costo_fiscal_semanal": 0.09, "requisitos": ["refinacion_cobre", "mineria_autonoma"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [], "recurrente": {"rendimiento_empresas": 0.15}}, "reglas": {"economia_semanal": {"exportaciones": 0.016}}}, {"id": "mineria_ia", "rama": "mineria", "nombre": "Minería con inteligencia artificial", "texto": "Sinergia de minería y Estado digital: modelos que planifican la mina y anticipan fallas. El riesgo de ejecución baja solo cada semana.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["mineria_autonoma", "ia_publica"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}]}, "reglas": {"riesgo_regen": 0.3, "economia_semanal": {"exportaciones": 0.012, "crecimiento": 0.004}}}, {"id": "polo_verde", "rama": "energia", "nombre": "Polo industrial verde", "texto": "Sinergia de litio, hidrógeno y fundición limpia: baterías, acero verde y fertilizantes hechos en Chile.", "semanas": 52, "costo_fiscal_semanal": 0.105, "requisitos": ["litio_refinado", "hidrogeno_verde", "fundicion_limpia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.1, "inversion": 0.5}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "recurrente": {"rendimiento_empresas": 0.1}}, "reglas": {"economia_semanal": {"crecimiento": 0.01, "exportaciones": 0.016}}}, {"id": "estado_digital_total", "rama": "digital", "nombre": "Estado digital total", "texto": "Todo trámite en línea, todo servicio conectado y seguro: +1 movimiento por semana y los ministros fallan un 15 % menos al ejecutar cartas delegadas.", "semanas": 41, "costo_fiscal_semanal": 0.075, "requisitos": ["ia_publica", "ciberseguridad", "gestion_fiscal_digital"], "desbloquea": [], "bono": {"economia": {}, "efectos": [{"ind": "aprobacion", "delta": 1.0}]}, "reglas": {"movimientos_extra": 1, "fallo_delegacion": -0.15}}, {"id": "gemelo_digital", "rama": "digital", "nombre": "Gemelo digital del Estado", "texto": "Una copia en datos de todo el Estado para probar políticas antes de aplicarlas: las cartas con riesgo salen mal un 15 % menos, el TC te cree más (+10 %) y el riesgo de ejecución baja solo.", "semanas": 44, "costo_fiscal_semanal": 0.075, "requisitos": ["estado_digital_total", "fiscalizacion_ia"], "desbloquea": [], "bono": {"economia": {}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -4.0}]}, "reglas": {"riesgo_cartas": -0.15, "tc_exito": 0.1, "riesgo_regen": 0.4}}, {"id": "ciudades_inteligentes", "rama": "digital", "nombre": "Ciudades inteligentes", "texto": "Sinergia de fibra y red eléctrica: transporte, luz y agua medidos en tiempo real en las regiones. Sus obras avanzan un 10 % más rápido y su aprobación sube un poco cada semana.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["fibra_austral", "red_inteligente"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": []}, "reglas": {"velocidad_obras_regionales": 0.1, "aprobacion_regiones": 0.02}}, {"id": "agua_para_todos", "rama": "agro", "nombre": "Agua para todos", "texto": "Sinergia de desalación y riego: agua segura para el campo y las ciudades del norte y del centro. Las regiones más golpeadas te aprueban más cada semana.", "semanas": 44, "costo_fiscal_semanal": 0.09, "requisitos": ["desalacion", "riego_tecnificado"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 1.5}]}, "reglas": {"aprobacion_regiones_bajas": 0.05, "economia_semanal": {"crecimiento": 0.004}}}, {"id": "agro_precision", "rama": "agro", "nombre": "Agro de precisión", "texto": "Drones, sensores y genética para producir más con menos agua: exportaciones agrícolas que crecen cada semana.", "semanas": 34, "costo_fiscal_semanal": 0.06, "requisitos": ["acuicultura", "riego_tecnificado"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": []}, "reglas": {"economia_semanal": {"exportaciones": 0.014}}}, {"id": "astronomia_datos", "rama": "frontera", "nombre": "Capital mundial de la astronomía de datos", "texto": "Los cielos del norte y la inteligencia artificial hacen de Chile el centro mundial de datos astronómicos. Requiere el Laboratorio nacional.", "semanas": 48, "costo_fiscal_semanal": 0.09, "requisitos": ["ia_publica", "fibra_austral"], "requisitos_habilidad": ["ges_laboratorio"], "desbloquea": [], "bono": {"economia": {"inversion": 0.3}, "efectos": [{"ind": "aprobacion", "delta": 2.0}], "recurrente": {"fiscal_semanal": 0.04}}, "reglas": {"economia_semanal": {"inversion": 0.01}}}, {"id": "salto_tecnologico", "rama": "frontera", "nombre": "Salto tecnológico", "texto": "La cima del árbol: Chile entra al grupo de países que inventan. La economía crece más cada semana, +1 movimiento por semana y +0,1 de aprobación semanal. Requiere el Laboratorio nacional.", "semanas": 60, "costo_fiscal_semanal": 0.12, "requisitos": ["polo_verde", "gemelo_digital", "cobre_verde", "agua_para_todos"], "requisitos_habilidad": ["ges_laboratorio"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.15, "inversion": 0.5}, "efectos": [{"ind": "aprobacion", "delta": 3.0}]}, "reglas": {"movimientos_extra": 1, "aprobacion_semanal": 0.1, "economia_semanal": {"crecimiento": 0.015, "exportaciones": 0.02}}}
+    ], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): investigar era una lista que se terminaba (el bot «sistemas» completaba 18 de 22 en un mandato, sin efecto medible). Ahora cada tecnología tarda 2,5 veces más y cuesta 1,5 veces más por semana, y su empuje económico (al completarse y cada semana) es el doble: caben unas 5-8 por mandato y hay que elegir cuáles. Cifras ILUSTRATIVAS.", "nota_r14": "§R14 (revisión 23-dic-2026, dueño: «el arbol de habiliades y del tecnologia merecen mas profunidad, poder hacer qe el persoanje pueda ser maxiado si lo hacen bien y se esfuezan mucho haciendo que tengan bonos sobre humanos» y «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope»). 12 tecnologías nuevas: un segundo nivel en cada rama, 5 sinergias que piden tecnologías de dos ramas (minería con IA, polo industrial verde, ciudades inteligentes, agua para todos, gemelo digital), y la rama Frontera, que además pide el nodo de habilidad Laboratorio nacional (requisitos_habilidad). Algunas dan acciones o reglas grandes (+1 movimiento por semana con Estado digital total y Salto tecnológico). Hasta 3 programas a la vez con el Laboratorio. Completar las 34 toma unos 5 gobiernos. Cifras ILUSTRATIVAS."
   },
   "evolucion_personaje": {
     "nota": "Sistemas v3, A+C (V3-23; docs/DISENO_SISTEMAS_V3.md §A «Evolución durante la carrera»). Solo con personaje propio. Experiencia por hechos vividos: cada promesa de campaña cumplida cuenta como ley emblemática (ley_emblematica), cada salida de una crisis (crisis_superada), cada esqueleto revelado que sobrevives (escandalo_sobrevivido) y cada gobierno completo (gobierno_completo); la experiencia de cada gobierno se anota en estado.extra con tope_por_gobierno. Desbloquea los nodos de personaje del árbol de habilidades (exp_min en puntos_habilidad.nodos). Entre gobiernos se puede cambiar de estilo una vez por periodo pagando costo_cambio_estilo_exp de experiencia. Los rasgos maduran: tras semanas_madurar_rasgo semanas de gobierno sin que salga a la luz un esqueleto, el contra de los rasgos se multiplica por factor_contra_madurado al empezar el gobierno siguiente. Reputación y relaciones ya se arrastran entre gobiernos (estado.extra.personaje). Cifras ilustrativas.",
@@ -8810,7 +8810,7 @@
       "comunicacion": "Comunicación",
       "gestion": "Gestión",
       "hacienda": "Hacienda",
-      "personaje": "Personaje"
+      "personaje": "Personaje", "sinergia": "Sinergias"
     },
     "texto_motivo": "habilidades del presidente",
     "nodos": {
@@ -8820,7 +8820,7 @@
         "texto": "Tu coalición se desgasta menos cada semana (12 %).",
         "costo": 1,
         "req": [],
-        "mods": {"cohesion_desgaste": -0.12}
+        "mods": {"cohesion_desgaste": -0.12}, "nivel": 1
       },
       "neg_2": {
         "rama": "negociacion",
@@ -8833,7 +8833,7 @@
         "mods": {"cohesion_desgaste": -0.12},
         "reglas": {
           "tc_negociar_descuento": 0.5
-        }
+        }, "nivel": 2
       },
       "neg_3": {
         "rama": "negociacion",
@@ -8846,7 +8846,7 @@
         "mods": {"cohesion_desgaste": -0.08},
         "reglas": {
           "insistencia_veto": -0.5
-        }
+        }, "nivel": 3
       },
       "neg_4": {
         "rama": "negociacion",
@@ -8857,7 +8857,7 @@
           "neg_3"
         ],
         "mods": {},
-        "reglas": {"apoyo_congreso": 0.06}
+        "reglas": {"apoyo_congreso": 0.06}, "nivel": 4
       },
       "com_1": {
         "rama": "comunicacion",
@@ -8865,7 +8865,7 @@
         "texto": "Tu aprobación se desgasta menos cada semana (12 %).",
         "costo": 1,
         "req": [],
-        "mods": {"aprobacion_desgaste": -0.12}
+        "mods": {"aprobacion_desgaste": -0.12}, "nivel": 1
       },
       "com_2": {
         "rama": "comunicacion",
@@ -8875,7 +8875,7 @@
         "req": [
           "com_1"
         ],
-        "mods": {"aprobacion_desgaste": -0.12}
+        "mods": {"aprobacion_desgaste": -0.12}, "nivel": 2
       },
       "com_3": {
         "rama": "comunicacion",
@@ -8885,7 +8885,7 @@
         "req": [
           "com_2"
         ],
-        "mods": {"aprobacion_desgaste": -0.16}
+        "mods": {"aprobacion_desgaste": -0.16}, "nivel": 3
       },
       "com_4": {
         "rama": "comunicacion",
@@ -8898,7 +8898,7 @@
         "mods": {},
         "reglas": {
           "usos_balas": 1
-        }
+        }, "nivel": 4
       },
       "ges_1": {
         "rama": "gestion",
@@ -8906,7 +8906,7 @@
         "texto": "Recuperas más capital político cada semana (12 %).",
         "costo": 1,
         "req": [],
-        "mods": {"capital_regen": 0.12}
+        "mods": {"capital_regen": 0.12}, "nivel": 1
       },
       "ges_2": {
         "rama": "gestion",
@@ -8916,7 +8916,7 @@
         "req": [
           "ges_1"
         ],
-        "mods": {"capital_regen": 0.12}
+        "mods": {"capital_regen": 0.12}, "nivel": 2
       },
       "ges_3": {
         "rama": "gestion",
@@ -8929,7 +8929,7 @@
         "mods": {},
         "reglas": {
           "internos_extra": 1
-        }
+        }, "nivel": 3
       },
       "ges_4": {
         "rama": "gestion",
@@ -8942,7 +8942,7 @@
         "mods": {},
         "reglas": {
           "movimientos_extra": 1
-        }
+        }, "nivel": 4
       },
       "ges_ciencia": {
         "rama": "gestion",
@@ -8952,7 +8952,7 @@
         "req": [
           "ges_1"
         ],
-        "mods": {"cupos_tecnologia": 1}
+        "mods": {"cupos_tecnologia": 1}, "nivel": 2
       },
       "hac_1": {
         "rama": "hacienda",
@@ -8960,7 +8960,7 @@
         "texto": "La caja fiscal se recupera más cada semana (12 %).",
         "costo": 1,
         "req": [],
-        "mods": {"fiscal_regen": 0.12}
+        "mods": {"fiscal_regen": 0.12}, "nivel": 1
       },
       "hac_2": {
         "rama": "hacienda",
@@ -8970,7 +8970,7 @@
         "req": [
           "hac_1"
         ],
-        "mods": {"fiscal_regen": 0.12, "costo_subsidios": -0.1}
+        "mods": {"fiscal_regen": 0.12, "costo_subsidios": -0.1}, "nivel": 2
       },
       "hac_3": {
         "rama": "hacienda",
@@ -8983,7 +8983,7 @@
         "mods": {"fiscal_regen": 0.16},
         "reglas": {
           "veto_gasto_gratis": 1
-        }
+        }, "nivel": 3
       },
       "hac_4": {
         "rama": "hacienda",
@@ -8993,7 +8993,7 @@
         "req": [
           "hac_3"
         ],
-        "mods": {"fiscal_regen": 0.2}
+        "mods": {"fiscal_regen": 0.2}, "nivel": 4
       },
       "pj_curtido": {
         "rama": "personaje",
@@ -9002,7 +9002,7 @@
         "costo": 1,
         "req": [],
         "exp_min": 4,
-        "mods": {"aprobacion_desgaste": -0.12}
+        "mods": {"aprobacion_desgaste": -0.12}, "nivel": 1
       },
       "pj_estadista": {
         "rama": "personaje",
@@ -9013,7 +9013,7 @@
           "pj_curtido"
         ],
         "exp_min": 10,
-        "mods": {"cohesion_desgaste": -0.12, "capital_regen": 0.12}
+        "mods": {"cohesion_desgaste": -0.12, "capital_regen": 0.12}, "nivel": 2
       },
       "hac_empresario": {
         "rama": "hacienda",
@@ -9023,7 +9023,7 @@
         "req": [
           "hac_1"
         ],
-        "mods": {"rendimiento_empresas": 0.2}
+        "mods": {"rendimiento_empresas": 0.2}, "nivel": 2
       },
       "hac_fondo": {
         "rama": "hacienda",
@@ -9033,7 +9033,7 @@
         "req": [
           "hac_empresario"
         ],
-        "mods": {"fiscal_semanal": 0.1}
+        "mods": {"fiscal_semanal": 0.1}, "nivel": 3
       },
       "hac_superavit": {
         "rama": "hacienda",
@@ -9044,12 +9044,12 @@
           "hac_3",
           "hac_fondo"
         ],
-        "mods": {"fiscal_semanal": 0.06, "rendimiento_empresas": 0.1}
-      }
+        "mods": {"fiscal_semanal": 0.06, "rendimiento_empresas": 0.1}, "nivel": 4
+      }, "neg_5": {"rama": "negociacion", "nivel": 5, "nombre": "Arquitecto de mayorías", "texto": "Maestría: tu coalición se desgasta mucho menos (20 %) y el Congreso te apoya un 6 % más. Abre el poder «Gran acuerdo nacional».", "costo": 4, "req": ["neg_4"], "mods": {"cohesion_desgaste": -0.2}, "reglas": {"apoyo_congreso": 0.06}, "poder": {"nombre": "Gran acuerdo nacional", "texto": "Sientas a todos a la mesa: +12 de cohesión, +6 de capital y, durante 8 semanas, un 12 % más de apoyo en el Congreso.", "costo_movimientos": 2, "recarga": 26, "efectos": [{"ind": "cohesion", "delta": 12.0}, {"ind": "capital", "delta": 6.0}], "temporal": {"semanas": 8, "reglas": {"apoyo_congreso": 0.12}}}}, "com_5": {"rama": "comunicacion", "nivel": 5, "nombre": "Voz de la nación", "texto": "Maestría: tu aprobación se desgasta mucho menos (30 %). Abre el poder «Cadena nacional magistral».", "costo": 4, "req": ["com_4"], "mods": {"aprobacion_desgaste": -0.3}, "poder": {"nombre": "Cadena nacional magistral", "texto": "Un discurso que el país recuerda: +4 de aprobación en todo el país y, durante 8 semanas, +0,25 de aprobación cada semana.", "costo_movimientos": 2, "recarga": 26, "efectos": [{"ind": "aprobacion", "delta": 4.0}], "temporal": {"semanas": 8, "reglas": {"aprobacion_semanal": 0.25}}}}, "ges_5": {"rama": "gestion", "nivel": 5, "nombre": "Máquina de gobierno", "texto": "Maestría: +1 movimiento y +1 movimiento interno cada semana. Abre el poder «Golpe de timón».", "costo": 4, "req": ["ges_4"], "mods": {}, "reglas": {"movimientos_extra": 1, "internos_extra": 1}, "poder": {"nombre": "Golpe de timón", "texto": "Reordenas todo el gobierno en una semana: +3 movimientos ahora y el riesgo de ejecución baja 10.", "costo_movimientos": 0, "recarga": 13, "movimientos": 3, "efectos": [{"ind": "riesgo_ejecucion", "delta": -10.0}]}}, "hac_5": {"rama": "hacienda", "nivel": 5, "nombre": "Mano firme en las cuentas", "texto": "Maestría: la caja se recupera mucho más (30 %) y suma algo cada semana. Abre el poder «Blindaje fiscal».", "costo": 4, "req": ["hac_4"], "mods": {"fiscal_regen": 0.3}, "reglas": {"fiscal_semanal": 0.08}, "poder": {"nombre": "Blindaje fiscal", "texto": "Emisión de deuda a largo plazo y recompra de la cara: +8 de caja y la deuda baja 2 puntos del PIB.", "costo_movimientos": 1, "recarga": 26, "efectos": [{"ind": "fiscal", "delta": 8.0}], "economia": {"deuda": -2.0}}}, "ges_laboratorio": {"rama": "gestion", "nivel": 3, "nombre": "Laboratorio nacional", "texto": "Un tercer programa de investigación a la vez y acceso a las tecnologías de frontera.", "costo": 3, "req": ["ges_ciencia", "ges_2"], "mods": {"cupos_tecnologia": 1}}, "sin_neg_ges": {"rama": "sinergia", "nivel": 3, "nombre": "Gobierno en red", "texto": "Sinergia de Negociación y Gestión: +1 movimiento interno por semana y tus ministros fallan un 20 % menos al ejecutar cartas delegadas.", "costo": 3, "req": ["neg_3", "ges_3"], "mods": {}, "reglas": {"internos_extra": 1, "fallo_delegacion": -0.2}}, "sin_neg_hac": {"rama": "sinergia", "nivel": 3, "nombre": "Acuerdo fiscal transversal", "texto": "Sinergia de Negociación y Hacienda: el Congreso te apoya un 4 % más y la caja suma algo cada semana.", "costo": 3, "req": ["neg_3", "hac_3"], "mods": {}, "reglas": {"apoyo_congreso": 0.04, "fiscal_semanal": 0.06}}, "sin_com_ges": {"rama": "sinergia", "nivel": 3, "nombre": "Gobierno que se ve", "texto": "Sinergia de Comunicación y Gestión: +0,08 de aprobación cada semana y las obras avanzan un 10 % más rápido.", "costo": 3, "req": ["com_3", "ges_3"], "mods": {}, "reglas": {"aprobacion_semanal": 0.08, "velocidad_obras": 0.1}}, "sin_com_hac": {"rama": "sinergia", "nivel": 3, "nombre": "Austeridad que se explica", "texto": "Sinergia de Comunicación y Hacienda: la caja se recupera un 20 % más y tu aprobación se desgasta un 10 % menos.", "costo": 3, "req": ["com_3", "hac_3"], "mods": {"fiscal_regen": 0.2}, "reglas": {"desgaste_aprobacion": -0.1}}, "pj_carisma": {"rama": "personaje", "nivel": 3, "nombre": "Animal político", "texto": "Recuperas mucho más capital (20 %), tu aprobación se desgasta menos (15 %), una facultad extraordinaria más por mandato y +1 movimiento interno por semana. Requiere mucha experiencia.", "costo": 3, "req": ["pj_estadista"], "exp_min": 18, "mods": {"capital_regen": 0.2, "aprobacion_desgaste": -0.15}, "reglas": {"usos_balas": 1, "internos_extra": 1}}, "pj_procer": {"rama": "personaje", "nivel": 4, "nombre": "Prócer de la República", "texto": "Por encima de las escuelas: rompe la especialización (abre el nivel avanzado de todas las ramas), tus habilidades pueden pasar su tope (hasta 100 %), +0,1 de aprobación cada semana y +4 % de apoyo en el Congreso. Requiere muchísima experiencia y dos ramas hasta el nivel 4.", "costo": 4, "req": ["pj_carisma"], "exp_min": 28, "req_cond": [{"tipo": "ramas_nivel", "nivel": 4, "valor": 2}], "mods": {"tope_extra": 0.4, "sin_exclusion": 1}, "reglas": {"aprobacion_semanal": 0.1, "apoyo_congreso": 0.04}}, "pj_leyenda": {"rama": "personaje", "nivel": 5, "oculto": true, "nombre": "Leyenda viva", "texto": "Habilidad oculta: quita el tope de los logros (cada logro vuelve a rendir completo para siempre), tus habilidades pasan su tope hasta 110 %, +1 movimiento por semana y +5 % de apoyo en el Congreso. Abre el poder «Momento histórico».", "costo": 6, "req": [], "mods": {"logros_sin_tope": 1, "tope_extra": 0.5}, "reglas": {"movimientos_extra": 1, "apoyo_congreso": 0.05}, "poder": {"nombre": "Momento histórico", "texto": "Una vez cada dos años: +6 de aprobación en todo el país y todos tus otros poderes vuelven a estar listos.", "costo_movimientos": 0, "recarga": 104, "recarga_todo": true, "efectos": [{"ind": "aprobacion", "delta": 6.0}]}}
     },
     "por_semestre": 1,
     "semanas_semestre": 26,
-    "tope_semestres_mandato": 7, "excluyentes": [{"a": ["neg_3", "neg_4"], "b": ["com_3", "com_4"]}, {"a": ["ges_3", "ges_4"], "b": ["hac_3", "hac_4"]}], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): comprar con criterio no se notaba. Los efectos de los nodos son el doble (desgaste, recuperación, apoyo del Congreso; tope 0,6) y el nivel avanzado (3 y 4) de cada rama excluye el de su rival: Negociación o Comunicación, Gestión o Hacienda. Dos estilos: el que negocia en el Congreso o el que habla a la calle; el que hace más cosas por semana o el que cuida la caja. Olvidar habilidades reabre todo. Cifras ILUSTRATIVAS."
+    "tope_semestres_mandato": 7, "excluyentes": [{"a": ["neg_3", "neg_4"], "b": ["com_3", "com_4"]}, {"a": ["ges_3", "ges_4"], "b": ["hac_3", "hac_4"]}], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): comprar con criterio no se notaba. Los efectos de los nodos son el doble (desgaste, recuperación, apoyo del Congreso; tope 0,6) y el nivel avanzado (3 y 4) de cada rama excluye el de su rival: Negociación o Comunicación, Gestión o Hacienda. Dos estilos: el que negocia en el Congreso o el que habla a la calle; el que hace más cosas por semana o el que cuida la caja. Olvidar habilidades reabre todo. Cifras ILUSTRATIVAS.", "oculta": {"id": "pj_leyenda", "nombre_oculto": "???", "pista": "Habilidad oculta. Se revela sola cuando tu carrera esté a la altura: varias señales a la vez en un mismo gobierno.", "titulo_aviso": "Se reveló una habilidad oculta", "texto_aviso": "Tu carrera abrió «Leyenda viva» en el árbol de habilidades: quita el tope de los logros. Cómprala al terminar el gobierno.", "condiciones": [{"tipo": "nodos_min", "valor": 10}, {"tipo": "ramas_nivel", "nivel": 4, "valor": 1}, {"tipo": "carrera_tramo", "tramo": "recordado", "valor": 1}, {"tipo": "logros_min", "valor": 7}, {"tipo": "brillo_min", "valor": 3}, {"tipo": "ind_min", "ind": "aprobacion", "valor": 62.0}], "nota": "§R14: la habilidad oculta se revela (para siempre, con un aviso) la primera semana de gobierno en que se cumplen todas las condiciones a la vez: 10 nodos comprados, una rama hasta el nivel 4, un gobierno anterior «recordado», 7 logros, 3 semestres brillantes en este gobierno y 62 de aprobación. Antes se ve como «???» con cuántas señales se cumplen."}, "semestre_brillante": {"umbral_aprobacion": 60.0, "por_semestre": 1, "tope_mandato": 7, "nota": "§R14: cada semestre de gobierno que cierra con la aprobación en 60 o más da un punto más (juego excelente: hasta el doble de puntos por mandato)."}, "poderes": {"texto_motivo": "poder del presidente", "nota": "§R14: los nodos de maestría (nivel 5) y la habilidad oculta abren un poder: una acción nueva que se usa en gobierno desde el árbol de habilidades, cuesta movimientos y vuelve tras su recarga (semanas). efectos: indicadores; temporal: reglas que valen unas semanas; movimientos: se suman a los de la semana; economia: empujes; recarga_todo: deja listos los demás poderes."}, "nota_r14": "§R14 (revisión 23-dic-2026, dueño: «el arbol de habiliades y del tecnologia merecen mas profunidad, poder hacer qe el persoanje pueda ser maxiado si lo hacen bien y se esfuezan mucho haciendo que tengan bonos sobre humanos» y «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope»). Más profundidad: nivel 5 de maestría en cada rama (con un poder: acción nueva), 4 sinergias entre ramas que no se excluyen (nivel 3 de ambas), Laboratorio nacional (3er programa de ciencia y tecnologías de frontera), Animal político y Prócer de la República (rompe la especialización y deja pasar el tope de los efectos) y la habilidad oculta «Leyenda viva» (quita el tope de los logros). Puntos: además de los de antes, cada semestre que cierra con 60 o más de aprobación da 1 (semestre_brillante). Maximizar el personaje (los 34 nodos) cuesta 89 puntos y un mandato da a lo más 20: con los bots, unos 6 gobiernos buenos (y experiencia de personaje para su rama). Cifras ILUSTRATIVAS."
   },
   "congreso_electo": {"nota": "Decisión 3 (#190, 7-dic-2026): el Congreso inicial sale de la 1ª vuelta (elección conjunta). D'Hondt por región (suma de los distritos reales, Ley 18.700 y Ley 20.840). Datos reales (verificados 7-dic-2026): diputados por región de la Ley 20.840 (elecciones 2017-2025) y, desde el ciclo 2 (2029), los de la Res. O 129/2026 del Servel por el Censo 2024; senadores por región y grupos de renovación del Senado (impar 2025: 23; par 2029: 27). ILUSTRATIVO: arrastre_lista (fracción del voto presidencial regional que saca la lista propia), reparto_rivales (cómo se reparte el resto entre listas rivales) y senado_heredado_fraccion (en la primera elección, la mitad del Senado que no se vota conserva esta fracción de los escaños de la afiliación, proporcional a su tamaño). Ver docs/DISENO_CONGRESO_ELECCION.md.", "activo": true, "diputados_por_region": {"arica": 3, "tarapaca": 3, "antofagasta": 5, "atacama": 5, "coquimbo": 7, "valparaiso": 16, "metropolitana": 47, "ohiggins": 9, "maule": 11, "nuble": 5, "biobio": 13, "araucania": 11, "losrios": 5, "loslagos": 9, "aysen": 3, "magallanes": 3}, "diputados_por_region_2029": {"arica": 3, "tarapaca": 3, "antofagasta": 6, "atacama": 3, "coquimbo": 8, "valparaiso": 16, "metropolitana": 54, "ohiggins": 8, "maule": 10, "nuble": 4, "biobio": 14, "araucania": 9, "losrios": 3, "loslagos": 8, "aysen": 3, "magallanes": 3}, "ciclo_redistribucion": 2, "senadores_por_region": {"arica": 2, "tarapaca": 2, "antofagasta": 3, "atacama": 2, "coquimbo": 3, "valparaiso": 5, "metropolitana": 5, "ohiggins": 3, "maule": 5, "nuble": 2, "biobio": 3, "araucania": 5, "losrios": 3, "loslagos": 3, "aysen": 2, "magallanes": 2}, "renovacion_senado": {"impar": ["arica", "tarapaca", "atacama", "valparaiso", "maule", "araucania", "aysen"], "par": ["antofagasta", "coquimbo", "metropolitana", "ohiggins", "nuble", "biobio", "losrios", "loslagos", "magallanes"]}, "arrastre_lista": 0.8, "reparto_rivales": [0.45, 0.35, 0.2], "senado_heredado_fraccion": 1.0},
   "distritos_electorales": {"nota": "Etapa 6 de docs/DISENO_CONGRESO_ELECCION.md (§EC de docs/DECISIONES.md, 8-dic-2026): los 155 diputados se reparten por D'Hondt en los 28 distritos reales y los senadores en las 16 circunscripciones (= regiones). REAL: distritos, comunas y escaños 2017-2025 (Ley 18.700 tras la Ley 20.840; tabla 1 de bcn_siit_distritos_2015, leída el 8-dic-2026) y escanos_2029 (Res. O 129/2026 del Servel, servel_res_o129_2026), que rigen desde ciclo_redistribucion de congreso_electo. Cabrero y Yumbel se listan en el distrito 21 (Ley 21.033, al crear Ñuble; verificado por el dueño el 8-dic-2026). ILUSTRATIVO: el juego no tiene voto por distrito; cada distrito toma el voto de la lista en su región más un ruido determinista de hasta ruido_puntos (ni azar de la partida ni guardado: depende solo del distrito y del ciclo) centrado para que el promedio ponderado por escaños de la región siga siendo el voto regional. Las candidaturas de la región (etapa previa) se reparten entre sus distritos por D'Hondt sobre el tope real de cada distrito (escaños + 1).", "activo": true, "ruido_puntos": 3.0, "cifras_ilustrativas": true, "fuentes": ["bcn_siit_distritos_2015", "servel_res_o129_2026", "loc_18700_votaciones", "ley_21033_nuble_distritos"], "distritos": [{"id": "d1", "numero": 1, "region": "arica", "escanos": 3, "escanos_2029": 3, "comunas": ["Arica", "Camarones", "General Lagos", "Putre"]}, {"id": "d2", "numero": 2, "region": "tarapaca", "escanos": 3, "escanos_2029": 3, "comunas": ["Alto Hospicio", "Camiña", "Colchane", "Huara", "Iquique", "Pica", "Pozo Almonte"]}, {"id": "d3", "numero": 3, "region": "antofagasta", "escanos": 5, "escanos_2029": 6, "comunas": ["Calama", "María Elena", "Ollagüe", "San Pedro de Atacama", "Tocopilla", "Antofagasta", "Mejillones", "Sierra Gorda", "Taltal"]}, {"id": "d4", "numero": 4, "region": "atacama", "escanos": 5, "escanos_2029": 3, "comunas": ["Chañaral", "Copiapó", "Diego de Almagro", "Alto del Carmen", "Caldera", "Freirina", "Huasco", "Tierra Amarilla", "Vallenar"]}, {"id": "d5", "numero": 5, "region": "coquimbo", "escanos": 7, "escanos_2029": 8, "comunas": ["Andacollo", "La Higuera", "La Serena", "Paiguano", "Vicuña", "Coquimbo", "Ovalle", "Río Hurtado", "Canela", "Combarbalá", "Illapel", "Los Vilos", "Monte Patria", "Punitaqui", "Salamanca"]}, {"id": "d6", "numero": 6, "region": "valparaiso", "escanos": 8, "escanos_2029": 8, "comunas": ["Cabildo", "La Calera", "Hijuelas", "La Cruz", "La Ligua", "Nogales", "Papudo", "Petorca", "Puchuncaví", "Quillota", "Quintero", "Zapallar", "Calle Larga", "Catemu", "Llay-Llay", "Los Andes", "Panquehue", "Putaendo", "Rinconada", "San Esteban", "San Felipe", "Santa María", "Limache", "Olmué", "Quilpué", "Villa Alemana"]}, {"id": "d7", "numero": 7, "region": "valparaiso", "escanos": 8, "escanos_2029": 8, "comunas": ["Isla de Pascua", "Juan Fernández", "Valparaíso", "Concón", "Viña del Mar", "Algarrobo", "Cartagena", "Casablanca", "El Quisco", "El Tabo", "San Antonio", "Santo Domingo"]}, {"id": "d8", "numero": 8, "region": "metropolitana", "escanos": 8, "escanos_2029": 8, "comunas": ["Colina", "Lampa", "Pudahuel", "Quilicura", "Tiltil", "Cerrillos", "Estación Central", "Maipú"]}, {"id": "d9", "numero": 9, "region": "metropolitana", "escanos": 7, "escanos_2029": 8, "comunas": ["Conchalí", "Huechuraba", "Renca", "Cerro Navia", "Lo Prado", "Quinta Normal", "Independencia", "Recoleta"]}, {"id": "d10", "numero": 10, "region": "metropolitana", "escanos": 8, "escanos_2029": 8, "comunas": ["Ñuñoa", "Providencia", "Santiago", "Macul", "San Joaquín", "La Granja"]}, {"id": "d11", "numero": 11, "region": "metropolitana", "escanos": 6, "escanos_2029": 8, "comunas": ["Las Condes", "Vitacura", "Lo Barnechea", "La Reina", "Peñalolén"]}, {"id": "d12", "numero": 12, "region": "metropolitana", "escanos": 7, "escanos_2029": 8, "comunas": ["La Florida", "La Pintana", "Pirque", "Puente Alto", "San José de Maipo"]}, {"id": "d13", "numero": 13, "region": "metropolitana", "escanos": 5, "escanos_2029": 6, "comunas": ["El Bosque", "La Cisterna", "San Ramón", "Lo Espejo", "Pedro Aguirre Cerda", "San Miguel"]}, {"id": "d14", "numero": 14, "region": "metropolitana", "escanos": 6, "escanos_2029": 8, "comunas": ["Buin", "Calera de Tango", "Paine", "San Bernardo", "Alhué", "Curacaví", "El Monte", "Isla de Maipo", "María Pinto", "Melipilla", "Padre Hurtado", "Peñaflor", "San Pedro", "Talagante"]}, {"id": "d15", "numero": 15, "region": "ohiggins", "escanos": 5, "escanos_2029": 5, "comunas": ["Rancagua", "Codegua", "Coinco", "Coltauco", "Doñihue", "Graneros", "Machalí", "Malloa", "Mostazal", "Olivar", "Quinta de Tilcoco", "Rengo", "Requínoa"]}, {"id": "d16", "numero": 16, "region": "ohiggins", "escanos": 4, "escanos_2029": 3, "comunas": ["Chimbarongo", "Las Cabras", "Peumo", "Pichidegua", "San Fernando", "San Vicente", "Chépica", "La Estrella", "Litueche", "Lolol", "Marchigüe", "Nancagua", "Navidad", "Palmilla", "Paredones", "Peralillo", "Pichilemu", "Placilla", "Pumanque", "Santa Cruz"]}, {"id": "d17", "numero": 17, "region": "maule", "escanos": 7, "escanos_2029": 7, "comunas": ["Curicó", "Hualañé", "Licantén", "Molina", "Rauco", "Romeral", "Sagrada Familia", "Teno", "Vichuquén", "Talca", "Constitución", "Curepto", "Empedrado", "Maule", "Pelarco", "Pencahue", "Río Claro", "San Clemente", "San Rafael"]}, {"id": "d18", "numero": 18, "region": "maule", "escanos": 4, "escanos_2029": 3, "comunas": ["Colbún", "Linares", "San Javier", "Villa Alegre", "Yerbas Buenas", "Cauquenes", "Chanco", "Longaví", "Parral", "Pelluhue", "Retiro"]}, {"id": "d19", "numero": 19, "region": "nuble", "escanos": 5, "escanos_2029": 4, "comunas": ["Chillán", "Chillán Viejo", "Coihueco", "El Carmen", "Pemuco", "Pinto", "San Ignacio", "Yungay", "Bulnes", "Cobquecura", "Coelemu", "Ninhue", "Ñiquén", "Portezuelo", "Quillón", "Quirihue", "Ránquil", "San Carlos", "San Fabián", "San Nicolás", "Trehuaco"]}, {"id": "d20", "numero": 20, "region": "biobio", "escanos": 8, "escanos_2029": 8, "comunas": ["Hualpén", "Talcahuano", "Chiguayante", "Concepción", "San Pedro de la Paz", "Coronel", "Florida", "Hualqui", "Penco", "Santa Juana", "Tomé"]}, {"id": "d21", "numero": 21, "region": "biobio", "escanos": 5, "escanos_2029": 6, "comunas": ["Arauco", "Cañete", "Contulmo", "Curanilahue", "Lebu", "Los Álamos", "Lota", "Tirúa", "Alto Biobío", "Antuco", "Laja", "Los Ángeles", "Mulchén", "Nacimiento", "Negrete", "Quilaco", "Quilleco", "San Rosendo", "Santa Bárbara", "Tucapel", "Cabrero", "Yumbel"]}, {"id": "d22", "numero": 22, "region": "araucania", "escanos": 4, "escanos_2029": 3, "comunas": ["Angol", "Collipulli", "Ercilla", "Los Sauces", "Lumaco", "Purén", "Renaico", "Traiguén", "Curacautín", "Galvarino", "Lautaro", "Lonquimay", "Melipeuco", "Perquenco", "Victoria", "Vilcún"]}, {"id": "d23", "numero": 23, "region": "araucania", "escanos": 7, "escanos_2029": 6, "comunas": ["Padre Las Casas", "Temuco", "Carahue", "Cholchol", "Freire", "Nueva Imperial", "Pitrufquén", "Saavedra", "Teodoro Schmidt", "Cunco", "Curarrehue", "Gorbea", "Loncoche", "Pucón", "Toltén", "Villarrica"]}, {"id": "d24", "numero": 24, "region": "losrios", "escanos": 5, "escanos_2029": 3, "comunas": ["Corral", "Lanco", "Máfil", "Mariquina", "Valdivia", "Futrono", "La Unión", "Lago Ranco", "Los Lagos", "Paillaco", "Panguipulli", "Río Bueno"]}, {"id": "d25", "numero": 25, "region": "loslagos", "escanos": 4, "escanos_2029": 3, "comunas": ["Osorno", "San Juan de la Costa", "San Pablo", "Fresia", "Frutillar", "Llanquihue", "Los Muermos", "Puerto Octay", "Puerto Varas", "Purranque", "Puyehue", "Río Negro"]}, {"id": "d26", "numero": 26, "region": "loslagos", "escanos": 5, "escanos_2029": 5, "comunas": ["Calbuco", "Cochamó", "Maullín", "Puerto Montt", "Ancud", "Castro", "Chaitén", "Chonchi", "Curaco de Vélez", "Dalcahue", "Futaleufú", "Hualaihué", "Palena", "Puqueldón", "Queilén", "Quellón", "Quemchi", "Quinchao"]}, {"id": "d27", "numero": 27, "region": "aysen", "escanos": 3, "escanos_2029": 3, "comunas": ["Aysén", "Chile Chico", "Cisnes", "Cochrane", "Coyhaique", "Guaitecas", "Lago Verde", "O'Higgins", "Río Ibáñez", "Tortel"]}, {"id": "d28", "numero": 28, "region": "magallanes", "escanos": 3, "escanos_2029": 3, "comunas": ["Antártica", "Cabo de Hornos", "Laguna Blanca", "Natales", "Porvenir", "Primavera", "Punta Arenas", "Río Verde", "San Gregorio", "Timaukel", "Torres del Paine"]}]},

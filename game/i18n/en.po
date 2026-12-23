@@ -4853,12 +4853,12 @@ msgid "Ese programa ya está en curso o completado: elige otro."
 msgstr "That program is already under way or completed: choose another."
 
 #: game/componentes/razones.gd:116
-msgid "Primero completa la tecnología que este programa necesita."
-msgstr "First complete the technology this program needs."
+msgid "Primero completa lo que este programa necesita: otra tecnología o un nodo del árbol de habilidades (lo dice la ficha)."
+msgstr "First complete what this program needs: another technology or a node of the skill tree (the card says which)."
 
 #: game/componentes/razones.gd:117
-msgid "Ya tienes un programa de investigación en curso: espera a que termine o cancélalo."
-msgstr "You already have a research program under way: wait for it to finish or cancel it."
+msgid "Todos tus cupos de investigación están ocupados: espera a que termine un programa o cancélalo."
+msgstr "All your research slots are taken: wait for a program to finish or cancel one."
 
 #: game/componentes/razones.gd:118
 msgid "Ese programa no está en curso: elige uno en curso para cancelarlo."
@@ -13175,3 +13175,60 @@ msgstr "It also costs %s political capital."
 
 msgid "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir."
 msgstr "You specialized in the rival branch: the advanced level of this one is now closed. Forgetting your skills opens it again."
+
+msgid "Esta habilidad está oculta: sigue jugando; se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno."
+msgstr "This skill is hidden: keep playing; it reveals itself when your career meets all its signs in a single government."
+
+msgid "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): revisa la ficha y complétalo primero."
+msgstr "Your career still lacks something this node asks for (for example, two branches up to level 4): check the card and complete it first."
+
+msgid "Ese poder no es tuyo: primero compra su nodo de maestría en el árbol de habilidades."
+msgstr "That power isn't yours: first buy its mastery node in the skill tree."
+
+msgid "Los poderes se usan gobernando: espera a asumir."
+msgstr "Powers are used while governing: wait until you take office."
+
+msgid "Ese poder se está recargando: vuelve a usarlo cuando termine la recarga (lo dice el poder)."
+msgstr "That power is recharging: use it again when it's ready (the power says when)."
+
+msgid " · en efecto %s más"
+msgstr " · in effect %s more"
+
+msgid "Abre: %s."
+msgstr "Opens: %s."
+
+msgid "Nivel %d · %s"
+msgstr "Level %d · %s"
+
+msgid "Personaje maximizado: %d de %d habilidades · faltan %s"
+msgstr "Maxed-out character: %d of %d skills · %s to go"
+
+msgid "Personaje maximizado: tienes todas las habilidades."
+msgstr "Maxed-out character: you have every skill."
+
+msgid "Poder: %s."
+msgstr "Power: %s."
+
+msgid "Requiere: %s."
+msgstr "Requires: %s."
+
+msgid "Señales: %d de %d."
+msgstr "Signs: %d of %d."
+
+msgid "Sinergias"
+msgstr "Synergies"
+
+msgid "Tus poderes"
+msgstr "Your powers"
+
+msgid "Usar · cuesta %s"
+msgstr "Use · costs %s"
+
+msgid "Vuelve en %s"
+msgstr "Back in %s"
+
+msgid "El nodo «%s» abre un tercer programa a la vez y la rama Frontera."
+msgstr "The \"%s\" node opens a third program at a time and the Frontier branch."
+
+msgid "Requiere: %s"
+msgstr "Requires: %s"

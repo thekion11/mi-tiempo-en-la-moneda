@@ -6,7 +6,8 @@ extends RefCounted
 
 const REFORMAS := ["mod_gobierno_digital", "mod_compras_publicas", "mod_servicio_civil", "mod_simplificacion", "senado_asistencia", "tc_nombramientos",
 		"reforma_policial", "fiscalia_crimen_organizado", "traspaso_competencias", "contraloria_auditoria", "camara_regiones", "bc_mandato_dual"]
-const NODOS := ["ges_1", "ges_2", "ges_3", "ges_4", "com_1", "com_2", "neg_1", "neg_2", "neg_3", "neg_4", "com_3", "com_4", "hac_1", "hac_2", "hac_3"]
+const NODOS := ["ges_1", "ges_2", "ges_3", "ges_4", "com_1", "com_2", "neg_1", "neg_2", "neg_3", "neg_4", "com_3", "com_4", "hac_1", "hac_2", "hac_3",
+		"sin_neg_ges", "pj_leyenda", "ges_5", "neg_5", "ges_ciencia", "ges_laboratorio", "hac_empresario", "hac_fondo"]  # §R14: sinergia, maestría, oculta y ciencia
 
 
 static var reserva: float = 25.0  # §R12: caja que el bot prudente no gasta en cartas
@@ -23,6 +24,7 @@ static func jugar(motor: MotorTurno, politica: String) -> void:
 	if politica == "sistemas" or politica == "prudente" or politica == "completo":
 		_veto(motor)
 		_habilidades(motor)
+		_poderes(motor)
 		_tecnologias(motor)
 		_reformas(motor)
 		if usar_tc:
@@ -92,6 +94,15 @@ static func _habilidades(motor: MotorTurno) -> void:
 	for id in NODOS:
 		if bool(motor.mod.habilidad.verificar(id)["ok"]):
 			motor.mod.habilidad.comprar(id)
+
+
+static func _poderes(motor: MotorTurno) -> void:
+	## §R14: usa cada poder del árbol de habilidades apenas está listo, si le quedan movimientos para jugar cartas después.
+	if motor.estado.etapa != "gobierno":
+		return
+	for p in motor.mod.maestria.poderes():
+		if int(p["semanas"]) == 0 and motor.estado.pa_actual >= int(p["costo"]) + 1:
+			motor.mod.maestria.usar_poder(String(p["id"]))
 
 
 static func _tecnologias(motor: MotorTurno) -> void:
