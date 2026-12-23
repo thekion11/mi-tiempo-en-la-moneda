@@ -12820,3 +12820,72 @@ msgstr "your term"
 
 msgid "Como en la historia real: %s."
 msgstr "As in real history: %s."
+
+msgid "«calendario.fin_mandato» va como AAAA-MM-DD: una fecha que exista y posterior al inicio del mandato."
+msgstr "«calendario.fin_mandato» goes as YYYY-MM-DD: a date that exists and comes after the start of the term."
+
+msgid "«calendario.fin_mandato»: el mandato dura a lo más %d días."
+msgstr "«calendario.fin_mandato»: the term lasts at most %d days."
+
+msgid "«cascara» debe ser un objeto."
+msgstr "«cascara» must be an object."
+
+msgid "«cascara»: campo desconocido «%s»."
+msgstr "«cascara»: unknown field «%s»."
+
+msgid "«cascara.%s» debe ser una lista."
+msgstr "«cascara.%s» must be a list."
+
+msgid "«cascara.%s»: «%s» no existe o está repetido."
+msgstr "«cascara.%s»: «%s» does not exist or is repeated."
+
+msgid "«cascara.absorbe» debe ser un objeto."
+msgstr "«cascara.absorbe» must be an object."
+
+msgid "«cascara.absorbe»: «%s» existe en la época y no se absorbe."
+msgstr "«cascara.absorbe»: «%s» exists in the era and is not absorbed."
+
+msgid "«cascara.absorbe»: el cargo ausente «%s» necesita un cargo de la época que lleve sus cartas."
+msgstr "«cascara.absorbe»: the missing post «%s» needs a post of the era to carry its cards."
+
+msgid "«cascara.absorbe»: cargo desconocido «%s»."
+msgstr "«cascara.absorbe»: unknown post «%s»."
+
+msgid "«cascara.regiones_fuera» debe dejar al menos una región."
+msgstr "«cascara.regiones_fuera» must leave at least one region."
+
+msgid "«gabinete_sugerido»: el cargo «%s» no existe en la época del escenario."
+msgstr "«gabinete_sugerido»: the post «%s» does not exist in the scenario's era."
+
+msgid "«cascara.ministerios» debe ser una lista con al menos un cargo."
+msgstr "«cascara.ministerios» must be a list with at least one post."
+
+msgid "%s debe ser un objeto."
+msgstr "%s must be an object."
+
+msgid "%s: el cargo «%s» no existe o está repetido."
+msgstr "%s: the post «%s» does not exist or is repeated."
+
+msgid "«cascara.ministerios» debe incluir «%s»."
+msgstr "«cascara.ministerios» must include «%s»."
+
+msgid "«finales» debe ser una lista."
+msgstr "«finales» must be a list."
+
+msgid "«finales» admite hasta %d."
+msgstr "«finales» allows up to %d."
+
+msgid "%s: falta el id o está repetido."
+msgstr "%s: the id is missing or repeated."
+
+msgid "%s: «semana» va de 1 a %d."
+msgstr "%s: «semana» goes from 1 to %d."
+
+msgid "%s: «si» lleva al menos una condición."
+msgstr "%s: «si» needs at least one condition."
+
+msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
+msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
+
+msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
+msgstr "%s: «cartera» and «corto» go together (without both, today's name)."

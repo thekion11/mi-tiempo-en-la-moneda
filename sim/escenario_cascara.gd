@@ -2,12 +2,12 @@ class_name EscenarioCascara
 extends RefCounted
 ## Cáscara de época de un escenario (R2-epocas_cascara, 23-dic-2026; docs/EPOCAS.md › Cáscara de época, docs/ESCENARIOS.md). Campo opcional
 ## de la raíz, autocontenido (viaja en partido.escenario: el replay y la instantánea aplican lo mismo sin leer data/epocas/):
-##   "cascara": {"ministerios": [{"id": "min_interior", "cartera": "Ministerio del Interior", "corto": "Interior"}, …],
+##   "cascara": {"ministerios": [{"id": "min_interior", "cartera": "Ministerio del Interior", "corto": "Interior"}, {"id": "min_salud"}, …],
 ##               "absorbe": {"min_educacion": "min_justicia", …}, "regiones_fuera": ["arica", …], "ocultar": ["mundo", …],
 ##               "quitar_elenco": ["fiscal_alarcon", …]}
 ## - `ministerios`: los cargos del gabinete que existen (ids de ministerio del juego), con el nombre de la época. Escenario.aplicar deja en
 ##   la COPIA de los ministros solo los candidatos de esos cargos, con su cartera y su nombre corto, y fija el tamaño del gabinete
-##   (leyes.gabinete.tamano). Sin el campo, los 25 de hoy.
+##   (leyes.gabinete.tamano). «cartera» y «corto» van juntos; sin ellos, el cargo lleva su nombre de hoy. Sin el campo, los 25 de hoy.
 ## - `absorbe`: a qué cargo que existe pasan las cartas de cada cargo que no existe (todos deben ir): en la copia de las leyes,
 ##   gabinete.categorias_alias lleva la categoría del cargo ausente a la del cargo que la absorbe, salvo que otro cargo presente ya la
 ##   tenga. Así la mano sigue igual de llena y el ministro de Justicia e Instrucción Pública lleva las cartas de educación. Los partidos
@@ -144,8 +144,10 @@ static func _errores_ministerios(v: Variant, slots: Dictionary, presentes: Dicti
 		if not slots.has(id) or presentes.has(id):
 			out.append("%s: el cargo «%s» no existe o está repetido." % [quien, id])
 		presentes[id] = true
+		if (m as Dictionary).has("cartera") != (m as Dictionary).has("corto"):
+			out.append("%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)." % quien)
 		for par in [["cartera", "max_cartera"], ["corto", "max_corto_cartera"]]:
-			var msg := Escenario._texto_ok(m.get(par[0]), int(r.get(par[1], 0)), true, r, politica)
+			var msg := Escenario._texto_ok(m.get(par[0]), int(r.get(par[1], 0)), true, r, politica) if (m as Dictionary).has(par[0]) else ""
 			if msg != "":
 				out.append("%s: «%s» %s." % [quien, String(par[0]), msg])
 	for s in OBLIGATORIOS:
@@ -187,8 +189,9 @@ static func _ministerios(d: Dictionary, datos: Dictionary, c: Dictionary) -> voi
 		var s := String(m["ministerio"])
 		if nombres.has(s):
 			var q: Dictionary = (m as Dictionary).duplicate(true)
-			q["cartera"] = String(nombres[s]["cartera"])
-			q["corto"] = String(nombres[s]["corto"])
+			if (nombres[s] as Dictionary).has("cartera"):  # sin nombre de época: el de hoy (el corto de hoy lo pone TableroGabinete)
+				q["cartera"] = String(nombres[s]["cartera"])
+				q["corto"] = String(nombres[s]["corto"])
 			lista.append(q)
 	d["ministros"] = lista
 	var slots := _slots(datos)

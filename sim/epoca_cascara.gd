@@ -79,7 +79,11 @@ static func campo(datos: Dictionary, cfg: Dictionary, _g: Dictionary, anio: int,
 			absorbe[s] = dest
 		else:
 			igual = igual and String(n["cartera"]) == String(hoy[s])
-			lista.append({"id": String(s), "cartera": String(n["cartera"]), "corto": String(n.get("corto", ""))})
+			var item := {"id": String(s)}
+			if String(n["cartera"]) != String(hoy[s]):  # con el nombre de hoy no hace falta escribirlo (escenario más liviano)
+				item["cartera"] = String(n["cartera"])
+				item["corto"] = String(n.get("corto", ""))
+			lista.append(item)
 	if not igual:
 		out["ministerios"] = lista
 		if not absorbe.is_empty():

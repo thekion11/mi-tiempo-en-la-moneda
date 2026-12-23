@@ -151,7 +151,6 @@ func _escenarios(datos: Dictionary) -> void:
 	var cfg: Dictionary = Epoca.indice()["escenario"]
 	var propias: Dictionary = cfg.get("propias", {})
 	_check((propias.get("cartas", []) as Array).size() >= 100 and (propias.get("eventos", []) as Array).size() >= 40, "indice.json trae las cartas y eventos propios (%d, %d)" % [(propias.get("cartas", []) as Array).size(), (propias.get("eventos", []) as Array).size()])
-	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
 	var n := 0
 	var mayor := 0
 	var con_cartas := 0
@@ -174,7 +173,7 @@ func _escenarios(datos: Dictionary) -> void:
 			_check((esc.get("eventos", []) as Array).size() <= int(r["max_eventos"]), "%s: no pasa de max_eventos" % g["id"])
 			var dias := {}
 			for ev in gen:
-				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= dur and String(ev["etapa"]) == "gobierno" and not ev.has("meta"), "%s: %s dentro del mandato, de gobierno y sin fecha real" % [g["id"], ev["id"]])
+				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= EscenarioCalendario.dias_mandato(esc, datos["leyes"]) and String(ev["etapa"]) == "gobierno" and not ev.has("meta"), "%s: %s dentro del mandato, de gobierno y sin fecha real" % [g["id"], ev["id"]])
 				dias[int(ev["dia_objetivo"])] = true
 			_check(dias.size() == gen.size(), "%s: cada evento genérico en su propio día" % g["id"])
 			if a0 >= 1974:

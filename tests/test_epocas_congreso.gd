@@ -87,13 +87,16 @@ func _todos(datos: Dictionary) -> void:
 			_check(not (esc.has("congreso") and esc.has("sin_congreso")), "%s: los dos campos no van juntos" % gid)
 			if esc.has("congreso"):
 				con += 1
-				_check(int(esc["congreso"]["senadores"]) == int(p["regimen"]["escanos_total_senado"]) and int(esc["congreso"]["diputados"]) == int(p["regimen"]["escanos_total_camara"]), "%s: las cámaras del régimen" % gid)
+				var cc: Variant = (Epoca.indice()["escenario"]["cascara"]["congreso"] as Dictionary).get(gid)  # R2: 1823-1831 y 1861-1891, con fuente
+				var s_esp: Variant = cc["senadores"] if cc is Dictionary else p["regimen"]["escanos_total_senado"]
+				var c_esp: Variant = cc["diputados"] if cc is Dictionary else p["regimen"]["escanos_total_camara"]
+				_check(int(esc["congreso"]["senadores"]) == int(s_esp) and int(esc["congreso"]["diputados"]) == int(c_esp), "%s: las cámaras del régimen" % gid)
 			if EscenarioCamaras.es_sin(esc):
 				sin += 1
 				_check(String(esc["descripcion"]).contains("sin Congreso"), "%s: la descripción dice que no hay Congreso" % gid)
 	print("gobiernos sin Congreso: %d; con cámaras de la época: %d" % [sin, con])
 	_check(sin == 10 + 8 + 4 + 1 + 6, "sin Congreso: Colonia (10), Independencia (8), régimen militar (4 + plebiscito) y 1924-1932 (6) (hay %d)" % sin)
-	_check(con == 3 + 9 + 7 + 7 + 2 + 1, "con cámaras propias: 1833 (3), parlamentaria (9), 1924-1932 (13 - 6 = 7), 1932-1958 (7), 1958-1970 (2) y 1970 (1) (hay %d)" % con)
+	_check(con == 7 + 3 + 5 + 9 + 7 + 7 + 2 + 1, "con cámaras propias: Organización (7), 1833 (3), República liberal (5, R2), parlamentaria (9), 1924-1932 (13 - 6 = 7), 1932-1958 (7), 1958-1970 (2) y 1970 (1) (hay %d)" % con)
 	var e38 := _esc(datos, GOB_1938)
 	_check(e38.get("congreso") == {"senadores": 45, "diputados": 147}, "1938: 45 senadores y 147 diputados")
 	_check(not _esc(datos, "gob_aylwin_1990").has("congreso") and not _esc(datos, "gob_presidencia_2026").has("congreso"), "la transición usa las cámaras de hoy (sin campo)")

@@ -1,7 +1,7 @@
 """Cáscara de época, duración real y finales históricos de un escenario (R2-epocas_cascara, 23-dic-2026): mismas reglas que GDScript
 (sim/escenario_cascara.gd › EscenarioCascara, sim/escenario_finales.gd › EscenarioFinales y «calendario.fin_mandato» de
 sim/escenario_calendario.gd), para tools/validar_escenarios.py.
-- «cascara»: {"ministerios": [{id, cartera, corto}], "absorbe": {cargo ausente: cargo presente}, "regiones_fuera", "ocultar", "quitar_elenco"}.
+- «cascara»: {"ministerios": [{id, cartera, corto}] (cartera y corto juntos u omitidos: el nombre de hoy), "absorbe": {cargo ausente: cargo presente}, "regiones_fuera", "ocultar", "quitar_elenco"}.
 - «finales»: [{id, semana, si: [{ind, bajo}], titulo, texto, evitado, fuente}], semanas contra el mandato del escenario.
 - «calendario.fin_mandato»: fecha que existe, posterior al inicio y a lo más max_dias_mandato días después."""
 import copy
@@ -97,8 +97,10 @@ def _cascara(e: dict, reglas: dict, ministros: list, regiones: set, texto, err: 
             if m.get("id") not in slots or m.get("id") in presentes:
                 err.append(f"{q}: el cargo «{m.get('id')}» no existe o está repetido")
             presentes.add(m.get("id"))
+            if ("cartera" in m) != ("corto" in m):
+                err.append(f"{q}: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)")
             for k, lim in (("cartera", "max_cartera"), ("corto", "max_corto_cartera")):
-                msg = texto(m.get(k), reglas[lim], reglas)
+                msg = texto(m.get(k), reglas[lim], reglas) if k in m else ""
                 if msg:
                     err.append(f"{q}: «{k}» {msg}")
         err += [f"«cascara.ministerios» debe incluir «{s}»" for s in OBLIGATORIOS if s not in presentes]
@@ -184,9 +186,14 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
               {"calendario": {"inicio_mandato": ini, "fin_mandato": "1896-09-18"}, "finales": [dict(final, semana=260)]}, {"finales": [final]}]
     sin_abs = copy.deepcopy(buena_c)
     sin_abs["absorbe"].pop("min_educacion")
+    hoy_c = copy.deepcopy(buena_c)
+    hoy_c["ministerios"][1] = {"id": "min_hacienda"}  # sin cartera ni corto: el nombre de hoy
+    medio = copy.deepcopy(buena_c)
+    medio["ministerios"][1].pop("corto")
+    buenos.append({"cascara": hoy_c})
     sin_int = copy.deepcopy(buena_c)
     sin_int["ministerios"] = sin_int["ministerios"][1:]
-    malos = [{"cascara": []}, {"cascara": {"otra": 1}}, {"cascara": sin_abs}, {"cascara": sin_int}, {"cascara": {"regiones_fuera": ["marte"]}},
+    malos = [{"cascara": []}, {"cascara": {"otra": 1}}, {"cascara": medio}, {"cascara": sin_abs}, {"cascara": sin_int}, {"cascara": {"regiones_fuera": ["marte"]}},
              {"cascara": {"ocultar": ["congreso"]}}, {"cascara": {"quitar_elenco": ["nadie"]}}, {"cascara": {"absorbe": {"min_interior": "min_hacienda"}}},
              {"calendario": {"inicio_mandato": ini, "fin_mandato": "1891-08-31"}}, {"calendario": {"inicio_mandato": ini, "fin_mandato": "1891-02-30"}},
              {"calendario": {"inicio_mandato": ini, "fin_mandato": "1991-08-31"}}, {"finales": {}}, {"finales": [dict(final, semana=500)]},
