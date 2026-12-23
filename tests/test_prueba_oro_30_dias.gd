@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "717507a8911418860c8296c7f9ea02649d9af21bc677b07f76d8d523a837a623"  # §R12 (datos de mecánicas y balance); si el cambio es intencional, actualízala
+const ORO := "3f5619b2ff8c87415f2488b4dfb734e8d64180fb47687ef6a4e46621f92900e6"  # §R12 (datos de mecánicas y balance); si el cambio es intencional, actualízala
 
 
 func _init() -> void:

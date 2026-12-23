@@ -2,7 +2,7 @@ extends SceneTree
 ## Prueba de oro de Fase 0: misma semilla + mismas jugadas = misma huella SHA-256.
 
 
-const ORO := "ed1c903fc3cf52140c2c48e8979ee44f02bbf78d248125a3e2d1bd55bacf0b09"  # §R12 (datos de mecánicas y balance); si el cambio es intencional, actualízala
+const ORO := "ad782cbb679eb795316fa1d429a2c1ed23be7acbe11b75f9e93f333cfde08591"  # §R12 (datos de mecánicas y balance); si el cambio es intencional, actualízala
 
 
 func _init() -> void:

@@ -1,7 +1,7 @@
 extends SceneTree
 ## §R12 (revisión 23-dic-2026, «mecánicas y balance»): deuda que cuesta (tramo alto del riesgo país, crisis de deuda con secuela y con
 ## caja baja), delegación sin anular, metas con costo de capital, habilidades que se excluyen, costo oculto en la sala de crisis,
-## caída en el TC que cuesta aprobación, renuncia tras posponer tres consultas, tope del ahorro y movimientos de gobierno, e interruptor
+## caída en el TC que cuesta aprobación, renuncia tras posponer consultas seguidas e interruptor
 ## de rendimiento de los logros apagado por defecto (P07-02: sin tope).
 
 var _fallos := 0
@@ -100,8 +100,6 @@ func _init() -> void:
 	m.mod.sistemas.cae_tc()
 	_check(absf(ap1 - e.ind("aprobacion") - float(leyes["tc"]["aprobacion_si_cae"])) < 0.05 or e.ind("aprobacion") <= 0.5, "una ley que cae en el TC cuesta aprobación")
 	_check(cap1 - e.ind("capital") > 0.0, "una ley que cae en el TC cuesta capital")
-	# 7. Movimientos de gobierno: base −1 y tope del ahorro propio.
-	_check(m.movimientos.tope_ahorro() == int(leyes["mano"]["tope_ahorro_gobierno"]), "en gobierno rige el tope de ahorro de gobierno")
 	LiberarMotor.liberar(m)
 	# 8. Consultas: la tercera pospuesta seguida hace renunciar al ministro.
 	m = AyudaV2.gobierno(datos, 34)
