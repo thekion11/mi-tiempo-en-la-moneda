@@ -3,7 +3,9 @@ extends SceneTree
 ## «última configuración» y sin tutorial visto, recorre menú → afiliación → test → fundación → gabinete → día con
 ## tutorial → primera carta jugada pulsando los botones reales. Cuenta toques, estima segundos (lectura a 4 palabras/s
 ## más 1 s por toque), avisa de pantallas sin un botón claro y guarda una captura por paso.
-## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/primera_ejecucion.gd -- docs/comparacion
+## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/primera_ejecucion.gd -- docs/comparacion [es|en]
+## R1-pantallas (22-dic-2026): conoce el paso «Tu personaje», busca los botones también por su texto traducido (inglés), corta a
+## los 300 s y sale con 1 si el camino se rompe (no llega al día o la primera carta no se juega). También corre sin ventana.
 
 const PALABRAS_POR_S := 4.0
 const S_POR_TOQUE := 1.0
@@ -13,12 +15,18 @@ var _main: Node
 var _filas: Array = []  # [paso, toques, palabras, segundos, nota]
 var _n := 0
 var _avisos: Array[String] = []
+var _idioma := "es"
 
 
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.size() > 0:
 		_dir = a[0]
+	if a.size() > 1:
+		_idioma = a[1]
+	create_timer(300.0).timeout.connect(func() -> void:
+		print("AVISO: el recorrido se cortó a los 300 s")
+		quit(1))
 	_correr.call_deferred()
 
 
@@ -53,9 +61,10 @@ func _captura(nombre: String) -> void:
 
 
 func _pulsar(prefijo: String) -> bool:
+	var traducido := tr(prefijo)
 	for b in _botones():
 		var t := String(b.get("text"))
-		if t.begins_with(prefijo):
+		if t.begins_with(prefijo) or t.begins_with(traducido) or b.atr(t).begins_with(traducido):
 			(b as BaseButton).pressed.emit()
 			return true
 	_avisos.append("no se encontró «%s» entre: %s" % [prefijo, ", ".join(_botones().map(func(b: BaseButton) -> String: return "«%s»" % String(b.get("text")).replace("\n", " / ").left(40)))])
@@ -80,20 +89,36 @@ func _correr() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	_main = load("res://game/main.tscn").instantiate()
 	root.add_child(_main)
+	Ajustes.idioma = _idioma
+	Idioma.aplicar(_idioma)
 	await _cuadros(2)
 	var menu: Control = _main._pantalla
 	var extra := _botones().filter(func(b: BaseButton) -> bool: return String(b.get("text")).begins_with("Continuar") or String(b.get("text")).contains("última"))
 	await _paso("menu", 0, "instalación limpia: %s" % ("sin «Continuar» ni «como la última vez»" if extra.is_empty() else "aparece un botón de partida previa"))
+	if _main.find_children("*", "DialogoPersonaje", true, false).any(func(n: Node) -> bool: return _en_vista(n)):
+		_avisos.append("la bienvenida de la asistente tapa los botones del menú")
 	_pulsar("Nueva partida")
 	await _cuadros(2)
-	await _paso("afiliacion", 1)
-	_pulsar("Fundar")  # primera tarjeta: partido propio
+	for d in _main.find_children("*", "DialogoPersonaje", true, false):  # la bienvenida de la asistente sale al empezar (R1)
+		d.queue_free()
 	await _cuadros(2)
+	await _paso("afiliacion", 1)
+	var nombre_propio := String(_main.datos["leyes"]["afiliacion"]["opciones"]["propio"]["nombre"])
+	_pulsar(nombre_propio)  # primera tarjeta: partido propio
+	await _cuadros(3)
+	var pj := _main.find_children("*", "PasoPersonaje", true, false).filter(func(n: Node) -> bool: return _en_vista(n))
+	if not pj.is_empty():  # V3-20: paso «Tu personaje»; ya viene con valores sugeridos
+		await _paso("personaje", 0, "biografía, rasgos y estilo ya sugeridos")
+		_pulsar("Continuar")
+		await _cuadros(3)
 	var preguntas := 0
 	var pp: Node = _main._pantalla
-	await _paso("test_pregunta_1", 1, "test de %s" % ("3 preguntas (rápido)" if bool(pp.get("_rapido")) else "8 preguntas"))
+	if not (pp is PantallaPartido):
+		_avisos.append("tras la afiliación no llega al test ideológico (%s)" % ("" if pp == null else String(pp.get_script().get_global_name())))
+	else:
+		await _paso("test_pregunta_1", 1 + (1 if not pj.is_empty() else 0), "test de %d preguntas" % (pp as PantallaPartido)._preguntas().size())
 	for _i in range(12):
-		if not (pp.get("_paso") is int) or pp.find_children("*", "LineEdit", true, false).any(func(n: Node) -> bool: return _en_vista(n)):
+		if not (pp is PantallaPartido) or pp.find_children("*", "LineEdit", true, false).any(func(n: Node) -> bool: return _en_vista(n)):
 			break
 		var ops: Array = _botones().filter(func(b: BaseButton) -> bool: return (b as Control).custom_minimum_size.y >= 56.0 and not String(b.get("text")).begins_with("Hacer") and not String(b.get("text")).begins_with("Volver"))
 		if ops.is_empty():
@@ -107,7 +132,9 @@ func _correr() -> void:
 	var tras: String = "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
 	if tras == "PantallaDesarrolloPartido":  # §EP
 		await _paso("desarrollo_partido", 1)
-		_pulsar("Ir a la etapa previa")
+		if not _pulsar("Ir a la etapa previa"):
+			_avisos.pop_back()
+			_pulsar("Jugar la semana del partido")
 		await _cuadros(4)
 		tras = "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
 	if tras == "PantallaGabinete":
@@ -160,4 +187,5 @@ func _correr() -> void:
 		print("AVISO: ", a)
 	for r in [Tutorial.ruta, "user://guardado.json", "user://guardado.bak", "user://guardado.cache", "user://ultima_config.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
-	quit()
+	print("PRIMERA EJECUCION OK" if _avisos.is_empty() else "PRIMERA EJECUCION CON AVISOS")
+	quit(0 if _avisos.is_empty() else 1)

@@ -12667,3 +12667,77 @@ msgstr "Each internal move costs political capital and you do not have enough to
 
 msgid "Interactuar en redes cuesta un movimiento y ya no te quedan esta semana: vuelve la próxima."
 msgstr "Interacting on social media costs a move and you have none left this week: come back next week."
+
+# R1-pantallas (22-dic-2026): frases enteras en vez de piezas sueltas
+
+msgid "Promesa nacional: +%s de aprobación. Toca el mapa para dirigir la próxima"
+msgstr "National promise: +%s approval. Tap the map to aim the next one"
+
+msgid "Promesa en %s: +%s de aprobación"
+msgstr "Promise in %s: +%s approval"
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s punto por dificultad."
+msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game adds %s point for difficulty."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s puntos por dificultad."
+msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game adds %s points for difficulty."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s punto por dificultad."
+msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game takes off %s point for difficulty."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s puntos por dificultad."
+msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game takes off %s points for difficulty."
+
+msgid "aprobación nacional"
+msgstr "national approval"
+
+msgid "aprobación regional"
+msgstr "regional approval"
+
+msgid "impacto %s"
+msgstr "%s impact"
+
+msgid "1 mov."
+msgstr "1 move"
+
+msgid "Impulsar a %s · cuesta %s"
+msgstr "Push to %s · costs %s"
+
+msgid "Aprobar · cuesta %s"
+msgstr "Approve · costs %s"
+
+msgid "%s · cuesta %s\nClic derecho (mantenido): ver la ficha completa"
+msgstr "%s · costs %s\nRight-click (hold): see the full sheet"
+
+msgid "%s · cuesta %s"
+msgstr "%s · costs %s"
+
+msgid "senador"
+msgstr "senator"
+
+msgid "diputado"
+msgstr "deputy"
+
+msgid "Empiezas en el gobierno. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así."
+msgstr "You start in government. Before taking office, appoint your ministers: each one brings the cards of their area. It comes already filled in; you can confirm it as is."
+
+msgid "Extras"
+msgstr "Extras"
+
+msgid "EXTRAS"
+msgstr "EXTRAS"
+
+msgid "Lo que no es jugar una partida."
+msgstr "Everything that isn't playing a game."
+
+msgid "Aprobación final (%s %%)"
+msgstr "Final approval (%s %%)"
+
+msgid "Promesas cumplidas (%d de %d)"
+msgstr "Promises kept (%d of %d)"
+
+msgid "Obras terminadas (%d)"
+msgstr "Works completed (%d)"
+
+msgid "De dónde sale tu puntaje"
+msgstr "Where your score comes from"

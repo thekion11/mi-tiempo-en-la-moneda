@@ -2,7 +2,7 @@ class_name PrimeraVez
 extends RefCounted
 ## Ayudas de una sola vez, guardadas como preferencias locales en user://preferencias.json (Tutorial.ruta), nunca en la partida
 ## (no tocan el motor, el guardado ni la huella). Mejoras de docs/MEJORAS_PRUEBA_03DIC.md:
-## - #84: bienvenida en la primera apertura del juego: la asistente saluda y dice la meta en una frase (DialogoPersonaje).
+## - #84: bienvenida al empezar la primera partida (afiliación; R1, antes tapaba el menú): la asistente saluda y dice la meta (DialogoPersonaje).
 ## - #81: la primera vez que abres cada panel (Congreso, Comité, Nación y sus vistas, las pestañas de Gestión, Hacienda, Partido,
 ##   Mundo y Empresas) el personaje que corresponde explica para qué sirve en un AvisoPersonaje que no bloquea.
 ## - #70: cartas «¡Nueva!»: ids de cartas que ya viste en tu mano. La cinta dura la semana en que la carta apareció por primera vez.
@@ -62,7 +62,7 @@ static func debe_bienvenida() -> bool:
 ## Las dos líneas de la bienvenida: saludo y meta en una frase.
 static func lineas_bienvenida() -> Array:
 	var nombre := String(Elenco.de("asistente")["nombre"])
-	return [Elenco.linea("asistente", BIENVENIDA_SALUDO % nombre), Elenco.linea("asistente", BIENVENIDA_META)]
+	return [Elenco.linea("asistente", Idioma.t(BIENVENIDA_SALUDO) % nombre), Elenco.linea("asistente", Idioma.t(BIENVENIDA_META))]  # R1: se traduce antes de poner el nombre
 
 
 ## Abre la bienvenida sobre `capa` (el menú) si toca, y la marca como vista. `al_empezar` va en la opción «Empezar una partida».

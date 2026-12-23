@@ -39,6 +39,7 @@ FUENTES = {
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
     "ministros.json": ("", "id", ["cartera", "rasgo", "frase", "bio"]),
     "asesores.json": ("", "id", ["perfil"]),
+    "subsidios.json": ("", "id", ["nombre", "base_legal"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
@@ -70,7 +71,9 @@ FUENTES = {
                             "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
-                            "compartir_final.diario", "compartir_final.titulares.*.*"]),
+                            "compartir_final.diario", "compartir_final.titulares.*.*",
+                            "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre",
+                            "personaje.estilos.*.reaccion"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",

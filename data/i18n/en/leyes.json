@@ -708,6 +708,18 @@
   "redes.plantillas.119.texto": "Candidate-on-the-bus season. It lasts until election day.",
   "redes.plantillas.120.texto": "From the opposition everything looks easier. Funny that.",
   "redes.plantillas.121.texto": "The opposition criticises a lot and proposes little. Time to show it learned something.",
-  "redes.plantillas.122.texto": "Does the opposition have a plan or just a list of complaints?"
+  "redes.plantillas.122.texto": "Does the opposition have a plan or just a list of complaints?",
+  "legado_carrera.tramos.0.nombre": "A remembered government",
+  "legado_carrera.tramos.1.nombre": "A decent government",
+  "legado_carrera.tramos.2.nombre": "A government that left no mark",
+  "legado_carrera.caido.nombre": "A fallen government",
+  "legado_carrera.niveles.0.nombre": "Statesman",
+  "legado_carrera.niveles.1.nombre": "National figure",
+  "legado_carrera.niveles.2.nombre": "Former President",
+  "legado_carrera.niveles.3.nombre": "Former head of government",
+  "personaje.estilos.conciliador.reaccion": "Loyal ministers, a somewhat more willing Congress and friendly press.",
+  "personaje.estilos.ejecutivo.reaccion": "Very loyal ministers; Congress and opposition unchanged; neutral press.",
+  "personaje.estilos.carismatico.reaccion": "Very favorable press; a slightly more willing Congress.",
+  "personaje.estilos.confrontacional.reaccion": "Less loyal ministers, Congress and opposition less willing to negotiate, harsh press."
  }
 }

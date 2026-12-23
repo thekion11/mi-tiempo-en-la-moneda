@@ -142,7 +142,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 	t.add_child(Tema.etiqueta(Idioma.t(String(it["texto"])), 11, Tema.TEXTO_SUAVE))
 	var ef := _efectos(it["efectos"])
 	var riesgo := float(it["riesgo_estimado"])
-	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), String(it["riesgo_texto"])], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
+	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), Idioma.t(String(it["riesgo_texto"]))], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
 	var objs: Array = it["objetivos"]
 	if not objs.is_empty():
 		var lejos: Dictionary = objs[0]
@@ -184,7 +184,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 			var capa_dia: Node = hoja_raiz(usar)
 			cerrar.call()
 			destello(capa_dia, bool(r.get("salio_mal", false)))
-			al_usar.call(Idioma.t("Salió mal: %s") % String(r.get("texto_riesgo", "")) if bool(r.get("salio_mal", false)) else Idioma.t("Usaste «%s».") % String(it["titulo"])))
+			al_usar.call(Idioma.t("Salió mal: %s") % Idioma.t(String(r.get("texto_riesgo", ""))) if bool(r.get("salio_mal", false)) else Idioma.t("Usaste «%s».") % Idioma.t(String(it["titulo"]))))
 		t.add_child(usar)
 		t.add_child(respuesta)
 	var tarjeta := FilasUI.tarjeta(t, Tema.PANEL if not usada else Color(Tema.PANEL, 0.5))

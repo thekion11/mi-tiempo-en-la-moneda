@@ -39,6 +39,12 @@ static func escala_texto() -> float:
 	return ESCALAS[clampi(tamano_letra, 0, ESCALAS.size() - 1)]
 
 
+static func escala_boton() -> float:
+	## R1-pantallas (22-dic-2026): los botones crecen con la letra, pero a la mitad del aumento de las etiquetas (×1,5 → ×1,25):
+	## viven en filas de ancho fijo de 390 px y no se parten en líneas.
+	return 1.0 + (escala_texto() - 1.0) * 0.5
+
+
 static func musica_por_defecto(so: String) -> bool:
 	## Dueño, 7-dic-2026 (#211, «2 si»): en Android la música parte apagada en el primer arranque (respeta el modo silencio
 	## del teléfono); el jugador la enciende en Ajustes. En Windows sigue encendida.

@@ -371,7 +371,7 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 	for ef in ev["efectos"]:
 		d[String(ef["ind"])] = float(ef["delta"])
 	var c := resumen_cambios({}, d)
-	var cabeza := Idioma.t("Consecuencia: %s") % String(ev["descripcion"]) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [String(ev["titulo"]), String(ev["descripcion"])]
+	var cabeza := Idioma.t("Consecuencia: %s") % Idioma.t(String(ev["descripcion"])) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [Idioma.t(String(ev["titulo"])), Idioma.t(String(ev["descripcion"]))]
 	return cabeza + ((" " + c + ".") if c != "" else "")
 
 

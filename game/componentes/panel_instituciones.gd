@@ -51,7 +51,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
 		if del_poder.is_empty():
 			continue
-		col.add_child(Tema.etiqueta_corta(String(par[1]).to_upper(), 10, Tema.ORO, true))
+		col.add_child(Tema.etiqueta_corta(Idioma.t(String(par[1])).to_upper(), 10, Tema.ORO, true))
 		for i in del_poder:
 			var id := String(i["id"])
 			var abierta: bool = String(sel["abierta"]) == id

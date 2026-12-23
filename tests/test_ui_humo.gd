@@ -368,6 +368,8 @@ func _informe() -> void:
 	main.mostrar_menu()
 	await process_frame
 	var menu: Node = main._pantalla
+	(menu.find_child("Extras", true, false) as Button).pressed.emit()  # R1: el informe vive en el submenú Extras (solo en depuración)
+	await process_frame
 	var b: Array = menu.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "Informe de prueba")
 	_check(b.size() == 1, "el menú debe tener el botón «Informe de prueba»")
 	if b.size() == 1:

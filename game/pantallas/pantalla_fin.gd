@@ -84,7 +84,15 @@ func _ready() -> void:
 		col.offset_right = -12
 		col.offset_top = 150  # la ilustración se ve arriba; el titular empieza en su tercio inferior
 	col.add_theme_constant_override("separation", 8)
-	add_child(col)
+	var marco: Control = col  # lo que se ancla en pantalla: en vertical, todo el texto se desplaza junto (R1: con letra ×1,5 el resumen quedaba sin alto)
+	if horizontal:
+		add_child(col)
+	else:
+		marco = FilasUI.scroll(col)
+		for prop in ["anchor_left", "anchor_top", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom"]:
+			marco.set(prop, col.get(prop))
+		col.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		add_child(marco)
 	var titulos := {"fin_mandato": tr("Fin del mandato"), "crisis": tr("Caída del gobierno"), "derrota_electoral": tr("Derrota electoral")}
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
 	var epi := motor.mandato.epilogo()
@@ -122,7 +130,8 @@ func _ready() -> void:
 		col.add_child(et)
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
-	var bo := Tema.boton(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ROJO, Tema.TEXTO, 14, 48)
+	var bo := Tema.boton_secundario(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ORO, 48)  # R1: un solo botón rojo (el del pie)
+	bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bo.pressed.connect(func() -> void: continuar.emit())
 	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
@@ -166,8 +175,11 @@ func _ready() -> void:
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
 	fila2.add_child(_dato("Leyes aprobadas", str(leyes.size())))
-	fila2.add_child(_dato("Obras terminadas", str(est.obras_terminadas.size())))
+	fila2.add_child(_dato("Obras terminadas", str(motor.mandato.obras_periodo())))  # R1: las del periodo, como el puntaje (revisión 16-dic, C3)
 	lista.add_child(fila2)
+	var desglose := DesglosePuntaje.crear(motor)  # R1: de dónde sale el puntaje, a la vista
+	if desglose != null:
+		lista.add_child(desglose)
 	if not leyes.is_empty():
 		lista.add_child(FilasUI.titulo("Leyes aprobadas"))
 		for t in leyes.slice(0, 8):
@@ -217,7 +229,7 @@ func _ready() -> void:
 		der.offset_bottom = -113
 		add_child(der)
 	else:
-		col.add_child(FilasUI.scroll(lista))
+		col.add_child(lista)  # el marco ya se desplaza
 	Movimiento.escalonar(col, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.3, 0.04, 10)
 	var derrota := est.etapa == "derrota_electoral"
@@ -230,7 +242,7 @@ func _ready() -> void:
 		b.offset_right = -12.0
 		resumen.offset_bottom = -53.0
 	if derrota:
-		col.offset_bottom = -163.0
+		marco.offset_bottom = -163.0
 		var sec := Tema.boton("Volver al inicio", Color.TRANSPARENT, Tema.TEXTO, 13, 44)
 		for e in ["normal", "hover", "pressed", "focus"]:
 			sec.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
@@ -292,7 +304,7 @@ static func lineas_legado(motor: MotorTurno) -> Array[String]:
 	if int(r["gobiernos"]) == 0:
 		return []
 	var ultimo: Dictionary = r["filas"][int(r["gobiernos"]) - 1]
-	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
+	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [Idioma.t(String(ultimo["nombre"])), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), Idioma.t(String(r["nivel"]))]]
 	var b := float(r["bono"])
 	if not is_zero_approx(b):
 		res.append(Idioma.t("Tu próxima campaña parte con %s%s de aprobación por tu legado.") % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])

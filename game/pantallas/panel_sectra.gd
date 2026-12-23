@@ -122,7 +122,7 @@ static func _tarjeta(motor: MotorTurno, p: Dictionary, al_impulsar: Callable) ->
 		btn.text = Idioma.t("En trámite: faltan %s") % Tema.cuantos(maxi(1, ceili(float(int(st["hasta"]) - motor.estado.dia_actual) / float(maxi(1, motor.estado.dias_por_turno)))), "semana", "semanas")  # F11
 		btn.disabled = true
 	else:
-		btn.text = Idioma.t("Impulsar a %s · cuesta %d mov.") % [Idioma.t(String(ETAPAS[etapa + 1])).to_lower(), costo]
+		btn.text = Idioma.t("Impulsar a %s · cuesta %s") % [Idioma.t(String(ETAPAS[etapa + 1])).to_lower(), AvisoTextos.movs(costo)]
 		btn.disabled = motor.estado.etapa != "gobierno" or costo > motor.estado.pa_actual or motor.sectra.en_curso() >= int(motor.catalogo_leyes["sectra"]["max_simultaneos"])
 		btn.pressed.connect(func() -> void: al_impulsar.call(String(p["id"])))
 	v.add_child(btn)

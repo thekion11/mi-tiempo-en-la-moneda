@@ -22,6 +22,7 @@ func _ready() -> void:
 	_col.add_theme_constant_override("separation", 12)
 	mc.add_child(_col)
 	_tarjetas()
+	PrimeraVez.bienvenida(self)  # #84 y R1 (22-dic-2026): la asistente saluda al empezar la primera partida, no encima del menú
 
 
 func _tarjetas() -> void:

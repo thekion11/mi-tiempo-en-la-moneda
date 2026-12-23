@@ -90,6 +90,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 			b.add_theme_font_size_override("font_size", 12)
+			b.custom_minimum_size.x = Tema.TACTIL  # R1: letra fija de 12: no hace falta el ancho mínimo de la letra grande
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
