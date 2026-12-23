@@ -5,6 +5,7 @@ extends RefCounted
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
 static var posponer_todo: bool = false  # solo la medición (§R12): pospone todas las consultas de ministros
+static var responder_siempre: bool = false  # solo la medición (§R12): responde toda consulta que pueda pagar
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
@@ -211,9 +212,12 @@ static func _consulta(motor: MotorTurno, politica: String, rng: RandomNumberGene
 		return
 	if posponer_todo or (politica == "humano" and rng.randf() < 0.3):
 		return
-	if motor.estado.ind("fiscal") >= 35.0 and bool(motor.mod.consultas.responder("presupuesto")["ok"]):
+	if responder_siempre and (bool(motor.mod.consultas.responder("aprobar")["ok"]) or bool(motor.mod.consultas.responder("presupuesto")["ok"])):
 		return
-	if motor.estado.ind("capital") >= 30.0 and bool(motor.mod.consultas.responder("aprobar")["ok"]):
+	# §R12: posponer dos seguidas hace renunciar al ministro: el jugador competente responde mientras le alcance
+	if motor.estado.ind("fiscal") >= 20.0 and bool(motor.mod.consultas.responder("presupuesto")["ok"]):
+		return
+	if motor.estado.ind("capital") >= 8.0 and bool(motor.mod.consultas.responder("aprobar")["ok"]):
 		return
 	motor.mod.consultas.responder("posponer")
 

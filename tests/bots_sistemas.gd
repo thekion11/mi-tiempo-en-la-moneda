@@ -147,12 +147,14 @@ static func balas(motor: MotorTurno) -> void:
 
 
 static func _empresas(motor: MotorTurno) -> void:
-	## §R12: invierte en las empresas del Estado mientras la inversión alcance a pagarse en el mandato (modernizar antes del año 3,
-	## expandir antes de la mitad) y la caja lo permita.
+	## §R12: invierte en las empresas del Estado rentables mientras la inversión alcance a pagarse en el mandato (modernizar antes del
+	## año 3, expandir antes de la mitad) y la caja lo permita.
 	var e := motor.estado
 	var me := motor.mod.empresas
 	for em in me.empresas():
 		var id := String(em["id"])
+		if me.resultado_anual(em) < 0.5:
+			continue  # invertir en una empresa que pierde agranda la pérdida: solo las rentables
 		if e.turno_actual < 130 and e.ind("fiscal") > 30.0 and bool(me.verificar("modernizar", id, "")["ok"]):
 			me.actuar("modernizar", id, "")
 			return
