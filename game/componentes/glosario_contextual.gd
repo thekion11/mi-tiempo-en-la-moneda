@@ -5,33 +5,33 @@ extends RefCounted
 ## con puntos; tocarlo abre una definición de una línea junto al texto. El glosario completo (Glosario) sigue en Ajustes y en la pausa.
 ## La etiqueta deja pasar el toque (MOUSE_FILTER_PASS): las listas siguen deslizándose. Solo presentación.
 
-## [término en español, término en inglés, definición de una línea]. Las siglas se buscan con mayúsculas exactas; las palabras, sin
-## distinguir mayúsculas. Cifras y artículos salen de data/fuentes.json en el glosario completo; aquí solo va la idea.
+## [término en español, definición de una línea]; el término en inglés es su traducción en game/i18n/en.po. Las siglas se buscan con
+## mayúsculas exactas; las palabras, sin distinguir mayúsculas. Cifras y artículos salen de data/fuentes.json en el glosario completo; aquí solo va la idea.
 const TERMINOS := [
-	["TIR", "IRR", "Tasa interna de retorno: cuánto rinde al año cada peso invertido en la obra."],
-	["VAN", "NPV", "Valor actual neto: lo que deja la obra hoy, descontando lo que cuesta y lo que tarda."],
-	["DFL", "DFL", "Decreto con fuerza de ley: norma que dicta el Presidente con permiso del Congreso."],
-	["FEES", "FEES", "Fondo de Estabilización Económica y Social: el ahorro del Fisco para los años malos."],
-	["quórum", "quorum", "Votos que necesita una norma para aprobarse en cada cámara."],
-	["LOC", "LOC", "Ley orgánica constitucional: necesita mayoría absoluta y pasa por el Tribunal Constitucional."],
-	["TC", "TC", "Tribunal Constitucional: revisa que las leyes respeten la Constitución."],
-	["Segegob", "Segegob", "Ministerio Secretaría General de Gobierno: la vocería del gobierno."],
-	["Segpres", "Segpres", "Ministerio Secretaría General de la Presidencia: la relación con el Congreso."],
-	["DIPRES", "DIPRES", "Dirección de Presupuestos: arma y controla el presupuesto del Estado."],
-	["SECTRA", "SECTRA", "Programa de transporte urbano del Ministerio de Transportes: estudia y evalúa proyectos."],
-	["Mandante", "Client", "Institución que encarga y paga la obra."],
-	["EFE", "EFE", "Empresa de los Ferrocarriles del Estado: trenes de pasajeros y de carga."],
-	["MOP", "MOP", "Ministerio de Obras Públicas: caminos, puentes, embalses y concesiones."],
-	["UF", "UF", "Unidad de Fomento: unidad de cuenta que sube con la inflación."],
-	["PIB", "GDP", "Producto interno bruto: todo lo que produce el país en un año."],
-	["IPC", "CPI", "Índice de precios al consumidor: mide la inflación."],
-	["ADP", "ADP", "Alta Dirección Pública: concursos para los jefes de servicio."],
-	["Bienes Nacionales", "National Assets", "Ministerio que administra los terrenos y edificios del Fisco."],
-	["veto", "veto", "Observaciones del Presidente a un proyecto ya aprobado; el Congreso puede insistir con dos tercios."],
-	["urgencia", "urgency", "Plazo que el Presidente fija a una cámara para despachar un proyecto: 30, 15 o 6 días."],
-	["balance estructural", "structural balance", "Regla fiscal: el gasto se fija según los ingresos de una economía en su tendencia."],
-	["Cuenta Pública", "State of the Nation", "Discurso anual del Presidente ante el Congreso Pleno, cada 1 de junio."],
-	["royalty", "royalty", "Pago de las mineras al Estado por explotar el cobre."],
+	["TIR", "Tasa interna de retorno: cuánto rinde al año cada peso invertido en la obra."],
+	["VAN", "Valor actual neto: lo que deja la obra hoy, descontando lo que cuesta y lo que tarda."],
+	["DFL", "Decreto con fuerza de ley: norma que dicta el Presidente con permiso del Congreso."],
+	["FEES", "Fondo de Estabilización Económica y Social: el ahorro del Fisco para los años malos."],
+	["quórum", "Votos que necesita una norma para aprobarse en cada cámara."],
+	["LOC", "Ley orgánica constitucional: necesita mayoría absoluta y pasa por el Tribunal Constitucional."],
+	["TC", "Tribunal Constitucional: revisa que las leyes respeten la Constitución."],
+	["Segegob", "Ministerio Secretaría General de Gobierno: la vocería del gobierno."],
+	["Segpres", "Ministerio Secretaría General de la Presidencia: la relación con el Congreso."],
+	["DIPRES", "Dirección de Presupuestos: arma y controla el presupuesto del Estado."],
+	["SECTRA", "Programa de transporte urbano del Ministerio de Transportes: estudia y evalúa proyectos."],
+	["Mandante", "Institución que encarga y paga la obra."],
+	["EFE", "Empresa de los Ferrocarriles del Estado: trenes de pasajeros y de carga."],
+	["MOP", "Ministerio de Obras Públicas: caminos, puentes, embalses y concesiones."],
+	["UF", "Unidad de Fomento: unidad de cuenta que sube con la inflación."],
+	["PIB", "Producto interno bruto: todo lo que produce el país en un año."],
+	["IPC", "Índice de precios al consumidor: mide la inflación."],
+	["ADP", "Alta Dirección Pública: concursos para los jefes de servicio."],
+	["Bienes Nacionales", "Ministerio que administra los terrenos y edificios del Fisco."],
+	["veto", "Observaciones del Presidente a un proyecto ya aprobado; el Congreso puede insistir con dos tercios."],
+	["urgencia", "Plazo que el Presidente fija a una cámara para despachar un proyecto: 30, 15 o 6 días."],
+	["balance estructural", "Regla fiscal: el gasto se fija según los ingresos de una economía en su tendencia."],
+	["Cuenta Pública", "Discurso anual del Presidente ante el Congreso Pleno, cada 1 de junio."],
+	["royalty", "Pago de las mineras al Estado por explotar el cobre."],
 ]
 const ZONA_TOQUE := 6.0  # holgura alrededor del término al tocarlo (px)
 const MOVIMIENTO_MAX := 12.0  # un toque que se movió más que esto es un deslizamiento, no abre nada
@@ -42,7 +42,7 @@ static func terminos_en(texto: String) -> Array:
 	var res: Array = []
 	var bajo := texto.to_lower()
 	for i in range(TERMINOS.size()):
-		for variante: String in [String(TERMINOS[i][0]), String(TERMINOS[i][1])]:
+		for variante: String in [String(TERMINOS[i][0]), Idioma.t(String(TERMINOS[i][0]))]:
 			var sigla := variante == variante.to_upper()
 			var donde := texto if sigla else bajo
 			var buscar := variante if sigla else variante.to_lower()
@@ -76,7 +76,7 @@ static func _pisa(res: Array, p: int) -> bool:
 static func definicion(i: int) -> String:
 	## «Término: definición», en el idioma en uso.
 	var t: Array = TERMINOS[i]
-	return "%s: %s" % [String(t[1]) if Idioma.ingles() else String(t[0]), Idioma.t(String(t[2]))]
+	return "%s: %s" % [Idioma.t(String(t[0])), Idioma.t(String(t[1]))]
 
 
 static func marcar(raiz: Node) -> int:
@@ -95,6 +95,25 @@ static func marcar(raiz: Node) -> int:
 		l.queue_redraw()
 		n += 1
 	return n
+
+
+static func vigilar(raiz: Control) -> void:
+	## Para hojas que rearman su contenido (eventos de varias páginas): marca lo que ya hay y cada etiqueta que entre después.
+	var al_entrar := func(n: Node) -> void:
+		if n is Label and is_instance_valid(raiz) and raiz.is_ancestor_of(n):
+			_marcar_una.call_deferred(n)
+	raiz.tree_entered.connect(func() -> void:
+		marcar.call_deferred(raiz)
+		if not raiz.get_tree().node_added.is_connected(al_entrar):
+			raiz.get_tree().node_added.connect(al_entrar))
+	raiz.tree_exiting.connect(func() -> void:
+		if raiz.get_tree().node_added.is_connected(al_entrar):
+			raiz.get_tree().node_added.disconnect(al_entrar))
+
+
+static func _marcar_una(l: Label) -> void:
+	if is_instance_valid(l) and l.is_inside_tree():
+		marcar(l.get_parent())
 
 
 static func _en_boton(l: Node) -> bool:
@@ -149,7 +168,7 @@ static func _al_tocar(ev: InputEvent, l: Label) -> void:
 			return
 
 
-static func mostrar(l: Control, i: int, donde: Vector2) -> Control:
+static func mostrar(l: Control, i: int, donde: Vector2) -> CanvasLayer:
 	## Definición de una línea bajo el término; se cierra con otro toque en cualquier parte o sola a los 6 segundos.
 	var raiz := l.get_tree().root
 	var previa := raiz.get_node_or_null("GlosarioContextual")

@@ -1,6 +1,6 @@
 class_name HistorialFiscal
 extends RefCounted
-## R2-interfaz (23-dic-2026): puntos semanales de la caja fiscal y la deuda pública para el gráfico de Hacienda (GraficoHacienda). Los
+## R2-interfaz (23-dic-2026): puntos semanales de la caja fiscal, la deuda pública y la recaudación permanente para el gráfico de Hacienda (GraficoHacienda). Los
 ## toma la interfaz al cerrar cada semana de gobierno (Main.guardar) y los guarda aparte (user://historial_fiscal_<ranura>.json), con la
 ## semilla y el periodo de la partida: otra partida o un periodo nuevo empiezan de cero. Nada de esto entra al guardado, al replay
 ## ni a la huella; si el archivo falta, el gráfico se dibuja desde la semana en curso.
@@ -34,7 +34,7 @@ static func anotar(motor: MotorTurno) -> void:
 		d["ciclo"] = est.ciclo
 		d["puntos"] = []
 	var pts: Array = d["puntos"]
-	var punto := [est.turno_actual, snappedf(est.ind("fiscal"), 0.01), snappedf(motor.economia.valor("deuda"), 0.01)]
+	var punto := [est.turno_actual, snappedf(est.ind("fiscal"), 0.01), snappedf(motor.economia.valor("deuda"), 0.01), snappedf(motor.economia.recaudacion_semanal(), 0.01)]
 	while not pts.is_empty() and int(pts.back()[0]) >= est.turno_actual:
 		pts.pop_back()  # misma semana (o una partida que retrocedió): se rehace
 	pts.append(punto)
@@ -46,7 +46,7 @@ static func anotar(motor: MotorTurno) -> void:
 
 
 static func ultimos(motor: MotorTurno, n: int) -> Array:
-	## Los últimos `n` puntos de esta partida y periodo ([turno, caja, deuda]).
+	## Los últimos `n` puntos de esta partida y periodo ([turno, caja, deuda, recaudación]; los guardados antes de R2 no traen la cuarta).
 	var d := _leer()
 	if motor == null or int(d.get("semilla", -1)) != motor.estado.semilla or int(d.get("ciclo", -1)) != motor.estado.ciclo:
 		return []

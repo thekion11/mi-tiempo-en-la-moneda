@@ -8758,7 +8758,7 @@ msgstr "Investment"
 
 #: game/pantallas/panel_sectra.gd:110
 msgid "TIR"
-msgstr "TIR"
+msgstr "IRR"
 
 #: game/pantallas/panel_sectra.gd:111
 msgid "Etapa"
@@ -12821,3 +12821,253 @@ msgstr "Saved for next week: %s."
 
 msgid "Guardaste %s: esta semana tienes %d."
 msgstr "You saved %s: this week you have %d."
+
+# R2-interfaz, ronda 2 (23-dic-2026)
+msgid "VAN"
+msgstr "NPV"
+
+msgid "DFL"
+msgstr "DFL"
+
+msgid "quórum"
+msgstr "quorum"
+
+msgid "LOC"
+msgstr "LOC"
+
+msgid "DIPRES"
+msgstr "DIPRES"
+
+msgid "Mandante"
+msgstr "Client"
+
+msgid "EFE"
+msgstr "EFE"
+
+msgid "MOP"
+msgstr "MOP"
+
+msgid "UF"
+msgstr "UF"
+
+msgid "PIB"
+msgstr "GDP"
+
+msgid "IPC"
+msgstr "CPI"
+
+msgid "ADP"
+msgstr "ADP"
+
+msgid "Bienes Nacionales"
+msgstr "National Assets"
+
+msgid "veto"
+msgstr "veto"
+
+msgid "urgencia"
+msgstr "urgency"
+
+msgid "balance estructural"
+msgstr "structural balance"
+
+msgid "royalty"
+msgstr "royalty"
+
+msgid "Tasa interna de retorno: cuánto rinde al año cada peso invertido en la obra."
+msgstr "Internal rate of return: how much each peso invested in the project yields per year."
+
+msgid "Valor actual neto: lo que deja la obra hoy, descontando lo que cuesta y lo que tarda."
+msgstr "Net present value: what the project is worth today, after its cost and how long it takes."
+
+msgid "Decreto con fuerza de ley: norma que dicta el Presidente con permiso del Congreso."
+msgstr "Decree with force of law: a rule the President issues with Congress's permission."
+
+msgid "Fondo de Estabilización Económica y Social: el ahorro del Fisco para los años malos."
+msgstr "Economic and Social Stabilization Fund: the Treasury's savings for bad years."
+
+msgid "Votos que necesita una norma para aprobarse en cada cámara."
+msgstr "Votes a bill needs to pass in each chamber."
+
+msgid "Ley orgánica constitucional: necesita mayoría absoluta y pasa por el Tribunal Constitucional."
+msgstr "Constitutional organic law: needs an absolute majority and goes through the Constitutional Court."
+
+msgid "Tribunal Constitucional: revisa que las leyes respeten la Constitución."
+msgstr "Constitutional Court: checks that laws respect the Constitution."
+
+msgid "Ministerio Secretaría General de Gobierno: la vocería del gobierno."
+msgstr "Ministry General Secretariat of Government: the government's spokesperson."
+
+msgid "Ministerio Secretaría General de la Presidencia: la relación con el Congreso."
+msgstr "Ministry General Secretariat of the Presidency: relations with Congress."
+
+msgid "Dirección de Presupuestos: arma y controla el presupuesto del Estado."
+msgstr "Budget Office: drafts and controls the state budget."
+
+msgid "Programa de transporte urbano del Ministerio de Transportes: estudia y evalúa proyectos."
+msgstr "Urban transport program of the Ministry of Transport: studies and evaluates projects."
+
+msgid "Institución que encarga y paga la obra."
+msgstr "Institution that commissions and pays for the project."
+
+msgid "Empresa de los Ferrocarriles del Estado: trenes de pasajeros y de carga."
+msgstr "State Railway Company: passenger and freight trains."
+
+msgid "Ministerio de Obras Públicas: caminos, puentes, embalses y concesiones."
+msgstr "Ministry of Public Works: roads, bridges, reservoirs and concessions."
+
+msgid "Unidad de Fomento: unidad de cuenta que sube con la inflación."
+msgstr "Unidad de Fomento: an accounting unit that rises with inflation."
+
+msgid "Producto interno bruto: todo lo que produce el país en un año."
+msgstr "Gross domestic product: everything the country produces in a year."
+
+msgid "Índice de precios al consumidor: mide la inflación."
+msgstr "Consumer price index: measures inflation."
+
+msgid "Alta Dirección Pública: concursos para los jefes de servicio."
+msgstr "Senior Public Management: open competitions for heads of public agencies."
+
+msgid "Ministerio que administra los terrenos y edificios del Fisco."
+msgstr "Ministry that manages the Treasury's land and buildings."
+
+msgid "Observaciones del Presidente a un proyecto ya aprobado; el Congreso puede insistir con dos tercios."
+msgstr "The President's objections to a bill already passed; Congress can override with two thirds."
+
+msgid "Plazo que el Presidente fija a una cámara para despachar un proyecto: 30, 15 o 6 días."
+msgstr "Deadline the President sets for a chamber to pass a bill: 30, 15 or 6 days."
+
+msgid "Regla fiscal: el gasto se fija según los ingresos de una economía en su tendencia."
+msgstr "Fiscal rule: spending is set by the revenue of the economy at its trend."
+
+msgid "Discurso anual del Presidente ante el Congreso Pleno, cada 1 de junio."
+msgstr "The President's annual address to the full Congress, every June 1."
+
+msgid "Pago de las mineras al Estado por explotar el cobre."
+msgstr "What mining companies pay the state for extracting copper."
+
+msgid "Nivel actual: %s. Cada cambio cuesta %s y %s de capital."
+msgstr "Current level: %s. Each change costs %s and %s of capital."
+
+msgid "Promesa en %s."
+msgstr "Promise in %s."
+
+msgid "Promesa nacional. Toca el mapa para dirigir la próxima"
+msgstr "National promise. Tap the map to target the next one"
+
+msgid "CADENA"
+msgstr "CHAIN"
+
+msgid "INSTITUCIONES"
+msgstr "INSTITUTIONS"
+
+msgid "EMERGENCIA"
+msgstr "EMERGENCY"
+
+msgid "VECINOS"
+msgstr "NEIGHBORS"
+
+msgid "MEDIOS"
+msgstr "MEDIA"
+
+msgid "COMISIÓN"
+msgstr "COMMITTEE"
+
+msgid "PARTIDO"
+msgstr "PARTY"
+
+msgid "INFORME"
+msgstr "REPORT"
+
+msgid "EVENTO"
+msgstr "EVENT"
+
+msgid "% PIB"
+msgstr "% GDP"
+
+msgid "Balance de la semana"
+msgstr "Weekly balance"
+
+msgid "Deuda pública"
+msgstr "Public debt"
+
+msgid "Últimas %d semanas: %s"
+msgstr "Last %d weeks: %s"
+
+msgid "Desde que gobiernas (%d semanas)"
+msgstr "Since you took office (%d weeks)"
+
+msgid "Últimas %d semanas"
+msgstr "Last %d weeks"
+
+msgid "Se dibuja al pasar las semanas"
+msgstr "It fills in as the weeks go by"
+
+msgid "Nivel de impuestos"
+msgstr "Tax level"
+
+msgid "Se cambia un nivel por vez."
+msgstr "One level at a time."
+
+msgid "Mueve la perilla para ver el efecto antes de confirmar."
+msgstr "Move the slider to see the effect before you confirm."
+
+msgid "capital"
+msgstr "capital"
+
+msgid "Si confirmas: %s."
+msgstr "If you confirm: %s."
+
+msgid "[b]%s[/b]\ncuesta %s · %s\n"
+msgstr "[b]%s[/b]\ncosts %s · %s\n"
+
+msgid "¿Encender la música? En el teléfono empieza apagada para respetar el modo silencio."
+msgstr "Turn on the music? On phones it starts off to respect silent mode."
+
+msgid "Encender música"
+msgstr "Turn on music"
+
+msgid "Elegiste una carta: abajo ves lo que cuesta y lo que hace. Tócala otra vez o deslízala hacia el mapa para jugarla."
+msgstr "You picked a card: below you see what it costs and what it does. Tap it again or swipe it toward the map to play it."
+
+msgid "Delegar: un ministro juega la carta por ti sin gastar tus movimientos, pero puede fallar según su lealtad."
+msgstr "Delegate: a minister plays the card for you without using your moves, but may fail depending on loyalty."
+
+msgid "Los movimientos que no usas se guardan para la semana siguiente, hasta el tope que ves en el rayo."
+msgstr "Moves you don't use carry over to next week, up to the cap shown on the bolt."
+
+msgid "Una decisión: lee el caso y elige una opción. Debajo de cada una ves lo que cambia en tus indicadores."
+msgstr "A decision: read the case and pick an option. Under each one you see how your indicators change."
+
+msgid "Las balas de plata son jugadas fuertes y escasas: pocas por mandato, cuestan capital y pueden salir mal."
+msgstr "Silver bullets are strong, scarce plays: few per term, they cost capital and can backfire."
+
+msgid "Falló"
+msgstr "Failed"
+
+msgid "Fracasó"
+msgstr "Failed"
+
+msgid "Buscar"
+msgstr "Search"
+
+msgid "Fondo de reserva (%s): %s puntos guardados."
+msgstr "Reserve fund (%s): %s points saved."
+
+msgid "¿Qué es esto?"
+msgstr "What is this?"
+
+msgid "Es el ahorro del Fisco para los años malos. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola."
+msgstr "It is the Treasury's savings for bad years. Whatever the budget takes in above 100 goes here, and if the budget falls below %d the fund tops it up automatically."
+
+msgid "Saltar al gobierno"
+msgstr "Skip to government"
+
+msgid "Empieza el 11 de marzo de 2026 en La Moneda, con un partido de centro y el gabinete por confirmar."
+msgstr "Start on March 11, 2026 in La Moneda, with a centrist party and the cabinet still to be confirmed."
+
+msgid "Recaudación"
+msgstr "Revenue"
+
+msgid "pts/sem."
+msgstr "pts/wk"

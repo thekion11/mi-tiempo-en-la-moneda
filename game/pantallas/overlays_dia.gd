@@ -376,6 +376,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	boton.free()
 	estado["armar"].call()
 	capa.tree_exited.connect(func() -> void: estado.clear())  # la lambda «armar» guarda `estado` (ciclo de referencias): se rompe al cerrar la hoja
+	GlosarioContextual.vigilar(capa)  # R2-interfaz: siglas y términos tocables también en eventos y votaciones
 	return capa
 
 

@@ -199,6 +199,8 @@ func _poner(l: Dictionary, g: String) -> void:
 	var cargo := String(l.get("cargo", ""))
 	_nombre.text = String(l.get("quien", "")) + (" · " + cargo if cargo != "" else "")
 	_texto.text = String(l.get("texto", ""))
+	accessibility_name = "%s: %s" % [_nombre.text, _texto.text]  # R2-interfaz: el lector de pantalla lee quién habla y qué dice
+	set("accessibility_live", 1)  # cortés: se anuncia sin cortar lo que se está leyendo
 	Voces.hablar(Voces.clave(l), _busto.emocion_actual(), _texto.text)  # voz corta del personaje, con pausa (no en cada aviso)
 	_colocar()
 	if _tw != null and _tw.is_valid():

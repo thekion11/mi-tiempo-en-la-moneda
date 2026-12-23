@@ -1,13 +1,14 @@
 class_name GraficoHacienda
 extends Control
-## R2-interfaz (23-dic-2026, evaluación de la interfaz: «Hacienda» 58, «ningún gráfico en el tiempo»): la caja fiscal, la deuda pública y el
-## balance de cada semana (lo que la caja ganó o perdió) en las últimas 26 semanas de gobierno, en tres franjas con su cifra actual.
+## R2-interfaz (23-dic-2026, evaluación de la interfaz: «Hacienda» 58, «ningún gráfico en el tiempo»): la caja fiscal, la deuda pública, la
+## recaudación permanente de tus leyes y el balance de cada semana (lo que la caja ganó o perdió) en las últimas 26 semanas de gobierno,
+## en cuatro franjas con su cifra actual.
 ## Los puntos los toma la interfaz al cerrar cada semana (HistorialFiscal, archivo aparte del guardado): la simulación, el guardado y la
 ## huella no cambian. Cifras ilustrativas, como todo el juego.
 
 const SEMANAS := 26
 const ALTO_FRANJA := 46.0
-const SERIES := [["caja", "Caja fiscal", "pts"], ["deuda", "Deuda pública", "% PIB"], ["balance", "Balance de la semana", "pts"]]
+const SERIES := [["caja", "Caja fiscal", "pts"], ["deuda", "Deuda pública", "% PIB"], ["recaudacion", "Recaudación", "pts/sem."], ["balance", "Balance de la semana", "pts"]]
 
 var puntos: Array = []  # [[turno, caja, deuda]] en orden
 
@@ -29,6 +30,7 @@ func serie(clave: String) -> PackedFloat32Array:
 		match clave:
 			"caja": res.append(float(puntos[i][1]))
 			"deuda": res.append(float(puntos[i][2]))
+			"recaudacion": res.append(float(puntos[i][3]) if (puntos[i] as Array).size() > 3 else 0.0)
 			_:
 				if i > 0:
 					res.append(float(puntos[i][1]) - float(puntos[i - 1][1]))

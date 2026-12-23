@@ -3,8 +3,8 @@ extends RefCounted
 ## R2-interfaz (23-dic-2026, evaluación de la interfaz: «Textos y claridad» 55): una línea a la vista y el detalle (la explicación de una
 ## sigla, la cita de un artículo) plegado bajo un botón chico («¿Qué es esto?», «Fuente»). Menos texto por pantalla sin perder nada.
 
-const RE_PREFIJO := "^((?:Arts?\\.|Artículos?) [^:]{1,40}):\\s*"  # «Art. 73 y 75 de la Constitución: …»
-const RE_ARTICULO := "\\s*\\((?:[^()]*?)(?:[Aa]rt(?:s?\\.|ículos?)|[Ll]ey \\d)[^()]*\\)"  # «(art. 73 de la Constitución)», «(Ley 20.128)»
+const RE_PREFIJO := '^((?:Arts?\\.|Artículos?) [^:]{1,40}):\\s*'  # «Art. 73 y 75 de la Constitución: …»
+const RE_ARTICULO := '\\s*\\((?:[^()]*?)(?:[Aa]rt(?:s?\\.|ículos?)|[Ll]ey \\d)[^()]*\\)'  # «(art. 73 de la Constitución)», «(Ley 20.128)»
 
 
 static func crear(visible: String, rotulo: String, detalle: String, tam: int = 12, color: Color = Tema.TEXTO_SUAVE) -> VBoxContainer:

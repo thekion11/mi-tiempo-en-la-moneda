@@ -9,7 +9,7 @@ const ALTO_TOQUE := 44.0  # zona táctil mínima (CLAUDE.md §5)
 const MAX_LINEAS := 2  # R2-interfaz: un aviso ocupa a lo más dos líneas (fuera del modo cinta, que es de una)
 const DEMORA_TONO := 0.35  # segundos entre el sonido de la jugada y la señal del aviso
 const BUENOS := ["Salió bien:", "Funcionó:"]  # comienzos de un aviso con buena noticia
-const MALOS := ["Salió mal:", "Falló", "Fracasó"]  # y con mala noticia
+const MALOS := ["Salió mal:", "Salió mal: %s", "Falló", "Fracasó"]  # y con mala noticia («%s» se quita al comparar en inglés)
 const SOLAPE := 10.0  # la cinta baja un poco sobre la ranura de la mano (sus cartas empiezan más abajo)
 
 var _tween: Tween
@@ -122,7 +122,7 @@ static func tono(txt: String) -> int:
 	## en inglés «Salió mal» no se pintaba de rojo).
 	for lista: Array in [MALOS, BUENOS]:
 		for p: String in lista:
-			if txt.begins_with(p) or txt.begins_with(Idioma.t(p)):
+			if txt.begins_with(p.replace(" %s", "")) or txt.begins_with(Idioma.t(p).replace(" %s", "")):
 				return -1 if lista == MALOS else 1
 	return 0
 

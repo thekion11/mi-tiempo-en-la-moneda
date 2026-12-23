@@ -187,6 +187,10 @@ class Puesto extends Button:
 			_estado.text = alias  # R2-interfaz: también el relleno automático muestra quién es (el borde gris dice que fue automático)
 		accessibility_name = "%s: %s" % [_nombre.text, _estado.text]
 		tooltip_text = accessibility_name
+		var sigla := GlosarioContextual.terminos_en(_nombre.text)  # R2-interfaz: Segegob, Segpres, Bienes Nacionales… con su nombre completo
+		if not sigla.is_empty():
+			tooltip_text += "\n" + GlosarioContextual.definicion(int(sigla[0][2]))
+			accessibility_description = GlosarioContextual.definicion(int(sigla[0][2]))
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()
