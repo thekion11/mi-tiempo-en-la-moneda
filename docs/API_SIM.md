@@ -20,6 +20,14 @@
 
 - `static armar(_ag: AgendasElenco, personajes: Array, cfg: Dictionary) -> Array` — [eventos (en el orden del archivo), agendas [{evento, pid, tipo}]] del elenco `personajes` con la sección `cfg`.
 
+## `AmbicionPromesas` (`sim/ambicion_promesas.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — balance que antes). Cifras en data/leyes.json › promesas_ambicion. La elección es una entrada «ext» del módulo «cmpd».
+- `static nivel(m: MotorTurno) -> String` — Ambición vigente para las promesas nuevas.
+- `static mult_aprobacion(m: MotorTurno) -> float` — Cuánto rinde en aprobación una promesa nueva (1 sin la sección).
+- `static peso_pendientes(m: MotorTurno) -> float` — Promesas pendientes contadas con el costo de su ambición (una mediana pesa 1; sin la sección, el número de pendientes).
+- `static fijar(m: MotorTurno, n: String) -> Dictionary` — Cambia la ambición de las promesas que vienen. Solo en campaña y con un nivel conocido.
+
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
 
 - `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
@@ -114,7 +122,8 @@
 - `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de la semana: la consecuencia de una acción de terreno (programada la semana anterior) o, al empezar la segunda
 - `pendiente() -> Dictionary` — Decisión de campaña que espera respuesta ({} si no hay).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta a la decisión de campaña pendiente (mismo formato que MotorEventos.decidir). Entrada «ext» del módulo «cmpd».
-- `reproducir(ent: Dictionary) -> void` — Rehace una decisión de campaña al cargar el historial.
+- `ambicion(nivel: String) -> Dictionary` — §R13: ambición de las promesas que vienen (AmbicionPromesas). Entrada «ext» del módulo «cmpd».
+- `reproducir(ent: Dictionary) -> void` — Rehace una decisión de campaña (o la ambición de las promesas) al cargar el historial.
 
 ## `CharlaPersonajes` (`sim/charla_personajes.gd`)
 
@@ -285,7 +294,7 @@
 - `static emergencias(m: MotorTurno) -> Dictionary` — Eventos que cuentan como emergencia (leyes.json › desenlaces › emergencias): los de las familias listadas, los de id con uno de los
 - `static resumen(m: MotorTurno) -> Dictionary` — Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, cohesion,
 - `static cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> bool` — ¿El resumen `r` cumple todas las condiciones? campo_min y campo_max sobre números; motivo y otros textos por igualdad; carta_ejecutada;
-- `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Id del primer final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar).
+- `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
 - `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
 
 ## `DirectorEventos` (`sim/director_eventos.gd`)
@@ -312,7 +321,7 @@
 - `static dhondt(votos: Array, escanos: int) -> Array[int]` — Escaños por lista con el método D'Hondt (cocientes votos / 1, 2, 3...). Empates: gana la lista de índice menor.
 - `static grupo_senado(ciclo: int) -> String` — Mitad del Senado que se renueva en la elección de este ciclo de la carrera.
 - `static diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary` — Escaños por región que rigen en la elección de este ciclo: los de la Ley 20.840 (2017 a 2025) y, desde el ciclo
-- `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+- `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}, semilla: int = 0) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
 - `static con_distritos(ce: Dictionary, catalogo: Dictionary) -> Dictionary` — congreso_electo con la fila distritos_electorales de leyes.json (etapa 6, §EC); igual que ce si no existe o está inactiva.
 - `static distritos_de(cfg: Dictionary, region: String) -> Array` — Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
 - `static ruido_distrito(numero: int, ciclo: int, puntos: float) -> float` — Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
@@ -864,6 +873,14 @@
 - `por_hecho(mz: MotorMazo, _m: MotorTurno, evt: Dictionary) -> String` — §FB: un hecho del gobierno trae su respuesta: la primera carta disponible del mazo con una categoría ligada al hecho (leyes.json ›
 - `reposicion(mz: MotorMazo, _m: MotorTurno) -> Array[String]` — DISENO_V2 §12: si la mano quedó vacía y quedan movimientos, entran más cartas disponibles (incluidas las que
 
+## `MazoCampana` (`sim/mazo_campana.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — El mazo ({} si no está: no hay eventos de mazo).
+- `static elegibles(m: MotorTurno) -> Array` — Eventos que pueden salir ahora: de esta vuelta, con el rasgo y la vía de entrada que piden, sin repetir mientras queden otros.
+- `static sortear(m: MotorTurno, hechos: Dictionary, desde: int) -> Dictionary` — Pendiente nueva del mazo para esta semana ({} si no toca): una sola tirada por semana (queda marcada en `hechos`).
+- `static opciones(m: MotorTurno, p: Dictionary) -> Array` — Opciones del evento pendiente (sin las de un rasgo que no tienes), en el formato que resuelve CampanaDecisiones._resolver:
+- `static evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary` — Título y descripción del evento pendiente, con la región y el rival puestos. Si es de un rasgo, `insignia` lleva su nombre.
+
 ## `MazoNativo` (`sim/mazo_nativo.gd`)
 
 - `listo(mz: MotorMazo, _m: MotorTurno) -> bool` — ¿Va este motor por la ruta nativa? (con las secciones de leyes de `mz` ya leídas; se reconfigura si cambian leyes o índices).
@@ -976,6 +993,7 @@
 - `verificar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 - `grabar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono, el momento y (§R11) el público y la
+- `estimar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary` — §R13: vista previa del spot antes de grabarlo (solo lectura): {votos (puntos de voto que dejaría hasta la elección si sale bien),
 - `terreno(accion: String, region: String) -> Dictionary` — Trabajo en terreno (una vez por semana): gasta presupuesto y sube la aprobación de la región elegida (o la nacional si la acción no es regional).
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «camp» del guardado.
 - `vista() -> Dictionary` — Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
@@ -1293,7 +1311,7 @@
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
 - `continuar_segundo_mandato() -> Dictionary` — Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
 - `amanecer_oposicion() -> void` — Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
-- `cerrar_oposicion() -> void` — Terminadas las semanas de oposición empieza la campaña siguiente (cierre automático dentro de cerrar_turno).
+- `cerrar_oposicion() -> void` — Terminadas las semanas de oposición empieza la campaña siguiente (cierre automático dentro de cerrar_turno). §R13: antes, tu partido
 - `e_dias_oposicion() -> int` — Días jugados en el periodo actual (turnos jugados por días por turno).
 - `caducar_tramites() -> void` — El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
@@ -1665,6 +1683,15 @@
 - `amanecer() -> void` — Cada semana de gobierno con campaña abierta: el «Sí» se mueve, publican las encuestadoras y, en la semana de la votación, se vota.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «pleb».
 - `eventos_semana() -> Array[Dictionary]` — Paso 2 (tienen fecha): aviso breve de las encuestas cada aviso_cada semanas y el resultado la semana de la votación.
+
+## `PrimariasPartido` (`sim/primarias_partido.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Sección primarias_partido de leyes.json ({} si no está: no hay primarias).
+- `static aplica(m: MotorTurno) -> bool` — ¿Hay primarias al terminar esta oposición? Con datos, en la oposición y con partido (la vía independiente no tiene).
+- `static registrar_accion(m: MotorTurno, st: Dictionary, accion: String, exito: bool, neutra: bool = false) -> void` — Lo que una acción ofensiva deja en tu apoyo interno (la llama OposicionOfensiva.actuar). neutra: ni suma ni resta.
+- `static retador(m: MotorTurno) -> Dictionary` — Quién te disputa la candidatura: {nombre, perfil, fuerza} (fuerza en puntos: positiva te ayuda).
+- `static apoyo(m: MotorTurno) -> Dictionary` — Tu apoyo interno estimado (sin el azar de la votación): {total, nivel (comodo|peleado|riesgo), partes: [{clave, puntos}], retador}.
+- `static resolver(m: MotorTurno) -> Dictionary` — Vota las primarias: {gana, voto, umbral, retador}. Lo guarda en estado.extra["primarias"] para la interfaz y lo registra.
 
 ## `ProfundidadPersonajes` (`sim/profundidad_personajes.gd`)
 

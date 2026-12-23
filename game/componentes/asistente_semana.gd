@@ -7,6 +7,8 @@ extends RefCounted
 ## Se apaga en Ajustes («Asistente de la semana»). Solo presentación: lee el motor y abre las pantallas de siempre.
 
 const MAX_LINEAS := 5
+const ARRIBA := 0.52  # fracción del alto donde quedan los pies de la asistente: la burbuja cae sobre el mapa, no sobre la mano
+const VELO := 0.38  # velo más claro que el de los diálogos (0,74): la mano se ve detrás
 static var _visto: String = ""  # «ciclo:semana» ya resumida en esta sesión (una vez por semana)
 
 
@@ -38,7 +40,21 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 				d._abrir_panel(pe)})
 	ops.append({"texto": Idioma.t("Hablar con el equipo"), "detalle": Idioma.t("Despacho: cada área te dice lo suyo y te lleva a su menú."), "accion": func() -> void: Despacho.abrir(d)})
 	ops.append({"texto": Idioma.t("A trabajar"), "detalle": Idioma.t("Cierra el resumen y vuelve al mapa."), "accion": func() -> void: pass})
-	return DialogoPersonaje.abrir(d._capa, lineas(motor), ops)
+	var dlg := DialogoPersonaje.abrir(d._capa, lineas(motor), ops)
+	# §R13: la asistente habla de la mano y del mapa; su burbuja va sobre el mapa (los pies a media pantalla) con un velo más claro, para
+	# que la mano y «Cambiar» se vean mientras los nombra, y se cierra si abres otro panel.
+	dlg.set_meta("arriba", ARRIBA)
+	dlg.set_meta("cerrar_al_cambiar_panel", true)
+	(dlg.get_node("Velo") as ColorRect).color.a = VELO
+	dlg.notification(Control.NOTIFICATION_RESIZED)  # ya está en el árbol y medido: recolocar con la meta nueva (si no, la burbuja queda abajo hasta otro cambio de tamaño)
+	return dlg
+
+
+static func cerrar_en(capa: Node) -> void:
+	## Cierra el resumen de la semana si está abierto (PantallaDia lo llama al cambiar de panel).
+	for c in capa.get_children():
+		if c is DialogoPersonaje and c.has_meta("cerrar_al_cambiar_panel") and not c.is_queued_for_deletion():
+			(c as DialogoPersonaje).cerrar()
 
 
 static func lineas(motor: MotorTurno) -> Array:

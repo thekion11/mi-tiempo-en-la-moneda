@@ -113,7 +113,7 @@ func _contador(leyes: Dictionary) -> void:
 	_check(int(d["partidas_terminadas"]) == 2 and int(d["logros"].get("idolo", 0)) == 2, "otra partida suma otra vez el mismo logro")
 	_check(antes == JSON.stringify(m.estado.entradas) + JSON.stringify(m.estado.indicadores), "contar no toca la partida")
 	var r := Estadisticas.resumen(leyes)
-	_check(int(r["desenlaces_total"]) == 26 and int(r["logros_total"]) == 28 and int(r["logros_gobierno_total"]) == 10, "totales del catálogo: 26 desenlaces, 28 logros y 10 del gobierno (%d, %d, %d)" % [r["desenlaces_total"], r["logros_total"], r["logros_gobierno_total"]])
+	_check(int(r["desenlaces_total"]) == 27 and int(r["logros_total"]) == 28 and int(r["logros_gobierno_total"]) == 10, "totales del catálogo: 27 desenlaces (§R13: derrota en las primarias), 28 logros y 10 del gobierno (%d, %d, %d)" % [r["desenlaces_total"], r["logros_total"], r["logros_gobierno_total"]])
 	_check(int(r["desenlaces_distintos"]) >= 1 and int(r["logros_distintos"]) >= 1, "cuenta los distintos")
 	var exp: Variant = JSON.parse_string(Estadisticas.exportar(leyes))
 	_check(exp is Dictionary and int(exp["partidas_empezadas"]) == 2, "el JSON exportado se lee")

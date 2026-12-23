@@ -7,7 +7,7 @@ Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.jso
 from datetime import date, timedelta
 import json, math, os, re, sys
 from pathlib import Path
-import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz
+import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz, validar_campana_mazo
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -367,6 +367,7 @@ def main() -> int:
     validar_mundo.validar_instituciones(cargar_json("instituciones.json"), ids_fuentes, datos["leyes"], validar_schema)
     validar_empresas.validar(cargar_json("empresas_estado.json"), ids_fuentes, {m.get("ministerio", m["id"]) for m in datos["ministros"]})
     validar_elenco.validar(cargar_json("elenco_ampliado.json"), datos["leyes"], validar_schema); validar_regiones_voz.validar_todo()  # elenco con agenda y voces regionales (14-dic-2026)
+    validar_campana_mazo.validar_todo()  # §R13: mazo de eventos de campaña
     tipos = validar_leyes(datos["leyes"], ids_fuentes)
     props = unicos(datos["propuestas"], "propuestas")
     reales = json.loads((DATA_DIR / "cartas_reales.json").read_text(encoding="utf-8"))

@@ -25,9 +25,10 @@ func evaluar_legado() -> void:
 		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
 			continue
 		var pend := _m.estado.promesas_pendientes().size()
+		var peso := AmbicionPromesas.peso_pendientes(_m)  # §R13: cada pendiente cuesta según su ambición (mediana = 1)
 		if pend > 0:
-			var cap := minf(float(lg["penal_capital"]) * pend, float(gr.get("tope_capital", INF))) / cuotas
-			var apr := minf(float(lg["penal_aprobacion"]) * pend, float(gr.get("tope_aprobacion", INF))) / cuotas
+			var cap := minf(float(lg["penal_capital"]) * peso, float(gr.get("tope_capital", INF))) / cuotas
+			var apr := minf(float(lg["penal_aprobacion"]) * peso, float(gr.get("tope_aprobacion", INF))) / cuotas
 			_m.fx.sumar_ind("capital", -cap, "metas de legado sin cumplir")
 			_m.fx.delta_aprobacion(-apr, "")
 			_m.fx.anotar("aprobacion", "metas de legado sin cumplir", -apr)
@@ -252,7 +253,18 @@ func amanecer_oposicion() -> void:
 
 
 func cerrar_oposicion() -> void:
-	## Terminadas las semanas de oposición empieza la campaña siguiente (cierre automático dentro de cerrar_turno).
+	## Terminadas las semanas de oposición empieza la campaña siguiente (cierre automático dentro de cerrar_turno). §R13: antes, tu partido
+	## vota sus primarias internas (PrimariasPartido); si las pierdes, el periodo cierra como una derrota y la carrera sigue en otra oposición.
+	var _m: MotorTurno = _ref.get_ref()
+	if PrimariasPartido.aplica(_m):
+		var pr := PrimariasPartido.resolver(_m)
+		if not bool(pr["gana"]):
+			var e := _m.estado
+			e.dias_carrera += e_dias_oposicion()  # continuar_carrera no suma días tras una derrota: los de esta oposición se suman aquí
+			e.ultima_eleccion = {"primarias": true, "umbral": float(pr["umbral"]), "voto_final": float(pr["voto"]), "retador": String(pr["retador"])}
+			e.etapa = "derrota_electoral"
+			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
+			return
 	_abrir_periodo("campana", e_dias_oposicion())
 
 
@@ -415,7 +427,7 @@ func elegir_congreso(filas: Array) -> Dictionary:
 	if not bool(ce.get("activo", false)):
 		return {}
 	var afil := int(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))
-	_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(filas, ce, _m.estado.ciclo, afil, int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]), _m.estado.extra.get("congreso", {}), _m.mod.previa.listas_para_eleccion())
+	_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(filas, ce, _m.estado.ciclo, afil, int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]), _m.estado.extra.get("congreso", {}), _m.mod.previa.listas_para_eleccion(), _m.estado.semilla)
 	return _m.estado.extra["congreso"]
 
 

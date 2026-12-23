@@ -1455,6 +1455,27 @@
   "tecnologias.catalogo.32.nombre": "World capital of astronomical data",
   "tecnologias.catalogo.32.texto": "The northern skies and artificial intelligence make Chile the world center for astronomical data. Requires the National laboratory.",
   "tecnologias.catalogo.33.nombre": "Technological leap",
-  "tecnologias.catalogo.33.texto": "The top of the tree: Chile joins the countries that invent. The economy grows more every week, +1 move per week and +0.1 weekly approval. Requires the National laboratory."
+  "tecnologias.catalogo.33.texto": "The top of the tree: Chile joins the countries that invent. The economy grows more every week, +1 move per week and +0.1 weekly approval. Requires the National laboratory.",
+  "primarias_partido.retadores.0.perfil": "Young deputy who fills university auditoriums.",
+  "primarias_partido.retadores.1.perfil": "Senator with years in the party and friends on every regional board.",
+  "primarias_partido.retadores.2.perfil": "Popular mayor who asks to \"give the party a new face\".",
+  "primarias_partido.retadores.3.perfil": "Former student leader who talks about loyalty to the grassroots.",
+  "primarias_partido.retadores.4.perfil": "Former minister who believes the party owes him a candidacy.",
+  "primarias_partido.retadores.5.perfil": "Economist from the moderate wing, the business community's favorite.",
+  "afiliacion.opciones.propio.pros.0": "Your ideology and your name, owing nothing to anyone",
+  "afiliacion.opciones.propio.pros.1": "You choose all your positions in the test",
+  "afiliacion.opciones.propio.contras.0": "You start with no seats of your own and no campaign machine",
+  "afiliacion.opciones.independiente.pros.0": "Your groundwork pays off 30 % more",
+  "afiliacion.opciones.independiente.pros.1": "Angry allies cost you half as much",
+  "afiliacion.opciones.independiente.contras.0": "Smaller campaign budget and no caucus of your own",
+  "afiliacion.opciones.existente.pros.0": "You inherit its caucus and its campaign machine",
+  "afiliacion.opciones.existente.pros.1": "You only confirm 3 positions",
+  "afiliacion.opciones.existente.contras.0": "The party will ask for its share during the campaign",
+  "promesas_ambicion.niveles.pequena.nombre": "Small",
+  "promesas_ambicion.niveles.pequena.descripcion": "They win fewer votes in the campaign and, if you break them, cost half as much.",
+  "promesas_ambicion.niveles.media.nombre": "Medium",
+  "promesas_ambicion.niveles.media.descripcion": "The usual: normal gain and normal cost.",
+  "promesas_ambicion.niveles.grande.nombre": "Big",
+  "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much."
  }
 }

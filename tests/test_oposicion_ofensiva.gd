@@ -85,6 +85,9 @@ func _init() -> void:
 	var p_sin := OposicionOfensiva.prob(m, st, "interpelar", "")
 	_check(p_con > p_sin, "los antecedentes hacen prosperar la interpelación (%s > %s)" % [p_con, p_sin])
 	st["evidencia"] = 2
+	if not e.extra.has("congreso"):  # §R13: la bancada que dejó la elección cambia con el ruido; la prueba se asegura el tercio de la Cámara
+		e.extra["congreso"] = {}
+	e.extra["congreso"]["diputados"] = maxi(int(e.extra["congreso"].get("diputados", 0)), 60)
 	_check(bool(m.oposicion.actuar("interpelar", "")["ok"]) and int(m.oposicion.vista()["ofensiva"]["evidencia"]) == 2 - int(c["interpelacion"]["usa_evidencia"]), "interpelar usa un antecedente")
 	m.terminar_turno()
 	_check(_razon(m.oposicion.verificar("interpelar", "")) == "opo_ya_esta_semana", "entre interpelaciones pasan semanas")
@@ -127,6 +130,8 @@ func _init() -> void:
 	var g := 0
 	while e.etapa == "oposicion" and g < 80:
 		g += 1
+		e.indicadores["cohesion"] = 100.0  # §R13: que gane las primarias internas (las prueba tests/test_primarias.gd)
+		e.opo["pri"] = 7.0
 		m.terminar_turno()
 	_check(e.etapa == "campana", "después de la oposición viene la campaña")
 	m.mod.campana_dec.eventos_semana()
