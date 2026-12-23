@@ -13412,3 +13412,39 @@ msgstr "Risk that it backfires: %s (%s points)."
 
 msgid "Tu campaña aún no deja nada fijo para el día de la elección: lo que hagas cada semana se irá sumando aquí."
 msgstr "Your campaign hasn't banked anything for election day yet: what you do each week will add up here."
+
+msgid "Economía: %s"
+msgstr "Economy: %s"
+
+msgid "Instituciones: %s"
+msgstr "Institutions: %s"
+
+msgid "Quedarías en: %s"
+msgstr "You'd land on: %s"
+
+msgid "casi no se mueve"
+msgstr "barely moves"
+
+msgid "%s hacia %s"
+msgstr "%s toward %s"
+
+msgid "mucho"
+msgstr "strongly"
+
+msgid "algo"
+msgstr "somewhat"
+
+msgid "un poco"
+msgstr "slightly"
+
+msgid "más Estado"
+msgstr "more state"
+
+msgid "más mercado"
+msgstr "more market"
+
+msgid "el cambio desde abajo"
+msgstr "change from below"
+
+msgid "el orden y la gradualidad"
+msgstr "order and gradual change"

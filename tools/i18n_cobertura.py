@@ -39,7 +39,7 @@ FUENTES = {
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
     "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio"]),
     "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
-    "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
+    "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
     "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
