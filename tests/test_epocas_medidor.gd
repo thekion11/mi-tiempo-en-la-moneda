@@ -166,7 +166,7 @@ func _ramas(datos: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8
 	var decidido := false
-	for _s in range(208):
+	for _s in range(420):  # integración R2: Ibáñez 1952 dura su mandato real (seis años), abril de 1957 cae después de la semana 208
 		if not (e.etapa in MotorTurno.ETAPAS_JUEGO):
 			break
 		for ev in m.ultimos_eventos:

@@ -39,6 +39,8 @@ static func aplicar(datos: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictio
 		var v: Dictionary = c["votacion"]
 		v["semana"] = _semana(v.get("fecha"), d0, dur_gob, dur, dpt, ce, ultima)
 		v.erase("fecha")
+	if c.get("lectura") is Dictionary:  # integración R2: en un mandato real corto (Fernández Albano, 1910) la lectura cabe en sus semanas
+		c["lectura"]["cada"] = clampi(int(c["lectura"].get("cada", 1)), 1, ultima)
 	var evs: Array = esc.get("eventos", [])
 	var pos := {}
 	for i in range(evs.size()):
