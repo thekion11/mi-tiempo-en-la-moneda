@@ -175,6 +175,8 @@ func _gemelos(datos: Dictionary, esc: Dictionary, semilla: int, antes: int, desp
 
 func _instantaneas(datos: Dictionary) -> void:
 	var regiones := _muestra("regiones_primero")
+	regiones.erase("bancada_propia")  # R2-editor: la muestra trae bancada fija; aquí los escaños salen de la fuerza por región
+	regiones.erase("inicio")
 	if not EscenarioCongreso.hay(regiones):
 		var cat: Array = Escenario.aplicar(datos, regiones)["coalicion"]
 		var fz := {}

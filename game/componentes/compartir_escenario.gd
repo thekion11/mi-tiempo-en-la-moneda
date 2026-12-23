@@ -29,7 +29,7 @@ static func compartir(texto: String, titulo: String) -> String:
 		var intent_c: JavaClass = JavaClassWrapper.wrap("android.content.Intent")
 		var actividad: Object = rt.call("getActivity")
 		if intent_c != null and actividad != null:
-			var intent: Object = intent_c.call("Intent")
+			var intent: Object = intent_c.call("Intent")  # i18n: no
 			intent.call("setAction", "android.intent.action.SEND")
 			intent.call("putExtra", "android.intent.extra.SUBJECT", titulo)
 			intent.call("putExtra", "android.intent.extra.TEXT", texto)
@@ -37,7 +37,7 @@ static func compartir(texto: String, titulo: String) -> String:
 			actividad.call("startActivity", intent_c.call("createChooser", intent, titulo))
 			return "nativo"
 	if OS.has_feature("web") and hay_nativo():
-		var datos: JavaScriptObject = JavaScriptBridge.create_object("Object")
+		var datos: JavaScriptObject = JavaScriptBridge.create_object("Object")  # i18n: no
 		datos.title = titulo
 		datos.text = texto
 		var nav: JavaScriptObject = JavaScriptBridge.get_interface("navigator")

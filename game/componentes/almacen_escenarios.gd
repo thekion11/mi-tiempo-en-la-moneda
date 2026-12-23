@@ -8,7 +8,7 @@ const DEL_JUEGO := "res://data/escenarios/"
 const CARPETAS := {"mios": "user://escenarios/mios/", "importados": "user://escenarios/importados/"}
 const RAIZ_USUARIO := "user://escenarios/"
 const BASE64 := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="  # i18n: no
-const PREFIJO_CODIGO := "MAM1:"  # código corto (R2-editor): JSON compacto, comprimido con DEFLATE (formato zlib) y en base64
+const PREFIJO_CODIGO := "MAM1:"  # i18n: no; código corto (R2-editor): JSON compacto, comprimido con DEFLATE (formato zlib) y en base64
 const FIN_CODIGO := "."  # cierra el código: lo que sigue (una firma, «Saludos») no se confunde con base64
 
 static var ruta_base := ""  # pruebas: otra carpeta en vez de user://escenarios/ (vacío = la normal)

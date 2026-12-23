@@ -115,7 +115,10 @@ func _ficha(datos: Dictionary) -> void:
 	var t := FichaEscenario.texto(_del_juego("presidente_sin_mayoria"), datos)
 	_check(t.contains("- Dificultad") and t.contains("- Duración: 208 semanas de gobierno"), "la ficha dice dificultad y duración")
 	var c := AlmacenEscenarios.copia(_del_juego("presidente_sin_mayoria"))
-	_check(FichaEscenario.texto(c, datos).contains("- Dificultad estimada: difícil"), "una copia con bancada chica se estima difícil: %s" % FichaEscenario.texto(c, datos).split("\n")[5])
+	_check(FichaEscenario.texto(c, datos).contains("- Dificultad estimada: normal"), "una copia sin medir se estima con sus datos: %s" % FichaEscenario.texto(c, datos).split("\n")[5])
+	c["bancada_propia"] = {"senadores": 5, "diputados": 14}  # bajo el 15 % del Congreso
+	_check(FichaEscenario.texto(c, datos).contains("- Dificultad estimada: muy difícil") or FichaEscenario.texto(c, datos).contains("- Dificultad estimada: difícil"),
+		"una copia con bancada muy chica se estima difícil: %s" % FichaEscenario.texto(c, datos).split("\n")[5])
 	var vp := FichaEscenario.vista_previa(c, datos)
 	_check(vp.contains("Dificultad estimada") and vp.contains("3 eventos propios"), "la vista previa resume el escenario: %s" % vp)
 	var mal := c.duplicate(true)

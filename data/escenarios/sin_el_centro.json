@@ -4,7 +4,7 @@
   "id": "sin_el_centro",
   "titulo": "Sin el centro",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Los partidos de centro desaparecieron: quedan los extremos y gobernar exige acuerdos difíciles.",
+  "descripcion": "Los partidos de centro desaparecieron y quedan los extremos. Tu bancada, 18 senadores y 64 diputados, no alcanza sola y gobernar exige acuerdos difíciles.",
   "ficcion": true,
   "partidos": {
     "quitar": [
@@ -16,43 +16,57 @@
     ],
     "cambiar": {
       "laborismo_austral": {
-        "color": "#C0392B"
+        "color": "#C0392B",
+        "escanos_senado": 5,
+        "escanos_camara": 7
       },
       "frente_obrero_popular": {
         "color": "#922B21",
-        "escanos_camara": 17,
-        "escanos_senado": 5
+        "escanos_camara": 10,
+        "escanos_senado": 4
       },
       "horizonte_comun": {
         "color": "#8E44AD",
-        "escanos_camara": 22,
-        "escanos_senado": 4
-      },
-      "territorios_verdes": {
-        "color": "#27AE60"
-      },
-      "compromiso_civico": {
-        "color": "#1F618D"
-      },
-      "gremio_solidario": {
-        "color": "#154360"
-      },
-      "frente_tradicion": {
-        "color": "#283747",
-        "escanos_camara": 36,
-        "escanos_senado": 8
-      },
-      "liga_libertad": {
-        "color": "#B7950B",
         "escanos_camara": 14,
         "escanos_senado": 3
       },
+      "territorios_verdes": {
+        "color": "#27AE60",
+        "escanos_senado": 2,
+        "escanos_camara": 1
+      },
+      "compromiso_civico": {
+        "color": "#1F618D",
+        "escanos_senado": 6,
+        "escanos_camara": 8
+      },
+      "gremio_solidario": {
+        "color": "#154360",
+        "escanos_senado": 4,
+        "escanos_camara": 11
+      },
+      "frente_tradicion": {
+        "color": "#283747",
+        "escanos_camara": 22,
+        "escanos_senado": 6
+      },
+      "liga_libertad": {
+        "color": "#B7950B",
+        "escanos_camara": 9,
+        "escanos_senado": 2
+      },
       "plataforma_voz": {
-        "color": "#7F8C8D"
+        "color": "#7F8C8D",
+        "escanos_camara": 9
       },
       "concilio_familia": {
         "color": "#6C3483"
       }
     }
+  },
+  "inicio": "gobierno",
+  "bancada_propia": {
+    "senadores": 18,
+    "diputados": 64
   }
 }

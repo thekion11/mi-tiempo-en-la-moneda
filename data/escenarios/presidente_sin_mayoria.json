@@ -4,61 +4,74 @@
   "id": "presidente_sin_mayoria",
   "titulo": "Presidente sin mayoría",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Llegas a La Moneda con una bancada chica, 5 senadores y 16 diputados, y un centro independiente fuerte decide cada votación. Cada ley se negocia.",
+  "descripcion": "Llegas a La Moneda con 18 senadores y 64 diputados, lejos de la mayoría, y un centro independiente fuerte decide cada votación. Cada ley se negocia.",
   "ficcion": true,
   "partidos": {
     "cambiar": {
       "laborismo_austral": {
         "color": "#C0392B",
-        "escanos_senado": 5,
-        "escanos_camara": 8
+        "escanos_senado": 4,
+        "escanos_camara": 5
       },
       "convergencia_progresista": {
         "color": "#D35400",
-        "escanos_senado": 3
+        "escanos_senado": 2,
+        "escanos_camara": 6
       },
       "comunidad_solidaria": {
-        "color": "#2E86C1"
+        "color": "#2E86C1",
+        "escanos_senado": 2,
+        "escanos_camara": 5
       },
       "frente_obrero_popular": {
-        "color": "#922B21"
+        "color": "#922B21",
+        "escanos_senado": 2,
+        "escanos_camara": 7
       },
       "horizonte_comun": {
         "color": "#8E44AD",
-        "escanos_camara": 10
+        "escanos_camara": 7,
+        "escanos_senado": 1
       },
       "sociedad_abierta": {
-        "color": "#16A085"
+        "color": "#16A085",
+        "escanos_camara": 2
       },
       "liga_laica": {
         "color": "#E67E22"
       },
       "territorios_verdes": {
-        "color": "#27AE60"
+        "color": "#27AE60",
+        "escanos_senado": 2
       },
       "compromiso_civico": {
         "color": "#1F618D",
-        "escanos_senado": 5
+        "escanos_senado": 4,
+        "escanos_camara": 9
       },
       "gremio_solidario": {
         "color": "#154360",
-        "escanos_senado": 4,
-        "escanos_camara": 14
+        "escanos_senado": 3,
+        "escanos_camara": 9
       },
       "vanguardia_civica": {
-        "color": "#5DADE2"
+        "color": "#5DADE2",
+        "escanos_senado": 1,
+        "escanos_camara": 1
       },
       "frente_tradicion": {
         "color": "#283747",
-        "escanos_camara": 17
+        "escanos_camara": 11,
+        "escanos_senado": 3
       },
       "liga_libertad": {
-        "color": "#B7950B"
+        "color": "#B7950B",
+        "escanos_camara": 5
       },
       "plataforma_voz": {
         "color": "#7F8C8D",
-        "escanos_camara": 30,
-        "escanos_senado": 8
+        "escanos_camara": 20,
+        "escanos_senado": 6
       },
       "concilio_familia": {
         "color": "#6C3483"
@@ -67,8 +80,8 @@
   },
   "inicio": "gobierno",
   "bancada_propia": {
-    "senadores": 5,
-    "diputados": 16
+    "senadores": 18,
+    "diputados": 64
   },
   "eventos": [
     {

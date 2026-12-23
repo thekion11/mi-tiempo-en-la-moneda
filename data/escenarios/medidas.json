@@ -1,0 +1,40 @@
+{
+  "escenarios": {
+    "chile_2025": {
+      "aprobacion": 46,
+      "leyes_pct": 74,
+      "nivel": "normal"
+    },
+    "coalicion_siete": {
+      "aprobacion": 58,
+      "leyes_pct": 79,
+      "nivel": "facil"
+    },
+    "congreso_fragmentado": {
+      "aprobacion": 31,
+      "leyes_pct": 37,
+      "nivel": "dificil"
+    },
+    "dos_bloques": {
+      "aprobacion": 57,
+      "leyes_pct": 93,
+      "nivel": "facil"
+    },
+    "presidente_sin_mayoria": {
+      "aprobacion": 38,
+      "leyes_pct": 53,
+      "nivel": "normal"
+    },
+    "regiones_primero": {
+      "aprobacion": 33,
+      "leyes_pct": 48,
+      "nivel": "dificil"
+    },
+    "sin_el_centro": {
+      "aprobacion": 37,
+      "leyes_pct": 61,
+      "nivel": "normal"
+    }
+  },
+  "nota": "R2-editor (23-dic-2026): dificultad medida de los escenarios del juego con tests/medir_muestras.gd (política humano, semillas 13,7,21, desde el gobierno, 208 semanas): aprobación final media y porcentaje de leyes aprobadas; nivel fácil desde 50, normal desde 35, difícil desde 20 y muy difícil bajo 20. La leen game/componentes/dificultad_escenario.gd y tools/ficha_escenario.py. No es balance: no entra en la huella de los datos."
+}

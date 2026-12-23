@@ -4,53 +4,75 @@
   "id": "regiones_primero",
   "titulo": "Regiones primero",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Tres partidos regionales y la Confederación Territorial votan unidos como Pacto Costa y Cordillera, y cobran caro su apoyo en obras para su zona.",
+  "descripcion": "Tres partidos regionales y la Confederación Territorial votan unidos como Pacto Costa y Cordillera y cobran caro su apoyo en obras para su zona. Tu bancada, 18 senadores y 64 diputados, no alcanza sola.",
   "ficcion": true,
   "partidos": {
     "cambiar": {
       "laborismo_austral": {
-        "color": "#C0392B"
+        "color": "#C0392B",
+        "escanos_senado": 5,
+        "escanos_camara": 7
       },
       "convergencia_progresista": {
-        "color": "#D35400"
+        "color": "#D35400",
+        "escanos_senado": 3,
+        "escanos_camara": 5
       },
       "comunidad_solidaria": {
-        "color": "#2E86C1"
+        "color": "#2E86C1",
+        "escanos_senado": 2,
+        "escanos_camara": 5
       },
       "frente_obrero_popular": {
-        "color": "#922B21"
+        "color": "#922B21",
+        "escanos_senado": 2,
+        "escanos_camara": 7
       },
       "horizonte_comun": {
         "color": "#8E44AD",
-        "escanos_camara": 13
+        "escanos_camara": 8,
+        "escanos_senado": 1
       },
       "sociedad_abierta": {
-        "color": "#16A085"
+        "color": "#16A085",
+        "escanos_camara": 2
       },
       "liga_laica": {
-        "color": "#E67E22"
+        "color": "#E67E22",
+        "escanos_camara": 1
       },
       "territorios_verdes": {
-        "color": "#27AE60"
+        "color": "#27AE60",
+        "escanos_senado": 2,
+        "escanos_camara": 1
       },
       "compromiso_civico": {
-        "color": "#1F618D"
+        "color": "#1F618D",
+        "escanos_senado": 5,
+        "escanos_camara": 8
       },
       "gremio_solidario": {
-        "color": "#154360"
+        "color": "#154360",
+        "escanos_senado": 3,
+        "escanos_camara": 11
       },
       "vanguardia_civica": {
-        "color": "#5DADE2"
+        "color": "#5DADE2",
+        "escanos_senado": 1,
+        "escanos_camara": 1
       },
       "frente_tradicion": {
         "color": "#283747",
-        "escanos_camara": 24
+        "escanos_camara": 15,
+        "escanos_senado": 3
       },
       "liga_libertad": {
-        "color": "#B7950B"
+        "color": "#B7950B",
+        "escanos_camara": 5
       },
       "plataforma_voz": {
-        "color": "#7F8C8D"
+        "color": "#7F8C8D",
+        "escanos_camara": 9
       },
       "concilio_familia": {
         "color": "#6C3483"
@@ -66,7 +88,7 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "antofagasta",
         "lider_nombre": "Rodrigo Ceballos Tapia",
-        "escanos_camara": 4,
+        "escanos_camara": 2,
         "escanos_senado": 1
       },
       {
@@ -78,7 +100,7 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "magallanes",
         "lider_nombre": "Carolina Mansilla Vera",
-        "escanos_camara": 3,
+        "escanos_camara": 2,
         "escanos_senado": 1
       },
       {
@@ -90,7 +112,7 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "araucania",
         "lider_nombre": "Javier Huenchullán Soto",
-        "escanos_camara": 4,
+        "escanos_camara": 2,
         "escanos_senado": 1
       }
     ]
@@ -295,5 +317,10 @@
         }
       ]
     }
-  ]
+  ],
+  "inicio": "gobierno",
+  "bancada_propia": {
+    "senadores": 18,
+    "diputados": 64
+  }
 }
