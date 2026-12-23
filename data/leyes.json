@@ -36,7 +36,7 @@
       "fichas_piso": -2.0,
       "prob_semana": 0.8,
       "cuotas": {
-        "agenda": 0.3,
+        "agenda": 0.28,
         "voz": 0.18,
         "azar": 0.05,
         "reserva": 0.32,
