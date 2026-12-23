@@ -231,7 +231,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		if not bool(voto["aprobada"]):
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]))
 		elif bool(tc["cae"]):
-			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]))
+			_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 	if v != null:
 		res["votacion"]["oficialismo"] = _m.legal.oficialismo(_m.estado)  # §FB #65: el hemiciclo marca los asientos del gobierno
 	if aplicar and opciones == null:

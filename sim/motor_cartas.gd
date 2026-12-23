@@ -428,7 +428,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 			tc = _m.legal.resolver_tc(String(p["tipo_ley"]))
 			ok = not bool(tc["cae"])
 			if not ok:
-				_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]), "el Tribunal Constitucional derribó una ley")
+				_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 		else:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
 		if ok:

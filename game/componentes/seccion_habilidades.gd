@@ -33,7 +33,7 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 			var estado := Idioma.t("Tienes esta habilidad") if bool(n["comprado"]) else (Idioma.t("Cuesta %s") % Tema.cuantos(int(n["costo"]), "punto", "puntos"))
 			if int(n["exp_min"]) > 0 and not bool(n["comprado"]):
 				estado += Idioma.t(" · requiere %d de experiencia (tienes %d)") % [int(n["exp_min"]), motor.mod.evolucion.experiencia()]
-			var bloqueada := not bool(n["comprado"]) and String(n["motivo"]) in ["hab_sin_requisito", "hab_sin_experiencia"]  # F46: se ve antes de tocar
+			var bloqueada := not bool(n["comprado"]) and String(n["motivo"]) in ["hab_sin_requisito", "hab_sin_experiencia", "hab_excluida"]  # F46: se ve antes de tocar
 			if bloqueada:
 				estado = Idioma.t("Bloqueada · %s") % estado
 			var fondo := Tema.PANEL.lightened(0.12) if bool(n["comprado"]) else (Tema.PANEL.darkened(0.25) if bloqueada else Tema.PANEL)

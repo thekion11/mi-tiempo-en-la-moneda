@@ -138,6 +138,10 @@ func verificar(id: String) -> Dictionary:
 	for r in c["nodos"][id]["req"]:
 		if not comprados().has(String(r)):
 			return {"ok": false, "razon": "hab_sin_requisito"}
+	for ex in c.get("excluyentes", []):  # §R12: el nivel avanzado de una rama cierra el de su rival
+		for lado in [["a", "b"], ["b", "a"]]:
+			if (ex[lado[0]] as Array).has(id) and (ex[lado[1]] as Array).any(func(x: Variant) -> bool: return comprados().has(String(x))):
+				return {"ok": false, "razon": "hab_excluida"}
 	if _m.mod.evolucion.experiencia() < int(c["nodos"][id].get("exp_min", 0)):  # nodos de personaje (V3-23)
 		return {"ok": false, "razon": "hab_sin_experiencia"}
 	if disponibles() < int(c["nodos"][id]["costo"]):

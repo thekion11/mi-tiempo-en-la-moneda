@@ -68,9 +68,9 @@ func fijar_movimientos() -> void:
 	## Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 	var e := _m.estado
 	e.bono_mov = {"aprobacion": bono_aprobacion() if e.etapa == "gobierno" else 0, "asesores": _m.equipo.movimientos_extra() + (int(_m.mod.reglas.suma("movimientos_extra")) if e.etapa == "gobierno" else 0)}  # §R8: el equipo suma los nodos que dan un movimiento
-	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
+	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"]) + _delta_gobierno()
 	# Ahorro (BL): lo que sobró de la semana anterior se suma al ingreso, con tope; el tope nunca baja del ingreso de la semana.
-	e.pa_actual = mini(maxi(int(_m.catalogo_leyes["mano"]["tope_ahorro"]), ingreso), maxi(0, e.pa_actual) + ingreso)
+	e.pa_actual = mini(maxi(tope_ahorro(), ingreso), maxi(0, e.pa_actual) + ingreso)
 	if e.etapa == "gobierno":
 		_m.equipo.efectos_amanecer()
 		_m.coalicion.amanecer()
@@ -83,10 +83,27 @@ func ahorro_movimientos() -> Dictionary:
 	## `tope` es el del ahorro (mano.tope_ahorro) y `tope_efectivo` = max(tope, ingreso); lo que sobra al cerrar la semana se guarda hasta ese tope.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
-	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
-	var tope := int(_m.catalogo_leyes["mano"]["tope_ahorro"])
+	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"]) + _delta_gobierno()
+	var tope := tope_ahorro()
 	var guardan := mini(e.pa_actual, maxi(0, maxi(tope, ingreso) - ingreso))
 	return {"disponibles": e.pa_actual, "ingreso": ingreso, "tope": tope, "tope_efectivo": maxi(tope, ingreso), "se_guardan": guardan, "se_pierden": e.pa_actual - guardan}
+
+
+func costo_capital_meta() -> float:
+	## §R12: capital político que cuesta cumplir una meta interna (sistemas_r8 › metas › costo_capital; 0 si no está).
+	return float(_cfg_metas().get("costo_capital", 0.0))
+
+
+func _delta_gobierno() -> int:
+	## §R12: movimientos de base de más o de menos en la etapa de gobierno (mano › pa_delta_gobierno; 0 si no está).
+	var _m: MotorTurno = _ref.get_ref()
+	return int(_m.catalogo_leyes["mano"].get("pa_delta_gobierno", 0)) if _m.estado.etapa == "gobierno" else 0
+
+
+func tope_ahorro() -> int:
+	## Tope del ahorro de movimientos: mano.tope_ahorro, o mano.tope_ahorro_gobierno en la etapa de gobierno (§R12: la semana obliga a elegir).
+	var mano: Dictionary = (_ref.get_ref() as MotorTurno).catalogo_leyes["mano"]
+	return int(mano.get("tope_ahorro_gobierno", mano["tope_ahorro"])) if (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno" else int(mano["tope_ahorro"])
 
 
 func _cobrar(costo: int) -> Dictionary:
@@ -174,8 +191,13 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	var cobro := _cobrar(int(meta["costo_mov"]))
 	if not bool(cobro["ok"]):
 		return cobro
+	var cc := costo_capital_meta()
+	if _m.estado.etapa == "gobierno" and _m.estado.ind("capital") < cc:
+		return {"ok": false, "razon": "meta_sin_capital", "costo": cc}  # §R12: cada meta también cuesta capital político
 	_m.estado.registrar_entrada("meta", {"meta": meta_id})
 	_m.estado.internos_actual -= int(meta["costo_mov"])
+	if cc > 0.0:
+		_m.fx.sumar_ind("capital", -cc, String(meta["nombre"]))
 	for ef in meta["efectos"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.metas_cumplidas[meta_id] = _m.estado.turno_actual

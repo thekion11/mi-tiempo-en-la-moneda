@@ -13166,3 +13166,12 @@ msgstr "REAL DATA"
 
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
+
+msgid "No tienes el capital político que cuesta esta meta: recupéralo y vuelve a intentarlo."
+msgstr "You don't have the political capital this goal costs: build it back up and try again."
+
+msgid "Además cuesta %s de capital político."
+msgstr "It also costs %s political capital."
+
+msgid "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir."
+msgstr "You specialized in the rival branch: the advanced level of this one is now closed. Forgetting your skills opens it again."

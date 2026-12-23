@@ -4,6 +4,7 @@ extends RefCounted
 
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
+static var posponer_todo: bool = false  # solo la medición (§R12): pospone todas las consultas de ministros
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
@@ -208,7 +209,7 @@ static func _consulta(motor: MotorTurno, politica: String, rng: RandomNumberGene
 	if politica == "azar":
 		motor.mod.consultas.responder(["aprobar", "presupuesto", "posponer"][rng.randi_range(0, 2)])
 		return
-	if politica == "humano" and rng.randf() < 0.3:
+	if posponer_todo or (politica == "humano" and rng.randf() < 0.3):
 		return
 	if motor.estado.ind("fiscal") >= 35.0 and bool(motor.mod.consultas.responder("presupuesto")["ok"]):
 		return
@@ -268,12 +269,13 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		for o in motor.mod.sala.opciones_etapa(String(act["tipo"]), int(act["etapa"]), act["marcas"]):
 			if bool(o["disponible"]):
 				libres.append(int(o["idx"]))
-		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else _sala_mejor(motor, act, libres))
+		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else (BotsSistemas.sala_prudente(motor, act, libres) if politica == "prudente" else _sala_mejor(motor, act, libres)))
 	if est.etapa == "gobierno" and motor.mod.ley_presupuestos.pendiente():  # revisión 22-dic (A13): no presentarla ya cuesta
 		_ley_presupuestos(motor, politica, rng)
 	if est.etapa == "gobierno" and politica != "pasivo" and not motor.mod.consultas.pendiente().is_empty():  # §R7: posponer ya cuesta
 		_consulta(motor, politica, rng)
 	var max_jugadas := 12
+	var reserva := -1.0  # §R12: el prudente no juega cartas que dejan la caja bajo esta reserva
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:
 			return
@@ -300,8 +302,9 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			_legislar(motor)
 			_presupuesto(motor)
 			_balas(motor)
-	elif politica == "completo" or politica == "experto" or politica == "sistemas" or politica == "balas":  # §R8: «sistemas» y «balas» = experto + esos sistemas
+	elif politica == "completo" or politica == "experto" or politica == "sistemas" or politica == "balas" or politica == "prudente":  # §R8/§R12: experto + sistemas
 		var sis := politica
+		reserva = BotsSistemas.reserva if politica == "prudente" else -1.0
 		if politica != "completo" and est.etapa == "campana" and est.turno_actual == 1 and est.ciclo == 1:
 			motor.elegir_gabinete(Array(motor.gabinete.rellenar([], "eficaz").map(func(n: Dictionary) -> String: return String(n["id"]))))  # gabinete de máxima eficacia
 		politica = "codicioso"
@@ -329,6 +332,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 				continue  # sin capital político la carta se rechaza (capital_carta_insuficiente, revisión 16-dic)
 			if austero and est.etapa == "gobierno" and c["efectos"].any(func(ef: Dictionary) -> bool: return ef["ind"] == "fiscal" and float(ef["delta"]) < 0.0):
 				continue
+			if reserva > 0.0 and est.etapa == "gobierno" and est.ind("fiscal") + BotsSistemas.fiscal_de(c["efectos"]) < reserva and BotsSistemas.fiscal_de(c["efectos"]) < 0.0:
+				continue  # §R12: el prudente guarda una reserva de caja (no se endeuda por una carta)
 			if est.etapa == "gobierno" and politica != "azar" and c["requisitos"]["ley"] != null and _prob_ley(motor, String(c["requisitos"]["ley"])) < 0.35:
 				continue  # §R7: la carta muestra su probabilidad en el Congreso; con apoyo muy bajo, quien juega con cuidado no la presenta
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
