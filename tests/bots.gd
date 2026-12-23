@@ -5,6 +5,7 @@ extends RefCounted
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
+static var sin_extras_semanales: bool = false  # solo la ablación de tests/test_bandas_equilibrio.gd: el completo arma su coalición pero no delega, ni hace internos, ni publica
 const PROB_MIN_AGENDA := 0.6  # R1-equilibrio: probabilidad mínima de aprobación para presentar por la agenda
 const RESERVA_CAPITAL := 35.0  # R1-equilibrio: capital bajo el cual un bot competente no gasta en internos
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
@@ -211,6 +212,8 @@ static func _extras(motor: MotorTurno) -> void:
 		for id in pids.slice(0, 2):
 			motor.unirse_coalicion(String(id))
 	_cuotas(motor)
+	if sin_extras_semanales:
+		return  # ablación (R1-integración): la misma estrategia de coalición sin las acciones de cada semana
 	for _d in range(2):  # delegar las cartas más baratas en el ministro con menor probabilidad de fallo
 		if est.mano.is_empty() or est.gabinete.is_empty():
 			break
@@ -321,7 +324,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		if est.etapa == "campana" and not motor.regiones.catalogo.is_empty():
 			region = String(motor.regiones.catalogo[rng.randi_range(0, motor.regiones.catalogo.size() - 1)]["id"]) if politica == "azar" else _region_objetivo(motor)
 		motor.jugar_carta(mejor, "", region)
-	if usa_redes and est.etapa == "gobierno" and motor.redes.restantes() > 0 and est.pa_actual >= motor.redes.costo_mov():
+	if usa_redes and not sin_extras_semanales and est.etapa == "gobierno" and motor.redes.restantes() > 0 and est.pa_actual >= motor.redes.costo_mov():
 		motor.redes.interactuar(-1, "logro")  # R1-equilibrio: el bot completo publica un logro con los movimientos que le sobran
 	for pid in est.propuestas_abiertas.duplicate():
 		if est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):

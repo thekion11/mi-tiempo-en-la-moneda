@@ -57,11 +57,14 @@ static func recorrer(t: Variant, main: Node, dia: Node) -> void:  # Variant: lla
 		t._check(est.pa_actual < pa_antes, "deslizar la carta hacia arriba debe jugarla")
 	for f in AyudaUI.controles_dia(dia):
 		t._check(false, f)
-	# delegación
+	# delegación (cuesta 1 movimiento desde R1-equilibrio)
+	est.pa_actual = maxi(est.pa_actual, 2)
+	dia._refrescar()
+	await t.process_frame
 	dia._sel = 0
 	dia._delegar()
 	await t.process_frame
-	var ov: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Delegar con"))
+	var ov: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Delegar") and b.text.contains("riesgo"))  # «Delegar · 1 movimiento · 12 % de riesgo»
 	t._check(ov.size() == 1 and "%" in ov[0].text, "la hoja de delegación debe mostrar la probabilidad de fallo")
 	ov[0].pressed.emit()
 	await t.process_frame
