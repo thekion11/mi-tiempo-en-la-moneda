@@ -52,6 +52,7 @@ static func de(esc: Variant) -> Dictionary:
 
 
 static func forma_valida(e: Dictionary) -> bool:
+	## ¿El campo, si está, es un objeto? (Escenario.forma_valida, antes de mirar el detalle).
 	return not e.has(CAMPO) or e[CAMPO] is Dictionary
 
 

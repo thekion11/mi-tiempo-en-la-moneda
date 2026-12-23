@@ -9,6 +9,7 @@ extends RefCounted
 
 
 static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void:
+	## Errores de las ramas del escenario `e` (ver la cabecera), agregados a `out`.
 	var lista: Variant = e.get("eventos", [])
 	if not (lista is Array):
 		return  # EscenarioEventos ya lo dice
