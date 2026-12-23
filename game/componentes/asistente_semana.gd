@@ -46,6 +46,7 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 	dlg.set_meta("arriba", ARRIBA)
 	dlg.set_meta("cerrar_al_cambiar_panel", true)
 	(dlg.get_node("Velo") as ColorRect).color.a = VELO
+	dlg.notification(Control.NOTIFICATION_RESIZED)  # ya está en el árbol y medido: recolocar con la meta nueva (si no, la burbuja queda abajo hasta otro cambio de tamaño)
 	return dlg
 
 
