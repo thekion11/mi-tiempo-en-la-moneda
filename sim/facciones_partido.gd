@@ -272,7 +272,7 @@ func amanecer() -> void:
 			elif (g.get("disgusta", []) as Array).has(cat):
 				delta[i] += float(ef["carta_disgusta"]) * n
 	delta[1] += float(ef["ley_aprobada"]) * float(hechos["aprobadas"]) + float(ef["ley_rechazada"]) * float(hechos["rechazadas"])
-	delta[1] += clampf((e.ind("aprobacion") - float(ef["aprobacion_ref"])) * float(ef["aprobacion_por_punto"]), -float(ef["aprobacion_tope"]), float(ef["aprobacion_tope"]))
+	delta[1] += clampf((e.ind("aprobacion") - EquilibrioAprobacion.umbral(_m.catalogo_leyes, ef["aprobacion_rel"])) * float(ef["aprobacion_por_punto"]), -float(ef["aprobacion_tope"]), float(ef["aprobacion_tope"]))
 	delta[2] += float(ef["gira_semana"]) * float(hechos["gira"]) + float(ef["obra_terminada"]) * float(hechos["obras"])
 	var lejanos := 0
 	var cedidos := 0

@@ -135,7 +135,7 @@ func amanecer() -> void:
 		h["sem"] = sem
 		(st["causas"] as Array).append(h)
 	var tope := float(c["tope_semana"])
-	total = clampf(total, -tope, tope) + _por_aprobacion(e.ind("aprobacion"), c["aprobacion"]) + (float(c["inicial"]) - float(st["f"])) * float(c["reversion"])
+	total = clampf(total, -tope, tope) + _por_aprobacion(e.ind("aprobacion"), c["aprobacion"], EquilibrioAprobacion.nivel(_m.catalogo_leyes)) + (float(c["inicial"]) - float(st["f"])) * float(c["reversion"])
 	st["f"] = clampf(float(st["f"]) + total, float(c["min"]), float(c["max"]))
 	_recortar(st["causas"], int(c["historial"]))
 	(st["serie"] as Array).append(snappedf(float(st["f"]), 0.01))
@@ -152,12 +152,14 @@ static func _recortar(lista: Array, n: int) -> void:
 		lista.remove_at(0)
 
 
-static func _por_aprobacion(ap: float, a: Dictionary) -> float:
-	## Deriva semanal por tu aprobación: crece bajo `umbral_bajo` y se desgasta sobre `umbral_alto`.
-	if ap < float(a["umbral_bajo"]):
-		return float(a["por_punto_bajo"]) * (float(a["umbral_bajo"]) - ap)
-	if ap > float(a["umbral_alto"]):
-		return -float(a["por_punto_alto"]) * (ap - float(a["umbral_alto"]))
+static func _por_aprobacion(ap: float, a: Dictionary, eq: float) -> float:
+	## Deriva semanal por tu aprobación: crece bajo `rel_bajo` y se desgasta sobre `rel_alto` (puntos sobre el equilibrio `eq`).
+	var bajo := eq + float(a["rel_bajo"])
+	var alto := eq + float(a["rel_alto"])
+	if ap < bajo:
+		return float(a["por_punto_bajo"]) * (bajo - ap)
+	if ap > alto:
+		return -float(a["por_punto_alto"]) * (ap - alto)
 	return 0.0
 
 

@@ -2,10 +2,10 @@ class_name ChoquesMinistros
 extends RefCounted
 ## Gabinete vivo (dueño, 16-dic-2026, «Súmalas todas»: «que los ministros renuncien o se peleen entre ellos según tu aprobación, para que
 ## el gabinete se sienta vivo»). Cifras en leyes.json › choques_ministros; textos en data/lineas_personajes.json › choques.
-## 1. Presión: cada `presion › cada_semanas` semanas de gobierno con la aprobación bajo `presion › umbral_aprobacion`, cada ministro recibe
+## 1. Presión: cada `presion › cada_semanas` semanas de gobierno con la aprobación bajo `presion › umbral_rel` (sobre el equilibrio), cada ministro recibe
 ##    el hecho «aprobacion_baja» (personajes_profundidad › hechos) por cada punto bajo el umbral (con tope) y por cada semana: su lealtad y su
 ##    relación contigo bajan, más los ambiciosos y polémicos que los leales. Así los arcos de renuncia y traición de ArcosPersonajes llegan cuando el gobierno se hunde.
-## 2. Choques: desde `primera_semana` y pasada la separación, un sorteo por semana sin otro evento de pantalla (abrir_semana, después del cupo del ritmo; más probable con la aprobación baja y con más partidos de
+## 2. Choques: desde `primera_semana` y pasada la separación, un sorteo por semana sin otro evento de pantalla (abrir_semana, antes de lo opcional del cupo y con una ficha; más probable con la aprobación baja y con más partidos de
 ##    la coalición en el gabinete) abre un choque entre dos ministros: Hacienda contra una cartera de gasto (presupuesto), Interior contra
 ##    la Segegob (vocería), dos ambiciosos (ambición) o dos de partidos distintos (coalición). Es «duro» con la aprobación muy baja o, algo
 ##    menos baja, entre partidos distintos: lo malo pesa `duro › mult` veces más y lo bueno rinde menos.
@@ -18,6 +18,7 @@ extends RefCounted
 const MODULO := "choques"
 const OPCIONES := ["respaldar_a", "respaldar_b", "mediar", "sacar", "pasar"]
 const TIPOS := ["presupuesto", "voceria", "ambicion", "coalicion"]
+const CUPO := "choque"  # cuota propia en el cupo de eventos (RitmoEventos.hay_lugar; director_eventos › cupo_compartido › cuotas)
 const _NADA := {}
 
 var _ref: WeakRef
@@ -77,9 +78,10 @@ func amanecer() -> void:
 
 
 func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
-	## Paso 2 del turno de gobierno, después del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una semana que
-	## ya tiene otro evento de pantalla, espera (estado «espera») a la próxima semana libre. Así los choques no le quitan semanas a las
-	## agendas, las voces ni el azar (y no gastan sus fichas), y salen casi tan seguido como antes.
+	## Paso 2 del turno de gobierno, antes de lo opcional del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una
+	## semana que ya tiene otro evento de pantalla, espera (estado «espera») a la próxima semana libre. Desde R14-equilibrio usa el mismo
+	## presupuesto que el resto: sin pasarse de su cuota «choque» del cupo y gastando una ficha (así no suma eventos por fuera); con la
+	## aprobación sobre su umbral espera además a tener la ficha, como lo opcional. En esa semana el cupo ya no abre lo opcional.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var nada: Array[Dictionary] = []
@@ -95,8 +97,9 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 	var u := 0.0 if espera else azar(_m, sem, 1)
 	if not espera and u >= _cota(_m, c["prob"]):  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
 		return nada
-	if not _m.mod.crisis_gab.cambio().is_empty() or _m.eventos.ritmo.conflicto_abierto():
-		return nada  # con un cambio de gabinete en curso nadie se pelea en público, ni con otro conflicto abierto (ritmo, ronda 14)
+	var bajo := _m.estado.ind("aprobacion") < EquilibrioAprobacion.umbral(_m.catalogo_leyes, c["prob"]["umbral_rel"])  # con la aprobación baja no espera ficha (sí la gasta)
+	if not _m.mod.crisis_gab.cambio().is_empty() or not _m.eventos.ritmo.hay_lugar(CUPO, not bajo):
+		return nada  # con un cambio de gabinete en curso nadie se pelea en público, ni con otro conflicto abierto o la cuota de conflictos al día (ritmo)
 	if not espera and u >= probabilidad():
 		return nada
 	if RitmoEventos.pantallas(ocurridos) > 0:
@@ -104,9 +107,12 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 		return nada
 	var par := elegir_par(sem)
 	_st()["espera"] = false
-	if not par.is_empty():
-		_abrir(_m, c, _st(), par, sem)
-	return eventos_semana()
+	if par.is_empty():
+		return nada
+	_abrir(_m, c, _st(), par, sem)
+	var evs := eventos_semana()
+	_m.eventos.ritmo.contar(CUPO, RitmoEventos.pantallas(evs))  # su cuota del cupo y sus fichas, como los conflictos (R14-equilibrio)
+	return evs
 
 
 func _presion(_m: MotorTurno, c: Dictionary) -> void:
@@ -114,7 +120,7 @@ func _presion(_m: MotorTurno, c: Dictionary) -> void:
 	## intervalo, sin memoria.
 	var pr: Dictionary = c["presion"]
 	var cada := int(pr["cada_semanas"])
-	var bajo := minf(float(pr["umbral_aprobacion"]) - _m.estado.ind("aprobacion"), float(pr["tope_puntos"]))
+	var bajo := minf(EquilibrioAprobacion.umbral(_m.catalogo_leyes, pr["umbral_rel"]) - _m.estado.ind("aprobacion"), float(pr["tope_puntos"]))
 	if bajo <= 0.0 or _m.estado.turno_actual < int(pr["solo_desde_semana"]) or _m.estado.turno_actual % cada != 0 or not _m.mod.profundidad.activo():
 		return
 	var prof := _m.mod.profundidad  # = hecho(id, "aprobacion_baja", "", false, veces) por ministro, con la configuración y las señales leídas una vez
@@ -142,14 +148,14 @@ func probabilidad() -> float:
 	var p: Dictionary = cfg().get("prob", _NADA)
 	if p.is_empty():
 		return 0.0
-	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
+	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, EquilibrioAprobacion.umbral(_m.catalogo_leyes, p["umbral_rel"]) - _m.estado.ind("aprobacion"))
 	r *= minf(1.0 + float(p["por_partido_extra"]) * float(maxi(0, partidos_en_gabinete() - 1)), float(p["tope_partidos"]))
 	return clampf(r, 0.0, float(p["tope"]))
 
 
 static func _cota(_m: MotorTurno, p: Dictionary) -> float:
 	# Cota superior de probabilidad() sin recorrer el gabinete: el factor de partidos nunca pasa de tope_partidos.
-	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
+	var r := float(p["base"]) + float(p["por_punto_bajo"]) * maxf(0.0, EquilibrioAprobacion.umbral(_m.catalogo_leyes, p["umbral_rel"]) - _m.estado.ind("aprobacion"))
 	return minf(r * maxf(1.0, float(p["tope_partidos"])), float(p["tope"]))
 
 
@@ -198,10 +204,15 @@ func distintos(a: String, b: String, pm: Dictionary = {}) -> bool:
 
 
 func es_duro(a: String, b: String) -> bool:
-	## Choque duro: aprobación bajo `duro › aprobacion_bajo`, o bajo `aprobacion_bajo_partidos` si son de partidos distintos.
-	var d: Dictionary = cfg()["duro"]
+	## Choque duro: aprobación bajo `umbral_duro(false)`, o bajo `umbral_duro(true)` si son de partidos distintos.
 	var ap := (_ref.get_ref() as MotorTurno).estado.ind("aprobacion")
-	return ap < float(d["aprobacion_bajo"]) or (distintos(a, b) and ap < float(d["aprobacion_bajo_partidos"]))
+	return ap < umbral_duro(false) or (distintos(a, b) and ap < umbral_duro(true))
+
+
+func umbral_duro(partidos: bool) -> float:
+	## Aprobación bajo la que un choque es duro (`duro › rel` o `rel_partidos`: puntos bajo el equilibrio, EquilibrioAprobacion).
+	var d: Dictionary = cfg()["duro"]
+	return EquilibrioAprobacion.umbral((_ref.get_ref() as MotorTurno).catalogo_leyes, d["rel_partidos" if partidos else "rel"])
 
 
 func azar(_m: MotorTurno, sem: int, sal: int) -> float:

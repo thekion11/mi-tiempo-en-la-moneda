@@ -5,6 +5,9 @@ extends SceneTree
 ## dos caras y cinco cartas; consecuencias de respaldar (y portazo si es duro), mediar, sacar a ambos y dejarlo pasar (también al vencer
 ## el plazo, que cuenta como golpe para la crisis de gabinete); replay idéntico; partidas de bots sin romperse; la escena se arma con las
 ## dos caras y sin desbordes a 390 y 1280 px.
+## R14-equilibrio (23-dic-2026): los umbrales de aprobación de los choques son relativos al equilibrio del juego (EquilibrioAprobacion.nivel),
+## así que la prueba fija la aprobación relativa a ese nivel: «alta» = equilibrio + 30 o + 20, «baja» = equilibrio − 18 (antes 25 y 22
+## con el equilibrio cerca de 55 y umbrales absolutos), y la de la partida del replay, equilibrio − 13 sobre la línea de crisis (antes 35).
 
 var _fallos := 0
 
@@ -36,13 +39,18 @@ func _cfg(datos: Dictionary) -> Dictionary:
 func _gob(datos: Dictionary, semilla: int, hasta_turno: int) -> MotorTurno:
 	var m := AyudaV2.gobierno(datos, semilla)
 	while m.estado.turno_actual < hasta_turno and m.estado.etapa == "gobierno":
-		_aprobacion(m, 60.0)
+		_aprobacion(m, _eq(m, 20.0))
 		m.terminar_turno()
 	return m
 
 
 func _aprobacion(m: MotorTurno, v: float) -> void:
 	m.fx.sumar_ind("aprobacion", v - m.estado.ind("aprobacion"))
+
+
+func _eq(m: MotorTurno, rel: float) -> float:
+	## Aprobación a `rel` puntos del equilibrio del juego.
+	return EquilibrioAprobacion.umbral(m.catalogo_leyes, rel)
 
 
 func _hasta_choque(m: MotorTurno, aprob: float, max_semanas: int = 40) -> Dictionary:
@@ -58,9 +66,9 @@ func _hasta_choque(m: MotorTurno, aprob: float, max_semanas: int = 40) -> Dictio
 func _probabilidad(datos: Dictionary) -> void:
 	var m := _gob(datos, 41, 3)
 	var ch := m.mod.choques
-	_aprobacion(m, 70.0)
+	_aprobacion(m, _eq(m, 30.0))
 	var alta := ch.probabilidad()
-	_aprobacion(m, 25.0)
+	_aprobacion(m, _eq(m, -18.0))
 	var baja := ch.probabilidad()
 	_check(baja > alta * 3.0, "con la aprobación baja los choques son mucho más probables (%.3f vs %.3f)" % [baja, alta])
 	_check(baja <= float(_cfg(datos)["prob"]["tope"]) + 1e-9, "la probabilidad respeta su tope")
@@ -68,7 +76,7 @@ func _probabilidad(datos: Dictionary) -> void:
 	# nada antes de primera_semana aunque la aprobación esté por el suelo
 	var m2 := AyudaV2.gobierno(datos, 42)
 	for _i in range(int(_cfg(datos)["primera_semana"]) - 2):
-		_aprobacion(m2, 25.0)
+		_aprobacion(m2, _eq(m2, -18.0))
 		m2.terminar_turno()
 	_check(m2.mod.choques.pendiente().is_empty() and not m2.estado.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "choque_ministros"),
 		"no hay choques antes de la semana %d" % int(_cfg(datos)["primera_semana"]))
@@ -76,14 +84,13 @@ func _probabilidad(datos: Dictionary) -> void:
 	var cand := ch.candidatos()
 	_check(not cand.is_empty(), "hay parejas posibles para chocar (%s)" % str(cand.keys()))
 	_check(cand.has("presupuesto") and String(cand["presupuesto"][0]) == m.gabinete.de_ministerio("min_hacienda"), "Hacienda es uno de los del choque por presupuesto")
-	var d: Dictionary = _cfg(datos)["duro"]
 	if cand.has("coalicion"):
 		var a := String(cand["coalicion"][0])
 		var b := String(cand["coalicion"][1])
 		_check(ch.distintos(a, b), "la pareja de coalición es de partidos distintos")
-		_aprobacion(m, (float(d["aprobacion_bajo"]) + float(d["aprobacion_bajo_partidos"])) * 0.5)
+		_aprobacion(m, (ch.umbral_duro(false) + ch.umbral_duro(true)) * 0.5)
 		_check(ch.es_duro(a, b), "entre partidos distintos el choque es duro antes")
-	_aprobacion(m, float(d["aprobacion_bajo_partidos"]) + 5.0)
+	_aprobacion(m, ch.umbral_duro(true) + 5.0)
 	_check(not ch.es_duro(String(cand["presupuesto"][0]), String(cand["presupuesto"][1])), "con la aprobación aceptable el choque es leve")
 
 
@@ -92,8 +99,8 @@ func _presion(datos: Dictionary) -> void:
 	var sube := _gob(datos, 51, 6)
 	var baja := _gob(datos, 51, 6)
 	for _i in range(16):
-		_aprobacion(sube, 60.0)
-		_aprobacion(baja, 22.0)
+		_aprobacion(sube, _eq(sube, 20.0))
+		_aprobacion(baja, _eq(baja, -18.0))
 		sube.terminar_turno()
 		baja.terminar_turno()
 	var ls := 0.0
@@ -116,7 +123,7 @@ func _presion(datos: Dictionary) -> void:
 		for _i in range(60):
 			if m.estado.etapa != "gobierno":
 				break
-			_aprobacion(m, 22.0)
+			_aprobacion(m, _eq(m, -18.0))
 			m.terminar_turno()
 		ren += m.estado.registro_acciones.filter(func(a: Dictionary) -> bool: return String(a["tipo"]) == "personaje_arco" and String(a["detalle"].get("arco", "")) == "renuncia" and String(a["detalle"].get("fase", "")) == "abre").size()
 	_check(ren >= 2, "con la aprobación hundida los ministros presentan su renuncia (%d en 3 partidas)" % ren)
@@ -124,12 +131,12 @@ func _presion(datos: Dictionary) -> void:
 
 func _abre_y_aviso(datos: Dictionary) -> void:
 	var m := _gob(datos, 71, int(_cfg(datos)["primera_semana"]))
-	var p := _hasta_choque(m, 25.0)
+	var p := _hasta_choque(m, _eq(m, -18.0))
 	_check(not p.is_empty(), "con la aprobación baja se abre un choque")
 	if p.is_empty():
 		return
 	_check(m.estado.gabinete.has(String(p["a"])) and m.estado.gabinete.has(String(p["b"])) and p["a"] != p["b"], "dos ministros distintos del gabinete")
-	_check(bool(p["duro"]), "con la aprobación en 25 el choque es duro")
+	_check(bool(p["duro"]), "con la aprobación hundida (equilibrio − 18) el choque es duro")
 	var ev: Dictionary = {}
 	for e in m.ultimos_eventos:
 		if String(e.get("id", "")) == String(p["id"]):
@@ -152,7 +159,7 @@ func _opciones(datos: Dictionary) -> void:
 	var nombres := ["respaldar_a", "mediar", "sacar"]
 	for k in range(nombres.size()):
 		var m := _gob(datos, 81 + k, int(_cfg(datos)["primera_semana"]))
-		var p := _hasta_choque(m, 25.0)
+		var p := _hasta_choque(m, _eq(m, -18.0))
 		if p.is_empty():
 			_check(false, "se abre un choque para probar «%s»" % nombres[k])
 			continue
@@ -188,14 +195,14 @@ func _opciones(datos: Dictionary) -> void:
 func _vence(datos: Dictionary) -> void:
 	## Sin respuesta, al vencer el plazo se deja pasar: los dos resentidos y, si era duro, un golpe para la crisis de gabinete.
 	var m := _gob(datos, 91, int(_cfg(datos)["primera_semana"]))
-	var p := _hasta_choque(m, 25.0)
+	var p := _hasta_choque(m, _eq(m, -18.0))
 	if p.is_empty():
 		_check(false, "se abre un choque para dejarlo vencer")
 		return
 	var a := String(p["a"])
 	var ra := float(m.mod.profundidad.estado_de(a)["relacion"])
 	for _i in range(int(_cfg(datos)["plazo_semanas"])):
-		_aprobacion(m, 25.0)
+		_aprobacion(m, _eq(m, -18.0))
 		m.terminar_turno()
 	_check(m.mod.choques.pendiente().is_empty() or String(m.mod.choques.pendiente()["id"]) != String(p["id"]), "el choque vence a las %d semanas" % int(_cfg(datos)["plazo_semanas"]))
 	_check(m.estado.registro_acciones.any(func(x: Dictionary) -> bool: return String(x["tipo"]) == "choque_ministros" and String(x["detalle"].get("opcion", "")) == "pasar"), "vencido se deja pasar")
@@ -206,36 +213,44 @@ func _vence(datos: Dictionary) -> void:
 
 
 func _replay(datos: Dictionary) -> void:
+	## La aprobación se fija con la consola de trucos en equilibrio − 13, sin bajar de 2 puntos sobre la línea de crisis de esa partida (el
+	## piso ideológico la sube; R14-equilibrio). Los choques comparten el cupo de eventos (cuota «choque») y salen menos: se toma la primera
+	## semilla que responde al menos 2 en 150 semanas (antes 3 en 60 con la primera que llegaba al gobierno).
 	var resp: Array[Dictionary] = []
 	for pr in datos["ideologia"]["preguntas"]:
 		resp.append(pr["opciones"][0])
 	var rng := RandomNumberGenerator.new()
 	var m: MotorTurno = null
-	for s in range(6300, 6320):
+	var respondidos := 0
+	for s in range(6300, 6340):
 		rng.seed = s
 		var x := Partida.crear(datos, s, GeneradorPartido.construir_partido("Cho", "CHO", "metropolitana", resp, datos["ideologia"]))
 		Bots.jugar_previa(x)
 		for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 			Bots.jugar_turno(x, "codicioso", rng)
 			x.terminar_turno()
-		if Bots.elegir(x, datos, "codicioso", rng) and x.estado.etapa == "gobierno":
-			m = x
+		if not (Bots.elegir(x, datos, "codicioso", rng) and x.estado.etapa == "gobierno"):
+			x.cerrar()
+			continue
+		m = x
+		respondidos = 0
+		var meta := maxf(_eq(m, -13.0), m.piso.umbral_crisis(float(datos["leyes"]["dinamica"]["umbral_crisis_aprobacion"])) + 2.0)
+		for i in range(150):
+			if m.estado.etapa != "gobierno":
+				break
+			if absf(m.estado.ind("aprobacion") - meta) > 3.0:  # con la consola de trucos: queda en el guardado y el replay la repite
+				m.mod.trucos.aplicar("aprobacion", meta - m.estado.ind("aprobacion"))
+			var p := m.mod.choques.pendiente()
+			if not p.is_empty() and i % 3 != 2:  # responde casi siempre (todas las opciones, en orden) y a veces lo deja vencer
+				m.eventos.decidir(String(p["id"]), respondidos % ChoquesMinistros.OPCIONES.size())
+				respondidos += 1
+			m.terminar_turno()
+		if respondidos >= 2:
 			break
 	_check(m != null, "llega al gobierno para el replay")
 	if m == null:
 		return
-	var respondidos := 0
-	for i in range(60):
-		if m.estado.etapa != "gobierno":
-			break
-		if absf(m.estado.ind("aprobacion") - 35.0) > 3.0:  # con la consola de trucos: queda en el guardado y el replay la repite
-			m.mod.trucos.aplicar("aprobacion", 35.0 - m.estado.ind("aprobacion"))
-		var p := m.mod.choques.pendiente()
-		if not p.is_empty() and i % 3 != 2:  # responde casi siempre (todas las opciones, en orden) y a veces lo deja vencer
-			m.eventos.decidir(String(p["id"]), respondidos % ChoquesMinistros.OPCIONES.size())
-			respondidos += 1
-		m.terminar_turno()
-	_check(respondidos >= 3, "la partida respondió varios choques (%d)" % respondidos)
+	_check(respondidos >= 2, "la partida respondió varios choques (%d)" % respondidos)
 	var huella := Datos.huella(datos)
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(huella)))
 	_check(ValidarGuardado.guardado_valido(g), "el guardado con choques es válido")
@@ -259,7 +274,7 @@ func _bots(datos: Dictionary) -> void:
 
 func _interfaz(datos: Dictionary) -> void:
 	var m := _gob(datos, 71, int(_cfg(datos)["primera_semana"]))
-	var p := _hasta_choque(m, 25.0)
+	var p := _hasta_choque(m, _eq(m, -18.0))
 	var ev: Dictionary = {}
 	for e in m.ultimos_eventos:
 		if String(e.get("id", "")) == String(p.get("id", "-")):

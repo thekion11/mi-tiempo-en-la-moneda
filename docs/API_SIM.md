@@ -177,12 +177,13 @@
 - `estado() -> Dictionary` — Estado del módulo (solo lectura: si aún no existe, uno vacío que no se guarda).
 - `pendiente() -> Dictionary` — Choque abierto esperando tu respuesta: {id, a, b, slot_a, slot_b, tipo, duro, vence} o {}.
 - `amanecer() -> void` — Cada semana de gobierno: presión de la aprobación baja sobre los ministros y vencimiento del choque abierto (se deja pasar). El sorteo
-- `abrir_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una semana que
+- `abrir_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno de gobierno, antes de lo opcional del cupo del ritmo (sim/ritmo_eventos.gd): sortea un choque nuevo; si sale en una
 - `probabilidad() -> float` — Probabilidad de que se abra un choque esta semana: base, más por cada punto de aprobación bajo el umbral, por más partidos en el
 - `partido_de(id: String) -> String` — Partido de un ministro del gabinete: el aliado dueño de la cuota de su ministerio; si no, el de su ficha («independiente» o "").
 - `partidos_en_gabinete() -> int` — Partidos distintos con ministros en el gabinete (sin contar independientes).
 - `distintos(a: String, b: String, pm: Dictionary = {}) -> bool` — ¿Los dos ministros responden a partidos distintos? (`pm`: el mapa de _partidos() si ya se armó)
-- `es_duro(a: String, b: String) -> bool` — Choque duro: aprobación bajo `duro › aprobacion_bajo`, o bajo `aprobacion_bajo_partidos` si son de partidos distintos.
+- `es_duro(a: String, b: String) -> bool` — Choque duro: aprobación bajo `umbral_duro(false)`, o bajo `umbral_duro(true)` si son de partidos distintos.
+- `umbral_duro(partidos: bool) -> float` — Aprobación bajo la que un choque es duro (`duro › rel` o `rel_partidos`: puntos bajo el equilibrio, EquilibrioAprobacion).
 - `azar(_m: MotorTurno, sem: int, sal: int) -> float` — Sorteo determinista 0..1 de la semilla, la semana y `sal` (Huella.mezcla32; sin tocar el RNG del motor).
 - `candidatos() -> Dictionary` — La pareja de cada tipo de choque posible ahora: {tipo: [a, b]} (solo los tipos que tienen pareja).
 - `elegir_par(sem: int) -> Dictionary` — Tipo y pareja del choque de esta semana (sorteo ponderado por `tipos › peso`, más si la pareja es de partidos distintos): {tipo, a, b}
@@ -564,6 +565,11 @@
 ## `EpocaRamas` (`sim/epoca_ramas.gd`)
 
 - `static aplicar(cfg: Dictionary, evs: Array, r: Dictionary) -> Array` — Copia de `evs` con las ramas de cfg › ramas (ver la cabecera).
+
+## `EquilibrioAprobacion` (`sim/equilibrio_aprobacion.gd`)
+
+- `static nivel(leyes: Dictionary) -> float` — Aprobación de equilibrio del juego: el ancla base de la dinámica semanal más lo medido sobre ella.
+- `static umbral(leyes: Dictionary, rel: Variant) -> float` — Umbral absoluto de aprobación para un umbral relativo `rel` (puntos sobre el equilibrio; negativo = bajo el equilibrio).
 
 ## `Escenario` (`sim/escenario.gd`)
 
@@ -2052,9 +2058,9 @@
 - `static pantallas(evs: Array) -> int` — Eventos de pantalla completa de una lista (los avisos «menores» no cuentan).
 - `cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Dictionary]` — Paso 2 del turno de gobierno, después de lo que tiene fecha y de lo urgente (`urgentes`, ya en `ocurridos`): suma las fichas de la
 - `releer_configuracion() -> void` — La ruta nativa compila la configuración del cupo una vez; quien la cambie a mitad de partida (pruebas) llama a esto para releerla.
-- `hay_lugar(fuente: String) -> bool` — Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
+- `hay_lugar(fuente: String, con_ficha: bool = false) -> bool` — Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
 - `conflicto_abierto() -> bool` — ¿Hay un conflicto en curso? Una movilización, un caso de corrupción, un choque entre ministros esperando respuesta o una crisis de
-- `contar(fuente: String) -> void` — Anota en el cupo un evento de una fuente que abrió sola (hay_lugar); sus fichas se cobran con lo urgente de la semana.
+- `contar(fuente: String, fichas: int = 0) -> void` — Anota en el cupo un evento de una fuente que abrió sola (hay_lugar). Si abrió antes del cupo, sus fichas se cobran con lo urgente de la
 - `cerrar_semana(ocurridos: Array) -> void` — Al final del paso 2: si la semana tuvo un evento de pantalla, el silencio vuelve a cero.
 
 ## `RivalNemesis` (`sim/rival_nemesis.gd`)

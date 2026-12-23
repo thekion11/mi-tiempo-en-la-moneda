@@ -99,9 +99,12 @@ func _gremios(datos: Dictionary) -> void:
 		_check(MovilizacionesTextos.fases(String(g)).size() == 3, "el gremio %s tiene tres fases" % g)
 		for c in datos["leyes"]["movilizaciones"]["gremios"][g]["cartas"]:
 			_check(m._cartas_por_id.has(String(c)), "la carta %s del gremio %s existe" % [c, g])
-	m.fx.sumar_ind("aprobacion", 70.0 - m.estado.ind("aprobacion"))
+	# R14-equilibrio (23-dic-2026): el umbral es relativo al equilibrio de la aprobación (EquilibrioAprobacion), así que «alta» y «baja» también:
+	# equilibrio + 30 y equilibrio − 18 (antes 70 y 25 absolutos, con el equilibrio cerca de 55)
+	var eq := EquilibrioAprobacion.nivel(m.catalogo_leyes)
+	m.fx.sumar_ind("aprobacion", eq + 30.0 - m.estado.ind("aprobacion"))
 	var alta := mv.probabilidad("portuarios", true)
-	m.fx.sumar_ind("aprobacion", 25.0 - m.estado.ind("aprobacion"))
+	m.fx.sumar_ind("aprobacion", eq - 18.0 - m.estado.ind("aprobacion"))
 	var baja := mv.probabilidad("portuarios", true)
 	_check(baja > alta, "con la aprobación baja es más probable que se movilicen (%.2f vs %.2f)" % [baja, alta])
 	_check(mv.probabilidad("portuarios", false) < baja, "por una ley en trámite es menos probable que por una aprobada")
@@ -341,37 +344,44 @@ func _casos_seguimiento(datos: Dictionary) -> void:
 
 # ---------------------------------------------------------------- replay, bots e interfaz
 func _replay(datos: Dictionary) -> void:
+	## R14-equilibrio (23-dic-2026): con el cupo compartido salen menos conflictos y una partida puede caer en crisis antes de traer dos; se
+	## toma la primera semilla cuyo gobierno trae al menos dos respuestas en 120 semanas (antes, siempre la primera que llegaba al gobierno).
 	var resp: Array[Dictionary] = []
 	for pr in datos["ideologia"]["preguntas"]:
 		resp.append(pr["opciones"][0])
 	var rng := RandomNumberGenerator.new()
 	var m: MotorTurno = null
-	for s in range(6400, 6420):
+	var mov := 0
+	var cas := 0
+	for s in range(6400, 6440):
 		rng.seed = s
 		var x := Partida.crear(datos, s, GeneradorPartido.construir_partido("Con", "CON", "metropolitana", resp, datos["ideologia"]))
 		Bots.jugar_previa(x)
 		for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 			Bots.jugar_turno(x, "codicioso", rng)
 			x.terminar_turno()
-		if Bots.elegir(x, datos, "codicioso", rng) and x.estado.etapa == "gobierno":
-			m = x
+		if not (Bots.elegir(x, datos, "codicioso", rng) and x.estado.etapa == "gobierno"):
+			x.cerrar()
+			continue
+		for i in range(120):
+			if x.estado.etapa != "gobierno":
+				break
+			var a := x.mod.movil.activa()  # antes que el bot: responde cada opción por turno (el bot contesta lo que quede)
+			if not a.is_empty() and bool(a["pend"]) and i % 4 != 3:
+				x.eventos.decidir(String(a["id"]), i % Movilizaciones.OPCIONES.size())
+			var k := x.mod.casos.abierto()
+			if not k.is_empty() and bool(k["pend"]) and i % 4 != 3:
+				x.eventos.decidir(String(k["id"]), i % CasosCorrupcion.OPCIONES.size())
+			Bots.jugar_turno(x, "codicioso", rng)
+			x.terminar_turno()
+		mov = x.estado.registro_acciones.filter(func(y: Dictionary) -> bool: return String(y["tipo"]) == "movilizacion" and String(y["detalle"].get("fase", "")) == "respuesta").size()
+		cas = x.estado.registro_acciones.filter(func(y: Dictionary) -> bool: return String(y["tipo"]) == "caso_corrupcion" and String(y["detalle"].get("fase", "")) == "respuesta").size()
+		m = x
+		if mov + cas >= 2:
 			break
 	_check(m != null, "llega al gobierno para el replay")
 	if m == null:
 		return
-	for i in range(120):
-		if m.estado.etapa != "gobierno":
-			break
-		var a := m.mod.movil.activa()  # antes que el bot: responde cada opción por turno (el bot contesta lo que quede)
-		if not a.is_empty() and bool(a["pend"]) and i % 4 != 3:
-			m.eventos.decidir(String(a["id"]), i % Movilizaciones.OPCIONES.size())
-		var k := m.mod.casos.abierto()
-		if not k.is_empty() and bool(k["pend"]) and i % 4 != 3:
-			m.eventos.decidir(String(k["id"]), i % CasosCorrupcion.OPCIONES.size())
-		Bots.jugar_turno(m, "codicioso", rng)
-		m.terminar_turno()
-	var mov := m.estado.registro_acciones.filter(func(x: Dictionary) -> bool: return String(x["tipo"]) == "movilizacion" and String(x["detalle"].get("fase", "")) == "respuesta").size()
-	var cas := m.estado.registro_acciones.filter(func(x: Dictionary) -> bool: return String(x["tipo"]) == "caso_corrupcion" and String(x["detalle"].get("fase", "")) == "respuesta").size()
 	_check(mov + cas >= 2, "la partida respondió movilizaciones y casos (%d y %d)" % [mov, cas])
 	var huella := Datos.huella(datos)
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(huella)))

@@ -146,15 +146,17 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 	return res
 
 
-func hay_lugar(fuente: String) -> bool:
+func hay_lugar(fuente: String, con_ficha: bool = false) -> bool:
 	## Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
 	## abrirse algo hoy? Con al menos una ficha y la fuente no adelantada frente a su cuota (cuotas › fuente; sin cuota, sin límite).
 	var cu: Dictionary = cfg()["cuotas"]
 	if conflicto_abierto():
 		return false
+	var s := st()
+	if con_ficha and float(s["f"]) + float(cfg()["fichas_semana"]) < 1.0:  # lo que sale por sorteo (choques) espera una ficha, contando la de esta semana (R14-equilibrio)
+		return false
 	if not cu.has(fuente):
 		return true
-	var s := st()
 	var n: Dictionary = s["n"]
 	var total := 1.0
 	for k in n:
@@ -170,10 +172,14 @@ func conflicto_abierto() -> bool:
 			or not _m.mod.crisis_gab.crisis().is_empty()
 
 
-func contar(fuente: String) -> void:
-	## Anota en el cupo un evento de una fuente que abrió sola (hay_lugar); sus fichas se cobran con lo urgente de la semana.
-	var n: Dictionary = st()["n"]
+func contar(fuente: String, fichas: int = 0) -> void:
+	## Anota en el cupo un evento de una fuente que abrió sola (hay_lugar). Si abrió antes del cupo, sus fichas se cobran con lo urgente de la
+	## semana; si abrió después (choques entre ministros), `fichas` las cobra aquí (con deuda hasta fichas_piso).
+	var s := st()
+	var n: Dictionary = s["n"]
 	n[fuente] = int(n.get(fuente, 0)) + 1
+	if fichas > 0:
+		s["f"] = maxf(float(cfg()["fichas_piso"]), float(s["f"]) - float(fichas))
 
 
 func _reserva(s: Dictionary, grupo: Dictionary) -> Array[Dictionary]:

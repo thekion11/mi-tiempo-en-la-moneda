@@ -89,7 +89,7 @@ func probabilidad(g: String, aprobada: bool) -> float:
 	var _m: MotorTurno = _ref.get_ref()
 	var p: Dictionary = cfg()["prob"]
 	var r := float(p["aprobada"] if aprobada else p["en_tramite"])
-	r += float(p["por_punto_bajo"]) * maxf(0.0, float(p["umbral_aprobacion"]) - _m.estado.ind("aprobacion"))
+	r += float(p["por_punto_bajo"]) * maxf(0.0, EquilibrioAprobacion.umbral(_m.catalogo_leyes, p["umbral_rel"]) - _m.estado.ind("aprobacion"))
 	r += float(p["por_punto_relacion"]) * maxf(0.0, float(p["relacion_neutra"]) - relacion_lider(g))
 	r += float(cfg()["opciones"]["compensar"]["precedente"]["prob"]) * float(bonos())  # pagar bonos enseña que movilizarse rinde
 	return clampf(r * float(gremio(g).get("fuerza", 1.0)), 0.0, float(p["tope"]))
