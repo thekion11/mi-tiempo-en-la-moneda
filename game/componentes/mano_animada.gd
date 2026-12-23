@@ -27,6 +27,7 @@ static func colocar(c: CartaUI, pos: Vector2, rot: float, esc: Vector2) -> void:
 	c.rotation_degrees = rot
 	c.scale = esc
 	c.set_meta("_destino", [pos, rot, esc])
+	c.set_meta("_cuadro", Engine.get_process_frames())
 
 
 static func _tween(c: CartaUI) -> Tween:
@@ -36,6 +37,21 @@ static func _tween(c: CartaUI) -> Tween:
 	var tw := c.create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	c.set_meta("_tw_mano", tw)
 	return tw
+
+
+static func _asentar(c: CartaUI) -> void:
+	## Antes de un gesto (lucir, negar) la carta queda en su lugar: si venía volando, de frente y a su altura. Posada no se le toca
+	## la altura, porque la elegida se mece.
+	var d: Array = c.get_meta("_destino")
+	if c.has_meta("_tw_mano") and (c.get_meta("_tw_mano") as Tween).is_running():
+		c.position.y = (d[0] as Vector2).y
+	var dorso := c.get_node_or_null("Dorso")
+	if dorso != null:  # su tween se corta: nadie más lo quitaría
+		c.remove_child(dorso)
+		dorso.queue_free()
+	c.position.x = (d[0] as Vector2).x
+	c.rotation_degrees = d[1]
+	c.scale = d[2]
 
 
 static func repartir(c: CartaUI, orden: int, mazo: Vector2, dorada: bool) -> void:
@@ -119,9 +135,8 @@ static func lucir(c: CartaUI, orden: int) -> void:
 		return
 	var d: Array = c.get_meta("_destino")
 	var esc: Vector2 = d[2]
+	_asentar(c)
 	var tw := _tween(c)
-	c.position.x = (d[0] as Vector2).x
-	c.rotation_degrees = d[1]
 	tw.set_parallel(false)
 	tw.tween_property(c, "scale", esc * 1.12, 0.13).set_delay(demora).set_trans(Tween.TRANS_QUAD)
 	tw.tween_property(c, "scale", esc, 0.28)
@@ -129,7 +144,8 @@ static func lucir(c: CartaUI, orden: int) -> void:
 
 static func negar(c: CartaUI) -> void:
 	## La jugada se rechazó (no alcanzan los movimientos, falta caja…): la carta dice que no y se tiñe de rojo un instante. El motivo va en el aviso.
-	if not Movimiento.activo() or c == null or not c.has_meta("_destino"):
+	## Una carta pintada en este mismo cuadro no se niega: la mano se repintó porque la jugada pasó, y esta es la siguiente.
+	if not Movimiento.activo() or c == null or not c.has_meta("_destino") or int(c.get_meta("_cuadro", -1)) == Engine.get_process_frames():
 		return
 	if c.has_meta("_tw_no"):
 		(c.get_meta("_tw_no") as Tween).kill()
@@ -141,10 +157,8 @@ static func negar(c: CartaUI) -> void:
 		return
 	var d: Array = c.get_meta("_destino")
 	var x: float = (d[0] as Vector2).x
+	_asentar(c)
 	var tw := _tween(c)
-	c.position.x = x
-	c.rotation_degrees = d[1]
-	c.scale = d[2]
 	tw.set_parallel(false).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	for paso: float in [-9.0, 8.0, -5.0, 3.0, 0.0]:
 		tw.tween_property(c, "position:x", x + paso, 0.06)
