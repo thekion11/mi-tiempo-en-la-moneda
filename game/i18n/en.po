@@ -386,6 +386,9 @@ msgid "Consecuencia: %s"
 msgstr "Consequence: %s"
 
 #: game/componentes/barras.gd:37
+msgid "Se cobra de a poco en las %d semanas que terminan en el corte."
+msgstr "It is charged a little at a time over the %d weeks that end at the checkpoint."
+
 msgid "Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s."
 msgstr "Legacy checkpoint %s (week %d): each pending promise costs %s capital and %s approval. With %d pending%s: −%s and −%s."
 
@@ -5894,8 +5897,8 @@ msgid "La sala de crisis solo funciona durante el gobierno."
 msgstr "The crisis room only works while you're in government."
 
 #: game/componentes/razones.gd:88
-msgid "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia o estallido."
-msgstr "That kind of crisis doesn't exist: choose earthquake, wildfire, pandemic or social unrest."
+msgid "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia, estallido, sequía o apagón."
+msgstr "That kind of crisis doesn't exist: choose earthquake, wildfire, pandemic, social unrest, drought or blackout."
 
 #: game/componentes/razones.gd:89
 msgid "Ya hay una crisis en curso: termina sus decisiones primero."

@@ -298,7 +298,8 @@ func _mandato_y_replay() -> void:
 			_check(en <= int(c["max_por_ventana"]), "tope por ventana (%d en 13 semanas)" % en)
 		# Desde la ronda 7 (15-dic-2026) las voces comparten el cupo de la semana también con los vecinos (exterior) y las instituciones:
 		# unas 5 a 7 por mandato completo (antes unas 9). Subir su cuota quitaba agendas del elenco sin llegar a 8 (probado el 15-dic).
-		_check(semanas.size() >= 5 and semanas.size() <= 60, "un mandato trae voces regionales sin avalancha (%d)" % semanas.size())
+		# §R7: con el Congreso y la caja que cobran, el bot puede caer antes de terminar; el mínimo se mide sobre las semanas que gobernó (unas 5 a 7 por mandato: ~1 cada 40 semanas).
+		_check(semanas.size() >= mini(5, t / 45) and semanas.size() <= 60, "un mandato trae voces regionales sin avalancha (%d en %d semanas)" % [semanas.size(), t])
 		var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 		var r := Partida.reproducir(datos, g)
 		_check(r != null and r.estado.calcular_huella() == m.estado.calcular_huella(), "el replay da la misma huella (semilla %d)" % sem)

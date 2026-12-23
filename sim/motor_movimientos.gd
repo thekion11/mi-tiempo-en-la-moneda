@@ -54,7 +54,7 @@ func bono_aprobacion() -> int:
 	for i in range(us.size()):
 		if apr >= us[i]:
 			total += _bt_mov[i]
-	return total
+	return mini(total, int(_m.catalogo_leyes["bono_movimientos"].get("tope", total)))  # §R7: tope del bono (antes hasta +6)
 
 
 var _bt_de: Variant = null  # caché de bono_aprobacion: tramos con que se armó, su tamaño, y cada umbral con sus movimientos

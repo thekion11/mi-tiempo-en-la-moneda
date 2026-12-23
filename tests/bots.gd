@@ -62,6 +62,30 @@ static func _opcion(ev: Dictionary, politica: String, rng: RandomNumberGenerator
 	return mejor
 
 
+static func _prob_ley(motor: MotorTurno, tipo_ley: String) -> float:
+	var p := motor.legal.prob_aprobacion(motor.estado, tipo_ley)
+	return float(p["senado"]) * float(p["camara"])
+
+
+static func _sala_mejor(motor: MotorTurno, act: Dictionary, libres: Array[int]) -> int:
+	## §R7: en la sala de crisis el bot no conoce la calidad de cada opción (el jugador tampoco la ve): elige la de mejor efecto
+	## inmediato a la vista, más lo que anuncia su eco. Antes elegía la primera, que en los datos siempre es la mejor.
+	var ops: Array = motor.mod.sala.tipo(String(act["tipo"]))["etapas"][int(act["etapa"])]["opciones"]
+	var mejor := libres[0]
+	var mejor_v := -1.0e9
+	for i in libres:
+		var o: Dictionary = ops[i]
+		var v := 0.0
+		for ef in o["efectos"]:
+			v += float(PESOS.get(ef["ind"], 0.0)) * float(ef["delta"])
+		if o.has("eco"):
+			v += float(PESOS.get(o["eco"]["ind"], 0.0)) * float(o["eco"]["delta"]) * float(o["eco"]["semanas"])
+		if v > mejor_v:
+			mejor_v = v
+			mejor = i
+	return mejor
+
+
 static func _legislar(motor: MotorTurno) -> void:
 	var mejor := ""
 	var mejor_v := 0.0
@@ -70,11 +94,13 @@ static func _legislar(motor: MotorTurno) -> void:
 		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
 			continue  # sin caja fiscal no se presenta
 		var v := _valor(c, motor.estado)
+		if float(e["urgencias"][1 if motor.estado.ind("capital") >= 25.0 else 0]["prob"]) < 0.5:
+			continue  # §R7: sin mayoría las leyes se caen; quien legisla mira la probabilidad antes de presentar
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v
 			mejor = String(e["carta_id"])
 	if mejor != "":
-		motor.agenda.presentar(mejor, "suma")
+		motor.agenda.presentar(mejor, "suma" if motor.estado.ind("capital") >= 25.0 else "simple")  # §R7: sin capital, urgencia simple
 
 
 static func _estrat_presupuesto(motor: MotorTurno) -> void:
@@ -176,6 +202,21 @@ static func _ley_presupuestos(motor: MotorTurno, politica: String, rng: RandomNu
 	motor.mod.ley_presupuestos.presentar(o)
 
 
+static func _consulta(motor: MotorTurno, politica: String, rng: RandomNumberGenerator) -> void:
+	## §R7: consultas de ministros. Azar responde al azar; humano responde 7 de cada 10; el resto da presupuesto si le sobra caja, si no
+	## aprueba si hay capital y, si no hay ninguno de los dos, pospone (que ahora cuesta).
+	if politica == "azar":
+		motor.mod.consultas.responder(["aprobar", "presupuesto", "posponer"][rng.randi_range(0, 2)])
+		return
+	if politica == "humano" and rng.randf() < 0.3:
+		return
+	if motor.estado.ind("fiscal") >= 35.0 and bool(motor.mod.consultas.responder("presupuesto")["ok"]):
+		return
+	if motor.estado.ind("capital") >= 30.0 and bool(motor.mod.consultas.responder("aprobar")["ok"]):
+		return
+	motor.mod.consultas.responder("posponer")
+
+
 static func _extras(motor: MotorTurno) -> void:
 	## Política "completo": además de jugar cartas como el codicioso usa asesores, coalición, delegación y movimientos internos.
 	var est := motor.estado
@@ -227,9 +268,11 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		for o in motor.mod.sala.opciones_etapa(String(act["tipo"]), int(act["etapa"]), act["marcas"]):
 			if bool(o["disponible"]):
 				libres.append(int(o["idx"]))
-		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else libres[0])
+		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else _sala_mejor(motor, act, libres))
 	if est.etapa == "gobierno" and motor.mod.ley_presupuestos.pendiente():  # revisión 22-dic (A13): no presentarla ya cuesta
 		_ley_presupuestos(motor, politica, rng)
+	if est.etapa == "gobierno" and politica != "pasivo" and not motor.mod.consultas.pendiente().is_empty():  # §R7: posponer ya cuesta
+		_consulta(motor, politica, rng)
 	var max_jugadas := 12
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:
@@ -286,6 +329,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 				continue  # sin capital político la carta se rechaza (capital_carta_insuficiente, revisión 16-dic)
 			if austero and est.etapa == "gobierno" and c["efectos"].any(func(ef: Dictionary) -> bool: return ef["ind"] == "fiscal" and float(ef["delta"]) < 0.0):
 				continue
+			if est.etapa == "gobierno" and politica != "azar" and c["requisitos"]["ley"] != null and _prob_ley(motor, String(c["requisitos"]["ley"])) < 0.35:
+				continue  # §R7: la carta muestra su probabilidad en el Congreso; con apoyo muy bajo, quien juega con cuidado no la presenta
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 				continue  # el jugador competente no satura la capacidad de ejecución con obras simultáneas
 			var v := rng.randf() if politica == "azar" else _valor(c, est)
