@@ -13298,3 +13298,99 @@ msgstr "Supreme Decree 52 (Housing and Urban Planning); amount set by a Budget L
 
 msgid "Programa por glosa de la Ley de Presupuestos (Junaeb)"
 msgstr "Program set by a Budget Law item (Junaeb)"
+
+msgid "El retador es débil"
+msgstr "The challenger is weak"
+
+msgid "El retador es fuerte"
+msgstr "The challenger is strong"
+
+msgid "La derrota anterior te pesa"
+msgstr "Your last defeat weighs on you"
+
+msgid "Lo que hiciste en la oposición"
+msgstr "What you did in opposition"
+
+msgid "PRIMARIAS DE TU PARTIDO · EN %s"
+msgstr "YOUR PARTY'S PRIMARIES · IN %s"
+
+msgid "Si pierdes las primarias, otro será el candidato y tu carrera sigue en la oposición."
+msgstr "If you lose the primaries, someone else will be the candidate and your career goes on in the opposition."
+
+msgid "Te disputa la candidatura %s: %s"
+msgstr "%s is challenging you for the nomination: %s"
+
+msgid "Tu alianza agrada a las bases"
+msgstr "Your alliance pleases the grassroots"
+
+msgid "Tu alianza molesta a las bases"
+msgstr "Your alliance upsets the grassroots"
+
+msgid "Tu aprobación te ayuda"
+msgstr "Your approval helps you"
+
+msgid "Tu aprobación te pesa"
+msgstr "Your approval weighs on you"
+
+msgid "Tu partido está dividido"
+msgstr "Your party is divided"
+
+msgid "Tu partido está unido"
+msgstr "Your party is united"
+
+msgid "Tus acciones que salieron mal en la oposición"
+msgstr "Your moves that went wrong in opposition"
+
+msgid "Vas cómodo: la militancia te prefiere."
+msgstr "You're comfortably ahead: the members prefer you."
+
+msgid "Vas en riesgo de perder la candidatura."
+msgstr "You're at risk of losing the nomination."
+
+msgid "Vas peleado: cualquier tropiezo te puede costar la candidatura."
+msgstr "It's a close race: any slip could cost you the nomination."
+
+msgid "Alianza"
+msgstr "Alliance"
+
+msgid "Fiscalizar"
+msgstr "Oversight"
+
+msgid "Leyes"
+msgstr "Bills"
+
+msgid "Postura"
+msgstr "Stance"
+
+msgid "el gobierno se desgasta %s"
+msgstr "the government weakens %s"
+
+msgid "el gobierno se fortalece %s"
+msgstr "the government strengthens %s"
+
+msgid "Lista %s y aliados (%s)"
+msgstr "%s and allies list (%s)"
+
+msgid "izquierda"
+msgstr "left"
+
+msgid "centroizquierda"
+msgstr "center-left"
+
+msgid "centro"
+msgstr "center"
+
+msgid "centroderecha"
+msgstr "center-right"
+
+msgid "derecha"
+msgstr "right"
+
+msgid "Partidos ficticios o del escenario; el reparto entre listas rivales es ilustrativo."
+msgstr "Fictional or scenario parties; the split among rival lists is illustrative."
+
+msgid "Derrota en las primarias"
+msgstr "Defeat in the primaries"
+
+msgid "Perdiste las primarias internas de tu partido: sacaste %s %% de los votos de la militancia y el candidato será %s. Tu carrera sigue en la oposición."
+msgstr "You lost your party's internal primaries: you got %s %% of the members' votes and the candidate will be %s. Your career goes on in the opposition."

@@ -1251,6 +1251,12 @@
   "sala_crisis.tipos.apagon.etapas.3.opciones.1.reaccion.texto": "The new standard takes effect in a year.",
   "sala_crisis.tipos.apagon.etapas.3.opciones.2.texto": "Close the matter",
   "sala_crisis.tipos.apagon.etapas.3.opciones.2.detalle": "It costs nothing today; the grid stays just as fragile.",
-  "sala_crisis.tipos.apagon.etapas.3.opciones.2.reaccion.texto": "We remain exposed to the same failure."
+  "sala_crisis.tipos.apagon.etapas.3.opciones.2.reaccion.texto": "We remain exposed to the same failure.",
+  "primarias_partido.retadores.0.perfil": "Young deputy who fills university auditoriums.",
+  "primarias_partido.retadores.1.perfil": "Senator with years in the party and friends on every regional board.",
+  "primarias_partido.retadores.2.perfil": "Popular mayor who asks to \"give the party a new face\".",
+  "primarias_partido.retadores.3.perfil": "Former student leader who talks about loyalty to the grassroots.",
+  "primarias_partido.retadores.4.perfil": "Former minister who believes the party owes him a candidacy.",
+  "primarias_partido.retadores.5.perfil": "Economist from the moderate wing, the business community's favorite."
  }
 }

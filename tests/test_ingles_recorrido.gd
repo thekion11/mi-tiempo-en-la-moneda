@@ -6,14 +6,19 @@ extends SceneTree
 
 ## Palabras de interfaz en español que no pueden quedar en inglés (palabra completa).
 const ESPANOL := ["Cámara", "Senado", "Diario", "Metropolitana", "Diputadas", "Diputados", "Gobierno", "Aprobación", "Semana", "semanas",
-	"Campaña", "Elección", "elección", "Presidente", "Continuar", "Volver", "Pasa", "happens", "Medio", "Televisión", "regional", "Ley", "ley",
+	"Campaña", "Elección", "elección", "Presidente", "Continuar", "Volver", "Pasa", "happens", "Medio", "Televisión", "Ley", "ley",
 	"Doctora", "Tu ", "tu ", "Tus ", "del", "las", "los", "para", "con", "por", "una", "que"]
 ## Textos de datos que son nombres propios (no se traducen): se ignoran si contienen una palabra de la lista.
-const PROPIOS := ["Los Ríos", "Los Lagos", "La Moneda", "Las Condes", "Los Andes", "Arrau", "Ley N°", "Lo Prado", "Los Ángeles", "Las Heras"]
+const PROPIOS := ["Los Ríos", "Los Lagos", "La Moneda", "Las Condes", "Los Andes", "Arrau", "Lo Prado", "Los Ángeles", "Las Heras", "Red Metropolitana",
+	"Presidente de Chile/",  # carpeta de datos del juego en la ruta de un archivo
+	"Reapertura del Eje Bandera"]  # nombre propio de un proyecto de SECTRA (los nombres de obras quedan en español, §R10)
+## Pendientes conocidos fuera de esta ronda (archivos del PR #263, que no se tocan aquí): se ignoran con su motivo y se listan al final.
+const PENDIENTES := {}
 
 var _fallos := 0
 var _vistos := 0
 var _re: RegEx
+var _pendientes := {}
 
 
 func _check(c: bool, msg: String) -> void:
@@ -47,6 +52,12 @@ func _auditar(raiz: Node, donde: String) -> void:
 			continue
 		_vistos += 1
 		var limpio := t
+		var pend := false
+		for k in PENDIENTES:
+			pend = pend or t.contains(String(k))
+		if pend:
+			_pendientes[t.left(60)] = true
+			continue
 		for p in PROPIOS:
 			limpio = limpio.replace(p, "")
 		var m := _re.search(limpio)
@@ -62,5 +73,7 @@ func _correr() -> void:
 	Ajustes.idioma = "es"
 	Idioma.aplicar("es")
 	_check(_vistos > 300, "se revisaron textos (%d)" % _vistos)
+	for k in _pendientes:
+		print("PENDIENTE (fuera de esta ronda): «%s»" % k)
 	print("INGLÉS EN PANTALLA: %d textos, %s" % [_vistos, "OK" if _fallos == 0 else "%d fallos" % _fallos])
 	quit(1 if _fallos > 0 else 0)
