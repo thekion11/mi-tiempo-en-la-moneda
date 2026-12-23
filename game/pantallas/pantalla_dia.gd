@@ -410,7 +410,8 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
-	var av := AvisoPersonaje.actual(_capa); if av != null: av.cerrar()  # §R9: la burbuja del panel anterior no tapa el nuevo
+	var av := AvisoPersonaje.actual(_capa)  # §R9: la burbuja del panel anterior no tapa el nuevo
+	if av != null: av.cerrar()  # (§R11: en dos líneas, gdlint no acepta «; if»)
 	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
 
 
