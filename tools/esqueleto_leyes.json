@@ -6705,6 +6705,7 @@
 "/exigencia/fiscal": "dic",
 "/exigencia/fiscal/ahorro": "dic",
 "/exigencia/fiscal/ahorro/fraccion": "num",
+"/exigencia/fiscal/ahorro/nota_r12": "texto",
 "/exigencia/fiscal/ahorro/texto_motivo": "texto",
 "/exigencia/fiscal/ahorro/tope_semana": "num",
 "/exigencia/fiscal/ahorro/umbral": "num",
