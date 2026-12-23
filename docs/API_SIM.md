@@ -385,6 +385,10 @@
 - `static por_epoca() -> Array` — Para la vista «Personajes»: [{epoca: {id, titulo}, figuras: [{figura, nombre, nacimiento, fallecimiento, resena, fuente,
 - `static vida(f: Dictionary) -> String` — «1908-1973» (los años de nacimiento y muerte; «?» si no se sabe cuándo nació).
 
+## `EpocaLegitimidad` (`sim/epoca_legitimidad.gd`)
+
+- `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Dictionary` — El campo «legitimidad» para el gobierno `g` de `epoca` ({} si su régimen no se mide por legitimidad).
+
 ## `EpocaModos` (`sim/epoca_modos.gd`)
 
 - `static partido_gobernante(esc: Dictionary, g: Dictionary) -> String` — Id, dentro del escenario, del bando del gobernante ("" si el gobierno no trae bando o el bando no quedó en el escenario).
@@ -486,6 +490,16 @@
 - `static para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant` — El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.
 - `static a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary` — Partida corta (MotorMandato.es_corta: leyes.partida_corta.semanas_gobierno): copia del escenario con los días de sus eventos de
 - `static catalogo(datos: Dictionary, e: Dictionary) -> Array` — Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
+
+## `EscenarioLegitimidad` (`sim/escenario_legitimidad.gd`)
+
+- `static de(esc: Variant) -> Dictionary` — El campo `legitimidad` del escenario ({} si no lo trae o no es un objeto).
+- `static hay(esc: Variant) -> bool` — true si el escenario se mide por legitimidad (rótulo, presiones y sin celebración).
+- `static epilogo(esc: Variant) -> String` — Lo que vino después, en tono de memoria, para la pantalla final ("" si no lo trae).
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `legitimidad` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static activas(esc: Variant, semana: int) -> Array` — [[puntos, texto], …] que restan esta semana del mandato: la deriva y cada presión con desde ≤ semana ≤ hasta (supone el campo validado).
+- `amanecer() -> void` — Presión de la semana (solo gobierno y solo el primer periodo, el de la época): cada una resta sus puntos con su texto como motivo.
 
 ## `EscenarioModos` (`sim/escenario_modos.gd`)
 

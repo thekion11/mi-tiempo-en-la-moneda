@@ -150,6 +150,17 @@ Campo opcional de la raíz (`sim/escenario_economia.gd › EscenarioEconomia`; �
 - `contexto`: texto (hasta `max_contexto_economia` caracteres, con las reglas de texto del formato) que Hacienda muestra como «La economía de la época».
 - `Escenario.aplicar` lo aplica en una **copia** de las leyes que copia solo `leyes`, `economia`, su lista de indicadores y los indicadores tocados (lo demás se comparte; los datos del juego no cambian). Validación igual en `Escenario.errores` y `tools/validar_escenarios_economia.py` (con pruebas negativas). La ficha de la galería dice «Indicadores económicos de la época: N» y «Sin informe económico trimestral».
 
+## Legitimidad (régimen militar)
+Campo opcional de la raíz (`sim/escenario_legitimidad.gd › EscenarioLegitimidad`, `tools/validar_escenarios_legitimidad.py`; épocas: `docs/EPOCAS.md` › «Legitimidad»), autocontenido:
+```json
+"legitimidad": {"rotulo": "legitimidad", "deriva_semanal": 1.5, "texto_deriva": "Aislamiento internacional del régimen", "fuente_deriva": "…", "epilogo": "…",
+                "presiones": [{"id": "onu", "desde": 1, "hasta": 209, "semanal": 0.36, "texto": "Condena de la Asamblea General de la ONU", "fuente": "…"}]}
+```
+- `rotulo`: hoy solo `legitimidad`. La interfaz rotula así el indicador de aprobación.
+- `deriva_semanal` y `presiones[].semanal`: puntos que se restan cada semana de gobierno del primer periodo (`desde` y `hasta` son semanas del mandato, enteros de 1 a los días del mandato). Seguridad: de 0 al rango de los indicadores; política: hasta `max_semanal_legitimidad` y `max_presiones_legitimidad` presiones.
+- Textos: `texto_deriva` y `presiones[].texto` hasta `max_texto_presion` (salen en los motivos de la semana), fuentes hasta `max_fuente_evento`, `epilogo` hasta `max_epilogo_legitimidad` (la pantalla final lo muestra en lugar del epílogo del juego).
+- Con el campo no se dan los logros de escenario marcados `celebra` en `data/escenarios/logros.json`.
+
 ## Galería
 Decisión del dueño: compartir por archivo y texto «con galería mía», curada por él en el devlog de itch.io. Cada escenario elegido para la galería va con su **ficha**: una tarjeta corta en Markdown que se lee bien como texto plano.
 - `python3 tools/ficha_escenario.py archivo.json [más.json | carpeta]`: imprime la ficha de cada escenario. Antes lo valida con las funciones de `tools/validar_escenarios.py` (se importan, no se copian) y **se niega** con un escenario que tiene errores (los lista y sale con 1).

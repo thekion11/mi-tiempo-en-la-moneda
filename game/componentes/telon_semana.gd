@@ -27,7 +27,7 @@ var _saliendo: bool = false
 
 static func lineas_motivos(lista: Array) -> Array[String]:
 	## «Cohesión −1,9: desgaste del gobierno» por cada fila de motor.motivos_semana() (ya viene ordenada y con 3 como máximo).
-	var nombres := {"cohesion": Idioma.t("Cohesión"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "capital": Idioma.t("Capital"), "fiscal": Idioma.t("Fiscal"), "aprobacion": Idioma.t("Aprobación")}
+	var nombres := {"cohesion": Idioma.t("Cohesión"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "capital": Idioma.t("Capital"), "fiscal": Idioma.t("Fiscal"), "aprobacion": RotuloIndicador.largo()}
 	var res: Array[String] = []
 	for m in lista:
 		var d := float(m["delta"])
@@ -124,7 +124,7 @@ func _ready() -> void:
 	col.add_child(filas)
 	for par in IND:
 		var k: String = "rival" if oposicion and par[0] == "fiscal" else String(par[0])
-		filas.add_child(_fila(tr("Rival") if k == "rival" else String(par[1]), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
+		filas.add_child(_fila(tr("Rival") if k == "rival" else (RotuloIndicador.largo() if k == "aprobacion" else String(par[1])), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
 	var porque := lineas_motivos(motivos)
 	if not porque.is_empty():  # la causa de cada cambio, en una línea («Cohesión −1,9: desgaste del gobierno»)
 		var pv := VBoxContainer.new()

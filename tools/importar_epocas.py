@@ -20,7 +20,7 @@ import epocas_figuras as ef  # figuras jugables
 import epocas_cartas as ecar
 import epocas_ddhh as ddhh
 import epocas_eventos_genericos as eg
-import epocas_propias as ep  # cartas y eventos genéricos escritos para las épocas (escenario.propias)
+import epocas_propias as ep, epocas_legitimidad as el  # cartas y eventos escritos para las épocas (escenario.propias); legitimidad (escenario.legitimidad)
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
 CAMPOS_BANDO = ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos", "region_fuerte"]
 
@@ -298,7 +298,7 @@ def indice(paquetes: list, neutros: dict) -> dict:
             "nota": "Motor de épocas (§FD Fase 6, docs/EPOCAS.md). Generado por tools/importar_epocas.py: no editar a mano. Fuera de "
                     "Datos.cargar_todo y de la huella: sim/epoca.gd lo lee aparte. «escenario» son los textos y pesos con que Epoca.a_escenario "
                     "arma un escenario del formato de docs/ESCENARIOS.md para cada gobierno.",
-            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos(), cartas=ecar.copia_indice(), propias=ep.copia_indice()), "epocas": eps}
+            "corte_personajes": "2026-12-22", "escenario": dict(neutros["escenario"], eventos_genericos=genericos(), cartas=ecar.copia_indice(), propias=ep.copia_indice(), legitimidad=el.copia_indice()), "epocas": eps}
 
 
 def genericos() -> dict:
@@ -310,7 +310,7 @@ def genericos() -> dict:
                     "«quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a "
                     "una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos "
                     "que solo quedan en los gobiernos de ese largo.",
-            "desde": eg.desde_por_id(clasif), "fecha_fija": eg.fechas_por_id(clasif), "mandato_anios": eg.mandato_por_id(clasif)}
+            "desde": eg.desde_por_id(clasif), "fecha_fija": eg.fechas_por_id(clasif), "mandato_anios": eg.mandato_por_id(clasif), "con_congreso": eg.congreso_por_id(clasif)}
 
 
 def importar(fuente: Path) -> int:
@@ -369,15 +369,15 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia", "propias"):
+    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia", "propias", "legitimidad"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
     err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
-    err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"]) + ep.errores_indice(esc.get("propias", {}))
+    err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"]) + ep.errores_indice(esc.get("propias", {})) + el.errores_indice(esc.get("legitimidad", {}))
     gen = esc.get("eventos_genericos", {})
-    if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif):
+    if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif) or gen.get("con_congreso") != eg.congreso_por_id(clasif):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
     total_gob = 0
     por_id = {}

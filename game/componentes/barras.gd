@@ -394,10 +394,11 @@ static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
 
 static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0, umbral_eleccion: float = 0.0) -> void:
 	## Indicadores de la cabecera. En oposición el chip de Fiscal pasa a mostrar la aprobación del gobierno rival.
+	RotuloIndicador.fijar(est.partido.get("escenario"))  # «Legitimidad» en los escenarios que la traen (R1-dictadura)
 	for k in refs["chips"].keys():
 		var oposicion: bool = est.etapa == "oposicion" and k == "fiscal"
 		var ind: String = "rival" if oposicion else String(k)
-		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": Idioma.t("Aprob."), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
+		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": RotuloIndicador.corto(), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
 		var l: Label = refs["chips"][k]
 		var nuevo := float(roundi(est.ind(ind)))
 		var previo := float(l.get_meta("valor", nuevo)) if l.get_meta("ind", ind) == ind else nuevo

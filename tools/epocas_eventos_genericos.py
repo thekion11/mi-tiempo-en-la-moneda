@@ -37,7 +37,7 @@ INDICE = ROOT / "data" / "epocas" / "indice.json"
 ANIO_MIN = 1541  # primer gobierno del motor de épocas (Pedro de Valdivia)
 ANIO_MAX = 2026  # calendario del juego (data/leyes.json › calendario.fecha_inicio_mandato)
 REFERENCIAS = (1541, 1833, 1891, 1938, 1970, 1990, 2010, 2022, 2026)
-CLAVES = {"desde", "razon", "fecha_fija", "mandato_anios"}
+CLAVES = {"desde", "razon", "fecha_fija", "mandato_anios", "con_congreso"}
 MAX_VEZ = 5  # la k de una fecha fija: el mandato del juego tiene 4 años (y un poco)
 TOLERANCIA_DIAS = 1  # el juego cuenta los años de 365 días: en un bisiesto su día queda uno antes de la fecha
 
@@ -108,6 +108,8 @@ def revisar(clasif: dict, eventos: list) -> list:
             err.append(f"«{i}»: la razón va en una línea")
         elif "mandato_anios" in c and (not isinstance(c["mandato_anios"], int) or isinstance(c["mandato_anios"], bool) or not 1 <= c["mandato_anios"] <= 10):
             err.append(f"«{i}»: «mandato_anios» es un entero de 1 a 10")
+        elif "con_congreso" in c and c["con_congreso"] is not True:
+            err.append(f"«{i}»: «con_congreso» solo puede ser true")
     if err:
         return err
     err += revisar_fechas(tabla, eventos)
@@ -189,6 +191,12 @@ def mandato_por_id(clasif: dict) -> dict:
     return {i: c["mandato_anios"] for i, c in clasif["eventos"].items() if "mandato_anios" in c}
 
 
+def congreso_por_id(clasif: dict) -> list:
+    """Ids de los eventos que suponen un Congreso en funciones (presupuesto, elección presidencial), en orden: Epoca.a_escenario los quita
+    en las épocas sin Congreso (R1-dictadura). Lo que se copia a indice.json › escenario.eventos_genericos.con_congreso."""
+    return [i for i, c in clasif["eventos"].items() if c.get("con_congreso") is True]
+
+
 def desde_por_id(clasif: dict) -> dict:
     """{id: año} de los eventos con «desde» (los atemporales no van): lo que se copia a indice.json."""
     return {i: c["desde"] for i, c in clasif["eventos"].items() if c["desde"] is not None}
@@ -237,7 +245,7 @@ def verificar() -> int:
     ind = leer(INDICE) if INDICE.exists() else {}
     copia = ind.get("escenario", {}).get("eventos_genericos", {}).get("desde")
     gen = ind.get("escenario", {}).get("eventos_genericos", {})
-    if not err and (copia != desde_por_id(clasif) or gen.get("fecha_fija") != fechas_por_id(clasif) or gen.get("mandato_anios") != mandato_por_id(clasif)):
+    if not err and (copia != desde_por_id(clasif) or gen.get("fecha_fija") != fechas_por_id(clasif) or gen.get("mandato_anios") != mandato_por_id(clasif) or gen.get("con_congreso") != congreso_por_id(clasif)):
         err.append("data/epocas/indice.json › escenario.eventos_genericos no coincide con la clasificación: corre tools/importar_epocas.py")
     for x in err:
         print("ERROR:", x)

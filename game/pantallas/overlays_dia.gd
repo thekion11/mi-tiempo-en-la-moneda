@@ -208,7 +208,7 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 	fila.columns = 2 if efectos.size() >= 4 else maxi(1, efectos.size())
 	fila.add_theme_constant_override("h_separation", 8)
 	fila.add_theme_constant_override("v_separation", 6)
-	var nombres := {"aprobacion": Idioma.t("Aprobación"), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Caja fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año"), "rival": Idioma.t("Rival")}
+	var nombres := {"aprobacion": RotuloIndicador.largo(), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Caja fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año"), "rival": Idioma.t("Rival")}
 	for ef in efectos:
 		var d := float(ef["delta"])
 		var bueno := d >= 0.0 if not String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else d <= 0.0
@@ -227,6 +227,8 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, _dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
 	## Evento del día. Si trae votación, se muestra cámara por cámara en el orden de tramitación (origen -> revisora).
 	## Evento regional (§FB #33): con `al_ir`, un botón secundario «Ir a la región» que, al continuar o decidir, lleva el mapa a `region`.
+	if HojaMemoria.es(ev) and ev.get("opciones", null) == null:
+		return HojaMemoria.crear(ev, al_continuar)  # R1-dictadura: aviso de memoria en su propia hoja (sin hora, con la fuente, «Recordar»)
 	var ir := {"si": false}
 	if al_ir.is_valid():
 		var seguir := al_continuar

@@ -78,7 +78,7 @@ static func efectos_resumidos(efectos: Array) -> Array:
 		var ind := String(e["ind"])
 		var flecha := ("↑" if d > 0.0 else "↓").repeat(2 if absf(d) >= 3.0 else 1)
 		var bueno := d > 0.0 if not ind in ["riesgo_ejecucion", "tension"] else d < 0.0
-		out.append(["%s %s" % [Idioma.t(String(NOMBRES.get(ind, TableroGabinete.NOMBRES_IND.get(ind, ind)))), flecha], bueno])
+		out.append(["%s %s" % [(RotuloIndicador.largo() if ind == "aprobacion" else Idioma.t(String(NOMBRES.get(ind, TableroGabinete.NOMBRES_IND.get(ind, ind))))), flecha], bueno])
 	return out
 
 
