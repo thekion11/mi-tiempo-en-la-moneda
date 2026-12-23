@@ -38,19 +38,19 @@
   },
   "gobiernos": {
     "gob_aguirre_cerda_1938": {
-      "aprobacion": 57,
-      "nivel": "facil"
-    },
-    "gob_alessandri_1920": {
-      "aprobacion": 60,
-      "nivel": "facil"
-    },
-    "gob_alessandri_1924": {
       "aprobacion": 61,
       "nivel": "facil"
     },
+    "gob_alessandri_1920": {
+      "aprobacion": 51,
+      "nivel": "facil"
+    },
+    "gob_alessandri_1924": {
+      "aprobacion": 59,
+      "nivel": "facil"
+    },
     "gob_alessandri_1925": {
-      "aprobacion": 57,
+      "aprobacion": 56,
       "nivel": "facil"
     },
     "gob_alessandri_1932": {
@@ -58,163 +58,163 @@
       "nivel": "facil"
     },
     "gob_alessandri_rodriguez_1958": {
-      "aprobacion": 67,
+      "aprobacion": 60,
       "nivel": "facil"
     },
     "gob_allende_1970": {
-      "aprobacion": 58,
-      "nivel": "facil"
+      "aprobacion": 44,
+      "nivel": "normal"
     },
     "gob_ambrosio_ohiggins_1788": {
-      "aprobacion": 59,
-      "nivel": "facil"
+      "aprobacion": 47,
+      "nivel": "normal"
     },
     "gob_apertura_1985": {
-      "aprobacion": 55,
-      "nivel": "facil"
-    },
-    "gob_aylwin_1990": {
-      "aprobacion": 72,
-      "nivel": "facil"
-    },
-    "gob_baides_1639": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_balmaceda_1886": {
-      "aprobacion": 51,
-      "nivel": "facil"
-    },
-    "gob_barros_borgono_1925": {
-      "aprobacion": 61,
-      "nivel": "facil"
-    },
-    "gob_barros_luco_1910": {
-      "aprobacion": 52,
-      "nivel": "facil"
-    },
-    "gob_blanche_1932": {
-      "aprobacion": 55,
-      "nivel": "facil"
-    },
-    "gob_blanco_encalada_1826": {
-      "aprobacion": 66,
-      "nivel": "facil"
-    },
-    "gob_bulnes_1841": {
-      "aprobacion": 54,
-      "nivel": "facil"
-    },
-    "gob_carrera_1811": {
       "aprobacion": 43,
       "nivel": "normal"
     },
+    "gob_aylwin_1990": {
+      "aprobacion": 59,
+      "nivel": "facil"
+    },
+    "gob_baides_1639": {
+      "aprobacion": 43,
+      "nivel": "normal"
+    },
+    "gob_balmaceda_1886": {
+      "aprobacion": 46,
+      "nivel": "normal"
+    },
+    "gob_barros_borgono_1925": {
+      "aprobacion": 48,
+      "nivel": "normal"
+    },
+    "gob_barros_luco_1910": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_blanche_1932": {
+      "aprobacion": 56,
+      "nivel": "facil"
+    },
+    "gob_blanco_encalada_1826": {
+      "aprobacion": 57,
+      "nivel": "facil"
+    },
+    "gob_bulnes_1841": {
+      "aprobacion": 44,
+      "nivel": "normal"
+    },
+    "gob_carrera_1811": {
+      "aprobacion": 49,
+      "nivel": "normal"
+    },
     "gob_carrera_1814": {
-      "aprobacion": 34,
-      "nivel": "dificil"
+      "aprobacion": 56,
+      "nivel": "facil"
     },
     "gob_crisis_1981": {
-      "aprobacion": 54,
-      "nivel": "facil"
+      "aprobacion": 35,
+      "nivel": "normal"
     },
     "gob_davila_1932": {
       "aprobacion": 56,
       "nivel": "facil"
     },
     "gob_duhalde_1946": {
-      "aprobacion": 62,
+      "aprobacion": 56,
       "nivel": "facil"
     },
     "gob_errazuriz_echaurren_1896": {
-      "aprobacion": 39,
-      "nivel": "normal"
+      "aprobacion": 34,
+      "nivel": "dificil"
     },
     "gob_errazuriz_zanartu_1871": {
-      "aprobacion": 54,
-      "nivel": "facil"
-    },
-    "gob_eyzaguirre_1826": {
-      "aprobacion": 61,
-      "nivel": "facil"
-    },
-    "gob_fernandez_albano_1910": {
-      "aprobacion": 57,
-      "nivel": "facil"
-    },
-    "gob_figueroa_1925": {
-      "aprobacion": 55,
-      "nivel": "facil"
-    },
-    "gob_figueroa_larrain_1910": {
-      "aprobacion": 54,
-      "nivel": "facil"
-    },
-    "gob_frei_1964": {
-      "aprobacion": 60,
-      "nivel": "facil"
-    },
-    "gob_freire_1823": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_freire_1827": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_garcia_carrasco_1808": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_gonzalez_videla_1946": {
-      "aprobacion": 62,
-      "nivel": "facil"
-    },
-    "gob_guerra_civil_1829": {
-      "aprobacion": 60,
-      "nivel": "facil"
-    },
-    "gob_guill_1762": {
-      "aprobacion": 63,
-      "nivel": "facil"
-    },
-    "gob_hurtado_1557": {
-      "aprobacion": 57,
-      "nivel": "facil"
-    },
-    "gob_ibanez_1927": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_ibanez_1952": {
-      "aprobacion": 66,
-      "nivel": "facil"
-    },
-    "gob_interinato_1931": {
-      "aprobacion": 64,
-      "nivel": "facil"
-    },
-    "gob_jauregui_1773": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_jorge_montt_1891": {
       "aprobacion": 52,
       "nivel": "facil"
     },
-    "gob_junta_1813": {
-      "aprobacion": 39,
-      "nivel": "normal"
-    },
-    "gob_junta_1973": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_junta_altamirano_1924": {
+    "gob_eyzaguirre_1826": {
       "aprobacion": 58,
       "nivel": "facil"
     },
+    "gob_fernandez_albano_1910": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_figueroa_1925": {
+      "aprobacion": 54,
+      "nivel": "facil"
+    },
+    "gob_figueroa_larrain_1910": {
+      "aprobacion": 60,
+      "nivel": "facil"
+    },
+    "gob_frei_1964": {
+      "aprobacion": 66,
+      "nivel": "facil"
+    },
+    "gob_freire_1823": {
+      "aprobacion": 40,
+      "nivel": "normal"
+    },
+    "gob_freire_1827": {
+      "aprobacion": 58,
+      "nivel": "facil"
+    },
+    "gob_garcia_carrasco_1808": {
+      "aprobacion": 48,
+      "nivel": "normal"
+    },
+    "gob_gonzalez_videla_1946": {
+      "aprobacion": 54,
+      "nivel": "facil"
+    },
+    "gob_guerra_civil_1829": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_guill_1762": {
+      "aprobacion": 40,
+      "nivel": "normal"
+    },
+    "gob_hurtado_1557": {
+      "aprobacion": 44,
+      "nivel": "normal"
+    },
+    "gob_ibanez_1927": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_ibanez_1952": {
+      "aprobacion": 68,
+      "nivel": "facil"
+    },
+    "gob_interinato_1931": {
+      "aprobacion": 56,
+      "nivel": "facil"
+    },
+    "gob_jauregui_1773": {
+      "aprobacion": 39,
+      "nivel": "normal"
+    },
+    "gob_jorge_montt_1891": {
+      "aprobacion": 44,
+      "nivel": "normal"
+    },
+    "gob_junta_1813": {
+      "aprobacion": 50,
+      "nivel": "normal"
+    },
+    "gob_junta_1973": {
+      "aprobacion": 47,
+      "nivel": "normal"
+    },
+    "gob_junta_altamirano_1924": {
+      "aprobacion": 53,
+      "nivel": "facil"
+    },
     "gob_junta_bello_1925": {
-      "aprobacion": 61,
+      "aprobacion": 51,
       "nivel": "facil"
     },
     "gob_lastra_1814": {
@@ -222,136 +222,136 @@
       "nivel": "normal"
     },
     "gob_manso_1737": {
-      "aprobacion": 65,
-      "nivel": "facil"
+      "aprobacion": 45,
+      "nivel": "normal"
     },
     "gob_marco_del_pont_1815": {
-      "aprobacion": 62,
-      "nivel": "facil"
-    },
-    "gob_mendez_1941": {
-      "aprobacion": 63,
-      "nivel": "facil"
-    },
-    "gob_montero_1931": {
-      "aprobacion": 66,
-      "nivel": "facil"
-    },
-    "gob_montt_1851": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_ohiggins_1817": {
-      "aprobacion": 63,
-      "nivel": "facil"
-    },
-    "gob_onez_loyola_1592": {
-      "aprobacion": 51,
-      "nivel": "facil"
-    },
-    "gob_osorio_1814": {
-      "aprobacion": 48,
-      "nivel": "normal"
-    },
-    "gob_ovalle_1830": {
-      "aprobacion": 60,
-      "nivel": "facil"
-    },
-    "gob_oyanedel_1932": {
-      "aprobacion": 61,
-      "nivel": "facil"
-    },
-    "gob_pedro_montt_1906": {
-      "aprobacion": 53,
-      "nivel": "facil"
-    },
-    "gob_perez_1861": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_pinto_1827": {
-      "aprobacion": 61,
-      "nivel": "facil"
-    },
-    "gob_pinto_1876": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_plebiscito_1988": {
-      "aprobacion": 64,
-      "nivel": "facil"
-    },
-    "gob_presidencia_1994": {
-      "aprobacion": 71,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2000": {
-      "aprobacion": 68,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2006": {
-      "aprobacion": 69,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2010": {
-      "aprobacion": 68,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2014": {
-      "aprobacion": 68,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2018": {
-      "aprobacion": 67,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2022": {
-      "aprobacion": 46,
-      "nivel": "normal"
-    },
-    "gob_presidencia_2026": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_prieto_1831": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_primera_junta_1810": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_reformas_1975": {
-      "aprobacion": 61,
-      "nivel": "facil"
-    },
-    "gob_republica_socialista_1932": {
-      "aprobacion": 65,
-      "nivel": "facil"
-    },
-    "gob_ribera_1601": {
-      "aprobacion": 56,
-      "nivel": "facil"
-    },
-    "gob_riesco_1901": {
-      "aprobacion": 42,
-      "nivel": "normal"
-    },
-    "gob_rios_1942": {
-      "aprobacion": 59,
-      "nivel": "facil"
-    },
-    "gob_sanfuentes_1915": {
-      "aprobacion": 58,
-      "nivel": "facil"
-    },
-    "gob_santa_maria_1881": {
       "aprobacion": 54,
       "nivel": "facil"
     },
-    "gob_valdivia_1541": {
+    "gob_mendez_1941": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_montero_1931": {
+      "aprobacion": 57,
+      "nivel": "facil"
+    },
+    "gob_montt_1851": {
+      "aprobacion": 44,
+      "nivel": "normal"
+    },
+    "gob_ohiggins_1817": {
+      "aprobacion": 35,
+      "nivel": "dificil"
+    },
+    "gob_onez_loyola_1592": {
+      "aprobacion": 35,
+      "nivel": "dificil"
+    },
+    "gob_osorio_1814": {
+      "aprobacion": 50,
+      "nivel": "facil"
+    },
+    "gob_ovalle_1830": {
+      "aprobacion": 52,
+      "nivel": "facil"
+    },
+    "gob_oyanedel_1932": {
+      "aprobacion": 49,
+      "nivel": "normal"
+    },
+    "gob_pedro_montt_1906": {
+      "aprobacion": 48,
+      "nivel": "normal"
+    },
+    "gob_perez_1861": {
+      "aprobacion": 48,
+      "nivel": "normal"
+    },
+    "gob_pinto_1827": {
+      "aprobacion": 38,
+      "nivel": "normal"
+    },
+    "gob_pinto_1876": {
+      "aprobacion": 49,
+      "nivel": "normal"
+    },
+    "gob_plebiscito_1988": {
+      "aprobacion": 57,
+      "nivel": "facil"
+    },
+    "gob_presidencia_1994": {
+      "aprobacion": 58,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2000": {
+      "aprobacion": 59,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2006": {
+      "aprobacion": 54,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2010": {
+      "aprobacion": 63,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2014": {
+      "aprobacion": 53,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2018": {
+      "aprobacion": 62,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2022": {
+      "aprobacion": 57,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2026": {
+      "aprobacion": 45,
+      "nivel": "normal"
+    },
+    "gob_prieto_1831": {
+      "aprobacion": 27,
+      "nivel": "dificil"
+    },
+    "gob_primera_junta_1810": {
+      "aprobacion": 51,
+      "nivel": "facil"
+    },
+    "gob_reformas_1975": {
+      "aprobacion": 36,
+      "nivel": "normal"
+    },
+    "gob_republica_socialista_1932": {
       "aprobacion": 56,
       "nivel": "facil"
+    },
+    "gob_ribera_1601": {
+      "aprobacion": 38,
+      "nivel": "normal"
+    },
+    "gob_riesco_1901": {
+      "aprobacion": 40,
+      "nivel": "normal"
+    },
+    "gob_rios_1942": {
+      "aprobacion": 62,
+      "nivel": "facil"
+    },
+    "gob_sanfuentes_1915": {
+      "aprobacion": 55,
+      "nivel": "facil"
+    },
+    "gob_santa_maria_1881": {
+      "aprobacion": 52,
+      "nivel": "facil"
+    },
+    "gob_valdivia_1541": {
+      "aprobacion": 34,
+      "nivel": "dificil"
     }
   },
   "nota": "R2-editor (23-dic-2026): dificultad medida de los escenarios del juego con tests/medir_muestras.gd (política humano, semillas 13,7,21, desde el gobierno, 208 semanas): aprobación final media y porcentaje de leyes aprobadas; nivel fácil desde 50, normal desde 35, difícil desde 20 y muy difícil bajo 20. La leen game/componentes/dificultad_escenario.gd y tools/ficha_escenario.py. No es balance: no entra en la huella de los datos.",
