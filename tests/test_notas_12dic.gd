@@ -31,7 +31,7 @@ func _gobierno(datos: Dictionary) -> MotorTurno:
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var leyes: Dictionary = datos["leyes"]
-	_check(int(leyes["delegacion"]["max_por_turno"]) == 2, "se delegan 2 por semana (§R12; antes 4 por §FB)")
+	_check(int(leyes["delegacion"]["max_por_turno"]) == 4, "se delegan 4 por semana (§FB; §R14 deshizo el 2 de §R12)")
 	var m := _gobierno(datos)
 	_check(m != null, "un bot llega al gobierno")
 	if m == null:

@@ -8,7 +8,7 @@ extends RefCounted
 ## Claves que lee la simulación (ver docs/DECISIONES.md §R8): apoyo_congreso, ruido_votos (MotorLegal); tc_sin_control, tc_exito,
 ## tc_recurso (MotorLegal.resolver_tc); bono_jefaturas_judiciales (Jefaturas); internos_extra (MotorMovimientos); movimientos_extra
 ## (MotorMovimientos); riesgo_cartas (MotorCartas); fallo_delegacion (MotorGabinete); velocidad_obras, velocidad_obras_regionales
-## (MotorObras, por los enlaces de abajo); balas_vedadas, usos_balas, riesgo_<bala> (MotorBalas); peso_mociones_gasto, insistencia_veto,
+## (MotorObras, por los enlaces de abajo); §R14: también las reglas temporales de los poderes del árbol de habilidades; balas_vedadas, usos_balas, riesgo_<bala> (MotorBalas); peso_mociones_gasto, insistencia_veto,
 ## veto_gasto_gratis (MotorVeto); tc_negociar_descuento (PreparacionTC); y las semanales de amanecer().
 
 var _ref: WeakRef
@@ -40,6 +40,8 @@ func _fuentes() -> Array:
 		for id in hab:
 			if nodos.has(id) and (nodos[id] as Dictionary).has("reglas"):
 				res.append(nodos[id]["reglas"])
+	if ex.get("habilidad", {}).has("temp"):  # §R14: reglas de los poderes que siguen en efecto unas semanas
+		res.append_array(_m.mod.maestria.reglas_temporales())
 	var tec: Array = ex.get("tec", {}).get("completas", [])
 	if not tec.is_empty():
 		for t in _m.catalogo_leyes.get("tecnologias", {}).get("catalogo", []):
@@ -51,7 +53,9 @@ func _fuentes() -> Array:
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
-	var f := hash([ex.get("inst", {}).get("vigentes", {}), ex.get("habilidad", {}).get("nodos", []), ex.get("tec", {}).get("completas", [])])
+	var hab: Dictionary = ex.get("habilidad", {})
+	var f := hash([ex.get("inst", {}).get("vigentes", {}), hab.get("nodos", []), ex.get("tec", {}).get("completas", []),
+			_m.mod.maestria.firma_temporales() if hab.has("temp") else []])
 	if _hay_firma and f == _firma:
 		return _cache
 	var suma := {}
