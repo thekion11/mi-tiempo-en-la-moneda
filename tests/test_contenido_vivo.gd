@@ -4,8 +4,8 @@ extends SceneTree
 ## comisión) debe salir al menos una vez por mandato en promedio, y lo mismo los eventos que abren una cadena (sin contar los programados)
 ## y la familia «cadena». Antes del cupo propio de la reserva (data/leyes.json › director_eventos › cupo_compartido › reserva) salían
 ## ministerio 0,4, cadena 1,2, medios 0,6 y vecino 0,8 por mandato. También comprueba que sin la reserva se vuelve a lo de antes (la
-## prueba mide algo), que la reserva respeta su ritmo (nunca dos eventos de reserva a menos de cada_semanas) y que no suma eventos: usa el
-## mismo cupo compartido (tests/test_ritmo.gd sigue midiendo el total por semana).
+## prueba mide algo) y que la reserva respeta su ritmo (nunca dos eventos de reserva a menos de cada_semanas). La reserva es una fuente
+## más del cupo compartido y no suma eventos (tests/test_ritmo.gd y tests/test_regiones_voz.gd siguen midiendo el total y las voces).
 
 const FAMILIAS := ["ministerio", "medios", "vecino", "comision", "cadena"]
 const PARTIDAS := 3

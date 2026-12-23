@@ -77,13 +77,8 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 
 
 func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictionary, orden: Array) -> Array[Dictionary]:
-	## Con el cupo abierto: la reserva, si le toca; si no, la primera fuente, en `orden`, que trae algo.
+	## Con el cupo abierto: la primera fuente, en `orden`, que trae algo.
 	var n: Dictionary = s["n"]
-	var rv := _reserva(s, grupo)
-	if not rv.is_empty():
-		n["azar"] = int(n.get("azar", 0)) + 1  # cuenta como el evento al azar del cupo
-		s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(rv)))
-		return rv
 	for fuente in orden:
 		var evs := _abrir(String(fuente), ocurridos, grupo)
 		if not evs.is_empty():
@@ -142,6 +137,8 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.agendas.disparar(ocurridos, true)
 		"exterior":
 			res = _m.mod.exterior.incidente(ocurridos)
+		"reserva":  # R1-contenido: familias que casi no salían
+			res = _reserva(st(), grupo)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():
@@ -151,10 +148,10 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 
 func _reserva(s: Dictionary, grupo: Dictionary) -> Array[Dictionary]:
 	## Reserva del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
-	## salían menos de una vez por mandato: el cupo casi siempre lo tomaban las agendas y las voces). Si pasaron `cada_semanas` desde la
-	## última, la primera vez que el cupo compartido se abre lo toma un evento de una familia de `orden` (la más atrasada frente a su cuota
-	## en este gobierno primero, como _orden). No agrega eventos a la semana: usa el mismo cupo. Estado: s.r (semana de la última) y s.rf
-	## ({familia: veces en este gobierno}).
+	## salían menos de una vez por mandato: el evento al azar del cupo las sorteaba entre todas). Es una fuente más del cupo compartido, con
+	## su cuota: no agrega eventos a la semana. Si pasaron `cada_semanas` desde la última, trae un evento de una familia de su `orden` (la más
+	## atrasada frente a su cuota en este gobierno primero, como _orden); si no, nada y el cupo pasa a la fuente siguiente. Estado: s.r
+	## (semana de la última) y s.rf ({familia: veces en este gobierno}).
 	var res: Array[Dictionary] = []
 	var r: Variant = cfg().get("reserva")
 	var _m: MotorTurno = _ref.get_ref()
