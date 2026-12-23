@@ -173,12 +173,17 @@ func _espera_y_oportunidad(datos: Dictionary, g: Dictionary) -> void:
 	var espera := int(datos["leyes"]["cadena_debates"]["cadena"]["semanas_espera"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
+	# Las semanas de espera se juegan (no se pasan en blanco): con la exigencia de §R7 un gobierno que no hace nada
+	# varias semanas seguidas puede caer en crisis antes de que termine la espera, y la prueba es sobre la cadena.
 	for _s in range(espera - 1):
+		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 		if m.estado.etapa != "gobierno":
 			break
 		_check(not bool(m.mod.cadena.verificar()["ok"]) or m.mod.cadena.motivo() != "propia", "durante la espera no se puede pedir otra")
+	Bots.jugar_turno(m, "codicioso", rng)
 	m.terminar_turno()
+	_check(m.estado.etapa == "gobierno", "el gobierno sigue en pie tras la espera (etapa %s)" % m.estado.etapa)
 	_check(m.mod.cadena.motivo() != "propia" or bool(m.mod.cadena.verificar()["ok"]), "tras la espera se puede de nuevo")
 	# Oportunidad tras una crisis: gratis, sin espera, con su tema; vence.
 	m.mod.cadena.emitir("economia", "tecnico", "breve")
