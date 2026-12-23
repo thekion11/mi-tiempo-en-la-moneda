@@ -180,6 +180,8 @@ func _decidir(idx: int, auto: bool) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var s := _st()
 	var act: Dictionary = s["act"]
+	if act.is_empty():
+		return {"ok": false, "razon": "sin_crisis"}  # §R7: el cierre de un periodo pudo vaciar la sala
 	var t := String(act["tipo"])
 	var c := tipo(t)
 	var etapa := int(act["etapa"])
@@ -272,9 +274,9 @@ func amanecer() -> void:
 	var s: Variant = _m.estado.extra.get(MODULO)
 	if s != null and int(s["c"]) == _m.estado.ciclo:
 		if not (s["act"] as Dictionary).is_empty() and int(s["act"]["sem"]) < sem:
-			while not (s["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto
-				var t := String(s["act"]["tipo"])
-				_decidir(int(tipo(t)["etapas"][int(s["act"]["etapa"])]["defecto"]), true)
+			while not (_st()["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto (§R7: se relee, el cierre puede abrir otro periodo)
+				var t := String(_st()["act"]["tipo"])
+				_decidir(int(tipo(t)["etapas"][int(_st()["act"]["etapa"])]["defecto"]), true)
 		var eco: Array = s["eco"]
 		if not eco.is_empty():
 			for i in range(eco.size() - 1, -1, -1):
