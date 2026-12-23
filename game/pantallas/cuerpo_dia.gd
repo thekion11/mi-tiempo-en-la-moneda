@@ -10,6 +10,7 @@ const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico l
 const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
 const ESCALA_MANO_BAJA := 0.82  # escala de las cartas en pantalla baja
 const ESCALA_MANO_GRANDE := 1.25  # R2-interfaz: cartas en la columna derecha del escritorio horizontal
+const ALTO_MANO_HOLGADA := 760.0  # alto lógico mínimo para las cartas grandes (en 1280×720 el botón principal quedaría bajo la barra)
 const ALTO_MANO_GRANDE := 262.0  # alto de la mano con cartas al 125 % (214 × 1,25 ≈ 262 sin pisar la fila «Tu mano»)
 
 
@@ -104,7 +105,7 @@ static func construir(d: PantallaDia) -> Control:
 	mm.visible = not corto  # teléfono bajo: sin la fila «Tu mano» (los movimientos siguen en la pastilla) y el mapa supera el tercio (§5)
 	col.add_child(mm)
 	d._mano = ManoUI.new()
-	var grande := horizontal and not corto  # R2-interfaz: en la columna derecha del escritorio las cartas se ven un 25 % más grandes
+	var grande := horizontal and d.get_viewport_rect().size.y >= ALTO_MANO_HOLGADA  # R2-interfaz: con alto de sobra (escritorio), cartas un 25 % más grandes
 	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else (ALTO_MANO_GRANDE if grande else 214))
 	d._mano.escala = ESCALA_MANO_BAJA if corto else (ESCALA_MANO_GRANDE if grande else 1.0)  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
 	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else (ALTO_MANO_GRANDE - ManoUI.ALTO - 6.0 if grande else 46.0)  # en pantalla baja, la base de las cartas queda al pie de la mano

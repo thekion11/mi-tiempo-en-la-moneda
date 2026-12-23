@@ -97,7 +97,11 @@ static func lateral(ev: Dictionary, arte: String) -> Control:
 		var centro := CenterContainer.new()
 		centro.set_anchors_preset(Control.PRESET_FULL_RECT)
 		centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		centro.add_child(Icono.crear(String(CATEGORIAS[de(ev)][0]), Color(Tema.CREMA, 0.85), 160.0))
+		var tinte := Color(Tema.CREMA, 0.85)
+		var ic := Icono.crear(String(CATEGORIAS[de(ev)][0]), tinte, 24.0)  # tamaño de la guía (Icono.TAMANOS), ampliado como ilustración
+		ic.pivot_offset = Vector2(12.0, 12.0)
+		ic.scale = Vector2.ONE * 6.0
+		centro.add_child(ic)
 		lado.add_child(centro)
 	var funde := TextureRect.new()  # borde derecho que se funde con el fondo de la hoja
 	var g := Gradient.new()

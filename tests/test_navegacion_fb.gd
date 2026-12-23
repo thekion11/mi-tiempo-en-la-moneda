@@ -153,7 +153,7 @@ func _migas_gestion(dia: PantallaDia) -> void:
 	dia._abrir_panel("gabinete")
 	await _cuadros(3)
 	var m := _migas(dia._zona_panel)
-	_check(m != null and m.text == "Gestión", "#17 Gestión en Gabinete (%s)" % (m.text if m != null else "sin migas"))
+	_check(m != null and m.text == "Gestión › Gabinete", "#17 Gestión en Gabinete (%s)" % (m.text if m != null else "sin migas"))
 	var b := dia._zona_panel.find_children("*", "Button", true, false).filter(func(x: Node) -> bool: return (x as Button).text == "Coalición" and (x as Control).is_visible_in_tree())
 	if not b.is_empty():
 		(b[0] as Button).pressed.emit()
