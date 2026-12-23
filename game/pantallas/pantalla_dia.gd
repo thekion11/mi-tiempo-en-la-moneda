@@ -54,7 +54,7 @@ func _ready() -> void:
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
 	Barras.conectar_ayudas(_r, _avisar); PanelPorQue.conectar(_r, func() -> Control: return _capa, func() -> MotorTurno: return motor)  # rayo: movimientos; chips: «¿Por qué pasó esto?»
 	_raiz = raiz
-	_nav = Barras.nav(_abrir_panel, false, "", Callable(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete"))
+	_nav = Barras.nav(_abrir_panel, false, "", Callable(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gestión"))
 	raiz.add_child(_nav)
 	_capa = Control.new()
 	_capa.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -63,6 +63,9 @@ func _ready() -> void:
 	_toast = Toast.new()
 	_toast.ancla = _mano.get_parent()  # R1: cinta de una línea sobre la mano, fuera del mapa (detalle en el registro de la semana)
 	_capa.add_child(_toast)
+	if not Disposicion.activa():  # R2-interfaz: la asistente aparece sobre la mano (no sobre la lista de regiones) y nunca tapa el botón principal
+		_capa.set_meta("ancla_aviso", _mano)
+	_capa.set_meta("zona_principal", _btn_jugar)
 	if not reabrir:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
@@ -169,9 +172,9 @@ func _avanzar() -> void:
 		_avisar(tr("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual.") % minimo if urnas else pend if pend != "" else tr("Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana.") % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
 		return
 	_confirmar_fin = false
-	_terminar_turno()
+	_terminar_turno(); PrimeraVez.si(_capa, "mec_ahorro", not urnas and int(ah["se_guardan"]) > 0)
 	if not urnas and int(ah["se_guardan"]) > 0 and not Movimiento.activo():  # con animaciones lo dice el telón
-		_avisar(tr("Se guardan %d %s para la próxima semana.") % [int(ah["se_guardan"]), "movimiento" if int(ah["se_guardan"]) == 1 else "movimientos"])
+		_avisar(tr("Se guardan %s para la próxima semana.") % Tema.cuantos(int(ah["se_guardan"]), "movimiento", "movimientos"))
 
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -186,7 +189,7 @@ func _on_carta(i: int) -> void:
 	_mano_tocada = true
 	_sel = i
 	_pintar_mano()
-	_actualizar_botones()
+	_actualizar_botones(); PrimeraVez.panel(_capa, "mec_carta")  # R2-interfaz: la primera carta elegida explica cómo se juega
 
 
 func _on_region(id: String) -> void:
@@ -242,7 +245,7 @@ func _leer_reposicion(desde: int) -> void:
 func _delegar() -> void:
 	if motor.estado.mano.is_empty():
 		return
-	var n_reg := motor.estado.registro_acciones.size()
+	var n_reg := motor.estado.registro_acciones.size(); PrimeraVez.panel(_capa, "mec_delegar")
 	_capa.add_child(PanelDelegar.crear(motor, _sel, _region, func(r: Dictionary) -> void:
 		if not bool(r["ok"]):
 			_avisar(Razones.texto(r))
@@ -291,7 +294,7 @@ func _terminar_turno() -> void:
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	var telon := func() -> void: TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", func() -> void: Noticiero.mostrar(_capa, _cola_eventos, _siguiente_evento), est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
-			tr("Guardaste %d %s: esta semana tienes %d.") % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
+			tr("Guardaste %s: esta semana tienes %d.") % [Tema.cuantos(guardados, "movimiento", "movimientos"), est.pa_actual] if guardados > 0 else "", guardados)
 	var ri := IntermediasUI.recien_resuelta(motor, t0)  # elecciones de mitad de mandato: primero la noche electoral, después el resumen de la semana
 	if ri.is_empty(): telon.call()
 	else: _capa.add_child(PantallaIntermedias.crear(motor, datos["regiones"], ri, telon, geo))
@@ -345,7 +348,7 @@ func retomar_decisiones() -> void:
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	var nuevo := Barras.nav(_abrir_panel, nacion, TextoAvance.texto(motor), func() -> void:
 		_abrir_panel("mapa")
-		_terminar_turno(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete"), activo)
+		_terminar_turno(), tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gestión"), activo)
 	var i := _nav.get_index()
 	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
@@ -410,7 +413,7 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
-	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez
+	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual); GlosarioContextual.marcar.call_deferred(m)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez; R2: siglas tocables
 
 
 func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: Dictionary = {}) -> void:

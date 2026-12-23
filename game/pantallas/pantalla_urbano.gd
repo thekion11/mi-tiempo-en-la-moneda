@@ -42,14 +42,16 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	var atras := Tema.boton("Salir", Color.WHITE, Tema.TINTA, 13, 44)
 	for e in ["normal", "hover", "pressed"]:
 		atras.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
-	atras.custom_minimum_size = Vector2(54, 44)
+	atras.custom_minimum_size.y = 44
+	Ajustes.fijar_ancho(atras, 54.0)
 	atras.pressed.connect(func() -> void:
 		capa.queue_free()
 		al_volver.call())
 	var vista := Tema.boton("Esquema", Color.WHITE, Tema.TINTA, 12, 44)
 	for e in ["normal", "hover", "pressed"]:
 		vista.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
-	vista.custom_minimum_size = Vector2(88, 44)
+	vista.custom_minimum_size.y = 44
+	Ajustes.fijar_ancho(vista, 88.0)
 	cab.add_child(vista)
 	cab.add_child(atras)
 	col.add_child(cab)

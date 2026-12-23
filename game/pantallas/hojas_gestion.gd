@@ -116,6 +116,7 @@ static func _armar(cuerpo: Control, cual: String, capa: Control, motor: MotorTur
 			c = _partido(capa, motor, avisar, cambio)
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cuerpo.add_child(c)
+	GlosarioContextual.marcar.call_deferred(c)  # R2-interfaz: siglas y términos tocables (FEES, DIPRES, balance estructural…)
 
 
 static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: Callable) -> Control:
@@ -157,8 +158,10 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		c.add_child(n)
 		return c
 	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
-	if bool(fees.get("activo", false)):
-		var nf := FilasUI.nota(Idioma.t("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
+	c.add_child(GraficoHacienda.crear(motor))  # R2-interfaz: caja, deuda y balance de las últimas 26 semanas
+	if bool(fees.get("activo", false)):  # R2-interfaz: sin sigla a secas y con «¿Qué es esto?» plegable
+		var nf := Plegable.crear(Idioma.t("Fondo de reserva (%s): %s puntos guardados.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1)], Idioma.t("¿Qué es esto?"),
+				Idioma.t("Es el ahorro del Fisco para los años malos. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % int(fees["rescate_bajo"]))
 		nf.name = "NotaFEES"
 		c.add_child(nf)
 	c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo

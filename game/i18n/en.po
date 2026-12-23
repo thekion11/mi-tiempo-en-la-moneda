@@ -12814,3 +12814,10 @@ msgstr "Works completed (%d)"
 
 msgid "De dónde sale tu puntaje"
 msgstr "Where your score comes from"
+
+# R2-interfaz (23-dic-2026)
+msgid "Se guardan %s para la próxima semana."
+msgstr "Saved for next week: %s."
+
+msgid "Guardaste %s: esta semana tienes %d."
+msgstr "You saved %s: this week you have %d."

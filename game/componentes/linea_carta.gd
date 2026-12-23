@@ -19,7 +19,7 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var c: Dictionary = est.mano[sel]
 	var tit := titulo(c)
 	var costo := motor.costo_carta(c, "")
-	var cabeza := Idioma.t("[b]%s[/b] · cuesta %s · %s\n") % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]
+	var cabeza := Idioma.t("[b]%s[/b]\ncuesta %s · %s\n") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]  # R2-interfaz: el título entero en su propia línea (antes se cortaba a 22 letras)
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
 		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"]) \
 				and int(motor.catalogo_leyes["delegacion"].get("costo_mov", 0)) == 0  # R1-equilibrio: si delegar cuesta movimientos, sin movimientos tampoco se puede

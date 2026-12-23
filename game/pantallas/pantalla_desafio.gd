@@ -77,7 +77,7 @@ func _condiciones(cond: Dictionary) -> Control:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 8)
 		var k := Tema.etiqueta(String(f[0]), 12, Tema.TEXTO_SUAVE)
-		k.custom_minimum_size.x = 88.0
+		Ajustes.fijar_ancho(k, 88.0)
 		k.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		h.add_child(k)
 		var val := Tema.etiqueta(String(f[1]), 13, Tema.TEXTO, false, 600)

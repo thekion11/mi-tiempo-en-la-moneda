@@ -54,34 +54,16 @@ static func panel_impuestos(motor: MotorTurno, avisar: Callable, al_cambiar: Cal
 	if cfg.is_empty() or motor.estado.etapa != "gobierno":
 		return caja
 	var n := aj.nivel_impuestos()
-	var nombres := {"fiscal": Idioma.t("Fiscal"), "aprobacion": Idioma.t("Aprobación"), "capital": Idioma.t("Capital")}
 	caja.add_child(Tema.etiqueta("Impuestos", 15, Tema.TEXTO, true))
 	var espera := aj.semanas_para_tributaria()
 	var nivel := Idioma.t("de partida") if n == 0 else ("%+d" % n)
-	var lineas: Array[String] = [Idioma.t("Nivel %s (de −%d a +%d). Cada cambio: %s y %s de capital.") % [nivel, int(cfg["nivel_max"]), int(cfg["nivel_max"]),
+	var lineas: Array[String] = [Idioma.t("Nivel actual: %s. Cada cambio cuesta %s y %s de capital.") % [nivel,
 			Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))]]
 	if espera > 0:
 		lineas.append(Idioma.t("Próximo cambio en %s.") % Tema.cuantos(espera, "semana", "semanas"))
-	for par in [[Idioma.t("Bajar"), "bajar"], [Idioma.t("Subir"), "subir"]]:
-		var txt: Array[String] = []
-		for ef in cfg[par[1]]:
-			txt.append("%s %s" % [nombres.get(String(ef["ind"]), String(ef["ind"])), Tema.signo(float(ef["delta"]))])
-		lineas.append("%s: %s." % [par[0], ", ".join(txt)])
 	var info := Tema.etiqueta("\n".join(lineas), 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size.x = 0.0
 	caja.add_child(info)
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
-	for par in [[-1, Idioma.t("Bajar impuestos")], [1, Idioma.t("Subir impuestos")]]:
-		var b := Tema.boton(par[1], Tema.PANEL.lightened(0.1), Tema.TEXTO, 12, 48)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0.0
-		b.disabled = not bool(aj.verificar_impuestos(int(par[0]))["ok"])
-		b.pressed.connect(func() -> void:
-			var r := aj.mover_impuestos(int(par[0]))
-			avisar.call((Idioma.t("Impuestos: nivel %+d.") % int(r["nivel"])) if bool(r["ok"]) else Razones.texto(r))
-			al_cambiar.call())
-		fila.add_child(b)
-	caja.add_child(fila)
+	caja.add_child(ImpuestosDeslizador.crear(motor, avisar, al_cambiar))  # R2-interfaz: deslizador con el efecto antes de confirmar
 	return caja

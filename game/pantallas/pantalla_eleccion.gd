@@ -84,10 +84,11 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var valor := float(res["voto_final"])
 	var ver := veredicto(res)
 	var raiz := FilasUI.capa_opaca()
+	var dos_col := Disposicion.activa()  # R2-interfaz: en horizontal, el veredicto y la cifra a la izquierda; regiones y mapa a la derecha
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 900.0)))
-	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 900.0)))
+	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 1180.0 if dos_col else 900.0)))
+	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 1180.0 if dos_col else 900.0)))
 	m.add_theme_constant_override("margin_top", roundi(maxf(36.0, Tema.margen_superior())))  # muesca o cámara
 	m.add_theme_constant_override("margin_bottom", 113)  # deja libre el botón principal del pie
 	raiz.add_child(m)
@@ -119,7 +120,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 			tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto duro (tu base, el piso ideológico): %s · voto blando: %s") % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
 		tarjeta.add_child(Tema.etiqueta(texto_poblacion(res, ruido), 11, Tema.TEXTO_SUAVE))
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
-	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
+	(v if dos_col else cuerpo).add_child(FilasUI.tarjeta(tarjeta))
 	if res["balotaje"]:
 		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
@@ -146,7 +147,19 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		cuerpo.add_child(fila)
 		_animar_recuento(raiz, mapa, conteo, por_region, ver)
 	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas"))
-	v.add_child(FilasUI.scroll(cuerpo))
+	if dos_col:
+		var columnas := HBoxContainer.new()
+		columnas.add_theme_constant_override("separation", 28)
+		m.remove_child(v)
+		m.add_child(columnas)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		columnas.add_child(v)
+		var der := FilasUI.scroll(cuerpo)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		der.size_flags_stretch_ratio = 1.3
+		columnas.add_child(der)
+	else:
+		v.add_child(FilasUI.scroll(cuerpo))
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
 	if res["electo"]:

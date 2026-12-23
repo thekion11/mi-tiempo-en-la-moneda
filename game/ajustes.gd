@@ -24,6 +24,7 @@ static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
 static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Ciencia, Fondos e Instituciones (§EG, solo presentación)
 static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
+static var musica_ofrecida: bool = false  # R2-interfaz: en Android ya se ofreció encender la música (una sola vez)
 static var voces: bool = true  # voces cortas de los personajes (Voces, 14-dic-2026)
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
 static var compartir_estadisticas: bool = false  # enviar los conteos anónimos (Estadisticas): APAGADO; se enciende solo con consentimiento explícito
@@ -43,6 +44,19 @@ static func escala_boton() -> float:
 	## R1-pantallas (22-dic-2026): los botones crecen con la letra, pero a la mitad del aumento de las etiquetas (×1,5 → ×1,25):
 	## viven en filas de ancho fijo de 390 px y no se parten en líneas.
 	return 1.0 + (escala_texto() - 1.0) * 0.5
+
+
+static func fijar_ancho(c: Control, ancho: float) -> void:
+	## R2-interfaz: ancho fijo de un botón que crece con la letra grande (como la letra, a la mitad del aumento). Con letra normal
+	## es exactamente el ancho de antes; con letra grande nunca queda más angosto que su palabra más larga (Tema.ancho_palabras).
+	var e := escala_boton()
+	c.custom_minimum_size.x = ancho if e <= 1.0 else maxf(c.custom_minimum_size.x, ancho * e)
+
+
+static func ofrecer_musica(so: String = OS.get_name()) -> bool:
+	## R2-interfaz: en Android la música parte apagada (#211); la primera vez el menú pregunta si encenderla, en vez de dejarla
+	## apagada en silencio. Una sola vez: después manda Ajustes.
+	return so == "Android" and not musica and not musica_ofrecida
 
 
 static func musica_por_defecto(so: String) -> bool:
@@ -75,6 +89,7 @@ static func cargar() -> void:
 		compartir_estadisticas = bool(d.get("compartir_estadisticas", false))
 		asistente = bool(d.get("asistente", true))
 		voces = bool(d.get("voces", true))
+		musica_ofrecida = bool(d.get("musica_ofrecida", false))
 		idioma = str(d.get("idioma", ""))
 	_aplicar_idioma()
 	aplicar_ahorro()
@@ -93,7 +108,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces, "musica_ofrecida": musica_ofrecida,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
 
 

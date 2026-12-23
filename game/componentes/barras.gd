@@ -125,7 +125,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	linea.add_theme_constant_override("separation", 6)
 	linea.add_child(refs["fecha"])
 	linea.add_child(luna)
-	linea.add_child(refs["ev_cab"])
+	linea.add_child(Marquesina.envolver(refs["ev_cab"]))  # R2-interfaz: el titular que no cabe se desplaza en vez de cortarse
 	col.add_child(linea)
 	fila.add_child(col)
 	fila.add_child(CabeceraGobierno.boton_baul(refs))  # baúl de balas de plata (solo en gobierno; la pantalla del día lo muestra)
@@ -243,7 +243,7 @@ static func boton_jugar() -> Button:
 	return b
 
 
-static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = Idioma.t("Gabinete"), activo: String = "mapa") -> Control:
+static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = Idioma.t("Gestión"), activo: String = "mapa") -> Control:
 	## Barra inferior. En "Nación" la maqueta usa Cartas / Comité / [Día N] / Congreso / Gabinete.
 	## La pestaña abierta va en oro con un filo arriba (dirección visual v4).
 	var fila := HBoxContainer.new()
@@ -251,7 +251,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 	fila.add_theme_constant_override("separation", 8)  # «separa un poco los botones» (dueño, dic-2026): antes 4 (tema)
 	var items: Array = [[Idioma.t("Mapa"), "mapa", "map"], [Idioma.t("Comité"), "comite", "bars"], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	if nacion:
-		items = [[Idioma.t("Cartas"), "mapa", "card"], [Idioma.t("Comité"), "comite", "bars"], ["", "", ""], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
+		items = [[Idioma.t("Mapa"), "mapa", "map"], [Idioma.t("Comité"), "comite", "bars"], ["", "", ""], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]  # R2: siempre «Mapa», mismo orden
 	for par in items:
 		if par[1] == "":
 			fila.add_child(TextoAvance.boton(texto_dia, al_avanzar))
@@ -336,8 +336,8 @@ static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
 	var partes: Array[String] = []
 	for par in [["aprobacion", Idioma.t("Aprob.")], ["capital", Idioma.t("Capital")], ["cohesion", Idioma.t("Cohes.")], ["fiscal", Idioma.t("Fiscal")], ["rival", Idioma.t("Rival")]]:
 		var d := float(despues.get(par[0], 0.0)) - float(antes.get(par[0], 0.0))
-		if absf(d) >= 0.5:
-			partes.append("%s %s" % [par[1], Tema.signo(d)])
+		if absf(d) >= BarrasConsecuencia.MINIMO:
+			partes.append("%s %s" % [par[1], Tema.dec_signo(d)])  # R2-interfaz: la misma cifra (con un decimal) en el aviso, el número flotante y las barras
 	return " · ".join(partes)
 
 

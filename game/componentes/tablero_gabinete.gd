@@ -120,6 +120,9 @@ static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) 
 			Movimiento.latido(puesto))
 
 
+const ALTO_PUESTO := 84.0  # R2-interfaz: antes 72; el nombre del ministro cabe en dos líneas
+
+
 class Puesto extends Button:
 	## Puesto de un ministerio en el tablero: dorado si lo elegiste, azul con filo gris si lo llenó el relleno automático, vacío si no.
 	## Acepta que le suelten la carta de uno de sus candidatos.
@@ -132,7 +135,7 @@ class Puesto extends Button:
 
 	func _init(p_slot: String, titulo: String) -> void:
 		slot = p_slot
-		custom_minimum_size = Vector2(Tema.TACTIL, 72)
+		custom_minimum_size = Vector2(Tema.TACTIL, ALTO_PUESTO)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 		var v := VBoxContainer.new()
@@ -154,12 +157,15 @@ class Puesto extends Button:
 			l.clip_text = true
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			v.add_child(l)
+		_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # R2-interfaz: el nombre del ministro en dos líneas, sin cortarse a la mitad
+		_estado.max_lines_visible = 2
+		_estado.clip_text = false
 		add_child(v)
 		resized.connect(func() -> void:  # en pantallas anchas la cara crece a 48 px
 			var e := 2 if size.x >= 110.0 else 1
 			if _cara.escala != e:
 				_cara.escala = e
-				custom_minimum_size.y = 72.0 + 24.0 * (e - 1))
+				custom_minimum_size.y = ALTO_PUESTO + 24.0 * (e - 1))
 
 	func pintar(p_estado: String, activo: bool, id_ministro: String = "", alias: String = "") -> void:
 		## p_estado: "elegido" | "auto" | "vacio"; `id_ministro`: quien ocupa el puesto (su cara arriba del nombre); `alias`: su nombre corto,
@@ -177,6 +183,10 @@ class Puesto extends Button:
 		_nombre.add_theme_color_override("font_color", Tema.TINTA if p_estado == "elegido" else Tema.TEXTO)
 		_estado.add_theme_color_override("font_color", Tema.TINTA if p_estado == "elegido" else Tema.TEXTO_SUAVE)
 		_estado.text = {"elegido": alias, "auto": Idioma.t("automático"), "vacio": Idioma.t("vacío")}[p_estado]
+		if p_estado == "auto" and alias != "":
+			_estado.text = alias  # R2-interfaz: también el relleno automático muestra quién es (el borde gris dice que fue automático)
+		accessibility_name = "%s: %s" % [_nombre.text, _estado.text]
+		tooltip_text = accessibility_name
 
 	func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 		return data is Dictionary and String(data.get("slot", "")) == slot and al_soltar.is_valid()

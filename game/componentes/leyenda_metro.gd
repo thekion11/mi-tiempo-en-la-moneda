@@ -24,7 +24,8 @@ func _ready() -> void:
 	_nota.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cab.add_child(_nota)
 	_todas = Tema.boton("", Color.WHITE, Tema.TINTA, 11, 44)
-	_todas.custom_minimum_size = Vector2(112, 44)
+	_todas.custom_minimum_size.y = 44
+	Ajustes.fijar_ancho(_todas, 112.0)
 	_todas.pressed.connect(_alternar_todas)
 	cab.add_child(_todas)
 	add_child(cab)

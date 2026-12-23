@@ -31,6 +31,12 @@ const PANELES := {
 	"hoja_mundo": ["mundo", "Aquí están los países, los organismos y los acuerdos comerciales de Chile."],
 	"hoja_partido": ["vocera", "Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje."],
 	"empresas": ["empresas", "Estas son las empresas del Estado: puedes mejorarlas, dejar decisiones en cola y decidir cuánta utilidad retirar."],
+	# R2-interfaz: cada mecánica se explica la primera vez que se usa, no todo junto al principio.
+	"mec_carta": ["asistente", "Elegiste una carta: abajo ves lo que cuesta y lo que hace. Tócala otra vez o deslízala hacia el mapa para jugarla."],
+	"mec_delegar": ["jefe_gabinete", "Delegar: un ministro juega la carta por ti sin gastar tus movimientos, pero puede fallar según su lealtad."],
+	"mec_ahorro": ["asistente", "Los movimientos que no usas se guardan para la semana siguiente, hasta el tope que ves en el rayo."],
+	"mec_decision": ["jefe_gabinete", "Una decisión: lee el caso y elige una opción. Debajo de cada una ves lo que cambia en tus indicadores."],
+	"mec_baul": ["jefe_gabinete", "Las balas de plata son jugadas fuertes y escasas: pocas por mandato, cuestan capital y pueden salir mal."],
 }
 const BIENVENIDA_SALUDO := "¡Hola! Soy %s, tu asistente de agenda. Te voy a acompañar desde la campaña hasta La Moneda."
 const BIENVENIDA_META := "Tu meta: gana la elección y gobierna cuatro años cumpliendo tus promesas sin perder el apoyo de la gente."
@@ -103,6 +109,12 @@ static func panel(desde: Node, clave: String, nombre_real: String = "") -> void:
 	if desde == null or not panel_pendiente(clave) or not AvisoPersonaje.permitido() or not Ajustes.asistente:
 		return
 	_panel_ahora.call_deferred(desde, clave, nombre_real)
+
+
+static func si(desde: Node, clave: String, condicion: bool) -> void:
+	## R2-interfaz: ayuda de primera vez de una mecánica, solo cuando de verdad se usó (p. ej. se guardaron movimientos).
+	if condicion:
+		panel(desde, clave)
 
 
 static func _panel_ahora(desde: Variant, clave: String, nombre_real: String) -> void:
