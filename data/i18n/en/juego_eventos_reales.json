@@ -4,152 +4,261 @@
  "clave": "id",
  "textos": {
   "evt_real_20250929_037": {
-   "titulo": "Law No. 21.770 is published",
-   "descripcion": "Law No. 21.770 is published: Establishes a Framework Law on Sectoral Authorizations and introduces amendments to…"
+   "titulo": "Law 21.770: framework for sector permits",
+   "descripcion": "The Official Gazette publishes Law No. 21.770, a framework law that streamlines the sector permits that investment projects need. Mid-campaign, you are asked what you would do with it if you win.",
+   "opciones.0.texto": "Promise to apply it fully to unlock investment",
+   "opciones.1.texto": "Shorter deadlines without lowering environmental standards",
+   "opciones.2.texto": "Wait for the regulations before taking a stance"
   },
   "evt_real_20251001_038": {
-   "titulo": "Law No. 21.771 is published",
-   "descripcion": "Law No. 21.771 is published: Adds the Supraterritorial Prosecutor's Office to Law No. 19.640, the constitutional organic law of the…"
+   "titulo": "Law 21.771: a cross-regional prosecutor's office",
+   "descripcion": "Law No. 21.771 is published, adding a Supraterritorial Prosecutor's Office to the Public Prosecutor's Office. Security dominates the campaign and your team has to say what it expects from it.",
+   "opciones.0.texto": "Ask that its first target be organized crime",
+   "opciones.1.texto": "Demand that regional prosecutors be reinforced first",
+   "opciones.2.texto": "Welcome the law without promising more prosecutors"
   },
   "evt_real_20251007_039": {
-   "titulo": "Law No. 21.773 is published",
-   "descripcion": "Law No. 21.773 is published: Amends the Constitution regarding the voting rights of foreign nationals…"
-  },
-  "evt_real_20251007_040": {
-   "titulo": "Constitutional reform law No. 21.773 is published…",
-   "descripcion": "Constitutional reform law No. 21.773 is published (it appears in the notes to the official text of the Constitution)."
+   "titulo": "Reform 21.773: voting rights of foreign residents",
+   "descripcion": "Law No. 21.773 is published, a constitutional reform on the voting rights of foreign nationals. The issue splits voters and your campaign has to decide how much to talk about it.",
+   "opciones.0.texto": "Defend the reform as a clear rule for everyone",
+   "opciones.1.texto": "Promise to review how it is applied to the electoral roll",
+   "opciones.2.texto": "Sidestep the issue and get back to the economy"
   },
   "evt_real_20251017_041": {
-   "titulo": "Law No. 21.769 is published",
-   "descripcion": "Law No. 21.769 is published: Creates the Government Internal Audit Service (bulletin 16316-05)."
+   "titulo": "Law 21.769: Government Internal Audit",
+   "descripcion": "Law No. 21.769 is published, creating the Government Internal Audit Service. Integrity sells on the campaign trail, but promising oversight also ties the hands of a future government.",
+   "opciones.0.texto": "Promise public audits of every ministry",
+   "opciones.1.texto": "Promise the service will start fully funded",
+   "opciones.2.texto": "Welcome it without further commitments"
   },
   "evt_real_20251030_042": {
-   "titulo": "Law No. 21.776 is published",
-   "descripcion": "Law No. 21.776 is published: Recognizes the work of household waste collectors and establishes…"
+   "titulo": "Law 21.776: waste collectors",
+   "descripcion": "Law No. 21.776 is published, recognizing household waste collectors and setting health and safety protections for their work. Their union invites you to an event at a town hall.",
+   "opciones.0.texto": "Attend and commit to overseeing local councils",
+   "opciones.1.texto": "Send a recorded message and stay on the tour",
+   "opciones.2.texto": "Propose a fund to renew garbage trucks"
   },
   "evt_real_20260313_062": {
-   "titulo": "Law No. 21.808 is published",
-   "descripcion": "Law No. 21.808 is published: Creates a new unified employment subsidy system (bulletin 17641-13)."
+   "titulo": "Law 21.808: a unified employment subsidy",
+   "descripcion": "Days after you take office, Law No. 21.808 is published, creating a new unified employment subsidy. Your government must issue the regulations and decide who gets it first.",
+   "opciones.0.texto": "Prioritize young people and women seeking their first job",
+   "opciones.1.texto": "Open it to every small business with an online form",
+   "opciones.2.texto": "Start with a pilot in three regions",
+   "opciones.2.diferido.texto": "The employment subsidy pilot worked and is rolled out nationwide."
   },
   "evt_real_20260326_064": {
-   "titulo": "Law No. 21.811 is published",
-   "descripcion": "Law No. 21.811 is published: Adopts temporary measures to contain the price of household kerosene in the context…"
+   "titulo": "Law 21.811: the price of kerosene",
+   "descripcion": "Law No. 21.811 is published, with temporary measures to contain the price of household kerosene during the international energy emergency. Winter is coming and you must decide how to apply it.",
+   "opciones.0.texto": "Apply the relief now and announce it on national TV",
+   "opciones.1.texto": "Target it at the coldest regions",
+   "opciones.2.texto": "Apply only what the law requires to protect the budget"
   },
   "evt_real_20260401_065": {
-   "titulo": "Law No. 21.809 is published",
-   "descripcion": "Law No. 21.809 is published: Sets rules on coexistence, good treatment and well-being of school staff, with…"
+   "titulo": "Law 21.809: school climate and respect",
+   "descripcion": "Law No. 21.809 is published, setting rules on school climate, respect and staff wellbeing to prevent bullying, discrimination and violence in schools. Schools ask for help to put it into practice.",
+   "opciones.0.texto": "Send psychosocial teams to the schools with most cases",
+   "opciones.1.texto": "Publish protocols and train teachers online",
+   "opciones.2.texto": "Bring teachers and parents to the table"
   },
   "evt_real_20260401_066": {
-   "titulo": "Law No. 21.812 is published",
-   "descripcion": "Law No. 21.812 is published: Amends several laws to strengthen the Public Prosecutor's Office…"
+   "titulo": "Law 21.812: strengthening the prosecution service",
+   "descripcion": "Law No. 21.812 is published, strengthening the Public Prosecutor's Office. Prosecutors are independent, but your government decides how much funding goes with the law and what it highlights.",
+   "opciones.0.texto": "Fund the new prosecutor posts right away",
+   "opciones.1.texto": "Phase in the funding over three budgets",
+   "opciones.1.diferido.texto": "The phased funding for prosecutors is now showing in the case files.",
+   "opciones.2.texto": "Respect its independence and make no announcements"
   },
   "evt_real_20260416_067": {
-   "titulo": "Law No. 21.810 is published",
-   "descripcion": "Law No. 21.810 is published: Amends the Constitution to include Gendarmería de Chile, the prison service, within the Forces…"
+   "titulo": "Reform 21.810: the prison service becomes a police force",
+   "descripcion": "Law No. 21.810 is published, a constitutional reform that makes the Chilean prison service (Gendarmería) part of the law-and-order forces. Its staff hope the change will show in their careers.",
+   "opciones.0.texto": "Announce a career law for the prison service",
+   "opciones.1.texto": "Prioritize security in the most critical prisons",
+   "opciones.2.texto": "Implement it in stages, with no new spending"
   },
   "evt_real_20260525_070": {
-   "titulo": "Law No. 21.819 is published",
-   "descripcion": "Law No. 21.819 is published: Amends Law No. 21.040 and other laws, strengthening school management and…"
+   "titulo": "Law 21.819: running public education",
+   "descripcion": "Law No. 21.819 is published, amending the New Public Education Act to strengthen school management and the setup of local education services. Several school transfers are still under way.",
+   "opciones.0.texto": "Pause transfers until the struggling services are fixed",
+   "opciones.1.texto": "Stick to the schedule and reinforce the teams",
+   "opciones.2.texto": "Give school principals more say"
   },
   "evt_real_20260528_071": {
-   "titulo": "Law No. 21.825 is published",
-   "descripcion": "Law No. 21.825 is published: Amends Law No. 21.659 on private security to extend the deadline for submitting…"
+   "titulo": "Law 21.825: private security deadlines",
+   "descripcion": "Law No. 21.825 is published, extending the deadline to file and review the security studies required by the private security law and renewing existing permits. Companies and councils await guidance.",
+   "opciones.0.texto": "Use the extra time for tougher inspections",
+   "opciones.1.texto": "Simplify the paperwork for small shops and businesses",
+   "opciones.2.texto": "Review banks and cash-in-transit firms first"
   },
   "evt_real_20260602_072": {
-   "titulo": "Law No. 21.816 is published",
-   "descripcion": "Law No. 21.816 is published: Establishes measures and new mechanisms to tackle fare evasion on…"
+   "titulo": "Law 21.816: fare evasion on public transport",
+   "descripcion": "Law No. 21.816 is published, with measures and new tools to tackle fare evasion on public transport. You have to decide where to start.",
+   "opciones.0.texto": "More inspectors on buses and at stations",
+   "opciones.1.texto": "New turnstiles and doors before any fines",
+   "opciones.1.diferido.texto": "The new doors cut fare evasion without fights on the buses.",
+   "opciones.2.texto": "A pay-your-fare campaign and a student discount"
   },
   "evt_real_20260605_073": {
-   "titulo": "Law No. 21.823 is published",
-   "descripcion": "Law No. 21.823 is published: Establishes, for Gendarmería de Chile staff, the obligation to carry out…"
+   "titulo": "Law 21.823: integrity in the prison service",
+   "descripcion": "Law No. 21.823 is published, requiring prison service staff to file declarations of interests and assets under the integrity law. The staff association asks for more time.",
+   "opciones.0.texto": "Require them by the legal deadline, no exceptions",
+   "opciones.1.texto": "Allow a grace period with training",
+   "opciones.2.texto": "Start with senior officers and cross-check with the Comptroller"
   },
   "evt_real_20260617_074": {
-   "titulo": "Law No. 21.815 is published",
-   "descripcion": "Law No. 21.815 is published: Recognizes and strengthens street markets (ferias libres) as a pillar of food supply and development…"
+   "titulo": "Law 21.815: street markets",
+   "descripcion": "Law No. 21.815 is published, recognizing open-air street markets as a pillar of food supply and local development and giving them a legal framework. Stallholders ask for help to formalize.",
+   "opciones.0.texto": "A fund for awnings, toilets and card payments",
+   "opciones.1.texto": "Leave implementation to each council",
+   "opciones.2.texto": "Sign an agreement with their federation at a market"
   },
   "evt_real_20260617_075": {
-   "titulo": "Law No. 21.818 is published",
-   "descripcion": "Law No. 21.818 is published: Replaces Article 5 bis of Decree Law No. 3.500 of 1980 (bulletin 17724-34)."
+   "titulo": "Law 21.818: a change to Decree-Law 3.500",
+   "descripcion": "Law No. 21.818 is published, replacing article 5 bis of Decree-Law No. 3.500, the founding rule of the pension system. It is a technical change, but anything touching pensions makes the news.",
+   "opciones.0.texto": "Explain it at a Labor Ministry press briefing",
+   "opciones.1.texto": "Let the regulator explain it",
+   "opciones.2.texto": "Use it to open pension talks"
   },
   "evt_real_20260622_076": {
-   "titulo": "Law No. 21.830 is published",
-   "descripcion": "Law No. 21.830 is published: Adjusts the monthly minimum wage, as well as the family allowance and…"
+   "titulo": "Law 21.830: minimum wage increase",
+   "descripcion": "Law No. 21.830 is published, raising the monthly minimum wage, the family and maternity allowance and the family subsidy. Small businesses ask for help to absorb the increase.",
+   "opciones.0.texto": "Offset it for small businesses with a temporary subsidy",
+   "opciones.1.texto": "Celebrate it as a government achievement",
+   "opciones.2.texto": "Tie the next increase to productivity"
   },
   "evt_real_20260710_077": {
-   "titulo": "Law No. 21.831 is published",
-   "descripcion": "Law No. 21.831 is published: Authorizes greater central government borrowing during 2026 (bulletin 18296-05)."
+   "titulo": "Law 21.831: more borrowing for 2026",
+   "descripcion": "Law No. 21.831 is published, authorizing more central government borrowing in 2026. The Treasury must decide what the extra room is for and how to explain it.",
+   "opciones.0.texto": "Use it only to cover the deficit and signal discipline",
+   "opciones.1.texto": "Put it into public investment in the regions",
+   "opciones.1.diferido.texto": "Interest on the new debt weighs on the budget.",
+   "opciones.2.texto": "Borrow less than authorized"
   },
   "evt_real_20260731_078": {
-   "titulo": "Law No. 21.833 is published",
-   "descripcion": "Law No. 21.833 is published: Electricity rate protection law (bulletin 18384-08)."
+   "titulo": "Law 21.833: electricity bill protection",
+   "descripcion": "Law No. 21.833 is published, protecting households from electricity rate hikes. Power bills worry families and you must decide who gets relief first.",
+   "opciones.0.texto": "Target the relief at the most vulnerable households",
+   "opciones.1.texto": "Apply it broadly and announce it on national TV",
+   "opciones.2.texto": "Negotiate a contribution from the power distributors"
   },
   "evt_real_20260812_079": {
-   "titulo": "Law No. 21.827 is published",
-   "descripcion": "Law No. 21.827 is published: Establishes safety, order and respect measures for the school community (bulletin…"
+   "titulo": "Law 21.827: order and respect in schools",
+   "descripcion": "Law No. 21.827 is published, setting security, order and respect measures for the school community. Principals, teachers and students read it in very different ways.",
+   "opciones.0.texto": "Enforce the sanctions firmly from day one",
+   "opciones.1.texto": "Combine sanctions with conflict-resolution programs",
+   "opciones.2.texto": "Let each school adapt its own rules"
   },
   "evt_real_20260814_080": {
-   "titulo": "Law No. 21.835 is published",
-   "descripcion": "Law No. 21.835 is published: Amends Law No. 21.805, which recognizes the right to care and creates the National System…"
+   "titulo": "Law 21.835: the national care system",
+   "descripcion": "Law No. 21.835 is published, amending the law that recognizes the right to care and creates the National Support and Care System. Caregiver groups want it to reach their homes.",
+   "opciones.0.texto": "Prioritize those caring for people with severe dependency",
+   "opciones.1.texto": "Offer the caregiver card at every town hall",
+   "opciones.2.texto": "Wait for the cost report before expanding"
   },
   "evt_real_20260817_081": {
-   "titulo": "Law No. 21.836 is published",
-   "descripcion": "Law No. 21.836 is published: Extends the term and coverage of Law No. 21.748 and amends the rules it indicates…"
+   "titulo": "Law 21.836: Law 21.748 is expanded",
+   "descripcion": "Law No. 21.836 is published, extending Law No. 21.748 and widening its coverage. More people qualify and the government decides how to fund and communicate the expansion.",
+   "opciones.0.texto": "Fund it by shifting money from other programs",
+   "opciones.1.texto": "Fund it with new spending and celebrate it",
+   "opciones.2.texto": "Inform new beneficiaries door to door"
   },
   "evt_real_20260820_082": {
-   "titulo": "Law No. 21.834 is published",
-   "descripcion": "Law No. 21.834 is published: Broadens the penalty set out in Article 304 bis of the Penal Code, to strengthen…"
+   "titulo": "Law 21.834: prison perimeter security",
+   "descripcion": "Law No. 21.834 is published, widening the penalties in article 304 bis of the Criminal Code to strengthen prison perimeter security. The prison service asks for the means to enforce it.",
+   "opciones.0.texto": "Buy signal jammers and cameras for prisons",
+   "opciones.1.texto": "Coordinate police and prosecutors around the walls",
+   "opciones.2.texto": "Announce the law and leave the rest to the regular budget"
   },
   "evt_real_20260904_083": {
-   "titulo": "Law No. 21.840 is published",
-   "descripcion": "Law No. 21.840 is published: Grants an extraordinary child support bonus (bulletin 18401-31)."
+   "titulo": "Law 21.840: child support bonus",
+   "descripcion": "Law No. 21.840 is published, granting an extraordinary child support bonus. It can be paid quickly or with more checks.",
+   "opciones.0.texto": "Pay it at once to everyone on the list",
+   "opciones.1.texto": "Check the data before paying",
+   "opciones.2.texto": "Pay it out at an event in a working-class neighborhood"
   },
   "evt_real_20260914_084": {
-   "titulo": "Law No. 21.839 is published",
-   "descripcion": "Law No. 21.839 is published: Creates a new Labor Court in Santiago and strengthens the courts…"
+   "titulo": "Law 21.839: a new labor court in Santiago",
+   "descripcion": "Law No. 21.839 is published, creating a new labor court in Santiago and strengthening other labor courts. The pace of setup is still to be decided.",
+   "opciones.0.texto": "Set it up this year with extra funding",
+   "opciones.1.texto": "Set it up with next year's budget",
+   "opciones.2.texto": "Ask that regional courts come first"
   },
   "evt_real_20260917_085": {
-   "titulo": "Law No. 21.838 is published",
-   "descripcion": "Law No. 21.838 is published: Sets rules on technology and knowledge transfer (bulletin 16686-19)."
+   "titulo": "Law 21.838: technology transfer",
+   "descripcion": "Law No. 21.838 is published, setting rules on technology and knowledge transfer. Universities and companies are waiting for rules to bring research to market.",
+   "opciones.0.texto": "A seed fund for university spin-offs",
+   "opciones.0.diferido.texto": "The first university spin-offs are already selling and hiring.",
+   "opciones.1.texto": "Quick, simple regulations with no new fund",
+   "opciones.2.texto": "Put regional universities first"
   },
   "evt_real_20260923_086": {
-   "titulo": "Law No. 21.842 is published",
-   "descripcion": "Law No. 21.842 is published: Amends Law No. 21.442, which approves the New Condominium Property Law, in order to…"
+   "titulo": "Law 21.842: security in apartment blocks",
+   "descripcion": "Law No. 21.842 is published, guaranteeing owners the right to install security measures in their own units. Building managers ask for clear criteria.",
+   "opciones.0.texto": "Publish a guide to what is allowed",
+   "opciones.1.texto": "A subsidy for gates and cameras in social housing blocks",
+   "opciones.2.texto": "Leave disputes to the local courts"
   },
   "evt_real_20261009_087": {
-   "titulo": "Law No. 21.841 is published",
-   "descripcion": "Law No. 21.841 is published: Extends the deadline set in the second transitory article of Law No. 21.435, which…"
+   "titulo": "Law 21.841: deadline for water rights",
+   "descripcion": "Law No. 21.841 is published, extending to 2030 the deadline set by the Water Code reform to regularize and register water use rights. Farmers and communities are watching how it is applied.",
+   "opciones.0.texto": "Teams to help small farmers register",
+   "opciones.1.texto": "Use the extra time to review unused rights",
+   "opciones.2.texto": "Apply the extension with no further measures"
   },
   "evt_real_20261017_090": {
-   "titulo": "Law No. 21.848 is published",
-   "descripcion": "Law No. 21.848 is published: Extends the bonuses established in Law No. 21.811, grants a bonus to…"
+   "titulo": "Law 21.848: bonuses, fishers and Fogape",
+   "descripcion": "Law No. 21.848 is published, extending the bonuses of Law No. 21.811, granting a bonus to small-scale fishers and changing the deadline for contributions to Fogape, the small business guarantee fund. Coves and small firms await payment.",
+   "opciones.0.texto": "Pay the fishing coves first, with teams on the ground",
+   "opciones.1.texto": "Pay everything online on a single date",
+   "opciones.2.texto": "Stagger the payments to protect the budget"
   },
   "evt_real_20261017_091": {
-   "titulo": "Law No. 21.850 is published",
-   "descripcion": "Law No. 21.850 is published: For national reconstruction and economic and social development (bulletin 18216-05)."
+   "titulo": "Law 21.850: reconstruction and development",
+   "descripcion": "Law No. 21.850 is published, on national reconstruction and economic and social development. It is a broad law and the government must decide what to carry out first.",
+   "opciones.0.texto": "Start with damaged homes and roads",
+   "opciones.1.texto": "Start with support for small business and jobs",
+   "opciones.2.texto": "Set up a tracking office with public reports"
   },
   "evt_real_20261105_092": {
-   "titulo": "Law No. 21.846 is published",
-   "descripcion": "Law No. 21.846 is published: Establishes National Teletón Day and National Family Gathering Day (bulletin…"
+   "titulo": "Law 21.846: Telethon Day and Family Day",
+   "descripcion": "Law No. 21.846 is published, creating a National Telethon Day and a National Family Day. It is cheap good news and your team debates how to make the most of it.",
+   "opciones.0.texto": "Join the charity drive with the cabinet",
+   "opciones.1.texto": "Say thanks online, without taking the spotlight",
+   "opciones.2.texto": "Announce a disability inclusion plan"
   },
   "evt_real_20261105_093": {
-   "titulo": "Law No. 21.853 is published",
-   "descripcion": "Law No. 21.853 is published: Amends the Mining Code and Laws 21.420 and 21.649 regarding the protection of…"
+   "titulo": "Law 21.853: mining claim upkeep",
+   "descripcion": "Law No. 21.853 is published, amending the Mining Code and other laws on how mining claims are kept in force. Some concessions sit idle and small-scale miners ask not to be left out.",
+   "opciones.0.texto": "Go after idle concessions",
+   "opciones.1.texto": "Give small-scale mining special treatment",
+   "opciones.2.texto": "Apply it as written and avoid a fight"
   },
   "evt_real_20261109_094": {
-   "titulo": "Law No. 21.847 is published",
-   "descripcion": "Law No. 21.847 is published: Amends Law No. 21.368 in order to postpone the entry into force of its…"
+   "titulo": "Law 21.847: Law 21.368 is postponed",
+   "descripcion": "Law No. 21.847 is published, postponing the regulations of Law No. 21.368 and easing how some of its rules apply. Environmental groups and retailers read it very differently.",
+   "opciones.0.texto": "Use the delay to get shops properly ready",
+   "opciones.1.texto": "Pledge there will be no further delays",
+   "opciones.2.texto": "Hail the relief for retailers"
   },
   "evt_real_20261113_095": {
-   "titulo": "Law No. 21.854 is published",
-   "descripcion": "Law No. 21.854 is published: Amends Law No. 21.780, which creates the National Access to Justice Service and the…"
+   "titulo": "Law 21.854: access to justice and victims",
+   "descripcion": "Law No. 21.854 is published, amending the law on the National Access to Justice Service and the Victims' Ombudsman to make its rollout more efficient. Victims want it to arrive soon.",
+   "opciones.0.texto": "Open offices first where crime is highest",
+   "opciones.1.texto": "Get the rollout right even if it takes longer",
+   "opciones.2.texto": "Staff it from existing services"
   },
   "evt_real_20261117_096": {
-   "titulo": "Law No. 21.857 is published",
-   "descripcion": "Law No. 21.857 is published: Establishes measures to contain rises in the price of automotive gasoline and…"
+   "titulo": "Law 21.857: fuel prices",
+   "descripcion": "Law No. 21.857 is published, with measures to contain rises in petrol and diesel prices and ease the financial burden on freight haulers. The truckers want more.",
+   "opciones.0.texto": "Apply the law as it stands and give no more",
+   "opciones.1.texto": "Open talks with the truckers",
+   "opciones.2.texto": "Extend the relief to taxis and shared cabs"
   },
   "evt_real_20261123_097": {
-   "titulo": "Law No. 21.855 is published",
-   "descripcion": "Law No. 21.855 is published: Amends Law No. 21.719, which regulates the protection and processing of personal data…"
+   "titulo": "Law 21.855: personal data protection",
+   "descripcion": "Law No. 21.855 is published, amending the personal data protection law and the agency that enforces it. Companies want time; users want real protection.",
+   "opciones.0.texto": "Staff the agency right away",
+   "opciones.1.texto": "Give small firms time to adapt",
+   "opciones.2.texto": "A campaign on users' rights"
   }
  }
 }

@@ -118,6 +118,10 @@
       {
         "ind": "fiscal",
         "delta": 1.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -362,6 +366,10 @@
       {
         "ind": "cohesion",
         "delta": 1.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -424,6 +432,10 @@
       {
         "ind": "capital",
         "delta": 1.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -0.5
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -482,6 +494,10 @@
       {
         "ind": "capital",
         "delta": 0.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -726,6 +742,10 @@
       {
         "ind": "cohesion",
         "delta": 1.0
+      },
+      {
+        "ind": "capital",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -900,6 +920,10 @@
       {
         "ind": "cohesion",
         "delta": 0.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#cpr_chile_2026",

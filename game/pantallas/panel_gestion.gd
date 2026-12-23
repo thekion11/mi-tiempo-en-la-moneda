@@ -158,7 +158,7 @@ static func texto_relaciones(p_motor: MotorTurno) -> String:
 	var partes: Array[String] = []
 	for a in actores.slice(0, MAX_RELACIONES):
 		var r := float(a["relacion"])
-		var t := "%s %d" % [String(a["nombre"]).replace("Ministerio: ", ""), roundi(r)]
+		var t := "%s %d" % [Idioma.t(String(a["nombre"]).replace("Ministerio: ", "")), roundi(r)]
 		if p_motor.gabinete.de_ministerio(String(a["id"])) != "":
 			if r - paso <= float(ident["renuncia_bajo"]):
 				t += Idioma.t(" (otro desaire y renuncia)")

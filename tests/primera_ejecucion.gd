@@ -4,10 +4,11 @@ extends SceneTree
 ## tutorial → primera carta jugada pulsando los botones reales. Cuenta toques, estima segundos (lectura a 4 palabras/s
 ## más 1 s por toque), avisa de pantallas sin un botón claro y guarda una captura por paso.
 ## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/primera_ejecucion.gd -- docs/comparacion [es|en]
-## R1-pantallas (22-dic-2026): conoce el paso «Tu personaje», busca los botones también por su texto traducido (inglés), corta a
-## los 300 s y sale con 1 si el camino se rompe (no llega al día o la primera carta no se juega). También corre sin ventana.
+## R1-pantallas (22-dic-2026): busca los botones también por su texto traducido (inglés) y avisa si la bienvenida tapa el menú.
+## Integración R1/R2 con main: recorrido genérico de §R9 y salida con 1 en modo estricto (test_primera_partida y test_primera_ejecucion).
 
 const PALABRAS_POR_S := 4.0
+const AVANZAR: Array[String] = ["Iniciar Campaña", "Comenzar campaña", "Ir a la etapa previa", "Continuar", "Siguiente", "Listo", "Empezar"]
 const S_POR_TOQUE := 1.0
 
 var _dir := "docs/comparacion"
@@ -16,6 +17,7 @@ var _filas: Array = []  # [paso, toques, palabras, segundos, nota]
 var _n := 0
 var _avisos: Array[String] = []
 var _idioma := "es"
+var estricto := false  # §R9: tests/test_primera_partida.gd lo pone en true: en el CI, cualquier aviso es un fallo
 
 
 func _init() -> void:
@@ -24,9 +26,6 @@ func _init() -> void:
 		_dir = a[0]
 	if a.size() > 1:
 		_idioma = a[1]
-	create_timer(300.0).timeout.connect(func() -> void:
-		print("AVISO: el recorrido se cortó a los 300 s")
-		quit(1))
 	_correr.call_deferred()
 
 
@@ -82,6 +81,9 @@ func _paso(nombre: String, toques: int, nota: String = "") -> void:
 
 
 func _correr() -> void:
+	create_timer(280.0).timeout.connect(func() -> void:  # §R9: nunca más colgada: si algo falla a mitad, termina con aviso
+		print("AVISO: la primera ejecución no terminó en 280 s (pantalla: %s)" % ("" if _main == null or _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())))
+		quit(1))
 	Movimiento.forzado = 0
 	for r in ["user://guardado.json", "user://guardado.bak", "user://guardado.cache", "user://ultima_config.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
@@ -103,44 +105,38 @@ func _correr() -> void:
 		d.queue_free()
 	await _cuadros(2)
 	await _paso("afiliacion", 1)
-	var nombre_propio := String(_main.datos["leyes"]["afiliacion"]["opciones"]["propio"]["nombre"])
-	_pulsar(nombre_propio)  # primera tarjeta: partido propio
-	await _cuadros(3)
-	var pj := _main.find_children("*", "PasoPersonaje", true, false).filter(func(n: Node) -> bool: return _en_vista(n))
-	if not pj.is_empty():  # V3-20: paso «Tu personaje»; ya viene con valores sugeridos
-		await _paso("personaje", 0, "biografía, rasgos y estilo ya sugeridos")
-		_pulsar("Continuar")
-		await _cuadros(3)
-	var preguntas := 0
-	var pp: Node = _main._pantalla
-	if not (pp is PantallaPartido):
-		_avisos.append("tras la afiliación no llega al test ideológico (%s)" % ("" if pp == null else String(pp.get_script().get_global_name())))
-	else:
-		await _paso("test_pregunta_1", 1 + (1 if not pj.is_empty() else 0), "test de %d preguntas" % (pp as PantallaPartido)._preguntas().size())
-	for _i in range(12):
-		if not (pp is PantallaPartido) or pp.find_children("*", "LineEdit", true, false).any(func(n: Node) -> bool: return _en_vista(n)):
+	_pulsar(String(_main.datos["leyes"]["afiliacion"]["opciones"]["propio"]["nombre"]))  # primera tarjeta: partido propio
+	await _cuadros(2)
+	# §R9: el flujo cambió (personaje, test de 6 preguntas, fundación, «Arma tu partido», gabinete): se recorre de forma genérica.
+	# En cada pantalla se pulsa el botón de avanzar si está activo; si no, la primera opción grande sin elegir. Así la prueba no
+	# se cuelga ni se pierde cuando una pantalla cambia (antes se colgaba tras la afiliación: bool(null) de un campo que ya no existe).
+	var primera := "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
+	await _paso("test_pregunta_1", 1, "test ideológico de %d preguntas" % (_main.datos["ideologia"]["preguntas"] as Array).size())
+	var toques := 0
+	var vistas: Array[String] = []
+	var tras := ""
+	for _i in range(60):
+		if _main._pantalla is PantallaDia:
 			break
-		var ops: Array = _botones().filter(func(b: BaseButton) -> bool: return (b as Control).custom_minimum_size.y >= 56.0 and not String(b.get("text")).begins_with("Hacer") and not String(b.get("text")).begins_with("Volver"))
-		if ops.is_empty():
-			break
-		(ops[0] as BaseButton).pressed.emit()
-		preguntas += 1
-		await _cuadros(3)
-	await _paso("fundacion", preguntas, "%d respuestas; nombre, sigla y región ya vienen escritos" % preguntas)
-	_pulsar("Iniciar Campaña")
-	await _cuadros(3)
-	var tras: String = "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
-	if tras == "PantallaDesarrolloPartido":  # §EP
-		await _paso("desarrollo_partido", 1)
-		if not _pulsar("Ir a la etapa previa"):
-			_avisos.pop_back()
-			_pulsar("Jugar la semana del partido")
-		await _cuadros(4)
 		tras = "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
-	if tras == "PantallaGabinete":
-		await _paso("gabinete", 1)
-		_pulsar("Comenzar campaña")
-		await _cuadros(4)
+		if not vistas.has(tras):
+			vistas.append(tras)
+			if tras != primera:
+				await _paso(tras.to_snake_case(), toques)
+				toques = 0
+		var avanzar: Array = _botones().filter(func(b: BaseButton) -> bool:
+			var t := String(b.get("text"))
+			return AVANZAR.any(func(x: String) -> bool: return t.begins_with(x)))
+		if not avanzar.is_empty():
+			(avanzar[0] as BaseButton).pressed.emit()
+		else:
+			var ops: Array = _botones().filter(func(b: BaseButton) -> bool: return (b as Control).custom_minimum_size.y >= 52.0 and not String(b.get("text")).begins_with("Hacer") and not String(b.get("text")).begins_with("Volver") and not (b is Button and (b as Button).button_pressed))
+			if ops.is_empty():
+				_avisos.append("pantalla sin opción ni botón para avanzar: %s" % tras)
+				break
+			(ops[0] as BaseButton).pressed.emit()
+		toques += 1
+		await _cuadros(3)
 	var dia: PantallaDia = _main._pantalla if _main._pantalla is PantallaDia else null
 	if dia == null:
 		_avisos.append("tras la fundación no llega al día (%s)" % tras)
@@ -158,7 +154,7 @@ func _correr() -> void:
 		await _cuadros(3)
 		await _paso("dia_sin_tutorial", pasos_tut + 1, "%d pasos de tutorial" % (pasos_tut + 1))
 		var antes: int = dia.motor.estado.entradas.size()
-		var toques := 0
+		toques = 0
 		for _i in range(3):  # tocar la carta elige; tocar la elegida la juega (la mano se repinta: se vuelve a buscar)
 			if dia.motor.estado.entradas.size() > antes:
 				break
@@ -185,7 +181,9 @@ func _correr() -> void:
 	print("| **Total** | **%d** | | **%.0f s (≈ %.1f min)** | |" % [total_t, total_s, total_s / 60.0])
 	for a in _avisos:
 		print("AVISO: ", a)
+	print("PRIMERA EJECUCION OK" if _avisos.is_empty() else "PRIMERA EJECUCION CON AVISOS")
+	if estricto:
+		print("test_primera_partida: ", "OK" if _avisos.is_empty() else "FALLO (%d avisos)" % _avisos.size())
 	for r in [Tutorial.ruta, "user://guardado.json", "user://guardado.bak", "user://guardado.cache", "user://ultima_config.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
-	print("PRIMERA EJECUCION OK" if _avisos.is_empty() else "PRIMERA EJECUCION CON AVISOS")
-	quit(0 if _avisos.is_empty() else 1)
+	quit(1 if estricto and not _avisos.is_empty() else 0)

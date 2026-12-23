@@ -386,6 +386,9 @@ msgid "Consecuencia: %s"
 msgstr "Consequence: %s"
 
 #: game/componentes/barras.gd:37
+msgid "Se cobra de a poco en las %d semanas que terminan en el corte."
+msgstr "It is charged a little at a time over the %d weeks that end at the checkpoint."
+
 msgid "Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s."
 msgstr "Legacy checkpoint %s (week %d): each pending promise costs %s capital and %s approval. With %d pending%s: −%s and −%s."
 
@@ -5891,8 +5894,8 @@ msgid "La sala de crisis solo funciona durante el gobierno."
 msgstr "The crisis room only works while you're in government."
 
 #: game/componentes/razones.gd:88
-msgid "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia o estallido."
-msgstr "That kind of crisis doesn't exist: choose earthquake, wildfire, pandemic or social unrest."
+msgid "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia, estallido, sequía o apagón."
+msgstr "That kind of crisis doesn't exist: choose earthquake, wildfire, pandemic, social unrest, drought or blackout."
 
 #: game/componentes/razones.gd:89
 msgid "Ya hay una crisis en curso: termina sus decisiones primero."
@@ -13380,6 +13383,105 @@ msgstr "Paste the short code (it starts with MAM1:) or the full text of the scen
 msgid "Personajes e historia"
 msgstr "Characters and history"
 
+msgid "El juego se actualizó y tu partida se adaptó a la nueva versión: sigue donde la dejaste."
+msgstr "The game was updated and your save was adapted to the new version: pick up right where you left off."
+
+msgid "El juego se actualizó: tu partida sigue, pero %d de tus %d decisiones ya no aplican con el contenido nuevo y quedaron fuera. Tu archivo anterior quedó guardado aparte."
+msgstr "The game was updated: your save carries on, but %d of your %d decisions no longer apply with the new content and were left out. Your previous file was saved separately."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); por la dificultad, el juego te exige %s más."
+msgstr "Real rule: an absolute majority, more than 50 %% (Art. 26 of the Constitution); because of the difficulty, the game asks you for %s more."
+
+msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); por la dificultad, el juego te exige %s menos."
+msgstr "Real rule: an absolute majority, more than 50 %% (Art. 26 of the Constitution); because of the difficulty, the game asks you for %s less."
+
+msgid "1 punto"
+msgstr "1 point"
+
+msgid "%s puntos"
+msgstr "%s points"
+
+msgid "abierta"
+msgstr "open"
+
+msgid "oculta"
+msgstr "hidden"
+
+msgid "visible"
+msgstr "visible"
+
+msgid "propuesta"
+msgstr "proposal"
+
+msgid "propuestas"
+msgstr "proposals"
+
+msgid "obra"
+msgstr "project"
+
+msgid "obras"
+msgstr "projects"
+
+msgid "tuyo"
+msgstr "yours"
+
+msgid "opositor"
+msgstr "from the opposition"
+
+msgid "medio"
+msgstr "medium"
+
+msgid "Revisa las condiciones del ministerio e inténtalo con otro nivel."
+msgstr "Check the ministry's conditions and try another level."
+
+msgid "%d %% de riesgo"
+msgstr "%d %% risk"
+
+msgid "Deja %s para el día de la elección en la región."
+msgstr "It leaves %s in the region for election day."
+
+msgid "Deja %s para el día de la elección."
+msgstr "It leaves %s for election day."
+
+msgid "Rival: %s. %s"
+msgstr "Rival: %s. %s"
+
+msgid "Salió mal: llegó poca gente o hubo incidentes."
+msgstr "It went badly: few people turned up or there was trouble."
+
+msgid "Tu campaña ya dejó %s para el día de la elección: lo de cada semana sube y baja, esto se queda."
+msgstr "Your campaign has already banked %s for election day: the weekly numbers go up and down, this stays."
+
+msgid "deja %s para la elección"
+msgstr "banks %s for the election"
+
+msgid "tu lista ayuda"
+msgstr "your list helps"
+
+msgid "ya fuiste: rinde menos"
+msgstr "you were already here: it yields less"
+
+msgid "%d en trámite; %d se votan en las próximas dos semanas."
+msgstr "%d going through Congress; %d are voted on in the next two weeks."
+
+msgid "Cámara: %d de %d votos a favor esperados (mayoría: %d)."
+msgstr "Chamber: %d of %d votes expected in favor (majority: %d)."
+
+msgid "ESTA SEMANA EN EL CONGRESO"
+msgstr "THIS WEEK IN CONGRESS"
+
+msgid "Ocultar las cámaras"
+msgstr "Hide the chambers"
+
+msgid "Senado: %d de %d votos a favor esperados (mayoría: %d)."
+msgstr "Senate: %d of %d votes expected in favor (majority: %d)."
+
+msgid "Sin proyectos en trámite: presenta uno más abajo o juega una carta con ley."
+msgstr "No bills going through: submit one below or play a card with a law."
+
+msgid "Ver las dos cámaras"
+msgstr "Show both chambers"
+
 msgid "Personajes"
 msgstr "Characters"
 
@@ -14083,4 +14185,419 @@ msgstr "pts/wk"
 
 msgid "Confirmar el nivel"
 msgstr "Confirm the level"
+
+msgid "La aprobación quedó bajo %.0f %%."
+msgstr "Approval ended up below %.0f %%."
+
+msgid "Rival: %s."
+msgstr "Rival: %s."
+
+msgid "Sacaste %s: para ganar hacía falta %s y para pasar a segunda vuelta, %s. Te faltaron %s para la segunda vuelta.%s"
+msgstr "You got %s: you needed %s to win and %s to reach a runoff. You were %s short of the runoff.%s"
+
+msgid "Tu campaña dejó %s para hoy (spots, terreno, debates y apoyos)."
+msgstr "Your campaign banked %s for today (ads, fieldwork, debates and endorsements)."
+
+msgid "Ver la regla y el detalle"
+msgstr "See the rule and the details"
+
+msgid " (presentada)"
+msgstr " (submitted)"
+
+msgid " · %s de salir bien; si no: %s de voto"
+msgstr " · %s chance it goes well; if not: %s votes"
+
+msgid "%s %s de entrar al debate · deja +%s para la próxima campaña · %s"
+msgstr "%s %s chance it gets debated · leaves +%s for the next campaign · %s"
+
+msgid "%s %s de hallazgo (+%d antecedentes) · %s · una vez por semana"
+msgstr "%s %s chance of a finding (+%d pieces of evidence) · %s · once a week"
+
+msgid "%s %s de éxito con tus antecedentes · %s · necesita un tercio de la Cámara"
+msgstr "%s %s chance of success with your evidence · %s · needs a third of the Chamber"
+
+msgid "%s %s de éxito · %s · necesita dos quintos de la Cámara"
+msgstr "%s %s chance of success · %s · needs two fifths of the Chamber"
+
+msgid "%s Cámara %s · Senado %s · %s · necesita %d antecedentes; una por periodo"
+msgstr "%s Chamber %s · Senate %s · %s · needs %d pieces of evidence; one per term"
+
+msgid "%s Voto en la próxima campaña %s · %s%s"
+msgstr "%s Votes in the next campaign %s · %s%s"
+
+msgid "ALIANZA PARA LA PRÓXIMA ELECCIÓN"
+msgstr "ALLIANCE FOR THE NEXT ELECTION"
+
+msgid "Alianza sellada: %s."
+msgstr "Alliance sealed: %s."
+
+msgid "Antecedentes reunidos: %d de %d. Cuentas con %d diputados y %d senadores: tu bancada y el %s del resto de la oposición."
+msgstr "Evidence gathered: %d of %d. You can count on %d deputies and %d senators: your caucus and %s of the rest of the opposition."
+
+msgid "El Senado aprobó la acusación: el ministro queda destituido. %s."
+msgstr "The Senate upheld the impeachment: the minister is removed from office. %s."
+
+msgid "El ministro salió airoso de la interpelación: %s."
+msgstr "The minister came through the questioning unscathed: %s."
+
+msgid "FISCALIZAR Y ACUSAR"
+msgstr "SCRUTINIZE AND IMPEACH"
+
+msgid "Hallazgo: la respuesta del gobierno deja antecedentes."
+msgstr "Finding: the government's answer leaves you evidence."
+
+msgid "LEYES ALTERNATIVAS (%d DE %d)"
+msgstr "ALTERNATIVE BILLS (%d OF %d)"
+
+msgid "La Cámara aprobó la acusación, pero el Senado la rechazó: %s."
+msgstr "The Chamber approved the impeachment, but the Senate rejected it: %s."
+
+msgid "La Cámara rechazó la acusación y el gobierno sale fortalecido: %s."
+msgstr "The Chamber rejected the impeachment and the government comes out stronger: %s."
+
+msgid "La comisión investigadora no llegó a nada: %s."
+msgstr "The investigative committee came to nothing: %s."
+
+msgid "La comisión investigadora reunió antecedentes: %s."
+msgstr "The investigative committee gathered evidence: %s."
+
+msgid "La interpelación golpeó al ministro: %s."
+msgstr "The questioning hurt the minister: %s."
+
+msgid "La respuesta no trajo nada nuevo."
+msgstr "The answer brought nothing new."
+
+msgid "Los pactos se conversan desde la semana %d."
+msgstr "Pacts are negotiated from week %d."
+
+msgid "PARA LA PRÓXIMA CAMPAÑA"
+msgstr "FOR THE NEXT CAMPAIGN"
+
+msgid "Primarias muy reñidas: ganaste, pero el partido quedó dividido. %s."
+msgstr "A very close primary: you won, but the party was left divided. %s."
+
+msgid "Si la acusación cae en la Cámara: %s."
+msgstr "If the impeachment fails in the Chamber: %s."
+
+msgid "Tu ley alternativa entró al debate: %s."
+msgstr "Your alternative bill made it into the debate: %s."
+
+msgid "Tu ley alternativa pasó sin pena ni gloria: %s."
+msgstr "Your alternative bill went unnoticed: %s."
+
+msgid "Tu oposición deja %s puntos de voto para el primer día de la campaña (leyes alternativas y alianza; tope %s)."
+msgstr "Your opposition leaves %s vote points for the first day of the campaign (alternative bills and alliance; cap %s)."
+
+msgid "cuesta %s de capital"
+msgstr "costs %s capital"
+
+msgid "sin costo"
+msgstr "no cost"
+
+msgid "%s: %d"
+msgstr "%s: %d"
+
+msgid "Aprobación del gobierno rival"
+msgstr "Rival government's approval"
+
+msgid "Aprobación por región, de norte a sur: %s."
+msgstr "Approval by region, from north to south: %s."
+
+msgid "Bajó %d desde la última vez."
+msgstr "Down %d since last time."
+
+msgid "Bloques de izquierda a derecha: %s."
+msgstr "Blocs from left to right: %s."
+
+msgid "Cohesión de la coalición"
+msgstr "Coalition cohesion"
+
+msgid "Sin cambio desde la última vez."
+msgstr "No change since last time."
+
+msgid "Subió %d desde la última vez."
+msgstr "Up %d since last time."
+
+msgid "%s · economía %s · instituciones %s"
+msgstr "%s · economy %s · institutions %s"
+
+msgid "Bancada: partes con %d escaños propios (su bancada es de %d senadores y %d diputados)."
+msgstr "Caucus: you start with %d seats of your own (its caucus has %d senators and %d deputies)."
+
+msgid "Base regional: fuerte en %s."
+msgstr "Regional base: strong in %s."
+
+msgid "Cohesión inicial %s y solo confirmas %d posturas."
+msgstr "Starting cohesion %s, and you only confirm %d positions."
+
+msgid "En la semana %d de la campaña pide su parte: un cupo, su programa o cohesión."
+msgstr "In week %d of the campaign it asks for its share: a slot, its program or cohesion."
+
+msgid "Lo dirige %s."
+msgstr "Led by %s."
+
+msgid "Maquinaria: %s puntos de voto desde el primer día de campaña."
+msgstr "Party machine: %s vote points from the first day of the campaign."
+
+msgid "Ministerios: %s."
+msgstr "Ministries: %s."
+
+msgid "Partido del escenario. Cifras de juego, ilustrativas."
+msgstr "Scenario party. Game figures, for illustration."
+
+msgid "Partido ficticio. Cifras de juego, ilustrativas."
+msgstr "Fictional party. Game figures, for illustration."
+
+msgid "QUÉ OFRECE"
+msgstr "WHAT IT OFFERS"
+
+msgid "QUÉ PIDE"
+msgstr "WHAT IT ASKS"
+
+msgid "Quiere proyectos de: %s."
+msgstr "Wants bills on: %s."
+
+msgid "Se enoja con proyectos de: %s."
+msgstr "Gets angry with bills on: %s."
+
+msgid "Mapa de Chile por aprobación: toca una región o usa la lista de regiones"
+msgstr "Map of Chile by approval: tap a region or use the list of regions"
+
+msgid "Abre la ficha del partido: qué ofrece y qué pide."
+msgstr "Opens the party profile: what it offers and what it asks."
+
+msgid "Antes de entrar"
+msgstr "Before you join"
+
+msgid "Entrar a %s"
+msgstr "Join %s"
+
+msgid "Partidos del escenario. Toca uno para ver qué ofrece y qué pide."
+msgstr "Scenario parties. Tap one to see what it offers and what it asks."
+
+msgid "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
+msgstr "Fictional parties, with illustrative figures. Tap one to see what it offers and what it asks."
+
+msgid "Votación: %d a favor, %d abstenciones y %d en contra, de %d"
+msgstr "Vote: %d in favor, %d abstentions and %d against, out of %d"
+
+msgid "4. Público"
+msgstr "4. Audience"
+
+msgid "Spot al aire para %s:"
+msgstr "Ad on air for %s:"
+
+msgid "rinde ×%s"
+msgstr "yields ×%s"
+
+msgid "Es temprano para pactar: vuelve después de las primeras semanas, cuando los partidos conversan alianzas."
+msgstr "It is too early for pacts: come back after the first few weeks, when parties discuss alliances."
+
+msgid "Este pacto se arma con quienes apoyaron tus leyes alternativas: presenta al menos dos primero."
+msgstr "This pact is built with those who backed your alternative bills: submit at least two first."
+
+msgid "No juntas las firmas que pide la Constitución: primero sella una alianza o sube la cohesión para que el resto de la oposición te acompañe."
+msgstr "You lack the signatures the Constitution requires: first seal an alliance or raise cohesion so the rest of the opposition joins you."
+
+msgid "Te faltan antecedentes: fiscaliza o crea una comisión investigadora antes de acusar."
+msgstr "You need more evidence: scrutinize or set up an investigative committee before impeaching."
+
+msgid "Ya lo hiciste todas las veces que permite este periodo de oposición: elige otra acción."
+msgstr "You have already done this as many times as this opposition term allows: choose another action."
+
+msgid "Prefiere: %s"
+msgstr "Prefers: %s"
+
+msgid "Ordena tu partido"
+msgstr "Rallies your party"
+
+msgid "Sin foco"
+msgstr "No focus"
+
+msgid "Todavía no dejas votos para la próxima campaña: las leyes alternativas y la alianza los dejan (tope %s)."
+msgstr "You are not yet leaving votes for the next campaign: alternative bills and the alliance leave them (cap %s)."
+
+msgid "%d %% menos de que presenten requerimiento"
+msgstr "%d%% less likely they file a challenge"
+
+msgid "%d movimiento · %s de caja"
+msgstr "%d move · %s from the treasury"
+
+msgid "%d movimiento · %s de capital · %s de cohesión"
+msgstr "%d move · %s capital · %s cohesion"
+
+msgid "+%d %% de que el Tribunal falle a tu favor"
+msgstr "+%d%% chance the Tribunal rules in your favor"
+
+msgid "Art. 93 de la Constitución: control preventivo de las leyes orgánicas y requerimientos de un cuarto de una Cámara. Efectos ilustrativos."
+msgstr "Art. 93 of the Constitution: preventive review of organic laws and challenges filed by a quarter of a chamber. Illustrative effects."
+
+msgid "Encargar un informe en derecho"
+msgstr "Commission a legal opinion"
+
+msgid "Encargaste un informe en derecho: por %d semanas el Tribunal falla más a tu favor."
+msgstr "You commissioned a legal opinion: for %d weeks the Tribunal rules in your favor more often."
+
+msgid "Las leyes orgánicas pasan siempre por el Tribunal y la oposición puede llevar cualquier otra. Prepárate antes de que lleguen."
+msgstr "Organic laws always go to the Tribunal and the opposition can take any other law there. Prepare before they arrive."
+
+msgid "Negociar con la oposición"
+msgstr "Negotiate with the opposition"
+
+msgid "Negociaste con la oposición: por %d semanas es menos probable que lleve tus leyes al Tribunal."
+msgstr "You negotiated with the opposition: for %d weeks they're less likely to take your laws to the Tribunal."
+
+msgid "PREPARARSE ANTE EL TRIBUNAL CONSTITUCIONAL"
+msgstr "PREPARE FOR THE CONSTITUTIONAL COURT"
+
+msgid "Vigente: quedan %d semanas"
+msgstr "In effect: %d weeks left"
+
+msgid "Art. 73 y 75 de la Constitución: veto dentro de 30 días, con observaciones supresivas, sustitutivas o aditivas; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos."
+msgstr "Art. 73 and 75 of the Constitution: veto within 30 days, with deleting, replacing or adding observations; the chambers override with two-thirds. Illustrative bills and figures."
+
+msgid "El Congreso aprobó tu observación: se promulga tu versión."
+msgstr "Congress approved your observation: your version is enacted."
+
+msgid "El Congreso rechazó tu observación e insistió en el original: se promulga tal como venía."
+msgstr "Congress rejected your observation and insisted on the original: it's enacted as it was."
+
+msgid "El Congreso rechazó tu observación y no insistió: el proyecto cae."
+msgstr "Congress rejected your observation and didn't insist: the bill dies."
+
+msgid "La apoyan parlamentarios de todos los sectores."
+msgstr "Lawmakers from every side support it."
+
+msgid "La propuso la oposición: promulgarla molesta a tus aliados."
+msgstr "The opposition proposed it: enacting it annoys your allies."
+
+msgid "La propuso tu coalición: vetarla molesta a tus aliados."
+msgstr "Your coalition proposed it: vetoing it annoys your allies."
+
+msgid "Las Cámaras insistieron en el texto completo: se promulga tal como venía."
+msgstr "Congress insisted on the full text: it's enacted as it was."
+
+msgid "Se promulga: %s · cuesta %s de capital · %d %% de que insistan"
+msgstr "Enacted: %s · costs %s capital · %d%% chance of an override"
+
+msgid "Si lo aprueban: %s · %d movimiento y %s de capital · %d %% de que lo aprueben"
+msgstr "If approved: %s · %d move and %s capital · %d%% chance they approve it"
+
+msgid "Tu veto parcial se sostuvo: se promulga la versión recortada."
+msgstr "Your partial veto held: the trimmed version is enacted."
+
+msgid "Vetar del todo"
+msgstr "Veto it entirely"
+
+msgid "Veto aditivo: %s"
+msgstr "Additive veto: %s"
+
+msgid "Veto parcial: %s"
+msgstr "Partial veto: %s"
+
+msgid "Y más adelante: %s."
+msgstr "And later on: %s."
+
+msgid "Al cumplirla: %s."
+msgstr "On completion: %s."
+
+msgid "Compite con «%s»: si cumples esta, la otra se cierra. %s"
+msgstr "Competes with “%s”: if you complete this one, the other closes. %s"
+
+msgid "Este año cumpliste %d de %d metas posibles: elige en qué enfocar a tu equipo."
+msgstr "This year you completed %d of %d possible goals: choose where to focus your team."
+
+msgid "Empuja cada semana: %s."
+msgstr "Boosts every week: %s."
+
+msgid "Castigo la semana siguiente: %s"
+msgstr "Backlash the following week: %s"
+
+msgid " · alguien se molesta"
+msgstr " · someone gets upset"
+
+msgid "Esa preparación no existe: elige el informe en derecho o negociar con la oposición."
+msgstr "That preparation doesn't exist: choose the legal opinion or negotiating with the opposition."
+
+msgid "Esa preparación sigue vigente: espera a que termine para repetirla."
+msgstr "That preparation is still in effect: wait until it ends to repeat it."
+
+msgid "No te alcanza el capital político para negociar con la oposición: junta capital y vuelve a intentarlo."
+msgstr "You don't have enough political capital to negotiate with the opposition: build up capital and try again."
+
+msgid "Solo puedes prepararte ante el Tribunal Constitucional en gobierno y con Congreso."
+msgstr "You can only prepare for the Constitutional Court while in government and with a Congress."
+
+msgid "Tu equipo ya cumplió todas las metas que puede este año: espera al próximo año para buscar más."
+msgstr "Your team has already completed all the goals it can this year: wait until next year to pursue more."
+
+msgid "Una reforma vigente renunció a esta facultad: usa otra de la reserva."
+msgstr "A reform in force gave up this power: use another one from the reserve."
+
+msgid "Ya cumpliste la meta rival: este camino quedó cerrado. Elige otra meta de la lista."
+msgstr "You already completed the rival goal: this path is closed. Choose another goal from the list."
+
+#: game/componentes/consejos_asesores.gd
+msgid "Choca con %s: «%s»"
+msgstr "Clashes with %s: “%s”"
+
+msgid "Chile gana: %s Cede: %s"
+msgstr "Chile gains: %s Gives up: %s"
+
+msgid "Temas: %s"
+msgstr "Issues: %s"
+
+msgid "Tono: %s"
+msgstr "Tone: %s"
+
+msgid "BASADO EN DATOS REALES · efectos del juego"
+msgstr "BASED ON REAL DATA · game effects"
+
+msgid "HECHO HISTÓRICO · %s"
+msgstr "HISTORICAL FACT · %s"
+
+msgid "HECHO HISTÓRICO · al decidir verás lo que pasó"
+msgstr "HISTORICAL FACT · decide to see what really happened"
+
+msgid "HECHO REAL · %s · las opciones son del juego"
+msgstr "REAL EVENT · %s · the options are the game's"
+
+msgid "SITUACIÓN ILUSTRATIVA · inventada para el juego"
+msgstr "ILLUSTRATIVE SITUATION · made up for the game"
+
+msgid "Sátira: alias de una figura pública"
+msgstr "Satire: nickname for a public figure"
+
+msgid "basada en datos reales, cifras del juego"
+msgstr "based on real data, game figures"
+
+msgid "carta ilustrativa"
+msgstr "illustrative card"
+
+msgid "CÓMO LEE LA PRENSA LA ÚLTIMA ENCUESTA (%s)"
+msgstr "HOW THE PRESS READS THE LATEST POLL (%s)"
+
+msgid "LAS PREGUNTAS"
+msgstr "THE QUESTIONS"
+
+msgid "Quién la encarga: %s"
+msgstr "Who commissions it: %s"
+
+msgid "Sesgo conocido: %s"
+msgstr "Known lean: %s"
+
+msgid "%s sobre %s: «%s»"
+msgstr "%s on %s: “%s”"
+
+msgid "CONSEJO DE %s"
+msgstr "ADVICE FROM %s"
+
+msgid "REAL"
+msgstr "REAL"
+
+msgid "DATOS REALES"
+msgstr "REAL DATA"
+
+msgid "ILUSTRATIVA"
+msgstr "ILLUSTRATIVE"
 

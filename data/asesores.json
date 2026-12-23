@@ -33,6 +33,18 @@
         "La regla fiscal no se negocia."
       ],
       "trato": "usted"
+    },
+    "historia": "Pasó una década en la oficina de presupuestos antes de dar clases. Dice que la regla fiscal es lo único que sobrevive a los gobiernos.",
+    "consejos": {
+      "aprobacion_baja": "Cuando cae la aprobación, la tentación es gastar. No caiga: la caja vacía se nota después.",
+      "caja_baja": "La caja está en rojo. Congele lo que no esté comprometido antes de que lo haga el mercado.",
+      "congreso_dificil": "El Congreso cobra caro cuando nos ve débiles. Ofrezca gradualidad, no plata.",
+      "equipo_dividido": "Su partido quiere gasto para sus regiones. Pídales que digan de dónde sale.",
+      "buen_momento": "Buen momento para ahorrar: los años buenos pagan los malos."
+    },
+    "roce": {
+      "con": "as_sindicalista",
+      "linea": "Con el Delegado Eterno discutimos cada reajuste: él cuenta personas, yo cuento pesos."
     }
   },
   {
@@ -70,6 +82,18 @@
         "Con la gente, Presidente."
       ],
       "trato": "usted"
+    },
+    "historia": "Empezó en una mina del carbón de Lota y terminó en la directiva de una central sindical. Conoce cada asamblea del sur.",
+    "consejos": {
+      "aprobacion_baja": "La gente no está enojada con usted; está cansada. Vaya a terreno y escuche.",
+      "caja_baja": "Si hay que apretarse, que empiecen los de arriba. Así se lo explica a los trabajadores.",
+      "congreso_dificil": "Las bancadas escuchan a los sindicatos más de lo que admiten. Úselos.",
+      "equipo_dividido": "Un partido dividido se arregla con una causa común, no con cargos.",
+      "buen_momento": "Ahora que va bien, abra la mesa salarial antes de que se la exijan."
+    },
+    "roce": {
+      "con": "as_empresarial",
+      "linea": "El Gerente de Gremio cree que todo se arregla con certeza jurídica. Que pruebe con un sueldo mínimo."
     }
   },
   {
@@ -106,6 +130,18 @@
         "Eso lo revisa la Contraloría."
       ],
       "trato": "usted"
+    },
+    "historia": "Litigó ante el Tribunal Constitucional durante veinte años y enseña derecho público en Valparaíso. Nunca firma nada sin leer las transitorias.",
+    "consejos": {
+      "aprobacion_baja": "Una ley mal hecha resta más aprobación que una ley que no llega. Corrija antes de anunciar.",
+      "caja_baja": "Sin caja, revise qué gasto es obligatorio por ley y cuál no. Ahí está su margen.",
+      "congreso_dificil": "Si el Congreso traba, mire los quórum antes de pelear. A veces la ley simple basta.",
+      "equipo_dividido": "Cuando el equipo se divide, los decretos se escriben apurados. Eso termina en Contraloría.",
+      "buen_momento": "Aproveche la calma para ordenar los reglamentos pendientes. Nadie se lo agradecerá, pero sirve."
+    },
+    "roce": {
+      "con": "as_comunicador",
+      "linea": "El Narrador anuncia leyes que todavía no existen. Yo después tengo que explicarle a la Contraloría."
     }
   },
   {
@@ -141,6 +177,18 @@
         "Hay que salir a contarlo."
       ],
       "trato": "usted"
+    },
+    "historia": "Hizo campañas de detergente y de alcaldes antes de llegar a La Moneda. Cree que un buen titular vale más que diez reuniones.",
+    "consejos": {
+      "aprobacion_baja": "La aprobación es relato. Deme un anuncio por semana y se la subo.",
+      "caja_baja": "Sin plata, venda gestión: visitas, cortes de cinta, fotos con gente.",
+      "congreso_dificil": "Al Congreso se le gana en la televisión, no en la comisión.",
+      "equipo_dividido": "Que el equipo no se pelee en la prensa. Una sola voz, la suya.",
+      "buen_momento": "Ahora es cuando se instala la marca del gobierno. No lo desperdicie."
+    },
+    "roce": {
+      "con": "as_jurista",
+      "linea": "La Constitucionalista me frena todo por un inciso. La gente no vota por incisos."
     }
   },
   {
@@ -177,6 +225,18 @@
         "Vamos por partes."
       ],
       "trato": "usted"
+    },
+    "historia": "Diseñó barrios de vivienda social en Concepción después del terremoto. Mide una ciudad por cuánto camina una abuela hasta la feria.",
+    "consejos": {
+      "aprobacion_baja": "Entregue llaves. Nada sube más la aprobación que una familia con casa propia.",
+      "caja_baja": "Con poca caja, priorice terminar barrios antes que empezar nuevos.",
+      "congreso_dificil": "Los parlamentarios quieren obras en su distrito. Úselas para negociar, con criterio.",
+      "equipo_dividido": "Una plaza bien hecha une más que una reunión de comité político.",
+      "buen_momento": "Va bien: planifique suelo para la próxima década, no solo para el próximo año."
+    },
+    "roce": {
+      "con": "as_transportista",
+      "linea": "La Ingeniera de Tránsito quiere estaciones donde yo quiero casas. Las dos tenemos razón, y ese es el problema."
     }
   },
   {
@@ -213,6 +273,18 @@
         "Le traigo el dato."
       ],
       "trato": "usted"
+    },
+    "historia": "Construyó líneas de transmisión en el desierto de Atacama. Habla de megawatts como otros hablan de fútbol.",
+    "consejos": {
+      "aprobacion_baja": "Baje la cuenta de la luz y la aprobación sube sola. El resto es ruido.",
+      "caja_baja": "Sin caja, deje que los privados inviertan en transmisión. Usted pone las reglas.",
+      "congreso_dificil": "Una ley de energía bien explicada se aprueba con votos de ambos lados.",
+      "equipo_dividido": "El equipo discute por el medio ambiente. Muéstreles los números del apagón.",
+      "buen_momento": "Aproveche para licitar renovables: los precios están buenos."
+    },
+    "roce": {
+      "con": "as_ambientalista",
+      "linea": "La Guardiana del Humedal se opone a cada torre. Sin torres, su energía limpia no llega a ninguna parte."
     }
   },
   {
@@ -248,6 +320,18 @@
         "La ciencia ya habló."
       ],
       "trato": "usted"
+    },
+    "historia": "Estudió los humedales del río Cruces y dio la pelea por ellos ante los tribunales. Llegó al gobierno con más papers que contactos.",
+    "consejos": {
+      "aprobacion_baja": "Los jóvenes votan por el clima. Una medida ambiental clara le devuelve aprobación.",
+      "caja_baja": "Proteger cuesta poco comparado con reparar. Hágalo antes de que sea caro.",
+      "congreso_dificil": "Busque votos en las bancadas regionales: la sequía no tiene partido.",
+      "equipo_dividido": "Si el equipo pelea por un proyecto, pida la evaluación ambiental. Saca la discusión de la política.",
+      "buen_momento": "Ahora puede proteger un área nueva. En tiempos malos nadie se atreve."
+    },
+    "roce": {
+      "con": "as_energetico",
+      "linea": "El Ingeniero de la Red dice que el humedal es un obstáculo. Para mí, el obstáculo es su línea."
     }
   },
   {
@@ -284,6 +368,18 @@
         "Déjeme hablar con la bancada."
       ],
       "trato": "usted"
+    },
+    "historia": "Fue secretario de comisión por tres periodos y conoce a cada senador por su apodo. Dice que una ley se gana en el pasillo.",
+    "consejos": {
+      "aprobacion_baja": "La aprobación sube cuando las leyes salen. Deme una urgencia y yo le consigo los votos.",
+      "caja_baja": "Sin caja, negocie con indicaciones, no con plata. El texto también se transa.",
+      "congreso_dificil": "Cuente los votos antes de votar. Una derrota en sala cuesta más que una postergación.",
+      "equipo_dividido": "Su bancada se le está desordenando. Invítelos a desayunar a Cerro Castillo.",
+      "buen_momento": "Ahora tiene votos: meta la reforma difícil antes de que se acabe la luna de miel."
+    },
+    "roce": {
+      "con": "as_digital",
+      "linea": "El Nativo de las Redes cree que un tuit mueve votos en la sala. Ningún senador cambió de opinión por un video."
     }
   },
   {
@@ -320,6 +416,18 @@
         "Le hablo con franqueza."
       ],
       "trato": "usted"
+    },
+    "historia": "Mandó tropas en zonas de catástrofe y se retiró como coronel. Cree en el orden, en los protocolos y en no improvisar.",
+    "consejos": {
+      "aprobacion_baja": "La gente quiere sentirse segura. Muestre presencia en la calle esta semana.",
+      "caja_baja": "La seguridad cuesta, pero la inseguridad cuesta más. No recorte ahí.",
+      "congreso_dificil": "En seguridad hay votos de todos los sectores. Arme una agenda corta.",
+      "equipo_dividido": "Cadena de mando: si cada ministro habla por su cuenta, se pierde la tropa.",
+      "buen_momento": "Con calma, invierta en inteligencia y prevención. Lo urgente vuelve siempre."
+    },
+    "roce": {
+      "con": "as_feminista",
+      "linea": "La Litigante del Sur mira cada operativo con lupa. Yo miro los resultados."
     }
   },
   {
@@ -355,6 +463,503 @@
         "Prevenir sale más barato."
       ],
       "trato": "usted"
+    },
+    "historia": "Atendió veinte años en un consultorio de Rancagua. Sabe cuánto dura una fila de espera y cuánto aguanta un paciente.",
+    "consejos": {
+      "aprobacion_baja": "La fila del consultorio es su encuesta más fiel. Achíquela y la aprobación vuelve.",
+      "caja_baja": "Sin caja, invierta en atención primaria: es lo más barato que funciona.",
+      "congreso_dificil": "Los gremios de la salud tienen peso en el Congreso. Llámelos antes de legislar.",
+      "equipo_dividido": "Un equipo agotado se enferma como cualquiera. Dele descanso a su gente.",
+      "buen_momento": "Ahora puede pensar en prevención. Es lo que nadie hace en crisis."
+    },
+    "roce": {
+      "con": "as_presupuestaria",
+      "linea": "La Guardiana de la Glosa me pide eficiencia. Que venga un lunes al consultorio."
+    }
+  },
+  {
+    "id": "as_regionalista",
+    "nombre": "El Consejero de Provincia",
+    "perfil": "Ex consejero regional, sabe pedirle a Santiago.",
+    "ideologia": {
+      "eco": -0.1,
+      "inst": -0.2
+    },
+    "efecto_positivo": {
+      "tipo": "categoria",
+      "categoria": "descentralizacion",
+      "mult": 0.15
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "capital",
+      "delta": -0.2
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulto",
+      "barba": "barba"
+    },
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "Coyhaique",
+      "profesion": "Profesor de historia",
+      "muletillas": [
+        "En regiones eso no se entiende.",
+        "Pregúntele a un alcalde."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Fue consejero regional en Aysén durante tres periodos y llegó a Santiago con una carpeta de obras pendientes. Cree que el país se gobierna mejor desde la provincia.",
+    "consejos": {
+      "aprobacion_baja": "Salga de Santiago. Una gira regional vale más que cinco puntos de prensa.",
+      "caja_baja": "Si falta plata, que decidan los gobiernos regionales en qué gastar lo poco que hay.",
+      "congreso_dificil": "Los senadores de regiones votan por su zona. Ofrézcales obras, no ministerios.",
+      "equipo_dividido": "La pelea interna es santiaguina. En regiones nadie sabe quién es quién.",
+      "buen_momento": "Va bien: es el momento de traspasar competencias de verdad."
+    },
+    "roce": {
+      "con": "as_presupuestaria",
+      "linea": "La Guardiana de la Glosa quiere decidir desde Teatinos cuánto cuesta un camino en Aysén."
+    }
+  },
+  {
+    "id": "as_presupuestaria",
+    "nombre": "La Guardiana de la Glosa",
+    "perfil": "Analista de presupuesto, lee cada partida dos veces.",
+    "ideologia": {
+      "eco": 0.4,
+      "inst": 0.5
+    },
+    "efecto_positivo": {
+      "tipo": "indicador",
+      "ind": "fiscal",
+      "delta": 0.3
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "aprobacion",
+      "delta": -0.2
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "gruesos",
+      "pelo": "raya"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Ingeniera comercial",
+      "muletillas": [
+        "¿Y con qué glosa?",
+        "Eso no está financiado."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Armó leyes de presupuestos para gobiernos de distinto color sin que nadie supiera su nombre. Dice que cada glosa tiene dueño.",
+    "consejos": {
+      "aprobacion_baja": "La aprobación no se compra con déficit. Al menos no por mucho tiempo.",
+      "caja_baja": "Caja baja: revise los programas mal evaluados. Ahí hay plata dormida.",
+      "congreso_dificil": "Con el Congreso, ofrezca informes financieros serios. Les quita argumentos.",
+      "equipo_dividido": "Cuando el equipo se pelea, todos piden más presupuesto. Ponga un marco y que compitan.",
+      "buen_momento": "Tiempos buenos: guarde en el fondo de estabilización."
+    },
+    "roce": {
+      "con": "as_regionalista",
+      "linea": "El Consejero de Provincia promete caminos sin informe financiero. Así no se arma un presupuesto."
+    }
+  },
+  {
+    "id": "as_digital",
+    "nombre": "El Nativo de las Redes",
+    "perfil": "Estratega digital, vive en el celular.",
+    "ideologia": {
+      "eco": 0.0,
+      "inst": -0.4
+    },
+    "efecto_positivo": {
+      "tipo": "indicador",
+      "ind": "aprobacion",
+      "delta": 0.3
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "cohesion",
+      "delta": -0.3
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "joven",
+      "pelo": "despeinado"
+    },
+    "voz": {
+      "registro": "coloquial",
+      "humor": "picaro",
+      "origen": "Viña del Mar",
+      "profesion": "Periodista digital",
+      "muletillas": [
+        "Esto ya es tendencia.",
+        "Nadie lee el comunicado, Presidente."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Manejó las redes de una campaña que nadie daba por ganadora y la ganó. Duerme poco y mide todo en interacciones.",
+    "consejos": {
+      "aprobacion_baja": "La aprobación se mueve primero en redes. Responda rápido y con humor.",
+      "caja_baja": "No hay plata para campañas: un buen video casero sirve igual.",
+      "congreso_dificil": "Ponga a los parlamentarios en la mira de sus votantes. Publique cómo votó cada uno.",
+      "equipo_dividido": "Si el equipo se filtra en redes, cierre los grupos de chat.",
+      "buen_momento": "Ahora es cuando se crea comunidad. Abra un canal directo con la gente."
+    },
+    "roce": {
+      "con": "as_legislativo",
+      "linea": "El Contador de Votos sigue negociando en desayunos. La conversación ya se mudó al teléfono."
+    }
+  },
+  {
+    "id": "as_educadora",
+    "nombre": "La Profesora de Liceo",
+    "perfil": "Docente de aula y ex jefa de UTP.",
+    "ideologia": {
+      "eco": -0.4,
+      "inst": 0.2
+    },
+    "efecto_positivo": {
+      "tipo": "categoria",
+      "categoria": "educacion",
+      "mult": 0.15
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "fiscal",
+      "delta": -0.2
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "redondos",
+      "pelo": "cola"
+    },
+    "voz": {
+      "registro": "campechano",
+      "humor": "calido",
+      "origen": "La Serena",
+      "profesion": "Profesora de lenguaje",
+      "muletillas": [
+        "En la sala se nota al tiro.",
+        "Los niños no esperan un gobierno."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Hizo clases treinta años en un liceo de La Serena y fue jefa técnica. Corrige los discursos del Presidente con lápiz rojo.",
+    "consejos": {
+      "aprobacion_baja": "Las familias miran la escuela de sus hijos. Muestre colegios funcionando, no anuncios.",
+      "caja_baja": "Sin plata, cuide lo que ya funciona: alimentación escolar y transporte.",
+      "congreso_dificil": "En educación los votos se ganan con los profesores de su lado.",
+      "equipo_dividido": "Un equipo dividido necesita una tarea común. Póngales una meta medible.",
+      "buen_momento": "Aproveche para pensar a largo plazo: la educación inicial rinde por décadas."
+    },
+    "roce": {
+      "con": "as_empresarial",
+      "linea": "El Gerente de Gremio quiere colegios que formen trabajadores. Yo quiero que formen ciudadanos."
+    }
+  },
+  {
+    "id": "as_empresarial",
+    "nombre": "El Gerente de Gremio",
+    "perfil": "Ex gerente de un gremio productivo.",
+    "ideologia": {
+      "eco": 0.8,
+      "inst": 0.3
+    },
+    "efecto_positivo": {
+      "tipo": "categoria",
+      "categoria": "economia",
+      "mult": 0.15
+    },
+    "efecto_negativo": {
+      "tipo": "categoria",
+      "categoria": "social",
+      "mult": -0.1
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "pelo": "entradas"
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "ironico",
+      "origen": "Concepción",
+      "profesion": "Ingeniero civil industrial",
+      "muletillas": [
+        "Los inversionistas miran esto.",
+        "La certeza jurídica no es un lujo."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Dirigió un gremio productivo del sur durante dos crisis económicas. Conoce a los inversionistas y a sus miedos.",
+    "consejos": {
+      "aprobacion_baja": "Empleo es aprobación. Destrabe un par de inversiones grandes y se nota.",
+      "caja_baja": "Para la caja, crecimiento antes que impuestos. Lo uno trae lo otro.",
+      "congreso_dificil": "En el Congreso, los gremios pueden ayudar a convencer a los indecisos.",
+      "equipo_dividido": "El equipo necesita señales claras. Una sola política económica, no cinco.",
+      "buen_momento": "Momento de reformas pro inversión. Cuando la economía crece, se aceptan mejor."
+    },
+    "roce": {
+      "con": "as_sindicalista",
+      "linea": "El Delegado Eterno quiere negociar todo en asamblea. Las empresas no esperan asambleas."
+    }
+  },
+  {
+    "id": "as_transportista",
+    "nombre": "La Ingeniera de Tránsito",
+    "perfil": "Planificadora de transporte urbano y regional.",
+    "ideologia": {
+      "eco": -0.1,
+      "inst": 0.3
+    },
+    "efecto_positivo": {
+      "tipo": "categoria",
+      "categoria": "transportes",
+      "mult": 0.15
+    },
+    "efecto_negativo": {
+      "tipo": "categoria",
+      "categoria": "obras",
+      "mult": -0.1
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "pixie"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Valparaíso",
+      "profesion": "Ingeniera de transporte",
+      "muletillas": [
+        "Mida el tiempo de viaje.",
+        "Un bus lleno vale más que una autopista vacía."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Diseñó recorridos de buses en tres ciudades y conoce el tiempo de viaje de cada comuna. Llega a todas partes en transporte público.",
+    "consejos": {
+      "aprobacion_baja": "Diez minutos menos de viaje valen más que una inauguración. Atienda la hora punta.",
+      "caja_baja": "Sin caja, ordene recorridos y semáforos: cuesta poco y se nota mucho.",
+      "congreso_dificil": "Cada parlamentario quiere un tren para su zona. Use eso con cuidado.",
+      "equipo_dividido": "Que el equipo comparta datos. Transportes y Vivienda planifican sin hablarse.",
+      "buen_momento": "Momento de planificar líneas nuevas. Las obras de transporte tardan una década."
+    },
+    "roce": {
+      "con": "as_urbanista",
+      "linea": "La Cartógrafa de Barrios construye casas donde no llega ningún bus. Después me piden el bus."
+    }
+  },
+  {
+    "id": "as_diplomatico",
+    "nombre": "El Embajador de Carrera",
+    "perfil": "Diplomático con treinta años de cancillería.",
+    "ideologia": {
+      "eco": 0.2,
+      "inst": 0.6
+    },
+    "efecto_positivo": {
+      "tipo": "indicador",
+      "ind": "capital",
+      "delta": 0.3
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "aprobacion",
+      "delta": -0.1
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "canas": true,
+      "lentes": "medialuna"
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "seco",
+      "origen": "Santiago",
+      "profesion": "Diplomático",
+      "muletillas": [
+        "Con todo respeto, Presidente.",
+        "Afuera nos miran."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Sirvió en embajadas de cuatro continentes y negoció tratados que nadie recuerda y todos usan. Escribe notas a mano.",
+    "consejos": {
+      "aprobacion_baja": "Una buena foto internacional levanta, pero no gobierne desde el avión.",
+      "caja_baja": "Sin caja, busque cooperación y acuerdos comerciales. Abren puertas sin costo.",
+      "congreso_dificil": "Los senadores respetan la política exterior de Estado. Consúltelos antes.",
+      "equipo_dividido": "Afuera nos miran unidos o divididos. Que el equipo no se pelee en público.",
+      "buen_momento": "Buen momento para una visita de Estado con objetivos claros."
+    },
+    "roce": {
+      "con": "as_digital",
+      "linea": "El Nativo de las Redes comentó una cumbre en un video de quince segundos. La cancillería tardó una semana en arreglarlo."
+    }
+  },
+  {
+    "id": "as_feminista",
+    "nombre": "La Litigante del Sur",
+    "perfil": "Litigante de familia y activista por la igualdad.",
+    "ideologia": {
+      "eco": -0.5,
+      "inst": 0.0
+    },
+    "efecto_positivo": {
+      "tipo": "indicador",
+      "ind": "cohesion",
+      "delta": 0.3
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "capital",
+      "delta": -0.2
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "pelo": "rizado_largo"
+    },
+    "voz": {
+      "registro": "formal",
+      "humor": "calido",
+      "origen": "Temuco",
+      "profesion": "Abogada",
+      "muletillas": [
+        "Eso lo pagan siempre las mismas.",
+        "Hay que escuchar a las mujeres primero."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Litigó en tribunales de familia de La Araucanía y conoce de cerca la violencia que no sale en la prensa. Llegó al gobierno a cambiar protocolos.",
+    "consejos": {
+      "aprobacion_baja": "Las mujeres deciden elecciones. Hable de cuidados, no solo de cifras.",
+      "caja_baja": "Si falta plata, priorice lo que protege vidas: violencia y cuidados.",
+      "congreso_dificil": "Las leyes de igualdad suman votos de muchos sectores. Úselas para ordenar la sala.",
+      "equipo_dividido": "Un equipo dividido escucha mejor cuando se reconoce el trabajo de todas y todos.",
+      "buen_momento": "Ahora puede instalar el sistema de cuidados de verdad."
+    },
+    "roce": {
+      "con": "as_seguridad",
+      "linea": "El Coronel Retirado mide la seguridad en detenidos. Yo la mido en mujeres que llegan vivas a la audiencia."
+    }
+  },
+  {
+    "id": "as_agricola",
+    "nombre": "El Agricultor del Secano",
+    "perfil": "Pequeño agricultor y dirigente de regantes.",
+    "ideologia": {
+      "eco": 0.2,
+      "inst": 0.1
+    },
+    "efecto_positivo": {
+      "tipo": "categoria",
+      "categoria": "medioambiente",
+      "mult": 0.1
+    },
+    "efecto_negativo": {
+      "tipo": "categoria",
+      "categoria": "energia",
+      "mult": -0.1
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "mayor",
+      "barba": "bigote"
+    },
+    "voz": {
+      "registro": "campechano",
+      "humor": "seco",
+      "origen": "Cauquenes",
+      "profesion": "Agricultor",
+      "muletillas": [
+        "El agua no espera.",
+        "En el campo se trabaja con el clima, no contra él."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Cultiva trigo y viñas en el secano del Maule y preside una asociación de regantes. Sabe más del clima que cualquier ministro.",
+    "consejos": {
+      "aprobacion_baja": "El campo vota callado. Una visita a una feria rural se recuerda años.",
+      "caja_baja": "Sin caja, ayude con riego tecnificado: rinde más que cualquier subsidio.",
+      "congreso_dificil": "Los diputados agrícolas votan juntos. Ganarlos es ganar un bloque.",
+      "equipo_dividido": "En el campo se trabaja con el que está al lado. Póngalos a trabajar juntos.",
+      "buen_momento": "Ahora prepare la próxima sequía: llegará igual."
+    },
+    "roce": {
+      "con": "as_energetico",
+      "linea": "El Ingeniero de la Red quiere poner paneles en tierras de cultivo. Con eso no se come."
+    }
+  },
+  {
+    "id": "as_encuestador",
+    "nombre": "La Lectora de Encuestas",
+    "perfil": "Socióloga, lee números y focus groups.",
+    "ideologia": {
+      "eco": 0.0,
+      "inst": 0.2
+    },
+    "efecto_positivo": {
+      "tipo": "indicador",
+      "ind": "aprobacion",
+      "delta": 0.2
+    },
+    "efecto_negativo": {
+      "tipo": "indicador",
+      "ind": "capital",
+      "delta": -0.2
+    },
+    "fuente": "fuentes.json#ficticio_2026",
+    "cifras_ilustrativas": true,
+    "retrato": {
+      "edad": "adulta",
+      "lentes": "rectos",
+      "pelo": "melena"
+    },
+    "voz": {
+      "registro": "tecnico",
+      "humor": "ironico",
+      "origen": "Santiago",
+      "profesion": "Socióloga",
+      "muletillas": [
+        "La gente no dice eso.",
+        "Mire el grupo que se le está yendo."
+      ],
+      "trato": "usted"
+    },
+    "historia": "Dirigió estudios de opinión durante quince años y sabe cuándo una encuesta miente. Desconfía de las cifras que llegan muy redondas.",
+    "consejos": {
+      "aprobacion_baja": "No mire el promedio: mire quién se le fue. Ese grupo es la tarea de esta semana.",
+      "caja_baja": "La caja vacía no sale en las encuestas hasta que alguien no recibe su pago.",
+      "congreso_dificil": "Muéstrele al Congreso lo que piensan sus votantes. Pesa más que un discurso.",
+      "equipo_dividido": "La pelea interna sale en las encuestas en tres semanas. Ciérrela antes.",
+      "buen_momento": "Va bien, pero el piso es más bajo de lo que parece. No se confíe."
+    },
+    "roce": {
+      "con": "as_comunicador",
+      "linea": "El Narrador de Pasillo cree en las encuestas solo cuando le dan la razón."
     }
   }
 ]

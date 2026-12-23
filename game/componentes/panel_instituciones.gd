@@ -91,8 +91,10 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 	for r in inst.reformas_de(String(i["id"])):
 		if bool(r["vigente"]):
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("Vigente: %s") % Idioma.t(String(r["nombre"])), 12, Tema.bien(), false, 600))
+			if r.has("regla_texto"):  # §R8: la regla del juego que cambió
+				cuerpo.add_child(Tema.etiqueta(Idioma.t(String(r["regla_texto"])), 11, Tema.TEXTO_SUAVE))
 			continue
-		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [Idioma.t(String(r["nombre"])), Idioma.t(String(r["descripcion"])), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], FilasUI.HONDO, Tema.TEXTO, 12, 84)
+		var b := Tema.boton(Idioma.t("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s") % [Idioma.t(String(r["nombre"])), Idioma.t(String(r["descripcion"])), Idioma.t(String(TIPOS.get(r["tipo_ley"], r["tipo_ley"]))), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])] + ("\n" + Idioma.t(String(r["regla_texto"])) if r.has("regla_texto") else ""), FilasUI.HONDO, Tema.TEXTO, 12, 84)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("reforma", String(r["id"]))
 		b.disabled = not bool(inst.verificar(String(r["id"]))["ok"])

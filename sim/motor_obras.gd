@@ -87,7 +87,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
-			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + dias + int(round(float(dias) * (velocidad + float(cp.get(String(obra["region"]), 0.0)))))
+			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (float(lo.get("ritmo", 1.0)) + velocidad + float(cp.get(String(obra["region"]), 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5

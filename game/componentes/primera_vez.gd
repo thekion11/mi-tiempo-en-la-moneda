@@ -42,6 +42,7 @@ const BIENVENIDA_SALUDO := "¡Hola! Soy %s, tu asistente de agenda. Te voy a aco
 const BIENVENIDA_META := "Tu meta: gana la elección y gobierna cuatro años cumpliendo tus promesas sin perder el apoyo de la gente."
 
 static var _vistas: Dictionary = {}  # caché de PREF_CARTAS: id → true
+static var callar_paneles := false  # §R9: el primer día manda el tutorial (una sola guía); las ayudas de panel esperan y salen después
 static var _ruta_cache := ""  # Tutorial.ruta con que se llenó la caché (las pruebas la cambian)
 static var _semana_nueva: Dictionary = {}  # id → clave de la semana en que apareció por primera vez (esta sesión)
 
@@ -106,7 +107,7 @@ static func linea_panel(clave: String, nombre_real: String = "") -> Dictionary:
 ## La primera vez que se abre el panel `clave`, su personaje lo explica en un aviso que no bloquea. `desde` es el panel (o la capa):
 ## el aviso va a la capa de la pantalla del día si la hay. Se espera al final del cuadro porque los paneles se arman fuera del árbol.
 static func panel(desde: Node, clave: String, nombre_real: String = "") -> void:
-	if desde == null or not panel_pendiente(clave) or not AvisoPersonaje.permitido() or not Ajustes.asistente:
+	if desde == null or callar_paneles or not panel_pendiente(clave) or not AvisoPersonaje.permitido() or not Ajustes.asistente:
 		return
 	_panel_ahora.call_deferred(desde, clave, nombre_real)
 

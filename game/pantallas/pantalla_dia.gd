@@ -70,7 +70,8 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	if Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1:
+	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
+	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
 		AsistenteSemana._visto = AsistenteSemana.clave(motor)  # tras el tutorial no se repite el resumen de la misma semana (revisión 16-dic, F4)
 		tut.leyes = motor.catalogo_leyes
@@ -126,13 +127,15 @@ func _refrescar() -> void:
 
 func _actualizar_region() -> void:
 	PanelesDia.pintar_region(_r, motor, datos, _region); _mapa.seleccion = _region  # contorno y línea siguen a la región elegida
-	_riel.pintar(motor.estado.aprobacion_regional, _region)
+	_riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = Accesible.region_resumen(motor.estado.aprobacion_regional, datos["regiones"])  # §R11
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 
 func _pintar_mano() -> void:
 	var n := motor.estado.mano.size()
 	_sel = clampi(_sel, 0, maxi(0, n - 1))
+	if not _nuevas.is_empty():
+		Feedback.sonar("carta")  # §R11: entran cartas nuevas a la mano
 	_mano.pintar(motor, _sel, "", _nuevas)  # la delegación va por PanelDelegar: aquí siempre sin ministro
 	_nuevas = []
 	_lbl_corrector.text = LineaCarta.texto(motor, datos["leyes"], _sel)  # carta elegida: título, costo y Corrector (linea_carta.gd)
@@ -231,8 +234,7 @@ func _jugar() -> void:
 		Feedback.tras_jugar(_capa, r, cambios, _capa.get_global_transform().affine_inverse() * destino + Vector2(-40, -30))
 		if bool(r.get("escandalo", false)):  # escándalo con peso: destello rojo, titular y chips que tiemblan
 			GolpePrensa.mostrar(_capa, GolpePrensa.ministro_del_escandalo(motor, n_reg), [_r["chips"]["aprobacion"].get_parent().get_parent(), _r["chips"]["capital"].get_parent().get_parent()]))
-	accion_hecha.emit()
-	_refrescar()
+	accion_hecha.emit(); _refrescar()
 
 
 func _leer_reposicion(desde: int) -> void:
@@ -362,6 +364,7 @@ const ANCHO_COMITE := 1200.0  # el Comité lleva el mapa a un lado y la decisió
 
 func _abrir_panel(cual: String) -> void:
 	_panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
+	Feedback.sonar({"prensa": "pagina", "encuestas": "encuesta"}.get(cual, "panel") as String)  # §R11: abrir un panel suena (no el toque genérico)
 	_poner_nav(cual == "nacion", cual)
 	var reusar := CachePanel.reusar(self, cual)  # #236: si nada cambió, el mismo panel (al Mapa queda oculto y en pausa)
 	if not reusar:
@@ -413,6 +416,8 @@ func _abrir_panel(cual: String) -> void:
 		m.add_theme_constant_override("margin_top", 0)
 	m.add_child(contenido)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
+	var av := AvisoPersonaje.actual(_capa)  # §R9: la burbuja del panel anterior no tapa el nuevo
+	if av != null: av.cerrar()  # (§R11: en dos líneas, gdlint no acepta «; if»)
 	Movimiento.aparecer(m); PrimeraVez.panel(_capa, cual); GlosarioContextual.marcar.call_deferred(m)  # la hoja se funde y se asienta al abrirse; #81: ayuda de primera vez; R2: siglas tocables
 
 
@@ -420,9 +425,7 @@ func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: D
 	var r := motor.aprobar_propuesta(pid, variante, _region, custom, nombres)
 	if bool(r["ok"]):
 		_avisar(tr("Obra aprobada: %s de construcción.") % Tema.cuantos(ceili(float(r["dias"]) / float(maxi(1, motor.estado.dias_por_turno))), "semana", "semanas"))  # F11: semanas, no días
-		accion_hecha.emit()
-		_refrescar()
-		_abrir_panel("congreso")
+		accion_hecha.emit(); _refrescar(); _abrir_panel("congreso")
 	else:
 		_avisar(Razones.texto(r))  # el motivo y la salida, no un «no» seco (CLAUDE.md §4, Corrector)
 

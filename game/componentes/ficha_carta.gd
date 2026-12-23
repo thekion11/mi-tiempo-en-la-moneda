@@ -86,6 +86,8 @@ static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 		extra += Idioma.t(" · con riesgo")
 	if carta.has("diferido"):
 		extra += Idioma.t(" · efecto a futuro")
+	if carta.has("castigo"):
+		extra += Idioma.t(" · alguien se molesta")
 	return Idioma.t("impacto %s") % impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
 
 

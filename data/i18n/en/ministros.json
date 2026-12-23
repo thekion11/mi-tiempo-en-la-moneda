@@ -7,601 +7,701 @@
    "cartera": "Ministry of the Interior",
    "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Sleeps with the phone on the pillow.",
-   "bio": "Loses sleep over public order and relations with regions and municipalities. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "She arrives with a shift roster for every regional office and wants reports by seven in the morning. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Former Mayor of Santiago"
   },
   "min_exteriores": {
    "cartera": "Ministry of Foreign Affairs",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Has more air miles than speeches.",
-   "bio": "Watches the world: treaties, neighbors and the country's image abroad. Leans toward a more present State and likes to break the mold."
+   "bio": "She would rather close a deal at a quiet dinner than announce it from a podium. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Inter-American Commissioner"
   },
   "min_defensa": {
    "cartera": "Ministry of National Defense",
    "rasgo": "Good spokesperson: wins the public conversation",
    "frase": "Inspects the budget too.",
-   "bio": "Runs the Armed Forces, the border and the equipment budgets. Leans toward a more present State and likes to break the mold."
+   "bio": "She reviews procurement contracts as closely as others watch parades. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Economist of the Barracks"
   },
   "min_hacienda": {
    "cartera": "Ministry of Finance",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Says no before hearing the question.",
-   "bio": "Guards the public purse and negotiates every peso with Congress. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He opens every meeting with the same question: how much does it cost and who pays. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Harvard Professor"
   },
   "min_segegob": {
    "cartera": "Ministry General Secretariat of Government",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Has a sound bite ready for every day.",
-   "bio": "Lives on the public conversation: spokesperson duty, polls and the government's narrative. Leans toward a more present State and respects institutions to the letter."
+   "bio": "She sets the day's message before sunrise and defends it until nightfall. Leans toward a more present State and respects institutions to the letter.",
+   "alias": "The Former Student Leader"
   },
   "min_economia": {
    "cartera": "Ministry of Economy, Development and Tourism",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Asks about small businesses in every meeting.",
-   "bio": "Handles small businesses, growth and formal jobs. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He tours industrial parks and corner shops with the same notebook. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Central Bank Economist"
   },
   "min_social": {
    "cartera": "Ministry of Social Development and Family",
    "rasgo": "Career technocrat: organizes, measures and delivers",
    "frase": "Makes sure aid reaches the door.",
-   "bio": "Looks after vulnerable families and checks that benefits arrive. Trusts markets and investment more and is pragmatic about the rules."
+   "bio": "He cross-checks databases until he finds the family that was left out. Trusts markets and investment more and is pragmatic about the rules.",
+   "alias": "The Primaries Candidate"
   },
   "min_educacion": {
    "cartera": "Ministry of Education",
    "rasgo": "Good spokesperson: wins the public conversation",
    "frase": "Still grades with a red pen.",
-   "bio": "Plays out in the classrooms, free tuition and quality. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He visits a school every week and returns with a list of leaks and ideas. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Mayor of the Santiago Beach"
   },
   "min_justicia": {
    "cartera": "Ministry of Justice and Human Rights",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Reads court rulings in full.",
-   "bio": "Fights over prisons, courts and human rights. Leans toward a more present State and respects institutions to the letter."
+   "bio": "She knows the procedural code as well as every caucus's voting record. Leans toward a more present State and respects institutions to the letter.",
+   "alias": "The Political Scientist of Parity"
   },
   "min_trabajo": {
    "cartera": "Ministry of Labor and Social Security",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Sits between unions and companies.",
-   "bio": "Talks with unions, employers and people waiting on their pensions. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "Her desk has two identical chairs: one for the union, one for the employers. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Pensions Minister"
   },
   "min_obras": {
    "cartera": "Ministry of Public Works",
    "rasgo": "Good spokesperson: wins the public conversation",
    "frase": "Measures success in paved kilometers.",
-   "bio": "Thinks in concrete: highways, reservoirs and concessions. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He measures his week in signed contracts and his month in open worksites. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Highway Businessman"
   },
   "min_salud": {
    "cartera": "Ministry of Health",
    "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Knows the waiting lists by heart.",
-   "bio": "Oversees waiting lists, hospitals and clinics. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She starts each day checking waiting lists, hospital by hospital. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Children's Hospital Pediatrician"
   },
   "min_vivienda": {
    "cartera": "Ministry of Housing and Urban Planning",
    "rasgo": "Career technocrat: organizes, measures and delivers",
    "frase": "Counts the keys handed over.",
-   "bio": "Measures success in homes handed over and neighborhoods restored. Trusts markets and investment more and is pragmatic about the rules."
+   "bio": "He plans his diary around housing handovers and never misses one. Trusts markets and investment more and is pragmatic about the rules.",
+   "alias": "The Cabinet's Big Brother"
   },
   "min_agricultura": {
    "cartera": "Ministry of Agriculture",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Looks at the sky before the schedule.",
-   "bio": "Moves between the countryside, irrigation and the price of fruit. Leans toward a more present State and respects institutions to the letter."
+   "bio": "He keeps the weather forecast in his pocket and a list of irrigators in his head. Leans toward a more present State and respects institutions to the letter.",
+   "alias": "The Regionalist from Rancagua"
   },
   "min_mineria": {
    "cartera": "Ministry of Mining",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Follows the copper price every morning.",
-   "bio": "Knows copper and lithium pay for a good part of the party. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "She knows every mine's output by heart and negotiates with a geologist's patience. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Copper Engineer"
   },
   "min_transportes": {
    "cartera": "Ministry of Transportation and Telecommunications",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Arrives at meetings by public transit.",
-   "bio": "Plays the day-to-day game: metro, buses, trains and connectivity. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He rides every new route before approving it, on his own transit card. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Red Buses Professor"
   },
   "min_bienes": {
    "cartera": "Ministry of National Assets",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Carries the map of state land in their head.",
-   "bio": "Manages state territory, idle land and the coastline. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She has a map of idle state land and wants it put to use before she leaves. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The State Land Activist"
   },
   "min_energia": {
    "cartera": "Ministry of Energy",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Checks the electricity bill like everyone else.",
-   "bio": "Keeps watch on electricity prices, renewables and supply. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He takes every power tariff apart until he knows who profits from it. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Regulation Professor"
   },
   "min_ambiente": {
    "cartera": "Ministry of the Environment",
    "rasgo": "Good spokesperson: wins the public conversation",
    "frase": "Reads every impact study in full.",
-   "bio": "Balances protecting nature with investment projects. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "She reaches communities before the projects do, and listens before she assesses. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The COP25 President"
   },
   "min_segpres": {
    "cartera": "Ministry General Secretariat of the Presidency",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Counts votes before going to sleep.",
-   "bio": "The legislative engine: schedule, urgencies and votes in Congress. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He keeps a notebook of every senator's vote and updates it daily. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Libertad Economist"
   },
   "min_deporte": {
    "cartera": "Ministry of Sport",
    "rasgo": "Good at deals: lowers the tension",
    "frase": "Wants a playing field in every neighborhood.",
-   "bio": "Hands out playing fields and joy: youth sports and big events. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She believes a lit football pitch does more than many social programs. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Former Women's Team Captain"
   },
   "min_mujer": {
    "cartera": "Ministry of Women and Gender Equity",
    "rasgo": "Good spokesperson: wins the public conversation",
    "frase": "Puts care work on every agenda.",
-   "bio": "Pushes the agenda on equality, care work and gender violence. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "She turns every demand into a protocol that can be used on Monday. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Architect of the New Ministry"
   },
   "min_cultura": {
    "cartera": "Ministry of Cultures, Arts and Heritage",
    "rasgo": "Career technocrat: organises, measures and delivers",
    "frase": "Goes to the theater on Mondays too.",
-   "bio": "Defends heritage, the arts and the creative industries. Leans toward a more present State and likes to break the mold."
+   "bio": "She runs arts grants with a producer's rigor and an artist's taste. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Soap Opera Actress"
   },
   "min_ciencia": {
    "cartera": "Ministry of Science, Technology, Knowledge and Innovation",
    "rasgo": "Career technocrat: organizes, measures and delivers",
    "frase": "Asks for evidence before the decision.",
-   "bio": "Bets on research, data and applied innovation. Leans toward a more present State and respects institutions to the letter."
+   "bio": "He demands data before every announcement and cites studies even over coffee. Leans toward a more present State and respects institutions to the letter.",
+   "alias": "The Vaccine Immunologist"
   },
   "min_seguridad": {
    "cartera": "Ministry of Public Security",
    "rasgo": "Party insider: opens doors in Congress",
    "frase": "Checks the crime figures every morning.",
-   "bio": "Takes on organized crime, the police forces and fear on the streets. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He pairs administrative law with a crime map of every district. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Administrative Law Professor"
   },
   "min_interior_b": {
    "cartera": "Ministry of the Interior",
    "rasgo": "Enforces the agenda, but weighs every word",
    "frase": "Knows which mayor is calling before the phone rings.",
-   "bio": "Loses sleep over public order and relations with regions and municipalities. Leans toward a more present State and likes to break the mold."
+   "bio": "She takes mayors' calls with the patience of an emergency ward. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Medical College Doctor"
   },
   "min_interior_c": {
    "cartera": "Ministry of the Interior",
    "rasgo": "Negotiates even with those who won't sit down",
    "frase": "Puts out fires that haven't started yet.",
-   "bio": "Loses sleep over public order and relations with regions and municipalities. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He can seat people who won't greet each other in the street at the same table. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Former Mayor of Estación Central"
   },
   "min_exteriores_b": {
    "cartera": "Ministry of Foreign Affairs",
    "rasgo": "Knows every foreign ministry, travels too much",
    "frase": "Smiles in four languages.",
-   "bio": "Watches the world: treaties, neighbors and the country's image abroad. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "He has friends in every foreign ministry and a suitcase always packed by the door. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The UN Ambassador"
   },
   "min_exteriores_c": {
    "cartera": "Ministry of Foreign Affairs",
    "rasgo": "Calms crises with a cup of tea",
    "frase": "Reads treaties down to the fine print.",
-   "bio": "Watches the world: treaties, neighbors and the country's image abroad. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "He defuses any crisis with time, tea and the fine print. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Desert Traveler"
   },
   "min_defensa_b": {
    "cartera": "Ministry of National Defense",
    "rasgo": "Orderly and technical, not very political",
    "frase": "Says little and writes everything down.",
-   "bio": "Runs the Armed Forces, the border and the equipment budgets. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He listens more than he speaks and puts everything in writing. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Falange Lawyer"
   },
   "min_defensa_c": {
    "cartera": "Ministry of National Defense",
    "rasgo": "Respected in the barracks, cautious with the press",
    "frase": "Knows the border kilometer by kilometer.",
-   "bio": "Runs the Armed Forces, the border and the equipment budgets. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He knows every border crossing and regiment, and talks to commanders in their language. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Retrained Lieutenant"
   },
   "min_hacienda_b": {
    "cartera": "Ministry of Finance",
    "rasgo": "Austere to the core: fills the coffers, cools the street",
    "frase": "Counts every peso twice.",
-   "bio": "Guards the public purse and negotiates every peso with Congress. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He would rather take a harsh headline today than a cash crisis tomorrow. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Former Central Banker"
   },
   "min_hacienda_c": {
    "cartera": "Ministry of Finance",
    "rasgo": "Balances the books with humor and patience",
    "frase": "Dreams of spreadsheets that balance.",
-   "bio": "Guards the public purse and negotiates every peso with Congress. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He explains the budget with jokes and spreadsheets, and people actually get it. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Liberal with the Calculator"
   },
   "min_segegob_b": {
    "cartera": "Ministry General Secretariat of Government",
    "rasgo": "Wins the conversation, loses the details",
    "frase": "Reads the polls before breakfast.",
-   "bio": "Lives on the public conversation: spokesperson duty, polls and the government's narrative. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "He has fronted so many briefings he knows the question before it ends. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Eternal Spokesman"
   },
   "min_segegob_c": {
    "cartera": "Ministry General Secretariat of Government",
    "rasgo": "Always camera-ready, sometimes without data",
    "frase": "Never leaves a microphone alone.",
-   "bio": "Lives on the public conversation: spokesperson duty, polls and the government's narrative. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "She never ends an interview without the day's message, sometimes without the numbers. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Spokeswoman Ex-Governor"
   },
   "min_economia_b": {
    "cartera": "Ministry of Economy, Development and Tourism",
    "rasgo": "Keen on small businesses, impatient with red tape",
    "frase": "Celebrates every tenth of a point of growth.",
-   "bio": "Handles small businesses, growth and formal jobs. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He has seen three economic cycles from the inside and the fourth doesn't scare him. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Veteran of Three Governments"
   },
   "min_economia_c": {
    "cartera": "Ministry of Economy, Development and Tourism",
    "rasgo": "Checks the price of bread before giving an opinion",
    "frase": "Hates red tape as much as you do.",
-   "bio": "Handles small businesses, growth and formal jobs. Leans toward a more present State and likes to break the mold."
+   "bio": "He works out the cost of living at the street market before looking at the models. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Beauchef Professor"
   },
   "min_social_b": {
    "cartera": "Ministry of Social Development and Family",
    "rasgo": "Knows the neighborhoods, not the regulations",
    "frase": "Knows street markets better than ballrooms.",
-   "bio": "Looks after vulnerable families and checks that benefits arrive. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He is more at home in neighborhood councils than in ministry offices. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Former Catholic U Student Leader"
   },
   "min_social_c": {
    "cartera": "Ministry of Social Development and Family",
    "rasgo": "Sorts out benefits and shortens the queues",
    "frase": "Patiently gets the queues in order.",
-   "bio": "Looks after vulnerable families and checks that benefits arrive. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "She sorts queues, forms and deadlines until the paperwork fits on one page. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Morning Show Ex-Governor"
   },
   "min_educacion_b": {
    "cartera": "Ministry of Education",
    "rasgo": "Close to teachers, tough with the numbers",
    "frase": "Knows what it costs to open a classroom.",
-   "bio": "Plays out in the classrooms, free tuition and quality. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "He backs teacher evaluation with numbers and follows it up with visits. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Lawyer of Quality"
   },
   "min_educacion_c": {
    "cartera": "Ministry of Education",
    "rasgo": "Reformist, knows what every classroom costs",
    "frase": "Listens to teachers until the bell rings.",
-   "bio": "Plays out in the classrooms, free tuition and quality. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He listens to teachers until the last bell and then does the math. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Valparaíso Teacher"
   },
   "min_justicia_b": {
    "cartera": "Ministry of Justice and Human Rights",
    "rasgo": "Firm on criminal matters, slow on social ones",
    "frase": "Counts the beds in every prison.",
-   "bio": "Fights over prisons, courts and human rights. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "He pushes the criminal-justice agenda with conviction and leaves social issues for later. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Senator from Maule"
   },
   "min_justicia_c": {
    "cartera": "Ministry of Justice and Human Rights",
    "rasgo": "Patiently protects due-process guarantees",
    "frase": "Signs nothing without reading it three times.",
-   "bio": "Fights over prisons, courts and human rights. Leans toward a more present State and respects institutions to the letter."
+   "bio": "He reviews every bill through the lens of due process and doesn't mind arriving late. Leans toward a more present State and respects institutions to the letter.",
+   "alias": "The Former Law Dean"
   },
   "min_trabajo_b": {
    "cartera": "Ministry of Labor and Social Security",
    "rasgo": "Speaks the business groups' language",
    "frase": "Calculates pensions from memory.",
-   "bio": "Talks with unions, employers and people waiting on their pensions. Trusts markets and investment more and likes to break the mold."
+   "bio": "He speaks the business groups' jargon and the unions' too. Trusts markets and investment more and likes to break the mold.",
+   "alias": "The Cabinet's Little Brother"
   },
   "min_trabajo_c": {
    "cartera": "Ministry of Labor and Social Security",
    "rasgo": "Makes the pension numbers add up",
    "frase": "Closes the deal when everyone is tired.",
-   "bio": "Talks with unions, employers and people waiting on their pensions. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "He closes negotiations at dawn, when everyone is tired. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Labor Lawyer from San Miguel"
   },
   "min_obras_b": {
    "cartera": "Ministry of Public Works",
    "rasgo": "Meets deadlines even if it upsets people",
    "frase": "Visits work sites with their own hard hat.",
-   "bio": "Thinks in concrete: highways, reservoirs and concessions. Leans toward a more present State and likes to break the mold."
+   "bio": "She keeps projects on schedule even if it means fighting the builders. Leans toward a more present State and likes to break the mold.",
+   "alias": "The Reservoir Engineer"
   },
   "min_obras_c": {
    "cartera": "Ministry of Public Works",
    "rasgo": "Work done well, if slower",
    "frase": "Prefers slow work to shoddy work.",
-   "bio": "Thinks in concrete: highways, reservoirs and concessions. Trusts markets and investment more and likes to break the mold."
+   "bio": "He would rather have a slow, well-built project than a rushed ribbon-cutting. Trusts markets and investment more and likes to break the mold.",
+   "alias": "The Paving Professor"
   },
   "min_salud_b": {
    "cartera": "Ministry of Health",
    "rasgo": "Decides fast, communicates little",
    "frase": "Drops in on hospitals unannounced.",
-   "bio": "Oversees waiting lists, hospitals and clinics. Trusts markets and investment more and is pragmatic about the rules."
+   "bio": "He makes decisions in the hospital corridor and explains them later. Trusts markets and investment more and is pragmatic about the rules.",
+   "alias": "The Press Briefing Doctor"
   },
   "min_salud_c": {
    "cartera": "Ministry of Health",
    "rasgo": "Loved by the regions, sensitive to criticism",
    "frase": "Prefers prevention to ribbon-cutting.",
-   "bio": "Oversees waiting lists, hospitals and clinics. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "The regions love her because she visits clinics without cameras. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Public Health Expert from U de Chile"
   },
   "min_vivienda_b": {
    "cartera": "Ministry of Housing and Urban Planning",
    "rasgo": "Wants housing numbers now, at some risk",
    "frase": "Wants neighborhoods, not just houses.",
-   "bio": "Measures success in homes handed over and neighborhoods restored. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He wants monthly figures for homes delivered, even at the expense of design. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Veteran of La Florida"
   },
   "min_vivienda_c": {
    "cartera": "Ministry of Housing and Urban Planning",
    "rasgo": "Prefers complete neighborhoods to quick handovers",
    "frase": "Walks the settlements before giving an opinion.",
-   "bio": "Measures success in homes handed over and neighborhoods restored. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He walks the informal settlements before giving an opinion and prefers complete neighborhoods to quick handovers. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Former Housing Spokesman"
   },
   "min_agricultura_b": {
    "cartera": "Ministry of Agriculture",
    "rasgo": "Defends the countryside, distrusts Santiago",
    "frase": "Knows what fruit fetches at the port.",
-   "bio": "Moves between the countryside, irrigation and the price of fruit. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "She defends farmers in every cabinet meeting and distrusts the figures from Santiago. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Grain Minister"
   },
   "min_agricultura_c": {
    "cartera": "Ministry of Agriculture",
    "rasgo": "Patiently modernizes irrigation",
    "frase": "Defends irrigation drop by drop.",
-   "bio": "Moves between the countryside, irrigation and the price of fruit. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He modernizes irrigation one canal at a time, with a diplomat's patience. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Farm Diplomat"
   },
   "min_mineria_b": {
    "cartera": "Ministry of Mining",
    "rasgo": "Drives big projects, divides opinion",
    "frase": "Goes down the mine before talking about it.",
-   "bio": "Knows copper and lithium pay for a good part of the party. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She goes down the mine before talking about it and pushes the big projects. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Doctor from Antofagasta"
   },
   "min_mineria_c": {
    "cartera": "Ministry of Mining",
    "rasgo": "Demands studies, avoids scandals",
    "frase": "Asks for the study before the headline.",
-   "bio": "Knows copper and lithium pay for a good part of the party. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He asks for the full study before any headline and avoids surprises. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Manager of the 33"
   },
   "min_transportes_b": {
    "cartera": "Ministry of Transportation and Telecommunications",
    "rasgo": "Optimizes routes and timetables, keeps things regular",
    "frase": "Knows when every bus route comes by.",
-   "bio": "Plays the day-to-day game: metro, buses, trains and connectivity. Trusts markets and investment more and likes to break the mold."
+   "bio": "She knows every route's frequency and won't tolerate a late bus. Trusts markets and investment more and likes to break the mold.",
+   "alias": "The Bike Lane Engineer"
   },
   "min_transportes_c": {
    "cartera": "Ministry of Transportation and Telecommunications",
    "rasgo": "Thinks twenty years ahead, slow in the short term",
    "frase": "Plans the city twenty years ahead.",
-   "bio": "Plays the day-to-day game: metro, buses, trains and connectivity. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He plans the city twenty years out and finds it hard to rush for the next election. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Bus Fare Economist"
   },
   "min_bienes_b": {
    "cartera": "Ministry of National Assets",
    "rasgo": "Sorts out state land, little charisma",
    "frase": "Recovers land nobody remembered.",
-   "bio": "Manages state territory, idle land and the coastline. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She tidies up the state land registry without fuss and without seeking cameras. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Former State Land Undersecretary"
   },
   "min_bienes_c": {
    "cartera": "Ministry of National Assets",
    "rasgo": "Recovers land for housing and parks",
    "frase": "Opens closed beaches to the public.",
-   "bio": "Manages state territory, idle land and the coastline. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He opens beaches and land to the public and tells everyone about it. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Free Beaches Communicator"
   },
   "min_energia_b": {
    "cartera": "Ministry of Energy",
    "rasgo": "Prioritizes security of supply",
    "frase": "Bets on sun and wind.",
-   "bio": "Keeps watch on electricity prices, renewables and supply. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "Before any change he asks whether the lights will stay on in every home. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Green Hydrogen Engineer"
   },
   "min_energia_c": {
    "cartera": "Ministry of Energy",
    "rasgo": "Bets big on renewables, a bit reckless",
    "frase": "Won't let a city go dark.",
-   "bio": "Keeps watch on electricity prices, renewables and supply. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He bets big on renewables and accepts the risk of being wrong. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Socialist Businessman"
   },
   "min_ambiente_b": {
    "cartera": "Ministry of the Environment",
    "rasgo": "Uncompromising on the environment, well regarded",
    "frase": "Plants trees, and deadlines too.",
-   "bio": "Balances protecting nature with investment projects. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He won't compromise on the environment, and people still trust him. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Green Academic"
   },
   "min_ambiente_c": {
    "cartera": "Ministry of the Environment",
    "rasgo": "Seeks agreements with industry",
    "frase": "Wants industry to sign the deal.",
-   "bio": "Balances protecting nature with investment projects. Leans toward a more present State and likes to break the mold."
+   "bio": "She seeks industry commitments that can be measured. Leans toward a more present State and likes to break the mold.",
+   "alias": "The COP Climatologist"
   },
   "min_segpres_b": {
    "cartera": "Ministry General Secretariat of the Presidency",
    "rasgo": "Counts votes with a watchmaker's precision",
    "frase": "Knows which committee every bill gets stuck in.",
-   "bio": "The legislative engine: schedule, urgencies and votes in Congress. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "She counts votes with a watchmaker's precision and knows every committee's sticking points. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Lawyer Who Draws the Lines"
   },
   "min_segpres_c": {
    "cartera": "Ministry General Secretariat of the Presidency",
    "rasgo": "Knows every committee, not very flexible",
    "frase": "Handles urgencies calendar in hand.",
-   "bio": "The legislative engine: schedule, urgencies and votes in Congress. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "He knows Congress's rules by heart and finds it hard to step outside them. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The Former Senate President"
   },
   "min_deporte_b": {
    "cartera": "Ministry of Sport",
    "rasgo": "Rallies the clubs, neglects the budget",
    "frase": "Cheers the goals and watches the budget.",
-   "bio": "Hands out playing fields and joy: youth sports and big events. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "He rallies the clubs easily and loses track of the budget. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Former Colo-Colo Captain"
   },
   "min_deporte_c": {
    "cartera": "Ministry of Sport",
    "rasgo": "Gets the federations in line without fuss",
    "frase": "Gets the federations in line without blowing the whistle.",
-   "bio": "Hands out playing fields and joy: youth sports and big events. Trusts markets and investment more and likes to break the mold."
+   "bio": "She brings order to sports federations with an athlete's calm and no drama. Trusts markets and investment more and likes to break the mold.",
+   "alias": "The Cabinet Tennis Player"
   },
   "min_mujer_b": {
    "cartera": "Ministry of Women and Gender Equity",
    "rasgo": "Rallies and mobilizes, sparks debate",
    "frase": "Calls people in first and argues later.",
-   "bio": "Pushes the agenda on equality, care work and gender violence. Trusts markets and investment more and is pragmatic about the rules."
+   "bio": "She calls people together first, opens the debate and settles details later. Trusts markets and investment more and is pragmatic about the rules.",
+   "alias": "The Equality Journalist"
   },
   "min_mujer_c": {
    "cartera": "Ministry of Women and Gender Equity",
    "rasgo": "Moves slowly but with broad agreements",
    "frase": "Moves forward with agreements, step by step.",
-   "bio": "Pushes the agenda on equality, care work and gender violence. Seeks a middle ground between State and market and likes to break the mold."
+   "bio": "She moves step by step, but every step is signed by everyone. Seeks a middle ground between State and market and likes to break the mold.",
+   "alias": "The Cabinet Activist"
   },
   "min_cultura_b": {
    "cartera": "Ministry of Cultures, Arts and Heritage",
    "rasgo": "Looks after heritage and the budget",
    "frase": "Defends heritage with a budget in hand.",
-   "bio": "Defends heritage, the arts and the creative industries. Seeks a middle ground between State and market and respects institutions to the letter."
+   "bio": "He defends heritage with the budget in hand and watches every peso. Seeks a middle ground between State and market and respects institutions to the letter.",
+   "alias": "The Festival Producer"
   },
   "min_cultura_c": {
    "cartera": "Ministry of Cultures, Arts and Heritage",
    "rasgo": "Fills theaters, asks for funding",
    "frase": "Fills the halls and asks for more funding.",
-   "bio": "Defends heritage, the arts and the creative industries. Trusts markets and investment more and likes to break the mold."
+   "bio": "She fills theaters and never leaves a meeting without asking for more funding. Trusts markets and investment more and likes to break the mold.",
+   "alias": "The Interactive Museum Director"
   },
   "min_ciencia_b": {
    "cartera": "Ministry of Science, Technology, Knowledge and Innovation",
    "rasgo": "Distinguished academic, not very practical",
    "frase": "Explains the hard stuff in simple words.",
-   "bio": "Bets on research, data and applied innovation. Leans toward a more present State and is pragmatic about the rules."
+   "bio": "She explains hard things in simple words, even if her projects struggle to land. Leans toward a more present State and is pragmatic about the rules.",
+   "alias": "The AI Lawyer"
   },
   "min_ciencia_c": {
    "cartera": "Ministry of Science, Technology, Knowledge and Innovation",
    "rasgo": "Connects universities with companies",
    "frase": "Brings labs and companies together.",
-   "bio": "Bets on research, data and applied innovation. Seeks a middle ground between State and market and is pragmatic about the rules."
+   "bio": "He brings labs and companies together until something sellable comes out. Seeks a middle ground between State and market and is pragmatic about the rules.",
+   "alias": "The Cabinet Neurobiologist"
   },
   "min_seguridad_b": {
    "cartera": "Ministry of Public Security",
    "rasgo": "Combines a firm hand with data",
    "frase": "Coordinates the police without raising their voice.",
-   "bio": "Takes on organized crime, the police forces and fear on the streets. Trusts markets and investment more and is pragmatic about the rules."
+   "bio": "He pairs a firm hand with statistics and coordinates the police without raising his voice. Trusts markets and investment more and is pragmatic about the rules.",
+   "alias": "The Senator from Los Ángeles"
   },
   "min_seguridad_c": {
    "cartera": "Ministry of Public Security",
    "rasgo": "Prioritizes prevention and coordination",
    "frase": "Prefers prevention to pursuit.",
-   "bio": "Takes on organized crime, the police forces and fear on the streets. Trusts markets and investment more and respects institutions to the letter."
+   "bio": "He prefers prevention to pursuit and measures every plan with data. Trusts markets and investment more and respects institutions to the letter.",
+   "alias": "The Short Agenda Engineer"
   },
   "min_interior_d": {
    "cartera": "Ministry of the Interior",
    "rasgo": "Born regionalist: arrives with the mayors already on board",
    "frase": "Knows every mayor by their nickname.",
-   "bio": "Comes from governing a young region and knows how to ask Santiago for things without a fight. Saves red tape with the municipalities; more steady than brilliant."
+   "bio": "Comes from governing a young region and knows how to ask Santiago for things without a fight. Saves red tape with the municipalities; more steady than brilliant.",
+   "alias": "The Governor of Ñuble"
   },
   "min_exteriores_d": {
    "cartera": "Ministry of Foreign Affairs",
    "rasgo": "Foreign-trade technocrat: closes chapters, not headlines",
    "frase": "Knows the wine tariffs by heart.",
-   "bio": "Spent twenty years at free-trade negotiating tables. Moves the agenda at little political cost, but lacks street smarts in a diplomatic crisis."
+   "bio": "Spent twenty years at free-trade negotiating tables. Moves the agenda at little political cost, but lacks street smarts in a diplomatic crisis.",
+   "alias": "The Treaty Negotiator"
   },
   "min_defensa_d": {
    "cartera": "Ministry of National Defence",
    "rasgo": "Command discipline: tidies up the chain of command, clashes with the press",
    "frase": "Greets everyone with a firm handshake.",
-   "bio": "Spent a lifetime in the Navy and knows every procurement contract. Brings order without spending capital, but the martial tone costs on television."
+   "bio": "Spent a lifetime in the Navy and knows every procurement contract. Brings order without spending capital, but the martial tone costs on television.",
+   "alias": "The Retired Admiral"
   },
   "min_hacienda_d": {
    "cartera": "Ministry of Finance",
    "rasgo": "Guardian of the budget line: saves on every item",
    "frase": "Finds the money hidden in every budget line.",
-   "bio": "Made a career in the office that draws up the Budget Act. Saves you red tape with Congress, but carries no weight of her own in the markets."
+   "bio": "Made a career in the office that draws up the Budget Act. Saves you red tape with Congress, but carries no weight of her own in the markets.",
+   "alias": "The Budget Director"
   },
   "min_segegob_d": {
    "cartera": "Government Spokesperson's Office",
    "rasgo": "Friendly voice: reaches the regions, lets phrases slip",
    "frase": "Greets the listeners of every region by name.",
-   "bio": "Hosted the morning show on a southern radio station for years. Connects with people without spending capital, but improvises far too much."
+   "bio": "Hosted the morning show on a southern radio station for years. Connects with people without spending capital, but improvises far too much.",
+   "alias": "The Regional Radio Host"
   },
   "min_economia_d": {
    "cartera": "Ministry of Economy, Development and Tourism",
    "rasgo": "Voice of the corner shop: unblocks the small stuff, not the big",
    "frase": "Counts the closed-down shops on every street.",
-   "bio": "Founded a grocers' association and knows 30-day payment terms first-hand. Saves red tape, but big investors don't take her seriously."
+   "bio": "Founded a grocers' association and knows 30-day payment terms first-hand. Saves red tape, but big investors don't take her seriously.",
+   "alias": "The Small Business Leader"
   },
   "min_social_d": {
    "cartera": "Ministry of Social Development and Family",
    "rasgo": "Fieldworker: knows every case file, asks for more budget",
    "frase": "Has the social registry in her head.",
-   "bio": "Worked thirty years at the municipal social-assistance office. Light on red tape and loved in the poorer neighbourhoods, though she rarely delivers a big number."
+   "bio": "Worked thirty years at the municipal social-assistance office. Light on red tape and loved in the poorer neighbourhoods, though she rarely delivers a big number.",
+   "alias": "The Social Worker from La Pintana"
   },
   "min_educacion_d": {
    "cartera": "Ministry of Education",
    "rasgo": "School administrator: knows enrolment, clashes with the unions",
    "frase": "Talks about freedom of choice in every meeting.",
-   "bio": "Runs a network of schools in the north. Saves moves with parents, but the teachers' union sees him as an adversary."
+   "bio": "Runs a network of schools in the north. Saves moves with parents, but the teachers' union sees him as an adversary.",
+   "alias": "The Charter School Operator"
   },
   "min_justicia_d": {
    "cartera": "Ministry of Justice and Human Rights",
    "rasgo": "A prosecutor's rigour: puts the courts in order, doesn't negotiate",
    "frase": "Arrives with the case file underlined.",
-   "bio": "Led a regional prosecutor's office and knows every prison in the country. Saves red tape with the justice system, but negotiates little in Congress."
+   "bio": "Led a regional prosecutor's office and knows every prison in the country. Saves red tape with the justice system, but negotiates little in Congress.",
+   "alias": "The Retired Regional Prosecutor"
   },
   "min_trabajo_d": {
    "cartera": "Ministry of Labour and Social Security",
    "rasgo": "Veteran trade unionist: calms strikes, scares business groups",
    "frase": "Turns up to the table with a hard hat and a folder.",
-   "bio": "Was a union leader at a state-owned mine. Saves on negotiating tables, but business distrusts every announcement."
+   "bio": "Was a union leader at a state-owned mine. Saves on negotiating tables, but business distrusts every announcement.",
+   "alias": "The Copper Union Leader"
   },
   "min_obras_d": {
    "cartera": "Ministry of Public Works",
    "rasgo": "Works in remote areas: saves on logistics, moves slowly",
    "frase": "Knows when every mountain pass closes.",
-   "bio": "Built roads on the Carretera Austral in the rain with no signal. Saves moves on regional works, but his pace is slow for the capital."
+   "bio": "Built roads on the Carretera Austral in the rain with no signal. Saves moves on regional works, but his pace is slow for the capital.",
+   "alias": "The Road Engineer from Aysén"
   },
   "min_salud_d": {
    "cartera": "Ministry of Health",
    "rasgo": "Hospital manager: knows the beds, not the politics",
    "frase": "Does ward rounds in A&E on Sundays.",
-   "bio": "Ran a regional hospital during a pandemic. Saves red tape with the health services, but is a stranger in Congress."
+   "bio": "Ran a regional hospital during a pandemic. Saves red tape with the health services, but is a stranger in Congress.",
+   "alias": "The Regional Hospital Director"
   },
   "min_vivienda_d": {
    "cartera": "Ministry of Housing and Urban Development",
    "rasgo": "Shanty-town organiser: mobilises people, messes up the numbers",
    "frase": "Knows every housing committee by name.",
-   "bio": "Came into politics from a committee of families living doubled-up. Moves families without spending capital, but promises more keys than the budget can hold."
+   "bio": "Came into politics from a committee of families living doubled-up. Moves families without spending capital, but promises more keys than the budget can hold.",
+   "alias": "The Housing Committee Organizer"
   },
   "min_agricultura_d": {
    "cartera": "Ministry of Agriculture",
    "rasgo": "Family farmer: talks to the countryside, forgets the city",
    "frase": "Checks the price of wine before the newspaper.",
-   "bio": "Her family has grown vines on the dry-farmed coast for four generations. Saves red tape with farming groups, but the urban agenda is foreign to her."
+   "bio": "Her family has grown vines on the dry-farmed coast for four generations. Saves red tape with farming groups, but the urban agenda is foreign to her.",
+   "alias": "The Winegrower from Maule"
   },
   "min_mineria_d": {
    "cartera": "Ministry of Mining",
    "rasgo": "Small-scale mining: defends the prospectors, clashes with the big companies",
    "frase": "Brings rock samples to every meeting.",
-   "bio": "Worked a mine shaft in Tierra Amarilla with her father. Saves red tape with small-scale mining, but big mining looks at her warily."
+   "bio": "Worked a mine shaft in Tierra Amarilla with her father. Saves red tape with small-scale mining, but big mining looks at her warily.",
+   "alias": "The Small Miner from Atacama"
   },
   "min_transportes_d": {
    "cartera": "Ministry of Transport and Telecommunications",
    "rasgo": "A man of the road: unblocks freight transport, threatens strikes",
    "frase": "Knows every toll by heart.",
-   "bio": "Led the truck owners' association and knows how to shut down a highway. Saves moves with freight transport, but his style scares everyone else."
+   "bio": "Led the truck owners' association and knows how to shut down a highway. Saves moves with freight transport, but his style scares everyone else.",
+   "alias": "The Trucking Union Man"
   },
   "min_bienes_d": {
    "cartera": "Ministry of National Assets",
    "rasgo": "Land registry up to date: puts state land in order, without flair",
    "frase": "Carries a folded map in his pocket.",
-   "bio": "Surveyed state land from Porvenir to Puerto Williams. Saves registry red tape, but nobody knows him outside his agency."
+   "bio": "Surveyed state land from Porvenir to Puerto Williams. Saves registry red tape, but nobody knows him outside his agency.",
+   "alias": "The Surveyor from Magallanes"
   },
   "min_energia_d": {
    "cartera": "Ministry of Energy",
    "rasgo": "Solar entrepreneur: brings in investment, clashes with regulators",
    "frase": "Measures the desert's solar radiation on her phone.",
-   "bio": "Set up a solar-panel company in Calama and knows every concession. Saves red tape with energy companies, but regulators see her as an interested party."
+   "bio": "Set up a solar-panel company in Calama and knows every concession. Saves red tape with energy companies, but regulators see her as an interested party.",
+   "alias": "The Northern Solar Engineer"
   },
   "min_ambiente_d": {
    "cartera": "Ministry of the Environment",
    "rasgo": "Outdoors man: defends the parks, distrusts industry",
    "frase": "Shows up at La Moneda in hiking boots.",
-   "bio": "Spent years looking after trails in a southern national park. Saves red tape with local communities, but companies see him as an adversary."
+   "bio": "Spent years looking after trails in a southern national park. Saves red tape with local communities, but companies see him as an adversary.",
+   "alias": "The Patagonia Park Ranger"
   },
   "min_segpres_d": {
    "cartera": "Ministry General Secretariat of the Presidency",
    "rasgo": "Legislative operator: counts party votes, not people's",
    "frase": "Carries the Senate rulebook with coloured tabs.",
-   "bio": "Was a caucus adviser for three terms. Saves moves in Congress, but his first loyalty is to his party."
+   "bio": "Was a caucus adviser for three terms. Saves moves in Congress, but his first loyalty is to his party.",
+   "alias": "The Quorum Lawyer"
   },
   "min_deporte_d": {
    "cartera": "Ministry of Sport",
    "rasgo": "Popular athlete: fills stadiums, doesn't know the State",
    "frase": "Jogs to her meetings.",
-   "bio": "Won the capital's marathon and then coached schoolchildren in her commune. Mobilises without spending capital, but the federations' rulebooks are beyond her."
+   "bio": "Won the capital's marathon and then coached schoolchildren in her commune. Mobilises without spending capital, but the federations' rulebooks are beyond her.",
+   "alias": "The Santiago Marathon Runner"
   },
   "min_mujer_d": {
    "cartera": "Ministry of Women and Gender Equity",
    "rasgo": "Family-court litigator: down to earth, not much of an activist",
    "frase": "Knows every child-support case.",
-   "bio": "Litigated for years in regional family courts. Saves red tape with the judiciary, but women's organisations find her distant."
+   "bio": "Litigated for years in regional family courts. Saves red tape with the judiciary, but women's organisations find her distant.",
+   "alias": "The Family Lawyer"
   },
   "min_cultura_d": {
    "cartera": "Ministry of Cultures, Arts and Heritage",
    "rasgo": "Folk-club artist: rallies the artists, divides the public",
    "frase": "Tunes the guitar before every meeting.",
-   "bio": "Has spent forty years singing at folk clubs and festivals. Saves red tape with the arts world, but his opinions inflame the other half of the country."
+   "bio": "Has spent forty years singing at folk clubs and festivals. Saves red tape with the arts world, but his opinions inflame the other half of the country.",
+   "alias": "The New Song Singer-Songwriter"
   },
   "min_ciencia_d": {
    "cartera": "Ministry of Science, Technology, Knowledge and Innovation",
    "rasgo": "Scientist with reach: explains the sky, asks for funding",
    "frase": "Talks about galaxies the way others talk about the weather.",
-   "bio": "Ran an observatory in the north and fills auditoriums talking about stars. Saves red tape with the universities, but asks for more funding than there is."
+   "bio": "Ran an observatory in the north and fills auditoriums talking about stars. Saves red tape with the universities, but asks for more funding than there is.",
+   "alias": "The Atacama Astronomer"
   },
   "min_seguridad_d": {
    "cartera": "Ministry of Public Security",
    "rasgo": "Police command: knows the stations, clashes with human rights",
    "frase": "Reads the police report before the newspaper.",
-   "bio": "Was zone chief in the country's toughest region. Saves red tape with the police, but every statement he makes starts a controversy."
+   "bio": "Was zone chief in the country's toughest region. Saves red tape with the police, but every statement he makes starts a controversy.",
+   "alias": "The Former Police General"
   }
  }
 }

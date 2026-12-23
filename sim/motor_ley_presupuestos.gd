@@ -178,21 +178,27 @@ func aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictio
 		_m.mod.empresas.fijar_retiros_ley(anio, retiros)
 	var meta := e.ind("fiscal")
 	var o: Dictionary = cfg["orientaciones"][orientacion]
+	var voto := _m.legal.votar(e, String(cfg["tipo_ley"]), -1, -apoyo)  # §R7: se vota antes de aplicar: un rechazo cambia lo que rige
+	var aprobada := bool(voto["aprobada"])
+	var rech: Dictionary = cfg.get("rechazo", {})
 	var hechos: Array = []
 	for ef in o["efectos"]:
+		if not aprobada and not rech.is_empty() and float(ef["delta"]) > 0.0 and String(ef["ind"]) != "fiscal":
+			continue  # §R7: sin despacho rige el gasto, pero no lo que el Congreso no votó (el alza de aprobación del gasto expansivo)
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
 		_m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
-	_m.economia.ajustar(o["economia"])
-	var voto := _m.legal.votar(e, String(cfg["tipo_ley"]), -1, -apoyo)
-	var aprobada := bool(voto["aprobada"])
+	_m.economia.ajustar(o["economia"] if aprobada or rech.is_empty() else {})
 	var costo := 0.0
 	if not aprobada:  # sin despacho rige el proyecto del Ejecutivo (Art. 67 CPR), con costo político
 		costo = float(cfg["costo_capital_sin_despacho"])
 		_m.fx.sumar_ind("capital", -costo)
 		hechos.append({"ind": "capital", "delta": -costo})
+		for ef in rech.get("efectos", []):  # §R7: un rechazo del presupuesto también cuesta en la calle y en la coalición
+			_m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]), String(rech["texto_motivo"]))
+			hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	var st: Dictionary = _st().duplicate(true)
 	st["anios"][str(anio)] = {"orientacion": orientacion, "aprobada": aprobada, "semana": _m.eventos.semana_abs(), "meta": meta, "evaluada": false}
 	e.extra["lp"] = st

@@ -165,7 +165,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	fx.reiniciar_motivos()
 	votaciones_semana = []
 	if estado.etapa == "gobierno":
-		votaciones_semana = cartas.resolver_proyectos() + agenda.avanzar()  # leyes de la mano y de la agenda legislativa
+		votaciones_semana = cartas.resolver_proyectos() + mod.exigencia.premiar_agenda(agenda.avanzar())  # leyes de la mano y de la agenda legislativa (§R7: con premio)
 		sectra.avanzar()
 		resumen["leyes"] = votaciones_semana
 		resumen["obras_terminadas"] = obras.avanzar(estado, estado.dias_por_turno, fx.aplicar_efecto, fx.marcar_cumplida).size()

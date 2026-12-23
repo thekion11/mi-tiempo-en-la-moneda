@@ -32,6 +32,7 @@ var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
+var exigencia: ExigenciaGobierno  # ciclo y choques económicos, recortes obligados, crisis de deuda, ahorro en el FEES y reglas por dificultad (§R7)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
@@ -52,6 +53,9 @@ var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación d
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
 var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
+var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
+var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
+var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -85,6 +89,7 @@ func _init(p_motor: MotorTurno) -> void:
 	remocion = MotorRemocion.new(p_motor)
 	partido = PartidoEstructura.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
+	exigencia = ExigenciaGobierno.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
@@ -105,8 +110,13 @@ func _init(p_motor: MotorTurno) -> void:
 	plebiscito = MotorPlebiscito.new(p_motor)
 	legitimidad = EscenarioLegitimidad.new(p_motor)
 	medidor = EscenarioMedidor.new(p_motor)
+	campana_dec = CampanaDecisiones.new(p_motor)
+	reglas = ReglasVigentes.new(p_motor)
+	sistemas = SistemasR8.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
+	reglas.enlazar()  # §R8: velocidad de obras por reformas
+	p_motor.legal.reglas = sistemas.regla_legal
 
 
 func amanecer_gobierno() -> void:
@@ -120,6 +130,7 @@ func amanecer_gobierno() -> void:
 	cola_empresas.amanecer()  # §FB: antes del aporte del periodo, para que una decisión en cola ya cuente
 	empresas.amanecer()
 	fondo.amanecer()
+	exigencia.amanecer()  # §R7: después del FEES (su rescate ya ocurrió) y antes de los subsidios
 	subsidios.amanecer()
 	acuerdos.amanecer()
 	tecnologias.amanecer()
@@ -141,6 +152,8 @@ func amanecer_gobierno() -> void:
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
+	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
+	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -206,8 +219,12 @@ func reproducir(ent: Dictionary) -> void:
 		tension.reproducir(ent)
 	elif String(ent["modulo"]) == "pleb":
 		plebiscito.reproducir(ent)
+	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
+		campana_dec.reproducir(ent)
+	elif String(ent["modulo"]) == "r8":
+		sistemas.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana()  # y avisos del medidor de la época
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana()  # medidor de la época; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

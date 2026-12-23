@@ -80,6 +80,29 @@ def multitud(dur, vol=0.5):
     return out
 
 
+def barrido(f0, f1, dur, vol=0.3, decay=8.0):
+    """Barrido de frecuencia (f0 a f1) con envolvente suave: el «whoosh» de un panel que se abre."""
+    out, fase = [], 0.0
+    for i in range(int(SR * dur)):
+        t = i / SR
+        f = f0 + (f1 - f0) * (t / dur)
+        fase += 2 * math.pi * f / SR
+        env = math.sin(math.pi * min(1.0, t / dur)) * math.exp(-decay * t * 0.2)
+        out.append(vol * env * math.sin(fase))
+    return out
+
+
+def soplo(dur, vol=0.3, lp_ini=0.05, lp_fin=0.5, semilla=3):
+    """Ruido que se aclara (filtro que se abre) con forma de campana: aire, papel o carta que pasa."""
+    rng = random.Random(semilla)
+    y, out, n = 0.0, [], int(SR * dur)
+    for i in range(n):
+        lp = lp_ini + (lp_fin - lp_ini) * i / n
+        y += (rng.uniform(-1, 1) - y) * lp
+        out.append(vol * y * math.sin(math.pi * i / n))
+    return out
+
+
 def guardar(nombre, datos):
     if SOLO and nombre not in SOLO:
         return
@@ -126,6 +149,23 @@ def main() -> None:
     guardar("logro", mezcla(secuencia([(tono(784, 0.08, 0.35, decay=14, arm=2.76), 0.0), (tono(988, 0.08, 0.35, decay=14, arm=2.76), 0.0),
                                        (tono(1175, 0.08, 0.35, decay=14, arm=2.76), 0.0), (tono(1568, 0.55, 0.4, decay=5, arm=2.76), 0.0)]),
                             secuencia([(tono(392, 0.24, 0.0), 0.0), (tono(784, 0.55, 0.22, decay=4), 0.0)])))
+
+    # §R11 (22-dic-2026): sonidos de acciones frecuentes que no tenían uno propio.
+    # panel: abrir un panel (un soplo breve y un barrido suave hacia arriba); carta: robar o repartir (golpe de papel corto).
+    guardar("panel", mezcla(soplo(0.16, 0.35, 0.04, 0.35, 5), barrido(300, 520, 0.16, 0.12)))
+    guardar("carta", mezcla(soplo(0.09, 0.5, 0.3, 0.8, 9), tono(1800, 0.03, 0.1, decay=80)))
+    # encuesta: dos tics que suben (una barra del gráfico que crece) sobre un roce de papel.
+    guardar("encuesta", mezcla(secuencia([(tono(1046, 0.06, 0.3, decay=30), 0.05), (tono(1318, 0.12, 0.3, decay=20), 0.0)]), soplo(0.22, 0.12, 0.2, 0.6, 13)))
+    # pagina: pasar la página del diario (dos roces de papel, el segundo más largo).
+    guardar("pagina", secuencia([(soplo(0.08, 0.35, 0.3, 0.9, 17), 0.02), (soplo(0.22, 0.45, 0.15, 0.7, 19), 0.0)]))
+    # camara: obturador de prensa (dos clics y un roce): spots y entrevistas.
+    guardar("camara", secuencia([(mezcla(ruido(0.025, 0.6, decay=150, lp=0.9), tono(2400, 0.02, 0.2, decay=120)), 0.05),
+                                 (mezcla(ruido(0.03, 0.5, decay=120, lp=0.8), tono(1800, 0.03, 0.15, decay=100)), 0.0)]))
+    # urna: el voto que cae en la urna (roce de papel y un golpe de madera hueco).
+    guardar("urna", secuencia([(soplo(0.14, 0.3, 0.2, 0.7, 23), 0.0), (mezcla(tono(180, 0.25, 0.5, decay=18, arm=2.3), ruido(0.04, 0.4, decay=70, lp=0.25)), 0.0)]))
+    # monedas: presupuesto y caja (tres tintineos metálicos desparejos).
+    guardar("monedas", secuencia([(tono(2637, 0.1, 0.3, decay=25, arm=1.5), 0.03), (tono(3136, 0.08, 0.25, decay=30, arm=1.5), 0.02),
+                                  (tono(2794, 0.16, 0.3, decay=18, arm=1.5), 0.0)]))
 
 
 if __name__ == "__main__":

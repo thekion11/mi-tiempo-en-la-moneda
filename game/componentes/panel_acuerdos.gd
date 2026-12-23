@@ -45,7 +45,10 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			continue
 		var cuerpo := FilasUI.col(4)
 		cuerpo.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])), 13, Tema.TEXTO, true, 600))
-		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else Idioma.t("ratificado en tu gobierno (acuerdo inventado)")], 11, Tema.TEXTO_SUAVE, false, 600))
+		cuerpo.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(a["tipo"])), (Idioma.t("vigente desde %d") % int(a["vigor"])) if bool(a["real"]) else Idioma.t("ratificado en tu gobierno (acuerdo inventado)")], 11, Tema.TEXTO_SUAVE, false, 600))
+		var gana := TextosMundo.linea_acuerdo(String(a["id"]))  # §R10: qué gana y qué cede Chile
+		if gana != "":
+			cuerpo.add_child(Tema.etiqueta(gana, 11, Tema.TEXTO_SUAVE, false, 600))
 		if gob:
 			var chips := HFlowContainer.new()
 			chips.add_theme_constant_override("h_separation", 6)
@@ -61,12 +64,15 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		col.add_child(FilasUI.tarjeta(cuerpo))
 	col.add_child(FilasUI.titulo("Por negociar"))
 	for a in por_negociar:
-		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s (acuerdo inventado)") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], FilasUI.HONDO, Tema.TEXTO, 12, 64)
+		var b := Tema.boton(Idioma.t("%s · %d %% de éxito\n%s (acuerdo inventado)") % [Idioma.t(String(a["nombre"])), roundi(100.0 * ac.prob_exito(String(a["id"]))), Idioma.t(String(a["tipo"]))], FilasUI.HONDO, Tema.TEXTO, 12, 64)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.set_meta("acuerdo", String(a["id"]))
 		b.disabled = not gob or not bool(ac.verificar("negociar", String(a["id"]))["ok"])
 		b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.negociar(String(a["id"])), "negociar")))
 		col.add_child(b)
+		var linea := TextosMundo.linea_acuerdo(String(a["id"]))  # §R10: qué ganaría y qué cedería Chile
+		if linea != "":
+			col.add_child(Tema.etiqueta(linea, 11, Tema.TEXTO_SUAVE, false, 600))
 	if gob and not por_negociar.is_empty():
 		var v := ac.verificar("negociar", String(por_negociar[0]["id"]))
 		if not bool(v["ok"]):

@@ -42,7 +42,15 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 			linea = Idioma.t("Requiere otra tecnología primero")
 		_:
 			linea = Idioma.t("%s · %s por semana") % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
-	var b := Tema.boton("%s\n%s" % [String(t["nombre"]), linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 52)
+	var detalle := Idioma.t(String(t.get("texto", "")))
+	var eco: Dictionary = t.get("reglas", {}).get("economia_semanal", {})
+	if not eco.is_empty():  # §R8: efecto económico que dura mientras la tecnología esté completa
+		var nombres: Array[String] = []
+		for ind in motor.catalogo_leyes["economia"]["indicadores"]:
+			if eco.has(String(ind["id"])):
+				nombres.append(Idioma.t(String(ind["nombre"])))
+		detalle += " " + Idioma.t("Empuja cada semana: %s.") % ", ".join(nombres)
+	var b := Tema.boton("%s\n%s\n%s" % [Idioma.t(String(t["nombre"])), detalle, linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 72)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.name = "Tec_" + id
 	b.set_meta("tec", id)

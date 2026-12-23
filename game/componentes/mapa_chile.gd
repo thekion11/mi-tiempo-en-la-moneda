@@ -105,6 +105,7 @@ func cargar_geo(geo: Dictionary) -> void:
 
 
 func actualizar(p_valores: Dictionary, p_obras: Dictionary = {}, p_propuestas: Dictionary = {}) -> void:
+	accessibility_name = tr("Mapa de Chile por aprobación: toca una región o usa la lista de regiones")  # §R11; la descripción la pone quien sabe el orden (PantallaDia)
 	var cambios := {}
 	for id in p_valores.keys():
 		if _previos.has(id) and absf(float(p_valores[id]) - float(_previos[id])) >= 0.3:

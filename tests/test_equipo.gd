@@ -14,8 +14,9 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var m := AyudaV2.gobierno(datos, 41)
 	var est := m.estado
-	# bono por aprobación: +1 por cada umbral superado (45, 55, 65, 75, 85, 95)
-	var esperado := {40.0: 0, 44.9: 0, 45.0: 1, 54.0: 1, 55.0: 2, 64.9: 2, 65.0: 3, 75.0: 4, 85.0: 5, 95.0: 6, 100.0: 6}
+	# bono por aprobación: +1 por cada umbral superado (45, 55, 65, 75, 85, 95), con tope (§R7: +2)
+	var tope := int(datos["leyes"]["bono_movimientos"].get("tope", 99))
+	var esperado := {40.0: 0, 44.9: 0, 45.0: 1, 54.0: 1, 55.0: 2, 64.9: 2, 65.0: mini(3, tope), 75.0: mini(4, tope), 85.0: mini(5, tope), 95.0: mini(6, tope), 100.0: mini(6, tope)}
 	for apr in esperado.keys():
 		est.indicadores["aprobacion"] = apr
 		_check(m.movimientos.bono_aprobacion() == int(esperado[apr]), "bono a %.1f%% = %d (da %d)" % [apr, esperado[apr], m.movimientos.bono_aprobacion()])

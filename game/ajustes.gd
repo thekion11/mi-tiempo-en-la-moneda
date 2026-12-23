@@ -26,6 +26,7 @@ static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Cie
 static var asistente: bool = true  # §FB: la asistente resume cada semana al terminar los eventos
 static var musica_ofrecida: bool = false  # R2-interfaz: en Android ya se ofreció encender la música (una sola vez)
 static var voces: bool = true  # voces cortas de los personajes (Voces, 14-dic-2026)
+static var voces_en: bool = false  # §R9: jugando en inglés, las voces (grabadas en español) parten apagadas; el mismo interruptor las enciende
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
 static var compartir_estadisticas: bool = false  # enviar los conteos anónimos (Estadisticas): APAGADO; se enciende solo con consentimiento explícito
 static var idioma: String = ""  # "es" o "en" (Idioma); vacío = aún sin elegir: se toma del sistema
@@ -90,6 +91,7 @@ static func cargar() -> void:
 		asistente = bool(d.get("asistente", true))
 		voces = bool(d.get("voces", true))
 		musica_ofrecida = bool(d.get("musica_ofrecida", false))
+		voces_en = bool(d.get("voces_en", false))
 		idioma = str(d.get("idioma", ""))
 	_aplicar_idioma()
 	aplicar_ahorro()
@@ -108,7 +110,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces, "musica_ofrecida": musica_ofrecida,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces, "musica_ofrecida": musica_ofrecida, "voces_en": voces_en,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
 
 
@@ -134,7 +136,7 @@ static func leer(clave: String) -> bool:
 		"metricas": return metricas
 		"compartir_estadisticas": return compartir_estadisticas
 		"asistente": return asistente
-		"voces": return voces
+		"voces": return voces_en if Idioma.ingles() else voces  # §R9: cada idioma con su interruptor
 		"dislexia": return dislexia
 		"ahorro": return ahorro
 		_: return animaciones
@@ -161,7 +163,10 @@ static func poner(clave: String, valor: bool) -> void:
 		"compartir_estadisticas": compartir_estadisticas = valor
 		"asistente": asistente = valor
 		"voces":
-			voces = valor
+			if Idioma.ingles():
+				voces_en = valor
+			else:
+				voces = valor
 			if not valor:
 				Voces.callar()
 		"dislexia":

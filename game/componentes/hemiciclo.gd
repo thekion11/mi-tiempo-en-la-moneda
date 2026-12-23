@@ -25,6 +25,7 @@ func configurar_votos(p_total: int, favor: int, abst: int, contra: int, mostrar_
 	bloques = [[favor, Tema.bien()], [abst, Color("#9AA9C0")], [contra, Tema.mal()]]
 	numero = favor if mostrar_numero else -1
 	texto_central = tr("votos a favor")
+	accessibility_name = tr("Votación: %d a favor, %d abstenciones y %d en contra, de %d") % [favor, abst, contra, p_total]  # §R11: el lector de pantalla
 	_sucio = true
 	queue_redraw()
 
@@ -34,6 +35,7 @@ func configurar_bloques(p_total: int, p_bloques: Array, p_numero: int = -1, p_te
 	bloques = p_bloques
 	numero = p_numero
 	texto_central = p_texto
+	Accesible.hemiciclo(self, p_total, p_bloques, p_texto)  # §R11: escaños por bloque para el lector de pantalla
 	_sucio = true
 	queue_redraw()
 
