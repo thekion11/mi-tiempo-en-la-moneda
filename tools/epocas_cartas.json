@@ -1607,6 +1607,66 @@
   "real_plebiscito_consejo_2023": {
    "desde": 2023,
    "razon": "Propuesta del Consejo Constitucional, plebiscito del 17-dic-2023."
+  },
+  "dil_bono_invierno": {
+   "desde": 2008,
+   "razon": "Bono de invierno como aporte estatal masivo: Aporte Familiar Permanente y bonos de invierno (2009 en adelante); queda en la era moderna."
+  },
+  "dil_cierre_termoelectrica": {
+   "desde": 2019,
+   "razon": "Plan de descarbonización: cierre de centrales a carbón anunciado en 2019."
+  },
+  "dil_peaje_puerto": {
+   "desde": 1990,
+   "razon": "Peajes de acceso portuario en un sistema de concesiones: era moderna (anio_desconocido)."
+  },
+  "dil_royalty_salmon": {
+   "desde": 1990,
+   "razon": "Industria salmonera de exportación: desde los años 80-90; criterio conservador de la era moderna."
+  },
+  "dil_militarizar_macrozona": {
+   "desde": 2021,
+   "razon": "«Macrozona Sur»: término y despliegue militar de 2021-2022."
+  },
+  "dil_recorte_ministerios": {
+   "desde": 1990,
+   "razon": "Subsecretarías del Estado actual: era moderna (anio_desconocido)."
+  },
+  "dil_obras_apuradas": {
+   "desde": 1990,
+   "razon": "Inauguraciones de obras públicas con fines electorales: sin fecha segura, era moderna."
+  },
+  "dil_perdonazo_multas": {
+   "desde": 1990,
+   "razon": "Condonación de multas tributarias a pymes: era moderna (anio_desconocido)."
+  },
+  "dil_congelar_pasaje": {
+   "desde": 2007,
+   "razon": "Subsidio al pasaje del transporte público: Transantiago (2007) y ley espejo (2009)."
+  },
+  "dil_aguas_consumo": {
+   "desde": 2022,
+   "razon": "Prioridad del consumo humano del agua: reforma al Código de Aguas, Ley 21.435 (2022)."
+  },
+  "dil_cupos_universidades": {
+   "desde": 1990,
+   "razon": "Universidades estatales y su matrícula: criterio conservador de la era moderna."
+  },
+  "dil_servicios_regiones": {
+   "desde": 1990,
+   "razon": "Traslado de servicios públicos a regiones: era moderna (anio_desconocido)."
+  },
+  "dil_impuesto_tabaco": {
+   "desde": 1990,
+   "razon": "Impuesto específico al tabaco en su forma actual: era moderna (anio_desconocido)."
+  },
+  "dil_retiro_frontera": {
+   "desde": 2018,
+   "razon": "Despliegue militar en la frontera norte por la migración: desde 2018-2023."
+  },
+  "dil_vender_acciones": {
+   "desde": 1998,
+   "razon": "Participación estatal en sanitarias privatizadas: privatización de 1998-2004."
   }
  },
  "cartas": {
@@ -11739,6 +11799,81 @@
    "desde": 2014,
    "razon": "Carta de un plan nacional: Política Nacional de Desarrollo Urbano (enero de 2014) (2014).",
    "metodo": "regla:plan_nacional"
+  },
+  "dil_bono_invierno": {
+   "desde": 2008,
+   "razon": "Bono de invierno como aporte estatal masivo: Aporte Familiar Permanente y bonos de invierno (2009 en adelante); queda en la era moderna.",
+   "metodo": "manual"
+  },
+  "dil_cierre_termoelectrica": {
+   "desde": 2019,
+   "razon": "Plan de descarbonización: cierre de centrales a carbón anunciado en 2019.",
+   "metodo": "manual"
+  },
+  "dil_peaje_puerto": {
+   "desde": 1990,
+   "razon": "Peajes de acceso portuario en un sistema de concesiones: era moderna (anio_desconocido).",
+   "metodo": "manual"
+  },
+  "dil_royalty_salmon": {
+   "desde": 1990,
+   "razon": "Industria salmonera de exportación: desde los años 80-90; criterio conservador de la era moderna.",
+   "metodo": "manual"
+  },
+  "dil_militarizar_macrozona": {
+   "desde": 2021,
+   "razon": "«Macrozona Sur»: término y despliegue militar de 2021-2022.",
+   "metodo": "manual"
+  },
+  "dil_recorte_ministerios": {
+   "desde": 1990,
+   "razon": "Subsecretarías del Estado actual: era moderna (anio_desconocido).",
+   "metodo": "manual"
+  },
+  "dil_obras_apuradas": {
+   "desde": 1990,
+   "razon": "Inauguraciones de obras públicas con fines electorales: sin fecha segura, era moderna.",
+   "metodo": "manual"
+  },
+  "dil_perdonazo_multas": {
+   "desde": 1990,
+   "razon": "Condonación de multas tributarias a pymes: era moderna (anio_desconocido).",
+   "metodo": "manual"
+  },
+  "dil_congelar_pasaje": {
+   "desde": 2007,
+   "razon": "Subsidio al pasaje del transporte público: Transantiago (2007) y ley espejo (2009).",
+   "metodo": "manual"
+  },
+  "dil_aguas_consumo": {
+   "desde": 2022,
+   "razon": "Prioridad del consumo humano del agua: reforma al Código de Aguas, Ley 21.435 (2022).",
+   "metodo": "manual"
+  },
+  "dil_cupos_universidades": {
+   "desde": 1990,
+   "razon": "Universidades estatales y su matrícula: criterio conservador de la era moderna.",
+   "metodo": "manual"
+  },
+  "dil_servicios_regiones": {
+   "desde": 1990,
+   "razon": "Traslado de servicios públicos a regiones: era moderna (anio_desconocido).",
+   "metodo": "manual"
+  },
+  "dil_impuesto_tabaco": {
+   "desde": 1990,
+   "razon": "Impuesto específico al tabaco en su forma actual: era moderna (anio_desconocido).",
+   "metodo": "manual"
+  },
+  "dil_retiro_frontera": {
+   "desde": 2018,
+   "razon": "Despliegue militar en la frontera norte por la migración: desde 2018-2023.",
+   "metodo": "manual"
+  },
+  "dil_vender_acciones": {
+   "desde": 1998,
+   "razon": "Participación estatal en sanitarias privatizadas: privatización de 1998-2004.",
+   "metodo": "manual"
   }
  }
 }

@@ -81,6 +81,12 @@ static func mal() -> Color:
 	return Color("#E69F00") if Ajustes.daltonico else BAJA_TEXTO
 
 
+static func oposicion() -> Color:
+	## Bancada contraria en los hemiciclos (§R9): con daltonismo, bermellón (Okabe-Ito) en vez del naranja de mal(), que junto al oro de
+	## «Tu bancada» casi no se distinguía; sin daltonismo, igual que mal().
+	return ESCALA_DALTONICA[0] if Ajustes.daltonico else mal()
+
+
 static func bien_tinta() -> Color:
 	## Igual que bien(), para texto sobre fondos claros (crema): contraste ≥ 4,8:1.
 	return Color("#0072B2") if Ajustes.daltonico else Color("#1F7A50")
@@ -340,6 +346,12 @@ static func etiqueta(texto: String, tam: int = 12, color: Color = TEXTO, titulo:
 	return l
 
 
+static func tam_corta(tam: int, tope: float = 1.2) -> int:
+	## §R9: tamaño de un texto de una sola línea de la pantalla principal con la letra grande: crece, pero menos que el texto con ajuste de
+	## línea (hasta `tope`), para que la cabecera y las cartas crezcan sin desbordar.
+	return roundi(float(tam) * minf(Ajustes.escala_texto(), tope))
+
+
 static func etiqueta_corta(texto: String, tam: int = 12, color: Color = TEXTO, titulo: bool = false, peso: int = 400) -> Label:
 	var l := etiqueta(texto, tam, color, titulo, peso)
 	l.add_theme_font_size_override("font_size", tam)  # sin ajuste de línea: no se agranda para no desbordar
@@ -422,6 +434,11 @@ static func pct(v: float) -> String:
 static func pct_frac(f: float) -> String:
 	## Fracción 0–1 como porcentaje entero: 0.37 -> «37 %» (ítem 179: un solo formato en todo el juego).
 	return pct(f * 100.0)
+
+
+static func num(x: float) -> String:
+	## §R9 (F39): cifra sin «,0» cuando es entera («3» y no «3,0»); con un decimal si no lo es.
+	return dec(x, 0 if is_equal_approx(x, roundf(x)) else 1)
 
 
 static func dec_signo(v: float, decimales: int = 1) -> String:

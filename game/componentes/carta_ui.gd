@@ -175,7 +175,7 @@ func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
 	else:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
-	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
+	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, roundi(10.0 * minf(Ajustes.escala_texto(), 1.2)), Tema.TEXTO)  # §R9: crece con la letra grande
 
 
 func _draw() -> void:
@@ -252,7 +252,7 @@ func _pintar(ci: CanvasItem) -> void:
 		_gema_en(ci, Vector2(21, 21), 14.0)
 		if nueva:
 			cinta_nueva(ci, size)
-	var tam_tit := 12 if elegida else 11
+	var tam_tit := roundi((12.0 if elegida else 11.0) * minf(Ajustes.escala_texto(), 1.3))  # §R9: la letra grande también agranda el título de la carta (antes quedaba igual)
 	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit)
 	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)

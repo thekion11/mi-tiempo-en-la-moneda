@@ -1677,7 +1677,8 @@
    ],
    "capital": "Arica",
    "provincias": 2,
-   "comunas": 4
+   "comunas": 4,
+   "identidad": "Puerta norte del país, entre el desierto, el valle de Azapa y la frontera con Perú y Bolivia. Vive del puerto, la agricultura y el comercio fronterizo."
   },
   "tarapaca": {
    "lugar": "Tarapacá",
@@ -1693,7 +1694,8 @@
    ],
    "capital": "Iquique",
    "provincias": 2,
-   "comunas": 7
+   "comunas": 7,
+   "identidad": "Desierto, pampa salitrera y una costa que mira al Pacífico. Iquique creció con su zona franca y Alto Hospicio es de las comunas que más rápido han crecido."
   },
   "antofagasta": {
    "lugar": "Antofagasta",
@@ -1709,7 +1711,8 @@
    ],
    "capital": "Antofagasta",
    "provincias": 3,
-   "comunas": 9
+   "comunas": 9,
+   "identidad": "El corazón minero de Chile: cobre, litio y sol. Sus ciudades crecen al ritmo de las faenas y reclaman parte de lo que producen."
   },
   "atacama": {
    "lugar": "Atacama",
@@ -1724,7 +1727,8 @@
    ],
    "capital": "Copiapó",
    "provincias": 3,
-   "comunas": 9
+   "comunas": 9,
+   "identidad": "Entre el desierto florido y los valles transversales. La minería y la uva de mesa conviven con la escasez de agua."
   },
   "coquimbo": {
    "lugar": "Coquimbo",
@@ -1740,7 +1744,8 @@
    ],
    "capital": "La Serena",
    "provincias": 3,
-   "comunas": 15
+   "comunas": 15,
+   "identidad": "Valles de pisco y papayas, observatorios y playas. La sequía marca su agenda tanto como el turismo."
   },
   "valparaiso": {
    "lugar": "Valparaíso",
@@ -1756,7 +1761,8 @@
    ],
    "capital": "Valparaíso",
    "provincias": 8,
-   "comunas": 38
+   "comunas": 38,
+   "identidad": "Puertos, viñas, el Congreso y la ciudad patrimonio. Una región que se siente postergada por la vecina capital."
   },
   "metropolitana": {
    "lugar": "la Región Metropolitana",
@@ -1770,7 +1776,8 @@
    ],
    "capital": "Santiago",
    "provincias": 6,
-   "comunas": 52
+   "comunas": 52,
+   "identidad": "Cerca de cuatro de cada diez habitantes del país viven en esta cuenca: servicios, industria y el poder político y económico. Sus urgencias son el transporte, la vivienda y la seguridad."
   },
   "ohiggins": {
    "lugar": "O'Higgins",
@@ -1785,7 +1792,8 @@
    ],
    "capital": "Rancagua",
    "provincias": 3,
-   "comunas": 33
+   "comunas": 33,
+   "identidad": "Fruta, vino y la mina subterránea de cobre más grande del mundo. Rancagua mira a Santiago todos los días."
   },
   "maule": {
    "lugar": "el Maule",
@@ -1800,7 +1808,8 @@
    ],
    "capital": "Talca",
    "provincias": 4,
-   "comunas": 30
+   "comunas": 30,
+   "identidad": "Campo, secano y vino. Una región agrícola que se reconstruyó tras terremotos e incendios y pide caminos y riego."
   },
   "nuble": {
    "lugar": "Ñuble",
@@ -1815,7 +1824,8 @@
    ],
    "capital": "Chillán",
    "provincias": 3,
-   "comunas": 21
+   "comunas": 21,
+   "identidad": "La región más joven del país, creada en 2018. Chillán la encabeza y su campo depende del riego y de la Ruta 5."
   },
   "biobio": {
    "lugar": "el Biobío",
@@ -1832,7 +1842,8 @@
    ],
    "capital": "Concepción",
    "provincias": 3,
-   "comunas": 33
+   "comunas": 33,
+   "identidad": "Industria, forestales, puertos y universidades alrededor de Concepción, uno de los grandes polos urbanos del país."
   },
   "araucania": {
    "lugar": "La Araucanía",
@@ -1848,7 +1859,8 @@
    ],
    "capital": "Temuco",
    "provincias": 2,
-   "comunas": 32
+   "comunas": 32,
+   "identidad": "Tierra del pueblo mapuche, de lagos y volcanes. Combina pobreza rural, turismo y un conflicto de larga data por tierras y reconocimiento."
   },
   "losrios": {
    "lugar": "Los Ríos",
@@ -1863,7 +1875,8 @@
    ],
    "capital": "Valdivia",
    "provincias": 2,
-   "comunas": 12
+   "comunas": 12,
+   "identidad": "Ríos, bosques y una ciudad universitaria. Valdivia reconstruyó su historia después del terremoto de 1960."
   },
   "loslagos": {
    "lugar": "Los Lagos",
@@ -1878,7 +1891,8 @@
    ],
    "capital": "Puerto Montt",
    "provincias": 4,
-   "comunas": 30
+   "comunas": 30,
+   "identidad": "Salmón, lecherías e islas. Chiloé y Puerto Montt dependen del mar y de la conectividad."
   },
   "aysen": {
    "lugar": "Aysén",
@@ -1893,7 +1907,8 @@
    ],
    "capital": "Coyhaique",
    "provincias": 4,
-   "comunas": 10
+   "comunas": 10,
+   "identidad": "Patagonia de fiordos y la Carretera Austral. Pocas personas, mucho territorio y un costo de vida alto."
   },
   "magallanes": {
    "lugar": "Magallanes",
@@ -1909,7 +1924,8 @@
    ],
    "capital": "Punta Arenas",
    "provincias": 4,
-   "comunas": 11
+   "comunas": 11,
+   "identidad": "En el extremo sur: estrecho, estepa y Antártica. Ganadería, gas, turismo y la promesa del hidrógeno verde."
   }
  },
  "lineas": {
@@ -1918,37 +1934,55 @@
     "Buenos días, Presidente. Vengo a conversar, que en {lugar} se avanza conversando.",
     "Gracias por recibirme. Le traigo el saludo de {lugar} y una lista corta.",
     "Presidente, partamos por lo que nos une, que es bastante.",
-    "Buenos días. En {lugar} queremos trabajar con usted, no contra usted."
+    "Buenos días. En {lugar} queremos trabajar con usted, no contra usted.",
+    "Presidente, en {lugar} me pidieron que le diera las gracias por recibirnos. Lo hago.",
+    "Vengo con buena disposición y una carpeta delgada, que es lo que más se agradece.",
+    "Buenos días. Traigo lo que piden en {lugar} y también lo que podemos aportar."
    ],
    "apoyo": [
     "En {lugar} se nota cuando el gobierno cumple. Gracias.",
     "Así se trabaja: sentados a la mesa y con obras en terreno.",
     "Lo digo en público: este gobierno se acordó de {lugar}.",
-    "Bien hecho, Presidente. La gente de {lugar} lo valora."
+    "Bien hecho, Presidente. La gente de {lugar} lo valora.",
+    "Hoy en {lugar} se habla bien del gobierno. Eso no pasa todos los días.",
+    "Cumplió lo acordado. Yo cumplo con decirlo.",
+    "Este es el camino: menos anuncios y más obras en {lugar}."
    ],
    "critica": [
     "En {lugar} esperamos más, Presidente. Con respeto, pero esperamos más.",
     "Las promesas llegan rápido; las obras, no tanto.",
     "Me cuesta defenderlo en {lugar} cuando no hay respuestas.",
-    "No quiero pelear, pero la paciencia de {lugar} tiene un límite."
+    "No quiero pelear, pero la paciencia de {lugar} tiene un límite.",
+    "Le hablo como amigo: en {lugar} empiezan a sentirse olvidados.",
+    "La mesa sirve si después hay respuestas. Esta vez no las hubo.",
+    "Me cuesta explicar en {lugar} por qué todo se demora tanto."
    ],
    "amenaza": [
     "Si no hay respuesta, no voy a poder contener a la gente de {lugar}.",
     "Hice todo lo posible por el diálogo. Ahora la calle va a hablar.",
     "No me deje solo frente a los vecinos, Presidente.",
-    "Me cuesta decirlo, pero voy a acompañar la movilización."
+    "Me cuesta decirlo, pero voy a acompañar la movilización.",
+    "Le pido una señal esta semana. Después no respondo por {lugar}.",
+    "Si me deja sin argumentos, voy a tener que acompañar a mi gente.",
+    "No es una amenaza, Presidente. Es lo que va a pasar en {lugar}."
    ],
    "pide": [
     "Le traigo un proyecto para {lugar} que está listo para partir.",
     "Una obra concreta y la anunciamos juntos en {lugar}.",
     "La región pone parte; le pido que el gobierno ponga el resto.",
-    "Es una obra pequeña para Santiago y enorme para {lugar}."
+    "Es una obra pequeña para Santiago y enorme para {lugar}.",
+    "Con poco se hace mucho en {lugar}. Le dejo el proyecto.",
+    "Es una obra que nadie discute en {lugar}. Solo falta su firma.",
+    "Si me ayuda con esto, yo le ayudo a explicarlo en todo {lugar}."
    ],
    "negociacion": [
     "Busquemos un punto medio: algo ahora y el resto el próximo año.",
     "Armemos una mesa en {lugar} y salimos con un acuerdo.",
     "Yo cedo en los plazos si usted cede en los recursos.",
-    "Firmemos un convenio y yo me encargo de explicarlo."
+    "Firmemos un convenio y yo me encargo de explicarlo.",
+    "Partamos con un piloto en {lugar} y si funciona, lo ampliamos.",
+    "Yo pongo la gente y la gestión; usted pone una parte de los recursos.",
+    "No tiene que ser todo ahora. Tiene que ser seguro."
    ]
   },
   "combativo": {
@@ -1956,37 +1990,55 @@
     "Presidente. Vengo directo, porque en {lugar} no tenemos tiempo que perder.",
     "No le traigo flores. Le traigo el reclamo de {lugar}.",
     "Buenos días. Seré breve y claro, como hablamos en {lugar}.",
-    "Aquí estoy, Presidente. Usted dirá si esto es una reunión o un trámite."
+    "Aquí estoy, Presidente. Usted dirá si esto es una reunión o un trámite.",
+    "Presidente, en {lugar} me dijeron que no me viniera sin respuestas.",
+    "Vengo a decirle en la cara lo que en {lugar} se dice en la calle.",
+    "Ahórrese el café, Presidente. Vamos al punto."
    ],
    "apoyo": [
     "Esta vez cumplió. Lo reconozco, y eso que no me cuesta poco.",
     "Bien. En {lugar} esto se celebra, pero seguimos atentos.",
     "Lo apoyo en esto, y que conste que no es costumbre.",
-    "Así sí, Presidente. Siga así y nos vamos a entender."
+    "Así sí, Presidente. Siga así y nos vamos a entender.",
+    "Para ser honesto, no lo esperaba. Bien hecho.",
+    "Esto se lo reconocen en {lugar}. Ahora no lo arruine.",
+    "Hoy no vengo a pelear. Hoy vengo a decir que cumplió."
    ],
    "critica": [
     "Santiago decide y {lugar} paga la cuenta. Siempre igual.",
     "Su gobierno se olvida de {lugar} cuando se apagan las cámaras.",
     "Mucho anuncio y cero obras. Así no, Presidente.",
-    "La gente de {lugar} está cansada de esperar."
+    "La gente de {lugar} está cansada de esperar.",
+    "En {lugar} ya no creen en las mesas de trabajo.",
+    "Mientras en Santiago se discute, en {lugar} se espera.",
+    "Cada semana sin respuesta es un vecino más en contra suya."
    ],
    "amenaza": [
     "Si no hay respuesta, paramos la región. Así de simple.",
     "Vamos a cortar la ruta y que se entere todo Chile.",
     "No me pida calma, Presidente. Me pidieron eso hace un año.",
-    "Esta semana {lugar} sale a la calle, con o sin su permiso."
+    "Esta semana {lugar} sale a la calle, con o sin su permiso.",
+    "La próxima vez no vengo solo: vengo con toda {lugar}.",
+    "Si no hay firma, hay paro. Usted elige.",
+    "Le doy hasta el viernes. Después, {lugar} habla por sí sola."
    ],
    "pide": [
     "Necesitamos esta obra en {lugar} y la necesitamos este año.",
     "No le pido un favor, le pido lo que nos corresponde.",
     "Esta obra está atrasada hace diez años. Ponga la firma.",
-    "O financia esta obra o explica por qué {lugar} no importa."
+    "O financia esta obra o explica por qué {lugar} no importa.",
+    "No vengo por migajas. Vengo por la obra completa para {lugar}.",
+    "Esta obra se prometió tres gobiernos seguidos. Cúmplala usted.",
+    "Firme hoy y le ahorro un mal titular en {lugar}."
    ],
    "negociacion": [
     "Le acepto la mitad ahora si me firma la otra mitad hoy.",
     "Pongamos plazos por escrito y le levanto la protesta.",
     "No me gusta, pero lo puedo vender en {lugar}. Trato hecho.",
-    "Una mesa sí, pero con fecha de término."
+    "Una mesa sí, pero con fecha de término.",
+    "Le firmo una tregua si me firma un cronograma.",
+    "Bajo el tono en {lugar} si usted sube el presupuesto.",
+    "Trato hecho, pero si falla, lo digo en público."
    ]
   },
   "tecnico": {
@@ -1994,37 +2046,55 @@
     "Buenos días. Traje los números de {lugar}; son claros.",
     "Presidente, gracias. Tengo tres minutos de cifras y una propuesta.",
     "Le dejo el informe de la región. Está todo en la página dos.",
-    "Buenos días. Vengo con un proyecto evaluado y su costo."
+    "Buenos días. Vengo con un proyecto evaluado y su costo.",
+    "Le traje un resumen de una página sobre {lugar}. El detalle está en el anexo.",
+    "Buenos días, Presidente. Dos indicadores y una decisión pendiente.",
+    "Gracias por el tiempo. Lo aprovecho con datos de {lugar}."
    ],
    "apoyo": [
     "Los indicadores de {lugar} mejoran. Buen trabajo del gobierno.",
     "La obra va en plazo y en presupuesto. Así da gusto.",
     "Con esto, {lugar} sube en todos los indicadores. Gracias.",
-    "Bien ejecutado, Presidente. Lo voy a decir en el consejo regional."
+    "Bien ejecutado, Presidente. Lo voy a decir en el consejo regional.",
+    "La ejecución presupuestaria de {lugar} mejoró este trimestre.",
+    "Los plazos se están cumpliendo. Eso es noticia en {lugar}.",
+    "Con estos números puedo defender al gobierno en cualquier foro."
    ],
    "critica": [
     "Las cifras de {lugar} empeoran y no veo un plan.",
     "El presupuesto regional se ejecuta tarde y mal.",
     "Hay obras paradas en {lugar} por trámites de Santiago.",
-    "Sin recursos no hay gestión, Presidente. Es aritmética."
+    "Sin recursos no hay gestión, Presidente. Es aritmética.",
+    "El indicador de {lugar} cayó y nadie en Santiago lo ha notado.",
+    "Tres convenios firmados, ninguno con recursos transferidos.",
+    "No es un tema político, Presidente. Es de gestión."
    ],
    "amenaza": [
     "Voy a publicar las cifras de abandono de {lugar}. Todas.",
     "El consejo regional va a rechazar el convenio si no hay cambios.",
     "Me voy a sumar al reclamo. Los datos me respaldan.",
-    "No puedo seguir defendiendo números que no cuadran."
+    "No puedo seguir defendiendo números que no cuadran.",
+    "Voy a presentar el informe en el consejo regional. Con nombres de proyectos.",
+    "Si no se corrige, el retraso de {lugar} va a salir en la Contraloría.",
+    "Los datos no mienten y yo tampoco voy a hacerlo."
    ],
    "pide": [
     "El proyecto para {lugar} tiene evaluación social aprobada. Falta financiarlo.",
     "Con este monto partimos en seis meses. Lo tengo calculado.",
     "Es la obra con mejor rentabilidad social de {lugar}.",
-    "Le propongo financiarla en dos etapas; el informe está listo."
+    "Le propongo financiarla en dos etapas; el informe está listo.",
+    "Es la obra con mejor relación costo beneficio de {lugar}. Está todo calculado.",
+    "Con financiamiento en dos etapas, partimos el próximo semestre.",
+    "Le pido una sola cosa: que la obra de {lugar} tenga presupuesto asegurado."
    ],
    "negociacion": [
     "Hagámoslo por etapas, con hitos medibles.",
     "Cofinanciamos con el fondo regional si usted pone el resto.",
     "Un convenio de programación a tres años y lo firmo hoy.",
-    "Le acepto el plazo si me asegura el flujo de caja."
+    "Le acepto el plazo si me asegura el flujo de caja.",
+    "Fijemos indicadores y revisemos cada trimestre.",
+    "Acepto menos recursos si me da más flexibilidad para usarlos.",
+    "Un convenio con metas en {lugar}: si no cumplo, me lo descuenta."
    ]
   },
   "caudillo": {
@@ -2032,37 +2102,55 @@
     "¡Presidente! En {lugar} lo esperan con asado, no se me haga el difícil.",
     "Buenos días. Vengo en nombre de toda la gente de {lugar}, que es mucha.",
     "Aquí me tiene. Usted sabe que en {lugar} mando yo, ¿no?",
-    "Presidente, un abrazo. Ahora, hablemos de lo nuestro."
+    "Presidente, un abrazo. Ahora, hablemos de lo nuestro.",
+    "¡Presidente! Le traje saludos de medio {lugar}. La otra mitad viene la próxima vez.",
+    "Usted y yo nos entendemos. Siempre lo he dicho en {lugar}.",
+    "Buenos días, Presidente. Pasaba por Santiago y dije: vamos a verlo."
    ],
    "apoyo": [
     "¡Eso es, Presidente! En {lugar} se lo vamos a agradecer en grande.",
     "Lo voy a decir en cada radio de {lugar}: este gobierno cumplió.",
     "Así me gusta. Usted y yo vamos a hacer historia en {lugar}.",
-    "La gente de {lugar} no olvida a quien la ayuda."
+    "La gente de {lugar} no olvida a quien la ayuda.",
+    "En {lugar} ya andan diciendo que usted es de los nuestros.",
+    "Le prometo una bienvenida en {lugar} que no va a olvidar.",
+    "Esto lo vamos a celebrar con la gente, como se debe."
    ],
    "critica": [
     "En {lugar} ya preguntan si usted sabe dónde queda.",
     "Yo lo apoyé y ahora me deja mal parado con mi gente.",
     "Así no se trata a {lugar}, Presidente.",
-    "Me prometieron mucho y me cumplieron poco."
+    "Me prometieron mucho y me cumplieron poco.",
+    "Usted no conoce {lugar} como yo, y se nota.",
+    "Me dejó solo con mi gente, Presidente. Eso no se hace.",
+    "En {lugar} preguntan por usted y yo ya no sé qué decirles."
    ],
    "amenaza": [
     "Si no hay respuesta, yo mismo encabezo la marcha.",
     "Le voy a llenar la plaza de {lugar} con gente enojada.",
     "Acuérdese de que en {lugar} la gente me sigue a mí.",
-    "Voy a ir a todos los matinales a contar cómo nos tratan."
+    "Voy a ir a todos los matinales a contar cómo nos tratan.",
+    "Una palabra mía y {lugar} se paraliza. Usted sabe.",
+    "No me obligue a recordarle quién gana las elecciones en {lugar}.",
+    "Si me falla, me voy a los micrófonos. Y yo hablo fuerte."
    ],
    "pide": [
     "Necesito esta obra para {lugar}. Se la debo a mi gente.",
     "Firme esta obra y le pongo su nombre a la placa. Bueno, casi.",
     "Es la obra que pide la gente de {lugar}. No me puede decir que no.",
-    "Deme esta obra y en {lugar} no lo vamos a olvidar en las elecciones."
+    "Deme esta obra y en {lugar} no lo vamos a olvidar en las elecciones.",
+    "Esta obra la sueña {lugar} hace años. Démosela juntos.",
+    "Usted firma, yo inauguro con usted, y todos contentos.",
+    "No es para mí, Presidente. Es para mi gente de {lugar}."
    ],
    "negociacion": [
     "Hagamos un trato de caballeros: usted pone la plata y yo la gente.",
     "Le acepto la mitad si viene a inaugurar conmigo.",
     "Si me da esto, yo le calmo la región. Palabra.",
-    "Firmemos aquí mismo y lo anunciamos juntos."
+    "Firmemos aquí mismo y lo anunciamos juntos.",
+    "Aquí entre nos: usted me ayuda y yo le ordeno la región.",
+    "Le doy mi apoyo en el Congreso si {lugar} recibe lo suyo.",
+    "Firmemos y que la foto salga en todos los diarios de {lugar}."
    ]
   }
  },

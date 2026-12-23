@@ -291,7 +291,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cartas con riesgo (puede salir mal) o efecto a futuro (consecuencia programada): mismo modelo que las decisiones de eventos.
-	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]):
+	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]) * _m.mod.reglas.factor("riesgo_cartas"):  # §R8: compras públicas e IA
 		res["salio_mal"] = true
 		for ef in carta["riesgo"]["efectos"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")

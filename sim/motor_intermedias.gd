@@ -106,7 +106,25 @@ func _ofi(id: String, ronda: int, ruido: float) -> float:
 	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
 	var nac := e.ind("aprobacion") - float(c["voto_neutro"])  # la aprobación nacional (positiva o negativa) arrastra el voto de todas las regiones
 	var ayuda := float(c["peso_aprobacion_nacional"]) * nac + (float(c["bono_aprobacion_positiva"]) if nac > 0.0 else 0.0)
-	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps, _m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
+	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps + _local(id), _m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
+
+
+func _local(id: String) -> float:
+	## §R9: lo propio de cada región, para que el resultado no sea todo o nada (antes, 0-1 o 16 de 16 gobernadores en el 69 % de las
+	## elecciones): la calidad del candidato local (fija por semilla, ciclo y región), el castigo de mitad de mandato y la estrategia que
+	## elegiste para estas elecciones (CampanaDecisiones, evento «intermedias»). Cifras en intermedias.local.
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado
+	var lc: Dictionary = _cfg().get("local", {})
+	if lc.is_empty():
+		return 0.0
+	var q := VotoRegional.ruido(e.semilla, e.ciclo, int(lc["ronda_calidad"]), id, float(lc["calidad_candidato"])) - float(lc["castigo_mitad_mandato"])
+	var elegida := String(e.extra.get("intermedias_estrategia", "")).trim_prefix("%d:" % e.ciclo)  # la de otro gobierno no cuenta
+	var est: Dictionary = lc["estrategias"].get(elegida, {})
+	q += float(est.get("todas", 0.0))
+	if est.has("fuertes") and float(e.aprobacion_regional.get(id, 0.0)) >= float(est["fuerte_desde"]):
+		q += float(est["fuertes"])
+	return q
 
 
 func _primera(f: Dictionary) -> void:

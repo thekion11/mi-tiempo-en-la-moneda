@@ -48,13 +48,13 @@
     },
     "reelegido": {
       "titulo": "Un segundo mandato",
-      "apertura": "Reformaste la Constitución para poder seguir y la gente te respaldó con {aprobacion} %. Tu nombre puede volver a estar en la papeleta.",
-      "pista": "Aprobar la reforma de reelección y terminar con buen respaldo."
+      "apertura": "Con la reelección permitida en la Constitución, la gente te respaldó con {aprobacion} %. Tu nombre puede volver a estar en la papeleta.",
+      "pista": "Terminar con buen respaldo cuando la reelección está permitida."
     },
     "reeleccion_fallida": {
       "titulo": "Quisiste quedarte y no te acompañaron",
-      "apertura": "Impulsaste la reelección y pagaste el costo: cerraste con {aprobacion} %. La reforma quedó escrita, pero el respaldo no alcanzó.",
-      "pista": "Aprobar la reforma de reelección sin el respaldo de la gente."
+      "apertura": "La reelección estaba permitida, pero cerraste con {aprobacion} %: el respaldo no alcanzó para seguir.",
+      "pista": "Terminar sin el respaldo de la gente cuando la reelección está permitida."
     },
     "estadista": {
       "titulo": "El mandato del estadista",

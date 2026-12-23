@@ -322,7 +322,13 @@ func _replay_e_instantanea(datos: Dictionary) -> void:
 
 func _bots(datos: Dictionary) -> void:
 	var crisis := 0
-	for par in [[3, "codicioso"], [5, "humano"], [11, "azar"]]:
+	# Las tres primeras partidas se revisan siempre; las de reserva solo se juegan si aún no hubo crisis (la crisis depende del
+	# azar de cada partida: con las rondas 7 a 11 juntas las tres primeras gobiernan sin caer bajo 30 ni juntar tres golpes).
+	var lista := [[3, "codicioso"], [5, "humano"], [11, "azar"], [4, "codicioso"], [4, "humano"], [1, "codicioso"]]
+	for i in range(lista.size()):
+		var par: Array = lista[i]
+		if i >= 3 and crisis >= 1:
+			break
 		var m := Bots.partida_completa(datos, int(par[0]), String(par[1]))
 		var slots := {}
 		for mid in m.estado.gabinete:

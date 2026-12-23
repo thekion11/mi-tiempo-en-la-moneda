@@ -26,7 +26,7 @@ func amanecer() -> void:
 	## Paso 1 del turno: renueva delegaciones y movimientos internos, y abre las cartas cuya ventana de año comienza.
 	var e := _m.estado
 	e.delegadas_turno = 0
-	e.internos_actual = int(_m.catalogo_leyes["movimientos_internos"]["por_turno"]) if e.etapa == "gobierno" else 0
+	e.internos_actual = int(_m.catalogo_leyes["movimientos_internos"]["por_turno"]) + int(_m.mod.reglas.suma("internos_extra")) if e.etapa == "gobierno" else 0  # §R8: reformas, habilidades y tecnologías
 	if e.etapa == "gobierno" and _m.gabinete.anio_gobierno() > 1:
 		var dias_anio := int(_m._h("duracion_mandato_dias")) / int(_m.catalogo_leyes["gabinete"]["anios_mandato"])
 		if (e.turno_actual - 1) * e.dias_por_turno % dias_anio < e.dias_por_turno:
@@ -54,7 +54,7 @@ func bono_aprobacion() -> int:
 	for i in range(us.size()):
 		if apr >= us[i]:
 			total += _bt_mov[i]
-	return total
+	return mini(total, int(_m.catalogo_leyes["bono_movimientos"].get("tope", total)))  # §R7: tope del bono (antes hasta +6)
 
 
 var _bt_de: Variant = null  # caché de bono_aprobacion: tramos con que se armó, su tamaño, y cada umbral con sus movimientos
@@ -67,7 +67,7 @@ func fijar_movimientos() -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 	var e := _m.estado
-	e.bono_mov = {"aprobacion": bono_aprobacion() if e.etapa == "gobierno" else 0, "asesores": _m.equipo.movimientos_extra()}
+	e.bono_mov = {"aprobacion": bono_aprobacion() if e.etapa == "gobierno" else 0, "asesores": _m.equipo.movimientos_extra() + (int(_m.mod.reglas.suma("movimientos_extra")) if e.etapa == "gobierno" else 0)}  # §R8: el equipo suma los nodos que dan un movimiento
 	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
 	# Ahorro (BL): lo que sobró de la semana anterior se suma al ingreso, con tope; el tope nunca baja del ingreso de la semana.
 	e.pa_actual = mini(maxi(int(_m.catalogo_leyes["mano"]["tope_ahorro"]), ingreso), maxi(0, e.pa_actual) + ingreso)
@@ -113,8 +113,52 @@ func _motivo_meta(meta: Dictionary) -> String:
 		return "meta_cumplida"
 	if not _m.gabinete.categoria_activa(String(meta["sector"])):
 		return "sector_sin_ministro"
+	if not excluida_por(String(meta["id"])).is_empty():  # §R8: metas que compiten (la rival ya se cumplió)
+		return "meta_excluida"
 	if meta["requiere"] != null and not _m.estado.metas_cumplidas.has(String(meta["requiere"])):
 		return "requiere_meta_previa"
+	if metas_este_anio() >= tope_anual():  # §R8: foco de gestión, tope de metas por año de gobierno
+		return "metas_tope_anual"
+	return ""
+
+
+func _cfg_metas() -> Dictionary:
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes["sistemas_r8"]["metas"]
+
+
+func tope_anual() -> int:
+	## §R8: metas internas que se pueden cumplir en un año de gobierno.
+	return int(_cfg_metas()["tope_anual"])
+
+
+func metas_este_anio() -> int:
+	## §R8: metas cumplidas en el año de gobierno en curso (las cumplidas guardan la semana de gobierno).
+	var _m: MotorTurno = _ref.get_ref()
+	var sem_anio := int(_m._h("duracion_mandato_dias")) / int(_m.catalogo_leyes["gabinete"]["anios_mandato"]) / _m.estado.dias_por_turno
+	var desde := (_m.gabinete.anio_gobierno() - 1) * sem_anio
+	var n := 0
+	for id in _m.estado.metas_cumplidas:
+		var t := int(_m.estado.metas_cumplidas[id])
+		if t > desde and t <= desde + sem_anio:
+			n += 1
+	return n
+
+
+func rival_de(meta_id: String) -> Dictionary:
+	## §R8: {meta: id de la rival, texto} si la meta compite con otra, o {}.
+	for x in _cfg_metas()["excluyentes"]:
+		if String(x["a"]) == meta_id:
+			return {"meta": String(x["b"]), "texto": String(x["texto"])}
+		if String(x["b"]) == meta_id:
+			return {"meta": String(x["a"]), "texto": String(x["texto"])}
+	return {}
+
+
+func excluida_por(meta_id: String) -> String:
+	## §R8: id de la meta rival ya cumplida que cierra esta ("" si ninguna).
+	var r := rival_de(meta_id)
+	if not r.is_empty() and (_ref.get_ref() as MotorTurno).estado.metas_cumplidas.has(String(r["meta"])):
+		return String(r["meta"])
 	return ""
 
 

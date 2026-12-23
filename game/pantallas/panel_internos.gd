@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		avisar.call(ok_txt if bool(r["ok"]) else Razones.texto(r))
 		cambio.call()
 	col.add_child(Tema.etiqueta("MOVIMIENTOS INTERNOS · COALICIÓN", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Movimientos internos: %d de %d esta semana") % [est.internos_actual, int(cfg["por_turno"])], 15, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("Movimientos internos: %d de %d esta semana") % [est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))], 15, Tema.ORO, true))
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno":
@@ -33,10 +33,17 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	col.add_child(FilasUI.titulo("Buscar metas"))
 	var disp := motor.movimientos.metas_disponibles()
 	col.add_child(Tema.etiqueta(Idioma.t("%s · %s. Cumplirlas desbloquea cartas.") % [Tema.cuantos(disp.size(), Idioma.t("meta disponible"), Idioma.t("metas disponibles")), Tema.cuantos(est.metas_cumplidas.size(), "cumplida", "cumplidas")], 11, Tema.TEXTO_SUAVE))
+	if est.etapa == "gobierno":  # §R8: foco de gestión y metas que compiten
+		var tope := motor.movimientos.tope_anual()
+		col.add_child(Tema.etiqueta(Idioma.t("Este año cumpliste %d de %d metas posibles: elige en qué enfocar a tu equipo.") % [motor.movimientos.metas_este_anio(), tope], 11, Tema.ORO))
 	for meta in disp:
 		var v := FilasUI.col(4)
 		v.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(meta["nombre"])), Idioma.t(String(meta["sector_nombre"]))], 13, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta(Idioma.t(String(meta["descripcion"])), 11, Tema.TEXTO_SUAVE))
+		var rival := motor.movimientos.rival_de(String(meta["id"]))
+		if not rival.is_empty():
+			v.add_child(Tema.etiqueta(Idioma.t("Compite con «%s»: si cumples esta, la otra se cierra. %s") % [Idioma.t(String(motor.movimientos.metas[rival["meta"]]["nombre"])), Idioma.t(String(rival["texto"]))], 11, Tema.ROJO))
+		v.add_child(Tema.etiqueta(Idioma.t("Al cumplirla: %s.") % PanelRedes.texto_efectos(meta["efectos"]), 11, Tema.TEXTO))
 		var n_des: int = Array(meta["desbloquea"]).size()
 		v.add_child(Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else ""], 11, Tema.ORO))
 		var id := String(meta["id"])

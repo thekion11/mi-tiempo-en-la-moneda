@@ -45,7 +45,8 @@ func _usadas_del_ciclo() -> Dictionary:
 func usos_habilitados() -> int:
 	## Balas que se pueden haber usado hasta ahora: las iniciales, y todo el cupo desde el año `anio_uso_extra`.
 	var c := _cfg()
-	return int(c["usos_max"]) if (_ref.get_ref() as MotorTurno).gabinete.anio_gobierno() >= int(c["anio_uso_extra"]) else int(c["usos_iniciales"])
+	var extra := int((_ref.get_ref() as MotorTurno).mod.reglas.suma("usos_balas"))  # §R8: nodo «Cercanía en terreno»
+	return extra + (int(c["usos_max"]) if (_ref.get_ref() as MotorTurno).gabinete.anio_gobierno() >= int(c["anio_uso_extra"]) else int(c["usos_iniciales"]))
 
 
 func usos_restantes() -> int:
@@ -121,6 +122,11 @@ func _cumple(cond: Dictionary, def: Dictionary) -> bool:
 				if e.eventos_ocurridos.has(String(id)) and _m.eventos.semana_abs() - int(e.eventos_ocurridos[String(id)]) <= int(_cfg()["semanas_reciente"]):
 					return true
 			return false
+		"mocion_pendiente":  # §R8: hay una moción del Congreso esperando tu firma (veto)
+			return not _m.mod.veto.pendiente().is_empty()
+		"crisis_en_curso":  # §R8: sala de crisis abierta o con ecos que todavía cuestan
+			var sala: Dictionary = e.extra.get("sala", {})
+			return not (sala.get("act", {}) as Dictionary).is_empty() or not (sala.get("eco", []) as Array).is_empty()
 		"oposicion_mayoritaria":
 			for camara in [true, false]:
 				var c := _m.legal.composicion(e, camara)
@@ -147,7 +153,8 @@ func _ministros_sin_firma(minimo: float) -> Array[String]:
 func riesgo_estimado(def: Dictionary) -> float:
 	## Probabilidad (0 a 1) de que la bala salga mal ahora: base + peso x (centro - indicador), acotada.
 	var r: Dictionary = def["riesgo"]
-	var p := float(r["prob_base"]) + float(r["peso"]) * (float(r["centro"]) - (_ref.get_ref() as MotorTurno).estado.ind(String(r["ind"])))
+	var p := float(r["prob_base"]) + float(r["peso"]) * (float(r["centro"]) - (_ref.get_ref() as MotorTurno).estado.ind(String(r["ind"]))) \
+			+ (_ref.get_ref() as MotorTurno).mod.reglas.suma("riesgo_" + String(def["id"]))  # §R8: reformas que cambian el riesgo de una facultad
 	return clampf(p, float(r["min"]), float(r["max"]))
 
 
@@ -157,6 +164,8 @@ func _verificar(def: Dictionary, objetivo: int, reducida: bool) -> Dictionary:
 	var c := _cfg()
 	if e.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno", "mensaje": "Las facultades presidenciales son del gobierno.", "alternativa": "Gana la elección para tener acceso a la reserva."}
+	if (_ref.get_ref() as MotorTurno).mod.reglas.lista("balas_vedadas").has(String(def["id"])):  # §R8: una reforma renunció a esta facultad
+		return {"ok": false, "razon": "bala_vedada", "mensaje": "Una reforma vigente renunció a esta facultad.", "alternativa": "Usa otra facultad de la reserva."}
 	if _usadas_del_ciclo().has(String(def["id"])):
 		return {"ok": false, "razon": "ya_usada", "mensaje": "Esa facultad ya se usó en este mandato.", "alternativa": "Elige otra de la reserva."}
 	if usos_restantes() <= 0:
@@ -241,6 +250,10 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 				e.proyectos_ley[int(t["pos"])]["dia_votacion"] = e.dia_actual
 			else:
 				_m.agenda.poner_en_discusion_inmediata(String(t["p"]["carta_id"]))  # la agenda legislativa pone el plazo de la discusión inmediata
+			if not mal:  # §R8: «salvar una ley clave»: el Ejecutivo empeña su peso y suma votos al proyecto (como los negociados con las bancadas)
+				var neg: Dictionary = (t["p"] as Dictionary).get_or_add("neg", {"camara": 0, "senado": 0, "por": {}, "ofertas": [], "cambio": false})
+				for k in def.get("bono_votos", {}):
+					neg[k] = int(neg.get(k, 0)) + roundi(float(def["bono_votos"][k]) * escala)
 		"saltar_congreso":
 			var t2: Dictionary = _proyectos()[elegido]
 			var p: Dictionary = t2["p"]
@@ -254,6 +267,15 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 				_m.agenda.liberar_rechazada(String(p["carta_id"]))  # el decreto fallido no quema la ley
 		"anular_pendiente_negativo":
 			resultado["anulado"] = _anular_pendiente_negativo()
+			if not mal and not _m.mod.veto.pendiente().is_empty():  # §R8: veto blindado a la moción del escritorio (no hay insistencia posible)
+				resultado["veto"] = _m.mod.veto.vetar_blindado()
+		"frenar_crisis":  # §R8: el estado de excepción corta los ecos de la crisis y lo peor que venía programado
+			if not mal:
+				resultado["ecos"] = _m.mod.sistemas.frenar_crisis()
+				resultado["anulado"] = _anular_pendiente_negativo()
+		"blindar_tc":  # §R8: autoridad afín en el Tribunal Constitucional: el TC falla más a tu favor el resto del mandato
+			if not mal:
+				_m.mod.sistemas.blindar_tc()
 	if not anula:
 		for ef in def["efectos"]:
 			_m.fx.aplicar_efecto(ef, escala, "")

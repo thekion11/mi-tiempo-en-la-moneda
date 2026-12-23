@@ -157,7 +157,8 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(volver)
 	var cuerpo := FilasUI.col(6)
 	cuerpo.add_child(Tema.etiqueta(String(p.get("nombre_oficial", p["nombre"])), 18, Tema.TEXTO, true))  # nombre oficial largo (§EF punto 9); el título ajusta en varias líneas
-	cuerpo.add_child(Tema.etiqueta(Idioma.t("%s · %s · grupo de la ONU: %s") % [String(p["continente"]), String(p["subregion"]), String(p["grupo_onu"]).replace("GRULAC", "América Latina y el Caribe")], 11, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(Idioma.t("%s · %s · grupo de la ONU: %s") % [Idioma.t(String(p["continente"])), Idioma.t(String(p["subregion"])), Idioma.t(String(p["grupo_onu"])).replace("GRULAC", Idioma.t("América Latina y el Caribe"))], 11, Tema.TEXTO_SUAVE))
+	TextosMundo.agregar_pais(cuerpo, iso)  # §R10: vínculo con Chile, temas y tono (data/textos_mundo.json)
 	var barra := FilasUI.chip_barra(rel, color_relacion(rel))
 	cuerpo.add_child(barra)
 	var estado := Tema.etiqueta(Idioma.t("Relación con Chile: %d/100 · %s") % [roundi(rel), mundo.tramo(rel)], 13, color_relacion(rel), false, 600)

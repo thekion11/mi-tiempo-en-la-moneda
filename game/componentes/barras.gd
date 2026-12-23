@@ -31,11 +31,15 @@ static func legado(est: EstadoSimulacion, lg: Dictionary) -> Dictionary:
 	for t in lg["turnos_evaluacion"]:
 		if int(t) >= est.turno_actual and not est.legado_evaluado.has(int(t)):
 			var faltan := int(t) - est.turno_actual
-			var cap := float(lg["penal_capital"]) * float(pend)
-			var apr := float(lg["penal_aprobacion"]) * float(pend)
+			var gr: Dictionary = lg.get("gradual", {})  # §R7: tope por corte y cobro repartido antes del corte (salvo el del cierre del mandato)
+			var cap := minf(float(lg["penal_capital"]) * float(pend), float(gr.get("tope_capital", INF)))
+			var apr := minf(float(lg["penal_aprobacion"]) * float(pend), float(gr.get("tope_aprobacion", INF)))
 			var cuando := Idioma.t("al cerrar esta semana") if faltan == 0 else (Idioma.t("en 1 semana") if faltan == 1 else Idioma.t("en %d semanas") % faltan)
-			return {"faltan": faltan, "texto": Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
-				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]}
+			var texto := Idioma.t("Corte de legado %s (semana %d): cada promesa pendiente cuesta %s de capital y %s de aprobación. Con %d pendiente%s: −%s y −%s.") % [
+				cuando, int(t), Tema.dec(float(lg["penal_capital"])), Tema.dec(float(lg["penal_aprobacion"])), pend, "" if pend == 1 else "s", Tema.dec(cap), Tema.dec(apr)]
+			if not gr.is_empty() and int(t) < int((lg["turnos_evaluacion"] as Array).back()):
+				texto += " " + Idioma.t("Se cobra de a poco en las %d semanas que terminan en el corte.") % int(gr["cuotas"])
+			return {"faltan": faltan, "texto": texto}
 	return {}
 
 
@@ -156,6 +160,7 @@ static func cabecera(refs: Dictionary) -> Control:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)
+		cap.add_theme_font_size_override("font_size", Tema.tam_corta(10, 1.1))  # §R9: la cabecera crece con la letra grande
 		refs["captions"][par[0]] = cap
 		if par[0] == "capital":  # el ícono propio del capital político, el mismo del baúl y la agenda
 			var ic := Icono.crear("capital", Tema.ORO, 12.0)
@@ -164,6 +169,7 @@ static func cabecera(refs: Dictionary) -> Control:
 			h.add_child(ic)
 		h.add_child(cap)
 		var val := Tema.etiqueta_corta("", 13, Tema.TEXTO, true)
+		val.add_theme_font_size_override("font_size", Tema.tam_corta(13))
 		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		h.add_child(val)
@@ -405,6 +411,9 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		l.set_meta("ind", ind)
 		Movimiento.contar(l, nuevo, func(x: float) -> String: return str(roundi(x)), previo, 0.55)  # la cifra cuenta hasta su valor
 		var chip: Control = l.get_parent().get_parent()
+		var acc := Accesible.indicador(ind, nuevo, previo)  # §R11: el lector de pantalla lee el chip con su nombre completo y cómo se movió
+		chip.accessibility_name = String(acc["nombre"])
+		chip.accessibility_description = String(acc["descripcion"])
 		if k == "aprobacion":  # mejora #87: en campaña, una marca dorada en la barra señala el umbral para ganar la elección
 			chip.set_meta("meta", umbral_eleccion / 100.0 if est.etapa == "campana" and umbral_eleccion > 0.0 else -1.0)
 		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana

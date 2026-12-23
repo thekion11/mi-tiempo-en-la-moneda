@@ -30,15 +30,15 @@ ORIGEN = CAPA / "_origen.json"
 # índice de lista o clave de diccionario. Con id "" las claves son rutas desde la raíz.
 FUENTES = {
     "cartas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
-    "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
+    "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real", "castigo.texto"]),
     "eventos.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto", "votacion.nota"]),
-    "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion"]),
+    "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto"]),
     "elenco_ampliado.json": ("personajes", "id", ["rol", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
     "lineas_personajes.json": ("", "", ["**"]),
     "desenlaces.json": ("", "", ["**"]),
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
-    "ministros.json": ("", "id", ["cartera", "rasgo", "frase", "bio"]),
-    "asesores.json": ("", "id", ["perfil"]),
+    "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio"]),
+    "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
@@ -51,7 +51,7 @@ FUENTES = {
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
                             "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
-                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle",
+                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
                             "bancadas.texto_motivo", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
@@ -67,10 +67,38 @@ FUENTES = {
                             "ley_presupuestos.titulo_evento", "ley_presupuestos.texto_evento", "ley_presupuestos.orientaciones.*.nombre",
                             "ley_presupuestos.orientaciones.*.texto", "ley_presupuestos.meta_balance.texto_motivo", "ley_presupuestos.debate.partidas.*.nombre",
                             "ley_presupuestos.debate.demandas.*.texto", "ley_presupuestos.debate.demandas.*.titular",
-                            "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.jefaturas.cargos.*.cargo",
+                            "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.reformas.*.regla_texto",
+                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
+                            "sistemas_r8.tc.texto_motivo", "sistemas_r8.vecinos.texto_motivo", "sistemas_r8.metas.excluyentes.*.texto", "reglas_vigentes.texto_motivo", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
-                            "compartir_final.diario", "compartir_final.titulares.*.*"]),
+                            "compartir_final.diario", "compartir_final.titulares.*.*",
+                            # §R9: campaña activa, campaña que importa y debates (antes salían en español jugando en inglés)
+                            "campana_activa.spot.*.*.nombre", "campana_activa.spot.publicos.*.descripcion",
+                            "oposicion_activa.posturas.*.nombre", "oposicion_activa.posturas.*.descripcion", "oposicion_activa.duraciones.*.nombre",
+                            "oposicion_activa.comisiones.*.nombre", "oposicion_activa.comisiones.*.descripcion", "oposicion_activa.mesa.opciones.*.nombre",
+                            "oposicion_activa.criticar.temas.*.nombre", "oposicion_activa.bancada.*.nombre", "oposicion_activa.bancada.*.descripcion",
+                            "oposicion_ofensiva.fiscalizar.temas.*.nombre", "oposicion_ofensiva.fiscalizar.temas.*.descripcion",
+                            "oposicion_ofensiva.investigadora.nombre", "oposicion_ofensiva.investigadora.descripcion", "oposicion_ofensiva.interpelacion.nombre",
+                            "oposicion_ofensiva.interpelacion.descripcion", "oposicion_ofensiva.acusacion.nombre", "oposicion_ofensiva.acusacion.descripcion",
+                            "oposicion_ofensiva.ley_alternativa.temas.*.nombre", "oposicion_ofensiva.ley_alternativa.temas.*.descripcion",
+                            "oposicion_ofensiva.alianza.opciones.*.nombre", "oposicion_ofensiva.alianza.opciones.*.descripcion",
+                            "entrevistas_campana.medios.*.titulo", "entrevistas_campana.temas.*.pregunta", "entrevistas_campana.temas.*.opciones.*.texto",
+                            "campana_activa.terreno.*.nombre", "campana_activa.terreno.*.descripcion",
+                            "campana_r9.rivales.*.cargo", "campana_r9.rivales.*.perfil", "campana_r9.eventos.*.titulo", "campana_r9.eventos.*.descripcion",
+                            "campana_r9.eventos.*.opciones.*.texto", "cadena_debates.sectores.nombres.*", "cadena_debates.cadena.texto_motivo",
+                            "cadena_debates.cadena.motivos.*.titulo", "cadena_debates.cadena.motivos.*.descripcion", "cadena_debates.cadena.temas.*.texto",
+                            "cadena_debates.cadena.temas.*.detalle", "cadena_debates.cadena.temas.*.ref", "cadena_debates.cadena.tonos.*.texto",
+                            "cadena_debates.cadena.tonos.*.detalle", "cadena_debates.cadena.cierres.*.texto", "cadena_debates.cadena.cierres.*.detalle",
+                            "cadena_debates.cadena.aviso_despacho", "cadena_debates.debate.rival_campana.cargo", "cadena_debates.debate.pistas.*",
+                            "cadena_debates.debate.texto_motivo", "cadena_debates.debate.tonos.*.texto", "cadena_debates.debate.resultados.*.texto",
+                            "cadena_debates.debate.motivos.*.titulo", "cadena_debates.debate.motivos.*.descripcion", "cadena_debates.debate.temas.*.texto",
+                            "cadena_debates.debate.temas.*.pregunta", "cadena_debates.debate.temas.*.lineas.*.*", "cadena_debates.debate.temas.*.respuestas.*",
+                            "cadena_debates.debate.reacciones.publico.*",
+                            "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
+                            "exigencia.fiscal.recorte.texto", "exigencia.fiscal.crisis_deuda.titulo", "exigencia.fiscal.crisis_deuda.texto",
+                            "exigencia.fiscal.ahorro.texto_motivo", "legado.gradual.titulo_aviso", "legado.gradual.texto_aviso",
+                            "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
@@ -84,8 +112,39 @@ FUENTES = {
                                    "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*",
                                    "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*",
                                    "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui",
-                                   "lineas.*.*.*", "regiones.*.obras.*", "alcaldes.*.obra"]),
+                                   "lineas.*.*.*", "regiones.*.obras.*", "regiones.*.identidad", "alcaldes.*.obra"]),
+    # §R10: sabor de las cartas de proyectos reales, fichas de países y acuerdos, encuestadoras, y el mundo en inglés.
+    "sabores_reales.json": ("", "", ["temas.*.lineas.*", "categorias.*.*", "tipos.*.*", "estado.*.*", "sectores.*.*", "modos.*.*", "etapas.*"]),
+    "textos_mundo.json": ("", "", ["**"]),
+    "encuestas_textos.json": ("", "", ["**"]),
+    "mundo.json": ("", "", ["paises.*.nombre", "paises.*.nombre_oficial", "paises.*.continente", "paises.*.subregion", "paises.*.grupo_onu",
+                            "organismos.*.nombre", "organismos.*.que_hace"]),
+    "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
 }
+# §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los
+# 506 hechos, el plebiscito de 1988, las cartas y eventos propios de época y las figuras solo en español. Se traducen los textos que ve el
+# jugador; no se traducen nombres de personas ni de partidos (son nombres propios), ni las fuentes. La capa es plana:
+# data/i18n/en/epocas_<archivo>.json (IdiomaDatos carga solo los .json de la carpeta del idioma).
+EPOCA = ["titulo", "resumen", "regimen.constitucion", "regimen.legislativo", "contexto_economico.moneda", "contexto_economico.inflacion",
+         "contexto_economico.crisis.*", "contexto_economico.exportaciones_principales.*", "gobiernos.*.gobernante.cargo", "gobiernos.*.figuras.*.rol",
+         "gobiernos.*.eventos.*.titulo", "gobiernos.*.eventos.*.descripcion", "gobiernos.*.eventos.*.opciones.*.texto", "gobiernos.*.eventos.*.lo_que_paso",
+         "gobiernos.*.rival_historico.presidente_real.estilo", "gobiernos.*.rival_historico.contrincante.nota", "gobiernos.*.economia.hechos.*",
+         "gobiernos.*.economia.inflacion", "gobiernos.*.economia.exportaciones_principales.*"]
+for _ep in sorted((RAIZ / "data" / "epocas").glob("*.json")):
+    _n = "epocas/" + _ep.name
+    if _ep.name == "indice.json":
+        FUENTES[_n] = ("", "", ["epocas.*.titulo", "escenario.titulo", "escenario.descripcion", "escenario.descripcion_sin_congreso", "escenario.generico.nombre",
+                                "escenario.otros.nombre", "escenario.nombre_generico", "escenario.lider_neutro",  # escenario.modos.* no: los traduce game/componentes/textos_epoca.gd con en.po (por plantilla)
+                                "escenario.economia.inflacion", "escenario.economia.inflacion_tope", "escenario.economia.inflacion_baja", "escenario.economia.texto",
+                                "escenario.economia.exportaciones", "escenario.economia.moneda", "escenario.economia.sin_informe",
+                                "escenario.propias.cartas.*.carta.titulo", "escenario.propias.cartas.*.carta.sabor", "escenario.propias.cartas.*.carta.dato_real",
+                                "escenario.propias.cartas.*.carta.diferido.texto", "escenario.propias.eventos.*.evento.titulo",
+                                "escenario.propias.eventos.*.evento.descripcion", "escenario.propias.eventos.*.evento.opciones.*.texto",
+                                "escenario.propias.eventos.*.evento.opciones.*.diferido.texto"])
+    elif _ep.name == "figuras.json":
+        FUENTES[_n] = ("", "", ["tipos.*.1", "figuras.*.resena", "figuras.*.jugable.*.cargo"])
+    else:
+        FUENTES[_n] = ("", "", EPOCA)
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
@@ -270,7 +329,7 @@ def textos_datos(archivo: str) -> dict[str, dict[str, str]]:
 
 
 def capa(archivo: str) -> dict:
-    ruta = CAPA / archivo
+    ruta = CAPA / archivo.replace("/", "_")  # épocas: capa plana (epocas_colonia.json)
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"textos": {}}
 
 

@@ -1,12 +1,16 @@
 class_name MotorVeto
 extends RefCounted
 ## Veto presidencial (dueño, 7-dic-2026: «si haz el veto»; art. 73 y 75 CPR). Cada `cada_semanas` semanas de gobierno el Congreso
-## despacha una moción parlamentaria a tu escritorio. Puedes promulgarla (aplica sus efectos) o vetarla (cuesta capital): las Cámaras
-## pueden insistir con dos tercios y entonces se promulga igual y pierdes más capital y algo de aprobación; si no insisten, cae. Si no
-## decides en `plazo_semanas`, se promulga sola. Cifras y mociones ilustrativas en data/leyes.json › veto.
-## Estado: estado.extra["veto"] = {res: {semana_inicio: "promulgada"|"vetada"|"insistida"|"tacita"}}. Cada decisión es una entrada
-## «ext» (módulo «veto»); la moción y la insistencia salen de un azar propio sembrado con la semilla y la semana.
+## despacha una moción parlamentaria a tu escritorio. Puedes promulgarla (aplica sus efectos), vetarla del todo (cuesta capital: las Cámaras
+## pueden insistir con dos tercios y entonces se promulga igual), vetarla en parte (veto supresivo: quitas lo caro y se promulga el resto) o
+## con una observación aditiva (tu versión: el Congreso la aprueba como una ley simple; si no, puede insistir en el original o cae).
+## Si no decides en `plazo_semanas`, se promulga sola. Vetar lo que propuso tu coalición o promulgar lo de la oposición cuesta con tus
+## aliados (§R8). Cifras y mociones ilustrativas en data/leyes.json › veto.
+## Estado: estado.extra["veto"] = {res: {semana_inicio: "promulgada"|"vetada"|"insistida"|"tacita"|"parcial"|"parcial_insistida"|"aditiva"|
+## "aditiva_cae"|"aditiva_insistida"|"blindada"}}. Cada decisión es una entrada «ext» (módulo «veto»); la moción y la insistencia salen de un
+## azar propio sembrado con la semilla y la semana.
 
+const ACCIONES := ["promulgar", "vetar", "parcial", "aditivo"]
 var _ref: WeakRef
 var m: MotorTurno:
 	get:
@@ -41,11 +45,26 @@ func _inicio(sem: int) -> int:
 	return -1 if desde < 0 else sem - posmod(desde, int(c["cada_semanas"]))
 
 
+func _peso(mo: Dictionary) -> int:
+	## Peso de una moción en el sorteo: las de gasto pesan más con la reforma de la iniciativa de gasto (§R8).
+	if not bool(mo.get("gasto", false)):
+		return 1
+	return 1 + int(_cfg().get("peso_gasto", 0)) * int((_ref.get_ref() as MotorTurno).mod.reglas.suma("peso_mociones_gasto"))
+
+
 func mocion_de(inicio: int) -> Dictionary:
-	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
+	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio` (sorteo ponderado con un hash fijo).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var lista: Array = _cfg()["mociones"]
-	return lista[Huella.fnv32("%d:%d:%d:mocion" % [_m.estado.semilla, _m.estado.ciclo, inicio]) % lista.size()]
+	var total := 0
+	for mo in lista:
+		total += _peso(mo)
+	var h := Huella.fnv32("%d:%d:%d:mocion" % [_m.estado.semilla, _m.estado.ciclo, inicio]) % total
+	for mo in lista:
+		h -= _peso(mo)
+		if h < 0:
+			return mo
+	return lista[0]
 
 
 func pendiente() -> Dictionary:
@@ -60,12 +79,22 @@ func pendiente() -> Dictionary:
 
 
 func prob_insistencia() -> float:
-	## Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+	## Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación (menos con el nodo «Operador político»).
 	var c := _cfg()
 	var p := float(c["prob_insistencia_base"]) + float(c["prob_insistencia_por_aprobacion"]) * (50.0 - (_ref.get_ref() as MotorTurno).estado.ind("aprobacion"))
 	if tercio_oficialista():
 		p *= float(c["tercio_bloqueo"]["factor"])  # B5: la oposición sola no junta dos tercios
+	p *= (_ref.get_ref() as MotorTurno).mod.reglas.factor("insistencia_veto")
 	return clampf(p, float(c["prob_insistencia_min"]), float(c["prob_insistencia_max"]))
+
+
+func prob_aditivo() -> float:
+	## Probabilidad de que las Cámaras aprueben tu observación aditiva (las dos con el quórum de una ley simple, sin azar).
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.legal.sin_congreso():
+		return 1.0
+	var p := _m.legal.prob_aprobacion(_m.estado, String(_cfg()["aditivo_tipo_ley"]))
+	return float(p["senado"]) * float(p["camara"])
 
 
 func tercio_oficialista() -> bool:
@@ -80,55 +109,161 @@ func tercio_oficialista() -> bool:
 	return true
 
 
-func verificar_veto() -> Dictionary:
-	## ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
-	if pendiente().is_empty():
-		return {"ok": false, "razon": "veto_sin_mocion"}
-	if (_ref.get_ref() as MotorTurno).estado.ind("capital") < float(_cfg()["costo_capital_veto"]):
-		return {"ok": false, "razon": "veto_sin_capital"}
-	return {"ok": true}
+func costo(accion: String, mo: Dictionary = {}) -> Dictionary:
+	## Lo que cuesta una decisión: {capital, movimientos}. Vetar una moción de gasto no cuesta capital con el nodo «Disciplina fiscal».
+	var c := _cfg()
+	var cap := 0.0
+	var mov := 0
+	match accion:
+		"vetar":
+			cap = float(c["costo_capital_veto"])
+		"parcial":
+			cap = float(c["costo_capital_veto"]) * float(c["parcial_costo"])
+		"aditivo":
+			cap = float(c["aditivo_capital"])
+			mov = int(c["aditivo_movimientos"])
+	if bool(mo.get("gasto", false)) and (_ref.get_ref() as MotorTurno).mod.reglas.suma("veto_gasto_gratis") > 0.0:
+		cap = 0.0
+	return {"capital": cap, "movimientos": mov}
 
 
-func decidir(accion: String) -> Dictionary:
-	## «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
-	if accion != "promulgar" and accion != "vetar":
+func verificar(accion: String) -> Dictionary:
+	## ¿Se puede tomar esta decisión ahora? {ok, costo} o {ok:false, razon}.
+	if not ACCIONES.has(accion):
 		return {"ok": false, "razon": "veto_invalido"}
 	var p := pendiente()
 	if p.is_empty():
 		return {"ok": false, "razon": "veto_sin_mocion"}
-	if accion == "vetar":
-		var v := verificar_veto()
-		if not bool(v["ok"]):
-			return v
+	var k := costo(accion, p["mocion"])
+	var e := (_ref.get_ref() as MotorTurno).estado
+	if e.ind("capital") < float(k["capital"]):
+		return {"ok": false, "razon": "veto_sin_capital"}
+	if e.pa_actual < int(k["movimientos"]):
+		return {"ok": false, "razon": "pa_insuficiente", "costo": int(k["movimientos"])}
+	return {"ok": true, "costo": k}
+
+
+func verificar_veto() -> Dictionary:
+	## ¿Se puede vetar del todo ahora? {ok} o {ok:false, razon}.
+	return verificar("vetar")
+
+
+func decidir(accion: String) -> Dictionary:
+	## «promulgar», «vetar», «parcial» o «aditivo» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
+	var v := verificar(accion)
+	if not bool(v["ok"]):
+		return v
 	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": "veto", "accion": accion, "a": "", "b": ""})
-	return {"ok": true, "resultado": _aplicar(p, accion)}
+	return {"ok": true, "resultado": _aplicar(pendiente(), accion)}
 
 
-func _efectos(mo: Dictionary) -> void:
+func vetar_blindado() -> String:
+	## Bala «veto»: la moción pendiente cae sin insistencia posible y sin costo de capital (la bala ya lo cobró).
+	var p := pendiente()
+	if p.is_empty():
+		return ""
+	return _aplicar(p, "blindado")
+
+
+func _efectos(efs: Array) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	for ef in mo["efectos"]:
+	for ef in efs:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
 		_m.fx.aplicar_efecto(e2, 1.0, "")
 
 
+func _promulgar(mo: Dictionary, version: String) -> void:
+	## Aplica la versión promulgada: «total» (efectos, diferido y economía), «parcial» o «aditivo».
+	var _m: MotorTurno = _ref.get_ref()
+	if version == "total":
+		_efectos(mo["efectos"])
+		if mo.has("economia"):
+			_m.economia.ajustar(mo["economia"])
+		if mo.has("diferido"):
+			var d: Dictionary = mo["diferido"]
+			# «carta»: la consecuencia de una moción que tú promulgaste llega como aviso breve, igual que la de una carta (integración R7-R11:
+			# con todas las rondas juntas las pantallas superaban un evento por semana, tests/test_ritmo.gd).
+			_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(mo["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
+	else:
+		_efectos(mo[version]["efectos"])
+
+
+func _socios(mo: Dictionary, vetada: bool, factor: float) -> void:
+	## Consecuencias con tus aliados (§R8): vetar lo de tu coalición o promulgar lo de la oposición tiene costo; lo contrario, premio.
+	var _m: MotorTurno = _ref.get_ref()
+	var s: Dictionary = _cfg().get("socios", {})
+	var autor := String(mo.get("autor", "transversal"))
+	var clave := ("vetar_" if vetada else "promulgar_") + autor
+	if not s.has(clave):
+		return
+	var r: Dictionary = s[clave]
+	var motivo := String(_cfg()["texto_motivo"])
+	if r.has("cohesion"):
+		_m.fx.sumar_ind("cohesion", float(r["cohesion"]) * factor, motivo)
+	if r.has("capital"):
+		_m.fx.sumar_ind("capital", float(r["capital"]) * factor, motivo)
+	if r.has("satisfaccion"):
+		for id in _m.estado.coalicion:
+			var c: Dictionary = _m.estado.coalicion[id]
+			c["satisfaccion"] = clampf(float(c["satisfaccion"]) + float(r["satisfaccion"]) * factor, 0.0, 100.0)
+
+
+func _insisten(p: Dictionary, sufijo: String, factor: float) -> bool:
+	var _m: MotorTurno = _ref.get_ref()
+	_azar.seed = Huella.fnv32("%d:%d:%d:insiste%s" % [_m.estado.semilla, _m.estado.ciclo, int(p["inicio"]), sufijo])
+	return _azar.randf() < float(p["prob_insistencia"]) * factor
+
+
 func _aplicar(p: Dictionary, accion: String) -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var mo: Dictionary = p["mocion"]
-	var resultado := "promulgada" if accion == "promulgar" else ("tacita" if accion == "tacita" else "vetada")
-	if accion == "vetar":
-		_m.fx.sumar_ind("capital", -float(c["costo_capital_veto"]), String(c["texto_motivo"]))
-		_azar.seed = Huella.fnv32("%d:%d:%d:insiste" % [_m.estado.semilla, _m.estado.ciclo, int(p["inicio"])])
-		if _azar.randf() < float(p["prob_insistencia"]):
-			resultado = "insistida"
-			_m.fx.sumar_ind("capital", float(c["capital_si_insisten"]), String(c["texto_motivo"]))
-			_m.fx.delta_aprobacion(float(c["aprobacion_si_insisten"]), "")
-		else:
-			_m.fx.sumar_ind("capital", float(c["capital_si_cae"]), String(c["texto_motivo"]))  # B5: el veto se sostiene
-	if resultado != "vetada":
-		_efectos(mo)
+	var motivo := String(c["texto_motivo"])
+	var resultado := "promulgada"
+	var k := costo(accion, mo)
+	if float(k["capital"]) > 0.0:
+		_m.fx.sumar_ind("capital", -float(k["capital"]), motivo)
+	_m.estado.pa_actual -= int(k["movimientos"])
+	match accion:
+		"promulgar", "tacita":
+			resultado = "promulgada" if accion == "promulgar" else "tacita"
+			_promulgar(mo, "total")
+			_socios(mo, false, 1.0)
+		"blindado":
+			resultado = "blindada"
+			_socios(mo, true, 1.0)
+		"vetar":
+			if _insisten(p, "", 1.0):
+				resultado = "insistida"
+				_m.fx.sumar_ind("capital", float(c["capital_si_insisten"]), motivo)
+				_m.fx.delta_aprobacion(float(c["aprobacion_si_insisten"]), "")
+				_promulgar(mo, "total")
+			else:
+				resultado = "vetada"
+				_m.fx.sumar_ind("capital", float(c["capital_si_cae"]), motivo)  # B5: el veto se sostiene
+			_socios(mo, true, 1.0)
+		"parcial":
+			if _insisten(p, "", float(c["parcial_insistencia"])):
+				resultado = "parcial_insistida"
+				_m.fx.sumar_ind("capital", float(c["capital_si_insisten"]) * float(c["parcial_costo"]), motivo)
+				_promulgar(mo, "total")
+			else:
+				resultado = "parcial"
+				_promulgar(mo, "parcial")
+			_socios(mo, true, float(c["socios"]["factor_parcial"]))
+		"aditivo":
+			_azar.seed = Huella.fnv32("%d:%d:%d:aditivo" % [_m.estado.semilla, _m.estado.ciclo, int(p["inicio"])])
+			if _azar.randf() < prob_aditivo():
+				resultado = "aditiva"
+				_promulgar(mo, "aditivo")
+			elif _insisten(p, ":ad", 1.0):
+				resultado = "aditiva_insistida"
+				_promulgar(mo, "total")
+			else:
+				resultado = "aditiva_cae"
+			_socios(mo, true, float(c["socios"]["factor_parcial"]))
 	if not _m.estado.extra.has("veto"):
 		_m.estado.extra["veto"] = {"res": {}}
 	_m.estado.extra["veto"]["res"][str(int(p["inicio"]))] = resultado
@@ -154,6 +289,5 @@ func reproducir(ent: Dictionary) -> void:
 
 func decidir_sin_registro(accion: String) -> void:
 	## Aplica la decisión sin registrar la entrada (solo para el replay).
-	var p := pendiente()
-	if not p.is_empty() and (accion == "promulgar" or bool(verificar_veto()["ok"])):
-		_aplicar(p, accion)
+	if bool(verificar(accion)["ok"]):
+		_aplicar(pendiente(), accion)

@@ -1,10 +1,10 @@
 extends SceneTree
 ## Guardados de versiones anteriores del formato (tests/fixtures/guardado_v2.json, v3 y v4, generados con el código de cada versión) y de una versión futura: al «Continuar»
-## el juego nunca se cae. Con otra huella de datos se descarta con mensaje claro (copia en guardado_descartado.json y sin el botón fallando de nuevo). Con la huella
+## el juego nunca se cae. Con otra huella de datos (§R9) se migra a los datos vigentes si tiene la forma válida y, si no, se descarta con mensaje claro (copia en guardado_descartado.json y sin el botón fallando de nuevo). Con la huella
 ## de datos vigente (datos sin cambios pero formato viejo) se carga y reproduce hasta el mismo punto, o se descarta con mensaje: nunca una partida a medias.
 ## Respalda y restaura los archivos de usuario. Uso: godot --headless --path . -s tests/test_guardados_antiguos.gd
 
-const ARCHIVOS := ["guardado.json", "guardado.cache", "guardado.bak", "guardado_descartado.json"]
+const ARCHIVOS := ["guardado.json", "guardado.cache", "guardado.bak", "guardado_descartado.json", "guardado_version_anterior.json"]
 var _fallos := 0
 
 
@@ -23,7 +23,7 @@ func _borrar() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://" + a))
 
 
-func _caso(nombre: String, g: Dictionary, esperar_carga: bool) -> void:
+func _caso(nombre: String, g: Dictionary, esperar_carga: bool, migrado := false) -> void:
 	_borrar()
 	var f := FileAccess.open("user://guardado.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(g))
@@ -40,7 +40,7 @@ func _caso(nombre: String, g: Dictionary, esperar_carga: bool) -> void:
 		if esperar_carga:
 			_check(cargo, "%s: con datos vigentes y formato viejo debía cargar (pantalla %s)" % [nombre, str(main._pantalla.get_script().get_global_name())])
 			if cargo:
-				var rep := Partida.reproducir(main.datos, g)
+				var rep: MotorTurno = Partida.migrar(main.datos, g).get("motor") if migrado else Partida.reproducir(main.datos, g)
 				_check(rep != null and rep.estado.calcular_huella() == main.motor.estado.calcular_huella(), "%s: el motor cargado no coincide con la reproducción del guardado" % nombre)
 		else:
 			_check(not cargo or main.motor == null, "%s: un guardado incompatible no debe dejar un motor cargado" % nombre)
@@ -67,8 +67,8 @@ func _correr() -> void:
 		_check(g is Dictionary and int(g["version"]) == v, "fixture v%d ilegible" % v)
 		if not (g is Dictionary):
 			continue
-		if str(g["huella_datos"]) != huella:  # con los datos de entonces se descarta; si los datos no cambiaron desde que se generó, se omite
-			await _caso("v%d con la huella de datos original" % v, g, false)
+		if str(g["huella_datos"]) != huella:  # con los datos de entonces (§R9): se migra a los datos vigentes si tiene la forma válida; si no, se descarta
+			await _caso("v%d con la huella de datos original" % v, g, ValidarGuardado.guardado_valido(g), true)
 		var vig: Dictionary = g.duplicate(true)
 		vig["huella_datos"] = huella
 		await _caso("v%d con la huella de datos vigente" % v, vig, ValidarGuardado.guardado_valido(vig))

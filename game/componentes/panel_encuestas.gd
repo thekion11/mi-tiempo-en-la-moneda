@@ -64,6 +64,9 @@ static func crear(motor: MotorTurno) -> Control:
 			tj.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rejilla.add_child(tj)
 	col.add_child(rejilla)
+	var lec := EncuestasTextos.lecturas(motor)  # §R10: cómo lee cada medio la última cifra y las preguntas
+	if lec != null:
+		col.add_child(lec)
 	col.add_child(Tema.etiqueta("Cada encuestadora mide distinto: su método inclina un poco los números hacia un lado (efecto de casa), y cada medición trae error de muestreo.", 11, Tema.TEXTO_SUAVE))
 	return FilasUI.scroll(col)
 
@@ -87,6 +90,8 @@ static func _tarjeta(motor: MotorTurno, e: Dictionary, x: Dictionary, color: Col
 	nom.add_child(Tema.etiqueta(String(tx.get("nombre", id)), 14, Tema.TEXTO, true))
 	nom.add_child(Tema.etiqueta(Idioma.t("%s · %s · semana %d") % [String(tx.get("metodo", "")), TextosPrensa.cadencia(int(e["cadencia"])), int(x["turno"])], 11, Tema.TEXTO_SUAVE))
 	cab.add_child(nom)
+	for linea in EncuestasTextos.ficha(id):  # §R10: quién la encarga, su sesgo y su fama
+		nom.add_child(Tema.etiqueta(linea, 11, Tema.TEXTO_SUAVE, false, 600))
 	var cifra := Tema.etiqueta_corta("%s %%" % Tema.dec(float(x["aprob"])), 22, Tema.color_aprobacion(float(x["aprob"])), true)
 	cifra.name = "Aprobacion_" + id
 	cab.add_child(cifra)

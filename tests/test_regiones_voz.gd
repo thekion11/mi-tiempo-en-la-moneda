@@ -117,7 +117,8 @@ func _trato() -> void:
 	_check(ra > rb + 5.0, "obra y gira suben la relación del gobernador del Maule (%.1f frente a %.1f)" % [ra, rb])
 	_check(float(_st(a)["a"][a.mod.voz.na * i_maule]) > float(_st(b)["a"][b.mod.voz.na * i_maule]), "y también la de sus alcaldes")
 	_check(float(_st(a)["g"][i_anto]) < float(_st(b)["g"][i_anto]) - 2.0, "el royalty minero baja la relación en Antofagasta (%.1f frente a %.1f)" % [float(_st(a)["g"][i_anto]), float(_st(b)["g"][i_anto])])
-	_check(a.estado.aprobacion_regional["maule"] > b.estado.aprobacion_regional["maule"], "mejor relación, más aprobación en la región")
+	# §R8: se compara la región contra su propio país (la aprobación nacional también la mueven otros sistemas semana a semana)
+	_check(a.estado.aprobacion_regional["maule"] - a.estado.ind("aprobacion") > b.estado.aprobacion_regional["maule"] - b.estado.ind("aprobacion"), "mejor relación, más aprobación en la región")
 	_check(ini_maule > 0.0, "la relación parte de la afinidad")
 	# abandono: sin ninguna atención en 40 semanas, la relación media cae
 	var m0 := 0.0
@@ -297,7 +298,8 @@ func _mandato_y_replay() -> void:
 			_check(en <= int(c["max_por_ventana"]), "tope por ventana (%d en 13 semanas)" % en)
 		# Desde la ronda 7 (15-dic-2026) las voces comparten el cupo de la semana también con los vecinos (exterior) y las instituciones:
 		# unas 5 a 7 por mandato completo (antes unas 9). Subir su cuota quitaba agendas del elenco sin llegar a 8 (probado el 15-dic).
-		_check(semanas.size() >= 5 and semanas.size() <= 60, "un mandato trae voces regionales sin avalancha (%d)" % semanas.size())
+		# §R7: con el Congreso y la caja que cobran, el bot puede caer antes de terminar; el mínimo se mide sobre las semanas que gobernó (unas 5 a 7 por mandato: ~1 cada 40 semanas).
+		_check(semanas.size() >= mini(5, t / 45) and semanas.size() <= 60, "un mandato trae voces regionales sin avalancha (%d en %d semanas)" % [semanas.size(), t])
 		var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 		var r := Partida.reproducir(datos, g)
 		_check(r != null and r.estado.calcular_huella() == m.estado.calcular_huella(), "el replay da la misma huella (semilla %d)" % sem)

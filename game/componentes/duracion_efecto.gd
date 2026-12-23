@@ -40,13 +40,17 @@ static func marca_opcion(op: Dictionary) -> String:
 
 static func enriquecer(ev: Dictionary, motor: MotorTurno) -> Dictionary:
 	## La hoja recibe lo que devuelve MotorEventos.aplicar_evento (sin la opción que abre la ventana): se busca la definición
-	## del evento y se agrega `duracion` con la línea de arriba. El diccionario original no se toca.
+	## del evento y se agrega `duracion` con la línea de arriba, precedida del rótulo de origen (RotuloOrigen, §R10). El
+	## diccionario original no se toca.
 	if motor == null or not ev.has("id") or ev.has("duracion"):
 		return ev
 	var id := String(ev["id"])
 	for evt in motor.catalogo_eventos:
 		if String(evt["id"]) == id:
 			var t := linea_evento(evt)
+			var origen := RotuloOrigen.de_evento(evt)  # §R10: hecho real, histórico, basado en datos o ilustrativo
+			if origen != "":
+				t = origen if t == "" else "%s\n%s" % [origen, t]
 			if t == "":
 				return ev
 			var r := ev.duplicate()

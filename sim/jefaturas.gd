@@ -57,7 +57,14 @@ static func prob(m: MotorTurno, id: String, perfil_id: String) -> float:
 	var p := perfil(m, perfil_id)
 	if c.is_empty() or p.is_empty():
 		return 0.0
-	return m.legal.prob_acuerdo_senado(m.estado, c["quorum"], int(p["bono_votos"]))
+	return m.legal.prob_acuerdo_senado(m.estado, c["quorum"], int(p["bono_votos"]) + bono_reglas(m, c))
+
+
+static func bono_reglas(m: MotorTurno, c: Dictionary) -> int:
+	## §R8: votos extra que deja la reforma de nombramientos judiciales para los cargos del Poder Judicial y la Fiscalía.
+	if m.mod == null or m.mod.reglas == null or not (m.catalogo_leyes["reglas_vigentes"]["instituciones_judiciales"] as Array).has(String(c.get("institucion", ""))):
+		return 0
+	return int(m.mod.reglas.suma("bono_jefaturas_judiciales"))
 
 
 static func verificar(m: MotorTurno, id: String, perfil_id: String) -> Dictionary:
@@ -90,7 +97,7 @@ static func proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary
 	var p := perfil(m, perfil_id)
 	e.registrar_entrada("ext", {"modulo": "inst", "accion": "jefe", "a": id, "b": perfil_id})
 	e.pa_actual -= int(v["costo"])
-	var voto := m.legal.acuerdo_senado(e, c["quorum"], int(p["bono_votos"]))
+	var voto := m.legal.acuerdo_senado(e, c["quorum"], int(p["bono_votos"]) + bono_reglas(m, c))
 	var st: Dictionary = _st(m).duplicate(true)
 	var aprobada := bool(voto["aprobada"])
 	if aprobada:

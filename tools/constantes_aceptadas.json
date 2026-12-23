@@ -17,7 +17,9 @@
   "escenario.gd": "32: primer carácter imprimible de Unicode (los menores son de control y no se aceptan en textos de un escenario). No es balance.",
   "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance.",
   "epoca.gd": "32: primer carácter imprimible de Unicode (los menores son de control y se limpian de los textos del escenario de una época, igual que en escenario.gd). No es balance.",
-  "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance."
+  "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance.",
+  "campana_decisiones.gd": "§R9: 0.01 es el redondeo del historial de la huella (solo salida para la pantalla).",
+  "motor_mandato.gd": "§R9: 10001 es el rango del hash que da un número entre 0 y 1 (igual que encuestas y VotoRegional)."
  },
  "aceptadas": {
   "datos.gd": [
@@ -115,6 +117,7 @@
   ],
   "motor_mandato.gd": [
    "0.01",
+   "10001",
    "50.0"
   ],
   "motor_movimientos.gd": [
@@ -244,6 +247,12 @@
   ],
   "escenario_calendario.gd": [
    "1001"
+  ],
+  "campana_decisiones.gd": [
+   "0.01"
+  ],
+  "entrevistas_campana.gd": [
+   "0.01"
   ]
  }
 }
