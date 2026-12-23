@@ -1,7 +1,10 @@
 extends SceneTree
 ## Bandas de diseño del equilibrio (R1-equilibrio, 22-dic-2026), con tolerancia porque n es chico y otras ramas cambian el ritmo de eventos:
 ## en normal gobernar puede fallar (el jugador casual cae a veces en crisis: meta 10-20 %), en fácil el azar gana casi siempre pero no siempre
-## (meta 70-90 %) y hacer todo cada semana no domina (el bot completo supera al codicioso por a lo más unos 8 puntos de aprobación).
+## (meta 70-90 %) y hacer todo cada semana no domina: las acciones de cada semana del bot completo (delegar, internos y redes) suman a lo más
+## unos 8 puntos de aprobación sobre la misma estrategia sin ellas (coalición, asesores y cuotas). Antes se comparaba el completo con el codicioso,
+## pero esa brecha es el valor de la coalición (R1-integración, 23-dic-2026: unos 11 puntos de media en 200 partidas, de 2 a 18 según las 20
+## semillas; ver docs/DECISIONES.md › R1-integración).
 ## La banda del Congreso vive en tests/test_congreso_banda.gd y la escalera de dificultad en tests/test_balance.gd.
 
 var _fallos := 0
@@ -35,10 +38,13 @@ func _init() -> void:
 	var azar_f := _medir(datos, "azar", 30, "facil")
 	var cod := _medir(datos, "codicioso", 20, "normal")
 	var comp := _medir(datos, "completo", 20, "normal")
-	print("humano normal=%s\nazar fácil=%s\ncodicioso normal=%s\ncompleto normal=%s" % [hum, azar_f, cod, comp])
+	Bots.sin_extras_semanales = true  # ablación: la misma coalición sin las acciones de cada semana
+	var coal := _medir(datos, "completo", 20, "normal")
+	Bots.sin_extras_semanales = false
+	print("humano normal=%s\nazar fácil=%s\ncodicioso normal=%s\ncompleto normal=%s\ncompleto sin acciones semanales=%s" % [hum, azar_f, cod, comp, coal])
 	_check(hum["crisis"] >= 0.03 and hum["crisis"] <= 0.35, "normal: el jugador casual cae a veces en crisis (meta 10-20 %%; %.2f)" % hum["crisis"])
 	_check(azar_f["electos"] >= 0.60 and azar_f["electos"] <= 0.97, "fácil: el azar gana casi siempre, no siempre (meta 70-90 %%; %.2f)" % azar_f["electos"])
-	_check(comp["aprobacion"] - cod["aprobacion"] <= 14.0, "hacer todo cada semana no domina (meta: a lo más ~8 puntos; %.1f)" % (comp["aprobacion"] - cod["aprobacion"]))
+	_check(comp["aprobacion"] - coal["aprobacion"] <= 8.0, "hacer todo cada semana no domina: las acciones semanales suman a lo más ~8 puntos sobre la misma estrategia (%.1f)" % (comp["aprobacion"] - coal["aprobacion"]))
 	_check(comp["aprobacion"] >= cod["aprobacion"] - 5.0, "usar las mecánicas no debe restar (%.1f)" % (comp["aprobacion"] - cod["aprobacion"]))
 	print("tiempo: %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	if _fallos == 0:
