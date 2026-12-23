@@ -80,6 +80,7 @@ func _correr() -> void:
 	await _interrumpida()
 	await _jugada_real()
 	await _eventos()
+	await _decision_guardada()
 	await _reloj()
 	Movimiento.forzado = -1
 	Ajustes.reducir = false
@@ -219,11 +220,35 @@ func _eventos() -> void:
 		if modo == "apagado":
 			_check(hecho == [0, "sigue"], "apagado: decide al instante y una sola vez (%s)" % [hecho])
 		else:
-			_check(hecho.is_empty(), "%s: la elegida se ve antes de resolver" % modo)
+			_check(hecho == [0] and is_instance_valid(h) and not h.is_queued_for_deletion(), "%s: se decide al tocar y la hoja sigue mientras se ve la elegida (%s)" % [modo, hecho])
 		await _esperar(0.3)
 		_check(hecho == [0, "sigue"], "%s: decide una sola vez, la primera que se tocó (%s)" % [modo, hecho])
 		_check(not is_instance_valid(h), "%s: la hoja se cierra" % modo)
 	Ajustes.reducir = false
+
+
+func _decision_guardada() -> void:
+	## La app pasa a segundo plano en el mismo cuadro del toque: la partida guardada ya trae la decisión, una sola vez.
+	Movimiento.forzado = 1
+	var est: EstadoSimulacion = _main.motor.estado
+	var ev: Dictionary = {}
+	for e: Dictionary in _main.datos["eventos"]:
+		if e.get("opciones", null) != null and not String(e["id"]).contains("franja"):
+			ev = e.duplicate(true)
+			break
+	ev["hora"] = "09:00"
+	ev["votacion"] = null
+	est.eventos_ocurridos[String(ev["id"])] = est.dia_actual
+	var antes := est.entradas.size()
+	EventoDia.abrir(_dia, ev)
+	(_dia._capa.find_child("Opcion0", true, false) as Button).pressed.emit()
+	_main.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(est.entradas.size() == antes + 1, "la decisión queda registrada al tocar (%d -> %d)" % [antes, est.entradas.size()])
+	var g: Variant = JSON.parse_string(FileAccess.get_file_as_string("user://guardado.json"))
+	_check(g is Dictionary and JSON.stringify(g).contains(String(ev["id"])), "el guardado de la pausa trae la decisión")
+	_main.propagate_notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	await _esperar(0.4)
+	_check(est.entradas.size() == antes + 1, "al volver no se decide otra vez")
 
 
 func _reloj() -> void:
