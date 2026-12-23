@@ -3240,6 +3240,7 @@
 "/campana_r9/derrota/castigo_max": "num",
 "/campana_r9/derrota/castigo_por_punto": "num",
 "/campana_r9/derrota/cohesion_oposicion": "num",
+"/campana_r9/derrota/nota_r13": "texto",
 "/campana_r9/derrota/rival_media_variacion": "num",
 "/campana_r9/derrota/tope_efecto_rival": "num",
 "/campana_r9/dificultad_campana": "dic",
