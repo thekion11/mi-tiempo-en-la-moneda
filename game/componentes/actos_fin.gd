@@ -286,11 +286,12 @@ func _input(ev: InputEvent) -> void:
 
 func saltar() -> void:
 	_saltando = true
-	for tw in _tweens.duplicate():
+	var corriendo := _tweens
+	_tweens = []  # lo que empiece al terminar estos (el acto siguiente) queda anotado: otro toque también lo termina
+	for tw in corriendo:
 		if tw.is_valid():
 			tw.custom_step(60.0)
 			tw.kill()
-	_tweens.clear()
 	_saltando = false
 	if is_instance_valid(_confeti):
 		_confeti.duracion = 0.0  # deja de emitir; lo que ya cae termina de caer

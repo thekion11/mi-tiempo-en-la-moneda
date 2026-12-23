@@ -112,6 +112,24 @@ func _correr() -> void:
 	var graf := fs.find_children("*", "GraficoMandato", true, false)[0] as GraficoMandato
 	_check(is_equal_approx(float(graf.get_meta("avance", 1.0)), 1.0), "la curva del mandato queda completa (%s)" % graf.get_meta("avance", "sin meta"))
 	fs.queue_free()
+	var fv := _fin("fin_mandato")  # saltar justo cuando empieza a revisarse lo de abajo: ese acto también se puede saltar
+	var pie := fv.find_child("Titular", true, false) as Control
+	fv._actos.al_ver(pie, func() -> void: fv._actos.entrar(pie, 0.0, 0.5))
+	await process_frame
+	fv._actos._input(ev)
+	fv._actos._input(ev)
+	_final_exacto(fv, "saltado dos veces")
+	fv.queue_free()
+	var motas := Particulas.new()
+	root.add_child(motas)
+	motas.hide()
+	var t0 := motas._t
+	await _esperar(0.1)
+	_check(motas._t == t0, "las motas escondidas no gastan cuadros")
+	motas.show()
+	await _esperar(0.1)
+	_check(motas._t > t0, "a la vista vuelven a moverse")
+	motas.queue_free()
 	var fd := _fin("derrota_electoral")
 	_check(fd._actos._confeti != null and fd._actos._confeti.estilo == "ceniza", "la derrota deja caer ceniza, no confeti")
 	fd.queue_free()  # liberar a medio camino no debe dar errores
@@ -154,6 +172,10 @@ func _correr() -> void:
 	await _esperar(1.0)
 	_final_exacto(fr, "reducido")
 	fr.queue_free()
+	var hijos := root.get_child_count()
+	Particulas.lanzar(self, "metas", 5, 0.5)
+	await _esperar(0.05)
+	_check(root.find_children("*", "Particulas", true, false).is_empty(), "reducido: el confeti no deja un nodo colgado de la raíz (%d hijos antes)" % hijos)
 	t.mostrar("Reducido")
 	_check(t.position == Vector2(20, 112), "reducido: el aviso no se desliza")
 	cb.button_pressed = true

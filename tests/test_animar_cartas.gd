@@ -77,6 +77,8 @@ func _correr() -> void:
 		t.queue_free()
 	await process_frame
 	await _mano()
+	await _interrumpida()
+	await _jugada_real()
 	await _eventos()
 	await _reloj()
 	Movimiento.forzado = -1
@@ -145,7 +147,9 @@ func _mano() -> void:
 	_todas_quietas("reducido")
 	_dia._on_carta(1)
 	_check(_cartas().all(func(k: CartaUI) -> bool: return _en_su_sitio(k)), "reducido: elegir no desplaza")
+	await process_frame
 	ManoAnimada.negar(_elegida())
+	_check(_elegida().modulate != Color.WHITE, "reducido: la negación tiñe")
 	await _esperar(0.05)
 	_check(_en_su_sitio(_elegida()), "reducido: la negación solo tiñe")
 	await _esperar(0.6)
@@ -156,6 +160,40 @@ func _mano() -> void:
 	await _esperar(0.4)
 	_check(_dia._capa.get_child_count() == antes, "reducido: la copia de la carta se libera")
 	Ajustes.reducir = false
+
+
+func _interrumpida() -> void:
+	## Lucir o negar una carta que aún viene volando boca abajo: termina de frente y en su lugar, no a medio camino.
+	Movimiento.forzado = 1
+	for caso: String in ["lucir", "negar"]:
+		_repartir()
+		await _esperar(0.06)
+		_check(_cartas().any(func(c: CartaUI) -> bool: return c.find_child("Dorso", false, false) != null), "%s: el reparto va a medio camino" % caso)
+		for c: CartaUI in _cartas():
+			if caso == "lucir":
+				ManoAnimada.lucir(c, 0)
+			else:
+				ManoAnimada.negar(c)
+		await _esperar(1.0)
+		_todas_quietas("reparto interrumpido por " + caso)
+
+
+func _jugada_real() -> void:
+	## Jugar con doble toque: una sola carta, y la que queda elegida no se niega (el rojo es solo para la jugada rechazada).
+	var est: EstadoSimulacion = _main.motor.estado
+	est.pa_actual = 5
+	_dia._refrescar()
+	await _esperar(0.6)
+	var antes := est.entradas.size()
+	_dia._mano_tocada = true
+	var c := _elegida()
+	c.tocada.emit(c)
+	_check(est.entradas.size() == antes + 1, "el doble toque juega la carta")
+	_check(not _elegida().has_meta("_tw_no") and _elegida().modulate != Color.WHITE.lerp(Tema.ROJO, 0.55), "la jugada aceptada no niega la carta siguiente")
+	c.tocada.emit(c)  # un toque más, en el mismo cuadro, sobre la carta que ya salió
+	_check(est.entradas.size() == antes + 1, "un toque de más no juega otra carta")
+	await _esperar(1.0)
+	_todas_quietas("tras jugar")
 
 
 func _eventos() -> void:
@@ -200,4 +238,11 @@ func _reloj() -> void:
 	r.etapa = 3
 	_check(is_equal_approx(r._avance, 3.0), "reducido: la aguja salta a su hora")
 	Ajustes.reducir = false
+	var giro := r._giro
+	r.hide()
+	await _esperar(0.1)
+	_check(is_equal_approx(r._giro, giro), "escondido, el reloj no gasta cuadros")
+	r.show()
+	await _esperar(0.1)
+	_check(r._giro != giro, "a la vista, la aguja vuelve a oscilar")
 	r.queue_free()
