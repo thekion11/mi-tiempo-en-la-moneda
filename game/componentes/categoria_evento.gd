@@ -22,7 +22,7 @@ const CATEGORIAS := {  # familia -> [ícono (Icono), color, rótulo]
 	"partido": ["star", "#9A7A4C", "PARTIDO"],
 	"votacion": ["building", "#C23B2E", "VOTACIÓN"],
 	"informe": ["bars", "#4F8F6B", "INFORME"],
-	"evento": ["dot", "#16405F", "EVENTO"],
+	"evento": ["bolt", "#16405F", "EVENTO"],
 }
 const ANCHO_LATERAL := 0.42  # horizontal: fracción del ancho para la ilustración
 
@@ -90,7 +90,7 @@ static func lateral(ev: Dictionary, arte: String) -> Control:
 		lado.add_child(img)
 	else:
 		var fondo := ColorRect.new()
-		fondo.color = color(ev).darkened(0.35)
+		fondo.color = color(ev).darkened(0.6)  # sobrio: el color se reconoce sin dominar la hoja
 		fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 		fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lado.add_child(fondo)
