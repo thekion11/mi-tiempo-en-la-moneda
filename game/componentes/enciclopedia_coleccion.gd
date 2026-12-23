@@ -76,13 +76,13 @@ static func descubrir(ids: Array, dia: String = "") -> int:
 	var d := datos()
 	var n := 0
 	for id in ids:
-		var s := String(id)
-		if s == "" or (d["cartas"] as Dictionary).has(s) or (d["cartas"] as Dictionary).size() >= MAX_CARTAS:
+		var clave := String(id)
+		if clave == "" or (d["cartas"] as Dictionary).has(clave) or (d["cartas"] as Dictionary).size() >= MAX_CARTAS:
 			continue
 		if dia == "":
 			dia = Time.get_date_string_from_system()
-		d["cartas"][s] = dia
-		d["nuevas"][s] = true
+		d["cartas"][clave] = dia
+		d["nuevas"][clave] = true
 		n += 1
 	_pendiente = _pendiente or n > 0
 	return n

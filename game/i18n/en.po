@@ -7843,7 +7843,7 @@ msgstr "Choose a card"
 
 #: game/pantallas/overlays_dia.gd:351
 msgid "Pasa %s"
-msgstr "%s happens"
+msgstr "Goes %s"
 
 #: game/pantallas/overlays_dia.gd:370
 msgid "Ir a la región"
