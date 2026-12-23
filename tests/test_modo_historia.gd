@@ -175,8 +175,11 @@ func _objetivos(datos: Dictionary) -> void:
 	m.cerrar()
 	var esc3 := ModoHistoria.escenario(leyes, "linea_sur")
 	var m3 := Partida.crear(datos, int(esc3["semilla"]), ModoHistoria.partido(esc3, datos))
-	m3.estado.obras_en_curso[0]["dias_avanzados"] = int(m3.estado.obras_en_curso[0]["dias_totales"]) - 7
-	m3.terminar_turno()
+	m3.estado.obras_en_curso[0]["dias_avanzados"] = int(m3.estado.obras_en_curso[0]["dias_totales"]) - 1  # a un día: con el ritmo de las obras de main (§R7, < 1) una semana avanza menos de 7 días
+	for _i in range(6):  # una semana con retraso no avanza (el escenario parte con riesgo alto): a lo más unas semanas
+		m3.terminar_turno()
+		if m3.estado.obras_en_curso.is_empty():
+			break
 	_check(_estado_de(ModoHistoria.objetivos(m3, leyes), "linea") == "logrado", "inaugurar la obra heredada cumple el objetivo")
 	m3.estado.registrar_accion("cierre_turno", {"aprobacion": 10.0})
 	_check(_estado_de(ModoHistoria.objetivos(m3, leyes), "piso") == "fallido", "una semana bajo el piso pierde el objetivo de aprobación mínima")

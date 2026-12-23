@@ -272,3 +272,20 @@ Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equi
 - Crisis de gabinete (~40) y jefes de instituciones (~45) no se portaron: la mitad de su costo es ponerse al día con el índice del registro
   (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
   sin un bucle que leer en C++.
+
+## R14: unión con main y rendimiento (23-dic-2026, rama `r14-profundidad`)
+
+Encargo del integrador: el trabajo «nativo» del PR #263 falló en `test_rendimiento` (turno medio 2,00 ms, peor 2,11 ms, reproducir 456 ms); meta ≤ 1,8 ms y ≤ 360 ms en las mismas condiciones, con el mismo resultado.
+
+**Cómo se midió.** El tiempo real de este equipo (4 núcleos compartidos) variaba ±40 % entre corridas iguales de `test_rendimiento`. Se contaron instrucciones con `valgrind --tool=callgrind --instr-atstart=no`: un script juega una partida nueva unas semanas (como `test_rendimiento`, que crea una antes de cada guardado), avisa y espera; un ciclo de shell enciende el conteo (`callgrind_control -i on`), el script reproduce el guardado, avisa y el ciclo lo apaga; 3 reproducciones por guardado (la prueba toma la mediana de 3). Los guardados son los de `test_rendimiento` (semillas 100 y 101, 208 semanas de gobierno), guardados en JSON con su huella para comprobar que cada reproducción da lo mismo. Para ubicar el costo: copia del proyecto en `/tmp` con cada función de `sim/` envuelta por una medición (total y propio, descontando el costo de la envoltura) y otra copia que solo envuelve las funciones de entrada de cada módulo (`amanecer`, `eventos_semana`…), con menos distorsión.
+
+| Instrucciones por semana reproducida (2 guardados × 3) | M |
+|---|---|
+| main (390fcae, sus partidas) | 10,6 |
+| r14 antes de unir (ae68238, sus partidas) | 12,1 |
+| r14 unida con main (607960d) | 13,8 |
+| r14 con estas optimizaciones (mismas partidas que la unida) | **13,4 (−3,2 %)** |
+
+Qué se hizo (todo con huellas idénticas, con y sin la extensión): tabla del Congreso sin lecturas repetidas, ecos con memoria con conteo por categoría y búsqueda binaria, `de_ministerio` con mapa por gabinete, presión de los choques en un recorrido, muro de redes compilado y compartido entre motores (hasta 3 compilaciones por identidad de los datos), `ReglasVigentes` sin hash cuando las fuentes no cambiaron, y menos trabajo repetido en el rival y el ciclo económico.
+
+Lo que queda (µs por semana, perfil liviano): cartas jugadas ~340 (≈4 por semana), `MotorRedes.foto` ~175 (antes de R1, ~47: arma el muro cada semana para no repetir plantillas), personajes ~130 y prensa ~95 (ya en C++ casi todo), módulos de r14 ~550 en total (facciones ~100, tabla ~170, choques ~130, Banco Central ~75, rival ~60, casos ~25, movilizaciones ~20). Candidatos a C++ con el patrón de `docs/NATIVO.md`: la elección del muro (`MotorRedes._elegir`: el sorteo usa `RandomNumberGenerator`, que el C++ puede llamar igual) y el recorrido semanal de las facciones; cada uno ronda el 2 %.

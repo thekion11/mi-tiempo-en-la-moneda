@@ -101,7 +101,8 @@ static func ritmo(motor: MotorTurno, obra: Dictionary) -> float:
 	var dias := float(motor.estado.dias_por_turno)
 	var b: Dictionary = motor.obras.bono.call() if motor.obras.bono.is_valid() else {}
 	var cp: Dictionary = motor.obras.coop.call() if motor.obras.coop.is_valid() else {}
-	var por_semana := dias + roundf(dias * (float(b.get("velocidad", 0.0)) + float(cp.get(String(obra.get("region", "")), 0.0))))
+	var rit := float((motor.obras.leyes["obras"] as Dictionary).get("ritmo", 1.0))  # §R7 de main: ritmo < 1 = obras más largas
+	var por_semana := roundf(dias * (rit + float(b.get("velocidad", 0.0)) + float(cp.get(String(obra.get("region", "")), 0.0))))
 	var p := motor.obras.prob_retraso(motor.estado, String(obra.get("region", ""))) * (1.0 - float(b.get("calidad", 0.0)))
 	return maxf(1.0, por_semana * (1.0 - clampf(p, 0.0, 0.95)))
 

@@ -26,10 +26,22 @@ func _partido(datos: Dictionary) -> Dictionary:
 
 
 func _indice_jugable(m: MotorTurno) -> int:
+	## La carta jugable de la mano con más aprobación (la de campaña): con la mano de main (R1) la primera jugable puede no traer
+	## aprobación y quedar en el piso, que no mide lo que esta prueba quiere medir.
+	var mejor := -1
+	var mejor_ap := -INF
 	for i in range(m.estado.mano.size()):
-		if m.costo_carta(m.estado.mano[i]) <= m.estado.pa_actual:
-			return i
-	return -1
+		var c: Dictionary = m.estado.mano[i]
+		if m.costo_carta(c) > m.estado.pa_actual:
+			continue
+		var ap := 0.0
+		for x in c.get("efectos", []):
+			if x["ind"] == "aprobacion":
+				ap += float(x.get("campana", x["delta"]))
+		if ap > mejor_ap:
+			mejor_ap = ap
+			mejor = i
+	return mejor
 
 
 func _init() -> void:
