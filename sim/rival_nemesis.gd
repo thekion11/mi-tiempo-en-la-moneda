@@ -173,10 +173,13 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 		desde = 0
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
+	var hay := {}  # tipos con algo nuevo (una pasada por lo nuevo en vez de consultar los 15 tipos en el índice)
+	for i in range(desde, reg.size()):
+		hay[reg[i]["tipo"]] = true
 	for tipo in TIPOS_LEIDOS:
-		var pos: Array = ix.de(tipo)
-		if pos.is_empty() or int(pos[-1]) < desde:
+		if not hay.has(tipo):
 			continue  # nada nuevo de este tipo (lo común)
+		var pos: Array = ix.de(tipo)
 		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			var a: Dictionary = reg[pos[k]]
 			if String(a["etapa"]) != "gobierno":
@@ -185,10 +188,7 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 			if not h.is_empty() and w.has(String(h["clave"])):
 				h["delta"] = float(w[String(h["clave"])])
 				res.append(h)
-	var pend := 0  # = promesas_pendientes().size(), sin armar la lista (una vez por semana)
-	for p in _m.estado.promesas_campana:
-		if not bool(p.get("cumplida", false)):
-			pend += 1
+	var pend := _pendientes(_m)
 	var cumpl := _m.estado.promesas_campana.size() - pend
 	for i in range(maxi(0, cumpl - int(st["cumpl"]))):
 		res.append({"clave": "promesa_cumplida", "delta": float(w["promesa_cumplida"]), "ref": ""})
@@ -199,6 +199,28 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 		if atras > 0:
 			res.append({"clave": "promesas_atrasadas", "delta": float(w["promesa_atrasada"]) * float(atras), "ref": str(atras)})
 	return res
+
+
+var _pc_de: Array[Dictionary] = []  # caché de promesas pendientes (no es estado): se rehace si cambia la lista, su largo o lo marcado (la última distingue una lista vaciada y vuelta a llenar)
+var _pc_n := -1
+var _pc_marc := -1
+var _pc_pend := 0
+var _pc_ult: Dictionary = {}
+
+
+func _pendientes(_m: MotorTurno) -> int:
+	## = promesas_pendientes().size(), recontado solo si la lista se reemplazó, creció o MotorEfectos marcó alguna cumplida.
+	var pr := _m.estado.promesas_campana
+	if not is_same(pr, _pc_de) or pr.size() != _pc_n or _m.fx.marcadas != _pc_marc or (_pc_n > 0 and not is_same(pr[_pc_n - 1], _pc_ult)):
+		_pc_de = pr
+		_pc_n = pr.size()
+		_pc_ult = pr[_pc_n - 1] if _pc_n > 0 else {}
+		_pc_marc = _m.fx.marcadas
+		_pc_pend = 0
+		for p in pr:
+			if not bool(p.get("cumplida", false)):
+				_pc_pend += 1
+	return _pc_pend
 
 
 func _hecho(_m: MotorTurno, tipo: String, d: Dictionary) -> Dictionary:

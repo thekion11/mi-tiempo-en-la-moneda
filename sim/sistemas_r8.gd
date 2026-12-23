@@ -172,11 +172,12 @@ func _cartas_semana() -> void:
 	var cats := {}
 	var castigos: Array = []
 	var reg := e.registro_acciones
-	for i in range(reg.size() - 1, -1, -1):
-		var a: Dictionary = reg[i]
+	var pos: Array = _m.mod.reg_idx.al_dia(reg).de("carta")  # solo las cartas, del final hacia atrás (el registro va en orden de turno y etapa)
+	for j in range(pos.size() - 1, -1, -1):
+		var a: Dictionary = reg[pos[j]]
 		if int(a["turno"]) < turno or String(a["etapa"]) != "gobierno":
 			break
-		if int(a["turno"]) != turno or String(a["tipo"]) != "carta":
+		if int(a["turno"]) != turno:
 			continue
 		var carta: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), {})
 		if carta.is_empty():

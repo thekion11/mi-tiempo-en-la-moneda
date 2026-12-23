@@ -79,12 +79,22 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	f["cat"] = String(carta.get("categoria", ""))
 	f["ministro"] = ""
 	if f["cat"] != "":  # el de id menor (en orden alfabético) entre los del gabinete con esa cartera
-		var mejor := ""
-		for id in est.gabinete:
-			var mi: Dictionary = _m.catalogo_ministros.get(String(id), {})
-			if String(mi.get("categoria_afin", "")) == String(f["cat"]) and (mejor == "" or String(id) < mejor):
-				mejor = String(id)
-				f["ministro"] = String(mi.get("alias", ""))
+		var cm := _m.catalogo_ministros
+		if not is_same(cm, _afin_de) or cm.size() != _afin_n:  # candidatos por cartera, de id menor a mayor (el catálogo solo crece)
+			_afin_de = cm
+			_afin_n = cm.size()
+			_afin = {}
+			for id in cm:
+				var k := String(cm[id].get("categoria_afin", ""))
+				if not _afin.has(k):
+					_afin[k] = []
+				_afin[k].append(String(id))
+			for k in _afin:
+				(_afin[k] as Array).sort()
+		for id in _afin.get(String(f["cat"]), []):
+			if est.gabinete.has(id):
+				f["ministro"] = String(cm[id].get("alias", ""))
+				break
 	var rid := ""
 	for ev in eventos:
 		if ev.get("region") is String and String(ev["region"]) != "":
@@ -93,6 +103,11 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	if rid == "" and carta.get("meta") is Dictionary:
 		rid = String((carta["meta"] as Dictionary).get("region_id", "")) if (carta["meta"] as Dictionary).get("region_id") is String else ""
 	f["region"] = String(_m.mod.voz.datos.get("regiones", {}).get(rid, {}).get("lugar", "")) if rid != "" else ""
+
+
+var _afin_de: Dictionary = {}  # caché de _contexto (no es estado): catalogo_ministros -> {categoria_afin: [ids ordenados]}
+var _afin_n := -1
+var _afin: Dictionary = {}
 
 
 func _foto() -> Dictionary:
@@ -113,6 +128,8 @@ enum { C_PLANT, C_ID, C_IND, C_BAJO, C_ALTO, C_PIDE, C_AUT }  # posiciones de un
 const _SLOTS := 3
 static var _compiladas: Array = []
 var _cc: Dictionary = {}  # la compilación de este motor
+var _nat: Object = null  # NucleoTendencia (C++) para elegir el muro, o null: ruta GDScript
+var _nat_visto := false
 
 
 static func _compilar(src: Array, autores: Array) -> Dictionary:
@@ -182,9 +199,18 @@ func _elegir(f: Dictionary) -> Array:
 	var rec: Dictionary = e.redes.get("rec", {})  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
 	var falta := (1 if String(f.get("titular", "")) == "" else 0) | (2 if String(f.get("ministro", "")) == "" else 0) \
 			| (4 if String(f.get("region", "")) == "" else 0)
+	var grupo := _grupo(e.etapa, String(f.get("cat", "")), falta)
+	if not _nat_visto:  # ruta nativa (NucleoTendencia.elegir_muro, docs/NATIVO.md): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoTendencia")
+	if _nat != null:  # = lo de abajo, en C++ (mismo resultado); null si habría que ordenar las viejas: sigue GDScript, con la misma semilla
+		var r: Variant = _nat.elegir_muro(grupo, f, rec, sem, int(cfg["publicaciones_por_semana"]), cfg["autores"], _cc["gemelos"], _azar)
+		if r != null:
+			return r
+		_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, sem])
 	var candidatas: Array = []
 	var viejas: Array = []
-	for c: Array in _grupo(e.etapa, String(f.get("cat", "")), falta):
+	for c: Array in grupo:
 		if c[C_IND] != "":
 			var x := float(f.get(c[C_IND], 0.0))
 			if x >= c[C_BAJO] or x <= c[C_ALTO]:  # NAN: sin ese tope (toda comparación con NAN es falsa)

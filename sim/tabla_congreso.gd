@@ -231,17 +231,18 @@ func _leer_urgencias(st: Dictionary, sem: int) -> void:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: presidencias del año, proyectos que llegan a comisión, congelados que se liberan o se archivan y recargos.
-	if not activo():
+	var _m: MotorTurno = _ref.get_ref()  # = activo(), con la configuración leída una vez
+	var cf := cfg()
+	if cf.is_empty() or not bool(cf.get("activo", false)) or _m.estado.etapa != "gobierno":
 		return
-	var _m: MotorTurno = _ref.get_ref()
 	var st := _st()
-	var anio := (_m.estado.turno_actual - 1) / int(cfg()["anio_semanas"])
+	var anio := (_m.estado.turno_actual - 1) / int(cf["anio_semanas"])
 	if int(st["anio"]) != anio or (st["pres"] as Dictionary).is_empty():
 		st["anio"] = anio
 		_repartir(st)
-	var sem := _sem()
+	var sem := _m.eventos.semana_abs()
 	_leer_urgencias(st, sem)
-	var c: Dictionary = cfg()["congelar"]
+	var c: Dictionary = cf["congelar"]
 	var vivos := {}
 	var lista := _proyectos()
 	var ps: Dictionary = st["p"]
@@ -286,7 +287,7 @@ func _poner_recargos(lista: Array[Dictionary], sem: int) -> void:
 	## = recargo_de de cada proyecto, con la configuración, el estado y el abuso leídos una vez (`sem`: la semana).
 	var c := cfg()
 	var ab := abuso(sem)
-	var ps: Dictionary = estado().get("p", _NADA)
+	var ps: Dictionary = _st()["p"]
 	var bono_fav := float(c["bono_favorable"])
 	var bono_ind := float(c["indicaciones"]["bono"])
 	var desf := float(c["desfavorable"]["recargo_max"])
@@ -305,17 +306,16 @@ func _poner_recargos(lista: Array[Dictionary], sem: int) -> void:
 
 
 # ---------------------------------------------------------------- sala
-func _prioridad(x: Dictionary) -> int:
-	return int(cfg()["prioridad"].get(_urg(x), 0))
-
-
 func _vencen(limite: int) -> Array[Dictionary]:
 	## Proyectos cuya votación cae en la semana que se cierra, ordenados por urgencia, antigüedad e id.
 	var res: Array[Dictionary] = []
+	var prio: Dictionary = cfg()["prioridad"]  # = _prioridad(x), con la configuración y el estado leídos una vez
+	var ps: Dictionary = estado().get("p", _NADA)
 	for x in _proyectos():
 		var p: Dictionary = x["p"]
 		if int(p["dia_etapa_fin"] if bool(x["agenda"]) else p["dia_votacion"]) < limite:
-			x["pr"] = _prioridad(x)
+			var u := String(p["urgencia"]) if bool(x["agenda"]) else String(ps.get(String(p["carta_id"]), _NADA).get("u", ""))
+			x["pr"] = int(prio.get(u, 0))
 			res.append(x)
 	res.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if int(a["pr"]) != int(b["pr"]):

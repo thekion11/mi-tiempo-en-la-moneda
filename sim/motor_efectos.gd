@@ -150,9 +150,11 @@ func marcar_cumplida(carta_id: String) -> void:
 	for p in _prom_idx.get(carta_id, []):
 		if not bool(p["cumplida"]):
 			p["cumplida"] = true
+			marcadas += 1
 			return
 
 
+var marcadas := 0  # promesas marcadas como cumplidas por marcar_cumplida (no es estado: invalida cachés de conteo, como RivalNemesis)
 var _prom_de: Array[Dictionary] = []
 var _prom_n := -1
 var _prom_ult: Dictionary = {}

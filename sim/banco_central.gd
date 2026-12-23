@@ -227,25 +227,29 @@ func _expectativas(st: Dictionary, delta: float) -> void:
 func amanecer() -> void:
 	## Cada semana de gobierno: gasto de la semana → expectativas → inflación; ancla fiscal; efecto de la tasa; reunión de tasa con el
 	## informe trimestral; vencimiento de un consejero.
-	var _m: MotorTurno = _ref.get_ref()
-	if not activo() or _m.estado.turno_actual < int(cfg()["semana_minima"]):
-		return
+	var _m: MotorTurno = _ref.get_ref()  # = activo() y la semana mínima, con la configuración leída una vez
 	var c := cfg()
-	var st := _st()
 	var e := _m.estado
-	var sem := _m.eventos.semana_abs()
+	if c.is_empty() or not bool(c.get("activo", false)) or e.etapa != "gobierno" or e.turno_actual < int(c["semana_minima"]):
+		return
 	var ec := _m.economia
+	if not ec.tiene("tasa") or not ec.tiene("inflacion"):
+		return
+	var st := _st()
+	var sem := _m.eventos.semana_abs()
 	var x: Dictionary = c["expectativas"]
+	var cr: Dictionary = c["credibilidad"]
 	var gasto := _gasto(_m, st)
 	var d := float(x["por_gasto"]) * (gasto - float(x["gasto_neutro"])) + float(x["por_caja"]) * maxf(0.0, float(x["caja_umbral"]) - e.ind("fiscal")) \
 			+ float(x["por_inflacion"]) * (ec.valor("inflacion") - float(c["meta"])) - float(x["reversion"]) * float(st["exp"]) \
-			- float(x["por_credibilidad"]) * (float(st["cred"]) - float(c["credibilidad"]["base"]))
-	_expectativas(st, d)
-	st["cred"] = float(st["cred"]) + (float(c["credibilidad"]["base"]) - float(st["cred"])) * float(c["credibilidad"]["reversion"])
-	_ancla(_m, st, gasto, sem)
+			- float(x["por_credibilidad"]) * (float(st["cred"]) - float(cr["base"]))
+	st["exp"] = clampf(float(st["exp"]) + d, 0.0, float(x["max"]))  # = _expectativas(st, d)
+	st["cred"] = float(st["cred"]) + (float(cr["base"]) - float(st["cred"])) * float(cr["reversion"])
+	if not (st["ancla"] as Dictionary).is_empty():
+		_ancla(_m, st, gasto, sem)
 	ec.ajustar({"inflacion": float(st["exp"]) * float(x["traspaso_inflacion"])})
 	var ef: Dictionary = c["efectos"]
-	var brecha := ec.valor("tasa") - neutral()  # fuera de una banda alrededor de la neutral (dentro de ella la tasa no se siente)
+	var brecha := ec.valor("tasa") - ec.media("tasa")  # (= neutral()) fuera de una banda alrededor de la neutral (dentro de ella la tasa no se siente)
 	brecha = signf(brecha) * maxf(0.0, absf(brecha) - float(ef["banda"]))
 	var causa := String(c["texto_motivo_tasa"])
 	var ap := clampf(float(ef["aprobacion_por_punto"]) * brecha, -float(ef["tope_aprobacion"]), float(ef["tope_aprobacion"]))

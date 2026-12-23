@@ -129,17 +129,40 @@ static func _discolos(f: Dictionary, c: Dictionary, e: PackedInt32Array, sem: in
 	return PackedInt32Array([roundi(float(e[0]) * frac), roundi(float(e[1]) * frac)])
 
 
-func _recalcular(st: Dictionary) -> void:
-	## = discolos_de de las tres facciones, sumados (los escaños propios, la configuración y la semana se leen una vez).
+func _recalcular(st: Dictionary, s: PackedInt32Array = PackedInt32Array(), sem: int = -1) -> void:
+	## = discolos_de de las tres facciones, sumados (la configuración, los escaños propios `s` y la semana `sem` se leen una vez; los da
+	## amanecer si ya los tiene). Mismas cuentas que _escanos_de y _discolos, sin armar un arreglo por facción.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	var s := escanos_propios(_m.estado, _m.catalogo_leyes)
-	var sem := _m.eventos.semana_abs()
+	if s.is_empty():
+		s = escanos_propios(_m.estado, _m.catalogo_leyes)
+	if sem < 0:
+		sem = _m.eventos.semana_abs()
+	var w: Array = c["pesos"]
+	var u := float(c["umbral_discolos"])
+	var fmax := float(c["fraccion_max_discolos"])
+	var ftemor := float(c["acciones"]["disciplinar"]["factor_temor"])
+	var esc := [[0, 0], [0, 0], [0, 0]]  # escaños de cada facción [diputados, senadores] (= _escanos_de)
+	for k in range(2):
+		var a := roundi(float(s[k]) * float(w[0]))
+		var b := mini(s[k] - a, roundi(float(s[k]) * float(w[1])))
+		esc[0][k] = a
+		esc[1][k] = b
+		esc[2][k] = maxi(0, s[k] - a - b)
+	var fs: Array = st["f"]
 	var d := [0, 0]
 	for i in range(IDS.size()):
-		var x := _discolos(st["f"][i], c, _escanos_de(i, s, c["pesos"]), sem)
-		d[0] += x[0]
-		d[1] += x[1]
+		var f: Dictionary = fs[i]
+		var e: Array = esc[i]
+		if int(f["q"]) > sem:
+			d[0] += int(e[0])
+			d[1] += int(e[1])
+			continue
+		var frac := clampf((u - float(f["l"])) / u, 0.0, 1.0) * fmax
+		if int(f["temor"]) > sem:
+			frac *= ftemor
+		d[0] += roundi(float(e[0]) * frac)
+		d[1] += roundi(float(e[1]) * frac)
 	st["d"] = d
 
 
@@ -253,24 +276,33 @@ static func _lealtad(f: Dictionary, delta: float) -> void:
 # ---------------------------------------------------------------- semana
 func amanecer() -> void:
 	## Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
-	var _m: MotorTurno = _ref.get_ref()
-	if not activo() or _m.estado.turno_actual < int(cfg()["semana_minima"]):
-		return
+	var _m: MotorTurno = _ref.get_ref()  # = activo() y la semana mínima, con la configuración y los escaños leídos una vez
 	var c := cfg()
-	var st := _st()
 	var e := _m.estado
+	if c.is_empty() or not bool(c.get("activo", false)) or e.etapa != "gobierno":
+		return
+	var s := escanos_propios(e, _m.catalogo_leyes)
+	if s[0] + s[1] <= 0 or e.turno_actual < int(c["semana_minima"]):
+		return
+	var st := _st()
 	var sem := _m.eventos.semana_abs()
 	var delta := [0.0, 0.0, 0.0]
 	var hechos := _leer(_m, st)
 	var ef: Dictionary = c["efectos"]
-	for i in range(IDS.size()):
-		var g := gustos(i)
-		for cat in hechos["cats"]:
-			var n := float(hechos["cats"][cat])
-			if (g["gusta"] as Array).has(cat):
-				delta[i] += float(ef["carta_gusta"]) * n
-			elif (g.get("disgusta", []) as Array).has(cat):
-				delta[i] += float(ef["carta_disgusta"]) * n
+	var cats: Dictionary = hechos["cats"]
+	if not cats.is_empty():
+		var cg: Dictionary = c["categorias"]
+		var gs := [cg[lado()], cg["pragmatica"], cg["territorial"]]  # = gustos(i) de cada facción
+		for i in range(IDS.size()):
+			var g: Dictionary = gs[i]
+			var gusta: Array = g["gusta"]
+			var disgusta: Array = g.get("disgusta", [])
+			for cat in cats:
+				var n := float(cats[cat])
+				if gusta.has(cat):
+					delta[i] += float(ef["carta_gusta"]) * n
+				elif disgusta.has(cat):
+					delta[i] += float(ef["carta_disgusta"]) * n
 	delta[1] += float(ef["ley_aprobada"]) * float(hechos["aprobadas"]) + float(ef["ley_rechazada"]) * float(hechos["rechazadas"])
 	delta[1] += clampf((e.ind("aprobacion") - EquilibrioAprobacion.umbral(_m.catalogo_leyes, ef["aprobacion_rel"])) * float(ef["aprobacion_por_punto"]), -float(ef["aprobacion_tope"]), float(ef["aprobacion_tope"]))
 	delta[2] += float(ef["gira_semana"]) * float(hechos["gira"]) + float(ef["obra_terminada"]) * float(hechos["obras"])
@@ -287,9 +319,12 @@ func amanecer() -> void:
 	delta[1] += float(ef["cuota_socio"]) * float(cedidos)
 	var tope := float(ef["tope_semana"])
 	var q: Dictionary = c["quiebre"]
+	var base := float(c["base"])
+	var rev := float(c["reversion"])
+	var fs: Array = st["f"]
 	for i in range(IDS.size()):
-		var f: Dictionary = st["f"][i]
-		var d := clampf(float(delta[i]), -tope, tope) + (float(c["base"]) - float(f["l"])) * float(c["reversion"])
+		var f: Dictionary = fs[i]
+		var d := clampf(float(delta[i]), -tope, tope) + (base - float(f["l"])) * rev
 		_lealtad(f, d + _demanda(_m, i, f, hechos, sem))
 		if int(f["q"]) > 0 and int(f["q"]) <= sem:  # el quiebre terminó: vuelve con una lealtad baja
 			f["q"] = 0
@@ -298,7 +333,7 @@ func amanecer() -> void:
 			f["bajo"] = int(f["bajo"]) + 1 if float(f["l"]) < float(q["umbral"]) else 0
 			if int(f["bajo"]) >= int(q["semanas_bajo"]):
 				_quebrar(_m, i, f, sem)
-	_recalcular(st)
+	_recalcular(st, s, sem)
 
 
 func _leer(_m: MotorTurno, st: Dictionary) -> Dictionary:
