@@ -13176,14 +13176,14 @@ msgstr "It also costs %s political capital."
 msgid "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir."
 msgstr "You specialized in the rival branch: the advanced level of this one is now closed. Forgetting your skills opens it again."
 
-msgid "Esta habilidad está oculta: se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno."
-msgstr "This skill is hidden: it reveals itself when your career meets all its signs in a single government."
+msgid "Esta habilidad está oculta: sigue jugando; se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno."
+msgstr "This skill is hidden: keep playing; it reveals itself when your career meets all its signs in a single government."
 
-msgid "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): lo dice la ficha."
-msgstr "Your career still lacks something this node asks for (for example, two branches up to level 4): the card says what."
+msgid "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): revisa la ficha y complétalo primero."
+msgstr "Your career still lacks something this node asks for (for example, two branches up to level 4): check the card and complete it first."
 
-msgid "Ese poder no es tuyo: compra su nodo de maestría en el árbol de habilidades."
-msgstr "That power isn't yours: buy its mastery node in the skill tree."
+msgid "Ese poder no es tuyo: primero compra su nodo de maestría en el árbol de habilidades."
+msgstr "That power isn't yours: first buy its mastery node in the skill tree."
 
 msgid "Los poderes se usan gobernando: espera a asumir."
 msgstr "Powers are used while governing: wait until you take office."

@@ -1,5 +1,5 @@
 extends SceneTree
-## P07-02: logros. Cumplir todas las promesas suma 1,0 por semana; cada otro logro 0,4; sin tope (solo el techo de 100);
+## P07-02: logros. Cumplir todas las promesas suma 1,0 por semana; cada otro logro 0,4 (§R14, dueño 23-dic: con tope, cada uno rinde menos que el anterior);
 ## una partida con trucos no gana logros; los logros salen del estado y el replay da lo mismo.
 
 var _fallos := 0
@@ -39,7 +39,8 @@ func _init() -> void:
 	m.estado.indicadores["fiscal"] = 80.0
 	m.estado.obras_terminadas.append({"id": "x"})
 	lg.revisar()
-	_check(is_equal_approx(lg.bono_semanal(), 1.0 + 3.0 * 0.4), "sin tope: los bonos se suman (1 + 3 × 0,4)")
+	var fk := float(cfg.get("rendimiento", {}).get("factor_por_logro", 1.0))  # §R14 (dueño, 23-dic: «los logros tendran tope»): el k-ésimo logro rinde fk^k
+	_check(is_equal_approx(lg.bono_semanal(), 1.0 + 0.4 * (1.0 + fk + fk * fk)), "con tope: «Palabra cumplida» completa y cada otro logro rinde menos que el anterior (1 + 0,4 × (1 + %.2f + %.2f²))" % [fk, fk])
 	m.estado.indicadores["fiscal"] = 10.0
 	lg.revisar()
 	_check(lg.desbloqueados().has("caja_sana"), "un logro no se pierde aunque la condición deje de cumplirse")
