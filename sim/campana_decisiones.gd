@@ -26,10 +26,12 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+## Sección campana_r9 de leyes.json ({} si no está).
 func cfg() -> Dictionary:
 	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("campana_r9", {})
 
 
+## Verdadero si la campaña de la ronda 9 tiene datos.
 func activo() -> bool:
 	return not cfg().is_empty()
 
@@ -70,10 +72,12 @@ func sumar(fuente: String, nacional: float, region := "", regional := 0.0) -> Di
 	return hecho
 
 
+## Huella nacional de la campaña en curso (puntos de voto).
 func nacional() -> float:
 	return float(_leer().get("nac", 0.0))
 
 
+## Huella por región de la campaña en curso.
 func regional() -> Dictionary:
 	return _leer().get("reg", {})
 
@@ -119,6 +123,7 @@ func voto_dificultad() -> float:
 	return float(cfg().get("dificultad_campana", {}).get(k, {}).get("voto", 0.0))
 
 
+## Lo que dejó huella en esta campaña, en orden.
 func historial() -> Array:
 	return _leer().get("hist", [])
 
@@ -144,6 +149,7 @@ func fondo_factor() -> float:
 	return float(_afil().get("fondo", 1.0)) if activo() else 1.0
 
 
+## Rendimiento de una visita a la región: baja si repites región.
 func factor_visita(region: String) -> float:
 	var dec: Array = cfg()["huella"]["decreciente"]
 	var n := int(_leer().get("vis", {}).get(region, 0))
@@ -217,6 +223,7 @@ func al_spot(aprob: float, mal: bool) -> Dictionary:
 	return sumar("spot_mal" if mal else "spot", aprob * float(cfg()["huella"]["spot"])) if activo() else {}
 
 
+## Recuerda el resultado del debate como huella hasta la elección.
 func al_debate(delta_aprob: float) -> Dictionary:
 	return sumar("debate", delta_aprob * float(cfg()["huella"]["debate"])) if activo() else {}
 
@@ -283,6 +290,7 @@ func eventos_semana() -> Array[Dictionary]:
 	return res
 
 
+## Decisión de campaña que espera respuesta ({} si no hay).
 func pendiente() -> Dictionary:
 	var p: Dictionary = _leer().get("pend", {})
 	return p if not p.is_empty() and String(p["id"]) != "" else {}
@@ -324,6 +332,7 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 	return {"ok": true, "huella": h}
 
 
+## Rehace una decisión de campaña al cargar el historial.
 func reproducir(ent: Dictionary) -> void:
 	var p := pendiente()
 	if String(ent["accion"]) == "decidir" and not p.is_empty() and String(p["id"]) == String(ent["a"]):

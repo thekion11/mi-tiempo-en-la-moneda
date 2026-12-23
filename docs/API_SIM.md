@@ -89,6 +89,33 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «cadena».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): si esta semana hubo una crisis, la Cuenta Pública o una promesa hecha ley, el país te ofrece la
 
+## `CampanaDecisiones` (`sim/campana_decisiones.gd`)
+
+- `cfg() -> Dictionary` — Verdadero si la campaña de la ronda 9 tiene datos.
+- `activo() -> bool` — Verdadero si la campaña de la ronda 9 tiene datos.
+- `sumar(fuente: String, nacional: float, region := "", regional := 0.0) -> Dictionary` — Suma huella (con topes). Devuelve lo que de verdad sumó: {nac, reg}.
+- `nacional() -> float` — Huella por región de la campaña en curso.
+- `regional() -> Dictionary` — Huella por región de la campaña en curso.
+- `equivalente_nacional() -> float` — La huella regional llevada a puntos nacionales (ponderada por población).
+- `aprobacion_con_huella(apr: Dictionary) -> Dictionary` — Aprobación regional para la elección con la huella de cada región sumada (copia; la del estado no cambia).
+- `ajuste_voto() -> float` — Lo que se suma al voto nacional el día de la elección: huella nacional + peso del rival + dificultad de la campaña.
+- `ajuste_encuesta() -> float` — La encuesta ya refleja la huella (nacional y regional) y el rival.
+- `voto_dificultad() -> float` — Puntos de voto de la dificultad en la campaña (campana_r9.dificultad_campana; 0 si la dificultad no trae).
+- `historial() -> Array` — Lo que dejó huella en esta campaña, en orden.
+- `rival() -> Dictionary` — Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista).
+- `fondo_factor() -> float` — Independiente: menos presupuesto de campaña (sin la caja de un partido).
+- `factor_visita(region: String) -> float` — Rendimiento de una visita a la región: baja si repites región.
+- `bono_lista(region: String) -> float` — Más rinde el terreno donde inscribiste una lista parlamentaria en la etapa previa.
+- `riesgo_terreno(accion: Dictionary, region: String) -> float` — Probabilidad de que la acción salga mal (0 si no tiene riesgo; el acto solo en una región donde te va mal).
+- `previa_terreno(accion: Dictionary, region: String) -> Dictionary` — Lo que dejaría la acción (para la interfaz, solo lectura): {huella, riesgo, visitas, lista}.
+- `al_terreno(accion: Dictionary, region: String) -> Dictionary` — Después de aplicar la acción: decide si salió mal (azar propio), suma la huella y deja la decisión de la semana siguiente.
+- `al_spot(aprob: float, mal: bool) -> Dictionary` — El spot deja parte de lo que movió la aprobación como huella nacional (el que salió mal también la deja, en contra).
+- `al_debate(delta_aprob: float) -> Dictionary` — Recuerda el resultado del debate como huella hasta la elección.
+- `eventos_semana() -> Array[Dictionary]` — Avisos con decisión de la semana: la consecuencia de una acción de terreno (programada la semana anterior) o, al empezar la segunda
+- `pendiente() -> Dictionary` — Decisión de campaña que espera respuesta ({} si no hay).
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta a la decisión de campaña pendiente (mismo formato que MotorEventos.decidir). Entrada «ext» del módulo «cmpd».
+- `reproducir(ent: Dictionary) -> void` — Rehace una decisión de campaña al cargar el historial.
+
 ## `CharlaPersonajes` (`sim/charla_personajes.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › personajes_profundidad › charla ({} si no existe: no hay respuestas).
@@ -1169,6 +1196,7 @@
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
 - `mult_gobierno(clave: String) -> float` — §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 - `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
+- `efecto_rival_voto() -> float` — Votos que te da (o quita) el gobierno rival en las campañas posteriores a la primera: peso_rival_voto · (rival_neutro − su aprobación),
 - `elegir_congreso(filas: Array) -> Dictionary` — Elección parlamentaria conjunta de la 1ª vuelta (#190; etapa 6, por distrito): con leyes.json › congreso_electo activo, el Congreso sale del
 - `asumir_gobierno() -> void` — Transición al gobierno tras ganar la elección: etapa «gobierno», semana 1 y día 1 (después del primer ciclo, las semanas de campaña ya
 
@@ -1453,6 +1481,7 @@
 - `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
+- `static migrar(datos: Dictionary, guardado: Dictionary) -> Dictionary` — §R9 (revisión del 22-dic-2026): continúa un guardado de OTRA versión de los datos (otra huella) en vez de descartarlo. Reproduce el
 - `static reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno` — Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
 
 ## `PartidoEstructura` (`sim/partido_estructura.gd`)
