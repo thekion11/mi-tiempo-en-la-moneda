@@ -13071,3 +13071,6 @@ msgstr "Revenue"
 
 msgid "pts/sem."
 msgstr "pts/wk"
+
+msgid "Confirmar el nivel"
+msgstr "Confirm the level"

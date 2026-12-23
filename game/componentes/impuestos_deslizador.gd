@@ -35,7 +35,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambiar: Callable) -> 
 	efecto.name = "EfectoImpuestos"
 	efecto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caja.add_child(efecto)
-	var confirmar := Tema.boton(Idioma.t("Confirmar cambio"), Tema.ORO, Tema.TINTA, 14, 48)
+	var confirmar := Tema.boton(Idioma.t("Confirmar el nivel"), Tema.ORO, Tema.TINTA, 14, 48)
 	confirmar.name = "ConfirmarImpuestos"
 	caja.add_child(confirmar)
 	var pintar := func(v: float) -> void:
