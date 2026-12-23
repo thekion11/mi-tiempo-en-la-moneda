@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		var v := FilasUI.col(2)
 		var estado := Idioma.t("derogado") if bool(f["derogado"]) else (Idioma.t("fijado por ley") if not bool(f["flexible"]) else Idioma.t("ajustable · %s del monto") % Tema.pct(float(f["factor"]) * 100.0))
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["nombre"]), estado], 12, Tema.TEXTO if not bool(f["derogado"]) else Tema.TEXTO_SUAVE, false, 700))
-		v.add_child(Tema.etiqueta(String(f["base_legal"]), 11, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t(String(f["base_legal"])), 11, Tema.TEXTO_SUAVE))
 		if bool(f["flexible"]) and not bool(f["derogado"]):
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 6)

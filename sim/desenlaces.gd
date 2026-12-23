@@ -130,6 +130,8 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	var umbral := float(e.ultima_eleccion.get("umbral", float(m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"])))
 	r["voto"] = float(e.resultado_final.get("voto_final", 0.0))
 	r["margen_voto"] = maxf(0.0, umbral - float(r["voto"])) if motivo == "derrota_electoral" else 0.0
+	r["primarias"] = 1 if bool(e.resultado_final.get("primarias", false)) else 0  # §R13: perdiste las primarias internas de tu partido
+	r["retador"] = String(e.ultima_eleccion.get("retador", "")) if int(r["primarias"]) == 1 else ""
 	var caidas := 0
 	for c in e.carrera:
 		caidas += 1 if String(c.get("resultado", "")) in ["crisis", "derrota_electoral"] else 0

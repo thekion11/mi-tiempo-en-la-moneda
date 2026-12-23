@@ -36,11 +36,14 @@ static func diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary:
 	return cfg["diputados_por_region"]
 
 
-static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary:
+static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}, semilla: int = 0) -> Dictionary:
 	## `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
 	## Un `previo` con `fijo` (bancada propia de un escenario, sin regiones) conserva su parte proporcional en la mitad que no se vota.
 	## `listas`: candidaturas inscritas en la etapa previa ({id: {cupos, bono}}; vacío = automáticas, una lista completa por región):
 	## sin candidaturas no hay escaños propios en la región; la lista gana a lo más tantos escaños como candidatos y suma su bono de voto.
+	## §R13: el arrastre presidencial es más débil y variable: la lista saca base_lista + arrastre_lista × el voto presidencial de la región,
+	## más un azar por región (± arrastre_ruido, fijo por semilla, ciclo y región) y el bono de sus candidaturas por bono_lista_mult. Sin
+	## esas claves, el arrastre de siempre. `semilla`: la de la partida.
 	## Devuelve {diputados, senadores, por_region: {id: {voto_lista, diputados, senadores, renovado}}, grupo}.
 	var dip_cfg: Dictionary = diputados_del_ciclo(cfg, ciclo)
 	var sen_cfg: Dictionary = cfg["senadores_por_region"]
@@ -48,6 +51,9 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 	var renovadas: Array = cfg["renovacion_senado"][grupo]
 	var rivales: Array = cfg["reparto_rivales"]
 	var arrastre := float(cfg["arrastre_lista"])
+	var base_lista := float(cfg.get("base_lista", 0.0))
+	var amp := float(cfg.get("arrastre_ruido", 0.0))
+	var mult_bono := float(cfg.get("bono_lista_mult", 1.0))
 	var prev_reg: Dictionary = previo.get("por_region", {})
 	var no_renovados := 0
 	for id in sen_cfg:
@@ -70,7 +76,9 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		var li: Dictionary = listas.get(id, {})
 		var sin_tope := int(dip_cfg[id]) + int(sen_cfg.get(id, 0))  # candidaturas automáticas: nunca limitan
 		var cupos := int(li.get("cupos", sin_tope)) if not listas.is_empty() else sin_tope
-		var propia := clampf(float(f["voto"]) * arrastre + float(li.get("bono", 0.0)), 0.0, 100.0) if cupos > 0 else 0.0
+		var azar := VotoRegional.ruido(semilla, ciclo, int(cfg.get("ronda_arrastre", 0)), id, amp) if amp > 0.0 else 0.0
+		var base := base_lista * clampf(float(f["voto"]) / float(cfg.get("base_desde", 1.0)), 0.0, 1.0) if base_lista > 0.0 else 0.0  # sin votos, sin base
+		var propia := clampf(base + float(f["voto"]) * arrastre + (azar if float(f["voto"]) > 0.0 else 0.0) + mult_bono * float(li.get("bono", 0.0)), 0.0, 100.0) if cupos > 0 else 0.0
 		var aportes: Array = li.get("pacto", [])  # pacto electoral (etapa 4, §EA): votos de los aliados de la lista común
 		var lista := propia
 		for a in aportes:

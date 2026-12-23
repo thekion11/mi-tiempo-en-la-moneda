@@ -7846,7 +7846,7 @@ msgstr "Choose a card"
 
 #: game/pantallas/overlays_dia.gd:351
 msgid "Pasa %s"
-msgstr "%s happens"
+msgstr "Moves on %s"
 
 #: game/pantallas/overlays_dia.gd:370
 msgid "Ir a la región"
@@ -13166,3 +13166,135 @@ msgstr "REAL DATA"
 
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
+
+msgid "Metropolitana de Santiago"
+msgstr "Santiago Metropolitan Region"
+
+msgid "Arica y Parinacota"
+msgstr "Arica and Parinacota"
+
+msgid "Magallanes y la Antártica Chilena"
+msgstr "Magallanes and Chilean Antarctica"
+
+msgid "La Araucanía"
+msgstr "La Araucanía"
+
+msgid "Tarapacá"
+msgstr "Tarapacá"
+
+msgid "Atacama"
+msgstr "Atacama"
+
+msgid "O'Higgins"
+msgstr "O'Higgins"
+
+msgid "Maule"
+msgstr "Maule"
+
+msgid "Ñuble"
+msgstr "Ñuble"
+
+msgid "Biobío"
+msgstr "Biobío"
+
+msgid "Los Ríos"
+msgstr "Los Ríos"
+
+msgid "Los Lagos"
+msgstr "Los Lagos"
+
+msgid "Diario de papel"
+msgstr "Print newspaper"
+
+msgid "Diario económico"
+msgstr "Business newspaper"
+
+msgid "Diario popular"
+msgstr "Tabloid"
+
+msgid "Medio digital"
+msgstr "Digital outlet"
+
+msgid "Radio regional"
+msgstr "Regional radio"
+
+msgid "Televisión pública"
+msgstr "Public television"
+
+msgid "antisistema"
+msgstr "anti-establishment"
+
+msgid "de la calle"
+msgstr "street-level"
+
+msgid "de terreno"
+msgstr "hands-on"
+
+msgid "del aparato"
+msgstr "party machine"
+
+msgid "disciplinado"
+msgstr "disciplined"
+
+msgid "hecho a pulso"
+msgstr "self-made"
+
+msgid "mediático"
+msgstr "media-savvy"
+
+msgid "parlamentario"
+msgstr "parliamentarian"
+
+msgid "tecnócrata"
+msgstr "technocrat"
+
+msgid "Gobierno recordado"
+msgstr "Remembered government"
+
+msgid "Gobierno correcto"
+msgstr "Decent government"
+
+msgid "Gobierno sin huella"
+msgstr "Forgettable government"
+
+msgid "Estadista"
+msgstr "Statesman"
+
+msgid "Figura nacional"
+msgstr "National figure"
+
+msgid "Ex Presidente"
+msgstr "Former President"
+
+msgid "Ex gobernante"
+msgstr "Former ruler"
+
+msgid "Ley 21.419"
+msgstr "Law 21.419"
+
+msgid "Ley 21.091"
+msgstr "Law 21.091"
+
+msgid "Ley 18.020"
+msgstr "Law 18.020"
+
+msgid "Ley 20.743"
+msgstr "Law 20.743"
+
+msgid "Ley 21.667"
+msgstr "Law 21.667"
+
+msgid "Ley 18.778"
+msgstr "Law 18.778"
+
+msgid "Ley 20.378"
+msgstr "Law 20.378"
+
+msgid "Decreto Supremo 49 (V. y U.); monto por glosa de la Ley de Presupuestos"
+msgstr "Supreme Decree 49 (Housing and Urban Planning); amount set by a Budget Law item"
+
+msgid "Decreto Supremo 52 (V. y U.); monto por glosa de la Ley de Presupuestos"
+msgstr "Supreme Decree 52 (Housing and Urban Planning); amount set by a Budget Law item"
+
+msgid "Programa por glosa de la Ley de Presupuestos (Junaeb)"
+msgstr "Program set by a Budget Law item (Junaeb)"

@@ -142,7 +142,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 	t.add_child(Tema.etiqueta(Idioma.t(String(it["texto"])), 11, Tema.TEXTO_SUAVE))
 	var ef := _efectos(it["efectos"])
 	var riesgo := float(it["riesgo_estimado"])
-	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), String(it["riesgo_texto"])], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
+	t.add_child(Tema.etiqueta(Idioma.t("%sRiesgo %s: %s") % ["" if ef == "" else ef + " · ", Tema.pct(riesgo * 100.0), Idioma.t(String(it["riesgo_texto"]))], 11, PanelDelegar.color_riesgo(riesgo), false, 600))
 	var objs: Array = it["objetivos"]
 	if not objs.is_empty():
 		var lejos: Dictionary = objs[0]
