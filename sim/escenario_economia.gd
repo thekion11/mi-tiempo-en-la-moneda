@@ -15,7 +15,7 @@ extends RefCounted
 
 const CAMPO := "economia"
 const CLAVES := ["indicadores", "informe", "contexto"]
-const CLAVES_IND := ["inicial", "media"]
+const CLAVES_IND := ["inicial", "media", "max"]  # «max» (ronda 2): techo propio de la época, hasta techo_libre (la hiperinflación de 1972-1973)
 const VISIBLE := "informe_visible"  # claves que la copia agrega a leyes › economia (las lee MotorEconomia)
 const CONTEXTO := "contexto_escenario"
 
@@ -75,12 +75,15 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		var lo := float(d["min"])
 		var hi := techo(d)
 		var ok := x is Dictionary and not (x as Dictionary).is_empty()
+		if ok and x.has("max"):
+			ok = _num(x["max"]) and float(x["max"]) >= lo and float(x["max"]) <= maxf(hi, techo_libre(d))
+			hi = float(x["max"]) if ok else hi
 		if ok:
 			for k in (x as Dictionary).keys():
 				var v: Variant = x[k]
 				ok = ok and String(k) in CLAVES_IND and _num(v) and float(v) >= lo and float(v) <= hi
 		if not ok:
-			out.append("«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s." % [String(id), String.num(lo), String.num(hi)])
+			out.append("«economia.indicadores.%s» lleva «inicial», «media» o «max», números de %s a %s." % [String(id), String.num(lo), String.num(maxf(hi, techo_libre(d)))])
 
 
 static func techo(d: Dictionary) -> float:
@@ -94,6 +97,13 @@ static func techo(d: Dictionary) -> float:
 	var dist := absf(media - float(d["min"]))
 	var r := float(d.get("reversion", 0.0))
 	return media + (dist / r if r > 0.0 else dist)
+
+
+static func techo_libre(d: Dictionary) -> float:
+	## El techo de seguridad de techo() sin mirar «max»: hasta ahí puede llegar el «max» propio de un escenario (inflación: 103).
+	var sin_max := d.duplicate()
+	sin_max.erase("max")
+	return techo(sin_max)
 
 
 static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:

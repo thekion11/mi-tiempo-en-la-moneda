@@ -18,12 +18,13 @@ from validar_escenarios_modos import autoprueba as autoprueba_modos, dias_etapa,
 import validar_escenarios_catalogo as catalogo, validar_escenarios_cartas as cartas_esc  # noqa: E402  (quitar_eventos y mover_eventos; quitar_cartas y conservar_cartas)
 import validar_escenarios_congreso as congreso  # noqa: E402  (congreso y sin_congreso: Congreso de la época)
 import validar_escenarios_economia as economia_esc, validar_escenarios_legitimidad as legitimidad_esc  # noqa: E402  (economia y legitimidad de la época)
+import validar_escenarios_medidor as medidor_esc, validar_escenarios_prueba as prueba_esc  # noqa: E402  (medidor y ramas de la época; pruebas de eventos)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
-        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
+        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "medidor"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -103,13 +104,13 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
         else:
             quien = f"evento «{eid}»"
         vistos.add(eid if isinstance(eid, str) else "")
-        if ev.get("tipo") != "programado":
-            err.append(f"{quien}: el tipo debe ser «programado»")
+        if ev.get("tipo") not in ("programado", "cadena"):
+            err.append(f"{quien}: el tipo debe ser «programado» o «cadena»")
         if not isinstance(ev.get("etapa"), str) or ev["etapa"] not in juego["etapas"]:
             err.append(f"{quien}: etapa desconocida")
         dur = dias_etapa(leyes, ev.get("etapa"))
-        if not _entero(ev.get("dia_objetivo")) or not 1 <= ev["dia_objetivo"] <= dur:
-            err.append(f"{quien}: «dia_objetivo» va de 1 a {dur}")
+        if (ev.get("dia_objetivo") is not None) if ev.get("tipo") == "cadena" else (not _entero(ev.get("dia_objetivo")) or not 1 <= ev["dia_objetivo"] <= dur):
+            err.append(f"{quien}: «dia_objetivo» va de 1 a {dur} (un evento «cadena» no lo lleva)")
         if "memoria" in ev and not isinstance(ev["memoria"], bool):
             err.append(f"{quien}: «memoria» debe ser verdadero o falso")
         elif ev.get("memoria") is True and ("opciones" in ev or (isinstance(ev.get("efectos_base"), list) and ev["efectos_base"])):
@@ -139,8 +140,8 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
             if len(ops) > reglas["max_opciones_evento"]:
                 err.append(f"{quien}: más de {reglas['max_opciones_evento']} opciones")
             for op in ops:
-                if not isinstance(op, dict) or any(k not in ("texto", "efectos") for k in op):
-                    err.append(f"{quien}: cada opción lleva solo «texto» y «efectos»")
+                if not isinstance(op, dict) or any(k not in ("texto", "efectos", "cadena") for k in op):
+                    err.append(f"{quien}: cada opción lleva solo «texto», «efectos» y, si quiere, «cadena»")
                     continue
                 t = _texto(op.get("texto"), reglas["max_opcion_evento"], reglas)
                 if t:
@@ -363,58 +364,8 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         _calendario(e, reglas, leyes, err)
         economia_esc.errores(e, reglas, leyes, _texto, err)
         legitimidad_esc.errores(e, reglas, leyes, _texto, err)
+        medidor_esc.errores(e, reglas, leyes, ministros, _texto, err)
     return err
-
-
-def autoprueba(reglas: dict, coalicion: list, ministros: list, regiones: set, leyes: dict, juego: dict) -> list:
-    """Pruebas negativas de los eventos de escenario (como tests/test_epocas_eventos.gd): cada caso debe dar al menos un error."""
-    base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
-    ev = {"id": "esc_x", "tipo": "programado", "etapa": "gobierno", "dia_objetivo": 10, "titulo": "Hecho", "descripcion": "Algo pasa.",
-          "opciones": [{"texto": "Sí", "efectos": [{"ind": "capital", "delta": 2}]}], "historia": "Pasó.", "meta": {"fecha_real": "1990-01-01"}}
-    opc = lambda efs: {"opciones": [{"texto": "a", "efectos": efs}]}  # noqa: E731
-    sin_ops = {k: v for k, v in ev.items() if k != "opciones"}
-    casos = [{}, {"id": "evt_x"}, {"id": "esc_"}, {"tipo": "aleatorio_semilla"}, {"etapa": "colonia"}, {"dia_objetivo": 0}, {"dia_objetivo": 99999},
-             {"dia_objetivo": 2.5}, {"titulo": 3}, {"titulo": "<b>x</b>"}, {"historia": "x" * 400}, {"opciones": []}, opc([{"ind": "suerte", "delta": 1}]),
-             opc([{"ind": "capital", "delta": 9}]), opc([{"ind": "capital", "delta": 1, "region": "maule"}]), {"votacion": {"tipo_ley": "simple"}},
-             {"plazo": {"semanas": 2}}, {"meta": {"fecha_real": "ayer"}}, {"hora_etiqueta": "25h"}, {"familia": "magia"},
-             # tipos que antes rompían el validador (TypeError: unhashable) y un delta NaN que antes pasaba
-             {"etapa": ["gobierno"]}, {"familia": ["politica"]}, opc([{"ind": ["capital"], "delta": 1}]), opc([{"ind": "capital", "delta": float("nan")}]),
-             opc([{"ind": "capital", "delta": float("inf")}]),
-             # efectos base con opciones (no se aplicarían), aviso de memoria con opciones o efectos, «memoria» que no es booleano
-             {"efectos_base": [{"ind": "capital", "delta": 1}]}, {"memoria": True}, {"memoria": "si"},
-             # día fuera de su etapa: la campaña (con segunda vuelta) y la previa son más cortas que el mandato
-             {"etapa": "campana", "dia_objetivo": dias_etapa(leyes, "campana") + 1}, {"etapa": "previa", "dia_objetivo": dias_etapa(leyes, "previa") + 1}]
-    buenos = [dict(sin_ops, memoria=True, efectos_base=[]), dict(ev, efectos_base=[]), dict(ev, etapa="campana", dia_objetivo=dias_etapa(leyes, "campana"))]
-    fallos = []
-    for i, c in enumerate(casos):
-        e = json.loads(json.dumps(base))
-        e["eventos"] = [dict(ev, **c)]
-        err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
-        if (i == 0) == bool(err):  # el primero es el evento bien formado: no debe dar errores
-            fallos.append(f"autoprueba de eventos: {c} {'no se rechaza' if i else 'se rechaza: ' + str(err)}")
-    # calendario (épocas, bloque 3): malos y buenos (quitar_eventos y mover_eventos: validar_escenarios_catalogo.autoprueba)
-    un_id = sorted(juego["ids"])[0]
-    malos_raiz = [{"calendario": "1990-03-11"}, {"calendario": {}},
-                  {"calendario": {"inicio_mandato": "1990-02-30"}},
-                  {"calendario": {"inicio_mandato": "1990-3-11"}}, {"calendario": {"inicio_mandato": "1500-03-11"}},
-                  {"calendario": {"inicio_mandato": "2030-03-11"}}, {"calendario": {"inicio_mandato": "1990-03-11", "fin": "1994-03-11"}},
-                  {"calendario": {"inicio_mandato": 1990}}, {"calendario": {"inicio_mandato": "1000-03-11"}}]
-    for c in malos_raiz:
-        e = dict(json.loads(json.dumps(base)), **c)
-        if not validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego):
-            fallos.append(f"autoprueba de épocas: {str(c)[:80]} no se rechaza")
-    for c in ({"quitar_eventos": [un_id]}, {"calendario": {"inicio_mandato": "1541-06-11"}}, {"calendario": {"inicio_mandato": leyes["calendario"]["fecha_inicio_mandato"]}}):
-        e = dict(json.loads(json.dumps(base)), **c)
-        err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
-        if err:
-            fallos.append(f"autoprueba de épocas: {c} se rechaza: {err}")
-    for b in buenos:  # aviso de memoria sin opciones, efectos base vacíos con opciones y el último día de la campaña: pasan
-        e = json.loads(json.dumps(base))
-        e["eventos"] = [b]
-        err = validar(e, reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, juego)
-        if err:
-            fallos.append(f"autoprueba de eventos: {b} se rechaza: {err}")
-    return fallos
 
 
 def main() -> int:
@@ -437,8 +388,9 @@ def main() -> int:
         fallos += len(err)
     base = json.loads((DATA / "escenarios" / "chile_2025.json").read_text(encoding="utf-8"))
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
-    for x in autoprueba(reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
-            + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args):
+    for x in prueba_esc.autoprueba(validar, DATA, reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
+            + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) \
+            + medidor_esc.autoprueba(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

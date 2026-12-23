@@ -196,12 +196,13 @@ static func _faltan(datos: Dictionary, marcadas: Dictionary, conservar: bool, ex
 	return out
 
 
-static func faltan(datos: Dictionary, quitar: Array) -> Array:
+static func faltan(datos: Dictionary, quitar: Array, extra: Array = []) -> Array:
 	## Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
+	## `extra`: los pozos de las cartas propias del escenario (EscenarioCartasPropias.pozos), que también llenan la mano.
 	var fuera := {}
 	for x in quitar:
 		fuera[str(x)] = true
-	return _faltan(datos, fuera, false)
+	return _faltan(datos, fuera, false, extra)
 
 
 static func quitadas(datos: Dictionary, e: Dictionary) -> Array:
@@ -230,17 +231,19 @@ static func lista_corta(datos: Dictionary, quitar: Array) -> Array:
 	return [CONSERVAR, quedan] if quedan.size() < quitar.size() else [CAMPO, quitar]
 
 
-static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary) -> Array:
+static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = []) -> Array:
 	## `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
 	## más cercanas a la época; empates por orden del catálogo) hasta llegar al mínimo, y otra vez con el pozo siguiente que siga corto (una
 	## carta que vuelve suma en todos sus pozos). Un pozo que no se puede llenar (el juego no tiene cartas suficientes) se salta y se sigue
-	## con los demás; queda como quede (Escenario.errores lo dirá). Conserva el orden de `quitar`. Determinista.
+	## con los demás; queda como quede (Escenario.errores lo dirá). Conserva el orden de `quitar`. Determinista. `extra`: pozos de las
+	## cartas propias del escenario (ronda 2): cuentan antes de devolver cartas del juego, así una época con cartas propias suficientes no
+	## recibe cartas de otra época (la Colonia recibía diez de 1818-1833).
 	var leyes: Dictionary = datos["leyes"]
 	var actual: Array = quitar
 	var imposibles := {}
 	for _v in range(2 * (int(leyes["gabinete"]["anios_mandato"]) + 1)):  # cada vuelta llena un pozo o lo da por imposible
 		var f: Array = []
-		for x in faltan(datos, actual):
+		for x in faltan(datos, actual, extra):
 			if not imposibles.has(x[0]):
 				f = x
 				break

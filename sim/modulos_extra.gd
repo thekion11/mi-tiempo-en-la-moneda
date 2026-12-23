@@ -51,6 +51,7 @@ var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
+var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -103,12 +104,14 @@ func _init(p_motor: MotorTurno) -> void:
 	tension = CoalicionTension.new(p_motor)
 	plebiscito = MotorPlebiscito.new(p_motor)
 	legitimidad = EscenarioLegitimidad.new(p_motor)
+	medidor = EscenarioMedidor.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 
 
 func amanecer_gobierno() -> void:
 	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
+	medidor.amanecer()  # medidor de la época (solo escenarios que lo traen): decisiones, deriva, tramos y votación
 	legitimidad.amanecer()  # presiones de la semana sobre la legitimidad (solo escenarios que la traen; antes de la sintonía y los logros)
 	sintonia.amanecer()
 	logros.amanecer()
@@ -207,4 +210,4 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana()
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana()  # y avisos del medidor de la época
