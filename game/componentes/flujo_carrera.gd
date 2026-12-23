@@ -28,6 +28,7 @@ static func nueva(main: Node) -> void:
 	for r in [main.RUTA_RESPALDO, main.RUTA_GUARDADO, main.RUTA_CACHE]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
 	borrar(Ajustes.ranura)
+	FlujoEscenarios.elegir(null)  # §FD: la carrera empieza en la Chile ficticia de siempre; ni ella ni su campaña presidencial llevan escenario
 	var p := PantallaCarrera.new()
 	p.datos = main.datos
 	p.semilla = int(Time.get_unix_time_from_system()) % 2000000000
@@ -85,5 +86,6 @@ static func presidencia(main: Node, res: Dictionary) -> void:
 	p.fundado.connect(func(partido: Dictionary) -> void:
 		CarreraPresidencia.aplicar_a_partido(partido, res)
 		borrar(Ajustes.ranura)
+		FlujoEscenarios.elegir(null)  # §FD: por si se eligió uno antes de «Continuar» la carrera
 		main._iniciar_campana(partido))
 	main._cambiar(p)

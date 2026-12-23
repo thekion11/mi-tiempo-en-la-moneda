@@ -39,6 +39,8 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 		d["eventos"] = Array(d["eventos"]) + Array(evs)
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")
+	var reglas_esc: Variant = leer_json(base + "escenarios/reglas.json") if FileAccess.file_exists(base + "escenarios/reglas.json") else null
+	d["escenario_reglas"] = reglas_esc if reglas_esc is Dictionary else {}  # límites del formato de escenario (sim/escenario.gd); fuera de la huella
 	d["indices_cartas"] = IndicesCartas.construir(d["cartas"])  # una vez por carga de datos, no por partida
 	return d
 

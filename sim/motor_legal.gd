@@ -99,14 +99,23 @@ func _p_quorum(base: int, ruido: int, minimo: int, total: int) -> float:
 	return float(ok) / float(2 * ruido + 1)
 
 
+func sin_congreso() -> bool:
+	## true en un escenario sin Congreso (EscenarioCamaras): se gobierna por decreto, sin acuerdos del Senado ni acusaciones.
+	return EscenarioCamaras.sin_congreso(leyes)
+
+
 func prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float:
 	## Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
+	if sin_congreso():
+		return 1.0
 	var b := _bases(estado)
 	return _p_quorum(int(b["sen"]) + bono, int(b["ruido"]), umbral(quorum, int(b["n_sen"])), int(b["n_sen"]))
 
 
 func acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary:
 	## Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
+	if sin_congreso():  # sin Congreso: nombramiento por decreto, sin votar ni usar el azar
+		return {"aprobada": true, "senado": 0, "min_senado": 0, "total_senado": 0, "sin_votacion": true}
 	var b := _bases(estado)
 	var n := int(b["n_sen"])
 	var minimo := umbral(quorum, n)
@@ -132,8 +141,8 @@ func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int =
 	var n_dip := int(b["n_dip"])
 	var ruido := int(b["ruido"])
 	var sen: int
-	if votos_firmes_senado >= 0:
-		sen = votos_firmes_senado
+	if votos_firmes_senado >= 0:  # votos fijos de un evento: llevados al Senado de la época y topados en él (EscenarioCamaras.firmes)
+		sen = EscenarioCamaras.firmes(votos_firmes_senado, h)
 	else:
 		sen = clampi(int(b["sen"]) + rng.randi_range(-ruido, ruido) - roundi(float(n_sen) * recargo) + int(bono.get("senado", 0)), 0, n_sen)
 	var dip := clampi(int(b["dip"]) + rng.randi_range(-ruido * 3, ruido * 3) - roundi(float(n_dip) * recargo) + int(bono.get("camara", 0)), 0, n_dip)
@@ -155,6 +164,9 @@ func acusacion(estado: EstadoSimulacion, quorum_camara: Dictionary, quorum_senad
 	## quienes no apoyan al gobierno, salvo las abstenciones. Ha lugar si en la Cámara llegan a `quorum_camara` (mayoría de presentes) y
 	## el acusado es culpable si además en el Senado llegan a `quorum_senado` (mayoría en ejercicio). camara/senado = votos que acusan.
 	## `recargo` (0 a 1): fracción de cada cámara que en una acusación deja de apoyar al gobierno (la oposición vota más unida que en una ley).
+	if sin_congreso():  # sin Congreso no hay acusación constitucional (ni azar)
+		return {"camara": 0, "senado": 0, "min_camara": 0, "min_senado": 0, "abst_camara": 0, "abst_senado": 0, "contra_camara": 0, "contra_senado": 0,
+			"total_camara": 0, "total_senado": 0, "ha_lugar": false, "culpable": false, "sin_votacion": true}
 	var b := _bases(estado)
 	var fr := float(leyes["congreso"]["fraccion_abstencion"])
 	var n_sen := int(b["n_sen"])

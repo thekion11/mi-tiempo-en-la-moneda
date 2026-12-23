@@ -24,6 +24,9 @@ func _ready() -> void:
 	v.add_child(Tema.etiqueta("TRANSICIÓN PRESIDENCIAL", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Elige a tu equipo", 24, Tema.TEXTO, true))
 	v.add_child(Tema.etiqueta("Ganaste. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así.", 12, Tema.TEXTO_SUAVE))
+	var logro_esc := LogrosEscenario.texto_nuevos(LogrosEscenario.revisar(motor))  # §FD: logros de escenario aparte (ganar la elección, época)
+	if logro_esc != "":
+		v.add_child(Tema.etiqueta(logro_esc, 12, Tema.ORO, true, 600))
 	_aviso = Tema.etiqueta("", 12, FilasUI.ROJO_TEXTO, true)
 	v.add_child(_aviso)
 	var sel := PanelGabinete.crear(motor, tr("Confirmar gabinete y asumir"), _foto_y_listo, func(t: String) -> void: _aviso.text = t)

@@ -7,6 +7,7 @@ extends RefCounted
 ## 14-dic-2026: también guarda los logros para rejugar (LogrosCarrera; en «logros», con ids que no chocan con los del gobierno) y su
 ## progreso en «progreso» = {partidas, mandatos, mejores: {campo: mejor marca}, contados: {semilla:ciclo:etapa: true}}. Un archivo viejo
 ## sin «progreso» se lee igual (parte de cero); cada fin de periodo cuenta una sola vez aunque la pantalla se abra de nuevo.
+## 22-dic-2026 (§FD): una partida con escenario no suma aquí; tiene sus logros aparte (LogrosEscenario).
 
 const ARCHIVO := "coleccion.json"
 
@@ -77,6 +78,8 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 	## periodo_nuevo: true si es la primera vez que se cuenta este fin de periodo}.
 	if motor.mod.trucos.con_trucos():
 		return {"finales": [], "logros": [], "carrera": [], "periodo_nuevo": false}
+	if LogrosEscenario.con_escenario(motor):  # §FD: una partida con escenario solo suma a sus logros aparte (ni colección, ni Steam, ni el contador)
+		return {"finales": [], "logros": [], "carrera": [], "periodo_nuevo": false, "escenario": LogrosEscenario.revisar(motor)}
 	var fin := motor.mandato.epilogo()
 	var final_id := String(fin.get("id", ""))
 	var leyes := motor.catalogo_leyes
@@ -105,7 +108,9 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 
 
 static func texto_nuevos(nuevos: Dictionary, titulo_final: String) -> String:
-	## «Nuevo en tu colección: final «…» y 2 logros» ("" si nada es nuevo).
+	## «Nuevo en tu colección: final «…» y 2 logros» ("" si nada es nuevo); con escenario, sus logros aparte (LogrosEscenario).
+	if not (nuevos.get("escenario", []) as Array).is_empty():
+		return LogrosEscenario.texto_nuevos(nuevos["escenario"])
 	var partes: Array[String] = []
 	if not (nuevos["finales"] as Array).is_empty():
 		partes.append(Idioma.t("final «%s»") % titulo_final)

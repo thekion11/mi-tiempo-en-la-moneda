@@ -52,6 +52,9 @@ static func nombre_jugador() -> String:
 	var m := motor()
 	if m == null or m.estado == null:
 		return ""
+	var esc_n := EscenarioModos.nombre_jugador(m.estado.partido)  # §FD, «Jugar como»: el gobernante de la época, si su nombre es utilizable
+	if esc_n != "":
+		return esc_n
 	var pj: Dictionary = m.mod.personaje.personaje() if m.mod != null and m.mod.personaje != null else {}
 	var n := String(pj.get("nombre", ""))
 	return n if n != "" else String(m.estado.partido.get("nombre", ""))

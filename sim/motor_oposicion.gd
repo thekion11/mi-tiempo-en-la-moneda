@@ -80,6 +80,8 @@ func verificar(accion: String, id: String) -> Dictionary:
 		return {"ok": false, "razon": "opo_fuera_de_etapa"}
 	var cfg := _cfg()
 	var st := _st()
+	if (accion == "comision" or accion == "bancada") and (_ref.get_ref() as MotorTurno).legal.sin_congreso():
+		return {"ok": false, "razon": "opo_sin_congreso"}  # época sin Congreso (§FD): ni comisiones ni bancada
 	match accion:
 		"postura":
 			if Datos.por_id(cfg["posturas"], id).is_empty() or id == String(st["postura"]):

@@ -78,7 +78,8 @@ func _rival_de(pid: String) -> Dictionary:
 		var rv: Dictionary = _m.estado.partido.get("vida", {}).get("rival", {})  # §R15c: tu rival de generación del modo carrera
 		if not rv.is_empty():
 			return {"id": "", "nombre": String(rv["nombre"]), "cargo": String(rc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rv["competencia"])}
-		return {"id": "", "nombre": String(rc["nombre"]), "cargo": String(rc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rc["competencia"])}
+		var nc: Dictionary = rc["original"] if _m.estado.ciclo > 1 and rc.get("original") is Dictionary else rc  # rival de escenario: solo la 1.ª campaña
+		return {"id": "", "nombre": String(nc["nombre"]), "cargo": String(nc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rc["competencia"])}
 	var f := _m.mod.profundidad.ficha(pid)
 	var p := _m.mod.agendas.personaje(pid)
 	return {"id": pid, "nombre": String(p.get("nombre", pid)), "cargo": String(p.get("rol", "")), "rasgo": String(f.get("rasgo", "")),

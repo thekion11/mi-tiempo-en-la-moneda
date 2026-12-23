@@ -1,0 +1,4714 @@
+{
+ "formato": "epoca-paquete-mis-anos-en-la-moneda",
+ "version": 1,
+ "id": "crisis_1924_1932",
+ "titulo": "Crisis del parlamentarismo y años de inestabilidad (1924-1932)",
+ "periodo": {
+  "desde": "1924-09-03",
+  "hasta": "1932-12-24"
+ },
+ "resumen": "La protesta de oficiales en el Senado abrió ocho años de juntas, renuncias y golpes. La Constitución de 1925 cambió el parlamentarismo por un régimen presidencial, Ibáñez gobernó de forma autoritaria y la Gran Depresión golpeó a Chile como a pocos países. En 1932 se sucedieron la República Socialista y varios gobiernos breves hasta la elección de Alessandri.",
+ "regimen": {
+  "tipo": "transicion",
+  "constitucion": "Constitución de 1833 reformada hasta 1925; Constitución de 1925 desde el 18-09-1925",
+  "legislativo": "Congreso bicameral, disuelto en 1924-1925 y en junio de 1932",
+  "escanos_total_senado": 45,
+  "escanos_total_camara": 132
+ },
+ "contexto_economico": {
+  "exportaciones_principales": [
+   "salitre",
+   "cobre"
+  ],
+  "moneda": "peso (patrón oro desde 1925, abandonado en 1931)",
+  "inflacion": null,
+  "crisis": [
+   "Caída del salitre frente al nitrato sintético",
+   "Gran Depresión 1929-1932: según la Sociedad de las Naciones, Chile fue el país más golpeado",
+   "Moratoria de la deuda externa (16-07-1931)"
+  ]
+ },
+ "origen": {
+  "dataset": "epoca-mis-anos-en-la-moneda v1",
+  "corte_personajes": "2026-12-22",
+  "importador": "tools/importar_epocas.py"
+ },
+ "gobiernos": [
+  {
+   "id": "gob_alessandri_1924",
+   "desde": "1924-09-03",
+   "hasta": "1924-09-11",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Arturo Alessandri Palma",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "liberales_1924"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1924",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1924",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1924",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": 41,
+     "peso_pct": 25,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1924",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1924",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Oficial del Ejército, figura del movimiento militar"
+    },
+    {
+     "nombre": "Marmaduke Grove Vallejo",
+     "rol": "Oficial que llevó las peticiones militares al Presidente"
+    },
+    {
+     "nombre": "Luis Altamirano Talavera",
+     "rol": "General, jefe del Ejército"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1924_ruido_sables",
+     "fecha": "1924-09-03",
+     "titulo": "Ruido de sables",
+     "descripcion": "Oficiales jóvenes protestan en las tribunas del Senado durante el debate de la dieta parlamentaria y golpean sus sables al salir.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Sancionar a los oficiales",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Recibir sus peticiones",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno no sancionó y dos días después el Comité Militar entregó un pliego de peticiones.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1924_leyes_sociales",
+     "fecha": "1924-09-08",
+     "titulo": "Leyes sociales en bloque",
+     "descripcion": "Con presión militar, el Congreso aprueba en una sola sesión casi todos los proyectos sociales pendientes.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Promulgar el paquete completo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Pedir tiempo para revisar",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobaron en bloque el 8 de septiembre, en minutos según la BCN.",
+     "fuente": "bcn_bio_alessandri_palma",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1924_renuncia",
+     "fecha": "1924-09-09",
+     "titulo": "¿Renunciar o resistir?",
+     "descripcion": "El Comité Militar sigue activo y el Presidente pierde control del gobierno.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Presentar la renuncia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Resistir y llamar a la ciudadanía",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Alessandri renunció; el Congreso le dio permiso constitucional y partió a Argentina.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Arturo Alessandri Palma",
+     "real": true,
+     "estilo": "Caudillo reformista y gran orador; negocia con el Congreso pero cede ante la presión militar."
+    },
+    "contrincante": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "nota": "Cabeza del movimiento militar que forzó la crisis; el jugador puede tomarlo para encabezar o frenar a los oficiales."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1924": 5.68
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Proyectos sociales y la dieta parlamentaria trabados en el Congreso parlamentarista."
+    ]
+   },
+   "fuentes": [
+    "bcn_ruido_sables",
+    "bcn_bio_alessandri_palma",
+    "archontology_1891_1932",
+    "bcn_elec_1924"
+   ]
+  },
+  {
+   "id": "gob_junta_altamirano_1924",
+   "desde": "1924-09-11",
+   "hasta": "1925-01-23",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Luis Altamirano Talavera",
+    "cargo": "Presidente de la Junta de Gobierno",
+    "real": true,
+    "bando": "militares_1924j"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1924j",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1924j",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1924j",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1924j",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1924j",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Juan Pablo Bennett Argandoña",
+     "rol": "Miembro de la Junta (Armada/Ejército)"
+    },
+    {
+     "nombre": "Francisco Nef Jara",
+     "rol": "Almirante, miembro de la Junta"
+    },
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Mayor, líder de la oficialidad joven"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1924_disolucion_congreso",
+     "fecha": "1924-09-11",
+     "titulo": "Disolución del Congreso",
+     "descripcion": "La Junta asume y decide qué hacer con el Congreso parlamentarista.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Disolver el Congreso",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo en receso y negociar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Junta encabezada por Altamirano disolvió el Congreso.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_golpe_enero",
+     "fecha": "1925-01-23",
+     "titulo": "Segundo golpe: los oficiales jóvenes",
+     "descripcion": "La oficialidad joven acusa a la Junta de favorecer a la oligarquía y prepara un nuevo golpe.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Adelantar elecciones para calmarlos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con el alto mando",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "cohesion",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El 23 de enero de 1925 un golpe liderado por Ibáñez depuso a la Junta.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Luis Altamirano Talavera",
+     "real": true,
+     "estilo": "General del alto mando; gobierno conservador y cauteloso que se distancia de los oficiales jóvenes."
+    },
+    "contrincante": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "nota": "Líder de la oficialidad joven que terminó derrocando a la Junta."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1924": 5.68,
+     "1925": 8.6
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Gobierno militar sin Congreso; tensión entre la Junta y los oficiales jóvenes."
+    ]
+   },
+   "fuentes": [
+    "bcn_ruido_sables",
+    "archontology_1891_1932",
+    "wiki_en_altamirano"
+   ]
+  },
+  {
+   "id": "gob_junta_bello_1925",
+   "desde": "1925-01-23",
+   "hasta": "1925-03-20",
+   "como_llego": "junta",
+   "gobernante": {
+    "nombre": "Emilio Bello Codesido",
+    "cargo": "Presidente de la Junta de Gobierno",
+    "real": true,
+    "bando": "liberales_1925j"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1925j",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1925j",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1925j",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1925j",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1925j",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Pedro Pablo Dartnell Encina",
+     "rol": "General, presidió la Junta del 23 al 27 de enero"
+    },
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Ministro de Guerra desde el 29 de enero de 1925"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1925_invitar_alessandri",
+     "fecha": "1925-01-23",
+     "titulo": "Invitar a Alessandri a volver",
+     "descripcion": "La nueva Junta debe decidir si llama de vuelta al Presidente exiliado.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Invitarlo a terminar su mandato",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Prolongar la Junta",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Junta emitió ese mismo día un manifiesto invitando a Alessandri a reasumir.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_ibanez_guerra",
+     "fecha": "1925-01-29",
+     "titulo": "Ibáñez en el Ministerio de Guerra",
+     "descripcion": "El líder del golpe pide la cartera de Guerra.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Nombrarlo ministro",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo fuera del gabinete",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ibáñez fue ministro de Guerra desde el 29 de enero de 1925.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Emilio Bello Codesido",
+     "real": true,
+     "estilo": "Civil de consenso; administra una transición corta y deja el poder a Alessandri."
+    },
+    "contrincante": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "nota": "Ministro de Guerra con poder propio; puede inclinar la transición."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Junta de transición mientras se espera el regreso de Alessandri."
+    ]
+   },
+   "fuentes": [
+    "bcn_ruido_sables",
+    "archontology_1891_1932",
+    "wiki_en_bello",
+    "wiki_en_lista_presidentes"
+   ]
+  },
+  {
+   "id": "gob_alessandri_1925",
+   "desde": "1925-03-20",
+   "hasta": "1925-10-01",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Arturo Alessandri Palma",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "liberales_1925a"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1925a",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1925a",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1925a",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1925a",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1925a",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Ministro de Guerra"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1925_banco_central",
+     "fecha": "1925",
+     "titulo": "Banco Central y patrón oro",
+     "descripcion": "La misión Kemmerer recomienda un banco central y el patrón oro.",
+     "categoria": "hacienda",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear el Banco Central",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el sistema actual",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se adoptó el patrón oro y se creó el Banco Central en 1925.",
+     "fuente": "bcentral_100_anios",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_la_coruna",
+     "fecha": "1925-06-05",
+     "titulo": "Matanza de La Coruña",
+     "descripcion": "Tras una huelga general en Iquique y en oficinas salitreras de la pampa, el 5 de junio de 1925 el Ejército ataca con cañones y ametralladoras la oficina La Coruña y otras de Tarapacá.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [],
+     "lo_que_paso": "El número de muertos no se conoce y las estimaciones difieren mucho: de «centenares» y de 600 a 800 obreros, según diplomáticos británicos, a más de 1.900 según otros historiadores (columna de El Mostrador). El gobierno felicitó al general a cargo.",
+     "fuente": "dh_mostrador_coruna",
+     "cifras_ilustrativas": false,
+     "sensible": true
+    },
+    {
+     "id": "ev_1925_constitucion",
+     "fecha": "1925-08-30",
+     "titulo": "Nueva Constitución",
+     "descripcion": "La Comisión Consultiva prepara una Constitución presidencialista; los partidos prefieren una Asamblea.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Aprobarla por plebiscito",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Convocar Asamblea Constituyente",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se aprobó por plebiscito y se promulgó el 18 de septiembre de 1925.",
+     "fuente": "bcn_ruido_sables",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_choque_ibanez",
+     "fecha": "1925-10-01",
+     "titulo": "Choque con el ministro de Guerra",
+     "descripcion": "Ibáñez se niega a dejar el ministerio para competir por la presidencia.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Exigir su salida",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Renunciar y entregar el mando",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Alessandri renunció el 1 de octubre de 1925.",
+     "fuente": "bcn_bio_alessandri_palma",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Arturo Alessandri Palma",
+     "real": true,
+     "estilo": "Vuelve con autoridad para imponer una Constitución presidencialista; choca con el poder militar."
+    },
+    "contrincante": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "nota": "Ministro de Guerra que disputa el poder real."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Patrón oro y creación del Banco Central en 1925 por recomendación de la misión Kemmerer."
+    ]
+   },
+   "fuentes": [
+    "bcn_ruido_sables",
+    "bcn_bio_alessandri_palma",
+    "bcn_periodo_1925_1973",
+    "bcentral_100_anios"
+   ]
+  },
+  {
+   "id": "gob_barros_borgono_1925",
+   "desde": "1925-10-01",
+   "hasta": "1925-12-23",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Luis Barros Borgoño",
+    "cargo": "Vicepresidente de la República",
+    "real": true,
+    "bando": "liberales_1925"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1925",
+     "nombre": "Partido Liberal y Liberal Democrático",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 17,
+     "escanos_camara": 43,
+     "peso_pct": 33,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "radicales_1925",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 14,
+     "escanos_camara": 39,
+     "peso_pct": 30,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "conservadores_1925",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 10,
+     "escanos_camara": 28,
+     "peso_pct": 21,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "democrata_1925",
+     "nombre": "Partido Demócrata",
+     "sigla": "PDEM",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 12,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_obras"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "comunistas_1925",
+     "nombre": "Partido Comunista y USRACH",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 10,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "José Santos Salas Morales"
+    },
+    {
+     "id": "militares_1925",
+     "nombre": "Oficialidad del Ejército (grupo de Ibáñez)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Ministro de Guerra"
+    },
+    {
+     "nombre": "Emiliano Figueroa Larraín",
+     "rol": "Candidato de consenso"
+    },
+    {
+     "nombre": "José Santos Salas Morales",
+     "rol": "Candidato de la izquierda"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1925_cooperativas",
+     "fecha": "1925-10-17",
+     "titulo": "Decreto de cooperativas",
+     "descripcion": "Se propone fomentar cooperativas de producción, consumo y crédito.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Dictar el decreto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Postergarlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó un decreto de fomento a las cooperativas.",
+     "fuente": "wiki_en_barros",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_eleccion_presidencial",
+     "fecha": "1925-10-24",
+     "titulo": "Elección presidencial de 1925",
+     "descripcion": "Los partidos y las Fuerzas Armadas buscan un candidato de consenso frente a la izquierda.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Apoyar a Emiliano Figueroa",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Respaldar una candidatura militar",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ganó Figueroa, apoyado por liberales, conservadores, radicales y demócratas, sobre José Santos Salas.",
+     "fuente": "bcn_bio_figueroa",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1925_parlamentarias",
+     "fecha": "1925-11-22",
+     "titulo": "Elección del nuevo Congreso",
+     "descripcion": "Se eligen 132 diputados y 45 senadores con la nueva Constitución.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Garantizar elecciones limpias",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Influir en las listas",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La elección se realizó el 22 de noviembre de 1925.",
+     "fuente": "bcn_elec_1925",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Luis Barros Borgoño",
+     "real": true,
+     "estilo": "Interino que solo administra la sucesión."
+    },
+    "contrincante": {
+     "nombre": "José Santos Salas Morales",
+     "nota": "Candidato de la Unión Social Republicana de Asalariados en 1925; el jugador puede ganar con él."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Ventas de salitre afectadas por cuotas de producción."
+    ]
+   },
+   "fuentes": [
+    "wiki_en_barros",
+    "bcn_bio_figueroa",
+    "bcn_elec_1925",
+    "wiki_en_elec_1925",
+    "wiki_en_salas"
+   ]
+  },
+  {
+   "id": "gob_figueroa_1925",
+   "desde": "1925-12-23",
+   "hasta": "1927-04-07",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Emiliano Figueroa Larraín",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "liberales_1925"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1925",
+     "nombre": "Partido Liberal y Liberal Democrático",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 17,
+     "escanos_camara": 43,
+     "peso_pct": 33,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "radicales_1925",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 14,
+     "escanos_camara": 39,
+     "peso_pct": 30,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "conservadores_1925",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 10,
+     "escanos_camara": 28,
+     "peso_pct": 21,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "democrata_1925",
+     "nombre": "Partido Demócrata",
+     "sigla": "PDEM",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 12,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_obras"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "comunistas_1925",
+     "nombre": "Partido Comunista y USRACH",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 10,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "José Santos Salas Morales"
+    },
+    {
+     "id": "militares_1925",
+     "nombre": "Oficialidad del Ejército (grupo de Ibáñez)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Carlos Ibáñez del Campo",
+     "rol": "Ministro de Guerra y luego del Interior"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1926_congreso",
+     "fecha": "1926-03-01",
+     "titulo": "Reapertura del Congreso",
+     "descripcion": "El Congreso vuelve a funcionar bajo la Constitución de 1925.",
+     "categoria": "politica",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Gobernar con los partidos",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Gobernar por decretos",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Congreso reabrió el 1 de marzo de 1926.",
+     "fuente": "bcn_periodo_1925_1973",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1926_credito_agrario",
+     "fecha": "1926-07-27",
+     "titulo": "Caja de Crédito Agrario",
+     "descripcion": "Agricultores piden crédito estatal barato.",
+     "categoria": "economia",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crear la Caja",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "No intervenir",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Ley 4.074 creó la Caja de Crédito Agrario.",
+     "fuente": "bcn_periodo_1925_1973",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_ibanez_interior",
+     "fecha": "1927-02-09",
+     "titulo": "Ibáñez pide el Interior",
+     "descripcion": "El ministro de Guerra exige también la cartera del Interior.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Concedérsela",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 5
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Negarse",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ibáñez asumió el Interior el 9 de febrero de 1927.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_corte_suprema",
+     "fecha": "1927-03",
+     "titulo": "Detención del presidente de la Corte Suprema",
+     "descripcion": "El gobierno, presionado por Ibáñez, actúa contra jueces y prensa; el afectado es el hermano del Presidente.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Defender la independencia judicial",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 6
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Tolerarlo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Javier Ángel Figueroa fue detenido mientras Ibáñez ejercía el mando.",
+     "fuente": "bcn_bio_figueroa",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_renuncia_figueroa",
+     "fecha": "1927-04-07",
+     "titulo": "Renuncia del Presidente",
+     "descripcion": "Aislado por la presión militar, Figueroa evalúa dejar el cargo.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con los partidos",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "cohesion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Renunció el 7 de abril de 1927 y Ibáñez quedó a cargo.",
+     "fuente": "bcn_bio_figueroa",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Emiliano Figueroa Larraín",
+     "real": true,
+     "estilo": "Presidente de consenso, conciliador y débil frente al poder militar."
+    },
+    "contrincante": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "nota": "Ministro que concentró el poder; tomarlo permite cambiar el giro autoritario."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1925": 8.6,
+     "1926": -1.98,
+     "1927": -1.01
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Cobre con buenos precios; salitre presionado por el nitrato sintético y las cuotas."
+    ]
+   },
+   "fuentes": [
+    "bcn_bio_figueroa",
+    "bcn_periodo_1925_1973",
+    "bcn_bio_ibanez",
+    "bcn_elec_1925",
+    "wiki_en_elec_1925"
+   ]
+  },
+  {
+   "id": "gob_ibanez_1927",
+   "desde": "1927-04-07",
+   "hasta": "1931-07-26",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Carlos Ibáñez del Campo",
+    "cargo": "Vicepresidente (abril-julio 1927) y Presidente de la República",
+    "real": true,
+    "bando": "militares_1925"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1925",
+     "nombre": "Partido Liberal y Liberal Democrático",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": 17,
+     "escanos_camara": 43,
+     "peso_pct": 33,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "radicales_1925",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": 14,
+     "escanos_camara": 39,
+     "peso_pct": 30,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "conservadores_1925",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": 10,
+     "escanos_camara": 28,
+     "peso_pct": 21,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "democrata_1925",
+     "nombre": "Partido Demócrata",
+     "sigla": "PDEM",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "gobierno",
+     "escanos_senado": 3,
+     "escanos_camara": 12,
+     "peso_pct": 9,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_obras"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "comunistas_1925",
+     "nombre": "Partido Comunista y USRACH",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 1,
+     "escanos_camara": 10,
+     "peso_pct": 8,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": "José Santos Salas Morales"
+    },
+    {
+     "id": "militares_1925",
+     "nombre": "Oficialidad del Ejército (grupo de Ibáñez)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Marmaduke Grove Vallejo",
+     "rol": "Oficial opositor, exiliado; Avión Rojo 1930"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1927_carabineros",
+     "fecha": "1927-04-27",
+     "titulo": "Fusión de policías: Carabineros",
+     "descripcion": "Unificar policías fiscales y rurales en un cuerpo militarizado.",
+     "categoria": "seguridad",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear Carabineros de Chile",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener policías separadas",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Carabineros se formó por decreto con fuerza de ley en abril de 1927.",
+     "fuente": "bcn_periodo_1925_1973",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_eleccion_unica",
+     "fecha": "1927-05-22",
+     "titulo": "Elección presidencial sin rival",
+     "descripcion": "Convocar elecciones con candidatura única o abrir la competencia.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Candidatura única",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Permitir otros candidatos",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ibáñez fue el único candidato y ganó.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_contraloria",
+     "fecha": "1927-05-26",
+     "titulo": "Contraloría General",
+     "descripcion": "Crear un órgano de control del gasto público.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear la Contraloría",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "No crearla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó la Contraloría General de la República en 1927.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1927_censura",
+     "fecha": "1927",
+     "titulo": "Oposición y prensa",
+     "descripcion": "Partidos y prensa critican al gobierno.",
+     "categoria": "oposicion",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Censura y destierros",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "rival",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Tolerar la crítica",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se impuso censura, se proscribió al Partido Comunista y se reprimió al movimiento sindical.",
+     "fuente": "mc_dictadura_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1929_tacna_arica",
+     "fecha": "1929",
+     "titulo": "Tratado con Perú por Tacna y Arica",
+     "descripcion": "Cerrar el litigio con Perú dividiendo los territorios.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Firmar el tratado",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el statu quo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se firmó en 1929 el tratado que resolvió la cuestión de Tacna y Arica.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1930_congreso_termal",
+     "fecha": "1930-03",
+     "titulo": "Congreso Termal",
+     "descripcion": "Las elecciones de 1930 pueden reemplazarse por listas acordadas con el gobierno.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Designar el Congreso por acuerdo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      },
+      {
+       "texto": "Elecciones competitivas",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "En marzo de 1930 se designó el llamado Congreso Termal.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1930_avion_rojo",
+     "fecha": "1930-09-21",
+     "titulo": "El Avión Rojo",
+     "descripcion": "Opositores exiliados aterrizan en Concepción para sublevar tropas.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Detener y relegar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Ofrecer amnistía",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El intento falló y Grove fue relegado a Isla de Pascua.",
+     "fuente": "wiki_en_grove",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1931_cosach",
+     "fecha": "1931",
+     "titulo": "COSACH: salitre mixto",
+     "descripcion": "Fusionar la industria salitrera con capital Guggenheim a cambio de quitar el impuesto de exportación.",
+     "categoria": "economia",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear la COSACH",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el impuesto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó en 1931; la depresión impidió que diera utilidades.",
+     "fuente": "encyclopedia_cosach",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1931_moratoria",
+     "fecha": "1931-07-16",
+     "titulo": "Suspender la deuda externa",
+     "descripcion": "La caída de ingresos hace imposible pagar a los acreedores.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Suspender pagos",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Pagar con recortes",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El 16 de julio de 1931 se suspendió el servicio de la deuda externa.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1931_caida_ibanez",
+     "fecha": "1931-07-26",
+     "titulo": "Protestas de julio de 1931",
+     "descripcion": "Estudiantes, gremios y profesionales paralizan Santiago.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar y salir del país",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "texto": "Estado de sitio",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ibáñez renunció el 26 de julio de 1931 y partió a Argentina.",
+     "fuente": "bcn_bio_ibanez",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Carlos Ibáñez del Campo",
+     "real": true,
+     "estilo": "Autoritario y modernizador: obras públicas, nuevas instituciones, mano dura con la oposición y gasto financiado con crédito externo."
+    },
+    "contrincante": {
+     "nombre": "Marmaduke Grove Vallejo",
+     "nota": "Principal conspirador contra Ibáñez desde el exilio; el jugador puede intentar derrocarlo o gobernar en su lugar."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1927": -1.01,
+     "1928": 0.0,
+     "1929": 7.4,
+     "1930": -5.18,
+     "1931": 0.0
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Fuerte gasto público y préstamos en dólares hasta 1929.",
+     "Crisis de 1929: caen salitre y cobre desde 1930.",
+     "COSACH (1931), sociedad mixta del Estado y los Guggenheim."
+    ]
+   },
+   "fuentes": [
+    "bcn_bio_ibanez",
+    "mc_dictadura_ibanez",
+    "mc_gran_depresion",
+    "encyclopedia_cosach",
+    "bcn_periodo_1925_1973",
+    "wiki_en_grove"
+   ]
+  },
+  {
+   "id": "gob_interinato_1931",
+   "desde": "1931-07-26",
+   "hasta": "1931-12-04",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Juan Esteban Montero Rodríguez",
+    "cargo": "Vicepresidente de la República (27-07 a 20-08 y desde 15-11-1931)",
+    "real": true,
+    "bando": "radicales_1931"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1931",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1931",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1931",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1931",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Manuel Trucco Franzani",
+     "rol": "Vicepresidente del 20-08 al 15-11-1931"
+    },
+    {
+     "nombre": "Pedro Opazo Letelier",
+     "rol": "Presidente del Senado, vicepresidente por un día"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1931_control_cambios",
+     "fecha": "1931-07-30",
+     "titulo": "Control de cambios",
+     "descripcion": "Se agotan las reservas de oro.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Imponer control de cambios",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el patrón oro",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El Banco Central fijó control de cambios y tipo de cambio múltiple.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1931_sublevacion_escuadra",
+     "fecha": "1931-08-31",
+     "titulo": "Sublevación de la Escuadra",
+     "descripcion": "Marineros se amotinan contra el recorte de sueldos en Coquimbo y Talcahuano.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Exigir rendición incondicional",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Revertir el recorte",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -4
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "El gobierno exigió rendición y recuperó el control el 7 de septiembre.",
+     "fuente": "bcn_bio_trucco",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1931_eleccion",
+     "fecha": "1931-10-04",
+     "titulo": "Elección presidencial de 1931",
+     "descripcion": "Radicales, conservadores y liberales levantan a Montero; Alessandri también compite.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Candidatura de unidad civil",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Dividir a la derecha",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montero ganó con 63,93% sobre Alessandri (34,77%).",
+     "fuente": "bcn_bio_montero",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Juan Esteban Montero Rodríguez",
+     "real": true,
+     "estilo": "Civilista austero y legalista; prioriza el orden constitucional en plena depresión."
+    },
+    "contrincante": {
+     "nombre": "Arturo Alessandri Palma",
+     "nota": "Candidato derrotado en 1931; el jugador puede ganarle a Montero."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1931": 0.0
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Control de cambios desde el 30 de julio de 1931.",
+     "Recortes de sueldos públicos."
+    ]
+   },
+   "fuentes": [
+    "bcn_bio_montero",
+    "bcn_bio_trucco",
+    "mc_gran_depresion",
+    "archontology_1891_1932"
+   ]
+  },
+  {
+   "id": "gob_montero_1931",
+   "desde": "1931-12-04",
+   "hasta": "1932-06-04",
+   "como_llego": "eleccion",
+   "gobernante": {
+    "nombre": "Juan Esteban Montero Rodríguez",
+    "cargo": "Presidente de la República",
+    "real": true,
+    "bando": "radicales_1931m"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1931m",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1931m",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1931m",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1931m",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1931m",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Marmaduke Grove Vallejo",
+     "rol": "Comandante de la Fuerza Aérea, conspirador"
+    },
+    {
+     "nombre": "Carlos Dávila Espinoza",
+     "rol": "Líder ibañista civil"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1932_cesantia",
+     "fecha": "1932",
+     "titulo": "Cesantes del salitre",
+     "descripcion": "Miles de cesantes bajan del norte; surgen ollas comunes en Santiago.",
+     "categoria": "social",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Albergues y ollas estatales",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo a la caridad",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se organizaron comités de ayuda a los cesantes y ollas comunes.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_comision_cambios",
+     "fecha": "1932-04-19",
+     "titulo": "Comisión de Cambios Internacionales",
+     "descripcion": "Regular divisas y oro para frenar la fuga.",
+     "categoria": "hacienda",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Crearla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Liberalizar",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se creó el 19 de abril de 1932.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_mensaje_crisis",
+     "fecha": "1932-05-21",
+     "titulo": "Mensaje sobre la crisis",
+     "descripcion": "El crédito externo está agotado; hay que elegir estrategia.",
+     "categoria": "economia",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Fomentar exportaciones y sustituir importaciones",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Ajuste fiscal duro",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montero planteó aumentar exportaciones y sustituir importaciones.",
+     "fuente": "bcn_bio_montero",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_conspiracion_bosque",
+     "fecha": "1932-06-04",
+     "titulo": "Movimiento en El Bosque",
+     "descripcion": "Grove, Matte y los ibañistas de Dávila se toman la base aérea.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Renunciar para evitar violencia",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 5
+        }
+       ]
+      },
+      {
+       "texto": "Resistir con tropas leales",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Montero renunció y se exilió en Argentina.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Juan Esteban Montero Rodríguez",
+     "real": true,
+     "estilo": "Legalista y prudente, con poca base de poder frente a militares y caudillos."
+    },
+    "contrincante": {
+     "nombre": "Marmaduke Grove Vallejo",
+     "nota": "Encabezó el movimiento que proclamó la República Socialista."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1931": 0.0,
+     "1932": 23.64
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Exportaciones en su punto más bajo en cien años (1932).",
+     "91.222 cesantes inscritos en 1932."
+    ]
+   },
+   "fuentes": [
+    "bcn_bio_montero",
+    "mc_gran_depresion",
+    "mc_republica_socialista"
+   ]
+  },
+  {
+   "id": "gob_republica_socialista_1932",
+   "desde": "1932-06-04",
+   "hasta": "1932-06-16",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "Arturo Puga Osorio",
+    "cargo": "Presidente de la Junta de Gobierno de la República Socialista",
+    "real": true,
+    "bando": "socialistas_1932j"
+   },
+   "bandos": [
+    {
+     "id": "socialistas_1932j",
+     "nombre": "Socialistas de Grove y Matte",
+     "sigla": "SOC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.7
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 35,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Marmaduke Grove Vallejo"
+    },
+    {
+     "id": "ibanistas_1932j",
+     "nombre": "Ibañistas de Dávila",
+     "sigla": "IBA",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": -0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Dávila Espinoza"
+    },
+    {
+     "id": "partidos_tradicionales_1932j",
+     "nombre": "Partidos tradicionales (radicales, liberales, conservadores)",
+     "sigla": "TRAD",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "comunistas_1932j",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -1.0,
+      "inst": -0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Marmaduke Grove Vallejo",
+     "rol": "Ministro de Defensa"
+    },
+    {
+     "nombre": "Eugenio Matte Hurtado",
+     "rol": "Miembro de la Junta"
+    },
+    {
+     "nombre": "Carlos Dávila Espinoza",
+     "rol": "Miembro de la Junta"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1932_disolucion_congreso",
+     "fecha": "1932-06-05",
+     "titulo": "Disolver el Congreso Termal",
+     "descripcion": "La Junta decide el destino del Congreso.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Disolverlo",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo y negociar",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": -3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se ordenó la disolución del Congreso.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_prendas",
+     "fecha": "1932-06-07",
+     "titulo": "Devolver las prendas empeñadas",
+     "descripcion": "Medida popular: la Caja de Crédito Prendario devuelve herramientas y ropa empeñadas.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Ordenar la devolución",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 5
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Postergarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se ordenó la devolución el 7 de junio.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_quiebre_junta",
+     "fecha": "1932-06-16",
+     "titulo": "Quiebre de la Junta",
+     "descripcion": "Ibañistas y socialistas se disputan el control.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Pactar con Dávila",
+       "efectos": [
+        {
+         "ind": "cohesion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Expulsar a los ibañistas",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Grove y Matte fueron expulsados y relegados a Isla de Pascua.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Arturo Puga Osorio",
+     "real": true,
+     "estilo": "General que presidió una Junta dominada por Grove y Matte."
+    },
+    "contrincante": {
+     "nombre": "Carlos Dávila Espinoza",
+     "nota": "Ibañista que desplazó a los socialistas el 16 de junio."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Peor momento de la Gran Depresión."
+    ]
+   },
+   "fuentes": [
+    "mc_republica_socialista",
+    "archontology_1891_1932",
+    "wiki_en_puga",
+    "wiki_en_grove"
+   ]
+  },
+  {
+   "id": "gob_davila_1932",
+   "desde": "1932-06-16",
+   "hasta": "1932-09-13",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "Carlos Dávila Espinoza",
+    "cargo": "Presidente de la Junta y luego Presidente Provisional (desde 8-07-1932)",
+    "real": true,
+    "bando": "ibanistas_1932d"
+   },
+   "bandos": [
+    {
+     "id": "ibanistas_1932d",
+     "nombre": "Ibañistas y socialistas de Estado",
+     "sigla": "IBA",
+     "ideologia": {
+      "eco": -0.5,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Dávila Espinoza"
+    },
+    {
+     "id": "socialistas_1932d",
+     "nombre": "Socialistas de Grove (relegados)",
+     "sigla": "SOC",
+     "ideologia": {
+      "eco": -0.9,
+      "inst": -0.6
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Marmaduke Grove Vallejo"
+    },
+    {
+     "id": "civilistas_1932d",
+     "nombre": "Civilistas (radicales, liberales, conservadores)",
+     "sigla": "CIV",
+     "ideologia": {
+      "eco": 0.4,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 40,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "estado",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "comunistas_1932d",
+     "nombre": "Partido Comunista",
+     "sigla": "PC",
+     "ideologia": {
+      "eco": -1.0,
+      "inst": -0.8
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Bartolomé Blanche Espejo",
+     "rol": "Ministro del Interior"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1932_estado_sitio",
+     "fecha": "1932-07",
+     "titulo": "Estado de sitio y censura",
+     "descripcion": "La oposición civil y obrera protesta contra la Junta.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Estado de sitio",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Abrir diálogo",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Dávila declaró estado de sitio y censura de prensa.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_emision",
+     "fecha": "1932-08",
+     "titulo": "Financiar con emisión",
+     "descripcion": "No hay crédito ni ingresos para pagar sueldos y ayudas.",
+     "categoria": "hacienda",
+     "tipo": "economia",
+     "opciones": [
+      {
+       "texto": "Emitir dinero",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Recortar gasto",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La emisión bajo Dávila generó inflación y devaluación.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_renuncia_davila",
+     "fecha": "1932-09-13",
+     "titulo": "Presión militar por elecciones",
+     "descripcion": "Oficiales exigen convocar elecciones.",
+     "categoria": "politica",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Entregar el mando",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Resistir",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -4
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Dávila entregó el poder a Blanche el 13 de septiembre.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Carlos Dávila Espinoza",
+     "real": true,
+     "estilo": "Socialismo de Estado autoritario: censura, estatismo y emisión."
+    },
+    "contrincante": {
+     "nombre": "Marmaduke Grove Vallejo",
+     "nota": "Desplazado por Dávila; el jugador puede intentar la revancha socialista."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": "Alta por emisión (sin cifra anual verificada).",
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Emisión monetaria que generó inflación y devaluación."
+    ]
+   },
+   "fuentes": [
+    "mc_republica_socialista",
+    "mc_gran_depresion",
+    "wiki_en_davila",
+    "archontology_1891_1932"
+   ]
+  },
+  {
+   "id": "gob_blanche_1932",
+   "desde": "1932-09-13",
+   "hasta": "1932-10-02",
+   "como_llego": "golpe",
+   "gobernante": {
+    "nombre": "Bartolomé Blanche Espejo",
+    "cargo": "Presidente Provisional",
+    "real": true,
+    "bando": "militares_1932b"
+   },
+   "bandos": [
+    {
+     "id": "liberales_1932b",
+     "nombre": "Liberales (varias fracciones)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 30,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "hacienda",
+      "estado",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "conservadores_1932b",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 20,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social",
+      "descentralizacion"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_educacion"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "radicales_1932b",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 25,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "izquierda_obrera_1932b",
+     "nombre": "Izquierda obrera (Partido Comunista, demócratas, USRACH)",
+     "sigla": "IZQ",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.3
+     },
+     "posicion": "oposicion",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 15,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "social",
+      "economia"
+     ],
+     "categorias_rechazadas": [
+      "seguridad",
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_salud"
+     ],
+     "region_fuerte": "tarapaca",
+     "lider": null
+    },
+    {
+     "id": "militares_1932b",
+     "nombre": "Oficialidad del Ejército (comités militares)",
+     "sigla": "FFAA",
+     "ideologia": {
+      "eco": -0.1,
+      "inst": -0.6
+     },
+     "posicion": "gobierno",
+     "escanos_senado": null,
+     "escanos_camara": null,
+     "peso_pct": 10,
+     "cifras_ilustrativas": true,
+     "categorias_pedidas": [
+      "seguridad",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "oposicion"
+     ],
+     "ministerios_pedidos": [
+      "min_defensa",
+      "min_interior"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Carlos Ibáñez del Campo"
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Abraham Oyanedel Urrutia",
+     "rol": "Presidente de la Corte Suprema"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1932_antofagasta",
+     "fecha": "1932-09-27",
+     "titulo": "Sublevación de Antofagasta",
+     "descripcion": "La guarnición de Antofagasta, y luego la de Concepción, exige un gobierno civil.",
+     "categoria": "seguridad",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Entregar el poder a un civil",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "rival",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "texto": "Reprimir la sublevación",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 8
+        },
+        {
+         "ind": "cohesion",
+         "delta": -6
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Blanche renunció y asumió el presidente de la Corte Suprema.",
+     "fuente": "wiki_en_blanche",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_convocatoria",
+     "fecha": "1932-09-14",
+     "titulo": "Convocar elecciones",
+     "descripcion": "Fijar fecha de elecciones presidenciales.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Convocar pronto",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Postergar",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 5
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Blanche convocó a elecciones presidenciales.",
+     "fuente": "mc_republica_socialista",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Bartolomé Blanche Espejo",
+     "real": true,
+     "estilo": "Militar de transición que busca ordenar la salida."
+    },
+    "contrincante": {
+     "nombre": "Abraham Oyanedel Urrutia",
+     "nota": "Civil que lo reemplazó y condujo las elecciones."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "Cesantía en su máximo en octubre de 1932 (128.153 inscritos)."
+    ]
+   },
+   "fuentes": [
+    "wiki_en_blanche",
+    "mc_republica_socialista",
+    "mc_gran_depresion"
+   ]
+  },
+  {
+   "id": "gob_oyanedel_1932",
+   "desde": "1932-10-02",
+   "hasta": "1932-12-24",
+   "como_llego": "sucesion",
+   "gobernante": {
+    "nombre": "Abraham Oyanedel Urrutia",
+    "cargo": "Vicepresidente de la República (presidente de la Corte Suprema)",
+    "real": true,
+    "bando": null
+   },
+   "bandos": [
+    {
+     "id": "radicales_1932",
+     "nombre": "Partido Radical",
+     "sigla": "PR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": 13,
+     "escanos_camara": 34,
+     "peso_pct": 24,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "estado",
+      "social"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_educacion",
+      "min_obras"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "conservadores_1932",
+     "nombre": "Partido Conservador",
+     "sigla": "PCON",
+     "ideologia": {
+      "eco": 0.5,
+      "inst": 0.7
+     },
+     "posicion": "dividido",
+     "escanos_senado": 10,
+     "escanos_camara": 34,
+     "peso_pct": 24,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "educacion",
+      "seguridad",
+      "hacienda"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_justicia",
+      "min_hacienda"
+     ],
+     "region_fuerte": "maule",
+     "lider": null
+    },
+    {
+     "id": "liberales_1932",
+     "nombre": "Liberales (Liberal, Liberal Unido, Liberal Independiente, Liberal Democrático)",
+     "sigla": "LIB",
+     "ideologia": {
+      "eco": 0.6,
+      "inst": 0.5
+     },
+     "posicion": "dividido",
+     "escanos_senado": 7,
+     "escanos_camara": 27,
+     "peso_pct": 19,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "hacienda",
+      "economia",
+      "seguridad"
+     ],
+     "categorias_rechazadas": [
+      "social"
+     ],
+     "ministerios_pedidos": [
+      "min_interior",
+      "min_hacienda"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Arturo Alessandri Palma"
+    },
+    {
+     "id": "democraticos_1932",
+     "nombre": "Partidos Democrático y Demócrata",
+     "sigla": "PDEM",
+     "ideologia": {
+      "eco": -0.3,
+      "inst": 0.3
+     },
+     "posicion": "dividido",
+     "escanos_senado": 7,
+     "escanos_camara": 20,
+     "peso_pct": 14,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "obras"
+     ],
+     "categorias_rechazadas": [
+      "hacienda"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_obras"
+     ],
+     "region_fuerte": "valparaiso",
+     "lider": null
+    },
+    {
+     "id": "radical_socialista_1932",
+     "nombre": "Partido Radical Socialista",
+     "sigla": "PRS",
+     "ideologia": {
+      "eco": -0.4,
+      "inst": 0.2
+     },
+     "posicion": "dividido",
+     "escanos_senado": 5,
+     "escanos_camara": 8,
+     "peso_pct": 6,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "educacion"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo"
+     ],
+     "region_fuerte": "biobio",
+     "lider": null
+    },
+    {
+     "id": "socialistas_1932",
+     "nombre": "Grupos socialistas y Nueva Acción Pública",
+     "sigla": "PS",
+     "ideologia": {
+      "eco": -0.8,
+      "inst": -0.4
+     },
+     "posicion": "oposicion",
+     "escanos_senado": 2,
+     "escanos_camara": 5,
+     "peso_pct": 4,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "social",
+      "economia",
+      "estado"
+     ],
+     "categorias_rechazadas": [
+      "seguridad"
+     ],
+     "ministerios_pedidos": [
+      "min_trabajo",
+      "min_economia"
+     ],
+     "region_fuerte": "metropolitana",
+     "lider": "Marmaduke Grove Vallejo"
+    },
+    {
+     "id": "otros_1932",
+     "nombre": "Otros (Social Republicano, Agrario, Comunista, Social Demócrata, independientes)",
+     "sigla": "OTR",
+     "ideologia": {
+      "eco": 0.0,
+      "inst": 0.0
+     },
+     "posicion": "dividido",
+     "escanos_senado": 1,
+     "escanos_camara": 14,
+     "peso_pct": 10,
+     "cifras_ilustrativas": false,
+     "categorias_pedidas": [
+      "economia"
+     ],
+     "categorias_rechazadas": [],
+     "ministerios_pedidos": [
+      "min_agricultura"
+     ],
+     "region_fuerte": "araucania",
+     "lider": null
+    }
+   ],
+   "figuras": [
+    {
+     "nombre": "Arturo Alessandri Palma",
+     "rol": "Candidato presidencial"
+    },
+    {
+     "nombre": "Marmaduke Grove Vallejo",
+     "rol": "Candidato presidencial socialista"
+    }
+   ],
+   "eventos": [
+    {
+     "id": "ev_1932_reconocimiento",
+     "fecha": "1932-10-21",
+     "titulo": "Reconocimiento internacional",
+     "descripcion": "Estados Unidos y Gran Bretaña piden garantías de elecciones e intereses extranjeros.",
+     "categoria": "estado",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Dar garantías",
+       "efectos": [
+        {
+         "ind": "capital",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Negarse",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Ambos reconocieron al gobierno el 21 de octubre.",
+     "fuente": "wiki_en_oyanedel",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_elecciones_generales",
+     "fecha": "1932-10-30",
+     "titulo": "Elecciones generales de 1932",
+     "descripcion": "Se eligen Presidente y Congreso el mismo día.",
+     "categoria": "politica",
+     "tipo": "eleccion",
+     "opciones": [
+      {
+       "texto": "Elecciones con garantías",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "cohesion",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "texto": "Excluir candidatos golpistas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Alessandri ganó con 55% frente a Grove (17,6%).",
+     "fuente": "wiki_en_elec_1932",
+     "cifras_ilustrativas": true
+    },
+    {
+     "id": "ev_1932_ollas_comunes",
+     "fecha": "1932-10",
+     "titulo": "Peak de cesantía",
+     "descripcion": "La cesantía llega a su máximo.",
+     "categoria": "social",
+     "tipo": "crisis",
+     "opciones": [
+      {
+       "texto": "Ampliar albergues",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Esperar al nuevo gobierno",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se registraron 128.153 cesantes en octubre.",
+     "fuente": "mc_gran_depresion",
+     "cifras_ilustrativas": true
+    }
+   ],
+   "rival_historico": {
+    "presidente_real": {
+     "nombre": "Abraham Oyanedel Urrutia",
+     "real": true,
+     "estilo": "Juez que administra la vuelta a la normalidad sin agenda propia."
+    },
+    "contrincante": {
+     "nombre": "Marmaduke Grove Vallejo",
+     "nota": "Candidato socialista de 1932, segundo lugar."
+    }
+   },
+   "economia": {
+    "exportaciones_principales": [
+     "salitre",
+     "cobre"
+    ],
+    "inflacion": null,
+    "inflacion_anual": {
+     "1932": 23.64
+    },
+    "inflacion_fuente": "ipc_wagner_diaz",
+    "inflacion_confiabilidad": null,
+    "hechos": [
+     "128.153 cesantes inscritos en octubre de 1932."
+    ]
+   },
+   "fuentes": [
+    "wiki_en_oyanedel",
+    "wiki_en_elec_1932",
+    "bcn_elec_1932",
+    "mc_gran_depresion"
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "bcn_ruido_sables",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "El \"Ruido de sables\" y las Fuerzas Armadas (minisitio Constitución de 1925)",
+   "url": "https://www.bcn.cl/constitucion1925/ruido.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_periodo_1925_1973",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Periodo 1925-1973 (hitos)",
+   "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_alessandri_palma",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Arturo Alessandri Palma",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Arturo_Alessandri_Palma",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_figueroa",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Emiliano Figueroa Larraín",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Emiliano_Figueroa_Larraín",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_ibanez",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Carlos Ibáñez del Campo",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Carlos_Ib%C3%A1%C3%B1ez_del_Campo",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_montero",
+   "institucion": "BCN, reseñas biográficas",
+   "titulo": "Juan Esteban Montero Rodríguez",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Juan_Esteban_Montero_Rodríguez",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_bio_trucco",
+   "institucion": "BCN, reseñas parlamentarias",
+   "titulo": "Manuel Trucco Franzani",
+   "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Manuel_Trucco_Franzani",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1925",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 22-11-1925",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62951&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1932",
+   "institucion": "BCN, procesos eleccionarios",
+   "titulo": "Elecciones parlamentarias de 30-10-1932",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62982&periodo=1925-1973",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_gran_depresion",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "El impacto de la Gran Depresión en Chile (1929-1932)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-601.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_republica_socialista",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "República Socialista",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3538.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_dictadura_ibanez",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Dictadura de Ibáñez (1927-1931)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-94572.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcentral_100_anios",
+   "institucion": "Banco Central de Chile",
+   "titulo": "100 años de política económica y comercio exterior de Chile",
+   "url": "https://www.bcentral.cl/-/blog/100-anios-de-politica-economica-y-comercio-exterior-de-chile",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "archontology_1891_1932",
+   "institucion": "Archontology.org",
+   "titulo": "Chile: jefes de Estado 1891-1932",
+   "url": "https://archontology.org/nations/chile/00_1891_1932_s.php",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "encyclopedia_cosach",
+   "institucion": "Encyclopedia of Latin American History and Culture (encyclopedia.com)",
+   "titulo": "Chilean Nitrate Company (COSACH)",
+   "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/chilean-nitrate-company-cosach",
+   "consultado": "2026-12-22",
+   "tipo": "academica"
+  },
+  {
+   "id": "wiki_en_elec_1925",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1925 Chilean parliamentary election",
+   "url": "https://en.wikipedia.org/wiki/1925_Chilean_parliamentary_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_elec_1932",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "1932 Chilean general election",
+   "url": "https://en.wikipedia.org/wiki/1932_Chilean_general_election",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_lista_presidentes",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "List of presidents of Chile",
+   "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Chile",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_altamirano",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Luis Altamirano",
+   "url": "https://en.wikipedia.org/wiki/Luis_Altamirano",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_bello",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Emilio Bello Codesido",
+   "url": "https://en.wikipedia.org/wiki/Emilio_Bello_Codesido",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_barros",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Luis Barros Borgoño",
+   "url": "https://en.wikipedia.org/wiki/Luis_Barros_Borgo%C3%B1o",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_davila",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Carlos Dávila",
+   "url": "https://en.wikipedia.org/wiki/Carlos_D%C3%A1vila",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_puga",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Arturo Puga",
+   "url": "https://en.wikipedia.org/wiki/Arturo_Puga",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_blanche",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Bartolomé Blanche",
+   "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_Blanche",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_oyanedel",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Abraham Oyanedel",
+   "url": "https://en.wikipedia.org/wiki/Abraham_Oyanedel",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_grove",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "Marmaduke Grove",
+   "url": "https://en.wikipedia.org/wiki/Marmaduke_Grove",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "wiki_en_salas",
+   "institucion": "Wikipedia (inglés)",
+   "titulo": "José Santos Salas",
+   "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Santos_Salas",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  },
+  {
+   "id": "memoria_chilena_movimientos_sociales",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Primeros movimientos sociales chilenos (1890-1920)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-603.html",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "bcn_elec_1924",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "Elecciones parlamentarias 1924",
+   "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62907&periodo=1891-1925",
+   "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "dh_mostrador_coruna",
+   "institucion": "El Mostrador (columna de opinión con las cifras de varios historiadores)",
+   "titulo": "La horrenda matanza de La Coruña (7-jun-2020)",
+   "url": "https://www.elmostrador.cl/destacado/2020/06/07/la-horrenda-matanza-de-la-coruna/",
+   "consultado": "2026-12-22",
+   "tipo": "secundaria"
+  }
+ ]
+}

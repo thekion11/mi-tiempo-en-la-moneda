@@ -91,9 +91,11 @@ static func vale_para(d: Dictionary, huella_datos: String, sha_guardado: String)
 
 static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTurno:
 	## Mismo motor que daría reproducir el historial, sin simularlo.
-	var motor := Partida.armar(datos, semilla)
-	var estado := motor.estado
 	var props: Dictionary = d["estado"]
+	var partido_inst: Variant = props.get("partido")
+	var esc: Variant = EscenarioEventos.para_partido((partido_inst as Dictionary).get("escenario"), partido_inst, datos["leyes"]) if partido_inst is Dictionary else null
+	var motor := Partida.armar(datos, semilla, false, esc)  # escenario (§FD) del guardado, con los días de la partida corta como en Partida.crear
+	var estado := motor.estado
 	for nombre in props.keys():
 		var actual: Variant = estado.get(nombre)
 		if actual is Array and (actual as Array).is_typed():

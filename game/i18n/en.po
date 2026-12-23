@@ -322,8 +322,8 @@ msgid "No hay eventos programados."
 msgstr "No events scheduled."
 
 #: game/componentes/barras.gd:315
-msgid "• PRÓXIMO · %s · DÍA %d"
-msgstr "• NEXT · %s · DAY %d"
+msgid "• PRÓXIMO · %s · %s"
+msgstr "• NEXT · %s · %s"
 
 #: game/componentes/barras.gd:326
 msgid "%d votos firmes · mínimo %d"
@@ -7162,12 +7162,8 @@ msgid "Donde más te cuesta: "
 msgstr "Where it's hardest for you: "
 
 #: game/componentes/texto_avance.gd:8
-msgid "Avanzar"
-msgstr "Advance"
-
-#: game/componentes/texto_avance.gd:8
-msgid "Avanzar · %d sin usar"
-msgstr "Advance · %d unused"
+msgid "Terminar · %d sin usar"
+msgstr "End · %d unused"
 
 #: game/componentes/titular_diario.gd:100
 msgid "El Congreso despacha la %s y el Ejecutivo la promulga."
@@ -11253,6 +11249,1206 @@ msgstr "VIP · EXCLUSIVE USE\nOFFICIALS"
 msgid "¿Y LA MANTENCIÓN?"
 msgstr "AND THE MAINTENANCE?"
 
+msgid "%d partidos"
+msgstr "%d parties"
+
+msgid "%d senadores · %d diputados"
+msgstr "%d senators · %d deputies"
+
+msgid "Alias"
+msgstr "Nickname"
+
+msgid "Archivo listo: %s"
+msgstr "File ready: %s"
+
+msgid "Autor (opcional)"
+msgstr "Author (optional)"
+
+msgid "Aún no importas escenarios. Pega el texto que te compartió otro jugador con «Importar»."
+msgstr "You haven't imported any scenarios yet. Paste the text another player shared with you using \"Import\"."
+
+msgid "Aún no tienes escenarios propios. Copia uno del juego o crea uno nuevo."
+msgstr "You don't have scenarios of your own yet. Copy one from the game or create a new one."
+
+msgid "Bloque"
+msgstr "Bloc"
+
+msgid "Borrar"
+msgstr "Delete"
+
+msgid "Color %s"
+msgstr "Color %s"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Copiar texto"
+msgstr "Copy text"
+
+msgid "De qué trata el escenario"
+msgstr "What the scenario is about"
+
+msgid "Del juego"
+msgstr "Built-in"
+
+msgid "Descargar archivo"
+msgstr "Download file"
+
+msgid "Descripción (opcional)"
+msgstr "Description (optional)"
+
+msgid "Diputados"
+msgstr "Deputies"
+
+msgid "Economía: izquierda ↔ derecha"
+msgstr "Economy: left ↔ right"
+
+msgid "Editar escenario"
+msgstr "Edit scenario"
+
+msgid "Editar una copia"
+msgstr "Edit a copy"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Escenario borrado."
+msgstr "Scenario deleted."
+
+msgid "Escenario de la comunidad: Mis Años en La Moneda no lo respalda. Puede contener nombres reales."
+msgstr "Community scenario: Mis Años en La Moneda does not endorse it. It may contain real names."
+
+msgid "Escenarios"
+msgstr "Scenarios"
+
+# Editor de escenarios: errores de sim/ (ErroresEscenario), avisos de escaños y devolver partidos
+msgid "El escenario no es un objeto JSON."
+msgstr "The scenario is not a JSON object."
+
+msgid "El escenario pesa más de %d bytes."
+msgstr "The scenario is larger than %d bytes."
+
+msgid "No es un escenario de Mis Años en La Moneda (campo «formato»)."
+msgstr "It is not a Mis Años en La Moneda scenario (field «formato»)."
+
+msgid "Versión de escenario desconocida (se espera la %d)."
+msgstr "Unknown scenario version (version %d expected)."
+
+msgid "Campo desconocido: «%s»."
+msgstr "Unknown field: «%s»."
+
+msgid "El id debe ir en minúsculas, sin espacios ni tildes (3 a 31 caracteres)."
+msgstr "The id must be lowercase, without spaces or accents (3 to 31 characters)."
+
+msgid "El %s %s."
+msgstr "The %s %s."
+
+msgid "«ficcion» debe ser verdadero o falso."
+msgstr "«ficcion» must be true or false."
+
+msgid "%s: debe ser un objeto."
+msgstr "%s: must be an object."
+
+msgid "%s: campo desconocido «%s»."
+msgstr "%s: unknown field «%s»."
+
+msgid "%s: «%s» %s."
+msgstr "%s: «%s» %s."
+
+msgid "%s: la sigla va en mayúsculas, de 2 a %d letras o números."
+msgstr "%s: the acronym must be uppercase, 2 to %d letters or digits."
+
+msgid "%s: el color va como #RRGGBB."
+msgstr "%s: the color must be written as #RRGGBB."
+
+msgid "%s: región desconocida."
+msgstr "%s: unknown region."
+
+msgid "%s: la ideología lleva «eco» e «inst»."
+msgstr "%s: the ideology needs «eco» and «inst»."
+
+msgid "%s: la ideología va entre -1 y 1 en «eco» e «inst»."
+msgstr "%s: the ideology goes from -1 to 1 in «eco» and «inst»."
+
+msgid "%s: «%s» va de 0 a %d."
+msgstr "%s: «%s» goes from 0 to %d."
+
+msgid "«partidos» debe ser un objeto."
+msgstr "«partidos» must be an object."
+
+msgid "«partidos»: sección desconocida «%s»."
+msgstr "«partidos»: unknown section «%s»."
+
+msgid "«partidos.quitar» debe ser una lista de ids."
+msgstr "«partidos.quitar» must be a list of ids."
+
+msgid "No se puede quitar «%s»: no existe o está repetido."
+msgstr "«%s» cannot be removed: it does not exist or is repeated."
+
+msgid "«partidos.cambiar» debe ser un objeto."
+msgstr "«partidos.cambiar» must be an object."
+
+msgid "No se puede cambiar «%s»: no existe o se quitó."
+msgstr "«%s» cannot be changed: it does not exist or was removed."
+
+msgid "«partidos.agregar» debe ser una lista."
+msgstr "«partidos.agregar» must be a list."
+
+msgid "Cada partido agregado debe ser un objeto."
+msgstr "Each added party must be an object."
+
+msgid "Partido agregado con id no válido o repetido: «%s»."
+msgstr "Added party with an invalid or repeated id: «%s»."
+
+msgid "El partido «%s» debe basarse en un partido existente («basado_en»)."
+msgstr "Party «%s» must be based on an existing party («basado_en»)."
+
+msgid "El partido «%s» necesita nombre y sigla."
+msgstr "Party «%s» needs a name and an acronym."
+
+msgid "El escenario debe tener entre %d y %d partidos (tiene %d)."
+msgstr "The scenario must have between %d and %d parties (it has %d)."
+
+msgid "La sigla «%s» está repetida."
+msgstr "The acronym «%s» is repeated."
+
+msgid "El nombre «%s» está repetido."
+msgstr "The name «%s» is repeated."
+
+msgid "Los partidos suman %d senadores y el Senado tiene %d."
+msgstr "The parties add up to %d senators and the Senate has %d."
+
+msgid "Los partidos suman %d diputados y la Cámara tiene %d."
+msgstr "The parties add up to %d deputies and the Chamber has %d."
+
+msgid "«ministros» debe ser un objeto."
+msgstr "«ministros» must be an object."
+
+msgid "Ministro desconocido: «%s»."
+msgstr "Unknown minister: «%s»."
+
+msgid "Ministro «%s»: campo desconocido «%s»."
+msgstr "Minister «%s»: unknown field «%s»."
+
+msgid "Ministro «%s»: el alias %s."
+msgstr "Minister «%s»: the alias %s."
+
+msgid "Ministro «%s»: el partido «%s» no está en el escenario."
+msgstr "Minister «%s»: party «%s» is not in the scenario."
+
+msgid "«fuerza_regional» debe ser un objeto con una entrada por región."
+msgstr "«fuerza_regional» must be an object with one entry per region."
+
+msgid "«fuerza_regional»: región desconocida «%s»."
+msgstr "«fuerza_regional»: unknown region «%s»."
+
+msgid "«fuerza_regional» en «%s»: el partido «%s» no está en el escenario."
+msgstr "«fuerza_regional» in «%s»: party «%s» is not in the scenario."
+
+msgid "«fuerza_regional» en «%s»: la fuerza de «%s» va de 0 a 100."
+msgstr "«fuerza_regional» in «%s»: the strength of «%s» goes from 0 to 100."
+
+msgid "«fuerza_regional» en «%s»: algún partido debe tener fuerza."
+msgstr "«fuerza_regional» in «%s»: some party must have strength."
+
+msgid "«inicio» va como «campana» o «gobierno»."
+msgstr "«inicio» must be «campana» or «gobierno»."
+
+msgid "«bancada_propia» solo sirve si el escenario empieza en el gobierno."
+msgstr "«bancada_propia» only works if the scenario starts in government."
+
+msgid "«bancada_propia» lleva «senadores» y «diputados»."
+msgstr "«bancada_propia» needs «senadores» and «diputados»."
+
+msgid "«bancada_propia»: campo desconocido «%s»."
+msgstr "«bancada_propia»: unknown field «%s»."
+
+msgid "«bancada_propia.%s» va de 0 a %d."
+msgstr "«bancada_propia.%s» goes from 0 to %d."
+
+msgid "Tu bancada (%d %s) y los partidos (%d) pasan de %d."
+msgstr "Your caucus (%d %s) and the parties (%d) go over %d."
+
+msgid "«gabinete_sugerido» va como {ministerio: ministro}."
+msgstr "«gabinete_sugerido» must be written as {ministry: minister}."
+
+msgid "Gabinete sugerido: «%s» no es un candidato a «%s»."
+msgstr "Suggested cabinet: «%s» is not a candidate for «%s»."
+
+msgid "«quitar_eventos_reales» debe ser verdadero o falso."
+msgstr "«quitar_eventos_reales» must be true or false."
+
+msgid "«eventos» debe ser una lista."
+msgstr "«eventos» must be a list."
+
+msgid "El escenario trae %d eventos y el máximo es %d."
+msgstr "The scenario has %d events and the maximum is %d."
+
+msgid "%s: el id debe empezar con «%s», en minúsculas, sin repetirse ni chocar con un evento del juego."
+msgstr "%s: the id must start with «%s», in lowercase, without repeating or clashing with a game event."
+
+msgid "%s: el tipo debe ser «programado»."
+msgstr "%s: the type must be «programado»."
+
+msgid "%s: etapa desconocida."
+msgstr "%s: unknown stage."
+
+msgid "%s: «dia_objetivo» va de 1 a %d."
+msgstr "%s: «dia_objetivo» goes from 1 to %d."
+
+msgid "%s: «memoria» debe ser verdadero o falso."
+msgstr "%s: «memoria» must be true or false."
+
+msgid "%s: un aviso de memoria no lleva opciones ni efectos."
+msgstr "%s: a memory notice has no options or effects."
+
+msgid "%s: lleva «efectos_base» u «opciones», no los dos (con opciones, los efectos base no se aplican)."
+msgstr "%s: it takes «efectos_base» or «opciones», not both (with options, the base effects are not applied)."
+
+msgid "%s: la hora va como HH:MM."
+msgstr "%s: the time must be written as HH:MM."
+
+msgid "%s: un evento de escenario no lleva votación."
+msgstr "%s: a scenario event has no vote."
+
+msgid "%s: «meta» solo lleva «fecha_real» (AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA)."
+msgstr "%s: «meta» only takes «fecha_real» (YYYY-MM-DD, YYYY-MM, YYYY or YYYY/YYYY)."
+
+msgid "%s: familia desconocida."
+msgstr "%s: unknown family."
+
+msgid "%s: «opciones» debe ser una lista con al menos una opción."
+msgstr "%s: «opciones» must be a list with at least one option."
+
+msgid "%s: más de %d opciones."
+msgstr "%s: more than %d options."
+
+msgid "%s: cada opción lleva solo «texto» y «efectos»."
+msgstr "%s: each option takes only «texto» and «efectos»."
+
+msgid "%s: el texto de una opción %s."
+msgstr "%s: the text of an option %s."
+
+msgid "%s: los efectos van en una lista."
+msgstr "%s: the effects go in a list."
+
+msgid "%s: más de %d efectos en una lista."
+msgstr "%s: more than %d effects in a list."
+
+msgid "%s: cada efecto va como {ind, delta} con un indicador del juego y un delta de -%s a %s."
+msgstr "%s: each effect is written as {ind, delta} with a game indicator and a delta from -%s to %s."
+
+msgid "debe ser texto"
+msgstr "must be text"
+
+msgid "no puede quedar vacío"
+msgstr "cannot be empty"
+
+msgid "tiene más de %d caracteres"
+msgstr "has more than %d characters"
+
+msgid "no puede llevar «%s»"
+msgstr "cannot contain «%s»"
+
+msgid "tiene un carácter no permitido"
+msgstr "has a character that is not allowed"
+
+msgid "título"
+msgstr "title"
+
+msgid "autor"
+msgstr "author"
+
+msgid "descripción"
+msgstr "description"
+
+msgid "senadores"
+msgstr "senators"
+
+msgid "diputados"
+msgstr "deputies"
+
+msgid "Partido «%s»"
+msgstr "Party «%s»"
+
+msgid "Evento %d"
+msgstr "Event %d"
+
+msgid "Evento «%s»"
+msgstr "Event «%s»"
+
+msgid "… y %d más."
+msgstr "… and %d more."
+
+msgid "%s: los partidos (%d) y tu bancada (%d) ocupan %d escaños y hay %d. Sobran %d: quita escaños a un partido o a tu bancada."
+msgstr "%s: the parties (%d) and your caucus (%d) take %d seats and there are %d. %d too many: remove seats from a party or from your caucus."
+
+msgid "%s: los partidos ocupan %d escaños y hay %d. Sobran %d: quita escaños a algún partido."
+msgstr "%s: the parties take %d seats and there are %d. %d too many: remove seats from some party."
+
+msgid "Escaños"
+msgstr "Seats"
+
+msgid "%s: %d de %d escaños"
+msgstr "%s: %d of %d seats"
+
+msgid "(tu bancada: %d)"
+msgstr "(your caucus: %d)"
+
+msgid "quedan %d libres"
+msgstr "%d free"
+
+msgid "Ya hay %d partidos, el máximo: quita uno para devolver otro."
+msgstr "There are already %d parties, the maximum: remove one to bring another back."
+
+msgid "El escenario ya tiene %d partidos, el máximo: quita uno antes de devolver otro."
+msgstr "The scenario already has %d parties, the maximum: remove one before bringing another back."
+
+msgid "%d de más"
+msgstr "%d too many"
+
+msgid "queda 1 libre"
+msgstr "1 free"
+
+msgid "«quitar_eventos» debe ser una lista de ids de eventos del juego."
+msgstr "«quitar_eventos» must be a list of game event ids."
+
+msgid "«quitar_eventos» trae %d eventos y el juego tiene %d."
+msgstr "«quitar_eventos» has %d events and the game has %d."
+
+msgid "«mover_eventos» debe ser un objeto {id de un evento del juego: día}."
+msgstr "«mover_eventos» must be an object {game event id: day}."
+
+msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
+msgstr "«mover_eventos» has %d events and the game has %d."
+
+msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+
+msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
+msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
+
+msgid "No se puede quitar el evento «%s»: no es un evento del juego o está repetido."
+msgstr "Cannot remove event «%s»: it is not a game event or it is repeated."
+
+msgid "«quitar_cartas» debe ser una lista de ids de cartas del juego."
+msgstr "«quitar_cartas» must be a list of game card ids."
+
+msgid "«quitar_cartas» trae %d cartas y el juego tiene %d."
+msgstr "«quitar_cartas» has %d cards and the game has %d."
+
+msgid "No se puede quitar la carta «%s»: no es una carta del juego o está repetida."
+msgstr "Cannot remove card «%s»: it is not a game card or it is repeated."
+
+msgid "«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d."
+msgstr "«quitar_cartas» leaves %d always-available cards for year %d of the term and the hand needs %d."
+
+msgid "«quitar_cartas» deja %d cartas para la oposición y la mano necesita %d."
+msgstr "«quitar_cartas» leaves %d cards for the opposition and the hand needs %d."
+
+msgid "«conservar_cartas» debe ser una lista de ids de cartas del juego."
+msgstr "«conservar_cartas» must be a list of game card ids."
+
+msgid "«conservar_cartas» trae %d cartas y el juego tiene %d."
+msgstr "«conservar_cartas» has %d cards and the game has %d."
+
+msgid "No se puede conservar la carta «%s»: no es una carta del juego o está repetida."
+msgstr "Cannot keep card «%s»: it is not a game card or it is repeated."
+
+msgid "«conservar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d."
+msgstr "«conservar_cartas» leaves %d always-available cards for year %d of the term and the hand needs %d."
+
+msgid "«conservar_cartas» deja %d cartas para la oposición y la mano necesita %d."
+msgstr "«conservar_cartas» leaves %d cards for the opposition and the hand needs %d."
+
+msgid "«quitar_cartas» y «conservar_cartas» no pueden ir juntos: usa uno solo."
+msgstr "«quitar_cartas» and «conservar_cartas» cannot go together: use only one."
+
+msgid "«economia.informe» debe ser verdadero o falso."
+msgstr "«economia.informe» must be true or false."
+
+msgid "«economia.contexto» %s."
+msgstr "The field «economia.contexto» %s."
+
+msgid "«economia.indicadores»: indicador desconocido «%s»."
+msgstr "«economia.indicadores»: unknown indicator «%s»."
+
+msgid "«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s."
+msgstr "«economia.indicadores.%s» takes «inicial» or «media», numbers from %s to %s."
+
+msgid "- Indicadores económicos de la época: %d"
+msgstr "- Economic indicators of the era: %d"
+
+msgid "- Sin informe económico trimestral"
+msgstr "- No quarterly economic report"
+
+msgid "La economía de la época: %s"
+msgstr "The economy of the era: %s"
+
+msgid "«calendario» debe ser un objeto."
+msgstr "«calendario» must be an object."
+
+msgid "«calendario»: campo desconocido «%s»."
+msgstr "«calendario»: unknown field «%s»."
+
+msgid "«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s."
+msgstr "«calendario.inicio_mandato» goes as YYYY-MM-DD: a real date, from year %d and not after %s."
+
+msgid "«sin_congreso» debe ser verdadero o falso."
+msgstr "«sin_congreso» must be true or false."
+
+msgid "«congreso» y «sin_congreso» no van juntos."
+msgstr "«congreso» and «sin_congreso» cannot go together."
+
+msgid "«congreso» lleva «senadores» y «diputados»."
+msgstr "«congreso» takes «senadores» and «diputados»."
+
+msgid "«congreso»: campo desconocido «%s»."
+msgstr "«congreso»: unknown field «%s»."
+
+msgid "«congreso.%s» va de 1 a %d."
+msgstr "«congreso.%s» goes from 1 to %d."
+
+msgid "Sin Congreso en esta época"
+msgstr "No Congress in this era"
+
+msgid "No hay Congreso que funcione: las leyes se dictan por decreto, sin votación ni Tribunal Constitucional, y no hay elección parlamentaria."
+msgstr "There is no working Congress: laws are issued by decree, with no vote and no Constitutional Court, and there is no parliamentary election."
+
+msgid "Decreto · se promulga el día %d"
+msgstr "Decree · enacted on day %d"
+
+msgid "DECRETO"
+msgstr "DECREE"
+
+msgid "Promulgado por decreto: en esta época no hay Congreso."
+msgstr "Enacted by decree: there is no Congress in this era."
+
+msgid "- Sin Congreso en esta época: se gobierna por decreto"
+msgstr "- No Congress in this era: rule by decree"
+
+msgid "- Cámaras de la época: %d senadores y %d diputados"
+msgstr "- Chambers of the era: %d senators and %d deputies"
+
+# fin del bloque del editor de escenarios
+
+msgid "General"
+msgstr "General"
+
+msgid "Guardado en «Míos»."
+msgstr "Saved in \"Mine\"."
+
+msgid "Guardar y jugar"
+msgstr "Save and play"
+
+msgid "Guardar"
+msgstr "Save"
+
+msgid "Hay %d cosas por corregir antes de jugar:"
+msgstr "There are %d things to fix before you can play:"
+
+msgid "Importado: %s"
+msgstr "Imported: %s"
+
+msgid "Importados"
+msgstr "Imported"
+
+msgid "Importar un escenario"
+msgstr "Import a scenario"
+
+msgid "Importar"
+msgstr "Import"
+
+msgid "Instituciones: cambio ↔ orden"
+msgstr "Institutions: change ↔ order"
+
+msgid "Jefe de bancada"
+msgstr "Caucus leader"
+
+msgid "Juega con otros partidos, otro Congreso u otro gabinete. Los del juego usan nombres ficticios."
+msgstr "Play with other parties, another Congress or another cabinet. The built-in ones use fictional names."
+
+msgid "Listo"
+msgstr "Done"
+
+msgid "Los nombres que escribas aparecen tal cual en tu partida. Si compartes el escenario, quien lo importe verá un aviso de que es de la comunidad."
+msgstr "The names you type appear exactly as written in your game. If you share the scenario, whoever imports it will see a notice that it comes from the community."
+
+msgid "Mi escenario"
+msgstr "My scenario"
+
+msgid "Míos"
+msgstr "Mine"
+
+msgid "No se pudo guardar el archivo."
+msgstr "The file could not be saved."
+
+msgid "No se pudo guardar el escenario en este equipo."
+msgstr "The scenario could not be saved on this device."
+
+msgid "Nuevo escenario"
+msgstr "New scenario"
+
+msgid "Partidos"
+msgstr "Parties"
+
+msgid "Pega el texto completo del escenario, desde la primera llave hasta la última."
+msgstr "Paste the whole scenario text, from the first brace to the last."
+
+msgid "Pegar"
+msgstr "Paste"
+
+msgid "Quitar uno"
+msgstr "Remove one"
+
+msgid "Región bastión"
+msgstr "Stronghold region"
+
+msgid "Revisar e importar"
+msgstr "Check and import"
+
+msgid "Revisar"
+msgstr "Review"
+
+msgid "Senado: %d de %d escaños · Cámara: %d de %d"
+msgstr "Senate: %d of %d seats · Chamber: %d of %d"
+
+msgid "Senadores"
+msgstr "Senators"
+
+msgid "Sigla (2 a 5 letras)"
+msgstr "Acronym (2 to 5 letters)"
+
+msgid "Sumar uno"
+msgstr "Add one"
+
+msgid "Texto copiado. Pégalo en un comentario o mensaje para compartir el escenario."
+msgstr "Text copied. Paste it in a comment or message to share the scenario."
+
+msgid "Tienes cambios sin guardar. Toca «Volver» otra vez para salir sin guardarlos, o guárdalos en «Revisar»."
+msgstr "You have unsaved changes. Tap \"Back\" again to leave without saving, or save them in \"Review\"."
+
+msgid "Toca un partido para cambiarlo. Agregar y quitar partidos llega en la próxima versión."
+msgstr "Tap a party to change it. Adding and removing parties comes in the next version."
+
+msgid "Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."
+msgstr "Tap \"Delete\" again to delete this scenario. This cannot be undone."
+
+msgid "Todo en orden: el escenario se puede jugar y compartir."
+msgstr "All good: the scenario can be played and shared."
+
+msgid "Título"
+msgstr "Title"
+
+msgid "de %s"
+msgstr "by %s"
+
+msgid " (copia)"
+msgstr " (copy)"
+
+msgid "El texto no es un escenario: pega el texto completo, desde la primera llave."
+msgstr "The text is not a scenario: paste the whole text, starting from the first brace."
+
+msgid "Chile 2025 tal cual"
+msgstr "Chile 2025 as it is"
+
+msgid "Los 15 partidos del juego con sus escaños de siempre. El punto de partida para armar tu propio escenario."
+msgstr "The game's 15 parties with their usual seats. The starting point for building your own scenario."
+
+msgid "Coalición de siete partidos"
+msgstr "Seven-party coalition"
+
+msgid "Siete partidos en una sola coalición de gobierno: cada uno pide cargos y no todos quieren lo mismo."
+msgstr "Seven parties in a single governing coalition: each one asks for posts and not all of them want the same thing."
+
+msgid "Coalición de los Siete"
+msgstr "Coalition of the Seven"
+
+msgid "Congreso fragmentado"
+msgstr "Fragmented Congress"
+
+msgid "Diecinueve partidos y ninguno grande: cada ley necesita sumar a muchos, con su precio."
+msgstr "Nineteen parties and no big one: every bill needs many of them on board, each with its price."
+
+msgid "Movimiento Brújula"
+msgstr "Compass Movement"
+
+msgid "Independiente (sin pacto)"
+msgstr "Independent (no pact)"
+
+msgid "Acción Cordillera"
+msgstr "Cordillera Action"
+
+msgid "Pacto Costa y Cordillera"
+msgstr "Coast and Cordillera Pact"
+
+msgid "Red de Vecinos"
+msgstr "Neighbors' Network"
+
+msgid "Partido del Mañana"
+msgstr "Party of Tomorrow"
+
+msgid "Dos bloques"
+msgstr "Two blocs"
+
+msgid "Dos grandes bloques y casi nada al medio: cada votación se gana o se pierde por pocos votos."
+msgstr "Two big blocs and almost nothing in between: every vote is won or lost by a handful of votes."
+
+msgid "Presidente sin mayoría"
+msgstr "President without a majority"
+
+msgid "Un centro independiente fuerte decide cada votación: ningún bloque tiene la mitad del Congreso."
+msgstr "A strong independent center decides every vote: no bloc holds half of Congress."
+
+msgid "Regiones primero"
+msgstr "Regions first"
+
+msgid "Tres partidos regionales llegan al Congreso y cobran caro su apoyo en obras para su zona."
+msgstr "Three regional parties reach Congress and charge a high price in public works for their areas."
+
+msgid "Liga del Desierto"
+msgstr "Desert League"
+
+msgid "Unión Austral Patagónica"
+msgstr "Patagonian Southern Union"
+
+msgid "Raíz del Sur"
+msgstr "Southern Root"
+
+msgid "Sin el centro"
+msgstr "Without the center"
+
+msgid "Los partidos de centro desaparecieron: quedan los extremos y gobernar exige acuerdos difíciles."
+msgstr "The center parties are gone: only the extremes remain and governing takes hard deals."
+
+msgid "Borrador: %d cosas por corregir en «Revisar»"
+msgstr "Draft: %d things to fix in \"Review\""
+
+msgid "Escenario: %s · Cambiar"
+msgstr "Scenario: %s · Change"
+
+msgid "Escenarios: otros partidos y otro Congreso"
+msgstr "Scenarios: other parties and another Congress"
+
+msgid "¿Desde dónde quieres jugar?"
+msgstr "Where do you want to start?"
+
+msgid "Sugerencia del autor"
+msgstr "Author's suggestion"
+
+msgid "Jugar desde la campaña"
+msgstr "Play from the campaign"
+
+msgid "Jugar desde el gobierno"
+msgstr "Play from government"
+
+msgid "Empiezas antes de la elección: etapa previa, campaña y votación. Si ganas, gobiernas."
+msgstr "You start before the election: pre-campaign, campaign and vote. If you win, you govern."
+
+msgid "Empiezas en la primera semana de gobierno, como si acabaras de ganar: nombras a tu gabinete y gobiernas."
+msgstr "You start in the first week of government, as if you had just won: you name your cabinet and govern."
+
+msgid "Escenario: %s · desde gobierno · Cambiar"
+msgstr "Scenario: %s · from government · Change"
+
+msgid "Escenario: %s · desde campaña · Cambiar"
+msgstr "Scenario: %s · from campaign · Change"
+
+msgid "Copiar ficha"
+msgstr "Copy card"
+
+msgid "Ficha copiada. Mándala junto al texto del escenario para presentarlo."
+msgstr "Card copied. Send it along with the scenario text to introduce it."
+
+msgid " KB"
+msgstr " KB"
+
+msgid "%s (%s, basado en %s)"
+msgstr "%s (%s, based on %s)"
+
+msgid "- Cambiados (%d): %s"
+msgstr "- Changed (%d): %s"
+
+msgid "- Congreso: elegido por región con D'Hondt (fuerza de los partidos en %d regiones)"
+msgstr "- Congress: elected by region with D'Hondt (party strength in %d regions)"
+
+msgid "- Congreso: escaños fijos, %d senadores y %d diputados entre los partidos"
+msgstr "- Congress: fixed seats, %d senators and %d deputies among the parties"
+
+msgid "- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)"
+msgstr "- Starts: in government, week 1 (the campaign can be chosen)"
+
+msgid "- Empieza: en la campaña (se puede elegir el gobierno)"
+msgstr "- Starts: in the campaign (government can be chosen)"
+
+msgid "- Eventos propios: %d"
+msgstr "- Own events: %d"
+
+msgid "- Gabinete sugerido: %d ministerios"
+msgstr "- Suggested cabinet: %d ministries"
+
+msgid "- Gabinete sugerido: ninguno (relleno automático)"
+msgstr "- Suggested cabinet: none (automatic fill)"
+
+msgid "- Ministros con cambios: %d"
+msgstr "- Ministers changed: %d"
+
+msgid "- Nuevos (%d): %s"
+msgstr "- New (%d): %s"
+
+msgid "- Partidos: %d"
+msgstr "- Parties: %d"
+
+msgid "- Quitados (%d): %s"
+msgstr "- Removed (%d): %s"
+
+msgid "- Quitados: los %d partidos del juego"
+msgstr "- Removed: the game's %d parties"
+
+msgid "- Sin los eventos reales de 2025-2026"
+msgstr "- Without the real 2025-2026 events"
+
+msgid "- Tamaño: %s"
+msgstr "- Size: %s"
+
+msgid "- Tipo: %s"
+msgstr "- Type: %s"
+
+msgid "- Tu bancada: %d senadores y %d diputados"
+msgstr "- Your caucus: %d senators and %d deputies"
+
+msgid "- Tu bancada: sale de la elección parlamentaria"
+msgstr "- Your caucus: comes from the parliamentary election"
+
+msgid "Autor: %s"
+msgstr "Author: %s"
+
+msgid "Cómo jugarlo: Nueva partida → Escenarios → Importar. Pega el texto del escenario (o el contenido del archivo .json) y juégalo desde «Importados»."
+msgstr "How to play it: New game → Scenarios → Import. Paste the scenario text (or the contents of the .json file) and play it from \"Imported\"."
+
+msgid "ficción"
+msgstr "fiction"
+
+msgid "hechos reales"
+msgstr "real events"
+
+msgid "ideología"
+msgstr "ideology"
+
+msgid "jefe de bancada"
+msgstr "caucus leader"
+
+msgid "región fuerte"
+msgstr "stronghold region"
+
+msgid "sin firma"
+msgstr "unsigned"
+
+msgid "sin indicar"
+msgstr "not stated"
+
+msgid "época histórica de Chile"
+msgstr "historical era of Chile"
+
+msgid "%d partidos · Senado: %d de %d · Cámara: %d de %d"
+msgstr "%d parties · Senate: %d of %d · Chamber: %d of %d"
+
+msgid "Agregar"
+msgstr "Add"
+
+msgid "Agregar un partido: elige en cuál se basa (pide lo mismo y vota igual; tú cambias nombre, sigla e ideología)."
+msgstr "Add a party: choose which one it is based on (it asks for the same and votes the same way; you change its name, acronym and ideology)."
+
+msgid "Devolver %s"
+msgstr "Bring back %s"
+
+msgid "El escenario necesita al menos %d partidos."
+msgstr "The scenario needs at least %d parties."
+
+msgid "Escaños: %d senadores y %d diputados, según la fuerza por región (pestaña Congreso)."
+msgstr "Seats: %d senators and %d deputies, from the regional strength (Congress tab)."
+
+msgid "Partido nuevo %d"
+msgstr "New party %d"
+
+msgid "Partidos del juego que quitaste"
+msgstr "Game parties you removed"
+
+msgid "Quitar este partido del escenario"
+msgstr "Remove this party from the scenario"
+
+msgid "Toca un partido para cambiarlo o quitarlo."
+msgstr "Tap a party to change or remove it."
+
+msgid " · con fuerza propia"
+msgstr " · with its own strength"
+
+msgid "%s: %d de %d escaños son de los partidos del escenario"
+msgstr "%s: %d of %d seats belong to the scenario's parties"
+
+msgid "Cámara"
+msgstr "Chamber"
+
+msgid "Das a cada partido su fuerza en cada región y el juego reparte los escaños como en una elección (D'Hondt). Los aliados pesan en total lo mismo que en una partida normal."
+msgstr "You give each party its strength in each region and the game shares out the seats as in an election (D'Hondt). Allies weigh the same in total as in a normal game."
+
+msgid "Escaños fijos"
+msgstr "Fixed seats"
+
+msgid "Fuerza de cada partido en esta región (0 a 100)."
+msgstr "Strength of each party in this region (0 to 100)."
+
+msgid "Fuerza por región"
+msgstr "Strength by region"
+
+msgid "Región"
+msgstr "Region"
+
+msgid "Sigla senadores/diputados."
+msgstr "Acronym senators/deputies."
+
+msgid "Tú repartes los escaños de cada partido en la pestaña Partidos."
+msgstr "You set each party's seats in the Parties tab."
+
+msgid "Una región sin fuerza propia usa los escaños que cada partido trae."
+msgstr "A region without its own strength uses the seats each party already has."
+
+msgid "Usar los escaños de cada partido en esta región"
+msgstr "Use each party's seats in this region"
+
+msgid "de los partidos"
+msgstr "of the parties"
+
+msgid "Jefe de bancada: %s"
+msgstr "Caucus leader: %s"
+
+# Editor de escenarios, Fase 4 (§FD): inicio en el gobierno y logros de escenario
+msgid "Cómo empieza la partida"
+msgstr "How the game starts"
+
+msgid "Empieza en campaña"
+msgstr "Start in the campaign"
+
+msgid "Empieza en el gobierno"
+msgstr "Start in government"
+
+msgid "La partida empieza antes de la elección, con la etapa previa y la campaña."
+msgstr "The game starts before the election, with the pre-campaign stage and the campaign."
+
+msgid "La partida empieza en la primera semana de gobierno, como si acabaras de ganar la elección: nombras a tu gabinete y gobiernas."
+msgstr "The game starts in the first week of government, as if you had just won the election: you appoint your cabinet and govern."
+
+msgid "Tu bancada en el Congreso"
+msgstr "Your caucus in Congress"
+
+msgid "Sin fijarla, tu bancada sale de la elección parlamentaria, con tu aprobación en cada región. Usa + para fijarla."
+msgstr "If you leave it unset, your caucus comes from the congressional election, using your approval in each region. Use + to set it."
+
+msgid "Caben hasta %d senadores y %d diputados: el resto es de los partidos."
+msgstr "Room for up to %d senators and %d deputies: the rest belong to the parties."
+
+msgid "Que la elija la elección"
+msgstr "Let the election decide"
+
+msgid "Nuevo logro de escenario: "
+msgstr "New scenario achievement: "
+
+msgid "Nuevos logros de escenario: "
+msgstr "New scenario achievements: "
+
+msgid "Logros de escenario: %d de %d"
+msgstr "Scenario achievements: %d of %d"
+
+msgid "Presidencia en otro Chile"
+msgstr "President of another Chile"
+
+msgid "Gana la elección presidencial en un escenario."
+msgstr "Win the presidential election in a scenario."
+
+msgid "Cuatro años en otro Chile"
+msgstr "Four years in another Chile"
+
+msgid "Termina un mandato completo en un escenario."
+msgstr "Finish a full term in a scenario."
+
+msgid "Directo a La Moneda"
+msgstr "Straight to La Moneda"
+
+msgid "Empieza un escenario en el gobierno y termina el mandato."
+msgstr "Start a scenario in government and finish the term."
+
+msgid "Respaldo en otro Chile"
+msgstr "Backing in another Chile"
+
+msgid "Termina un mandato de un escenario con al menos 50 puntos de aprobación."
+msgstr "Finish a scenario term with at least 50 points of approval."
+
+msgid "Viaje en el tiempo"
+msgstr "Time travel"
+
+msgid "Juega un escenario de una época histórica de Chile."
+msgstr "Play a scenario set in a historical era of Chile."
+
+msgid "%d gobiernos"
+msgstr "%d governments"
+
+msgid "%s a %s · %d bandos · %d hechos de la época"
+msgstr "%s to %s · %d factions · %d events of the era"
+
+msgid "Vives ese gobierno desde La Moneda: sus partidos, su Congreso, su calendario, su inflación y sus hechos como eventos, con lo que pasó en la realidad, sin los eventos ni las cartas de hoy que no calzan con la época. En las épocas antiguas el mazo es corto."
+msgstr "You live that government from La Moneda: its parties, its Congress, its calendar, its inflation and its events, with what really happened, without today's events and cards that do not fit the era. In the oldest eras the deck is short."
+
+msgid "- Eventos del juego que quita: %d"
+msgstr "- Game events it removes: %d"
+
+msgid "- Cartas del juego que quita: %d"
+msgstr "- Game cards it removes: %d"
+
+msgid "- Cartas del juego que conserva: %d"
+msgstr "- Game cards it keeps: %d"
+
+msgid "- Eventos del juego en fechas de la época: %d"
+msgstr "- Game events on the era's dates: %d"
+
+msgid "- Calendario de la época: el mandato empieza el %s"
+msgstr "- Calendar of the era: the term starts on %s"
+
+msgid "Lo que pasó: %s"
+msgstr "What really happened: %s"
+
+msgid "Todas las épocas"
+msgstr "All eras"
+
+msgid "Épocas"
+msgstr "Eras"
+
+msgid "Juega con otros partidos, otro Congreso u otro gabinete, o vive un gobierno de otra época."
+msgstr "Play with other parties, another Congress or another cabinet, or live a government from another era."
+
+msgid "Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta."
+msgstr "This government could not be built as a scenario. Try «Edit a copy» to see what is missing."
+
+# modos de época (EscenarioModos, EpocaModos, HojaInicio, SeccionHistoria)
+
+msgid "«%s» debe ser un objeto."
+msgstr "«%s» must be an object."
+
+msgid "«%s»: campo desconocido «%s»."
+msgstr "«%s»: unknown field «%s»."
+
+msgid "«%s.partido» debe ser un partido del escenario."
+msgstr "«%s.partido» must be a party of the scenario."
+
+msgid "«%s.nombre» %s."
+msgstr "The field «%s.nombre» %s."
+
+msgid "«rival.estilo» %s."
+msgstr "The field «rival.estilo» %s."
+
+msgid "«historia_siguiente» %s."
+msgstr "The field «historia_siguiente» %s."
+
+msgid "Modos de la época"
+msgstr "Era modes"
+
+msgid "Jugar como %s"
+msgstr "Play as %s"
+
+msgid "Jugar como el gobernante de la época"
+msgstr "Play as the ruler of the era"
+
+msgid "Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia."
+msgstr "You start in the first week of their government, in their party (%s). Their decisions are now yours: you can change history."
+
+msgid "Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años."
+msgstr "You start in the first week of that government, in its party (%s), under your own name: the game only names people who died at least 5 years ago."
+
+msgid "Enfrentar al presidente real"
+msgstr "Face the real president"
+
+msgid "Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia."
+msgstr "You start in the campaign and your rival is %s (%s). If you win the election, you change history."
+
+msgid "Juego libre"
+msgstr "Free play"
+
+msgid "Juegas como %s"
+msgstr "You play as %s"
+
+msgid "Juegas como el gobernante de la época"
+msgstr "You play as the ruler of the era"
+
+msgid "Gobernaste como %s."
+msgstr "You governed as %s."
+
+msgid "Le ganaste la elección a %s."
+msgstr "You beat %s in the election."
+
+msgid "Perdiste la elección frente a %s, como en la historia real."
+msgstr "You lost the election to %s, as in real history."
+
+msgid "Terminaste el mandato con %s %% de aprobación."
+msgstr "You finished the term with %s %% approval."
+
+msgid "Tu gobierno cayó en la semana %d."
+msgstr "Your government fell in week %d."
+
+msgid "No llegaste a La Moneda: tu voto fue %s %%."
+msgstr "You did not reach La Moneda: your vote was %s %%."
+
+msgid "Cambiar la historia"
+msgstr "Changing history"
+
+msgid "Tu partida"
+msgstr "Your game"
+
+msgid "La historia real"
+msgstr "Real history"
+
+msgid "- Juegas como: %s, en %s"
+msgstr "- You play as: %s, in %s"
+
+msgid "el gobernante de la época"
+msgstr "the ruler of the era"
+
+msgid "- Rival: %s (%s)"
+msgstr "- Rival: %s (%s)"
+
+msgid "- Rival: %s"
+msgstr "- Rival: %s"
+
+msgid "- Historia real después: %s"
+msgstr "- Real history afterwards: %s"
+
+msgid "Cambiaste la historia"
+msgstr "You changed history"
+
+msgid "Gana la elección contra el presidente real de la época, o llega a La Moneda con una figura que en la historia real no fue presidente en ese gobierno."
+msgstr "Win the election against the real president of the era, or reach La Moneda with a figure who was not president in that government in real history."
+
+msgid "Mejor que el original"
+msgstr "Better than the original"
+
+msgid "Termina un mandato jugando como el gobernante de la época con la aprobación que pide ganar en primera vuelta."
+msgstr "Finish a term playing as the ruler of the era with the approval needed to win in the first round."
+
+msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
+msgstr "Historical figure: what you do is fiction. Illustrative figures."
+
+msgid "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
+msgstr "Scenario character: what you do is fiction. Illustrative figures."
+
+msgid "Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
+msgstr "You play as the ruler of the era: their name is already set. You choose the rest of your character."
+
+msgid "la candidatura que ganó la elección real"
+msgstr "the candidacy that won the real election"
+
+msgid "En la historia real, después vino %s: %s."
+msgstr "In real history, next came %s: %s."
+
+msgid "En la historia real, después vino %s: %s. Con ese gobierno empezó otra época: %s."
+msgstr "In real history, next came %s: %s. That government began another era: %s."
+
+msgid "En esta colección, lo siguiente es %s; entre medio hubo otros gobernantes."
+msgstr "In this collection, next comes %s; other rulers came in between."
+
+msgid "En esta colección, lo siguiente es %s; entre medio hubo otros gobernantes. Con ese gobierno empezó otra época: %s."
+msgstr "In this collection, next comes %s; other rulers came in between. That government began another era: %s."
+
+msgid "el gobierno de %s, desde %d"
+msgstr "the government of %s, from %d"
+
+msgid "la presidencia %s"
+msgstr "the %s presidency"
+
+msgid "En la historia real, este gobierno sigue en curso: lo que viene después aún no se escribe."
+msgstr "In real history, this government is still in office: what comes next is not yet written."
+
+msgid "llegó por elección popular"
+msgstr "they came to power in a popular election"
+
+msgid "llegó por elección indirecta"
+msgstr "they came to power in an indirect election"
+
+msgid "llegó por sucesión"
+msgstr "they came to power by succession"
+
+msgid "lo nombró el rey"
+msgstr "the king appointed them"
+
+msgid "llegó como junta de gobierno"
+msgstr "it came to power as a government junta"
+
+msgid "llegó con un golpe de Estado"
+msgstr "they came to power in a coup d'état"
+
+msgid "llegó por nombramiento constitucional"
+msgstr "they came to power by constitutional appointment"
+
+msgid "lo proclamó el cabildo"
+msgstr "the town council (cabildo) proclaimed them"
+
+msgid "lo nombró el virrey"
+msgstr "the viceroy appointed them"
+
+msgid "llegó por nombramiento"
+msgstr "they came to power by appointment"
+
+msgid "llegó por conquista militar"
+msgstr "they came to power by military conquest"
+
+msgid "llegó por un cabildo abierto"
+msgstr "they came to power through an open town council (cabildo abierto)"
+
+msgid "llegó por otra vía"
+msgstr "they came to power by another route"
+
+msgid "Reino de Chile (Colonia)"
+msgstr "Kingdom of Chile (Colony)"
+
+msgid "Independencia (Patria Vieja, Reconquista y Patria Nueva)"
+msgstr "Independence (Old Homeland, Reconquest and New Homeland)"
+
+msgid "Organización de la República (ensayos constitucionales)"
+msgstr "Organization of the Republic (constitutional trials)"
+
+msgid "República conservadora (los decenios)"
+msgstr "Conservative Republic (the decades)"
+
+msgid "República liberal"
+msgstr "Liberal Republic"
+
+msgid "República parlamentaria"
+msgstr "Parliamentary Republic"
+
+msgid "Crisis del parlamentarismo y años de inestabilidad (1924-1932)"
+msgstr "Crisis of parliamentarism and years of instability (1924-1932)"
+
+msgid "República presidencial: Alessandri, gobiernos radicales e Ibáñez (1932-1958)"
+msgstr "Presidential Republic: Alessandri, Radical governments and Ibáñez (1932-1958)"
+
+msgid "De Alessandri a Frei: estabilización y reformas (1958-1970)"
+msgstr "From Alessandri to Frei: stabilization and reforms (1958-1970)"
+
+msgid "Unidad Popular: el gobierno de Allende (1970-1973)"
+msgstr "Popular Unity: the Allende government (1970-1973)"
+
+msgid "Régimen militar (1973-1990)"
+msgstr "Military regime (1973-1990)"
+
+msgid "Plebiscito de 1988: Sí o No"
+msgstr "1988 plebiscite: Yes or No"
+
+msgid "Transición y democracia (1990-hoy)"
+msgstr "Transition and democracy (1990-today)"
+
+msgid "Congreso: %d diputados y %d senadores, elegidos por región"
+msgstr "Congress: %d deputies and %d senators, elected by region"
+
+msgid "En esta época no hay Congreso: no hay comisiones ni bancada; usa la mesa con el gobierno o la crítica."
+msgstr "There is no Congress in this era: no committees and no caucus; use the table with the government or criticism."
+
 msgid " + %s caja"
 msgstr " + %s treasury"
 
@@ -12058,10 +13254,6 @@ msgid "Tu rival: %s."
 msgstr "Your rival: %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Región"
-msgstr "Region"
-
-#: game/componentes/carrera (fase 2)
 msgid "Tu red"
 msgstr "Your network"
 
@@ -12512,3 +13704,117 @@ msgstr "Party post: %s."
 #: game/componentes/carrera (fase 3)
 msgid "ministro"
 msgstr "minister"
+
+#: sim/escenario_cartas_propias.gd (game/componentes/errores_escenario.gd)
+msgid "«cartas» debe ser una lista de cartas."
+msgstr "«cartas» must be a list of cards."
+
+msgid "El escenario trae %d cartas propias y el máximo es %d."
+msgstr "The scenario brings %d cards of its own and the maximum is %d."
+
+msgid "Carta «%s»: debe ser un objeto."
+msgstr "Card «%s»: must be an object."
+
+msgid "Carta «%s»: campo desconocido «%s»."
+msgstr "Card «%s»: unknown field «%s»."
+
+msgid "Carta «%s»: el id debe empezar con «%s», en minúsculas, sin repetirse ni chocar con una carta del juego."
+msgstr "Card «%s»: the id must start with «%s», in lowercase, without repeating or clashing with a game card."
+
+msgid "Carta «%s»: categoría desconocida."
+msgstr "Card «%s»: unknown category."
+
+msgid "Carta «%s»: «costo_pa» va de %d a %d."
+msgstr "Card «%s»: «costo_pa» goes from %d to %d."
+
+msgid "Carta «%s»: «%s» %s."
+msgstr "Card «%s»: «%s» %s."
+
+msgid "Carta «%s»: «efectos» debe ser una lista con al menos un efecto."
+msgstr "Card «%s»: «efectos» must be a list with at least one effect."
+
+msgid "Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null)."
+msgstr "Card «%s»: «requisitos» goes as {ley, quorum} with the same law type of the game (or null)."
+
+msgid "Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas."
+msgstr "Card «%s»: «diferido» goes as {semanas, texto, efectos}, from 1 to %d weeks."
+
+msgid "Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s."
+msgstr "Card «%s»: «riesgo» goes as {prob, efectos}, with a probability above 0 and up to %s."
+
+msgid "Carta «%s»: más de %d efectos en una lista."
+msgstr "Card «%s»: more than %d effects in a list."
+
+msgid "Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación)."
+msgstr "Card «%s»: each effect goes as {ind, delta} with an indicator used by the game's cards and a delta no larger than the strongest card's (alcance and campana only on approval)."
+
+#: game/componentes/ficha_escenario.gd
+msgid "- Cartas propias: %d"
+msgstr "- Own cards: %d"
+# figuras de las épocas (EpocaFiguras, ListaFiguras, HojaInicio, ListaEpocas, FichaPersonaje, SeccionHistoria)
+
+msgid "«jugador.%s» %s."
+msgstr "The field «jugador.%s» %s."
+
+msgid "Jugar como otra figura de la época (%d)"
+msgstr "Play as another figure of the era (%d)"
+
+msgid "Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña."
+msgstr "A candidate, minister, legislator, mayor or party leader of that time, from the campaign."
+
+msgid "Jugar como…"
+msgstr "Play as…"
+
+msgid "Políticos de la época que murieron hace más de 5 años. Empiezas en la campaña, en su partido y con su nombre: lo que hagas es ficción."
+msgstr "Politicians of the era who died more than 5 years ago. You start in the campaign, in their party and with their name: what you do is fiction."
+
+msgid "Buscar por nombre, cargo o partido"
+msgstr "Search by name, office or party"
+
+msgid "Ninguna figura coincide con la búsqueda."
+msgstr "No figure matches the search."
+
+msgid "Empiezas como: %s"
+msgstr "You start as: %s"
+
+msgid "Partido: %s"
+msgstr "Party: %s"
+
+msgid "En la campaña te mides con %s, quien ganó en la historia real."
+msgstr "In the campaign you face %s, who won in real history."
+
+msgid "Personajes de la historia"
+msgstr "Figures of history"
+
+msgid "Personajes de la historia (%d)"
+msgstr "Figures of history (%d)"
+
+msgid "Candidatos, ministros, parlamentarios, alcaldes y dirigentes que murieron hace más de 5 años, cada uno con su fuente. Elige uno y el gobierno donde quieres jugarlo."
+msgstr "Candidates, ministers, legislators, mayors and party leaders who died more than 5 years ago, each with a source. Pick one and the government where you want to play them."
+
+msgid "Buscar por nombre o cargo"
+msgstr "Search by name or office"
+
+msgid "Dónde puedes jugarlo"
+msgstr "Where you can play them"
+
+msgid "Candidaturas presidenciales"
+msgstr "Presidential candidates"
+
+msgid "Dirigentes de partidos y movimientos"
+msgstr "Party and movement leaders"
+
+msgid "Ministerios"
+msgstr "Ministers"
+
+msgid "Autoridades locales y regionales"
+msgstr "Local and regional authorities"
+
+msgid "Otras figuras de la época"
+msgstr "Other figures of the era"
+
+msgid "Quién fue"
+msgstr "Who they were"
+
+msgid "Jugaste como %s (%s)."
+msgstr "You played as %s (%s)."

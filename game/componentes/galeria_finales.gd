@@ -2,7 +2,7 @@ class_name GaleriaFinales
 extends Control
 ## Galería «Finales y logros» del menú (mejora 3 del estudio de mercado): los finales con nombre (Desenlaces: leyes.json › desenlaces;
 ## sin él, › finales), los logros del gobierno (› logros) y los logros para rejugar (LogrosCarrera, 14-dic-2026), con los ya alcanzados
-## en alguna partida (Coleccion) a la vista. Un final no alcanzado muestra «???» y su pista; un logro secreto, «Logro secreto»; los
+## en alguna partida (Coleccion) a la vista, y aparte los logros de escenario (LogrosEscenario, §FD). Un final no alcanzado muestra «???» y su pista; un logro secreto, «Logro secreto»; los
 ## logros que piden una cifra muestran tu mejor marca.
 
 var leyes: Dictionary = {}
@@ -79,6 +79,11 @@ func _ready() -> void:
 		col.add_child(FilasUI.titulo(tr("Logros de tu vida (modo carrera): %d de %d") % [fichas.filter(func(f: Dictionary) -> bool: return f["logrado"]).size(), fichas.size()]))
 		for f in fichas.filter(func(f: Dictionary) -> bool: return f["logrado"]) + fichas.filter(func(f: Dictionary) -> bool: return not f["logrado"]):
 			col.add_child(_ficha(f))
+	var esc := LogrosEscenario.filas()  # §FD: los logros de escenario van aparte (las partidas con escenario no suman a lo de arriba)
+	if not esc.is_empty():
+		col.add_child(FilasUI.titulo(tr("Logros de escenario: %d de %d") % [esc.filter(func(x: Dictionary) -> bool: return x["logrado"]).size(), esc.size()]))
+		for l in esc:
+			col.add_child(_ficha(l))
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL

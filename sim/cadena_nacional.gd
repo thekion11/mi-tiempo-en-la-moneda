@@ -251,6 +251,8 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 		nueva = {"motivo": "ley", "ref": ley}
 	for ev in ocurridos:
 		var id := String(ev.get("id", ""))
+		if bool(ev.get("memoria", false)) or EscenarioEventos.de_escenario(id):
+			continue  # ni un aviso de memoria ni las palabras del id de un evento de escenario ofrecen la cadena (EscenarioEventos)
 		if id.begins_with(String(g["cuenta_publica"])):
 			nueva = {"motivo": "cuenta_publica", "ref": String(ev.get("titulo", ""))}
 		for w in g["crisis"]:

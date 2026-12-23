@@ -21,7 +21,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var v := FilasUI.col(8)
 	mc.add_child(v)
 	v.add_child(Tema.etiqueta("Tu personaje", 22, Tema.TEXTO, true))
-	v.add_child(FilasUI.nota("Personaje ficticio. Cifras ilustrativas."))
+	v.add_child(FilasUI.nota(nota(motor.estado.partido)))
 	var col := FilasUI.col(8)
 	v.add_child(FilasUI.scroll(col))
 	_contenido(col, motor, avisar, func() -> void:
@@ -32,6 +32,16 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	b.pressed.connect(cerrar)
 	v.add_child(b)
 	return raiz
+
+
+static func nota(partido: Dictionary) -> String:
+	## §FD, «Jugar como»: «Personaje histórico» solo con el nombre del gobernante en un escenario de las épocas (EpocaModos.de_epoca); con un
+	## nombre de un escenario de la comunidad (puede ser inventado), una nota neutra; sin nombre de escenario, el personaje es ficticio.
+	if EscenarioModos.nombre_jugador(partido) == "":
+		return "Personaje ficticio. Cifras ilustrativas."
+	if EpocaModos.de_epoca(partido.get("escenario")):
+		return "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
+	return "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
 
 
 static func _linea(col: VBoxContainer, titulo: String, texto: String) -> void:
@@ -85,12 +95,19 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	var pj := mp.personaje()
 	var yo := FilasUI.col(2)
 	yo.add_child(Tema.etiqueta("Nombre", 11, Tema.TEXTO_SUAVE))
-	var nom := Tema.etiqueta(String(pj.get("nombre", "")) if String(pj.get("nombre", "")) != "" else Idioma.t("Tú"), 16, Tema.TEXTO, true)
+	var nombre := EscenarioModos.nombre_jugador(motor.estado.partido)  # §FD, «Jugar como»: el nombre del gobernante de la época
+	if nombre == "":
+		nombre = String(pj.get("nombre", ""))
+	var nom := Tema.etiqueta(nombre if nombre != "" else Idioma.t("Tú"), 16, Tema.TEXTO, true)
+	nom.name = "NombreJugador"
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	yo.add_child(nom)
 	var gob := motor.estado.etapa == "gobierno"
 	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", String(pj.get("nombre", "")), "presidente" if gob else "", 3, "busto"))))
+	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", nombre, "presidente" if gob else "", 3, "busto"))))
+	var cargo := EscenarioModos.cargo_en(motor.estado.partido.get("escenario"))  # una figura de la época (EpocaFiguras): quién fue
+	if cargo != "":
+		_linea(col, Idioma.t("Quién fue"), (cargo + ". " + EscenarioModos.resena_en(motor.estado.partido.get("escenario"))).strip_edges())
 	var bio: Array = []
 	for et in PasoPersonaje.ETAPAS:
 		var o: Dictionary = cfg["etapas"][et[0]].get(String(pj.get("etapas", {}).get(et[0], "")), {})

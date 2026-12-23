@@ -22,9 +22,12 @@ var _tw: Tween
 
 
 static func titulares_de(eventos: Array) -> Array[String]:
-	## Titulares de la semana: los eventos de pantalla completa, en su orden (hasta MAX_TITULARES).
+	## Titulares de la semana: los eventos de pantalla completa, en su orden (hasta MAX_TITULARES). Sin los avisos de memoria (EscenarioEventos):
+	## un hecho sensible de una época no entra a la cortina de «última hora» ni a la cinta; se lee en su propia hoja.
 	var res: Array[String] = []
 	for ev in eventos:
+		if bool(ev.get("memoria", false)):
+			continue
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and res.size() < MAX_TITULARES:
 			res.append(Idioma.t(String(ev["titulo"])))
 	return res
@@ -36,7 +39,7 @@ static func cinta_de(eventos: Array) -> Array[String]:
 	var mayores := 0
 	for ev in eventos:
 		var t := String(ev.get("titulo", ""))
-		if t == "":
+		if t == "" or bool(ev.get("memoria", false)):
 			continue
 		if bool(ev.get("menor", false)):
 			res.append(t)
