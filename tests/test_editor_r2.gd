@@ -55,6 +55,7 @@ func _correr() -> void:
 	_codigo(datos)
 	_bloques(datos)
 	_ficha(datos)
+	_que_cambia()
 	var main: Node = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _cuadros(2)
@@ -109,6 +110,15 @@ func _bloques(datos: Dictionary) -> void:
 	if not gobs.is_empty():
 		var ep := Epoca.a_escenario(datos, epoca, String(gobs[0]["id"]))
 		_check(not EscenarioBloques.hay(Escenario.catalogo_partidos(datos, ep)), "las épocas no usan bloques unidos")
+
+
+func _que_cambia() -> void:
+	_check(HojaInicio.que_cambia(_del_juego("chile_2025")) == "", "Chile 2025 no cambia nada de eso")
+	_check(HojaInicio.que_cambia(_del_juego("presidente_sin_mayoria")).contains("18"), "la hoja dice la bancada de la muestra")
+	var e := {"formato": "escenario-mis-anos-en-la-moneda", "version": 1, "id": "x_prueba", "titulo": "X", "sin_congreso": true,
+		"economia": {"indicadores": {"inflacion": {"inicial": 20.0, "media": 20.0}}}, "calendario": {"inicio_mandato": "1973-09-11"}}
+	var t := HojaInicio.que_cambia(e)
+	_check(t.begins_with("Sin Congreso") and t.contains("20") and t.contains("1973-09-11"), "qué cambia en una época: %s" % t)
 
 
 func _ficha(datos: Dictionary) -> void:
@@ -229,6 +239,8 @@ func _editor(main: Node, datos: Dictionary) -> void:
 	for p in ["general", "epoca", "partidos", "congreso", "gabinete", "eventos", "cartas", "revisar"]:
 		ed.ir(p)
 		await _cuadros(1)
+	var dr := ed.find_children("DificultadRevisar", "Label", true, false)
+	_check(not dr.is_empty() and (dr[0] as Label).text.contains("Dificultad estimada") and (dr[0] as Label).text.contains("semanas"), "Revisar dice la dificultad estimada y la duración")
 	ed.sucio = false
 	main.mostrar_menu()
 	await _cuadros(1)

@@ -4,7 +4,7 @@ extends RefCounted
 ## Un escenario que escribe el mismo `alias_bloque` a dos o más partidos (en `partidos.cambiar` o `partidos.agregar`) declara un bloque:
 ## si uno de sus partidos está en tu coalición (o es el tuyo), TODO el bloque vota contigo en el Congreso, y vota con el ánimo del más
 ## descontento de los que están en tu coalición. Así un bloque grande es un premio, pero un socio enojado arrastra a los demás.
-## Solo vale en los escenarios que no son de las épocas (las épocas tienen su propio Congreso, docs/EPOCAS.md); sin escenario, o sin
+## Solo vale en los escenarios que no son de las épocas (id con el prefijo «ep_»: tienen su propio Congreso, docs/EPOCAS.md); sin escenario, o sin
 ## bloques declarados, la partida es idéntica (el catálogo no trae la marca y MotorCoalicion usa su cálculo de siempre). Sin azar.
 
 const CAMPO := "bloque_unido"  # marca que Escenario._catalogo pone en la copia de cada partido de un bloque declarado
@@ -12,7 +12,7 @@ const CAMPO := "bloque_unido"  # marca que Escenario._catalogo pone en la copia 
 
 static func marcar(final: Array, e: Dictionary) -> void:
 	## Marca con CAMPO los partidos de `final` (copias) cuyo bloque declaró el escenario `e` y que tienen al menos un compañero.
-	if EpocaModos.de_epoca(e):
+	if Escenario._s(e.get("id")).begins_with(Epoca.PREFIJO):  # por el id, sin leer data/epocas: el replay sin los paquetes da lo mismo
 		return
 	var ps: Variant = e.get("partidos", {})
 	if not (ps is Dictionary):

@@ -315,6 +315,9 @@ func _revisar_pestana() -> void:
 	var errs := errores()
 	if errs.is_empty():
 		cuerpo.add_child(Tema.etiqueta("Todo en orden: el escenario se puede jugar y compartir.", 14, Tema.SUBE, false, 600))
+		var dif := Tema.etiqueta(DificultadEscenario.linea_dificultad(escenario, datos).trim_prefix("- ") + "\n" + DificultadEscenario.linea_duracion(escenario, datos).trim_prefix("- "), 12, Tema.CREMA)
+		dif.name = "DificultadRevisar"  # R2-editor: lo que dirá la ficha, antes de guardar
+		cuerpo.add_child(dif)
 	else:
 		cuerpo.add_child(Tema.etiqueta(tr("Hay %d cosas por corregir antes de jugar:") % errs.size(), 14, Tema.BAJA, false, 600))
 		for e in errs.slice(0, 12):

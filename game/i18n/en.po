@@ -13546,3 +13546,22 @@ msgstr "Nineteen parties and none of them big. Your caucus is small, 17 senators
 
 msgid "Tres partidos regionales y la Confederación Territorial votan unidos como Pacto Costa y Cordillera y cobran caro su apoyo en obras para su zona. Tu bancada, 18 senadores y 64 diputados, no alcanza sola."
 msgstr "Three regional parties and the Territorial Confederation vote together as the Coast and Cordillera Pact and charge dearly for their support in public works for their area. Your caucus, 18 senators and 64 deputies, is not enough on its own."
+
+# R2-editor: hoja «¿Desde dónde quieres jugar?», lo que cambia
+msgid "sin Congreso: se gobierna por decreto"
+msgstr "no Congress: rule by decree"
+
+msgid "Senado de %d y Cámara de %d"
+msgstr "Senate of %d and Chamber of %d"
+
+msgid "inflación media de %s %%"
+msgstr "average inflation of %s %%"
+
+msgid "se mide por legitimidad"
+msgstr "measured by legitimacy"
+
+msgid "mandato desde el %s"
+msgstr "term from %s"
+
+msgid "tu bancada: %d senadores y %d diputados"
+msgstr "your caucus: %d senators and %d deputies"
