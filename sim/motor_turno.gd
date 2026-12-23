@@ -206,7 +206,7 @@ func calcular_puntaje() -> int: return mandato.calcular_puntaje()  # Atajo de Mo
 func robar_mano(n: int = 5) -> void: mazo.robar(n)  # Atajo de MotorMazo.robar.
 func carta_disponible(carta: Dictionary) -> bool: return gabinete.disponible(carta)  # true si el gabinete y las condiciones permiten que la carta circule.
 func elegir_gabinete(ids: Array) -> Dictionary: return gabinete.elegir(ids)  # Nombra el gabinete (solo en campaña o en la primera semana de gobierno).
-func delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary: return cartas.jugar_carta(idx, ministro_id, region_id, true)  # Juega una carta delegándola en un ministro (sin gastar movimientos, con riesgo de fallo).
+func delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary: return cartas.jugar_carta(idx, ministro_id, region_id, true)  # Juega una carta delegándola en un ministro (por delegacion.costo_mov movimientos, con riesgo de fallo).
 func prob_fallo_delegacion(idx: int, ministro_id: String) -> float: return gabinete.prob_fallo(estado.mano[idx], ministro_id)  # Probabilidad de fallo de delegar la carta de la mano en ese ministro.
 func buscar_meta(meta_id: String) -> Dictionary: return movimientos.buscar_meta(meta_id)  # Atajo de MotorMovimientos.buscar_meta.
 func ajustar_sector(sector: String, direccion: int) -> Dictionary: return movimientos.ajustar_sector(sector, direccion)  # Atajo de MotorMovimientos.ajustar_sector.

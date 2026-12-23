@@ -123,7 +123,7 @@ static func _pintar(cuerpo: VBoxContainer, titulo: Label, motor: MotorTurno, pin
 		if ult >= 0:
 			_resultado(cuerpo, motor, ult)
 		else:
-			cuerpo.add_child(Tema.etiqueta(Idioma.t("El proyecto se ingresa cada año desde la semana del 30 de septiembre y el Congreso tiene 60 días para despacharlo (Art. 67 CPR)."), 12, Tema.TEXTO_SUAVE))
+			cuerpo.add_child(Plegable.con_fuente("El proyecto se ingresa cada año desde la semana del 30 de septiembre y el Congreso tiene 60 días para despacharlo (Art. 67 CPR)."))  # R2: cita en «Fuente»
 		_pie(cuerpo, motor)
 		return
 	var anio := int(v["anio"])
@@ -248,7 +248,7 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 	for s in [["-", "−", Idioma.t("Menos")], ["+", "+", Idioma.t("Mas")]]:
 		var b := Tema.boton(String(s[1]), Tema.PANEL.lightened(0.14), Tema.TEXTO, 18, 44)
 		b.name = String(s[2])
-		b.custom_minimum_size.x = 44
+		Ajustes.fijar_ancho(b, 44.0)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var signo := String(s[0])
 		b.pressed.connect(func() -> void:

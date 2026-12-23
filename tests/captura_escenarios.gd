@@ -1,7 +1,9 @@
 extends SceneTree
 ## Capturas del editor de escenarios (§FD): afiliación con un escenario elegido, la lista (cada pestaña), los gobiernos de una época,
 ## la hoja «¿Desde dónde quieres jugar?» y las pestañas del editor (General con bancada propia, Partidos, un partido, Congreso fijo
-## y por región, Gabinete, Revisar y Revisar con escaños que no caben). Herramienta de revisión visual, no una prueba.
+## y por región, Gabinete, Revisar y Revisar con escaños que no caben). R2-editor: también las pestañas Época, Eventos y Cartas con un
+## formulario abierto, el buscador del gabinete, la hoja «Compartir», la hoja «Importar», la búsqueda de la lista y el filtro por
+## década de las épocas. Herramienta de revisión visual, no una prueba.
 ## Vertical:    xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/captura_escenarios.gd -- /tmp/capturas v
 ## Horizontal:  xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --rendering-method gl_compatibility --resolution 1280x720 -s tests/captura_escenarios.gd -- /tmp/capturas h
 ## Inglés, letra máxima y 390×693 (360×640): ... --resolution 390x693 -s tests/captura_escenarios.gd -- /tmp/capturas en
@@ -117,6 +119,7 @@ func _correr() -> void:
 		ed.ir(p)
 		await _guardar("%02d_editor_%s" % [n, p])
 		n += 1
+	await _nuevas(ed)
 	ed.ir("general")
 	await _al_fondo(ed)
 	await _guardar("13_editor_general_bancada")
@@ -137,9 +140,68 @@ func _correr() -> void:
 	await _al_fondo(ed)
 	await _guardar("18_editor_revisar_desborde_fondo")
 	ed.sucio = false
+	await _lista_r2()
 	_main.mostrar_menu()
 	await process_frame
 	for r in [_main.RUTA_GUARDADO, _main.RUTA_RESPALDO, _main.RUTA_CACHE, _main.RUTA_ULTIMA]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
 	Idioma.aplicar("es")
 	quit(0)
+
+
+func _nuevas(ed: PantallaEditorEscenario) -> void:
+	## R2-editor: pestañas nuevas con un elemento abierto.
+	ed.ir("epoca")
+	await _guardar("20_editor_epoca")
+	await _al_fondo(ed)
+	await _guardar("21_editor_epoca_fondo")
+	ed.ir("eventos")
+	await process_frame
+	_boton(ed, "AgregarEvento").pressed.emit()
+	await _guardar("22_editor_evento")
+	await _al_fondo(ed)
+	await _guardar("23_editor_evento_fondo")
+	ed.ir("cartas")
+	await process_frame
+	_boton(ed, "AgregarCarta").pressed.emit()
+	await _guardar("24_editor_carta")
+	ed.ir("gabinete")
+	await process_frame
+	var b := ed.find_children("BuscarMinisterio", "LineEdit", true, false)
+	if not b.is_empty():
+		(b[0] as LineEdit).text = "hacienda"
+		(b[0] as LineEdit).text_changed.emit("hacienda")
+	await _guardar("25_editor_gabinete_buscar")
+	ed.ir("general")
+
+
+func _lista_r2() -> void:
+	## R2-editor: hoja Compartir, hoja Importar, búsqueda y filtro por década.
+	FlujoEscenarios.abrir(_main)
+	await process_frame
+	var pe := _main._pantalla as PantallaEscenarios
+	pe._ir("juego")
+	await process_frame
+	var cm := _boton(pe, "Compartir")
+	if cm != null:
+		cm.pressed.emit()
+		await _guardar("26_hoja_compartir")
+		var h: Node = pe.find_child("HojaCompartir", false, false)
+		if h != null:
+			h.free()
+	PantallaEscenarios.busqueda = "bloque"
+	pe._ir("juego")
+	await _guardar("27_lista_buscar")
+	PantallaEscenarios.busqueda = ""
+	var imp := pe.find_children("Importar", "Button", true, false)
+	if not imp.is_empty():
+		(imp[0] as Button).pressed.emit()
+		await _guardar("28_hoja_importar")
+		var hi: Node = pe.find_child("HojaImportar", true, false)
+		if hi != null:
+			hi.free()
+	ListaEpocas.abierta = ""
+	ListaEpocas.decada = "1970"
+	pe._ir("epocas")
+	await _guardar("29_epocas_decada_1970")
+	ListaEpocas.decada = ""

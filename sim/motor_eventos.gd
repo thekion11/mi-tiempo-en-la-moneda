@@ -104,6 +104,8 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
 	if _m.estado.etapa == "gobierno":
 		ritmo.cerrar_semana(ocurridos)
+	for e in ocurridos:
+		TextoEs.contraer_evento(e)  # «de el terremoto» -> «del terremoto» en todo lo armado con plantillas (R1-contenido)
 	return ocurridos
 
 
@@ -219,6 +221,8 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["historia"] = evt["historia"]
 	if bool(evt.get("memoria", false)):
 		res["memoria"] = true  # aviso de memoria (EscenarioEventos): las redes, la cadena nacional, la prensa y el noticiero no lo usan
+		res["fuente"] = String(evt.get("fuente", ""))  # R1-dictadura: la hoja de memoria muestra la fuente y la fecha real (solo salida)
+		res["fecha_real"] = String((evt.get("meta", {}) as Dictionary).get("fecha_real", "")) if evt.get("meta") is Dictionary else ""
 	var v: Variant = evt.get("votacion", null) if not _m.legal.sin_congreso() else null  # sin Congreso (EscenarioCamaras): rige como decreto
 	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
 		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
@@ -289,6 +293,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
@@ -437,4 +442,4 @@ func _titulo_consecuencia(origen: String) -> String:
 		_indice()
 		t = String(_por_id.get(origen, {}).get("titulo", ""))
 	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
-	return "Consecuencia: «%s»" % (t if t.length() <= n else t.left(n - 1) + "…") if t != "" else "Consecuencia de tu decisión"
+	return "Consecuencia: «%s»" % TextoEs.recortar(t, n) if t != "" else "Consecuencia de tu decisión"  # corte por palabra (R1-contenido)

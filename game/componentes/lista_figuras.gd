@@ -105,7 +105,7 @@ static func abrir(padre: Control, esc: Dictionary, opciones: Array, al_elegir: C
 				tipo = String(o["tipo"])
 				lista.add_child(Tema.etiqueta(_etiqueta_tipo(tipo), 12, Tema.ORO, false, 600))
 			n += 1
-			lista.add_child(_fila("%s (%s)\n%s · %s" % [o["nombre"], EpocaFiguras.vida(o), o["cargo"], o["partido_nombre"]], "Figura_" + String(o["figura"]),  # i18n: no (nombre de nodo)
+			lista.add_child(_fila("%s (%s)\n%s · %s" % [o["nombre"], EpocaFiguras.vida(o), Idioma.t(String(o["cargo"])), o["partido_nombre"]], "Figura_" + String(o["figura"]),  # i18n: no (nombre del nodo)
 				func() -> void: _detalle(c, capa, esc, o, al_elegir, func() -> void: _lista(c, capa, esc, opciones, lista, estado))))
 		if n == 0:
 			lista.add_child(Tema.etiqueta("Ninguna figura coincide con la búsqueda.", 12, Tema.TEXTO_SUAVE))
@@ -184,7 +184,7 @@ static func explorar(padre: Control, al_jugar: Callable) -> Control:
 				continue
 			lista.add_child(Tema.etiqueta(Idioma.t(String(gr["epoca"]["titulo"])), 13, Tema.ORO, true))
 			for f in visibles:
-				lista.add_child(_fila("%s (%s)\n%s" % [f["nombre"], EpocaFiguras.vida(f), (f["jugable"] as Array)[0]["cargo"]], "Figura_" + String(f["figura"]),  # i18n: no (nombre de nodo)
+				lista.add_child(_fila("%s (%s)\n%s" % [f["nombre"], EpocaFiguras.vida(f), Idioma.t(String((f["jugable"] as Array)[0]["cargo"]))], "Figura_" + String(f["figura"]),  # i18n: no (nombre del nodo)
 					func() -> void: _detalle_explorar(c, capa, f, al_jugar, func() -> void: _cabecera_explorar(c, capa, lista, estado))))
 	_cabecera_explorar(c, capa, lista, estado)
 	return capa
@@ -218,7 +218,7 @@ static func _detalle_explorar(c: VBoxContainer, capa: Control, f: Dictionary, al
 	c.add_child(_texto_wrap(Idioma.t("Fuente: %s") % String(f.get("fuente", "")), 11, Tema.TEXTO_SUAVE, "FuenteFigura"))
 	c.add_child(Tema.etiqueta("Dónde puedes jugarlo", 13, Tema.ORO, true))
 	for j in f["jugable"]:
-		var b := _fila("%s (%s)\n%s" % [j["gobernante"], String(j["desde"]).left(4), j["cargo"]], "Jugar_" + String(j["gobierno"]), func() -> void:  # i18n: no (nombre de nodo)
+		var b := _fila("%s (%s)\n%s" % [j["gobernante"], String(j["desde"]).left(4), Idioma.t(String(j["cargo"]))], "Jugar_" + String(j["gobierno"]), func() -> void:  # i18n: no (nombre del nodo)
 			capa.queue_free()
 			al_jugar.call(String(j["gobierno"]), String(f["figura"])))
 		c.add_child(b)

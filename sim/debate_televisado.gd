@@ -75,6 +75,9 @@ func _rival_de(pid: String) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	if pid == "":
 		var rc: Dictionary = cfg()["rival_campana"]
+		var r9 := _m.mod.campana_dec.rival()  # §R9: el rival cambia con la semilla y la campaña (nombre, estilo y competencia)
+		if not r9.is_empty() and not (_m.estado.ciclo == 1 and rc.get("original") is Dictionary):  # el rival de un escenario manda en su 1.ª campaña
+			return {"id": "", "nombre": String(r9["nombre"]), "cargo": String(r9["cargo"]), "rasgo": String(r9["rasgo"]), "competencia": float(r9["competencia"])}
 		var nc: Dictionary = rc["original"] if _m.estado.ciclo > 1 and rc.get("original") is Dictionary else rc  # rival de escenario: solo la 1.ª campaña
 		return {"id": "", "nombre": String(nc["nombre"]), "cargo": String(nc["cargo"]), "rasgo": String(rc["rasgo"]), "competencia": float(rc["competencia"])}
 	var f := _m.mod.profundidad.ficha(pid)
@@ -117,7 +120,7 @@ func ronda_actual() -> Dictionary:
 	for to in c["tonos"]:
 		ops.append({"tono": String(to["id"]), "texto": String(to["texto"]), "respuesta": _texto(String(t["respuestas"][to["id"]]), p)})
 	var pista := ""
-	if _m.estado.etapa == "gobierno" and _m.mod.profundidad.relacion(String(c["asesor_pista"])) >= float(c["umbral_pista"]):
+	if (_m.estado.etapa == "gobierno" and _m.mod.profundidad.relacion(String(c["asesor_pista"])) >= float(c["umbral_pista"])) or (_m.estado.etapa == "campana" and r == 0):  # §R9: en campaña, tu equipo estudió al rival para la primera ronda
 		pista = String(c["pistas"][es])
 	return {"ronda": r + 1, "rondas": int(c["rondas"]), "tema": String(t["id"]), "titulo": String(t["texto"]), "pregunta": _texto(String(t["pregunta"]), p),
 		"ataque": ataque, "estilo": es, "pista": pista, "opciones": ops}
@@ -186,6 +189,8 @@ func _ausencia(x: Dictionary, que: String) -> Dictionary:
 	var antes := e.ind("aprobacion")
 	_m.fx.delta_aprobacion(float(x["aprob"]), "")
 	_m.fx.anotar("aprobacion", String(cfg()["texto_motivo"]), e.ind("aprobacion") - antes)
+	if e.etapa == "campana":
+		_m.mod.campana_dec.al_debate(e.ind("aprobacion") - antes)  # §R9: faltar al debate de campaña también se recuerda
 	var p: Dictionary = _st()["pend"]
 	var cambios := SectoresCadena.aplicar(_m, x["sectores"], "el debate al que no fue")
 	e.registrar_accion("debate", {"id": String(p.get("id", "")), "motivo": String(p.get("motivo", "")), "resultado": que, "rival": String(p.get("rival", ""))})
@@ -207,6 +212,8 @@ func _cerrar(p: Dictionary, abandono: bool) -> Dictionary:
 	var antes := e.ind("aprobacion")
 	_m.fx.delta_aprobacion(float(rs["aprob"]) * float(pm.get("mult_aprob", 1.0)), "", true)
 	_m.fx.anotar("aprobacion", String(c["texto_motivo"]), e.ind("aprobacion") - antes)
+	if e.etapa == "campana":
+		_m.mod.campana_dec.al_debate(e.ind("aprobacion") - antes)  # §R9: el debate de campaña se recuerda el día de la elección
 	for ef in pm.get(que, []):
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	var acc := {}
@@ -275,7 +282,7 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 		if not elegidos.has(t):
 			elegidos.append(t)
 		k += 1
-	var pid := _m.mod.nemesis.rival_eleccion() if mot == "campana" else _rival_gobierno(_m, mot)  # tras tu gobierno, el rival con nombre (r13)
+	var pid := _m.mod.nemesis.rival_eleccion() if mot == "campana" else ("" if mot == "balotaje" else _rival_gobierno(_m, mot))  # campaña tras tu gobierno: el rival con nombre (r13); si no, el de §R9
 	var pend := {"id": "deb_%s_%d" % [mot, sem], "motivo": mot, "ref": String(nuevo.get("ref", "")), "rival": pid, "temas": elegidos, "sem": sem,
 		"vence": sem + int(c["semanas_plazo"]) - 1, "ronda": 0, "pts": 0.0, "tonos": [], "etapa": _m.estado.etapa}
 	st["pend"] = pend
@@ -289,6 +296,10 @@ func _invitacion(_m: MotorTurno, st: Dictionary, ocurridos: Array, sem: int) -> 
 	var c := cfg()
 	var e := _m.estado
 	if e.etapa == "campana":
+		var clave_b := "balotaje_%d" % e.ciclo
+		if e.ronda_electoral == 2 and c["motivos"].has("balotaje") and not st["hechos"].has(clave_b):  # §R9: debate a dos de la segunda vuelta
+			st["hechos"][clave_b] = true
+			return {"motivo": "balotaje"}
 		for ev in ocurridos:
 			if (c["gatillos_campana"] as Array).has(String(ev.get("id", ""))):
 				return {"motivo": "campana"}

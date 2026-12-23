@@ -126,7 +126,7 @@ func _armar() -> void:
 	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_lista)
 	_saltar = Tema.boton_secundario("Saltar", Tema.CREMA, Tema.TACTIL)
-	_saltar.name = "Saltar"; _saltar.custom_minimum_size = Vector2(104, Tema.TACTIL)
+	_saltar.name = "Saltar"; _saltar.custom_minimum_size.y = Tema.TACTIL; Ajustes.fijar_ancho(_saltar, 104.0)
 	_saltar.pressed.connect(saltar)
 	add_child(_saltar)
 	_burbuja.resized.connect(_colocar)

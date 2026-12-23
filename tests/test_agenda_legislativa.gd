@@ -91,11 +91,11 @@ func _init() -> void:
 	_check(String(rc["razon"]) == "capital_insuficiente" and rc["corrector"]["opciones"].size() >= 2, "sin capital: razón y opciones del corrector")
 	_check(rc["corrector"]["opciones"].any(func(o: Dictionary) -> bool: return o["tipo"] == "urgencia" and o["urgencia"] == "simple"), "el corrector ofrece otra urgencia")
 	est.indicadores["capital"] = 50.0
-	# --- delegación: sin gastar movimientos, con tope de 2 por turno
+	# --- delegación: cuesta delegacion.costo_mov movimientos (R1-equilibrio; antes era gratis), con tope por turno
 	var pa := est.pa_actual
 	var mins: Array = est.gabinete
 	var rd := ag.presentar(ids[1], "simple", String(mins[0]), true)
-	_check(bool(rd["ok"]) and est.pa_actual == pa and est.delegadas_turno == 1, "delegar no gasta movimientos")
+	_check(bool(rd["ok"]) and est.pa_actual == pa - int(datos["leyes"]["delegacion"]["costo_mov"]) and est.delegadas_turno == 1, "delegar cuesta delegacion.costo_mov movimientos")
 	# --- límite de proyectos simultáneos
 	if est.agenda.size() == 1:  # la delegación puede fallar o anularse según el azar de la semilla: se presenta a mano para llegar a dos
 		ag.presentar(ids[1], "simple")

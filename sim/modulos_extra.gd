@@ -33,6 +33,7 @@ var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
 var personal: PartidoPersonal  # organigrama y currículum de los primeros empleados del partido (§R12-estructura)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
+var exigencia: ExigenciaGobierno  # ciclo y choques económicos, recortes obligados, crisis de deuda, ahorro en el FEES y reglas por dificultad (§R7)
 var cola_empresas: ColaEmpresas  # cola de decisiones de las empresas del Estado (§FB)
 var construccion: ConstruccionEstatal  # constructoras del Estado que aceleran las obras (§FB)
 var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (14-dic-2026)
@@ -64,6 +65,11 @@ var tabla: TablaCongreso  # tabla de la sala con cupo, comisiones que congelan o
 var glosas: GlosasPresupuesto  # glosas de la Ley de Presupuestos que piden las bancadas a cambio de votos (r17, 22-dic-2026)
 var ecos: EcosMemoria  # consecuencias diferidas de las cartas que recuerdan las veces anteriores (r17, 22-dic-2026)
 var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas sin decisiones en pantalla (r17, 22-dic-2026)
+var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
+var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
+var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
+var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
+var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -98,6 +104,7 @@ func _init(p_motor: MotorTurno) -> void:
 	partido = PartidoEstructura.new(p_motor)
 	personal = PartidoPersonal.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
+	exigencia = ExigenciaGobierno.new(p_motor)
 	cola_empresas = ColaEmpresas.new(p_motor)
 	construccion = ConstruccionEstatal.new(p_motor)
 	agendas = AgendasElenco.new(p_motor)
@@ -129,12 +136,21 @@ func _init(p_motor: MotorTurno) -> void:
 	glosas = GlosasPresupuesto.new(p_motor)
 	ecos = EcosMemoria.new(p_motor)
 	foco = FocoSemana.new(p_motor)
+	legitimidad = EscenarioLegitimidad.new(p_motor)
+	medidor = EscenarioMedidor.new(p_motor)
+	campana_dec = CampanaDecisiones.new(p_motor)
+	reglas = ReglasVigentes.new(p_motor)
+	sistemas = SistemasR8.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
+	reglas.enlazar()  # §R8: velocidad de obras por reformas
+	p_motor.legal.reglas = sistemas.regla_legal
 
 
 func amanecer_gobierno() -> void:
 	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
+	medidor.amanecer()  # medidor de la época (solo escenarios que lo traen): decisiones, deriva, tramos y votación
+	legitimidad.amanecer()  # presiones de la semana sobre la legitimidad (solo escenarios que la traen; antes de la sintonía y los logros)
 	sintonia.amanecer()
 	logros.amanecer()
 	consultas.amanecer()
@@ -142,6 +158,7 @@ func amanecer_gobierno() -> void:
 	cola_empresas.amanecer()  # §FB: antes del aporte del periodo, para que una decisión en cola ya cuente
 	empresas.amanecer()
 	fondo.amanecer()
+	exigencia.amanecer()  # §R7: después del FEES (su rescate ya ocurrió) y antes de los subsidios
 	subsidios.amanecer()
 	acuerdos.amanecer()
 	tecnologias.amanecer()
@@ -173,6 +190,8 @@ func amanecer_gobierno() -> void:
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	tabla.amanecer()  # r17: presidencias de comisión del año, proyectos que llegan a comisión, congelados y recargos
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
+	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
+	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -262,8 +281,12 @@ func reproducir(ent: Dictionary) -> void:
 		glosas.reproducir(ent)
 	elif String(ent["modulo"]) == FocoSemana.MODULO:
 		foco.reproducir(ent)
+	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
+		campana_dec.reproducir(ent)
+	elif String(ent["modulo"]) == "r8":
+		sistemas.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana()
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana()  # medidor de la época; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

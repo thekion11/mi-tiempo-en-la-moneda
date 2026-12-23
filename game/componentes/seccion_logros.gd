@@ -1,6 +1,6 @@
 class_name SeccionLogros
 extends RefCounted
-## Ficha «Logros» (P07-02): lista de logros con su estado y el bono semanal de aprobación que suman. Vive en la pestaña Internos,
+## Ficha «Logros» (P07-02): lista de logros con su estado y el bono de aprobación que suman (una vez o por semana, según logros.modo). Vive en la pestaña Internos,
 ## junto a «Empujar una promesa», porque el logro principal es cumplir todas las promesas.
 
 
@@ -12,7 +12,9 @@ static func crear(motor: MotorTurno) -> Control:
 	if motor.mod.trucos.con_trucos():
 		v.add_child(Tema.etiqueta("Partida con trucos: no gana logros.", 12, Tema.ORO))
 	else:
-		v.add_child(Tema.etiqueta(Idioma.t("%d de %d · +%s de aprobación por semana") % [hechos, lista.size(), Tema.dec(lg.bono_semanal())], 12, Tema.ORO, true))
+		var bono := Idioma.t("cada logro suma +%s de aprobación una vez") % Tema.dec(float(motor.catalogo_leyes["logros"]["bono_por_logro"])) if lg.unico() \
+				else Idioma.t("+%s de aprobación por semana") % Tema.dec(lg.bono_semanal())
+		v.add_child(Tema.etiqueta(Idioma.t("%d de %d · %s") % [hechos, lista.size(), bono], 12, Tema.ORO, true))
 	for l in lista:
 		var col := Tema.TEXTO if bool(l["logrado"]) else Tema.TEXTO_SUAVE
 		v.add_child(Tema.etiqueta((Idioma.t("Logrado · ") if bool(l["logrado"]) else "") + Idioma.t(String(l["nombre"])), 13, col, bool(l["logrado"])))

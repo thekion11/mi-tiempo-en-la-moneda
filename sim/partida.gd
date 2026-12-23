@@ -65,10 +65,31 @@ static func cargar(datos: Dictionary, guardado: Dictionary, instantanea: Diction
 	return reproducir(datos, guardado)
 
 
+static func migrar(datos: Dictionary, guardado: Dictionary) -> Dictionary:
+	## §R9 (revisión del 22-dic-2026): continúa un guardado de OTRA versión de los datos (otra huella) en vez de descartarlo. Reproduce el
+	## historial con los datos nuevos y deja fuera las decisiones que ya no aplican. {motor, total, perdidas: Array, semana_original,
+	## etapa_original} o {} si el guardado no tiene la forma válida. El llamador guarda de nuevo con la huella actual: desde ahí la partida es
+	## un guardado normal (las entradas que quedan se reproducen igual con estos datos: cada rechazo es una acción que no cambió nada).
+	if not ValidarGuardado.guardado_valido(guardado):
+		return {}
+	var motor := _crear_para_reproducir(datos, guardado)
+	var perdidas := _aplicar_entradas(motor, guardado["entradas"], true)
+	_terminar_reproduccion(motor)
+	return {"motor": motor, "total": (guardado["entradas"] as Array).size(), "perdidas": perdidas}
+
+
 static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	## Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
 	if not ValidarGuardado.guardado_valido(guardado):
 		return null  # guardado con otra forma: se descarta antes de tocar el motor
+	var motor := _crear_para_reproducir(datos, guardado)
+	_aplicar_entradas(motor, guardado["entradas"], false)
+	_terminar_reproduccion(motor)
+	return motor
+
+
+static func _crear_para_reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
+	## Motor con semilla y partido del guardado (con las migraciones de versión), listo para aplicar el historial.
 	var partido: Dictionary = guardado["partido"]
 	if int(guardado["version"]) < ValidarGuardado.VERSION_ETAPA_PREVIA and partido.has("previa"):
 		partido = partido.duplicate(true)
@@ -78,7 +99,22 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
 	var motor := crear(datos, int(guardado["semilla"]), partido, true)  # sin copiar las leyes: copiarlas (y liberarlas) costaba ~5 ms por guardado
 	motor.economia.diferir_informe = true  # los informes de las semanas que se reproducen no se muestran: solo el de la última se completa (§EX)
-	var entradas: Array = guardado["entradas"]
+	return motor
+
+
+static func _terminar_reproduccion(motor: MotorTurno) -> void:
+	motor.economia.diferir_informe = false
+	motor.fx.motivos_activos = true
+	for ev in motor.ultimos_eventos:
+		if ev.has("informe"):
+			motor.economia.completar_informe(ev["informe"])
+			ev["descripcion"] = motor.economia.descripcion_informe(ev["informe"])
+
+
+static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: bool) -> Array:
+	## Aplica el historial con el mismo código que usa la interfaz. Con `tolerante` (migración a datos nuevos, §R9) devuelve las entradas
+	## que el motor rechazó (no las anotó): una carta que ya no está en la mano, un evento que no salió, una elección que ya pasó.
+	var perdidas: Array = []
 	var ultimo_cierre := entradas.size() - 1
 	while ultimo_cierre >= 0 and String(entradas[ultimo_cierre]["tipo"]) != "cerrar":
 		ultimo_cierre -= 1
@@ -168,12 +204,9 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
-		if motor.estado.entradas.size() == n_ent:  # las réplicas de los módulos («ext», «camp»…) no vuelven a anotar su entrada:
-			motor.estado.registrar_entrada(String(e["tipo"]), e)  # se anota tal cual, así guardar después de cargar no la pierde
-	motor.economia.diferir_informe = false
-	motor.fx.motivos_activos = true
-	for ev in motor.ultimos_eventos:
-		if ev.has("informe"):
-			motor.economia.completar_informe(ev["informe"])
-			ev["descripcion"] = motor.economia.descripcion_informe(ev["informe"])
-	return motor
+		if motor.estado.entradas.size() == n_ent:  # el motor no la anotó (las réplicas «ext» de los módulos nunca se anotan solas)
+			if tolerante and String(e["tipo"]) != "ext":  # el resto se anota sola cuando aplica: si no, con los datos nuevos ya no aplicó
+				perdidas.append(e)  # migración (§R9): con datos nuevos la acción ya no aplica; no se repite ni se guarda
+			else:
+				motor.estado.registrar_entrada(String(e["tipo"]), e)  # se anota tal cual, así guardar después de cargar no la pierde
+	return perdidas

@@ -266,6 +266,8 @@ def main() -> int:
     fallos += rangos_leyes()
     fallos += version_divergente()
     fallos += empresas_rotas()
+    import validate_contenido
+    fallos += validate_contenido.negativos(*validate_contenido._cargar())
     return 1 if fallos else 0
 
 

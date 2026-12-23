@@ -1,0 +1,1045 @@
+{
+ "nota": "§R10 (22-dic-2026): cada ley real publicada en el Diario Oficial deja de ser un aviso y pasa a ser una decisión de implementación (cómo aplicarla, a quién priorizar, qué comunicar). El hecho (número de ley y lo que dice su título oficial) sale tal cual de data/eventos_reales.json y su fuente; las opciones y sus efectos son del juego. Cada opción suma además lo que daba el aviso (+1 de capital: la ley publicada es un logro), así que el dilema reparte el resto sin cambiar el balance. ef: A aprobación, K capital, C cohesión, F caja fiscal, R riesgo de ejecución (más es peor). tools/generar_eventos.py lo une al hecho y escribe data/juego_eventos_reales.json y su inglés. «une»: otro hecho del mismo evento (misma ley publicada con dos registros) que se suma como fuente y no se juega por separado; solo si ninguna carta depende de su id (data/cartas_reales.json no se regenera, D18).",
+ "dilemas": {
+  "real_20250929_037": {
+   "titulo": [
+    "Ley 21.770: marco de autorizaciones sectoriales",
+    "Law 21.770: framework for sector permits"
+   ],
+   "descripcion": [
+    "El Diario Oficial publica la Ley N° 21.770, una ley marco que ordena los permisos sectoriales que piden los proyectos de inversión. En plena campaña, le preguntan qué hará con ella si gana.",
+    "The Official Gazette publishes Law No. 21.770, a framework law that streamlines the sector permits that investment projects need. Mid-campaign, you are asked what you would do with it if you win."
+   ],
+   "opciones": [
+    {
+     "es": "Prometer aplicarla a fondo para destrabar inversiones",
+     "en": "Promise to apply it fully to unlock investment",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Plazos más cortos, sin bajar las exigencias ambientales",
+     "en": "Shorter deadlines without lowering environmental standards",
+     "ef": "C+1 K-1"
+    },
+    {
+     "es": "Esperar el reglamento antes de fijar postura",
+     "en": "Wait for the regulations before taking a stance",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20251001_038": {
+   "titulo": [
+    "Ley 21.771: Fiscalía Supraterritorial",
+    "Law 21.771: a cross-regional prosecutor's office"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.771, que incorpora una Fiscalía Supraterritorial al Ministerio Público. La seguridad domina la campaña y su comando debe fijar postura sobre qué esperar de ella.",
+    "Law No. 21.771 is published, adding a Supraterritorial Prosecutor's Office to the Public Prosecutor's Office. Security dominates the campaign and your team has to say what it expects from it."
+   ],
+   "opciones": [
+    {
+     "es": "Pedir que su primer foco sea el crimen organizado",
+     "en": "Ask that its first target be organized crime",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Exigir que primero se refuercen las fiscalías regionales",
+     "en": "Demand that regional prosecutors be reinforced first",
+     "ef": "C+1 A-1"
+    },
+    {
+     "es": "Valorar la ley sin prometer más fiscales",
+     "en": "Welcome the law without promising more prosecutors",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20251007_039": {
+   "une": [
+    "real_20251007_040"
+   ],
+   "titulo": [
+    "Reforma 21.773: voto de las personas extranjeras",
+    "Reform 21.773: voting rights of foreign residents"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.773, reforma constitucional en materia de derecho a sufragio de las personas extranjeras. El tema divide a los electores y su comando debe decidir cuánto hablar de él.",
+    "Law No. 21.773 is published, a constitutional reform on the voting rights of foreign nationals. The issue splits voters and your campaign has to decide how much to talk about it."
+   ],
+   "opciones": [
+    {
+     "es": "Defender la reforma como una regla clara para todos",
+     "en": "Defend the reform as a clear rule for everyone",
+     "ef": "C+1 A-1"
+    },
+    {
+     "es": "Prometer revisar cómo se aplica en el padrón",
+     "en": "Promise to review how it is applied to the electoral roll",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Esquivar el tema y volver a la economía",
+     "en": "Sidestep the issue and get back to the economy",
+     "ef": "A+1 K-1"
+    }
+   ]
+  },
+  "real_20251017_041": {
+   "titulo": [
+    "Ley 21.769: Auditoría Interna de Gobierno",
+    "Law 21.769: Government Internal Audit"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.769, que crea el Servicio de Auditoría Interna de Gobierno. En campaña la probidad vende, pero prometer controles también ata las manos de un futuro gobierno.",
+    "Law No. 21.769 is published, creating the Government Internal Audit Service. Integrity sells on the campaign trail, but promising oversight also ties the hands of a future government."
+   ],
+   "opciones": [
+    {
+     "es": "Prometer auditorías públicas en cada ministerio",
+     "en": "Promise public audits of every ministry",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Prometer que el servicio parta con presupuesto completo",
+     "en": "Promise the service will start fully funded",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Valorarla sin compromisos extra",
+     "en": "Welcome it without further commitments",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20251030_042": {
+   "titulo": [
+    "Ley 21.776: recolectores de residuos",
+    "Law 21.776: waste collectors"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.776, que reconoce la función de los recolectores de residuos domiciliarios y les fija protecciones de salud y seguridad laboral. Su gremio lo invita a un acto en un municipio.",
+    "Law No. 21.776 is published, recognizing household waste collectors and setting health and safety protections for their work. Their union invites you to an event at a town hall."
+   ],
+   "opciones": [
+    {
+     "es": "Ir al acto y comprometer fiscalización a los municipios",
+     "en": "Attend and commit to overseeing local councils",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Enviar un saludo grabado y seguir con la gira",
+     "en": "Send a recorded message and stay on the tour",
+     "ef": "K+1 C-1"
+    },
+    {
+     "es": "Proponer un fondo para renovar camiones recolectores",
+     "en": "Propose a fund to renew garbage trucks",
+     "ef": "A+2 F-1 C-1"
+    }
+   ]
+  },
+  "real_20260313_062": {
+   "titulo": [
+    "Ley 21.808: subsidio unificado al empleo",
+    "Law 21.808: a unified employment subsidy"
+   ],
+   "descripcion": [
+    "A días de asumir, se publica la Ley N° 21.808, que crea un nuevo sistema de subsidio unificado al empleo. Su gobierno debe dictar el reglamento y decidir a quién llega primero.",
+    "Days after you take office, Law No. 21.808 is published, creating a new unified employment subsidy. Your government must issue the regulations and decide who gets it first."
+   ],
+   "opciones": [
+    {
+     "es": "Priorizar a jóvenes y mujeres que buscan su primer empleo",
+     "en": "Prioritize young people and women seeking their first job",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Abrirlo a todas las pymes con un trámite en línea",
+     "en": "Open it to every small business with an online form",
+     "ef": "K+1 F-1 R+1"
+    },
+    {
+     "es": "Partir con un piloto en tres regiones",
+     "en": "Start with a pilot in three regions",
+     "ef": "C+1 A-1",
+     "dif": [
+      12,
+      "A+1",
+      "El piloto del subsidio al empleo funcionó y se extiende al país.",
+      "The employment subsidy pilot worked and is rolled out nationwide."
+     ]
+    }
+   ]
+  },
+  "real_20260326_064": {
+   "titulo": [
+    "Ley 21.811: precio del kerosene",
+    "Law 21.811: the price of kerosene"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.811, que adopta medidas transitorias para contener el precio del kerosene doméstico ante la emergencia energética internacional. El invierno se acerca y hay que decidir cómo aplicarla.",
+    "Law No. 21.811 is published, with temporary measures to contain the price of household kerosene during the international energy emergency. Winter is coming and you must decide how to apply it."
+   ],
+   "opciones": [
+    {
+     "es": "Aplicar el alivio desde ya y avisar en cadena nacional",
+     "en": "Apply the relief now and announce it on national TV",
+     "ef": "A+2 F-2"
+    },
+    {
+     "es": "Focalizarlo en las regiones más frías",
+     "en": "Target it at the coldest regions",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Aplicar solo lo que exige la ley para cuidar la caja",
+     "en": "Apply only what the law requires to protect the budget",
+     "ef": "F+1 A-1"
+    }
+   ]
+  },
+  "real_20260401_065": {
+   "titulo": [
+    "Ley 21.809: convivencia y buen trato escolar",
+    "Law 21.809: school climate and respect"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.809, con normas de convivencia, buen trato y bienestar de los equipos educativos para prevenir el acoso escolar, la discriminación y la violencia en los colegios. Las escuelas piden apoyo para aplicarla.",
+    "Law No. 21.809 is published, setting rules on school climate, respect and staff wellbeing to prevent bullying, discrimination and violence in schools. Schools ask for help to put it into practice."
+   ],
+   "opciones": [
+    {
+     "es": "Enviar duplas psicosociales a los colegios con más casos",
+     "en": "Send psychosocial teams to the schools with most cases",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Publicar protocolos y capacitar en línea a los docentes",
+     "en": "Publish protocols and train teachers online",
+     "ef": "K+1 A-1"
+    },
+    {
+     "es": "Convocar a docentes y apoderados a una mesa",
+     "en": "Bring teachers and parents to the table",
+     "ef": "C+1 K-1"
+    }
+   ]
+  },
+  "real_20260401_066": {
+   "titulo": [
+    "Ley 21.812: fortalecimiento del Ministerio Público",
+    "Law 21.812: strengthening the prosecution service"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.812, que fortalece el Ministerio Público. La Fiscalía es autónoma, pero su gobierno decide cuántos recursos acompañan la ley y qué destaca de ella.",
+    "Law No. 21.812 is published, strengthening the Public Prosecutor's Office. Prosecutors are independent, but your government decides how much funding goes with the law and what it highlights."
+   ],
+   "opciones": [
+    {
+     "es": "Financiar de inmediato las nuevas plazas de fiscales",
+     "en": "Fund the new prosecutor posts right away",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Escalonar los recursos en tres presupuestos",
+     "en": "Phase in the funding over three budgets",
+     "ef": "F+1 A-1",
+     "dif": [
+      26,
+      "A+1",
+      "Los recursos escalonados para la Fiscalía ya se notan en las causas.",
+      "The phased funding for prosecutors is now showing in the case files."
+     ]
+    },
+    {
+     "es": "Respetar su autonomía y no hacer anuncios",
+     "en": "Respect its independence and make no announcements",
+     "ef": "C+1 A-1"
+    }
+   ]
+  },
+  "real_20260416_067": {
+   "titulo": [
+    "Reforma 21.810: Gendarmería, fuerza de orden",
+    "Reform 21.810: the prison service becomes a police force"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.810, reforma constitucional que incorpora a Gendarmería de Chile a las Fuerzas de Orden y Seguridad Pública. Sus funcionarios esperan que el cambio se note en su carrera.",
+    "Law No. 21.810 is published, a constitutional reform that makes the Chilean prison service (Gendarmería) part of the law-and-order forces. Its staff hope the change will show in their careers."
+   ],
+   "opciones": [
+    {
+     "es": "Anunciar una ley de carrera para Gendarmería",
+     "en": "Announce a career law for the prison service",
+     "ef": "A+1 C+1 F-2"
+    },
+    {
+     "es": "Priorizar la seguridad de los penales más críticos",
+     "en": "Prioritize security in the most critical prisons",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Implementarla por etapas, sin gasto nuevo",
+     "en": "Implement it in stages, with no new spending",
+     "ef": "F+1 C-1"
+    }
+   ]
+  },
+  "real_20260525_070": {
+   "titulo": [
+    "Ley 21.819: gestión de la educación pública",
+    "Law 21.819: running public education"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.819, que modifica la ley de Nueva Educación Pública para fortalecer la gestión educativa y ordenar la instalación de los servicios locales. Varios traspasos de colegios siguen en curso.",
+    "Law No. 21.819 is published, amending the New Public Education Act to strengthen school management and the setup of local education services. Several school transfers are still under way."
+   ],
+   "opciones": [
+    {
+     "es": "Pausar traspasos hasta ordenar los servicios con problemas",
+     "en": "Pause transfers until the struggling services are fixed",
+     "ef": "R-1 A-1"
+    },
+    {
+     "es": "Seguir el calendario y reforzar los equipos",
+     "en": "Stick to the schedule and reinforce the teams",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Dar más decisiones a los directores de los colegios",
+     "en": "Give school principals more say",
+     "ef": "K+1 C-1"
+    }
+   ]
+  },
+  "real_20260528_071": {
+   "titulo": [
+    "Ley 21.825: plazos de la seguridad privada",
+    "Law 21.825: private security deadlines"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.825, que amplía el plazo para presentar y revisar los estudios de seguridad que exige la ley de seguridad privada y prorroga las autorizaciones vigentes. Empresas y municipios esperan señales.",
+    "Law No. 21.825 is published, extending the deadline to file and review the security studies required by the private security law and renewing existing permits. Companies and councils await guidance."
+   ],
+   "opciones": [
+    {
+     "es": "Usar el plazo extra para fiscalizar con más rigor",
+     "en": "Use the extra time for tougher inspections",
+     "ef": "R-1 K-1"
+    },
+    {
+     "es": "Simplificar los trámites a pymes y comercio",
+     "en": "Simplify the paperwork for small shops and businesses",
+     "ef": "A+1 R+1"
+    },
+    {
+     "es": "Revisar primero bancos y transporte de valores",
+     "en": "Review banks and cash-in-transit firms first",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20260602_072": {
+   "titulo": [
+    "Ley 21.816: evasión en el transporte público",
+    "Law 21.816: fare evasion on public transport"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.816, con medidas y nuevos mecanismos para enfrentar la evasión del pago del pasaje en el transporte público. Hay que decidir por dónde partir.",
+    "Law No. 21.816 is published, with measures and new tools to tackle fare evasion on public transport. You have to decide where to start."
+   ],
+   "opciones": [
+    {
+     "es": "Más fiscalizadores en buses y estaciones",
+     "en": "More inspectors on buses and at stations",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Torniquetes y puertas nuevas antes de multar",
+     "en": "New turnstiles and doors before any fines",
+     "ef": "F-2",
+     "dif": [
+      13,
+      "A+1 F+1",
+      "Las puertas nuevas bajaron la evasión sin peleas en los buses.",
+      "The new doors cut fare evasion without fights on the buses."
+     ]
+    },
+    {
+     "es": "Campaña de cultura del pago y rebaja a estudiantes",
+     "en": "A pay-your-fare campaign and a student discount",
+     "ef": "C+1 F-1"
+    }
+   ]
+  },
+  "real_20260605_073": {
+   "titulo": [
+    "Ley 21.823: probidad en Gendarmería",
+    "Law 21.823: integrity in the prison service"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.823, que obliga al personal de Gendarmería a presentar declaraciones de intereses y patrimonio, conforme a la ley de probidad. La asociación de funcionarios pide más plazo.",
+    "Law No. 21.823 is published, requiring prison service staff to file declarations of interests and assets under the integrity law. The staff association asks for more time."
+   ],
+   "opciones": [
+    {
+     "es": "Exigirlas en el plazo legal, sin excepciones",
+     "en": "Require them by the legal deadline, no exceptions",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Dar un plazo de apoyo y capacitación",
+     "en": "Allow a grace period with training",
+     "ef": "C+1 A-1"
+    },
+    {
+     "es": "Partir por los mandos y cruzar datos con Contraloría",
+     "en": "Start with senior officers and cross-check with the Comptroller",
+     "ef": "A+1 K-1"
+    }
+   ]
+  },
+  "real_20260617_074": {
+   "titulo": [
+    "Ley 21.815: ferias libres",
+    "Law 21.815: street markets"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.815, que reconoce a las ferias libres como pilar de la alimentación y el desarrollo local y les da un marco jurídico. Los feriantes piden apoyo para formalizarse.",
+    "Law No. 21.815 is published, recognizing open-air street markets as a pillar of food supply and local development and giving them a legal framework. Stallholders ask for help to formalize."
+   ],
+   "opciones": [
+    {
+     "es": "Un fondo para toldos, baños y pagos electrónicos",
+     "en": "A fund for awnings, toilets and card payments",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Dejar la aplicación a cada municipio",
+     "en": "Leave implementation to each council",
+     "ef": "K+1 A-1"
+    },
+    {
+     "es": "Firmar un convenio con su confederación en una feria",
+     "en": "Sign an agreement with their federation at a market",
+     "ef": "C+1 K-1"
+    }
+   ]
+  },
+  "real_20260617_075": {
+   "titulo": [
+    "Ley 21.818: cambio en el DL 3.500",
+    "Law 21.818: a change to Decree-Law 3.500"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.818, que reemplaza el artículo 5 bis del decreto ley N° 3.500, la norma base del sistema de pensiones. Es un cambio técnico, pero todo lo que toca las pensiones se vuelve noticia.",
+    "Law No. 21.818 is published, replacing article 5 bis of Decree-Law No. 3.500, the founding rule of the pension system. It is a technical change, but anything touching pensions makes the news."
+   ],
+   "opciones": [
+    {
+     "es": "Explicarlo en un punto de prensa de Trabajo",
+     "en": "Explain it at a Labor Ministry press briefing",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Dejar que lo explique la Superintendencia",
+     "en": "Let the regulator explain it",
+     "ef": "K+1 A-1"
+    },
+    {
+     "es": "Aprovechar para abrir una mesa previsional",
+     "en": "Use it to open pension talks",
+     "ef": "C+1 K-1"
+    }
+   ]
+  },
+  "real_20260622_076": {
+   "titulo": [
+    "Ley 21.830: reajuste del ingreso mínimo",
+    "Law 21.830: minimum wage increase"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.830, que reajusta el ingreso mínimo mensual, la asignación familiar y maternal y el subsidio familiar. Las pymes piden ayuda para absorber el alza.",
+    "Law No. 21.830 is published, raising the monthly minimum wage, the family and maternity allowance and the family subsidy. Small businesses ask for help to absorb the increase."
+   ],
+   "opciones": [
+    {
+     "es": "Compensar a las pymes con un subsidio transitorio",
+     "en": "Offset it for small businesses with a temporary subsidy",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Celebrarlo como un logro del gobierno",
+     "en": "Celebrate it as a government achievement",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Ligar el próximo reajuste a la productividad",
+     "en": "Tie the next increase to productivity",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20260710_077": {
+   "titulo": [
+    "Ley 21.831: más deuda para 2026",
+    "Law 21.831: more borrowing for 2026"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.831, que autoriza un mayor endeudamiento del gobierno central durante 2026. Hacienda debe decidir en qué se usa el margen y cómo se explica.",
+    "Law No. 21.831 is published, authorizing more central government borrowing in 2026. The Treasury must decide what the extra room is for and how to explain it."
+   ],
+   "opciones": [
+    {
+     "es": "Usarlo solo para cubrir el déficit y dar señal de orden",
+     "en": "Use it only to cover the deficit and signal discipline",
+     "ef": "F+1 A-1"
+    },
+    {
+     "es": "Destinarlo a inversión pública en regiones",
+     "en": "Put it into public investment in the regions",
+     "ef": "A+1 R+1",
+     "dif": [
+      26,
+      "F-1",
+      "Los intereses de la nueva deuda pesan en el presupuesto.",
+      "Interest on the new debt weighs on the budget."
+     ]
+    },
+    {
+     "es": "Usar menos de lo autorizado",
+     "en": "Borrow less than authorized",
+     "ef": "K+1 F-1"
+    }
+   ]
+  },
+  "real_20260731_078": {
+   "titulo": [
+    "Ley 21.833: protección tarifaria eléctrica",
+    "Law 21.833: electricity bill protection"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.833, de protección tarifaria eléctrica. Las cuentas de la luz preocupan a las familias y hay que decidir a quién llega primero el alivio.",
+    "Law No. 21.833 is published, protecting households from electricity rate hikes. Power bills worry families and you must decide who gets relief first."
+   ],
+   "opciones": [
+    {
+     "es": "Focalizar el alivio en los hogares más vulnerables",
+     "en": "Target the relief at the most vulnerable households",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Aplicarlo amplio y anunciarlo en cadena nacional",
+     "en": "Apply it broadly and announce it on national TV",
+     "ef": "A+2 F-2"
+    },
+    {
+     "es": "Negociar con las distribuidoras un aporte propio",
+     "en": "Negotiate a contribution from the power distributors",
+     "ef": "F+1 K-1",
+     "riesgo": [
+      0.35,
+      "A-1"
+     ]
+    }
+   ]
+  },
+  "real_20260812_079": {
+   "titulo": [
+    "Ley 21.827: orden y respeto en los colegios",
+    "Law 21.827: order and respect in schools"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la comunidad educativa. Directores, docentes y estudiantes la leen de maneras distintas.",
+    "Law No. 21.827 is published, setting security, order and respect measures for the school community. Principals, teachers and students read it in very different ways."
+   ],
+   "opciones": [
+    {
+     "es": "Aplicar las sanciones con firmeza desde el primer día",
+     "en": "Enforce the sanctions firmly from day one",
+     "ef": "A+1 C-1"
+    },
+    {
+     "es": "Combinar sanciones con programas de convivencia",
+     "en": "Combine sanctions with conflict-resolution programs",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Que cada colegio ajuste su propio reglamento",
+     "en": "Let each school adapt its own rules",
+     "ef": "K+1 R+1"
+    }
+   ]
+  },
+  "real_20260814_080": {
+   "titulo": [
+    "Ley 21.835: sistema de apoyos y cuidados",
+    "Law 21.835: the national care system"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.835, que modifica la ley que reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados. Las organizaciones de cuidadoras piden que llegue a sus casas.",
+    "Law No. 21.835 is published, amending the law that recognizes the right to care and creates the National Support and Care System. Caregiver groups want it to reach their homes."
+   ],
+   "opciones": [
+    {
+     "es": "Priorizar a quienes cuidan a personas con dependencia severa",
+     "en": "Prioritize those caring for people with severe dependency",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Abrir la credencial de cuidadora en todos los municipios",
+     "en": "Offer the caregiver card at every town hall",
+     "ef": "A+1 R+1"
+    },
+    {
+     "es": "Esperar el informe financiero antes de ampliar",
+     "en": "Wait for the cost report before expanding",
+     "ef": "F+1 A-1"
+    }
+   ]
+  },
+  "real_20260817_081": {
+   "titulo": [
+    "Ley 21.836: se amplía la Ley 21.748",
+    "Law 21.836: Law 21.748 is expanded"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.836, que extiende la vigencia y aumenta la cobertura de la Ley N° 21.748. Más personas quedan dentro y el gobierno decide cómo financiar y comunicar la ampliación.",
+    "Law No. 21.836 is published, extending Law No. 21.748 and widening its coverage. More people qualify and the government decides how to fund and communicate the expansion."
+   ],
+   "opciones": [
+    {
+     "es": "Financiarla reasignando gasto de otros programas",
+     "en": "Fund it by shifting money from other programs",
+     "ef": "F+1 C-1"
+    },
+    {
+     "es": "Financiarla con más gasto y celebrarla",
+     "en": "Fund it with new spending and celebrate it",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Informar casa por casa a los nuevos beneficiarios",
+     "en": "Inform new beneficiaries door to door",
+     "ef": "A+1 K-1"
+    }
+   ]
+  },
+  "real_20260820_082": {
+   "titulo": [
+    "Ley 21.834: perímetro de las cárceles",
+    "Law 21.834: prison perimeter security"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.834, que amplía la penalización del artículo 304 bis del Código Penal para reforzar la seguridad perimetral de los recintos penales. Gendarmería pide medios para aplicarla.",
+    "Law No. 21.834 is published, widening the penalties in article 304 bis of the Criminal Code to strengthen prison perimeter security. The prison service asks for the means to enforce it."
+   ],
+   "opciones": [
+    {
+     "es": "Comprar inhibidores y cámaras para los penales",
+     "en": "Buy signal jammers and cameras for prisons",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Coordinar policías y fiscalía en el perímetro",
+     "en": "Coordinate police and prosecutors around the walls",
+     "ef": "C+1 K-1"
+    },
+    {
+     "es": "Anunciar la ley y dejar el resto al presupuesto normal",
+     "en": "Announce the law and leave the rest to the regular budget",
+     "ef": "K+1 R+1"
+    }
+   ]
+  },
+  "real_20260904_083": {
+   "titulo": [
+    "Ley 21.840: bono de apoyo a la niñez",
+    "Law 21.840: child support bonus"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.840, que entrega un bono extraordinario de apoyo a la niñez. El pago se puede hacer rápido o con más control.",
+    "Law No. 21.840 is published, granting an extraordinary child support bonus. It can be paid quickly or with more checks."
+   ],
+   "opciones": [
+    {
+     "es": "Pagarlo de inmediato a toda la nómina",
+     "en": "Pay it at once to everyone on the list",
+     "ef": "A+2 R+1"
+    },
+    {
+     "es": "Revisar los datos antes de pagar",
+     "en": "Check the data before paying",
+     "ef": "R-1 A-1"
+    },
+    {
+     "es": "Pagarlo con un acto en una población",
+     "en": "Pay it out at an event in a working-class neighborhood",
+     "ef": "A+1 C-1"
+    }
+   ]
+  },
+  "real_20260914_084": {
+   "titulo": [
+    "Ley 21.839: nuevo juzgado laboral en Santiago",
+    "Law 21.839: a new labor court in Santiago"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.839, que crea un nuevo Juzgado de Letras del Trabajo en Santiago y fortalece otros juzgados laborales. Falta decidir el ritmo de instalación.",
+    "Law No. 21.839 is published, creating a new labor court in Santiago and strengthening other labor courts. The pace of setup is still to be decided."
+   ],
+   "opciones": [
+    {
+     "es": "Instalarlo este año con presupuesto adicional",
+     "en": "Set it up this year with extra funding",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Instalarlo con el presupuesto del próximo año",
+     "en": "Set it up with next year's budget",
+     "ef": "F+1 A-1"
+    },
+    {
+     "es": "Pedir que se priorice a los juzgados de regiones",
+     "en": "Ask that regional courts come first",
+     "ef": "C+1 K-1"
+    }
+   ]
+  },
+  "real_20260917_085": {
+   "titulo": [
+    "Ley 21.838: transferencia de tecnología",
+    "Law 21.838: technology transfer"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.838, que dicta normas sobre transferencia de tecnología y conocimiento. Universidades y empresas esperan reglas para llevar la investigación al mercado.",
+    "Law No. 21.838 is published, setting rules on technology and knowledge transfer. Universities and companies are waiting for rules to bring research to market."
+   ],
+   "opciones": [
+    {
+     "es": "Un fondo de arranque para empresas de universidades",
+     "en": "A seed fund for university spin-offs",
+     "ef": "F-1",
+     "dif": [
+      26,
+      "A+1 F+1",
+      "Las primeras empresas nacidas en universidades ya venden y contratan.",
+      "The first university spin-offs are already selling and hiring."
+     ]
+    },
+    {
+     "es": "Un reglamento simple y rápido, sin fondo nuevo",
+     "en": "Quick, simple regulations with no new fund",
+     "ef": "K+1 R+1"
+    },
+    {
+     "es": "Priorizar a las universidades regionales",
+     "en": "Put regional universities first",
+     "ef": "C+1 F-1"
+    }
+   ]
+  },
+  "real_20260923_086": {
+   "titulo": [
+    "Ley 21.842: seguridad en los condominios",
+    "Law 21.842: security in apartment blocks"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.842, que garantiza el derecho de los copropietarios a implementar medidas de seguridad en sus propias unidades. Las administraciones de edificios piden criterios claros.",
+    "Law No. 21.842 is published, guaranteeing owners the right to install security measures in their own units. Building managers ask for clear criteria."
+   ],
+   "opciones": [
+    {
+     "es": "Publicar una guía con lo que se permite",
+     "en": "Publish a guide to what is allowed",
+     "ef": "R-1 K-1"
+    },
+    {
+     "es": "Un subsidio de rejas y cámaras para condominios sociales",
+     "en": "A subsidy for gates and cameras in social housing blocks",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Dejar los conflictos a los juzgados de policía local",
+     "en": "Leave disputes to the local courts",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20261017_090": {
+   "titulo": [
+    "Ley 21.848: bonos, pescadores y Fogape",
+    "Law 21.848: bonuses, fishers and Fogape"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.848, que extiende los bonos de la Ley N° 21.811, concede un bono a pescadores artesanales y cambia el plazo de los aportes al Fogape. Caletas y pymes esperan el pago.",
+    "Law No. 21.848 is published, extending the bonuses of Law No. 21.811, granting a bonus to small-scale fishers and changing the deadline for contributions to Fogape, the small business guarantee fund. Coves and small firms await payment."
+   ],
+   "opciones": [
+    {
+     "es": "Pagar primero en las caletas, con un operativo en terreno",
+     "en": "Pay the fishing coves first, with teams on the ground",
+     "ef": "C+1 K-1"
+    },
+    {
+     "es": "Pagar todo en línea en una sola fecha",
+     "en": "Pay everything online on a single date",
+     "ef": "A+1 R+1"
+    },
+    {
+     "es": "Escalonar los pagos para cuidar la caja",
+     "en": "Stagger the payments to protect the budget",
+     "ef": "F+1 A-1"
+    }
+   ]
+  },
+  "real_20261017_091": {
+   "titulo": [
+    "Ley 21.850: reconstrucción y desarrollo",
+    "Law 21.850: reconstruction and development"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.850, para la reconstrucción nacional y el desarrollo económico y social. Es una ley amplia y el gobierno debe decidir qué parte ejecuta primero.",
+    "Law No. 21.850 is published, on national reconstruction and economic and social development. It is a broad law and the government must decide what to carry out first."
+   ],
+   "opciones": [
+    {
+     "es": "Partir por viviendas y caminos dañados",
+     "en": "Start with damaged homes and roads",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Partir por el apoyo a pymes y el empleo",
+     "en": "Start with support for small business and jobs",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Crear una oficina de seguimiento con informes públicos",
+     "en": "Set up a tracking office with public reports",
+     "ef": "R-1 K-1"
+    }
+   ]
+  },
+  "real_20261105_092": {
+   "titulo": [
+    "Ley 21.846: días de la Teletón y la familia",
+    "Law 21.846: Telethon Day and Family Day"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.846, que establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar. Es una buena noticia de bajo costo y el equipo discute cómo aprovecharla.",
+    "Law No. 21.846 is published, creating a National Telethon Day and a National Family Day. It is cheap good news and your team debates how to make the most of it."
+   ],
+   "opciones": [
+    {
+     "es": "Sumarse a la jornada solidaria con el gabinete",
+     "en": "Join the charity drive with the cabinet",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Agradecer en redes, sin protagonismo",
+     "en": "Say thanks online, without taking the spotlight",
+     "ef": "K+1 A-1"
+    },
+    {
+     "es": "Anunciar un plan de inclusión para la discapacidad",
+     "en": "Announce a disability inclusion plan",
+     "ef": "C+1 F-1"
+    }
+   ]
+  },
+  "real_20261105_093": {
+   "titulo": [
+    "Ley 21.853: amparo minero",
+    "Law 21.853: mining claim upkeep"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.853, que modifica el Código de Minería y otras leyes en materia de amparo minero. Hay concesiones sin trabajar y la pequeña minería pide no quedar fuera.",
+    "Law No. 21.853 is published, amending the Mining Code and other laws on how mining claims are kept in force. Some concessions sit idle and small-scale miners ask not to be left out."
+   ],
+   "opciones": [
+    {
+     "es": "Fiscalizar las concesiones ociosas",
+     "en": "Go after idle concessions",
+     "ef": "F+1 K-1"
+    },
+    {
+     "es": "Dar un trato especial a la pequeña minería",
+     "en": "Give small-scale mining special treatment",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Aplicarla tal cual y evitar el conflicto",
+     "en": "Apply it as written and avoid a fight",
+     "ef": "K+1 A-1"
+    }
+   ]
+  },
+  "real_20261109_094": {
+   "titulo": [
+    "Ley 21.847: prórroga de la Ley 21.368",
+    "Law 21.847: Law 21.368 is postponed"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.847, que prorroga la entrada en vigencia del reglamento de la Ley N° 21.368 y flexibiliza la aplicación de algunas de sus normas. Ambientalistas y comercio la leen distinto.",
+    "Law No. 21.847 is published, postponing the regulations of Law No. 21.368 and easing how some of its rules apply. Environmental groups and retailers read it very differently."
+   ],
+   "opciones": [
+    {
+     "es": "Usar la prórroga para preparar bien a los comercios",
+     "en": "Use the delay to get shops properly ready",
+     "ef": "C+1 A-1"
+    },
+    {
+     "es": "Comprometer que no habrá más prórrogas",
+     "en": "Pledge there will be no further delays",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Celebrar el alivio al comercio",
+     "en": "Hail the relief for retailers",
+     "ef": "K+1 C-1"
+    }
+   ]
+  },
+  "real_20261113_095": {
+   "titulo": [
+    "Ley 21.854: acceso a la justicia y víctimas",
+    "Law 21.854: access to justice and victims"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.854, que modifica la ley del Servicio Nacional de Acceso a la Justicia y la Defensoría de Víctimas para hacer más eficiente su instalación. Las víctimas piden que llegue pronto.",
+    "Law No. 21.854 is published, amending the law on the National Access to Justice Service and the Victims' Ombudsman to make its rollout more efficient. Victims want it to arrive soon."
+   ],
+   "opciones": [
+    {
+     "es": "Abrir primero oficinas donde hay más delitos",
+     "en": "Open offices first where crime is highest",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Ordenar bien la instalación aunque tarde más",
+     "en": "Get the rollout right even if it takes longer",
+     "ef": "R-1 A-1"
+    },
+    {
+     "es": "Instalarlo con personal de servicios que ya existen",
+     "en": "Staff it from existing services",
+     "ef": "F+1 R+1"
+    }
+   ]
+  },
+  "real_20261117_096": {
+   "titulo": [
+    "Ley 21.857: precio de los combustibles",
+    "Law 21.857: fuel prices"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.857, con medidas para contener las alzas de la gasolina y el diésel y aliviar la carga financiera del transporte de carga. Los camioneros piden más.",
+    "Law No. 21.857 is published, with measures to contain rises in petrol and diesel prices and ease the financial burden on freight haulers. The truckers want more."
+   ],
+   "opciones": [
+    {
+     "es": "Aplicar lo que dice la ley y no ceder más",
+     "en": "Apply the law as it stands and give no more",
+     "ef": "F+1",
+     "riesgo": [
+      0.35,
+      "A-1 C-1"
+     ]
+    },
+    {
+     "es": "Sumar una mesa con los camioneros",
+     "en": "Open talks with the truckers",
+     "ef": "C+1 K-1"
+    },
+    {
+     "es": "Extender el alivio a taxis y colectivos",
+     "en": "Extend the relief to taxis and shared cabs",
+     "ef": "A+1 F-2"
+    }
+   ]
+  },
+  "real_20261123_097": {
+   "titulo": [
+    "Ley 21.855: protección de datos personales",
+    "Law 21.855: personal data protection"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.855, que modifica la ley de protección de datos personales y de la agencia que la fiscaliza. Las empresas piden tiempo; los usuarios, protección real.",
+    "Law No. 21.855 is published, amending the personal data protection law and the agency that enforces it. Companies want time; users want real protection."
+   ],
+   "opciones": [
+    {
+     "es": "Dotar a la agencia de personal desde ya",
+     "en": "Staff the agency right away",
+     "ef": "A+1 F-1"
+    },
+    {
+     "es": "Dar a las pymes un plazo de adecuación",
+     "en": "Give small firms time to adapt",
+     "ef": "K+1 A-1"
+    },
+    {
+     "es": "Una campaña sobre los derechos de los usuarios",
+     "en": "A campaign on users' rights",
+     "ef": "C+1 K-1"
+    }
+   ]
+  },
+  "real_20261009_087": {
+   "titulo": [
+    "Ley 21.841: plazo de los derechos de agua",
+    "Law 21.841: deadline for water rights"
+   ],
+   "descripcion": [
+    "Se publica la Ley N° 21.841, que prorroga hasta 2030 el plazo para regularizar e inscribir derechos de aprovechamiento de aguas fijado en la reforma al Código de Aguas. Agricultores y comunidades miran cómo se aplica.",
+    "Law No. 21.841 is published, extending to 2030 the deadline set by the Water Code reform to regularize and register water use rights. Farmers and communities are watching how it is applied."
+   ],
+   "opciones": [
+    {
+     "es": "Brigadas que ayuden a pequeños agricultores a inscribir",
+     "en": "Teams to help small farmers register",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Usar el plazo extra para revisar los derechos sin uso",
+     "en": "Use the extra time to review unused rights",
+     "ef": "A+1 K-1"
+    },
+    {
+     "es": "Aplicar la prórroga sin más medidas",
+     "en": "Apply the extension with no further measures",
+     "ef": "K+1 C-1"
+    }
+   ]
+  },
+  "real_20261009_088": {
+   "titulo": [
+    "Ley 21.841: el registro de aguas",
+    "Law 21.841: the water rights registry"
+   ],
+   "descripcion": [
+    "Con la prórroga de la Ley N° 21.841, las solicitudes para inscribir derechos de aprovechamiento de aguas seguirán llegando hasta 2030. El gobierno decide cómo preparar a la Dirección General de Aguas.",
+    "With the extension in Law No. 21.841, applications to register water use rights will keep coming until 2030. The government decides how to prepare the Directorate General of Water."
+   ],
+   "opciones": [
+    {
+     "es": "Reforzar la DGA con oficinas en regiones",
+     "en": "Reinforce the water directorate with regional offices",
+     "ef": "C+1 F-1"
+    },
+    {
+     "es": "Digitalizar el trámite completo",
+     "en": "Move the whole process online",
+     "ef": "K+1 R+1"
+    },
+    {
+     "es": "Priorizar las cuencas con escasez hídrica",
+     "en": "Put drought-hit river basins first",
+     "ef": "A+1 K-1"
+    }
+   ]
+  }
+ }
+}

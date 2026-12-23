@@ -27,9 +27,11 @@ var _arte: TextureRect
 var _sup: Control  # capa superior: gema y cinta por encima de la ilustración
 var _vp: SubViewport  # caché: la carta pintada en una textura (ver _draw)
 var _lienzo: Control  # dentro de _vp: dibuja la carta y lleva la ilustración y la capa superior
+const ANCHO_BASE := 104.0  # ancho de diseño de la carta (ManoUI.ANCHO en vertical)
 const MARGEN_CACHE := 14.0  # el brillo de la elegida sale ~12 px del borde
 const ESCALA_CACHE := 1.25  # la elegida se ve a 1,15×: la textura se pinta algo más grande para que no se vea borrosa
 static var _texturas: Dictionary = {}
+static var escala_mano: float = 1.0  # R2-interfaz: escala de la mano (horizontal: cartas más grandes); la caché se pinta a esa resolución
 static var _premult: CanvasItemMaterial
 
 const SHADER_REDONDEADO := """
@@ -57,7 +59,7 @@ func configurar(p_carta: Dictionary, p_costo: int) -> void:
 	accessibility_name = nombre_accesible(carta, costo)  # lector de pantalla: la carta es un dibujo sin texto propio
 	if Disposicion.escritorio:  # Windows: cursor de mano y una pista al pasar el ratón; el clic derecho abre la ficha completa (ManoUI)
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tooltip_text = tr("%s · cuesta %d mov.\nClic derecho (mantenido): ver la ficha completa") % [String(carta.get("titulo", "")), costo]
+		tooltip_text = tr("%s · cuesta %s\nClic derecho (mantenido): ver la ficha completa") % [Idioma.t(String(carta.get("titulo", ""))), AvisoTextos.movs(costo)]
 	_preparar_arte()
 	queue_redraw()
 
@@ -79,7 +81,7 @@ func _ajustar_arte() -> void:
 		return
 	if size.x < 1.0:
 		return
-	var r := Rect2(5, 5, size.x - 10, size.y * 0.50)
+	var r := Rect2(5, 5, size.x - 10, _alto_arte())
 	_arte.position = r.position
 	_arte.size = r.size
 	var m := _arte.material as ShaderMaterial
@@ -120,10 +122,8 @@ func _dibujar_sup() -> void:
 	## Cinta de categoría y gema de PA, sobre la ilustración.
 	var base: Color = COLORES_CATEGORIA.get(String(carta["categoria"]), Tema.PANEL)
 	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
-	var cinta := Rect2(size.x - 68.0, 9, 62, 16)
-	_sup.draw_style_box(CajasCompartidas.degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
-	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
-	_gema_en(_sup, Vector2(21, 21), 14.0)
+	_cinta_cat(_sup, cat, Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5))
+	_gema_en(_sup, Vector2(21, 21) * _k(), 14.0 * _k())
 	if nueva:
 		cinta_nueva(_sup, size)
 
@@ -157,6 +157,15 @@ func _fondo_sin_arte(ci: CanvasItem, arte: Rect2, base: Color) -> void:
 	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), tr(nom), HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
 
 
+func _cinta_cat(ci: CanvasItem, cat: String, c1: Color, c2: Color) -> void:
+	## Cinta de la categoría arriba a la derecha (crece con la carta y con la letra grande, sin salirse de la ilustración).
+	var t := _letra(10.0)
+	var ancho := minf(size.x - 40.0 * _k(), maxf(62.0 * _k(), Tema.fuente_texto(800).get_string_size(cat, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x + 10.0))
+	var cinta := Rect2(size.x - ancho - 6.0 * _k(), 9.0 * _k(), ancho, float(t) + 6.0)
+	ci.draw_style_box(CajasCompartidas.degradada(c1, c2, 5), cinta)
+	ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, float(t) + 1.5), cat, HORIZONTAL_ALIGNMENT_CENTER, ancho, t, Tema.CREMA)
+
+
 func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
 	ci.draw_circle(c + Vector2(0, 1.5), r + 2.0, Color(0, 0, 0, 0.35))
 	ci.draw_circle(c, r + 2.0, Tema.OCEANO)
@@ -169,13 +178,14 @@ func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
 func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void:
 	var bueno := delta >= 0.0
 	ci.draw_style_box(CajasCompartidas.caja(Color("#23825A") if bueno else Tema.ROJO, 9), r)
+	var t := _letra(10.0)
 	var cx := r.position.x + 8.0
 	var cy := r.position.y + r.size.y * 0.5
 	if bueno:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
 	else:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
-	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
+	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + (r.size.y + float(t)) * 0.5 - 1.5), tr(texto), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, t, Tema.TEXTO)
 
 
 func _draw() -> void:
@@ -188,7 +198,7 @@ func _draw() -> void:
 		_ajustar_arte.call_deferred()  # el tamaño de la carta se fija después de configurar()
 	_asegurar_cache()
 	var total := size + Vector2(MARGEN_CACHE, MARGEN_CACHE) * 2.0
-	var k := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0) * ESCALA_CACHE
+	var k := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0) * maxf(ESCALA_CACHE, escala_mano * 1.15)
 	_vp.size_2d_override = Vector2i(ceili(total.x), ceili(total.y))
 	_vp.size = Vector2i(ceili(total.x * k), ceili(total.y * k))
 	_vp.oversampling_override = k
@@ -228,6 +238,21 @@ func _lienzo_nodo() -> Control:
 	return _lienzo
 
 
+func _k() -> float:
+	## R2-interfaz: tamaño de la carta respecto del de diseño (104 px de ancho); en horizontal la mano la pinta más grande.
+	return clampf(size.x / ANCHO_BASE, 0.6, 2.0) if size.x > 1.0 else 1.0
+
+
+func _letra(tam: float) -> int:
+	## R2-interfaz: la letra de la carta crece con el tamaño de la carta y con «Tamaño de letra» (a la mitad del aumento, como los botones).
+	return maxi(10, roundi(tam * _k() * Ajustes.escala_boton()))
+
+
+func _alto_arte() -> float:
+	## Con letra grande la ilustración cede alto al título y a los chips (de 50 % a 42 % de la carta con ×1,5).
+	return size.y * (0.50 - (Ajustes.escala_boton() - 1.0) * 0.32)
+
+
 func _pintar(ci: CanvasItem) -> void:
 	## La carta completa, dibujada en el lienzo de la caché (coordenadas de la carta).
 	var w := size.x
@@ -241,28 +266,28 @@ func _pintar(ci: CanvasItem) -> void:
 	var marco := CajasCompartidas.degradada(Color("#FFE08A"), Color("#B8851A"), 13) if elegida else CajasCompartidas.degradada(Color("#AEBCCB"), Color("#5D6E80"), 13)
 	ci.draw_style_box(marco, Rect2(Vector2.ZERO, size))
 	ci.draw_style_box(CajasCompartidas.degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
-	var arte := Rect2(5, 5, w - 10, h * 0.50)
+	var arte := Rect2(5, 5, w - 10, _alto_arte())
 	if _arte == null:
 		_fondo_sin_arte(ci, arte, base)
 	var cat: String = tr(String(NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())))
 	if _arte == null:
-		var cinta := Rect2(w - 68.0, 9, 62, 16)
-		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
-		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), tr(cat), HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
-		_gema_en(ci, Vector2(21, 21), 14.0)
+		_cinta_cat(ci, cat, Tema.ROJO if elegida else base.darkened(0.35), Tema.ROJO if elegida else base.darkened(0.35))
+		_gema_en(ci, Vector2(21, 21) * _k(), 14.0 * _k())
 		if nueva:
 			cinta_nueva(ci, size)
-	var tam_tit := 12 if elegida else 11
+	var tam_tit := _letra(12.0 if elegida else 11.0)
 	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit)
-	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tr(tit[0]),
+	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 5.0 + float(tit[1])), tr(tit[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
-	var y := h - 40.0
+	var ch := float(_letra(10.0)) + 7.0  # alto del chip: crece con la letra
+	var paso := ch + 2.0
+	var y := h - paso * 2.0 - 2.0
 	if etapa == "previa":  # en la etapa previa la carta solo prepara la lista de una región (F2, revisión 16-dic)
-		_chip_efecto(ci, Rect2(6, y, w - 12, 17), 1.0, Idioma.t("Prepara tu lista"))
-		_chip_efecto(ci, Rect2(6, y + 19.0, w - 12, 17), 1.0, Idioma.t("+ voto regional"))
+		_chip_efecto(ci, Rect2(6, y, w - 12, ch), 1.0, Idioma.t("Prepara tu lista"))
+		_chip_efecto(ci, Rect2(6, y + paso, w - 12, ch), 1.0, Idioma.t("+ voto regional"))
 	elif etapa == "campana":  # en campaña cuenta como promesa: solo su aprobación de campaña
-		_chip_efecto(ci, Rect2(6, y, w - 12, 17), valor_campana, "%s %s" % [Tema.dec_signo(valor_campana), _nombre_ind("aprobacion")])
-		_chip_efecto(ci, Rect2(6, y + 19.0, w - 12, 17), 1.0, Idioma.t("Promesa"))
+		_chip_efecto(ci, Rect2(6, y, w - 12, ch), valor_campana, "%s %s" % [Tema.dec_signo(valor_campana), _nombre_ind("aprobacion")])
+		_chip_efecto(ci, Rect2(6, y + paso, w - 12, ch), 1.0, Idioma.t("Promesa"))
 	else:
 		var efs := chips_ordenados(carta["efectos"])
 		for n in range(mini(2, efs.size())):
@@ -270,9 +295,8 @@ func _pintar(ci: CanvasItem) -> void:
 			var delta := float(ef["delta"])
 			var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
 			var txt := "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))]
-			if n == 1 and efs.size() > 2:
-				txt += " · +%d" % (efs.size() - 2)  # hay más efectos en la ficha (F3)
-			_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), -delta if String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else delta, txt)
+			# R2-interfaz: sin «· +N» al final del segundo chip (se leía como una cifra suelta); los demás efectos van en la franja y la ficha
+			_chip_efecto(ci, Rect2(6, y + float(n) * paso, w - 12, ch), -delta if String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else delta, txt)
 	if aviso != "":  # sin capital o sin caja: la carta lo dice antes de jugarla (F3)
 		var ra := Rect2(6, arte.end.y - 18.0, w - 12, 15)
 		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 6), ra)
@@ -312,16 +336,17 @@ static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:
 static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
 	## Devuelve [texto, tamaño] para que el título quepa en 2 líneas: baja a 10 pt y, si aún no cabe, corta en una palabra y añade "…".
 	var f := Tema.fuente_titulo()
-	for t in [tam, maxi(10, tam - 1), 10]:
+	var minimo := maxi(10, tam - 2)  # con letra grande no se vuelve a 10 pt: se corta antes (el título entero está en la franja)
+	for t in [tam, maxi(minimo, tam - 1), minimo]:
 		if _lineas(f, texto, ancho, t) <= 2:
 			return [texto, t]
 	var palabras := texto.split(" ")
 	while palabras.size() > 1:
 		palabras.remove_at(palabras.size() - 1)
 		var cand := " ".join(palabras) + "…"
-		if _lineas(f, cand, ancho, 10) <= 2:
-			return [cand, 10]
-	return [texto, 10]
+		if _lineas(f, cand, ancho, minimo) <= 2:
+			return [cand, minimo]
+	return [texto, minimo]
 
 
 static func _lineas(f: Font, texto: String, ancho: float, tam: int) -> int:

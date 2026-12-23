@@ -99,7 +99,7 @@ func _init() -> void:
 		limpio.terminar_turno()
 	_check(bool(limpio.mod.mundo.visitar("JPN", "cooperacion")["ok"]), "segunda visita tras la espera")
 	var g: Dictionary = JSON.parse_string(JSON.stringify(limpio.estado.exportar_guardado(Datos.huella(datos))))
-	_check((g["entradas"] as Array).filter(func(x: Dictionary) -> bool: return String(x["tipo"]) == "ext").size() == 2, "las visitas están en el guardado")
+	_check((g["entradas"] as Array).filter(func(x: Dictionary) -> bool: return String(x["tipo"]) == "ext" and String(x.get("modulo", "")) == "mundo").size() == 2, "las visitas están en el guardado")  # §R11: la campaña también deja «ext» (entrevistas)
 	var re := Partida.reproducir(datos, g)
 	_check(re != null and re.estado.calcular_huella() == limpio.estado.calcular_huella(), "el replay de una partida con visitas da el mismo estado")
 	var otro := _gobierno_real(datos, 33)

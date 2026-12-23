@@ -5,7 +5,7 @@ max_contexto_economia caracteres con las reglas de texto del formato."""
 import math
 
 CLAVES = {"indicadores", "informe", "contexto"}
-CLAVES_IND = {"inicial", "media"}
+CLAVES_IND = {"inicial", "media", "max"}  # «max»: techo propio de la época, hasta techo_libre
 
 
 def _num(v) -> bool:
@@ -51,8 +51,11 @@ def errores(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
             err.append(f"«economia.indicadores»: indicador desconocido «{i}»")
             continue
         lo, hi = float(defs[i]["min"]), techo(defs[i])
+        libre = techo({k: v for k, v in defs[i].items() if k != "max"})
+        if isinstance(x, dict) and "max" in x:
+            hi = x["max"] if _num(x["max"]) and lo <= x["max"] <= max(hi, libre) else -math.inf
         if not isinstance(x, dict) or not x or any(k not in CLAVES_IND or not _num(v) or not lo <= v <= hi for k, v in x.items()):
-            err.append(f"«economia.indicadores.{i}» lleva «inicial» o «media», números de {lo} a {hi}")
+            err.append(f"«economia.indicadores.{i}» lleva «inicial», «media» o «max», números de {lo} a {max(hi, libre)}")
 
 
 def autoprueba(validar, base: dict, args: tuple) -> list:

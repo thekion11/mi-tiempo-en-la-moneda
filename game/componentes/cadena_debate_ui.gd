@@ -119,7 +119,7 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 			return
 		var ops: Array = [{"texto": Idioma.t("Aceptar el debate"), "detalle": Idioma.t("Tres rondas en vivo. Lee cada ataque y elige cómo responder."), "accion": func() -> void: debate(d, fin)},
 			{"texto": Idioma.t("Más tarde"), "detalle": Idioma.t("Queda pendiente en el Despacho hasta que venza el plazo. Si no vas, es silla vacía."), "abre": false, "accion": func() -> void: pass}]
-		if String(ev["debate"]["motivo"]) != "campana":
+		if not String(ev["debate"]["motivo"]) in ["campana", "balotaje"]:  # §R9: en campaña no se rechaza (silla vacía)
 			ops.append({"texto": Idioma.t("Rechazar la invitación"), "detalle": Idioma.t("Cuesta un poco de aprobación y molesta a la prensa, menos que no llegar."), "abre": false,
 				"accion": func() -> void: _rechazar(d)})
 		_paso(d, [_moderadora(motor, Idioma.t(String(ev["descripcion"])))], ops, fin)

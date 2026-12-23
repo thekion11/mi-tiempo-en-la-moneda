@@ -48,6 +48,8 @@ static func visible(motor: MotorTurno, clave: String) -> bool:
 	## «Modo simple» (§EG) oculta los paneles avanzados de SIMPLES siempre, también fuera del tutorial progresivo.
 	if Ajustes.leer("modo_simple") and SIMPLES.has(clave):
 		return false
+	if motor != null and EscenarioCascara.oculto(motor.estado.partido.get("escenario"), clave):
+		return false  # R2-epocas_cascara: sistema de hoy que no existía en la época del escenario (Mundo antes de 1945, Comité antes de 1968…)
 	if not activo(motor) or _vistos().has(clave):
 		return true
 	var sem := _semanas(motor)

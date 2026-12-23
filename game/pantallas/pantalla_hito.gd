@@ -105,7 +105,7 @@ static func texto_gobernador(ajuste: float) -> String:
 	if is_zero_approx(ajuste):
 		return ""
 	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
-	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % [Idioma.t("tuyo") if ajuste < 0.0 else Idioma.t("opositor"), "−" if ajuste < 0.0 else "+", p]
 
 
 static func etapas(motor: MotorTurno, obra: Dictionary) -> PanelContainer:

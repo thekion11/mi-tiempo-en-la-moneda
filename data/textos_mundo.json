@@ -1,0 +1,289 @@
+{
+ "nota": "§R10 (22-dic-2026): fichas de los países más relevantes para Chile (vínculo, temas y tono) y lo que gana y cede Chile con cada acuerdo comercial. Solo presentación (fuera de la huella). Las fichas usan hechos públicos y conocidos, sin cifras; «gana» y «cede» son una lectura general del juego, no un análisis del texto de cada tratado; los acuerdos «inventados» lo dicen.",
+ "paises": {
+  "ARG": {
+   "vinculo": "Comparte con Chile la frontera más larga del continente. El Tratado de Paz y Amistad de 1984 cerró el conflicto del Beagle.",
+   "temas": "Pasos fronterizos, gas y energía, minería binacional, turismo.",
+   "tono": "Cercano y con altibajos: hermanos que discuten."
+  },
+  "PER": {
+   "vinculo": "Vecino del norte. La Corte Internacional de Justicia fijó el límite marítimo en 2014 y ambos son socios en la Alianza del Pacífico.",
+   "temas": "Comercio en la frontera Tacna-Arica, migración, pesca, puertos.",
+   "tono": "Cordial y pragmático, con memoria histórica."
+  },
+  "BOL": {
+   "vinculo": "Vecino sin relaciones diplomáticas plenas con Chile desde 1978: se tratan a nivel consular. La Corte Internacional de Justicia falló sobre el mar en 2018 y sobre el Silala en 2022.",
+   "temas": "Acceso al mar, libre tránsito por puertos chilenos, aguas compartidas, migración.",
+   "tono": "Delicado: cada gesto se lee como señal."
+  },
+  "BRA": {
+   "vinculo": "La mayor economía de Sudamérica y uno de los principales socios de Chile en la región. Tienen un acuerdo de libre comercio vigente desde 2022.",
+   "temas": "Comercio, inversiones cruzadas, corredor bioceánico, turismo.",
+   "tono": "Amistoso y sin fronteras en disputa."
+  },
+  "USA": {
+   "vinculo": "Socio histórico. El tratado de libre comercio rige desde 2004 y la cooperación cubre ciencia, defensa y astronomía.",
+   "temas": "Comercio, inversión, seguridad, visas, cobre y litio.",
+   "tono": "Cordial y atento a cada giro de Washington."
+  },
+  "CHN": {
+   "vinculo": "El principal socio comercial de Chile. Chile fue el primer país latinoamericano en firmar un tratado de libre comercio con China, vigente desde 2006.",
+   "temas": "Cobre, cerezas, litio, inversión en energía e infraestructura.",
+   "tono": "Pragmático: mucho comercio, poca política."
+  },
+  "JPN": {
+   "vinculo": "Socio comercial de larga data, con un acuerdo de asociación económica desde 2007. Sus empresas invierten en minería chilena.",
+   "temas": "Cobre, salmón, vino, cooperación sísmica.",
+   "tono": "Formal y confiable."
+  },
+  "KOR": {
+   "vinculo": "El acuerdo con Chile, vigente desde 2004, fue el primer tratado de libre comercio de Corea del Sur.",
+   "temas": "Cobre, fruta, tecnología, autos.",
+   "tono": "Amistoso y técnico."
+  },
+  "IND": {
+   "vinculo": "Un mercado enorme con el que Chile tiene un acuerdo de alcance parcial desde 2007.",
+   "temas": "Cobre, minerales, farmacéutica, ampliar el acuerdo.",
+   "tono": "Abierto, con mucho por construir."
+  },
+  "ESP": {
+   "vinculo": "Lazos históricos, de idioma y familia. Sus empresas tienen fuerte presencia en servicios en Chile.",
+   "temas": "Inversión en energía, banca y concesiones; cultura; migración en ambos sentidos.",
+   "tono": "Cercano y familiar."
+  },
+  "DEU": {
+   "vinculo": "Socio europeo clave dentro del acuerdo con la Unión Europea.",
+   "temas": "Hidrógeno verde, energía, formación técnica, maquinaria.",
+   "tono": "Serio y orientado a proyectos."
+  },
+  "FRA": {
+   "vinculo": "Miembro permanente del Consejo de Seguridad y socio dentro del acuerdo con la Unión Europea.",
+   "temas": "Cultura, ciencia, defensa, cambio climático.",
+   "tono": "Cordial y con peso multilateral."
+  },
+  "GBR": {
+   "vinculo": "Socio histórico. Tras su salida de la Unión Europea, el acuerdo de asociación con Chile rige desde 2021.",
+   "temas": "Comercio, servicios financieros, Antártica, educación.",
+   "tono": "Correcto y tradicional."
+  },
+  "AUS": {
+   "vinculo": "País minero del Pacífico, socio en el CPTPP, con un tratado de libre comercio desde 2009. Ambos reclaman territorio antártico.",
+   "temas": "Minería, educación, Antártica, agricultura.",
+   "tono": "Amistoso entre pares del sur."
+  },
+  "NZL": {
+   "vinculo": "Socio del P4 y del acuerdo de economía digital (DEPA), pioneros en acuerdos del Pacífico.",
+   "temas": "Economía digital, agricultura, Antártica.",
+   "tono": "Cercano y de ideas parecidas."
+  },
+  "MEX": {
+   "vinculo": "Socio en la Alianza del Pacífico con un tratado de libre comercio desde 1999.",
+   "temas": "Comercio, cultura, cooperación consular.",
+   "tono": "Fraterno y estable."
+  },
+  "COL": {
+   "vinculo": "Socio en la Alianza del Pacífico. Su comunidad en Chile es una de las más numerosas.",
+   "temas": "Migración, comercio, seguridad.",
+   "tono": "Cordial y cooperativo."
+  },
+  "ECU": {
+   "vinculo": "Socio del Pacífico sin frontera común, con un acuerdo de integración comercial desde 2022.",
+   "temas": "Comercio, seguridad marítima, migración.",
+   "tono": "Amistoso."
+  },
+  "URY": {
+   "vinculo": "Socio del Cono Sur con un tratado de libre comercio desde 2018.",
+   "temas": "Comercio, servicios, coordinación en el Mercosur.",
+   "tono": "Cercano y sin conflictos."
+  },
+  "PRY": {
+   "vinculo": "Socio sudamericano con un acuerdo comercial vigente desde 2024.",
+   "temas": "Corredor bioceánico, comercio, energía.",
+   "tono": "Amistoso."
+  },
+  "VEN": {
+   "vinculo": "Su comunidad es la más numerosa entre los extranjeros que viven en Chile. La relación política ha tenido etapas tensas.",
+   "temas": "Migración, servicios consulares, derechos humanos.",
+   "tono": "Tenso y sensible."
+  },
+  "CAN": {
+   "vinculo": "Socio con un tratado de libre comercio desde 1997 y gran inversionista en la minería chilena.",
+   "temas": "Minería, inversión, pueblos indígenas, educación.",
+   "tono": "Cordial y estable."
+  }
+ },
+ "acuerdos": {
+  "eau": {
+   "gana": "Puerta al Golfo para fruta, alimentos y servicios, e inversión en energía.",
+   "cede": "Abre su mercado a manufacturas y servicios del socio."
+  },
+  "pasfta": {
+   "gana": "Acceso preferente a Singapur, centro financiero y logístico de Asia.",
+   "cede": "Reglas comunes que dejan menos margen para proteger sectores propios."
+  },
+  "paraguay": {
+   "gana": "Más comercio con un vecino del corredor bioceánico.",
+   "cede": "Competencia para productores agrícolas en algunos rubros."
+  },
+  "cptpp": {
+   "gana": "Un club del Pacífico con mercados grandes y reglas modernas.",
+   "cede": "Compromisos en propiedad intelectual e inversión que generaron debate en el país."
+  },
+  "brasil": {
+   "gana": "Reglas para servicios, compras públicas y comercio digital con la mayor economía de la región.",
+   "cede": "Más competencia para algunas industrias locales."
+  },
+  "depa": {
+   "gana": "Reglas para el comercio digital y los datos con socios avanzados.",
+   "cede": "Compromisos sobre flujos de datos que limitan algunas regulaciones propias."
+  },
+  "reino_unido": {
+   "gana": "Mantener el acceso que tenía por la Unión Europea tras el Brexit.",
+   "cede": "Poco: se replicaron reglas que ya existían."
+  },
+  "japon": {
+   "gana": "Mercado exigente para cobre, salmón y vino, e inversión japonesa.",
+   "cede": "Apertura a autos y bienes industriales japoneses."
+  },
+  "india": {
+   "gana": "Un primer paso hacia un mercado enorme, con rebajas en algunos productos.",
+   "cede": "Rebajas acotadas para productos indios."
+  },
+  "mercosur": {
+   "gana": "Integración con los vecinos del Atlántico y acceso para manufacturas chilenas.",
+   "cede": "Competencia para la agricultura tradicional chilena."
+  },
+  "alianza_pacifico": {
+   "gana": "Un bloque con Colombia, México y Perú para comerciar y atraer inversión juntos.",
+   "cede": "Coordinar posiciones que antes decidía solo."
+  },
+  "malasia": {
+   "gana": "Acceso al sudeste asiático para minerales y alimentos.",
+   "cede": "Apertura a manufacturas malasias."
+  },
+  "hong_kong": {
+   "gana": "Una puerta comercial y financiera hacia China.",
+   "cede": "Compromisos de apertura en servicios."
+  },
+  "centroamerica": {
+   "gana": "Mercado cercano para alimentos procesados y servicios.",
+   "cede": "Competencia en algunos productos agrícolas."
+  },
+  "p4": {
+   "gana": "El acuerdo pionero del Pacífico, base de tratados posteriores.",
+   "cede": "Abrir sectores a socios pequeños pero muy competitivos."
+  },
+  "peru": {
+   "gana": "Comercio fluido con el vecino del norte e inversión cruzada.",
+   "cede": "Competencia en comercio y servicios de la frontera."
+  },
+  "ecuador": {
+   "gana": "Más comercio y reglas de inversión con un socio del Pacífico.",
+   "cede": "Apertura a productos ecuatorianos como el banano."
+  },
+  "colombia": {
+   "gana": "Mercado grande y creciente para productos y servicios chilenos.",
+   "cede": "Competencia en servicios y algunos alimentos."
+  },
+  "bolivia": {
+   "gana": "Comercio con un vecino y uso de los puertos chilenos.",
+   "cede": "Preferencias a productos bolivianos."
+  },
+  "tailandia": {
+   "gana": "Acceso al sudeste asiático para cobre, fruta y alimentos.",
+   "cede": "Apertura a autos y bienes de consumo tailandeses."
+  },
+  "vietnam": {
+   "gana": "Un mercado de rápido crecimiento para alimentos y minerales.",
+   "cede": "Competencia de manufacturas y textiles."
+  },
+  "venezuela": {
+   "gana": "Comercio con preferencias arancelarias.",
+   "cede": "Preferencias a productos venezolanos, en una relación inestable."
+  },
+  "eeuu": {
+   "gana": "Acceso al mayor mercado del mundo e inversión estadounidense.",
+   "cede": "Compromisos en propiedad intelectual, compras públicas e inversión."
+  },
+  "indonesia": {
+   "gana": "Puerta a un país de enorme población en Asia.",
+   "cede": "Apertura a productos indonesios."
+  },
+  "cuba": {
+   "gana": "Comercio acotado y cooperación.",
+   "cede": "Preferencias a productos cubanos."
+  },
+  "uruguay": {
+   "gana": "Reglas modernas de servicios e inversión con un vecino del Cono Sur.",
+   "cede": "Poco: los mercados ya estaban abiertos entre sí."
+  },
+  "panama": {
+   "gana": "Acceso a un centro logístico de las Américas.",
+   "cede": "Apertura en servicios y comercio."
+  },
+  "argentina": {
+   "gana": "Reglas para servicios, compras públicas y comercio electrónico con el vecino.",
+   "cede": "Más competencia para algunas pymes de servicios."
+  },
+  "mexico": {
+   "gana": "Comercio amplio con una gran economía latinoamericana.",
+   "cede": "Competencia para la industria y la agroindustria."
+  },
+  "union_europea": {
+   "gana": "Acceso a un mercado rico para fruta, vino, salmón y minerales, y cooperación política.",
+   "cede": "Reglas exigentes de origen, sanidad y propiedad intelectual."
+  },
+  "efta": {
+   "gana": "Acceso a Suiza, Noruega, Islandia y Liechtenstein, mercados de alto ingreso.",
+   "cede": "Apertura a manufacturas y servicios europeos."
+  },
+  "corea": {
+   "gana": "Mercado tecnológico para cobre y fruta.",
+   "cede": "Apertura a autos y electrónica coreanos."
+  },
+  "canada": {
+   "gana": "Inversión minera e inversión con reglas claras.",
+   "cede": "Apertura a bienes y servicios canadienses."
+  },
+  "turquia": {
+   "gana": "Puerta entre Europa y Asia para alimentos y minerales.",
+   "cede": "Competencia de manufacturas turcas."
+  },
+  "china": {
+   "gana": "El mayor comprador de cobre y fruta chilenos.",
+   "cede": "Apertura a manufacturas chinas y más dependencia de un solo comprador."
+  },
+  "australia": {
+   "gana": "Socio minero del Pacífico con reglas modernas de servicios.",
+   "cede": "Competencia de un exportador minero y agrícola parecido."
+  },
+  "cepa_india": {
+   "gana": "Un acuerdo inventado: ampliaría el acceso al mercado indio.",
+   "cede": "Tendría que abrir a la farmacéutica y los servicios indios."
+  },
+  "tlc_filipinas": {
+   "gana": "Un acuerdo inventado: nuevo mercado asiático para alimentos.",
+   "cede": "Tendría que abrir a la electrónica filipina."
+  },
+  "tlc_nigeria": {
+   "gana": "Un acuerdo inventado: primer gran socio en África occidental.",
+   "cede": "Riesgos de un mercado lejano y poco conocido."
+  },
+  "acuerdo_marruecos": {
+   "gana": "Un acuerdo inventado: socio en fertilizantes y en la puerta de África.",
+   "cede": "Competencia en fruta y hortalizas."
+  },
+  "tlc_egipto": {
+   "gana": "Un acuerdo inventado: acceso al norte de África y Medio Oriente.",
+   "cede": "Apertura a textiles y productos egipcios."
+  },
+  "inversion_arabia": {
+   "gana": "Un acuerdo inventado: capital para energía e infraestructura.",
+   "cede": "Garantías a la inversión extranjera que limitan cambios futuros."
+  },
+  "mineria_sudafrica": {
+   "gana": "Un acuerdo inventado: cooperación técnica entre dos países mineros.",
+   "cede": "Compartir conocimiento con un competidor."
+  }
+ }
+}

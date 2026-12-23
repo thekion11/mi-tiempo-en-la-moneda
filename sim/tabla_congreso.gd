@@ -306,7 +306,7 @@ func cerrar_semana() -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()
 	if activo():
 		_asignar(_m)
-	return _m.cartas.resolver_proyectos() + _m.agenda.avanzar()
+	return _m.cartas.resolver_proyectos() + _m.mod.exigencia.premiar_agenda(_m.agenda.avanzar())  # §R7: la agenda promulgada da capital
 
 
 func _asignar(_m: MotorTurno) -> void:

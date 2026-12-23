@@ -118,7 +118,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Feedback.iniciar(self); Musica.iniciar(self); Voces.iniciar(self); RitmoCuadros.iniciar(self)  # #232: 60 fps en el día y 30 en menús (teléfono)
-	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura del video (Fondo Audiovisual)
+	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self); Accesible.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura (Fondo Audiovisual); §R11 foco con teclado
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
@@ -129,7 +129,7 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
+		Movimiento.presion(n); Feedback.enganchar(n as BaseButton); Accesible.etiquetar_boton(n as BaseButton)  # toque genérico (Fondo Audiovisual, punto 5); §R11: nombre accesible del botón de ícono
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
@@ -143,7 +143,7 @@ func _cambiar(p: Control) -> void:
 	p.offset_left = lado
 	p.offset_right = -lado
 	add_child(p)
-	Movimiento.entrar_pantalla(p)  # se funde y sube; el tween muere con la pantalla
+	Movimiento.entrar_pantalla(p); Accesible.foco_inicial(p, not (p is PantallaDia))  # se funde y sube; §R11: con teclado, el foco en su primer control
 
 
 func mostrar_error_datos(faltan: Array) -> void:
@@ -181,6 +181,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.nueva.connect(mostrar_afiliacion); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
+	m.gobernar.connect(func() -> void: _iniciar_campana(InicioRapido.partido(datos), true))  # R2-interfaz: «Saltar al gobierno» (11-mar-2026, semana 1 de gobierno)
 	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
 	_cambiar(m)
 
@@ -210,12 +211,7 @@ func _repetir_ultima() -> void:
 		return
 	if FileAccess.file_exists(RUTA_ULTIMA):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_ULTIMA))  # archivo dañado: se descarta
-	var resp: Array[Dictionary] = []
-	for q in datos["ideologia"]["preguntas"]:
-		resp.append(q["opciones"][1])
-	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, tr("Movimiento Cívico Austral"), tr("MCA"), "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
-	GeneradorPartido.aplicar_habilidad(base, String(datos["leyes"]["habilidades"]["defecto"]), String(datos["leyes"]["habilidades"]["colores"][0]), datos["leyes"]["habilidades"])
-	_iniciar_campana(base, true)
+	_iniciar_campana(InicioRapido.partido_defecto(datos), true)
 
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
@@ -237,8 +233,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 		var p := PantallaDesarrolloPartido.new(); p.motor = motor; p.listo.connect(func() -> void: guardar(); mostrar_dia()); _cambiar(p)
 	else:
 		mostrar_dia()
-	if anterior != null:
-		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
+	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 
 
 func mostrar_gabinete() -> void:
@@ -265,6 +260,8 @@ func continuar_guardado() -> void:
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(RUTA_RESPALDO), ProjectSettings.globalize_path(RUTA_GUARDADO))
 			g = b
 			recuperado = true
+	if MigracionGuardado.continuar(self, g):  # §R9: otra versión de los datos ya no descarta la partida: se reproduce con los datos nuevos
+		return
 	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or str(g.get("huella_datos", "")) != _huella_datos:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
@@ -285,8 +282,7 @@ func continuar_guardado() -> void:
 		guardar_instantanea()  # el próximo arranque ya no tendrá que simular el historial
 	UrbanoBase.reiniciar()
 	mostrar_dia()
-	if anterior != null:
-		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
+	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 	if _pantalla is PantallaDia:
 		(_pantalla as PantallaDia).retomar_decisiones()  # una decisión que quedó abierta al cerrarse la app
 	if recuperado and _pantalla is PantallaDia:
@@ -344,7 +340,7 @@ func guardar() -> void:
 	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
-			guardar_instantanea(); IndicadorGuardado.mostrar(self)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»
+			guardar_instantanea(); IndicadorGuardado.mostrar(self); HistorialFiscal.anotar(motor)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»; R2: punto del gráfico de Hacienda
 	RegistroPrueba.anotar("accion", motor, _huella_datos)
 
 

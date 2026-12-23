@@ -17,6 +17,43 @@ static func sugerido(esc: Variant) -> String:
 	return "gobierno" if InicioEscenario.es_gobierno(esc) else "campana"
 
 
+static func con_memoria(esc: Variant) -> bool:
+	## true si el escenario trae hechos de memoria (EscenarioEventos `memoria`: derechos humanos, matanzas) o se mide por legitimidad
+	## (el régimen militar): la hoja avisa antes de jugar.
+	if not Escenario.hay(esc):
+		return false
+	if EscenarioLegitimidad.hay(esc):
+		return true
+	var evs: Variant = (esc as Dictionary).get("eventos", [])
+	return evs is Array and (evs as Array).any(func(ev: Variant) -> bool: return ev is Dictionary and bool(ev.get("memoria", false)))
+
+
+static func que_cambia(esc: Variant) -> String:
+	## «Sin Congreso · inflación media de 20 % · se mide por legitimidad · mandato desde 1973-09-11»: lo que cambia frente a la partida de
+	## hoy, en una línea ("" si nada de eso cambia). Solo lee el escenario.
+	if not Escenario.hay(esc):
+		return ""
+	var e: Dictionary = esc
+	var partes: Array[String] = []
+	if EscenarioCamaras.es_sin(e):
+		partes.append(Idioma.t("sin Congreso: se gobierna por decreto"))
+	elif e.get(EscenarioCamaras.CAMPO) is Dictionary:
+		partes.append(Idioma.t("Senado de %d y Cámara de %d") % [int(e["congreso"].get("senadores", 0)), int(e["congreso"].get("diputados", 0))])
+	var inf: Variant = (e.get("economia", {}) as Dictionary).get("indicadores", {}).get("inflacion") if e.get("economia") is Dictionary and e["economia"].get("indicadores") is Dictionary else null
+	if inf is Dictionary and inf.has("media"):
+		partes.append(Idioma.t("inflación media de %s %%") % Tema.dec(float(inf["media"])))
+	if EscenarioLegitimidad.hay(e):
+		partes.append(Idioma.t("se mide por legitimidad"))
+	if EscenarioCalendario.hay(e):
+		partes.append(Idioma.t("mandato desde el %s") % String(e["calendario"].get("inicio_mandato", "")))
+	if e.get("bancada_propia") is Dictionary and InicioEscenario.es_gobierno(e):
+		partes.append(Idioma.t("tu bancada: %d senadores y %d diputados") % [int(e["bancada_propia"].get("senadores", 0)), int(e["bancada_propia"].get("diputados", 0))])
+	if partes.is_empty():
+		return ""
+	var t := " · ".join(partes)
+	return t.left(1).to_upper() + t.substr(1)
+
+
 static func con_inicio(esc: Dictionary, inicio: String) -> Dictionary:
 	## Copia del escenario que empieza donde eligió el jugador. Si eligió lo sugerido, la copia es idéntica al escenario; si eligió la
 	## campaña en un escenario de gobierno, se va también la bancada propia (solo sirve al empezar en el gobierno).
@@ -41,10 +78,10 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 		var nom := String(jc.get("nombre", ""))
 		filas.append([EpocaModos.JUGAR_COMO, Idioma.t("Jugar como %s") % nom if nom != "" else Idioma.t("Jugar como el gobernante de la época"),
 			(Idioma.t("Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia.") if nom != ""
-			else Idioma.t("Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años.")) % Idioma.t(String(jc.get("partido_nombre", "")))])
+			else Idioma.t("Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años.")) % AvisoTextos.sin_parentesis(Idioma.t(String(jc.get("partido_nombre", ""))))])
 	if not en.is_empty():
 		filas.append([EpocaModos.ENFRENTAR, Idioma.t("Enfrentar al presidente real"),
-			Idioma.t("Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia.") % [TextosEpoca.nombre(String(en.get("nombre", ""))), Idioma.t(String(en.get("partido_nombre", "")))]])  # un nombre o «la candidatura que ganó la elección real»
+			Idioma.t("Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia.") % [TextosEpoca.nombre(String(en.get("nombre", ""))), AvisoTextos.sin_parentesis(Idioma.t(String(en.get("partido_nombre", ""))))]])  # un nombre o «la candidatura que ganó la elección real»
 	for f in filas:
 		var b := Tema.boton_secundario(String(f[1]), Tema.ORO, 52)
 		b.name = "Modo_" + String(f[0])
@@ -97,7 +134,20 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: D
 	sc.add_child(c)
 	c.add_child(Tema.etiqueta("¿Desde dónde quieres jugar?", 20, Tema.TEXTO, true))
 	c.add_child(Tema.etiqueta(Idioma.t(str(esc.get("titulo", ""))), 14, Tema.ORO, true))
+	if con_memoria(esc):  # R1-dictadura: aviso de contexto antes de jugar 1973-1990 y los gobiernos con matanzas
+		var av := Tema.etiqueta("Incluye hechos de violaciones de derechos humanos, contados como memoria y con fuente.", 12, Tema.CREMA)
+		av.name = "AvisoContexto"
+		av.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		c.add_child(av)
+	var cambia := que_cambia(esc)  # R2-editor: una línea con lo que distingue la época o el escenario
+	if cambia != "":
+		var qc := Tema.etiqueta(cambia, 12, Tema.TEXTO_SUAVE)
+		qc.name = "QueCambia"
+		qc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		c.add_child(qc)
+	var antes := c.get_child_count()
 	_modos(c, capa, esc, modos, al_elegir)
+	var con_modos := c.get_child_count() > antes  # en las épocas los modos van primero: el juego libre no se destaca en dorado
 	var sug := sugerido(esc)
 	var primero: Button = null
 	for op in OPCIONES:
@@ -106,8 +156,8 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: D
 		var caja := VBoxContainer.new()
 		caja.add_theme_constant_override("separation", 4)
 		if marcado:
-			caja.add_child(Tema.etiqueta("Sugerencia del autor", 11, Tema.ORO, false, 600))
-		var b := Tema.boton(String(op[1]), Tema.ORO, Tema.TINTA, 15, 52) if marcado else Tema.boton_secundario(String(op[1]), Tema.CREMA, 52)
+			caja.add_child(Tema.etiqueta("Sugerencia del autor", 11, Tema.TEXTO_SUAVE if con_modos else Tema.ORO, false, 600))
+		var b := Tema.boton(String(op[1]), Tema.ORO, Tema.TINTA, 15, 52) if marcado and not con_modos else Tema.boton_secundario(String(op[1]), Tema.CREMA, 52)
 		b.name = "JugarDesde_" + id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0

@@ -145,7 +145,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			else:
 				out.append(Idioma.t("Si creas una constructora o un banco de suelo, las obras avanzan más rápido y con menos retrasos."))
 		"gabinete":
-			out.append(Idioma.t("Esta semana puedes delegar hasta %d cartas en tus ministros sin gastar movimientos; cada uno puede fallar según su competencia.") % int(motor.catalogo_leyes["delegacion"]["max_por_turno"]))
+			out.append(Idioma.t("Esta semana puedes delegar hasta %d cartas en tus ministros; cada una cuesta %s, menos que jugarla, y puede fallar según su competencia.") % [int(motor.catalogo_leyes["delegacion"]["max_por_turno"]),
+					Tema.cuantos(int(motor.catalogo_leyes["delegacion"].get("costo_mov", 0)), Idioma.t("movimiento"), Idioma.t("movimientos"))])
 		"mundo":
 			out.append(Idioma.t("Las visitas de Estado son misiones con objetivo: elige un país y cumple lo que te pide para mejorar la relación."))
 		"partido":

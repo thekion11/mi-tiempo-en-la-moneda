@@ -74,7 +74,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/camino-de-la-madera/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -84,15 +84,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Camino de la Madera",
+  "titulo": "Relicitar: Camino de la Madera",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -119,7 +119,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-acceso-nororiente-a-santiago/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -129,15 +129,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Acceso Nororiente a Santiago",
+  "titulo": "Relicitar: Acceso Nororiente a Santiago",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -164,7 +164,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-alternativas-de-acceso-a-iquique/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -174,15 +174,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Alternativas de Acceso a Iquique",
+  "titulo": "Relicitar: Alternativas de Acceso a Iquique",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -258,7 +258,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-americo-vespucio-oriente-tramo-el-salto-principe-de-gales/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -268,15 +268,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Américo Vespucio Oriente Tramo El Salto",
+  "titulo": "Relicitar: Américo Vespucio Oriente Tramo El Salto",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -303,7 +303,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-autopista-concepcion-cabrero/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -313,15 +313,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Autopista Concepción – Cabrero",
+  "titulo": "Relicitar: Autopista Concepción – Cabrero",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -348,7 +348,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-autopista-de-la-region-de-antofagasta/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -358,15 +358,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Autopista de la Región de Antofagasta",
+  "titulo": "Relicitar: Autopista de la Región de Antofagasta",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -393,7 +393,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-camino-internacional-ruta-60-ch/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -403,15 +403,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Camino Internacional Ruta 60 CH",
+  "titulo": "Relicitar: Camino Internacional Ruta 60 CH",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -487,7 +487,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-centro-de-justicia-de-santiago/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -497,15 +497,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Centro de Justicia de Santiago",
+  "titulo": "Relicitar: Centro de Justicia de Santiago",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -532,7 +532,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-centro-metropolitano-de-vehiculos-retirados-de-circulacion/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -542,15 +542,15 @@
    "meta": "meta_obras_1"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Centro Metropolitano de Vehículos Retirados",
+  "titulo": "Relicitar: Centro Metropolitano de Vehículos Retirados",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -626,7 +626,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-complejo-fronterizo-los-libertadores/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -636,15 +636,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Complejo Fronterizo Los Libertadores",
+  "titulo": "Relicitar: Complejo Fronterizo Los Libertadores",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -720,7 +720,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-conexion-vial-suiza-las-rejas/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -730,15 +730,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Conexión Vial Suiza – Las Rejas",
+  "titulo": "Relicitar: Conexión Vial Suiza – Las Rejas",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -765,7 +765,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-corredor-de-transporte-publico-av-santa-rosa/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -775,15 +775,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Corredor de Transporte Público Av. Santa Rosa",
+  "titulo": "Relicitar: Corredor de Transporte Público Av. Santa Rosa",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -810,7 +810,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-embalse-convento-viejo-ii-etapa-vi-region/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -820,15 +820,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Embalse Convento Viejo II Etapa, VI Región",
+  "titulo": "Relicitar: Embalse Convento Viejo II Etapa, VI Región",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "medioambiente_agua"
@@ -855,7 +855,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-embalse-la-punilla/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -865,15 +865,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Embalse La Punilla",
+  "titulo": "Relicitar: Embalse La Punilla",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "medioambiente_agua"
@@ -949,7 +949,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/embalse-nueva-la-punilla/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -959,15 +959,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Embalse Nueva La Punilla",
+  "titulo": "Relicitar: Embalse Nueva La Punilla",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "medioambiente_agua"
@@ -994,7 +994,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-estacion-de-intercambio-modal-la-cisterna/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -1004,15 +1004,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estación de Intercambio Modal La Cisterna",
+  "titulo": "Relicitar: Estación de Intercambio Modal La Cisterna",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -1039,7 +1039,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-estaciones-de-transbordo-para-transporte-publico/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1049,15 +1049,15 @@
    "meta": "meta_obras_1"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estaciones de Transbordo para Transporte Público",
+  "titulo": "Relicitar: Estaciones de Transbordo para Transporte Público",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -1084,7 +1084,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-estadio-techado-parque-ohiggins/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1094,15 +1094,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estadio Techado Parque O’Higgins",
+  "titulo": "Relicitar: Estadio Techado Parque O’Higgins",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -1129,7 +1129,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-hospital-de-antofagasta/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1139,15 +1139,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Hospital de Antofagasta",
+  "titulo": "Relicitar: Hospital de Antofagasta",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "salud_hospitales"
@@ -1321,7 +1321,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-hospital-de-maipu-y-la-florida/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -1331,15 +1331,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Hospital de Maipú y La Florida",
+  "titulo": "Relicitar: Hospital de Maipú y La Florida",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "salud_hospitales"
@@ -1415,7 +1415,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-hospital-felix-bulnes/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1425,15 +1425,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Hospital Félix Bulnes",
+  "titulo": "Relicitar: Hospital Félix Bulnes",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "salud_hospitales"
@@ -1558,7 +1558,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-interconexion-vial-santiago-valparaiso-vina-del-mar-ruta-68/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1568,15 +1568,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Interconexión Santiago-Valparaíso",
+  "titulo": "Relicitar: Interconexión Santiago-Valparaíso",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -1603,7 +1603,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-mejoramiento-ruta-g-21/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1613,15 +1613,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Mejoramiento Ruta G-21",
+  "titulo": "Relicitar: Mejoramiento Ruta G-21",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -1697,7 +1697,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-mejoramiento-y-conservacion-de-la-ruta-43/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -1707,15 +1707,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Mejoramiento",
+  "titulo": "Relicitar: Mejoramiento y Conservación de la Ruta 43",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -1742,7 +1742,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-nuevo-aeropuerto-region-de-la-araucania/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -1752,15 +1752,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Nuevo Aeropuerto Región de La Araucanía",
+  "titulo": "Relicitar: Nuevo Aeropuerto Región de La Araucanía",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -1836,7 +1836,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-nuevo-establecimiento-penitenciario-de-talca/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -1846,15 +1846,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Nuevo Establecimiento Penitenciario de Talca",
+  "titulo": "Relicitar: Nuevo Establecimiento Penitenciario de Talca",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "seguridad_carceles"
@@ -1979,7 +1979,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-plaza-de-la-ciudadania-etapa-1/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -1989,15 +1989,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Plaza de la Ciudadanía, Etapa 1",
+  "titulo": "Relicitar: Plaza de la Ciudadanía, Etapa 1",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -2024,7 +2024,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-programa-penitenciario-grupo-1-iquique-la-serena-rancagua/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2034,15 +2034,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Programa Penitenciario Grupo 1",
+  "titulo": "Relicitar: Programa Penitenciario Grupo 1",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "seguridad_carceles"
@@ -2069,7 +2069,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-programa-penitenciario-grupo-3-santiago-valdivia-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2079,15 +2079,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Programa Penitenciario Grupo 3",
+  "titulo": "Relicitar: Programa Penitenciario Grupo 3",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "seguridad_carceles"
@@ -2114,7 +2114,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-puerto-terrestre-los-andes/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2124,15 +2124,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Puerto Terrestre Los Andes",
+  "titulo": "Relicitar: Puerto Terrestre Los Andes",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -2404,7 +2404,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-red-vial-litoral-central/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2414,15 +2414,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Red Vial Litoral Central",
+  "titulo": "Relicitar: Red Vial Litoral Central",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2449,7 +2449,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-160-tramo-tres-pinos-acceso-norte-a-coronel/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2459,15 +2459,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 160 Tramo Tres Pinos",
+  "titulo": "Relicitar: Ruta 160 Tramo Tres Pinos",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2596,7 +2596,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-collipulli-temuco/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2606,15 +2606,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Collipulli – Temuco",
+  "titulo": "Relicitar: Ruta 5 Tramo Collipulli – Temuco",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2641,7 +2641,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-la-serena-vallenar/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2651,15 +2651,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo La Serena – Vallenar",
+  "titulo": "Relicitar: Ruta 5 Tramo La Serena – Vallenar",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2686,7 +2686,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-puerto-montt-pargua/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2696,15 +2696,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Puerto Montt – Pargua",
+  "titulo": "Relicitar: Ruta 5 Tramo Puerto Montt – Pargua",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2731,7 +2731,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-rio-bueno-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2741,15 +2741,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Río Bueno – Puerto Montt",
+  "titulo": "Relicitar: Ruta 5 Tramo Río Bueno – Puerto Montt",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2776,7 +2776,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-santiago-talca-y-acceso-sur-a-santiago/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2786,15 +2786,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Santiago – Talca",
+  "titulo": "Relicitar: Ruta 5 Tramo Santiago – Talca",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2821,7 +2821,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-temuco-rio-bueno/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2831,15 +2831,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Temuco – Río Bueno",
+  "titulo": "Relicitar: Ruta 5 Tramo Temuco – Río Bueno",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2866,7 +2866,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-vallenar-caldera/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2876,15 +2876,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Vallenar – Caldera",
+  "titulo": "Relicitar: Ruta 5 Tramo Vallenar – Caldera",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2911,7 +2911,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-57-santiago-colina-los-andes/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -2921,15 +2921,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 57 Santiago – Colina – Los Andes",
+  "titulo": "Relicitar: Ruta 57 Santiago – Colina – Los Andes",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -2956,7 +2956,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-interportuaria-talcahuano-penco/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -2966,15 +2966,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta Interportuaria Talcahuano – Penco",
+  "titulo": "Relicitar: Ruta Interportuaria Talcahuano – Penco",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3001,7 +3001,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-sistema-americo-vespucio-norponiente-av-el-salto-ruta-78/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3011,15 +3011,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Sistema Américo Vespucio Norponiente",
+  "titulo": "Relicitar: Sistema Américo Vespucio Norponiente",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3046,7 +3046,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-sistema-americo-vespucio-sur-ruta-78-av-grecia/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3056,15 +3056,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Sistema Américo Vespucio Sur, Ruta 78",
+  "titulo": "Relicitar: Sistema Américo Vespucio Sur, Ruta 78",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3140,7 +3140,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-sistema-norte-sur-autopista-central/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3150,15 +3150,15 @@
    "meta": "meta_obras_1"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Sistema Norte – Sur (Autopista Central)",
+  "titulo": "Relicitar: Sistema Norte – Sur (Autopista Central)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3185,7 +3185,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-sistema-oriente-poniente-costanera-norte/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3195,15 +3195,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Sistema Oriente – Poniente (Costanera Norte)",
+  "titulo": "Relicitar: Sistema Oriente – Poniente (Costanera Norte)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3279,7 +3279,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-variante-melipilla/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3289,15 +3289,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Variante Melipilla",
+  "titulo": "Relicitar: Variante Melipilla",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3324,7 +3324,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-variante-vespucio-el-salto-kennedy-tunel-san-cristobal/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3334,15 +3334,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Variante Vespucio El Salto – Kennedy",
+  "titulo": "Relicitar: Variante Vespucio El Salto – Kennedy",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3418,7 +3418,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/cuarta-concesion-aeropuerto-diego-aracena-de-iquique/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3428,15 +3428,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Cuarta Concesión Aeropuerto Diego Aracena",
+  "titulo": "Relicitar: Cuarta Concesión Aeropuerto Diego Aracena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3463,7 +3463,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/cuarta-concesion-aeropuerto-el-tepual-de-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3473,15 +3473,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Cuarta Concesión Aeropuerto El Tepual",
+  "titulo": "Relicitar: Cuarta Concesión Aeropuerto El Tepual",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3508,7 +3508,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/estacion-intermodal-quinta-normal/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3518,15 +3518,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estación Intermodal Quinta Normal",
+  "titulo": "Relicitar: Estación Intermodal Quinta Normal",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_edificacion"
@@ -3606,7 +3606,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-acceso-vial-aeropuerto-arturo-merino-benitez/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3616,15 +3616,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Acceso Vial Aeropuerto AMB",
+  "titulo": "Relicitar: 1.ª Concesión Acceso Vial Aeropuerto AMB",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -3651,7 +3651,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-carlos-ibanez-del-campo-de-punta-arenas/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3661,15 +3661,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto Carlos Ibáñez",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto Carlos Ibáñez",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3696,7 +3696,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-carriel-sur-de-concepcion/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3706,15 +3706,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Primera concesión Aeropuerto Carriel Sur",
+  "titulo": "Relicitar: Primera concesión Aeropuerto Carriel Sur",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3741,7 +3741,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-cerro-moreno-de-antofagasta/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3751,15 +3751,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto Cerro Moreno",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto Cerro Moreno",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3786,7 +3786,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-diego-aracena-de-iquique/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3796,15 +3796,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto Diego Aracena de Iquique",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto Diego Aracena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3831,7 +3831,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-el-loa-de-calama/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3841,15 +3841,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto El Loa de Calama",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto El Loa de Calama",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3876,7 +3876,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-el-tepual-de-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3886,15 +3886,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto El Tepual",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto El Tepual",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3921,7 +3921,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-internacional-arturo-merino-benitez/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -3931,15 +3931,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto Internacional AMB",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto Internacional AMB",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -3966,7 +3966,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-aeropuerto-la-florida-de-la-serena/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -3976,15 +3976,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Aeropuerto La Florida de La Serena",
+  "titulo": "Relicitar: 1.ª Concesión Aeropuerto La Florida de La Serena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4011,7 +4011,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-autopista-santiago-san-antonio-ruta-78/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4021,15 +4021,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Autopista Santiago – San Antonio",
+  "titulo": "Relicitar: 1.ª Concesión Autopista Santiago – San Antonio",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4056,7 +4056,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-camino-nogales-puchuncavi/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4066,15 +4066,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Camino Nogales – Puchuncaví",
+  "titulo": "Relicitar: 1.ª Concesión Camino Nogales – Puchuncaví",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4101,7 +4101,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-del-aeropuerto-chacalluta-de-arica/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4111,15 +4111,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión del Aeropuerto Chacalluta de Arica",
+  "titulo": "Relicitar: 1.ª Concesión del Aeropuerto Chacalluta de Arica",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4146,7 +4146,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-nuevo-aeropuerto-regional-de-atacama/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4156,15 +4156,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Nuevo Aeropuerto Regional",
+  "titulo": "Relicitar: 1.ª Concesión Nuevo Aeropuerto Regional",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4191,7 +4191,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-ruta-5-tramo-chillan-collipulli/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4201,15 +4201,15 @@
    "meta": "meta_obras_2"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Ruta 5 Tramo Chillán – Collipulli",
+  "titulo": "Relicitar: 1.ª Concesión Ruta 5 Tramo Chillán – Collipulli",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4236,7 +4236,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-ruta-5-tramo-los-vilos-la-serena/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4246,15 +4246,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Ruta 5 Tramo Los Vilos – La Serena",
+  "titulo": "Relicitar: 1.ª Concesión Ruta 5 Tramo Los Vilos – La Serena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4281,7 +4281,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/concesion-ruta-5-tramo-santiago-los-vilos/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4291,15 +4291,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Ruta 5 Tramo Santiago – Los Vilos",
+  "titulo": "Relicitar: 1.ª Concesión Ruta 5 Tramo Santiago – Los Vilos",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4326,7 +4326,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-ruta-5-tramo-talca-chillan/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4336,15 +4336,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Ruta 5 Tramo Talca – Chillán",
+  "titulo": "Relicitar: 1.ª Concesión Ruta 5 Tramo Talca – Chillán",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4371,7 +4371,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/ruta-del-itata-concesion-acceso-norte-a-concepcion/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4381,15 +4381,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Ruta del Itata",
+  "titulo": "Relicitar: 1.ª Concesión Ruta del Itata",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4416,7 +4416,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-rutas-del-loa/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4426,15 +4426,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Rutas del Loa",
+  "titulo": "Relicitar: 1.ª Concesión Rutas del Loa",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4461,7 +4461,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/primera-concesion-tunel-el-melon/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4471,15 +4471,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 1.ª Concesión Túnel El Melón",
+  "titulo": "Relicitar: 1.ª Concesión Túnel El Melón",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4656,7 +4656,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/ruta-5-tramo-caldera-antofagasta/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4666,15 +4666,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Ruta 5 Tramo Caldera – Antofagasta",
+  "titulo": "Relicitar: Ruta 5 Tramo Caldera – Antofagasta",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4750,7 +4750,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-acceso-vial-aeropuerto-arturo-merino-benitez/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4760,15 +4760,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Acceso Vial Aeropuerto AMB",
+  "titulo": "Relicitar: 2.ª Concesión Acceso Vial Aeropuerto AMB",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -4795,7 +4795,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aerodromo-la-florida-de-la-serena/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4805,15 +4805,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeródromo La Florida de La Serena",
+  "titulo": "Relicitar: 2.ª Concesión Aeródromo La Florida de La Serena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4840,7 +4840,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-andres-sabella-ex-cerro-moreno-de-antofagasta/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -4850,15 +4850,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto Andrés Sabella",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto Andrés Sabella",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4885,7 +4885,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-arturo-merino-benitez/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4895,15 +4895,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto AMB",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto AMB",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4930,7 +4930,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-carlos-ibanez-del-campo-de-punta-arenas/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4940,15 +4940,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto Carlos Ibáñez",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto Carlos Ibáñez",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -4975,7 +4975,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-carriel-sur-de-concepcion/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -4985,15 +4985,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto Carriel Sur",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto Carriel Sur",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -5118,7 +5118,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-diego-aracena-de-iquique/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -5128,15 +5128,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto Diego Aracena de Iquique",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto Diego Aracena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -5163,7 +5163,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-el-loa-de-calama/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -5173,15 +5173,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto El Loa de Calama",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto El Loa de Calama",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -5208,7 +5208,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-aeropuerto-el-tepual-de-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -5218,15 +5218,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Aeropuerto El Tepual",
+  "titulo": "Relicitar: 2.ª Concesión Aeropuerto El Tepual",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -5645,7 +5645,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-programa-penitenciario-grupo-2-antofagasta-y-concepcion/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -5655,15 +5655,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Programa Penitenciario Grupo 2",
+  "titulo": "Relicitar: 2.ª Concesión Programa Penitenciario Grupo 2",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "seguridad_carceles"
@@ -6286,7 +6286,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/segunda-concesion-tunel-el-melon/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -6296,15 +6296,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: 2.ª Concesión Túnel El Melón",
+  "titulo": "Relicitar: 2.ª Concesión Túnel El Melón",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "obras_vial"
@@ -6478,7 +6478,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/tercera-concesion-aeropuerto-diego-aracena-de-iquique/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -6488,15 +6488,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Tercera Concesión Aeropuerto Diego Aracena",
+  "titulo": "Relicitar: Tercera Concesión Aeropuerto Diego Aracena",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -6523,7 +6523,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/tercera-concesion-aeropuerto-el-loa-de-calama/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -6533,15 +6533,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Tercera Concesión Aeropuerto El Loa de Calama",
+  "titulo": "Relicitar: Tercera Concesión Aeropuerto El Loa de Calama",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -6568,7 +6568,7 @@
    "verificado": false,
    "fuente_url": "https://concesiones.mop.gob.cl/project/tercera-concesion-aeropuerto-el-tepual-de-puerto-montt/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "relicitar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -6578,15 +6578,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Tercera Concesión Aeropuerto El Tepual",
+  "titulo": "Relicitar: Tercera Concesión Aeropuerto El Tepual",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": 0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -7297,7 +7297,7 @@
    "verificado": false,
    "fuente_url": "https://dtpr.gob.cl/wp-content/uploads/2026/11/Ficha-Antofagasta-2026v4.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -7307,15 +7307,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Servicio E01 de buses eléctricos de Antofagasta",
+  "titulo": "Conservar: Servicio E01 de buses eléctricos de Antofagasta",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -7534,7 +7534,8 @@
    "verificado": false,
    "fuente_url": "https://www.minsal.cl/presidente-kast-junto-a-ministra-de-salud-inaugura-centro-oncologico-ambulatorio-infantil-en-la-region-de-la-araucania/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-04-29"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -8015,7 +8016,7 @@
    "verificado": false,
    "fuente_url": "https://dtpr.gob.cl/wp-content/uploads/2026/11/Ficha-Araucania-2026v3-octubre-2026-1-2-1.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -8025,15 +8026,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Recaudo electrónico",
+  "titulo": "Conservar: Recaudo electrónico",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -9464,7 +9465,8 @@
    "verificado": false,
    "fuente_url": "https://goreatacama.gob.cl/2026/10/28/vallenar-inaugura-nuevo-cesfam-altiplano-norte-inversion-de-mas-de-10-mil-millones-del-gobierno-regional-beneficiara-a-miles-de-familias/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-10"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -9607,7 +9609,8 @@
    "verificado": false,
    "fuente_url": "https://goreatacama.gob.cl/2026/11/05/chanaral-recupera-un-espacio-para-las-familias-inauguran-la-renovada-plaza-cerro-corazon-con-inversion-de-757-millones-del-gobierno-regional/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-11"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -9845,7 +9848,7 @@
    "verificado": false,
    "fuente_url": "https://dtpr.gob.cl/wp-content/uploads/2026/11/Ficha_Atacama_2026V4.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -9855,15 +9858,15 @@
    "meta": "meta_transportes_3"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Red Copiapó de Movilidad: sistema",
+  "titulo": "Conservar: Red Copiapó de Movilidad",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -10182,7 +10185,7 @@
    "verificado": false,
    "fuente_url": "https://www.minsal.cl/presidente-de-la-republica-gabriel-boric-inaugura-el-nuevo-hospital-de-chile-chico/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -10191,19 +10194,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Hospital Dr. Leopoldo Ortega de Chile Chico",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Hospital Dr. Leopoldo Ortega de Chile Chico",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "salud_hospitales"
+  "arte": "salud_hospitales",
+  "obra": {
+   "nombre": "Ampliación: Hospital Dr. Leopoldo Ortega de Chile Chico",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_aysen_infraestructura_fundacional_universidad_de_aysen",
@@ -10333,7 +10340,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Acelerar: Mejoramiento",
+  "titulo": "Acelerar: Mejoramiento y Ampliación Provisoria Jardín",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -13417,7 +13424,8 @@
    "verificado": false,
    "fuente_url": "https://www.mop.gob.cl/mop-inaugura-nueva-caleta-anahuac-en-puerto-montt-que-beneficiara-a-cerca-de-400-pescadores-artesanales/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-07-10"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -13991,7 +13999,7 @@
    "verificado": false,
    "fuente_url": "https://vialidad.mop.gob.cl/2026/02/05/vialidad-de-los-lagos-inauguro-puente-el-negro/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -14001,15 +14009,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Puente El Negro, Ruta W-807 (Chana – Chumeldén)",
+  "titulo": "Conservar: Puente El Negro, Ruta W-807 (Chana – Chumeldén)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "obras_vial"
@@ -14769,7 +14777,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Mejoramiento",
+  "titulo": "Mejoramiento y pavimentación Ruta T-60 Camino Viejo",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -16753,7 +16761,7 @@
    "verificado": false,
    "fuente_url": "https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/09-Maule-Memoria-2025.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -16763,15 +16771,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Mejoramiento Borde Costero Llico",
+  "titulo": "Conservar: Mejoramiento Borde Costero Llico",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "economia_puertos"
@@ -16896,7 +16904,7 @@
    "verificado": false,
    "fuente_url": "https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/09-Maule-Memoria-2025.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -16906,15 +16914,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Mejoramiento Integral Aeródromo El Boldo",
+  "titulo": "Conservar: Mejoramiento Integral Aeródromo El Boldo",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "transportes_aeropuertos"
@@ -18345,7 +18353,7 @@
    "verificado": false,
    "fuente_url": "https://dtpr.gob.cl/wp-content/uploads/2026/09/Ficha-Maule-agosto.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -18355,15 +18363,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Sistema regulado de buses de Talca (238 máquinas)",
+  "titulo": "Conservar: Sistema regulado de buses de Talca",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -18633,7 +18641,7 @@
    "verificado": false,
    "fuente_url": "https://www.minsal.cl/ministra-de-salud-ximena-aguilera-inaugura-moderno-cesfam-eduardo-frei-montalva-en-la-cisterna/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -18642,19 +18650,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: CESFAM Eduardo Frei Montalva, La Cisterna",
+  "costo_pa": 2,
+  "titulo": "Ampliar: CESFAM Eduardo Frei Montalva, La Cisterna",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "salud_hospitales"
+  "arte": "salud_hospitales",
+  "obra": {
+   "nombre": "Ampliación: CESFAM Eduardo Frei Montalva, La Cisterna",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_ciudad_sanitaria_la_platina_cesfam_cosam_crs_y_hospital",
@@ -18727,7 +18739,7 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2025/05/08/gobernador-claudio-orrego-y-alcalde-italo-bravo-de-pudahuel-fiscalizan-en-terreno-el-nuevo-colector-san-juan-valdes/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -18737,15 +18749,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Colector San Juan Valdés, Pudahuel",
+  "titulo": "Conservar: Colector San Juan Valdés, Pudahuel",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "medioambiente_agua"
@@ -18772,7 +18784,7 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2026/03/10/autoridades-inauguran-nueva-comisaria-de-la-farfana-en-maipu/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -18781,19 +18793,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Comisaría La Farfana (29ª Comisaría), Maipú",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Comisaría La Farfana (29ª Comisaría), Maipú",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "seguridad_carceles"
+  "arte": "seguridad_carceles",
+  "obra": {
+   "nombre": "Ampliación: Comisaría La Farfana (29ª Comisaría), Maipú",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_conservacion_del_puente_los_carros",
@@ -20098,7 +20114,7 @@
    "meta": null
   },
   "costo_pa": 2,
-  "titulo": "Construcción",
+  "titulo": "Construcción y mejoramiento conexión vial",
   "efectos": [
    {
     "ind": "aprobacion",
@@ -20186,7 +20202,7 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2025/04/28/autoridades-encabezan-inauguracion-de-cuartel-pdi-en-san-ramon/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -20195,19 +20211,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Cuartel BICRIM PDI San Ramón",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Cuartel BICRIM PDI San Ramón",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "seguridad_carceles"
+  "arte": "seguridad_carceles",
+  "obra": {
+   "nombre": "Ampliación: Cuartel BICRIM PDI San Ramón",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_cuartel_pdi_quilicura",
@@ -20231,7 +20251,7 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2026/02/25/autoridades-inauguran-nuevo-cuartel-pdi-en-quilicura-que-refuerza-combate-al-crimen-organizado-en-la-rm/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -20240,19 +20260,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Cuartel PDI Quilicura",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Cuartel PDI Quilicura",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "seguridad_carceles"
+  "arte": "seguridad_carceles",
+  "obra": {
+   "nombre": "Ampliación: Cuartel PDI Quilicura",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_eco_barrio_la_platina_4_500_viviendas_la_pintana",
@@ -20324,7 +20348,7 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2025/07/11/gobernador-orrego-inaugura-nueva-estacion-de-buses-electricos-y-parque-con-9-plazas-en-pirque/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -20334,15 +20358,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estación de buses eléctricos con electrolinera",
+  "titulo": "Conservar: Estación de buses eléctricos con electrolinera",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -20368,7 +20392,8 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2026/08/29/gobierno-de-santiago-inaugura-renovado-estadio-la-montura-tras-mas-de-una-decada-de-espera-en-san-miguel/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-08-29"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -20511,7 +20536,7 @@
    "verificado": false,
    "fuente_url": "https://parvularia.mineduc.cl/el-arte-de-violeta-el-nuevo-jardin-infantil-de-la-junji-que-impulsa-la-educacion-inicial-en-macul/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -20520,18 +20545,22 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Jardín Infantil El Arte de Violeta, Macul",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Jardín Infantil El Arte de Violeta, Macul",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
-  ]
+  ],
+  "obra": {
+   "nombre": "Ampliación: Jardín Infantil El Arte de Violeta, Macul",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_mejoramiento_bandejon_central_huertos_familiares_til_til",
@@ -21039,7 +21068,7 @@
    "verificado": false,
    "fuente_url": "https://www.latercera.com/nacional/noticia/uno-de-los-mas-modernos-de-la-rm-gobierno-de-santiago-inaugura-nuevo-cesfam-en-renca/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -21048,19 +21077,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Nuevo CESFAM Cerro Colorado, Renca",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Nuevo CESFAM Cerro Colorado, Renca",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "salud_hospitales"
+  "arte": "salud_hospitales",
+  "obra": {
+   "nombre": "Ampliación: Nuevo CESFAM Cerro Colorado, Renca",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_nuevo_hospital_zona_norte_de_la_region_metropolitana",
@@ -21133,7 +21166,8 @@
    "verificado": false,
    "fuente_url": "https://www.gobiernosantiago.cl/2026/11/22/gobierno-de-santiago-inaugura-obras-por-mas-de-7-mil-millones-para-recuperar-espacios-publicos-y-patrimonio-de-independencia/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-11"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -22781,7 +22815,7 @@
    "verificado": false,
    "fuente_url": "https://parvularia.mineduc.cl/ministro-cataldo-lidera-inauguracion-de-jardin-infantil-y-destaca-los-avances-de-la-educacion-parvularia-publica/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -22790,18 +22824,22 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Sala cuna y jardín infantil Valdivia, La Granja",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Sala cuna y jardín infantil Valdivia, La Granja",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
-  ]
+  ],
+  "obra": {
+   "nombre": "Ampliación: Sala cuna y jardín infantil Valdivia, La Granja",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_metropolitana_sistema_de_transmision_lo_aguirre_peralillo_y_sistema_de_almacenamient",
@@ -23892,7 +23930,8 @@
    "verificado": false,
    "fuente_url": "https://www.radioagricultura.cl/noticias/nacional/gobierno-entrega-406-nuevas-viviendas-y-fortalece-regeneracion-urbana-en-rancagua_20260807/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-08"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -23936,7 +23975,8 @@
    "verificado": false,
    "fuente_url": "https://www.radioagricultura.cl/noticias/nacional/gobierno-entrega-406-nuevas-viviendas-y-fortalece-regeneracion-urbana-en-rancagua_20260807/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-08"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -24029,7 +24069,7 @@
    "verificado": false,
    "fuente_url": "https://www.24horas.cl/regiones/zona-centro/ohiggins/instituto-teleton-o-higgins-iniciara-sus-funciones-en-enero",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -24038,19 +24078,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Instituto Teletón O'Higgins",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Instituto Teletón O'Higgins",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "salud_hospitales"
+  "arte": "salud_hospitales",
+  "obra": {
+   "nombre": "Ampliación: Instituto Teletón O'Higgins",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_ohiggins_mejoramiento_del_camino_h_634",
@@ -24850,7 +24894,8 @@
    "verificado": false,
    "fuente_url": "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/08/03/con-inversion-de-us40-millones-engie-inaugura-nueva-subestacion-electrica-en-la-region-de-ohiggins.shtml",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-S1"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -25622,7 +25667,7 @@
    "verificado": false,
    "fuente_url": "https://g5noticias.cl/2026/10/16/liceo-bicentenario-maritimo-de-valparaiso-culmina-su-proyecto-de-conservacion-con-habilitacion-del-cuarto-piso-gracias-a-la-llegada-de-equipamiento-de-alta-calidad/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -25632,15 +25677,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Conservación del Liceo Bicentenario Marítimo",
+  "titulo": "Conservar: Liceo Bicentenario Marítimo de Valparaíso",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -25715,7 +25760,7 @@
    "verificado": false,
    "fuente_url": "https://www.minsal.cl/inauguran-nuevo-hospital-de-alta-complejidad-en-san-antonio-mas-de-190-mil-personas-beneficiadas-con-inversion-de-150-mil-millones/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -25724,19 +25769,23 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Hospital Claudio Vicuña",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Hospital Claudio Vicuña",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
   ],
-  "arte": "salud_hospitales"
+  "arte": "salud_hospitales",
+  "obra": {
+   "nombre": "Ampliación: Hospital Claudio Vicuña",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_cur_valparaiso_hospital_provincial_marga_marga",
@@ -25760,7 +25809,8 @@
    "verificado": false,
    "fuente_url": "https://g5noticias.cl/2026/07/22/con-innovacion-tecnologica-y-tecnica-se-entregara-el-hospital-provincial-marga-marga-a-la-comunidad/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "inauguracion",
+   "fecha_fin": "2026-04"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -26245,7 +26295,7 @@
    "verificado": false,
    "fuente_url": "https://dtpr.gob.cl/wp-content/uploads/2026/06/Ficha-Valparaiso-2026V2.pdf",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -26255,15 +26305,15 @@
    "meta": "meta_transportes_2"
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Subsidio a la operación de 44 buses eléctricos",
+  "titulo": "Conservar: Subsidio a la operación",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ]
  },
@@ -26778,7 +26828,7 @@
    "verificado": false,
    "fuente_url": "https://www.efe.cl/proyectos/otros-desarrollos/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -26788,15 +26838,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Estación Valencia (Quilpué)",
+  "titulo": "Conservar: Estación Valencia (Quilpué)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "transportes_trenes"
@@ -27023,7 +27073,7 @@
    "verificado": false,
    "fuente_url": "https://www.efe.cl/?page_id=8293",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -27033,15 +27083,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Nuevo puente ferroviario Bío-Bío",
+  "titulo": "Conservar: Nuevo puente ferroviario Bío-Bío",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "transportes_trenes"
@@ -27068,7 +27118,7 @@
    "verificado": false,
    "fuente_url": "https://www.efe.cl/?page_id=60132",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -27078,15 +27128,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Tren Llanquihue-Puerto Montt (30/30)",
+  "titulo": "Conservar: Tren Llanquihue-Puerto Montt (30/30)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "transportes_trenes"
@@ -27260,7 +27310,7 @@
    "verificado": false,
    "fuente_url": "https://www.efe.cl/proyectos/otros-desarrollos/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "conservar"
   },
   "disponibilidad": {
    "anio_desde": 2,
@@ -27270,15 +27320,15 @@
    "meta": null
   },
   "costo_pa": 1,
-  "titulo": "Inaugurar: Trenes de refuerzo Rancagua-Estación Central",
+  "titulo": "Conservar: Trenes de refuerzo Rancagua-Estación Central",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 1.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.3
    }
   ],
   "arte": "transportes_trenes"
@@ -30343,7 +30393,7 @@
    "verificado": false,
    "fuente_url": "https://www.minvu.gob.cl/noticia/parque-mapocho-rio-obtiene-premio-como-mejor-proyecto-de-espacio-de-uso-publico/",
    "cifras_ilustrativas": true,
-   "modo": "inauguracion"
+   "modo": "ampliar"
   },
   "disponibilidad": {
    "anio_desde": 1,
@@ -30352,18 +30402,22 @@
    "fiscal_min": null,
    "meta": null
   },
-  "costo_pa": 1,
-  "titulo": "Inaugurar: Parque Mapocho Río (9 km, 52 ha)",
+  "costo_pa": 2,
+  "titulo": "Ampliar: Parque Mapocho Río (9 km, 52 ha)",
   "efectos": [
    {
     "ind": "aprobacion",
-    "delta": 1.5
+    "delta": 2.0
    },
    {
-    "ind": "capital",
-    "delta": 0.5
+    "ind": "fiscal",
+    "delta": -0.5
    }
-  ]
+  ],
+  "obra": {
+   "nombre": "Ampliación: Parque Mapocho Río (9 km, 52 ha)",
+   "dias_totales": 90
+  }
  },
  {
   "id": "real_obra_plan_parque_metropolitano_puerto_montt",
@@ -50485,7 +50539,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261009_088",
+   "evento": "evt_real_20261009_087",
    "fiscal_min": null,
    "meta": null
   },
@@ -52310,7 +52364,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261009_088",
+   "evento": "evt_real_20261009_087",
    "fiscal_min": null,
    "meta": null
   },
@@ -64362,7 +64416,7 @@
   "id": "real_ley_18477_07",
   "categoria": "politica",
   "costo_pa": 3,
-  "titulo": "Acusación constitucional e interpelación: reforma",
+  "titulo": "Reforma de la acusación constitucional y la interpelación",
   "efectos": [
    {
     "ind": "capital",

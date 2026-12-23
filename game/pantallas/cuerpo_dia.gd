@@ -9,6 +9,9 @@ const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
 const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
 const ESCALA_MANO_BAJA := 0.82  # escala de las cartas en pantalla baja
+const ESCALA_MANO_GRANDE := 1.25  # R2-interfaz: cartas en la columna derecha del escritorio horizontal
+const ALTO_MANO_HOLGADA := 760.0  # alto lógico mínimo para las cartas grandes (en 1280×720 el botón principal quedaría bajo la barra)
+const ALTO_MANO_GRANDE := 262.0  # alto de la mano con cartas al 125 % (214 × 1,25 ≈ 262 sin pisar la fila «Tu mano»)
 
 
 static func construir(d: PantallaDia) -> Control:
@@ -25,6 +28,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
+	var fuera := TerritorioEpoca.aplicar(d._mapa, d.motor)  # R2: territorio de la época (regiones apagadas y sin rótulo de ciudad)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
 		d._mapa.nombres[String(r["id"])] = NombreRegion.corto(String(r["nombre"]))  # rótulos del mapa: chips (#252)
 	d._mapa.region_tocada.connect(d._on_region)
@@ -57,7 +61,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.leyenda = horizontal  # rápida #25: en vertical el riel ya dice el porcentaje; en horizontal sobra espacio y la escala de color ayuda
 	d._mapa.margen_leyenda = 190.0  # a la izquierda del riel (178 px)
 	d._riel = RielRegiones.new()  # riel de las 16 regiones (pedido del usuario del 27-nov, «Mapa A + riel»)
-	d._riel.construir(d.datos["regiones"])
+	d._riel.construir((d.datos["regiones"] as Array).filter(func(r: Dictionary) -> bool: return not fuera.has(String(r["id"]))))
 	d._riel.anchor_left = 1.0
 	d._riel.anchor_right = 1.0
 	d._riel.anchor_bottom = 1.0
@@ -102,9 +106,10 @@ static func construir(d: PantallaDia) -> Control:
 	mm.visible = not corto  # teléfono bajo: sin la fila «Tu mano» (los movimientos siguen en la pastilla) y el mapa supera el tercio (§5)
 	col.add_child(mm)
 	d._mano = ManoUI.new()
-	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else 214)
-	d._mano.escala = ESCALA_MANO_BAJA if corto else 1.0  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
-	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else 46.0  # en pantalla baja, la base de las cartas queda al pie de la mano
+	var grande := horizontal and d.get_viewport_rect().size.y >= ALTO_MANO_HOLGADA  # R2-interfaz: con alto de sobra (escritorio), cartas un 25 % más grandes
+	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else (ALTO_MANO_GRANDE if grande else 214))
+	d._mano.escala = ESCALA_MANO_BAJA if corto else (ESCALA_MANO_GRANDE if grande else 1.0)  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
+	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else (ALTO_MANO_GRANDE - ManoUI.ALTO - 6.0 if grande else 46.0)  # en pantalla baja, la base de las cartas queda al pie de la mano
 	d._mano.clip_contents = false
 	d._mano.tocada.connect(d._on_carta)
 	d._mano.arrastrada.connect(d._gesto_mano)  # deslizar hacia el mapa juega; soltar sobre el ícono izquierdo delega (PR-02)
@@ -133,7 +138,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_corrector.custom_minimum_size = Vector2(250, 0)
 	fila_corr.add_child(d._lbl_corrector)
 	var b_cambio := Tema.boton("Cambiar", Tema.PANEL, Tema.CREMA, 11, 44)
-	b_cambio.custom_minimum_size.x = 76
+	b_cambio.custom_minimum_size.x = maxf(76.0, b_cambio.custom_minimum_size.x)  # R1: con letra grande, lo que pida la palabra
 	b_cambio.tooltip_text = "Cambiar la carta elegida por otra del mazo (1 movimiento)"
 	b_cambio.pressed.connect(func() -> void: AccionesRapidas.cambiar_carta(d))
 	fila_corr.add_child(b_cambio)
@@ -185,12 +190,13 @@ static func _accesos(d: PantallaDia) -> Control:
 	## «Transporte público» abre el mapa del Metro y «Mundo» abre Nación › Mundo, también en campaña.
 	var caja := VBoxContainer.new()
 	caja.name = "AccesosMapa"
-	caja.add_theme_constant_override("separation", 12)  # «separa un poco los botones» (dueño, dic-2026): antes 8
+	caja.add_theme_constant_override("separation", 6)  # R2-interfaz: con rótulo bajo cada botón (antes 12 sin rótulo; «separa un poco los botones»)
 	caja.position = Vector2(8, 8)
 	var b_tr := Barras.boton_redondo("train")
 	b_tr.name = "BotonTransporte"
 	b_tr.tooltip_text = "Transporte público (Metro y trenes)"
 	b_tr.pressed.connect(d._abrir_urbano)
+	b_tr.visible = Desbloqueos.visible(d.motor, "comite")  # R2: sin Metro ni trenes de hoy antes de 1968 (cáscara de época)
 	var b_mu := Barras.boton_redondo("globe")
 	b_mu.name = "AccesoMundo"
 	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DW
@@ -217,12 +223,12 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
 	b_re.tooltip_text = "Redes sociales: el muro de la semana"
 	b_re.pressed.connect(func() -> void: Despacho.ir_nacion(d, 2))
-	for b: Button in [b_tr, b_co, b_mu, b_bu]:
-		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
-		caja.add_child(b)
+	for par: Array in [[b_tr, "Metro"], [b_co, "Vecinos"], [b_mu, "Mundo"], [b_bu, "Buscar"]]:
+		(par[0] as Button).custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
+		caja.add_child(_rotulado(par[0], String(par[1])))
 	var equipo := VBoxContainer.new()  # §FB: el equipo y las redes, a la derecha del mapa junto al riel (sobre Argentina, sin tapar Chile)
 	equipo.name = "AccesosEquipo"
-	equipo.add_theme_constant_override("separation", 12)
+	equipo.add_theme_constant_override("separation", 6)
 	equipo.anchor_left = 1.0
 	equipo.anchor_right = 1.0
 	equipo.offset_left = -306.0  # el riel empieza a 186 px del borde derecho; la pastilla de Redes mide 112 px
@@ -230,7 +236,6 @@ static func _accesos(d: PantallaDia) -> Control:
 	equipo.offset_top = 8.0
 	equipo.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # si la pastilla crece (inglés), crece hacia la izquierda y no tapa el riel
 	b_de.custom_minimum_size = Vector2(48, 48)
-	b_de.size_flags_horizontal = Control.SIZE_SHRINK_END
 	var b_ob := ObjetivosHistoria.pastilla(d)  # modo historia (ronda 13): los objetivos del escenario, siempre a la vista
 	if b_ob != null:
 		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -239,8 +244,30 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
 	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_fo)
-	equipo.add_child(b_de)
+	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
+	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(r_de)
 	d._mapa.add_child(equipo)
 	return caja
 
+
+static func _rotulado(b: Button, rotulo: String) -> Control:
+	## R2-interfaz (evaluación: «los 4 íconos redondos sobre el mapa no tienen rótulo»): el botón con su nombre corto debajo, con
+	## contorno oscuro para leerse sobre el mapa. Si el botón se oculta (entrada gradual, §DV), el rótulo se va con él.
+	var v := VBoxContainer.new()
+	v.name = "Rotulo_" + String(b.name)
+	v.add_theme_constant_override("separation", 0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(b)
+	var l := Tema.etiqueta_corta(rotulo, 10, Tema.CREMA, false, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size.x = 48.0
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Tema.OCEANO)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	b.accessibility_name = Idioma.t(b.tooltip_text) if b.tooltip_text != "" else Idioma.t(rotulo)
+	v.visible = b.visible
+	b.visibility_changed.connect(func() -> void: v.visible = b.visible)
+	return v
 

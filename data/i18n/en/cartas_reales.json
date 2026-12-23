@@ -1,0 +1,3145 @@
+{
+ "archivo": "cartas_reales.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "real_ley_14773_02": {
+   "titulo": "Creates a strategic trade commission for dual-use goods"
+  },
+  "real_ley_14782_13": {
+   "titulo": "Equal right to workplace childcare and a solidarity fund"
+  },
+  "real_ley_14783_07": {
+   "titulo": "Statute for support facilitators and new guardianship rules"
+  },
+  "real_ley_14795_07": {
+   "titulo": "Enacts a new Criminal Code"
+  },
+  "real_ley_14817_07": {
+   "titulo": "Regulates civil and commercial mediation"
+  },
+  "real_ley_14818_29": {
+   "titulo": "Protects fair competition in sport"
+  },
+  "real_ley_14821_07": {
+   "titulo": "Creates civil courts and new court buildings"
+  },
+  "real_ley_14831_13": {
+   "titulo": "Workplace safety for waste collectors"
+  },
+  "real_ley_14832_24": {
+   "titulo": "Amends the Televisión Nacional de Chile law"
+  },
+  "real_ley_14833_07": {
+   "titulo": "Constitution: enshrines the right of peaceful assembly"
+  },
+  "real_ley_14838_03": {
+   "titulo": "Regulates online betting platforms"
+  },
+  "real_ley_14839_06": {
+   "titulo": "Strengthens integrity and transparency in local councils"
+  },
+  "real_ley_14841_05": {
+   "titulo": "Sustainability of the Pension Reserve Fund"
+  },
+  "real_ley_14843_07": {
+   "titulo": "Regulates peaceful gatherings in public spaces"
+  },
+  "real_ley_14878_10": {
+   "titulo": "Approves a headquarters agreement with UNHCR in Chile"
+  },
+  "real_ley_14901_13": {
+   "titulo": "Exceptional pension withdrawal and unemployment insurance"
+  },
+  "real_ley_14921_07": {
+   "titulo": "Constitution: ownership of pension savings"
+  },
+  "real_ley_15126_04": {
+   "titulo": "TVN: a board member representing the workers"
+  },
+  "real_ley_15135_08": {
+   "titulo": "Changes the profitability check on gas companies"
+  },
+  "real_ley_15170_05": {
+   "titulo": "Tax reform for a fiscal pact"
+  },
+  "real_ley_15289_05": {
+   "titulo": "Fuel tax refund for freight haulers"
+  },
+  "real_ley_15335_10": {
+   "titulo": "Approves an extradition treaty with Colombia"
+  },
+  "real_ley_15351_07": {
+   "titulo": "Aligns child protection with the guarantees law"
+  },
+  "real_ley_15374_17": {
+   "titulo": "Honorary citizenship for an Ecuadorian woman"
+  },
+  "real_ley_15408_25": {
+   "titulo": "Widens expulsion as a substitute sentence"
+  },
+  "real_ley_15509_07": {
+   "titulo": "Constitution: extending a state of emergency"
+  },
+  "real_ley_15712_10": {
+   "titulo": "Approves the charter of an association of national libraries"
+  },
+  "real_ley_15716_03": {
+   "titulo": "Improves 30-day invoice payment"
+  },
+  "real_ley_15755_10": {
+   "titulo": "Approves an agreement with INTERPOL for a regional conference"
+  },
+  "real_ley_15805_07": {
+   "titulo": "Regulates the use of force by police and the military"
+  },
+  "real_ley_15816_07": {
+   "titulo": "Brings legislation in line with three recent laws"
+  },
+  "real_ley_15865_10": {
+   "titulo": "Approves an amendment to the tax treaty with Brazil"
+  },
+  "real_ley_15892_07": {
+   "titulo": "Repeat offending counts foreign convictions"
+  },
+  "real_ley_15900_10": {
+   "titulo": "Approves an agreement with Ireland on employment of dependants"
+  },
+  "real_ley_15921_05": {
+   "titulo": "Regional funding and fiscal decentralization"
+  },
+  "real_ley_15970_07": {
+   "titulo": "Constitutional reform on presidential delegates"
+  },
+  "real_ley_15975_25": {
+   "titulo": "Financial intelligence against organized crime"
+  },
+  "real_ley_16035_03": {
+   "titulo": "Improves competition in the liquefied gas market"
+  },
+  "real_ley_16072_06": {
+   "titulo": "Amends the Migration and Foreigners Law"
+  },
+  "real_ley_16132_06": {
+   "titulo": "Crime prevention and victim support in the regions"
+  },
+  "real_ley_16143_02": {
+   "titulo": "Protects the country's critical infrastructure"
+  },
+  "real_ley_16148_02": {
+   "titulo": "Regulates the protection of border zones"
+  },
+  "real_ley_16182_12": {
+   "titulo": "Promotes the recovery of organic waste"
+  },
+  "real_ley_16183_10": {
+   "titulo": "Approves the WTO agreement on fisheries subsidies"
+  },
+  "real_ley_16223_29": {
+   "titulo": "Amends the law on professional football matches"
+  },
+  "real_ley_16271_03": {
+   "titulo": "Strengthens SERNAC and protects consumers"
+  },
+  "real_ley_16286_07": {
+   "titulo": "Adapts family courts to children's guarantees"
+  },
+  "real_ley_16335_14": {
+   "titulo": "Regulates forest fire prevention"
+  },
+  "real_ley_16356_06": {
+   "titulo": "Protects community leaders"
+  },
+  "real_ley_16357_06": {
+   "titulo": "Compulsory voting and electoral system improvements"
+  },
+  "real_ley_16391_01": {
+   "titulo": "Incentives for sustainable soil management"
+  },
+  "real_ley_16441_19": {
+   "titulo": "Creates an institution for foresight and development"
+  },
+  "real_ley_16448_10": {
+   "titulo": "Approves an air transport agreement with Colombia"
+  },
+  "real_ley_16475_05": {
+   "titulo": "Creates a National Register of Beneficial Owners"
+  },
+  "real_ley_16552_12": {
+   "titulo": "Strengthens environmental institutions"
+  },
+  "real_ley_16553_12": {
+   "titulo": "Strengthens environmental enforcement by the SMA"
+  },
+  "real_ley_16573_04": {
+   "titulo": "State school subsidy: first-time applications"
+  },
+  "real_ley_16596_10": {
+   "titulo": "Approves the third Pacific Alliance protocol"
+  },
+  "real_ley_16597_10": {
+   "titulo": "Approves an amendment to the economic agreement with Indonesia"
+  },
+  "real_ley_16625_07": {
+   "titulo": "Amends the law on presidential grace pensions"
+  },
+  "real_ley_16627_08": {
+   "titulo": "Improves medium-sized power grids"
+  },
+  "real_ley_16628_05": {
+   "titulo": "Sets rules for transfers to private entities"
+  },
+  "real_ley_16698_13": {
+   "titulo": "Payment plans for unpaid social security contributions"
+  },
+  "real_ley_16799_05": {
+   "titulo": "Creates a Public Policy Quality Agency"
+  },
+  "real_ley_16800_09": {
+   "titulo": "Creates the Public Infrastructure Advisory Council"
+  },
+  "real_ley_16817_05": {
+   "titulo": "Revives tourism and promotes the film industry"
+  },
+  "real_ley_16821_19": {
+   "titulo": "Regulates artificial intelligence systems"
+  },
+  "real_ley_16836_06": {
+   "titulo": "Improves administrative expulsion"
+  },
+  "real_ley_16888_06": {
+   "titulo": "Modernizes lobbying regulation"
+  },
+  "real_ley_16889_05": {
+   "titulo": "Creates a development finance agency"
+  },
+  "real_ley_16890_06": {
+   "titulo": "Prevents conflicts of interest"
+  },
+  "real_ley_16966_06": {
+   "titulo": "Regional holiday: one day for each region"
+  },
+  "real_ley_16969_06": {
+   "titulo": "Law 21.364: evacuation orders"
+  },
+  "real_ley_16974_07": {
+   "titulo": "Deadline to hand over call records"
+  },
+  "real_ley_16983_10": {
+   "titulo": "Approves the EU-LAC International Foundation"
+  },
+  "real_ley_16986_07": {
+   "titulo": "Extraterritorial jurisdiction over corporate bribery"
+  },
+  "real_ley_17003_11": {
+   "titulo": "Enacts a comprehensive mental health law"
+  },
+  "real_ley_17006_01": {
+   "titulo": "Regulates residential zones in rural areas"
+  },
+  "real_ley_17007_07": {
+   "titulo": "Creates a Special Security Department in the prison service"
+  },
+  "real_ley_17019_10": {
+   "titulo": "Approves an agreement with the US on cheese names"
+  },
+  "real_ley_17064_08": {
+   "titulo": "Widens the electricity subsidy"
+  },
+  "real_ley_17096_21": {
+   "titulo": "New fishing quota split for small and industrial fleets"
+  },
+  "real_ley_17120_08": {
+   "titulo": "Mining Code: reduced license fee and family ties"
+  },
+  "real_ley_17127_24": {
+   "titulo": "National Day of Debate and Tolerance"
+  },
+  "real_ley_17147_11": {
+   "titulo": "Private health insurers: no pre-existing exclusions, one common plan"
+  },
+  "real_ley_17169_04": {
+   "titulo": "New higher education funding and debt forgiveness"
+  },
+  "real_ley_17177_10": {
+   "titulo": "Approves ILO Convention 81 on labor inspection"
+  },
+  "real_ley_17193_07": {
+   "titulo": "Creates a Judicial Appointments Council"
+  },
+  "real_ley_17200_10": {
+   "titulo": "Approves an extradition treaty with Argentina"
+  },
+  "real_ley_17237_13": {
+   "titulo": "Reforms how occupational diseases are assessed"
+  },
+  "real_ley_17251_14": {
+   "titulo": "Modernizes the land-use planning system"
+  },
+  "real_ley_17371_25": {
+   "titulo": "New entry route into the PDI police"
+  },
+  "real_ley_17372_08": {
+   "titulo": "Modernizes ENAMI's corporate governance"
+  },
+  "real_ley_17373_06": {
+   "titulo": "Modernizes staffing of three social undersecretariats"
+  },
+  "real_ley_17375_11": {
+   "titulo": "Modernizes health services and Fonasa"
+  },
+  "real_ley_17397_11": {
+   "titulo": "Strengthens the Health Superintendency"
+  },
+  "real_ley_17479_10": {
+   "titulo": "Approves a gender and small business protocol with Mexico"
+  },
+  "real_ley_17506_07": {
+   "titulo": "Constitution: gender equality in the electoral system"
+  },
+  "real_ley_17507_06": {
+   "titulo": "Gender parity in elections to collegiate bodies"
+  },
+  "real_ley_17530_10": {
+   "titulo": "Approves the Patent Law Treaty"
+  },
+  "real_ley_17535_25": {
+   "titulo": "Modernizes incentives and careers in Carabineros"
+  },
+  "real_ley_17564_11": {
+   "titulo": "Regulates voluntary termination of pregnancy"
+  },
+  "real_ley_17567_11": {
+   "titulo": "Sustainability of the high-cost treatment fund"
+  },
+  "real_ley_17581_14": {
+   "titulo": "Modernizes management of state property"
+  },
+  "real_ley_17590_05": {
+   "titulo": "Creates the National Data Management System"
+  },
+  "real_ley_17628_13": {
+   "titulo": "Reforms disability and survivors' insurance"
+  },
+  "real_ley_17630_10": {
+   "titulo": "Approves an agreement with Brazil on driving licenses"
+  },
+  "real_ley_17640_06": {
+   "titulo": "Promotes governability and political representation"
+  },
+  "real_ley_17643_07": {
+   "titulo": "Constitution: recognizes Indigenous peoples"
+  },
+  "real_ley_17644_10": {
+   "titulo": "Approves a fund for climate adaptation and disasters"
+  },
+  "real_ley_17678_11": {
+   "titulo": "Changes the waiting period for sick-leave pay"
+  },
+  "real_ley_17694_10": {
+   "titulo": "Approves a convention on international mediation"
+  },
+  "real_ley_17722_10": {
+   "titulo": "Approves the treaty of the Community of Police of the Americas"
+  },
+  "real_ley_17723_10": {
+   "titulo": "Approves an extradition treaty with Brazil"
+  },
+  "real_ley_17725_05": {
+   "titulo": "Tax breaks for the middle class"
+  },
+  "real_ley_17726_10": {
+   "titulo": "Approves amendments to the IMO convention"
+  },
+  "real_ley_17752_10": {
+   "titulo": "Film co-production: agreement with Costa Rica"
+  },
+  "real_ley_17772_10": {
+   "titulo": "Approves an amendment to the FTA with the EFTA countries"
+  },
+  "real_ley_17777_05": {
+   "titulo": "Tax incentives for green hydrogen"
+  },
+  "real_ley_17797_06": {
+   "titulo": "Amends the citizen participation law"
+  },
+  "real_ley_17817_07": {
+   "titulo": "Modernizes the rules for corporations and foundations"
+  },
+  "real_ley_17852_17": {
+   "titulo": "Funding for memorial sites"
+  },
+  "real_ley_17856_05": {
+   "titulo": "Target levels for the FEES and the Pension Fund"
+  },
+  "real_ley_17877_33": {
+   "titulo": "Modernizes rural water and sanitation services"
+  },
+  "real_ley_17879_25": {
+   "titulo": "Creates the National Citizen Protection System"
+  },
+  "real_ley_17925_07": {
+   "titulo": "Constitution: Armed Forces in border zones"
+  },
+  "real_ley_17927_06": {
+   "titulo": "Amends the Comptroller General law"
+  },
+  "real_ley_17933_05": {
+   "titulo": "Property tax relief for older people"
+  },
+  "real_ley_17948_11": {
+   "titulo": "Nuclear Law: prioritize medical radioactive uses"
+  },
+  "real_ley_17949_06": {
+   "titulo": "Shortens the blackout on publishing polls"
+  },
+  "real_ley_17950_07": {
+   "titulo": "Constitution: right to adequate food"
+  },
+  "real_ley_17951_06": {
+   "titulo": "Suspension from duty of the accused in internal inquiries"
+  },
+  "real_ley_17952_11": {
+   "titulo": "Promotes voluntary blood donation"
+  },
+  "real_ley_17953_35": {
+   "titulo": "Improves voting for people with disabilities"
+  },
+  "real_ley_17954_06": {
+   "titulo": "Transparency in municipal use of mining royalties"
+  },
+  "real_ley_17955_34": {
+   "titulo": "Gender parity in Foreign Affairs"
+  },
+  "real_ley_17958_10": {
+   "titulo": "Approves an air agreement with the Netherlands"
+  },
+  "real_ley_17960_10": {
+   "titulo": "Approves an air agreement with Cabo Verde"
+  },
+  "real_ley_17961_10": {
+   "titulo": "Approves an air services agreement with Latvia"
+  },
+  "real_ley_17962_14": {
+   "titulo": "Condominiums: liability for labor debts"
+  },
+  "real_ley_17963_11": {
+   "titulo": "Alcohol via apps: ID required"
+  },
+  "real_ley_17964_07": {
+   "titulo": "Constitution: residency requirement to be a senator"
+  },
+  "real_ley_17965_29": {
+   "titulo": "Football: duty of order and cleanliness at stadiums"
+  },
+  "real_ley_17966_07": {
+   "titulo": "Makes it easier to prosecute crimes against foreign tourists"
+  },
+  "real_ley_17967_07": {
+   "titulo": "Creates a remedy to protect freedom of conscience and worship"
+  },
+  "real_ley_17968_15": {
+   "titulo": "Bans and punishes unauthorized motorbike rallies"
+  },
+  "real_ley_17969_07": {
+   "titulo": "Fast-track repeat offending for property crimes"
+  },
+  "real_ley_17970_08": {
+   "titulo": "Fast refund of improper electricity charges"
+  },
+  "real_ley_17971_07": {
+   "titulo": "Disqualification for lawyers of drug-case defendants"
+  },
+  "real_ley_17972_35": {
+   "titulo": "Guardian ad litem for older people"
+  },
+  "real_ley_17973_06": {
+   "titulo": "Membership requirements for political parties"
+  },
+  "real_ley_17974_15": {
+   "titulo": "Strengthens community radio"
+  },
+  "real_ley_17975_17": {
+   "titulo": "Honorary citizenship for a Spanish man"
+  },
+  "real_ley_17976_25": {
+   "titulo": "Extends the deadline for private security studies"
+  },
+  "real_ley_17977_06": {
+   "titulo": "Regulates the use of AI in election campaigns"
+  },
+  "real_ley_17978_07": {
+   "titulo": "Tougher sentences for burglary of unoccupied premises"
+  },
+  "real_ley_17979_35": {
+   "titulo": "Strengthens civil society participation"
+  },
+  "real_ley_17980_06": {
+   "titulo": "Mandatory drug tests for members of Congress"
+  },
+  "real_ley_17981_35": {
+   "titulo": "Clarifies the concept of disability in sport"
+  },
+  "real_ley_17982_19": {
+   "titulo": "Ethical use of AI in biomedical research"
+  },
+  "real_ley_17983_06": {
+   "titulo": "More signatures for independent presidential candidates"
+  },
+  "real_ley_17984_06": {
+   "titulo": "Cuts election refunds to presidential candidates"
+  },
+  "real_ley_17985_03": {
+   "titulo": "Consumer rights for toll road users"
+  },
+  "real_ley_17986_13": {
+   "titulo": "Strengthens remote work in the Labor Code"
+  },
+  "real_ley_17988_08": {
+   "titulo": "Compensation for unauthorized power cuts"
+  },
+  "real_ley_17989_07": {
+   "titulo": "Constitution: extraordinary powers for the President"
+  },
+  "real_ley_17990_08": {
+   "titulo": "Mining companies: remote operations center in the region"
+  },
+  "real_ley_17991_07": {
+   "titulo": "Arrest warrants include entry into the home"
+  },
+  "real_ley_17992_07": {
+   "titulo": "Suspends military pensions of members of Congress"
+  },
+  "real_ley_17993_07": {
+   "titulo": "Allows resigning to run for another office"
+  },
+  "real_ley_17994_07": {
+   "titulo": "Tougher sentences for stealing gas cylinders"
+  },
+  "real_ley_17995_06": {
+   "titulo": "Regulates voting intention polls"
+  },
+  "real_ley_17996_03": {
+   "titulo": "Punishes digital ads for unauthorized betting"
+  },
+  "real_ley_17997_12": {
+   "titulo": "Priority sites: reclassify after the regulations"
+  },
+  "real_ley_17998_07": {
+   "titulo": "Constitutional right to sexual and reproductive health"
+  },
+  "real_ley_17999_07": {
+   "titulo": "Limits presidential pardons in the Constitution"
+  },
+  "real_ley_18000_04": {
+   "titulo": "Holds parents liable for school bullying"
+  },
+  "real_ley_18001_11": {
+   "titulo": "Calorie labeling for prepared food"
+  },
+  "real_ley_18002_07": {
+   "titulo": "Stricter requirements for honorary citizenship"
+  },
+  "real_ley_18003_35": {
+   "titulo": "Bedridden and power-dependent people exempt from reporting"
+  },
+  "real_ley_18004_07": {
+   "titulo": "Medicines exempt from all taxes"
+  },
+  "real_ley_18005_35": {
+   "titulo": "Gradually raises the disability hiring quota"
+  },
+  "real_ley_18006_08": {
+   "titulo": "Refund excessive electricity charges"
+  },
+  "real_ley_18007_07": {
+   "titulo": "Aggravating factor for impersonating police in uniform"
+  },
+  "real_ley_18008_15": {
+   "titulo": "Modernizes class B driving license renewal"
+  },
+  "real_ley_18009_02": {
+   "titulo": "Names the Villa O'Higgins airfield after a captain"
+  },
+  "real_ley_18010_07": {
+   "titulo": "Longer statutes of limitations and crimes with none"
+  },
+  "real_ley_18011_15": {
+   "titulo": "Creates national public radio stations and widens the spectrum"
+  },
+  "real_ley_18012_15": {
+   "titulo": "Punishes drivers who cause harm in road-rage fights"
+  },
+  "real_ley_18013_36": {
+   "titulo": "Parental alienation as domestic violence"
+  },
+  "real_ley_18014_01": {
+   "titulo": "Management plans for felling native forest"
+  },
+  "real_ley_18015_04": {
+   "titulo": "Respect for animals as a principle of education"
+  },
+  "real_ley_18016_13": {
+   "titulo": "Working hours for film and audiovisual workers"
+  },
+  "real_ley_18017_11": {
+   "titulo": "Bans advertising of processed animal protein"
+  },
+  "real_ley_18018_13": {
+   "titulo": "Meet the deadlines of labor protection proceedings"
+  },
+  "real_ley_18019_07": {
+   "titulo": "Digital identity and informational self-determination"
+  },
+  "real_ley_18020_06": {
+   "titulo": "Working conditions for school food handlers"
+  },
+  "real_ley_18021_15": {
+   "titulo": "Automatic compensation for Internet outages"
+  },
+  "real_ley_18022_08": {
+   "titulo": "Requires refining a large share of fine copper in Chile"
+  },
+  "real_ley_18023_07": {
+   "titulo": "Employee co-management and profit sharing"
+  },
+  "real_ley_18024_07": {
+   "titulo": "Improves the review remedy and wrongful convictions"
+  },
+  "real_ley_18025_06": {
+   "titulo": "Restores Chilean nationality, first case"
+  },
+  "real_ley_18026_03": {
+   "titulo": "Shops must offer telephone complaint service"
+  },
+  "real_ley_18028_12": {
+   "titulo": "Cuts methane emissions from landfills"
+  },
+  "real_ley_18029_17": {
+   "titulo": "Reparation for victims of the intercultural conflict"
+  },
+  "real_ley_18030_12": {
+   "titulo": "Halts new priority sites without regulations"
+  },
+  "real_ley_18031_24": {
+   "titulo": "Promotes the visual arts"
+  },
+  "real_ley_18033_03": {
+   "titulo": "Regulates catering and creates a register of caterers"
+  },
+  "real_ley_18034_16": {
+   "titulo": "Higher quorum for requests in the Chamber"
+  },
+  "real_ley_18035_07": {
+   "titulo": "Regulates benefit payments to authorities under article 38 bis"
+  },
+  "real_ley_18036_05": {
+   "titulo": "Pay adjustment and holiday bonuses for the public sector"
+  },
+  "real_ley_18038_06": {
+   "titulo": "Restores Chilean nationality, second case"
+  },
+  "real_ley_18039_13": {
+   "titulo": "Quota of foreign workers per employer"
+  },
+  "real_ley_18040_06": {
+   "titulo": "Discourages illegal entry of foreigners"
+  },
+  "real_ley_18041_18": {
+   "titulo": "Bans gender surgery and hormones for minors"
+  },
+  "real_ley_18042_22": {
+   "titulo": "Fire equipment in electric vehicle car parks"
+  },
+  "real_ley_18043_06": {
+   "titulo": "Honorary citizenship for a German priest"
+  },
+  "real_ley_18045_07": {
+   "titulo": "Higher quorum for labor and pension rules"
+  },
+  "real_ley_18046_18": {
+   "titulo": "Punishes false reports in family court cases"
+  },
+  "real_ley_18047_04": {
+   "titulo": "Chilean Sign Language as an educational goal"
+  },
+  "real_ley_18048_06": {
+   "titulo": "Honorary citizenship for a young Colombian athlete"
+  },
+  "real_ley_18049_04": {
+   "titulo": "Removes the age limit in special needs education"
+  },
+  "real_ley_18050_16": {
+   "titulo": "Amends the Supplementary Agreement of Law 19.297"
+  },
+  "real_ley_18051_15": {
+   "titulo": "Non-professional licenses: renewal from age 65"
+  },
+  "real_ley_18052_07": {
+   "titulo": "Constitutional principles of foreign policy"
+  },
+  "real_ley_18053_07": {
+   "titulo": "Punishes pawn loans used to launder money"
+  },
+  "real_ley_18054_22": {
+   "titulo": "Emergency generators for rural drinking water"
+  },
+  "real_ley_18055_07": {
+   "titulo": "Bans party membership for Defense Council members"
+  },
+  "real_ley_18056_07": {
+   "titulo": "Changes election dates and the start of Congress"
+  },
+  "real_ley_18057_07": {
+   "titulo": "Foreign convicts serve sentences in their home country"
+  },
+  "real_ley_18058_07": {
+   "titulo": "Punishes crimes abroad by people receiving Chilean benefits"
+  },
+  "real_ley_18059_07": {
+   "titulo": "State lawyers may not represent defendants"
+  },
+  "real_ley_18060_07": {
+   "titulo": "Improves the personal data law"
+  },
+  "real_ley_18061_15": {
+   "titulo": "Defines school zones in the Traffic Law"
+  },
+  "real_ley_18062_18": {
+   "titulo": "Bans social media for under-16s"
+  },
+  "real_ley_18063_07": {
+   "titulo": "Holiday in Arica y Parinacota after the Andean Carnival"
+  },
+  "real_ley_18064_07": {
+   "titulo": "More sanctions on staff who damage prisons"
+  },
+  "real_ley_18065_25": {
+   "titulo": "Aggravating factor for crimes against firefighters on duty"
+  },
+  "real_ley_18066_06": {
+   "titulo": "Bans state hiring during a set period"
+  },
+  "real_ley_18067_06": {
+   "titulo": "Guarantees the obligations of subcontractors"
+  },
+  "real_ley_18068_13": {
+   "titulo": "CPR training in the workplace"
+  },
+  "real_ley_18069_07": {
+   "titulo": "Tougher sentences for arson"
+  },
+  "real_ley_18070_37": {
+   "titulo": "Social responsibility of sports companies"
+  },
+  "real_ley_18071_17": {
+   "titulo": "Revokes one person's honorary citizenship"
+  },
+  "real_ley_18072_02": {
+   "titulo": "Restores the Maritime Governorate of Chiloé"
+  },
+  "real_ley_18073_01": {
+   "titulo": "Forest fire prevention and the Forest Service"
+  },
+  "real_ley_18074_06": {
+   "titulo": "More oversight by municipal councils"
+  },
+  "real_ley_18075_25": {
+   "titulo": "Privileged self-defense for security forces"
+  },
+  "real_ley_18076_07": {
+   "titulo": "Early resignation of legislators to run for mayor"
+  },
+  "real_ley_18077_25": {
+   "titulo": "Repeals presumed self-defense for uniformed officers"
+  },
+  "real_ley_18078_07": {
+   "titulo": "Friendship as grounds for judicial recusal"
+  },
+  "real_ley_18079_17": {
+   "titulo": "Posthumous honorary citizenship for a Spanish priest"
+  },
+  "real_ley_18080_03": {
+   "titulo": "Financial transparency in pawn transactions"
+  },
+  "real_ley_18081_17": {
+   "titulo": "Restores Chilean nationality, third case"
+  },
+  "real_ley_18082_06": {
+   "titulo": "Verifiable government programs for presidential candidates"
+  },
+  "real_ley_18083_03": {
+   "titulo": "Debt renegotiation in emergencies"
+  },
+  "real_ley_18084_13": {
+   "titulo": "Contracts for casual port workers"
+  },
+  "real_ley_18085_06": {
+   "titulo": "Public procurement that favors regional suppliers"
+  },
+  "real_ley_18086_07": {
+   "titulo": "Tougher sentences for crimes against firefighters and rescuers"
+  },
+  "real_ley_18087_07": {
+   "titulo": "Bigger role for victims and limits on prosecutors"
+  },
+  "real_ley_18088_07": {
+   "titulo": "Foreigners withdraw pension savings when they leave"
+  },
+  "real_ley_18089_34": {
+   "titulo": "Gender perspective in local security plans"
+  },
+  "real_ley_18090_19": {
+   "titulo": "Bans social media for minors and sets duties for platforms"
+  },
+  "real_ley_18091_25": {
+   "titulo": "Regulates neighborhood security committees and rural watch"
+  },
+  "real_ley_18092_07": {
+   "titulo": "Bars former prosecutors from certain public posts"
+  },
+  "real_ley_18093_01": {
+   "titulo": "Information and exports of farm and forestry products"
+  },
+  "real_ley_18094_24": {
+   "titulo": "Ethnic representation in traditional art and folklore"
+  },
+  "real_ley_18095_07": {
+   "titulo": "Prosecutors barred from political appointments"
+  },
+  "real_ley_18096_07": {
+   "titulo": "Constitutional compensation for wrongful convictions"
+  },
+  "real_ley_18097_07": {
+   "titulo": "Improves criminal review and compensates wrongful convictions"
+  },
+  "real_ley_18098_11": {
+   "titulo": "Support for older people with severe dependency"
+  },
+  "real_ley_18099_15": {
+   "titulo": "Bans horse-drawn vehicles in urban areas"
+  },
+  "real_ley_18100_11": {
+   "titulo": "Cardiovascular death to certify organ donors"
+  },
+  "real_ley_18101_07": {
+   "titulo": "Deadline for the reviewing chamber to process bills"
+  },
+  "real_ley_18102_02": {
+   "titulo": "Retired NCOs may carry firearms"
+  },
+  "real_ley_18103_07": {
+   "titulo": "Social benefits for Chileans only"
+  },
+  "real_ley_18104_04": {
+   "titulo": "Modernizes higher education and state technical colleges"
+  },
+  "real_ley_18105_05": {
+   "titulo": "Strategic review of foreign investment"
+  },
+  "real_ley_18106_06": {
+   "titulo": "The Comptroller may weigh merit in its reviews"
+  },
+  "real_ley_18108_15": {
+   "titulo": "Safety in bulk fuel transport"
+  },
+  "real_ley_18109_07": {
+   "titulo": "Annual public report by deputies and senators"
+  },
+  "real_ley_18110_07": {
+   "titulo": "Improves summary eviction proceedings"
+  },
+  "real_ley_18111_01": {
+   "titulo": "Strengthens INDAP and family farming"
+  },
+  "real_ley_18112_13": {
+   "titulo": "Social security contributions for the self-employed"
+  },
+  "real_ley_18113_11": {
+   "titulo": "Staffing of the health undersecretariats"
+  },
+  "real_ley_18114_10": {
+   "titulo": "Approves a film co-production agreement with Brazil"
+  },
+  "real_ley_18115_27": {
+   "titulo": "Residence and travel in Juan Fernández and the Desventuradas"
+  },
+  "real_ley_18116_07": {
+   "titulo": "Constitutional autonomy for the Public Criminal Defender"
+  },
+  "real_ley_18117_19": {
+   "titulo": "Regulates data extraction by algorithmic systems"
+  },
+  "real_ley_18118_07": {
+   "titulo": "Digital identity and synthetic representation"
+  },
+  "real_ley_18119_07": {
+   "titulo": "Constitutional right to human authenticity"
+  },
+  "real_ley_18120_17": {
+   "titulo": "Restores Chilean nationality, fourth case"
+  },
+  "real_ley_18121_07": {
+   "titulo": "Tougher sentences for arson in places of worship"
+  },
+  "real_ley_18122_07": {
+   "titulo": "Shortens the time between runoff and presidential oath"
+  },
+  "real_ley_18123_07": {
+   "titulo": "Abolishes the Parliamentary Allowances Council"
+  },
+  "real_ley_18124_07": {
+   "titulo": "Sanctions after successful constitutional impeachments"
+  },
+  "real_ley_18125_07": {
+   "titulo": "The State must promote certain health policies"
+  },
+  "real_ley_18126_03": {
+   "titulo": "National Day of Numismatics and Financial Education"
+  },
+  "real_ley_18127_02": {
+   "titulo": "Health requirements to enter the officer academies"
+  },
+  "real_ley_18128_03": {
+   "titulo": "Coins and banknotes featuring natural and cultural heritage"
+  },
+  "real_ley_18129_03": {
+   "titulo": "Action plans for areas of tourist interest"
+  },
+  "real_ley_18130_11": {
+   "titulo": "Regulates pet cemeteries and crematoriums"
+  },
+  "real_ley_18131_06": {
+   "titulo": "Integrity: no hiring of people barred from working with minors"
+  },
+  "real_ley_18132_04": {
+   "titulo": "Punishes parents of pupils who take part in bullying"
+  },
+  "real_ley_18133_07": {
+   "titulo": "Supporting role of the Armed Forces in public order"
+  },
+  "real_ley_18134_11": {
+   "titulo": "Ingredient labeling for prepared food"
+  },
+  "real_ley_18135_06": {
+   "titulo": "Safeguards national sovereignty in public policy"
+  },
+  "real_ley_18136_11": {
+   "titulo": "Labeling medicines with adverse effects"
+  },
+  "real_ley_18138_07": {
+   "titulo": "Constitutional self-determination on vaccination"
+  },
+  "real_ley_18139_07": {
+   "titulo": "Abolishes presidential pardons in the Constitution"
+  },
+  "real_ley_18140_07": {
+   "titulo": "Strategic autonomy in key investments"
+  },
+  "real_ley_18141_07": {
+   "titulo": "A National Education Project in the Constitution"
+  },
+  "real_ley_18142_35": {
+   "titulo": "Rights of people with Down syndrome"
+  },
+  "real_ley_18143_07": {
+   "titulo": "Plebiscite to restore the death penalty"
+  },
+  "real_ley_18144_07": {
+   "titulo": "Prosecuting organized crime and trial in absentia"
+  },
+  "real_ley_18145_07": {
+   "titulo": "Repeals the President's power to pardon"
+  },
+  "real_ley_18146_07": {
+   "titulo": "Abolishes the President's individual pardon"
+  },
+  "real_ley_18147_07": {
+   "titulo": "Aggravating factor for crimes against officials"
+  },
+  "real_ley_18148_07": {
+   "titulo": "Strategic command of the Armed Forces"
+  },
+  "real_ley_18149_07": {
+   "titulo": "Removes the President's power to grant pardons"
+  },
+  "real_ley_18150_07": {
+   "titulo": "Regional ministry secretaries barred from running for Congress"
+  },
+  "real_ley_18151_24": {
+   "titulo": "Modernizes TVN's mission and governance"
+  },
+  "real_ley_18152_07": {
+   "titulo": "Tougher pretrial detention and substitute sentences"
+  },
+  "real_ley_18153_24": {
+   "titulo": "Plant species as biocultural heritage"
+  },
+  "real_ley_18154_25": {
+   "titulo": "Criminalizes trafficking and digital manufacture of weapons"
+  },
+  "real_ley_18155_25": {
+   "titulo": "Aggravating factors for crimes against the school community"
+  },
+  "real_ley_18158_13": {
+   "titulo": "Job protection for workers with cancer"
+  },
+  "real_ley_18159_11": {
+   "titulo": "National Day of Patient Organizations"
+  },
+  "real_ley_18160_07": {
+   "titulo": "Ends the President's individual pardon"
+  },
+  "real_ley_18161_07": {
+   "titulo": "Tougher sentences for crimes against teachers"
+  },
+  "real_ley_18162_07": {
+   "titulo": "Tougher sanctions in juvenile criminal justice"
+  },
+  "real_ley_18163_14": {
+   "titulo": "Regularizing self-built homes"
+  },
+  "real_ley_18164_17": {
+   "titulo": "Operation and reporting of the INDH"
+  },
+  "real_ley_18165_07": {
+   "titulo": "Bars prosecutors from holding certain posts"
+  },
+  "real_ley_18166_24": {
+   "titulo": "Guaranteed visibility at mass concerts"
+  },
+  "real_ley_18167_11": {
+   "titulo": "Punishes tampering with expiry dates"
+  },
+  "real_ley_18168_03": {
+   "titulo": "Traceability in online sales of used goods"
+  },
+  "real_ley_18169_07": {
+   "titulo": "Priority for injury reports and toxicology tests"
+  },
+  "real_ley_18170_13": {
+   "titulo": "Prevention and punishment of workplace and sexual harassment"
+  },
+  "real_ley_18171_13": {
+   "titulo": "Distribution of working hours"
+  },
+  "real_ley_18172_21": {
+   "titulo": "Traditional boatbuilders may manage fishing coves"
+  },
+  "real_ley_18173_21": {
+   "titulo": "Exception for boat owners in squid fishing gear"
+  },
+  "real_ley_18174_07": {
+   "titulo": "Adult liability for weapons and minors"
+  },
+  "real_ley_18175_02": {
+   "titulo": "Airspace protection"
+  },
+  "real_ley_18176_35": {
+   "titulo": "Inclusion of people with disabilities in sport"
+  },
+  "real_ley_18177_01": {
+   "titulo": "Azapa olive tree as regional heritage"
+  },
+  "real_ley_18179_18": {
+   "titulo": "Bans glorifying narco culture"
+  },
+  "real_ley_18180_13": {
+   "titulo": "Employment contracts and protection on dismissal"
+  },
+  "real_ley_18181_13": {
+   "titulo": "Labor Code: union transparency and good faith"
+  },
+  "real_ley_18182_07": {
+   "titulo": "Repeals a law requiring Treasury decrees to be published"
+  },
+  "real_ley_18183_07": {
+   "titulo": "Repeals a law on consular visas for ships' bills of lading"
+  },
+  "real_ley_18184_07": {
+   "titulo": "Repeals a law on bringing goods through mountain passes"
+  },
+  "real_ley_18185_07": {
+   "titulo": "Repeals a law on ports for importing spirits and wine"
+  },
+  "real_ley_18186_07": {
+   "titulo": "Repeals a law penalizing failure to file public accounts"
+  },
+  "real_ley_18187_07": {
+   "titulo": "Repeals a law on one-peso and 50-centavo coins"
+  },
+  "real_ley_18188_07": {
+   "titulo": "Repeals a law banning exports of scrap metal"
+  },
+  "real_ley_18189_14": {
+   "titulo": "Widens the special scheme to regularize homes"
+  },
+  "real_ley_18190_11": {
+   "titulo": "Pet food labeling: new criteria"
+  },
+  "real_ley_18191_37": {
+   "titulo": "Establishes National Cultural Management Day"
+  },
+  "real_ley_18192_25": {
+   "titulo": "Steps up prosecution of illegal digital distribution"
+  },
+  "real_ley_18193_06": {
+   "titulo": "Law 19.886: improves procurement procedures"
+  },
+  "real_ley_18194_08": {
+   "titulo": "Creates a special legal regime for critical minerals"
+  },
+  "real_ley_18195_07": {
+   "titulo": "Mandatory drug tests for senators and deputies"
+  },
+  "real_ley_18196_04": {
+   "titulo": "Widens police entry into universities and schools"
+  },
+  "real_ley_18197_04": {
+   "titulo": "More safeguards in student loan collection"
+  },
+  "real_ley_18198_15": {
+   "titulo": "Strengthens maritime and fisheries security"
+  },
+  "real_ley_18199_12": {
+   "titulo": "Punishes breaches in textile waste management"
+  },
+  "real_ley_18200_06": {
+   "titulo": "Bars certain companies from public contracts"
+  },
+  "real_ley_18201_06": {
+   "titulo": "Restores one person's Chilean nationality (I)"
+  },
+  "real_ley_18202_06": {
+   "titulo": "Restores one person's Chilean nationality (II)"
+  },
+  "real_ley_18203_06": {
+   "titulo": "Restores one person's Chilean nationality (III)"
+  },
+  "real_ley_18204_06": {
+   "titulo": "Restores one person's Chilean nationality (IV)"
+  },
+  "real_ley_18205_29": {
+   "titulo": "Recognizes amateur football as a matter of public interest"
+  },
+  "real_ley_18206_13": {
+   "titulo": "Labor Code: hourly contracts and dual training"
+  },
+  "real_ley_18207_06": {
+   "titulo": "Restores one person's Chilean nationality (V)"
+  },
+  "real_ley_18208_25": {
+   "titulo": "Oral trials: judgment when the accused fails to appear"
+  },
+  "real_ley_18209_04": {
+   "titulo": "Transparency in collecting state-guaranteed loans"
+  },
+  "real_ley_18210_06": {
+   "titulo": "Honorary citizenship for a Uruguayan man"
+  },
+  "real_ley_18211_25": {
+   "titulo": "Offense of hiding one's identity at mass events"
+  },
+  "real_ley_18212_07": {
+   "titulo": "Penalty for parents who gravely neglect their duty of care"
+  },
+  "real_ley_18213_07": {
+   "titulo": "Constitution: fuel price stability"
+  },
+  "real_ley_18214_07": {
+   "titulo": "Military retirement pensions incompatible with elected office"
+  },
+  "real_ley_18215_10": {
+   "titulo": "Approves a diplomatic visa waiver with Qatar"
+  },
+  "real_ley_18217_07": {
+   "titulo": "Prosecution of organized crime and terrorism"
+  },
+  "real_ley_18218_25": {
+   "titulo": "Safety in public spaces and civic coexistence"
+  },
+  "real_ley_18219_07": {
+   "titulo": "Wider protection for corruption whistleblowers"
+  },
+  "real_ley_18220_07": {
+   "titulo": "More time to appear before special committees"
+  },
+  "real_ley_18221_11": {
+   "titulo": "Access to health care in rural and isolated areas"
+  },
+  "real_ley_18222_06": {
+   "titulo": "Reforms women's participation in politics"
+  },
+  "real_ley_18223_15": {
+   "titulo": "Temporary sanction waiver for ride-hailing drivers"
+  },
+  "real_ley_18224_18": {
+   "titulo": "Protecting minors on social media"
+  },
+  "real_ley_18225_07": {
+   "titulo": "Free public transport for older people"
+  },
+  "real_ley_18226_15": {
+   "titulo": "Phone prefix for debt collection calls"
+  },
+  "real_ley_18227_11": {
+   "titulo": "Labeling: stricter expiry date rules"
+  },
+  "real_ley_18228_04": {
+   "titulo": "Regulates collection of State-Guaranteed Loan debts"
+  },
+  "real_ley_18229_11": {
+   "titulo": "Mandatory defibrillators in amateur football"
+  },
+  "real_ley_18233_07": {
+   "titulo": "Strategic leadership of the State on security"
+  },
+  "real_ley_18234_35": {
+   "titulo": "Home accessibility for older people"
+  },
+  "real_ley_18235_19": {
+   "titulo": "Social media: remove content that encourages extreme behavior"
+  },
+  "real_ley_18236_18": {
+   "titulo": "Protects victims of domestic violence"
+  },
+  "real_ley_18238_25": {
+   "titulo": "Regulates the use of force by the prison service"
+  },
+  "real_ley_18239_36": {
+   "titulo": "Punishes false accusations, reports and complaints"
+  },
+  "real_ley_18240_13": {
+   "titulo": "Longer leave after the death of a child or spouse"
+  },
+  "real_ley_18241_03": {
+   "titulo": "Regulates online real estate brokerage"
+  },
+  "real_ley_18242_13": {
+   "titulo": "Allows voluntarily giving away part of paid holidays"
+  },
+  "real_ley_18243_13": {
+   "titulo": "Makes Good Friday a mandatory holiday"
+  },
+  "real_ley_18244_07": {
+   "titulo": "Tougher sentences for kidnapping"
+  },
+  "real_ley_18245_12": {
+   "titulo": "Methane reduction plan for landfills"
+  },
+  "real_ley_18246_18": {
+   "titulo": "Bans social media for minors over addiction risk"
+  },
+  "real_ley_18247_13": {
+   "titulo": "Leave for the death of grandparents or grandchildren"
+  },
+  "real_ley_18248_07": {
+   "titulo": "Allows verbal appeals in domestic violence cases"
+  },
+  "real_ley_18249_07": {
+   "titulo": "Early evidence if the accused does not appear at trial"
+  },
+  "real_ley_18250_07": {
+   "titulo": "Offense of spreading threats of mass violence"
+  },
+  "real_ley_18251_07": {
+   "titulo": "Exceptional protection of the family home from seizure"
+  },
+  "real_ley_18252_07": {
+   "titulo": "Amends article 38 bis of the Constitution"
+  },
+  "real_ley_18253_25": {
+   "titulo": "More protection and security in health facilities"
+  },
+  "real_ley_18254_11": {
+   "titulo": "Sanctions for breaching the health service assignment period"
+  },
+  "real_ley_18255_31": {
+   "titulo": "Compensation for buying diapers and medicines"
+  },
+  "real_ley_18256_10": {
+   "titulo": "Agreement with Greece: employment of diplomats' dependants"
+  },
+  "real_ley_18257_10": {
+   "titulo": "Agreement on INTERPOL privileges and immunities"
+  },
+  "real_ley_18258_07": {
+   "titulo": "States of exception: identity checks"
+  },
+  "real_ley_18260_07": {
+   "titulo": "Parental liability for damage caused by minors"
+  },
+  "real_ley_18261_13": {
+   "titulo": "Declares National Cemetery Workers' Day"
+  },
+  "real_ley_18262_06": {
+   "titulo": "Public servants must clear their debts with the Treasury"
+  },
+  "real_ley_18263_03": {
+   "titulo": "Protects owner-occupied homes against UF rises"
+  },
+  "real_ley_18264_07": {
+   "titulo": "Bars resigning local office to run for Congress"
+  },
+  "real_ley_18265_07": {
+   "titulo": "Reviews pretrial detention and substitute sentences"
+  },
+  "real_ley_18266_15": {
+   "titulo": "Single emergency number on toll roads"
+  },
+  "real_ley_18267_24": {
+   "titulo": "Protects Chilean opening acts at foreign concerts"
+  },
+  "real_ley_18268_06": {
+   "titulo": "Transparency in state mining royalty contributions"
+  },
+  "real_ley_18269_01": {
+   "titulo": "Prevention and control of feral dogs"
+  },
+  "real_ley_18270_25": {
+   "titulo": "Regulates privately owned armored vehicles"
+  },
+  "real_ley_18271_07": {
+   "titulo": "Nonprofits must declare foreign donations"
+  },
+  "real_ley_18272_37": {
+   "titulo": "Mussel shellers' work as intangible cultural heritage"
+  },
+  "real_ley_18273_21": {
+   "titulo": "Industrial fishing: recognizes related activities"
+  },
+  "real_ley_18274_07": {
+   "titulo": "Digital sovereignty as a duty of the State"
+  },
+  "real_ley_18275_12": {
+   "titulo": "Protection and mapping of urban wetlands"
+  },
+  "real_ley_18276_07": {
+   "titulo": "Updates the offense of domestic theft"
+  },
+  "real_ley_18277_04": {
+   "titulo": "Restricts social media use by certain minors"
+  },
+  "real_ley_18278_13": {
+   "titulo": "Punishes false accusations in labor matters"
+  },
+  "real_ley_18279_10": {
+   "titulo": "Agreement with Hungary: work for diplomats' relatives"
+  },
+  "real_ley_18280_21": {
+   "titulo": "Indespa: enrollment period for benefits"
+  },
+  "real_ley_18281_15": {
+   "titulo": "Driving restrictions: exception for street markets"
+  },
+  "real_ley_18282_07": {
+   "titulo": "Punishes using minors to commit crimes"
+  },
+  "real_ley_18283_35": {
+   "titulo": "Job inclusion for unpaid caregivers"
+  },
+  "real_ley_18284_29": {
+   "titulo": "Sports integrity and unauthorized online betting"
+  },
+  "real_ley_18285_05": {
+   "titulo": "Transparency in budget changes"
+  },
+  "real_ley_18286_03": {
+   "titulo": "Amends the electronic documents and signature law"
+  },
+  "real_ley_18287_11": {
+   "titulo": "General framework for assisted human reproduction"
+  },
+  "real_ley_18288_06": {
+   "titulo": "Ends early resignation to run for office"
+  },
+  "real_ley_18289_01": {
+   "titulo": "Smuggling of infested farm products"
+  },
+  "real_ley_18290_15": {
+   "titulo": "Toll exemption in emergencies"
+  },
+  "real_ley_18291_07": {
+   "titulo": "Strengthens self-defense and protects victims"
+  },
+  "real_ley_18292_07": {
+   "titulo": "Tougher prosecution of repeat offenders"
+  },
+  "real_ley_18293_15": {
+   "titulo": "More inspections for double-decker buses"
+  },
+  "real_ley_18294_15": {
+   "titulo": "Firefighters exempt from tolls in all cases"
+  },
+  "real_ley_18295_07": {
+   "titulo": "Punishes hoax attack threats at schools"
+  },
+  "real_ley_18297_07": {
+   "titulo": "Interprets Law 21.772 on notary vacancies"
+  },
+  "real_ley_18298_07": {
+   "titulo": "The Comptroller will audit state-owned companies"
+  },
+  "real_ley_18299_35": {
+   "titulo": "Promotes family responsibility toward older people"
+  },
+  "real_ley_18300_04": {
+   "titulo": "Bans social media for under-14s"
+  },
+  "real_ley_18301_10": {
+   "titulo": "Approves an air transport agreement with Costa Rica"
+  },
+  "real_ley_18302_11": {
+   "titulo": "Gluten-free food: availability in shops and safety"
+  },
+  "real_ley_18303_15": {
+   "titulo": "Extends the validity of driving licenses"
+  },
+  "real_ley_18304_06": {
+   "titulo": "Minimum member quorum in party elections"
+  },
+  "real_ley_18305_04": {
+   "titulo": "Bars expelled pupils from applying to certain schools"
+  },
+  "real_ley_18306_15": {
+   "titulo": "Punishes denying the student fare on public transport"
+  },
+  "real_ley_18307_03": {
+   "titulo": "Full refund of canceled intercity tickets"
+  },
+  "real_ley_18308_11": {
+   "titulo": "Extends the tobacco law to alternative devices"
+  },
+  "real_ley_18309_14": {
+   "titulo": "Requires prior mitigation in real estate projects"
+  },
+  "real_ley_18310_03": {
+   "titulo": "Regulates mass alcohol sales to unauthorized sellers"
+  },
+  "real_ley_18311_06": {
+   "titulo": "Restores one person's Chilean nationality (VI)"
+  },
+  "real_ley_18312_07": {
+   "titulo": "Tougher penalties for crimes by criminal organizations"
+  },
+  "real_ley_18313_08": {
+   "titulo": "The Comptroller will audit state copper companies"
+  },
+  "real_ley_18314_07": {
+   "titulo": "Detention to carry out administrative expulsions"
+  },
+  "real_ley_18315_07": {
+   "titulo": "Widens the scope of migrant smuggling offenses"
+  },
+  "real_ley_18316_02": {
+   "titulo": "Punishes making and trading homemade guns"
+  },
+  "real_ley_18317_13": {
+   "titulo": "Exempts charity staff from ordinary working hours"
+  },
+  "real_ley_18318_19": {
+   "titulo": "Algorithmic accountability statute for minors"
+  },
+  "real_ley_18319_07": {
+   "titulo": "Aggravating factor for attacks on children's shelters"
+  },
+  "real_ley_18320_18": {
+   "titulo": "Law 21.430: protects children online"
+  },
+  "real_ley_18321_14": {
+   "titulo": "More safety in high-rise housing"
+  },
+  "real_ley_18322_06": {
+   "titulo": "Councils may regulate shop opening hours"
+  },
+  "real_ley_18323_07": {
+   "titulo": "Steps up prosecution and punishment of cattle rustling"
+  },
+  "real_ley_18324_07": {
+   "titulo": "Online undercover agents in the Criminal Procedure Code"
+  },
+  "real_ley_18325_06": {
+   "titulo": "Citizenship for elite athletes"
+  },
+  "real_ley_18326_18": {
+   "titulo": "Protects minors in court and punishes false reports"
+  },
+  "real_ley_18327_07": {
+   "titulo": "Punishes legislators' absences during district week"
+  },
+  "real_ley_18328_05": {
+   "titulo": "Promotes austerity in the use of public funds"
+  },
+  "real_ley_18329_06": {
+   "titulo": "Punishes makeshift structures that enable crime"
+  },
+  "real_ley_18330_07": {
+   "titulo": "Restricts criminal complaints by sitting legislators"
+  },
+  "real_ley_18331_17": {
+   "titulo": "More transparency and accountability at the INDH"
+  },
+  "real_ley_18332_25": {
+   "titulo": "In-the-act arrests by municipal inspectors"
+  },
+  "real_ley_18333_07": {
+   "titulo": "Punishes recruitment by criminal organizations"
+  },
+  "real_ley_18334_10": {
+   "titulo": "Amendment to the Statute of the Atomic Energy Agency"
+  },
+  "real_ley_18335_02": {
+   "titulo": "Traceability, custody and control of firearms"
+  },
+  "real_ley_18336_15": {
+   "titulo": "Passenger rights when flights are disrupted"
+  },
+  "real_ley_18338_06": {
+   "titulo": "Job protection in food handling"
+  },
+  "real_ley_18339_35": {
+   "titulo": "Civil Code: legal capacity of people with disabilities"
+  },
+  "real_ley_18340_03": {
+   "titulo": "Excludes the UF as an adjustment in certain contracts"
+  },
+  "real_ley_18341_25": {
+   "titulo": "Creates a register of vandalism and antisocial acts"
+  },
+  "real_ley_18342_02": {
+   "titulo": "More sanctions for crimes involving fireworks"
+  },
+  "real_ley_18343_16": {
+   "titulo": "Higher quorum for Ethics Committee sanctions"
+  },
+  "real_ley_18344_07": {
+   "titulo": "Senior officials must join Fonasa"
+  },
+  "real_ley_18345_13": {
+   "titulo": "Wages protected from seizure in debt collection"
+  },
+  "real_ley_18346_11": {
+   "titulo": "Prostate antigen test without a prescription"
+  },
+  "real_ley_18347_29": {
+   "titulo": "Drug tests for youth-team coaching staff"
+  },
+  "real_ley_18348_13": {
+   "titulo": "Leave for the death of a child or dependant"
+  },
+  "real_ley_18349_06": {
+   "titulo": "Offense of sleeping overnight in public spaces"
+  },
+  "real_ley_18350_25": {
+   "titulo": "Exempts large religious events from insurance"
+  },
+  "real_ley_18351_07": {
+   "titulo": "Effective serving of prison sentences"
+  },
+  "real_ley_18352_04": {
+   "titulo": "Emotional education and mental health in schools"
+  },
+  "real_ley_18353_07": {
+   "titulo": "Commutation of sentences"
+  },
+  "real_ley_18354_07": {
+   "titulo": "Negotiating public and private pay adjustments"
+  },
+  "real_ley_18355_25": {
+   "titulo": "Prosecution of crimes committed in prisons"
+  },
+  "real_ley_18356_25": {
+   "titulo": "Exempts religious and cultural festivities from rules"
+  },
+  "real_ley_18357_06": {
+   "titulo": "Councils reclaim occupied public spaces"
+  },
+  "real_ley_18358_03": {
+   "titulo": "Right to cancel contracts through the same channel"
+  },
+  "real_ley_18359_07": {
+   "titulo": "Compliance with oversight requests from the Chamber"
+  },
+  "real_ley_18360_07": {
+   "titulo": "Tougher sentences for crimes against officials and authorities"
+  },
+  "real_ley_18361_02": {
+   "titulo": "Tougher sentences for entering military and police sites"
+  },
+  "real_ley_18362_19": {
+   "titulo": "Digital platforms must have an address in Chile"
+  },
+  "real_ley_18363_06": {
+   "titulo": "Alcohol Law: requirements for liquor licenses"
+  },
+  "real_ley_18364_07": {
+   "titulo": "40-hour week for public servants"
+  },
+  "real_ley_18365_07": {
+   "titulo": "Criminal Code: tougher penalties for animal cruelty"
+  },
+  "real_ley_18366_25": {
+   "titulo": "Law 21.560 and Military Justice Code: repeals a rule"
+  },
+  "real_ley_18367_25": {
+   "titulo": "Special penalty for teenagers who assault police"
+  },
+  "real_ley_18368_07": {
+   "titulo": "Interprets how anonymous witness testimony is weighed"
+  },
+  "real_ley_18369_07": {
+   "titulo": "Tougher penalties for tobacco smuggling"
+  },
+  "real_ley_18370_25": {
+   "titulo": "Updates the cybercrime law"
+  },
+  "real_ley_18371_21": {
+   "titulo": "Punishes illegal trafficking of marine resources"
+  },
+  "real_ley_18372_25": {
+   "titulo": "Excludes religious festivals from the mass events law"
+  },
+  "real_ley_18373_07": {
+   "titulo": "Faster access to information under banking secrecy"
+  },
+  "real_ley_18374_06": {
+   "titulo": "Municipal corporations must report to the council"
+  },
+  "real_ley_18375_29": {
+   "titulo": "Regulates noise from sports facilities"
+  },
+  "real_ley_18376_13": {
+   "titulo": "Sets up remote work for certain workers"
+  },
+  "real_ley_18377_06": {
+   "titulo": "Migration Law: family reunification of minors"
+  },
+  "real_ley_18378_18": {
+   "titulo": "Strengthens parental responsibility"
+  },
+  "real_ley_18379_15": {
+   "titulo": "Creates an emergency number for road accidents"
+  },
+  "real_ley_18380_07": {
+   "titulo": "Disqualifications and recusal of judges and prosecutors"
+  },
+  "real_ley_18381_02": {
+   "titulo": "Tougher sentences for trespassing on military sites"
+  },
+  "real_ley_18382_29": {
+   "titulo": "Sport: safeguarding minors in physical activities"
+  },
+  "real_ley_18383_06": {
+   "titulo": "Comptroller: defines political appointment posts"
+  },
+  "real_ley_18385_07": {
+   "titulo": "Amnesty for military and police in public order duties"
+  },
+  "real_ley_18386_08": {
+   "titulo": "Makes it easier to register electricity-dependent people"
+  },
+  "real_ley_18387_11": {
+   "titulo": "Responsibilities in organ transplants and donation"
+  },
+  "real_ley_18388_06": {
+   "titulo": "Keeps the current distribution of seats in the Chamber"
+  },
+  "real_ley_18389_04": {
+   "titulo": "Mutual choice in school admissions"
+  },
+  "real_ley_18390_07": {
+   "titulo": "Digital inventory of intestate estates"
+  },
+  "real_ley_18391_09": {
+   "titulo": "Water companies must repair public spaces"
+  },
+  "real_ley_18392_04": {
+   "titulo": "Brings civic ceremonies into schools"
+  },
+  "real_ley_18393_08": {
+   "titulo": "Higher electricity compensation for isolated areas"
+  },
+  "real_ley_18394_16": {
+   "titulo": "The Segpres undersecretary may enter the chamber"
+  },
+  "real_ley_18395_07": {
+   "titulo": "Punishes usury in state emergency contracts"
+  },
+  "real_ley_18396_06": {
+   "titulo": "Grounds for disqualification from public service"
+  },
+  "real_ley_18397_07": {
+   "titulo": "Liability of protest organizers"
+  },
+  "real_ley_18398_06": {
+   "titulo": "Maternity leave for councilwomen"
+  },
+  "real_ley_18399_06": {
+   "titulo": "Regional holiday on 10 August 2026 and 2027"
+  },
+  "real_ley_18400_01": {
+   "titulo": "Control of feral and stray dogs"
+  },
+  "real_ley_18402_33": {
+   "titulo": "Water Code: protects springs and headwaters"
+  },
+  "real_ley_18403_24": {
+   "titulo": "Tougher penalties for crimes against national monuments"
+  },
+  "real_ley_18404_13": {
+   "titulo": "More leave and job protection after a family death"
+  },
+  "real_ley_18405_25": {
+   "titulo": "Authorizes preventive police checks"
+  },
+  "real_ley_18406_02": {
+   "titulo": "Protection of fundamental rights of uniformed personnel"
+  },
+  "real_ley_18407_25": {
+   "titulo": "Tougher sanctions for money laundering"
+  },
+  "real_ley_18408_25": {
+   "titulo": "Equates military service in Carabineros and the prison service"
+  },
+  "real_ley_18409_03": {
+   "titulo": "Banking Law: more security for in-person transactions"
+  },
+  "real_ley_18410_07": {
+   "titulo": "Allows deputies and senators to resign"
+  },
+  "real_ley_18411_11": {
+   "titulo": "Transplants without discrimination against adopted people"
+  },
+  "real_ley_18412_07": {
+   "titulo": "Essential goods and services in states of exception"
+  },
+  "real_ley_18413_07": {
+   "titulo": "Constitutional impeachment: admissibility and effects"
+  },
+  "real_ley_18414_18": {
+   "titulo": "Serving protective orders in domestic violence cases"
+  },
+  "real_ley_18415_18": {
+   "titulo": "Cybersecurity: protecting minors online"
+  },
+  "real_ley_18416_07": {
+   "titulo": "No statute of limitations for child trafficking"
+  },
+  "real_ley_18417_04": {
+   "titulo": "Security at higher education institutions"
+  },
+  "real_ley_18418_04": {
+   "titulo": "Strengthens families' duties in school climate"
+  },
+  "real_ley_18419_11": {
+   "titulo": "Inform about fetal heartbeat before an abortion"
+  },
+  "real_ley_18420_25": {
+   "titulo": "More port security against organized crime"
+  },
+  "real_ley_18421_07": {
+   "titulo": "Punishes recruiting minors into criminal gangs"
+  },
+  "real_ley_18422_06": {
+   "titulo": "Traceability of foreign minors entering the country"
+  },
+  "real_ley_18423_07": {
+   "titulo": "General pardon for events since October 2019"
+  },
+  "real_ley_18424_07": {
+   "titulo": "Protects student loan debtors' funds from seizure"
+  },
+  "real_ley_18425_15": {
+   "titulo": "Traffic Law: provisional license suspension"
+  },
+  "real_ley_18426_07": {
+   "titulo": "Tougher sentences for murder"
+  },
+  "real_ley_18427_07": {
+   "titulo": "Constitutional impeachment: grounds and admissibility"
+  },
+  "real_ley_18428_10": {
+   "titulo": "Approves an international land transport protocol"
+  },
+  "real_ley_18429_10": {
+   "titulo": "Approves a criminal assistance treaty with Brazil"
+  },
+  "real_ley_18430_07": {
+   "titulo": "Criminal jurisdiction over cyber and digital crimes"
+  },
+  "real_ley_18432_07": {
+   "titulo": "Defines the offense of unlawful coercion"
+  },
+  "real_ley_18433_04": {
+   "titulo": "Digital citizenship and harm prevention in schools"
+  },
+  "real_ley_18434_07": {
+   "titulo": "Punishes exploiting and promoting sexual services"
+  },
+  "real_ley_18435_01": {
+   "titulo": "Traceability of critical rural supplies and machinery"
+  },
+  "real_ley_18436_15": {
+   "titulo": "Municipal exemption for EFE railway works"
+  },
+  "real_ley_18437_37": {
+   "titulo": "National Day of Punta Angamos on 8 October"
+  },
+  "real_ley_18438_02": {
+   "titulo": "PDI: firearms for retired staff"
+  },
+  "real_ley_18439_02": {
+   "titulo": "Carabineros: firearms for retired staff"
+  },
+  "real_ley_18440_03": {
+   "titulo": "Consumers: rights when public events change"
+  },
+  "real_ley_18441_03": {
+   "titulo": "Law 20.009: financial accessibility in authentication"
+  },
+  "real_ley_18442_07": {
+   "titulo": "Tougher penalties for showing pornography to minors"
+  },
+  "real_ley_18443_07": {
+   "titulo": "Creates a register of people convicted of economic crimes"
+  },
+  "real_ley_18444_14": {
+   "titulo": "Mandatory smoke detectors in new homes"
+  },
+  "real_ley_18445_07": {
+   "titulo": "Operational context in rulings and actions"
+  },
+  "real_ley_18446_07": {
+   "titulo": "Widens self-defense as a criminal defense"
+  },
+  "real_ley_18447_07": {
+   "titulo": "Non-regression of social and labor rights"
+  },
+  "real_ley_18448_25": {
+   "titulo": "Carabineros: medical evaluation for retirements"
+  },
+  "real_ley_18449_06": {
+   "titulo": "Strengthens local public procurement"
+  },
+  "real_ley_18450_01": {
+   "titulo": "Sanitary feasibility and water in rural subdivisions"
+  },
+  "real_ley_18451_11": {
+   "titulo": "Labeling of medicines and food supplements"
+  },
+  "real_ley_18452_02": {
+   "titulo": "PDI: extends firearms carrying to retired officers"
+  },
+  "real_ley_18453_13": {
+   "titulo": "Work experience equivalences for young people"
+  },
+  "real_ley_18454_11": {
+   "titulo": "Bans selling energy drinks to under-18s"
+  },
+  "real_ley_18455_07": {
+   "titulo": "Limits substitute sanctions for teenagers"
+  },
+  "real_ley_18456_06": {
+   "titulo": "Integrity: repay salary if sick leave is rejected"
+  },
+  "real_ley_18457_06": {
+   "titulo": "Barbershop staff must provide criminal records"
+  },
+  "real_ley_18458_07": {
+   "titulo": "Access to justice for foreign tourist victims"
+  },
+  "real_ley_18459_05": {
+   "titulo": "Bans taxing illegal activities"
+  },
+  "real_ley_18460_07": {
+   "titulo": "Temporary Armed Forces support to police"
+  },
+  "real_ley_18461_04": {
+   "titulo": "Education Law: rules for parents"
+  },
+  "real_ley_18462_11": {
+   "titulo": "Framework law on infertility and reproductive medicine"
+  },
+  "real_ley_18463_06": {
+   "titulo": "Suspends the update of seats in Congress"
+  },
+  "real_ley_18464_14": {
+   "titulo": "Regularizing small properties in emergencies"
+  },
+  "real_ley_18465_03": {
+   "titulo": "Ticket refunds when a show is canceled"
+  },
+  "real_ley_18466_37": {
+   "titulo": "Promotes access to reading and books"
+  },
+  "real_ley_18467_06": {
+   "titulo": "Territorial fairness in seats in the Chamber"
+  },
+  "real_ley_18468_13": {
+   "titulo": "Occupational risks in the audiovisual industry"
+  },
+  "real_ley_18469_15": {
+   "titulo": "Widens cases of provisional license suspension"
+  },
+  "real_ley_18470_07": {
+   "titulo": "Applies the criminal procedure reform to earlier events"
+  },
+  "real_ley_18471_07": {
+   "titulo": "Preventive identity checks from age 14"
+  },
+  "real_ley_18472_04": {
+   "titulo": "Recognizes access to childcare for children under two"
+  },
+  "real_ley_18473_03": {
+   "titulo": "Transparency of subsidized mortgage loans"
+  },
+  "real_ley_18474_11": {
+   "titulo": "Preventing suicide at busy venues"
+  },
+  "real_ley_18475_06": {
+   "titulo": "Elected office incompatible with public employment"
+  },
+  "real_ley_18476_03": {
+   "titulo": "Prevents charges after a contract holder dies"
+  },
+  "real_ley_18477_07": {
+   "titulo": "Reform of impeachment and questioning of ministers"
+  },
+  "real_ley_18478_13": {
+   "titulo": "Flexible working hours and a special regime for tourism"
+  },
+  "real_ley_18479_07": {
+   "titulo": "Estate partition cases via the Virtual Court Office"
+  },
+  "real_ley_18480_07": {
+   "titulo": "Individual annual public report by legislators"
+  },
+  "real_ley_18481_07": {
+   "titulo": "Strengthens public integrity and probity"
+  },
+  "real_ley_18482_07": {
+   "titulo": "Bars legislating by those who would profit from it"
+  },
+  "real_ley_18483_01": {
+   "titulo": "Steps up prosecution of food smuggling"
+  },
+  "real_ley_18484_15": {
+   "titulo": "Driving schools: protection against criminal acts"
+  },
+  "real_ley_18485_07": {
+   "titulo": "Creates a penalty of closing premises and digital spaces"
+  },
+  "real_ley_18486_03": {
+   "titulo": "Higher payouts from compulsory accident insurance"
+  },
+  "real_ley_18487_12": {
+   "titulo": "Takes mining exploration out of environmental review"
+  },
+  "real_ley_18488_07": {
+   "titulo": "Criminal and asset prosecution of organized crime"
+  },
+  "real_ley_18489_07": {
+   "titulo": "Defines the offense of concealment"
+  },
+  "real_ley_18490_06": {
+   "titulo": "Political neutrality in public service"
+  },
+  "real_ley_18491_03": {
+   "titulo": "Tourist accommodation: safety for older guests"
+  },
+  "real_ley_18492_13": {
+   "titulo": "Creates a working-time management officer"
+  },
+  "real_ley_18493_07": {
+   "titulo": "Bars former prosecutors from political appointments"
+  },
+  "real_ley_18494_06": {
+   "titulo": "Ends combining a career post with a political appointment"
+  },
+  "real_ley_18495_04": {
+   "titulo": "Technical education: territorial reach and decentralization"
+  },
+  "real_ley_18496_06": {
+   "titulo": "Protects public use against makeshift occupations"
+  },
+  "real_ley_18497_11": {
+   "titulo": "Safety and maintenance standards for ambulances"
+  },
+  "real_ley_18498_19": {
+   "titulo": "Rights statute for digital content creators"
+  },
+  "real_ley_18499_02": {
+   "titulo": "Excludes military and police from labor protection suits"
+  },
+  "real_ley_18500_13": {
+   "titulo": "Strengthens formal employment"
+  },
+  "real_ley_18501_10": {
+   "titulo": "Approves a trade agreement with Trinidad and Tobago"
+  },
+  "real_ley_18502_07": {
+   "titulo": "Reform of article 52 on constitutional impeachment"
+  },
+  "real_ley_18503_13": {
+   "titulo": "Ensures continuity of job protection"
+  },
+  "real_ley_18504_09": {
+   "titulo": "Public works concessions: more transparency"
+  },
+  "real_ley_18505_06": {
+   "titulo": "Migration: punishes marriages of convenience"
+  },
+  "real_ley_18506_07": {
+   "titulo": "Punishes impersonating law enforcement"
+  },
+  "real_ley_18507_04": {
+   "titulo": "Digital and AI literacy in the curriculum"
+  },
+  "real_ley_18508_04": {
+   "titulo": "Legal action to protect parents' preferential right"
+  },
+  "real_ley_18509_35": {
+   "titulo": "Audible signals on public transport"
+  },
+  "real_ley_18510_07": {
+   "titulo": "Criminal Code: forced labor and traceability"
+  },
+  "real_ley_18511_07": {
+   "titulo": "Priority court attention for fraud victims"
+  },
+  "real_ley_18512_03": {
+   "titulo": "Mandatory label on AI-made advertising"
+  },
+  "real_ley_18513_03": {
+   "titulo": "Guarantees in-person payment for street parking"
+  },
+  "real_ley_18514_07": {
+   "titulo": "Protects undercover agents in sex crime cases"
+  },
+  "real_ley_18515_08": {
+   "titulo": "Power lines: bans flammable plantations"
+  },
+  "real_ley_18516_18": {
+   "titulo": "Travel authorization abroad and child support"
+  },
+  "real_ley_18517_15": {
+   "titulo": "Punishes impersonation through fraudulent messages"
+  },
+  "real_ley_18518_06": {
+   "titulo": "Procedural reform of grace pensions"
+  },
+  "real_ley_18519_13": {
+   "titulo": "Work leave in emergencies and disasters"
+  },
+  "real_ley_18520_07": {
+   "titulo": "Salary of legislators stripped of immunity"
+  },
+  "real_ley_18521_07": {
+   "titulo": "Constitution: removal and incompatibility for drug use"
+  },
+  "real_ley_18522_10": {
+   "titulo": "Approves an air agreement with Oman"
+  },
+  "real_ley_18523_16": {
+   "titulo": "Family Committee to cover childhood and adolescence"
+  },
+  "real_ley_18525_06": {
+   "titulo": "Amends the municipal public safety law"
+  },
+  "real_ley_18526_07": {
+   "titulo": "Removal from office for illicit drug use"
+  },
+  "real_ley_18527_04": {
+   "titulo": "Higher education: boosting graduates' employability"
+  },
+  "real_ley_18528_01": {
+   "titulo": "Tougher penalties for abandoning animals in rural areas"
+  },
+  "real_ley_18529_14": {
+   "titulo": "Local roads in rural areas"
+  },
+  "real_ley_18530_02": {
+   "titulo": "Punishes espionage and protects state information"
+  },
+  "real_ley_18531_03": {
+   "titulo": "Protects strategic national security assets"
+  },
+  "real_ley_18532_06": {
+   "titulo": "Restores one person's Chilean nationality"
+  },
+  "real_ley_18533_07": {
+   "titulo": "Punishes spreading and glorifying child sexual abuse"
+  },
+  "real_ley_18534_13": {
+   "titulo": "Offer remote work during declared emergencies"
+  },
+  "real_ley_18535_07": {
+   "titulo": "Legal right of way in the Civil Code"
+  },
+  "real_ley_18536_07": {
+   "titulo": "Defines the offense of racial insult"
+  },
+  "real_ley_18537_06": {
+   "titulo": "Criminalizes sham marriages or unions for migration"
+  },
+  "real_ley_18538_07": {
+   "titulo": "Regulates protection and habeas corpus proceedings"
+  },
+  "real_ley_18539_21": {
+   "titulo": "New fishing offenses and investigative techniques"
+  },
+  "real_ley_18540_06": {
+   "titulo": "Simplifies legal status for churches"
+  },
+  "real_ley_18541_06": {
+   "titulo": "Criminal Code: tougher penalties for looting during disasters"
+  },
+  "real_ley_18542_29": {
+   "titulo": "Sports Law: promoting sports in the media"
+  },
+  "real_ley_18543_35": {
+   "titulo": "Promotes economic participation of older people"
+  },
+  "real_ley_18544_06": {
+   "titulo": "Punishes sham unions to obtain benefits"
+  },
+  "real_ley_18545_07": {
+   "titulo": "Special criminal statute for absconding defendants"
+  },
+  "real_ley_18546_34": {
+   "titulo": "Regulates altruistic surrogacy"
+  },
+  "real_ley_18547_35": {
+   "titulo": "Framework law on early childhood intervention"
+  },
+  "real_ley_18548_11": {
+   "titulo": "Mobility of doctors between remote areas"
+  },
+  "real_ley_18549_15": {
+   "titulo": "Traffic Law: new license requirement"
+  },
+  "real_ley_18550_36": {
+   "titulo": "Video-recorded interviews with victims of violence"
+  },
+  "real_ley_18551_04": {
+   "titulo": "Adjusts the transfer to local education services"
+  },
+  "real_ley_18552_07": {
+   "titulo": "Constitution: social use of abandoned property"
+  },
+  "real_ley_18553_11": {
+   "titulo": "Regulates cancer care in the private sector"
+  },
+  "real_ley_18554_36": {
+   "titulo": "Protects children abandoned in health centers"
+  },
+  "real_ley_18555_17": {
+   "titulo": "Creates accredited human rights observers"
+  },
+  "real_ley_18556_13": {
+   "titulo": "Longer leave after the death of a child"
+  },
+  "real_ley_18557_03": {
+   "titulo": "Regulates canceling recurring charges"
+  },
+  "real_ley_18558_25": {
+   "titulo": "Punishes refusing to hand over decryption keys"
+  },
+  "real_ley_18559_37": {
+   "titulo": "Monument to La Cantinera in Arica y Parinacota"
+  },
+  "real_ley_18560_35": {
+   "titulo": "Adjusts implementation of the autism law"
+  },
+  "real_ley_18561_36": {
+   "titulo": "Checks on children in family reunification"
+  },
+  "real_ley_18562_07": {
+   "titulo": "Drug testing and removal from office for authorities"
+  },
+  "real_ley_18563_07": {
+   "titulo": "Glorifying abuse of children and disabled people"
+  },
+  "real_ley_18564_07": {
+   "titulo": "Prevents property valuations rising due to solar panels"
+  },
+  "real_ley_18565_03": {
+   "titulo": "More information about recurring charges"
+  },
+  "real_ley_18566_07": {
+   "titulo": "Drug use checks for authorities"
+  },
+  "real_ley_18567_07": {
+   "titulo": "Chambers may request urgency for private bills"
+  },
+  "real_ley_18568_07": {
+   "titulo": "Punishes access to abortion medication"
+  },
+  "real_ley_18569_06": {
+   "titulo": "Bars defense lawyers in drug cases"
+  },
+  "real_ley_18570_07": {
+   "titulo": "Impeachment of the National Prosecutor and prosecutors"
+  },
+  "real_ley_18571_08": {
+   "titulo": "Obligations for copper concentrate exporters"
+  },
+  "real_ley_18572_07": {
+   "titulo": "Punishes inciting child sexual exploitation"
+  },
+  "real_ley_18573_25": {
+   "titulo": "Rewards for information on organized crime"
+  },
+  "real_ley_18574_25": {
+   "titulo": "Punishes bladed weapons in prisons"
+  },
+  "real_ley_18575_11": {
+   "titulo": "Medical schools in every region"
+  },
+  "real_ley_18576_06": {
+   "titulo": "Extends provisional municipal licenses"
+  },
+  "real_ley_18577_03": {
+   "titulo": "Adjusts bankruptcy law and the Superintendency's role"
+  },
+  "real_ley_18578_37": {
+   "titulo": "Unknown Soldier Day every 30 September"
+  },
+  "real_ley_18579_07": {
+   "titulo": "Crimes against dignity and incitement to hatred"
+  },
+  "real_ley_18580_07": {
+   "titulo": "New disqualification in constitutional article 101"
+  },
+  "real_ley_18581_07": {
+   "titulo": "Judicial review of administrative acts"
+  },
+  "real_ley_18582_07": {
+   "titulo": "Creates special digital territories"
+  },
+  "real_ley_18583_14": {
+   "titulo": "Individual or collective housing applications"
+  },
+  "real_ley_18584_25": {
+   "titulo": "Widens the offense of obstructing public transport"
+  },
+  "real_ley_18585_25": {
+   "titulo": "Speeds up investigations with the DNA register"
+  },
+  "real_ley_18586_11": {
+   "titulo": "Mandatory public toilets in shops"
+  },
+  "real_ley_18587_06": {
+   "titulo": "Punishes ignoring evacuations and charges for rescues"
+  },
+  "real_ley_18588_13": {
+   "titulo": "Suspends the law on workplace and sexual harassment"
+  },
+  "real_ley_18589_08": {
+   "titulo": "Court challenges to Sernageomin rulings"
+  },
+  "real_ley_18590_07": {
+   "titulo": "Punishes using children under 14 to commit crimes"
+  },
+  "real_ley_18591_07": {
+   "titulo": "Easier access to financial assets for heirs"
+  },
+  "real_ley_18592_03": {
+   "titulo": "More rights for air passengers"
+  },
+  "real_ley_18593_07": {
+   "titulo": "Constitution: right to decent housing"
+  },
+  "real_ley_18594_25": {
+   "titulo": "Punishes territorial extortion and protection rackets"
+  },
+  "real_ley_18595_07": {
+   "titulo": "Single health contribution for people with several jobs"
+  },
+  "real_ley_18596_06": {
+   "titulo": "Mandatory email for service at a digital address"
+  },
+  "real_ley_18598_06": {
+   "titulo": "17 September as an annual holiday and national cueca"
+  },
+  "real_ley_18599_06": {
+   "titulo": "Public holiday on 17 September 2026"
+  },
+  "real_ley_18600_06": {
+   "titulo": "National holiday on 17 September 2026"
+  },
+  "real_ley_18601_06": {
+   "titulo": "Single day for internal party elections"
+  },
+  "real_ley_18602_07": {
+   "titulo": "Tougher sanctions for animal cruelty"
+  },
+  "real_ley_18603_13": {
+   "titulo": "Work leave to collect medicines"
+  },
+  "real_ley_18604_07": {
+   "titulo": "Tougher penalties for receiving stolen vehicles"
+  },
+  "real_ley_18605_15": {
+   "titulo": "Traffic: tougher penalty when the victim is vulnerable"
+  },
+  "real_ley_18606_08": {
+   "titulo": "Regulates abandoned mine workings"
+  },
+  "real_ley_18607_15": {
+   "titulo": "Authorizes importing used vehicles"
+  },
+  "real_ley_18608_09": {
+   "titulo": "Duties of rural land next to public roads"
+  },
+  "real_ley_18609_07": {
+   "titulo": "Fighting corruption as a principle of the State"
+  },
+  "real_ley_18610_07": {
+   "titulo": "Statute of limitations on higher education loans"
+  },
+  "real_ley_18611_07": {
+   "titulo": "Tougher penalties for fuel theft and receiving"
+  },
+  "real_ley_18612_07": {
+   "titulo": "Protects utility supply networks"
+  },
+  "real_ley_18613_07": {
+   "titulo": "New techniques to investigate cattle rustling"
+  },
+  "real_ley_18614_06": {
+   "titulo": "Family reunification and residence by marriage"
+  },
+  "real_ley_18615_07": {
+   "titulo": "New representation duty for legislators"
+  },
+  "real_ley_18616_03": {
+   "titulo": "Mortgage life insurance for death from cancer"
+  },
+  "real_ley_18617_15": {
+   "titulo": "Punishes insubordination and interference on aircraft"
+  },
+  "real_ley_18618_19": {
+   "titulo": "Digital platforms must have an address in Chile (18618)"
+  },
+  "real_ley_18619_04": {
+   "titulo": "Transparency in state-funded higher education"
+  },
+  "real_ley_18620_08": {
+   "titulo": "New obligations for gas distributors"
+  },
+  "real_ley_18621_34": {
+   "titulo": "Protective measures in domestic and gender violence"
+  },
+  "real_ley_18622_24": {
+   "titulo": "Requirements for public culture funds"
+  },
+  "real_ley_18624_36": {
+   "titulo": "Shared custody and co-responsibility"
+  },
+  "real_ley_18625_15": {
+   "titulo": "Punishes violence while driving"
+  },
+  "real_ley_18626_17": {
+   "titulo": "Restores one person's Chilean nationality (18626)"
+  },
+  "real_ley_18627_02": {
+   "titulo": "1992 Protocol on oil pollution damage"
+  },
+  "real_ley_18628_10": {
+   "titulo": "Film co-production agreement with Uruguay"
+  },
+  "real_ley_18629_25": {
+   "titulo": "Renames the PDI training center"
+  },
+  "real_ley_18630_25": {
+   "titulo": "Protects mayors and public safety authorities"
+  },
+  "real_ley_18631_09": {
+   "titulo": "Temporary toll cut for lower service levels"
+  },
+  "real_ley_18632_34": {
+   "titulo": "Protects children in residential care"
+  },
+  "real_ley_18633_25": {
+   "titulo": "Aggravated conspiracy against mayors and councillors"
+  },
+  "real_ley_18634_11": {
+   "titulo": "Child-safe caps on vaping liquids"
+  },
+  "real_ley_18635_06": {
+   "titulo": "Permanent official time with no seasonal changes"
+  },
+  "real_ley_18636_09": {
+   "titulo": "Free tolls for private vehicles in emergencies"
+  },
+  "real_ley_18637_15": {
+   "titulo": "Requires covering loads of gravel and cement"
+  },
+  "real_ley_18638_03": {
+   "titulo": "Restoring flights to isolated areas after suspensions"
+  },
+  "real_ley_18639_07": {
+   "titulo": "Punishes glorifying sexual crimes against minors"
+  },
+  "real_ley_18640_09": {
+   "titulo": "No sewage charges for water that never came in"
+  },
+  "real_ley_18641_03": {
+   "titulo": "Protection when buying new motor vehicles"
+  },
+  "real_ley_18642_07": {
+   "titulo": "Punishes digital manipulation of public opinion"
+  },
+  "real_ley_18643_05": {
+   "titulo": "Capital market reform and home ownership"
+  },
+  "real_ley_18644_14": {
+   "titulo": "Makes room for fire stations in urban planning"
+  },
+  "real_ley_18645_06": {
+   "titulo": "Extends Law 20.730 to new cases"
+  },
+  "real_ley_18646_03": {
+   "titulo": "Street markets invited to municipal councils"
+  },
+  "real_ley_18647_07": {
+   "titulo": "Tougher penalties for violent robbery with children aboard"
+  },
+  "real_ley_18648_07": {
+   "titulo": "Special protection for the military, police and prison staff"
+  },
+  "real_ley_18649_14": {
+   "titulo": "Bans building in flood-risk zones"
+  },
+  "real_ley_18650_01": {
+   "titulo": "Simplified forest management plan"
+  },
+  "real_ley_18651_07": {
+   "titulo": "Repeals rules from the 2019 and 2023 constitutional processes"
+  },
+  "real_ley_18652_08": {
+   "titulo": "Registration of electricity-dependent people"
+  },
+  "real_ley_18653_08": {
+   "titulo": "No worker directors on Codelco's board"
+  },
+  "real_ley_18654_07": {
+   "titulo": "No benefits for people convicted of crimes against minors"
+  },
+  "real_ley_18655_06": {
+   "titulo": "Temporary closure of properties with serious nuisance"
+  },
+  "real_ley_18656_01": {
+   "titulo": "Traceability of nuts to certify origin"
+  },
+  "real_ley_18657_15": {
+   "titulo": "Bans wearing a helmet after getting off a motorbike"
+  },
+  "real_ley_18659_03": {
+   "titulo": "More rights for first-time home buyers"
+  },
+  "real_ley_18660_07": {
+   "titulo": "Disqualifications for lawyers of certain defendants"
+  },
+  "real_ley_18661_07": {
+   "titulo": "Abolishes the casting vote in the Constitutional Court"
+  },
+  "real_ley_18662_11": {
+   "titulo": "Special health registration for priority drugs"
+  },
+  "real_ley_18663_24": {
+   "titulo": "Monument to a writer in La Serena"
+  },
+  "real_ley_18664_07": {
+   "titulo": "Defines the offense of institutional treason"
+  },
+  "real_ley_18665_07": {
+   "titulo": "Adjustments to sexual offenses and their prosecution"
+  },
+  "real_ley_18666_06": {
+   "titulo": "Traceability of digital campaign spending"
+  },
+  "real_ley_18667_07": {
+   "titulo": "Punishes account farms and opinion bots"
+  },
+  "real_ley_18668_07": {
+   "titulo": "Government transition as an essential function"
+  },
+  "real_ley_18669_06": {
+   "titulo": "Regulates artificial intelligence in elections"
+  },
+  "real_ley_18671_07": {
+   "titulo": "New offense in care homes for older people"
+  },
+  "real_ley_18672_14": {
+   "titulo": "Protects tenants with a promise to buy"
+  },
+  "real_ley_18673_11": {
+   "titulo": "Authorizes telemedicine consultations"
+  },
+  "real_ley_18674_13": {
+   "titulo": "Communication accessibility for deaf and mute people"
+  },
+  "real_ley_18675_13": {
+   "titulo": "Protects gas station workers"
+  },
+  "real_ley_18676_07": {
+   "titulo": "Regulates foreigners who enter illegally"
+  },
+  "real_ley_18677_07": {
+   "titulo": "More presidential budget for emergencies"
+  },
+  "real_ley_18678_24": {
+   "titulo": "Monument to a spearfishing champion in Iquique"
+  },
+  "real_ley_18679_15": {
+   "titulo": "License suspension for reckless driving"
+  },
+  "real_ley_18680_15": {
+   "titulo": "More sanctions for tampering with exhausts"
+  },
+  "real_ley_18681_09": {
+   "titulo": "Immediate toll passage in life-threatening emergencies"
+  },
+  "real_ley_18682_34": {
+   "titulo": "Tougher penalties for breaching victim protection orders"
+  },
+  "real_ley_18683_12": {
+   "titulo": "Minimum distance from wind farms to homes"
+  },
+  "real_ley_18685_29": {
+   "titulo": "Senior and masters sport across the life cycle"
+  },
+  "real_ley_18686_07": {
+   "titulo": "No statute of limitations for parricide, femicide and murder"
+  },
+  "real_ley_18687_07": {
+   "titulo": "Constitution: isolated and strategic territories"
+  },
+  "real_ley_18688_24": {
+   "titulo": "Equality and non-discrimination in culture funds"
+  },
+  "real_ley_18689_07": {
+   "titulo": "Criminal protection of labor and pension rights"
+  },
+  "real_ley_18690_07": {
+   "titulo": "Constitution: labor rights and collective bargaining"
+  },
+  "real_ley_18691_07": {
+   "titulo": "Cattle rustling includes theft of poultry"
+  },
+  "real_ley_18692_07": {
+   "titulo": "Suspends limitation periods for integrity and laundering crimes"
+  },
+  "real_ley_18693_06": {
+   "titulo": "Animals in disaster management"
+  },
+  "real_ley_18694_09": {
+   "titulo": "Nature-based solutions for storm drainage"
+  },
+  "real_ley_18695_07": {
+   "titulo": "Strengthens criminal protection of authorities"
+  },
+  "real_ley_18696_07": {
+   "titulo": "Tougher penalties for crimes against transport drivers"
+  },
+  "real_ley_18697_06": {
+   "titulo": "Principle of truthful information by the State"
+  },
+  "real_ley_18698_07": {
+   "titulo": "Protection action over the duty to educate"
+  },
+  "real_ley_18699_07": {
+   "titulo": "Enforcing court-ordered website blocking"
+  },
+  "real_ley_18700_03": {
+   "titulo": "Bans advertising of illegal activities"
+  },
+  "real_ley_18701_24": {
+   "titulo": "The Chilean horse as Intangible Cultural Heritage"
+  },
+  "real_ley_18702_05": {
+   "titulo": "2027 Budget Law"
+  },
+  "real_ley_18703_06": {
+   "titulo": "Shorter limitation period for household waste charges"
+  },
+  "real_ley_18704_19": {
+   "titulo": "Protects minors on digital platforms"
+  },
+  "real_ley_18705_15": {
+   "titulo": "Traffic: rules for riding motorcycles"
+  },
+  "real_ley_18706_07": {
+   "titulo": "Suspension from duty in crimes against minors"
+  },
+  "real_ley_18707_07": {
+   "titulo": "Bans substitute sentences for certain crimes"
+  },
+  "real_ley_18708_07": {
+   "titulo": "Punishes death of the unborn in crimes against women"
+  },
+  "real_ley_18710_06": {
+   "titulo": "Adds to the name of the Metropolitan Region"
+  },
+  "real_ley_18711_08": {
+   "titulo": "Preventive pruning near power lines"
+  },
+  "real_ley_18712_07": {
+   "titulo": "Respect for human rights in the Armed Forces"
+  },
+  "real_ley_18713_11": {
+   "titulo": "Health permits for low-risk activities"
+  },
+  "real_ley_18714_11": {
+   "titulo": "Regulates the work of pharmacy assistants"
+  },
+  "real_ley_18715_15": {
+   "titulo": "Fast toll passage for medical emergencies"
+  },
+  "real_ley_18716_13": {
+   "titulo": "Work leave for children's school events"
+  },
+  "real_ley_18717_07": {
+   "titulo": "Timely investigation of gender violence"
+  },
+  "real_ley_18718_17": {
+   "titulo": "Restores Chilean nationality to an individual"
+  },
+  "real_ley_18719_11": {
+   "titulo": "Defines the professional in charge of pharmacies"
+  },
+  "real_ley_18720_01": {
+   "titulo": "Deadline to inspect insured crop losses"
+  },
+  "real_ley_18721_06": {
+   "titulo": "Faster municipal licenses for micro and small businesses"
+  },
+  "real_ley_18722_14": {
+   "titulo": "Simplifies sign-off of low-occupancy buildings"
+  },
+  "real_ley_18723_13": {
+   "titulo": "Work leave for cancer screening"
+  },
+  "real_ley_18724_11": {
+   "titulo": "Quit-smoking messages on tobacco packs"
+  },
+  "real_ley_18725_07": {
+   "titulo": "Companies criminally liable for migrant smuggling"
+  },
+  "real_ley_18726_06": {
+   "titulo": "Honorary Chilean citizenship for one person"
+  },
+  "real_ley_18727_06": {
+   "titulo": "Restores one person's Chilean nationality (18727)"
+  },
+  "real_ley_18728_06": {
+   "titulo": "Comptroller: changes to its staff regime"
+  },
+  "real_ley_18729_15": {
+   "titulo": "Traffic Law: punishing loud exhausts and vehicle noise"
+  },
+  "real_ley_18730_29": {
+   "titulo": "Special contracts for athletes outside football"
+  },
+  "real_ley_18731_07": {
+   "titulo": "Deputies: access to information on state companies"
+  },
+  "real_ley_18732_07": {
+   "titulo": "Organized crime and reform of the state of emergency"
+  },
+  "real_ley_18733_04": {
+   "titulo": "Strengthens parents' preferential right to educate"
+  },
+  "real_ley_18734_12": {
+   "titulo": "Bans electric shock collars for pets"
+  },
+  "real_ley_18735_11": {
+   "titulo": "Continuity of cancer care at weekends"
+  },
+  "real_ley_18736_07": {
+   "titulo": "Interprets article 11 of the Constitution"
+  },
+  "real_ley_18737_07": {
+   "titulo": "Pretrial detention and tougher penalties for serial reoffenders"
+  },
+  "real_ley_18738_07": {
+   "titulo": "Minimum age for former presidents' allowance"
+  },
+  "real_ley_18739_02": {
+   "titulo": "Aeronautical Code: new safety measures"
+  },
+  "real_ley_18740_11": {
+   "titulo": "Updates quit-smoking messages on tobacco packs"
+  },
+  "real_ley_18741_04": {
+   "titulo": "Schools must have a safety and hygiene plan"
+  },
+  "real_ley_18742_07": {
+   "titulo": "Bars people convicted of drunkenness from buying alcohol"
+  },
+  "real_ley_18743_35": {
+   "titulo": "Avoids stereotyped images of older people"
+  },
+  "real_ley_18744_15": {
+   "titulo": "Traffic Law: bans exhaust bangers"
+  },
+  "real_ley_18745_12": {
+   "titulo": "Urban wetland permits and social housing"
+  },
+  "real_ley_18746_14": {
+   "titulo": "Speeds up public-interest housing in condominiums"
+  },
+  "real_ley_18747_35": {
+   "titulo": "Regulates residential care for older people"
+  },
+  "real_ley_18748_07": {
+   "titulo": "Changes the procedure for removing judges"
+  },
+  "real_ley_18749_06": {
+   "titulo": "Bans lobbying by relatives of certain authorities"
+  },
+  "real_ley_18750_14": {
+   "titulo": "Modernizes rent-to-own housing"
+  },
+  "real_ley_18751_07": {
+   "titulo": "Punishes firing guns from vehicles"
+  },
+  "real_ley_18752_08": {
+   "titulo": "Force majeure in power outage compensation"
+  },
+  "real_ley_18753_14": {
+   "titulo": "Regularizes properties on irregular subdivisions"
+  },
+  "real_ley_18754_17": {
+   "titulo": "Reforms the National Human Rights Institute"
+  },
+  "real_ley_18755_12": {
+   "titulo": "Bridges on public roads without environmental review"
+  },
+  "real_ley_18756_12": {
+   "titulo": "Roads in protected areas without environmental review"
+  },
+  "real_ley_18757_07": {
+   "titulo": "Account monitoring as an investigative technique"
+  },
+  "real_ley_18758_15": {
+   "titulo": "Creates road homicide and very serious road injury offenses"
+  },
+  "real_ley_18759_07": {
+   "titulo": "Punishes fake-account networks that manipulate opinion"
+  },
+  "real_ley_18760_06": {
+   "titulo": "Restores one person's citizenship"
+  },
+  "real_ley_18761_07": {
+   "titulo": "Punishes lending accounts for criminal purposes"
+  },
+  "real_ley_18762_07": {
+   "titulo": "Punishes theft of cables and power grid equipment"
+  },
+  "real_ley_18763_06": {
+   "titulo": "Declaring crypto assets in interest and asset filings"
+  },
+  "real_ley_18764_07": {
+   "titulo": "Punishes reckless management of pension funds"
+  },
+  "real_ley_18765_07": {
+   "titulo": "Punishes fraud using malicious artificial intelligence"
+  },
+  "real_ley_18766_06": {
+   "titulo": "Parties: no membership for people convicted of crimes"
+  },
+  "real_ley_18767_04": {
+   "titulo": "Teaching the social uprising in History classes"
+  },
+  "real_ley_18768_04": {
+   "titulo": "School facilities for autistic students"
+  },
+  "real_ley_18769_06": {
+   "titulo": "Mandatory provisional municipal licenses"
+  },
+  "real_ley_18770_07": {
+   "titulo": "Punishes breaching full house arrest"
+  },
+  "real_ley_18771_03": {
+   "titulo": "Transparency and truthfulness in supplier offers"
+  },
+  "real_ley_18772_11": {
+   "titulo": "Priority mental health care for children under protection"
+  },
+  "real_ley_18773_07": {
+   "titulo": "Bars using care homes as a protective measure"
+  },
+  "real_ley_18774_12": {
+   "titulo": "More lanes on roads by wetlands without review"
+  },
+  "real_ley_18775_15": {
+   "titulo": "Traceability in sales of used tires"
+  },
+  "real_ley_18776_02": {
+   "titulo": "Improves inheritance of registered firearms"
+  },
+  "real_ley_18777_07": {
+   "titulo": "Creates the Joint Command of the Armed Forces"
+  },
+  "real_ley_18778_07": {
+   "titulo": "Strengthens State leadership on national security"
+  },
+  "real_ley_18779_07": {
+   "titulo": "Interprets sentence reductions in sexual offenses"
+  },
+  "real_ley_18780_07": {
+   "titulo": "Regulates prison transfers during criminal proceedings"
+  },
+  "real_ley_18781_06": {
+   "titulo": "Equal competition for casinos"
+  },
+  "real_ley_18782_15": {
+   "titulo": "Priority front seat in shared taxis"
+  },
+  "real_ley_18783_03": {
+   "titulo": "Show net prices and VAT separately at checkout"
+  },
+  "real_ley_18784_11": {
+   "titulo": "Free choice of pharmacy in chronic treatments"
+  },
+  "real_ley_18785_06": {
+   "titulo": "Maximum time limit for administrative inquiries"
+  },
+  "real_ley_18786_03": {
+   "titulo": "Makes it easier to formalize and grow small businesses"
+  },
+  "real_ley_18787_35": {
+   "titulo": "Criminal protection of older people"
+  },
+  "real_ley_18788_07": {
+   "titulo": "No retroactive benefits in sexual offense cases"
+  },
+  "real_ley_18789_12": {
+   "titulo": "Controls dogs that roam freely"
+  },
+  "real_ley_18790_14": {
+   "titulo": "More responsibility for building inspectors"
+  },
+  "real_ley_18791_06": {
+   "titulo": "Fixed term for municipal works directors"
+  },
+  "real_ley_18792_07": {
+   "titulo": "Clarifies how sentence reductions apply"
+  },
+  "real_ley_18793_07": {
+   "titulo": "Limits sentence reductions and protects child victims"
+  },
+  "real_ley_18794_07": {
+   "titulo": "No sentence reductions for crimes against minors"
+  },
+  "real_ley_18795_33": {
+   "titulo": "Makes it easier to build reservoirs in the Water Code"
+  },
+  "real_ley_18796_13": {
+   "titulo": "Tell applicants the outcome of a hiring process"
+  },
+  "real_ley_18797_06": {
+   "titulo": "Bans official inaugurations before an election"
+  },
+  "real_ley_18798_07": {
+   "titulo": "Tougher penalties for posting one's own crimes online"
+  },
+  "real_ley_18799_15": {
+   "titulo": "Protects school zones in the Traffic Law"
+  },
+  "real_ley_18800_07": {
+   "titulo": "Punishes pet theft and receiving stolen pets"
+  },
+  "real_ley_18801_07": {
+   "titulo": "Aggravating factor for crimes against neighborhood leaders"
+  },
+  "real_ley_18802_07": {
+   "titulo": "Tougher prosecution of smuggling"
+  },
+  "real_ley_18803_13": {
+   "titulo": "Widens coverage of the Sanna Law"
+  },
+  "real_ley_18804_07": {
+   "titulo": "Interprets article 17 on exclusion from sentence reductions"
+  },
+  "real_ley_18805_07": {
+   "titulo": "Clarifies requirements for sentence reductions"
+  },
+  "real_ley_18806_07": {
+   "titulo": "Reforms the sentence reduction regime"
+  },
+  "real_ley_18807_07": {
+   "titulo": "Pretrial detention for sexual crimes against minors"
+  },
+  "real_ley_18808_25": {
+   "titulo": "Higher fines for alcohol and drugs in public spaces"
+  },
+  "real_ley_18809_35": {
+   "titulo": "Best interests of older people as a principle"
+  },
+  "real_ley_18810_06": {
+   "titulo": "Honorary citizenship for a Norwegian man"
+  },
+  "real_ley_18811_07": {
+   "titulo": "Stronger criminal protection for security forces"
+  },
+  "real_ley_18812_07": {
+   "titulo": "Insurance to protect pension savings"
+  },
+  "real_ley_18813_07": {
+   "titulo": "Punishes reckless litigation and abuse of process"
+  },
+  "real_ley_18814_07": {
+   "titulo": "Constitution: children's evolving autonomy and best interests"
+  },
+  "real_ley_18815_06": {
+   "titulo": "Four-year ban for former Public Works executives"
+  },
+  "real_ley_18816_07": {
+   "titulo": "Tougher penalties for cattle rustling in rural areas"
+  },
+  "real_ley_18817_07": {
+   "titulo": "Pension funds must refund losses up to their fees"
+  },
+  "real_ley_18818_07": {
+   "titulo": "Guarantees the integrity of pension funds"
+  },
+  "real_ley_18819_03": {
+   "titulo": "CORFO may invest in venture capital funds"
+  },
+  "real_ley_18820_19": {
+   "titulo": "Cybersecurity duties for AI agents"
+  },
+  "real_ley_18821_08": {
+   "titulo": "Easier connection of electric car chargers"
+  },
+  "real_ley_18822_06": {
+   "titulo": "More transparency about public servants"
+  },
+  "real_ley_18823_35": {
+   "titulo": "Accessible toilets for ostomy patients"
+  },
+  "real_ley_18824_03": {
+   "titulo": "Packaging in proportion to its contents"
+  },
+  "real_ley_18825_09": {
+   "titulo": "Comprehensive stormwater management"
+  },
+  "real_ley_18826_06": {
+   "titulo": "Post-office bans for former Public Works authorities"
+  },
+  "real_ley_18827_11": {
+   "titulo": "No smoking areas at sports venues"
+  },
+  "real_ley_18828_11": {
+   "titulo": "Minimum offer without warning labels in vending machines"
+  },
+  "real_ley_18829_15": {
+   "titulo": "Regulates e-bikes and requires special insurance"
+  },
+  "real_ley_18830_07": {
+   "titulo": "Victim protection in prison benefits"
+  },
+  "real_ley_18831_11": {
+   "titulo": "Rules on endometriosis and adenomyosis"
+  },
+  "real_ley_18832_12": {
+   "titulo": "Pollutants in schools and health risks"
+  },
+  "real_ley_18833_13": {
+   "titulo": "Leave and remote work for children's mental health"
+  },
+  "real_ley_18834_07": {
+   "titulo": "More requirements for elected office"
+  },
+  "real_ley_18835_07": {
+   "titulo": "Regulates interception of mobile networks and communications"
+  },
+  "real_ley_18836_06": {
+   "titulo": "Regional councillors may run for mayor"
+  },
+  "real_ley_18837_06": {
+   "titulo": "Councillors may run for regional council"
+  },
+  "real_ley_18838_11": {
+   "titulo": "Legible expiry dates on products"
+  },
+  "real_ley_18839_11": {
+   "titulo": "Protection for people with celiac disease"
+  },
+  "real_ley_18840_13": {
+   "titulo": "Compensation for pension system members"
+  },
+  "real_ley_18841_18": {
+   "titulo": "Child support debtors: limits at events and casinos"
+  },
+  "real_ley_18842_07": {
+   "titulo": "Sentence reductions: immediate effect and the victim"
+  },
+  "real_ley_18843_07": {
+   "titulo": "Punishes aggravated usury in loan-shark lending"
+  },
+  "real_ley_18844_07": {
+   "titulo": "Pension managers can't pay out profits after losses"
+  },
+  "real_ley_18845_15": {
+   "titulo": "Priority front seat for people with reduced mobility"
+  },
+  "real_ley_18846_03": {
+   "titulo": "Bars pension fund executives who harm the funds"
+  },
+  "real_ley_18847_07": {
+   "titulo": "Foundations and associations: foreign contributions"
+  },
+  "real_ley_18848_07": {
+   "titulo": "Criminal Code: punishing serial reoffending"
+  },
+  "real_ley_18849_07": {
+   "titulo": "No pardon or reduction for sexual crimes against minors"
+  },
+  "real_ley_18850_06": {
+   "titulo": "Term limits for neighborhood leaders"
+  },
+  "real_ley_18851_36": {
+   "titulo": "Creates an early childhood care system"
+  },
+  "real_ley_18852_03": {
+   "titulo": "Savings and credit cooperatives: more transparency"
+  },
+  "real_ley_18853_12": {
+   "titulo": "Regulates care and protection of pets"
+  },
+  "real_ley_18854_11": {
+   "titulo": "Regulates pre-hospital emergency care"
+  },
+  "real_ley_18855_13": {
+   "titulo": "Bans deducting unemployment insurance contributions"
+  },
+  "real_ley_18856_07": {
+   "titulo": "Reforms appointments to the Constitutional Court"
+  },
+  "real_ley_18857_04": {
+   "titulo": "More financial education in the curriculum"
+  },
+  "real_ley_18858_04": {
+   "titulo": "Teaching responsible use of artificial intelligence"
+  },
+  "real_ley_18859_07": {
+   "titulo": "Regulates the procedure of the protection action"
+  },
+  "real_ley_18860_15": {
+   "titulo": "Regulates freight payments to small companies"
+  },
+  "real_ley_18861_14": {
+   "titulo": "Debtor's main home protected from seizure"
+  },
+  "real_ley_18862_07": {
+   "titulo": "Tougher penalties for disloyal management of state companies"
+  },
+  "real_ley_18863_33": {
+   "titulo": "Strategic water resource plans by river basin"
+  },
+  "real_ley_18864_03": {
+   "titulo": "Charging for rescues caused by recklessness in tourism"
+  },
+  "real_ley_18865_11": {
+   "titulo": "HPV test without a prescription"
+  },
+  "real_ley_18866_07": {
+   "titulo": "Tougher sentences for kidnapping"
+  },
+  "real_ley_18867_07": {
+   "titulo": "Tougher sentences for sexual crimes against minors"
+  },
+  "real_ley_18868_07": {
+   "titulo": "Allows pension fund withdrawals"
+  },
+  "real_ley_18869_07": {
+   "titulo": "Tougher penalties for criminal association"
+  },
+  "real_ley_18870_07": {
+   "titulo": "School meals as a duty of the State"
+  },
+  "real_ley_18871_13": {
+   "titulo": "Same minimum wage for people over 65"
+  },
+  "real_ley_18872_12": {
+   "titulo": "Regulates hazardous chemicals in plastic products"
+  },
+  "real_ley_18873_21": {
+   "titulo": "Unused quota carry-over for small-scale fishing"
+  },
+  "real_ley_18874_13": {
+   "titulo": "Extends the employment presumption to service contracts"
+  },
+  "real_ley_18875_07": {
+   "titulo": "Criminalizes accessing child pornography"
+  },
+  "real_ley_18876_07": {
+   "titulo": "Punishes flying drones over prisons"
+  },
+  "real_ley_18877_06": {
+   "titulo": "Transparency of vehicle registration fee revenue"
+  },
+  "real_ley_18878_07": {
+   "titulo": "Excludes serious crimes from sentence reductions"
+  },
+  "real_ley_18879_15": {
+   "titulo": "Blocking and sale of phones reported stolen"
+  },
+  "real_ley_18880_07": {
+   "titulo": "Improves self-defense in the home"
+  },
+  "real_ley_18881_25": {
+   "titulo": "Repeals sentence reductions for good behavior"
+  },
+  "real_ley_18882_25": {
+   "titulo": "Repeals the sentence reduction law with a transition regime"
+  },
+  "real_ley_18883_14": {
+   "titulo": "Regularizes buildings of harmless microbusinesses"
+  },
+  "real_ley_18884_04": {
+   "titulo": "Prevents school dropout"
+  },
+  "real_ley_18886_13": {
+   "titulo": "Raises the minimum share of Chilean workers"
+  },
+  "real_ley_18887_07": {
+   "titulo": "Abolishes the specific fuel tax"
+  },
+  "real_ley_18888_03": {
+   "titulo": "Renegotiating freight contracts after fuel price rises"
+  },
+  "real_ley_18889_21": {
+   "titulo": "Exception for 2026 fishing quota carry-overs"
+  },
+  "real_ley_18890_18": {
+   "titulo": "Protects children in care homes from sexual exploitation"
+  },
+  "real_ley_18891_07": {
+   "titulo": "Tougher penalties for crimes by public officials"
+  },
+  "real_ley_18892_07": {
+   "titulo": "Demographic sustainability as a duty of the State"
+  },
+  "real_ley_18893_07": {
+   "titulo": "Bans recruiting in Chile for foreign wars"
+  },
+  "real_ley_18894_07": {
+   "titulo": "Temporary cut in the fuel tax"
+  },
+  "real_ley_18895_35": {
+   "titulo": "Promoting respect for older people in private transport"
+  },
+  "real_plebiscito_convencion_2022": {
+   "titulo": "New Constitution: the 2022 Convention's proposal"
+  },
+  "real_plebiscito_consejo_2023": {
+   "titulo": "New Constitution: the 2023 council's proposal"
+  }
+ }
+}

@@ -36,7 +36,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var contra := int(voto["contra_camara"]) if es_cam else int(voto["contra_senado"])
 	var minimo := int(voto["min_camara"]) if es_cam else int(voto["min_senado"])
 	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [Idioma.t(String(nombres[camara])).to_upper(), total], 11, Tema.ORO, true))
-	var req := _centrada(Idioma.t("Requiere %d votos de %d %s") % [minimo, total, "diputados" if es_cam else "senadores"], 13, Tema.TEXTO_SUAVE)
+	var req := _centrada(Idioma.t("Requiere %d votos de %d %s") % [minimo, total, Idioma.t("diputados" if es_cam else "senadores")], 13, Tema.TEXTO_SUAVE)
 	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
 		req.text += Idioma.t(" · faltaron %d") % (minimo - favor)
 		req.add_theme_color_override("font_color", Tema.mal())
@@ -71,7 +71,7 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	cv.add_child(Tema.etiqueta("Camino de la ley", 14, Tema.TEXTO, true))
-	var pasos := [["1", Idioma.t("%s (cámara de origen)") % nombres[paginas[0]]], ["2", Idioma.t("%s (cámara revisora)") % nombres[paginas[1]]], ["3", Idioma.t("Tribunal Constitucional (control o recurso, si corresponde)")], ["4", Idioma.t("Promulgación (dentro de 10 días, Art. 75)")]]  # #92: dos pasos separados; #91: plazo real de promulgación
+	var pasos := [["1", Idioma.t("%s (cámara de origen)") % Idioma.t(String(nombres[paginas[0]]))], ["2", Idioma.t("%s (cámara revisora)") % Idioma.t(String(nombres[paginas[1]]))], ["3", Idioma.t("Tribunal Constitucional (control o recurso, si corresponde)")], ["4", Idioma.t("Promulgación (dentro de 10 días, Art. 75)")]]  # #92: dos pasos separados; #91: plazo real de promulgación
 	for k in range(pasos.size()):
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 8)
@@ -208,7 +208,7 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 	fila.columns = 2 if efectos.size() >= 4 else maxi(1, efectos.size())
 	fila.add_theme_constant_override("h_separation", 8)
 	fila.add_theme_constant_override("v_separation", 6)
-	var nombres := {"aprobacion": Idioma.t("Aprobación"), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Caja fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año"), "rival": Idioma.t("Rival")}
+	var nombres := {"aprobacion": RotuloIndicador.largo(), "capital": Idioma.t("Capital político"), "cohesion": Idioma.t("Cohesión"), "fiscal": Idioma.t("Caja fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "viviendas_anio": Idioma.t("Viviendas/año"), "rival": Idioma.t("Rival")}
 	for ef in efectos:
 		var d := float(ef["delta"])
 		var bueno := d >= 0.0 if not String(ef["ind"]) in ["riesgo_ejecucion", "rival"] else d <= 0.0
@@ -227,6 +227,8 @@ static func _fila_efectos(efectos: Array) -> GridContainer:
 static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, _dia: int = 0, al_decidir: Callable = Callable(), al_ir: Callable = Callable(), region: String = "") -> Control:
 	## Evento del día. Si trae votación, se muestra cámara por cámara en el orden de tramitación (origen -> revisora).
 	## Evento regional (§FB #33): con `al_ir`, un botón secundario «Ir a la región» que, al continuar o decidir, lleva el mapa a `region`.
+	if HojaMemoria.es(ev) and ev.get("opciones", null) == null:
+		return HojaMemoria.crear(ev, al_continuar)  # R1-dictadura: aviso de memoria en su propia hoja (sin hora, con la fuente, «Recordar»)
 	var ir := {"si": false}
 	if al_ir.is_valid():
 		var seguir := al_continuar
@@ -239,7 +241,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	capa.set_meta("atras", "Responde el evento para seguir.")  # Atrás no salta un evento ni una votación
 	capa.add_child(_fondo_radial())
 	var arte_ev := ArtePropio.evento(ev)  # §DX: fondo propio del evento (por id o por familia), si existe
-	if arte_ev != "":
+	var dos_col := Disposicion.activa() and not ev.has("escena") and not String(ev.get("id", "")).contains("franja")  # R2: horizontal en dos columnas
+	if dos_col:
+		capa.add_child(CategoriaEvento.lateral(ev, arte_ev))  # ilustración (o ícono de la categoría) a la izquierda, texto a la derecha
+	elif arte_ev != "":
 		capa.add_child(Tema.fondo_hero("", 0.72 if Disposicion.activa() else 0.5, 0.3, arte_ev))  # escritorio: franja más alta (la de 0,5 cortaba el sujeto)
 	if ev.get("votacion", null) != null:  # votación del Congreso: música de tensión mientras está en pantalla
 		Musica.tension(true)
@@ -258,6 +263,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	if ev.has("escena") or String(ev.get("id", "")).contains("franja"):
 		col.offset_top += 30.0  # la insignia EN VIVO / FRANJA ELECTORAL (y = 14 a 36) no tapa la cabecera de la escena
 	col.offset_bottom = -53  # el botón principal queda en (16, 739, 358×52), igual que en las demás pantallas
+	if dos_col:
+		col.anchor_left = CategoriaEvento.ANCHO_LATERAL
+		col.offset_left = 28.0
+		col.offset_right = -40.0
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
 	var boton := Barras.boton_jugar()
@@ -288,7 +297,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("%s · RONDA %d DE %d") % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
 		if ev.has("informe"):
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
-		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
+		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true) if ev.has("escena") else CategoriaEvento.insignia(ev, String(ev["hora"])))  # R2: ícono y color por categoría
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
 			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
@@ -302,17 +311,15 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cuerpo.add_child(EscenaMovilizacion.crear(ev["movilizacion"]))
 		if ev.has("caso"):  # caso de corrupción: portada del medio y las caras (sim/casos_corrupcion.gd)
 			cuerpo.add_child(EscenaCaso.crear(ev["caso"]))
-		if v == null:  # P11: en un aviso el efecto va primero y la descripción no repite el título
+		if v == null:  # R2-interfaz: descripción, luego opciones y al final los efectos (antes el efecto iba primero, P11)
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null
-			if ef != null and not ef.is_empty() and not decide:
-				cuerpo.add_child(_fila_efectos(ef))
 			var desc := Idioma.t(String(ev["descripcion"])).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
 			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
 				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad
 				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
-			if ef != null and not ef.is_empty() and decide:
+			if ef != null and not ef.is_empty():
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
 				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
@@ -375,6 +382,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	boton.free()
 	estado["armar"].call()
 	capa.tree_exited.connect(func() -> void: estado.clear())  # la lambda «armar» guarda `estado` (ciclo de referencias): se rompe al cerrar la hoja
+	GlosarioContextual.vigilar(capa)  # R2-interfaz: siglas y términos tocables también en eventos y votaciones
 	return capa
 
 
@@ -382,7 +390,7 @@ static func _boton_region(ir: Dictionary, region: String) -> Control:
 	## «Ir a la región» (secundario, centrado): no cierra el evento; al seguir, el mapa se acerca a la región. Se puede deshacer.
 	var b := Tema.boton_secundario("Ir a la región", Tema.CREMA, 44.0)
 	b.name = "IrRegion"
-	b.custom_minimum_size.x = 180.0
+	Ajustes.fijar_ancho(b, 180.0)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = Idioma.t("Al seguir, el mapa se acerca a %s") % region
 	b.toggle_mode = true  # un segundo toque lo deshace

@@ -43,7 +43,7 @@ static func texto_proyeccion(p: Dictionary) -> String:
 
 static func _boton_ancho(texto: String, fondo: Color, tinta: Color, ancho: float) -> Button:
 	var b := Tema.boton(texto, fondo, tinta, 12, 44)
-	b.custom_minimum_size.x = ancho
+	Ajustes.fijar_ancho(b, ancho)  # R2-interfaz: crece con la letra grande
 	return b
 
 

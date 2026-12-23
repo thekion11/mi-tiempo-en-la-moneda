@@ -4,7 +4,7 @@
   "id": "dos_bloques",
   "titulo": "Dos bloques",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Dos grandes bloques y casi nada al medio: cada votación se gana o se pierde por pocos votos.",
+  "descripcion": "Dos grandes bloques que votan unidos y casi nada al medio. Tu bancada, 24 senadores y 76 diputados, queda a un par de votos de la mayoría: cada votación se gana o se pierde por pocos votos.",
   "ficcion": true,
   "partidos": {
     "quitar": [
@@ -15,50 +15,71 @@
     "cambiar": {
       "laborismo_austral": {
         "color": "#C0392B",
-        "escanos_camara": 22,
-        "escanos_senado": 9
+        "escanos_camara": 12,
+        "escanos_senado": 5
       },
       "convergencia_progresista": {
-        "color": "#D35400"
+        "color": "#D35400",
+        "escanos_senado": 2,
+        "escanos_camara": 5
       },
       "frente_obrero_popular": {
-        "color": "#922B21"
+        "color": "#922B21",
+        "escanos_senado": 2,
+        "escanos_camara": 6
       },
       "horizonte_comun": {
-        "color": "#8E44AD"
+        "color": "#8E44AD",
+        "escanos_senado": 1,
+        "escanos_camara": 9
       },
       "liga_laica": {
-        "color": "#E67E22"
+        "color": "#E67E22",
+        "escanos_camara": 1
       },
       "territorios_verdes": {
         "color": "#27AE60",
-        "alias_bloque": "Bloque de la Aurora"
+        "alias_bloque": "Bloque de la Aurora",
+        "escanos_senado": 2,
+        "escanos_camara": 1
       },
       "compromiso_civico": {
-        "color": "#1F618D"
+        "color": "#1F618D",
+        "escanos_senado": 5,
+        "escanos_camara": 7
       },
       "gremio_solidario": {
         "color": "#154360",
-        "escanos_camara": 21
+        "escanos_camara": 11,
+        "escanos_senado": 3
       },
       "vanguardia_civica": {
-        "color": "#5DADE2"
+        "color": "#5DADE2",
+        "escanos_senado": 1,
+        "escanos_camara": 1
       },
       "frente_tradicion": {
         "color": "#283747",
         "alias_bloque": "Bloque del Faro",
-        "escanos_camara": 38
+        "escanos_camara": 20,
+        "escanos_senado": 3
       },
       "liga_libertad": {
         "color": "#B7950B",
-        "alias_bloque": "Bloque del Faro"
+        "alias_bloque": "Bloque del Faro",
+        "escanos_camara": 4
       },
       "concilio_familia": {
         "color": "#6C3483",
         "alias_bloque": "Bloque del Faro",
-        "escanos_camara": 4,
-        "escanos_senado": 2
+        "escanos_camara": 2,
+        "escanos_senado": 1
       }
     }
+  },
+  "inicio": "gobierno",
+  "bancada_propia": {
+    "senadores": 24,
+    "diputados": 76
   }
 }

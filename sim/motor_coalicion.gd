@@ -8,6 +8,7 @@ var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
 var partidos: Dictionary = {}  # id -> partido aliado posible (data/coalicion.json)
+var _bloques := false  # true si el escenario declaró bloques que votan unidos (sim/escenario_bloques.gd)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -19,6 +20,7 @@ func cargar(lista: Array) -> void:
 	partidos.clear()
 	for p in lista:
 		partidos[String(p["id"])] = p
+	_bloques = EscenarioBloques.hay(lista)
 
 
 var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
@@ -260,12 +262,18 @@ func _recalcular_apoyo() -> void:
 	var sen := 0.0
 	var cam := 0.0
 	var pacto: Array = _m.estado.extra["previa"].get("pacto", []) if _m.estado.extra.has("previa") and _m.mod.previa.hay_previa() else []
-	for id in _m.estado.coalicion.keys():
-		if bool(_m.estado.coalicion[id].get("propio", false)) or (not pacto.is_empty() and pacto.has(id)):
-			continue  # sus escaños ya son «propios» (partido de origen, o elegidos en tu lista común del pacto, §EA)
-		var f := float(_m.estado.coalicion[id]["satisfaccion"]) / 100.0
-		sen += float(partidos[id]["escanos_senado"]) * f
-		cam += float(partidos[id]["escanos_camara"]) * f
+	if _bloques:  # escenario con bloques declarados: el bloque vota unido con el ánimo del socio más descontento (EscenarioBloques)
+		var fac := EscenarioBloques.factores(partidos, _m.estado.coalicion, pacto)
+		for id in fac:
+			sen += float(partidos[id]["escanos_senado"]) * float(fac[id])
+			cam += float(partidos[id]["escanos_camara"]) * float(fac[id])
+	else:
+		for id in _m.estado.coalicion.keys():
+			if bool(_m.estado.coalicion[id].get("propio", false)) or (not pacto.is_empty() and pacto.has(id)):
+				continue  # sus escaños ya son «propios» (partido de origen, o elegidos en tu lista común del pacto, §EA)
+			var f := float(_m.estado.coalicion[id]["satisfaccion"]) / 100.0
+			sen += float(partidos[id]["escanos_senado"]) * f
+			cam += float(partidos[id]["escanos_camara"]) * f
 	var electo: Dictionary = _m.estado.extra.get("congreso", {})
 	if not electo.is_empty():  # revisión 16-dic (B3): con Congreso electo, los aliados se reparten lo que tu lista no ganó (antes se sumaban encima)
 		var h: Dictionary = _m.catalogo_leyes["hemiciclo"]

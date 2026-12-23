@@ -11,11 +11,14 @@ extends RefCounted
 ## (fechas reales de 2026 a 2029) y cumbres del continente (membresías de 1994, 1996 y 2012). La Ley de Presupuestos y el plebiscito
 ## siguen: sus años salen del inicio del mandato. Sin desplazamiento (la fecha del juego), las leyes no cambian.
 ## Fechas con DesafioSemanal.dias_civiles y fecha_civil (calendario gregoriano, cualquier año; sin el reloj ni la zona horaria).
-## Seguridad: objeto con solo `inicio_mandato`, una fecha AAAA-MM-DD que existe, desde el año 1001 (ANIO_MIN) y no posterior al inicio del
+## `fin_mandato` (opcional, R2-epocas_cascara, 23-dic-2026): el último día del gobierno. En la copia, hemiciclo.duracion_mandato_dias pasa a
+## las semanas enteras entre los dos días (hacia arriba), así cada gobierno de época dura lo que duró (Epoca.a_escenario pone un mínimo de
+## semanas y, con un final histórico evitable, el fin constitucional). Sin él, el mandato del juego (1.460 días).
+## Seguridad: objeto con solo `inicio_mandato` (y `fin_mandato`, una fecha que existe y posterior al inicio), una fecha AAAA-MM-DD que existe, desde el año 1001 (ANIO_MIN) y no posterior al inicio del
 ## mandato del juego. Política (reglas.json): año desde `anio_min_calendario` (1541, el primer gobierno de las épocas).
 
 const CAMPO := "calendario"
-const CLAVES := ["inicio_mandato"]
+const CLAVES := ["inicio_mandato", "fin_mandato"]
 const PATRON := "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 const ANIO_MIN := 1001  # seguridad: el primer año aceptado (el mensaje dice el mismo; tools/validar_escenarios.py usa el mismo)
 const SECCIONES_FECHAS := ["calendario", "etapa_previa"]  # secciones de leyes.json con fechas «fecha_…» que se corren
@@ -69,6 +72,37 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 	var f: Variant = (c as Dictionary).get("inicio_mandato")
 	if not fecha_valida(f) or int(String(f).left(4)) < minimo or String(f) > hoy:
 		out.append("«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s." % [minimo, hoy])
+	if (c as Dictionary).has("fin_mandato"):
+		var fin: Variant = c["fin_mandato"]
+		if not fecha_valida(fin) or not fecha_valida(f) or dias(String(fin)) <= dias(String(f)):
+			out.append("«calendario.fin_mandato» va como AAAA-MM-DD: una fecha que exista y posterior al inicio del mandato.")
+		elif politica and (dias(String(fin)) - dias(String(f)) > int(r.get("max_dias_mandato", 0))):
+			out.append("«calendario.fin_mandato»: el mandato dura a lo más %d días." % int(r.get("max_dias_mandato", 0)))
+
+
+static func dias_mandato(e: Dictionary, leyes_juego: Dictionary) -> int:
+	## Días del mandato con el calendario del escenario: semanas enteras hasta `fin_mandato` (hacia arriba) o los del juego.
+	var h: Dictionary = leyes_juego["hemiciclo"]
+	var c: Variant = e.get(CAMPO)
+	if not (c is Dictionary) or not fecha_valida((c as Dictionary).get("fin_mandato")) or not fecha_valida((c as Dictionary).get("inicio_mandato")):
+		return int(h["duracion_mandato_dias"])
+	var dpt := maxi(1, int(h["dias_por_turno"]))
+	var n := maxi(1, dias(String(c["fin_mandato"])) - dias(String(c["inicio_mandato"])))
+	return ((n + dpt - 1) / dpt) * dpt
+
+
+static func datos_con(datos: Dictionary, e: Dictionary) -> Dictionary:
+	## `datos` con las leyes del calendario del escenario (copia de primer nivel), para medir días y semanas contra su mandato; `datos`
+	## tal cual sin un calendario válido.
+	if not hay(e):
+		return datos
+	var out: Array[String] = []
+	errores(e, datos, {}, out, false)
+	if not out.is_empty():
+		return datos
+	var d := datos.duplicate()
+	d["leyes"] = leyes(datos["leyes"], e)
+	return d
 
 
 static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:
@@ -76,9 +110,14 @@ static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:
 	## Sin desplazamiento, las mismas leyes (el mismo objeto).
 	var cal: Dictionary = leyes_juego["calendario"]
 	var n := dias(String(e[CAMPO]["inicio_mandato"])) - dias(String(cal["fecha_inicio_mandato"]))
-	if n == 0:
-		return leyes_juego
+	var dm := dias_mandato(e, leyes_juego)
 	var l := leyes_juego.duplicate()
+	if dm != int(leyes_juego["hemiciclo"]["duracion_mandato_dias"]):
+		var hc: Dictionary = (leyes_juego["hemiciclo"] as Dictionary).duplicate()
+		hc["duracion_mandato_dias"] = dm  # duración real del gobierno de la época
+		l["hemiciclo"] = hc
+	if n == 0:
+		return l if dm != int(leyes_juego["hemiciclo"]["duracion_mandato_dias"]) else leyes_juego
 	for sec in SECCIONES_FECHAS:
 		if not (l.get(sec) is Dictionary):
 			continue

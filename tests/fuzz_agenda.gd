@@ -97,7 +97,7 @@ func _partida(semilla: int, semanas: int) -> void:
 				var costo := int(r.get("costo", -1))
 				_check(pa0 - e.pa_actual == costo, "%s semana %d: presentar gastó %d movimientos pero informa %d" % [ctx, w, pa0 - e.pa_actual, costo])
 				if delegar:
-					_check(costo == 0, "%s: presentar delegado debe costar 0 (costó %d)" % [ctx, costo])
+					_check(costo == int(m.catalogo_leyes["delegacion"].get("costo_mov", 0)), "%s: presentar delegado debe costar delegacion.costo_mov (costó %d)" % [ctx, costo])  # R1-equilibrio: delegar cuesta
 				_check(e.entradas.size() == n_ent0 + 1, "%s: presentar con éxito debe registrar exactamente una entrada" % ctx)
 				_check(e.ind("capital") <= cap0 + 1e-9 or true, "")  # el capital puede subir por efectos de la carta; el gasto exacto lo cubre la prueba del motor
 			else:

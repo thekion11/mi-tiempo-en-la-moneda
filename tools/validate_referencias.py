@@ -137,7 +137,7 @@ def validar_balas(d: dict, eventos: set) -> None:
         if x["id"] in ids:
             raise ValueError(f"{ctx}: id repetido")
         ids.add(x["id"])
-        if x["accion"] not in ("nada", "adelantar_votacion", "saltar_congreso", "anular_pendiente_negativo"):
+        if x["accion"] not in ("nada", "adelantar_votacion", "saltar_congreso", "anular_pendiente_negativo", "frenar_crisis", "blindar_tc"):  # §R8: frenar_crisis y blindar_tc
             raise ValueError(f"{ctx}: acción desconocida '{x['accion']}'")
         if x["costo_capital"] <= 0:
             raise ValueError(f"{ctx}: costo_capital debe ser positivo")
@@ -152,7 +152,7 @@ def validar_balas(d: dict, eventos: set) -> None:
                 raise ValueError(f"{ctx}: indicador desconocido '{ef['ind']}'")
 
         def revisar(cond: dict) -> None:
-            if cond["tipo"] not in ("proyecto_en_tramite", "anio_min", "indicador_min", "indicador_max", "evento_reciente", "oposicion_mayoritaria", "ministros_firman", "alguna"):
+            if cond["tipo"] not in ("proyecto_en_tramite", "anio_min", "indicador_min", "indicador_max", "evento_reciente", "oposicion_mayoritaria", "ministros_firman", "alguna", "mocion_pendiente", "crisis_en_curso"):
                 raise ValueError(f"{ctx}: condición desconocida '{cond['tipo']}'")
             for e in cond.get("ids", []):
                 if e not in eventos:

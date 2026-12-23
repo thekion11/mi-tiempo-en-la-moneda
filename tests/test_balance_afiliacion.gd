@@ -1,8 +1,8 @@
 extends SceneTree
 ## Guardia del balance entre afiliaciones (§EE, dueño 8-dic-2026: «2 b»). Bots Monte Carlo en campaña: fundar, independiente
-## y entrar a un partido quedan parejos en cada dificultad, con la independiente un poco más difícil. Rangos anchos (n = 30).
+## y entrar a un partido quedan parejos en cada dificultad, con la independiente un poco más difícil. Rangos anchos (n = 60, §R11).
 
-const N := 30
+const N := 60  # §R11: con 30 semillas el resultado dependía del orden del azar (30 → 60)
 var _fallos := 0
 
 

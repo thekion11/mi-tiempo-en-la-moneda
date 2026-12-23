@@ -80,7 +80,7 @@ func _ready() -> void:
 	var futuras: Array[String] = []
 	for l in UrbanoBase.datos().get("metro", []):
 		if bool(l.get("futuro", false)):
-			futuras.append("%s %s (%s)" % [l["id"], "abierta" if UrbanoBase.abierta(l) else String(l["estado"]), String(l["apertura"])])
+			futuras.append("%s %s (%s)" % [l["id"], Idioma.t("abierta") if UrbanoBase.abierta(l) else Idioma.t(String(l["estado"])), String(l["apertura"])])
 	if not futuras.is_empty():
 		var detalle := Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		if compacta:  # bajo el mapa urbano: una línea corta que se despliega (las tres frases largas ocupaban tres filas)
@@ -157,7 +157,7 @@ func _pintar() -> void:
 			b.add_theme_stylebox_override(e, Tema.caja(fondo, 12, borde, 3))
 		for e in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(e, tinta)
-		b.tooltip_text = tr("Línea %s: %s") % [UrbanoBase.nombre_corto(id), "oculta" if oculta else "visible"]
+		b.tooltip_text = tr("Línea %s: %s") % [UrbanoBase.nombre_corto(id), tr("oculta") if oculta else tr("visible")]
 		b.text = UrbanoBase.nombre_corto(id) + (" ×" if oculta else "")  # «×» está en Space Grotesk; «✕» no estaba en ninguna fuente embebida
 	var todas_ocultas := UrbanoBase.ocultas.size() >= _fichas.size()
 	_todas.text = tr("Mostrar todas") if todas_ocultas else tr("Ocultar todas")

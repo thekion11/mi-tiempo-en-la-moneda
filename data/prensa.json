@@ -1031,7 +1031,18 @@
     "Una buena noticia en {tema}",
     "{tema}: por fin una señal clara",
     "Lo que funciona en {tema}",
-    "Un acierto que merece seguirse en {tema}"
+    "Un acierto que merece seguirse en {tema}",
+    "Sin hacer ruido, avances en {tema}",
+    "Cuando el oficio le gana al anuncio: {tema}",
+    "{tema}: una lección para el resto del gabinete",
+    "Hay que decirlo: en {tema} se va por buen camino",
+    "Lo que la oposición no quiere ver en {tema}",
+    "Un dato que cambia la discusión sobre {tema}",
+    "{tema}: menos épica, más resultados",
+    "Por qué vale la pena insistir con {tema}",
+    "El mérito silencioso de {tema}",
+    "{tema} y una rareza: un plan que se cumple",
+    "Defensa (moderada) de {tema}"
    ],
    "neutral": [
     "Preguntas abiertas sobre {tema}",
@@ -1039,7 +1050,18 @@
     "{tema}: entre el anuncio y la ejecución",
     "La letra chica de {tema}",
     "Lo que falta por ver en {tema}",
-    "{tema}, sin euforia ni drama"
+    "{tema}, sin euforia ni drama",
+    "{tema}: lo que dicen los números y lo que no",
+    "Cinco preguntas sobre {tema}",
+    "{tema} a mitad de camino",
+    "Ni milagro ni desastre: {tema}",
+    "Lo urgente y lo importante en {tema}",
+    "{tema}: el plazo que nadie quiere fijar",
+    "Qué mirar en las próximas semanas sobre {tema}",
+    "Desde regiones: {tema}",
+    "El debate pendiente sobre {tema}",
+    "{tema}: dos lecturas posibles",
+    "Antes de opinar sobre {tema}, leer el informe"
    ],
    "hostil": [
     "El problema de fondo con {tema}",
@@ -1047,7 +1069,18 @@
     "{tema}: el costo de improvisar",
     "Otra promesa en duda: {tema}",
     "Nadie se hace cargo de {tema}",
-    "{tema} y el arte de no decidir"
+    "{tema} y el arte de no decidir",
+    "{tema}: la improvisación como método",
+    "El silencio del gobierno sobre {tema}",
+    "{tema} o cómo convertir un problema en dos",
+    "Las excusas se agotan en {tema}",
+    "Lo que nadie explica de {tema}",
+    "{tema}: anuncios en serie, resultados en pausa",
+    "Un error que se repite en {tema}",
+    "{tema} y la tentación de culpar al anterior",
+    "Cuánto cuesta el desorden en {tema}",
+    "{tema}: el gobierno llega tarde otra vez",
+    "Señales de alarma en {tema}"
    ]
   },
   "cuerpo": {
@@ -1056,21 +1089,57 @@
     "Con todo lo que se critica, en {tema} hubo decisiones sensatas. Ojalá no se pierdan en la próxima polémica.",
     "Es justo decirlo: en {tema} el gobierno escuchó y corrigió a tiempo. No es poco en estos días.",
     "En {tema} hubo método y paciencia. Si se sostiene, será de lo mejor del periodo.",
-    "Lejos del ruido, en {tema} se ven resultados concretos. Ese es el estándar que se le debe pedir al resto."
+    "Lejos del ruido, en {tema} se ven resultados concretos. Ese es el estándar que se le debe pedir al resto.",
+    "En {tema} hubo una decisión difícil y se tomó a tiempo. Eso, en política, es más escaso de lo que parece.",
+    "Los críticos de siempre tendrán que matizar: en {tema} los datos acompañan al gobierno.",
+    "Lo mejor de {tema} no fue el anuncio, sino el seguimiento. Alguien en el gabinete está haciendo las tareas.",
+    "Se puede discrepar del rumbo, pero en {tema} hay una coherencia que se echaba de menos.",
+    "En {tema} el gobierno eligió escuchar antes de decidir. El resultado se nota.",
+    "Lo de {tema} no salió en la portada, pero en los barrios se nota. Esa es la buena política.",
+    "Hace un año nadie apostaba por {tema}. Hoy es uno de los pocos frentes donde el gobierno puede mostrar algo.",
+    "En {tema} se cumplieron los plazos. Puede sonar poco; en este país es casi una noticia.",
+    "La conducción de {tema} demuestra que la gestión técnica y la política pueden ir juntas.",
+    "No todo es mérito del gobierno, pero en {tema} supo aprovechar el momento.",
+    "En {tema} se corrigió un error a tiempo y sin buscar culpables. Ojalá se vuelva costumbre.",
+    "Si el resto de la agenda se pareciera a {tema}, este gobierno tendría otra conversación."
    ],
    "neutral": [
     "En {tema} hay avances y tropiezos. El gobierno tiene semanas para demostrar que hay un plan detrás de los anuncios.",
     "Ni tan bien ni tan mal: en {tema} el gobierno va al día, pero sin brillo.",
     "En {tema} conviven buenas intenciones y plazos que se alargan. Lo que viene dirá cuál pesa más.",
     "Sobre {tema} hay más preguntas que respuestas. El gobierno debería explicar mejor qué busca.",
-    "En {tema} no hay ni triunfo ni desastre: hay un trabajo a medio camino que conviene seguir de cerca."
+    "En {tema} no hay ni triunfo ni desastre: hay un trabajo a medio camino que conviene seguir de cerca.",
+    "En {tema} el gobierno tiene una buena idea y un mal calendario. Lo que resuelva primero definirá el resto.",
+    "Sobre {tema} hay dos relatos: el del oficialismo y el de la oposición. Los datos todavía no eligen.",
+    "En {tema} conviene esperar antes de juzgar. Los efectos de estas medidas tardan en verse.",
+    "Lo de {tema} depende menos de La Moneda y más del Congreso. Ahí se jugará la próxima etapa.",
+    "En {tema} los anuncios fueron correctos; la ejecución está por verse. Ese es el punto débil de todo gobierno.",
+    "La discusión sobre {tema} merece menos consignas y más cifras. Ambos lados tienen tareas pendientes.",
+    "En {tema} se avanzó en lo fácil. Lo difícil sigue en la lista de pendientes.",
+    "Sobre {tema}, las regiones cuentan otra historia que la capital. Vale la pena escucharlas.",
+    "En {tema} no hubo grandes errores ni grandes aciertos. Tal vez eso sea lo que el país necesita ahora.",
+    "Lo que pase con {tema} en los próximos meses dirá si esto fue una política o una reacción.",
+    "En {tema} el gobierno parece saber qué quiere, pero no cómo explicarlo. Es un problema de comunicación y también de fondo.",
+    "Sobre {tema} hay consenso en el diagnóstico y desacuerdo en todo lo demás."
    ],
    "hostil": [
     "En {tema} se repite el patrón: mucho anuncio, poca ejecución. El país no puede esperar otro mes así.",
     "Lo de {tema} ya no es un tropiezo aislado: es una forma de gobernar. Y la cuenta la pagan otros.",
     "En {tema} el gobierno confunde moverse con avanzar. Los anuncios se acumulan y los resultados no llegan.",
     "Lo de {tema} habla de un equipo que reacciona tarde y explica peor.",
-    "En {tema} se pidió paciencia, y la paciencia se agotó. Ya no basta con prometer la próxima etapa."
+    "En {tema} se pidió paciencia, y la paciencia se agotó. Ya no basta con prometer la próxima etapa.",
+    "En {tema} se anunció una solución antes de entender el problema. Ahora el problema es la solución.",
+    "Lo de {tema} se explica con una palabra: improvisación. Y con otra: soberbia.",
+    "En {tema} el gobierno prefirió la foto al trabajo de fondo. La foto ya pasó; el problema sigue.",
+    "Cada semana hay una versión nueva sobre {tema}. Nadie en el gabinete parece tener la última.",
+    "En {tema} se gastó mucho y se explicó poco. Los contribuyentes merecen más que un comunicado.",
+    "Lo de {tema} ya no admite la excusa de la herencia. El gobierno lleva el tiempo suficiente para responder.",
+    "En {tema} la oposición no necesita hacer nada: el gobierno se encarga solo.",
+    "La gestión de {tema} muestra un equipo que no se coordina. Cada ministerio tiene su propio guion.",
+    "En {tema} se prometió diálogo y se entregó un decreto. La desconfianza se paga caro.",
+    "Lo de {tema} era previsible. Lo grave es que nadie en el gobierno lo previó.",
+    "En {tema} se confunde firmeza con terquedad. Corregir a tiempo no es debilidad.",
+    "Lo de {tema} deja una pregunta incómoda: ¿quién decide de verdad en este gobierno?"
    ]
   },
   "temas": {

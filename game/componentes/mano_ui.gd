@@ -179,8 +179,10 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	_ancho_pintado = zona  # horizontal: el abanico usa el ancho real de la columna
 	if Disposicion.activa() and not resized.is_connected(_al_cambiar_tamano):
 		resized.connect(_al_cambiar_tamano)  # la primera vez se pinta antes de tener tamaño: se repinta al recibirlo
-	var paso := 0.0 if n < 2 else minf(ANCHO * 0.8, (zona - 20.0 - ANCHO) / float(n - 1))
-	var x0 := (zona - (ANCHO + paso * float(n - 1))) * 0.5
+	var aw := ANCHO * escala  # ancho visible de cada carta (la escala gira sobre el centro de su base)
+	CartaUI.escala_mano = escala
+	var paso := 0.0 if n < 2 else minf(aw * 0.8, (zona - 20.0 - aw) / float(n - 1))
+	var x0 := (zona - (aw + paso * float(n - 1))) * 0.5 - (ANCHO - aw) * 0.5
 	var anima_sel := sel != _sel_prev
 	_sel_prev = sel
 	var orden: Array[int] = []

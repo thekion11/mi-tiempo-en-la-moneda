@@ -5,8 +5,8 @@
   "dia_objetivo": 9,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.770",
-  "descripcion": "Se publica la Ley N° 21.770: Establece una Ley Marco de Autorizaciones Sectoriales e introduce modificaciones en…",
+  "titulo": "Ley 21.770: marco de autorizaciones sectoriales",
+  "descripcion": "El Diario Oficial publica la Ley N° 21.770, una ley marco que ordena los permisos sectoriales que piden los proyectos de inversión. En plena campaña, le preguntan qué hará con ella si gana.",
   "votacion": null,
   "efectos_base": [
    {
@@ -27,7 +27,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.770: Establece una Ley Marco de Autorizaciones Sectoriales e introduce modificaciones en cuerpos legales que indica (boletín 16566-03).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Prometer aplicarla a fondo para destrabar inversiones",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Plazos más cortos, sin bajar las exigencias ambientales",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Esperar el reglamento antes de fijar postura",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20251001_038",
@@ -35,8 +76,8 @@
   "dia_objetivo": 11,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.771",
-  "descripcion": "Se publica la Ley N° 21.771: Incorpora la Fiscalía Supraterritorial en la ley N° 19.640, orgánica constitucional del…",
+  "titulo": "Ley 21.771: Fiscalía Supraterritorial",
+  "descripcion": "Se publica la Ley N° 21.771, que incorpora una Fiscalía Supraterritorial al Ministerio Público. La seguridad domina la campaña y su comando debe fijar postura sobre qué esperar de ella.",
   "votacion": null,
   "efectos_base": [
    {
@@ -57,7 +98,56 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.771: Incorpora la Fiscalía Supraterritorial en la ley N° 19.640, orgánica constitucional del Ministerio Público, y modifica otros cuerpos legales que regulan actuaciones de los fiscales y de las fiscalías regionales ",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Pedir que su primer foco sea el crimen organizado",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Exigir que primero se refuercen las fiscalías regionales",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Valorar la ley sin prometer más fiscales",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20251007_039",
@@ -65,8 +155,8 @@
   "dia_objetivo": 17,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.773",
-  "descripcion": "Se publica la Ley N° 21.773: Modifica la Carta Fundamental, en materia de derecho de sufragio de personas extranjeras…",
+  "titulo": "Reforma 21.773: voto de las personas extranjeras",
+  "descripcion": "Se publica la Ley N° 21.773, reforma constitucional en materia de derecho a sufragio de las personas extranjeras. El tema divide a los electores y su comando debe decidir cuánto hablar de él.",
   "votacion": null,
   "efectos_base": [
    {
@@ -82,42 +172,61 @@
     {
      "titulo": "Tramitación Senado, boletín 17823-07",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=17823-07"
-    }
-   ],
-   "categoria": "legislativo",
-   "texto_completo": "Se publica la Ley N° 21.773: Modifica la Carta Fundamental, en materia de derecho de sufragio de personas extranjeras (boletín 17823-07).",
-   "cifras_ilustrativas": true
-  }
- },
- {
-  "id": "evt_real_20251007_040",
-  "tipo": "programado",
-  "dia_objetivo": 17,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 1.0,
-  "titulo": "Se publica la ley de reforma constitucional N° 21.773…",
-  "descripcion": "Se publica la ley de reforma constitucional N° 21.773 (consta en las notas del texto oficial de la Constitución).",
-  "votacion": null,
-  "efectos_base": [
-   {
-    "ind": "cohesion",
-    "delta": 1
-   }
-  ],
-  "etapa": "campana",
-  "fuente": "fuentes.json#cpr_texto_bcn_2025_10_07",
-  "meta": {
-   "fecha_real": "2025-10-07",
-   "fuentes": [
+    },
     {
      "titulo": "Constitución, texto actualizado al 7-oct-2025 (BCN)",
      "url": "https://www.bcn.cl/leychile/navegar?idNorma=242302"
     }
    ],
-   "categoria": "institucional",
-   "texto_completo": "Se publica la ley de reforma constitucional N° 21.773 (consta en las notas del texto oficial de la Constitución).",
+   "categoria": "legislativo",
+   "texto_completo": "Se publica la Ley N° 21.773: Modifica la Carta Fundamental, en materia de derecho de sufragio de personas extranjeras (boletín 17823-07).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Defender la reforma como una regla clara para todos",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Prometer revisar cómo se aplica en el padrón",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Esquivar el tema y volver a la economía",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20251017_041",
@@ -125,8 +234,8 @@
   "dia_objetivo": 27,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.769",
-  "descripcion": "Se publica la Ley N° 21.769: Crea el Servicio de Auditoría Interna de Gobierno (boletín 16316-05).",
+  "titulo": "Ley 21.769: Auditoría Interna de Gobierno",
+  "descripcion": "Se publica la Ley N° 21.769, que crea el Servicio de Auditoría Interna de Gobierno. En campaña la probidad vende, pero prometer controles también ata las manos de un futuro gobierno.",
   "votacion": null,
   "efectos_base": [
    {
@@ -147,7 +256,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.769: Crea el Servicio de Auditoría Interna de Gobierno (boletín 16316-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Prometer auditorías públicas en cada ministerio",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Prometer que el servicio parta con presupuesto completo",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Valorarla sin compromisos extra",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20251030_042",
@@ -155,8 +305,8 @@
   "dia_objetivo": 40,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.776",
-  "descripcion": "Se publica la Ley N° 21.776: Reconoce la función de las y los recolectores de residuos domiciliarios y establece…",
+  "titulo": "Ley 21.776: recolectores de residuos",
+  "descripcion": "Se publica la Ley N° 21.776, que reconoce la función de los recolectores de residuos domiciliarios y les fija protecciones de salud y seguridad laboral. Su gremio lo invita a un acto en un municipio.",
   "votacion": null,
   "efectos_base": [
    {
@@ -177,7 +327,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.776: Reconoce la función de las y los recolectores de residuos domiciliarios y establece obligaciones para la protección de su salud y seguridad en el trabajo (boletín 16846-13).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Ir al acto y comprometer fiscalización a los municipios",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Enviar un saludo grabado y seguir con la gira",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Proponer un fondo para renovar camiones recolectores",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260313_062",
@@ -185,8 +380,8 @@
   "dia_objetivo": 3,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.808",
-  "descripcion": "Se publica la Ley N° 21.808: Crea un nuevo sistema de subsidio unificado al empleo (boletín 17641-13).",
+  "titulo": "Ley 21.808: subsidio unificado al empleo",
+  "descripcion": "A días de asumir, se publica la Ley N° 21.808, que crea un nuevo sistema de subsidio unificado al empleo. Su gobierno debe dictar el reglamento y decidir a quién llega primero.",
   "votacion": null,
   "efectos_base": [
    {
@@ -207,7 +402,70 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.808: Crea un nuevo sistema de subsidio unificado al empleo (boletín 17641-13).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Priorizar a jóvenes y mujeres que buscan su primer empleo",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Abrirlo a todas las pymes con un trámite en línea",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Partir con un piloto en tres regiones",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 12,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "texto": "El piloto del subsidio al empleo funcionó y se extiende al país."
+    }
+   }
+  ]
  },
  {
   "id": "evt_real_20260326_064",
@@ -215,8 +473,8 @@
   "dia_objetivo": 16,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.811",
-  "descripcion": "Se publica la Ley N° 21.811: Adopta medidas transitorias para contener el precio del kerosene doméstico en el contexto…",
+  "titulo": "Ley 21.811: precio del kerosene",
+  "descripcion": "Se publica la Ley N° 21.811, que adopta medidas transitorias para contener el precio del kerosene doméstico ante la emergencia energética internacional. El invierno se acerca y hay que decidir cómo aplicarla.",
   "votacion": null,
   "efectos_base": [
    {
@@ -237,7 +495,60 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.811: Adopta medidas transitorias para contener el precio del kerosene doméstico en el contexto de la emergencia energética internacional, y otras medidas que indica (boletín 18137-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Aplicar el alivio desde ya y avisar en cadena nacional",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Focalizarlo en las regiones más frías",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Aplicar solo lo que exige la ley para cuidar la caja",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260401_065",
@@ -245,8 +556,8 @@
   "dia_objetivo": 22,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.809",
-  "descripcion": "Se publica la Ley N° 21.809: Establece normas sobre convivencia, buen trato y bienestar de los equipos educativos, con…",
+  "titulo": "Ley 21.809: convivencia y buen trato escolar",
+  "descripcion": "Se publica la Ley N° 21.809, con normas de convivencia, buen trato y bienestar de los equipos educativos para prevenir el acoso escolar, la discriminación y la violencia en los colegios. Las escuelas piden apoyo para aplicarla.",
   "votacion": null,
   "efectos_base": [
    {
@@ -267,7 +578,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.809: Establece normas sobre convivencia, buen trato y bienestar de los equipos educativos, con el objeto de prevenir y erradicar el acoso escolar, la discriminación y todo tipo de violencia en los establecimientos ed",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Enviar duplas psicosociales a los colegios con más casos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Publicar protocolos y capacitar en línea a los docentes",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Convocar a docentes y apoderados a una mesa",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260401_066",
@@ -275,8 +627,8 @@
   "dia_objetivo": 22,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.812",
-  "descripcion": "Se publica la Ley N° 21.812: Modifica diversos cuerpos legales, en materia de fortalecimiento del Ministerio Público…",
+  "titulo": "Ley 21.812: fortalecimiento del Ministerio Público",
+  "descripcion": "Se publica la Ley N° 21.812, que fortalece el Ministerio Público. La Fiscalía es autónoma, pero su gobierno decide cuántos recursos acompañan la ley y qué destaca de ella.",
   "votacion": null,
   "efectos_base": [
    {
@@ -297,7 +649,70 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.812: Modifica diversos cuerpos legales, en materia de fortalecimiento del Ministerio Público (boletín 16374-07).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Financiar de inmediato las nuevas plazas de fiscales",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Escalonar los recursos en tres presupuestos",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "texto": "Los recursos escalonados para la Fiscalía ya se notan en las causas."
+    }
+   },
+   {
+    "texto": "Respetar su autonomía y no hacer anuncios",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260416_067",
@@ -305,8 +720,8 @@
   "dia_objetivo": 37,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.810",
-  "descripcion": "Se publica la Ley N° 21.810: Modifica la Carta Fundamental para incorporar a Gendarmería de Chile dentro de las Fuerzas…",
+  "titulo": "Reforma 21.810: Gendarmería, fuerza de orden",
+  "descripcion": "Se publica la Ley N° 21.810, reforma constitucional que incorpora a Gendarmería de Chile a las Fuerzas de Orden y Seguridad Pública. Sus funcionarios esperan que el cambio se note en su carrera.",
   "votacion": null,
   "efectos_base": [
    {
@@ -327,7 +742,56 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.810: Modifica la Carta Fundamental para incorporar a Gendarmería de Chile dentro de las Fuerzas de Orden y Seguridad Pública (boletín 18032-07).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Anunciar una ley de carrera para Gendarmería",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Priorizar la seguridad de los penales más críticos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Implementarla por etapas, sin gasto nuevo",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260525_070",
@@ -335,8 +799,8 @@
   "dia_objetivo": 76,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.819",
-  "descripcion": "Se publica la Ley N° 21.819: Modifica la ley Nº 21.040 y otros cuerpos legales, fortaleciendo la gestión educativa y…",
+  "titulo": "Ley 21.819: gestión de la educación pública",
+  "descripcion": "Se publica la Ley N° 21.819, que modifica la ley de Nueva Educación Pública para fortalecer la gestión educativa y ordenar la instalación de los servicios locales. Varios traspasos de colegios siguen en curso.",
   "votacion": null,
   "efectos_base": [
    {
@@ -357,7 +821,56 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.819: Modifica la ley Nº 21.040 y otros cuerpos legales, fortaleciendo la gestión educativa y mejorando las normas sobre administración e instalación del Sistema de Educación Pública. (boletín 16705-04).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Pausar traspasos hasta ordenar los servicios con problemas",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Seguir el calendario y reforzar los equipos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dar más decisiones a los directores de los colegios",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260528_071",
@@ -365,8 +878,8 @@
   "dia_objetivo": 79,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.825",
-  "descripcion": "Se publica la Ley N° 21.825: Modifica la ley N° 21.659, sobre seguridad privada, para aumentar el plazo de presentación…",
+  "titulo": "Ley 21.825: plazos de la seguridad privada",
+  "descripcion": "Se publica la Ley N° 21.825, que amplía el plazo para presentar y revisar los estudios de seguridad que exige la ley de seguridad privada y prorroga las autorizaciones vigentes. Empresas y municipios esperan señales.",
   "votacion": null,
   "efectos_base": [
    {
@@ -387,7 +900,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.825: Modifica la ley N° 21.659, sobre seguridad privada, para aumentar el plazo de presentación y pronunciamiento sobre los estudios de seguridad que dispone, y extiende la prórroga de vigencia de la última autorizac",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Usar el plazo extra para fiscalizar con más rigor",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Simplificar los trámites a pymes y comercio",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Revisar primero bancos y transporte de valores",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260602_072",
@@ -395,8 +949,8 @@
   "dia_objetivo": 84,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.816",
-  "descripcion": "Se publica la Ley N° 21.816: Establece medidas y nuevos mecanismos para enfrentar la evasión del pago de tarifa en los…",
+  "titulo": "Ley 21.816: evasión en el transporte público",
+  "descripcion": "Se publica la Ley N° 21.816, con medidas y nuevos mecanismos para enfrentar la evasión del pago del pasaje en el transporte público. Hay que decidir por dónde partir.",
   "votacion": null,
   "efectos_base": [
    {
@@ -417,7 +971,70 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.816: Establece medidas y nuevos mecanismos para enfrentar la evasión del pago de tarifa en los sistemas de transporte público del país (boletín 17441-15).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Más fiscalizadores en buses y estaciones",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Torniquetes y puertas nuevas antes de multar",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 13,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ],
+     "texto": "Las puertas nuevas bajaron la evasión sin peleas en los buses."
+    }
+   },
+   {
+    "texto": "Campaña de cultura del pago y rebaja a estudiantes",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260605_073",
@@ -425,8 +1042,8 @@
   "dia_objetivo": 87,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.823",
-  "descripcion": "Se publica la Ley N° 21.823: Establece, para el personal de Gendarmería de Chile, la obligación de efectuar…",
+  "titulo": "Ley 21.823: probidad en Gendarmería",
+  "descripcion": "Se publica la Ley N° 21.823, que obliga al personal de Gendarmería a presentar declaraciones de intereses y patrimonio, conforme a la ley de probidad. La asociación de funcionarios pide más plazo.",
   "votacion": null,
   "efectos_base": [
    {
@@ -447,7 +1064,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.823: Establece, para el personal de Gendarmería de Chile, la obligación de efectuar declaraciones de intereses y patrimonio, en conformidad con lo dispuesto en la ley N° 20.880, sobre probidad en la función pública y",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Exigirlas en el plazo legal, sin excepciones",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dar un plazo de apoyo y capacitación",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Partir por los mandos y cruzar datos con Contraloría",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260617_074",
@@ -455,8 +1117,8 @@
   "dia_objetivo": 99,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.815",
-  "descripcion": "Se publica la Ley N° 21.815: Reconoce y fortalece a las ferias libres como pilar de la alimentación y el desarrollo…",
+  "titulo": "Ley 21.815: ferias libres",
+  "descripcion": "Se publica la Ley N° 21.815, que reconoce a las ferias libres como pilar de la alimentación y el desarrollo local y les da un marco jurídico. Los feriantes piden apoyo para formalizarse.",
   "votacion": null,
   "efectos_base": [
    {
@@ -477,7 +1139,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.815: Reconoce y fortalece a las ferias libres como pilar de la alimentación y el desarrollo local, otorgando un marco jurídico integral para ellas (boletín 17117-03).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Un fondo para toldos, baños y pagos electrónicos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dejar la aplicación a cada municipio",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Firmar un convenio con su confederación en una feria",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260617_075",
@@ -485,8 +1188,8 @@
   "dia_objetivo": 99,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.818",
-  "descripcion": "Se publica la Ley N° 21.818: Reemplaza el artículo 5 bis del decreto ley N° 3.500, de 1980 (boletín 17724-34).",
+  "titulo": "Ley 21.818: cambio en el DL 3.500",
+  "descripcion": "Se publica la Ley N° 21.818, que reemplaza el artículo 5 bis del decreto ley N° 3.500, la norma base del sistema de pensiones. Es un cambio técnico, pero todo lo que toca las pensiones se vuelve noticia.",
   "votacion": null,
   "efectos_base": [
    {
@@ -507,7 +1210,40 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.818: Reemplaza el artículo 5 bis del decreto ley N° 3.500, de 1980 (boletín 17724-34).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Explicarlo en un punto de prensa de Trabajo",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dejar que lo explique la Superintendencia",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Aprovechar para abrir una mesa previsional",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260622_076",
@@ -515,8 +1251,8 @@
   "dia_objetivo": 104,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.830",
-  "descripcion": "Se publica la Ley N° 21.830: Reajusta el monto del ingreso mínimo mensual, así como de la asignación familiar y…",
+  "titulo": "Ley 21.830: reajuste del ingreso mínimo",
+  "descripcion": "Se publica la Ley N° 21.830, que reajusta el ingreso mínimo mensual, la asignación familiar y maternal y el subsidio familiar. Las pymes piden ayuda para absorber el alza.",
   "votacion": null,
   "efectos_base": [
    {
@@ -537,7 +1273,56 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.830: Reajusta el monto del ingreso mínimo mensual, así como de la asignación familiar y maternal y del subsidio familiar (boletín 18230-13).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Compensar a las pymes con un subsidio transitorio",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Celebrarlo como un logro del gobierno",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Ligar el próximo reajuste a la productividad",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260710_077",
@@ -545,8 +1330,8 @@
   "dia_objetivo": 122,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.831",
-  "descripcion": "Se publica la Ley N° 21.831: Autoriza mayor endeudamiento del gobierno central durante el año 2026 (boletín 18296-05).",
+  "titulo": "Ley 21.831: más deuda para 2026",
+  "descripcion": "Se publica la Ley N° 21.831, que autoriza un mayor endeudamiento del gobierno central durante 2026. Hacienda debe decidir en qué se usa el margen y cómo se explica.",
   "votacion": null,
   "efectos_base": [
    {
@@ -567,7 +1352,66 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.831: Autoriza mayor endeudamiento del gobierno central durante el año 2026 (boletín 18296-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Usarlo solo para cubrir el déficit y dar señal de orden",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Destinarlo a inversión pública en regiones",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ],
+     "texto": "Los intereses de la nueva deuda pesan en el presupuesto."
+    }
+   },
+   {
+    "texto": "Usar menos de lo autorizado",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260731_078",
@@ -575,8 +1419,8 @@
   "dia_objetivo": 143,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.833",
-  "descripcion": "Se publica la Ley N° 21.833: Ley de protección tarifaria eléctrica (boletín 18384-08).",
+  "titulo": "Ley 21.833: protección tarifaria eléctrica",
+  "descripcion": "Se publica la Ley N° 21.833, de protección tarifaria eléctrica. Las cuentas de la luz preocupan a las familias y hay que decidir a quién llega primero el alivio.",
   "votacion": null,
   "efectos_base": [
    {
@@ -597,7 +1441,61 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.833: Ley de protección tarifaria eléctrica (boletín 18384-08).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Focalizar el alivio en los hogares más vulnerables",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Aplicarlo amplio y anunciarlo en cadena nacional",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Negociar con las distribuidoras un aporte propio",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "evt_real_20260812_079",
@@ -605,8 +1503,8 @@
   "dia_objetivo": 155,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.827",
-  "descripcion": "Se publica la Ley N° 21.827: Establece medidas de seguridad, orden y respeto para la comunidad educativa (boletín…",
+  "titulo": "Ley 21.827: orden y respeto en los colegios",
+  "descripcion": "Se publica la Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la comunidad educativa. Directores, docentes y estudiantes la leen de maneras distintas.",
   "votacion": null,
   "efectos_base": [
    {
@@ -627,7 +1525,56 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.827: Establece medidas de seguridad, orden y respeto para la comunidad educativa (boletín 18156-04).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Aplicar las sanciones con firmeza desde el primer día",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Combinar sanciones con programas de convivencia",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Que cada colegio ajuste su propio reglamento",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260814_080",
@@ -635,8 +1582,8 @@
   "dia_objetivo": 157,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.835",
-  "descripcion": "Se publica la Ley N° 21.835: Modifica la ley N° 21.805, que reconoce el derecho al cuidado y crea el Sistema Nacional…",
+  "titulo": "Ley 21.835: sistema de apoyos y cuidados",
+  "descripcion": "Se publica la Ley N° 21.835, que modifica la ley que reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados. Las organizaciones de cuidadoras piden que llegue a sus casas.",
   "votacion": null,
   "efectos_base": [
    {
@@ -657,7 +1604,60 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.835: Modifica la ley N° 21.805, que reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados, y otros cuerpos normativos que indica (boletín 18431-31).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Priorizar a quienes cuidan a personas con dependencia severa",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Abrir la credencial de cuidadora en todos los municipios",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Esperar el informe financiero antes de ampliar",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260817_081",
@@ -665,8 +1665,8 @@
   "dia_objetivo": 160,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.836",
-  "descripcion": "Se publica la Ley N° 21.836: Extiende vigencia y aumenta cobertura de la ley N° 21.748 y modifica normas que indica…",
+  "titulo": "Ley 21.836: se amplía la Ley 21.748",
+  "descripcion": "Se publica la Ley N° 21.836, que extiende la vigencia y aumenta la cobertura de la Ley N° 21.748. Más personas quedan dentro y el gobierno decide cómo financiar y comunicar la ampliación.",
   "votacion": null,
   "efectos_base": [
    {
@@ -687,7 +1687,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.836: Extiende vigencia y aumenta cobertura de la ley N° 21.748 y modifica normas que indica (boletín 18524-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Financiarla reasignando gasto de otros programas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Financiarla con más gasto y celebrarla",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Informar casa por casa a los nuevos beneficiarios",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260820_082",
@@ -695,8 +1740,8 @@
   "dia_objetivo": 163,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.834",
-  "descripcion": "Se publica la Ley N° 21.834: Amplía la penalización dispuesta en el artículo 304 bis del Código Penal, para fortalecer…",
+  "titulo": "Ley 21.834: perímetro de las cárceles",
+  "descripcion": "Se publica la Ley N° 21.834, que amplía la penalización del artículo 304 bis del Código Penal para reforzar la seguridad perimetral de los recintos penales. Gendarmería pide medios para aplicarla.",
   "votacion": null,
   "efectos_base": [
    {
@@ -717,7 +1762,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.834: Amplía la penalización dispuesta en el artículo 304 bis del Código Penal, para fortalecer la seguridad perimetral de los recintos penales (boletín 16984-25).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Comprar inhibidores y cámaras para los penales",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Coordinar policías y fiscalía en el perímetro",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Anunciar la ley y dejar el resto al presupuesto normal",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260904_083",
@@ -725,8 +1811,8 @@
   "dia_objetivo": 178,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.840",
-  "descripcion": "Se publica la Ley N° 21.840: Entrega un bono extraordinario de apoyo a la niñez (boletín 18401-31).",
+  "titulo": "Ley 21.840: bono de apoyo a la niñez",
+  "descripcion": "Se publica la Ley N° 21.840, que entrega un bono extraordinario de apoyo a la niñez. El pago se puede hacer rápido o con más control.",
   "votacion": null,
   "efectos_base": [
    {
@@ -747,7 +1833,60 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.840: Entrega un bono extraordinario de apoyo a la niñez (boletín 18401-31).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Pagarlo de inmediato a toda la nómina",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Revisar los datos antes de pagar",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Pagarlo con un acto en una población",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260914_084",
@@ -755,8 +1894,8 @@
   "dia_objetivo": 188,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.839",
-  "descripcion": "Se publica la Ley N° 21.839: Crea un nuevo Juzgado de Letras del Trabajo en Santiago y fortalece los juzgados de letras…",
+  "titulo": "Ley 21.839: nuevo juzgado laboral en Santiago",
+  "descripcion": "Se publica la Ley N° 21.839, que crea un nuevo Juzgado de Letras del Trabajo en Santiago y fortalece otros juzgados laborales. Falta decidir el ritmo de instalación.",
   "votacion": null,
   "efectos_base": [
    {
@@ -777,7 +1916,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.839: Crea un nuevo Juzgado de Letras del Trabajo en Santiago y fortalece los juzgados de letras del trabajo que indica (boletín 17880-13).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Instalarlo este año con presupuesto adicional",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Instalarlo con el presupuesto del próximo año",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Pedir que se priorice a los juzgados de regiones",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260917_085",
@@ -785,8 +1969,8 @@
   "dia_objetivo": 191,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.838",
-  "descripcion": "Se publica la Ley N° 21.838: Dicta normas sobre transferencia de tecnología y conocimiento (boletín 16686-19).",
+  "titulo": "Ley 21.838: transferencia de tecnología",
+  "descripcion": "Se publica la Ley N° 21.838, que dicta normas sobre transferencia de tecnología y conocimiento. Universidades y empresas esperan reglas para llevar la investigación al mercado.",
   "votacion": null,
   "efectos_base": [
    {
@@ -807,7 +1991,66 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.838: Dicta normas sobre transferencia de tecnología y conocimiento (boletín 16686-19).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Un fondo de arranque para empresas de universidades",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ],
+     "texto": "Las primeras empresas nacidas en universidades ya venden y contratan."
+    }
+   },
+   {
+    "texto": "Un reglamento simple y rápido, sin fondo nuevo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Priorizar a las universidades regionales",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20260923_086",
@@ -815,8 +2058,8 @@
   "dia_objetivo": 197,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.842",
-  "descripcion": "Se publica la Ley N° 21.842: Modifica la ley N° 21.442, que aprueba Nueva Ley de Copropiedad Inmobiliaria, con el…",
+  "titulo": "Ley 21.842: seguridad en los condominios",
+  "descripcion": "Se publica la Ley N° 21.842, que garantiza el derecho de los copropietarios a implementar medidas de seguridad en sus propias unidades. Las administraciones de edificios piden criterios claros.",
   "votacion": null,
   "efectos_base": [
    {
@@ -837,7 +2080,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.842: Modifica la ley N° 21.442, que aprueba Nueva Ley de Copropiedad Inmobiliaria, con el objeto de garantizar el derecho de los copropietarios a implementar medidas de seguridad en sus unidades de dominio exclusivo ",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Publicar una guía con lo que se permite",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Un subsidio de rejas y cámaras para condominios sociales",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dejar los conflictos a los juzgados de policía local",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261009_087",
@@ -845,8 +2129,8 @@
   "dia_objetivo": 213,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.841",
-  "descripcion": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que…",
+  "titulo": "Ley 21.841: plazo de los derechos de agua",
+  "descripcion": "Se publica la Ley N° 21.841, que prorroga hasta 2030 el plazo para regularizar e inscribir derechos de aprovechamiento de aguas fijado en la reforma al Código de Aguas. Agricultores y comunidades miran cómo se aplica.",
   "votacion": null,
   "efectos_base": [
    {
@@ -862,42 +2146,57 @@
     {
      "titulo": "Tramitación Senado, boletín 18237-33",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18237-33"
-    }
-   ],
-   "categoria": "legislativo",
-   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas (boletín 18237-33).",
-   "cifras_ilustrativas": true
-  }
- },
- {
-  "id": "evt_real_20261009_088",
-  "tipo": "programado",
-  "dia_objetivo": 213,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.841",
-  "descripcion": "Se publica la Ley N° 21.841: Prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de…",
-  "votacion": null,
-  "efectos_base": [
-   {
-    "ind": "capital",
-    "delta": 1
-   }
-  ],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#senado_tramitacion",
-  "meta": {
-   "fecha_real": "2026-10-09",
-   "fuentes": [
+    },
     {
      "titulo": "Tramitación Senado, boletín 18157-33",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18157-33"
     }
    ],
    "categoria": "legislativo",
-   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas hasta el año 2030 (boletín 18157-33).",
+   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas; además, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Brigadas que ayuden a pequeños agricultores a inscribir",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Usar el plazo extra para revisar los derechos sin uso",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Aplicar la prórroga sin más medidas",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261017_090",
@@ -905,8 +2204,8 @@
   "dia_objetivo": 221,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.848",
-  "descripcion": "Se publica la Ley N° 21.848: Extiende la vigencia de los bonos establecidos en la ley N° 21.811, concede bono a…",
+  "titulo": "Ley 21.848: bonos, pescadores y Fogape",
+  "descripcion": "Se publica la Ley N° 21.848, que extiende los bonos de la Ley N° 21.811, concede un bono a pescadores artesanales y cambia el plazo de los aportes al Fogape. Caletas y pymes esperan el pago.",
   "votacion": null,
   "efectos_base": [
    {
@@ -927,7 +2226,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.848: Extiende la vigencia de los bonos establecidos en la ley N° 21.811, concede bono a pescadores artesanales y modifica el plazo para realizar aportes al Fondo de Garantías para Pequeños Empresarios (FOGAPE) (bolet",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Pagar primero en las caletas, con un operativo en terreno",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Pagar todo en línea en una sola fecha",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Escalonar los pagos para cuidar la caja",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261017_091",
@@ -935,8 +2279,8 @@
   "dia_objetivo": 221,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.850",
-  "descripcion": "Se publica la Ley N° 21.850: Para la reconstrucción nacional y el desarrollo económico y social (boletín 18216-05).",
+  "titulo": "Ley 21.850: reconstrucción y desarrollo",
+  "descripcion": "Se publica la Ley N° 21.850, para la reconstrucción nacional y el desarrollo económico y social. Es una ley amplia y el gobierno debe decidir qué parte ejecuta primero.",
   "votacion": null,
   "efectos_base": [
    {
@@ -957,7 +2301,52 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.850: Para la reconstrucción nacional y el desarrollo económico y social (boletín 18216-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Partir por viviendas y caminos dañados",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Partir por el apoyo a pymes y el empleo",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Crear una oficina de seguimiento con informes públicos",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261105_092",
@@ -965,8 +2354,8 @@
   "dia_objetivo": 240,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.846",
-  "descripcion": "Se publica la Ley N° 21.846: Establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar (boletín…",
+  "titulo": "Ley 21.846: días de la Teletón y la familia",
+  "descripcion": "Se publica la Ley N° 21.846, que establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar. Es una buena noticia de bajo costo y el equipo discute cómo aprovecharla.",
   "votacion": null,
   "efectos_base": [
    {
@@ -987,7 +2376,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.846: Establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar (boletín 18231-35).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Sumarse a la jornada solidaria con el gabinete",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Agradecer en redes, sin protagonismo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Anunciar un plan de inclusión para la discapacidad",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261105_093",
@@ -995,8 +2425,8 @@
   "dia_objetivo": 240,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.853",
-  "descripcion": "Se publica la Ley N° 21.853: Modifica el Código de Minería y las leyes números 21.420 y 21.649, en materia de amparo…",
+  "titulo": "Ley 21.853: amparo minero",
+  "descripcion": "Se publica la Ley N° 21.853, que modifica el Código de Minería y otras leyes en materia de amparo minero. Hay concesiones sin trabajar y la pequeña minería pide no quedar fuera.",
   "votacion": null,
   "efectos_base": [
    {
@@ -1017,7 +2447,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.853: Modifica el Código de Minería y las leyes números 21.420 y 21.649, en materia de amparo minero y otras materias que indica (boletín 18259-08).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Fiscalizar las concesiones ociosas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dar un trato especial a la pequeña minería",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Aplicarla tal cual y evitar el conflicto",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261109_094",
@@ -1025,8 +2496,8 @@
   "dia_objetivo": 244,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.847",
-  "descripcion": "Se publica la Ley N° 21.847: Modifica la ley N° 21.368, con el objeto de prorrogar la entrada en vigencia de su…",
+  "titulo": "Ley 21.847: prórroga de la Ley 21.368",
+  "descripcion": "Se publica la Ley N° 21.847, que prorroga la entrada en vigencia del reglamento de la Ley N° 21.368 y flexibiliza la aplicación de algunas de sus normas. Ambientalistas y comercio la leen distinto.",
   "votacion": null,
   "efectos_base": [
    {
@@ -1047,7 +2518,48 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.847: Modifica la ley N° 21.368, con el objeto de prorrogar la entrada en vigencia de su reglamento y flexibilizar la aplicación de las disposiciones que indica (boletín 18337-12).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Usar la prórroga para preparar bien a los comercios",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Comprometer que no habrá más prórrogas",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Celebrar el alivio al comercio",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261113_095",
@@ -1055,8 +2567,8 @@
   "dia_objetivo": 248,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.854",
-  "descripcion": "Se publica la Ley N° 21.854: Modifica la ley N° 21.780, que crea el Servicio Nacional de Acceso a la Justicia y la…",
+  "titulo": "Ley 21.854: acceso a la justicia y víctimas",
+  "descripcion": "Se publica la Ley N° 21.854, que modifica la ley del Servicio Nacional de Acceso a la Justicia y la Defensoría de Víctimas para hacer más eficiente su instalación. Las víctimas piden que llegue pronto.",
   "votacion": null,
   "efectos_base": [
    {
@@ -1077,7 +2589,60 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.854: Modifica la ley N° 21.780, que crea el Servicio Nacional de Acceso a la Justicia y la Defensoría de Víctimas, con el objeto de otorgar mayor eficiencia al proceso de implementación del servicio (boletín 18709-07",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Abrir primero oficinas donde hay más delitos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Ordenar bien la instalación aunque tarde más",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Instalarlo con personal de servicios que ya existen",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261117_096",
@@ -1085,8 +2650,8 @@
   "dia_objetivo": 252,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.857",
-  "descripcion": "Se publica la Ley N° 21.857: Establece medidas para contener las alzas de los precios de la gasolina automotriz y el…",
+  "titulo": "Ley 21.857: precio de los combustibles",
+  "descripcion": "Se publica la Ley N° 21.857, con medidas para contener las alzas de la gasolina y el diésel y aliviar la carga financiera del transporte de carga. Los camioneros piden más.",
   "votacion": null,
   "efectos_base": [
    {
@@ -1107,7 +2672,61 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.857: Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diesel, y aliviar la carga financiera de las empresas de transporte de carga (boletín 18885-05).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Aplicar lo que dice la ley y no ceder más",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "texto": "Sumar una mesa con los camioneros",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Extender el alivio a taxis y colectivos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "evt_real_20261123_097",
@@ -1115,8 +2734,8 @@
   "dia_objetivo": 258,
   "hora_etiqueta": "09:00",
   "peso_sorteo": 1.0,
-  "titulo": "Se publica la Ley N° 21.855",
-  "descripcion": "Se publica la Ley N° 21.855: Modifica la ley N° 21.719, que regula la protección y el tratamiento de los datos…",
+  "titulo": "Ley 21.855: protección de datos personales",
+  "descripcion": "Se publica la Ley N° 21.855, que modifica la ley de protección de datos personales y de la agencia que la fiscaliza. Las empresas piden tiempo; los usuarios, protección real.",
   "votacion": null,
   "efectos_base": [
    {
@@ -1137,6 +2756,47 @@
    "categoria": "legislativo",
    "texto_completo": "Se publica la Ley N° 21.855: Modifica la ley N° 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales, en el sentido que indica (boletín 18623-07).",
    "cifras_ilustrativas": true
-  }
+  },
+  "opciones": [
+   {
+    "texto": "Dotar a la agencia de personal desde ya",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dar a las pymes un plazo de adecuación",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Una campaña sobre los derechos de los usuarios",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ]
  }
 ]
