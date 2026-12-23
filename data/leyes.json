@@ -6149,8 +6149,9 @@
     "ruido": 6.0,
     "sesgo": 0.0,
     "voto_neutro": 50.0,
-    "peso_aprobacion_nacional": 0.5,
-    "bono_aprobacion_positiva": 2.0,
+    "peso_aprobacion_nacional": 0.1,
+    "bono_aprobacion_positiva": 0.5,
+    "pendiente_regional": 0.3,
     "tope_voto": 100.0,
     "ronda_primera": 11,
     "ronda_segunda": 12,
@@ -6171,7 +6172,7 @@
       "empate": {"capital": 0.0, "cohesion": 0.0, "satisfaccion": 0.0},
       "castigo": {"capital": -2.0, "cohesion": -2.0, "satisfaccion": -2.0}
     },
-    "local": {"nota": "§R9: resultado regional menos extremo y con una decisión tuya. calidad_candidato: amplitud de la calidad del candidato de cada región (uniforme en ±, fija por semilla y ciclo; ronda_calidad separa su azar del de la elección); castigo_mitad_mandato: lo que pierde el oficialismo en toda elección de mitad de mandato; estrategias: lo que suma la elegida en el evento de 8 semanas antes (todas: en todas las regiones; fuertes: solo donde tu aprobación regional pasa fuerte_desde). Puntos de voto ILUSTRATIVOS.", "ronda_calidad": 13, "calidad_candidato": 8.0, "castigo_mitad_mandato": 2.5, "estrategias": {"volcar": {"todas": 3.0}, "focalizar": {"fuertes": 7.0, "fuerte_desde": 48.0}, "pacto": {"todas": 1.5}, "partidos": {}}}, "texto_motivo": "Elecciones regionales y municipales",
+    "local": {"nota": "§R9: resultado regional menos extremo y con una decisión tuya. calidad_candidato: amplitud de la calidad del candidato de cada región (uniforme en ±, fija por semilla y ciclo; ronda_calidad separa su azar del de la elección); castigo_mitad_mandato: lo que pierde el oficialismo en toda elección de mitad de mandato; estrategias: lo que suma la elegida en el evento de 8 semanas antes (todas: en todas las regiones; fuertes: solo donde tu aprobación regional pasa fuerte_desde). Puntos de voto ILUSTRATIVOS. §R13 (23-dic-2026): con las rondas 7 a 11 juntas, 14 de 24 partidas terminaban en 0-1 o 16 de 16 gobernadores; la aprobación de la región pesa ahora con pendiente_regional (0,3), la nacional con 0,1 y el candidato local con ±10 (antes ±8). Guardia: tests/test_intermedias_extremos.gd.", "ronda_calidad": 13, "calidad_candidato": 10.0, "castigo_mitad_mandato": 2.5, "estrategias": {"volcar": {"todas": 3.0}, "focalizar": {"fuertes": 7.0, "fuerte_desde": 48.0}, "pacto": {"todas": 1.5}, "partidos": {}}}, "texto_motivo": "Elecciones regionales y municipales",
     "texto_riesgo": "Gobernadores regionales y ejecución de obras"
   },
   "ajustes_rapidos": {
