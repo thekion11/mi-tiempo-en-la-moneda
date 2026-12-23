@@ -124,30 +124,9 @@ FUENTES = {
                             "organismos.*.nombre", "organismos.*.que_hace"]),
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
 }
-# §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los
-# 506 hechos, el plebiscito de 1988, las cartas y eventos propios de época y las figuras solo en español. Se traducen los textos que ve el
-# jugador; no se traducen nombres de personas ni de partidos (son nombres propios), ni las fuentes. La capa es plana:
-# data/i18n/en/epocas_<archivo>.json (IdiomaDatos carga solo los .json de la carpeta del idioma).
-EPOCA = ["titulo", "resumen", "regimen.constitucion", "regimen.legislativo", "contexto_economico.moneda", "contexto_economico.inflacion",
-         "contexto_economico.crisis.*", "contexto_economico.exportaciones_principales.*", "gobiernos.*.gobernante.cargo", "gobiernos.*.figuras.*.rol",
-         "gobiernos.*.eventos.*.titulo", "gobiernos.*.eventos.*.descripcion", "gobiernos.*.eventos.*.opciones.*.texto", "gobiernos.*.eventos.*.lo_que_paso",
-         "gobiernos.*.rival_historico.presidente_real.estilo", "gobiernos.*.rival_historico.contrincante.nota", "gobiernos.*.economia.hechos.*",
-         "gobiernos.*.economia.inflacion", "gobiernos.*.economia.exportaciones_principales.*"]
-for _ep in sorted((RAIZ / "data" / "epocas").glob("*.json")):
-    _n = "epocas/" + _ep.name
-    if _ep.name == "indice.json":
-        FUENTES[_n] = ("", "", ["epocas.*.titulo", "escenario.titulo", "escenario.descripcion", "escenario.descripcion_sin_congreso", "escenario.generico.nombre",
-                                "escenario.otros.nombre", "escenario.nombre_generico", "escenario.lider_neutro",  # escenario.modos.* no: los traduce game/componentes/textos_epoca.gd con en.po (por plantilla)
-                                "escenario.economia.inflacion", "escenario.economia.inflacion_tope", "escenario.economia.inflacion_baja", "escenario.economia.texto",
-                                "escenario.economia.exportaciones", "escenario.economia.moneda", "escenario.economia.sin_informe",
-                                "escenario.propias.cartas.*.carta.titulo", "escenario.propias.cartas.*.carta.sabor", "escenario.propias.cartas.*.carta.dato_real",
-                                "escenario.propias.cartas.*.carta.diferido.texto", "escenario.propias.eventos.*.evento.titulo",
-                                "escenario.propias.eventos.*.evento.descripcion", "escenario.propias.eventos.*.evento.opciones.*.texto",
-                                "escenario.propias.eventos.*.evento.opciones.*.diferido.texto"])
-    elif _ep.name == "figuras.json":
-        FUENTES[_n] = ("", "", ["tipos.*.1", "figuras.*.resena", "figuras.*.jugable.*.cargo"])
-    else:
-        FUENTES[_n] = ("", "", EPOCA)
+# Épocas históricas (data/epocas/): las mide tools/i18n_epocas.py con rutas estables por id (todos los textos visibles: cartas, eventos,
+# ramas, medidor, finales, legitimidad, cáscara, figuras y fuentes); aquí solo se suman al resumen y a --verificar y --sellar.
+import i18n_epocas  # noqa: E402  (tools/ está en sys.path al correr la herramienta)
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: ", "Relicitar: ", "Ampliar: ", "Conservar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
@@ -354,6 +333,30 @@ def huella(t: str) -> str:
     return hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
+def epocas(origen: dict, sello: dict, faltan: bool) -> int:
+    ## Épocas (tools/i18n_epocas.py): cobertura por archivo; cada texto visible sin inglés es un error de --verificar.
+    errores = 0
+    for a in i18n_epocas.archivos():
+        es, en = i18n_epocas.textos(a), i18n_epocas.capa(a)
+        ok = viejos = 0
+        for r, t in es.items():
+            clave = f"epocas/{a}||{r}"
+            if en.get(r):
+                ok += 1
+                sello[clave] = huella(t)
+                viejos += 1 if clave in origen and origen[clave] != huella(t) else 0
+                if marcas_rotas(t, en[r], True) or sorted(re.findall(r"\$[a-z]+", t)) != sorted(re.findall(r"\$[a-z]+", en[r])):
+                    print(f"  MARCAS DISTINTAS epocas/{a} {r}")
+                    errores += 1
+            else:
+                errores += 1
+                if faltan:
+                    print(f"        falta: epocas/{a} {r}: {t[:70]!r}")
+        extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
+        print(f"  {ok:5d}/{len(es):<5d} {100.0 * ok / max(1, len(es)):5.1f} %  epocas/{a}{extra}")
+    return errores
+
+
 def main() -> int:
     args = sys.argv[1:]
     faltan = "--faltan" in args
@@ -408,6 +411,7 @@ def main() -> int:
                     print(f"        falta: {archivo} {id_ or '(raíz)'} {campo}: {t[:70]!r}")
         extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
         print(f"  {ok:5d}/{n:<5d} {100.0 * ok / max(1, n):5.1f} %  {archivo}{extra}")
+    errores += epocas(origen, sello, faltan)
     reales = json.loads((RAIZ / "data" / "cartas_reales.json").read_text(encoding="utf-8"))
     por_plantilla = sum(1 for c in reales if any(c["titulo"].startswith(p) for p in PLANTILLAS))
     propias = capa("cartas_reales.json").get("textos", {})

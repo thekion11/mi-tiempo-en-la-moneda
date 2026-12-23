@@ -145,7 +145,7 @@ static func _detalle(c: VBoxContainer, capa: Control, esc: Dictionary, o: Dictio
 	c.add_child(_texto_wrap(String(o["resena"]), 13, Tema.CREMA, "ResenaFigura"))
 	if o.get("rival") is Dictionary:
 		c.add_child(_texto_wrap(Idioma.t("En la campaña te mides con %s, quien ganó en la historia real.") % String((o["rival"] as Dictionary)["nombre"]), 12, Tema.TEXTO_SUAVE))
-	c.add_child(_texto_wrap(Idioma.t("Fuente: %s") % String(o.get("fuente", "")), 11, Tema.TEXTO_SUAVE, "FuenteFigura"))
+	c.add_child(_texto_wrap(Idioma.t("Fuente: %s") % TextosEpoca.fuente(String(o.get("fuente", ""))), 11, Tema.TEXTO_SUAVE, "FuenteFigura"))
 	c.add_child(_texto_wrap(Idioma.t("Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."), 11, Tema.TEXTO_SUAVE))
 	var jugar := Tema.boton(Idioma.t("Jugar como %s") % String(o["nombre"]), Tema.ORO, Tema.TINTA, 15, 52)
 	jugar.name = "JugarFigura"
@@ -215,7 +215,7 @@ static func _detalle_explorar(c: VBoxContainer, capa: Control, f: Dictionary, al
 	c.add_child(_texto_wrap(String(f["nombre"]), 20, Tema.TEXTO, "NombreFigura"))
 	c.add_child(Tema.etiqueta(EpocaFiguras.vida(f), 12, Tema.ORO, false, 600))
 	c.add_child(_texto_wrap(String(f["resena"]), 13, Tema.CREMA, "ResenaFigura"))
-	c.add_child(_texto_wrap(Idioma.t("Fuente: %s") % String(f.get("fuente", "")), 11, Tema.TEXTO_SUAVE, "FuenteFigura"))
+	c.add_child(_texto_wrap(Idioma.t("Fuente: %s") % TextosEpoca.fuente(String(f.get("fuente", ""))), 11, Tema.TEXTO_SUAVE, "FuenteFigura"))
 	c.add_child(Tema.etiqueta("Dónde puedes jugarlo", 13, Tema.ORO, true))
 	for j in f["jugable"]:
 		var b := _fila("%s (%s)\n%s" % [j["gobernante"], String(j["desde"]).left(4), Idioma.t(String(j["cargo"]))], "Jugar_" + String(j["gobierno"]), func() -> void:  # i18n: no (nombre del nodo)

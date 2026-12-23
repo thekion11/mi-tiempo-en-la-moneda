@@ -127,7 +127,7 @@ func _ready() -> void:
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
 	if not fh.is_empty():
-		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % String(fh["fuente"])]
+		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % TextosEpoca.fuente(String(fh["fuente"]))]
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "" and not sobrio:  # R1-dictadura: «tu candidato ganó, el proyecto continúa» no corre para la Junta
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)

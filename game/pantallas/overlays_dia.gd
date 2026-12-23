@@ -312,7 +312,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
 				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad
-				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
+				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % Idioma.t(String(ev["historia"])), 13, Tema.CREMA))
 			if ef != null and not ef.is_empty():
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección

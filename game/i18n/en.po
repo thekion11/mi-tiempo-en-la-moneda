@@ -12257,7 +12257,7 @@ msgid "Aislamiento internacional del régimen"
 msgstr "International isolation of the regime"
 
 msgid "El Comité Pro Paz defiende a los perseguidos"
-msgstr "The Pro Peace Committee defends the persecuted"
+msgstr "The Comité Pro Paz (Committee of Cooperation for Peace) defends the persecuted"
 
 msgid "Condena de la Asamblea General de la ONU"
 msgstr "Condemnation by the UN General Assembly"
@@ -12266,7 +12266,7 @@ msgid "Recesión de 1975: el PIB se hunde"
 msgstr "1975 recession: GDP collapses"
 
 msgid "La Vicaría de la Solidaridad documenta y denuncia"
-msgstr "The Vicariate of Solidarity documents and denounces"
+msgstr "The Vicaría de la Solidaridad (Vicariate of Solidarity) documents and denounces"
 
 msgid "Embargo de armas de Estados Unidos"
 msgstr "United States arms embargo"
@@ -12281,7 +12281,7 @@ msgid "La franja del No en la televisión"
 msgstr "The No campaign's television slot"
 
 msgid "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales."
-msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory, Universidad Diego Portales."
+msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory (Observatorio de DD.HH.), Universidad Diego Portales."
 
 msgid "Todas las épocas"
 msgstr "All eras"
@@ -13029,7 +13029,7 @@ msgid "Derrota en la guerra civil de 1891"
 msgstr "Defeat in the 1891 civil war"
 
 msgid "El Congreso desconoció tu gobierno, la Escuadra se sublevó en enero y el ejército constitucional desembarcó en Quintero. El 28 de agosto, en Placilla, tus tropas fueron derrotadas y entregaste el mando. En la historia real, José Manuel Balmaceda se asiló en la legación argentina y se quitó la vida el 19 de septiembre de 1891, al día siguiente del fin de su periodo."
-msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and took his own life on 19 September 1891, the day after his term ended."
+msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and died by suicide on 19 September 1891, the day after the end of the presidential term."
 
 msgid "Llegaste a Placilla con respaldo suficiente: el Congreso no logró derrotar a tu gobierno y terminaste el periodo. En la historia real, el ejército gobiernista cayó el 28 de agosto de 1891 y comenzó la república parlamentaria."
 msgstr "You reached Placilla with enough support: Congress could not defeat your government and you finished your term. In real history, the government army fell on 28 August 1891 and the parliamentary republic began."
