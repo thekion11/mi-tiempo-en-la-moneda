@@ -8,7 +8,7 @@ extends RefCounted
 
 static func _num(x: float, decimales: int) -> String:
 	var t := Tema.dec(absf(x), decimales) if decimales > 0 else Tema.miles(roundi(absf(x)))
-	return ("−" if x < 0.0 and t.trim_prefix("0").replace(",", "").replace("0", "") != "" else "") + t
+	return ("−" if x < 0.0 and t.replace(",", "").replace(".", "").replace("0", "") != "" else "") + t
 
 
 static func texto_valor(f: Dictionary, clave: String = "valor") -> String:
@@ -27,7 +27,11 @@ static func texto_cambio(f: Dictionary) -> String:
 
 static func texto_proyeccion(f: Dictionary) -> String:
 	## «2,1 a 3,1»: el rango proyectado a un año.
-	return "%s a %s" % [_num(float(f["proy_min"]), int(f["decimales"])), _num(float(f["proy_max"]), int(f["decimales"]))]
+	return rango(float(f["proy_min"]), float(f["proy_max"]), int(f["decimales"]))
+
+
+static func rango(desde: float, hasta: float, decimales: int) -> String:
+	return ("%s to %s" if Idioma.ingles() else "%s a %s") % [_num(desde, decimales), _num(hasta, decimales)]  # i18n: no
 
 
 static func color_cambio(f: Dictionary) -> Color:

@@ -25,10 +25,11 @@ static func cifra(l: Label, valor: float, formato: Callable, clave: String = "")
 	var visto := float(l.get_meta("_cv_visto", previo)) if conocido else valor
 	l.set_meta("_cv_valor", valor)
 	l.set_meta("_cv_clave", clave)
-	if conocido and is_equal_approx(previo, valor) and _corriendo(l, "_cv_tw"):  # se repintó a mitad de la cuenta: que termine sola
+	var cuenta := Movimiento.activo() and not Movimiento.lector() and l.is_visible_in_tree()
+	if cuenta and conocido and previo == valor and _corriendo(l, "_cv_tw"):  # se repintó a mitad de la cuenta: que termine sola (igualdad exacta: una aproximada dejaba la cifra vieja si el cambio era mínimo)
 		return 0.0
 	_matar(l, "_cv_tw")
-	if not Movimiento.activo() or Movimiento.lector() or formato.call(visto) == formato.call(valor) or not l.is_visible_in_tree():
+	if not cuenta or formato.call(visto) == formato.call(valor):
 		l.set_meta("_cv_visto", valor)
 		l.text = formato.call(valor)
 		return valor - previo
@@ -46,7 +47,7 @@ static func llenar(c: Control, fraccion: float) -> void:
 	var conocida := c.has_meta("_cv_frac")
 	var misma := conocida and is_equal_approx(float(c.get_meta("_cv_frac")), fraccion)
 	c.set_meta("_cv_frac", fraccion)
-	if misma and _corriendo(c, "_cv_tw_barra"):
+	if misma and Movimiento.activo() and _corriendo(c, "_cv_tw_barra"):
 		return
 	_matar(c, "_cv_tw_barra")
 	var ahora := float(c.get_meta("frac", fraccion))
@@ -85,7 +86,11 @@ static func olvidar_pendiente(c: Control) -> void:
 
 static func _mostrar(id_c: int, id_capa: int, ind: String) -> void:
 	var c := instance_from_id(id_c) as Control if is_instance_id_valid(id_c) else null
-	if c == null or not c.is_inside_tree():
+	if c == null:
+		return
+	if not c.is_inside_tree() or not Movimiento.activo():  # se cerró su panel o se apagaron las animaciones mientras esperaba: no queda nada pendiente
+		olvidar_pendiente(c)
+		c.set_meta("_cv_espera", false)
 		return
 	var capa := instance_from_id(id_capa) as Control if is_instance_id_valid(id_capa) else null
 	var tapa := _tapa(capa, c)
@@ -234,6 +239,10 @@ static func trazar(c: Control, dur: float = 0.9) -> void:
 	ojo.screen_entered.connect(func() -> void:
 		c.resized.disconnect(medir)
 		ojo.queue_free()
+		if not Movimiento.activo():  # se apagaron antes de llegar al gráfico
+			c.set_meta("avance", 1.0)
+			c.queue_redraw()
+			return
 		c.create_tween().tween_method(func(t: float) -> void:
 			c.set_meta("avance", t)
 			c.queue_redraw(), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT), CONNECT_ONE_SHOT)

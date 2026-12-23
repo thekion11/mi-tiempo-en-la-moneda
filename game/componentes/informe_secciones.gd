@@ -14,7 +14,7 @@ static func texto_resumen(p: Dictionary) -> String:
 
 
 static func texto_rango(r: Dictionary, decimales: int) -> String:
-	return "%s a %s" % [InformeEconomico._num(float(r["min"]), decimales), InformeEconomico._num(float(r["max"]), decimales)]
+	return InformeEconomico.rango(float(r["min"]), float(r["max"]), decimales)
 
 
 static func resumen(informe: Dictionary) -> Control:
@@ -99,7 +99,7 @@ static func tabla(informe: Dictionary) -> Control:
 	vacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rej.add_child(vacio)
 	for i in range((informe["horizontes"] as Array).size()):
-		rej.add_child(_celda("A %s" % Tema.cuantos(i + 1, Idioma.t("año"), Idioma.t("años")), Tema.ORO))
+		rej.add_child(_celda(("In %s" if Idioma.ingles() else "A %s") % Tema.cuantos(i + 1, Idioma.t("año"), Idioma.t("años")), Tema.ORO))  # i18n: no
 	for f in informe["tabla"]:
 		var nombre := Tema.etiqueta("%s\n%s" % [String(f["nombre"]), String(f["unidad"])], 10, Tema.TEXTO)
 		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
