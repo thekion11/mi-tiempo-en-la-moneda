@@ -36,10 +36,10 @@
       "fichas_piso": -2.0,
       "prob_semana": 0.8,
       "cuotas": {
-        "agenda": 0.28,
-        "voz": 0.18,
-        "azar": 0.05,
-        "reserva": 0.32,
+        "agenda": 0.4,
+        "voz": 0.21,
+        "azar": 0.02,
+        "reserva": 0.2,
         "estado": 0.08,
         "exterior": 0.09
       },
@@ -52,7 +52,7 @@
         "exterior"
       ],
       "prob_decision": 0.65, "prob_aviso_breve": 0.3, "nota_aviso_breve": "Revisión 16-dic-2026 (E1): con prob_aviso_breve el evento al azar del cupo puede ser también un aviso breve (efectos chicos, sin pantalla completa); antes el cupo siempre elegía uno de pantalla completa y 20 avisos (sequía, marejadas, dólar alto, vecinos…) no salían nunca.",
-      "reserva": {"nota": "R1-contenido (22-dic-2026): reserva del contenido escrito que casi no salía (ministerio 0,4, cadenas 1,2, medios 0,6 y vecino 0,8 eventos por mandato: el evento al azar del cupo las sorteaba entre todas). Es una fuente más del cupo compartido (cuota «reserva»; se descontó de agenda y azar, la de las voces no cambia): no agrega eventos. Pasadas cada_semanas desde la última, trae un evento de una de estas familias (la más atrasada frente a su cuota en el gobierno primero; empates en «orden»), con los descansos del director; si no, el cupo pasa a la fuente siguiente. Los que abren una cadena pesan mult_raiz_cadena veces más.", "cada_semanas": 6, "mult_raiz_cadena": 3.0, "cuotas": {"ministerio": 0.4, "externo": 0.08, "medios": 0.18, "vecino": 0.17, "comision": 0.12, "memoria": 0.05}, "orden": ["ministerio", "medios", "vecino", "comision", "memoria", "externo"]}
+      "reserva": {"nota": "R1-contenido (22-dic-2026): reserva del contenido escrito que casi no salía (ministerio 0,4, cadenas 1,2, medios 0,6 y vecino 0,8 eventos por mandato: el evento al azar del cupo las sorteaba entre todas). Es una fuente más del cupo compartido (cuota «reserva»; se descontó de agenda y azar; R1-integración, 23-dic-2026: agenda 0,40, voz 0,21, azar 0,02 y reserva 0,20, porque el cupo abre unas 26 veces por mandato y con menos cuota las agendas del elenco y las voces regionales quedaban bajo su mínimo; adentro, ministerio 0,30, medios y vecino 0,24, externo 0,05): no agrega eventos. Pasadas cada_semanas desde la última, trae un evento de una de estas familias (la más atrasada frente a su cuota en el gobierno primero; empates en «orden»), con los descansos del director; si no, el cupo pasa a la fuente siguiente. Los que abren una cadena pesan mult_raiz_cadena veces más.", "cada_semanas": 6, "mult_raiz_cadena": 3.0, "cuotas": {"ministerio": 0.3, "externo": 0.05, "medios": 0.24, "vecino": 0.24, "comision": 0.12, "memoria": 0.05}, "orden": ["ministerio", "medios", "vecino", "comision", "memoria", "externo"]}
     }
   },
   "campana": {
