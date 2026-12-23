@@ -269,6 +269,21 @@ func _lista(main: Node, datos: Dictionary) -> void:
 	await _cuadros(1)
 	var gobs := pe.find_children("Gobierno_*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
 	_check(not gobs.is_empty() and gobs.size() < 10, "la década de 1970 muestra solo sus gobiernos (%d)" % gobs.size())
+	if not gobs.is_empty():
+		var modos := (gobs[0] as Node).find_children("Modos", "Label", true, false)
+		_check(not modos.is_empty() and (modos[0] as Label).text.contains("ificultad medida"), "la tarjeta del gobierno dice su dificultad medida")
+		_boton(gobs[0], "Compartir").pressed.emit()
+		await _cuadros(1)
+		var hg := pe.find_child("HojaCompartir", false, false)
+		_check(hg != null and _boton(hg, "CopiarFicha") != null and not _boton(hg, "CopiarFicha").disabled, "un gobierno de las épocas se comparte con código y ficha")
+		if hg != null:
+			hg.free()
+		var gid := String(gobs[0].name).trim_prefix("Gobierno_")
+		var esc := Epoca.a_escenario(datos, Epoca.epoca_de(gid), gid)
+		var cod := AlmacenEscenarios.codigo(esc)
+		var vuelta: Variant = AlmacenEscenarios.desde_texto(cod)
+		_check(vuelta is Dictionary and JSON.stringify(vuelta) == JSON.stringify(JSON.parse_string(JSON.stringify(esc))) and cod.length() * 3 < FichaEscenario.bytes_texto(esc),
+			"el código de un gobierno de época vuelve igual y pesa menos de un tercio del texto (%d frente a %d)" % [cod.length(), FichaEscenario.bytes_texto(esc)])
 	ListaEpocas.decada = ""
 	main.mostrar_menu()
 	await _cuadros(1)

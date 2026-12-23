@@ -12945,8 +12945,8 @@ msgstr "Share"
 msgid "Con otra fecha, la campaña se corre igual y no hay elecciones de mitad de mandato ni cumbres de hoy."
 msgstr "With another date, the campaign shifts with it and there are no midterm elections or present-day summits."
 
-msgid "Congreso de hoy (%d senadores y %d diputados)"
-msgstr "Today's Congress (%d senators and %d deputies)"
+msgid "Como hoy: %d y %d escaños"
+msgstr "As today: %d and %d seats"
 
 msgid "Congreso fijo"
 msgstr "Fixed Congress"

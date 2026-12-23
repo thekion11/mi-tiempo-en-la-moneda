@@ -53,7 +53,7 @@ static func _congreso(ed: PantallaEditorEscenario, c: VBoxContainer, e: Dictiona
 	EditorCampos.seccion(c, Idioma.t("Congreso"))
 	var hc: Dictionary = ed.datos["leyes"]["hemiciclo"]
 	var modo := "sin" if EscenarioCamaras.es_sin(e) else ("propio" if e.get(EscenarioCamaras.CAMPO) is Dictionary else "hoy")
-	var opciones := [["hoy", Idioma.t("Congreso de hoy (%d senadores y %d diputados)") % [int(hc["total_senadores"]), int(hc["total_diputados"])]],
+	var opciones := [["hoy", Idioma.t("Como hoy: %d y %d escaños") % [int(hc["total_senadores"]), int(hc["total_diputados"])]],
 		["propio", "Cámaras de otro tamaño"], ["sin", "Sin Congreso: se gobierna por decreto"]]
 	EditorCampos.selector(c, "ModoCongreso", "", opciones, modo, func(v: Variant) -> void:
 		poner_congreso(e, String(v), int(hc["total_senadores"]), int(hc["total_diputados"]))

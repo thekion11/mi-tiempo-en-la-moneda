@@ -114,11 +114,11 @@ func _llenar() -> void:
 	if vista != _vista and _lista.get_parent() is ScrollContainer:
 		_vista = vista
 		(_lista.get_parent() as ScrollContainer).scroll_vertical = 0
+	_buscar.visible = pestana != "epocas"  # la pestaña Épocas trae su propio buscador (gobernante o año) y el filtro por década
 	if pestana == "epocas":  # §FD, Fase 6: gobiernos de Chile desde la Colonia (ListaEpocas)
 		ListaEpocas.llenar(self, _lista)
 		Movimiento.escalonar(_lista, 0.0, 0.03, 10)
 		return
-	_buscar.visible = pestana != "epocas"
 	var todos := escenarios()
 	var hallados := todos.filter(func(e: Dictionary) -> bool: return coincide(e, busqueda))
 	if not todos.is_empty() and hallados.is_empty():

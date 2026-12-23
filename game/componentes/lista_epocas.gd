@@ -196,6 +196,13 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.pressed.connect(func() -> void: pe.editar.emit(AlmacenEscenarios.copia(Epoca.a_escenario(pe.datos, paquete, gid)), "nuevo"))
 	fila.add_child(ed)
+	var cm := Tema.boton_secundario(pe.tr("Compartir"), Tema.CREMA, 44)  # R2-editor: código corto, archivo y ficha también para las épocas
+	cm.name = "Compartir"
+	cm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cm.pressed.connect(func() -> void:
+		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
+		CompartirEscenario.hoja(pe, esc, Escenario.errores(esc, pe.datos).is_empty(), "epocas"))
+	fila.add_child(cm)
 	v.add_child(fila)
 	return panel
 
