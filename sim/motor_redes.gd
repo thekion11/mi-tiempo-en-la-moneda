@@ -50,12 +50,14 @@ func foto(eventos: Array) -> void:
 	var sem := _m.eventos.semana_abs()
 	var rec := {}  # plantilla -> semana en que salió, solo las de las últimas sin_repetir_semanas (R1-contenido)
 	var rec_ant: Dictionary = _m.estado.redes.get("rec", {})
+	var sin_rep := int(_cfg().get("sin_repetir_semanas", 0))
 	for k in rec_ant:
-		if sem - int(rec_ant[k]) < int(_cfg().get("sin_repetir_semanas", 0)) and int(rec_ant[k]) != sem:
-			rec[k] = int(rec_ant[k])
+		var s := int(rec_ant[k])
+		if sem - s < sin_rep and s != sem:
+			rec[k] = s
 	_m.estado.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
-	for p in muro():
-		rec[String(p["pid"])] = sem
+	for x: Array in _elegir(f):  # las del muro de esta semana (sin armar los textos: solo cuentan sus ids)
+		rec[String(x[0]["id"])] = sem
 	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
 
 
@@ -99,52 +101,98 @@ func _foto() -> Dictionary:
 	return _m.estado.redes.get("foto", {}) if int(_m.estado.redes.get("semana", -1)) == _m.eventos.semana_abs() else {}
 
 
-func _cumple(cuando: Dictionary, f: Dictionary) -> bool:
-	var e := (_ref.get_ref() as MotorTurno).estado
-	if cuando.has("etapas") and not (cuando["etapas"] as Array).has(e.etapa):
-		return false
-	if cuando.has("ind"):
-		var x := float(f.get(String(cuando["ind"]), 0.0))
-		if cuando.has("bajo") and x >= float(cuando["bajo"]):
-			return false
-		if cuando.has("alto") and x <= float(cuando["alto"]):
-			return false
-	if bool(cuando.get("evento", false)) and String(f.get("titular", "")) == "":
-		return false
-	if cuando.has("cat") and String(f.get("cat", "")) != String(cuando["cat"]):
-		return false
-	for k in ["ministro", "region"]:
-		if bool(cuando.get(k, false)) and String(f.get(k, "")) == "":
-			return false
-	return true
+# Plantillas compiladas (rendimiento, 23-dic-2026: el muro se arma cada semana para anotar las recientes, y filtrar las 123 plantillas con
+# lambdas costaba ~0,4 ms por turno). Cada entrada: [plantilla, id, ind, bajo|NAN, alto|NAN, pide (bits: 1 evento, 2 ministro, 4 región),
+# autores]. Se compilan una vez por motor (los datos no se reemplazan durante la partida) y se agrupan por etapa y categoría de la carta de
+# la semana: en cada grupo, las que no piden categoría más las de esa, en el orden del catálogo (el orden decide el sorteo).
+enum { C_PLANT, C_ID, C_IND, C_BAJO, C_ALTO, C_PIDE, C_AUT }  # posiciones de una entrada compilada
+var _comp_src: Array = []  # la lista de plantillas compilada (si los datos cambiaran de lista, se recompila)
+var _comp: Array = []  # [[etapas o null, categoría, entrada], …] en el orden del catálogo
+var _grupos: Dictionary = {}  # "etapa|categoría" -> [entrada] en el orden del catálogo
 
 
-func muro() -> Array[Dictionary]:
-	## Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida}]. Las mismas para la misma semilla, semana y
-	## situación; sin repetir plantilla ni autor dentro de la semana.
+func _grupo(etapa: String, cat: String) -> Array:
+	## Plantillas que pueden salir en esta etapa con la carta de esta categoría (las demás ni se miran), en el orden del catálogo.
+	var src: Array = _cfg()["plantillas"]
+	if not is_same(src, _comp_src) or _comp.size() != src.size():
+		_comp_src = src
+		_comp = []
+		_grupos = {}
+		for p: Dictionary in src:
+			var cu: Dictionary = p.get("cuando", {})
+			var ind := cu.has("ind")
+			var pide := (1 if bool(cu.get("evento", false)) else 0) | (2 if bool(cu.get("ministro", false)) else 0) | (4 if bool(cu.get("region", false)) else 0)
+			_comp.append([cu["etapas"] if cu.has("etapas") else null, String(cu["cat"]) if cu.has("cat") else "", [p, String(p["id"]),
+					String(cu["ind"]) if ind else "", float(cu["bajo"]) if ind and cu.has("bajo") else NAN,
+					float(cu["alto"]) if ind and cu.has("alto") else NAN, pide, p["autores"]]])
+	var clave := etapa + "|" + cat
+	if not _grupos.has(clave):
+		var l: Array = []
+		for c: Array in _comp:
+			if (c[0] == null or (c[0] as Array).has(etapa)) and (c[1] == "" or c[1] == cat):
+				l.append(c[2])
+		_grupos[clave] = l
+	return _grupos[clave]
+
+
+func _elegir(f: Dictionary) -> Array:
+	## [[plantilla, autor], …] del muro de la semana con la foto `f`: plantillas cuyas condiciones se cumplen (`cuando`: etapas, ind con
+	## bajo/alto, evento, cat, ministro, region), sin repetir las de las últimas sin_repetir_semanas (primero las frescas, al azar; después
+	## las más viejas) ni autor dentro de la semana. Usa el generador propio con la semilla y la semana.
 	var _m: MotorTurno = _ref.get_ref()
-	var res: Array[Dictionary] = []
-	var f := _foto()
-	if not activa() or f.is_empty():
-		return res
 	var cfg := _cfg()
 	var e := _m.estado
-	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, _m.eventos.semana_abs()])
-	var todas: Array = (cfg["plantillas"] as Array).filter(func(p: Dictionary) -> bool: return _cumple(p.get("cuando", {}), f))
-	var rec: Dictionary = e.redes.get("rec", {})  # sin repetir plantilla en sin_repetir_semanas: primero las frescas, después las más viejas
-	var sem := _m.eventos.semana_abs()  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
-	var candidatas: Array = todas.filter(func(p: Dictionary) -> bool: return int(rec.get(String(p["id"]), sem)) == sem)
-	var viejas: Array = todas.filter(func(p: Dictionary) -> bool: return int(rec.get(String(p["id"]), sem)) != sem)
-	viejas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(rec[String(a["id"])]) < int(rec[String(b["id"])]))
+	var sem := _m.eventos.semana_abs()
+	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, sem])
+	var rec: Dictionary = e.redes.get("rec", {})  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
+	var falta := (1 if String(f.get("titular", "")) == "" else 0) | (2 if String(f.get("ministro", "")) == "" else 0) \
+			| (4 if String(f.get("region", "")) == "" else 0)
+	var candidatas: Array = []
+	var viejas: Array = []
+	for c: Array in _grupo(e.etapa, String(f.get("cat", ""))):
+		if c[C_PIDE] & falta:
+			continue
+		if c[C_IND] != "":
+			var x := float(f.get(c[C_IND], 0.0))
+			if x >= c[C_BAJO] or x <= c[C_ALTO]:  # NAN: sin ese tope (toda comparación con NAN es falsa)
+				continue
+		if rec.has(c[C_ID]) and int(rec[c[C_ID]]) != sem:
+			viejas.append(c)
+		else:
+			candidatas.append(c)
 	var autores: Array = (cfg["autores"] as Array).duplicate()
-	var hechas: Array = e.redes.get("hechas", [])
-	while res.size() < int(cfg["publicaciones_por_semana"]) and not (candidatas.is_empty() and viejas.is_empty()):
-		var p: Dictionary = candidatas.pop_at(_azar.randi_range(0, candidatas.size() - 1)) if not candidatas.is_empty() else viejas.pop_front()
-		var del_tipo: Array = autores.filter(func(a: Dictionary) -> bool: return (p["autores"] as Array).has(String(a["tipo"])))
+	var res: Array = []
+	var n := int(cfg["publicaciones_por_semana"])
+	var ordenadas := false
+	while res.size() < n and not (candidatas.is_empty() and viejas.is_empty()):
+		if candidatas.is_empty() and not ordenadas:  # las viejas solo se ordenan si hacen falta (casi nunca): de la más antigua a la más reciente
+			viejas.sort_custom(func(a: Array, b: Array) -> bool: return int(rec[a[C_ID]]) < int(rec[b[C_ID]]))
+			ordenadas = true
+		var c: Array = candidatas.pop_at(_azar.randi_range(0, candidatas.size() - 1)) if not candidatas.is_empty() else viejas.pop_front()
+		var tipos: Array = c[C_AUT]
+		var del_tipo: Array = []
+		for a: Dictionary in autores:
+			if tipos.has(String(a["tipo"])):
+				del_tipo.append(a)
 		if del_tipo.is_empty():
 			continue
 		var a: Dictionary = del_tipo[_azar.randi_range(0, del_tipo.size() - 1)]
 		autores.erase(a)
+		res.append([c[C_PLANT], a])
+	return res
+
+
+func muro() -> Array[Dictionary]:
+	## Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida, pid}]. Las mismas para la misma semilla,
+	## semana y situación; sin repetir plantilla ni autor dentro de la semana.
+	var res: Array[Dictionary] = []
+	var f := _foto()
+	if not activa() or f.is_empty():
+		return res
+	var hechas: Array = (_ref.get_ref() as MotorTurno).estado.redes.get("hechas", [])
+	for x: Array in _elegir(f):
+		var p: Dictionary = x[0]
+		var a: Dictionary = x[1]
 		res.append({"idx": res.size(), "autor": String(a["nombre"]), "usuario": String(a["usuario"]), "tipo": String(a["tipo"]), "tono": String(p["tono"]),
 				"texto": _texto(String(p["texto"]), f), "respondida": hechas.has(res.size()), "pid": String(p["id"])})
 	return res
