@@ -30,6 +30,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 			CapasMapa.pulsar(d._mapa, String(d.get_meta("region_evento")))
 			d.remove_meta("region_evento")
 		d._siguiente_evento()
+	PrimeraVez.si(d._capa, "mec_decision", (ev.get("opciones", []) as Array).size() > 1)  # R2-interfaz: la primera decisión se explica al verla
 	var ir := Callable()
 	if reg != "":
 		ir = func() -> void: ir_a_region(d, reg)

@@ -73,7 +73,7 @@ func _ready() -> void:
 		h.name = "Causa"
 		var dl := float(f["delta"])
 		var num := Tema.etiqueta("%s%s" % ["+" if dl >= 0.0 else "−", Tema.dec(absf(dl))], 15, Tema.bien() if dl >= 0.0 else Tema.mal(), true)
-		num.custom_minimum_size.x = 56.0
+		Ajustes.fijar_ancho(num, 56.0)
 		h.add_child(num)
 		var tx := Tema.etiqueta(Idioma.t(String(f["texto"])), 12, Tema.TEXTO)
 		tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

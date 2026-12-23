@@ -157,7 +157,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	if h:  # los dos botones en una fila al pie del cuadro
 		var pie := HBoxContainer.new()
 		pie.add_theme_constant_override("separation", 12)
-		cancelar.custom_minimum_size = Vector2(170.0, 48.0)
+		cancelar.custom_minimum_size.y = 48.0
+		Ajustes.fijar_ancho(cancelar, 170.0)
 		confirmar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pie.add_child(cancelar)
 		pie.add_child(confirmar)

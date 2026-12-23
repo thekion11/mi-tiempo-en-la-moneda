@@ -17,7 +17,11 @@ static func movs(n: int) -> String:
 
 
 ## Aviso al jugar una promesa: `region` es el nombre de la región elegida ("" = reparte en todo el país).
-static func promesa(region: String, delta: float) -> String:
+## R2-interfaz: con `con_cifra` falso (la jugada ya muestra el cambio real en las barras y el número flotante) va sin cifra: un solo
+## número por jugada.
+static func promesa(region: String, delta: float, con_cifra: bool = true) -> String:
+	if not con_cifra:
+		return Idioma.t("Promesa nacional. Toca el mapa para dirigir la próxima") if region == "" else Idioma.t("Promesa en %s.") % Idioma.t(region)
 	if region == "":
 		return Idioma.t("Promesa nacional: +%s de aprobación. Toca el mapa para dirigir la próxima") % Tema.dec(delta)
 	return Idioma.t("Promesa en %s: +%s de aprobación") % [Idioma.t(region), Tema.dec(delta)]

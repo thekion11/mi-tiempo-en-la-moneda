@@ -39,7 +39,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		fila.add_child(info)
 		if abierta:
 			var b := Tema.boton(Idioma.t("Dejar") if en else Idioma.t("Firmar"), FilasUI.HONDO if en else Tema.ORO, Tema.TEXTO if en else Tema.TINTA, 12, 44)
-			b.custom_minimum_size.x = 76
+			Ajustes.fijar_ancho(b, 76.0)
 			b.disabled = not bool(ok.get("ok", false))
 			b.pressed.connect(func() -> void:
 				var r := pv.pactar(id, not en)

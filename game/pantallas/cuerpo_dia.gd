@@ -9,6 +9,9 @@ const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
 const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
 const ESCALA_MANO_BAJA := 0.82  # escala de las cartas en pantalla baja
+const ESCALA_MANO_GRANDE := 1.25  # R2-interfaz: cartas en la columna derecha del escritorio horizontal
+const ALTO_MANO_HOLGADA := 760.0  # alto lógico mínimo para las cartas grandes (en 1280×720 el botón principal quedaría bajo la barra)
+const ALTO_MANO_GRANDE := 262.0  # alto de la mano con cartas al 125 % (214 × 1,25 ≈ 262 sin pisar la fila «Tu mano»)
 
 
 static func construir(d: PantallaDia) -> Control:
@@ -103,9 +106,10 @@ static func construir(d: PantallaDia) -> Control:
 	mm.visible = not corto  # teléfono bajo: sin la fila «Tu mano» (los movimientos siguen en la pastilla) y el mapa supera el tercio (§5)
 	col.add_child(mm)
 	d._mano = ManoUI.new()
-	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else 214)
-	d._mano.escala = ESCALA_MANO_BAJA if corto else 1.0  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
-	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else 46.0  # en pantalla baja, la base de las cartas queda al pie de la mano
+	var grande := horizontal and d.get_viewport_rect().size.y >= ALTO_MANO_HOLGADA  # R2-interfaz: con alto de sobra (escritorio), cartas un 25 % más grandes
+	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else (ALTO_MANO_GRANDE if grande else 214))
+	d._mano.escala = ESCALA_MANO_BAJA if corto else (ESCALA_MANO_GRANDE if grande else 1.0)  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
+	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else (ALTO_MANO_GRANDE - ManoUI.ALTO - 6.0 if grande else 46.0)  # en pantalla baja, la base de las cartas queda al pie de la mano
 	d._mano.clip_contents = false
 	d._mano.tocada.connect(d._on_carta)
 	d._mano.arrastrada.connect(d._gesto_mano)  # deslizar hacia el mapa juega; soltar sobre el ícono izquierdo delega (PR-02)
@@ -186,7 +190,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	## «Transporte público» abre el mapa del Metro y «Mundo» abre Nación › Mundo, también en campaña.
 	var caja := VBoxContainer.new()
 	caja.name = "AccesosMapa"
-	caja.add_theme_constant_override("separation", 12)  # «separa un poco los botones» (dueño, dic-2026): antes 8
+	caja.add_theme_constant_override("separation", 6)  # R2-interfaz: con rótulo bajo cada botón (antes 12 sin rótulo; «separa un poco los botones»)
 	caja.position = Vector2(8, 8)
 	var b_tr := Barras.boton_redondo("train")
 	b_tr.name = "BotonTransporte"
@@ -219,21 +223,41 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
 	b_re.tooltip_text = "Redes sociales: el muro de la semana"
 	b_re.pressed.connect(func() -> void: Despacho.ir_nacion(d, 2))
-	for b: Button in [b_tr, b_co, b_mu, b_bu]:
-		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
-		caja.add_child(b)
+	for par: Array in [[b_tr, "Metro"], [b_co, "Vecinos"], [b_mu, "Mundo"], [b_bu, "Buscar"]]:
+		(par[0] as Button).custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
+		caja.add_child(_rotulado(par[0], String(par[1])))
 	var equipo := VBoxContainer.new()  # §FB: el equipo y las redes, a la derecha del mapa junto al riel (sobre Argentina, sin tapar Chile)
 	equipo.name = "AccesosEquipo"
-	equipo.add_theme_constant_override("separation", 12)
+	equipo.add_theme_constant_override("separation", 6)
 	equipo.anchor_left = 1.0
 	equipo.anchor_right = 1.0
 	equipo.offset_left = -242.0  # el riel empieza a 186 px del borde derecho
 	equipo.offset_right = -194.0
 	equipo.offset_top = 8.0
-	for b: Button in [b_de, b_re]:
-		b.custom_minimum_size = Vector2(48, 48)
-		equipo.add_child(b)
+	for par: Array in [[b_de, "Equipo"], [b_re, "Redes"]]:
+		(par[0] as Button).custom_minimum_size = Vector2(48, 48)
+		equipo.add_child(_rotulado(par[0], String(par[1])))
 	d._mapa.add_child(equipo)
 	return caja
 
+
+static func _rotulado(b: Button, rotulo: String) -> Control:
+	## R2-interfaz (evaluación: «los 4 íconos redondos sobre el mapa no tienen rótulo»): el botón con su nombre corto debajo, con
+	## contorno oscuro para leerse sobre el mapa. Si el botón se oculta (entrada gradual, §DV), el rótulo se va con él.
+	var v := VBoxContainer.new()
+	v.name = "Rotulo_" + String(b.name)
+	v.add_theme_constant_override("separation", 0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(b)
+	var l := Tema.etiqueta_corta(rotulo, 10, Tema.CREMA, false, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size.x = 48.0
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Tema.OCEANO)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	b.accessibility_name = Idioma.t(b.tooltip_text) if b.tooltip_text != "" else Idioma.t(rotulo)
+	v.visible = b.visible
+	b.visibility_changed.connect(func() -> void: v.visible = b.visible)
+	return v
 

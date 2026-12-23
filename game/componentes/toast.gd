@@ -6,6 +6,10 @@ extends Label
 ## completo queda siempre en el registro de la semana (HistorialAvisos, menú de pausa).
 
 const ALTO_TOQUE := 44.0  # zona táctil mínima (CLAUDE.md §5)
+const MAX_LINEAS := 2  # R2-interfaz: un aviso ocupa a lo más dos líneas (fuera del modo cinta, que es de una)
+const DEMORA_TONO := 0.35  # segundos entre el sonido de la jugada y la señal del aviso
+const BUENOS := ["Salió bien:", "Funcionó:"]  # comienzos de un aviso con buena noticia
+const MALOS := ["Salió mal:", "Salió mal: %s", "Falló", "Fracasó"]  # y con mala noticia («%s» se quita al comparar en inglés)
 const SOLAPE := 10.0  # la cinta baja un poco sobre la ranura de la mano (sus cartas empiezan más abajo)
 
 var _tween: Tween
@@ -35,7 +39,14 @@ func mostrar(txt: String, destino: Callable = Callable()) -> void:
 	_destino = destino
 	mouse_filter = Control.MOUSE_FILTER_STOP if destino.is_valid() else Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(350, 44 if destino.is_valid() else 0)  # tocable: zona de 44 px (CLAUDE.md §5)
-	var mal := txt.begins_with("Salió mal") or txt.begins_with("Falló") or txt.begins_with("Fracasó")  # malas noticias: rojo y crema (contraste 4,9:1), no oro
+	var t := tono(txt)
+	var mal := t < 0  # malas noticias: rojo y crema (contraste 4,9:1), no oro
+	set("accessibility_live", 2 if mal else 1)  # R2-interfaz: el lector de pantalla anuncia el aviso (asertivo si es malo, cortés si no)
+	accessibility_name = txt
+	max_lines_visible = MAX_LINEAS  # R2-interfaz: dos líneas como máximo; el texto entero queda en el registro de la semana
+	text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if t != 0 and is_inside_tree():  # R2-interfaz: señal sonora distinta para un aviso bueno y uno malo, un instante después del sonido de la jugada
+		get_tree().create_timer(DEMORA_TONO).timeout.connect(func() -> void: Feedback.sonar("exito" if t > 0 else "error"))
 	add_theme_color_override("font_color", Tema.CREMA if mal else Tema.TINTA)
 	add_theme_stylebox_override("normal", Tema.caja(Tema.ROJO if mal else Tema.ORO, 12))
 	size = Vector2(350, 30)  # se reajusta al alto del texto
@@ -91,6 +102,7 @@ func _poner_cinta() -> void:
 	var tam := get_theme_font_size("font_size")
 	cortado = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > caja.size.x - margen.x
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if desplegado else TextServer.AUTOWRAP_OFF
+	max_lines_visible = -1 if desplegado else MAX_LINEAS
 	text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if desplegado else TextServer.OVERRUN_TRIM_ELLIPSIS
 	var tocable := _destino.is_valid() or cortado
 	mouse_filter = Control.MOUSE_FILTER_STOP if tocable else Control.MOUSE_FILTER_IGNORE
@@ -103,6 +115,16 @@ func _poner_cinta() -> void:
 	alto = maxf(alto, get_combined_minimum_size().y)  # el alto real del texto con ajuste de línea
 	size = Vector2(caja.size.x, alto)
 	position = Vector2(caja.position.x, caja.position.y - alto)  # la base de la cinta queda fija: al desplegarse crece hacia arriba
+
+
+static func tono(txt: String) -> int:
+	## R2-interfaz: −1 mala noticia, +1 buena, 0 neutra. Mira el comienzo en español y en el idioma en uso (antes solo en español:
+	## en inglés «Salió mal» no se pintaba de rojo).
+	for lista: Array in [MALOS, BUENOS]:
+		for p: String in lista:
+			if txt.begins_with(p.replace(" %s", "")) or txt.begins_with(Idioma.t(p).replace(" %s", "")):
+				return -1 if lista == MALOS else 1
+	return 0
 
 
 static func duracion() -> float:

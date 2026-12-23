@@ -5,6 +5,7 @@ signal nueva
 signal continuar
 signal repetir
 signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal gobernar  # R2-interfaz: «Saltar al gobierno», partida que empieza en la semana 1 de gobierno (InicioRapido)
 signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
 var hay_guardado: bool = false
@@ -99,27 +100,33 @@ func _ready() -> void:
 	var fila_ds := HBoxContainer.new()  # el desafío y la partida de muestra comparten fila: el menú cabe en teléfonos bajos con letra grande
 	fila_ds.add_theme_constant_override("separation", 8)
 	fila_ds.add_child(ds)
-	var ex := Tema.boton_secundario(tr("Extras"), Tema.CREMA)  # R1: muestra del año 3, cartera e informe de prueba van en un submenú
-	ex.name = "Extras"
-	ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ex.pressed.connect(func() -> void: add_child(MenuExtras.crear(MenuExtras.opciones(self, datos, PartidaMuestra.disponible(), OS.is_debug_build() and not ModoCaptura.activo))))
-	fila_ds.add_child(ex)
+	var gob := Tema.boton_secundario(tr("Saltar al gobierno"), Tema.ORO)  # R2-interfaz: sin campaña, en La Moneda desde el 11 de marzo de 2026 (InicioRapido)
+	gob.name = "SaltarGobierno"
+	gob.tooltip_text = tr("Empieza el 11 de marzo de 2026 en La Moneda, con un partido de centro y el gabinete por confirmar.")
+	gob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gob.pressed.connect(func() -> void: gobernar.emit())
+	fila_ds.add_child(gob)
 	col.add_child(fila_ds)
 	var grilla := GridContainer.new()
-	grilla.columns = 2
+	grilla.columns = 3  # R2-interfaz: «Extras» pasó a esta fila para dejar sitio a «Saltar al gobierno»
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
 		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
 		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
+		[tr("Extras"), Tema.CREMA, func() -> void: add_child(MenuExtras.crear(MenuExtras.opciones(self, datos, PartidaMuestra.disponible(), OS.is_debug_build() and not ModoCaptura.activo)))],  # R1: muestra del año 3, cartera e informe de prueba
 	]
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
+		if String(a[0]) == tr("Extras"):
+			b.name = "Extras"  # las pruebas y el recorrido lo buscan por nombre
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
 	col.add_child(Tema.etiqueta(AVISO_FICCION, 10, Tema.TEXTO_SUAVE))  # siempre visible y pequeño (ronda 9, punto 8)
+	if Ajustes.ofrecer_musica():
+		add_child(OfertaMusica.crear())  # R2-interfaz: en Android, la primera vez, ofrece encender la música
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
 

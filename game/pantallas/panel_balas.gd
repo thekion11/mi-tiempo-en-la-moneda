@@ -20,6 +20,7 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	var b := motor.balas.baul()
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	PrimeraVez.panel(raiz, "mec_baul")  # R2-interfaz: la primera vez que se abre el baúl, qué son las balas de plata
 	var h := Disposicion.activa()  # escritorio ancho: cuadro centrado con las balas en dos columnas
 	var velo := ColorRect.new()
 	velo.color = Color(0, 0, 0, 0.74 if h else 0.62)

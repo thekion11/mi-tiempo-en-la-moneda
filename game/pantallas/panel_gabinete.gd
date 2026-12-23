@@ -63,7 +63,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 		fila.add_child(b)
 	var deshacer := Tema.boton("Deshacer", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, 44)
 	deshacer.clip_text = true
-	deshacer.custom_minimum_size.x = 84.0
+	Ajustes.fijar_ancho(deshacer, 84.0)
 	deshacer.pressed.connect(func() -> void:
 		if not previo.is_empty() or not motivos.text.is_empty():
 			elegidos.assign(previo)

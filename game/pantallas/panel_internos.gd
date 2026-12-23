@@ -66,8 +66,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		h.add_child(etiq)
 		var bajar := _boton("−", Tema.PANEL.lightened(0.1), func() -> void: ejecutar.call(motor.ajustar_sector(cs, -1), Idioma.t("Índice de %s: bajó.") % BloqueoCarta.nombre_cat(cs)))
 		var subir := _boton("+", Tema.PANEL.lightened(0.1), func() -> void: ejecutar.call(motor.ajustar_sector(cs, 1), Idioma.t("Índice de %s: subió.") % BloqueoCarta.nombre_cat(cs)))
-		bajar.custom_minimum_size = Vector2(56, 44)
-		subir.custom_minimum_size = Vector2(56, 44)
+		bajar.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(bajar, 56.0)
+		subir.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(subir, 56.0)
 		h.add_child(bajar)
 		h.add_child(subir)
 		col.add_child(FilasUI.tarjeta(h))
