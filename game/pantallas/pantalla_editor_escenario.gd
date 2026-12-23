@@ -1,28 +1,34 @@
 class_name PantallaEditorEscenario
 extends Control
-## §FD, Fase 2: editor mínimo de un escenario (maqueta recursos/maquetas/editor_escenarios.html, pantallas 2 a 6).
-## Cinco pestañas: General (título, autor, descripción), Partidos (EditorPartidos: agregar, quitar y cambiar cada partido),
-## Congreso (EditorCongreso: escaños fijos o elegidos por la fuerza en cada región, con el hemiciclo), Gabinete (alias y partido
-## de cada ministro) y Revisar (Escenario.errores, guardar y jugar). Se edita una copia del escenario: los cambios de un partido
-## del juego van a partidos.cambiar y solo quedan los que difieren del original; los de un partido agregado por el escenario van
-## a su entrada de partidos.agregar.
+## §FD, Fase 2: editor de un escenario (maqueta recursos/maquetas/editor_escenarios.html, pantallas 2 a 6; R2-editor, 23-dic-2026).
+## Ocho pestañas en una fila deslizable: General (vista previa de la ficha, título, autor, descripción con contador y cómo empieza),
+## Época (EditorEpoca: calendario, Congreso, economía, personajes e historia), Partidos (EditorPartidos), Congreso (EditorCongreso),
+## Gabinete (EditorGabinete: ministro sugerido por ministerio con buscador, alias y partido), Eventos (EditorEventos), Cartas
+## (EditorCartas) y Revisar (Escenario.errores, guardar y jugar). Abajo, siempre a la vista, «Volver» y «Revisar (N)» con los errores
+## que quedan. Se edita una copia del escenario: los cambios de un partido del juego van a partidos.cambiar y solo quedan los que
+## difieren del original; los de un partido agregado por el escenario van a su entrada de partidos.agregar.
 
 signal salir
 signal jugar(escenario: Dictionary)
 
-const PESTANAS := [["general", "General"], ["partidos", "Partidos"], ["congreso", "Congreso"], ["gabinete", "Gabinete"], ["revisar", "Revisar"]]
+const PESTANAS := [["general", "General"], ["epoca", "Época"], ["partidos", "Partidos"], ["congreso", "Congreso"], ["gabinete", "Gabinete"],
+	["eventos", "Eventos"], ["cartas", "Cartas"], ["revisar", "Revisar"]]
 
 var datos: Dictionary = {}
 var escenario: Dictionary = {}
 var origen := "nuevo"  # «nuevo» (aún no guardado) o «mios»
 var pestana := "general"
 var partido_abierto := ""  # id del partido cuyo formulario está abierto en la pestaña Partidos
-var ministerio := ""  # ministerio elegido en la pestaña Gabinete
+var ministerio := ""  # ministerio abierto en la pestaña Gabinete (EditorGabinete)
+var item_abierto := -1  # evento o carta abiertos en las pestañas Eventos y Cartas (-1 = la lista)
 var cambios_quitados: Dictionary = {}  # id -> cambios (color, nombre…) de un partido del juego quitado: «Devolver» los repone
 var sucio := false
 var _aviso_salir := false
 var cuerpo: VBoxContainer  # contenido de la pestaña abierta (lo llenan también EditorPartidos y EditorCongreso)
-var _fichas: GridContainer
+var _fichas: HBoxContainer  # las pestañas, en una sola fila que se desliza
+var _barra: ScrollContainer
+var _revisar: Button  # «Revisar (N)», fijo abajo
+var _contando := false
 var _aviso: Label
 var _sc: ScrollContainer
 var _vista := ""  # pestaña y partido abiertos: al cambiar de vista el contenido vuelve arriba (al rearmar la misma, no)
@@ -44,18 +50,19 @@ func _ready() -> void:
 	col.add_theme_constant_override("separation", 10)
 	mc.add_child(col)
 	col.add_child(Tema.etiqueta("Editar escenario", 20, Tema.TEXTO, true))
-	_fichas = GridContainer.new()  # cinco pestañas en dos filas: en un teléfono de 360 de ancho no caben en una
-	_fichas.columns = 3
-	_fichas.add_theme_constant_override("h_separation", 4)
-	_fichas.add_theme_constant_override("v_separation", 4)
+	_barra = ScrollContainer.new()  # una sola fila: en un teléfono de 360 de ancho se desliza con el dedo
+	_barra.name = "BarraPestanas"
+	_barra.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_barra.custom_minimum_size = Vector2(0, 48)
+	_fichas = HBoxContainer.new()
+	_fichas.add_theme_constant_override("separation", 4)
 	for p in PESTANAS:
 		var b := Tema.boton_secundario(String(p[1]), Tema.CREMA, 44)
 		b.name = "Pestana_" + String(p[0])
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
 		b.pressed.connect(ir.bind(String(p[0])))
 		_fichas.add_child(b)
-	col.add_child(_fichas)
+	_barra.add_child(_fichas)
+	col.add_child(_barra)
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, false, 600)
 	_aviso.visible = false
 	col.add_child(_aviso)
@@ -67,37 +74,69 @@ func _ready() -> void:
 	cuerpo.add_theme_constant_override("separation", 8)
 	_sc.add_child(cuerpo)
 	col.add_child(_sc)
+	var pie := HBoxContainer.new()
+	pie.add_theme_constant_override("separation", 8)
 	var vb := Tema.boton("Volver", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	vb.name = "Volver"
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.pressed.connect(volver)
-	col.add_child(vb)
+	pie.add_child(vb)
+	_revisar = Tema.boton("", Tema.PANEL, Tema.CREMA, 14, 48)
+	_revisar.name = "RevisarFijo"
+	_revisar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_revisar.pressed.connect(ir.bind("revisar"))
+	pie.add_child(_revisar)
+	col.add_child(pie)
 	ir(pestana)
+	contar()
 
 
 func ir(p: String) -> void:
+	if p != pestana:
+		item_abierto = -1
 	pestana = p
 	for b in _fichas.get_children():
 		var activa := String(b.name) == "Pestana_" + p
 		Tema.colorear(b as Button, Tema.ORO if activa else Color(Tema.PANEL, 0.78), Tema.TINTA if activa else Tema.CREMA, 14, Color("#2A6290"), 1)
+		if activa and _barra.is_inside_tree():
+			_barra.ensure_control_visible.call_deferred(b)
 	for h in cuerpo.get_children():
 		cuerpo.remove_child(h)
 		h.queue_free()
-	var vista := p + "/" + partido_abierto
+	var vista := "%s/%s/%d" % [p, partido_abierto, item_abierto]
 	if vista != _vista:
 		_vista = vista
 		_sc.scroll_vertical = 0
-	if p == "general":
-		_general()
-	elif p == "partidos" and partido_abierto == "":
-		EditorPartidos.lista(self)
-	elif p == "partidos":
-		EditorPartidos.formulario(self, partido_abierto)
-	elif p == "congreso":
-		EditorCongreso.construir(self)
-	elif p == "gabinete":
-		_gabinete()
-	else:
-		_revisar()
+	match p:
+		"general":
+			_general()
+		"epoca":
+			EditorEpoca.construir(self)
+		"partidos":
+			if partido_abierto == "":
+				EditorPartidos.lista(self)
+			else:
+				EditorPartidos.formulario(self, partido_abierto)
+		"congreso":
+			EditorCongreso.construir(self)
+		"gabinete":
+			EditorGabinete.construir(self)
+		"eventos":
+			EditorEventos.construir(self)
+		"cartas":
+			EditorCartas.construir(self)
+		_:
+			_revisar_pestana()
+
+
+func contar() -> void:
+	## «Revisar (N)»: los errores que quedan, siempre a la vista (en rojo si hay alguno).
+	_contando = false
+	if not is_instance_valid(_revisar):
+		return
+	var n := errores().size()
+	_revisar.text = tr("Revisar (%d)") % n
+	Tema.colorear(_revisar, Tema.PANEL if n == 0 else Tema.mal().darkened(0.35), Tema.CREMA, 18)
 
 
 func volver() -> void:
@@ -105,6 +144,10 @@ func volver() -> void:
 	if pestana == "partidos" and partido_abierto != "":
 		partido_abierto = ""
 		ir("partidos")
+		return
+	if pestana in ["eventos", "cartas"] and item_abierto >= 0:
+		item_abierto = -1
+		ir(pestana)
 		return
 	if sucio and not _aviso_salir:
 		_aviso_salir = true
@@ -121,18 +164,26 @@ func avisar(t: String) -> void:
 func cambio() -> void:
 	sucio = true
 	_aviso_salir = false
+	if not _contando and is_inside_tree():  # el conteo de errores se rehace una vez por ráfaga de cambios (al escribir, una vez por pausa)
+		_contando = true
+		get_tree().create_timer(0.3).timeout.connect(contar)
 
 
 # --- General ---
 
 func _general() -> void:
-	_campo_texto("Título", "titulo", 60, true)
-	_campo_texto("Autor (opcional)", "autor", 40, false)
-	cuerpo.add_child(Tema.etiqueta("Descripción (opcional)", 12, Tema.TEXTO_SUAVE))
-	var d := Tema.campo(tr("De qué trata el escenario"), 280, String(escenario.get("descripcion", "")))
-	d.name = "Campo_descripcion"
-	d.text_changed.connect(func(t: String) -> void: _poner_raiz("descripcion", t, false))
-	cuerpo.add_child(d)
+	var vp := PanelContainer.new()  # vista previa de la ficha: lo que verá quien reciba el escenario
+	vp.name = "VistaPrevia"
+	vp.add_theme_stylebox_override("panel", Tema.caja(Color("#123A58"), 12, Tema.ORO, 1))
+	var vt := Tema.etiqueta(FichaEscenario.vista_previa(escenario, datos), 12, Tema.CREMA)
+	vt.name = "TextoVistaPrevia"
+	vp.add_child(vt)
+	cuerpo.add_child(vp)
+	var lim := Escenario.reglas(datos)
+	_campo_texto("Título", "titulo", int(lim.get("max_titulo", 60)), true)
+	_campo_texto("Autor (opcional)", "autor", int(lim.get("max_autor", 40)), false)
+	EditorCampos.parrafo(cuerpo, "Campo_descripcion", "Descripción (opcional)", String(escenario.get("descripcion", "")), int(lim.get("max_descripcion", 280)),
+		func(t: String) -> void: _poner_raiz("descripcion", t, false), "De qué trata el escenario")
 	cuerpo.add_child(Tema.etiqueta("Los nombres que escribas aparecen tal cual en tu partida. Si compartes el escenario, quien lo importe verá un aviso de que es de la comunidad.", 11, Tema.TEXTO_SUAVE))
 	EditorInicio.construir(self, escenario, cambio)  # §FD, Fase 4: empezar en campaña o directo en el gobierno
 
@@ -230,70 +281,7 @@ func _original(id: String, campo: String) -> Variant:
 	return null
 
 
-# --- Gabinete ---
-
-func _gabinete() -> void:
-	var mins: Array = datos.get("ministros", []) as Array
-	var cambios: Dictionary = escenario.get("ministros", {})
-	var carteras: Array[String] = []
-	for m in mins:
-		if not carteras.has(String(m["ministerio"])):
-			carteras.append(String(m["ministerio"]))
-	if ministerio == "" and not carteras.is_empty():
-		ministerio = carteras[0]
-	cuerpo.add_child(Tema.etiqueta("Ministerio", 12, Tema.TEXTO_SUAVE))
-	var op := OptionButton.new()
-	op.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
-	op.name = "Ministerio"
-	op.custom_minimum_size = Vector2(0, 48)
-	op.clip_text = true  # un nombre largo no ensancha la pestaña (ni corre las pestañas de arriba)
-	for k in carteras:
-		var nombre := k
-		for m in mins:
-			if String(m["ministerio"]) == k:
-				nombre = Idioma.t(String(m["cartera"]))
-				break
-		op.add_item(nombre)
-		op.set_item_metadata(op.item_count - 1, k)
-		if k == ministerio:
-			op.select(op.item_count - 1)
-	op.item_selected.connect(func(i: int) -> void:
-		ministerio = String(op.get_item_metadata(i))
-		ir("gabinete"))
-	cuerpo.add_child(op)
-	var partidos := catalogo()
-	for m in mins:
-		if String(m["ministerio"]) != ministerio:
-			continue
-		var mid := String(m["id"])
-		var caja := PanelContainer.new()
-		caja.name = "Ministro_" + mid
-		caja.add_theme_stylebox_override("panel", Tema.caja(Color("#123A58"), 12, Color("#2E6490"), 1))
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 6)
-		caja.add_child(v)
-		v.add_child(Tema.etiqueta(Idioma.t(String(m.get("rasgo", ""))), 11, Tema.TEXTO_SUAVE))
-		var c: Dictionary = cambios.get(mid, {})
-		var al := Tema.campo(tr("Alias"), 60, String(c.get("alias", m.get("alias", ""))))
-		al.name = "Alias"
-		al.text_changed.connect(func(t: String) -> void: poner_ministro(mid, "alias", t))
-		v.add_child(al)
-		var pp := OptionButton.new()
-		pp.fit_to_longest_item = false  # el nombre más largo no ensancha la pantalla
-		pp.name = "PartidoMinistro"
-		pp.custom_minimum_size = Vector2(0, 48)
-		pp.clip_text = true
-		pp.add_item(tr("Independiente"))
-		pp.set_item_metadata(0, Escenario.SIN_MILITANCIA)
-		for p in partidos:
-			pp.add_item("%s · %s" % [String(p["sigla"]), Idioma.t(String(p["nombre"]))])
-			pp.set_item_metadata(pp.item_count - 1, String(p["id"]))
-			if String(p["id"]) == String(c.get("partido", m.get("partido", ""))):
-				pp.select(pp.item_count - 1)
-		pp.item_selected.connect(func(i: int) -> void: poner_ministro(mid, "partido", String(pp.get_item_metadata(i))))
-		v.add_child(pp)
-		cuerpo.add_child(caja)
-
+# --- Gabinete (EditorGabinete) ---
 
 func poner_ministro(mid: String, campo: String, valor: String) -> void:
 	var mins: Dictionary = escenario.get("ministros", {})
@@ -323,7 +311,7 @@ func errores() -> Array[String]:
 	return Escenario.errores(escenario, datos)
 
 
-func _revisar() -> void:
+func _revisar_pestana() -> void:
 	var errs := errores()
 	if errs.is_empty():
 		cuerpo.add_child(Tema.etiqueta("Todo en orden: el escenario se puede jugar y compartir.", 14, Tema.SUBE, false, 600))

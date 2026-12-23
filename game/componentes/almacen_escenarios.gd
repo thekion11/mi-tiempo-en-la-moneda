@@ -7,6 +7,9 @@ extends RefCounted
 const DEL_JUEGO := "res://data/escenarios/"
 const CARPETAS := {"mios": "user://escenarios/mios/", "importados": "user://escenarios/importados/"}
 const RAIZ_USUARIO := "user://escenarios/"
+const BASE64 := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="  # i18n: no
+const PREFIJO_CODIGO := "MAM1:"  # código corto (R2-editor): JSON compacto, comprimido con DEFLATE (formato zlib) y en base64
+const FIN_CODIGO := "."  # cierra el código: lo que sigue (una firma, «Saludos») no se confunde con base64
 
 static var ruta_base := ""  # pruebas: otra carpeta en vez de user://escenarios/ (vacío = la normal)
 
@@ -110,11 +113,46 @@ static func texto(esc: Dictionary) -> String:
 
 
 static func desde_texto(txt: String) -> Variant:
-	## El escenario que trae un texto pegado (un objeto JSON) o null si no es JSON.
+	## El escenario que trae un texto pegado (un objeto JSON o un código corto «MAM1:…») o null si no es ninguno de los dos.
 	var limpio := txt.replace("\ufeff", "").strip_edges()  # un texto pegado desde otro programa puede traer la marca BOM
+	var en_codigo := limpio.find(PREFIJO_CODIGO)
+	if en_codigo >= 0 and not limpio.begins_with("{"):  # un comentario puede traer texto antes del código
+		return desde_codigo(limpio.substr(en_codigo))
 	if limpio == "" or not limpio.begins_with("{"):
 		return null
 	return _json(limpio)
+
+
+static func codigo(esc: Dictionary) -> String:
+	## Código corto para pegar en un comentario de itch.io o en un mensaje: «MAM1:» + base64 del JSON compacto comprimido.
+	var crudo := JSON.stringify(esc, "", false).to_utf8_buffer()
+	return PREFIJO_CODIGO + Marshalls.raw_to_base64(crudo.compress(FileAccess.COMPRESSION_DEFLATE)) + FIN_CODIGO
+
+
+static func desde_codigo(txt: String) -> Variant:
+	## El escenario de un código corto, o null si no lo es o está roto. Ignora espacios y saltos de línea (un comentario los agrega al
+	## partir líneas largas) y lo que siga al punto final (o, en un código sin punto, al primer signo que no es base64). No descomprime más
+	## que el doble del tamaño máximo de un escenario.
+	var t := txt.strip_edges()
+	if not t.begins_with(PREFIJO_CODIGO):
+		return null
+	var b64 := ""
+	for ch in t.substr(PREFIJO_CODIGO.length()):
+		if ch in " \n\r\t":
+			continue
+		if ch == FIN_CODIGO or not BASE64.contains(ch):
+			break  # fin del código: lo que sigue es otro texto
+		b64 += ch
+	if b64 == "" or b64.length() % 4 != 0:
+		return null
+	var z := Marshalls.base64_to_raw(b64)
+	if z.is_empty():
+		return null
+	var crudo := z.decompress_dynamic(int(Escenario.reglas().get("max_bytes", 0)) * 2, FileAccess.COMPRESSION_DEFLATE)
+	if crudo.is_empty():
+		return null
+	var v: Variant = _json(crudo.get_string_from_utf8())
+	return v if v is Dictionary else null
 
 
 static func _json(t: String) -> Variant:
@@ -140,7 +178,7 @@ static func importar(txt: String, datos: Dictionary) -> Dictionary:
 	## Devuelve {ok, errores, escenario}.
 	var e: Variant = desde_texto(txt)
 	if not (e is Dictionary):
-		return {"ok": false, "errores": [tr_es("El texto no es un escenario: pega el texto completo, desde la primera llave.")], "escenario": {}}
+		return {"ok": false, "errores": [tr_es("El texto no es un escenario: pega el texto completo, desde la primera llave, o el código corto que empieza con MAM1:.")], "escenario": {}}
 	var errs := Escenario.errores(e, datos)
 	if not errs.is_empty():
 		return {"ok": false, "errores": errs, "escenario": e}

@@ -10,7 +10,7 @@ extends RefCounted
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
 const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad"]  # inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
-const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
+const NO_ESCENARIOS := ["reglas.json", "logros.json", "medidas.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato, logros de escenario y dificultad medida con bots)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
 const CAMPOS_NUEVO := ["id", "basado_en"]
@@ -362,6 +362,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		c.erase("basado_en")
 		_poner(q, c)
 		final.append(q)
+	EscenarioBloques.marcar(final, e)  # bloques que votan unidos (sim/escenario_bloques.gd)
 	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)
 		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO], e)
 	return final

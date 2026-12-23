@@ -343,12 +343,24 @@ func _menu_cabe() -> void:
 	await _cuadros(2)
 
 
+static func en_barra(c: Node) -> bool:
+	## true si el control está dentro de la fila deslizable de pestañas del editor (BarraPestanas).
+	var n := c.get_parent()
+	while n != null:
+		if String(n.name) == "BarraPestanas":
+			return true
+		n = n.get_parent()
+	return false
+
+
 func _fuera(raiz: Node, donde: String) -> Array[String]:
 	## Textos visibles que se salen de la columna (390 de ancho con márgenes de 20), botones y etiquetas de una línea cuyo texto no cabe, y Volver bajo 693.
 	var out: Array[String] = []
 	for n in raiz.find_children("*", "Control", true, false):
 		var c := n as Control
 		if not ((c is Label or c is Button) and c.is_visible_in_tree() and not c.is_queued_for_deletion() and String(c.get("text")).strip_edges() != ""):
+			continue
+		if en_barra(c):  # R2-editor: las pestañas del editor van en una fila que se desliza; lo que no se ve se alcanza deslizando
 			continue
 		var r := c.get_global_rect()
 		var corto := c is Button and not (c as Button).clip_text and (c as Button).autowrap_mode == TextServer.AUTOWRAP_OFF and c.get_minimum_size().x > r.size.x + 1.0
@@ -398,7 +410,7 @@ func _ingles_cabe() -> void:
 	FlujoEscenarios.abrir_editor(main, esc, "nuevo")
 	await _cuadros(2)
 	var ed := main._pantalla as PantallaEditorEscenario
-	for p in ["general", "partidos", "congreso", "gabinete", "revisar"]:
+	for p in ["general", "epoca", "partidos", "congreso", "gabinete", "eventos", "cartas", "revisar"]:
 		ed.ir(p)
 		await _cuadros(2)
 		malos.append_array(_fuera(ed, "editor " + p))
