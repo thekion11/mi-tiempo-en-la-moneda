@@ -249,7 +249,7 @@ static func a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary:
 	var lista: Variant = e.get(CAMPO)
 	if not (lista is Array) or (lista as Array).is_empty() or not leyes.has("partida_corta"):
 		return e
-	var dur := int(leyes["hemiciclo"]["duracion_mandato_dias"])
+	var dur := EscenarioCalendario.dias_mandato(e, leyes)  # el mandato del escenario (calendario.fin_mandato) o el del juego
 	var corta := int(leyes["partida_corta"]["semanas_gobierno"]) * int(leyes["hemiciclo"]["dias_por_turno"])
 	if corta >= dur or dur <= 1:
 		return e

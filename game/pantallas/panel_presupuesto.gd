@@ -58,7 +58,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"]))), 12, Tema.TEXTO, false, 700)
+	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"])), String(m.get("corto", ""))), 12, Tema.TEXTO, false, 700)
 	nom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(nom)
 	var sub := Tema.etiqueta_corta(String(m["alias"]), 11, Tema.TEXTO_SUAVE)
@@ -135,7 +135,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 				return
 			Feedback.sonar("decision")
 			_abierto = slot
-			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
+			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"]), String(m.get("corto", ""))), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
 			al_cambio.call()
 		b.pressed.connect(func() -> void:
 			for h in confirmar.get_children():

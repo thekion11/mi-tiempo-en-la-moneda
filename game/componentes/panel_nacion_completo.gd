@@ -66,6 +66,8 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	for o in motor.estado.obras_en_curso:
 		obras_n[o["region"]] = int(obras_n.get(o["region"], 0)) + 1
 	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n)
+	for id in EscenarioCascara.regiones_fuera(motor.estado.partido.get("escenario")):
+		pn._mapa.atenuadas[String(id)] = true  # R2: región fuera del territorio de la época
 	return vn
 
 

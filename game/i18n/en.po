@@ -12814,3 +12814,9 @@ msgstr "Works completed (%d)"
 
 msgid "De dónde sale tu puntaje"
 msgstr "Where your score comes from"
+
+msgid "tu mandato"
+msgstr "your term"
+
+msgid "Como en la historia real: %s."
+msgstr "As in real history: %s."

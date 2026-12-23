@@ -115,10 +115,11 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
 	var inicio := EscenarioCalendario.iso(EpocaEventos._dias(String(g["desde"]), cfg.get("eventos", {})))  # mismo día 1 que sus hechos
 	if inicio != String(datos["leyes"]["calendario"]["fecha_inicio_mandato"]):
-		esc["calendario"] = {"inicio_mandato": inicio}  # bloque 3: fechas de la época (el gobierno de hoy no lo necesita)
-	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g))
+		esc["calendario"] = EpocaCascara.calendario(datos, cfg, g, inicio)  # fechas de la época y duración real del gobierno (R2)
+	var dl := EscenarioCalendario.datos_con(datos, esc)  # datos con el mandato de la época: los días y semanas de lo que sigue se miden en él
+	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
 	if esc.has("calendario"):  # eventos anclados a una fecha civil: a esa fecha de la época, o fuera si cae después del mandato
-		var ff := EpocaEventos.fechas_fijas(datos, cfg, inicio, fuera)
+		var ff := EpocaEventos.fechas_fijas(dl, cfg, inicio, fuera)
 		fuera = ff[1]
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
@@ -136,8 +137,8 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
 		esc[String(lc[0])] = lc[1]
-	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
-	evs.append_array(EpocaPropias.eventos(datos, cfg, g, inicio, evs, r))  # eventos genéricos escritos para la época (sim/epoca_propias.gd)
+	var evs := EpocaEventos.eventos(dl, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
+	evs.append_array(EpocaPropias.eventos(dl, cfg, g, inicio, evs, r))  # eventos genéricos escritos para la época (sim/epoca_propias.gd)
 	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)
 	if not propias.is_empty():
 		esc[EscenarioCartasPropias.CAMPO] = propias
@@ -149,9 +150,15 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var eco := EpocaEconomia.campo(datos, epoca, g, cfg, r, int(inicio.left(4)))  # economía de la época (sim/epoca_economia.gd)
 	if not eco.is_empty():
 		esc[EscenarioEconomia.CAMPO] = eco
-	var leg := EpocaLegitimidad.campo(datos, epoca, g, cfg, r)  # régimen sin elecciones: legitimidad en vez de aprobación (sim/epoca_legitimidad.gd)
+	var leg := EpocaLegitimidad.campo(dl, epoca, g, cfg, r)  # régimen sin elecciones: legitimidad en vez de aprobación (sim/epoca_legitimidad.gd)
 	if not leg.is_empty():
 		esc[EscenarioLegitimidad.CAMPO] = leg
+	var cas := EpocaCascara.campo(datos, cfg, g, int(inicio.left(4)), not con_congreso)  # cáscara de la época: gabinete, territorio, sistemas, elenco
+	if not cas.is_empty():
+		esc[EscenarioCascara.CAMPO] = cas
+	var fin := EpocaCascara.finales(dl, cfg, g, inicio, r) if esc.has("calendario") else []  # finales históricos evitables (golpe, plebiscito…)
+	if not fin.is_empty():
+		esc[EscenarioFinales.CAMPO] = fin
 	return esc
 
 

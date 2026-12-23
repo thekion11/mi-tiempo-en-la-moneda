@@ -364,6 +364,14 @@
 - `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 - `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
 
+## `EpocaCascara` (`sim/epoca_cascara.gd`)
+
+- `static ausentes(datos: Dictionary, cfg: Dictionary, anio: int) -> Array` — Cargos del juego que no existían al empezar un gobierno de `anio`, en el orden de data/ministros.json.
+- `static eventos_fuera(datos: Dictionary, cfg: Dictionary, anio: int) -> Array` — Eventos del juego de un ministro cuyo cargo no existía («evt_min_educacion» antes de 1927): salen del catálogo con quitar_eventos.
+- `static campo(datos: Dictionary, cfg: Dictionary, _g: Dictionary, anio: int, sin_congreso: bool) -> Dictionary` — El campo «cascara» del gobierno `g` que empieza en `anio` ({} si no cambia nada).
+- `static calendario(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String) -> Dictionary` — El campo «calendario» de un gobierno de época: su inicio y su fin real (al menos min_semanas; con un final histórico evitable,
+- `static finales(dl: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Los finales históricos del gobierno, con la fecha pasada a la semana del mandato que la contiene (`dl`: datos con el calendario).
+
 ## `EpocaEconomia` (`sim/epoca_economia.gd`)
 
 - `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: Dictionary, r: Dictionary, anio: int) -> Dictionary` — Campo «economia» del escenario del gobierno `g` que empieza el año `anio` ({} si no hay datos).
@@ -423,6 +431,8 @@
 - `static fecha_valida(v: Variant) -> bool` — ¿Es una fecha AAAA-MM-DD que existe? (el 30 de febrero no: al ida y vuelta cambia).
 - `static correr(fecha: String, n: int) -> String` — La fecha `n` días después (o antes, con `n` negativo).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `calendario` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static dias_mandato(e: Dictionary, leyes_juego: Dictionary) -> int` — Días del mandato con el calendario del escenario: semanas enteras hasta `fin_mandato` (hacia arriba) o los del juego.
+- `static datos_con(datos: Dictionary, e: Dictionary) -> Dictionary` — `datos` con las leyes del calendario del escenario (copia de primer nivel), para medir días y semanas contra su mandato; `datos`
 - `static leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary` — Leyes con el calendario del escenario (supone el escenario ya validado): copia de primer nivel con las secciones que cambian copiadas.
 
 ## `EscenarioCamaras` (`sim/escenario_camaras.gd`)
@@ -464,6 +474,16 @@
 - `static cartas(e: Dictionary) -> Array` — Cartas propias del escenario en el formato completo del catálogo (supone el escenario ya validado), en su orden. Se reutiliza la
 - `static pozos(e: Dictionary, leyes: Dictionary) -> Array` — Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier
 
+## `EscenarioCascara` (`sim/escenario_cascara.gd`)
+
+- `static de(esc: Variant) -> Dictionary` — El campo `cascara` del escenario ({} si no lo trae o no es un objeto).
+- `static oculto(esc: Variant, clave: String) -> bool` — ¿El escenario oculta este sistema de hoy? (lo consulta Desbloqueos.visible).
+- `static regiones_fuera(esc: Variant) -> Array` — Ids de las regiones fuera del territorio de la época ([] sin el campo).
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `cascara` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static aplicar(d: Dictionary, datos: Dictionary, e: Dictionary) -> void` — Aplica la cáscara sobre `d`, la copia de primer nivel de Escenario.aplicar (supone el escenario validado): ministros, leyes del
+- `static corto(mi: Dictionary, slot: String) -> String` — Nombre corto del cargo de un ministro: el de la época si la cáscara lo puso en la copia («Guerra y Marina»), si no "".
+
 ## `EscenarioCongreso` (`sim/escenario_congreso.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae fuerza por región (Congreso «elegido»).
@@ -490,6 +510,17 @@
 - `static para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant` — El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.
 - `static a_corta(e: Dictionary, leyes: Dictionary) -> Dictionary` — Partida corta (MotorMandato.es_corta: leyes.partida_corta.semanas_gobierno): copia del escenario con los días de sus eventos de
 - `static catalogo(datos: Dictionary, e: Dictionary) -> Array` — Catálogo de eventos de la partida con el escenario (supone el escenario ya validado): los del juego (sin los de fecha real de hoy si
+
+## `EscenarioFinales` (`sim/escenario_finales.gd`)
+
+- `static de(esc: Variant) -> Array` — La lista de finales del escenario ([] si no la trae).
+- `static por_id(esc: Variant, id: String) -> Dictionary` — El final con ese id ({} si no está).
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `finales`; `datos` con el calendario del escenario aplicado (las semanas se miden contra su mandato).
+- `static semana_de(m: MotorTurno, f: Dictionary) -> int` — Semana del mandato en que se decide el final; en la partida corta, comprimida como los hechos (EscenarioEventos.a_corta).
+- `static evaluar(m: MotorTurno) -> void` — Al cerrar la semana de un final (solo gobierno y solo el primer periodo, el de la época): termina el gobierno como en la historia si
+- `static historico(m: MotorTurno) -> Dictionary` — El final histórico con que terminó el periodo ({} si no terminó así).
+- `static evitados(m: MotorTurno) -> Array` — Los finales que el jugador evitó en esta partida (en el orden del escenario).
 
 ## `EscenarioLegitimidad` (`sim/escenario_legitimidad.gd`)
 

@@ -38,9 +38,10 @@ func es_corta() -> bool:
 func turnos_mandato() -> int:
 	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	if es_corta():
-		return int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"])
-	return int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
+	var normal := int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
+	if es_corta():  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
+		return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)
+	return normal
 
 
 func evaluar_crisis() -> void:
@@ -53,6 +54,7 @@ func evaluar_crisis() -> void:
 		_m.estado.semanas_en_crisis = 0
 	if _m.estado.semanas_en_crisis >= int(d["semanas_crisis_para_caida"]):
 		finalizar("crisis")
+	EscenarioFinales.evaluar(_m)  # finales históricos evitables de un escenario de época (golpe, guerra civil, renuncia, plebiscito)
 
 
 func calcular_puntaje() -> int:

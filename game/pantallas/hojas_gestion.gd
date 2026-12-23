@@ -157,7 +157,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		c.add_child(n)
 		return c
 	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
-	if bool(fees.get("activo", false)):
+	if bool(fees.get("activo", false)) and Desbloqueos.visible(motor, "fees"):  # R2: sin FEES antes de 2007 en las épocas
 		var nf := FilasUI.nota(Idioma.t("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
 		nf.name = "NotaFEES"
 		c.add_child(nf)
