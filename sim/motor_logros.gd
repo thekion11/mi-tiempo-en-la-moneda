@@ -82,7 +82,15 @@ const _VACIO := {}
 func sin_tope() -> bool:
 	## §R14: la habilidad oculta «Leyenda viva» (mods.logros_sin_tope) quita el tope de los logros: cada uno vuelve a rendir completo.
 	var _m: MotorTurno = _ref.get_ref()
+	var h: Variant = _m.estado.extra.get("habilidad")
+	if h == null or (h["nodos"] as Array).is_empty():
+		return false  # sin nodos comprados la suma es 0 (lo común: se pregunta 3 veces por semana; §R12-R14 rendimiento)
 	return _m.mod.habilidad != null and _m.mod.habilidad.suma_mod("logros_sin_tope") > 0.0
+
+
+var _o_ya: Variant = null  # caché del orden de llegada de _bono_decreciente: diccionario de logros con que se ordenó, su tamaño y el orden
+var _o_n := -1
+var _o_orden: Array = []
 
 
 func _bono_decreciente(ya: Dictionary, c: Dictionary, rd: Dictionary) -> float:
@@ -92,8 +100,12 @@ func _bono_decreciente(ya: Dictionary, c: Dictionary, rd: Dictionary) -> float:
 	var ahora := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 	var sc := int(rd.get("semanas_completo", 0))
 	var fk := float(rd.get("factor_por_logro", 1.0))  # §R14: el k-ésimo logro (por orden de llegada) rinde fk^k de su bono
-	var orden: Array = ya.keys()
-	orden.sort_custom(func(x: Variant, y: Variant) -> bool: return int(ya[x]) < int(ya[y]) or (int(ya[x]) == int(ya[y]) and String(x) < String(y)))
+	if not is_same(ya, _o_ya) or ya.size() != _o_n:  # el orden de llegada solo cambia con un logro nuevo (revisar() deja otro diccionario)
+		_o_orden = ya.keys()
+		_o_orden.sort_custom(func(x: Variant, y: Variant) -> bool: return int(ya[x]) < int(ya[y]) or (int(ya[x]) == int(ya[y]) and String(x) < String(y)))
+		_o_ya = ya
+		_o_n = ya.size()
+	var orden := _o_orden
 	var k := 0
 	var total := 0.0
 	for id in orden:

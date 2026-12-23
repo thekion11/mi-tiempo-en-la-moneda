@@ -119,13 +119,23 @@ func _ciclo(_m: MotorTurno) -> void:
 	if c.is_empty():
 		return
 	var sem := float(_m.eventos.semana_abs())
+	if _m.estado.semilla != _cic_sem or not is_same(c, _cic_cfg):  # periodo y fase dependen solo de la semilla: se calculan una vez (§R12-R14 rendimiento)
+		_cic = {}
+		for k in c["indicadores"]:
+			var d: Dictionary = c["indicadores"][k]
+			_cic[k] = [float(int(d["periodo_min"]) + _h("ciclo:" + String(k)) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1)), float(_h("fase:" + String(k)) % 10000) / 10000.0]
+		_cic_sem = _m.estado.semilla
+		_cic_cfg = c
 	var deltas := {}
 	for k in c["indicadores"]:
-		var d: Dictionary = c["indicadores"][k]
-		var periodo := float(int(d["periodo_min"]) + _h("ciclo:" + String(k)) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1))
-		var fase := float(_h("fase:" + String(k)) % 10000) / 10000.0
-		deltas[k] = float(d["amplitud"]) * sin(TAU * (sem / periodo + fase))
+		var pf: Array = _cic[k]
+		deltas[k] = float(c["indicadores"][k]["amplitud"]) * sin(TAU * (sem / float(pf[0]) + float(pf[1])))
 	_m.economia.ajustar(deltas)
+
+
+var _cic_sem := -1  # caché de _ciclo: semilla y sección de leyes con que se calcularon {indicador: [periodo, fase]}
+var _cic_cfg: Dictionary = {}
+var _cic := {}
 
 
 # ---------------------------------------------------------------- caja, deuda y ahorro
@@ -220,11 +230,13 @@ func _secuelas(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 func _aviso_legado(_m: MotorTurno, turno: int) -> void:
 	## Aviso previo del legado: aviso_semanas antes de que empiece a cobrar, si quedan promesas pendientes.
 	var lg: Dictionary = _m.catalogo_leyes["legado"].get("gradual", _NADA)
-	if lg.is_empty() or _m.estado.promesas_pendientes().is_empty():
+	if lg.is_empty():
 		return
 	for t in _m.mandato.turnos_legado():
 		var cuotas := int(lg["cuotas"]) if int(t) < _m.mandato.turnos_mandato() else 1
 		if turno == int(t) - cuotas - int(lg["aviso_semanas"]) + 1:
+			if _m.estado.promesas_pendientes().is_empty():  # se pregunta solo la semana del aviso (antes cada semana armaba la lista; §R12-R14 rendimiento)
+				return
 			_m.estado.registrar_accion("legado_aviso", {"turno": int(t), "pendientes": _m.estado.promesas_pendientes().size()}, true)
 			# aviso breve (recordatorio sin decisión): con las rondas 7 a 11 juntas las pantallas superaban un evento por semana (test_ritmo)
 			_avisos.append({"id": "exig_legado_%d" % _m.eventos.semana_abs(), "titulo": String(lg["titulo_aviso"]), "descripcion": String(lg["texto_aviso"]),

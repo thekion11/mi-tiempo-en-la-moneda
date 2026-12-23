@@ -99,9 +99,9 @@ func amanecer() -> void:
 	var oc: Dictionary = _cfg().get("oculta", _VACIO)
 	if oc.is_empty() or revelada() or _m.estado.etapa != "gobierno" or _m.mod.trucos.con_trucos():
 		return
-	var s := senales()
-	if int(s["cumplidas"]) < int(s["total"]):
-		return
+	for c in oc.get("condiciones", []):  # = senales() completa, pero corta en la primera que falta (cumple no cambia nada; §R12-R14 rendimiento)
+		if not cumple(c):
+			return
 	_rw()["revelada"] = _m.eventos.semana_abs()
 	_m.estado.registrar_accion("habilidad", {"accion": "revelada", "id": String(oc["id"])}, true)
 	_avisos.append({"id": "hab_oculta_%d" % _m.eventos.semana_abs(), "titulo": String(oc["titulo_aviso"]), "descripcion": String(oc["texto_aviso"]),

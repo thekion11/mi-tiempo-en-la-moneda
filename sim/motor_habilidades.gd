@@ -30,8 +30,11 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const _SIN_EXT := {"nodos": [], "hitos": {}}  # = estado.extra.habilidad antes de la primera compra o hito (solo lectura: _asegurar crea el propio)
+
+
 func _ext() -> Dictionary:
-	return (_ref.get_ref() as MotorTurno).estado.extra.get("habilidad", {"nodos": [], "hitos": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("habilidad", _SIN_EXT)  # sin armar un diccionario nuevo en cada llamada (§R12-R14 rendimiento)
 
 
 func _asegurar() -> Dictionary:
@@ -283,7 +286,7 @@ func amanecer() -> void:
 	_brillo(c)
 	var h := hitos_actuales()
 	var clave := str(_m.estado.ciclo)
-	var x: Dictionary = _m.estado.extra.get("habilidad", {"nodos": [], "hitos": {}})  # = _ext(), resuelto una vez
+	var x: Dictionary = _m.estado.extra.get("habilidad", _SIN_EXT)  # = _ext(), resuelto una vez
 	if h > int(x["hitos"].get(clave, 0)):
 		x = _asegurar()
 		x["hitos"][clave] = h

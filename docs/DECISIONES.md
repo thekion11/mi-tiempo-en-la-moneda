@@ -2105,3 +2105,34 @@ Primer gobierno de esas carreras, igual antes y después: experto 60,6 y sistema
 **Pruebas:** `tests/test_legado_gobierno.gd` (nueva: primer gobierno sin bono; tramo del último gobierno, que una derrota electoral no borra; mejor tramo, más ayuda; la semana sube la aprobación en ancla × reversión; deuda heredada anotada al asumir y perdonada en la fracción del tramo; con ella el riesgo país resta menos). `test_logros`: los datos usan el modo «semanal» (1,0 y 0,4) y el modo «unico» se prueba con una copia de los datos. `test_habilidades_r14`: en modo «unico» la habilidad oculta devuelve el bono semanal.
 
 **Para el dueño:** (1) R1-equilibrio dejó los logros «de una vez» esperando tu confirmación; con tu decisión del 23-dic vuelven a sumar cada semana, con tope, y la habilidad oculta lo quita. Si prefieres «de una vez», es una fila de datos (`logros.modo`) y la habilidad oculta sigue quitando ese tope. (2) La deuda que hereda un gobierno ya no lo hunde si el anterior fue bueno; si quieres que la carrera pese más, se bajan las fracciones de `deuda_heredada_por_tramo`.
+
+### §R12-R14 rendimiento (23-dic-2026)
+
+**Origen:** en el CI del PR #276 el trabajo «nativo» falló `test_rendimiento` (turno medio 2,09 ms, peor 2,20 ms, reproducir el historial 475 ms; main 390fcae: 1,18 ms y 261 ms) y `test_determinismo` tardaba 2 min 32 s contra 13 s en main. Meta: volver al costo de main sin cambiar el comportamiento (huellas de oro, `huellas.json` y partida de muestra idénticas, sin regenerar nada).
+
+**Lo que se encontró** (extensión nativa compilada en este equipo, `template_debug`; perfil con cada función de `sim/` envuelta en `Time.get_ticks_usec`, 4 partidas del bot «codicioso» reproducidas; µs por semana, inflados por la medición):
+
+1. **Lo que crecía con la partida: la relación con un país.** `MotorEventos.relacion_exterior` recorría todo el catálogo de eventos y, por `gestiones_exteriores`, **todo el registro de acciones de la carrera** en cada consulta. Con las visitas de Estado de §R12/§R14 (el bot «completo» elige país cada 3 semanas, la visita calcula su probabilidad) y el mapa del mundo, en el tercer gobierno de una carrera cada consulta costaba ~6 ms: el bot pasaba de 10,6 ms por semana (1.er gobierno) a 30,6 y 69,0 ms (2.º y 3.º), y el motor de 2,24 a 2,82 ms. Esto explica casi todo `test_determinismo` (carreras de 3 gobiernos: 17 s en main, 131 s en la rama).
+2. **Lo nuevo de las rondas 12-14 que corre cada semana:** `HabilidadMaestria.amanecer` evaluaba las 6 señales de la habilidad oculta aunque la primera ya fallara (43 µs); `MotorLogros.bono_semanal` ordenaba los logros con una lambda cada semana y preguntaba 3 veces por semana si la habilidad oculta quitó el tope (27 µs, de 5,8 en main); `MotorHabilidades._ext()` armaba un diccionario nuevo en cada llamada sin nodos comprados.
+3. **Lo que no es costo de código:** la rama juega más cartas por semana (4,2 contra 3,8 jugadas; 3,9 contra 2,5 ejecutadas, por la delegación de §R14), con el mismo costo por carta (~31 µs). Es comportamiento y se deja.
+
+**Cambios** (mismo resultado, en el mismo orden de operaciones):
+- `sim/gestiones_exteriores.gd` (nuevo): las gestiones exteriores se ponen al día solo con las acciones nuevas del registro (como `IndiceRegistro`: mismo arreglo, mismo tamaño revisado y la misma última acción; si no, se rehacen) y los eventos de cada país se indexan una vez por catálogo, en su orden; `relacion_exterior` suma en el mismo orden que antes. `MotorMundo._destino`, el único que cambia el país de una carta ya registrada, invalida la caché.
+- `HabilidadMaestria.amanecer` corta en la primera condición que falta (`senales()` sigue contando todas para la interfaz).
+- `MotorLogros`: el orden de llegada de los logros se guarda mientras el diccionario de logros sea el mismo y del mismo tamaño (`revisar()` deja otro diccionario al desbloquear); `sin_tope()` responde falso sin sumar nada cuando no hay nodos comprados.
+- `MotorHabilidades._ext()` devuelve una constante de solo lectura en vez de armar `{"nodos": [], "hitos": {}}` en cada llamada.
+- `ExigenciaGobierno` (también en main): el periodo y la fase del ciclo largo de cada indicador dependen solo de la semilla y se calculan una vez por motor (antes, 4 hashes de texto por semana); el aviso del legado pregunta por las promesas pendientes solo la semana del aviso (antes armaba la lista cada semana).
+
+**Medido:**
+
+| | main 390fcae | rama antes (a3477d9) | rama ahora |
+|---|---|---|---|
+| Instrucciones por semana al reproducir (callgrind, extensión nativa, 3 partidas del «codicioso», semillas 100-102; diferencia entre reproducir 1 y 0 veces) | 11,27 M (485 semanas: dos partidas caen antes) | 11,71 M (648 semanas) | **11,41 M** (648; −2,6 %, mismas huellas) |
+| Perfil instrumentado, reproducir 4 partidas (µs por semana, sin los cambios de `ExigenciaGobierno`) | 2.658 | 2.864 | 2.742 |
+| `test_rendimiento` con la extensión, las tres versiones a la vez (equipo cargado), dos rondas: turno medio | 1,91 y 1,77 ms | 2,10 y 1,93 ms | 1,88 y 2,14 ms |
+| Carrera de 3 gobiernos (semilla 11, bot «completo»): bot por semana, gobiernos 1.º/2.º/3.º | ~2 ms | 10,6 / 30,6 / 69,0 ms | 5,4 / 4,3 / 5,4 ms |
+| `test_determinismo` | 17 s | 131 s | 26 s (con otros 2 procesos) |
+
+Lo que pesa en el replay fue poco (+3,9 % de instrucciones por semana sobre main; queda +1,3 %, casi todo por las cartas de más que juega la delegación de §R14). El tiempo real no sirve para comparar: en este equipo las mismas tres versiones cambian de orden entre una ronda y la siguiente, y en el CI main dio 1,18 ms a las 09:35 y 1,86 ms a las 05:19 (mismo código de prueba), y en la corrida que falló todo el trabajo «nativo» fue más lento (`test_nativo` 12 s contra 7, `test_instantanea` 30 s contra 11). Para comparar vale callgrind.
+
+**Pruebas sin regenerar nada:** `test_determinismo`, `test_prueba_oro_30_dias`, `_4_semanas`, `_completa` y `test_partida_muestra` pasan sin la extensión (`SIM_SIN_NATIVO=1`, como el trabajo «pruebas») y, con ella, `test_nativo`, `test_instantanea`, determinismo y oro; barrido de las 368 pruebas de `tests/` (sin `test_rendimiento`) sin la extensión: todas pasan (el cambio de `ExigenciaGobierno` se probó después con las pruebas de exigencia, legado, logros, habilidades, oro y muestra).
