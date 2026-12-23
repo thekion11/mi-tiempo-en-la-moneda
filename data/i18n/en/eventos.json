@@ -1203,7 +1203,7 @@
   },
   "evt_salario_minimo_a1": {
    "titulo": "Minimum wage adjustment",
-   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (in real life, the 2026 adjustment is Law 21.830: $553,553 from 1 May). The size of the adjustment in the game is illustrative."
   },
   "evt_dia_trabajador_a1": {
    "titulo": "May Day with the CUT",
@@ -1228,7 +1228,7 @@
   },
   "evt_salario_minimo_a2": {
    "titulo": "Minimum wage adjustment",
-   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.830 raised it to $553,553 in May 2026). The size of the adjustment in the game is illustrative."
   },
   "evt_dia_trabajador_a2": {
    "titulo": "May Day with the CUT",
@@ -1253,7 +1253,7 @@
   },
   "evt_salario_minimo_a3": {
    "titulo": "Minimum wage adjustment",
-   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.830 raised it to $553,553 in May 2026). The size of the adjustment in the game is illustrative."
   },
   "evt_dia_trabajador_a3": {
    "titulo": "May Day with the CUT",
@@ -1278,7 +1278,7 @@
   },
   "evt_salario_minimo_a4": {
    "titulo": "Minimum wage adjustment",
-   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.578 raised it to $500,000 in July 2024). The size of the adjustment in the game is illustrative."
+   "descripcion": "Every year Congress sets the monthly minimum wage by law (Law 21.830 raised it to $553,553 in May 2026). The size of the adjustment in the game is illustrative."
   },
   "evt_dia_trabajador_a4": {
    "titulo": "May Day with the CUT",

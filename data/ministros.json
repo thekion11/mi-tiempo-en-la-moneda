@@ -15,7 +15,7 @@
       "inst": 1.0
     },
     "frase": "Duerme con el teléfono en la almohada.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Llega con una planilla de turnos para cada delegación y pide reportes a las siete de la mañana. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -30,7 +30,8 @@
         "Le traigo el dato, no la opinión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_exteriores",
@@ -48,7 +49,7 @@
       "inst": -0.53
     },
     "frase": "Tiene más millas que discursos.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Prefiere cerrar un acuerdo en una cena discreta antes que anunciarlo en un podio. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -63,7 +64,8 @@
         "Conversando se entiende la gente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_defensa",
@@ -81,7 +83,7 @@
       "inst": -0.74
     },
     "frase": "Pasa revista también al presupuesto.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Revisa los contratos de compras con la misma atención con que otros revisan los desfiles. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -96,7 +98,8 @@
         "Al tiro, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_hacienda",
@@ -114,7 +117,7 @@
       "inst": 0.78
     },
     "frase": "Dice que no antes de oír la pregunta.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Abre cada reunión con la misma pregunta: cuánto cuesta y quién lo paga. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -129,7 +132,8 @@
         "En honor a la verdad…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segegob",
@@ -147,7 +151,7 @@
       "inst": 0.42
     },
     "frase": "Tiene una cuña lista para cada día.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "bio": "Arma la pauta del día antes de que salga el sol y la defiende hasta la noche. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "joven"
     },
@@ -162,7 +166,8 @@
         "Paso a paso, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_economia",
@@ -180,7 +185,7 @@
       "inst": 0.54
     },
     "frase": "Pregunta por las pymes en cada reunión.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Recorre parques industriales y almacenes de barrio con la misma libreta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -195,7 +200,8 @@
         "Hay que sentarse a la mesa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_social",
@@ -213,7 +219,7 @@
       "inst": -0.18
     },
     "frase": "Revisa que la ayuda llegue a la puerta.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "bio": "Cruza bases de datos hasta encontrar a la familia que quedó fuera del beneficio. Confía más en el mercado y la inversión y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -228,7 +234,8 @@
         "Le traigo el dato, no la opinión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_educacion",
@@ -250,7 +257,7 @@
       "edad": "mayor"
     },
     "frase": "Todavía corrige con lápiz rojo.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Visita un colegio cada semana y vuelve con una lista de goteras y de ideas. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "partido": "gremio_solidario",
     "voz": {
       "registro": "coloquial",
@@ -262,7 +269,8 @@
         "Mire, Presidente…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_justicia",
@@ -280,7 +288,7 @@
       "inst": 0.76
     },
     "frase": "Lee los fallos completos.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "bio": "Conoce el código procesal tanto como las votaciones de cada bancada. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -295,7 +303,8 @@
         "Permítame una precisión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_trabajo",
@@ -313,7 +322,7 @@
       "inst": -0.1
     },
     "frase": "Se sienta entre sindicatos y empresas.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Su escritorio tiene dos sillas iguales: una para el sindicato y otra para el gremio. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -328,7 +337,8 @@
         "Lo conversé con la bancada."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_obras",
@@ -350,7 +360,7 @@
       "edad": "mayor"
     },
     "frase": "Mide el éxito en kilómetros pavimentados.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Mide su semana en contratos firmados y su mes en faenas abiertas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "partido": "comunidad_solidaria",
     "voz": {
       "registro": "coloquial",
@@ -362,7 +372,8 @@
         "Al tiro, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_salud",
@@ -380,7 +391,7 @@
       "inst": -0.19
     },
     "frase": "Se sabe las listas de espera de memoria.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Empieza el día revisando las listas de espera, hospital por hospital. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -395,7 +406,8 @@
         "Primero el diagnóstico."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_vivienda",
@@ -413,7 +425,7 @@
       "inst": 0.24
     },
     "frase": "Cuenta las llaves que entrega.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "bio": "Organiza su agenda alrededor de las entregas de llaves y no falta a ninguna. Confía más en el mercado y la inversión y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -428,7 +440,8 @@
         "Le dejo la minuta."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_agricultura",
@@ -446,7 +459,7 @@
       "inst": 0.96
     },
     "frase": "Mira el cielo antes que la agenda.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "bio": "Lleva el pronóstico del tiempo en el bolsillo y un listado de regantes en la cabeza. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -461,7 +474,8 @@
         "Yo hablo con ellos."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mineria",
@@ -479,7 +493,7 @@
       "inst": -0.16
     },
     "frase": "Sigue el precio del cobre cada mañana.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Sabe de memoria la producción de cada faena y negocia con calma de geóloga. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -494,7 +508,8 @@
         "Conversando se entiende la gente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_transportes",
@@ -512,7 +527,7 @@
       "inst": 0.86
     },
     "frase": "Llega a las reuniones en transporte público.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Prueba cada recorrido nuevo antes de aprobarlo, con tarjeta propia. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -527,7 +542,8 @@
         "Permítame una precisión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_bienes",
@@ -545,7 +561,7 @@
       "inst": 0.11
     },
     "frase": "Tiene el mapa del suelo fiscal en la cabeza.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Tiene un mapa de los terrenos fiscales ociosos y quiere darles uso antes de irse. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -560,7 +576,8 @@
         "Le hablo con franqueza."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_energia",
@@ -578,7 +595,7 @@
       "inst": 0.48
     },
     "frase": "Revisa la cuenta de la luz como todos.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Desarma cada tarifa eléctrica hasta entender quién gana con ella. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -593,7 +610,8 @@
         "En honor a la verdad…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ambiente",
@@ -611,7 +629,7 @@
       "inst": 0.81
     },
     "frase": "Lee cada estudio de impacto completo.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Llega a las comunidades antes que los proyectos y escucha antes de evaluar. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -626,7 +644,8 @@
         "La gente lo va a entender."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segpres",
@@ -648,7 +667,7 @@
       "edad": "mayor"
     },
     "frase": "Cuenta los votos antes de dormir.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Lleva un cuaderno con los votos de cada senador y lo actualiza a diario. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "partido": "frente_tradicion",
     "voz": {
       "registro": "campechano",
@@ -660,7 +679,8 @@
         "Conversando se entiende la gente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_deporte",
@@ -678,7 +698,7 @@
       "inst": 0.16
     },
     "frase": "Quiere una cancha en cada barrio.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Cree que una cancha iluminada hace más que muchos programas sociales. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "joven"
     },
@@ -693,7 +713,8 @@
         "Hay que sentarse a la mesa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mujer",
@@ -711,7 +732,7 @@
       "inst": 0.82
     },
     "frase": "Pone los cuidados en cada tabla.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Convierte cada demanda en un protocolo que se pueda aplicar el lunes. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -726,7 +747,8 @@
         "Eso no se ve bien en la tele."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_cultura",
@@ -744,7 +766,7 @@
       "inst": -0.43
     },
     "frase": "Va al teatro también los lunes.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Ordena los fondos concursables con rigor de productora y gusto de artista. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -759,7 +781,8 @@
         "Según el último informe…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ciencia",
@@ -781,7 +804,7 @@
       "edad": "mayor"
     },
     "frase": "Pide la evidencia antes de la decisión.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "bio": "Exige datos antes de cada anuncio y cita estudios hasta en las sobremesas. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
     "partido": "independiente",
     "voz": {
       "registro": "tecnico",
@@ -793,7 +816,8 @@
         "Según el último informe…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_seguridad",
@@ -811,7 +835,7 @@
       "inst": 0.32
     },
     "frase": "Revisa las cifras de delitos cada mañana.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Combina el derecho administrativo con el mapa del delito de cada comuna. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -826,7 +850,8 @@
         "Con todo respeto, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_interior_b",
@@ -844,7 +869,7 @@
       "inst": -0.39
     },
     "frase": "Sabe qué alcalde llama antes de que suene.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Atiende las llamadas de los alcaldes con la paciencia de una sala de urgencias. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -859,7 +884,8 @@
         "Hay que cuidar los votos."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_interior_c",
@@ -877,7 +903,7 @@
       "inst": 0.38
     },
     "frase": "Apaga incendios que todavía no empiezan.",
-    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Sabe sentar en la misma mesa a quienes no se saludan en la calle. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -892,7 +918,8 @@
         "Hay que ordenar la casa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_exteriores_b",
@@ -914,7 +941,7 @@
       "edad": "mayor"
     },
     "frase": "Sonríe en cuatro idiomas.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Tiene amigos en cada cancillería y una maleta siempre lista junto a la puerta. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "partido": "plataforma_voz",
     "voz": {
       "registro": "formal",
@@ -926,7 +953,8 @@
         "Hay que ordenar la casa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_exteriores_c",
@@ -948,7 +976,7 @@
       "edad": "mayor"
     },
     "frase": "Lee los tratados hasta la letra chica.",
-    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Baja la tensión de cualquier crisis con tiempo, té y letra chica. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "partido": "plataforma_voz",
     "voz": {
       "registro": "tecnico",
@@ -960,7 +988,8 @@
         "Primero el diagnóstico."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_defensa_b",
@@ -982,7 +1011,7 @@
       "edad": "mayor"
     },
     "frase": "Habla poco y anota todo.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Escucha más de lo que habla y deja todo por escrito en actas. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "partido": "independiente",
     "voz": {
       "registro": "formal",
@@ -994,7 +1023,8 @@
         "Lo conversé con la bancada."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_defensa_c",
@@ -1012,7 +1042,7 @@
       "inst": 0.54
     },
     "frase": "Conoce la frontera kilómetro a kilómetro.",
-    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Conoce cada paso fronterizo y cada regimiento; habla con los mandos en su idioma. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1027,7 +1057,8 @@
         "No hay que pelear por todo."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_hacienda_b",
@@ -1049,7 +1080,7 @@
       "edad": "mayor"
     },
     "frase": "Cuenta cada peso dos veces.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Prefiere un titular duro hoy a una crisis de caja mañana. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "partido": "laborismo_austral",
     "voz": {
       "registro": "campechano",
@@ -1061,7 +1092,8 @@
         "Conversando se entiende la gente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_hacienda_c",
@@ -1079,7 +1111,7 @@
       "inst": 0.56
     },
     "frase": "Sueña con planillas que cuadran.",
-    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Explica el presupuesto con chistes y planillas, y logra que lo entiendan. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1094,7 +1126,8 @@
         "Mire, Presidente…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segegob_b",
@@ -1116,7 +1149,7 @@
       "edad": "mayor"
     },
     "frase": "Lee las encuestas antes del desayuno.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Ha estado en tantas vocerías que reconoce la pregunta antes de que termine. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "partido": "territorios_verdes",
     "voz": {
       "registro": "tecnico",
@@ -1128,7 +1161,8 @@
         "Con evidencia, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segegob_c",
@@ -1146,7 +1180,7 @@
       "inst": 0.63
     },
     "frase": "Nunca deja un micrófono solo.",
-    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Nunca deja una entrevista sin cerrar con el mensaje del día, a veces sin cifras. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1161,7 +1195,8 @@
         "Démosle una vuelta más."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_economia_b",
@@ -1183,7 +1218,7 @@
       "edad": "mayor"
     },
     "frase": "Celebra cada décima de crecimiento.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Ha visto tres ciclos económicos desde adentro y no se asusta con el cuarto. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "partido": "frente_tradicion",
     "voz": {
       "registro": "campechano",
@@ -1195,7 +1230,8 @@
         "Hay que sentarse a la mesa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_economia_c",
@@ -1213,7 +1249,7 @@
       "inst": -0.44
     },
     "frase": "Odia los trámites tanto como tú.",
-    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Calcula el costo de la vida en la feria antes de mirar los modelos. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1228,7 +1264,8 @@
         "Paso a paso, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_social_b",
@@ -1246,7 +1283,7 @@
       "inst": 0.82
     },
     "frase": "Conoce las ferias mejor que los salones.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Se mueve mejor en las juntas de vecinos que en las oficinas del ministerio. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "joven"
     },
@@ -1261,7 +1298,8 @@
         "Esto prende, se lo digo."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_social_c",
@@ -1279,7 +1317,7 @@
       "inst": 0.67
     },
     "frase": "Ordena las filas con paciencia.",
-    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Ordena filas, formularios y plazos hasta que el trámite cabe en una hoja. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1294,7 +1332,8 @@
         "Al tiro, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_educacion_b",
@@ -1312,7 +1351,7 @@
       "inst": 0.04
     },
     "frase": "Sabe cuánto cuesta abrir una sala.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Defiende la evaluación docente con números y la acompaña con visitas. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1327,7 +1366,8 @@
         "Le hablo con franqueza."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_educacion_c",
@@ -1345,7 +1385,7 @@
       "inst": 0.12
     },
     "frase": "Escucha a los profesores hasta el timbre.",
-    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Escucha a los profesores hasta el último timbre y luego hace las cuentas. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1360,7 +1400,8 @@
         "Paso a paso, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_justicia_b",
@@ -1382,7 +1423,7 @@
       "edad": "mayor"
     },
     "frase": "Cuenta las plazas de cada cárcel.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Empuja la agenda penal con convicción y deja lo social para después. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "partido": "sociedad_abierta",
     "voz": {
       "registro": "formal",
@@ -1394,7 +1435,8 @@
         "Hay que ordenar la casa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_justicia_c",
@@ -1412,7 +1454,7 @@
       "inst": 0.96
     },
     "frase": "No firma nada sin leerlo tres veces.",
-    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
+    "bio": "Revisa cada proyecto desde las garantías y no le teme a llegar tarde. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1427,7 +1469,8 @@
         "Mire, Presidente…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_trabajo_b",
@@ -1445,7 +1488,7 @@
       "inst": -0.74
     },
     "frase": "Calcula pensiones de memoria.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "bio": "Habla con los gremios en su jerga y con los sindicatos en la suya. Confía más en el mercado y la inversión y le gusta romper moldes.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1460,7 +1503,8 @@
         "Con evidencia, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_trabajo_c",
@@ -1482,7 +1526,7 @@
       "edad": "mayor"
     },
     "frase": "Cierra la mesa cuando todos están cansados.",
-    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Cierra las mesas de negociación de madrugada, cuando todos están cansados. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "partido": "plataforma_voz",
     "voz": {
       "registro": "campechano",
@@ -1494,7 +1538,8 @@
         "Paso a paso, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_obras_b",
@@ -1512,7 +1557,7 @@
       "inst": -0.74
     },
     "frase": "Visita las obras con casco propio.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Cumple los plazos de las obras aunque tenga que pelear con las constructoras. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1527,7 +1572,8 @@
         "Los números no mienten."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_obras_c",
@@ -1545,7 +1591,7 @@
       "inst": -0.81
     },
     "frase": "Prefiere la obra lenta a la obra mal hecha.",
-    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "bio": "Prefiere una obra lenta y bien hecha a un corte de cinta apurado. Confía más en el mercado y la inversión y le gusta romper moldes.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1560,7 +1606,8 @@
         "Le cuento lo que dicen en la calle."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_salud_b",
@@ -1582,7 +1629,7 @@
       "edad": "mayor"
     },
     "frase": "Recorre los hospitales sin avisar.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "bio": "Toma decisiones en el pasillo del hospital y las explica después. Confía más en el mercado y la inversión y es pragmático con las reglas.",
     "partido": "independiente",
     "voz": {
       "registro": "coloquial",
@@ -1594,7 +1641,8 @@
         "Mire, Presidente…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_salud_c",
@@ -1612,7 +1660,7 @@
       "inst": -0.29
     },
     "frase": "Prefiere prevenir antes que inaugurar.",
-    "bio": "Ve las listas de espera, los hospitales y los consultorios. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "La quieren en las regiones porque llega a los consultorios sin cámaras. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1627,7 +1675,8 @@
         "Le traigo el dato, no la opinión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_vivienda_b",
@@ -1649,7 +1698,7 @@
       "edad": "mayor"
     },
     "frase": "Quiere barrios, no solo casas.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Quiere cifras de viviendas entregadas cada mes, aunque se arriesgue el diseño. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "partido": "frente_obrero_popular",
     "voz": {
       "registro": "formal",
@@ -1661,7 +1710,8 @@
         "Permítame una precisión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_vivienda_c",
@@ -1679,7 +1729,7 @@
       "inst": 0.58
     },
     "frase": "Camina los campamentos antes de opinar.",
-    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Recorre campamentos antes de opinar y prefiere barrios completos a entregas rápidas. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1694,7 +1744,8 @@
         "Con evidencia, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_agricultura_b",
@@ -1712,7 +1763,7 @@
       "inst": -0.51
     },
     "frase": "Sabe cuánto vale la fruta en el puerto.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Defiende al campo en cada consejo de gabinete y desconfía de las cifras de Santiago. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1727,7 +1778,8 @@
         "Esto prende, se lo digo."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_agricultura_c",
@@ -1749,7 +1801,7 @@
       "edad": "mayor"
     },
     "frase": "Defiende el riego gota a gota.",
-    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Moderniza el riego un canal a la vez, con paciencia de diplomático. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "partido": "independiente",
     "voz": {
       "registro": "tecnico",
@@ -1761,7 +1813,8 @@
         "Eso hay que medirlo."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mineria_b",
@@ -1779,7 +1832,7 @@
       "inst": -0.15
     },
     "frase": "Baja a la mina antes de hablar de ella.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Baja a la faena antes de hablar de ella y empuja los proyectos grandes. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1794,7 +1847,8 @@
         "Yo hablo con ellos."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mineria_c",
@@ -1812,7 +1866,7 @@
       "inst": 0.53
     },
     "frase": "Pide el estudio antes que el titular.",
-    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Pide el estudio completo antes de cualquier titular y evita las sorpresas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1827,7 +1881,8 @@
         "Yo hablo con ellos."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_transportes_b",
@@ -1845,7 +1900,7 @@
       "inst": -0.67
     },
     "frase": "Sabe a qué hora pasa cada recorrido.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "bio": "Sabe la frecuencia de cada recorrido y no tolera un bus atrasado. Confía más en el mercado y la inversión y le gusta romper moldes.",
     "retrato": {
       "edad": "joven"
     },
@@ -1860,7 +1915,8 @@
         "Ojo con la cuña."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_transportes_c",
@@ -1878,7 +1934,7 @@
       "inst": -0.2
     },
     "frase": "Piensa la ciudad a veinte años.",
-    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Piensa la ciudad a veinte años y le cuesta apurarse por la próxima elección. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1893,7 +1949,8 @@
         "Lo conversé con la bancada."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_bienes_b",
@@ -1911,7 +1968,7 @@
       "inst": 0.32
     },
     "frase": "Recupera terrenos que nadie recordaba.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Ordena el catastro fiscal sin aspavientos y sin buscar las cámaras. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -1926,7 +1983,8 @@
         "Esto pasa por el Congreso."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_bienes_c",
@@ -1948,7 +2006,7 @@
       "edad": "mayor"
     },
     "frase": "Abre al público las playas cerradas.",
-    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Abre playas y terrenos al público y lo cuenta con entusiasmo. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "partido": "frente_obrero_popular",
     "voz": {
       "registro": "campechano",
@@ -1960,7 +2018,8 @@
         "Yo hablo con ellos."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_energia_b",
@@ -1978,7 +2037,7 @@
       "inst": 0.27
     },
     "frase": "Apuesta por el sol y el viento.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Antes de cualquier cambio pregunta si la luz seguirá llegando a todas las casas. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -1993,7 +2052,8 @@
         "Hay que ordenar la casa."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_energia_c",
@@ -2015,7 +2075,7 @@
       "edad": "mayor"
     },
     "frase": "No deja que se apague una ciudad.",
-    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Apuesta fuerte por las renovables y acepta el riesgo de equivocarse. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "partido": "comunidad_solidaria",
     "voz": {
       "registro": "formal",
@@ -2027,7 +2087,8 @@
         "En honor a la verdad…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ambiente_b",
@@ -2045,7 +2106,7 @@
       "inst": 0.74
     },
     "frase": "Planta árboles y también plazos.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "No transa en lo ambiental y, aun así, la gente le cree. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -2060,7 +2121,8 @@
         "Vamos por partes."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ambiente_c",
@@ -2078,7 +2140,7 @@
       "inst": -0.62
     },
     "frase": "Busca que la industria firme el acuerdo.",
-    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Se inclina por un Estado más presente y le gusta romper moldes.",
+    "bio": "Busca que la industria firme compromisos que se puedan medir. Se inclina por un Estado más presente y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -2093,7 +2155,8 @@
         "Conversando se entiende la gente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segpres_b",
@@ -2111,7 +2174,7 @@
       "inst": -0.12
     },
     "frase": "Sabe en qué comisión se traba cada ley.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Cuenta votos con precisión de relojera y conoce cada traba de cada comisión. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -2126,7 +2189,8 @@
         "Permítame una precisión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_segpres_c",
@@ -2144,7 +2208,7 @@
       "inst": -0.15
     },
     "frase": "Maneja las urgencias con calendario en mano.",
-    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Conoce el reglamento del Congreso de memoria y le cuesta salirse de él. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -2159,7 +2223,8 @@
         "Según el último informe…"
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_deporte_b",
@@ -2177,7 +2242,7 @@
       "inst": -0.74
     },
     "frase": "Celebra los goles y cuida el presupuesto.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Moviliza a los clubes con facilidad y pierde la cuenta del presupuesto. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "retrato": {
       "edad": "adulto"
     },
@@ -2192,7 +2257,8 @@
         "Permítame una precisión."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_deporte_c",
@@ -2210,7 +2276,7 @@
       "inst": -0.56
     },
     "frase": "Ordena las federaciones sin pitar faltas.",
-    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "bio": "Ordena las federaciones con calma de deportista y sin buscar polémicas. Confía más en el mercado y la inversión y le gusta romper moldes.",
     "retrato": {
       "edad": "joven"
     },
@@ -2225,7 +2291,8 @@
         "Al tiro, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mujer_b",
@@ -2243,7 +2310,7 @@
       "inst": 0.12
     },
     "frase": "Convoca primero y discute después.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "bio": "Convoca primero, abre el debate y discute los detalles después. Confía más en el mercado y la inversión y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -2258,7 +2325,8 @@
         "Tranquilo, que esto sale."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_mujer_c",
@@ -2276,7 +2344,7 @@
       "inst": -0.84
     },
     "frase": "Avanza con acuerdos, paso a paso.",
-    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
+    "bio": "Avanza paso a paso, pero cada paso queda firmado por todos. Busca un punto medio entre Estado y mercado y le gusta romper moldes.",
     "retrato": {
       "edad": "joven"
     },
@@ -2291,7 +2359,8 @@
         "Esto se arregla con un café."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_cultura_b",
@@ -2313,7 +2382,7 @@
       "edad": "mayor"
     },
     "frase": "Defiende el patrimonio con presupuesto en mano.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
+    "bio": "Defiende el patrimonio con presupuesto en mano y cuida cada peso. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra.",
     "partido": "independiente",
     "voz": {
       "registro": "coloquial",
@@ -2325,7 +2394,8 @@
         "La gente lo va a entender."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_cultura_c",
@@ -2343,7 +2413,7 @@
       "inst": -0.74
     },
     "frase": "Llena las salas y pide más fondos.",
-    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Confía más en el mercado y la inversión y le gusta romper moldes.",
+    "bio": "Llena las salas y nunca sale de una reunión sin pedir más fondos. Confía más en el mercado y la inversión y le gusta romper moldes.",
     "retrato": {
       "edad": "adulta"
     },
@@ -2358,7 +2428,8 @@
         "Lo conversé con la bancada."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ciencia_b",
@@ -2376,7 +2447,7 @@
       "inst": 0.29
     },
     "frase": "Explica lo difícil en palabras simples.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y es pragmático con las reglas.",
+    "bio": "Explica lo difícil con palabras simples, aunque le cueste aterrizar los proyectos. Se inclina por un Estado más presente y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulta"
     },
@@ -2391,7 +2462,8 @@
         "Hay que salir a contarlo."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_ciencia_c",
@@ -2409,7 +2481,7 @@
       "inst": 0.31
     },
     "frase": "Junta laboratorios con empresas.",
-    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
+    "bio": "Junta laboratorios con empresas hasta que salga algo que se pueda vender. Busca un punto medio entre Estado y mercado y es pragmático con las reglas.",
     "retrato": {
       "edad": "adulto"
     },
@@ -2424,7 +2496,8 @@
         "Vamos por partes."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_seguridad_b",
@@ -2446,7 +2519,7 @@
       "edad": "mayor"
     },
     "frase": "Coordina a las policías sin levantar la voz.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y es pragmático con las reglas.",
+    "bio": "Combina mano firme con estadísticas y coordina a las policías sin levantar la voz. Confía más en el mercado y la inversión y es pragmático con las reglas.",
     "partido": "independiente",
     "voz": {
       "registro": "tecnico",
@@ -2458,7 +2531,8 @@
         "Con evidencia, Presidente."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_seguridad_c",
@@ -2476,7 +2550,7 @@
       "inst": 0.47
     },
     "frase": "Prefiere prevenir antes que perseguir.",
-    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
+    "bio": "Prefiere prevenir antes que perseguir y mide cada plan con datos. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra.",
     "retrato": {
       "edad": "adulto"
     },
@@ -2491,7 +2565,8 @@
         "Ojo con la cuña."
       ],
       "trato": "usted"
-    }
+    },
+    "guino": true
   },
   {
     "id": "min_interior_d",

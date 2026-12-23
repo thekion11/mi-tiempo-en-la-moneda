@@ -40,6 +40,8 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 	l.append(_t("- Tipo: %s") % _t(tipo))
 	var gobierno := InicioEscenario.es_gobierno(esc)
 	l.append(_t("- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)") if gobierno else _t("- Empieza: en la campaña (se puede elegir el gobierno)"))
+	l.append(DificultadEscenario.linea_dificultad(esc, datos))  # R2-editor: dificultad (medida o estimada) y duración
+	l.append(DificultadEscenario.linea_duracion(esc, datos))
 	l.append_array(_modos(esc, orig, cambiar, agregar))
 	l.append(_t("- Partidos: %d") % (orig.size() - quitar.size() + agregar.size()))
 	if not cambiar.is_empty():
@@ -87,10 +89,36 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 		l.append(_t("- Indicadores económicos de la época: %d") % (eco["indicadores"] as Dictionary).size())
 	if eco is Dictionary and eco.get("informe") == false:
 		l.append(_t("- Sin informe económico trimestral"))
+	var leg := EscenarioLegitimidad.de(esc)  # R1-dictadura: se mide por legitimidad, con presiones documentadas
+	if not leg.is_empty():
+		l.append(_t("- Se mide por legitimidad, no por aprobación: %d presiones con fecha y fuente") % (leg.get("presiones", []) as Array).size())
 	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
 	l.append("")
 	l.append(_t(COMO_JUGAR))
 	return "\n".join(l) + "\n"
+
+
+static func vista_previa(esc: Dictionary, datos: Dictionary) -> String:
+	## Resumen corto para la pestaña General del editor (R2-editor): sale aunque el escenario tenga algo por corregir.
+	var ps: Dictionary = esc.get("partidos", {}) if esc.get("partidos") is Dictionary else {}
+	var n := (datos.get("coalicion", []) as Array).size() - (ps.get("quitar", []) as Array).size() + (ps.get("agregar", []) as Array).size()
+	var autor := str(esc.get("autor", ""))
+	var l: Array[String] = [str(esc.get("titulo", "")) + ((" · " + _t("de %s") % autor) if not Escenario.en_blanco(autor) else "")]
+	var cong := _t("sin Congreso") if EscenarioCamaras.es_sin(esc) else (_t("Congreso por región") if EscenarioCongreso.hay(esc) else _t("Congreso fijo"))
+	l.append((_t("Empieza en el gobierno") if InicioEscenario.es_gobierno(esc) else _t("Empieza en la campaña")) + " · " + _t("%d partidos") % n + " · " + cong)
+	var dif := DificultadEscenario.nivel(esc, datos)
+	l.append((_t("Dificultad: %s") if bool(dif["medida"]) else _t("Dificultad estimada: %s")) % _t(String(DificultadEscenario.NIVELES[dif["nivel"]]))
+			+ " · " + _t("%d semanas de gobierno") % int(DificultadEscenario.semanas(esc, datos)["gobierno"]))
+	var extra: Array[String] = []
+	if esc.get("eventos") is Array and not (esc["eventos"] as Array).is_empty():
+		extra.append(_t("%d eventos propios") % (esc["eventos"] as Array).size())
+	if EscenarioCartasPropias.hay(esc):
+		extra.append(_t("%d cartas propias") % (esc[EscenarioCartasPropias.CAMPO] as Array).size())
+	if EscenarioBloques.hay(Escenario.catalogo_partidos(datos, esc)) if Escenario.errores(esc, datos, false).is_empty() else false:
+		extra.append(_t("bloques que votan unidos"))
+	if not extra.is_empty():
+		l.append(" · ".join(extra))
+	return "\n".join(l)
 
 
 static func _modos(esc: Dictionary, orig: Dictionary, cambiar: Dictionary, agregar: Array) -> Array[String]:

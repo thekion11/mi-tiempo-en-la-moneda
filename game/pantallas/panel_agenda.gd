@@ -245,7 +245,8 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 	delegar.add_theme_font_size_override("font_size", 12)
 	delegar.text = "Delegar en el ministro"
 	if ministro != "" and bool(motor.gabinete.validar_delegacion(ministro)["ok"]):
-		delegar.text = Idioma.t("Delegar en %s · no gasta movimientos · falla %s") % [motor.catalogo_ministros[ministro]["alias"], Tema.pct(motor.gabinete.prob_fallo(carta, ministro) * 100.0)]
+		delegar.text = Idioma.t("Delegar en %s · %s · falla %s") % [motor.catalogo_ministros[ministro]["alias"], Tema.cuantos(int(motor.catalogo_leyes["delegacion"].get("costo_mov", 0)), Idioma.t("movimiento"), Idioma.t("movimientos")),
+				Tema.pct(motor.gabinete.prob_fallo(carta, ministro) * 100.0)]  # R1-equilibrio: delegar cuesta movimientos
 	else:
 		delegar.disabled = true
 	delegar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

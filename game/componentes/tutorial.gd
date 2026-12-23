@@ -24,7 +24,7 @@ const PASOS := [
 ]
 const PASOS_GOBIERNO := [
 	["Ya gobiernas", "Cumple tus promesas: están en Congreso y en tu mano. Lo que no cumplas pesa en tu legado."],
-	["Delegación", "Suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar). Hasta {deleg} por semana."],
+	["Delegación", "Suelta una carta sobre el ícono izquierdo y un ministro la ejecuta por {deleg_mov} movimiento, menos que jugarla (puede fallar). Hasta {deleg} por semana."],
 	["Internos", "En Gabinete › Internos tienes movimientos propios: buscar metas, acelerar obras, reducir errores y empujar una promesa canjeando una carta."],
 	["Agenda legislativa", "En Congreso presentas proyectos de ley con urgencia simple, suma o discusión inmediata, y sigues los que van en trámite."],
 	["Ahorro", "Lo que no gastes se guarda para la semana siguiente, hasta {tope}. El número junto al rayo es lo que tienes hoy."],
@@ -97,6 +97,9 @@ static func reiniciar() -> void:
 	_escribir(d)
 
 
+var _hoja: PanelContainer  # §R9: la hoja se mueve para no tapar el elemento de cada paso
+
+
 func _ready() -> void:
 	set_meta("atras", _cerrar)  # botón Atrás de Android: salta el tutorial
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -110,6 +113,7 @@ func _ready() -> void:
 	_marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_marco)
 	var hoja := PanelContainer.new()
+	_hoja = hoja
 	hoja.add_theme_stylebox_override("panel", Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2))
 	hoja.position = Vector2(16, 120)
 	hoja.custom_minimum_size = Vector2(358, 250)  # tamaño fijo: los botones no cambian de sitio entre pasos
@@ -145,7 +149,7 @@ func _mostrar() -> void:
 	var p: Array = pasos[_paso]
 	_contador.text = tr("PASO %d DE %d") % [_paso + 1, pasos.size()]
 	_titulo.text = String(p[0])
-	_texto.text = tr(String(p[1])).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
+	_texto.text = tr(String(p[1])).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "deleg_mov": int(leyes.get("delegacion", {}).get("costo_mov", 1)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
 	_siguiente.text = tr("Siguiente") if _paso < pasos.size() - 1 else tr("Entendido")
 	if _paso < objetivos.size() and is_instance_valid(objetivos[_paso]) and objetivos[_paso] is Control:
 		var r: Rect2 = (objetivos[_paso] as Control).get_global_rect().grow(6.0)
@@ -157,8 +161,24 @@ func _mostrar() -> void:
 			_marco.size = r.size
 			_marco.global_position = r.position  # global: sigue alineado aunque la pantalla esté entrando (Movimiento.entrar_pantalla)
 		_marco.visible = true
+		_ubicar_hoja(r)
 	else:
 		_marco.visible = false
+
+
+func _ubicar_hoja(r: Rect2) -> void:
+	## §R9: la hoja del tutorial nunca tapa lo que explica: va arriba si el elemento está abajo y abajo si está arriba; en el escritorio
+	## ancho, además, del lado contrario.
+	if _hoja == null:
+		return
+	var area := get_viewport_rect().size
+	var x := 16.0
+	if area.x > 900.0 and r.get_center().x < area.x * 0.5:
+		x = area.x - _hoja.size.x - 16.0
+	var y := 120.0
+	if r.get_center().y < area.y * 0.5 or Rect2(Vector2(x, y), _hoja.size).intersects(r):
+		y = maxf(120.0, minf(area.y - _hoja.size.y - 16.0, r.end.y + 16.0)) if r.end.y + 16.0 + _hoja.size.y <= area.y else maxf(16.0, r.position.y - _hoja.size.y - 16.0)
+	_hoja.global_position = Vector2(x, y)
 
 
 static func _bono_rapidez(leyes: Dictionary, ind: String) -> float:

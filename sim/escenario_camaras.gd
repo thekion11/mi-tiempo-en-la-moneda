@@ -199,8 +199,9 @@ static func de_epoca(datos: Dictionary, cfg: Dictionary, epoca: Dictionary, g: D
 	if String(reg.get("tipo", "")) in cc.get("sin_congreso_tipos", []) or String(g.get("id", "")) in cc.get("sin_congreso_gobiernos", []):
 		return {SIN: true}
 	var hc: Dictionary = datos["leyes"]["hemiciclo"]
-	var s: Variant = reg.get("escanos_total_senado")
-	var c: Variant = reg.get("escanos_total_camara")
+	var por_gob: Variant = ((cfg.get("cascara", {}) as Dictionary).get("congreso", {}) as Dictionary).get(String(g.get("id", "")))
+	var s: Variant = (por_gob as Dictionary).get("senadores") if por_gob is Dictionary else reg.get("escanos_total_senado")  # cámaras con fuente
+	var c: Variant = (por_gob as Dictionary).get("diputados") if por_gob is Dictionary else reg.get("escanos_total_camara")  # (R2: 1823-1891)
 	if not Escenario._entero(s) or not Escenario._entero(c) or (int(s) == int(hc["total_senadores"]) and int(c) == int(hc["total_diputados"])):
 		return {}
 	return {CAMPO: {"senadores": int(s), "diputados": int(c)}}

@@ -1560,16 +1560,16 @@
    "hasta": 1924,
    "evento": {
     "id": "par_cohecho",
-    "titulo": "Denuncias de compra de votos",
-    "descripcion": "Los diarios publican cuánto se pagó por cada voto en la última elección.",
+    "titulo": "Denuncian cohecho en las elecciones",
+    "descripcion": "Votos comprados en el campo y en los conventillos. La oposición pide anular actas.",
     "familia": "politica",
-    "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1891-1925",
     "opciones": [
      {
-      "texto": "Patrocinar una ley contra el cohecho",
+      "texto": "Apoyar una ley contra el cohecho",
       "efectos": [
        {
-        "ind": "cohesion",
+        "ind": "aprobacion",
         "delta": 2
        },
        {
@@ -1579,15 +1579,15 @@
       ]
      },
      {
-      "texto": "No intervenir",
+      "texto": "Dejar que la Cámara califique",
       "efectos": [
-       {
-        "ind": "capital",
-        "delta": 1
-       },
        {
         "ind": "aprobacion",
         "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
        }
       ]
      }
@@ -2163,6 +2163,2777 @@
        {
         "ind": "capital",
         "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1986,
+   "evento": {
+    "id": "rm_toque_queda",
+    "titulo": "Se prolonga el toque de queda",
+    "descripcion": "Los comerciantes y los trabajadores de turno de noche piden acortar el toque de queda.",
+    "familia": "seguridad",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Acortarlo y anunciar su fin gradual",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Mantenerlo sin cambios",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1986,
+   "evento": {
+    "id": "rm_cesantia_poblaciones",
+    "titulo": "Desempleo en las poblaciones",
+    "descripcion": "En las poblaciones de Santiago uno de cada tres trabajadores no tiene empleo estable.",
+    "familia": "social",
+    "fuente": "Programa de Economía del Trabajo (PET), en Memoria Chilena: Los trabajadores del Programa de Empleo Mínimo (1988)",
+    "opciones": [
+     {
+      "texto": "Ampliar los programas de empleo de emergencia",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Esperar que el ajuste dé frutos",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1987,
+   "evento": {
+    "id": "rm_ollas_comunes",
+    "titulo": "Ollas comunes en las poblaciones",
+    "descripcion": "Vecinas organizan ollas comunes y compras juntas. Las parroquias las apoyan.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Vicaría de la Solidaridad (1973-1992)",
+    "opciones": [
+     {
+      "texto": "Dejar que funcionen y apoyar a través de los municipios",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Desconfiar de ellas y vigilarlas",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1982,
+   "hasta": 1986,
+   "evento": {
+    "id": "rm_deuda_externa",
+    "titulo": "Vencen los créditos externos",
+    "descripcion": "Los bancos extranjeros cortan el crédito y exigen pagar. El cobre vale poco.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982",
+    "opciones": [
+     {
+      "texto": "Renegociar con el FMI y aplicar su ajuste",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Suspender parte de los pagos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1983,
+   "evento": {
+    "id": "rm_quiebra_financiera",
+    "titulo": "Quiebra una financiera",
+    "descripcion": "Miles de ahorrantes pierden acceso a sus depósitos. Hay filas en las oficinas.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982",
+    "opciones": [
+     {
+      "texto": "Intervenirla y cubrir a los ahorrantes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Dejar que el mercado la castigue",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1983,
+   "hasta": 1986,
+   "evento": {
+    "id": "rm_huelga_cobre",
+    "titulo": "Los trabajadores del cobre llaman a paro",
+    "descripcion": "La confederación del cobre convoca a parar en El Teniente y otras minas.",
+    "familia": "social",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Negociar con la confederación",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Despedir a los dirigentes",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1976,
+   "hasta": 1989,
+   "evento": {
+    "id": "rm_jubilados",
+    "titulo": "Los jubilados reclaman por el reajuste",
+    "descripcion": "Las pensiones del antiguo sistema pierden contra la inflación.",
+    "familia": "social",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Reajustar según el costo de la vida",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Postergar el reajuste",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1989,
+   "evento": {
+    "id": "rm_recorte_gasto",
+    "titulo": "Hacienda pide otro recorte del gasto",
+    "descripcion": "El equipo económico propone recortar inversión pública para cumplir la meta.",
+    "familia": "economia",
+    "fuente": "CIEPLAN: Balance económico-social del régimen militar (30-abr-1988)",
+    "opciones": [
+     {
+      "texto": "Aprobar el recorte",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Proteger la vivienda y la salud",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1979,
+   "hasta": 1985,
+   "evento": {
+    "id": "rm_campamentos",
+    "titulo": "Erradicar los campamentos",
+    "descripcion": "El plan propone trasladar a las familias de campamentos del barrio alto a comunas de la periferia.",
+    "familia": "vivienda",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Radicarlas donde están, con títulos y casetas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Trasladarlas a la periferia",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1983,
+   "hasta": 1987,
+   "evento": {
+    "id": "rm_universidad_intervenida",
+    "titulo": "Protesta en la universidad intervenida",
+    "descripcion": "Estudiantes y académicos exigen elegir a sus autoridades en lugar de un rector delegado.",
+    "familia": "educacion",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Abrir la elección de federaciones",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Mantener al rector delegado",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1985,
+   "hasta": 1986,
+   "evento": {
+    "id": "rm_acuerdo_iglesia",
+    "titulo": "La Iglesia propone un acuerdo nacional",
+    "descripcion": "El arzobispo de Santiago reúne a dirigentes de distintos partidos y pide una salida pactada.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990",
+    "opciones": [
+     {
+      "texto": "Recibir el acuerdo y abrir conversaciones",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Ignorarlo",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1989,
+   "evento": {
+    "id": "rm_ahorro_previsional",
+    "titulo": "Los afiliados preguntan por sus fondos",
+    "descripcion": "Tras la crisis, los afiliados a las AFP temen por sus ahorros.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982",
+    "opciones": [
+     {
+      "texto": "Garantizar una pensión mínima con fondos del Estado",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Confiar en que el mercado se recupere",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "evento": {
+    "id": "pl_observadores",
+    "titulo": "Llegan observadores internacionales",
+    "descripcion": "Delegaciones de parlamentarios extranjeros piden recorrer locales de votación.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988",
+    "opciones": [
+     {
+      "texto": "Darles acceso a los locales",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Limitar su presencia",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   "fecha": "1988-09-20"
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "evento": {
+    "id": "pl_cierre_no",
+    "titulo": "El No prepara su cierre de campaña",
+    "descripcion": "El comando del No pide autorización para una gran concentración en Santiago.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988",
+    "opciones": [
+     {
+      "texto": "Autorizar la concentración",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Restringir el lugar y la hora",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   "fecha": "1988-10-01"
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "evento": {
+    "id": "pl_encuestas",
+    "titulo": "Encuestas que no coinciden",
+    "descripcion": "Unas encuestas dan ventaja al Sí y otras al No. La prensa oficialista solo publica las primeras.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988",
+    "opciones": [
+     {
+      "texto": "Pedir prudencia y respetar el resultado, cualquiera sea",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Hacer campaña con las encuestas favorables",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   },
+   "fecha": "1988-09-25"
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "evento": {
+    "id": "pl_propaganda",
+    "titulo": "Denuncias contra la propaganda del No",
+    "descripcion": "Se piden querellas y censura contra spots del No por ofender a las Fuerzas Armadas.",
+    "familia": "politica",
+    "fuente": "Revista Bits de Ciencia, Departamento de Ciencias de la Computación, Universidad de Chile: La hazaña del recuento paralelo del plebiscito",
+    "opciones": [
+     {
+      "texto": "Dejar que la franja siga sin cortes",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Censurar algunos spots",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   },
+   "fecha": "1988-09-12"
+  },
+  {
+   "desde": 1991,
+   "hasta": 2009,
+   "evento": {
+    "id": "tr_huelga_profesores",
+    "titulo": "Paro nacional de profesores",
+    "descripcion": "El Colegio de Profesores para por la deuda histórica y la carrera docente.",
+    "familia": "educacion",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Negociar un reajuste por etapas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Descontar los días no trabajados",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1998,
+   "hasta": 2000,
+   "evento": {
+    "id": "tr_crisis_asiatica",
+    "titulo": "La crisis asiática golpea el cobre",
+    "descripcion": "El precio del cobre cae y el desempleo sube por primera vez en una década.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Gastar en empleo de emergencia",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Ajustar el gasto para cuidar las cuentas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2004,
+   "hasta": 2008,
+   "evento": {
+    "id": "tr_corte_gas",
+    "titulo": "Argentina corta el gas natural",
+    "descripcion": "Las centrales y las industrias que dependen del gas argentino reciben menos de lo contratado.",
+    "familia": "energia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Construir un terminal para importar gas por mar",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Volver al diésel y al carbón",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2006,
+   "hasta": 2008,
+   "evento": {
+    "id": "tr_secundarios",
+    "titulo": "Los secundarios se toman los liceos",
+    "descripcion": "Cientos de liceos tomados piden cambiar la ley de enseñanza y el pase escolar.",
+    "familia": "educacion",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Formar un consejo asesor con los estudiantes",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Desalojar los liceos",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -4
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2007,
+   "hasta": 2009,
+   "evento": {
+    "id": "tr_transporte_santiago",
+    "titulo": "Caos en el nuevo transporte de Santiago",
+    "descripcion": "El nuevo sistema de buses deja paraderos repletos y recorridos que no pasan.",
+    "familia": "transportes",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Inyectar fondos y cambiar recorridos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Exigir a los operadores que cumplan",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1997,
+   "hasta": 2009,
+   "evento": {
+    "id": "tr_conflicto_tierras",
+    "titulo": "Conflicto por tierras en la Araucanía",
+    "descripcion": "Comunidades mapuche reclaman tierras ancestrales ocupadas por fundos y forestales.",
+    "familia": "social",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Comprar tierras y abrir una mesa de diálogo",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Aplicar la ley antiterrorista",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2004,
+   "evento": {
+    "id": "tr_pagos_irregulares",
+    "titulo": "Pagos irregulares en Obras Públicas",
+    "descripcion": "Una investigación revela sobresueldos pagados con fondos de un ministerio.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Pactar con la oposición una agenda de probidad",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Esperar a la justicia sin comentar",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2008,
+   "hasta": 2010,
+   "evento": {
+    "id": "tr_virus_salmon",
+    "titulo": "Un virus golpea la salmonicultura",
+    "descripcion": "La anemia infecciosa del salmón deja miles de despedidos en el sur.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Apoyar a los trabajadores y endurecer las normas sanitarias",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Dejar que la industria se ajuste",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1998,
+   "hasta": 1999,
+   "evento": {
+    "id": "tr_sequia_luz",
+    "titulo": "Sequía y cortes de luz",
+    "descripcion": "Los embalses están bajos y las generadoras racionan la electricidad.",
+    "familia": "energia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Decretar racionamiento ordenado",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Multar a las generadoras",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2001,
+   "hasta": 2009,
+   "evento": {
+    "id": "tr_pildora",
+    "titulo": "Debate por la anticoncepción de emergencia",
+    "descripcion": "Un fallo y varios municipios discuten si los consultorios pueden entregar la píldora.",
+    "familia": "salud",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Garantizar su entrega en los consultorios",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Dejar la decisión a cada municipio",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 2009,
+   "evento": {
+    "id": "tr_paro_camioneros",
+    "titulo": "Paro de camioneros",
+    "descripcion": "Los dueños de camiones bloquean rutas por el precio del diésel.",
+    "familia": "transportes",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Crear un fondo para estabilizar el precio",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Despejar las rutas con la ley",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1995,
+   "evento": {
+    "id": "tr_ejercito_cuentas",
+    "titulo": "Tensión con el Ejército por una investigación",
+    "descripcion": "Una comisión de la Cámara investiga pagos del Ejército y los militares se acuartelan como señal de molestia.",
+    "familia": "politica",
+    "fuente": "CNN Chile: Los roces que tuvo Aylwin con los militares",
+    "opciones": [
+     {
+      "texto": "Mantener la investigación y llamar a la calma",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Cerrar el tema para evitar tensiones",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2013,
+   "evento": {
+    "id": "s21_estudiantes",
+    "titulo": "Movilización por la educación gratuita",
+    "descripcion": "Universitarios y secundarios marchan cada semana; las universidades están tomadas.",
+    "familia": "educacion",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Abrir un gran acuerdo con más financiamiento",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Defender el sistema actual",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -4
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2016,
+   "evento": {
+    "id": "s21_protesta_regional",
+    "titulo": "Protesta regional por el costo de vida",
+    "descripcion": "Una región aislada bloquea caminos por el precio del combustible y de los alimentos.",
+    "familia": "social",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Negociar un plan especial para la región",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Esperar a que se desgaste",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2019,
+   "evento": {
+    "id": "s21_conflicto_ambiental",
+    "titulo": "Conflicto por una central en el sur",
+    "descripcion": "Un gran proyecto energético divide al país: empleo y luz o ríos y paisaje.",
+    "familia": "energia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Rechazarlo en el comité de ministros",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Aprobarlo con condiciones",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2014,
+   "hasta": 2017,
+   "evento": {
+    "id": "s21_financiamiento",
+    "titulo": "Financiamiento irregular de la política",
+    "descripcion": "Boletas falsas de empresas pagaron campañas de varios partidos.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Convocar un consejo asesor y mandar leyes de probidad",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Dejarlo en manos de la fiscalía",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2017,
+   "evento": {
+    "id": "s21_colusion",
+    "titulo": "Se descubre una colusión de precios",
+    "descripcion": "Empresas se pusieron de acuerdo por años para subir los precios de un producto básico.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Penalizar la colusión con cárcel",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Subir solo las multas",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2014,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_megaincendio",
+    "titulo": "Megaincendio forestal",
+    "descripcion": "Un incendio arrasa miles de hectáreas y un pueblo entero.",
+    "familia": "naturaleza",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Arrendar aviones y declarar zona de catástrofe",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Usar solo los medios disponibles",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -4
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2016,
+   "hasta": 2017,
+   "evento": {
+    "id": "s21_marea_roja",
+    "titulo": "Marea roja en el sur",
+    "descripcion": "Los pescadores no pueden trabajar y acusan al vertimiento de salmones muertos.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Pagar un bono y encargar un estudio independiente",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Atribuirlo a la naturaleza",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_megasequia",
+    "titulo": "La megasequía",
+    "descripcion": "Decenas de comunas dependen de camiones aljibe.",
+    "familia": "naturaleza",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Priorizar el consumo humano en la ley de aguas",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Comprar más camiones aljibe",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2018,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_migracion",
+    "titulo": "Llegan miles de migrantes por el norte",
+    "descripcion": "Familias cruzan por pasos no habilitados y acampan en las plazas de las ciudades del norte.",
+    "familia": "social",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Abrir albergues y regularizar a quienes trabajan",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Endurecer el control de la frontera",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2020,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_pandemia",
+    "titulo": "Una pandemia llega al país",
+    "descripcion": "Los contagios suben y los hospitales piden camas críticas.",
+    "familia": "salud",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Cuarentenas amplias y ayuda a los hogares",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -4
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Cuarentenas por comunas para cuidar el empleo",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2020,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_retiro_fondos",
+    "titulo": "Proyecto para retirar fondos de pensiones",
+    "descripcion": "El Congreso discute permitir retiros de las cuentas de las AFP.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Apoyarlo",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Oponerse y ofrecer más ayudas directas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2016,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_paro_portuario",
+    "titulo": "Paro portuario",
+    "descripcion": "Los trabajadores eventuales de los puertos paralizan el comercio exterior.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Mediar con una mesa tripartita",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Pedir a las empresas que resistan",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1971,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_jap",
+    "titulo": "Juntas de Abastecimiento y Precios",
+    "descripcion": "Los comités vecinales distribuyen alimentos a precio oficial. Los comerciantes acusan control político.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973)",
+    "opciones": [
+     {
+      "texto": "Darles más atribuciones",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Pactar el abastecimiento con los comerciantes",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1972,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_mercado_negro",
+    "titulo": "Crece el mercado negro",
+    "descripcion": "Faltan aceite, azúcar y cigarrillos en los almacenes, pero se venden más caros por fuera.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inflación en Chile (1878-2002)",
+    "opciones": [
+     {
+      "texto": "Congelar precios y fiscalizar",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Reajustar los precios oficiales",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "fiscal",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1972,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_cordones",
+    "titulo": "Los cordones industriales toman fábricas",
+    "descripcion": "Trabajadores de varias industrias ocupan las plantas y exigen pasarlas al área social.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973)",
+    "opciones": [
+     {
+      "texto": "Incorporarlas al área social",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "texto": "Devolverlas y negociar con la oposición",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1971,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_dialogo_dc",
+    "titulo": "Conversaciones con la Democracia Cristiana",
+    "descripcion": "La DC ofrece votar una reforma que delimite las tres áreas de la economía.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973)",
+    "opciones": [
+     {
+      "texto": "Negociar la reforma de las tres áreas",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": -3
+       },
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Romper las conversaciones",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1971,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_emision",
+    "titulo": "Hacienda propone emitir para cubrir el déficit",
+    "descripcion": "Los reajustes y las empresas del área social cuestan más de lo que se recauda.",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inflación en Chile (1878-2002)",
+    "opciones": [
+     {
+      "texto": "Emitir dinero",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Recortar gastos y subir tarifas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1971,
+   "hasta": 1973,
+   "evento": {
+    "id": "up_tomas_fundos",
+    "titulo": "Tomas de fundos en el sur",
+    "descripcion": "Campesinos y militantes ocupan fundos que no cumplen la reforma agraria.",
+    "familia": "social",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Reforma agraria (1962-1973)",
+    "opciones": [
+     {
+      "texto": "Expropiarlos de inmediato",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Desalojar y expropiar según la ley",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1924,
+   "evento": {
+    "id": "par_interpelacion",
+    "titulo": "La Cámara interpela al ministro del Interior",
+    "descripcion": "La mayoría pide explicaciones por el nombramiento de un intendente.",
+    "familia": "politica",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La república parlamentaria (1891-1925)",
+    "opciones": [
+     {
+      "texto": "Ceder el cargo a la mayoría",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Defender al intendente",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1924,
+   "evento": {
+    "id": "par_leyes_periodicas",
+    "titulo": "El Congreso retiene las leyes periódicas",
+    "descripcion": "Sin acuerdo con la mayoría no se aprueban las contribuciones ni el presupuesto.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1891-1925",
+    "opciones": [
+     {
+      "texto": "Formar un gabinete de la mayoría",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Esperar que la mayoría ceda",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1891,
+   "hasta": 1924,
+   "evento": {
+    "id": "par_combinacion",
+    "titulo": "Cambia la combinación de partidos",
+    "descripcion": "La Alianza Liberal y la Coalición se disputan a los votos sueltos del Senado.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1891-1925",
+    "opciones": [
+     {
+      "texto": "Pactar con la nueva combinación",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Gobernar con ministros independientes",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1820,
+   "evento": {
+    "id": "gue_reclutamiento",
+    "titulo": "Faltan soldados en el ejército",
+    "descripcion": "Los batallones están incompletos y los hacendados no entregan a sus peones.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "opciones": [
+     {
+      "texto": "Reclutar por la fuerza en las haciendas",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Pagar enganche y prometer tierras",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1820,
+   "evento": {
+    "id": "gue_abastecimiento",
+    "titulo": "El ejército no tiene con qué vestirse",
+    "descripcion": "Los soldados piden ponchos y zapatos antes de la campaña de invierno.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)",
+    "opciones": [
+     {
+      "texto": "Requisar paños y cueros",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Pedir un préstamo a los comerciantes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1879,
+   "hasta": 1883,
+   "evento": {
+    "id": "gp_bloqueo",
+    "titulo": "El bloqueo de los puertos enemigos",
+    "descripcion": "La escuadra debe decidir si bloquea los puertos o persigue a los blindados enemigos.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "opciones": [
+     {
+      "texto": "Perseguir a la escuadra enemiga",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Mantener el bloqueo",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1879,
+   "hasta": 1883,
+   "evento": {
+    "id": "gp_enrolamiento",
+    "titulo": "Miles se enrolan para ir al norte",
+    "descripcion": "Las oficinas de enganche no dan abasto, pero falta con qué armarlos.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "opciones": [
+     {
+      "texto": "Comprar armas en Europa",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Armar solo a los regimientos de línea",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1880,
+   "hasta": 1883,
+   "evento": {
+    "id": "gp_salitreras",
+    "titulo": "Qué hacer con las salitreras ocupadas",
+    "descripcion": "Las oficinas de Tarapacá pasan a manos chilenas. ¿Del Estado o de privados?",
+    "familia": "economia",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "opciones": [
+     {
+      "texto": "Devolverlas a los acreedores privados y cobrar impuesto a la exportación",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Que el Estado las explote",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1881,
+   "hasta": 1883,
+   "evento": {
+    "id": "gp_ocupacion_lima",
+    "titulo": "La ocupación se alarga",
+    "descripcion": "El ejército ocupa Lima, pero en la sierra siguen las montoneras.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "opciones": [
+     {
+      "texto": "Negociar la paz con un gobierno peruano",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Perseguir a las montoneras en la sierra",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1973,
+   "hasta": 1974,
+   "evento": {
+    "id": "rm_colas_precios",
+    "titulo": "Precios libres y sueldos congelados",
+    "descripcion": "Los productos vuelven a los almacenes, pero los sueldos no alcanzan. Los dirigentes vecinales piden ayuda.",
+    "familia": "economia",
+    "fuente": "CIEPLAN: Balance económico-social del régimen militar (30-abr-1988)",
+    "opciones": [
+     {
+      "texto": "Dar un bono a los trabajadores de menores ingresos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Mantener los sueldos para frenar la inflación",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1976,
+   "evento": {
+    "id": "rm_empleo_publico",
+    "titulo": "Despidos en el sector público",
+    "descripcion": "Hacienda propone reducir la planta de los servicios públicos para equilibrar el presupuesto.",
+    "familia": "economia",
+    "fuente": "CIEPLAN: Balance económico-social del régimen militar (30-abr-1988)",
+    "opciones": [
+     {
+      "texto": "Despidos graduales con indemnización",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Despidos inmediatos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1991,
+   "evento": {
+    "id": "tr_colera",
+    "titulo": "Aparece el cólera",
+    "descripcion": "Se confirman casos de cólera en Santiago. Se sospecha de las verduras regadas con aguas servidas.",
+    "familia": "salud",
+    "fuente": "Ministerio de Salud de Chile: brote de cólera de 1991",
+    "opciones": [
+     {
+      "texto": "Prohibir el riego con aguas servidas y las verduras crudas en restaurantes",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       },
+       {
+        "ind": "capital",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Esperar a ver si se extiende",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1991,
+   "evento": {
+    "id": "tr_aluvion",
+    "titulo": "Aluvión en Antofagasta",
+    "descripcion": "Una lluvia inusual baja por las quebradas y arrasa barrios enteros de Antofagasta.",
+    "familia": "naturaleza",
+    "fuente": "Senapred (ex Onemi): aluvión de Antofagasta del 18 de junio de 1991",
+    "opciones": [
+     {
+      "texto": "Decretar zona de catástrofe y reconstruir con fondos especiales",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Dejar la reconstrucción al municipio",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1991,
+   "evento": {
+    "id": "tr_huelga_hambre",
+    "titulo": "Presos políticos en huelga de hambre",
+    "descripcion": "Presos condenados por tribunales militares piden su libertad. Sus familias acampan frente a las cárceles.",
+    "familia": "politica",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-",
+    "opciones": [
+     {
+      "texto": "Acelerar la revisión de causas y los indultos",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Dejarlo en manos de los tribunales",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1993,
+   "evento": {
+    "id": "tr_retorno",
+    "titulo": "Vuelven los exiliados",
+    "descripcion": "Miles de familias retornan y piden trabajo, vivienda y que se reconozcan sus títulos.",
+    "familia": "social",
+    "fuente": "BCN Ley Chile: Ley 18.994 (1990), Oficina Nacional de Retorno",
+    "opciones": [
+     {
+      "texto": "Crear una oficina de retorno con ayudas",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 2
+       }
+      ]
+     },
+     {
+      "texto": "Tratarlos como a cualquier otro postulante",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1995,
+   "hasta": 1997,
+   "evento": {
+    "id": "tr_carbon",
+    "titulo": "El fin del carbón en Lota",
+    "descripcion": "La mina de Lota pierde plata cada año. Los mineros piden que no se cierre.",
+    "familia": "economia",
+    "fuente": "Biblioteca del Congreso Nacional (BCN): cierre de la mina de carbón de Lota (1997)",
+    "opciones": [
+     {
+      "texto": "Cerrar con jubilaciones anticipadas y un plan de reconversión",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 1
+       }
+      ]
+     },
+     {
+      "texto": "Cerrar sin plan especial",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2010,
+   "evento": {
+    "id": "s21_mineros",
+    "titulo": "Mineros atrapados en el norte",
+    "descripcion": "Un derrumbe deja a 33 mineros atrapados a 700 metros de profundidad. Nadie sabe si siguen vivos.",
+    "familia": "seguridad",
+    "fuente": "Senado de Chile: comisión investigadora del accidente de la mina San José (2010)",
+    "opciones": [
+     {
+      "texto": "Que el Estado tome el rescate con todos los recursos",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -3
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       }
+      ]
+     },
+     {
+      "texto": "Dejar el rescate a la empresa",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -4
+       },
+       {
+        "ind": "fiscal",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 2020,
+   "hasta": 2021,
+   "evento": {
+    "id": "s21_vacunas",
+    "titulo": "Llegan las vacunas",
+    "descripcion": "Las primeras dosis contra el coronavirus llegan al país. Todos quieren saber cuándo les toca.",
+    "familia": "salud",
+    "fuente": "Ministerio de Salud de Chile: plan de vacunación contra el SARS-CoV-2 (2021)",
+    "opciones": [
+     {
+      "texto": "Vacunar por grupos de riesgo con un calendario público",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 3
+       }
+      ]
+     },
+     {
+      "texto": "Que cada municipio organice su vacunación",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "desde": 1815,
+   "hasta": 1817,
+   "evento": {
+    "id": "ind_montoneras",
+    "titulo": "Asaltan un pueblo del sur",
+    "descripcion": "Una montonera patriota asalta un pueblo, quema los papeles del gobierno y desaparece en la cordillera.",
+    "familia": "seguridad",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)",
+    "opciones": [
+     {
+      "texto": "Enviar una columna a perseguirla",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -2
+       },
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "texto": "Reforzar la guardia de Santiago",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
        }
       ]
      }

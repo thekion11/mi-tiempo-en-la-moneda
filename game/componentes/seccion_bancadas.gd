@@ -93,7 +93,7 @@ static func _proyecto(motor: MotorTurno, x: Dictionary, cambio: Callable) -> Con
 	var minimo := int(pr.get("minimo", 0))
 	var ok := si >= minimo
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
-	v.add_child(Tema.etiqueta(Idioma.t("%s: %d votos esperados de %d necesarios · %s") % [String(nombres["camara" if camara else "senado"]), si, minimo,
+	v.add_child(Tema.etiqueta(Idioma.t("%s: %d votos esperados de %d necesarios · %s") % [Idioma.t(String(nombres["camara" if camara else "senado"])), si, minimo,
 		(Idioma.t("sobran %d") % (si - minimo)) if ok else (Idioma.t("faltan %d") % (minimo - si))], 12, Tema.bien() if ok else Tema.mal(), false, 600))
 	v.add_child(FilasUI.chip_barra(100.0 * float(si) / float(maxi(1, int(pr.get("total", 1)))), Tema.bien() if ok else Tema.mal()))
 	var neg: Dictionary = bc.proyecto(cid).get("neg", {})
@@ -186,13 +186,13 @@ static func charla(desde: Node, motor: MotorTurno, cid: String, bid: String, cam
 static func _costo_texto(cs: Dictionary, o: Dictionary) -> String:
 	var partes: Array[String] = []
 	if float(cs["capital"]) > 0.0:
-		partes.append(Idioma.t("%s de capital") % Tema.dec(float(cs["capital"])))
+		partes.append(Idioma.t("%s de capital") % Tema.num(float(cs["capital"])))
 	if float(cs["cohesion"]) > 0.0:
-		partes.append(Idioma.t("%s de cohesión") % Tema.dec(float(cs["cohesion"])))
+		partes.append(Idioma.t("%s de cohesión") % Tema.num(float(cs["cohesion"])))
 	if float(cs["aprobacion"]) > 0.0:
-		partes.append(Idioma.t("%s de aprobación") % Tema.dec(float(cs["aprobacion"])))
+		partes.append(Idioma.t("%s de aprobación") % Tema.num(float(cs["aprobacion"])))
 	if float(cs["fiscal"]) > 0.0:
-		partes.append(Idioma.t("%s de caja en %d semanas") % [Tema.dec(float(cs["fiscal"])), int(o.get("semanas", 0))])
+		partes.append(Idioma.t("%s de caja en %d semanas") % [Tema.num(float(cs["fiscal"])), int(o.get("semanas", 0))])
 	if o.has("recorte"):
 		partes.append(Idioma.t("el proyecto rinde %s menos") % Tema.pct(float(o["recorte"]) * 100.0))
 	return Idioma.t("cuesta ") + (", ".join(partes) if not partes.is_empty() else Idioma.t("nada"))

@@ -2,7 +2,8 @@ class_name MotorLogros
 extends RefCounted
 ## Logros con bono de aprobación (P07-02, dueño 7-dic-2026). Catálogo y cifras en data/leyes.json › logros.
 ## Cada amanecer de gobierno se revisan las condiciones; lo que se cumple queda desbloqueado para siempre en
-## estado.extra["logros"] = {id: semana}. Luego cada logro suma su bono semanal de aprobación «sin tope» (solo el techo de 100):
+## estado.extra["logros"] = {id: semana}. Con modo «semanal» cada logro suma su bono cada semana «sin tope» (solo el techo de 100);
+## con modo «unico» (R1-equilibrio, 22-dic-2026: el bono semanal acumulaba ventaja permanente) lo suma una sola vez, al desbloquearse.
 ## «Palabra cumplida» (todas las promesas) suma bono_promesas y cada otro suma bono_por_logro.
 ## Todo se deriva del estado (no hay entrada de guardado): el replay lo vuelve a calcular igual. No usa el RNG.
 ## Una partida «con trucos» (P07-01) no gana logros ni bonos.
@@ -40,10 +41,21 @@ func catalogo() -> Array:
 	return res
 
 
+func unico() -> bool:
+	## R1-equilibrio (22-dic-2026): con modo «unico» cada logro suma su bono una sola vez, al desbloquearse, en vez de cada semana.
+	return String(_cfg().get("modo", "semanal")) == "unico"
+
+
+func bono_de(id: String) -> float:
+	## Bono de aprobación de un logro: el de las promesas o el común.
+	var c := _cfg()
+	return float(c["bono_promesas"]) if id == String(c["id_promesas"]) else float(c["bono_por_logro"])
+
+
 func bono_semanal() -> float:
-	## Aprobación que suman los logros cada semana (0 en una partida con trucos).
+	## Aprobación que suman los logros cada semana (0 en una partida con trucos y en modo «unico», donde suman una sola vez).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	if _m.mod.trucos.con_trucos():
+	if _m.mod.trucos.con_trucos() or unico():
 		return 0.0
 	var ya := desbloqueados()
 	var c := _cfg()
@@ -187,7 +199,10 @@ func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
-	revisar()
+	var nuevos := revisar()
 	var b := bono_semanal()
+	if unico():  # el bono de cada logro nuevo, una sola vez (revisar() no desbloquea nada con trucos)
+		for id in nuevos:
+			b += bono_de(id)
 	if b > 0.0:
 		_m.fx.sumar_ind("aprobacion", b, String(_cfg()["texto_motivo"]))

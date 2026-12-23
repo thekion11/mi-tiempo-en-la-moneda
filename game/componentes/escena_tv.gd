@@ -107,8 +107,11 @@ func _draw() -> void:
 	var a: float = 0.55 + 0.45 * sin(_t * 4.0) if Movimiento.activo() else 1.0
 	draw_circle(r.position + Vector2(10.0, 11.0), 4.0, Color(Tema.CREMA, a))
 	draw_string(f, r.position + Vector2(18.0, 15.5), tr(vivo), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
-	for k in range(rondas):  # puntos de ronda a la derecha
-		var p := Vector2(w - 22.0 - 16.0 * float(rondas - 1 - k), r.get_center().y)
+	var debate := tipo != "franja" and not _radio() and not nombre.to_lower().contains("entrevista")
+	if debate:  # R2-interfaz: el reloj de la respuesta va arriba a la derecha, junto a la insignia: las opciones ya no lo tapan
+		_cronometro(Vector2(w - 34.0, r.get_center().y + 4.0))
+	for k in range(rondas):  # puntos de ronda a la derecha (a la izquierda del reloj en el debate)
+		var p := Vector2(w - (72.0 if debate else 22.0) - 16.0 * float(rondas - 1 - k), r.get_center().y)
 		if k < ronda:
 			draw_circle(p, 5.0, Tema.ORO)
 		else:
@@ -145,7 +148,6 @@ func _debate(w: float, h: float) -> void:
 		var rot := tr("Tú") if lado < 0.0 else tr("Rival")
 		var fr := Tema.fuente_texto(600)
 		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), tr(rot), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
-	_cronometro(Vector2(w * 0.5, h * 0.46))
 	_reacciones(w, h)
 	var r := Rect2(w * 0.5 - 50.0, y - 30.0, 100.0, 6.0)  # reacción del público, entre los atriles: sube y baja
 	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), tr("Reacción del público"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.55))
@@ -203,14 +205,12 @@ func _cronometro(c: Vector2) -> void:
 	## Centro del debate (revisión del usuario del 30-nov-2026: «un vacío enorme»): reloj de la respuesta que corre de
 	## 60 a 0 segundos. Sin animaciones queda quieto en 0:45.
 	var seg := 60.0 - fmod(_t * 2.0, 60.0) if Movimiento.activo() else 45.0
-	draw_arc(c, 34.0, 0.0, TAU, 48, Color(Tema.CREMA, 0.12), 4.0, true)
-	draw_arc(c, 34.0, -PI * 0.5, -PI * 0.5 + TAU * seg / 60.0, 48, Color(Tema.ORO, 0.75) if seg > 10.0 else Color(Tema.ROJO, 0.85), 4.0, true)
+	draw_circle(c, 22.0, Color(Tema.OCEANO, 0.85))
+	draw_arc(c, 20.0, 0.0, TAU, 40, Color(Tema.CREMA, 0.18), 3.0, true)
+	draw_arc(c, 20.0, -PI * 0.5, -PI * 0.5 + TAU * seg / 60.0, 40, Color(Tema.ORO, 0.9) if seg > 10.0 else Color(Tema.ROJO, 0.95), 3.0, true)
 	var f := Tema.fuente_titulo()
 	var t := "0:%02d" % int(ceil(seg))
-	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, 7.0), tr(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Tema.CREMA, 0.9))
-	var fr := Tema.fuente_texto(600)
-	var sub := tr("Tiempo de respuesta · ronda %d de %d") % [ronda, rondas]
-	draw_string(fr, c + Vector2(-fr.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, 54.0), tr(sub), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.65))
+	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 0.5, 4.5), tr(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(Tema.CREMA, 0.95))
 
 
 func _reacciones(w: float, h: float) -> void:

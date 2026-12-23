@@ -35,6 +35,11 @@ func _st() -> Dictionary:
 	return {"ciclo": e.ciclo, "postura": "", "semanas": "", "comisiones": [], "usos": {}, "mesas": 0}
 
 
+func estado_periodo() -> Dictionary:
+	## Estado del periodo de oposición en curso, solo para leer (el de otro periodo vuelve vacío). Lo usa la interfaz (§R11).
+	return _st()
+
+
 func semanas() -> int:
 	## Cuántas semanas dura este periodo de oposición (la duración elegida, o la corta por defecto).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
@@ -74,12 +79,15 @@ func _usada(clave: String) -> bool:
 
 
 func verificar(accion: String, id: String) -> Dictionary:
-	## ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada.
+	## ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada y, desde
+	## §R11, las de OposicionOfensiva (fiscalizar, investigadora, interpelar, acusar, ley_alt, alianza).
 	var e := (_ref.get_ref() as MotorTurno).estado
 	if e.etapa != "oposicion":
 		return {"ok": false, "razon": "opo_fuera_de_etapa"}
 	var cfg := _cfg()
 	var st := _st()
+	if OposicionOfensiva.ACCIONES.has(accion):  # §R11: fiscalizar, investigar, interpelar, acusar, leyes alternativas y alianza
+		return OposicionOfensiva.verificar(_ref.get_ref() as MotorTurno, st, accion, id)
 	if (accion == "comision" or accion == "bancada") and (_ref.get_ref() as MotorTurno).legal.sin_congreso():
 		return {"ok": false, "razon": "opo_sin_congreso"}  # época sin Congreso (§FD): ni comisiones ni bancada
 	match accion:
@@ -150,6 +158,12 @@ func actuar(accion: String, id: String) -> Dictionary:
 		_m.fx.sumar_ind("capital", -float(v["costo"]))
 	var exito := true
 	var efectos: Array = []
+	var detalle := {}
+	if OposicionOfensiva.ACCIONES.has(accion):
+		var r := OposicionOfensiva.actuar(_m, st, accion, id, _suerte)
+		exito = bool(r["exito"])
+		efectos = r["efectos"]
+		detalle = r["detalle"]
 	match accion:
 		"postura":
 			st["postura"] = id
@@ -177,7 +191,7 @@ func actuar(accion: String, id: String) -> Dictionary:
 			efectos = Datos.por_id(cfg["bancada"], id)["efectos"]
 	_aplicar(efectos)
 	e.registrar_accion("oposicion", {"accion": accion, "id": id, "exito": exito})
-	return {"ok": true, "exito": exito, "efectos": efectos}
+	return {"ok": true, "exito": exito, "efectos": efectos, "detalle": detalle}
 
 
 func amanecer() -> void:
@@ -194,4 +208,5 @@ func vista() -> Dictionary:
 	var st := _st()
 	return {"postura": String(st["postura"]), "semanas": semanas(), "semanas_restantes": maxi(0, semanas() - (_ref.get_ref() as MotorTurno).estado.turno_actual + 1), "comisiones": (st["comisiones"] as Array).duplicate(),
 			"mesas_restantes": maxi(0, int(_cfg()["mesa"]["max_por_periodo"]) - int(st["mesas"])), "prob_negociar": prob_negociar(),
-			"usada": {"negociar": _usada("negociar"), "criticar": _usada("criticar"), "bancada": _usada("bancada")}}
+			"usada": {"negociar": _usada("negociar"), "criticar": _usada("criticar"), "bancada": _usada("bancada")},
+			"ofensiva": OposicionOfensiva.vista(_ref.get_ref() as MotorTurno, st) if not OposicionOfensiva.cfg(_ref.get_ref() as MotorTurno).is_empty() else {}}

@@ -11,12 +11,14 @@ const PESTANAS := [["juego", "Del juego"], ["epocas", "Épocas"], ["mios", "Mío
 const AVISO_COMUNIDAD := "Escenario de la comunidad: Mis Años en La Moneda no lo respalda. Puede contener nombres reales."
 
 static var pestana := "juego"  # se recuerda al volver del editor
+static var busqueda := ""  # lo escrito en el buscador de «Del juego», «Míos» e «Importados» (R2-editor)
 
 var datos: Dictionary = {}
 var _col: VBoxContainer
 var _lista: VBoxContainer
 var _fichas: HBoxContainer
 var _aviso: Label
+var _buscar: LineEdit
 var _borrar_pendiente := ""  # id del escenario que pide un segundo toque para borrarse
 var _vista := ""  # pestaña (y época abierta): al cambiar, la lista vuelve arriba; al rearmar la misma (borrar, importar), no
 
@@ -52,6 +54,12 @@ func _ready() -> void:
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, false, 600)
 	_aviso.visible = false
 	_col.add_child(_aviso)
+	_buscar = Tema.campo(tr("Buscar por título, autor o tema"), 40, busqueda)  # R2-editor: la pestaña Épocas trae su propio buscador
+	_buscar.name = "BuscarEscenario"
+	_buscar.text_changed.connect(func(t: String) -> void:
+		busqueda = t
+		_llenar())
+	_col.add_child(_buscar)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -106,18 +114,33 @@ func _llenar() -> void:
 	if vista != _vista and _lista.get_parent() is ScrollContainer:
 		_vista = vista
 		(_lista.get_parent() as ScrollContainer).scroll_vertical = 0
+	_buscar.visible = pestana != "epocas"  # la pestaña Épocas trae su propio buscador (gobernante o año) y el filtro por década
 	if pestana == "epocas":  # §FD, Fase 6: gobiernos de Chile desde la Colonia (ListaEpocas)
 		ListaEpocas.llenar(self, _lista)
 		Movimiento.escalonar(_lista, 0.0, 0.03, 10)
 		return
 	var todos := escenarios()
+	var hallados := todos.filter(func(e: Dictionary) -> bool: return coincide(e, busqueda))
+	if not todos.is_empty() and hallados.is_empty():
+		_lista.add_child(Tema.etiqueta(tr("Ningún escenario coincide con «%s».") % busqueda.strip_edges(), 13, Tema.TEXTO_SUAVE))
 	if todos.is_empty():
 		var vacio := tr("Aún no tienes escenarios propios. Copia uno del juego o crea uno nuevo.") if pestana == "mios" \
 			else tr("Aún no importas escenarios. Pega el texto que te compartió otro jugador con «Importar».")
 		_lista.add_child(Tema.etiqueta(vacio, 13, Tema.TEXTO_SUAVE))
-	for e in todos:
+	for e in hallados:
 		_lista.add_child(_tarjeta(e))
 	Movimiento.escalonar(_lista, 0.0, 0.03, 10)
+
+
+static func coincide(e: Dictionary, texto: String) -> bool:
+	## true si el título, el autor o la descripción traen lo buscado (sin distinguir mayúsculas ni tildes).
+	var q := ListaFiguras._plano(texto.strip_edges())
+	if q == "":
+		return true
+	for k in ["titulo", "autor", "descripcion"]:
+		if ListaFiguras._plano(Idioma.t(str(e.get(k, "")))).contains(q) or ListaFiguras._plano(str(e.get(k, ""))).contains(q):
+			return true
+	return false
 
 
 func _tarjeta(e: Dictionary) -> Control:
@@ -138,20 +161,23 @@ func _tarjeta(e: Dictionary) -> Control:
 	cab.add_child(Tema.etiqueta(Idioma.t(str(e.get("titulo", id))), 16, Tema.ORO, true))
 	var errs := Escenario.errores(e, datos)  # revisado: el catálogo de partidos basta para contarlos (aplicar armaría también eventos y mazo)
 	var autor := str(e.get("autor", ""))
-	var resumen := (tr("%d partidos") % Escenario.catalogo_partidos(datos, e).size()) if errs.is_empty() else tr("Borrador: %d cosas por corregir en «Revisar»") % errs.size()
-	cab.add_child(Tema.etiqueta(resumen + ((" · " + tr("de %s") % autor) if autor != "" else ""), 11, Tema.TEXTO_SUAVE if errs.is_empty() else Tema.BAJA))
+	var resumen := resumen_tarjeta(e, datos) if errs.is_empty() else tr("Borrador: %d cosas por corregir en «Revisar»") % errs.size()
+	var meta := Tema.etiqueta(resumen + ((" · " + tr("de %s") % autor) if autor != "" else ""), 11, Tema.TEXTO_SUAVE if errs.is_empty() else Tema.BAJA)
+	meta.name = "Resumen"
+	cab.add_child(meta)
 	var desc := str(e.get("descripcion", ""))
 	if desc != "":
-		cab.add_child(Tema.etiqueta(Idioma.t(desc), 12, Tema.TEXTO))
+		var d := Tema.etiqueta(Idioma.t(desc), 12, Tema.TEXTO)
+		d.max_lines_visible = 3  # tarjetas compactas: la descripción entera está en la ficha
+		d.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		cab.add_child(d)
 	if pestana == "importados":
 		cab.add_child(Tema.etiqueta(AVISO_COMUNIDAD, 11, Tema.CREMA))
 	var mb := MarginContainer.new()
 	for lado in ["left", "right", "bottom"]:
 		mb.add_theme_constant_override("margin_" + lado, 12)
-	var acciones := GridContainer.new()
-	acciones.columns = 2
-	acciones.add_theme_constant_override("h_separation", 6)
-	acciones.add_theme_constant_override("v_separation", 6)
+	var acciones := HBoxContainer.new()
+	acciones.add_theme_constant_override("separation", 6)
 	mb.add_child(acciones)
 	v.add_child(mb)
 	var j := Tema.boton(tr("Jugar"), Tema.ORO, Tema.TINTA, 14, 44)
@@ -159,7 +185,7 @@ func _tarjeta(e: Dictionary) -> Control:
 	j.disabled = not errs.is_empty()  # un borrador se corrige antes de jugarlo
 	j.pressed.connect(elegir_inicio.bind(e))
 	acciones.add_child(j)
-	var ed := Tema.boton_secundario(tr("Editar") if pestana == "mios" else tr("Editar una copia"), Tema.CREMA, 44)
+	var ed := Tema.boton_secundario(tr("Editar"), Tema.CREMA, 44)  # en «Del juego» e «Importados» se edita una copia
 	ed.name = "Editar"
 	ed.pressed.connect(func() -> void:
 		if pestana == "mios":
@@ -167,34 +193,27 @@ func _tarjeta(e: Dictionary) -> Control:
 		else:
 			editar.emit(AlmacenEscenarios.copia(e), "nuevo"))
 	acciones.add_child(ed)
-	var cp := Tema.boton_secundario(tr("Copiar texto"), Tema.CREMA, 44)
-	cp.name = "CopiarTexto"
-	cp.pressed.connect(func() -> void:
-		AlmacenEscenarios.copiar(e)
-		avisar(tr("Texto copiado. Pégalo en un comentario o mensaje para compartir el escenario.")))
-	acciones.add_child(cp)
-	var ar := Tema.boton_secundario(tr("Descargar archivo"), Tema.CREMA, 44)
-	ar.name = "DescargarArchivo"
-	ar.pressed.connect(func() -> void:
-		var ruta := AlmacenEscenarios.exportar_archivo(e)
-		avisar(tr("No se pudo guardar el archivo.") if ruta == "" else tr("Archivo listo: %s") % ruta))
-	ar.visible = not OS.has_feature("android")  # en Android la carpeta del juego es privada: se comparte con «Copiar texto»
-	acciones.add_child(ar)
-	if pestana != "juego":
-		var fi := Tema.boton_secundario(tr("Copiar ficha"), Tema.CREMA, 44)  # tarjeta para la galería o para mandar junto al texto
-		fi.name = "CopiarFicha"
-		fi.disabled = not errs.is_empty()
-		fi.pressed.connect(func() -> void:
-			if FichaEscenario.copiar(e, datos):
-				avisar(tr("Ficha copiada. Mándala junto al texto del escenario para presentarlo.")))
-		acciones.add_child(fi)
-		var bo := Tema.boton_secundario(tr("Borrar"), Tema.BAJA, 44)
-		bo.name = "Borrar"
-		bo.pressed.connect(_borrar.bind(id))
-		acciones.add_child(bo)
+	var cm := Tema.boton_secundario(tr("Compartir"), Tema.CREMA, 44)  # código corto, texto, archivo, ficha y borrar (CompartirEscenario.hoja)
+	cm.name = "Compartir"
+	cm.pressed.connect(func() -> void: CompartirEscenario.hoja(self, e, errs.is_empty(), pestana))
+	acciones.add_child(cm)
 	for b in acciones.get_children():
 		(b as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return panel
+
+
+static func resumen_tarjeta(e: Dictionary, d: Dictionary) -> String:
+	## «Dificultad · semanas · partidos · modos»: lo que hace falta para elegir sin abrir la ficha.
+	var dif := DificultadEscenario.nivel(e, d)
+	var partes: Array[String] = []
+	partes.append((Idioma.t("Dificultad: %s") if bool(dif["medida"]) else Idioma.t("Dificultad estimada: %s")) % Idioma.t(String(DificultadEscenario.NIVELES[dif["nivel"]])))
+	partes.append(Idioma.t("%d semanas") % int(DificultadEscenario.semanas(e, d)["gobierno"]))
+	partes.append(Idioma.t("%d partidos") % Escenario.catalogo_partidos(d, e).size())
+	if InicioEscenario.es_gobierno(e):
+		partes.append(Idioma.t("sugiere empezar en el gobierno"))
+	if EscenarioModos.jugador(e).size() > 0:
+		partes.append(Idioma.t("con personaje"))
+	return " · ".join(partes)
 
 
 func elegir_inicio(e: Dictionary, modos: Dictionary = {}) -> void:
@@ -202,7 +221,7 @@ func elegir_inicio(e: Dictionary, modos: Dictionary = {}) -> void:
 	HojaInicio.abrir(self, e, func(c: Dictionary) -> void: jugar.emit(c), modos)
 
 
-func _borrar(id: String) -> void:
+func borrar(id: String) -> void:
 	if _borrar_pendiente != id:  # un segundo toque confirma: borrar no se deshace
 		_borrar_pendiente = id
 		avisar(tr("Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."))
@@ -211,6 +230,9 @@ func _borrar(id: String) -> void:
 	_borrar_pendiente = ""
 	avisar(tr("Escenario borrado."))
 	_llenar()
+	var hoja := find_child("HojaCompartir", false, false)
+	if hoja != null:
+		hoja.queue_free()
 
 
 func avisar(t: String) -> void:
@@ -253,7 +275,7 @@ func _abrir_importar() -> void:
 	mc.add_child(c)
 	c.add_child(Tema.etiqueta("Importar un escenario", 20, Tema.TEXTO, true))
 	c.add_child(Tema.etiqueta(AVISO_COMUNIDAD, 12, Tema.CREMA))
-	c.add_child(Tema.etiqueta("Pega el texto completo del escenario, desde la primera llave hasta la última.", 12, Tema.TEXTO_SUAVE))
+	c.add_child(Tema.etiqueta("Pega el código corto (empieza con MAM1:) o el texto completo del escenario, o abre el archivo .json.", 12, Tema.TEXTO_SUAVE))
 	var te := TextEdit.new()
 	te.name = "TextoEscenario"
 	te.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -274,6 +296,16 @@ func _abrir_importar() -> void:
 	pegar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pegar.pressed.connect(func() -> void: _pegar(te))
 	fila.add_child(pegar)
+	if CompartirEscenario.hay_selector():  # R2-editor: un .json desde el teléfono (Android: selector del sistema) o el escritorio
+		var arch := Tema.boton_secundario(tr("Abrir archivo"), Tema.CREMA, 48)
+		arch.name = "AbrirArchivo"
+		arch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var al_leer := func(t: String) -> void:
+			if is_instance_valid(te):
+				te.text = t
+				errores.text = tr("No se pudo leer el archivo.") if t == "" else ""
+		arch.pressed.connect(func() -> void: CompartirEscenario.abrir_json(al_leer))
+		fila.add_child(arch)
 	var ok := Tema.boton(tr("Revisar e importar"), Tema.ORO, Tema.TINTA, 14, 48)
 	ok.name = "RevisarImportar"
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL

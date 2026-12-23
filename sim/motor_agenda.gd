@@ -74,8 +74,8 @@ func estado_agenda() -> Dictionary:
 
 
 func _recargo(urg: Dictionary) -> float:
-	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto sobre max_simultaneos resta apoyo a todos (revisión 16-dic, B1).
-	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0))
+	## Urgencia más congestión (cada proyecto sobre max_simultaneos resta apoyo a todos, B1) menos agenda.patrocinio (el mensaje del Ejecutivo suma votos: §R7 y R1).
+	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0)) - float(_cfg().get("patrocinio", 0.0))
 
 
 func _prob_tc(tipo_id: String) -> float:
@@ -232,7 +232,7 @@ func en_tramite() -> Array[Dictionary]:
 
 func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary:
 	## Mensaje del Ejecutivo: presenta una ley del catálogo (aunque no esté en la mano) con una urgencia. Cuesta los movimientos de la carta
-	## (nada si se delega en un ministro, con su riesgo de fallo) más el capital de la urgencia. Devuelve {ok, razon, corrector, ...}.
+	## (delegacion.costo_mov si se delega en un ministro, con su riesgo de fallo) más el capital de la urgencia. Devuelve {ok, razon, corrector, ...}.
 	var _m: MotorTurno = _ref.get_ref()
 	if not _m._cartas_por_id.has(carta_id):
 		return {"ok": false, "razon": "carta_inexistente"}
@@ -254,7 +254,7 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		var v := _m.gabinete.validar_delegacion(ministro_id)
 		if not bool(v["ok"]):
 			return v
-	var costo := 0 if delegar else _m.costo_carta(carta, ministro_id)
+	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegar else _m.costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta lo mismo que en la mano
 	if costo > _m.estado.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.ind("capital") < float(urg["costo_capital"]):
@@ -343,7 +343,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 				return _rechazar(p, p.get("ultimo_voto", {}), {"recurso": true, "cae": true}, false)
 			_entrar(p, "promulgacion")
 		_:
-			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]) * float(p.get("tc_escala", 1.0)), String(p["region"]))
+			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]) * float(p.get("tc_escala", 1.0)) * float(_cfg().get("bono_efecto", 1.0)), String(p["region"]))  # §R7: la agenda rinde más
 			_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": true, "agenda": true, "tc": bool(p["tc_recurso"])})
 			return _final(p, true, p.get("ultimo_voto", {}), {"recurso": bool(p["tc_recurso"]), "cae": false})
 	return {}

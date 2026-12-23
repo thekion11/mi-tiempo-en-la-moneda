@@ -24,11 +24,14 @@ static func resultado(motor: MotorTurno) -> String:
 		partes.append((Idioma.t("Le ganaste la elección a %s.") if gano else Idioma.t("Perdiste la elección frente a %s, como en la historia real.")) % TextosEpoca.nombre(Escenario._s(rv.get("nombre"))))  # el rival va dentro de la frase: un nombre o «la candidatura que ganó la elección real»
 	match e.etapa:
 		"fin_mandato":
-			partes.append(Idioma.t("Terminaste el mandato con %s %% de aprobación.") % Tema.dec(float(r.get("aprobacion", e.ind("aprobacion")))))
+			partes.append((Idioma.t("Terminaste el periodo con %s %% de legitimidad.") if EscenarioLegitimidad.hay(esc) else Idioma.t("Terminaste el mandato con %s %% de aprobación.")) % Tema.dec(float(r.get("aprobacion", e.ind("aprobacion")))))
 		"crisis":
-			partes.append(Idioma.t("Tu gobierno cayó en la semana %d.") % e.turno_actual)
+			var fh := EscenarioFinales.historico(motor)  # R2: el final histórico de la época llegó como en la historia real
+			partes.append((Idioma.t("Como en la historia real: %s.") % Idioma.t(String(fh["titulo"]))) if not fh.is_empty() else (Idioma.t("Tu gobierno cayó en la semana %d.") % e.turno_actual))
 		"derrota_electoral":
 			partes.append(Idioma.t("No llegaste a La Moneda: tu voto fue %s %%.") % Tema.dec(float(r.get("voto_final", 0.0))))
+	for f in EscenarioFinales.evitados(motor):  # R2: «Cambiar la historia» con sentido: el final histórico que evitaste
+		partes.append(Idioma.t(String(f["evitado"])))
 	return " ".join(partes)
 
 

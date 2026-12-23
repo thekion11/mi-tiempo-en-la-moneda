@@ -58,7 +58,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tx.custom_minimum_size.x = 1.0
 	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"]))), 12, Tema.TEXTO, false, 700)
+	var nom := Tema.etiqueta_corta(TableroGabinete.corto(slot, Idioma.t(String(m["cartera"])), String(m.get("corto", ""))), 12, Tema.TEXTO, false, 700)
 	nom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(nom)
 	var sub := Tema.etiqueta_corta(String(m["alias"]), 11, Tema.TEXTO_SUAVE)
@@ -67,7 +67,7 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(sub)
 	fila.add_child(tx)
-	var estado := Idioma.t("%s · %d sem") % [String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", ""), int(m["semanas_restantes"])] if bool(m["activo"]) else (Idioma.t("Dar extra") if bool(m["puede_asignar"]) else Idioma.t("No ahora"))
+	var estado := Idioma.t("%s · %d sem") % [Idioma.t(String(p["niveles"][m["nivel"]]["nombre"]).replace("Refuerzo ", "")), int(m["semanas_restantes"])] if bool(m["activo"]) else (Idioma.t("Dar extra") if bool(m["puede_asignar"]) else Idioma.t("No ahora"))
 	var et := Tema.etiqueta_corta(estado, 11, Tema.ORO if bool(m["activo"]) or bool(m["puede_asignar"]) else Tema.TEXTO_SUAVE, false, 700)
 	et.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(et)
@@ -124,18 +124,18 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 	for nivel in m["niveles_posibles"]:
 		var n: Dictionary = p["niveles"][nivel]
 		var costo := Idioma.t("fiscal −%s") % Tema.dec(float(n["fiscal"]), 0) + ("" if float(n["capital"]) <= 0.0 else Idioma.t("\ncapital −%s") % Tema.dec(float(n["capital"]), 0))
-		var b := Tema.boton("%s\n%s" % [String(n["nombre"]).replace("Refuerzo ", "").capitalize(), costo], Tema.ROJO if nivel == "medio" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton("%s\n%s" % [Idioma.t(String(n["nombre"]).replace("Refuerzo ", "")).capitalize(), costo], Tema.ROJO if nivel == "medio" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 1.0  # las tres comparten el ancho
 		var asignar := func() -> void:
 			var r := motor.presupuesto.asignar(slot, String(nivel), elegidas)
 			if not bool(r.get("ok", false)):
-				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel."))]  # la alternativa siempre (#174)
+				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), Idioma.t(String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel.")))]  # la alternativa siempre (#174)
 				return
-			Feedback.sonar("decision")
+			Feedback.sonar("monedas")  # §R11: la plata se mueve
 			_abierto = slot
-			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
+			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"]), String(m.get("corto", ""))), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
 			al_cambio.call()
 		b.pressed.connect(func() -> void:
 			for h in confirmar.get_children():

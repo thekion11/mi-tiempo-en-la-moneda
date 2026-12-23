@@ -1,0 +1,47 @@
+{
+ "archivo": "subsidios.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "pgu": {
+   "nombre": "Universal Guaranteed Pension",
+   "base_legal": "Law 21.419"
+  },
+  "gratuidad": {
+   "nombre": "Free higher education",
+   "base_legal": "Law 21.091"
+  },
+  "suf": {
+   "nombre": "Single Family Subsidy",
+   "base_legal": "Law 18.020"
+  },
+  "aporte_familiar": {
+   "nombre": "Permanent Family Contribution (March bonus)",
+   "base_legal": "Law 20.743"
+  },
+  "subsidio_electrico": {
+   "nombre": "Electricity subsidy",
+   "base_legal": "Law 21.667"
+  },
+  "agua_potable": {
+   "nombre": "Drinking water subsidy",
+   "base_legal": "Law 18.778"
+  },
+  "transporte_publico": {
+   "nombre": "Public transport subsidy (and its regional mirror)",
+   "base_legal": "Law 20.378"
+  },
+  "ds49": {
+   "nombre": "Solidarity Fund housing subsidy (DS 49)",
+   "base_legal": "Supreme Decree 49 (Housing and Urban Planning); amount set by a line item of the Budget Law"
+  },
+  "ds52_arriendo": {
+   "nombre": "Rent subsidy (DS 52)",
+   "base_legal": "Supreme Decree 52 (Housing and Urban Planning); amount set by a line item of the Budget Law"
+  },
+  "pae_junaeb": {
+   "nombre": "School Meals Program (Junaeb)",
+   "base_legal": "Program funded by a line item of the Budget Law (Junaeb)"
+  }
+ }
+}

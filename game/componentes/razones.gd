@@ -50,6 +50,13 @@ const TEXTOS := {
 	"sector_sin_ministro": "Necesitas un ministro de ese sector en tu gabinete: elige otro sector.",
 	"requiere_meta_previa": "Antes debes cumplir la meta anterior de la cadena: empieza por esa.",
 	"meta_cumplida": "Esa meta ya está cumplida: elige otra de la lista.",
+	"meta_excluida": "Ya cumpliste la meta rival: este camino quedó cerrado. Elige otra meta de la lista.",
+	"metas_tope_anual": "Tu equipo ya cumplió todas las metas que puede este año: espera al próximo año para buscar más.",
+	"bala_vedada": "Una reforma vigente renunció a esta facultad: usa otra de la reserva.",
+	"tc_prep_invalida": "Esa preparación no existe: elige el informe en derecho o negociar con la oposición.",
+	"tc_prep_fuera": "Solo puedes prepararte ante el Tribunal Constitucional en gobierno y con Congreso.",
+	"tc_prep_vigente": "Esa preparación sigue vigente: espera a que termine para repetirla.",
+	"tc_prep_sin_capital": "No te alcanza el capital político para negociar con la oposición: junta capital y vuelve a intentarlo.",
 	"meta_inexistente": "Esa meta no existe: elige una de la lista.",
 	"gabinete_cerrado": "El gabinete solo se cambia en la primera semana de gobierno: sigue con el equipo que tienes.",
 	"tamano_invalido": "Faltan o sobran ministros: completa todos los cargos del gabinete o usa «Rellenar».",
@@ -67,6 +74,11 @@ const TEXTOS := {
 	"opo_sin_congreso": "En esta época no hay Congreso: no hay comisiones ni bancada; usa la mesa con el gobierno o la crítica.",
 	"opo_tope_mesas": "Ya usaste todas las mesas con el gobierno de este periodo.",
 	"opo_ya_esta_semana": "Ya lo hiciste hace poco: vuelve a intentarlo en unas semanas.",
+	"opo_sin_firmas": "No juntas las firmas que pide la Constitución: primero sella una alianza o sube la cohesión para que el resto de la oposición te acompañe.",
+	"opo_sin_evidencia": "Te faltan antecedentes: fiscaliza o crea una comisión investigadora antes de acusar.",
+	"opo_tope_periodo": "Ya lo hiciste todas las veces que permite este periodo de oposición: elige otra acción.",
+	"opo_alianza_temprano": "Es temprano para pactar: vuelve después de las primeras semanas, cuando los partidos conversan alianzas.",
+	"opo_faltan_leyes": "Este pacto se arma con quienes apoyaron tus leyes alternativas: presenta al menos dos primero.",
 	"inst_fuera_de_etapa": "Las reformas a las instituciones se proponen desde el gobierno: vuelve cuando estés en La Moneda.",
 	"inst_opcion_invalida": "Esa reforma no existe: elige una de la ficha de la institución.",
 	"inst_requiere_etapa": "Esa etapa de la modernización viene después: aprueba primero la etapa anterior.",
@@ -86,10 +98,11 @@ const TEXTOS := {
 	"lpd_sobre_marco": "Ya estás en el tope sobre el marco fiscal: baja otra partida antes de subir esta.",
 	"lpd_bajo_marco": "Ya dejaste todo lo que se puede sin repartir: sube otra partida antes de bajar esta.",
 	"sala_fuera_de_etapa": "La sala de crisis solo funciona durante el gobierno.",
-	"sala_tipo_invalido": "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia o estallido.",
+	"sala_tipo_invalido": "Ese tipo de crisis no existe: elige terremoto, incendio, pandemia, estallido, sequía o apagón.",
 	"sala_en_curso": "Ya hay una crisis en curso: termina sus decisiones primero.",
 	"sala_accion_invalida": "Esa acción no existe en la sala de crisis: elige una de las tarjetas de la hora en curso.",
 	"sala_sin_crisis": "No hay una crisis abierta en la sala: sigue con tu semana.",
+	"sin_crisis": "No hay una crisis abierta en la sala: sigue con tu semana.",  # §R7: la sala se vació al cerrar un periodo
 	"sala_etapa_invalida": "Esa decisión ya pasó: elige entre las tarjetas de la hora que marca el reloj.",
 	"sala_requiere": "Esa opción necesita una decisión anterior: primero declara el estado de catástrofe o convoca un acuerdo.",
 	"inst_muy_pronto": "El Congreso acaba de votar una reforma institucional: espera unas semanas antes de la próxima.",
@@ -216,6 +229,8 @@ const TEXTOS := {
 	"delegado_invalido": "Esa persona no está disponible para esta región: elige uno de los nombres de la lista.",
 	"delegado_espera": "Cambiaste hace poco a este delegado: espera unas semanas antes de cambiarlo otra vez.",
 	"delegado_sin_capital": "Cambiar un delegado cuesta capital político que hoy no tienes: espera a juntar más.",
+	"internos_sin_capital": "Cada movimiento interno cuesta capital político y hoy no te alcanza: júntalo (se recupera cada semana) antes de usarlo.",
+	"redes_sin_movimientos": "Interactuar en redes cuesta un movimiento y ya no te quedan esta semana: vuelve la próxima.",
 	"capital_insuficiente": "No tienes el capital político que pide esa urgencia: elige una urgencia más baja o espera a juntar más.",
 	"quorum_insuficiente": "Hoy no reúnes el apoyo del Congreso: elige otra urgencia o espera a tener más capital y cohesión.",
 	"ya_inmediata": "Ese proyecto ya está en discusión inmediata: espera la votación.",
@@ -311,7 +326,7 @@ const TEXTOS := {
 static func texto(r: Dictionary) -> String:
 	var t := String(TEXTOS.get(String(r.get("razon", "")), Idioma.t("No se pudo realizar la acción: vuelve a intentarlo.")))
 	if String(r.get("razon", "")) == "pa_insuficiente" and r.has("costo"):  # con la cifra: cuánto pide la carta
-		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), "movimiento" if int(r["costo"]) == 1 else "movimientos", t]
+		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), Idioma.t("movimiento" if int(r["costo"]) == 1 else "movimientos"), t]
 	if String(r.get("razon", "")) == "capital_carta_insuficiente" and r.has("costo"):
 		t = Idioma.t("Esta carta pide %s de capital político y tienes %s. %s") % [Tema.dec(float(r["costo"])), Tema.dec(float(r.get("hay", 0.0))), t]
 	if String(r.get("razon", "")) == "en_espera_tras_rechazo" and int(r.get("semanas", 0)) > 0:  # §FB #112: cuánto falta (Art. 68 si cayó en la cámara de origen)

@@ -153,7 +153,7 @@
   "cur_economia_mesa_salario": {
    "titulo": "Three-way minimum wage table",
    "sabor": "Government, business and workers at one table, in one deal, on time.",
-   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+   "dato_real": "Law 21.830 set the monthly minimum wage at $553,553 from May 2026 (before that, $500,000 from July 2024 under Law 21.578)."
   },
   "cur_economia_capital_semilla": {
    "titulo": "Seed capital for tech startups",
@@ -448,7 +448,7 @@
    "titulo": "Guaranteed minimum income",
    "sabor": "A cushion for hard times, at a big cost.",
    "diferido.texto": "The cushion sustains consumption during the crisis.",
-   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+   "dato_real": "Law 21.830 set the monthly minimum wage at $553,553 from May 2026 (before that, $500,000 from July 2024 under Law 21.578)."
   },
   "cur_social_abandono_mayores": {
    "titulo": "Campaign against abandonment of older people",
@@ -1070,6 +1070,85 @@
   "pnac_planificacion_integrada": {
    "titulo": "Integrated urban and territorial planning system",
    "sabor": "PNDU axis 5: city, transport and investment plans that talk to each other."
+  },
+  "dil_bono_invierno": {
+   "titulo": "Early winter bonus",
+   "sabor": "It arrives before the rains. The second installment, who knows.",
+   "diferido.texto": "The bonus's second installment is paid with debt."
+  },
+  "dil_cierre_termoelectrica": {
+   "titulo": "Shut down the Tocopilla coal plant now",
+   "sabor": "Clean air for some, unemployment for others.",
+   "diferido.texto": "The bay's air improves and the measure wins supporters.",
+   "castigo.texto": "Tocopilla fears for its jobs"
+  },
+  "dil_peaje_puerto": {
+   "titulo": "Port access toll",
+   "sabor": "Every truck pays its way in. The truckers take note.",
+   "castigo.texto": "port truckers protest"
+  },
+  "dil_royalty_salmon": {
+   "titulo": "Royalty on the salmon industry",
+   "sabor": "For every ton, a share for the State.",
+   "castigo.texto": "Los Lagos fears for the salmon industry"
+  },
+  "dil_militarizar_macrozona": {
+   "titulo": "Troops in the southern macrozone",
+   "sabor": "Security arrives fast; dialogue, more slowly.",
+   "diferido.texto": "Friction with local communities wears down your coalition.",
+   "castigo.texto": "communities in La Araucanía reject the deployment"
+  },
+  "dil_recorte_ministerios": {
+   "titulo": "Cut undersecretariats",
+   "sabor": "Fewer posts, less spending and allies with less room.",
+   "castigo.texto": "your allies lose posts and are upset"
+  },
+  "dil_obras_apuradas": {
+   "titulo": "Open public works before they're finished",
+   "sabor": "The ribbon gets cut today; the finishing work, later.",
+   "diferido.texto": "The rushed works start showing defects."
+  },
+  "dil_perdonazo_multas": {
+   "titulo": "Amnesty on small-business fines",
+   "sabor": "Relief today; next time nobody pays on time.",
+   "diferido.texto": "Tax collection drops: nobody pays while waiting for another amnesty."
+  },
+  "dil_congelar_pasaje": {
+   "titulo": "Freeze public transport fares",
+   "sabor": "Nobody pays more. Somebody pays the difference.",
+   "diferido.texto": "The fare subsidy eats into the maintenance budget."
+  },
+  "dil_aguas_consumo": {
+   "titulo": "Water for homes first",
+   "sabor": "In a drought, irrigation waits.",
+   "castigo.texto": "farmers in the central zone complain"
+  },
+  "dil_cupos_universidades": {
+   "titulo": "More places at state universities",
+   "sabor": "More students get in; the classrooms are the same.",
+   "diferido.texto": "University heads warn that quality is slipping.",
+   "castigo.texto": "the university heads in your coalition weren't consulted"
+  },
+  "dil_servicios_regiones": {
+   "titulo": "Move public agencies to the regions",
+   "sabor": "New offices in the regions, moving boxes in Santiago.",
+   "castigo.texto": "Santiago civil servants object to the move"
+  },
+  "dil_impuesto_tabaco": {
+   "titulo": "Tobacco tax hike",
+   "sabor": "Fewer smokers and more revenue. Corner-store owners aren't laughing.",
+   "castigo.texto": "neighborhood shopkeepers complain"
+  },
+  "dil_retiro_frontera": {
+   "titulo": "Scale back the northern border deployment",
+   "sabor": "Savings and less friction with neighbors; Arica doesn't see it that way.",
+   "castigo.texto": "Arica feels abandoned"
+  },
+  "dil_vender_acciones": {
+   "titulo": "Sell the stake in a water utility",
+   "sabor": "Fresh cash in exchange for an asset that paid off.",
+   "diferido.texto": "The water utility's dividends no longer come in.",
+   "castigo.texto": "your allies reject the sale"
   }
  }
 }

@@ -129,7 +129,7 @@ func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
 func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado  # y del estado: se consulta en casi cada línea (§EX)
-	## `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
+	## `delegada`: la carta la ejecuta un ministro del gabinete por delegacion.costo_mov movimientos (menos que jugarla), pero puede salir mal (DISENO_V2 §5).
 	if not MotorTurno.ETAPAS_JUEGO.has(e.etapa):
 		return {"ok": false, "razon": "partida_terminada"}
 	if idx < 0 or idx >= e.mano.size():
@@ -144,7 +144,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		var v := _m.gabinete.validar_delegacion(ministro_id)
 		if not bool(v["ok"]): return v
 	var carta: Dictionary = e.mano[idx]
-	var costo := 0 if delegada else costo_carta(carta, ministro_id)
+	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegada else costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta poco, no nada
 	if costo > e.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	var gob := e.etapa == "gobierno"
@@ -291,7 +291,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cartas con riesgo (puede salir mal) o efecto a futuro (consecuencia programada): mismo modelo que las decisiones de eventos.
-	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]):
+	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]) * _m.mod.reglas.factor("riesgo_cartas"):  # §R8: compras públicas e IA
 		res["salio_mal"] = true
 		for ef in carta["riesgo"]["efectos"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")

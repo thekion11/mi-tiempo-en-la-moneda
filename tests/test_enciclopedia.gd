@@ -244,7 +244,7 @@ func _pantalla() -> void:
 	e.abrir_pagina(e.cat.pagina("epoca:colonia"))
 	(e._ficha.find_child("VerCartas", true, false) as Button).pressed.emit()
 	_check(e.categoria == "cartas" and e._lista.datos().size() == e.cat.avance("colonia").y, "«Ver sus cartas» filtra por la época")
-	e.ir_a("cartas", {"conj": "regimen_militar"})
+	e.ir_a("cartas", {"conj": "epoca_vacia"})  # ninguna época real queda sin cartas propias
 	_check(not e._lista.visible and _textos(e._vacio).contains("próximamente"), "conjunto vacío: próximamente")
 	# Finales y logros abre la galería de siempre
 	e.ir_a("")

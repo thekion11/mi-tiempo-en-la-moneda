@@ -58,7 +58,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			for par in [["local", Idioma.t("Local")], ["nacional", Idioma.t("Rostro")], ["dirigente", Idioma.t("Dirig.")]]:
 				var tipo := String(par[0])
 				var b := Tema.boton(String(par[1]), Tema.ORO if actual == tipo else FilasUI.HONDO, Tema.TINTA if actual == tipo else Tema.TEXTO, 12, 44)
-				b.custom_minimum_size.x = 62
+				Ajustes.fijar_ancho(b, 62.0)
 				b.disabled = actual == tipo
 				b.pressed.connect(func() -> void: hacer.call("figura", id, tipo, Idioma.t("%s encabeza la lista de %s.") % [String(figs[tipo]["nombre"]), String(nombres.get(id, id))]))
 				fila.add_child(b)

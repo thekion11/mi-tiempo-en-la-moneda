@@ -32,6 +32,12 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var v := FilasUI.col(3)
 		v.add_child(Tema.etiqueta(Idioma.t(String(a["nombre"])) + (Idioma.t(" · CONTRATADO") if contratado else ""), 13, Tema.ORO if contratado else Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta(Idioma.t(String(a["perfil"])), 11, Tema.TEXTO_SUAVE))
+		if String(a.get("historia", "")) != "":  # §R10: historia, roce con otro asesor y rótulo de personaje ficticio
+			v.add_child(Tema.etiqueta(Idioma.t(String(a["historia"])), 11, Tema.TEXTO_SUAVE, false, 600))
+		var choca := ConsejosAsesores.roce(motor, a)
+		if choca != "":
+			v.add_child(Tema.etiqueta(choca, 11, Tema.TEXTO_SUAVE, false, 600))
+		v.add_child(Tema.etiqueta(RotuloOrigen.de_personaje(), 10, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta(Idioma.t("A favor: ") + texto_efecto(a["efecto_positivo"]), 11, Tema.bien(), false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("En contra: ") + texto_efecto(a["efecto_negativo"], atenuacion), 11, FilasUI.ROJO_TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(Idioma.t("Afinidad con tu partido: %s (atenúa lo negativo)") % Tema.pct_frac(afin), 11, Tema.TEXTO_SUAVE))

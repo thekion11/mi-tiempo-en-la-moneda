@@ -116,6 +116,7 @@ static func _armar(cuerpo: Control, cual: String, capa: Control, motor: MotorTur
 			c = _partido(capa, motor, avisar, cambio)
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cuerpo.add_child(c)
+	GlosarioContextual.marcar.call_deferred(c)  # R2-interfaz: siglas y términos tocables (FEES, DIPRES, balance estructural…)
 
 
 static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: Callable) -> Control:
@@ -157,13 +158,21 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		c.add_child(n)
 		return c
 	var fees := motor.mod.fondo.resumen()  # §FB: el fondo de excedentes (FEES), visible como colchón (MEJORAS #177)
-	if bool(fees.get("activo", false)):
-		var nf := FilasUI.nota(Idioma.t("%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1), int(fees["rescate_bajo"])])
+	var arriba := FilasUI.col(8)  # R2-interfaz: gráfico, fondo e impuestos se desplazan juntos (en 390×693 no caben quietos sobre el presupuesto)
+	var desliza := FilasUI.scroll(arriba)
+	desliza.name = "HaciendaArriba"
+	desliza.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	c.add_child(desliza)
+	arriba.add_child(GraficoHacienda.crear(motor))  # R2-interfaz: caja, deuda, recaudación y balance de las últimas 26 semanas
+	if bool(fees.get("activo", false)) and Desbloqueos.visible(motor, "fees"):  # R2-interfaz: sin sigla a secas, «¿Qué es esto?» plegable; R2: sin FEES antes de 2007
+		var nf := Plegable.crear(Idioma.t("Fondo de reserva (%s): %s puntos guardados.") % [String(fees["sigla"]), Tema.dec(float(fees["monto"]), 1)], Idioma.t("¿Qué es esto?"),
+				Idioma.t("Es el ahorro del Fisco para los años malos. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola.") % int(fees["rescate_bajo"]))
 		nf.name = "NotaFEES"
-		c.add_child(nf)
-	c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo
+		arriba.add_child(nf)
+	arriba.add_child(AccionesRapidas.panel_impuestos(motor, avisar, tras))  # impuestos arriba (§DF) y el presupuesto debajo
 	var pp := PanelPresupuesto.crear(motor, avisar, tras)  # Ley de Presupuestos, subsidios y presupuesto extra a ministerios
 	pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pp.size_flags_stretch_ratio = 1.3
 	c.add_child(pp)
 	return c
 

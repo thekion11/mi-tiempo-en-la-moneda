@@ -63,8 +63,10 @@ func hitos_actuales() -> int:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var total := _m.estado.promesas_campana.size()
-	if c.is_empty() or _m.estado.etapa != "gobierno" or total == 0:
+	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return 0
+	if total == 0:
+		return puntos_semestres()
 	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
 	for p in _m.estado.promesas_campana:
 		if bool(p.get("cumplida", false)):
@@ -74,7 +76,16 @@ func hitos_actuales() -> int:
 	for u in c["umbrales_hito"]:
 		if prop >= float(u):
 			n += int(c["por_hito"])
-	return mini(n, int(c["tope_hitos_mandato"]))
+	return mini(n, int(c["tope_hitos_mandato"])) + puntos_semestres()
+
+
+func puntos_semestres() -> int:
+	## §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
+	var _m: MotorTurno = _ref.get_ref()
+	var c := _cfg()
+	if not c.has("semanas_semestre") or _m.estado.etapa != "gobierno":
+		return 0
+	return mini(_m.estado.turno_actual / int(c["semanas_semestre"]), int(c["tope_semestres_mandato"])) * int(c["por_semestre"])
 
 
 func puntos_hitos() -> int:

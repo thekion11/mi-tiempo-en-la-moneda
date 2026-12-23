@@ -115,28 +115,35 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
 	var inicio := EscenarioCalendario.iso(EpocaEventos._dias(String(g["desde"]), cfg.get("eventos", {})))  # mismo día 1 que sus hechos
 	if inicio != String(datos["leyes"]["calendario"]["fecha_inicio_mandato"]):
-		esc["calendario"] = {"inicio_mandato": inicio}  # bloque 3: fechas de la época (el gobierno de hoy no lo necesita)
-	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g))
+		esc["calendario"] = EpocaCascara.calendario(datos, cfg, g, inicio)  # fechas de la época y duración real del gobierno (R2)
+	var dl := EscenarioCalendario.datos_con(datos, esc)  # datos con el mandato de la época: los días y semanas de lo que sigue se miden en él
+	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
 	if esc.has("calendario"):  # eventos anclados a una fecha civil: a esa fecha de la época, o fuera si cae después del mandato
-		var ff := EpocaEventos.fechas_fijas(datos, cfg, inicio, fuera)
+		var ff := EpocaEventos.fechas_fijas(dl, cfg, inicio, fuera)
 		fuera = ff[1]
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
-	if not con_congreso:  # sin Congreso: fuera las acusaciones y las votaciones de la oposición en el Congreso (sin repetir ni mover)
-		for id in EscenarioCamaras.eventos_con_congreso(datos):
-			if not fuera.has(id) and not (esc.get("mover_eventos", {}) as Dictionary).has(id):
-				fuera.append(id)
+	if not con_congreso:  # sin Congreso: fuera las acusaciones, las votaciones de la oposición y los que la clasificación marca «con_congreso»
+		var mv: Dictionary = esc.get("mover_eventos", {})  # (presupuesto y elección presidencial, R1-dictadura): sin repetir y sin moverlos
+		for id in EscenarioCamaras.eventos_con_congreso(datos) + Array((cfg.get("eventos_genericos", {}) as Dictionary).get("con_congreso", [])):
+			mv.erase(String(id))
+			if not fuera.has(String(id)):
+				fuera.append(String(id))
+		if esc.has("mover_eventos") and mv.is_empty():
+			esc.erase("mover_eventos")
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
-	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera)
+	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)
+	var pozos := EscenarioCartasPropias.pozos({EscenarioCartasPropias.CAMPO: propias}, datos["leyes"])  # llenan el piso antes que el juego
+	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos)
 	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
 		esc[String(lc[0])] = lc[1]
-	var evs := EpocaEventos.eventos(datos, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
-	evs.append_array(EpocaPropias.eventos(datos, cfg, g, inicio, evs, r))  # eventos genéricos escritos para la época (sim/epoca_propias.gd)
-	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)
+	var evs := EpocaEventos.eventos(dl, epoca, g, cfg, r)  # bloque 2: los hechos del gobierno como eventos programados
+	evs.append_array(EpocaPropias.eventos(dl, cfg, g, inicio, evs, r))  # eventos genéricos escritos para la época (sim/epoca_propias.gd)
 	if not propias.is_empty():
 		esc[EscenarioCartasPropias.CAMPO] = propias
+	evs = EpocaRamas.aplicar(cfg, evs, r)  # ramas de los hechos: más caminos y consecuencias en cadena (sim/epoca_ramas.gd, ronda 2)
 	if not evs.is_empty():
 		esc["eventos"] = evs
 	var hs := EpocaModos.historia_siguiente(datos, epoca, g)  # lo que vino después, para la pantalla final (sim/epoca_modos.gd)
@@ -145,6 +152,16 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var eco := EpocaEconomia.campo(datos, epoca, g, cfg, r, int(inicio.left(4)))  # economía de la época (sim/epoca_economia.gd)
 	if not eco.is_empty():
 		esc[EscenarioEconomia.CAMPO] = eco
+	var leg := EpocaLegitimidad.campo(dl, epoca, g, cfg, r)  # régimen sin elecciones: legitimidad en vez de aprobación (sim/epoca_legitimidad.gd)
+	if not leg.is_empty():
+		esc[EscenarioLegitimidad.CAMPO] = leg
+	var cas := EpocaCascara.campo(datos, cfg, g, int(inicio.left(4)), not con_congreso)  # cáscara de la época: gabinete, territorio, sistemas, elenco
+	if not cas.is_empty():
+		esc[EscenarioCascara.CAMPO] = cas
+	var fin := EpocaCascara.finales(dl, cfg, g, inicio, r) if esc.has("calendario") else []  # finales históricos evitables (golpe, plebiscito…)
+	if not fin.is_empty():
+		esc[EscenarioFinales.CAMPO] = fin
+	EpocaMecanica.aplicar(dl, g, cfg, r, esc)  # mecánica propia de la época: el medidor (sim/epoca_mecanica.gd, ronda 2), contra el mandato real
 	return esc
 
 
@@ -163,7 +180,7 @@ static func genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios
 	return out
 
 
-static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array) -> Array:
+static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = []) -> Array:
 	## Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 	## (indice.json › escenario.cartas, copia de tools/epocas_cartas.json) y las que se desbloquean con un evento que la partida no tiene
 	## (los de `eventos_fuera` y los de fecha real de hoy, que quita `quitar_eventos_reales`), salvo las que vuelven por el piso del mazo
@@ -181,7 +198,7 @@ static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_
 		var ev: Variant = (c["disponibilidad"] as Dictionary).get("evento") if c.get("disponibilidad") is Dictionary else null
 		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))):
 			out.append(id)
-	return EscenarioCartas.reservar(datos, out, desde)
+	return EscenarioCartas.reservar(datos, out, desde, pozos_propias)  # las cartas propias de la época cuentan para el piso (ronda 2)
 
 
 static func anios_mandato(g: Dictionary) -> int:

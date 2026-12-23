@@ -81,6 +81,12 @@ static func mal() -> Color:
 	return Color("#E69F00") if Ajustes.daltonico else BAJA_TEXTO
 
 
+static func oposicion() -> Color:
+	## Bancada contraria en los hemiciclos (§R9): con daltonismo, bermellón (Okabe-Ito) en vez del naranja de mal(), que junto al oro de
+	## «Tu bancada» casi no se distinguía; sin daltonismo, igual que mal().
+	return ESCALA_DALTONICA[0] if Ajustes.daltonico else mal()
+
+
 static func bien_tinta() -> Color:
 	## Igual que bien(), para texto sobre fondos claros (crema): contraste ≥ 4,8:1.
 	return Color("#0072B2") if Ajustes.daltonico else Color("#1F7A50")
@@ -203,25 +209,7 @@ static func fondo_hero(categoria: String, fraccion: float = 0.62, oscurecer: flo
 
 
 static func subir_al_enfocar(campo: Control) -> void:
-	## El teclado de Android se superpone (no achica la ventana): al enfocar un campo, sus listas desplazables lo suben
-	## al tope para que no quede debajo del teclado (cola 8: la sigla quedaba tapada en 390×693 con letra grande).
-	campo.focus_entered.connect(func() -> void: _subir(campo, 0))
-
-
-static func _subir(campo: Control, nivel: int) -> void:
-	if not is_instance_valid(campo) or not campo.is_inside_tree() or nivel > 3:
-		return
-	var p := campo.get_parent()
-	var k := 0
-	while p != null:
-		if p is ScrollContainer:
-			if k == nivel:  # de la lista más cercana hacia afuera, un cuadro cada una (el desplazamiento se aplica al reacomodar)
-				var sc := p as ScrollContainer
-				sc.scroll_vertical = maxi(0, sc.scroll_vertical + roundi(campo.get_global_rect().position.y - sc.get_global_rect().position.y - 12.0))
-				campo.get_tree().process_frame.connect(func() -> void: _subir(campo, nivel + 1), CONNECT_ONE_SHOT)
-				return
-			k += 1
-		p = p.get_parent()
+	SubirTeclado.al_enfocar(campo)  # integración R1/R2 con main: vive en game/componentes/subir_teclado.gd (tope de 450 líneas)
 
 
 static func campo(placeholder: String, maximo: int, texto: String = "") -> LineEdit:
@@ -329,24 +317,12 @@ static func caja(color: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0)
 	return s
 
 
-const ANCHO_PREVIO := 389.5  # ancho provisional de una etiqueta con ajuste de línea hasta que la acomoda su contenedor
-
-
 static func etiqueta(texto: String, tam: int = 12, color: Color = TEXTO, titulo: bool = false, peso: int = 400) -> Label:
 	var l := _etiqueta(texto, tam, color, titulo, peso)
 	l.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_texto()))
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# Una etiqueta con ajuste de línea nace de ancho 0: al entrar al árbol se partía letra por letra (0,17 ms cada una) y se
-	# rehacía al recibir su ancho real. Con un ancho provisional entra 3 veces más rápido y el contenedor le da el definitivo.
-	l.offset_right = ANCHO_PREVIO
-	l.tree_entered.connect(_quitar_ancho_previo.bind(l), CONNECT_ONE_SHOT)
+	AnchoPrevio.poner(l)  # entra 3 veces más rápido (ancho_previo.gd)
 	return l
-
-
-static func _quitar_ancho_previo(l: Label) -> void:
-	## Fuera de un contenedor nadie le da ancho: la etiqueta vuelve a los desplazamientos que le puso quien la creó.
-	if not l.get_parent() is Container and (l.offset_right == ANCHO_PREVIO or l.offset_right - l.offset_left == ANCHO_PREVIO):
-		l.offset_right -= ANCHO_PREVIO
 
 
 static func _etiqueta(texto: String, tam: int, color: Color, titulo: bool, peso: int) -> Label:
@@ -359,6 +335,12 @@ static func _etiqueta(texto: String, tam: int, color: Color, titulo: bool, peso:
 	return l
 
 
+static func tam_corta(tam: int, tope: float = 1.2) -> int:
+	## §R9: tamaño de un texto de una sola línea de la pantalla principal con la letra grande: crece, pero menos que el texto con ajuste de
+	## línea (hasta `tope`), para que la cabecera y las cartas crezcan sin desbordar.
+	return roundi(float(tam) * minf(Ajustes.escala_texto(), tope))
+
+
 static func etiqueta_corta(texto: String, tam: int = 12, color: Color = TEXTO, titulo: bool = false, peso: int = 400) -> Label:
 	return _etiqueta(texto, tam, color, titulo, peso)  # sin ajuste de línea: no se agranda para no desbordar
 
@@ -368,7 +350,7 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.text = texto
 	b.custom_minimum_size = Vector2(TACTIL, maxf(alto, TACTIL))
 	b.add_theme_font_override("font", fuente_titulo())
-	b.add_theme_font_size_override("font_size", tam)
+	b.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_boton()))  # R1: la letra grande también llega a los botones
 	for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(est, color_texto)
 	b.add_theme_stylebox_override("normal", caja(fondo, 18))
@@ -376,7 +358,18 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), 18))
 	b.add_theme_stylebox_override("disabled", caja(fondo.darkened(0.5), 18))
 	b.add_theme_stylebox_override("focus", foco())
+	if Ajustes.escala_boton() > 1.0:  # con letra grande el texto baja de línea (entre palabras) en vez de empujar la fila fuera de pantalla
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD
+		ancho_palabras(b, texto, fuente_titulo(), roundi(float(tam) * Ajustes.escala_boton()))
 	return b
+
+
+static func ancho_palabras(b: Button, texto: String, f: Font, tam: int) -> void:
+	## R1: con ajuste de línea el mínimo de un botón sería 44 px; nunca queda más angosto que su palabra más larga.
+	var largo := 0.0
+	for w in (texto + " " + Idioma.t(texto)).replace("\n", " ").split(" ", false):  # el botón se traduce solo al dibujarse
+		largo = maxf(largo, f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x)
+	b.custom_minimum_size.x = maxf(TACTIL, ceilf(largo) + b.get_theme_stylebox("normal").get_minimum_size().x + 2.0)  # más el marco del botón
 
 
 static func colorear(b: Button, fondo: Color, color_texto: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0), grosor: int = 0) -> void:
@@ -408,6 +401,8 @@ static func boton_secundario(texto: String, color_texto: Color = CREMA, alto: fl
 	var b := boton(texto, PANEL, color_texto, 13, alto)
 	b.add_theme_font_override("font", fuente_texto(600))
 	b.add_theme_stylebox_override("normal", caja(Color(PANEL, 0.78), 14, Color("#2A6290"), 1))
+	if b.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		ancho_palabras(b, texto, fuente_texto(600), roundi(13.0 * Ajustes.escala_boton()))
 	b.add_theme_stylebox_override("hover", caja(Color(PANEL.lightened(0.08), 0.9), 14, Color("#4C84AE"), 1))
 	b.add_theme_stylebox_override("pressed", caja(Color(PANEL.darkened(0.2), 0.95), 14, ORO, 1))
 	return b
@@ -438,6 +433,11 @@ static func pct(v: float) -> String:
 static func pct_frac(f: float) -> String:
 	## Fracción 0–1 como porcentaje entero: 0.37 -> «37 %» (ítem 179: un solo formato en todo el juego).
 	return pct(f * 100.0)
+
+
+static func num(x: float) -> String:
+	## §R9 (F39): cifra sin «,0» cuando es entera («3» y no «3,0»); con un decimal si no lo es.
+	return dec(x, 0 if is_equal_approx(x, roundf(x)) else 1)
 
 
 static func dec_signo(v: float, decimales: int = 1) -> String:

@@ -57,7 +57,7 @@ static func asegurar_bus() -> void:
 
 ## ¿Pueden sonar voces? Sonido encendido, Voces encendidas y volumen de voces mayor que cero.
 static func activas() -> bool:
-	return Ajustes.sonido and Ajustes.voces and AjustesEscritorio.voces > 0.001
+	return Ajustes.sonido and Ajustes.leer("voces") and AjustesEscritorio.voces > 0.001  # §R9: en inglés, apagadas hasta que las enciendas
 
 
 ## ¿Tiene voz propia esta clave (rol del Elenco o id del elenco ampliado)?

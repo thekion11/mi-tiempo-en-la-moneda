@@ -50,7 +50,87 @@ def _kb(n: int) -> str:
     return f"{n / 1024:.1f}".replace(".", ",") + " KB"
 
 
-def ficha(e: dict, coalicion: list) -> str:
+MEDIDAS = ve.DATA / "escenarios" / "medidas.json"
+NIVELES = {"facil": "fácil", "normal": "normal", "dificil": "difícil", "muy_dificil": "muy difícil"}
+
+
+def _medidas() -> dict:
+    return json.loads(MEDIDAS.read_text(encoding="utf-8")).get("escenarios", {}) if MEDIDAS.exists() else {}
+
+
+def puntos_dificultad(e: dict, leyes: dict) -> int:
+    """La misma cuenta que DificultadEscenario.puntos (game/componentes/dificultad_escenario.gd)."""
+    p = 0
+    if e.get("sin_congreso") is True:
+        p -= 1
+    elif e.get("inicio") == "gobierno" and isinstance(e.get("bancada_propia"), dict):
+        hc = leyes["hemiciclo"]
+        cam = e["congreso"] if isinstance(e.get("congreso"), dict) else {"senadores": hc["total_senadores"], "diputados": hc["total_diputados"]}
+        ts, td = int(cam.get("senadores", 0)), int(cam.get("diputados", 0))
+        b = e["bancada_propia"]
+        s = int(b.get("senadores", 0)) * td + int(b.get("diputados", 0)) * ts
+        den = 2 * ts * td
+        if s * 100 < den * 15:
+            p += 2
+        elif s * 100 < den * 30:
+            p += 1
+        elif s * 100 >= den * 50:
+            p -= 1
+    presion = 0.0
+    for ev in e.get("eventos", []) if isinstance(e.get("eventos"), list) else []:
+        ops = ev.get("opciones") if isinstance(ev, dict) else None
+        if not isinstance(ops, list) or not ops:
+            continue
+        mejor = float("-inf")
+        for op in ops:
+            v = 0.0
+            for ef in (op.get("efectos", []) if isinstance(op, dict) and isinstance(op.get("efectos"), list) else []):
+                if isinstance(ef, dict) and str(ef.get("ind", "")) in ("aprobacion", "capital", "cohesion", "fiscal"):
+                    v += float(ef.get("delta", 0.0))
+                elif isinstance(ef, dict) and str(ef.get("ind", "")) == "riesgo_ejecucion":
+                    v -= float(ef.get("delta", 0.0))
+            mejor = max(mejor, v)
+        if mejor < 0.0:
+            presion += mejor
+    if presion <= -30.0:
+        p += 2
+    elif presion <= -12.0:
+        p += 1
+    if isinstance(e.get("legitimidad"), dict):
+        p += 1
+    eco = e.get("economia")
+    if isinstance(eco, dict) and isinstance(eco.get("indicadores"), dict) and isinstance(eco["indicadores"].get("inflacion"), dict) \
+            and float(eco["indicadores"]["inflacion"].get("media", 0.0)) > 8.0:
+        p += 1
+    return p
+
+
+def linea_dificultad(e: dict, leyes: dict) -> str:
+    m = _medidas().get(str(e.get("id", "")))
+    if isinstance(m, dict) and m.get("nivel") in NIVELES:
+        return (f"- Dificultad: {NIVELES[m['nivel']]} (medida con bots: aprobación final de {int(m.get('aprobacion', 0))} % "
+                f"y {int(m.get('leyes_pct', 0))} % de las leyes aprobadas)")
+    p = puntos_dificultad(e, leyes)
+    nivel = "facil" if p <= -1 else ("normal" if p == 0 else ("dificil" if p <= 2 else "muy_dificil"))
+    return f"- Dificultad estimada: {NIVELES[nivel]}"
+
+
+def _aprox(sem: int) -> str:
+    if sem >= 52:
+        a = int(sem / 52 + 0.5)
+        return "1 año" if a == 1 else f"{a} años"
+    m = max(1, int(sem * 7 / 30 + 0.5))
+    return "1 mes" if m == 1 else f"{m} meses"
+
+
+def linea_duracion(e: dict, leyes: dict) -> str:
+    h = leyes["hemiciclo"]
+    gob = int(h["duracion_mandato_dias"]) // int(h["dias_por_turno"])
+    camp = int(leyes.get("etapa_previa", {}).get("semanas", 0)) + int(h["semanas_campana"])
+    return f"- Duración: {gob} semanas de gobierno ({_aprox(gob)}); desde la campaña, {camp} semanas antes"
+
+
+def ficha(e: dict, coalicion: list, leyes: dict) -> str:
     """Texto de la ficha (el escenario ya validado). Debe ser igual a FichaEscenario.texto (game/componentes/ficha_escenario.gd)."""
     orig = {p["id"]: p for p in coalicion}
     ps = e.get("partidos", {})
@@ -70,6 +150,8 @@ def ficha(e: dict, coalicion: list) -> str:
     lineas.append(f"- Tipo: {tipo}")
     gobierno = e.get("inicio") == "gobierno"
     lineas.append("- Empieza: " + ("en el gobierno, semana 1 (se puede elegir la campaña)" if gobierno else "en la campaña (se puede elegir el gobierno)"))
+    lineas.append(linea_dificultad(e, leyes))  # R2-editor: dificultad (medida o estimada) y duración, como FichaEscenario
+    lineas.append(linea_duracion(e, leyes))
     nombre_p = lambda pid: next((a["nombre"] for a in agregar if a["id"] == pid), cambiar.get(pid, {}).get("nombre", orig.get(pid, {}).get("nombre", pid)))  # noqa: E731
     if e.get("jugador"):
         nom = e["jugador"].get("nombre")
@@ -138,6 +220,9 @@ def ficha(e: dict, coalicion: list) -> str:
         lineas.append(f"- Indicadores económicos de la época: {len(eco['indicadores'])}")
     if eco.get("informe") is False:
         lineas.append("- Sin informe económico trimestral")
+    leg = e.get("legitimidad") if isinstance(e.get("legitimidad"), dict) else {}  # R1-dictadura (sim/escenario_legitimidad.gd)
+    if leg:
+        lineas.append(f"- Se mide por legitimidad, no por aprobación: {len(leg.get('presiones', []))} presiones con fecha y fuente")
     lineas.append(f"- Tamaño: {_kb(bytes_texto(e))}")
     lineas.append("")
     lineas.append(COMO_JUGAR)
@@ -189,7 +274,7 @@ def main() -> int:
                 fallos += 1
                 continue
             destino = FICHAS / f"{f.stem}.md"
-            texto = ficha(e, ctx["coalicion"])
+            texto = ficha(e, ctx["coalicion"], ctx["leyes"])
             if args[0] == "--escribir":
                 destino.write_text(texto, encoding="utf-8")
             elif not destino.exists() or destino.read_text(encoding="utf-8") != texto:
@@ -215,7 +300,7 @@ def main() -> int:
             continue
         if i:
             print()
-        print(ficha(e, ctx["coalicion"]), end="")
+        print(ficha(e, ctx["coalicion"], ctx["leyes"]), end="")
     return 1 if fallos else 0
 
 

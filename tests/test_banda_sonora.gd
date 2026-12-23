@@ -7,7 +7,7 @@ extends SceneTree
 ## 6) costo: la lectura por refresco es de microsegundos y el tiempo por semana del motor no sube.
 
 var _fallos := 0
-const NUEVAS := ["inicio", "campana_2", "crisis", "plebiscito"]
+const NUEVAS := ["inicio", "campana_2", "crisis", "plebiscito", "gobierno_4", "campana_3", "oposicion_3"]  # §R11: tercera y cuarta variante
 
 
 func _check(c: bool, msg: String) -> void:

@@ -125,3 +125,5 @@ def validar_v2(datos: dict, ids_fuentes: set) -> None:
     datos["coalicion"] = cargar_json("coalicion.json")
     validar_schema("coalicion.json", datos["coalicion"])
     validar_coalicion(datos["coalicion"], datos["cartas"], datos["leyes"], ids_fuentes)
+    import validate_contenido  # títulos, inauguraciones y eventos reales duplicados (R1-contenido)
+    validate_contenido.validar(datos["cartas"], cargar_json("juego_eventos_reales.json"), datos["leyes"])
