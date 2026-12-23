@@ -13102,3 +13102,67 @@ msgstr "A reform in force gave up this power: use another one from the reserve."
 
 msgid "Ya cumpliste la meta rival: este camino quedó cerrado. Elige otra meta de la lista."
 msgstr "You already completed the rival goal: this path is closed. Choose another goal from the list."
+
+#: game/componentes/consejos_asesores.gd
+msgid "Choca con %s: «%s»"
+msgstr "Clashes with %s: “%s”"
+
+msgid "Chile gana: %s Cede: %s"
+msgstr "Chile gains: %s Gives up: %s"
+
+msgid "Temas: %s"
+msgstr "Issues: %s"
+
+msgid "Tono: %s"
+msgstr "Tone: %s"
+
+msgid "BASADO EN DATOS REALES · efectos del juego"
+msgstr "BASED ON REAL DATA · game effects"
+
+msgid "HECHO HISTÓRICO · %s"
+msgstr "HISTORICAL FACT · %s"
+
+msgid "HECHO HISTÓRICO · al decidir verás lo que pasó"
+msgstr "HISTORICAL FACT · decide to see what really happened"
+
+msgid "HECHO REAL · %s · las opciones son del juego"
+msgstr "REAL EVENT · %s · the options are the game's"
+
+msgid "SITUACIÓN ILUSTRATIVA · inventada para el juego"
+msgstr "ILLUSTRATIVE SITUATION · made up for the game"
+
+msgid "Sátira: alias de una figura pública"
+msgstr "Satire: nickname for a public figure"
+
+msgid "basada en datos reales, cifras del juego"
+msgstr "based on real data, game figures"
+
+msgid "carta ilustrativa"
+msgstr "illustrative card"
+
+msgid "CÓMO LEE LA PRENSA LA ÚLTIMA ENCUESTA (%s)"
+msgstr "HOW THE PRESS READS THE LATEST POLL (%s)"
+
+msgid "LAS PREGUNTAS"
+msgstr "THE QUESTIONS"
+
+msgid "Quién la encarga: %s"
+msgstr "Who commissions it: %s"
+
+msgid "Sesgo conocido: %s"
+msgstr "Known lean: %s"
+
+msgid "%s sobre %s: «%s»"
+msgstr "%s on %s: “%s”"
+
+msgid "CONSEJO DE %s"
+msgstr "ADVICE FROM %s"
+
+msgid "REAL"
+msgstr "REAL"
+
+msgid "DATOS REALES"
+msgstr "REAL DATA"
+
+msgid "ILUSTRATIVA"
+msgstr "ILLUSTRATIVE"

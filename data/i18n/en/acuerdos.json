@@ -1,0 +1,179 @@
+{
+ "archivo": "acuerdos.json",
+ "lista": "lista",
+ "clave": "id",
+ "textos": {
+  "eau": {
+   "nombre": "United Arab Emirates",
+   "tipo": "Comprehensive Economic Partnership Agreement"
+  },
+  "pasfta": {
+   "nombre": "Pacific Alliance–Singapore (PASFTA)",
+   "tipo": "Free Trade Agreement"
+  },
+  "paraguay": {
+   "nombre": "Paraguay",
+   "tipo": "Trade Agreement"
+  },
+  "cptpp": {
+   "nombre": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)",
+   "tipo": "Free Trade Agreement"
+  },
+  "brasil": {
+   "nombre": "Brazil",
+   "tipo": "Free Trade Agreement"
+  },
+  "depa": {
+   "nombre": "Digital Economy Partnership Agreement (DEPA)",
+   "tipo": "Digital Economy Partnership Agreement"
+  },
+  "reino_unido": {
+   "nombre": "United Kingdom",
+   "tipo": "Economic Partnership Agreement"
+  },
+  "japon": {
+   "nombre": "Japan",
+   "tipo": "Economic Partnership Agreement"
+  },
+  "india": {
+   "nombre": "India",
+   "tipo": "Partial Scope Agreement"
+  },
+  "mercosur": {
+   "nombre": "Mercosur",
+   "tipo": "Economic Complementation Agreement"
+  },
+  "alianza_pacifico": {
+   "nombre": "Pacific Alliance",
+   "tipo": "Trade Protocol"
+  },
+  "malasia": {
+   "nombre": "Malaysia",
+   "tipo": "Free Trade Agreement"
+  },
+  "hong_kong": {
+   "nombre": "Hong Kong (China)",
+   "tipo": "Free Trade Agreement"
+  },
+  "centroamerica": {
+   "nombre": "Central America",
+   "tipo": "Free Trade Agreement"
+  },
+  "p4": {
+   "nombre": "P4 (Brunei, New Zealand and Singapore)",
+   "tipo": "Economic Partnership Agreement"
+  },
+  "peru": {
+   "nombre": "Peru",
+   "tipo": "Free Trade Agreement"
+  },
+  "ecuador": {
+   "nombre": "Ecuador",
+   "tipo": "Trade Integration Agreement"
+  },
+  "colombia": {
+   "nombre": "Colombia",
+   "tipo": "Free Trade Agreement"
+  },
+  "bolivia": {
+   "nombre": "Bolivia",
+   "tipo": "Economic Complementation Agreement"
+  },
+  "tailandia": {
+   "nombre": "Thailand",
+   "tipo": "Free Trade Agreement"
+  },
+  "vietnam": {
+   "nombre": "Vietnam",
+   "tipo": "Free Trade Agreement"
+  },
+  "venezuela": {
+   "nombre": "Venezuela",
+   "tipo": "Economic Complementation Agreement"
+  },
+  "eeuu": {
+   "nombre": "United States",
+   "tipo": "Free Trade Agreement"
+  },
+  "indonesia": {
+   "nombre": "Indonesia",
+   "tipo": "Comprehensive Economic Partnership Agreement"
+  },
+  "cuba": {
+   "nombre": "Cuba",
+   "tipo": "Economic Complementation Agreement"
+  },
+  "uruguay": {
+   "nombre": "Uruguay",
+   "tipo": "Free Trade Agreement"
+  },
+  "panama": {
+   "nombre": "Panama",
+   "tipo": "Free Trade Agreement"
+  },
+  "argentina": {
+   "nombre": "Argentina",
+   "tipo": "Trade Agreement"
+  },
+  "mexico": {
+   "nombre": "Mexico",
+   "tipo": "Free Trade Agreement"
+  },
+  "union_europea": {
+   "nombre": "European Union",
+   "tipo": "Association Agreement"
+  },
+  "efta": {
+   "nombre": "European Free Trade Association (EFTA)",
+   "tipo": "Free Trade Agreement"
+  },
+  "corea": {
+   "nombre": "South Korea",
+   "tipo": "Free Trade Agreement"
+  },
+  "canada": {
+   "nombre": "Canada",
+   "tipo": "Free Trade Agreement"
+  },
+  "turquia": {
+   "nombre": "Türkiye",
+   "tipo": "Free Trade Agreement"
+  },
+  "china": {
+   "nombre": "China",
+   "tipo": "Free Trade Agreement"
+  },
+  "australia": {
+   "nombre": "Australia",
+   "tipo": "Free Trade Agreement"
+  },
+  "cepa_india": {
+   "nombre": "Comprehensive economic partnership with India",
+   "tipo": "Comprehensive Economic Partnership Agreement"
+  },
+  "tlc_filipinas": {
+   "nombre": "Free trade with the Philippines",
+   "tipo": "Free Trade Agreement"
+  },
+  "tlc_nigeria": {
+   "nombre": "Free trade with Nigeria",
+   "tipo": "Free Trade Agreement"
+  },
+  "acuerdo_marruecos": {
+   "nombre": "Economic partnership with Morocco",
+   "tipo": "Economic Partnership Agreement"
+  },
+  "tlc_egipto": {
+   "nombre": "Free trade with Egypt",
+   "tipo": "Free Trade Agreement"
+  },
+  "inversion_arabia": {
+   "nombre": "Investment and energy with Saudi Arabia",
+   "tipo": "Investment Agreement"
+  },
+  "mineria_sudafrica": {
+   "nombre": "Mining cooperation with South Africa",
+   "tipo": "Mining Cooperation Agreement"
+  }
+ }
+}

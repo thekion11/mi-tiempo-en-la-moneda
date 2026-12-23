@@ -91,6 +91,7 @@ static func texto_previa(ministro: Dictionary, efecto: String) -> String:
 	for k in ["frase", "bio"]:
 		if String(ministro.get(k, "")) != "":
 			partes.append(Idioma.t(String(ministro[k])))
+	partes.append(RotuloOrigen.de_personaje(bool(ministro.get("guino", false))) + ".")  # §R10: sátira (alias con guiño, §BN) o ficción pura
 	return Idioma.t("%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo.") % [" ".join(partes), efecto if efecto != "" else Idioma.t("el efecto semanal no cambia")]
 
 

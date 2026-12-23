@@ -1,0 +1,473 @@
+{
+ "nota": "§R10 (22-dic-2026): sabor de las cartas de proyectos reales, por familia y por el estado real de cada carta (lo arma game/componentes/sabores_reales.gd). Solo presentación: fuera de la huella. Las líneas son del juego y no agregan datos del proyecto. Generado por tools/generar_sabores_reales.py; el inglés está en data/i18n/en/sabores_reales.json.",
+ "temas": [
+  {
+   "id": "nacionalidad",
+   "palabras": [
+    "nacionalidad por gracia"
+   ],
+   "lineas": [
+    "La nacionalidad por gracia es el homenaje más escaso que concede la República.",
+    "Un trámite breve, una ceremonia larga y un aplauso transversal."
+   ]
+  },
+  {
+   "id": "conmemorativa",
+   "palabras": [
+    "día nacional",
+    "feriado",
+    "monumento",
+    "declara",
+    "conmemora"
+   ],
+   "lineas": [
+    "Las fechas y los homenajes no cuestan caja, pero sí tiempo de sala.",
+    "Nadie vota en contra de un homenaje; todos discuten el feriado.",
+    "Un día en el calendario puede valer más que una ley de cien artículos."
+   ]
+  },
+  {
+   "id": "penal",
+   "palabras": [
+    "código penal",
+    "delito",
+    "pena",
+    "penas",
+    "sanciona",
+    "tipifica"
+   ],
+   "lineas": [
+    "Subir penas es rápido de anunciar y lento de notar en la calle.",
+    "Cada nuevo delito necesita fiscales, jueces y cárceles que lo persigan.",
+    "El Código Penal es el libro que todos quieren reescribir un poco."
+   ]
+  },
+  {
+   "id": "transito",
+   "palabras": [
+    "tránsito",
+    "licencia de conducir",
+    "vehículo",
+    "conductor"
+   ],
+   "lineas": [
+    "Las leyes de tránsito se notan el lunes siguiente, en cada esquina.",
+    "Entre el conductor apurado y el peatón distraído, la ley pone las reglas."
+   ]
+  },
+  {
+   "id": "pensiones",
+   "palabras": [
+    "pensi",
+    "previsi",
+    "3.500",
+    "jubila"
+   ],
+   "lineas": [
+    "Todo lo que toca las pensiones se mira con lupa en cada mesa familiar.",
+    "En previsión no hay cambios chicos: hay cambios que se explican mal."
+   ]
+  },
+  {
+   "id": "trabajo",
+   "palabras": [
+    "trabajo",
+    "laboral",
+    "trabajador",
+    "sindica",
+    "remuneraci"
+   ],
+   "lineas": [
+    "Sindicatos y gremios leen la misma ley y llegan a conclusiones opuestas.",
+    "Una ley laboral se juega tanto en la Dirección del Trabajo como en el Congreso."
+   ]
+  },
+  {
+   "id": "infancia",
+   "palabras": [
+    "niñ",
+    "adolescen",
+    "infancia",
+    "menores de edad"
+   ],
+   "lineas": [
+    "Proteger a la infancia une a todas las bancadas; financiarla, no tanto.",
+    "Las leyes para la niñez se juzgan años después, cuando esos niños crecen."
+   ]
+  },
+  {
+   "id": "educacion",
+   "palabras": [
+    "educa",
+    "escol",
+    "universi",
+    "estudiant",
+    "docente"
+   ],
+   "lineas": [
+    "Profesores, apoderados y sostenedores: tres lecturas para cada artículo.",
+    "En educación, los cambios se aprueban en un año y se notan en diez."
+   ]
+  },
+  {
+   "id": "salud",
+   "palabras": [
+    "salud",
+    "cáncer",
+    "enfermedad",
+    "médic",
+    "hospital",
+    "fármaco",
+    "medicamento"
+   ],
+   "lineas": [
+    "En salud, cada promesa se mide en la fila del consultorio.",
+    "Pacientes y gremios médicos llegan a la comisión con cifras distintas."
+   ]
+  },
+  {
+   "id": "municipal",
+   "palabras": [
+    "municipal",
+    "alcalde",
+    "concejal",
+    "comuna"
+   ],
+   "lineas": [
+    "Los alcaldes la piden en voz alta y la critican en voz baja.",
+    "Lo que se aprueba en Valparaíso se ejecuta en cada municipio, con su caja."
+   ]
+  },
+  {
+   "id": "orden",
+   "palabras": [
+    "fuerzas armadas",
+    "carabineros",
+    "policía",
+    "gendarmería",
+    "seguridad pública",
+    "seguridad privada"
+   ],
+   "lineas": [
+    "Las instituciones uniformadas cambian despacio, y casi siempre por ley.",
+    "Una ley para las policías se aplaude en la sala y se negocia en los cuarteles."
+   ]
+  },
+  {
+   "id": "consumo",
+   "palabras": [
+    "consumidor",
+    "precio",
+    "cobro",
+    "bancari",
+    "crédito",
+    "deuda"
+   ],
+   "lineas": [
+    "Los consumidores la entienden en la boleta; las empresas, en la letra chica.",
+    "Cada cobro abusivo tiene su ley pendiente y su lobby al frente."
+   ]
+  },
+  {
+   "id": "genero",
+   "palabras": [
+    "violencia",
+    "mujer",
+    "género",
+    "acoso",
+    "femicid"
+   ],
+   "lineas": [
+    "Las leyes contra la violencia llegan tarde por definición: siempre hubo un caso antes.",
+    "Se aprueba por unanimidad y se juega en cada comisaría y cada tribunal."
+   ]
+  },
+  {
+   "id": "inclusion",
+   "palabras": [
+    "discapacidad",
+    "adulto mayor",
+    "adultos mayores",
+    "autismo",
+    "inclusión"
+   ],
+   "lineas": [
+    "Inclusión es una palabra fácil y una rampa difícil.",
+    "Las familias que la empujaron llevan años esperando en las tribunas."
+   ]
+  },
+  {
+   "id": "animales",
+   "palabras": [
+    "animal",
+    "mascota",
+    "fauna",
+    "perro"
+   ],
+   "lineas": [
+    "Las mascotas no votan, pero sus dueños sí.",
+    "Los animales unen a bancadas que no se hablan en nada más."
+   ]
+  },
+  {
+   "id": "vivienda",
+   "palabras": [
+    "vivienda",
+    "arriendo",
+    "arrendamiento",
+    "copropiedad",
+    "condominio",
+    "allegad"
+   ],
+   "lineas": [
+    "Entre arrendatarios, propietarios y comités, nadie lee la ley igual.",
+    "La vivienda se promete en metros cuadrados y se cobra en años de espera."
+   ]
+  },
+  {
+   "id": "migracion",
+   "palabras": [
+    "migra",
+    "extranjer",
+    "frontera",
+    "refugi"
+   ],
+   "lineas": [
+    "La migración divide a la sala y a las regiones del norte más que a ninguna.",
+    "Cada artículo migratorio se mide en la frontera y en la Plaza de Armas."
+   ]
+  },
+  {
+   "id": "tributario",
+   "palabras": [
+    "impuesto",
+    "tribut",
+    "renta",
+    "exención",
+    "royalty"
+   ],
+   "lineas": [
+    "Todos quieren pagar menos impuestos y recibir más del Estado.",
+    "Una exención tributaria es un gasto que no aparece en el presupuesto."
+   ]
+  },
+  {
+   "id": "recursos",
+   "palabras": [
+    "agua",
+    "energ",
+    "ambient",
+    "clima",
+    "minería",
+    "minero",
+    "glaciar",
+    "residuo"
+   ],
+   "lineas": [
+    "Agua, energía y suelo: los recursos que Chile discute en cada década.",
+    "La industria pide certezas, las comunidades piden límites; la ley pide ambas."
+   ]
+  },
+  {
+   "id": "electoral",
+   "palabras": [
+    "elecci",
+    "electoral",
+    "partidos políticos",
+    "sufragio",
+    "votación",
+    "candidat",
+    "servel"
+   ],
+   "lineas": [
+    "Las reglas del juego electoral las votan los mismos que juegan.",
+    "Una reforma electoral se prueba en la próxima elección, no antes."
+   ]
+  },
+  {
+   "id": "probidad",
+   "palabras": [
+    "probidad",
+    "transparencia",
+    "lobby",
+    "corrupci",
+    "conflicto de interés",
+    "declaración de intereses"
+   ],
+   "lineas": [
+    "La probidad se legisla con entusiasmo y se fiscaliza con menos.",
+    "Más transparencia siempre suena bien, hasta que toca la propia oficina."
+   ]
+  }
+ ],
+ "categorias": {
+  "seguridad": [
+   "La seguridad encabeza todas las encuestas y casi todas las mociones.",
+   "Una ley de seguridad se anuncia en un día y se ejecuta en años."
+  ],
+  "politica": [
+   "Un proyecto de la política para la política: la calle lo mira de reojo.",
+   "Las reglas del Estado se cambian en comisión, lejos de las cámaras."
+  ],
+  "salud": [
+   "En salud, cada promesa se mide en la fila del consultorio."
+  ],
+  "obras": [
+   "Una obra se aprueba una vez y se inaugura varias."
+  ],
+  "transportes": [
+   "El transporte se juzga cada mañana, en hora punta."
+  ],
+  "educacion": [
+   "En educación, los cambios se aprueban en un año y se notan en diez."
+  ],
+  "vivienda": [
+   "La vivienda se promete en metros cuadrados y se cobra en años de espera."
+  ],
+  "economia": [
+   "Pymes, gremios y bancos: cada uno trae su propia versión del artículo primero.",
+   "Una ley económica se celebra en el Congreso y se mide en el bolsillo."
+  ],
+  "energia": [
+   "Las cuentas de la luz son el termómetro político que nadie quiere mirar."
+  ],
+  "social": [
+   "Un beneficio nuevo se recuerda; uno mal pagado, también.",
+   "Las organizaciones sociales lo empujaron por años desde las tribunas."
+  ],
+  "medioambiente": [
+   "La naturaleza no tiene bancada, pero sí abogados."
+  ],
+  "hacienda": [
+   "Hacienda lo leerá primero con lápiz rojo.",
+   "Todo proyecto con gasto pasa por la oficina que dice que no."
+  ],
+  "descentralizacion": [
+   "Las regiones lo piden desde siempre; Santiago lo concede por partes."
+  ]
+ },
+ "tipos": {
+  "reforma_constitucional": [
+   "Tocar la Constitución exige un quórum que pocos gobiernos reúnen solos.",
+   "Una reforma constitucional se discute por sus artículos y se vota por sus símbolos."
+  ],
+  "propuesta_constitucional": [
+   "Un texto completo para el país: se vota entero, sin tachar ni una coma."
+  ]
+ },
+ "estado": {
+  "urgencia_inmediata": [
+   "Viene con discusión inmediata: el Congreso tiene días, no meses.",
+   "Con discusión inmediata, cada comisión trabaja con el reloj encima."
+  ],
+  "urgencia_suma": [
+   "Tiene urgencia suma: el reloj legislativo ya corre.",
+   "La urgencia suma la puso arriba de la tabla; ahora hay que sostenerla."
+  ],
+  "tribunal": [
+   "Está en el Tribunal Constitucional: el último filtro antes de ser ley."
+  ],
+  "mixta": [
+   "Cayó en comisión mixta: diputados y senadores deben ponerse de acuerdo."
+  ],
+  "segundo": [
+   "Ya pasó una cámara; ahora la revisa la otra.",
+   "Va en segundo trámite: la mitad del camino está hecha."
+  ],
+  "antigua": [
+   "Espera desde {anio} en su primer trámite, sin urgencia de nadie.",
+   "Ingresó en {anio} y sigue en la primera comisión: nadie la ha apurado."
+  ],
+  "mensaje": [
+   "Lo firmó un gobierno anterior: usted decide si lo hace suyo.",
+   "Es herencia de otro gobierno: retomarlo o dejarlo dormir también es política."
+  ],
+  "mocion": [
+   "Nació de una moción parlamentaria y avanza al ritmo del Congreso.",
+   "La empujan sus autores en el Congreso; con su urgencia podría correr más.",
+   "Es una moción: sin el patrocinio del Ejecutivo, pocas llegan a ser ley."
+  ]
+ },
+ "sectores": {
+  "vial": [
+   "Una carretera se recuerda por los minutos que ahorra y los años que tardó.",
+   "Cada kilómetro de ruta trae su peaje, su expropiación y su corte de cinta."
+  ],
+  "salud": [
+   "Un hospital nuevo cambia la vida de una provincia y el presupuesto de una década.",
+   "Las camas se inauguran una vez; los turnos hay que pagarlos cada mes."
+  ],
+  "vivienda_urbana": [
+   "Cada vivienda entregada es una familia que deja de ser allegada.",
+   "Un barrio se construye con casas, pero se sostiene con plazas y buses."
+  ],
+  "educacion": [
+   "Una escuela nueva se llena antes de que se seque la pintura.",
+   "Las salas se construyen rápido; los profesores tardan más."
+  ],
+  "energia": [
+   "La energía que no se ve en la cuenta se discute en cada evaluación ambiental.",
+   "Una línea de transmisión cruza regiones, predios y paciencias."
+  ],
+  "agua": [
+   "En un país con sequía, cada embalse es una promesa de cosecha.",
+   "El agua se discute en litros por segundo y se vive en camiones aljibe."
+  ],
+  "edificacion": [
+   "Un edificio público dice cómo quiere el Estado que lo vean.",
+   "Los edificios públicos se diseñan para cien años y se licitan para el próximo."
+  ],
+  "aeropuertos": [
+   "Un aeródromo acerca una región al resto del país en una hora.",
+   "La pista importa tanto como la torre: sin ambas no aterriza nadie."
+  ],
+  "seguridad": [
+   "Un cuartel nuevo se inaugura con aplausos y se evalúa con estadísticas.",
+   "La seguridad también se construye con ladrillos y luminarias."
+  ],
+  "transporte": [
+   "El transporte público se juzga cada mañana, en hora punta.",
+   "Un bus eléctrico nuevo es silencio en la calle y ruido en el presupuesto."
+  ],
+  "ferrocarriles": [
+   "El tren vuelve a las regiones de a una estación por vez.",
+   "Las vías se tienden en años y se recuerdan por generaciones."
+  ],
+  "puertos": [
+   "Por los puertos sale el cobre y entra casi todo lo demás.",
+   "Un muelle nuevo es empleo para la ciudad y tráfico para sus calles."
+  ],
+  "metro": [
+   "Una línea de metro redibuja el mapa de una ciudad entera."
+  ],
+  "plan_nacional": [
+   "Un plan nacional se mide en décadas y se aprueba en un gobierno."
+  ],
+  "otros": [
+   "Una obra pública chica puede ser la más esperada de su comuna."
+  ]
+ },
+ "modos": {
+  "acelerar": [
+   "Ya está en obra: acelerarla cuesta, pero puede inaugurarse en su mandato.",
+   "Los atrasos tienen nombre y apellido: el suyo, si no la empuja.",
+   "Cada mes de atraso es un reclamo más en la radio local.",
+   "La faena está abierta; lo que falta es ritmo y caja."
+  ],
+  "inauguracion": [
+   "Ya está terminada: corte la cinta, pero la obra no es solo suya.",
+   "Inaugurar luce; agradecer a quienes la empezaron, más.",
+   "La foto es suya; la obra es de varios gobiernos.",
+   "Los vecinos la esperaban hace años: que no se note el apuro por la foto."
+  ]
+ },
+ "etapas": {
+  "idea": "Todavía es una idea: el que la empieza rara vez la inaugura.",
+  "perfil": "Está en perfil: falta el estudio que dirá si se justifica.",
+  "prefactibilidad": "Está en prefactibilidad: los números todavía pueden cambiar todo.",
+  "diseno": "Está en diseño: los planos van antes que las promesas.",
+  "licitacion": "Está en licitación: el plazo lo ponen ahora las empresas que postulen.",
+  "ejecucion": "Ya está en ejecución: su trabajo es que no se detenga.",
+  "terminado": "Ya está terminada: falta que la gente la use."
+ }
+}

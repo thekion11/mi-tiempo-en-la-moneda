@@ -35,6 +35,9 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 		le.name = "Estructura"
 		le.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(le)
+	var ident := String((motor.mod.voz.datos.get("regiones", {}) as Dictionary).get(region, {}).get("identidad", ""))  # §R10: perfil escrito de la región
+	if ident != "":
+		col.add_child(Tema.etiqueta(Idioma.t(ident), 11, Tema.TEXTO, false, 600))
 	_delegado(col, motor, region, sel)
 	col.add_child(_fila(motor, v["gobernador"], "ministro"))
 	for a in v["alcaldes"]:
