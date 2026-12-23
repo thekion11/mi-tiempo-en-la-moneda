@@ -41,6 +41,7 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	await paso.call("afiliación")
 	main._pantalla._elegir("propio")
 	await paso.call("afiliación › tu personaje")
+	TestIdeologico.semilla_fija = 1  # §R13: el test sortea sus preguntas; para las capturas, siempre el mismo sorteo
 	main.mostrar_partido("propio")
 	await paso.call("test ideológico")
 	main._pantalla._responder(d["ideologia"]["preguntas"][0]["opciones"][0])

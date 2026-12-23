@@ -12,7 +12,7 @@ static var _etapa_vista := {}  # carta_id -> etapa la última vez que se mostró
 
 
 static func _area(cat: String) -> String:
-	return Idioma.t("Descentralización") if cat == "descentralizacion" else String(TableroGabinete.AREAS.get(cat, cat.capitalize()))
+	return Idioma.t("Descentralización") if cat == "descentralizacion" else Idioma.t(String(TableroGabinete.AREAS.get(cat, cat.capitalize())))
 
 
 static func _costo(n: int) -> HBoxContainer:
@@ -219,7 +219,7 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	fila.minimum_size_changed.connect(func() -> void:  # la cabecera (un botón) crece con el título de dos líneas
 		cab.custom_minimum_size.y = maxf(52.0, fila.get_combined_minimum_size().y + 10.0))
 	var simple: Dictionary = e["urgencias"][0]
-	var sub := Tema.etiqueta_corta(Idioma.t("aprobación %s · %s · %s") % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"]))], 11, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("aprobación %s · %s · %s") % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), Idioma.t(String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"])))], 11, Tema.TEXTO_SUAVE)
 	sub.clip_text = true  # lo importante va primero: si no cabe, se corta el tipo de ley
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tx.add_child(sub)

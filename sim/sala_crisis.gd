@@ -198,6 +198,10 @@ func _decidir(idx: int, auto: bool) -> Dictionary:
 		hechos.append(e2)
 	if o.has("eco"):
 		(s["eco"] as Array).append([String(o["eco"]["ind"]), float(o["eco"]["delta"]), _m.eventos.semana_abs() + int(o["eco"]["semanas"])])
+	if o.has("oculto"):  # §R12: costo que no se ve al decidir y llega «desde» semanas después (la opción tentadora se paga tarde)
+		var oc: Dictionary = o["oculto"]
+		var ini := _m.eventos.semana_abs() + int(oc["desde"])
+		(s["eco"] as Array).append([String(oc["ind"]), float(oc["delta"]) * float(_m.mod.exigencia.regla("crisis_golpe_mult", 1.0)), ini + int(oc["semanas"]), ini])
 	if o.has("marca"):
 		act["marcas"][String(o["marca"])] = true
 	var cal := int(o.get("calidad", 0))
@@ -283,7 +287,7 @@ func amanecer() -> void:
 				var x: Array = eco[i]
 				if sem > int(x[2]):
 					eco.remove_at(i)
-				else:
+				elif x.size() < 4 or sem >= int(x[3]):  # §R12: el costo oculto espera hasta su semana de inicio
 					_m.fx.sumar_ind(String(x[0]), float(x[1]))
 		if not (s["act"] as Dictionary).is_empty() or sem - int(s["ult"]) < int(cfg()["enfriamiento_semanas"]) or int(s["n"]) >= int(_m.mod.exigencia.regla("crisis_max", cfg()["max_por_gobierno"])):
 			return

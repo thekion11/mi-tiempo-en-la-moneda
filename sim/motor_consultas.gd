@@ -131,7 +131,27 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 		else:
 			_m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
 	_m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
+	_racha(st, id, cartera)
 	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
+
+
+func _racha(st: Dictionary, id: String, cartera: String) -> void:
+	## §R12: la consulta número racha_renuncia que se pospone seguida hace renunciar al ministro que la planteó (y cuesta costo_renuncia).
+	var _m: MotorTurno = _ref.get_ref()
+	st["racha"] = int(st.get("racha", 0)) + 1 if id == "posponer" else 0
+	var n := int(_cfg().get("racha_renuncia", 0))
+	if n <= 0 or int(st["racha"]) < n or _m.estado.etapa != "gobierno":
+		return
+	st["racha"] = 0
+	if _m.gabinete.revisar_renuncia(cartera, true).is_empty():
+		return
+	var ef: Dictionary = _cfg().get("costo_renuncia", {})
+	for ind in ef:
+		if String(ind) == "aprobacion":
+			_m.fx.delta_aprobacion(float(ef[ind]), "")
+			_m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), float(ef[ind]))
+		else:
+			_m.fx.sumar_ind(String(ind), float(ef[ind]), String(_cfg()["texto_motivo"]))
 
 
 func amanecer() -> void:

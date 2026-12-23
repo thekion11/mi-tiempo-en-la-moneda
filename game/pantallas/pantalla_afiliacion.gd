@@ -5,6 +5,9 @@ extends Control
 
 signal elegida(afiliacion: String, base: Dictionary)
 signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
+signal volver  # §R13: «Volver» al menú desde las tres tarjetas
+
+const ICONOS := {"propio": "star", "independiente": "person", "existente": "people"}
 
 var datos: Dictionary = {}
 var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
@@ -40,18 +43,69 @@ func _tarjetas() -> void:
 		_col.add_child(fila)
 	if fila != _col:
 		_col.alignment = BoxContainer.ALIGNMENT_CENTER  # escritorio: el grupo queda centrado en la ventana, no pegado arriba con la mitad vacía
+	else:  # teléfono: las tarjetas en un desplazable que usa el alto; Escenarios y Volver quedan siempre a la vista (letra máxima)
+		fila = FilasUI.col(12)
+		fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var sc := FilasUI.scroll(fila)
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_col.add_child(sc)
 	for k in ["propio", "independiente", "existente"]:
-		if fila != _col:
+		if fila is HBoxContainer:
 			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
-		var b := Tema.boton("%s\n%s" % [Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"]))], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		Tema.estilo_tarjeta(b)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_elegir.bind(k))
-		fila.add_child(b)
+		fila.add_child(_tarjeta_vertical(ops[k], k))
 	_col.add_child(_boton_escenarios())
+	var vb := Tema.boton(tr("Volver"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	vb.name = "VolverMenu"
+	vb.pressed.connect(func() -> void: volver.emit())
+	_col.add_child(vb)
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _tarjeta_vertical(op: Dictionary, k: String) -> Control:
+	## §R13, teléfono: cada vía es una tarjeta que usa el alto (las tres se reparten la pantalla) con ícono, nombre, dos ventajas y una
+	## desventaja en líneas cortas (antes, tres botones planos con un párrafo y media pantalla vacía). Toda la tarjeta se toca.
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 18, Color("#2A6290"), 1))
+	var m := MarginContainer.new()
+	for lado in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + lado, 14)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := Icono.crear(String(ICONOS.get(k, "dot")), Tema.ORO, 30.0)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(ic)
+	var v := FilasUI.col(3)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(Tema.etiqueta(Idioma.t(String(op["nombre"])), 17, Tema.ORO, true))
+	for t in op.get("pros", []):
+		v.add_child(Tema.etiqueta("+ " + Idioma.t(String(t)), 12, Tema.bien()))
+	for t in op.get("contras", []):
+		v.add_child(Tema.etiqueta("− " + Idioma.t(String(t)), 12, Tema.TEXTO_SUAVE))
+	if op.get("pros", []).is_empty():  # datos sin ventajas escritas: la descripción de siempre
+		v.add_child(Tema.etiqueta(Idioma.t(String(op["descripcion"])), 12, Tema.TEXTO_SUAVE))
+	for l in v.get_children():
+		(l as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if l is Label:
+			(l as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	h.add_child(v)
+	m.add_child(h)
+	card.add_child(m)
+	var b := Button.new()  # la tarjeta entera es el botón (encima del contenido, transparente, con su foco visible)
+	b.name = "OpcionAfiliacion_%s" % k
+	b.flat = true
+	b.custom_minimum_size = Vector2(0, 96)
+	b.accessibility_name = Idioma.t(String(op["nombre"]))
+	b.accessibility_description = Idioma.t(String(op["descripcion"]))
+	b.pressed.connect(_elegir.bind(k))
+	card.add_child(b)
+	return card
 
 
 func _jugar_como() -> bool:

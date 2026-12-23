@@ -113,6 +113,7 @@ func _detener() -> void:
 
 func animar(duracion: float = 1.3, celebrar: bool = false) -> void:
 	## Los asientos se ocupan por bloques, con una pausa breve entre uno y otro. Con `celebrar`, al final brilla el primer bloque (tu bancada).
+	## Sin animaciones (o en las capturas), todo al instante (§R13: la captura de la elección parlamentaria mostraba «9» con el título en 59).
 	_detener()
 	if not Movimiento.activo():
 		progreso = 1.0
