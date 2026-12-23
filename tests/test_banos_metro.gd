@@ -13,6 +13,7 @@ func _check(c: bool, msg: String) -> void:
 func _esperar(m: MotorTurno, semanas: int, id: String) -> Dictionary:
 	## Avanza hasta que ocurre el evento `id` (o se acaban las semanas) y devuelve lo que mostró la interfaz.
 	for _w in range(semanas):
+		m.estado.indicadores["aprobacion"] = maxf(m.estado.ind("aprobacion"), 40.0)  # §R12: un gobierno que no hace nada cae antes de la semana 28
 		m.terminar_turno()
 		for ev: Dictionary in m.ultimos_eventos:
 			if String(ev.get("id", "")) == id:

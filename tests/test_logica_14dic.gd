@@ -22,7 +22,9 @@ func _fin_mandato(m: MotorTurno, apr: float, obras: int, puntaje: int) -> void:
 	var e := m.estado
 	e.etapa = "fin_mandato"
 	e.indicadores["aprobacion"] = apr
-	e.indicadores["fiscal"] = 50.0
+	for r in e.aprobacion_regional:  # §R13: país parejo (con regiones muy distintas el final más destacado sería «regional»)
+		e.aprobacion_regional[r] = apr
+	e.indicadores["fiscal"] = 20.0  # §R13: caja neutra (entre «endeudado» y «austero»; con 50 el final más destacado sería «austero»)
 	e.promesas_campana.clear()
 	for i in range(4):
 		e.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": true})

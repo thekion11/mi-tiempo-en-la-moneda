@@ -35,9 +35,10 @@ static func _costo(c: float) -> String:
 	return Idioma.t("cuesta %s de capital") % Tema.num(c) if c > 0.0 else Idioma.t("sin costo")
 
 
-static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
-	## Tarjetas de la oposición ofensiva (vacío si los datos no traen la sección). boton(titulo, detalle, accion, id, marcado) -> Button.
-	var res: Array[Control] = []
+static func tarjetas(motor: MotorTurno, boton: Callable) -> Dictionary:
+	## Tarjetas de la oposición ofensiva por pestaña (§R13): {legado, fiscalizar, leyes, alianza}; sin fiscalizar ni leyes en una época sin
+	## Congreso y vacío si los datos no traen la sección. boton(titulo, detalle, accion, id, marcado) -> Button.
+	var res := {}
 	var c := OposicionOfensiva.cfg(motor)
 	if c.is_empty():
 		return res
@@ -52,7 +53,7 @@ static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
 	var t_leg := Tema.etiqueta(Idioma.t("Tu oposición deja %s puntos de voto para el primer día de la campaña (leyes alternativas y alianza; tope %s).") % [Tema.dec_signo(lg), Tema.num(float(c["legado_tope"]))] if absf(lg) >= 0.05 else Idioma.t("Todavía no dejas votos para la próxima campaña: las leyes alternativas y la alianza los dejan (tope %s).") % Tema.num(float(c["legado_tope"])), 12, Tema.TEXTO)
 	t_leg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	c_leg.add_child(t_leg)
-	res.append(FilasUI.tarjeta(c_leg))
+	res["legado"] = FilasUI.tarjeta(c_leg)
 	if not sin:
 		# Fiscalizar, investigar, interpelar, acusar.
 		var c_fis := FilasUI.col(6)
@@ -71,7 +72,7 @@ static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
 		var pc: Dictionary = v["prob_camaras"]
 		c_fis.add_child(boton.call(Idioma.t(String(acu["nombre"])), Idioma.t("%s Cámara %s · Senado %s · %s · necesita %d antecedentes; una por periodo") % [Idioma.t(String(acu["descripcion"])), Tema.pct_frac(float(pc["camara"])), Tema.pct_frac(float(pc["senado"])), _costo(float(acu["costo"])), int(acu["evidencia_min"])], "acusar", ""))
 		c_fis.add_child(FilasUI.nota(Idioma.t("Si la acusación cae en la Cámara: %s.") % PanelOposicion.texto_efectos(acu["camara_rechaza"])))
-		res.append(FilasUI.tarjeta(c_fis))
+		res["fiscalizar"] = FilasUI.tarjeta(c_fis)
 		# Leyes alternativas.
 		var la: Dictionary = c["ley_alternativa"]
 		var hechas: Array = v["leyes"]
@@ -81,7 +82,7 @@ static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
 			var tuya := hechas.has(String(t["id"]))
 			var det := Idioma.t("%s %s de entrar al debate · deja +%s para la próxima campaña · %s") % [Idioma.t(String(t["descripcion"])), Tema.pct_frac(OposicionOfensiva.prob(motor, st, "ley_alt", String(t["id"]))), Tema.dec(float(t["programa"])), _costo(float(la["costo"]))]
 			c_ley.add_child(boton.call(Idioma.t(String(t["nombre"])) + (Idioma.t(" (presentada)") if tuya else ""), det, "ley_alt", String(t["id"]), tuya))
-		res.append(FilasUI.tarjeta(c_ley))
+		res["leyes"] = FilasUI.tarjeta(c_ley)
 	# Alianza para la próxima elección.
 	var al: Dictionary = c["alianza"]
 	var c_ali := FilasUI.col(6)
@@ -93,5 +94,5 @@ static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
 		var riesgo := (Idioma.t(" · %s de salir bien; si no: %s de voto") % [Tema.pct_frac(OposicionOfensiva.prob(motor, st, "alianza", String(o["id"]))), Tema.dec_signo(float(o.get("mal_huella", 0.0)))]) if o.has("prob") else ""
 		var det := Idioma.t("%s Voto en la próxima campaña %s · %s%s") % [Idioma.t(String(o["descripcion"])), Tema.dec_signo(float(o["huella"])), PanelOposicion.texto_efectos(o["efectos"]), riesgo]
 		c_ali.add_child(boton.call(Idioma.t(String(o["nombre"])) + (Idioma.t(" (la tuya)") if elegida else ""), det, "alianza", String(o["id"]), elegida))
-	res.append(FilasUI.tarjeta(c_ali))
+	res["alianza"] = FilasUI.tarjeta(c_ali)
 	return res

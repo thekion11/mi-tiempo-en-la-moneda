@@ -199,6 +199,9 @@
   "logros.por_un_pelo.nombre": "By a hair",
   "logros.por_un_pelo.texto": "You lost an election by less than {margen_voto_max} point.",
   "secreto.nombre": "Secret achievement",
-  "secreto.texto": "Play differently to discover it."
+  "secreto.texto": "Play differently to discover it.",
+  "finales.derrota_primarias.titulo": "Your party chose someone else",
+  "finales.derrota_primarias.apertura": "You never even made it onto the ballot: in the internal primaries you got {voto} % and the members preferred {retador}. That night, at party headquarters, nobody would look you in the eye.",
+  "finales.derrota_primarias.pista": "Lose your own party's primaries."
  }
 }
