@@ -30,7 +30,7 @@ ORIGEN = CAPA / "_origen.json"
 # índice de lista o clave de diccionario. Con id "" las claves son rutas desde la raíz.
 FUENTES = {
     "cartas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
-    "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real"]),
+    "cartas_curadas.json": ("", "id", ["titulo", "sabor", "diferido.texto", "dato_real", "castigo.texto"]),
     "eventos.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto", "votacion.nota"]),
     "juego_eventos_reales.json": ("", "id", ["titulo", "descripcion"]),
     "elenco_ampliado.json": ("personajes", "id", ["rol", "lineas.*.*", "agenda.*.texto", "rasgo", "frase"]),
@@ -51,7 +51,7 @@ FUENTES = {
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
                             "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
-                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle",
+                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
                             "bancadas.texto_motivo", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
@@ -67,7 +67,9 @@ FUENTES = {
                             "ley_presupuestos.titulo_evento", "ley_presupuestos.texto_evento", "ley_presupuestos.orientaciones.*.nombre",
                             "ley_presupuestos.orientaciones.*.texto", "ley_presupuestos.meta_balance.texto_motivo", "ley_presupuestos.debate.partidas.*.nombre",
                             "ley_presupuestos.debate.demandas.*.texto", "ley_presupuestos.debate.demandas.*.titular",
-                            "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.jefaturas.cargos.*.cargo",
+                            "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.reformas.*.regla_texto",
+                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
+                            "sistemas_r8.tc.texto_motivo", "sistemas_r8.vecinos.texto_motivo", "sistemas_r8.metas.excluyentes.*.texto", "reglas_vigentes.texto_motivo", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
                             "compartir_final.diario", "compartir_final.titulares.*.*",

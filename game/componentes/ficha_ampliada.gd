@@ -163,6 +163,8 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 		res.append(Idioma.t("En %s%s: %s") % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
 	if c.has("riesgo"):
 		res.append(Idioma.t("Puede salir mal (%d %%): %s") % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
+	if c.has("castigo"):  # §R8: carta dilema: un grupo reacciona la semana siguiente
+		res.append(Idioma.t("Castigo la semana siguiente: %s") % Idioma.t(String(c["castigo"].get("texto", ""))))
 	return res
 
 

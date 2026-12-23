@@ -4,6 +4,7 @@ extends RefCounted
 
 var leyes: Dictionary = {}
 var rng: RandomNumberGenerator
+var reglas: Callable = Callable()  # §R8: ReglasVigentes.legal(clave) -> float (reformas, habilidades, tecnologías y preparación ante el TC)
 
 
 func configurar(p_leyes: Dictionary, p_rng: RandomNumberGenerator) -> void:
@@ -57,7 +58,7 @@ func apoyo_base(estado: EstadoSimulacion) -> float:
 	## Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
 	var c: Dictionary = leyes["congreso"]
 	return clampf(float(c["apoyo_base"]) + float(c["peso_capital"]) * float(estado.indicadores.get("capital", 0.0)) + float(c["peso_cohesion"]) * float(estado.indicadores.get("cohesion", 0.0))
-			+ LunaDeMiel.valor(leyes, LunaDeMiel.intensidad(estado, leyes), "bono_apoyo") + MotorPersonaje.apoyo_congreso(estado, leyes), 0.0, 1.0)
+			+ LunaDeMiel.valor(leyes, LunaDeMiel.intensidad(estado, leyes), "bono_apoyo") + MotorPersonaje.apoyo_congreso(estado, leyes) + _rg("apoyo_congreso"), 0.0, 1.0)
 
 
 func _bases(estado: EstadoSimulacion) -> Dictionary:
@@ -75,7 +76,7 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 		propios_dip = int(electo["diputados"]) + int(electo.get("pacto_diputados", 0))
 	propios_dip += int(estado.apoyo_coalicion["camara"])
 	propios_sen += int(estado.apoyo_coalicion["senado"])  # partidos aliados satisfechos (MotorCoalicion)
-	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
+	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": maxi(0, int(c["ruido_votos"]) + int(_rg("ruido_votos"))), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
 
 
 func prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0, bono: Dictionary = _VACIO) -> Dictionary:
@@ -216,17 +217,22 @@ func resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictiona
 	## (Art. 93 N° 1 CPR, «control_preventivo_tc» en data/leyes.json). Si además la oposición presentó requerimiento, rige
 	## prob_exito_tc; si solo hay control obligatorio, prob_exito_control_tc. La tirada del requerimiento se hace igual
 	## (misma secuencia de azar que antes para los demás tipos).
-	var control := bool(t.get("control_preventivo_tc", false))
-	var recurso := prob_exito_override >= 0.0 or rng.randf() < float(t["prob_recurso_tc"])
+	var control := bool(t.get("control_preventivo_tc", false)) and _rg("tc_sin_control") <= 0.0  # §R8: reforma que limita el control preventivo
+	var recurso := prob_exito_override >= 0.0 or rng.randf() < clampf(float(t["prob_recurso_tc"]) + _rg("tc_recurso"), 0.0, 1.0)  # §R8: negociar con la oposición
 	if not recurso and not control:
 		return {"recurso": false, "cae": false}
-	var p_exito := prob_exito_override if prob_exito_override >= 0.0 else float(t["prob_exito_tc"] if recurso else t.get("prob_exito_control_tc", t["prob_exito_tc"]))
+	var p_exito := prob_exito_override if prob_exito_override >= 0.0 else clampf(float(t["prob_exito_tc"] if recurso else t.get("prob_exito_control_tc", t["prob_exito_tc"])) + _rg("tc_exito"), 0.0, 1.0)  # §R8: informe en derecho y reformas
 	## §EG (dueño, 8-dic-2026, «1a»): el control preventivo puede rechazar la ley entera (cae) o solo algunas disposiciones
 	## (parcial): se promulga con efectos a escala_parcial_tc. La misma tirada decide ambos, así el azar no cambia de secuencia.
 	var r := rng.randf()
 	var parcial := control and r < p_exito and r >= p_exito - float(t.get("prob_parcial_control_tc", 0.0))
 	return {"recurso": true, "requerimiento": recurso, "control": control, "cae": r >= p_exito, "prob_exito": p_exito,
 		"parcial": parcial, "escala": float(t.get("escala_parcial_tc", 1.0)) if parcial else 1.0}
+
+
+func _rg(clave: String) -> float:
+	## Regla vigente (§R8) o 0 si el motor no la enlazó (pruebas que arman MotorLegal suelto).
+	return float(reglas.call(clave)) if reglas.is_valid() else 0.0
 
 
 static func fmt_cifra(n: float, unidad: String) -> String:

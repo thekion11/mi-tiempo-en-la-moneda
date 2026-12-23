@@ -103,6 +103,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 			col.add_child(sv)
 	if est.etapa == "gobierno":  # facultades presidenciales (balas de plata): el baúl junto a la fecha, también desde el Congreso
 		col.add_child(_boton_facultades(motor))
+		if not motor.legal.sin_congreso():
+			col.add_child(SeccionTC.crear(motor, al_presentar))  # §R8: preparación ante el Tribunal Constitucional
 	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
 	var raiz: BoxContainer = col
 	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha

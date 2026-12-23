@@ -409,7 +409,7 @@ func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
 		p -= float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"])
 	else:
 		p += float(d["recargo_fuera_de_area"])
-	return clampf(p, float(d["prob_fallo_min"]), float(d["prob_fallo_max"]))
+	return clampf(p, float(d["prob_fallo_min"]), float(d["prob_fallo_max"])) * _m.mod.reglas.factor("fallo_delegacion")  # §R8: servicio civil
 
 
 func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
@@ -420,7 +420,7 @@ func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
 	var afin: bool = mi["categoria_afin"] == carta["categoria"]
 	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
 			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"])  # = prob_fallo(carta, ministro_id), con lo ya leído
-	p = clampf(p - float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"]) if afin else p + float(d["recargo_fuera_de_area"]), float(d["prob_fallo_min"]), float(d["prob_fallo_max"]))
+	p = clampf(p - float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"]) if afin else p + float(d["recargo_fuera_de_area"]), float(d["prob_fallo_min"]), float(d["prob_fallo_max"])) * _m.mod.reglas.factor("fallo_delegacion")
 	var res := {"fallo": false, "escandalo": false, "anulada": false, "prob_fallo": p, "escala": 1.0 + float(mi["bono_ejecucion"]) if afin else 1.0}
 	if _m.rng.randf() < p:
 		res["fallo"] = true

@@ -717,6 +717,7 @@
 - `static ventana(m: MotorTurno, id: String) -> Dictionary` — Vacante abierta hoy: {abierta, inicio_abs, quedan} (inicio en semanas absolutas; quedan = semanas que le restan, contando esta).
 - `static nombrado(m: MotorTurno, id: String) -> bool` — ¿Ya se nombró a alguien en la vacante abierta hoy?
 - `static prob(m: MotorTurno, id: String, perfil_id: String) -> float` — Probabilidad (0 a 1) de que el Senado apruebe a un candidato de ese perfil hoy. Solo lectura.
+- `static bono_reglas(m: MotorTurno, c: Dictionary) -> int` — §R8: votos extra que deja la reforma de nombramientos judiciales para los cargos del Poder Judicial y la Fiscalía.
 - `static verificar(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — ¿Se puede proponer ahora? {ok, costo} o {ok:false, razon}.
 - `static proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — Propone un candidato del perfil elegido y el Senado vota con el quórum real del cargo. Aprobado, aplica los efectos del perfil;
 - `static panel(m: MotorTurno) -> Array[Dictionary]` — Solo lectura para la interfaz: [{id, cargo, institucion, propone, cita, verificado, abierta, quedan, nombrado, perfil, probs: {perfil: p}}].
@@ -1106,6 +1107,7 @@
 - `comprados() -> Array` — Ids de los nodos comprados, en el orden en que se compraron.
 - `puntos_legado() -> int` — Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
 - `hitos_actuales() -> int` — Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
+- `puntos_semestres() -> int` — §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
 - `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
 - `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos).
 - `puntos_gastados() -> int` — Suma del costo de los nodos comprados.
@@ -1231,6 +1233,10 @@
 - `fijar_movimientos() -> void` — Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 - `ahorro_movimientos() -> Dictionary` — Salida para la UI (solo lectura): {disponibles, ingreso, tope, tope_efectivo, se_guardan, se_pierden}. `ingreso` = base + bono + asesores de esta semana;
 - `metas_disponibles() -> Array[Dictionary]` — Metas que el jugador puede intentar ahora (sector con ministro, requisito previo cumplido, sin cumplir).
+- `tope_anual() -> int` — §R8: metas internas que se pueden cumplir en un año de gobierno.
+- `metas_este_anio() -> int` — §R8: metas cumplidas en el año de gobierno en curso (las cumplidas guardan la semana de gobierno).
+- `rival_de(meta_id: String) -> Dictionary` — §R8: {meta: id de la rival, texto} si la meta compite con otra, o {}.
+- `excluida_por(meta_id: String) -> String` — §R8: id de la meta rival ya cumplida que cierra esta ("" si ninguna).
 - `buscar_meta(meta_id: String) -> Dictionary` — Movimiento interno: cumple una meta (aplica sus efectos y desbloquea cartas); devuelve {ok, razon}.
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 - `reducir_errores() -> Dictionary` — Movimiento interno: baja el riesgo de ejecución; devuelve {ok, razon}.
@@ -1453,12 +1459,16 @@
 
 ## `MotorVeto` (`sim/motor_veto.gd`)
 
-- `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
+- `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio` (sorteo ponderado con un hash fijo).
 - `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
-- `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación (menos con el nodo «Operador político»).
+- `prob_aditivo() -> float` — Probabilidad de que las Cámaras aprueben tu observación aditiva (las dos con el quórum de una ley simple, sin azar).
 - `tercio_oficialista() -> bool` — B5: ¿tu bancada más la coalición tienen al menos un tercio en las dos Cámaras? (data › veto.tercio_bloqueo.fraccion)
-- `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
-- `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
+- `costo(accion: String, mo: Dictionary = {}) -> Dictionary` — Lo que cuesta una decisión: {capital, movimientos}. Vetar una moción de gasto no cuesta capital con el nodo «Disciplina fiscal».
+- `verificar(accion: String) -> Dictionary` — ¿Se puede tomar esta decisión ahora? {ok, costo} o {ok:false, razon}.
+- `verificar_veto() -> Dictionary` — ¿Se puede vetar del todo ahora? {ok} o {ok:false, razon}.
+- `decidir(accion: String) -> Dictionary` — «promulgar», «vetar», «parcial» o «aditivo» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
+- `vetar_blindado() -> String` — Bala «veto»: la moción pendiente cae sin insistencia posible y sin costo de capital (la bala ya lo cobró).
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo veto.
 - `decidir_sin_registro(accion: String) -> void` — Aplica la decisión sin registrar la entrada (solo para el replay).
@@ -1619,6 +1629,17 @@
 - `static aviso_espera(motor: MotorTurno, carta_id: String) -> String` — «Puedes volver a presentarla en N semanas» para una ley rechazada que todavía espera; vacío si no espera.
 - `static presidentes(motor: MotorTurno) -> Dictionary` — Presidencias ficticias (#100) de la Cámara y del Senado, fijas por partida y gobierno: {camara, senado} ('' si no hay lista).
 
+## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
+
+- `suma(clave: String) -> float` — Suma de la regla numérica `clave` en todas las fuentes activas (0 si nadie la toca).
+- `factor(clave: String) -> float` — 1 + suma(clave), con piso en reglas_vigentes.factor_min (data/leyes.json): para reglas que escalan una probabilidad o una velocidad.
+- `lista(clave: String) -> Array` — Regla de lista (p. ej. balas_vedadas): unión de las fuentes activas.
+- `dic(clave: String) -> Dictionary` — Regla de diccionario (p. ej. economia_semanal {indicador: delta}): suma por clave interna.
+- `activa(clave: String) -> bool` — ¿Alguna fuente activa toca la regla `clave`?
+- `enlazar() -> void` — Envuelve los enlaces de MotorObras (velocidad de las constructoras y cooperación regional) para sumar velocidad_obras y
+- `reglas_de_reforma(id: String) -> Dictionary` — Reglas que deja una reforma (para la interfaz): {clave: valor} o {}.
+- `amanecer() -> void` — Cada semana de gobierno: aplica las reglas de efecto semanal (gasto permanente, aprobación en regiones, riesgo, economía, desgaste).
+
 ## `RelacionesActores` (`sim/relaciones_actores.gd`)
 
 - `relacion(id: String) -> float` — Relación con el actor (la base si aún no hay decisiones con él).
@@ -1698,6 +1719,19 @@
 - `animo_sector() -> float` — -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
 - `efecto() -> float` — Puntos de aprobación nacional que suma (o resta) la sintonía esta semana.
 - `amanecer() -> void` — Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
+
+## `SistemasR8` (`sim/sistemas_r8.gd`)
+
+- `cfg() -> Dictionary` — Sección sistemas_r8 de leyes.json (TC, combinaciones, castigos, vecinos, empresas).
+- `regla_legal(clave: String) -> float` — Lo que MotorLegal suma a una regla: reformas, habilidades y tecnologías, más la preparación vigente ante el TC.
+- `semanas_tc(accion: String) -> int` — Semanas que le quedan a una preparación vigente (0 si no hay).
+- `costo_tc(accion: String) -> Dictionary` — Costo de la preparación hoy: {movimientos, capital, fiscal, cohesion}. Negociar cuesta menos con el nodo «Mesa de coalición».
+- `verificar_tc(accion: String) -> Dictionary` — ¿Se puede preparar ahora? {ok, costo} o {ok:false, razon}.
+- `preparar_tc(accion: String) -> Dictionary` — Encarga el informe en derecho o negocia con la oposición. {ok, semanas} o {ok:false, razon} sin cambiar nada.
+- `blindar_tc() -> void` — Bala «nombramiento»: el TC queda más favorable el resto del mandato.
+- `frenar_crisis() -> int` — Bala «estado de excepción»: quita los ecos negativos que la sala de crisis cobra cada semana. Devuelve cuántos quitó.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo r8.
+- `amanecer() -> void` — Paso semanal: aplica comercio, vecinos y empresas antes del turno.
 
 ## `TendenciaRedes` (`sim/tendencia_redes.gd`)
 

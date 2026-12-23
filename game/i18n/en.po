@@ -12979,3 +12979,123 @@ msgstr "No focus"
 
 msgid "Todavía no dejas votos para la próxima campaña: las leyes alternativas y la alianza los dejan (tope %s)."
 msgstr "You are not yet leaving votes for the next campaign: alternative bills and the alliance leave them (cap %s)."
+
+msgid "%d %% menos de que presenten requerimiento"
+msgstr "%d%% less likely they file a challenge"
+
+msgid "%d movimiento · %s de caja"
+msgstr "%d move · %s from the treasury"
+
+msgid "%d movimiento · %s de capital · %s de cohesión"
+msgstr "%d move · %s capital · %s cohesion"
+
+msgid "+%d %% de que el Tribunal falle a tu favor"
+msgstr "+%d%% chance the Tribunal rules in your favor"
+
+msgid "Art. 93 de la Constitución: control preventivo de las leyes orgánicas y requerimientos de un cuarto de una Cámara. Efectos ilustrativos."
+msgstr "Art. 93 of the Constitution: preventive review of organic laws and challenges filed by a quarter of a chamber. Illustrative effects."
+
+msgid "Encargar un informe en derecho"
+msgstr "Commission a legal opinion"
+
+msgid "Encargaste un informe en derecho: por %d semanas el Tribunal falla más a tu favor."
+msgstr "You commissioned a legal opinion: for %d weeks the Tribunal rules in your favor more often."
+
+msgid "Las leyes orgánicas pasan siempre por el Tribunal y la oposición puede llevar cualquier otra. Prepárate antes de que lleguen."
+msgstr "Organic laws always go to the Tribunal and the opposition can take any other law there. Prepare before they arrive."
+
+msgid "Negociar con la oposición"
+msgstr "Negotiate with the opposition"
+
+msgid "Negociaste con la oposición: por %d semanas es menos probable que lleve tus leyes al Tribunal."
+msgstr "You negotiated with the opposition: for %d weeks they're less likely to take your laws to the Tribunal."
+
+msgid "PREPARARSE ANTE EL TRIBUNAL CONSTITUCIONAL"
+msgstr "PREPARE FOR THE CONSTITUTIONAL COURT"
+
+msgid "Vigente: quedan %d semanas"
+msgstr "In effect: %d weeks left"
+
+msgid "Art. 73 y 75 de la Constitución: veto dentro de 30 días, con observaciones supresivas, sustitutivas o aditivas; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos."
+msgstr "Art. 73 and 75 of the Constitution: veto within 30 days, with deleting, replacing or adding observations; the chambers override with two-thirds. Illustrative bills and figures."
+
+msgid "El Congreso aprobó tu observación: se promulga tu versión."
+msgstr "Congress approved your observation: your version is enacted."
+
+msgid "El Congreso rechazó tu observación e insistió en el original: se promulga tal como venía."
+msgstr "Congress rejected your observation and insisted on the original: it's enacted as it was."
+
+msgid "El Congreso rechazó tu observación y no insistió: el proyecto cae."
+msgstr "Congress rejected your observation and didn't insist: the bill dies."
+
+msgid "La apoyan parlamentarios de todos los sectores."
+msgstr "Lawmakers from every side support it."
+
+msgid "La propuso la oposición: promulgarla molesta a tus aliados."
+msgstr "The opposition proposed it: enacting it annoys your allies."
+
+msgid "La propuso tu coalición: vetarla molesta a tus aliados."
+msgstr "Your coalition proposed it: vetoing it annoys your allies."
+
+msgid "Las Cámaras insistieron en el texto completo: se promulga tal como venía."
+msgstr "Congress insisted on the full text: it's enacted as it was."
+
+msgid "Se promulga: %s · cuesta %s de capital · %d %% de que insistan"
+msgstr "Enacted: %s · costs %s capital · %d%% chance of an override"
+
+msgid "Si lo aprueban: %s · %d movimiento y %s de capital · %d %% de que lo aprueben"
+msgstr "If approved: %s · %d move and %s capital · %d%% chance they approve it"
+
+msgid "Tu veto parcial se sostuvo: se promulga la versión recortada."
+msgstr "Your partial veto held: the trimmed version is enacted."
+
+msgid "Vetar del todo"
+msgstr "Veto it entirely"
+
+msgid "Veto aditivo: %s"
+msgstr "Additive veto: %s"
+
+msgid "Veto parcial: %s"
+msgstr "Partial veto: %s"
+
+msgid "Y más adelante: %s."
+msgstr "And later on: %s."
+
+msgid "Al cumplirla: %s."
+msgstr "On completion: %s."
+
+msgid "Compite con «%s»: si cumples esta, la otra se cierra. %s"
+msgstr "Competes with “%s”: if you complete this one, the other closes. %s"
+
+msgid "Este año cumpliste %d de %d metas posibles: elige en qué enfocar a tu equipo."
+msgstr "This year you completed %d of %d possible goals: choose where to focus your team."
+
+msgid "Empuja cada semana: %s."
+msgstr "Boosts every week: %s."
+
+msgid "Castigo la semana siguiente: %s"
+msgstr "Backlash the following week: %s"
+
+msgid " · alguien se molesta"
+msgstr " · someone gets upset"
+
+msgid "Esa preparación no existe: elige el informe en derecho o negociar con la oposición."
+msgstr "That preparation doesn't exist: choose the legal opinion or negotiating with the opposition."
+
+msgid "Esa preparación sigue vigente: espera a que termine para repetirla."
+msgstr "That preparation is still in effect: wait until it ends to repeat it."
+
+msgid "No te alcanza el capital político para negociar con la oposición: junta capital y vuelve a intentarlo."
+msgstr "You don't have enough political capital to negotiate with the opposition: build up capital and try again."
+
+msgid "Solo puedes prepararte ante el Tribunal Constitucional en gobierno y con Congreso."
+msgstr "You can only prepare for the Constitutional Court while in government and with a Congress."
+
+msgid "Tu equipo ya cumplió todas las metas que puede este año: espera al próximo año para buscar más."
+msgstr "Your team has already completed all the goals it can this year: wait until next year to pursue more."
+
+msgid "Una reforma vigente renunció a esta facultad: usa otra de la reserva."
+msgstr "A reform in force gave up this power: use another one from the reserve."
+
+msgid "Ya cumpliste la meta rival: este camino quedó cerrado. Elige otra meta de la lista."
+msgstr "You already completed the rival goal: this path is closed. Choose another goal from the list."
