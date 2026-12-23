@@ -838,6 +838,13 @@
 - `static resumen(carrera: Array, cfg: Dictionary) -> Dictionary` — {gobiernos, puntaje_total, mejor, bono, nivel, filas: [{ciclo, nombre, puntaje, bono}]}: `bono` es la aprobación con que parte tu próxima
 - `static alcanza(entrada: Dictionary, minimo: String, cfg: Dictionary) -> bool` — ¿El periodo cerrado `entrada` ({resultado, puntaje}) llega al tramo `minimo` (id de cfg.tramos) o a uno mejor? Lo usan los epílogos
 
+## `LegadoGobierno` (`sim/legado_gobierno.gd`)
+
+- `static tramo_anterior(estado: EstadoSimulacion, leyes: Dictionary) -> String` — Id del tramo del último gobierno cerrado de la carrera ("" si no hubo ninguno: primer gobierno o solo derrotas electorales).
+- `static bono_ancla(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Puntos que se suman al ancla de aprobación en cada semana de gobierno por el tramo del gobierno anterior (0 en el primero).
+- `static al_asumir(m: MotorTurno) -> void` — Anota la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+- `static holgura_deuda(m: MotorTurno, umbral: float) -> float` — Puntos de deuda (% del PIB) que el riesgo país no cobra en este gobierno: la fracción del tramo anterior de la deuda heredada sobre el umbral.
+
 ## `LiberarMotor` (`sim/liberar_motor.gd`)
 
 - `static liberar(motor: RefCounted) -> void` — Corta los ciclos motor ↔ sub-motores (y el Callable de los pisos regionales) para que Godot libere la partida; el motor no se puede usar después.

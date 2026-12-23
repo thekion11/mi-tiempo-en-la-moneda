@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "b75731c02f51f0ff2e1f4b0abddc2706019c5f56cc910aa92387e20ee4cc55c5"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
+const ORO := "3c659b8c91138fb6886bcf3a3c2fee1e61423a6e90ef45d23c2993e4946ccb2b"  # integración de las rondas 12 a 14 con main (logros semanales con tope, ancla 19, §R14b); si el cambio es intencional, actualízala
 
 
 func _init() -> void:
