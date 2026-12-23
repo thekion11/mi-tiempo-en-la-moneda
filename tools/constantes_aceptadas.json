@@ -250,6 +250,9 @@
   ],
   "campana_decisiones.gd": [
    "0.01"
+  ],
+  "entrevistas_campana.gd": [
+   "0.01"
   ]
  }
 }

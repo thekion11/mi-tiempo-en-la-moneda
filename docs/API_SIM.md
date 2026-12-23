@@ -365,6 +365,14 @@
 
 - `static registrar(m: MotorTurno) -> void` — Anota la encuesta de la semana (intención de voto, margen, umbral, rival, regiones débiles) sin usar el azar de la partida.
 
+## `EntrevistasCampana` (`sim/entrevistas_campana.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Sección entrevistas_campana de leyes.json ({} si no está: no hay entrevistas).
+- `static toca(m: MotorTurno, hechos: Dictionary) -> bool` — ¿Corresponde una entrevista esta semana (o quedó una atrasada)? Solo en la primera vuelta de la campaña.
+- `static pendiente_nueva(m: MotorTurno, hechos: Dictionary, desde: int) -> Dictionary` — Arma la entrevista que toca y la marca en `hechos`: {tipo, region:"", desde, id:"", medio, tema}. El tema no se repite en la campaña.
+- `static opciones(m: MotorTurno, p: Dictionary) -> Array` — Respuestas de la entrevista pendiente con su huella ajustada al medio (premio o castigo al estilo) y su riesgo: lo que resuelve
+- `static evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary` — Título (el medio y lo que premia) y descripción (la pregunta, con el nombre del rival si va); las opciones las arma quien llama.
+
 ## `EntrevistasGabinete` (`sim/entrevistas_gabinete.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › crisis_gabinete ({} si no existe: el módulo queda apagado).
@@ -876,9 +884,12 @@
 - `coherencia(apertura: String, mensaje: String, cierre: String) -> float` — Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
 - `momento() -> Dictionary` — C9: qué rinde más ahora. {situacion: "detras"|"adelante", cohesion_baja: bool, mult: {tono: factor}} desde la última encuesta de
 - `factor_momento(mensaje: String) -> float` — Multiplicador del momento para el tono del mensaje (1 si no aplica).
-- `verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
+- `fase_semana() -> String` — §R11: «temprano» (primeras semanas), «final» (las últimas antes de la elección) o «medio».
+- `factor_publico(apertura: String, mensaje: String, cierre: String, publico: String) -> float` — §R11: cuánto rinde el mensaje con ese público (tono del mensaje, afinidad de las piezas y semana de la campaña). 0 si el público no existe.
+- `multiplicador_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> float` — Cuánto rinde el mensaje: coherencia × momento × público y semana (§R11), acotado a spot.mult_max. 0 si una parte no existe.
+- `verificar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary` — ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 - `verificar_terreno(accion: String, region: String) -> Dictionary` — ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
-- `grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
+- `grabar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary` — Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono, el momento y (§R11) el público y la
 - `terreno(accion: String, region: String) -> Dictionary` — Trabajo en terreno (una vez por semana): gasta presupuesto y sube la aprobación de la región elegida (o la nacional si la acción no es regional).
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «camp» del guardado.
 - `vista() -> Dictionary` — Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
@@ -1250,11 +1261,12 @@
 
 ## `MotorOposicion` (`sim/motor_oposicion.gd`)
 
+- `estado_periodo() -> Dictionary` — Estado del periodo de oposición en curso, solo para leer (el de otro periodo vuelve vacío). Lo usa la interfaz (§R11).
 - `semanas() -> int` — Cuántas semanas dura este periodo de oposición (la duración elegida, o la corta por defecto).
 - `multiplicador(carta: Dictionary, ef: Dictionary) -> float` — Cuánto rinde un efecto de una carta de oposición según tu postura (1 si no elegiste, no es carta de oposición o no estás en oposición).
 - `prob_negociar() -> float` — Probabilidad de éxito al negociar una comisión o una mesa con el gobierno: sale de tu peso en el Congreso (bancada, aliados y cohesión).
 - `bono_bloqueo() -> float` — Lo que suman tus comisiones a la probabilidad de que tu postura prospere en las votaciones del gobierno.
-- `verificar(accion: String, id: String) -> Dictionary` — ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada.
+- `verificar(accion: String, id: String) -> Dictionary` — ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada y, desde
 - `actuar(accion: String, id: String) -> Dictionary` — Ejecuta una acción de oposición y la registra en el guardado. {ok, exito, efectos, texto} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Cada semana de oposición: el beneficio de las comisiones que presides.
 - `vista() -> Dictionary` — Para la interfaz (solo lectura): {postura, semanas, semanas_restantes, comisiones, mesas_restantes, prob_negociar, usada: {negociar, criticar, bancada}}.
@@ -1474,6 +1486,19 @@
 - `static resolver(texto: String, partido_id: String, catalogo: Dictionary) -> String` — Llena {sigla} y {partido} con la sigla y el nombre de `partido_id` en `catalogo` (id -> partido, p. ej. motor.coalicion.partidos).
 - `static resolver_todo(valor: Variant, partido_id: String, catalogo: Dictionary) -> Variant` — resolver() aplicado a cada texto de un valor (textos, listas y diccionarios anidados); devuelve una copia y no toca el original.
 - `static figura(f: Dictionary, catalogo: Dictionary) -> Dictionary` — Copia de una figura (o de su ficha) con sus textos llenados según su campo «partido»; la misma figura si no tiene partido.
+
+## `OposicionOfensiva` (`sim/oposicion_ofensiva.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Sección oposicion_ofensiva de leyes.json ({} si no está: las acciones no se ofrecen).
+- `static disposicion(m: MotorTurno, st: Dictionary) -> float` — Cuánto acompañan los otros partidos de oposición tus firmas y votos (0..1): cohesión de tu partido, desgaste del gobierno y alianza.
+- `static votos(m: MotorTurno, st: Dictionary) -> Dictionary` — Firmas y votos con que cuentas en cada cámara: {dip, sen, n_dip, n_sen}. Tu bancada + la parte dispuesta del bloque opositor.
+- `static evidencia(st: Dictionary) -> int` — Antecedentes reunidos en este periodo de oposición.
+- `static prob(m: MotorTurno, st: Dictionary, accion: String, id: String) -> float` — Probabilidad de que la acción prospere (la que muestra la interfaz y la que se sortea). Acusación: Cámara × Senado.
+- `static prob_camaras(m: MotorTurno, st: Dictionary) -> Dictionary` — Acusación: probabilidad de que la Cámara declare que ha lugar y de que el Senado condene. {camara, senado}.
+- `static verificar(m: MotorTurno, st: Dictionary, accion: String, id: String) -> Dictionary` — ¿Se puede ahora? {ok, costo} o {ok:false, razon}. MotorOposicion ya comprobó que estás en la oposición.
+- `static actuar(m: MotorTurno, st: Dictionary, accion: String, id: String, suerte: Callable) -> Dictionary` — Resuelve la acción (ya verificada y cobrada): {exito, efectos, detalle}. Escribe en st; los efectos los aplica MotorOposicion.
+- `static legado(m: MotorTurno, ciclo: int) -> float` — Puntos de voto que la oposición dejó para la campaña del ciclo dado (con tope); 0 si no dejó nada.
+- `static vista(m: MotorTurno, st: Dictionary) -> Dictionary` — Para la interfaz: {evidencia, votos, disposicion, legado, prob_camaras, alianza, leyes}.
 
 ## `Partida` (`sim/partida.gd`)
 

@@ -23,7 +23,7 @@ static func disposicion(m: MotorTurno, st: Dictionary) -> float:
 	## Cuánto acompañan los otros partidos de oposición tus firmas y votos (0..1): cohesión de tu partido, desgaste del gobierno y alianza.
 	var d: Dictionary = cfg(m)["disposicion"]
 	var ali := Datos.por_id(cfg(m)["alianza"]["opciones"], String(st.get("alianza", "")))
-	var v := float(d["base"]) + float(d["por_cohesion"]) * (m.estado.ind("cohesion") - 50.0) + float(d["por_rival"]) * (50.0 - m.estado.ind("rival")) + float(ali.get("disposicion", 0.0))
+	var v := float(d["base"]) + float(d["por_cohesion"]) * (m.estado.ind("cohesion") - float(d["centro"])) + float(d["por_rival"]) * (float(d["centro"]) - m.estado.ind("rival")) + float(ali.get("disposicion", 0.0))
 	return clampf(v, float(d["min"]), float(d["max"]))
 
 
