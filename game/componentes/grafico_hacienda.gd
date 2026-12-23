@@ -50,7 +50,7 @@ func resumen() -> String:
 func _draw() -> void:
 	var f := Tema.fuente_texto(600)
 	var t := roundi(11.0 * Ajustes.escala_boton())
-	draw_string(f, Vector2(0, 13), Idioma.t("Últimas %d semanas") % SEMANAS if puntos.size() >= SEMANAS else Idioma.t("Desde que gobiernas (%d semanas)") % puntos.size(), HORIZONTAL_ALIGNMENT_LEFT, size.x, t, Tema.TEXTO_SUAVE)
+	draw_string(f, Vector2(0, 13), Idioma.t("Últimas %d semanas") % SEMANAS if puntos.size() >= SEMANAS else Idioma.t("Desde que gobiernas (%s)") % Tema.cuantos(puntos.size(), "semana", "semanas"), HORIZONTAL_ALIGNMENT_LEFT, size.x, t, Tema.TEXTO_SUAVE)
 	for k in range(SERIES.size()):
 		var s: Array = SERIES[k]
 		var r := Rect2(0, 22.0 + float(k) * ALTO_FRANJA, size.x, ALTO_FRANJA - 6.0)

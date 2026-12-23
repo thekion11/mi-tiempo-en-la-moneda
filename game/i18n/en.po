@@ -12994,8 +12994,8 @@ msgstr "Public debt"
 msgid "Últimas %d semanas: %s"
 msgstr "Last %d weeks: %s"
 
-msgid "Desde que gobiernas (%d semanas)"
-msgstr "Since you took office (%d weeks)"
+msgid "Desde que gobiernas (%s)"
+msgstr "Since you took office (%s)"
 
 msgid "Últimas %d semanas"
 msgstr "Last %d weeks"

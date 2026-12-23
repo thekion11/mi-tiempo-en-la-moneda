@@ -201,6 +201,9 @@ static func mostrar(l: Control, i: int, donde: Vector2) -> CanvasLayer:
 		y = maxf(8.0, donde.y - alto - 8.0)
 	tarjeta.position = Vector2(clampf(donde.x - 20.0, 12.0, area.x - ancho - 12.0), y)
 	raiz.add_child(capa)
+	l.tree_exiting.connect(func() -> void:  # la definición se va con su texto (cambio de hoja o de pantalla)
+		if is_instance_valid(capa):
+			capa.queue_free(), CONNECT_ONE_SHOT)
 	raiz.get_tree().create_timer(6.0).timeout.connect(func() -> void:
 		if is_instance_valid(capa):
 			capa.queue_free())
