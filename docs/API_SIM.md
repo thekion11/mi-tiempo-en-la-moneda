@@ -1437,7 +1437,7 @@
 
 - `activa() -> bool` — ¿Hay redes en esta etapa? (campaña, gobierno y oposición, si los datos las tienen encendidas).
 - `foto(eventos: Array) -> void` — Al empezar la semana (ya con sus eventos): guarda la situación que verán las publicaciones y reinicia las interacciones de la semana.
-- `muro() -> Array[Dictionary]` — Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida}]. Las mismas para la misma semilla, semana y
+- `muro() -> Array[Dictionary]` — Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida, pid}]. Las mismas para la misma semilla,
 - `usadas_semana() -> int` — Interacciones hechas en la semana en curso.
 - `restantes() -> int` — Interacciones que quedan esta semana.
 - `costo_mov() -> int` — Movimientos que cuesta cada interacción (leyes.json › redes.costo_mov; R1-equilibrio, 22-dic-2026: antes era gratis y siempre convenía).
