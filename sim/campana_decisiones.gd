@@ -10,6 +10,7 @@ extends RefCounted
 ## - Rival de campaña distinto por partida y por campaña (semilla y ciclo): nombre, estilo de debate, competencia y peso en el voto.
 ## - Segunda vuelta con juego propio: al empezar, los comandos que quedaron fuera ofrecen su apoyo con condiciones (evento con decisión);
 ##   el debate a dos lo abre DebateTelevisado (motivo «balotaje»).
+## - §R11: entrevistas con medio y tema variables (EntrevistasCampana), como decisión de campaña de tipo «entrevista».
 ## Estado: estado.extra["campana_r9"] = {ciclo, nac, reg: {region: puntos}, vis: {region: visitas}, pend: {}, hechos: {}, hist: []}.
 ## El azar es propio (Huella.fnv32 con semilla, semana y acción): el replay da lo mismo. Cada decisión es una entrada «ext» (módulo «cmpd»).
 
@@ -277,12 +278,24 @@ func eventos_semana() -> Array[Dictionary]:
 		st["hechos"][clave] = true
 		st["pend"] = {"tipo": "apoyos", "region": "", "desde": sem, "id": ""}
 		p = st["pend"]
+	if p.is_empty() and EntrevistasCampana.toca(_m, st["hechos"]):  # §R11: entrevista de la semana (o la atrasada por otra decisión)
+		st["pend"] = EntrevistasCampana.pendiente_nueva(_m, st["hechos"], sem)
+		p = st["pend"]
 	if p.is_empty() or String(p["id"]) != "" or sem < int(p["desde"]):
 		return res
 	var tipo := String(p["tipo"])
-	var t: Dictionary = c[tipo]
 	p["id"] = "%s%s_%d" % [PREFIJO, tipo, sem]
 	p["vence"] = sem + int(c["plazo_semanas"]) - 1
+	if tipo == EntrevistasCampana.TIPO:
+		var ev := EntrevistasCampana.evento(_m, p, String(rival().get("nombre", "")))
+		var ops_e: Array = []
+		for o in _opciones(p):
+			ops_e.append({"texto": String(o["texto"]), "efectos": (o["vista"] as Array).duplicate(true)})
+		res.append({"id": String(p["id"]), "titulo": String(ev["titulo"]), "descripcion": String(ev["descripcion"]), "hora": String(c["hora"]), "votacion": null,
+			"efectos": [], "menor": false, "opciones": ops_e})
+		e.registrar_accion("campana_decision", {"tipo": tipo, "medio": String(p["medio"]), "tema": String(p["tema"])}, true)
+		return res
+	var t: Dictionary = c[tipo]
 	var region_nombre := String(Datos.por_id(_m.regiones.catalogo, String(p["region"])).get("nombre", p["region"])) if String(p["region"]) != "" else ""
 	var desc := String(t["descripcion"]).replace("{region}", region_nombre).replace("{rival}", String(rival().get("nombre", "")))
 	var ops: Array = []
@@ -292,6 +305,13 @@ func eventos_semana() -> Array[Dictionary]:
 		"efectos": [], "menor": false, "opciones": ops})
 	e.registrar_accion("campana_decision", {"tipo": tipo, "region": String(p["region"])}, true)
 	return res
+
+
+func _opciones(p: Dictionary) -> Array:
+	## Opciones de la decisión pendiente: las del tipo en campana_r9.eventos o, si es una entrevista (§R11), las que arma EntrevistasCampana.
+	if String(p["tipo"]) == EntrevistasCampana.TIPO:
+		return EntrevistasCampana.opciones(_ref.get_ref() as MotorTurno, p)
+	return cfg()["eventos"][String(p["tipo"])]["opciones"]
 
 
 ## Decisión de campaña que espera respuesta ({} si no hay).
@@ -305,7 +325,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	var p := pendiente()
 	if p.is_empty() or String(p["id"]) != evento_id:
 		return {"ok": false, "razon": "evento_sin_decision"}
-	var ops: Array = cfg()["eventos"][String(p["tipo"])]["opciones"]
+	var ops := _opciones(p)
 	if idx < 0 or idx >= ops.size():
 		return {"ok": false, "razon": "opcion_invalida"}
 	(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "decidir", "a": evento_id, "b": str(idx)})
@@ -325,6 +345,11 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 		_st()["pend"] = {}
 		return {"ok": true, "estrategia": String(op["estrategia"])}
 	var nac := float(op.get("huella", 0.0)) * (float(cfg()["huella"]["balotaje"]) if String(p["tipo"]) == "apoyos" else 1.0)
+	if op.has("riesgo_inverso"):  # §R11: la respuesta audaz de una entrevista puede volverse en contra
+		var az_e := RandomNumberGenerator.new()
+		az_e.seed = Huella.fnv32("%d:cmpd:entrevista:%s" % [e.semilla, p["id"]])
+		if az_e.randf() < float(op["riesgo_inverso"]):
+			nac = float(op["huella_mal"])
 	if op.has("riesgo"):
 		var az := RandomNumberGenerator.new()
 		az.seed = Huella.fnv32("%d:cmpd:riesgo:%s" % [e.semilla, p["id"]])
@@ -340,6 +365,6 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 func reproducir(ent: Dictionary) -> void:
 	var p := pendiente()
 	if String(ent["accion"]) == "decidir" and not p.is_empty() and String(p["id"]) == String(ent["a"]):
-		var ops: Array = cfg()["eventos"][String(p["tipo"])]["opciones"]
+		var ops := _opciones(p)
 		if int(ent["b"]) < ops.size():
 			_resolver(p, ops[int(ent["b"])])

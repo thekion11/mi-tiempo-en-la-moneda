@@ -30,6 +30,16 @@ func _correr() -> void:
 		_check(load("res://game/audio/%s.wav" % n) is AudioStreamWAV, "falta o no carga game/audio/%s.wav" % n)
 	for p in ["eleccion", "fin"]:
 		_check(Musica.PISTAS.has(p) and load("res://game/audio/%s.ogg" % Musica.PISTAS[p]) is AudioStreamOggVorbis, "falta la pista %s" % p)
+	# §R11: sonidos de acciones frecuentes, variantes nuevas en la rotación y mezcla por sonido coherente.
+	for n in ["panel", "carta", "encuesta", "pagina", "camara", "urna", "monedas"]:
+		_check(n in Feedback.SONIDOS and load("res://game/audio/%s.wav" % n) is AudioStreamWAV, "§R11: falta o no carga el efecto %s" % n)
+	for fam in ["gobierno", "oposicion", "campana"]:
+		_check((Musica.VARIANTES[fam] as Array).size() >= 3, "§R11: la etapa %s rota entre al menos 3 pistas" % fam)
+	for n in Feedback.VOLUMENES:
+		var db := float(Feedback.VOLUMENES[n])
+		_check(n in Feedback.SONIDOS and db <= Feedback.VOLUMEN_EFECTO and db >= -14.0, "§R11: el volumen de %s (%s dB) está entre -14 dB y el de los efectos" % [n, db])
+	for n in ["toque", "panel", "carta"]:
+		_check(float(Feedback.VOLUMENES.get(n, 0.0)) < float(Feedback.VOLUMENES.get("decision", Feedback.VOLUMEN_EFECTO)), "§R11: %s, corto y frecuente, suena más bajo que una decisión" % n)
 
 	# 2) Ítem 64: semana de la elección (última de campaña y el paso a las urnas; también en segunda vuelta).
 	var e := EstadoSimulacion.new()

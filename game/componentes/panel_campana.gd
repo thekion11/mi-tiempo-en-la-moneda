@@ -187,6 +187,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		grabar.disabled = not bool(motor.mod.campana.verificar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), pub_sel)["ok"])
 		grabar.pressed.connect(func() -> void:
 			var r := motor.mod.campana.grabar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), pub_sel)
+			Feedback.sonar("camara")  # §R11: el spot se graba
 			if bool(r["ok"]):
 				sel["a"] = ""; sel["b"] = ""; sel["c"] = ""
 			avisar.call(r))

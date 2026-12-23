@@ -82,6 +82,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var piso := float(h["umbral_pasa_balotaje"]) if ronda == 1 else 0.0
 	var valor := float(res["voto_final"])
 	var ver := veredicto(res)
+	Feedback.sonar("urna")  # §R11: la noche electoral abre con el voto que cae en la urna
 	var raiz := FilasUI.capa_opaca()
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

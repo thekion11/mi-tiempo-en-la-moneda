@@ -133,7 +133,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 			if not bool(r.get("ok", false)):
 				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), Idioma.t(String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel.")))]  # la alternativa siempre (#174)
 				return
-			Feedback.sonar("decision")
+			Feedback.sonar("monedas")  # §R11: la plata se mueve
 			_abierto = slot
 			avisar.call(Idioma.t("%s: %s por %d semanas; responde a tus prioridades en un %s.") % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
 			al_cambio.call()

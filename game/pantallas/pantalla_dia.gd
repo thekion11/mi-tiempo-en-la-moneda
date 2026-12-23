@@ -130,6 +130,8 @@ func _actualizar_region() -> void:
 func _pintar_mano() -> void:
 	var n := motor.estado.mano.size()
 	_sel = clampi(_sel, 0, maxi(0, n - 1))
+	if not _nuevas.is_empty():
+		Feedback.sonar("carta")  # §R11: entran cartas nuevas a la mano
 	_mano.pintar(motor, _sel, "", _nuevas)  # la delegación va por PanelDelegar: aquí siempre sin ministro
 	_nuevas = []
 	_lbl_corrector.text = LineaCarta.texto(motor, datos["leyes"], _sel)  # carta elegida: título, costo y Corrector (linea_carta.gd)
@@ -359,6 +361,7 @@ const ANCHO_COMITE := 1200.0  # el Comité lleva el mapa a un lado y la decisió
 
 func _abrir_panel(cual: String) -> void:
 	_panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
+	Feedback.sonar({"prensa": "pagina", "encuestas": "encuesta"}.get(cual, "panel") as String)  # §R11: abrir un panel suena (no el toque genérico)
 	_poner_nav(cual == "nacion", cual)
 	var reusar := CachePanel.reusar(self, cual)  # #236: si nada cambió, el mismo panel (al Mapa queda oculto y en pausa)
 	if not reusar:
