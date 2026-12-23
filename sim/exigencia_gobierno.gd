@@ -144,7 +144,15 @@ func _fiscal(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 	var deuda := _m.economia.valor("deuda") if _m.economia.tiene("deuda") else 0.0
 	var cd: Dictionary = f["crisis_deuda"]
 	var umbral_deuda := float(regla("deuda_crisis", cd["deuda_min"]))
-	if int(s["vacia"]) >= int(f["semanas_caja_vacia"]):
+	# §R12: con la deuda alta basta una caja baja (no vacía) para que las clasificadoras bajen la nota
+	s["baja"] = int(s.get("baja", 0)) + 1 if caja <= float(cd.get("umbral_caja", f["umbral_caja"])) else 0
+	if int(s["baja"]) >= int(f["semanas_caja_vacia"]) and deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
+		s["ult_deuda"] = turno
+		s["ult_recorte"] = turno
+		s["vacia"] = 0
+		s["baja"] = 0
+		_golpe(_m, cd, "crisis_deuda")
+	elif int(s["vacia"]) >= int(f["semanas_caja_vacia"]):
 		if deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
 			s["ult_deuda"] = turno
 			s["ult_recorte"] = turno
@@ -171,6 +179,12 @@ func _golpe(_m: MotorTurno, d: Dictionary, tipo: String) -> void:
 		efs.append({"ind": ef["ind"], "delta": float(ef["delta"]) * (mult if float(ef["delta"]) < 0.0 else 1.0)})
 	_aplicar(_m, efs, String(d["titulo"]))
 	_m.economia.ajustar(d.get("economia", _NADA))
+	if d.has("eco"):  # §R12: la crisis de deuda deja una secuela de varias semanas (desconfianza, intereses)
+		var s := _st()
+		if not s.has("eco"):
+			s["eco"] = []
+		for ec in d["eco"]:
+			(s["eco"] as Array).append([String(ec["ind"]), float(ec["delta"]) * (mult if float(ec["delta"]) < 0.0 else 1.0), _m.estado.turno_actual + int(ec["semanas"]), String(d["titulo"])])
 	_m.estado.registrar_accion(tipo, {"fiscal": _m.estado.ind("fiscal")}, true)
 	_avisos.append({"id": "exig_%s_%d" % [tipo, _m.eventos.semana_abs()], "titulo": String(d["titulo"]), "descripcion": String(d["texto"]),
 			"hora": "09:00", "votacion": null, "efectos": efs, "menor": false})
@@ -187,8 +201,20 @@ func amanecer() -> void:
 	var turno := _m.estado.turno_actual
 	_ciclo(_m)
 	_choques(_m, s, turno)
+	_secuelas(_m, s, turno)
 	_fiscal(_m, s, turno)
 	_aviso_legado(_m, turno)
+
+
+func _secuelas(_m: MotorTurno, s: Dictionary, turno: int) -> void:
+	## §R12: ecos semanales de la crisis de deuda ([indicador, delta, hasta_turno, motivo]) hasta su último turno.
+	var eco: Array = s.get("eco", [])
+	for i in range(eco.size() - 1, -1, -1):
+		var x: Array = eco[i]
+		if turno > int(x[2]):
+			eco.remove_at(i)
+		else:
+			_m.fx.sumar_ind(String(x[0]), float(x[1]), String(x[3]))
 
 
 func _aviso_legado(_m: MotorTurno, turno: int) -> void:

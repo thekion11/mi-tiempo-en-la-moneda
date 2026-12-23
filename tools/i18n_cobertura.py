@@ -50,7 +50,7 @@ FUENTES = {
                             "finales.lista.*.titulo", "finales.lista.*.texto", "tipos_ley.*.nombre",
                             "balas_plata.catalogo.*.titulo", "balas_plata.catalogo.*.texto", "balas_plata.catalogo.*.requiere.*.falla",
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
-                            "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
+                            "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto", "puntos_habilidad.nodos.*.poder.nombre", "puntos_habilidad.nodos.*.poder.texto", "puntos_habilidad.oculta.pista", "puntos_habilidad.oculta.titulo_aviso", "puntos_habilidad.oculta.texto_aviso",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",

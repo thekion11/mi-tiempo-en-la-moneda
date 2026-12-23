@@ -7,6 +7,8 @@ extends RefCounted
 ## «Palabra cumplida» (todas las promesas) suma bono_promesas y cada otro suma bono_por_logro.
 ## Todo se deriva del estado (no hay entrada de guardado): el replay lo vuelve a calcular igual. No usa el RNG.
 ## Una partida «con trucos» (P07-01) no gana logros ni bonos.
+## §R14 (dueño, 23-dic-2026: «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope»): el
+## rendimiento decreciente (logros › rendimiento) queda encendido y reemplaza el «sin tope» de P07-02; la habilidad oculta lo quita.
 
 var _ref: WeakRef
 var m: MotorTurno:
@@ -59,6 +61,9 @@ func bono_semanal() -> float:
 		return 0.0
 	var ya := desbloqueados()
 	var c := _cfg()
+	var rd: Dictionary = c.get("rendimiento", _VACIO)
+	if (int(rd.get("semanas_completo", 0)) > 0 or float(rd.get("tope_semanal", 0.0)) > 0.0 or float(rd.get("factor_por_logro", 1.0)) < 1.0) and not sin_tope():
+		return _bono_decreciente(ya, c, rd)
 	var clave := [c["bono_promesas"], c["id_promesas"], c["bono_por_logro"], ya.size()]
 	if _b_ya != null and is_same(ya, _b_ya) and clave == _b_clave:
 		return _b_total  # mismos logros y misma configuración que la semana anterior: misma suma (§EX)
@@ -69,6 +74,40 @@ func bono_semanal() -> float:
 	_b_clave = clave
 	_b_total = total
 	return total
+
+
+const _VACIO := {}
+
+
+func sin_tope() -> bool:
+	## §R14: la habilidad oculta «Leyenda viva» (mods.logros_sin_tope) quita el tope de los logros: cada uno vuelve a rendir completo.
+	var _m: MotorTurno = _ref.get_ref()
+	return _m.mod.habilidad != null and _m.mod.habilidad.suma_mod("logros_sin_tope") > 0.0
+
+
+func _bono_decreciente(ya: Dictionary, c: Dictionary, rd: Dictionary) -> float:
+	## §R12/§R14: rendimiento de los logros. Cada logro rinde completo sus primeras semanas_completo semanas (0 = siempre) y después
+	## factor_despues de su bono; el k-ésimo logro por orden de llegada rinde además factor_por_logro^k (cada uno suma menos mientras
+	## más llevas; «Palabra cumplida» solo si incluye_promesas); el total semanal no pasa de tope_semanal (0 = sin tope).
+	var ahora := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+	var sc := int(rd.get("semanas_completo", 0))
+	var fk := float(rd.get("factor_por_logro", 1.0))  # §R14: el k-ésimo logro (por orden de llegada) rinde fk^k de su bono
+	var orden: Array = ya.keys()
+	orden.sort_custom(func(x: Variant, y: Variant) -> bool: return int(ya[x]) < int(ya[y]) or (int(ya[x]) == int(ya[y]) and String(x) < String(y)))
+	var k := 0
+	var total := 0.0
+	for id in orden:
+		var prom := String(id) == String(c["id_promesas"])
+		var aplica := not prom or bool(rd.get("incluye_promesas", false))
+		var b := float(c["bono_promesas"]) if prom else float(c["bono_por_logro"])
+		if sc > 0 and ahora - int(ya[id]) >= sc and aplica:
+			b *= float(rd.get("factor_despues", 1.0))
+		if aplica:
+			b *= pow(fk, k)
+			k += 1
+		total += b
+	var tope := float(rd.get("tope_semanal", 0.0))
+	return minf(total, tope) if tope > 0.0 else total
 
 
 var _b_ya: Variant = null  # caché de bono_semanal: diccionario de logros, su tamaño y la suma
