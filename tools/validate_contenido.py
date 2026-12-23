@@ -9,7 +9,7 @@ import copy
 import re
 import sys
 
-LEY = re.compile(r"^Se publica la Ley N° ([\d.]+)")
+LEY = re.compile(r"^(?:Se publica la )?(?:Ley|Reforma)(?: N°)? ([\d.]+)")  # integración con main: títulos cortos «Ley 21.841: …» y «Reforma 21.773: …»
 
 
 def titulo_valido(t: str) -> bool:

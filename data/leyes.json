@@ -135,10 +135,10 @@
   "congreso": {
     "plazo_un_cierre_dias": 7,
     "nota_plazo_un_cierre": "§ED (8-dic-2026, dueño: «2 en un cierre»): un proyecto de la mano cuyo plazo de tramitación es de a lo más estos días (el decreto supremo, 7) se resuelve en el cierre de la misma semana en que se presenta, no en dos cierres.",
-    "apoyo_base": 0.09,
-    "peso_capital": 0.0012,
-    "peso_cohesion": 0.0008,
-    "nota_apoyo": "Revisión a fondo 22-dic-2026 (B2): el Congreso aprobaba el 95 % de todo con cualquier forma de jugar (antes 0,25 + 0,004 × capital + 0,003 × cohesión). Ahora la base es menor y el capital político pesa más que la cohesión del partido propio, que poco mueve a la oposición. Cifras ILUSTRATIVAS. R1-equilibrio (22-dic-2026): seguía aprobando el 94 % porque la bancada propia sale grande de la elección y el apoyo del resto rondaba 0,6. Ahora el resto apoya poco (0,08 + 0,0012 × capital + 0,0008 × cohesión, más la luna de miel), el ruido sube de 2 a 3 votos y un rechazo cuesta 1 de capital (antes 2): el Senado decide y la composición pesa (con mayoría propia se aprueba casi todo; fragmentado, poco; los aliados satisfechos suman). Meta 60-75 % en una partida normal; tests/test_congreso_banda.gd lo vigila.",
+    "apoyo_base": 0.1,
+    "peso_capital": 0.005,
+    "peso_cohesion": 0.002,
+    "nota_apoyo": "Revisión a fondo 22-dic-2026 (B2): el Congreso aprobaba el 95 % de todo con cualquier forma de jugar (antes 0,25 + 0,004 × capital + 0,003 × cohesión). Ahora la base es menor y el capital político pesa más que la cohesión del partido propio, que poco mueve a la oposición. Cifras ILUSTRATIVAS. R1-equilibrio (22-dic-2026): seguía aprobando el 94 % porque la bancada propia sale grande de la elección y el apoyo del resto rondaba 0,6. Ahora el resto apoya poco (0,08 + 0,0012 × capital + 0,0008 × cohesión, más la luna de miel), el ruido sube de 2 a 3 votos y un rechazo cuesta 1 de capital (antes 2): el Senado decide y la composición pesa (con mayoría propia se aprueba casi todo; fragmentado, poco; los aliados satisfechos suman). Meta 60-75 % en una partida normal; tests/test_congreso_banda.gd lo vigila. Integración R1/R2 con main (23-dic-2026): main trajo la estructura de §R7 (minoría y sin aliados cobran); con ella y los pesos de R1 el Congreso aprobaba el 27,5 % y el bot humano caía en crisis el 79 %. Quedan los pesos de main (0,1 + 0,005 × capital + 0,002 × cohesión) con la estructura: 67,6 % de aprobación (bot humano, 20 partidas) y crisis del 21 %. Con 0,004 o 0,0045 de peso_capital la bancada media separa más, pero el codicioso pasa el techo de crisis de tests/test_balance.gd (0,27-0,31).",
     "ruido_votos": 3.0,
     "penal_capital_rechazo": 1.0,
     "fraccion_abstencion": 0.35,
@@ -4730,10 +4730,10 @@
   },
   "dificultad": {
     "defecto": "normal",
-    "nota_r1": "R1-equilibrio (22-dic-2026): en fácil hasta el bot que juega al azar ganaba el 100 % de las elecciones. umbral_delta de fácil pasa de -5 a -3 y aprobacion_inicial de 6 a 3: el azar gana cerca del 87 % y el bot casual el 100 %. En difícil el gobierno se suaviza (desgaste 1,1 -> 1,0; regen_capital y regen_fiscal 0,7 -> 0,85; desgaste_cohesion 1,2 -> 1,1) porque el capital ahora mueve al Congreso y con los valores de antes el bot codicioso caía en crisis el 53 % de las veces; ahora, cerca del 35-40 % (normal: cerca del 15 %).",
+    "nota_r1": "R1-equilibrio (22-dic-2026): en fácil hasta el bot que juega al azar ganaba el 100 % de las elecciones. umbral_delta de fácil pasa de -5 a -3 y aprobacion_inicial de 6 a 3: el azar gana cerca del 87 % y el bot casual el 100 %. En difícil el gobierno se suaviza (desgaste 1,1 -> 1,0; regen_capital y regen_fiscal 0,7 -> 0,85; desgaste_cohesion 1,2 -> 1,1) porque el capital ahora mueve al Congreso y con los valores de antes el bot codicioso caía en crisis el 53 % de las veces; ahora, cerca del 35-40 % (normal: cerca del 15 %). Integración con main (23-dic-2026): main hace la campaña fácil más exigente por otro lado (campana_r9.dificultad_campana.facil.voto −6,5); con las dos cosas el azar en fácil ganaba solo el 40 %. Vuelven -5 y 6: el azar gana el 83 % (meta 70-90) y el codicioso el 100 %. El suavizado de difícil de R1 se queda, sumado a las reglas de difícil de main.",
     "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DT-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
     "niveles": {
-      "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -3.0, "aprobacion_inicial": 3.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.3, "regen_fiscal": 1.3, "desgaste_cohesion": 0.75}, "reglas": {"congreso_apoyo": 0.04, "crisis_max": 2, "crisis_prob_mult": 0.7, "crisis_golpe_mult": 0.75, "choques_mult": 0.7, "golpes_fiscales_mult": 0.75}},
+      "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -5.0, "aprobacion_inicial": 6.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.3, "regen_fiscal": 1.3, "desgaste_cohesion": 0.75}, "reglas": {"congreso_apoyo": 0.04, "crisis_max": 2, "crisis_prob_mult": 0.7, "crisis_golpe_mult": 0.75, "choques_mult": 0.7, "golpes_fiscales_mult": 0.75}},
       "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0, "gobierno": {"regen_capital": 1.0, "regen_fiscal": 1.0, "desgaste_cohesion": 1.0}, "reglas": {}},
       "dificil": {"nombre": "Difícil", "descripcion": "Parte con menos apoyo y ganar exige más votos. Gobernando cambian las reglas: un Congreso más duro, al menos dos crisis por mandato y más golpes de la economía y de la deuda.", "umbral_delta": 2.2, "aprobacion_inicial": -3.5, "desgaste": 1.0, "gobierno": {"regen_capital": 0.85, "regen_fiscal": 0.85, "desgaste_cohesion": 1.1}, "reglas": {"congreso_apoyo": -0.05, "crisis_min": 2, "crisis_max": 3, "crisis_prob_mult": 1.5, "crisis_golpe_mult": 1.5, "choques_extra": 1, "choques_mult": 1.4, "deuda_crisis": 60.0, "golpes_fiscales_mult": 1.5}}
     },
@@ -4950,19 +4950,19 @@
         "id": "suma",
         "nombre": "Suma",
         "dias": 15,
-        "costo_capital": 1.5,
+        "costo_capital": 2.0,
         "recargo_votos": 0.02
       },
       {
         "id": "inmediata",
         "nombre": "Discusión inmediata",
         "dias": 6,
-        "costo_capital": 3.0,
+        "costo_capital": 4.0,
         "recargo_votos": 0.05
       }
     ],
     "nota": "BM (27-nov-2026): agenda legislativa. Los plazos de urgencia (30, 15 y 6 días) valen por cámara y son los de la Constitución (Art. 74 y LOC del Congreso); el resto (capital, recargo de votos, comisión mixta, plazos del TC y de promulgación, límites) son cifras ilustrativas de balance. §FB (Dueño, 12-dic-2026 (nota 7,5/10, docs/DECISIONES.md §FB): «con mayoria del congreso no deberia haber limites de proyectos presentados»): con mayoría esperada propia (bancada + aliados que suelen apoyar) en ambas cámaras, max_simultaneos no se aplica.",
-    "nota_r1_urgencias": "R1-equilibrio (22-dic-2026): la urgencia suma cuesta 1,5 de capital (antes 3) y la discusión inmediata 3 (antes 6). Con el capital moviendo al Congreso, usar la agenda cada semana dejaba al gobierno sin votos: el bot legislador terminaba con 16 puntos menos de aprobación que el codicioso. bono_mensaje: el mensaje del Ejecutivo tiene prioridad en la tabla y suma 0,05 de apoyo en cada trámite (se resta del recargo de urgencia y congestión); con eso el legislador queda a unos 2 puntos del codicioso.",
+    "nota_r1_urgencias": "R1-equilibrio (22-dic-2026): la urgencia suma cuesta 1,5 de capital (antes 3) y la discusión inmediata 3 (antes 6). Con el capital moviendo al Congreso, usar la agenda cada semana dejaba al gobierno sin votos: el bot legislador terminaba con 16 puntos menos de aprobación que el codicioso. el mensaje del Ejecutivo (antes bono_mensaje) tiene prioridad en la tabla y suma 0,05 de apoyo en cada trámite (se resta del recargo de urgencia y congestión); con eso el legislador queda a unos 2 puntos del codicioso. Integración con main (23-dic-2026): bono_mensaje y patrocinio (main, §R7) eran la misma regla y se sumaban (0,09: el legislador llegaba a 63 de aprobación y el Congreso al 82 %); queda solo patrocinio 0,04. Las urgencias quedan en los valores de main (suma 2, inmediata 4): con patrocinio el legislador queda en 49 de aprobación contra 40 del codicioso, igual que con 1,5 y 3.",
     "sin_tope_con_mayoria": true,
     "recargo_congestion": 0.015,
     "nota_congestion": "Revisión 16-dic-2026 (B1): con mayoría la agenda sigue sin tope (§FB), pero cada proyecto en trámite por sobre max_simultaneos le quita 1,5 puntos de apoyo a todos los de la agenda (el Congreso no tramita todo a la vez). Antes un jugador podía presentar ~800 leyes por mandato con ~90 en trámite y la mano dejaba de importar.",

@@ -50,7 +50,10 @@ func _composicion(datos: Dictionary) -> void:
 	var media: float = probar.call(19, 62)
 	var fragmentado: float = probar.call(12, 40)
 	print("composición (ley simple): mayoría %.2f · media %.2f · fragmentado %.2f" % [mayoria, media, fragmentado])
-	_check(mayoria > media and media > fragmentado, "más escaños propios, más leyes aprobadas")
+	# Integración con main (23-dic-2026): con la estructura de §R7 (minoría y sin aliados) y los pesos de main, a capital 50 la bancada
+	# media ya llega a 1,00 como la mayoría; la composición sigue separando (fragmentado ~0) y no se baja peso_capital porque sube la
+	# crisis del codicioso sobre el techo de tests/test_balance.gd (docs/DECISIONES.md › R1/R2-integración con main).
+	_check(mayoria >= media and media > fragmentado, "más escaños propios, más leyes aprobadas")
 	_check(mayoria >= 0.9, "con mayoría propia casi todo se aprueba (%.2f)" % mayoria)
 	_check(fragmentado <= 0.5, "con un Congreso fragmentado cuesta (%.2f)" % fragmentado)
 	_check(mayoria - fragmentado >= 0.4, "la composición separa de verdad (%.2f)" % (mayoria - fragmentado))

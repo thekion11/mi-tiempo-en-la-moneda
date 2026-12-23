@@ -250,7 +250,6 @@
 "/afiliacion/opciones/propio/nombre": "texto",
 "/agenda": "dic",
 "/agenda/bono_efecto": "num",
-"/agenda/bono_mensaje": "num",
 "/agenda/capital_al_promulgar": "num",
 "/agenda/cooldown_rechazo_semanas": "num",
 "/agenda/dias_mixta_frac": "num",
