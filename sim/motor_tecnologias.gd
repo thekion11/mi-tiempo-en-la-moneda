@@ -172,6 +172,8 @@ func _completar(t: Dictionary) -> void:
 	var est := _est_rw()
 	est["activos"].erase(id)
 	est["completas"].append(id)
+	if _m.mod != null and _m.mod.reglas != null:
+		_m.mod.reglas.invalidar()  # ReglasVigentes: la tecnología cambia en su lugar
 	var bono: Dictionary = t.get("bono", {})
 	if not (bono.get("economia", {}) as Dictionary).is_empty():
 		_m.economia.ajustar(bono["economia"])

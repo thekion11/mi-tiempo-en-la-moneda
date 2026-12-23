@@ -14,6 +14,9 @@ var _por_origen: Dictionary = {}  # caché (no es estado): origen -> posiciones 
 var _reg_visto: Array = []  # registro y lista del índice con que se armó la caché (si el índice se rehizo, la caché también)
 var _pos_visto: Array = []
 var _leidas := 0  # consecuencias del índice ya repartidas en la caché
+var _vot_cat: Dictionary = {}  # caché (r14-rendimiento): categoría -> posiciones en la lista «votacion» del índice de las aprobadas de esa categoría
+var _vot_visto: Array = []
+var _vot_leidas := 0
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -73,13 +76,28 @@ func _memoria(reg: Array, ix: IndiceRegistro, primera: int, ultima: int, cat: St
 		var d := e.ind("aprobacion") - float(reg[cierres[i]]["detalle"].get("aprobacion", e.ind("aprobacion")))
 		if absf(d) >= 1.0:
 			ops.append(String(m[("sube" if d > 0.0 else "baja") + ("_1" if roundi(absf(d)) == 1 else "")]).format({"d": roundi(absf(d))}))
-	var leyes := 0
 	var vs: Array = ix.de("votacion")
-	for k in range(IndiceRegistro.desde_pos(vs, ultima), vs.size()):
-		var dv: Dictionary = reg[vs[k]]["detalle"]
-		if bool(dv.get("aprobada", false)) and String(_m._cartas_por_id.get(String(dv.get("carta", "")), _NADA).get("categoria", "")) == cat:
-			leyes += 1
+	var por_cat: Variant = _aprobadas(reg, vs).get(cat)  # = contar desde `ultima` las votaciones aprobadas de esa categoría, sin recorrerlas
+	var leyes := 0 if por_cat == null else (por_cat as PackedInt32Array).size() - (por_cat as PackedInt32Array).bsearch(IndiceRegistro.desde_pos(vs, ultima))
 	if leyes > 0:
 		ops.append(String(m["leyes_1" if leyes == 1 else "leyes"]).format({"k": leyes}))
 	return String(m["siempre"]) if ops.is_empty() else ops[(h >> 4) % ops.size()]
 
+
+
+func _aprobadas(reg: Array, vs: Array) -> Dictionary:
+	## Posiciones (en la lista «votacion» del índice) de las votaciones aprobadas, por categoría de la carta; al día con el registro como _anteriores.
+	if not is_same(reg, _reg_visto) or not is_same(vs, _vot_visto) or vs.size() < _vot_leidas:
+		_vot_cat = {}
+		_vot_visto = vs
+		_vot_leidas = 0
+	var cpi: Dictionary = (_ref.get_ref() as MotorTurno)._cartas_por_id
+	for k in range(_vot_leidas, vs.size()):
+		var dv: Dictionary = reg[vs[k]]["detalle"]
+		if bool(dv.get("aprobada", false)):
+			var c := String(cpi.get(String(dv.get("carta", "")), _NADA).get("categoria", ""))
+			var l: PackedInt32Array = _vot_cat.get(c, PackedInt32Array())
+			l.append(k)
+			_vot_cat[c] = l
+	_vot_leidas = vs.size()
+	return _vot_cat

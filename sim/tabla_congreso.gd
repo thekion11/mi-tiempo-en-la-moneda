@@ -129,8 +129,14 @@ func _proyectos() -> Array[Dictionary]:
 	for p in _m.estado.agenda:
 		if MotorAgenda.ETAPAS_VOTO.has(p["etapa"]) or p["etapa"] == "comision_mixta":
 			res.append({"p": p, "agenda": true})
+	var vota := {}  # tipo de ley -> ¿requiere votación? (se consulta una vez por tipo)
 	for p in _m.estado.proyectos_ley:
-		if bool(_m.legal.tipo(String(p["tipo_ley"])).get("requiere_votacion", true)):
+		var tl: String = p["tipo_ley"]
+		var v: Variant = vota.get(tl)
+		if v == null:
+			v = bool(_m.legal.tipo(tl).get("requiere_votacion", true))
+			vota[tl] = v
+		if v:
 			res.append({"p": p, "agenda": false})
 	return res
 
@@ -142,9 +148,11 @@ func _urg(x: Dictionary) -> String:
 	return String(estado().get("p", _NADA).get(String(x["p"]["carta_id"]), _NADA).get("u", ""))
 
 
-func _ingresar(st: Dictionary, x: Dictionary) -> Dictionary:
-	## El proyecto llega a su comisión: informe favorable, desfavorable o congelado (sorteo propio con Huella).
+func _ingresar(st: Dictionary, x: Dictionary, sem: int = -1) -> Dictionary:
+	## El proyecto llega a su comisión: informe favorable, desfavorable o congelado (sorteo propio con Huella; `sem`: la semana, si ya se leyó).
 	var _m: MotorTurno = _ref.get_ref()
+	if sem < 0:
+		sem = _sem()
 	var p: Dictionary = x["p"]
 	var cid := String(p["carta_id"])
 	var cat := String(_m._cartas_por_id[cid].get("categoria", ""))
@@ -152,10 +160,10 @@ func _ingresar(st: Dictionary, x: Dictionary) -> Dictionary:
 	var b := String(st["pres"].get(com, GOB))
 	var h := hostilidad(b, cat)
 	var c: Dictionary = cfg()["congelar"]
-	var en := {"com": com, "b": b, "cong": false, "sc": 0, "inf": "fav" if b == GOB else ("desf" if h > 0.0 else "neu"), "h": h, "ind": false, "u": "", "pos": 0, "ing": _sem()}
+	var en := {"com": com, "b": b, "cong": false, "sc": 0, "inf": "fav" if b == GOB else ("desf" if h > 0.0 else "neu"), "h": h, "ind": false, "u": "", "pos": 0, "ing": sem}
 	var urgente := ["suma", "inmediata"].has(_urg(x))  # con urgencia la comisión debe despachar: no puede congelar
 	var pc := minf(float(c["max"]), float(c["base"]) + float(c["por_hostilidad"]) * h) if h > 0.0 else 0.0
-	if not urgente and _azar(_m.estado.semilla, _m.estado.ciclo, cid, _sem(), "cong") < pc:
+	if not urgente and pc > 0.0 and _azar(_m.estado.semilla, _m.estado.ciclo, cid, sem, "cong") < pc:
 		en["cong"] = true
 		_m.estado.registrar_accion("tabla", {"accion": "congelado", "carta": cid, "comision": com, "bancada": b}, true)
 	st["p"][cid] = en
@@ -179,18 +187,18 @@ func recargo_de(cid: String, agenda: bool, ab: float = -1.0) -> float:
 	return r
 
 
-func abuso() -> float:
-	## Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope.
+func abuso(sem: int = -1) -> float:
+	## Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope (`sem`: la semana, si ya se leyó).
 	var a: Dictionary = cfg().get("abuso", _NADA)
 	if a.is_empty():
 		return 0.0
-	var n := urgencias_recientes()
+	var n := urgencias_recientes(sem)
 	return minf(float(a["tope"]), float(maxi(0, n - int(a["libres"]))) * float(a["recargo_por_exceso"]))
 
 
-func urgencias_recientes() -> int:
-	## Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas.
-	var desde := _sem() - int(cfg()["abuso"]["ventana"])
+func urgencias_recientes(sem: int = -1) -> int:
+	## Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas (`sem`: la semana, si ya se leyó).
+	var desde := (_sem() if sem < 0 else sem) - int(cfg()["abuso"]["ventana"])
 	var n := 0
 	for s in estado().get("urg", []):
 		if int(s) > desde:
@@ -198,8 +206,8 @@ func urgencias_recientes() -> int:
 	return n
 
 
-func _leer_urgencias(st: Dictionary) -> void:
-	## Las urgencias puestas al presentar proyectos de la agenda (registro «presentar») cuentan para el abuso.
+func _leer_urgencias(st: Dictionary, sem: int) -> void:
+	## Las urgencias puestas al presentar proyectos de la agenda (registro «presentar») cuentan para el abuso (`sem`: la semana).
 	var _m: MotorTurno = _ref.get_ref()
 	var reg := _m.estado.registro_acciones
 	var desde := int(st["cur"])
@@ -208,11 +216,14 @@ func _leer_urgencias(st: Dictionary) -> void:
 	var pos: Array = _m.mod.reg_idx.al_dia(reg).de("presentar")
 	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 		if ["suma", "inmediata"].has(String(reg[pos[k]]["detalle"].get("urgencia", ""))):
-			(st["urg"] as Array).append(_sem())
+			(st["urg"] as Array).append(sem)
 	st["cur"] = reg.size()
-	var lim := _sem() - int(cfg()["abuso"]["ventana"])
+	var lim := sem - int(cfg()["abuso"]["ventana"])
+	var urg: Array = st["urg"]
+	if urg.is_empty() or int(urg[0]) > lim:  # las urgencias se anotan en orden: si la más vieja sigue en la ventana, todas siguen
+		return
 	var quedan: Array = []
-	for s in st["urg"]:
+	for s in urg:
 		if int(s) > lim:
 			quedan.append(s)
 	st["urg"] = quedan
@@ -228,31 +239,34 @@ func amanecer() -> void:
 	if int(st["anio"]) != anio or (st["pres"] as Dictionary).is_empty():
 		st["anio"] = anio
 		_repartir(st)
-	_leer_urgencias(st)
+	var sem := _sem()
+	_leer_urgencias(st, sem)
 	var c: Dictionary = cfg()["congelar"]
 	var vivos := {}
 	var lista := _proyectos()
+	var ps: Dictionary = st["p"]
 	for x in lista:
 		var cid := String(x["p"]["carta_id"])
 		vivos[cid] = true
-		var en: Dictionary = st["p"].get(cid, _NADA)
+		var en: Dictionary = ps.get(cid, _NADA)
 		if en.is_empty():
-			_ingresar(st, x)
+			_ingresar(st, x, sem)
 			continue
 		if not bool(en["cong"]):
 			continue
 		en["sc"] = int(en["sc"]) + 1
-		if _azar(_m.estado.semilla, _m.estado.ciclo, cid, _sem(), "libera") < float(c["prob_libera"]):
+		if _azar(_m.estado.semilla, _m.estado.ciclo, cid, sem, "libera") < float(c["prob_libera"]):
 			en["cong"] = false
 			en["inf"] = "desf"
 			_m.estado.registrar_accion("tabla", {"accion": "liberado", "carta": cid, "comision": en["com"]}, true)
 		elif int(en["sc"]) >= int(c["semanas_max"]):
 			_archivar(x, en)
 			vivos.erase(cid)
-	for cid in (st["p"] as Dictionary).keys():
-		if not vivos.has(cid):
-			(st["p"] as Dictionary).erase(cid)
-	_poner_recargos(lista)
+	if ps.size() > vivos.size() or not is_same(ps, st["p"]):  # solo si quedó alguno que ya no está en trámite
+		for cid in (st["p"] as Dictionary).keys():
+			if not vivos.has(cid):
+				(st["p"] as Dictionary).erase(cid)
+	_poner_recargos(lista, sem)
 
 
 func _archivar(x: Dictionary, en: Dictionary) -> void:
@@ -268,10 +282,26 @@ func _archivar(x: Dictionary, en: Dictionary) -> void:
 	_m.estado.registrar_accion("tabla", {"accion": "archivo", "carta": cid, "comision": en["com"], "bancada": en["b"]}, true)
 
 
-func _poner_recargos(lista: Array[Dictionary]) -> void:
-	var ab := abuso()
+func _poner_recargos(lista: Array[Dictionary], sem: int) -> void:
+	## = recargo_de de cada proyecto, con la configuración, el estado y el abuso leídos una vez (`sem`: la semana).
+	var c := cfg()
+	var ab := abuso(sem)
+	var ps: Dictionary = estado().get("p", _NADA)
+	var bono_fav := float(c["bono_favorable"])
+	var bono_ind := float(c["indicaciones"]["bono"])
+	var desf := float(c["desfavorable"]["recargo_max"])
 	for x in lista:
-		x["p"]["rt"] = recargo_de(String(x["p"]["carta_id"]), bool(x["agenda"]), ab)
+		var p: Dictionary = x["p"]
+		var en: Dictionary = ps.get(String(p["carta_id"]), _NADA)
+		var r := ab
+		if not en.is_empty():
+			if String(en["inf"]) == "fav":
+				r -= bono_fav + (bono_ind if bool(en["ind"]) else 0.0)
+			elif String(en["inf"]) == "desf":
+				r += desf * float(en["h"])
+			if not bool(x["agenda"]) and String(en["u"]) != "":
+				r += float((_ref.get_ref() as MotorTurno).agenda.urgencia(String(en["u"])).get("recargo_votos", 0.0))
+		p["rt"] = r
 
 
 # ---------------------------------------------------------------- sala
@@ -315,12 +345,13 @@ func _asignar(_m: MotorTurno) -> void:
 		_repartir(st)
 	var limite := _m.estado.dia_actual + _m.estado.dias_por_turno
 	var libres := int(cfg()["cupo_sala"])
-	var ab := abuso()
+	var sem := _sem()
+	var ab := abuso(sem)
 	for x in _vencen(limite):
 		var cid := String(x["p"]["carta_id"])
 		var en: Dictionary = st["p"].get(cid, _NADA)
 		if en.is_empty():
-			en = _ingresar(st, x)  # llegó y vence en la misma semana (p. ej. discusión inmediata): la comisión lo ve ahora
+			en = _ingresar(st, x, sem)  # llegó y vence en la misma semana (p. ej. discusión inmediata): la comisión lo ve ahora
 		if not bool(en["cong"]) and libres > 0:
 			libres -= 1
 			x["p"]["rt"] = recargo_de(cid, bool(x["agenda"]), ab)
@@ -399,49 +430,5 @@ func reproducir(ent: Dictionary) -> void:
 		_aplicar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))
 
 
-func _confianza(bid: String, delta: float) -> void:
-	## La bancada que preside recuerda lo que hiciste con su comisión (la misma confianza que usa la negociación de votos).
-	var _m: MotorTurno = _ref.get_ref()
-	if not _m.coalicion.partidos.has(bid) or not _m.mod.bancadas.activo():
-		return
-	var ini := float(_m.mod.bancadas.cfg()["confianza_inicial"])
-	var b: Dictionary = (_m.mod.bancadas._st()["b"] as Dictionary).get_or_add(bid, {"conf": ini, "ap": 0, "ap_sem": 0, "rotas": 0, "ok": 0})
-	b["conf"] = clampf(float(b["conf"]) + delta, 0.0, 100.0)
-
-
 func _aplicar(accion: String, cid: String, b: String) -> Dictionary:
-	var _m: MotorTurno = _ref.get_ref()
-	var x := _buscar(cid)
-	var p: Dictionary = x["p"]
-	var en: Dictionary = _st()["p"][cid]
-	var res := {"ok": true}
-	if accion == "indicaciones":
-		var i: Dictionary = cfg()["indicaciones"]
-		var r := recorte(cid)
-		_m.estado.pa_actual -= int(i["movimientos"])
-		p["escala"] = float(p["escala"]) * (1.0 - r)
-		en["ind"] = true
-		en["cong"] = false
-		en["inf"] = "fav"
-		_confianza(String(en["b"]), float(i["confianza"]))
-		res["recorte"] = r
-	else:
-		var u := _m.agenda.urgencia(b)
-		_m.fx.sumar_ind("capital", -float(u["costo_capital"]), "urgencia legislativa")
-		var tope := _m.estado.dia_actual + int(u["dias"])
-		if bool(x["agenda"]):
-			p["urgencia"] = b
-			p["dia_etapa_fin"] = mini(int(p["dia_etapa_fin"]), tope)
-		else:
-			en["u"] = b
-			p["dia_votacion"] = mini(int(p["dia_votacion"]), tope)
-		if bool(en["cong"]) or String(en["inf"]) == "desf":
-			_confianza(String(en["b"]), float(cfg()["urgencia_confianza"]))
-		if bool(en["cong"]):
-			en["cong"] = false
-			en["inf"] = "desf"
-		(_st()["urg"] as Array).append(_sem())
-		res["dia"] = p["dia_etapa_fin"] if bool(x["agenda"]) else p["dia_votacion"]
-	_m.estado.registrar_accion("tabla", {"accion": accion, "carta": cid, "urgencia": b, "comision": en["com"], "bancada": en["b"]}, true)
-	_poner_recargos(_proyectos())
-	return res
+	return TablaDecisiones.aplicar(self, accion, cid, b)

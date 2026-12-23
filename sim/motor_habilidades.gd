@@ -157,7 +157,14 @@ func comprar(id: String) -> Dictionary:
 
 func _comprar(id: String) -> void:
 	(_asegurar()["nodos"] as Array).append(id)
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
+
+
+func _invalidar_reglas() -> void:
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.mod != null and _m.mod.reglas != null:
+		_m.mod.reglas.invalidar()
 
 
 func verificar_olvidar() -> Dictionary:
@@ -181,6 +188,7 @@ func olvidar() -> Dictionary:
 
 func _olvidar() -> void:
 	(_asegurar()["nodos"] as Array).clear()
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
 
 

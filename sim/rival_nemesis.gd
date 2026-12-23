@@ -183,7 +183,10 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 			if not h.is_empty() and w.has(String(h["clave"])):
 				h["delta"] = float(w[String(h["clave"])])
 				res.append(h)
-	var pend := _m.estado.promesas_pendientes().size()  # una sola vez por semana (recorre las promesas)
+	var pend := 0  # = promesas_pendientes().size(), sin armar la lista (una vez por semana)
+	for p in _m.estado.promesas_campana:
+		if not bool(p.get("cumplida", false)):
+			pend += 1
 	var cumpl := _m.estado.promesas_campana.size() - pend
 	for i in range(maxi(0, cumpl - int(st["cumpl"]))):
 		res.append({"clave": "promesa_cumplida", "delta": float(w["promesa_cumplida"]), "ref": ""})

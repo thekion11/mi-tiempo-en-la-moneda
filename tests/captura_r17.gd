@@ -100,7 +100,7 @@ func _correr() -> void:
 	for x in m.estado.proyectos_ley:  # tres que vencen esta semana más los de la agenda: alguno no cabe
 		if leyes.slice(2).any(func(c: Dictionary) -> bool: return String(c["id"]) == String(x["carta_id"])):
 			x["dia_votacion"] = m.estado.dia_actual
-	tb._poner_recargos()
+	tb._poner_recargos(tb._proyectos(), tb._sem())
 	m.estado.pa_actual = maxi(m.estado.pa_actual, 3)
 	m.ultimos_eventos = []
 	main.motor = m

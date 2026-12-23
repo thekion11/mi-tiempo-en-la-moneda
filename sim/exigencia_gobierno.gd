@@ -112,6 +112,9 @@ func _choques(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 					"hora": "08:30", "votacion": null, "efectos": [], "menor": false})
 
 
+var _ciclo_h: Dictionary = {}  # caché de _ciclo: "semilla:indicador" -> [_h de su periodo, _h de su fase]
+
+
 func _ciclo(_m: MotorTurno) -> void:
 	## Ciclo largo: empuja el crecimiento y el cobre con una onda de periodo y fase propios de la partida (la media del indicador no cambia:
 	## el empuje semanal desplaza su punto de equilibrio en ± amplitud / reversión).
@@ -122,8 +125,13 @@ func _ciclo(_m: MotorTurno) -> void:
 	var deltas := {}
 	for k in c["indicadores"]:
 		var d: Dictionary = c["indicadores"][k]
-		var periodo := float(int(d["periodo_min"]) + _h("ciclo:" + String(k)) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1))
-		var fase := float(_h("fase:" + String(k)) % 10000) / 10000.0
+		var hk := "%d:%s" % [_m.estado.semilla, k]  # el azar de la onda no cambia en la partida: se calcula una vez por semilla e indicador
+		var hp: Variant = _ciclo_h.get(hk)
+		if hp == null:
+			hp = PackedInt64Array([_h("ciclo:" + String(k)), _h("fase:" + String(k))])
+			_ciclo_h[hk] = hp
+		var periodo := float(int(d["periodo_min"]) + int(hp[0]) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1))
+		var fase := float(int(hp[1]) % 10000) / 10000.0
 		deltas[k] = float(d["amplitud"]) * sin(TAU * (sem / periodo + fase))
 	_m.economia.ajustar(deltas)
 

@@ -18,6 +18,13 @@ var m: MotorTurno:
 var _firma: int = 0  # caché de la suma de reglas: se rearma cuando cambian las reformas, los nodos o las tecnologías
 var _cache: Dictionary = {}
 var _hay_firma := false
+# r14-rendimiento (23-dic-2026): _todas() se consulta ~13 veces por semana y el hash de las tres fuentes era lo caro. Si son los mismos
+# contenedores, con el mismo tamaño y sin invalidar(), no cambiaron: las reformas se aprueban sobre una copia (MotorInstituciones), y los
+# nodos y las tecnologías que cambian en su lugar avisan con invalidar() (MotorHabilidades, MotorTecnologias). Si no, el hash como antes.
+var _f_fuentes: Array = [null, null, null]
+var _f_tam := PackedInt32Array([-1, -1, -1])
+const _NADA := {}
+const _NADA_A := []
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -51,7 +58,15 @@ func _fuentes() -> Array:
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
-	var f := hash([ex.get("inst", {}).get("vigentes", {}), ex.get("habilidad", {}).get("nodos", []), ex.get("tec", {}).get("completas", [])])
+	var vig: Dictionary = ex.get("inst", _NADA).get("vigentes", _NADA)
+	var hab: Array = ex.get("habilidad", _NADA).get("nodos", _NADA_A)
+	var tec: Array = ex.get("tec", _NADA).get("completas", _NADA_A)
+	if _hay_firma and is_same(vig, _f_fuentes[0]) and is_same(hab, _f_fuentes[1]) and is_same(tec, _f_fuentes[2]) \
+			and vig.size() == _f_tam[0] and hab.size() == _f_tam[1] and tec.size() == _f_tam[2]:
+		return _cache
+	_f_fuentes = [vig, hab, tec]
+	_f_tam = PackedInt32Array([vig.size(), hab.size(), tec.size()])
+	var f := hash([vig, hab, tec])
 	if _hay_firma and f == _firma:
 		return _cache
 	var suma := {}
@@ -71,6 +86,11 @@ func _todas() -> Dictionary:
 	_firma = f
 	_hay_firma = true
 	return suma
+
+
+func invalidar() -> void:
+	## Los nodos comprados o las tecnologías completas cambiaron en su lugar: la próxima consulta vuelve a comparar las fuentes.
+	_f_fuentes = [null, null, null]
 
 
 func suma(clave: String) -> float:

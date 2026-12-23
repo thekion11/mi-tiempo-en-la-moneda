@@ -1367,7 +1367,7 @@
 - `por_defecto() -> Array[String]` — Gabinete inicial determinista: el relleno automático equilibrado sobre un gabinete vacío (con tamaño 25, todos los ministerios).
 - `slot_de(id: String) -> String` — Ministerio (cargo) que ocupa un candidato: cada ministerio tiene 3 candidatos con perfil propio (Fase C).
 - `tiene_ministerio(slot: String) -> bool` — true si el gabinete tiene un ministro en ese cargo (ministerio).
-- `de_ministerio(slot: String) -> String` — Id del ministro que ocupa un cargo ('' si está vacío).
+- `de_ministerio(slot: String) -> String` — Id del ministro que ocupa un cargo ('' si está vacío): el primero del gabinete con ese cargo (mapa armado una vez por gabinete).
 - `afinidad(id: String) -> float` — 1 = el ministro piensa como tu partido; 0 = distancia ideológica máxima (ejes eco/inst).
 - `titular(categoria: String) -> String` — Ministro del gabinete que lleva las cartas de una categoría: el de mejor rendimiento (ahorro de costo y bono de ejecución) entre los de esa área.
 - `rellenar(elegidos: Array, modo: String = "") -> Array[Dictionary]` — PR-05: completa el gabinete sin tocar lo ya escogido, un candidato por ministerio. Determinista (puntaje, desempate por id).
@@ -2001,6 +2001,7 @@
 
 ## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
 
+- `invalidar() -> void` — Los nodos comprados o las tecnologías completas cambiaron en su lugar: la próxima consulta vuelve a comparar las fuentes.
 - `suma(clave: String) -> float` — Suma de la regla numérica `clave` en todas las fuentes activas (0 si nadie la toca).
 - `factor(clave: String) -> float` — 1 + suma(clave), con piso en reglas_vigentes.factor_min (data/leyes.json): para reglas que escalan una probabilidad o una velocidad.
 - `lista(clave: String) -> Array` — Regla de lista (p. ej. balas_vedadas): unión de las fuentes activas.
@@ -2132,8 +2133,8 @@
 - `presidencias() -> Array[Dictionary]` — Para la interfaz: [{id, nombre, bancada, sigla, gob}] en el orden de los datos (TablaVista).
 - `hostilidad(bid: String, categoria: String) -> float` — 0 a 1: cuánto se opone la bancada que preside a un proyecto de esa categoría (0 si lo apoya o es del oficialismo).
 - `recargo_de(cid: String, agenda: bool, ab: float = -1.0) -> float` — Recargo (fracción de cada cámara) que la tabla le pone hoy a un proyecto: informe, urgencia puesta desde la tabla y abuso de urgencias
-- `abuso() -> float` — Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope.
-- `urgencias_recientes() -> int` — Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas.
+- `abuso(sem: int = -1) -> float` — Recargo por abuso de urgencias: las usadas en las últimas `ventana` semanas por sobre las `libres`, con tope (`sem`: la semana, si ya se leyó).
+- `urgencias_recientes(sem: int = -1) -> int` — Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas (`sem`: la semana, si ya se leyó).
 - `amanecer() -> void` — Cada semana de gobierno: presidencias del año, proyectos que llegan a comisión, congelados que se liberan o se archivan y recargos.
 - `sala() -> Array[Dictionary]` — Tabla de la semana (solo lectura; TablaVista): [{carta_id, titulo, urgencia, congelado, entra}].
 - `cerrar_semana() -> Array[Dictionary]` — Cierre de la semana (lo llama MotorTurno): arma la tabla (congelados y los que no caben esperan una semana) y vota.
@@ -2142,6 +2143,10 @@
 - `verificar(accion: String, cid: String, b: String) -> Dictionary` — ¿Se puede hacer ahora? {ok} o {ok: false, razon}. «indicaciones» (cid) o «urgencia» (cid, b = suma | inmediata).
 - `decidir(accion: String, cid: String, b: String = "") -> Dictionary` — Hace la acción y la registra («ext», módulo «tabla»). {ok, ...} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «tabla».
+
+## `TablaDecisiones` (`sim/tabla_decisiones.gd`)
+
+- `static aplicar(t: TablaCongreso, accion: String, cid: String, b: String) -> Dictionary` — Aplica una decisión ya verificada («indicaciones» o «urgencia») y la anota en el registro; devuelve {ok, ...}.
 
 ## `TablaVista` (`sim/tabla_vista.gd`)
 

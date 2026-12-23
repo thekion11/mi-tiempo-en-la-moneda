@@ -117,8 +117,22 @@ func _presion(_m: MotorTurno, c: Dictionary) -> void:
 	var bajo := minf(float(pr["umbral_aprobacion"]) - _m.estado.ind("aprobacion"), float(pr["tope_puntos"]))
 	if bajo <= 0.0 or _m.estado.turno_actual < int(pr["solo_desde_semana"]) or _m.estado.turno_actual % cada != 0 or not _m.mod.profundidad.activo():
 		return
+	var prof := _m.mod.profundidad  # = hecho(id, "aprobacion_baja", "", false, veces) por ministro, con la configuración y las señales leídas una vez
+	if prof.cfg().is_empty():
+		return
+	var lista := [["aprobacion_baja", bajo * float(cada), ""]]
+	var senales := false
 	for id in _m.estado.gabinete:
-		_m.mod.profundidad.hecho(String(id), "aprobacion_baja", "", false, bajo * float(cada))
+		var stv: Variant = prof._todos().get(id)
+		var st: Dictionary = stv if stv != null else prof.estado_de(String(id), true)
+		if st.is_empty() or not prof.aplicar(st, lista, false):
+			continue
+		prof._tocados[id] = true
+		if not prof._en_lote:
+			if not senales:
+				prof._senales(_m)
+				senales = true
+			st["animo"] = prof.animo_de(st, String(id))
 
 
 func probabilidad() -> float:
