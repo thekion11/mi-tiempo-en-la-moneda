@@ -123,4 +123,4 @@ static func texto_delegacion(r: Dictionary) -> String:
 		return Idioma.t("%s no ejecutó%s: la carta se perdió.%s") % [quien, carta, quedan]
 	if bool(r.get("fallo", false)):
 		return Idioma.t("%s ejecutó%s a medias: efecto reducido.%s") % [quien, carta, quedan]
-	return Idioma.t("%s ejecutó%s sin gastar tus movimientos.%s") % [quien, carta, quedan]
+	return Idioma.t("%s ejecutó%s por menos movimientos que jugarla.%s") % [quien, carta, quedan]  # R1-equilibrio: delegar ya no es gratis

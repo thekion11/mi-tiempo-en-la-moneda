@@ -1615,8 +1615,8 @@ msgid "%s ejecutó%s a medias: efecto reducido.%s"
 msgstr "%s carried out%s halfway: reduced effect.%s"
 
 #: game/componentes/feedback.gd:108
-msgid "%s ejecutó%s sin gastar tus movimientos.%s"
-msgstr "%s carried out%s without spending your moves.%s"
+msgid "%s ejecutó%s por menos movimientos que jugarla.%s"
+msgstr "%s carried out%s for fewer moves than playing it.%s"
 
 #: game/componentes/feedback.gd:98
 msgid "El ministro"
@@ -7933,8 +7933,8 @@ msgid "Delegar en el ministro"
 msgstr "Delegate to the minister"
 
 #: game/pantallas/panel_agenda.gd:228
-msgid "Delegar en %s · no gasta movimientos · falla %s"
-msgstr "Delegate to %s · costs no moves · fails %s"
+msgid "Delegar en %s · %s · falla %s"
+msgstr "Delegate to %s · %s · fails %s"
 
 #: game/pantallas/panel_agenda.gd:233
 msgid "Elige la urgencia (más rápida cuesta capital político):"

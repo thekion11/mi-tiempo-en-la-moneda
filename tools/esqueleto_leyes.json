@@ -247,6 +247,7 @@
 "/afiliacion/opciones/propio/escanos_fijos": "num",
 "/afiliacion/opciones/propio/nombre": "texto",
 "/agenda": "dic",
+"/agenda/bono_mensaje": "num",
 "/agenda/cooldown_rechazo_semanas": "num",
 "/agenda/dias_mixta_frac": "num",
 "/agenda/dias_promulgacion": "num",

@@ -75,7 +75,9 @@ func estado_agenda() -> Dictionary:
 
 func _recargo(urg: Dictionary) -> float:
 	## Urgencia más congestión: con mayoría no hay tope (§FB), pero cada proyecto sobre max_simultaneos resta apoyo a todos (revisión 16-dic, B1).
-	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0))
+	## R1-equilibrio (22-dic-2026): el mensaje del Ejecutivo tiene prioridad en la tabla y suma agenda.bono_mensaje de apoyo (resta del recargo).
+	return float(urg.get("recargo_votos", 0.0)) + float(maxi(0, (_ref.get_ref() as MotorTurno).estado.agenda.size() - int(_cfg()["max_simultaneos"]))) * float(_cfg().get("recargo_congestion", 0.0)) \
+			- float(_cfg().get("bono_mensaje", 0.0))
 
 
 func _prob_tc(tipo_id: String) -> float:

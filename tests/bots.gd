@@ -5,6 +5,7 @@ extends RefCounted
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
+const PROB_MIN_AGENDA := 0.6  # R1-equilibrio: probabilidad mínima de aprobación para presentar por la agenda
 const RESERVA_CAPITAL := 35.0  # R1-equilibrio: capital bajo el cual un bot competente no gasta en internos
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
@@ -74,7 +75,7 @@ static func _opcion(ev: Dictionary, politica: String, rng: RandomNumberGenerator
 static func _legislar(motor: MotorTurno) -> void:
 	## R1-equilibrio: presenta con urgencia suma solo si le queda capital sobre la reserva, y pesa la probabilidad de aprobación
 	## (como _valor_ley); antes presentaba a ciegas cada semana y se quedaba sin capital.
-	var urg := "suma" if motor.estado.ind("capital") >= RESERVA_CAPITAL + float(motor.agenda.urgencia("suma")["costo_capital"]) else "simple"
+	var urg := "suma" if motor.estado.ind("capital") >= RESERVA_CAPITAL + 2.0 * float(motor.agenda.urgencia("suma")["costo_capital"]) + 20.0 else "simple"  # la urgencia solo con capital de sobra
 	var mejor := ""
 	var mejor_v := 0.0
 	for e in motor.agenda.agenda_catalogo():
@@ -82,6 +83,8 @@ static func _legislar(motor: MotorTurno) -> void:
 		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
 			continue  # sin caja fiscal no se presenta
 		var p := motor.agenda.prob_estimada(String(c["requisitos"]["ley"]), motor.agenda.urgencia(urg))
+		if p < PROB_MIN_AGENDA:
+			continue  # el panel muestra la probabilidad: un proyecto que probablemente cae no se presenta
 		var v := _valor(c, motor.estado) * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(c["costo_pa"])
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v
