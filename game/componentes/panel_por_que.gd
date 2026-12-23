@@ -59,7 +59,7 @@ func _ready() -> void:
 	var d: Dictionary = motor.fx.motivos_de(indicador)
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("¿POR QUÉ PASÓ ESTO?", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta(tr(String(NOMBRES.get(indicador, indicador))), 18, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta(RotuloIndicador.largo(motor.estado.partido.get("escenario")) if indicador == "aprobacion" else tr(String(NOMBRES.get(indicador, indicador))), 18, Tema.TEXTO, true))
 	var ahora := Tema.etiqueta(tr("Ahora: %d") % roundi(motor.estado.ind(indicador)), 13, Tema.TEXTO_SUAVE)
 	if bool(d["conocido"]):
 		var t := float(d["total"])
@@ -73,7 +73,7 @@ func _ready() -> void:
 		h.name = "Causa"
 		var dl := float(f["delta"])
 		var num := Tema.etiqueta("%s%s" % ["+" if dl >= 0.0 else "−", Tema.dec(absf(dl))], 15, Tema.bien() if dl >= 0.0 else Tema.mal(), true)
-		num.custom_minimum_size.x = 56.0
+		Ajustes.fijar_ancho(num, 56.0)
 		h.add_child(num)
 		var tx := Tema.etiqueta(Idioma.t(String(f["texto"])), 12, Tema.TEXTO)
 		tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

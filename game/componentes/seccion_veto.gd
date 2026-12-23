@@ -83,5 +83,5 @@ static func crear(motor: MotorTurno, al_hecho: Callable) -> Control:
 	v.add_child(_boton(mv, "aditivo", Idioma.t("Veto aditivo: %s") % Idioma.t(String(mo["aditivo"]["texto"])), Idioma.t("Si lo aprueban: %s · %d movimiento y %s de capital · %d %% de que lo aprueben") % [PanelRedes.texto_efectos(mo["aditivo"]["efectos"]), int(ka["movimientos"]), Tema.dec(float(ka["capital"])), roundi(100.0 * mv.prob_aditivo())], al_hecho))
 	if mv.tercio_oficialista():
 		v.add_child(Tema.etiqueta(Idioma.t("Tu bancada y tu coalición tienen más de un tercio en las dos Cámaras: a la oposición sola no le alcanza para insistir."), 11, Tema.bien()))
-	v.add_child(FilasUI.nota("Art. 73 y 75 de la Constitución: veto dentro de 30 días, con observaciones supresivas, sustitutivas o aditivas; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos."))
+	v.add_child(Plegable.con_fuente("Art. 73 y 75 de la Constitución: veto dentro de 30 días, con observaciones supresivas, sustitutivas o aditivas; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos.", 10))  # R2: cita en «Fuente»
 	return FilasUI.tarjeta(v)

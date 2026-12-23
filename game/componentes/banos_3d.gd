@@ -170,7 +170,7 @@ static func boton(claves: Array, titulo: String, padre: Control) -> Button:
 	## «Ver en 3D» para un evento: abre la maqueta encima del evento (sin cerrarlo ni decidir nada).
 	var b := Tema.boton_secundario("Ver en 3D", Tema.CREMA, 44.0)
 	b.name = "Ver3D"
-	b.custom_minimum_size.x = 180.0
+	Ajustes.fijar_ancho(b, 180.0)  # R2-interfaz: crece con la letra grande
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void:
 		if is_instance_valid(padre):

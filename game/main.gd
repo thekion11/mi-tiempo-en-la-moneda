@@ -181,6 +181,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.nueva.connect(mostrar_afiliacion); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
 	m.repetir.connect(_repetir_ultima); m.desafio.connect(func(p: Dictionary, s: int) -> void: _iniciar_campana(p, true, s))  # desafío de la semana: semilla fija
+	m.gobernar.connect(func() -> void: _iniciar_campana(InicioRapido.partido(datos), true))  # R2-interfaz: «Saltar al gobierno» (11-mar-2026, semana 1 de gobierno)
 	m.continuar.connect(continuar_guardado); m.muestra.connect(func() -> void: PartidaMuestra.abrir(self))  # Fondo Audiovisual, punto 2: muestra del año 3 en su propio archivo
 	_cambiar(m)
 
@@ -210,12 +211,7 @@ func _repetir_ultima() -> void:
 		return
 	if FileAccess.file_exists(RUTA_ULTIMA):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_ULTIMA))  # archivo dañado: se descarta
-	var resp: Array[Dictionary] = []
-	for q in datos["ideologia"]["preguntas"]:
-		resp.append(q["opciones"][1])
-	var base := GeneradorPartido.construir_partido_afiliado("propio", {}, tr("Movimiento Cívico Austral"), tr("MCA"), "metropolitana", resp, datos["ideologia"], datos["leyes"]["afiliacion"])
-	GeneradorPartido.aplicar_habilidad(base, String(datos["leyes"]["habilidades"]["defecto"]), String(datos["leyes"]["habilidades"]["colores"][0]), datos["leyes"]["habilidades"])
-	_iniciar_campana(base, true)
+	_iniciar_campana(InicioRapido.partido_defecto(datos), true)
 
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
@@ -344,7 +340,7 @@ func guardar() -> void:
 	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
-			guardar_instantanea(); IndicadorGuardado.mostrar(self)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»
+			guardar_instantanea(); IndicadorGuardado.mostrar(self); HistorialFiscal.anotar(motor)  # al cerrar la semana (~10 ms): continuar después no simula el historial; #243: aviso «Guardado»; R2: punto del gráfico de Hacienda
 	RegistroPrueba.anotar("accion", motor, _huella_datos)
 
 

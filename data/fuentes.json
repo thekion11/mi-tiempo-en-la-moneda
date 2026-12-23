@@ -1495,6 +1495,16 @@
     "es_ilustrativa": false
   },
   {
+    "id": "ley_21830_ingreso_minimo",
+    "institucion": "Diario Oficial de la República de Chile, Núm. 44.481-B",
+    "titulo": "Ley N.º 21.830 (publicada el 22-jun-2026): eleva el ingreso mínimo mensual a $553.553 desde el 1 de mayo de 2026 para trabajadores de 18 a 65 años (art. 1) y lo reajusta por IPC el 1-ene-2027; el reajuste anual del juego es ilustrativo",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/06/22/44481-B/01/2829298.pdf",
+    "fecha_corte": "2026-12-22",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true
+  },
+  {
     "id": "ley_21578_ingreso_minimo",
     "institucion": "Biblioteca del Congreso Nacional (BCN)",
     "titulo": "Ley N.º 21.578: reajusta el ingreso mínimo mensual ($500.000 desde julio de 2024); el reajuste anual del juego es ilustrativo",

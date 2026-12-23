@@ -25,7 +25,8 @@ static func alcance(carta: Dictionary) -> String:
 	## Ítem 151: el efecto de aprobación de la carta es nacional o regional (§CA); vacío si la carta no lo declara.
 	for ef in carta.get("efectos", []):
 		if String(ef.get("ind", "")) == "aprobacion" and ef.has("alcance"):
-			return Idioma.t("aprobación ") + String(ef["alcance"])
+			var a := String(ef["alcance"])  # R1: frase entera (antes «approval nacional» en inglés)
+			return Idioma.t("aprobación nacional") if a == "nacional" else (Idioma.t("aprobación regional") if a == "regional" else Idioma.t("aprobación %s") % Idioma.t(a))
 	return ""
 
 
@@ -87,7 +88,7 @@ static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 		extra += Idioma.t(" · efecto a futuro")
 	if carta.has("castigo"):
 		extra += Idioma.t(" · alguien se molesta")
-	return Idioma.t("impacto ") + impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
+	return Idioma.t("impacto %s") % impacto(carta, leyes) + ((" · " + ex) if ex != "" else "") + extra
 
 
 static func caber(msg: String) -> String:

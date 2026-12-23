@@ -229,6 +229,8 @@ const TEXTOS := {
 	"delegado_invalido": "Esa persona no está disponible para esta región: elige uno de los nombres de la lista.",
 	"delegado_espera": "Cambiaste hace poco a este delegado: espera unas semanas antes de cambiarlo otra vez.",
 	"delegado_sin_capital": "Cambiar un delegado cuesta capital político que hoy no tienes: espera a juntar más.",
+	"internos_sin_capital": "Cada movimiento interno cuesta capital político y hoy no te alcanza: júntalo (se recupera cada semana) antes de usarlo.",
+	"redes_sin_movimientos": "Interactuar en redes cuesta un movimiento y ya no te quedan esta semana: vuelve la próxima.",
 	"capital_insuficiente": "No tienes el capital político que pide esa urgencia: elige una urgencia más baja o espera a juntar más.",
 	"quorum_insuficiente": "Hoy no reúnes el apoyo del Congreso: elige otra urgencia o espera a tener más capital y cohesión.",
 	"ya_inmediata": "Ese proyecto ya está en discusión inmediata: espera la votación.",

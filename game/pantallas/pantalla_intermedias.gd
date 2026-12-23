@@ -138,7 +138,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 		var lbl_obras := Tema.etiqueta(obras, 11, Tema.TEXTO_SUAVE)
 		lbl_obras.name = "ObrasPorRegion"
 		tarjeta.add_child(lbl_obras)
-	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(Plegable.con_fuente("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11))  # R2: cita en «Fuente»
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)
 	var horizontal := Disposicion.activa()  # escritorio: las cifras a la izquierda; el mapa y la lista de regiones a la derecha, sin desplazamiento doble

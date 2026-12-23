@@ -63,7 +63,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 		fila.add_child(b)
 	var deshacer := Tema.boton("Deshacer", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, 44)
 	deshacer.clip_text = true
-	deshacer.custom_minimum_size.x = 84.0
+	Ajustes.fijar_ancho(deshacer, 84.0)
 	deshacer.pressed.connect(func() -> void:
 		if not previo.is_empty() or not motivos.text.is_empty():
 			elegidos.assign(previo)
@@ -215,7 +215,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			acciones["refrescar"].call())
 		filtros.add_child(bf)
 	for slot in por_cargo.keys():
-		var p := TableroGabinete.Puesto.new(String(slot), TableroGabinete.corto(String(slot), String(motor.catalogo_ministros[por_cargo[slot][0]]["cartera"])))
+		var p := TableroGabinete.Puesto.new(String(slot), TableroGabinete.corto(String(slot), String(motor.catalogo_ministros[por_cargo[slot][0]]["cartera"]), String(motor.catalogo_ministros[por_cargo[slot][0]].get("corto", ""))))
 		p.al_soltar = acciones["nombrar"]
 		p.pressed.connect(func() -> void:
 			estado["slot"] = String(slot)

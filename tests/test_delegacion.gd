@@ -35,7 +35,7 @@ func _init() -> void:
 	var p := m.prob_fallo_delegacion(0, String(est.gabinete[0]))
 	_check(p >= float(d["prob_fallo_min"]) and p <= float(d["prob_fallo_max"]), "probabilidad de fallo dentro de los límites")
 	var r1 := m.delegar_carta(0, String(est.gabinete[0]))
-	_check(bool(r1["ok"]) and int(r1["costo"]) == 0 and est.pa_actual == pa, "delegar no gasta movimientos")
+	_check(bool(r1["ok"]) and int(r1["costo"]) == int(d["costo_mov"]) and est.pa_actual == pa - int(d["costo_mov"]), "delegar cuesta delegacion.costo_mov movimientos (R1-equilibrio)")
 	_check(est.mano.size() == 5, "la mano se rellena tras delegar")
 	for k in range(1, int(d["max_por_turno"])):  # §FB: 4 por semana (antes 2)
 		_check(bool(m.delegar_carta(0, String(est.gabinete[1]))["ok"]), "delegación %d permitida" % (k + 1))

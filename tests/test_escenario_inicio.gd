@@ -342,7 +342,8 @@ func _correr() -> void:
 func _eleccion(datos: Dictionary) -> void:
 	## HojaInicio.con_inicio: la copia del escenario empieza donde eligió el jugador; valida siempre, se juega y se reproduce igual.
 	for e in AlmacenEscenarios.del_juego():
-		_check(HojaInicio.sugerido(e) == "campana" and HojaInicio.con_inicio(e, "campana") == e, "«%s»: lo sugerido deja el escenario idéntico" % String(e["id"]))
+		var sug := "gobierno" if e.get("inicio") == "gobierno" else "campana"  # R2-editor: cinco muestras empiezan en el gobierno con su bancada
+		_check(HojaInicio.sugerido(e) == sug and HojaInicio.con_inicio(e, sug) == e, "«%s»: lo sugerido deja el escenario idéntico" % String(e["id"]))
 		_check(Escenario.errores(HojaInicio.con_inicio(e, "gobierno"), datos).is_empty(), "«%s»: elegir el gobierno valida" % String(e["id"]))
 	var con_bancada := _con(_muestra("chile_2025"), {"inicio": "gobierno", "bancada_propia": {"senadores": 6, "diputados": 6}})
 	var a_camp := HojaInicio.con_inicio(con_bancada, "campana")

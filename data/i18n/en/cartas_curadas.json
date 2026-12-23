@@ -153,7 +153,7 @@
   "cur_economia_mesa_salario": {
    "titulo": "Three-way minimum wage table",
    "sabor": "Government, business and workers at one table, in one deal, on time.",
-   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+   "dato_real": "Law 21.830 set the monthly minimum wage at $553,553 from May 2026 (before that, $500,000 from July 2024 under Law 21.578)."
   },
   "cur_economia_capital_semilla": {
    "titulo": "Seed capital for tech startups",
@@ -448,7 +448,7 @@
    "titulo": "Guaranteed minimum income",
    "sabor": "A cushion for hard times, at a big cost.",
    "diferido.texto": "The cushion sustains consumption during the crisis.",
-   "dato_real": "Law 21.578 set the monthly minimum wage at $500,000 from July 2024."
+   "dato_real": "Law 21.830 set the monthly minimum wage at $553,553 from May 2026 (before that, $500,000 from July 2024 under Law 21.578)."
   },
   "cur_social_abandono_mayores": {
    "titulo": "Campaign against abandonment of older people",

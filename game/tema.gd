@@ -209,25 +209,7 @@ static func fondo_hero(categoria: String, fraccion: float = 0.62, oscurecer: flo
 
 
 static func subir_al_enfocar(campo: Control) -> void:
-	## El teclado de Android se superpone (no achica la ventana): al enfocar un campo, sus listas desplazables lo suben
-	## al tope para que no quede debajo del teclado (cola 8: la sigla quedaba tapada en 390×693 con letra grande).
-	campo.focus_entered.connect(func() -> void: _subir(campo, 0))
-
-
-static func _subir(campo: Control, nivel: int) -> void:
-	if not is_instance_valid(campo) or not campo.is_inside_tree() or nivel > 3:
-		return
-	var p := campo.get_parent()
-	var k := 0
-	while p != null:
-		if p is ScrollContainer:
-			if k == nivel:  # de la lista más cercana hacia afuera, un cuadro cada una (el desplazamiento se aplica al reacomodar)
-				var sc := p as ScrollContainer
-				sc.scroll_vertical = maxi(0, sc.scroll_vertical + roundi(campo.get_global_rect().position.y - sc.get_global_rect().position.y - 12.0))
-				campo.get_tree().process_frame.connect(func() -> void: _subir(campo, nivel + 1), CONNECT_ONE_SHOT)
-				return
-			k += 1
-		p = p.get_parent()
+	SubirTeclado.al_enfocar(campo)  # integración R1/R2 con main: vive en game/componentes/subir_teclado.gd (tope de 450 líneas)
 
 
 static func campo(placeholder: String, maximo: int, texto: String = "") -> LineEdit:
@@ -364,7 +346,7 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.text = texto
 	b.custom_minimum_size = Vector2(TACTIL, maxf(alto, TACTIL))
 	b.add_theme_font_override("font", fuente_titulo())
-	b.add_theme_font_size_override("font_size", tam)
+	b.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_boton()))  # R1: la letra grande también llega a los botones
 	for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(est, color_texto)
 	b.add_theme_stylebox_override("normal", caja(fondo, 18))
@@ -372,7 +354,18 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), 18))
 	b.add_theme_stylebox_override("disabled", caja(fondo.darkened(0.5), 18))
 	b.add_theme_stylebox_override("focus", foco())
+	if Ajustes.escala_boton() > 1.0:  # con letra grande el texto baja de línea (entre palabras) en vez de empujar la fila fuera de pantalla
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD
+		ancho_palabras(b, texto, fuente_titulo(), roundi(float(tam) * Ajustes.escala_boton()))
 	return b
+
+
+static func ancho_palabras(b: Button, texto: String, f: Font, tam: int) -> void:
+	## R1: con ajuste de línea el mínimo de un botón sería 44 px; nunca queda más angosto que su palabra más larga.
+	var largo := 0.0
+	for w in (texto + " " + Idioma.t(texto)).replace("\n", " ").split(" ", false):  # el botón se traduce solo al dibujarse
+		largo = maxf(largo, f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x)
+	b.custom_minimum_size.x = maxf(TACTIL, ceilf(largo) + b.get_theme_stylebox("normal").get_minimum_size().x + 2.0)  # más el marco del botón
 
 
 static func colorear(b: Button, fondo: Color, color_texto: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0), grosor: int = 0) -> void:
@@ -404,6 +397,8 @@ static func boton_secundario(texto: String, color_texto: Color = CREMA, alto: fl
 	var b := boton(texto, PANEL, color_texto, 13, alto)
 	b.add_theme_font_override("font", fuente_texto(600))
 	b.add_theme_stylebox_override("normal", caja(Color(PANEL, 0.78), 14, Color("#2A6290"), 1))
+	if b.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		ancho_palabras(b, texto, fuente_texto(600), roundi(13.0 * Ajustes.escala_boton()))
 	b.add_theme_stylebox_override("hover", caja(Color(PANEL.lightened(0.08), 0.9), 14, Color("#4C84AE"), 1))
 	b.add_theme_stylebox_override("pressed", caja(Color(PANEL.darkened(0.2), 0.95), 14, ORO, 1))
 	return b

@@ -137,10 +137,36 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.agendas.disparar(ocurridos, true)
 		"exterior":
 			res = _m.mod.exterior.incidente(ocurridos)
+		"reserva":  # R1-contenido: familias que casi no salían
+			res = _reserva(st(), grupo)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():
 				res.append(_m.eventos.aplicar_evento(elegido))
+	return res
+
+
+func _reserva(s: Dictionary, grupo: Dictionary) -> Array[Dictionary]:
+	## Reserva del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
+	## salían menos de una vez por mandato: el evento al azar del cupo las sorteaba entre todas). Es una fuente más del cupo compartido, con
+	## su cuota: no agrega eventos a la semana. Si pasaron `cada_semanas` desde la última, trae un evento de una familia de su `orden` (la más
+	## atrasada frente a su cuota en este gobierno primero, como _orden); si no, nada y el cupo pasa a la fuente siguiente. Estado: s.r
+	## (semana de la última) y s.rf ({familia: veces en este gobierno}).
+	var res: Array[Dictionary] = []
+	var r: Variant = cfg().get("reserva")
+	var _m: MotorTurno = _ref.get_ref()
+	var ahora := _m.eventos.semana_abs()
+	if r == null or ahora - int(s.get("r", -int(r["cada_semanas"]))) < int(r["cada_semanas"]):
+		return res
+	var nf: Dictionary = s.get("rf", {})
+	for fam in _orden(r, nf):
+		var elegido := _m.eventos.director.elegir_reserva(grupo, String(fam), float(r["mult_raiz_cadena"]))
+		if not elegido.is_empty():
+			s["r"] = ahora
+			nf[fam] = int(nf.get(fam, 0)) + 1
+			s["rf"] = nf
+			res.append(_m.eventos.aplicar_evento(elegido))
+			return res
 	return res
 
 

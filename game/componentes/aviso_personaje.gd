@@ -199,6 +199,8 @@ func _poner(l: Dictionary, g: String) -> void:
 	var cargo := String(l.get("cargo", ""))
 	_nombre.text = String(l.get("quien", "")) + (" · " + cargo if cargo != "" else "")
 	_texto.text = String(l.get("texto", ""))
+	accessibility_name = "%s: %s" % [_nombre.text, _texto.text]  # R2-interfaz: el lector de pantalla lee quién habla y qué dice
+	set("accessibility_live", 1)  # cortés: se anuncia sin cortar lo que se está leyendo
 	Voces.hablar(Voces.clave(l), _busto.emocion_actual(), _texto.text)  # voz corta del personaje, con pausa (no en cada aviso)
 	_colocar()
 	if _tw != null and _tw.is_valid():
@@ -277,12 +279,28 @@ func _colocar() -> void:
 	_burbuja.size = Vector2(bw, bh)
 	var alto := maxf(alto_busto, bh)
 	size = Vector2(ancho_busto + COLA_BURBUJA + bw, alto)
-	position = Vector2(IZQUIERDA, minf(ARRIBA + Tema.margen_superior(0.0), maxf(0.0, area.y - alto - 12.0)))
+	position = Vector2(IZQUIERDA, posicion_y(padre, area.y, alto))
 	_busto.position = Vector2(0.0, alto - alto_busto)
 	_burbuja.position = Vector2(ancho_busto + COLA_BURBUJA, 0.0)
 	_punta.position = Vector2(ancho_busto - 2.0, 0.0)
 	_punta.size = Vector2(COLA_BURBUJA + 4.0, alto)
 	_punta.queue_redraw()
+
+
+static func posicion_y(padre: Control, alto_area: float, alto: float) -> float:
+	## Altura del aviso. R2-interfaz: en la pantalla del día la capa marca un ancla (la mano: el aviso aparece sobre las cartas, sin
+	## tapar el mapa ni la lista de regiones) y el botón principal, que el aviso nunca tapa.
+	var y := minf(ARRIBA + Tema.margen_superior(0.0), maxf(0.0, alto_area - alto - 12.0))
+	if padre == null:
+		return y
+	var base := padre.get_global_rect().position
+	var ancla: Variant = padre.get_meta("ancla_aviso", null)
+	if ancla is Control and is_instance_valid(ancla) and (ancla as Control).is_visible_in_tree() and (ancla as Control).size.y > 0.0:
+		y = (ancla as Control).get_global_rect().position.y - base.y + 6.0
+	var boton: Variant = padre.get_meta("zona_principal", null)
+	if boton is Control and is_instance_valid(boton) and (boton as Control).is_visible_in_tree():
+		y = minf(y, (boton as Control).get_global_rect().position.y - base.y - alto - 6.0)
+	return maxf(0.0, y)
 
 
 func _dibujar_punta() -> void:

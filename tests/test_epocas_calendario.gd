@@ -121,8 +121,8 @@ func _aylwin(datos: Dictionary) -> MotorTurno:
 	for ev in esc["eventos"]:
 		if String(ev["id"]) == RETTIG:
 			dia_rettig = int(ev["dia_objetivo"])
-	# 1990-1994 dura 1.461 días (1992 es bisiesto) y el juego 1.460: EpocaEventos comprime un día, así que se ve el 24 y no el 25 de abril
-	_check(dia_rettig == 45 and Barras.fecha_iso(l, "gobierno", 7, dia_rettig) == "1990-04-24", "la Comisión Rettig (25-abr-1990) se ve en abril de 1990 (%s)" % Barras.fecha_iso(l, "gobierno", 7, dia_rettig))
+	# R2-epocas_cascara: el mandato dura lo que duró (calendario.fin_mandato, 1.463 días en semanas enteras), sin comprimir: se ve el 25 de abril
+	_check(dia_rettig == 46 and Barras.fecha_iso(l, "gobierno", 7, dia_rettig) == "1990-04-25", "la Comisión Rettig (25-abr-1990) se ve el 25 de abril de 1990 (%s)" % Barras.fecha_iso(l, "gobierno", 7, dia_rettig))
 	_check(Barras.fecha_iso(l, "gobierno", 7, 43) == "1990-04-22" and Barras.fecha_texto(l, "gobierno", 7, 43).contains("abr 1990"), "la semana 7 (la de la Comisión Rettig) empieza el 22-abr-1990")
 	_check(m.eventos.director.mes_actual() == 3, "el mes de temporada en la semana 1 es marzo")
 	_check(m.intermedias.proxima().is_empty() and (l["elecciones_vecinas"]["lista"] as Array).is_empty() and (l["exterior"]["cumbres"] as Array).is_empty(), "sin elecciones de mitad de mandato, vecinas ni cumbres de hoy")

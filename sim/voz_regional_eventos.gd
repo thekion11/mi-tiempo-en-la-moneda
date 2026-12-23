@@ -27,7 +27,7 @@ func _v() -> VozRegional:
 
 static func contraer(t: String) -> String:
 	## «de el Maule» -> «del Maule», «a el Biobío» -> «al Biobío» (los lugares con artículo van dentro de frases hechas).
-	return t.replace(" de el ", " del ").replace(" a el ", " al ")
+	return TextoEs.contraer(t)
 
 
 func lugar(i: int) -> String:

@@ -74,7 +74,7 @@ func _fila(f: Dictionary) -> Control:
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_theme_constant_override("separation", 10)
 	var nom := Tema.etiqueta(Idioma.t(String(f["nombre"])), 13, Tema.TEXTO, true)
-	nom.custom_minimum_size.x = 92.0
+	Ajustes.fijar_ancho(nom, 92.0)  # R2-interfaz: crece con la letra grande
 	h.add_child(nom)
 	var barra := Control.new()
 	barra.custom_minimum_size = Vector2(0.0, ALTO_FILA * 0.5)

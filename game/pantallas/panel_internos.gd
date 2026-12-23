@@ -19,6 +19,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		cambio.call()
 	col.add_child(Tema.etiqueta("MOVIMIENTOS INTERNOS · COALICIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Movimientos internos: %d de %d esta semana") % [est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))], 15, Tema.ORO, true))
+	if motor.movimientos.costo_capital() > 0.0:  # R1-equilibrio: los internos cuestan capital político
+		col.add_child(Tema.etiqueta(Idioma.t("Cada uno cuesta además %s de capital político, el mismo que te da votos en el Congreso.") % Tema.dec(motor.movimientos.costo_capital()), 11, Tema.TEXTO_SUAVE))
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno":
@@ -71,8 +73,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		h.add_child(etiq)
 		var bajar := _boton("−", Tema.PANEL.lightened(0.1), func() -> void: ejecutar.call(motor.ajustar_sector(cs, -1), Idioma.t("Índice de %s: bajó.") % BloqueoCarta.nombre_cat(cs)))
 		var subir := _boton("+", Tema.PANEL.lightened(0.1), func() -> void: ejecutar.call(motor.ajustar_sector(cs, 1), Idioma.t("Índice de %s: subió.") % BloqueoCarta.nombre_cat(cs)))
-		bajar.custom_minimum_size = Vector2(56, 44)
-		subir.custom_minimum_size = Vector2(56, 44)
+		bajar.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(bajar, 56.0)
+		subir.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(subir, 56.0)
 		h.add_child(bajar)
 		h.add_child(subir)
 		col.add_child(FilasUI.tarjeta(h))

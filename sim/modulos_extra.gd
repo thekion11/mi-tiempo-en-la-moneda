@@ -51,6 +51,8 @@ var exterior: MotorExterior  # cumbres, tratados y tensiones con los vecinos (15
 var bancadas: Bancadas  # bancadas del Congreso y negociación de votos (15-dic-2026)
 var tension: CoalicionTension  # ultimátums, rumbo, ruptura y reconciliación de la coalición (15-dic-2026)
 var plebiscito: MotorPlebiscito  # plebiscitos con campaña y encuestas (15-dic-2026)
+var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
+var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
@@ -106,6 +108,8 @@ func _init(p_motor: MotorTurno) -> void:
 	bancadas = Bancadas.new(p_motor)
 	tension = CoalicionTension.new(p_motor)
 	plebiscito = MotorPlebiscito.new(p_motor)
+	legitimidad = EscenarioLegitimidad.new(p_motor)
+	medidor = EscenarioMedidor.new(p_motor)
 	campana_dec = CampanaDecisiones.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
@@ -117,6 +121,8 @@ func _init(p_motor: MotorTurno) -> void:
 
 func amanecer_gobierno() -> void:
 	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
+	medidor.amanecer()  # medidor de la época (solo escenarios que lo traen): decisiones, deriva, tramos y votación
+	legitimidad.amanecer()  # presiones de la semana sobre la legitimidad (solo escenarios que la traen; antes de la sintonía y los logros)
 	sintonia.amanecer()
 	logros.amanecer()
 	consultas.amanecer()
@@ -221,4 +227,4 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana()  # §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana()  # medidor de la época; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

@@ -405,7 +405,8 @@ func _notification(what: int) -> void:
 func _al_cambiar_vista() -> void:
 	if _ver_todo == null:
 		_ver_todo = Tema.boton_secundario("Ver todo", Tema.CREMA, 44)
-		_ver_todo.custom_minimum_size = Vector2(96, 44)
+		_ver_todo.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(_ver_todo, 96.0)
 		_ver_todo.pressed.connect(func() -> void: _zoom.ir_a(1.0, size * 0.5, size, self, _al_cambiar_vista))
 		add_child(_ver_todo)
 	_ver_todo.position = Vector2(8.0, size.y - 52.0)

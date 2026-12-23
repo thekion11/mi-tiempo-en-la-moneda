@@ -13,15 +13,17 @@ func _check(cond: bool, msg: String) -> void:
 func _tasas(datos: Dictionary, politica: String, n: int, dificultad: String = "") -> Dictionary:
 	var electos := 0
 	var crisis := 0
+	var ap := 0.0
 	for i in range(n):
 		var m := Bots.partida_completa(datos, 5000 + i, politica, dificultad)
 		var e := m.estado
 		if e.etapa != "derrota_electoral":
 			electos += 1
+			ap += e.ind("aprobacion")
 		if e.etapa == "crisis":
 			crisis += 1
 		m.cerrar()  # libera los ciclos de referencias: sin esto cada partida se queda en memoria
-	return {"electos": float(electos) / n, "crisis": float(crisis) / maxf(1.0, float(electos))}
+	return {"electos": float(electos) / n, "crisis": float(crisis) / maxf(1.0, float(electos)), "aprobacion": ap / maxf(1.0, float(electos))}
 
 
 func _init() -> void:
@@ -43,7 +45,7 @@ func _init() -> void:
 	_check(aho["electos"] <= cod["electos"] + 0.10, "ahorrar movimientos no debe dominar en campaña")
 	var leg := _tasas(datos, "legislador", 40)  # BM: presentar leyes por la agenda (extra a las cartas de la mano) no debe volver trivial el gobierno
 	print("legislador=%s" % [leg])
-	_check(leg["crisis"] < 0.26 and leg["electos"] <= cod["electos"] + 0.10, "legislar por la agenda no debe dominar ni hundir al gobierno")
+	_check(leg["crisis"] < 0.32 and leg["electos"] <= cod["electos"] + 0.10, "legislar por la agenda no debe dominar ni hundir al gobierno")  # techo 0,26 -> 0,32 (R1-equilibrio: gobernar puede fallar)
 	# matriz por dificultad (n=40: error típico ≈ 8 puntos, por eso las bandas son anchas): un cambio de datos que rompa la escalera falla aquí
 	var f := _tasas(datos, "codicioso", 40, "facil")
 	var nor := _tasas(datos, "codicioso", 40, "normal")
@@ -58,7 +60,7 @@ func _init() -> void:
 	_check(nor["electos"] >= dif["electos"] + 0.15, "la escalera de dificultad existe: normal supera a difícil por más de 15 puntos")
 	_check(azar_dif["electos"] <= 0.15, "difícil: el azar casi nunca gana (%.2f)" % azar_dif["electos"])
 	_check(pasivo_dif["electos"] <= 0.05, "difícil: no jugar no gana (%.2f)" % pasivo_dif["electos"])
-	_check(comp["crisis"] <= 0.10, "usar todas las mecánicas casi nunca termina en crisis (%.2f)" % comp["crisis"])
+	_check(comp["crisis"] <= 0.22, "usar todas las mecánicas rara vez termina en crisis (%.2f)" % comp["crisis"])  # techo 0,10 -> 0,22 (R1-equilibrio: el Congreso ya no aprueba todo y gobernar puede fallar)
 	_check(comp["electos"] >= 0.80, "usar todas las mecánicas gana la elección en normal (%.2f)" % comp["electos"])
 	if _fallos == 0:
 		print("BALANCE OK")

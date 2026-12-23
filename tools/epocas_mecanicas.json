@@ -1,0 +1,1471 @@
+{
+ "nota": "Mecánicas propias de época (ronda 2, «una mecánica propia por época»): un medidor por gobierno (sim/escenario_medidor.gd) con sus tramos, las decisiones que lo mueven y, en 1988, la votación. Fechas reales en «desde_fecha», «hasta_fecha» y «votacion.fecha»: sim/epoca_mecanica.gd las pasa a semanas del mandato. «economia» ajusta los indicadores de la época (la inflación sin tope de 1972-1973). tools/importar_epocas.py los copia a indice.json › escenario.propias.mecanicas.",
+ "mecanicas": [
+  {
+   "gobiernos": [
+    "gob_allende_1970"
+   ],
+   "economia": {
+    "inflacion": {
+     "inicial": 33,
+     "media": 20,
+     "max": 100
+    }
+   },
+   "medidor": {
+    "id": "polarizacion",
+    "rotulo": "Polarización",
+    "descripcion": "La tensión entre el gobierno y la oposición. Sube sola cada semana y con las decisiones que no negocian; baja cuando negocias y cuando el gobierno está unido y tiene apoyo. Alta, trae paros, desabastecimiento e inflación sin techo.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973); Inflación en Chile (1878-2002)",
+    "inicial": 40,
+    "semanal": 0.6,
+    "sigue": [
+     {
+      "ind": "cohesion",
+      "peso": -0.15
+     },
+     {
+      "ind": "aprobacion",
+      "peso": -0.15
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1970_schneider",
+      "deltas": [
+       -4,
+       6
+      ]
+     },
+     {
+      "evento": "esc_ev_1970_ratificacion",
+      "deltas": [
+       -8,
+       8
+      ]
+     },
+     {
+      "evento": "esc_ev_1971_area_social",
+      "deltas": [
+       8,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_ev_1971_cobre",
+      "deltas": [
+       2,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_ev_1971_fidel",
+      "deltas": [
+       5,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_ev_1972_paro_octubre",
+      "deltas": [
+       -8,
+       10
+      ]
+     },
+     {
+      "evento": "esc_ev_1973_tanquetazo",
+      "deltas": [
+       -4,
+       10
+      ]
+     },
+     {
+      "evento": "esc_ev_1973_acuerdo_camara",
+      "deltas": [
+       -6,
+       10
+      ]
+     },
+     {
+      "evento": "esc_ev_1973_plebiscito",
+      "deltas": [
+       -10,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_g_up_jap",
+      "deltas": [
+       6,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_g_up_mercado_negro",
+      "deltas": [
+       4,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_g_up_cordones",
+      "deltas": [
+       10,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_g_up_dialogo_dc",
+      "deltas": [
+       -10,
+       8
+      ]
+     },
+     {
+      "evento": "esc_g_up_emision",
+      "deltas": [
+       3,
+       2
+      ]
+     },
+     {
+      "evento": "esc_g_up_tomas_fundos",
+      "deltas": [
+       8,
+       -4
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 35,
+      "texto": "Calma política",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ]
+     },
+     {
+      "desde": 55,
+      "hasta": 70,
+      "texto": "Paros y tomas",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.4
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.2
+       }
+      ],
+      "economia": {
+       "inflacion": 0.8
+      },
+      "aviso": {
+       "titulo": "Se multiplican los paros y las tomas",
+       "descripcion": "La polarización llega a $valor de 100. Gremios y sindicatos paran y ocupan; la producción se resiente y los precios suben más rápido."
+      }
+     },
+     {
+      "desde": 70,
+      "hasta": 85,
+      "texto": "Desabastecimiento",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.8
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.3
+       }
+      ],
+      "economia": {
+       "inflacion": 2.0
+      },
+      "aviso": {
+       "titulo": "Faltan productos en los almacenes",
+       "descripcion": "Con la polarización en $valor de 100, el comercio esconde mercadería y crece el mercado negro. Las colas son parte del día."
+      }
+     },
+     {
+      "desde": 85,
+      "hasta": 101,
+      "texto": "Se habla de ruptura",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1.2
+       },
+       {
+        "ind": "capital",
+        "delta": -0.6
+       },
+       {
+        "ind": "cohesion",
+        "delta": -0.3
+       }
+      ],
+      "economia": {
+       "inflacion": 3.0
+      },
+      "aviso": {
+       "titulo": "Se habla abiertamente de ruptura",
+       "descripcion": "La polarización llega a $valor de 100. La oposición y parte de las Fuerzas Armadas hablan de ruptura. Solo un acuerdo amplio puede bajar la tensión."
+      }
+     }
+    ],
+    "lectura": {
+     "cada": 13,
+     "titulo": "Cómo está la polarización",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "La tensión se mantiene contenida."
+    }
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_plebiscito_1988"
+   ],
+   "medidor": {
+    "id": "garantias",
+    "rotulo": "Garantías del proceso",
+    "descripcion": "Cuánta confianza hay en que el plebiscito será limpio: inscripción, franja de televisión, observadores y conteo. La noche de la votación decide cómo se recibe el resultado.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988; U. de Chile: el recuento paralelo del plebiscito",
+    "inicial": 30,
+    "semanal": -0.5,
+    "desde_fecha": "1988-08-30",
+    "hasta_fecha": "1988-11-08",
+    "decisiones": [
+     {
+      "evento": "esc_ev_1988_designacion",
+      "deltas": [
+       -4,
+       6
+      ]
+     },
+     {
+      "evento": "esc_ev_1988_inscripcion",
+      "deltas": [
+       12,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_ev_1988_franja",
+      "deltas": [
+       6,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_ev_1988_recuento_paralelo",
+      "deltas": [
+       14,
+       -8
+      ]
+     },
+     {
+      "evento": "esc_ev_1988_noche",
+      "deltas": [
+       15,
+       -20
+      ]
+     },
+     {
+      "evento": "esc_ev_1988_proclamacion",
+      "deltas": [
+       6,
+       -8
+      ]
+     },
+     {
+      "evento": "esc_g_pl_observadores",
+      "deltas": [
+       8,
+       -8
+      ]
+     },
+     {
+      "evento": "esc_g_pl_cierre_no",
+      "deltas": [
+       5,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_g_pl_encuestas",
+      "deltas": [
+       5,
+       -5
+      ]
+     },
+     {
+      "evento": "esc_g_pl_propaganda",
+      "deltas": [
+       6,
+       -8
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "texto": "Desconfianza en el proceso",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.3
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Confianza en el proceso",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Un proceso que se ve limpio",
+       "descripcion": "Las garantías llegan a $valor de 100. Los registros están abiertos, la franja sale al aire y los observadores recorren el país."
+      }
+     }
+    ],
+    "votacion": {
+     "fecha": "1988-10-05",
+     "umbral": 50,
+     "si": {
+      "titulo": "El conteo es transparente",
+      "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche. El No gana con el 56 % y el resultado se reconoce sin demora: empieza la transición pactada.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 4
+       },
+       {
+        "ind": "capital",
+        "delta": 2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -3
+       }
+      ]
+     },
+     "no": {
+      "titulo": "Una noche de incertidumbre",
+      "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El No gana igual con el 56 %, pero el gobierno queda bajo sospecha dentro y fuera del país.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -6
+       },
+       {
+        "ind": "capital",
+        "delta": -4
+       }
+      ]
+     }
+    },
+    "lectura": {
+     "cada": 3,
+     "titulo": "Cómo van las garantías",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El proceso avanza entre dudas."
+    }
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_jorge_montt_1891",
+    "gob_errazuriz_echaurren_1896",
+    "gob_riesco_1901",
+    "gob_pedro_montt_1906",
+    "gob_fernandez_albano_1910",
+    "gob_figueroa_larrain_1910",
+    "gob_barros_luco_1910",
+    "gob_sanfuentes_1915",
+    "gob_alessandri_1920"
+   ],
+   "medidor": {
+    "id": "rotativa",
+    "rotulo": "Hostilidad del Congreso",
+    "descripcion": "En la república parlamentaria la mayoría del Congreso hace y deshace gabinetes y el Presidente tiene poco poder. La hostilidad sube cada semana y con las decisiones que desafían a la mayoría; en el límite, la Cámara censura a un ministro.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La república parlamentaria (1891-1925); BCN, Historia Política: Periodo 1891-1925",
+    "inicial": 35,
+    "semanal": 1.6,
+    "sigue": [
+     {
+      "ind": "capital",
+      "peso": -0.6
+     },
+     {
+      "ind": "cohesion",
+      "peso": -0.4
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_g_par_interpelacion",
+      "deltas": [
+       -12,
+       10
+      ]
+     },
+     {
+      "evento": "esc_g_par_leyes_periodicas",
+      "deltas": [
+       -15,
+       8
+      ]
+     },
+     {
+      "evento": "esc_g_par_combinacion",
+      "deltas": [
+       -10,
+       8
+      ]
+     },
+     {
+      "evento": "esc_g_par_cohecho",
+      "deltas": [
+       6,
+       -4
+      ]
+     }
+    ],
+    "carteras": [
+     "min_interior",
+     "min_hacienda",
+     "min_exteriores",
+     "min_justicia",
+     "min_defensa",
+     "min_obras",
+     "min_educacion"
+    ],
+    "rebote": 35,
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "Gabinete con mayoría estable",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.3
+       }
+      ]
+     },
+     {
+      "desde": 55,
+      "hasta": 70,
+      "texto": "La mayoría amenaza con interpelar",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -0.3
+       }
+      ],
+      "aviso": {
+       "titulo": "La Cámara pide cuentas",
+       "descripcion": "La hostilidad del Congreso llega a $valor de 100. La mayoría anuncia interpelaciones y retiene las leyes periódicas."
+      }
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Gabinete censurado",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": -1
+       },
+       {
+        "ind": "cohesion",
+        "delta": -0.5
+       }
+      ],
+      "aviso": {
+       "titulo": "La Cámara censura a $ministro",
+       "descripcion": "La mayoría parlamentaria le negó la confianza al ministro $ministro y asume $nuevo. Es la rotativa ministerial: en esta época los gabinetes duraban pocos meses."
+      },
+      "censura": true
+     }
+    ],
+    "lectura": {
+     "cada": 13,
+     "titulo": "Cómo está el Congreso",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "La mayoría tolera al gabinete, por ahora."
+    }
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_pinto_1876"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente de guerra",
+    "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lo mueven tus decisiones militares, la caja para armar al ejército y la unidad del gobierno. Mientras dura la guerra, cuesta cada semana.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "inicial": 45,
+    "semanal": -0.3,
+    "desde_fecha": "1879-04-05",
+    "hasta_fecha": "1881-09-18",
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1879_declaracion_guerra",
+      "deltas": [
+       4,
+       -6
+      ]
+     },
+     {
+      "evento": "esc_ev_1879_iquique",
+      "deltas": [
+       8,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_ev_1880_arica",
+      "deltas": [
+       10,
+       4
+      ]
+     },
+     {
+      "evento": "esc_ev_1881_lima",
+      "deltas": [
+       12,
+       2
+      ]
+     },
+     {
+      "evento": "esc_g_gp_bloqueo",
+      "deltas": [
+       8,
+       -3
+      ]
+     },
+     {
+      "evento": "esc_g_gp_enrolamiento",
+      "deltas": [
+       8,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_g_gp_ocupacion_lima",
+      "deltas": [
+       2,
+       4
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: La alianza enemiga avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    }
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_santa_maria_1881"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente de guerra",
+    "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lima está ocupada, pero en la sierra siguen las montoneras. Mientras dura la guerra, cuesta cada semana.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
+    "inicial": 72,
+    "semanal": -0.3,
+    "hasta_fecha": "1883-10-20",
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1883_ancon",
+      "deltas": [
+       8,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_g_gp_ocupacion_lima",
+      "deltas": [
+       4,
+       2
+      ]
+     },
+     {
+      "evento": "esc_g_gp_salitreras",
+      "deltas": [
+       2,
+       0
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: La resistencia en la sierra avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    }
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_carrera_1811"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente patriota",
+    "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "semanal": -0.3,
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1813_pareja",
+      "deltas": [
+       6,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_abastecimiento",
+      "deltas": [
+       5,
+       6
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: El ejército realista avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército patriota gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    },
+    "inicial": 50,
+    "desde_fecha": "1813-03-26"
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_junta_1813"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente patriota",
+    "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "semanal": -0.3,
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1813_sitio_chillan",
+      "deltas": [
+       -6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_abastecimiento",
+      "deltas": [
+       5,
+       6
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: El ejército realista avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército patriota gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    },
+    "inicial": 45
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_lastra_1814"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente patriota",
+    "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "semanal": -0.3,
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1814_tratado_lircay",
+      "deltas": [
+       3,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_abastecimiento",
+      "deltas": [
+       5,
+       6
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: El ejército realista avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército patriota gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    },
+    "inicial": 40
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_carrera_1814"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente patriota",
+    "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "semanal": -0.3,
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1814_desembarco_osorio",
+      "deltas": [
+       -6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_ev_1814_rancagua",
+      "deltas": [
+       6,
+       -8
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_abastecimiento",
+      "deltas": [
+       5,
+       6
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: El ejército realista avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército patriota gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    },
+    "inicial": 35
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_ohiggins_1817"
+   ],
+   "medidor": {
+    "id": "frente",
+    "rotulo": "Frente patriota",
+    "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
+    "semanal": -0.3,
+    "sigue": [
+     {
+      "ind": "fiscal",
+      "peso": 0.3
+     },
+     {
+      "ind": "cohesion",
+      "peso": 0.2
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1818_cancha_rayada",
+      "deltas": [
+       10,
+       -10
+      ]
+     },
+     {
+      "evento": "esc_ev_1820_valdivia",
+      "deltas": [
+       10,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_ev_1820_expedicion_peru",
+      "deltas": [
+       6,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       6,
+       4
+      ]
+     },
+     {
+      "evento": "esc_g_gue_abastecimiento",
+      "deltas": [
+       5,
+       6
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 25,
+      "texto": "El frente retrocede",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.6
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "Malas noticias del frente",
+       "descripcion": "El frente de guerra cae a $valor de 100: El ejército realista avanza. Hace falta dinero, soldados y unidad para recuperarse."
+      }
+     },
+     {
+      "desde": 25,
+      "hasta": 45,
+      "texto": "Reveses en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.2
+       }
+      ]
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "Victorias en la campaña",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.3
+       },
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ],
+      "aviso": {
+       "titulo": "Se celebran las victorias",
+       "descripcion": "El frente de guerra llega a $valor de 100. El ejército patriota gana terreno y la capital lo celebra."
+      }
+     },
+     {
+      "desde": 0,
+      "hasta": 101,
+      "texto": "La guerra cuesta",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": -0.15
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Parte de guerra",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
+    },
+    "inicial": 60,
+    "hasta_fecha": "1820-08-20"
+   }
+  },
+  {
+   "gobiernos": [
+    "gob_osorio_1814",
+    "gob_marco_del_pont_1815"
+   ],
+   "medidor": {
+    "id": "control",
+    "rotulo": "Control del reino",
+    "descripcion": "Cuánto controla el gobierno realista el territorio. Baja cada semana con las montoneras y el ejército que se arma en Cuyo; la represión lo sostiene poco y cuesta apoyo.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)",
+    "inicial": 70,
+    "semanal": -0.4,
+    "sigue": [
+     {
+      "ind": "cohesion",
+      "peso": 0.3
+     },
+     {
+      "ind": "aprobacion",
+      "peso": 0.3
+     }
+    ],
+    "decisiones": [
+     {
+      "evento": "esc_ev_1816_guerrillas",
+      "deltas": [
+       4,
+       -4
+      ]
+     },
+     {
+      "evento": "esc_ev_1816_represion",
+      "deltas": [
+       2,
+       -2
+      ]
+     },
+     {
+      "evento": "esc_ev_1815_contribuciones",
+      "deltas": [
+       -3,
+       2
+      ]
+     },
+     {
+      "evento": "esc_ev_1817_chacabuco",
+      "deltas": [
+       6,
+       -10
+      ]
+     },
+     {
+      "evento": "esc_ev_1814_toque_queda",
+      "deltas": [
+       2,
+       -1
+      ]
+     },
+     {
+      "evento": "esc_g_gue_reclutamiento",
+      "deltas": [
+       3,
+       2
+      ]
+     }
+    ],
+    "tramos": [
+     {
+      "desde": 0,
+      "hasta": 30,
+      "texto": "Se pierde el control del reino",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -0.5
+       },
+       {
+        "ind": "capital",
+        "delta": -0.4
+       }
+      ],
+      "aviso": {
+       "titulo": "El reino se escapa de las manos",
+       "descripcion": "El control del reino cae a $valor de 100. Las montoneras asaltan pueblos y llegan noticias de un ejército que cruza la cordillera."
+      }
+     },
+     {
+      "desde": 70,
+      "hasta": 101,
+      "texto": "El reino bajo control",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.2
+       }
+      ]
+     }
+    ],
+    "lectura": {
+     "cada": 8,
+     "titulo": "Cómo está el reino",
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El reino vive una calma tensa."
+    }
+   }
+  }
+ ]
+}

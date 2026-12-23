@@ -2146,10 +2146,14 @@
     {
      "titulo": "Tramitación Senado, boletín 18237-33",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18237-33"
+    },
+    {
+     "titulo": "Tramitación Senado, boletín 18157-33",
+     "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18157-33"
     }
    ],
    "categoria": "legislativo",
-   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas (boletín 18237-33).",
+   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas; además, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento",
    "cifras_ilustrativas": true
   },
   "opciones": [
@@ -2189,77 +2193,6 @@
      {
       "ind": "cohesion",
       "delta": -1
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "evt_real_20261009_088",
-  "tipo": "programado",
-  "dia_objetivo": 213,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 1.0,
-  "titulo": "Ley 21.841: el registro de aguas",
-  "descripcion": "Con la prórroga de la Ley N° 21.841, las solicitudes para inscribir derechos de aprovechamiento de aguas seguirán llegando hasta 2030. El gobierno decide cómo preparar a la Dirección General de Aguas.",
-  "votacion": null,
-  "efectos_base": [
-   {
-    "ind": "capital",
-    "delta": 1
-   }
-  ],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#senado_tramitacion",
-  "meta": {
-   "fecha_real": "2026-10-09",
-   "fuentes": [
-    {
-     "titulo": "Tramitación Senado, boletín 18157-33",
-     "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18157-33"
-    }
-   ],
-   "categoria": "legislativo",
-   "texto_completo": "Se publica la Ley N° 21.841: Prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas hasta el año 2030 (boletín 18157-33).",
-   "cifras_ilustrativas": true
-  },
-  "opciones": [
-   {
-    "texto": "Reforzar la DGA con oficinas en regiones",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     },
-     {
-      "ind": "capital",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Digitalizar el trámite completo",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 2
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Priorizar las cuencas con escasez hídrica",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
      }
     ]
    }

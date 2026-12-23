@@ -48,7 +48,7 @@ func construir() -> void:
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
-	var migas := Migas.crear([["gestion", tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gabinete")]])  # #17: el mismo nombre que su botón de la barra
+	var migas := Migas.crear([["gestion", tr("Coalición") if motor.estado.etapa == "oposicion" else tr("Gestión")]])  # #17: el mismo nombre que su botón de la barra
 	for t in tabs:
 		if t[0] == pestana:
 			migas.despues_de("gestion", [[t[0], t[1]]])

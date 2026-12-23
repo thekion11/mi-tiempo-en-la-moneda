@@ -129,7 +129,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	linea.add_theme_constant_override("separation", 6)
 	linea.add_child(refs["fecha"])
 	linea.add_child(luna)
-	linea.add_child(refs["ev_cab"])
+	linea.add_child(Marquesina.envolver(refs["ev_cab"]))  # R2-interfaz: el titular que no cabe se desplaza en vez de cortarse
 	col.add_child(linea)
 	fila.add_child(col)
 	fila.add_child(CabeceraGobierno.boton_baul(refs))  # baúl de balas de plata (solo en gobierno; la pantalla del día lo muestra)
@@ -249,7 +249,7 @@ static func boton_jugar() -> Button:
 	return b
 
 
-static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = Idioma.t("Gabinete"), activo: String = "mapa") -> Control:
+static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "", al_avanzar: Callable = Callable(), etq_gestion: String = Idioma.t("Gestión"), activo: String = "mapa") -> Control:
 	## Barra inferior. En "Nación" la maqueta usa Cartas / Comité / [Día N] / Congreso / Gabinete.
 	## La pestaña abierta va en oro con un filo arriba (dirección visual v4).
 	var fila := HBoxContainer.new()
@@ -257,7 +257,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 	fila.add_theme_constant_override("separation", 8)  # «separa un poco los botones» (dueño, dic-2026): antes 4 (tema)
 	var items: Array = [[Idioma.t("Mapa"), "mapa", "map"], [Idioma.t("Comité"), "comite", "bars"], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	if nacion:
-		items = [[Idioma.t("Cartas"), "mapa", "card"], [Idioma.t("Comité"), "comite", "bars"], ["", "", ""], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]
+		items = [[Idioma.t("Mapa"), "mapa", "map"], [Idioma.t("Comité"), "comite", "bars"], ["", "", ""], [Idioma.t("Congreso"), "congreso", "building"], [etq_gestion, "gabinete", "people"]]  # R2: siempre «Mapa», mismo orden
 	for par in items:
 		if par[1] == "":
 			fila.add_child(TextoAvance.boton(texto_dia, al_avanzar))
@@ -342,8 +342,8 @@ static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:
 	var partes: Array[String] = []
 	for par in [["aprobacion", Idioma.t("Aprob.")], ["capital", Idioma.t("Capital")], ["cohesion", Idioma.t("Cohes.")], ["fiscal", Idioma.t("Fiscal")], ["rival", Idioma.t("Rival")]]:
 		var d := float(despues.get(par[0], 0.0)) - float(antes.get(par[0], 0.0))
-		if absf(d) >= 0.5:
-			partes.append("%s %s" % [par[1], Tema.signo(d)])
+		if absf(d) >= BarrasConsecuencia.MINIMO:
+			partes.append("%s %s" % [par[1], Tema.dec_signo(d)])  # R2-interfaz: la misma cifra (con un decimal) en el aviso, el número flotante y las barras
 	return " · ".join(partes)
 
 
@@ -377,7 +377,7 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 	for ef in ev["efectos"]:
 		d[String(ef["ind"])] = float(ef["delta"])
 	var c := resumen_cambios({}, d)
-	var cabeza := Idioma.t("Consecuencia: %s") % String(ev["descripcion"]) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [String(ev["titulo"]), String(ev["descripcion"])]
+	var cabeza := Idioma.t("Consecuencia: %s") % Idioma.t(String(ev["descripcion"])) if String(ev["id"]).begins_with("dif_") else "%s: %s" % [Idioma.t(String(ev["titulo"])), Idioma.t(String(ev["descripcion"]))]
 	return cabeza + ((" " + c + ".") if c != "" else "")
 
 
@@ -400,10 +400,11 @@ static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
 
 static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0, umbral_eleccion: float = 0.0) -> void:
 	## Indicadores de la cabecera. En oposición el chip de Fiscal pasa a mostrar la aprobación del gobierno rival.
+	RotuloIndicador.fijar(est.partido.get("escenario"))  # «Legitimidad» en los escenarios que la traen (R1-dictadura)
 	for k in refs["chips"].keys():
 		var oposicion: bool = est.etapa == "oposicion" and k == "fiscal"
 		var ind: String = "rival" if oposicion else String(k)
-		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": Idioma.t("Aprob."), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
+		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": RotuloIndicador.corto(), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
 		var l: Label = refs["chips"][k]
 		var nuevo := float(roundi(est.ind(ind)))
 		var previo := float(l.get_meta("valor", nuevo)) if l.get_meta("ind", ind) == ind else nuevo

@@ -918,7 +918,7 @@
   },
   "cur_economia_mesa_salario": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 del ingreso mínimo (2024)."
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026)."
   },
   "cur_economia_capital_semilla": {
    "desde": 2000,
@@ -1174,7 +1174,7 @@
   },
   "cur_social_ingreso_minimo": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 del ingreso mínimo (2024)."
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026)."
   },
   "cur_social_abandono_mayores": {
    "desde": 1990,
@@ -10802,7 +10802,7 @@
   },
   "cur_economia_mesa_salario": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 del ingreso mínimo (2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "metodo": "manual"
   },
   "cur_economia_capital_semilla": {
@@ -11122,7 +11122,7 @@
   },
   "cur_social_ingreso_minimo": {
    "desde": 2024,
-   "razon": "Cita la Ley 21.578 del ingreso mínimo (2024).",
+   "razon": "Cita leyes del ingreso mínimo (21.578 de 2024 y 21.830 de 2026).",
    "metodo": "manual"
   },
   "cur_social_abandono_mayores": {

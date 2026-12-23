@@ -3,7 +3,9 @@ extends SceneTree
 ## «última configuración» y sin tutorial visto, recorre menú → afiliación → test → fundación → gabinete → día con
 ## tutorial → primera carta jugada pulsando los botones reales. Cuenta toques, estima segundos (lectura a 4 palabras/s
 ## más 1 s por toque), avisa de pantallas sin un botón claro y guarda una captura por paso.
-## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/primera_ejecucion.gd -- docs/comparacion
+## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/primera_ejecucion.gd -- docs/comparacion [es|en]
+## R1-pantallas (22-dic-2026): busca los botones también por su texto traducido (inglés) y avisa si la bienvenida tapa el menú.
+## Integración R1/R2 con main: recorrido genérico de §R9 y salida con 1 en modo estricto (test_primera_partida y test_primera_ejecucion).
 
 const PALABRAS_POR_S := 4.0
 const AVANZAR: Array[String] = ["Iniciar Campaña", "Comenzar campaña", "Ir a la etapa previa", "Continuar", "Siguiente", "Listo", "Empezar"]
@@ -14,6 +16,7 @@ var _main: Node
 var _filas: Array = []  # [paso, toques, palabras, segundos, nota]
 var _n := 0
 var _avisos: Array[String] = []
+var _idioma := "es"
 var estricto := false  # §R9: tests/test_primera_partida.gd lo pone en true: en el CI, cualquier aviso es un fallo
 
 
@@ -21,6 +24,8 @@ func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.size() > 0:
 		_dir = a[0]
+	if a.size() > 1:
+		_idioma = a[1]
 	_correr.call_deferred()
 
 
@@ -55,9 +60,10 @@ func _captura(nombre: String) -> void:
 
 
 func _pulsar(prefijo: String) -> bool:
+	var traducido := tr(prefijo)
 	for b in _botones():
 		var t := String(b.get("text"))
-		if t.begins_with(prefijo):
+		if t.begins_with(prefijo) or t.begins_with(traducido) or b.atr(t).begins_with(traducido):
 			(b as BaseButton).pressed.emit()
 			return true
 	_avisos.append("no se encontró «%s» entre: %s" % [prefijo, ", ".join(_botones().map(func(b: BaseButton) -> String: return "«%s»" % String(b.get("text")).replace("\n", " / ").left(40)))])
@@ -85,14 +91,21 @@ func _correr() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	_main = load("res://game/main.tscn").instantiate()
 	root.add_child(_main)
+	Ajustes.idioma = _idioma
+	Idioma.aplicar(_idioma)
 	await _cuadros(2)
 	var menu: Control = _main._pantalla
 	var extra := _botones().filter(func(b: BaseButton) -> bool: return String(b.get("text")).begins_with("Continuar") or String(b.get("text")).contains("última"))
 	await _paso("menu", 0, "instalación limpia: %s" % ("sin «Continuar» ni «como la última vez»" if extra.is_empty() else "aparece un botón de partida previa"))
+	if _main.find_children("*", "DialogoPersonaje", true, false).any(func(n: Node) -> bool: return _en_vista(n)):
+		_avisos.append("la bienvenida de la asistente tapa los botones del menú")
 	_pulsar("Nueva partida")
 	await _cuadros(2)
+	for d in _main.find_children("*", "DialogoPersonaje", true, false):  # la bienvenida de la asistente sale al empezar (R1)
+		d.queue_free()
+	await _cuadros(2)
 	await _paso("afiliacion", 1)
-	_pulsar("Fundar")  # primera tarjeta: partido propio
+	_pulsar(String(_main.datos["leyes"]["afiliacion"]["opciones"]["propio"]["nombre"]))  # primera tarjeta: partido propio
 	await _cuadros(2)
 	# §R9: el flujo cambió (personaje, test de 6 preguntas, fundación, «Arma tu partido», gabinete): se recorre de forma genérica.
 	# En cada pantalla se pulsa el botón de avanzar si está activo; si no, la primera opción grande sin elegir. Así la prueba no
@@ -168,6 +181,7 @@ func _correr() -> void:
 	print("| **Total** | **%d** | | **%.0f s (≈ %.1f min)** | |" % [total_t, total_s, total_s / 60.0])
 	for a in _avisos:
 		print("AVISO: ", a)
+	print("PRIMERA EJECUCION OK" if _avisos.is_empty() else "PRIMERA EJECUCION CON AVISOS")
 	if estricto:
 		print("test_primera_partida: ", "OK" if _avisos.is_empty() else "FALLO (%d avisos)" % _avisos.size())
 	for r in [Tutorial.ruta, "user://guardado.json", "user://guardado.bak", "user://guardado.cache", "user://ultima_config.json"]:

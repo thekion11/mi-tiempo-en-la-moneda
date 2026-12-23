@@ -155,7 +155,7 @@
     "efecto_positivo": {
       "tipo": "indicador",
       "ind": "aprobacion",
-      "delta": 0.3
+      "delta": 0.15
     },
     "efecto_negativo": {
       "tipo": "indicador",
