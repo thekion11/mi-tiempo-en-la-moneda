@@ -37,11 +37,11 @@
       "fichas_piso": -2.0,
       "prob_semana": 0.8,
       "cuotas": {
-        "agenda": 0.38,
+        "agenda": 0.4,
         "voz": 0.2,
-        "azar": 0.1,
+        "azar": 0.09,
         "estado": 0.08,
-        "exterior": 0.09,
+        "exterior": 0.08,
         "conflicto": 0.15
       },
       "orden": [
