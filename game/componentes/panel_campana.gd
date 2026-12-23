@@ -143,6 +143,8 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		var hu := Tema.etiqueta(texto_huella(motor), 12, Tema.TEXTO)
 		hu.name = "HuellaCampana"
 		col.add_child(hu)
+	if not AmbicionPromesas.cfg(motor).is_empty():  # §R13: ambición de las promesas, con su premio y su costo a la vista
+		col.add_child(seccion_promesas(motor, rearmar))
 	# --- Spot de la franja ---
 	col.add_child(FilasUI.titulo("Spot para la franja de TV"))
 	var puede_spot := int(v["spots_restantes"]) > 0 and not bool(v["spot_esta_semana"])
@@ -238,3 +240,42 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 			b.pressed.connect(func() -> void: Feedback.sonar("multitud"); avisar.call(motor.mod.campana.terreno(String(a["id"]), String(sel["region"]))))  # ítem 69: multitud lejana en la gira
 			col.add_child(b)
 	col.add_child(FilasUI.nota("Presupuesto y efectos ilustrativos: no son el gasto electoral real."))
+
+
+static func texto_promesas(motor: MotorTurno) -> String:
+	## Cuántas promesas llevas y cuánto te costarían si no cumples ninguna (con la ambición de cada una y los topes del legado).
+	var lg: Dictionary = motor.catalogo_leyes["legado"]
+	var gr: Dictionary = lg.get("gradual", {})
+	var n := motor.estado.promesas_campana.size()
+	var peso := AmbicionPromesas.peso_pendientes(motor)
+	var cap := minf(float(lg["penal_capital"]) * peso, float(gr.get("tope_capital", INF)))
+	var apr := minf(float(lg["penal_aprobacion"]) * peso, float(gr.get("tope_aprobacion", INF)))
+	if n == 0:
+		return Idioma.t("Aún no prometes nada: cada carta que juegas en la campaña es una promesa.")
+	return Idioma.t("Llevas %s. Si no cumples ninguna, en cada evaluación del legado te costarían %s de capital y %s de aprobación.") % [
+		Tema.cuantos(n, "promesa", "promesas"), Tema.num(cap), Tema.num(apr)]
+
+
+static func seccion_promesas(motor: MotorTurno, rearmar: Callable) -> Control:
+	var c := AmbicionPromesas.cfg(motor)
+	var cuerpo := FilasUI.col(6)
+	cuerpo.name = "AmbicionPromesas"
+	cuerpo.add_child(Tema.etiqueta_corta(Idioma.t("Tus promesas"), 12, Tema.TEXTO, false, 600))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	var actual := AmbicionPromesas.nivel(motor)
+	for k in c["niveles"]:
+		var nv: Dictionary = c["niveles"][k]
+		var elegido := String(k) == actual
+		var b := Tema.boton("%s\n%s" % [Idioma.t(String(nv["nombre"])), Idioma.t("votos ×%s · costo ×%s") % [Tema.dec(float(nv["aprobacion"])), Tema.dec(float(nv["costo"]))]],
+				Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 11, 52)
+		b.name = "Ambicion_%s" % k
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			motor.mod.campana_dec.ambicion(String(k))
+			rearmar.call())
+		fila.add_child(b)
+	cuerpo.add_child(fila)
+	cuerpo.add_child(Tema.etiqueta(Idioma.t(String(c["niveles"].get(actual, {}).get("descripcion", ""))), 12, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(texto_promesas(motor), 12, Tema.TEXTO))
+	return FilasUI.tarjeta(cuerpo)

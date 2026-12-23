@@ -13448,3 +13448,22 @@ msgstr "change from below"
 
 msgid "el orden y la gradualidad"
 msgstr "order and gradual change"
+
+msgid "Tus promesas"
+msgstr "Your promises"
+
+msgid "votos ×%s · costo ×%s"
+msgstr "votes ×%s · cost ×%s"
+
+msgid "Aún no prometes nada: cada carta que juegas en la campaña es una promesa."
+msgstr "You haven't promised anything yet: every card you play in the campaign is a promise."
+
+msgid "Llevas %s. Si no cumples ninguna, en cada evaluación del legado te costarían %s de capital y %s de aprobación."
+msgstr "You have %s. If you keep none of them, each legacy review would cost you %s capital and %s approval."
+
+msgid "promesa"
+msgstr "promise"
+
+msgid "promesas"
+msgstr "promises"
+

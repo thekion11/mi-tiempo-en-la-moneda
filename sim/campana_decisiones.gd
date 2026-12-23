@@ -375,8 +375,19 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 	return {"ok": true, "huella": h}
 
 
-## Rehace una decisión de campaña al cargar el historial.
+func ambicion(nivel: String) -> Dictionary:
+	## §R13: ambición de las promesas que vienen (AmbicionPromesas). Entrada «ext» del módulo «cmpd».
+	var r := AmbicionPromesas.fijar(_ref.get_ref() as MotorTurno, nivel)
+	if bool(r["ok"]):
+		(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "ambicion", "a": nivel, "b": ""})
+	return r
+
+
+## Rehace una decisión de campaña (o la ambición de las promesas) al cargar el historial.
 func reproducir(ent: Dictionary) -> void:
+	if String(ent["accion"]) == "ambicion":
+		AmbicionPromesas.fijar(_ref.get_ref() as MotorTurno, String(ent["a"]))
+		return
 	var p := pendiente()
 	if String(ent["accion"]) == "decidir" and not p.is_empty() and String(p["id"]) == String(ent["a"]):
 		var ops := _opciones(p)

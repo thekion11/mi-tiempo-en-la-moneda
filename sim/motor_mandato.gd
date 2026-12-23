@@ -25,9 +25,10 @@ func evaluar_legado() -> void:
 		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
 			continue
 		var pend := _m.estado.promesas_pendientes().size()
+		var peso := AmbicionPromesas.peso_pendientes(_m)  # §R13: cada pendiente cuesta según su ambición (mediana = 1)
 		if pend > 0:
-			var cap := minf(float(lg["penal_capital"]) * pend, float(gr.get("tope_capital", INF))) / cuotas
-			var apr := minf(float(lg["penal_aprobacion"]) * pend, float(gr.get("tope_aprobacion", INF))) / cuotas
+			var cap := minf(float(lg["penal_capital"]) * peso, float(gr.get("tope_capital", INF))) / cuotas
+			var apr := minf(float(lg["penal_aprobacion"]) * peso, float(gr.get("tope_aprobacion", INF))) / cuotas
 			_m.fx.sumar_ind("capital", -cap, "metas de legado sin cumplir")
 			_m.fx.delta_aprobacion(-apr, "")
 			_m.fx.anotar("aprobacion", "metas de legado sin cumplir", -apr)

@@ -1266,6 +1266,12 @@
   "afiliacion.opciones.independiente.contras.0": "Smaller campaign budget and no caucus of your own",
   "afiliacion.opciones.existente.pros.0": "You inherit its caucus and its campaign machine",
   "afiliacion.opciones.existente.pros.1": "You only confirm 3 positions",
-  "afiliacion.opciones.existente.contras.0": "The party will ask for its share during the campaign"
+  "afiliacion.opciones.existente.contras.0": "The party will ask for its share during the campaign",
+  "promesas_ambicion.niveles.pequena.nombre": "Small",
+  "promesas_ambicion.niveles.pequena.descripcion": "They win fewer votes in the campaign and, if you break them, cost half as much.",
+  "promesas_ambicion.niveles.media.nombre": "Medium",
+  "promesas_ambicion.niveles.media.descripcion": "The usual: normal gain and normal cost.",
+  "promesas_ambicion.niveles.grande.nombre": "Big",
+  "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much."
  }
 }
