@@ -200,8 +200,9 @@ func _aviso_legado(_m: MotorTurno, turno: int) -> void:
 		var cuotas := int(lg["cuotas"]) if int(t) < _m.mandato.turnos_mandato() else 1
 		if turno == int(t) - cuotas - int(lg["aviso_semanas"]) + 1:
 			_m.estado.registrar_accion("legado_aviso", {"turno": int(t), "pendientes": _m.estado.promesas_pendientes().size()}, true)
+			# aviso breve (recordatorio sin decisión): con las rondas 7 a 11 juntas las pantallas superaban un evento por semana (test_ritmo)
 			_avisos.append({"id": "exig_legado_%d" % _m.eventos.semana_abs(), "titulo": String(lg["titulo_aviso"]), "descripcion": String(lg["texto_aviso"]),
-					"hora": "10:00", "votacion": null, "efectos": [], "menor": false})
+					"hora": "10:00", "votacion": null, "efectos": [], "menor": true})
 
 
 func premiar_agenda(finales: Array[Dictionary]) -> Array[Dictionary]:

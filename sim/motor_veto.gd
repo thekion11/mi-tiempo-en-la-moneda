@@ -183,7 +183,9 @@ func _promulgar(mo: Dictionary, version: String) -> void:
 			_m.economia.ajustar(mo["economia"])
 		if mo.has("diferido"):
 			var d: Dictionary = mo["diferido"]
-			_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(mo["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", ""))})
+			# «carta»: la consecuencia de una moción que tú promulgaste llega como aviso breve, igual que la de una carta (integración R7-R11:
+			# con todas las rondas juntas las pantallas superaban un evento por semana, tests/test_ritmo.gd).
+			_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(mo["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
 	else:
 		_efectos(mo[version]["efectos"])
 

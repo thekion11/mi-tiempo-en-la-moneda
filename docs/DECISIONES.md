@@ -1793,3 +1793,12 @@ Lectura: usar los sistemas ahora rinde (sistemas +3,3 de aprobación media y +4,
 - **Oros:** cambia la simulación porque los bots responden las entrevistas: `ORO` de `test_prueba_oro_completa`, `tests/oro/huellas.json` (`test_determinismo -- --regenerar`) y partida de muestra regenerados (la muestra otra vez tras el cambio de «Tu partido pide su parte»). 4 semanas y 30 días no cambian.
 - **Pendiente para el dueño:** la ficha usa los nombres del catálogo de la partida; si «nombres reales de partidos» debe valer también para los partidos de hoy (no solo las épocas), hay que decidir cambiar las réplicas ficticias de `data/coalicion.json`, lo que choca con CLAUDE.md §2.
 
+
+## §R7-R11 Integración de las rondas 7 a 11 (prueba conjunta, 23-dic-2026)
+
+**Origen:** el dueño pidió «usa el espacio sobrante para completar todo lo encontrado y llegar a subir esos ocho puntos además de buscar que en todo las partes superemos el ochenta de 100»; esta rama junta las rondas 7, 8, 9, 10 y 11 para comprobar que funcionan juntas antes de unirlas a main. No se une.
+
+- **Ritmo (`tests/test_ritmo.gd`):** cada ronda por separado queda entre 0,98 y 0,99 pantallas por semana; juntas suben a 1,02 (exigencia de §R7, consecuencias de mociones de §R8, decisiones de implementación de §R10, intermedias de §R9/§R11). La consecuencia diferida de una moción promulgada (§R8, `sim/motor_veto.gd`) llega como aviso breve, igual que la de una carta, y el aviso previo del legado (§R7, `sim/exigencia_gobierno.gd`) también: son recordatorios sin decisión. Queda en 1,00 (justo bajo el tope).
+- **Razón `sin_crisis` (§R7, `game/componentes/razones.gd`):** la sala de crisis devuelve `sin_crisis` cuando el cierre de un periodo la vacía; no tenía texto propio (`test_razones` fallaba ya en la rama de la ronda 7 sola).
+- **Pruebas que suponían un gobierno pasivo o un azar fijo:** `test_cadena_debates` juega las semanas de espera (con la exigencia de §R7 un gobierno que no hace nada cae en crisis antes de que termine la espera); `test_crisis_gabinete` juega partidas de reserva si las tres primeras no tuvieron crisis (con todo junto hay crisis en 8 de 12 partidas de bots, igual que antes, pero no en esas tres semillas).
+- Oros (`ORO` de las tres pruebas de oro, `tests/oro/huellas.json`) y partida de muestra regenerados con las cinco rondas juntas.
