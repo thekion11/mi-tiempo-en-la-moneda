@@ -1735,3 +1735,15 @@ Pedido del dueño (16-dic-2026): «revisa a fondo tu mismo el juego y dime que p
 - **Finales evitables** con umbrales ilustrativos medidos con bots: 1891, 1924 (dos gobiernos), 1931, 1973 (aprobación 50 o cohesión 40) y el plebiscito de 1988 (legitimidad 70 para que gane el Sí). Textos sobrios con fuente (Memoria Chilena, BCN, Tricel); en 1973 el final nombra las violaciones a los derechos humanos documentadas por Rettig y Valech, sin cifras ni puntos.
 - **Congreso de 1823-1831 y de la república liberal** con cifras con fuente (1823-1831 con diputados aproximados, marcado en el archivo curado).
 - Archivos compartidos tocados con cambios pequeños: `sim/motor_mandato.gd` (`turnos_mandato` con mínimo de la partida corta y una llamada a `EscenarioFinales.evaluar`), `sim/epoca_propias.gd` (en un gobierno de pocas semanas, a lo más un evento genérico por semana libre).
+
+## R2-epocas_contenido (23-dic-2026)
+
+**Origen:** evaluación de escenarios y épocas (56/100; épocas de 35 a 60). Encargo: E5 (mazos y eventos propios desde 1973), E3 (una mecánica propia por época), protestas y huelgas como decisiones más profundas y piso del mazo con cartas propias. Detalle en `docs/EPOCAS.md` › «Mecánicas y ramas de época».
+
+- **Campo `medidor` en vez de un módulo por época**: una sola pieza con datos distintos da la polarización de la Unidad Popular, la rotativa parlamentaria, los frentes de guerra, el control del reino y las garantías de 1988. Autocontenida (viaja en el guardado), validada en GDScript y Python, sin literales en `sim/`; se ve por avisos (tramos, censuras, votación y una lectura periódica) y por el texto de las opciones, sin pantalla nueva para no chocar con las áreas de interfaz.
+- **Ramas en cadena**: las huelgas reprimidas y las protestas siguen siendo decisiones (dueño) con tres caminos y consecuencias que llegan semanas después; ninguna matanza es decisión ni puntos (los avisos de memoria no reciben ramas). Los mensajes de error nuevos van en `sim/escenario_ramas.gd` y `sim/escenario_medidor.gd`, fuera de las plantillas traducidas de `ErroresEscenario`; los mensajes ya traducidos de `escenario_eventos.gd` y `escenario_economia.gd` no cambian.
+- **Piso del mazo con las cartas propias**: la Colonia ya no recibe cartas de 1818-1833; las pruebas del piso cuentan los pozos de las propias.
+- **Inflación de la Unidad Popular con techo propio** (`economia.indicadores.inflacion.max`, hasta el techo de seguridad 103): la serie real de 1972-1973 no cabía en el 15 % del juego.
+- **Sin cambios en la huella ni en `data/leyes.json`**: el contenido está en `tools/epocas_*.json` y se copia a `data/epocas/indice.json › escenario.propias` (ramas y mecánicas incluidas).
+- **Medición** (bot experto, 208 semanas): Unidad Popular 79,1 → 68,1 (al azar 59,4 → 22,4); Prieto 1831 81,7 → 72,5; cartas distintas en Valdivia 1541 20 → 28; eventos propios desde 1973 de 0 a 7-17 por gobierno.
+

@@ -85,7 +85,7 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 			_check(cp == "" or lista.size() <= mini(q.size(), (datos["cartas"] as Array).size() - q.size()), "%s: escribe la lista más corta (%s, %d)" % [g["id"], cp, lista.size()])
 			tamanos.append(JSON.stringify(esc).length())
 			_check(JSON.stringify(esc).length() <= maximo, "%s: cabe en %d bytes" % [g["id"], maximo])
-			_check(EscenarioCartas.faltan(datos, q).is_empty(), "%s: el mazo queda sobre el piso" % g["id"])
+			_check(EscenarioCartas.faltan(datos, q, EscenarioCartasPropias.pozos(esc, datos["leyes"])).is_empty(), "%s: el mazo queda sobre el piso (contando las cartas propias, ronda 2)" % g["id"])
 			var quitados_ev := {}
 			for x in esc.get("quitar_eventos", []):
 				quitados_ev[String(x)] = true
@@ -112,8 +112,8 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 	_check(not EscenarioCartas.faltan(datos, sin_piso).is_empty(), "sin el piso, la Colonia se quedaría sin mano: el piso hace falta")
 	var q_1541 := EscenarioCartas.quitadas(datos, esc_1541)
 	var vuelven: Array = sin_piso.filter(func(id: String) -> bool: return not q_1541.has(id))
-	_check(vuelven.size() == 2 * int(datos["leyes"]["mano"]["tamano"]) and vuelven.all(func(id: String) -> bool: return EscenarioCartas.libre(por_id[id]) and not EscenarioCartas._gasto(por_id[id], datos["leyes"])),
-			"en la Colonia vuelven solo las cartas de uso libre del piso, ninguna de gasto: %s" % str(vuelven))
+	_check(vuelven.size() < 2 * int(datos["leyes"]["mano"]["tamano"]) and vuelven.all(func(id: String) -> bool: return EscenarioCartas.libre(por_id[id]) and not EscenarioCartas._gasto(por_id[id], datos["leyes"])),
+			"en la Colonia las cartas propias llenan casi todo el piso (ronda 2): vuelven pocas cartas del juego, de uso libre y ninguna de gasto: %s" % str(vuelven))
 	_check(esc_1541.has(EscenarioCartas.CONSERVAR) and not esc_1541.has(EscenarioCartas.CAMPO), "la Colonia usa la lista blanca (%d cartas)" % (esc_1541.get(EscenarioCartas.CONSERVAR, []) as Array).size())
 	_check(Epoca.a_escenario(datos, Epoca.epoca_de("gob_valdivia_1541"), "gob_valdivia_1541") == esc_1541, "el escenario es determinista")
 	var cfg: Dictionary = Epoca.indice()["escenario"]

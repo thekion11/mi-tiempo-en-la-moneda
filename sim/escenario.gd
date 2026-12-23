@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales"]  # cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"]  # medidor: EscenarioMedidor; cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
 const NO_ESCENARIOS := ["reglas.json", "logros.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato y logros de escenario)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -113,7 +113,7 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
 			or not EscenarioCartas.forma_valida(e) or not EscenarioCartasPropias.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
-			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e):
+			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e) or not EscenarioMedidor.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -158,6 +158,8 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 	EscenarioLegitimidad.errores(e, dcal, r, out, politica)  # legitimidad en vez de aprobación (régimen militar): presiones y epílogo
 	EscenarioCascara.errores(e, datos, r, out, politica)  # cáscara de época: ministerios, territorio, sistemas ocultos y elenco
 	EscenarioFinales.errores(e, dcal, r, out, politica)  # finales históricos evitables (golpe, guerra civil, renuncia, plebiscito)
+	EscenarioRamas.errores(e, dcal, out)  # ramas de los eventos: opciones con «cadena» y sus eventos «cadena»
+	EscenarioMedidor.errores(e, dcal, r, out, politica)  # medidor de la época (polarización, rotativa, guerra, plebiscito)
 	return out
 
 

@@ -42,7 +42,7 @@ func _foto(m: MotorTurno) -> String:
 func _dias_esc(m: MotorTurno) -> Dictionary:
 	var out := {}
 	for ev in m.catalogo_eventos:
-		if String(ev["id"]).begins_with(EscenarioEventos.PREFIJO):
+		if String(ev["id"]).begins_with(EscenarioEventos.PREFIJO) and String(ev.get("tipo", "")) == "programado":  # sin las ramas «cadena» (ronda 2)
 			out[String(ev["id"])] = int(ev["dia_objetivo"])
 	return out
 
@@ -56,12 +56,15 @@ func _corta(datos: Dictionary) -> void:
 	var dias := _dias_esc(m)
 	var corta := m.mandato.turnos_mandato() * e.dias_por_turno
 	var dur := EscenarioCalendario.dias_mandato(esc, datos["leyes"])  # R2: el mandato del gobierno (calendario.fin_mandato)
-	_check(dias.size() == (esc["eventos"] as Array).size(), "todos los hechos están en el catálogo")
+	var programados := (esc["eventos"] as Array).filter(func(ev: Dictionary) -> bool: return String(ev.get("tipo", "programado")) == "programado")
+	_check(dias.size() == programados.size(), "todos los hechos están en el catálogo")
 	var orden_ok := true
 	var previo := 0
-	for ev in esc["eventos"]:  # el escenario los trae en orden de día (EpocaEventos): comprimidos siguen en orden
+	for ev in programados:  # el escenario trae los hechos en orden de día (EpocaEventos): comprimidos siguen en orden
 		var d := int(dias[String(ev["id"])])
 		_check(d >= 1 and d <= corta and d == 1 + (int(ev["dia_objetivo"]) - 1) * (corta - 1) / (dur - 1), "%s: día %d comprimido a %d" % [ev["id"], int(ev["dia_objetivo"]), d])
+		if String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO):
+			continue  # los genéricos de la época (esc_g_) van repartidos al final de la lista, no en orden de día
 		orden_ok = orden_ok and d >= previo
 		previo = d
 	_check(orden_ok, "los días comprimidos conservan el orden")

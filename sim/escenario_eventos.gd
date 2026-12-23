@@ -7,6 +7,9 @@ extends RefCounted
 ##   `meta.fecha_real` (la fecha histórica; como los eventos reales del juego, ocurren una sola vez, en el primer periodo).
 ## - `quitar_eventos_reales`: true quita de la copia del catálogo los eventos con fecha real de hoy (meta.fecha_real, 2025-2026): un
 ##   escenario de otra época no debe recibir las leyes publicadas en 2025. Los genéricos sin fecha se quedan.
+## - Ramas (ronda 2, épocas): una opción puede llevar `cadena` {"evento": id, "semanas": n}: n semanas después llega ese evento del mismo
+##   escenario, de tipo «cadena» (sin `dia_objetivo`: no llega por fecha), como las cadenas del catálogo del juego (MotorEventos.decidir).
+##   Así una huelga o una protesta se decide en varios pasos con consecuencias. Seguridad: sim/escenario_ramas.gd (EscenarioRamas).
 ## Los eventos viajan dentro del escenario (partido.escenario del guardado): si data/epocas cambia, un guardado se reproduce igual.
 ## Se aplican en Escenario.aplicar sobre la COPIA de `datos` (la huella no cambia). Seguridad (sin reglas.json): tipos, claves conocidas, ids
 ## únicos con prefijo y que no chocan con el catálogo, indicadores del juego (EstadoSimulacion.IND_DEFECTO), deltas dentro del rango de
@@ -37,7 +40,8 @@ const PREFIJO := "esc_"  # separa los eventos de escenario de los del juego y de
 const HORA := "10:00"  # hora que muestra la hoja del evento si el escenario no trae una
 const CLAVES := ["id", "tipo", "dia_objetivo", "hora_etiqueta", "titulo", "descripcion", "etapa", "familia", "fuente", "votacion",
 		"efectos_base", "opciones", "historia", "meta", "memoria"]
-const CLAVES_OPCION := ["texto", "efectos"]
+const CLAVES_OPCION := ["texto", "efectos", "cadena"]
+const TIPOS := ["programado", "cadena"]  # «cadena»: sin día; llega solo cuando una opción de otro evento del escenario la pide (ramas)
 const CLAVES_EFECTO := ["ind", "delta"]
 const PATRON_HORA := "^[0-2][0-9]:[0-5][0-9]$"
 const PATRON_FECHA := "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?$"  # 1990-04-25, 1990-04, 1990 o un rango 1896/1901
@@ -153,12 +157,14 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 	else:
 		quien = "Evento «%s»" % id
 	vistos[id] = true
-	if Escenario._s(d.get("tipo")) != "programado":
-		out.append("%s: el tipo debe ser «programado»." % quien)
+	if not (Escenario._s(d.get("tipo")) in TIPOS):
+		out.append("%s: el tipo debe ser «programado»." % quien)  # o «cadena» (ronda 2; mismo mensaje traducido de siempre)
 	if not (Escenario._s(d.get("etapa")) in MotorTurno.ETAPAS_JUEGO):
 		out.append("%s: etapa desconocida." % quien)
 	var dur := dias_etapa(datos["leyes"], Escenario._s(d.get("etapa")))
-	if not Escenario._entero(d.get("dia_objetivo")) or int(d["dia_objetivo"]) < 1 or int(d["dia_objetivo"]) > dur:
+	if Escenario._s(d.get("tipo")) == "cadena":
+		pass  # sin día: EscenarioRamas revisa que no lo traiga y que una opción lo pida
+	elif not Escenario._entero(d.get("dia_objetivo")) or int(d["dia_objetivo"]) < 1 or int(d["dia_objetivo"]) > dur:
 		out.append("%s: «dia_objetivo» va de 1 a %d." % [quien, dur])
 	if d.has("memoria") and not (d["memoria"] is bool):
 		out.append("%s: «memoria» debe ser verdadero o falso." % quien)
@@ -189,7 +195,7 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 			out.append("%s: más de %d opciones." % [quien, int(r.get("max_opciones_evento", 0))])
 		for op in ops:
 			if not (op is Dictionary) or (op as Dictionary).keys().any(func(k: Variant) -> bool: return not (String(k) in CLAVES_OPCION)):
-				out.append("%s: cada opción lleva solo «texto» y «efectos»." % quien)
+				out.append("%s: cada opción lleva solo «texto» y «efectos»." % quien)  # y, si quiere, «cadena» (EscenarioRamas)
 				continue
 			var m := Escenario._texto_ok(op.get("texto"), int(r.get("max_opcion_evento", 0)), true, r, politica)
 			if m != "":
@@ -298,14 +304,18 @@ static func _efectos(efs: Variant) -> Array:
 
 static func _evento(ev: Dictionary) -> Dictionary:
 	## Evento del escenario en el formato completo del catálogo (enteros y decimales fijos: el guardado en JSON los devuelve como float).
-	var out := {"id": String(ev["id"]), "tipo": "programado", "dia_objetivo": int(ev["dia_objetivo"]), "hora_etiqueta": String(ev.get("hora_etiqueta", HORA)),
+	var rama := String(ev.get("tipo", "")) == "cadena"
+	var out := {"id": String(ev["id"]), "tipo": "cadena" if rama else "programado", "dia_objetivo": null if rama else int(ev["dia_objetivo"]), "hora_etiqueta": String(ev.get("hora_etiqueta", HORA)),
 		"peso_sorteo": 0.0, "titulo": String(ev["titulo"]), "descripcion": String(ev["descripcion"]), "votacion": null,
 		"efectos_base": _efectos(ev.get("efectos_base", [])), "etapa": String(ev["etapa"]), "fuente": String(ev.get("fuente", "")),
 		"familia": String(ev.get("familia", ""))}
 	if ev.has("opciones"):
 		var ops: Array = []
 		for op in ev["opciones"]:
-			ops.append({"texto": String(op["texto"]), "efectos": _efectos(op.get("efectos", []))})
+			var o := {"texto": String(op["texto"]), "efectos": _efectos(op.get("efectos", []))}
+			if op.get("cadena") is Dictionary:
+				o["cadena"] = {"evento": String(op["cadena"]["evento"]), "semanas": int(op["cadena"]["semanas"])}
+			ops.append(o)
 		out["opciones"] = ops
 	if String(ev.get("historia", "")) != "":
 		out["historia"] = String(ev["historia"])
