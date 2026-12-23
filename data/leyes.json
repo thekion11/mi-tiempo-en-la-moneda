@@ -1742,6 +1742,422 @@
       {"id": "mod_simplificacion", "institucion": "presidencia", "nombre": "Modernización 4: simplificación de trámites", "descripcion": "Permisos con plazo y silencio positivo. Cierra la modernización del Estado.", "tipo_ley": "ley_simple", "modernizacion": 4, "requiere": "mod_servicio_civil", "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}, {"ind": "capital", "delta": 2.0}]}
     ]
   },
+  "oposicion_ofensiva": {
+    "nota": "§R11 (revisión del 22-dic-2026, pedido del dueño: «usa el espacio sobrante para completar todo lo encontrado [...] en todo las partes superemos el ochenta de 100»). Oposición con acciones propias, con costo y riesgo, reglas de la Constitución (arts. 52, 53 y 65) y la ley de primarias (Ley 20.640). Tus firmas y votos = tu bancada (la elegida con el Presidente, o la de partida) + bloque_opositor de cada cámara × disposición de los otros partidos de oposición (disposicion: base + por_cohesion × (cohesión − 50) + por_rival × (50 − aprobación del gobierno) + lo que sume tu alianza, acotada). fiscalizar: solicitar antecedentes (un tercio de los presentes) una vez por semana; con probabilidad «prob» hay hallazgo, que suma antecedentes (evidencia, tope evidencia_max). investigadora: comisión especial investigadora (dos quintos de los diputados en ejercicio). interpelacion: citar a un ministro (un tercio de los diputados en ejercicio); prospera con prob_base + por_evidencia × antecedentes (gasta usa_evidencia). acusacion: de 10 a 20 diputados la presentan contra un ministro; la Cámara declara que ha lugar por mayoría de los presentes y el Senado condena por mayoría de los senadores en ejercicio; cada cámara: 0,5 + pendiente × (fracción de tus votos − mayoría) + por_evidencia × antecedentes sobre el mínimo, acotada; gasta todos los antecedentes. ley_alternativa: moción parlamentaria (art. 65; las de gasto son de iniciativa exclusiva del Presidente: van como propuesta programática, rinden menos en el debate y más en el programa); con «prob» se discute; deja «programa» para la próxima campaña (tope programa_tope). alianza: una por periodo desde desde_semana: deja «huella» (puntos de voto el primer día de la próxima campaña) y cambia la disposición de los otros partidos. Lo que la oposición deja a la campaña siguiente tiene tope legado_tope. bono_postura suma a la probabilidad según tu postura. Cifras ILUSTRATIVAS.",
+    "fuente": "Constitución Política de la República, arts. 52 N° 1 letras a), b) y c), 52 N° 2, 53 N° 1 y 65; Ley 20.640 (primarias). bcn.cl/leychile",
+    "bloque_opositor": 0.22,
+    "disposicion": {
+      "base": 0.55,
+      "por_cohesion": 0.005,
+      "por_rival": 0.01,
+      "min": 0.2,
+      "max": 0.95
+    },
+    "evidencia_max": 5,
+    "legado_tope": 1.5,
+    "programa_tope": 0.6,
+    "bono_postura": {
+      "dura": {
+        "interpelar": 0.1,
+        "acusar": 0.05,
+        "fiscalizar": 0.05
+      },
+      "propositiva": {
+        "ley_alt": 0.15
+      },
+      "dialogante": {
+        "alianza": 0.1
+      }
+    },
+    "fiscalizar": {
+      "quorum_presentes": 0.3333,
+      "costo": 1.0,
+      "temas": [
+        {
+          "id": "gasto",
+          "nombre": "Pedir antecedentes del gasto de un ministerio",
+          "descripcion": "Oficio a Hacienda: compras, asesorías y viajes del último trimestre.",
+          "prob": 0.45,
+          "evidencia": 1,
+          "hallazgo": [
+            {
+              "ind": "rival",
+              "delta": -0.6
+            }
+          ],
+          "nada": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.2
+            }
+          ]
+        },
+        {
+          "id": "licitaciones",
+          "nombre": "Revisar licitaciones y tratos directos",
+          "descripcion": "Cruzas Mercado Público con los dueños de las empresas: si hay algo, vale doble.",
+          "prob": 0.3,
+          "evidencia": 2,
+          "hallazgo": [
+            {
+              "ind": "rival",
+              "delta": -0.9
+            }
+          ],
+          "nada": [
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "seguridad",
+          "nombre": "Pedir las cifras de seguridad por comuna",
+          "descripcion": "Lo que el gobierno no publica: si lo encuentras, la gente lo agradece.",
+          "prob": 0.55,
+          "evidencia": 1,
+          "hallazgo": [
+            {
+              "ind": "rival",
+              "delta": -0.4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.2
+            }
+          ],
+          "nada": []
+        }
+      ]
+    },
+    "investigadora": {
+      "quorum_ejercicio": 0.4,
+      "costo": 2.0,
+      "espera": 8,
+      "max_por_periodo": 2,
+      "prob": 0.65,
+      "evidencia": 2,
+      "nombre": "Crear una comisión especial investigadora",
+      "descripcion": "Seis meses de sesiones con citaciones obligatorias: si rinde, suma antecedentes y desgasta al gobierno.",
+      "exito": [
+        {
+          "ind": "rival",
+          "delta": -1.0
+        }
+      ],
+      "mal": [
+        {
+          "ind": "cohesion",
+          "delta": -1.0
+        },
+        {
+          "ind": "capital",
+          "delta": -0.5
+        }
+      ]
+    },
+    "interpelacion": {
+      "quorum_ejercicio": 0.3333,
+      "costo": 3.0,
+      "espera": 6,
+      "max_por_periodo": 3,
+      "prob_base": 0.3,
+      "por_evidencia": 0.12,
+      "prob_max": 0.85,
+      "usa_evidencia": 1,
+      "nombre": "Interpelar a un ministro",
+      "descripcion": "Lo citas a la Sala a responder tus preguntas. Con antecedentes, el ministro sale golpeado; sin ellos, sale airoso.",
+      "exito": [
+        {
+          "ind": "rival",
+          "delta": -3.0
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        },
+        {
+          "ind": "capital",
+          "delta": 1.0
+        }
+      ],
+      "mal": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.0
+        },
+        {
+          "ind": "capital",
+          "delta": -1.0
+        },
+        {
+          "ind": "rival",
+          "delta": 1.0
+        }
+      ]
+    },
+    "acusacion": {
+      "firmas_min": 10,
+      "firmas_max": 20,
+      "costo": 5.0,
+      "evidencia_min": 2,
+      "max_por_periodo": 1,
+      "pendiente": 2.5,
+      "por_evidencia": 0.06,
+      "prob_min": 0.05,
+      "prob_max": 0.9,
+      "nombre": "Acusación constitucional contra un ministro",
+      "descripcion": "La firman de 10 a 20 diputados. La Cámara declara si ha lugar (mayoría de los presentes) y el Senado decide como jurado (mayoría de los senadores en ejercicio). Si cae en la Cámara, el gobierno sale fortalecido.",
+      "aprobada": [
+        {
+          "ind": "rival",
+          "delta": -6.0
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 2.0
+        },
+        {
+          "ind": "cohesion",
+          "delta": 2.0
+        }
+      ],
+      "camara_rechaza": [
+        {
+          "ind": "aprobacion",
+          "delta": -2.0
+        },
+        {
+          "ind": "capital",
+          "delta": -3.0
+        },
+        {
+          "ind": "rival",
+          "delta": 2.0
+        }
+      ],
+      "senado_rechaza": [
+        {
+          "ind": "aprobacion",
+          "delta": -0.5
+        },
+        {
+          "ind": "capital",
+          "delta": -1.0
+        },
+        {
+          "ind": "rival",
+          "delta": -2.0
+        }
+      ]
+    },
+    "ley_alternativa": {
+      "costo": 2.0,
+      "espera": 4,
+      "max_por_periodo": 3,
+      "temas": [
+        {
+          "id": "seguridad",
+          "nombre": "Moción: agenda corta contra el crimen organizado",
+          "descripcion": "Penas y herramientas de investigación: no crea gasto, así que es una moción que el Congreso puede tramitar.",
+          "exclusiva": false,
+          "prob": 0.55,
+          "programa": 0.25,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            }
+          ],
+          "mal": [
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "probidad",
+          "nombre": "Moción: probidad, lobby y conflictos de interés",
+          "descripcion": "Más declaraciones de intereses y sanciones: el gobierno queda obligado a votarla.",
+          "exclusiva": false,
+          "prob": 0.5,
+          "programa": 0.2,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.6
+            },
+            {
+              "ind": "rival",
+              "delta": -0.6
+            }
+          ],
+          "mal": [
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "pensiones",
+          "nombre": "Propuesta: pensiones con aporte solidario",
+          "descripcion": "Crear gasto es iniciativa exclusiva del Presidente (art. 65): va como propuesta programática, no como moción.",
+          "exclusiva": true,
+          "prob": 0.35,
+          "programa": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.2
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1.0
+            }
+          ],
+          "mal": [
+            {
+              "ind": "capital",
+              "delta": -0.8
+            },
+            {
+              "ind": "cohesion",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "salud",
+          "nombre": "Propuesta: listas de espera con plazo garantizado",
+          "descripcion": "Requiere gasto: propuesta programática con cifras de tu equipo técnico.",
+          "exclusiva": true,
+          "prob": 0.4,
+          "programa": 0.3,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            }
+          ],
+          "mal": [
+            {
+              "ind": "capital",
+              "delta": -0.8
+            }
+          ]
+        },
+        {
+          "id": "regiones",
+          "nombre": "Moción: más atribuciones para los gobernadores",
+          "descripcion": "Traspaso de competencias sin presupuesto nuevo: moción con apoyo en las regiones.",
+          "exclusiva": false,
+          "prob": 0.5,
+          "programa": 0.15,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.6
+            },
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            }
+          ],
+          "mal": [
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    "alianza": {
+      "desde_semana": 6,
+      "opciones": [
+        {
+          "id": "pacto_amplio",
+          "nombre": "Pacto amplio de oposición",
+          "descripcion": "Una sola lista con todos los partidos de oposición: más votos y más firmas, pero tus bases reclaman los cupos cedidos.",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -4.0
+            },
+            {
+              "ind": "capital",
+              "delta": -2.0
+            }
+          ],
+          "huella": 0.8,
+          "disposicion": 0.2
+        },
+        {
+          "id": "pacto_programatico",
+          "nombre": "Pacto programático",
+          "descripcion": "Solo con quienes apoyaron tus leyes alternativas (requiere dos): menos votos que el pacto amplio, sin romper la casa.",
+          "requiere_leyes": 2,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -1.0
+            }
+          ],
+          "huella": 0.6,
+          "disposicion": 0.1
+        },
+        {
+          "id": "primarias",
+          "nombre": "Primarias legales abiertas",
+          "descripcion": "Ley 20.640: compites por la candidatura con los otros partidos. Si ganas bien, llegas legitimado; si ganas por poco, el partido queda dividido.",
+          "prob": 0.6,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ],
+          "huella": 1.2,
+          "mal_huella": -1.2,
+          "mal": [
+            {
+              "ind": "cohesion",
+              "delta": -5.0
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -1.0
+            }
+          ],
+          "disposicion": 0.15
+        },
+        {
+          "id": "solo",
+          "nombre": "Ir con lista propia",
+          "descripcion": "Sin pactos: el partido se ordena detrás de ti, pero llegas a la campaña sin votos prestados.",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 3.0
+            },
+            {
+              "ind": "capital",
+              "delta": 1.0
+            }
+          ],
+          "huella": 0.0,
+          "disposicion": -0.1
+        }
+      ]
+    }
+  },
   "oposicion_activa": {
     "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
     "posturas": [

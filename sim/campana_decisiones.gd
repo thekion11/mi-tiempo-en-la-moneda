@@ -263,6 +263,10 @@ func eventos_semana() -> Array[Dictionary]:
 	if e.etapa == "campana" and _afil().has("maquinaria") and not st["hechos"].has(cm):
 		st["hechos"][cm] = true
 		sumar("maquinaria", float(_afil()["maquinaria"]))
+	var co := "oposicion_%d" % e.ciclo  # §R11: lo que dejó la oposición anterior (leyes alternativas y alianza) pesa desde el día 1
+	if e.etapa == "campana" and not st["hechos"].has(co) and OposicionOfensiva.legado(_m, e.ciclo) != 0.0:
+		st["hechos"][co] = true
+		sumar("oposicion", OposicionOfensiva.legado(_m, e.ciclo))
 	var cx := "partido_%d" % e.ciclo  # y en su semana te pide su parte
 	if e.etapa == "campana" and e.ronda_electoral == 1 and _afil().has("semana_exige") and e.turno_actual >= int(_afil()["semana_exige"]) and not st["hechos"].has(cx) and (p.is_empty() or String(p["id"]) == ""):
 		st["hechos"][cx] = true

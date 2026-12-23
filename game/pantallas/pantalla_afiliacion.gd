@@ -1,6 +1,7 @@
 class_name PantallaAfiliacion
 extends Control
-## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios.
+## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios y,
+## al tocar uno, su ficha (§R11, FichaPartido: qué ofrece y qué pide) con «Entrar» y «Volver a la lista».
 
 signal elegida(afiliacion: String, base: Dictionary)
 signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
@@ -140,7 +141,10 @@ func _lista_partidos() -> void:
 	for h in _col.get_children():
 		h.queue_free()
 	_col.add_child(Tema.etiqueta("Elige tu partido", 22, Tema.TEXTO, true))
-	_col.add_child(Tema.etiqueta("Partidos ficticios, con cifras ilustrativas.", 11, Tema.TEXTO_SUAVE))
+	var rot := "Partidos del escenario. Toca uno para ver qué ofrece y qué pide." if Escenario.hay(FlujoEscenarios.elegido) else "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
+	var l_rot := Tema.etiqueta(rot, 11, Tema.TEXTO_SUAVE)
+	l_rot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_col.add_child(l_rot)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -157,10 +161,36 @@ func _lista_partidos() -> void:
 		Tema.estilo_tarjeta(b)
 		if str(p.get("color", "")).begins_with("#") and Color.html_is_valid(str(p["color"])):  # §FD: el color que le dio el escenario
 			b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, Color(str(p["color"])), 3))
-		b.pressed.connect(paso_personaje.bind("existente", p))
+		b.name = "Partido_%s" % String(p["id"])
+		b.accessibility_description = Idioma.t("Abre la ficha del partido: qué ofrece y qué pide.")
+		b.pressed.connect(_ficha.bind(p))  # §R11: primero la ficha; desde ella se entra
 		lista.add_child(b)
 	Movimiento.escalonar(_col, 0.0, 0.05)
 	Movimiento.escalonar(lista, 0.12, 0.03, 12)
 	var volver := Tema.boton("Volver", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	volver.pressed.connect(_tarjetas)
 	_col.add_child(volver)
+
+
+func _ficha(p: Dictionary) -> void:
+	## §R11: ficha del partido antes de entrar; «Entrar» sigue a «Tu personaje», «Volver a la lista» regresa.
+	for h in _col.get_children():
+		h.queue_free()
+	_col.add_child(Tema.etiqueta(tr("Antes de entrar"), 22, Tema.TEXTO, true))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var f := FichaPartido.crear(p, datos)
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(f)
+	_col.add_child(sc)
+	var entrar := Tema.boton(tr("Entrar a %s") % String(p.get("sigla", "")), Tema.ORO, Tema.TINTA, 15, 52)
+	entrar.name = "EntrarPartido"
+	entrar.pressed.connect(paso_personaje.bind("existente", p))
+	_col.add_child(entrar)
+	var volver := Tema.boton(tr("Volver a la lista"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	volver.name = "VolverLista"
+	volver.pressed.connect(_lista_partidos)
+	_col.add_child(volver)
+	Movimiento.escalonar(_col, 0.0, 0.05)
+	entrar.grab_focus.call_deferred()  # teclado: Enter entra, Tab llega a Volver
