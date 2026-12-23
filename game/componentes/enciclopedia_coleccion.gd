@@ -9,7 +9,9 @@ extends RefCounted
 
 const ARCHIVO := "enciclopedia.json"
 const VERSION := 1
-const MAX_CARTAS := 6000  # tope de ids guardados: un archivo ajeno o dañado no crece sin fin
+const MAX_CARTAS := 6000  # tope de ids guardados
+const MAX_BYTES := 1500000  # el juego nunca escribe tanto: un archivo más grande, o con más ids que el tope, es ajeno y no se lee
+const MAX_ID := 120
 
 static var prefijo := "user://"  # solo lo cambian las pruebas, para no tocar la colección real
 static var escrituras := 0  # veces que se escribió a disco (pruebas)
@@ -29,22 +31,30 @@ static func datos() -> Dictionary:
 	if not _datos.is_empty():
 		return _datos
 	_datos = {"cartas": {}, "nuevas": {}}
-	if not FileAccess.file_exists(ruta()):
+	var f := FileAccess.open(ruta(), FileAccess.READ) if FileAccess.file_exists(ruta()) else null
+	if f == null or f.get_length() > MAX_BYTES:
 		return _datos
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta()))
+	var d: Variant = JSON.parse_string(f.get_as_text())
 	if not (d is Dictionary):
 		return _datos
 	var cartas: Variant = (d as Dictionary).get("cartas")
-	if cartas is Dictionary:
+	if cartas is Dictionary and (cartas as Dictionary).size() <= MAX_CARTAS:  # con basura hasta el tope, ninguna carta real entraría más
 		for id in cartas:
-			if cartas[id] is String and String(id) != "" and (_datos["cartas"] as Dictionary).size() < MAX_CARTAS:
-				_datos["cartas"][String(id)] = String(cartas[id])
+			if cartas[id] is String and String(id) != "" and String(id).length() <= MAX_ID:
+				_datos["cartas"][String(id)] = _dia(cartas[id])
 	var nuevas: Variant = (d as Dictionary).get("nuevas")
 	if nuevas is Dictionary:
 		for id in nuevas:
 			if (_datos["cartas"] as Dictionary).has(String(id)):
 				_datos["nuevas"][String(id)] = true
 	return _datos
+
+
+static func _dia(t: String) -> String:
+	## La fecha AAAA-MM-DD, o "" si no lo es: la carta sigue descubierta y su página no muestra el día.
+	var p := t.split("-")
+	var bien := t.length() == 10 and p.size() == 3 and p[0].is_valid_int() and p[1].is_valid_int() and p[2].is_valid_int()
+	return t if bien and int(p[0]) > 0 and int(p[1]) in range(1, 13) and int(p[2]) in range(1, 32) else ""
 
 
 static func olvidar() -> void:
@@ -65,10 +75,6 @@ static func fecha(id: String) -> String:
 
 static func es_nueva(id: String) -> bool:
 	return (datos()["nuevas"] as Dictionary).has(id)
-
-
-static func n_nuevas() -> int:
-	return (datos()["nuevas"] as Dictionary).size()
 
 
 static func descubrir(ids: Array, dia: String = "") -> int:
