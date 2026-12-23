@@ -17,6 +17,9 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})
 	if not hab.is_empty() and not motor.mod.habilidad.comprados().has("ges_ciencia"):
 		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % Idioma.t(String(hab["nombre"])), 11, Tema.TEXTO_SUAVE))
+	var lab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_laboratorio", {})
+	if not lab.is_empty() and not motor.mod.habilidad.comprados().has("ges_laboratorio"):  # §R14
+		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» abre un tercer programa a la vez y la rama Frontera.") % Idioma.t(String(lab["nombre"])), 11, Tema.TEXTO_SUAVE))
 	var ramas: Dictionary = cfg["ramas"]
 	for rama in ramas:
 		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))
@@ -39,7 +42,7 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 		"activa":
 			linea = Idioma.t("En curso · faltan %s · tocar para cancelar") % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
 		"bloqueada":
-			linea = Idioma.t("Requiere otra tecnología primero")
+			linea = Idioma.t("Requiere: %s") % ", ".join(_tr(mt.faltan(id)))  # §R14: qué falta, con nombre
 		_:
 			linea = Idioma.t("%s · %s por semana") % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
 	var detalle := Idioma.t(String(t.get("texto", "")))
@@ -50,6 +53,9 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 			if eco.has(String(ind["id"])):
 				nombres.append(Idioma.t(String(ind["nombre"])))
 		detalle += " " + Idioma.t("Empuja cada semana: %s.") % ", ".join(nombres)
+	var abre := mt.abre(id)
+	if not abre.is_empty():  # §R14: qué abre cada tecnología
+		detalle += " " + Idioma.t("Abre: %s.") % ", ".join(_tr(abre))
 	var b := Tema.boton("%s\n%s\n%s" % [Idioma.t(String(t["nombre"])), detalle, linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 72)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.name = "Tec_" + id
@@ -63,3 +69,10 @@ static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio:
 		Feedback.sonar("decision")
 		al_cambio.call())
 	return b
+
+
+static func _tr(lista: Array) -> PackedStringArray:
+	var res := PackedStringArray()
+	for x in lista:
+		res.append(Idioma.t(String(x)))
+	return res
