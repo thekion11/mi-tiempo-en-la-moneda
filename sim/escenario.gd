@@ -155,6 +155,7 @@ static func errores(esc: Variant, datos: Dictionary, politica := true) -> Array[
 	EscenarioCamaras.errores(e, datos, out)  # Congreso de la época: tamaño de las cámaras o sin Congreso
 	EscenarioEconomia.errores(e, datos, r, out, politica)  # economía de la época (indicadores iniciales, informe y contexto)
 	EscenarioLegitimidad.errores(e, datos, r, out, politica)  # legitimidad en vez de aprobación (régimen militar): presiones y epílogo
+	EscenarioRamas.errores(e, datos, out)  # ramas de los eventos: opciones con «cadena» y sus eventos «cadena»
 	EscenarioMedidor.errores(e, datos, r, out, politica)  # medidor de la época (polarización, rotativa, guerra, plebiscito)
 	return out
 

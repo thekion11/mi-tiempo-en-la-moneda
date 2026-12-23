@@ -47,7 +47,8 @@ func _escenario(datos: Dictionary) -> Dictionary:
 	_check(Escenario.errores(esc, datos).is_empty(), "el escenario de 1990 con eventos es válido: %s" % str(Escenario.errores(esc, datos)))
 	_check(String(esc.get("inicio", "")) == "gobierno" and bool(esc.get("quitar_eventos_reales", false)), "empieza en el gobierno y sin los eventos con fecha de hoy")
 	var paquete := Epoca.gobierno(Epoca.cargar(EPOCA_1990), GOB_1990)
-	_check((esc.get("eventos", []) as Array).size() == (paquete["eventos"] as Array).size(), "un evento por cada hecho del gobierno")
+	var hechos := (esc.get("eventos", []) as Array).filter(func(ev: Dictionary) -> bool: return not String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO) and not String(ev["id"]).begins_with(EpocaRamas.PREFIJO))
+	_check(hechos.size() == (paquete["eventos"] as Array).size(), "un evento por cada hecho del gobierno (sin los genéricos «esc_g_» ni las ramas «esc_r_»)")
 	var r := _evento(esc, SENSIBLE)
 	_check(int(r.get("dia_objetivo", 0)) == 45 and String(r.get("meta", {}).get("fecha_real", "")) == "1990-04-25", "la Comisión Rettig cae el día 45 (1990-03-11 a 1990-04-25, comprimido a 4 años del juego): %s" % str(r.get("dia_objetivo")))
 	_check(not r.has("opciones") and (r.get("efectos_base", []) as Array).is_empty() and String(r.get("historia", "")) != "", "un hecho sensible es un aviso con lo que pasó, sin opciones ni efectos")
@@ -61,6 +62,8 @@ func _escenario(datos: Dictionary) -> Dictionary:
 		for g in p["gobiernos"]:
 			var esc_g := Epoca.a_escenario(datos, p, String(g["id"]))
 			for ev in esc_g.get("eventos", []):
+				if String(ev.get("tipo", "")) == "cadena":
+					continue  # ramas (esc_r_, ronda 2): sin día, llegan por una opción
 				todos += 0 if String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO) else 1  # los genéricos de la época (esc_g_) no son hechos
 				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= dur, "%s: día dentro del mandato" % ev["id"])
 			for ev in g["eventos"]:

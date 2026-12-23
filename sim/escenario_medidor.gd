@@ -7,16 +7,19 @@ extends RefCounted
 ##     "desde": 1, "hasta": 208, "sigue": [{"ind": "cohesion", "peso": -0.6}], "decisiones": [{"evento": "esc_…", "deltas": [-8, 6]}],
 ##     "tramos": [{"desde": 55, "hasta": 101, "texto": "…", "efectos": [{"ind", "delta"}], "economia": {"inflacion": 1.5},
 ##                 "aviso": {"titulo": "…", "descripcion": "… $valor … $ministro … $nuevo"}, "censura": true}],
-##     "carteras": ["min_interior", …], "rebote": 25, "votacion": {"semana": 6, "umbral": 50, "si": {…}, "no": {…}}}
+##     "carteras": ["min_interior", …], "rebote": 25, "votacion": {"semana": 6, "umbral": 50, "si": {…}, "no": {…}},
+##     "lectura": {"cada": 13, "titulo": "…", "descripcion": "$rotulo: $valor de 100. $estado", "normal": "…"}}
 ## - Un valor de 0 a 100 que cada semana de gobierno del primer periodo (el de la época), entre `desde` y `hasta`, se mueve `semanal` más
 ##   lo que empujan los indicadores que `sigue` (peso × (indicador − 50) / 50: una coalición unida calma la polarización) y lo que movieron
 ##   las decisiones de la semana pasada en los eventos del escenario (`decisiones`: un delta por opción). Así una época se juega distinto:
 ##   la polarización de la Unidad Popular empeora si no se negocia, la hostilidad del Congreso parlamentario censura ministros, el frente de
 ##   una guerra avanza o retrocede y las garantías del plebiscito de 1988 deciden cómo se lee su resultado.
-## - `tramos` (bandas [desde, hasta)): mientras el valor está dentro, cada semana sus `efectos` (indicadores del juego, con `texto` como
+## - `tramos` (bandas [desde, hasta)): mientras el valor está dentro (y la semana entre `desde` y `hasta`), cada semana sus `efectos` (indicadores del juego, con `texto` como
 ##   motivo) y su empuje a la `economia` (MotorEconomia.ajustar: la inflación sin tope de 1972-1973). La primera vez que se entra se avisa
 ##   (`aviso`). Un tramo con `censura` hace caer, cada vez que se entra, al ministro de la siguiente cartera de `carteras` (el Congreso lo
 ##   censura: MotorGabinete.revisar_renuncia con fuerza) y el valor baja `rebote` (la rotativa ministerial de 1891-1924).
+## - `lectura`: cada `cada` semanas entre `desde` y `hasta`, un aviso con el valor; «$estado» es el texto del primer tramo donde está el
+##   valor (o `normal`). Así el jugador ve el medidor sin una pantalla nueva.
 ## - `votacion`: la semana indicada se compara el valor con `umbral`: «si» (valor ≥ umbral) o «no», con su aviso y sus efectos. No cambia la
 ##   historia escrita: cambia lo que pasa en tu partida.
 ## Seguridad (sin reglas.json): tipos, claves conocidas, cifras finitas dentro de sus rangos (valor 0-100; deltas y efectos dentro del rango
@@ -29,9 +32,10 @@ extends RefCounted
 const CAMPO := "medidor"
 const MODULO := "medidor"
 const CLAVES := ["id", "rotulo", "descripcion", "fuente", "inicial", "semanal", "desde", "hasta", "sigue", "decisiones", "tramos", "carteras",
-		"rebote", "votacion"]
+		"rebote", "votacion", "lectura"]
 const CLAVES_TRAMO := ["desde", "hasta", "texto", "efectos", "economia", "aviso", "censura"]
 const CLAVES_AVISO := ["titulo", "descripcion", "efectos"]
+const CLAVES_LECTURA := ["cada", "titulo", "descripcion", "normal"]
 const ESCALA := 100.0  # el valor va de 0 a ESCALA (como los indicadores del juego: leyes.limites_indicadores)
 const _NADA := {}
 
@@ -88,7 +92,7 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 	var h: Variant = c.get("hasta", semanas)
 	if not Escenario._entero(d) or not Escenario._entero(h) or int(d) < 1 or int(d) > int(h) or int(h) > semanas:
 		out.append("«medidor»: «desde» y «hasta» son semanas del mandato, de 1 a %d." % semanas)
-	for s in (c.get("sigue", []) if c.get("sigue") is Array else [null]):
+	for s in (c.get("sigue", []) if c.get("sigue", []) is Array else [null]):
 		if not (s is Dictionary) or (s as Dictionary).size() != 2 or not EstadoSimulacion.IND_DEFECTO.has(Escenario._s(s.get("ind"))) or not _num(s.get("peso"), -semanal, semanal):
 			out.append("«medidor.sigue» lleva {ind, peso}: un indicador del juego y un peso de -%s a %s." % [String.num(semanal), String.num(semanal)])
 			break
@@ -108,6 +112,19 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		else:
 			for lado in ["si", "no"]:
 				_errores_aviso(v.get(lado), "«medidor.votacion.%s»" % lado, datos, r, out, politica, true)
+	if c.has("lectura"):
+		_errores_lectura(c["lectura"], semanas, r, out, politica)
+
+
+static func _errores_lectura(x: Variant, semanas: int, r: Dictionary, out: Array[String], politica: bool) -> void:
+	if not (x is Dictionary) or (x as Dictionary).keys().any(func(k: Variant) -> bool: return not (String(k) in CLAVES_LECTURA)) \
+			or not Escenario._entero(x.get("cada")) or int(x.get("cada", 0)) < 1 or int(x.get("cada", 0)) > semanas:
+		out.append("«medidor.lectura» lleva {cada, titulo, descripcion, normal}: «cada» va de 1 a %d semanas." % semanas)
+		return
+	for par in [["titulo", "max_titulo_evento", true], ["descripcion", "max_texto_evento", true], ["normal", "max_texto_presion", false]]:
+		var m := Escenario._texto_ok(x.get(par[0]), int(r.get(par[1], 0)), par[2], r, politica)
+		if m != "":
+			out.append("«medidor.lectura.%s» %s." % [String(par[0]), m])
 
 
 static func _errores_decisiones(c: Dictionary, e: Dictionary, delta: float, out: Array[String]) -> void:
@@ -232,12 +249,13 @@ func amanecer() -> void:
 			st["d"][id] = i
 			if i < (x["deltas"] as Array).size():
 				v += float(x["deltas"][i])
-	if s >= int(c.get("desde", 1)) and s <= int(c.get("hasta", s)):
+	var activo := s >= int(c.get("desde", 1)) and s <= int(c.get("hasta", s))
+	if activo:
 		v += float(c.get("semanal", 0.0))
 		for g in c.get("sigue", []):
 			v += float(g["peso"]) * (e.ind(String(g["ind"])) - ESCALA / 2.0) / (ESCALA / 2.0)
 	v = clampf(v, 0.0, ESCALA)
-	var ts: Array = c.get("tramos", [])
+	var ts: Array = c.get("tramos", []) if activo else []
 	for i in range(ts.size()):
 		var t: Dictionary = ts[i]
 		var dentro := v >= float(t["desde"]) and v < float(t.get("hasta", ESCALA + 1.0))
@@ -260,6 +278,14 @@ func amanecer() -> void:
 		if t.get("aviso") is Dictionary:
 			(st["av"] as Array).append(_aviso(t["aviso"], vals, s, "t%d_%d" % [i, int(st["n"])]))
 	st["v"] = v
+	var lec: Dictionary = c.get("lectura", _NADA)
+	if activo and not lec.is_empty() and (s - int(c.get("desde", 1)) + 1) % maxi(1, int(lec["cada"])) == 0:
+		var vals := {"valor": int(roundf(v)), "rotulo": String(c.get("rotulo", "")), "estado": String(lec.get("normal", ""))}
+		for t in ts:
+			if v >= float(t["desde"]) and v < float(t.get("hasta", ESCALA + 1.0)):
+				vals["estado"] = String(t["texto"]) + "."
+				break
+		(st["av"] as Array).append(_aviso(lec, vals, s, "lectura"))
 	var vot: Dictionary = c.get("votacion", _NADA)
 	if not vot.is_empty() and s >= int(vot["semana"]) and not bool(st["voto"]):
 		st["voto"] = true
@@ -285,14 +311,14 @@ func _censurar(c: Dictionary, st: Dictionary) -> Dictionary:
 
 
 static func _aviso(a: Dictionary, vals: Dictionary, s: int, clave: String) -> Dictionary:
-	## Aviso de la semana; en sus textos «$valor», «$rotulo», «$ministro» y «$nuevo» se reemplazan (las llaves no van en los textos).
+	## Aviso de la semana; en sus textos «$valor», «$rotulo», «$ministro», «$nuevo» y «$estado» se reemplazan (las llaves no van en los textos).
 	return {"id": "medidor_%s_%d" % [clave, s], "hora": "09:00", "votacion": null, "efectos": [],
 		"titulo": _formato(String(a["titulo"]), vals), "descripcion": _formato(String(a["descripcion"]), vals)}
 
 
 static func _formato(t: String, vals: Dictionary) -> String:
 	var out := t
-	for k in ["ministro", "nuevo", "rotulo", "valor"]:
+	for k in ["ministro", "nuevo", "rotulo", "valor", "estado"]:
 		out = out.replace("$" + k, str(vals.get(k, "")))
 	return out
 

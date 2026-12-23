@@ -1,7 +1,7 @@
 class_name EpocaMecanica
 extends RefCounted
 ## Mecánica propia de la época para Epoca.a_escenario (ronda 2, área épocas; docs/EPOCAS.md › «Mecánicas de época»). Contenido curado en
-## tools/epocas_mecanicas.json, que tools/importar_epocas.py copia a indice.json › escenario.mecanicas:
+## tools/epocas_mecanicas.json, que tools/importar_epocas.py copia a indice.json › escenario.propias.mecanicas:
 ##   {"mecanicas": [{"gobiernos": [ids], "medidor": {… como EscenarioMedidor, con «desde_fecha», «hasta_fecha» y «votacion.fecha»
 ##                   en vez de semanas …}, "economia": {"inflacion": {"inicial", "media", "max"}}}]}
 ## Arma el campo «medidor» del escenario (sim/escenario_medidor.gd): las fechas pasan a semanas del mandato con la regla de los hechos
@@ -15,7 +15,7 @@ const MENOS := "−"
 
 static func aplicar(datos: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary, esc: Dictionary) -> void:
 	## Agrega a `esc` el medidor del gobierno `g` (si la colección trae uno) y ajusta sus eventos y su economía.
-	var lista: Array = ((cfg.get("mecanicas", {}) as Dictionary).get("mecanicas", [])) if cfg.get("mecanicas") is Dictionary else []
+	var lista: Array = (cfg.get("propias", {}) as Dictionary).get("mecanicas", []) if cfg.get("propias") is Dictionary else []
 	var x: Dictionary = {}
 	for m in lista:
 		if String(g.get("id", "")) in (m.get("gobiernos", []) as Array):

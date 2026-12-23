@@ -83,7 +83,7 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 				var v: Variant = x[k]
 				ok = ok and String(k) in CLAVES_IND and _num(v) and float(v) >= lo and float(v) <= hi
 		if not ok:
-			out.append("«economia.indicadores.%s» lleva «inicial», «media» o «max», números de %s a %s." % [String(id), String.num(lo), String.num(maxf(hi, techo_libre(d)))])
+			out.append("«economia.indicadores.%s» lleva «inicial» o «media», números de %s a %s." % [String(id), String.num(lo), String.num(maxf(hi, techo_libre(d)))])  # o «max» (ronda 2)
 
 
 static func techo(d: Dictionary) -> float:

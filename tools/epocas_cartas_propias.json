@@ -4306,6 +4306,4736 @@
     "dato_real": "En 1972 y 1973 el gobierno y la Democracia Cristiana conversaron sobre la reforma de las áreas de la economía y la crisis institucional, sin llegar a un acuerdo.",
     "fuente": "BCN, Historia Política Legislativa: Periodo 1925-1973"
    }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_memorial_rey",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Escribir un memorial al Rey",
+    "sabor": "Los vecinos agraviados se quejan directamente ante el Consejo de Indias. La respuesta tarda años.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Cabildos, vecinos y religiosos escribían al Rey y al Consejo de Indias para denunciar los abusos de un gobernador.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_juicio_residencia",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Preparar los cargos del juicio de residencia",
+    "sabor": "Cuando el gobernador deje el cargo, tendrá que responder por cada queja que reúnas ahora.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "dato_real": "Al terminar su período, cada gobernador debía someterse a un juicio de residencia en el que se recibían las quejas en su contra.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1609,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_apelar_audiencia",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Apelar a la Real Audiencia",
+    "sabor": "Los oidores pueden frenar una orden del gobernador si tienes buenos argumentos.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Real Audiencia de Santiago, restablecida en 1609, era tribunal de apelación y podía contradecir al gobernador.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Real Audiencia"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_cabildo_contra",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Agitar al cabildo contra el gobernador",
+    "sabor": "Los regidores se niegan a aprobar las contribuciones que pide el gobernador.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Los cabildos defendían los intereses de los vecinos y a menudo chocaron con los gobernadores por impuestos y repartos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1700,
+   "carta": {
+    "id": "esc_c_col_resistir_tasa",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Resistir la tasa con los encomenderos",
+    "sabor": "Los encomenderos se organizan para que la nueva tasa no se cumpla.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "dato_real": "Las tasas que limitaban el trabajo de los indígenas encomendados se cumplieron mal por la resistencia de los encomenderos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Encomienda"
+   }
+  },
+  {
+   "desde": 1561,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_obispo_contra",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Buscar el apoyo del obispo",
+    "sabor": "Desde el púlpito se critica al gobierno. El obispo tiene sus propias quejas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Obispos y gobernadores chocaron varias veces por el trato a los indígenas y por la jurisdicción de cada uno.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_junta_guerra",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Reunir una junta de guerra",
+    "sabor": "Capitanes y vecinos discuten la estrategia en la frontera. Mandas con más respaldo.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "Los gobernadores convocaban juntas de guerra con militares y vecinos antes de decidir campañas en la frontera.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1565,
+   "hasta": 1786,
+   "carta": {
+    "id": "esc_c_col_corregidores",
+    "categoria": "estado",
+    "costo_pa": 2,
+    "titulo": "Nombrar corregidores en los partidos",
+    "sabor": "Un corregidor en cada partido para hacer justicia y cobrar tributos en tu nombre.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Antes de las intendencias de 1786, el territorio se administraba por corregimientos a cargo de corregidores.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_socorro_virrey",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Pedir socorro al virrey del Perú",
+    "sabor": "Hombres, armas y dinero desde Lima, a cambio de obediencia.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "El reino de Chile dependía del Virreinato del Perú, que enviaba refuerzos y fondos para la guerra en la frontera.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1700,
+   "carta": {
+    "id": "esc_c_col_mercedes_tierra",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Repartir mercedes de tierra",
+    "sabor": "Tierras para los vecinos que sirvieron en la conquista. Ellos te deben favor.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Los gobernadores entregaban mercedes de tierra a los vecinos; así se formaron las grandes estancias del valle central.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1580,
+   "hasta": 1700,
+   "carta": {
+    "id": "esc_c_col_obrajes",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Abrir un obraje de paños",
+    "sabor": "Telares para vestir a los soldados sin esperar los barcos.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "En el siglo XVI y XVII hubo obrajes de paños y jarcias en Chile, que trabajaron con mano de obra indígena.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Encomienda"
+   }
+  },
+  {
+   "desde": 1787,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_tribunal_mineria",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Instalar el Tribunal de Minería",
+    "sabor": "Un tribunal y un fondo propios para los mineros del Norte Chico.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "A fines del siglo XVIII se organizó en Chile el Tribunal de Minería, según las ordenanzas de Nueva España.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1758,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_casa_huerfanos",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Sostener la Casa de Huérfanos",
+    "sabor": "Limosnas y rentas para recibir a los niños abandonados.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "En 1758 se fundó en Santiago la Casa de Huérfanos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1777,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_censo",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Contar a los habitantes del obispado",
+    "sabor": "Curas y funcionarios recorren las parroquias para saber cuántos son.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "Entre 1777 y 1778 se hizo por orden real un recuento de la población del obispado de Santiago.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_caminos_reales",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Reparar los caminos reales",
+    "sabor": "Cuadrillas de vecinos arreglan los pasos del camino de la costa y de la cordillera.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "regional",
+      "campana": 0.8
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El Camino Real unía La Serena, Santiago y Concepción; su mantención dependía de los cabildos y de los vecinos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores de Chile (1540-1810)"
+   }
+  },
+  {
+   "desde": 1811,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_reglamento",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Dictar un reglamento constitucional",
+    "sabor": "Un texto breve que dice quién manda mientras dura la crisis de la monarquía.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "En 1812 se dictó el Reglamento Constitucional Provisorio, que reconocía a Fernando VII pero declaraba que Chile se gobernaría por sí mismo.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1820,
+   "carta": {
+    "id": "esc_c_ind_contribucion",
+    "categoria": "hacienda",
+    "costo_pa": 1,
+    "titulo": "Cobrar una contribución de guerra",
+    "sabor": "Las haciendas entregan caballos, ganado y dinero para el ejército.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Las campañas de 1813 a 1820 se sostuvieron con contribuciones extraordinarias y requisiciones a los vecinos.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1811-1823"
+   }
+  },
+  {
+   "desde": 1818,
+   "hasta": 1822,
+   "carta": {
+    "id": "esc_c_ind_senado",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Nombrar un Senado consultivo",
+    "sabor": "Cinco senadores revisan tus decretos. Te dan respaldo y te frenan.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "La Constitución provisoria de 1818 creó un Senado de cinco miembros nombrados por el Director Supremo.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1811-1823"
+   }
+  },
+  {
+   "desde": 1817,
+   "hasta": 1823,
+   "carta": {
+    "id": "esc_c_ind_legion_merito",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Crear la Legión al Mérito",
+    "sabor": "Una condecoración para premiar servicios a la patria. Algunos la ven como una nobleza nueva.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.2,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "En 1817 se creó la Legión al Mérito de Chile para premiar servicios militares y civiles.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Bernardo O'Higgins Riquelme (1778-1842)"
+   }
+  },
+  {
+   "desde": 1817,
+   "hasta": 1823,
+   "carta": {
+    "id": "esc_c_ind_titulos_nobleza",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Abolir los títulos de nobleza",
+    "sabor": "Fuera los escudos de las puertas y los mayorazgos. La aristocracia no lo olvidará.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "En 1817 se abolieron los títulos de nobleza y se ordenó retirar los escudos de armas de las casas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Bernardo O'Higgins Riquelme (1778-1842)"
+   }
+  },
+  {
+   "desde": 1817,
+   "hasta": 1823,
+   "carta": {
+    "id": "esc_c_ind_academia_militar",
+    "categoria": "seguridad",
+    "costo_pa": 1,
+    "titulo": "Abrir una academia militar",
+    "sabor": "Oficiales formados en Chile para un ejército permanente.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "En 1817 se fundó la Academia Militar para formar oficiales del ejército.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Bernardo O'Higgins Riquelme (1778-1842)"
+   }
+  },
+  {
+   "desde": 1820,
+   "hasta": 1821,
+   "carta": {
+    "id": "esc_c_ind_expedicion_peru",
+    "categoria": "seguridad",
+    "costo_pa": 3,
+    "titulo": "Enviar la Expedición Libertadora al Perú",
+    "sabor": "Barcos, soldados y el empréstito: todo a la campaña que debe cerrar la guerra.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "En agosto de 1820 zarpó desde Valparaíso la Expedición Libertadora del Perú.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Bernardo O'Higgins Riquelme (1778-1842)"
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1831,
+   "carta": {
+    "id": "esc_c_ind_cabildo_reclamo",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Reclamar en el cabildo de Santiago",
+    "sabor": "El cabildo de la capital siempre tiene algo que decirle al gobierno.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El cabildo de Santiago tuvo un papel decisivo en 1810 y en la abdicación del Director Supremo en 1823.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1811-1823"
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1831,
+   "carta": {
+    "id": "esc_c_ind_asamblea_provincia",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Levantar a la asamblea de provincia",
+    "sabor": "Concepción y Coquimbo no aceptan que todo se decida en Santiago.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "dato_real": "Las provincias de Concepción y Coquimbo se opusieron varias veces al gobierno de Santiago entre 1813 y 1831.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1812,
+   "hasta": 1831,
+   "carta": {
+    "id": "esc_c_ind_panfleto",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Circular un panfleto contra el gobierno",
+    "sabor": "Hojas impresas pasan de mano en mano en las chinganas y las tertulias.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Con la imprenta llegada en 1811 se multiplicaron los periódicos y hojas sueltas de los distintos bandos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1823,
+   "hasta": 1823,
+   "carta": {
+    "id": "esc_c_org_abolir_esclavitud",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Abolir la esclavitud",
+    "sabor": "Libertad para todos los esclavos que quedan en Chile. Los dueños piden compensación.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2,
+      "alcance": "nacional",
+      "campana": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "En 1823 el Congreso abolió la esclavitud en Chile, completando la libertad de vientres de 1811.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1824,
+   "hasta": 1826,
+   "carta": {
+    "id": "esc_c_org_estanco",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Entregar el estanco del tabaco para pagar el empréstito",
+    "sabor": "Una casa comercial tendrá el monopolio a cambio de servir la deuda de Londres.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.3,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -1.5
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    "dato_real": "En 1824 el estanco del tabaco y otros productos se entregó a una sociedad privada que se comprometió a pagar el empréstito de 1822.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): El primer empréstito"
+   }
+  },
+  {
+   "desde": 1826,
+   "hasta": 1827,
+   "carta": {
+    "id": "esc_c_org_federalismo",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Ensayar el federalismo",
+    "sabor": "Ocho provincias con asambleas propias y autoridades elegidas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "dato_real": "En 1826 el Congreso dictó leyes federales que dividieron el país en ocho provincias con asambleas; el ensayo duró poco.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1824,
+   "hasta": 1826,
+   "carta": {
+    "id": "esc_c_org_bienes_conventos",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Tomar los bienes de las órdenes religiosas",
+    "sabor": "Las propiedades de los conventos pasan al Estado para sanear la hacienda pública.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "En 1824 el gobierno incautó bienes de las órdenes regulares, lo que provocó un fuerte conflicto con la Iglesia.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1824,
+   "hasta": 1826,
+   "carta": {
+    "id": "esc_c_org_chiloe",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Expedicionar a Chiloé",
+    "sabor": "El último bastión realista en el sur debe caer.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "En enero de 1826 una expedición chilena incorporó Chiloé, último territorio realista en Chile.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1828,
+   "hasta": 1831,
+   "carta": {
+    "id": "esc_c_org_liceo",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Fundar un liceo moderno",
+    "sabor": "Profesores llegados de Europa y una enseñanza menos escolástica.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "En 1828 se fundó el Liceo de Chile, dirigido por un educador liberal llegado de España.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1823,
+   "hasta": 1831,
+   "carta": {
+    "id": "esc_c_org_intendentes",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Nombrar intendentes de confianza",
+    "sabor": "Un intendente leal en cada provincia vale más que una ley.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Entre 1823 y 1831 los gobiernos alternaron intendentes nombrados desde Santiago y autoridades elegidas en las provincias.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1823,
+   "hasta": 1828,
+   "carta": {
+    "id": "esc_c_org_congreso_constituyente",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Convocar un congreso constituyente",
+    "sabor": "Otra asamblea para otra Constitución. ¿Será la definitiva?",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Entre 1823 y 1828 Chile ensayó tres constituciones: la moralista de 1823, las leyes federales de 1826 y la liberal de 1828.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1823-1833"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1976,
+   "carta": {
+    "id": "esc_c_rm_regionalizacion",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Dividir el país en regiones",
+    "sabor": "Una comisión redibuja el mapa: provincias agrupadas en regiones con intendentes nombrados desde Santiago.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.0,
+      "alcance": "regional",
+      "campana": 1.0
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "El Decreto Ley 575 de 1974 dividió el país en regiones, numeradas de norte a sur, con intendentes designados.",
+    "fuente": "BCN Ley Chile: Decreto Ley 575 (1974), regionalización del país"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1976,
+   "carta": {
+    "id": "esc_c_rm_iva",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Crear el impuesto al valor agregado",
+    "sabor": "Un solo impuesto a las ventas reemplaza al antiguo impuesto en cascada. Recauda más y encarece lo que se compra.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El Decreto Ley 825 de 1974 creó el impuesto a las ventas y servicios (IVA), que reemplazó al impuesto a la compraventa.",
+    "fuente": "BCN Ley Chile: Decreto Ley 825 (1974), impuesto a las ventas y servicios"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1976,
+   "carta": {
+    "id": "esc_c_rm_shock",
+    "categoria": "hacienda",
+    "costo_pa": 3,
+    "titulo": "Aplicar el tratamiento de choque",
+    "sabor": "Recorte brusco del gasto y de la emisión para frenar la inflación. Hacienda promete que el costo será corto.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1,
+       "alcance": "nacional"
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    "dato_real": "En abril de 1975 se anunció un programa de recuperación económica con fuertes recortes del gasto; el PIB cayó 12,3 % ese año según el Banco Mundial (12,9 % según Cieplan).",
+    "fuente": "Banco Mundial (Indicadores del Desarrollo Mundial): Crecimiento del PIB, % anual, Chile (NY.GDP.MKTP.KD.ZG)"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1981,
+   "carta": {
+    "id": "esc_c_rm_aranceles",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Rebajar los aranceles a una tasa pareja",
+    "sabor": "Se abren las fronteras a los productos importados. Los consumidores ganan; muchas fábricas no resisten.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "diferido": {
+     "semanas": 13,
+     "texto": "Las importaciones más baratas bajan algunos precios.",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ]
+    },
+    "dato_real": "Los aranceles, que superaban el 100 % en promedio en 1973, bajaron a una tasa pareja de 10 % en 1979.",
+    "fuente": "CIEPLAN: Balance económico-social del régimen militar (30-abr-1988)"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_inversion_extranjera",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Dictar un estatuto para la inversión extranjera",
+    "sabor": "Reglas fijas y contratos con el Estado para atraer capitales de afuera.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "texto": "Llegan los primeros proyectos mineros.",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ]
+    },
+    "dato_real": "El Decreto Ley 600 de 1974 fijó el estatuto de la inversión extranjera, con contratos entre el Estado y el inversionista.",
+    "fuente": "BCN Ley Chile: Decreto Ley 600 (1974), estatuto de la inversión extranjera"
+   }
+  },
+  {
+   "desde": 1980,
+   "hasta": 1981,
+   "carta": {
+    "id": "esc_c_rm_afp",
+    "categoria": "social",
+    "costo_pa": 3,
+    "titulo": "Crear las administradoras de fondos de pensiones",
+    "sabor": "Cada trabajador ahorra en su propia cuenta, administrada por empresas privadas. El fisco paga la transición.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "diferido": {
+     "semanas": 26,
+     "texto": "El ahorro de las cuentas empieza a financiar inversiones.",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ]
+    },
+    "dato_real": "El Decreto Ley 3.500 de 1980 creó el sistema de capitalización individual administrado por AFP; las Fuerzas Armadas y de Orden mantuvieron su propio sistema.",
+    "fuente": "BCN Ley Chile: Decreto Ley 3.500 (1980), nuevo sistema de pensiones"
+   }
+  },
+  {
+   "desde": 1979,
+   "hasta": 1980,
+   "carta": {
+    "id": "esc_c_rm_plan_laboral",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Dictar el Plan Laboral",
+    "sabor": "Nuevas reglas para sindicatos y huelgas: negociación solo dentro de cada empresa.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "Los decretos leyes 2.756 y 2.758 de 1979 regularon la organización sindical y limitaron la negociación colectiva a cada empresa.",
+    "fuente": "BCN Ley Chile: Decretos Leyes 2.756 y 2.758 (1979), organización sindical y negociación colectiva"
+   }
+  },
+  {
+   "desde": 1980,
+   "hasta": 1986,
+   "carta": {
+    "id": "esc_c_rm_municipalizacion",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Traspasar escuelas y consultorios a los municipios",
+    "sabor": "Las escuelas fiscales pasan a las municipalidades y se financian por alumno que asiste.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "El DFL 1-3.063 de 1980 permitió traspasar establecimientos de educación y salud a las municipalidades; el traspaso se hizo entre 1980 y 1986.",
+    "fuente": "BCN Ley Chile: DFL 1-3.063 (1980), traspaso de servicios a las municipalidades"
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1985,
+   "carta": {
+    "id": "esc_c_rm_isapres",
+    "categoria": "salud",
+    "costo_pa": 2,
+    "titulo": "Autorizar las instituciones de salud previsional",
+    "sabor": "Quien gana más puede llevar su cotización a un seguro privado. El sistema público se queda con los demás.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "El DFL 3 de 1981 del Ministerio de Salud permitió crear instituciones de salud previsional (isapres).",
+    "fuente": "BCN Ley Chile: DFL 3 (1981, Salud), instituciones de salud previsional"
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1982,
+   "carta": {
+    "id": "esc_c_rm_universidades",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Reestructurar las universidades",
+    "sabor": "Las sedes regionales se separan de las universidades estatales y se permiten universidades privadas.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Entre fines de 1980 y 1981 se dictaron nuevas normas sobre universidades: las sedes regionales se volvieron universidades propias y se autorizaron universidades privadas.",
+    "fuente": "BCN Ley Chile: DFL 1 (1980, Educación), normas sobre universidades"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_privatizar",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Licitar empresas de Corfo",
+    "sabor": "El Estado vende empresas para recaudar y achicarse. Los compradores son pocos y conocidos.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.3,
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.5
+      }
+     ]
+    },
+    "dato_real": "Entre 1985 y 1989 se vendieron empresas como CAP, Endesa, Entel, Chilectra y Soquimich; investigaciones posteriores cuestionaron precios bajo su valor.",
+    "fuente": "Radio Universidad de Chile: El irregular proceso de privatización de empresas estatales durante la dictadura (20-may-2016)"
+   }
+  },
+  {
+   "desde": 1985,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_capitalismo_popular",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Vender acciones a pequeños ahorrantes",
+    "sabor": "Bancos rescatados por el Estado se venden en acciones con crédito barato para trabajadores y jubilados.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "La Ley 18.401 de 1985 normalizó los bancos intervenidos y vendió sus acciones a pequeños inversionistas con crédito del Estado.",
+    "fuente": "BCN Ley Chile: Ley 18.401 (1985), normalización de bancos intervenidos"
+   }
+  },
+  {
+   "desde": 1979,
+   "hasta": 1982,
+   "carta": {
+    "id": "esc_c_rm_dolar_fijo",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Fijar el dólar",
+    "sabor": "Un tipo de cambio fijo ancla los precios. Si el cobre cae, el ancla se vuelve un lastre.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1,
+       "alcance": "nacional"
+      }
+     ]
+    },
+    "dato_real": "En junio de 1979 el dólar se fijó en 39 pesos; en junio de 1982, en plena crisis, se devaluó.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982"
+   }
+  },
+  {
+   "desde": 1982,
+   "hasta": 1983,
+   "carta": {
+    "id": "esc_c_rm_devaluar",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Devaluar el peso",
+    "sabor": "Abandonar el dólar fijo alivia a los exportadores y hunde a los endeudados en dólares.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "dato_real": "El 14 de junio de 1982 se abandonó el tipo de cambio fijo; las deudas en dólares de empresas y familias se dispararon.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Crisis económica 1982"
+   }
+  },
+  {
+   "desde": 1982,
+   "hasta": 1985,
+   "carta": {
+    "id": "esc_c_rm_garantizar_depositos",
+    "categoria": "hacienda",
+    "costo_pa": 3,
+    "titulo": "Garantizar los depósitos de los bancos",
+    "sabor": "El Banco Central sale a sostener a la banca quebrada. Se evita el pánico; la cuenta la paga el fisco por años.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "La crisis bancaria de 1982-1983 obligó a intervenir bancos y financieras; el Banco Central estimó su costo en una parte muy alta del producto de un año.",
+    "fuente": "Banco Central de Chile: Chilean Banking Crisis of the 1980s: Solutions and Estimation of the Costs, Documento de Trabajo N° 104 (2001)"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_rm_empleo_minimo",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Ampliar el Programa de Empleo Mínimo",
+    "sabor": "Trabajos municipales pagados muy por debajo del ingreso mínimo. Sostiene a muchas familias y las deja en la precariedad.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.8
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El Programa de Empleo Mínimo (PEM) nació en 1975 y el POJH en 1982; pagaban bastante menos que el ingreso mínimo.",
+    "fuente": "Programa de Economía del Trabajo (PET), en Memoria Chilena: Los trabajadores del Programa de Empleo Mínimo (1988)"
+   }
+  },
+  {
+   "desde": 1978,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_subsidio_vivienda",
+    "categoria": "vivienda",
+    "costo_pa": 2,
+    "titulo": "Entregar subsidios habitacionales",
+    "sabor": "El Estado aporta una parte, la familia ahorra y un banco presta el resto.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "Desde fines de los años setenta la política de vivienda pasó a un subsidio a la demanda: ahorro previo, aporte del Estado y crédito.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_pension_asistencial",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Pagar pensiones asistenciales",
+    "sabor": "Una pensión pequeña para ancianos e inválidos pobres que no cotizaron.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "El Decreto Ley 869 de 1975 creó las pensiones asistenciales para ancianos e inválidos carentes de recursos.",
+    "fuente": "BCN Ley Chile: Decreto Ley 869 (1975), pensiones asistenciales"
+   }
+  },
+  {
+   "desde": 1976,
+   "hasta": 1977,
+   "carta": {
+    "id": "esc_c_rm_codelco",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Reorganizar la gran minería del cobre",
+    "sabor": "Las minas nacionalizadas se agrupan en una sola corporación del Estado.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El Decreto Ley 1.350 de 1976 creó la Corporación Nacional del Cobre de Chile (Codelco).",
+    "fuente": "BCN Ley Chile: Decreto Ley 1.350 (1976), Corporación Nacional del Cobre de Chile"
+   }
+  },
+  {
+   "desde": 1982,
+   "hasta": 1983,
+   "carta": {
+    "id": "esc_c_rm_concesiones_mineras",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Dictar la ley de concesiones mineras",
+    "sabor": "Concesiones con garantías firmes para atraer a la minería privada.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.3
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "diferido": {
+     "semanas": 26,
+     "texto": "Llegan las primeras inversiones mineras privadas.",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ]
+    },
+    "dato_real": "La Ley 18.097 de 1982, orgánica constitucional, reguló las concesiones mineras; el Código de Minería llegó en 1983 (Ley 18.248).",
+    "fuente": "BCN Ley Chile: Ley 18.097 (1982), orgánica constitucional sobre concesiones mineras"
+   }
+  },
+  {
+   "desde": 1976,
+   "hasta": 1980,
+   "carta": {
+    "id": "esc_c_rm_consejo_estado",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Consultar al Consejo de Estado",
+    "sabor": "Un órgano consultivo de notables revisa los proyectos del régimen. Da respaldo, no votos.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.2,
+      "alcance": "nacional",
+      "campana": 0.2
+     }
+    ],
+    "dato_real": "En 1976 se creó el Consejo de Estado, órgano consultivo que revisó el proyecto de Constitución plebiscitado en 1980.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Constitución Política (1980)"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1980,
+   "carta": {
+    "id": "esc_c_rm_comision_constitucion",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Encargar un proyecto de Constitución",
+    "sabor": "Una comisión de juristas redacta una nueva Constitución a puerta cerrada.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Una comisión de estudio trabajó desde 1973 en el anteproyecto de la Constitución de 1980, que se aprobó en un plebiscito sin registros electorales.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Constitución Política (1980)"
+   }
+  },
+  {
+   "desde": 1986,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_rm_leyes_politicas",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Dictar las leyes de partidos y del registro electoral",
+    "sabor": "Vuelven los registros y los partidos legales, con las reglas que fija el régimen.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La Ley 18.556 de 1986 reorganizó el registro electoral y el Servel; la Ley 18.603 de 1987 reguló los partidos políticos.",
+    "fuente": "BCN Ley Chile: Leyes 18.556 (1986) y 18.603 (1987), registro electoral y partidos políticos"
+   }
+  },
+  {
+   "desde": 1987,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_rm_registros",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Reabrir los registros electorales",
+    "sabor": "Las oficinas de inscripción vuelven a abrir. Cada nuevo inscrito es una incógnita.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Los registros electorales, destruidos en 1973, se reabrieron en 1987; al cerrar en 1988 había más de 7,4 millones de inscritos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+   }
+  },
+  {
+   "desde": 1989,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_banco_central",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Dar autonomía al Banco Central",
+    "sabor": "El Banco Central queda fuera del alcance del próximo gobierno.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La Ley 18.840 de octubre de 1989 dio autonomía constitucional al Banco Central.",
+    "fuente": "BCN Ley Chile: Ley 18.840 (1989), orgánica constitucional del Banco Central"
+   }
+  },
+  {
+   "desde": 1989,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_loce",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Dictar la ley orgánica de enseñanza",
+    "sabor": "Una ley de quórum alto fija las reglas de la educación antes del cambio de gobierno.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La Ley 18.962, orgánica constitucional de enseñanza, se publicó el 10 de marzo de 1990, un día antes del traspaso del mando.",
+    "fuente": "BCN Ley Chile: Ley 18.962 (1990), orgánica constitucional de enseñanza"
+   }
+  },
+  {
+   "desde": 1985,
+   "hasta": 1987,
+   "carta": {
+    "id": "esc_c_rm_acuerdo_nacional",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Firmar un acuerdo nacional por la democracia",
+    "sabor": "Partidos de centro y derecha moderada firman juntos una salida pactada.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "dato_real": "En agosto de 1985, con la mediación del arzobispo de Santiago, partidos de oposición y de derecha firmaron el Acuerdo Nacional para la Transición a la Plena Democracia.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990"
+   }
+  },
+  {
+   "desde": 1983,
+   "hasta": 1986,
+   "carta": {
+    "id": "esc_c_rm_protesta_nacional",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Convocar una jornada de protesta",
+    "sabor": "Cacerolas al anochecer y comercio cerrado. El régimen responde con fuerza.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "dato_real": "Desde mayo de 1983 hubo jornadas nacionales de protesta, convocadas primero por los trabajadores del cobre.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1973-1990"
+   }
+  },
+  {
+   "desde": 1976,
+   "hasta": 1989,
+   "carta": {
+    "id": "esc_c_rm_recurso_amparo",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Presentar recursos de amparo",
+    "sabor": "Abogados de la Vicaría presentan amparos uno tras otro. Casi todos se rechazan, todos quedan registrados.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Vicaría de la Solidaridad (1976-1992) presentó miles de recursos de amparo y reunió un archivo que después sirvió a la verdad y la justicia.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Vicaría de la Solidaridad (1973-1992)"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_rm_comando_no",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Organizar un comando por el No",
+    "sabor": "Diecisiete partidos se ponen de acuerdo en una sola cosa: votar No.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "En febrero de 1988 se formó la Concertación de Partidos por el No, que coordinó la campaña y el recuento paralelo.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_franja_si",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Encargar la franja del Sí",
+    "sabor": "Quince minutos diarios de televisión para defender la obra del régimen.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La franja televisiva del Sí y del No se emitió todas las noches entre el 5 de septiembre y el 1 de octubre de 1988.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_observadores",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Recibir observadores extranjeros",
+    "sabor": "Parlamentarios y expertos de otros países llegan a mirar las mesas. Molestan, y dan garantías.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Delegaciones extranjeras observaron el plebiscito; la oposición organizó además su propio recuento paralelo.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_computo_oficial",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Preparar el cómputo oficial de Interior",
+    "sabor": "La Subsecretaría del Interior entregará los resultados por boletines durante la noche.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "La noche del 5 de octubre el Ministerio del Interior entregó un primer cómputo favorable al Sí y luego no informó durante unas cuatro horas.",
+    "fuente": "Revista Bits de Ciencia, Departamento de Ciencias de la Computación, Universidad de Chile: La hazaña del recuento paralelo del plebiscito"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_obras_campana",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Inaugurar obras antes de votar",
+    "sabor": "Cortes de cinta en cada región durante la campaña.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     }
+    ],
+    "dato_real": "Durante 1988 el gobierno multiplicó las inauguraciones y los anuncios de obras regionales.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_apoderados",
+    "categoria": "oposicion",
+    "costo_pa": 1,
+    "titulo": "Reclutar apoderados de mesa",
+    "sabor": "Un voluntario en cada mesa para cuidar los votos.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "Los partidos del No reunieron decenas de miles de apoderados; el Partido Humanista aportó unos 30 mil.",
+    "fuente": "Emol: Triunfo del NO: el rol que jugaron los actuales partidos en el plebiscito de 1988 (31-ago-2018)"
+   }
+  },
+  {
+   "desde": 1988,
+   "hasta": 1988,
+   "carta": {
+    "id": "esc_c_pl_recuento_paralelo",
+    "categoria": "oposicion",
+    "costo_pa": 2,
+    "titulo": "Montar el recuento paralelo",
+    "sabor": "Computadores prestados, actas fotocopiadas y una red de teléfonos para saber el resultado antes que el gobierno.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El recuento paralelo del Comando por el No informó a las 22:00 cerca de 60 % para el No con las primeras mesas.",
+    "fuente": "Revista Bits de Ciencia, Departamento de Ciencias de la Computación, Universidad de Chile: La hazaña del recuento paralelo del plebiscito"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1994,
+   "carta": {
+    "id": "esc_c_tr_reparacion",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Crear la corporación de reparación",
+    "sabor": "Pensiones, salud y becas para las familias de las víctimas que reconoció la Comisión Rettig.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.123 de 1992 creó la Corporación Nacional de Reparación y Reconciliación y una pensión de reparación para los familiares.",
+    "fuente": "BCN Ley Chile: Ley 19.123 (1992), Corporación Nacional de Reparación y Reconciliación"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_reforma_tributaria",
+    "categoria": "hacienda",
+    "costo_pa": 3,
+    "titulo": "Subir impuestos para el gasto social",
+    "sabor": "Un acuerdo con la oposición sube el IVA y el impuesto a las empresas para financiar programas sociales.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La reforma tributaria de 1990 (Ley 18.985), pactada con parte de la oposición, financió el aumento del gasto social.",
+    "fuente": "BCN Ley Chile: Ley 18.985 (1990), reforma tributaria"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_estatuto_docente",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Dictar el Estatuto Docente",
+    "sabor": "Carrera, estabilidad y remuneraciones comunes para los profesores municipales.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.070 de 1991 aprobó el Estatuto de los Profesionales de la Educación.",
+    "fuente": "BCN Ley Chile: Ley 19.070 (1991), Estatuto Docente"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_gobiernos_regionales",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Crear los gobiernos regionales",
+    "sabor": "Cada región tendrá un consejo regional que decide parte de la inversión.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La reforma de 1991 y la Ley 19.175 de 1992 crearon los gobiernos regionales con consejos regionales.",
+    "fuente": "BCN Ley Chile: Ley 19.175 (1992), orgánica constitucional sobre gobierno y administración regional"
+   }
+  },
+  {
+   "desde": 1995,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_juntas_vecinos",
+    "categoria": "descentralizacion",
+    "costo_pa": 1,
+    "titulo": "Fortalecer las juntas de vecinos",
+    "sabor": "Personalidad jurídica simple y fondos concursables para las organizaciones del barrio.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "regional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 19.418 de 1995 reguló las juntas de vecinos y las demás organizaciones comunitarias.",
+    "fuente": "BCN Ley Chile: Ley 19.418 (1995), juntas de vecinos y organizaciones comunitarias"
+   }
+  },
+  {
+   "desde": 1994,
+   "hasta": 1999,
+   "carta": {
+    "id": "esc_c_tr_ley_ambiental",
+    "categoria": "medioambiente",
+    "costo_pa": 2,
+    "titulo": "Dictar la ley de bases del medio ambiente",
+    "sabor": "Todo proyecto grande deberá pasar una evaluación ambiental.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.300 de 1994 fijó las bases del medio ambiente y el sistema de evaluación de impacto ambiental.",
+    "fuente": "BCN Ley Chile: Ley 19.300 (1994), bases generales del medio ambiente"
+   }
+  },
+  {
+   "desde": 1997,
+   "hasta": 2005,
+   "carta": {
+    "id": "esc_c_tr_jornada_completa",
+    "categoria": "educacion",
+    "costo_pa": 3,
+    "titulo": "Extender la jornada escolar completa",
+    "sabor": "Más horas de clase y nuevas salas en miles de escuelas. Una obra de años.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2,
+      "alcance": "nacional",
+      "campana": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.532 de 1997 creó el régimen de jornada escolar completa diurna y financió la infraestructura.",
+    "fuente": "BCN Ley Chile: Ley 19.532 (1997), jornada escolar completa diurna"
+   }
+  },
+  {
+   "desde": 1998,
+   "hasta": 2005,
+   "carta": {
+    "id": "esc_c_tr_reforma_procesal",
+    "categoria": "seguridad",
+    "costo_pa": 3,
+    "titulo": "Implantar la reforma procesal penal",
+    "sabor": "Fiscales, defensores y juicios orales en lugar del juez que investigaba y fallaba.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "El Código Procesal Penal (Ley 19.696 de 2000) se aplicó por regiones desde 2000 y llegó a Santiago en 2005.",
+    "fuente": "BCN Ley Chile: Ley 19.696 (2000), Código Procesal Penal"
+   }
+  },
+  {
+   "desde": 2000,
+   "hasta": 2003,
+   "carta": {
+    "id": "esc_c_tr_seguro_cesantia",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Crear el seguro de cesantía",
+    "sabor": "Trabajadores, empleadores y Estado aportan a un fondo para cuando llegue el despido.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.728 de 2001 estableció el seguro de desempleo.",
+    "fuente": "BCN Ley Chile: Ley 19.728 (2001), seguro de desempleo"
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2006,
+   "carta": {
+    "id": "esc_c_tr_auge",
+    "categoria": "salud",
+    "costo_pa": 3,
+    "titulo": "Garantizar la atención de enfermedades prioritarias",
+    "sabor": "Plazos y precios garantizados para una lista de enfermedades, en el sistema público y en las isapres.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2.5,
+      "alcance": "nacional",
+      "campana": 2.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.966 de 2004 creó el régimen de garantías explícitas en salud (AUGE o GES).",
+    "fuente": "BCN Ley Chile: Ley 19.966 (2004), régimen de garantías en salud"
+   }
+  },
+  {
+   "desde": 2004,
+   "hasta": 2006,
+   "carta": {
+    "id": "esc_c_tr_reformas_2005",
+    "categoria": "politica",
+    "costo_pa": 3,
+    "titulo": "Reformar la Constitución de 1980",
+    "sabor": "Fin de los senadores designados y vitalicios y de la inamovilidad de los comandantes en jefe.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2,
+      "alcance": "nacional",
+      "campana": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "requisitos": {
+     "ley": "reforma_constitucional",
+     "quorum": "reforma_constitucional"
+    },
+    "dato_real": "La Ley 20.050 de 2005 reformó la Constitución: suprimió los senadores designados y vitalicios y devolvió al Presidente la facultad de remover a los comandantes en jefe.",
+    "fuente": "BCN Ley Chile: Ley 20.050 (2005), reforma constitucional"
+   }
+  },
+  {
+   "desde": 2003,
+   "hasta": 2005,
+   "carta": {
+    "id": "esc_c_tr_divorcio",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Aprobar una nueva ley de matrimonio civil",
+    "sabor": "Chile es de los últimos países sin divorcio. El debate divide a todas las bancadas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.947 de 2004, nueva ley de matrimonio civil, incorporó el divorcio.",
+    "fuente": "BCN Ley Chile: Ley 19.947 (2004), matrimonio civil"
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2004,
+   "carta": {
+    "id": "esc_c_tr_alta_direccion",
+    "categoria": "estado",
+    "costo_pa": 2,
+    "titulo": "Concursar los cargos directivos del Estado",
+    "sabor": "Los jefes de servicio se eligen por concurso, no solo por confianza política.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.882 de 2003 creó el Sistema de Alta Dirección Pública.",
+    "fuente": "BCN Ley Chile: Ley 19.882 (2003), nuevo trato laboral y Alta Dirección Pública"
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_compras_publicas",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Licitar las compras del Estado en línea",
+    "sabor": "Todo organismo publica lo que compra en un portal abierto.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 19.886 de 2003 reguló las compras públicas y creó la Dirección de Compras y Contratación Pública.",
+    "fuente": "BCN Ley Chile: Ley 19.886 (2003), bases sobre contratos administrativos de suministro"
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2004,
+   "carta": {
+    "id": "esc_c_tr_gasto_electoral",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Transparentar el gasto electoral",
+    "sabor": "Límites y aportes públicos a las campañas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 19.884 de 2003 reguló el financiamiento y el gasto electoral.",
+    "fuente": "BCN Ley Chile: Ley 19.884 (2003), transparencia, límite y control del gasto electoral"
+   }
+  },
+  {
+   "desde": 1996,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_tratado_comercio",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Firmar un tratado de libre comercio",
+    "sabor": "Aranceles más bajos con un socio grande. Ganan los exportadores; algunos sectores reclaman.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "texto": "Crecen las exportaciones al nuevo socio.",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      }
+     ]
+    },
+    "dato_real": "Desde los años noventa Chile firmó tratados de libre comercio con Canadá, México, la Unión Europea, Estados Unidos, Corea del Sur y China, entre otros.",
+    "fuente": "Subsecretaría de Relaciones Económicas Internacionales: Acuerdos comerciales vigentes"
+   }
+  },
+  {
+   "desde": 2002,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_chile_solidario",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Acompañar a las familias en extrema pobreza",
+    "sabor": "Un apoyo familiar que visita cada casa y conecta con los programas del Estado.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 19.949 de 2004 creó el sistema Chile Solidario.",
+    "fuente": "BCN Ley Chile: Ley 19.949 (2004), sistema Chile Solidario"
+   }
+  },
+  {
+   "desde": 2004,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_credito_aval",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Crear un crédito con aval del Estado",
+    "sabor": "Los bancos prestan para estudiar y el Estado garantiza.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.027 de 2005 creó el sistema de créditos con garantía estatal para estudios superiores.",
+    "fuente": "BCN Ley Chile: Ley 20.027 (2005), créditos para estudios superiores"
+   }
+  },
+  {
+   "desde": 2004,
+   "hasta": 2006,
+   "carta": {
+    "id": "esc_c_tr_royalty",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Cobrar un impuesto específico a la minería",
+    "sabor": "Las grandes mineras pagarán un impuesto propio sobre su resultado.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.026 de 2005 estableció un impuesto específico a la actividad minera.",
+    "fuente": "BCN Ley Chile: Ley 20.026 (2005), impuesto específico a la minería"
+   }
+  },
+  {
+   "desde": 2005,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_responsabilidad_fiscal",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Fijar una regla de balance estructural",
+    "sabor": "Ahorrar cuando el cobre está alto para gastar cuando cae.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.128 de 2006, sobre responsabilidad fiscal, dio rango legal a la regla de balance estructural y creó los fondos soberanos.",
+    "fuente": "BCN Ley Chile: Ley 20.128 (2006), responsabilidad fiscal"
+   }
+  },
+  {
+   "desde": 2007,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_reforma_previsional",
+    "categoria": "social",
+    "costo_pa": 3,
+    "titulo": "Crear la pensión básica solidaria",
+    "sabor": "Una pensión pagada por el Estado para quien no alcanzó a ahorrar.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2.5,
+      "alcance": "nacional",
+      "campana": 2.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.255 de 2008 creó el sistema de pensiones solidarias, con la pensión básica y el aporte previsional solidario.",
+    "fuente": "BCN Ley Chile: Ley 20.255 (2008), reforma previsional"
+   }
+  },
+  {
+   "desde": 2007,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_transparencia",
+    "categoria": "estado",
+    "costo_pa": 2,
+    "titulo": "Dictar la ley de acceso a la información pública",
+    "sabor": "Cualquier persona podrá pedir documentos al Estado, y un consejo vigilará que se los entreguen.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.285 de 2008 reguló el acceso a la información pública y creó el Consejo para la Transparencia.",
+    "fuente": "BCN Ley Chile: Ley 20.285 (2008), acceso a la información pública"
+   }
+  },
+  {
+   "desde": 2007,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_subvencion_preferencial",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Pagar más por los alumnos vulnerables",
+    "sabor": "Una subvención mayor por cada alumno prioritario, a cambio de metas de aprendizaje.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.248 de 2008 creó la subvención escolar preferencial.",
+    "fuente": "BCN Ley Chile: Ley 20.248 (2008), subvención escolar preferencial"
+   }
+  },
+  {
+   "desde": 2007,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_chile_crece",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Proteger la primera infancia",
+    "sabor": "Salas cuna, controles de salud y apoyo a cada niño desde la gestación.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.379 de 2009 institucionalizó el subsistema de protección a la infancia Chile Crece Contigo.",
+    "fuente": "BCN Ley Chile: Ley 20.379 (2009), sistema intersectorial de protección social"
+   }
+  },
+  {
+   "desde": 1995,
+   "hasta": 2001,
+   "carta": {
+    "id": "esc_c_tr_probidad",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Dictar normas de probidad administrativa",
+    "sabor": "Declaraciones de intereses y reglas contra el conflicto de intereses en la administración.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "La Ley 19.653 de 1999 estableció normas sobre probidad administrativa de los órganos del Estado.",
+    "fuente": "BCN Ley Chile: Ley 19.653 (1999), probidad administrativa"
+   }
+  },
+  {
+   "desde": 1999,
+   "hasta": 2000,
+   "carta": {
+    "id": "esc_c_tr_mesa_dialogo",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Convocar la Mesa de Diálogo sobre derechos humanos",
+    "sabor": "Abogados de derechos humanos, militares, iglesias y académicos en una misma mesa.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "La Mesa de Diálogo sesionó entre 1999 y 2000; en enero de 2001 las Fuerzas Armadas entregaron un informe con datos sobre unas 200 víctimas, en parte erróneos.",
+    "fuente": "Amnistía Internacional: Chile: las Fuerzas Armadas y Carabineros deben revelar toda la verdad (AMR 22/001/2001, 23-ene-2001)"
+   }
+  },
+  {
+   "desde": 1993,
+   "hasta": 2009,
+   "carta": {
+    "id": "esc_c_tr_concesiones",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Concesionar autopistas a privados",
+    "sabor": "Los privados construyen y cobran peaje; el Estado fija las reglas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.25,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1,
+       "alcance": "nacional"
+      }
+     ]
+    },
+    "dato_real": "Desde 1993 el sistema de concesiones de obras públicas financió autopistas, aeropuertos y cárceles con inversión privada.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-"
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2011,
+   "carta": {
+    "id": "esc_c_s21_reconstruccion",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Financiar la reconstrucción tras el terremoto",
+    "sabor": "Un fondo especial con donaciones y recursos del Estado para reconstruir escuelas, hospitales y viviendas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2,
+      "alcance": "regional",
+      "campana": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.444 de 2010 creó el Fondo Nacional de la Reconstrucción y estableció incentivos tributarios para las donaciones.",
+    "fuente": "BCN Ley Chile: Ley 20.444 (2010), Fondo Nacional de la Reconstrucción"
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2012,
+   "carta": {
+    "id": "esc_c_s21_posnatal",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Extender el posnatal a seis meses",
+    "sabor": "Un permiso posnatal parental que puede compartirse entre la madre y el padre.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.545 de 2011 extendió el descanso posnatal con un permiso posnatal parental.",
+    "fuente": "BCN Ley Chile: Ley 20.545 (2011), protección a la maternidad y permiso posnatal parental"
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_voto_voluntario",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Inscribir a todos y hacer voluntario el voto",
+    "sabor": "Millones de personas quedan inscritas de una vez. Nadie sabe cuántas irán a votar.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La Ley 20.568 de 2012 estableció la inscripción automática y el voto voluntario.",
+    "fuente": "BCN Ley Chile: Ley 20.568 (2012), inscripción automática y voto voluntario"
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_participacion",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Abrir consejos de la sociedad civil",
+    "sabor": "Cada servicio público tendrá un consejo consultivo de organizaciones.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 20.500 de 2011 reguló las asociaciones y la participación ciudadana en la gestión pública.",
+    "fuente": "BCN Ley Chile: Ley 20.500 (2011), asociaciones y participación ciudadana"
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_etiquetado",
+    "categoria": "salud",
+    "costo_pa": 1,
+    "titulo": "Etiquetar los alimentos altos en azúcar, sal y grasas",
+    "sabor": "Sellos negros en los envases y fin de los juguetes en las cajas de comida.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.606 de 2012 reguló la composición nutricional de los alimentos y su publicidad; los sellos rigieron desde 2016.",
+    "fuente": "BCN Ley Chile: Ley 20.606 (2012), composición nutricional de los alimentos y su publicidad"
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_antidiscriminacion",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Aprobar una ley contra la discriminación",
+    "sabor": "Una acción judicial para quien sea discriminado arbitrariamente.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.609 de 2012 estableció medidas contra la discriminación arbitraria.",
+    "fuente": "BCN Ley Chile: Ley 20.609 (2012), medidas contra la discriminación"
+   }
+  },
+  {
+   "desde": 2010,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_calidad_educacion",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Crear la Agencia de Calidad de la Educación",
+    "sabor": "Evaluar, ordenar y apoyar a las escuelas según sus resultados.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.529 de 2011 creó el sistema de aseguramiento de la calidad, con la Agencia de Calidad y la Superintendencia de Educación.",
+    "fuente": "BCN Ley Chile: Ley 20.529 (2011), sistema nacional de aseguramiento de la calidad de la educación"
+   }
+  },
+  {
+   "desde": 2014,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_reforma_tributaria",
+    "categoria": "hacienda",
+    "costo_pa": 3,
+    "titulo": "Subir los impuestos a las empresas",
+    "sabor": "Una reforma grande para financiar la educación. El debate será largo y duro.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2.5
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.780 de 2014 subió el impuesto de primera categoría y cambió la tributación de las rentas.",
+    "fuente": "BCN Ley Chile: Ley 20.780 (2014), reforma tributaria"
+   }
+  },
+  {
+   "desde": 2014,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_fin_binominal",
+    "categoria": "politica",
+    "costo_pa": 3,
+    "titulo": "Reemplazar el sistema binominal",
+    "sabor": "Distritos más grandes, más diputados y cuotas de género en las listas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La Ley 20.840 de 2015 sustituyó el sistema binominal por uno proporcional, aumentó los parlamentarios y exigió cuotas de género.",
+    "fuente": "BCN Ley Chile: Ley 20.840 (2015), sistema electoral proporcional"
+   }
+  },
+  {
+   "desde": 2013,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_union_civil",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Aprobar el acuerdo de unión civil",
+    "sabor": "Un contrato que reconoce a las parejas que conviven, del mismo o de distinto sexo.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.830 de 2015 creó el acuerdo de unión civil.",
+    "fuente": "BCN Ley Chile: Ley 20.830 (2015), acuerdo de unión civil"
+   }
+  },
+  {
+   "desde": 2014,
+   "hasta": 2017,
+   "carta": {
+    "id": "esc_c_s21_inclusion_escolar",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Terminar el copago y la selección escolar",
+    "sabor": "Las escuelas con aporte del Estado no podrán cobrar, seleccionar ni lucrar.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.845 de 2015, de inclusión escolar, reguló la admisión y eliminó el financiamiento compartido y el lucro en escuelas subvencionadas.",
+    "fuente": "BCN Ley Chile: Ley 20.845 (2015), inclusión escolar"
+   }
+  },
+  {
+   "desde": 2013,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_lobby",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Registrar las reuniones de lobby",
+    "sabor": "Toda reunión de una autoridad con un gestor de intereses queda en un registro público.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "La Ley 20.730 de 2014 reguló el lobby y las gestiones de intereses particulares ante las autoridades.",
+    "fuente": "BCN Ley Chile: Ley 20.730 (2014), lobby"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2017,
+   "carta": {
+    "id": "esc_c_s21_partidos",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Refundar los partidos y prohibir aportes de empresas",
+    "sabor": "Los partidos deberán reinscribir a sus militantes; las empresas ya no podrán financiar campañas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "En 2016 la Ley 20.900 fortaleció la democracia y prohibió los aportes de empresas; la Ley 20.915 obligó a los partidos a refundarse.",
+    "fuente": "BCN Ley Chile: Leyes 20.900 y 20.915 (2016), democracia y partidos políticos"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2018,
+   "carta": {
+    "id": "esc_c_s21_probidad",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Exigir declaraciones de patrimonio e intereses",
+    "sabor": "Las autoridades publican lo que tienen y lo que deben, y dejan en fideicomiso ciertas inversiones.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "La Ley 20.880 de 2016 reguló la probidad en la función pública y la prevención de conflictos de intereses.",
+    "fuente": "BCN Ley Chile: Ley 20.880 (2016), probidad y conflictos de intereses"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2017,
+   "carta": {
+    "id": "esc_c_s21_reforma_laboral",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Fortalecer a los sindicatos",
+    "sabor": "Titularidad sindical y fin del reemplazo de trabajadores en huelga.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 20.940 de 2016 modernizó las relaciones laborales y prohibió el reemplazo de trabajadores en huelga.",
+    "fuente": "BCN Ley Chile: Ley 20.940 (2016), modernización del sistema de relaciones laborales"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2018,
+   "carta": {
+    "id": "esc_c_s21_tres_causales",
+    "categoria": "salud",
+    "costo_pa": 2,
+    "titulo": "Despenalizar el aborto en tres causales",
+    "sabor": "Riesgo de vida de la mujer, inviabilidad del feto y violación. Un debate de años.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.030 de 2017 reguló la despenalización de la interrupción voluntaria del embarazo en tres causales.",
+    "fuente": "BCN Ley Chile: Ley 21.030 (2017), interrupción del embarazo en tres causales"
+   }
+  },
+  {
+   "desde": 2016,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_educacion_publica",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Crear los servicios locales de educación",
+    "sabor": "Las escuelas municipales pasan, por etapas, a servicios del Estado especializados.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.040 de 2017 creó el Sistema de Educación Pública y los Servicios Locales de Educación.",
+    "fuente": "BCN Ley Chile: Ley 21.040 (2017), Sistema de Educación Pública"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_gratuidad",
+    "categoria": "educacion",
+    "costo_pa": 3,
+    "titulo": "Dar gratuidad en la educación superior",
+    "sabor": "Matrícula y arancel pagados por el Estado para los estudiantes de menores ingresos.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2.5,
+      "alcance": "nacional",
+      "campana": 2.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La gratuidad empezó en 2016 por glosa presupuestaria y quedó en la Ley 21.091 de 2018 sobre educación superior.",
+    "fuente": "BCN Ley Chile: Ley 21.091 (2018), educación superior"
+   }
+  },
+  {
+   "desde": 2016,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_gobernadores",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Elegir a los gobernadores regionales",
+    "sabor": "Las regiones votarán por su autoridad. Los delegados del Presidente quedan para el orden público.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "regional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_organica_constitucional",
+     "quorum": "ley_organica_constitucional"
+    },
+    "dato_real": "La reforma de 2017 y la Ley 21.073 de 2018 regularon la elección de gobernadores regionales; la primera fue en 2021.",
+    "fuente": "BCN Ley Chile: Ley 21.073 (2018), elección de gobernadores regionales"
+   }
+  },
+  {
+   "desde": 2016,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_identidad_genero",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Reconocer la identidad de género",
+    "sabor": "Un trámite para cambiar el nombre y el sexo registral.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.120 de 2018 reconoció y dio protección al derecho a la identidad de género.",
+    "fuente": "BCN Ley Chile: Ley 21.120 (2018), identidad de género"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_reciclaje",
+    "categoria": "medioambiente",
+    "costo_pa": 1,
+    "titulo": "Obligar a los productores a reciclar",
+    "sabor": "Quien vende envases, neumáticos o aparatos debe hacerse cargo de recolectarlos.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "La Ley 20.920 de 2016 creó la responsabilidad extendida del productor y el fomento al reciclaje.",
+    "fuente": "BCN Ley Chile: Ley 20.920 (2016), responsabilidad extendida del productor"
+   }
+  },
+  {
+   "desde": 2017,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_bolsas",
+    "categoria": "medioambiente",
+    "costo_pa": 1,
+    "titulo": "Prohibir las bolsas plásticas en el comercio",
+    "sabor": "Adiós a la bolsa del supermercado.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 21.100 de 2018 prohibió la entrega de bolsas plásticas de comercio.",
+    "fuente": "BCN Ley Chile: Ley 21.100 (2018), bolsas plásticas"
+   }
+  },
+  {
+   "desde": 2019,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_proceso_constituyente",
+    "categoria": "politica",
+    "costo_pa": 3,
+    "titulo": "Abrir un proceso para una nueva Constitución",
+    "sabor": "Un plebiscito de entrada y una convención elegida para redactar.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1.5
+     }
+    ],
+    "requisitos": {
+     "ley": "reforma_constitucional",
+     "quorum": "reforma_constitucional"
+    },
+    "dato_real": "La Ley 21.200 de diciembre de 2019 reformó la Constitución para un procedimiento de nueva Constitución, con plebiscito de entrada en 2020.",
+    "fuente": "BCN Ley Chile: Ley 21.200 (2019), procedimiento para una nueva Constitución"
+   }
+  },
+  {
+   "desde": 2020,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_ingreso_emergencia",
+    "categoria": "social",
+    "costo_pa": 3,
+    "titulo": "Pagar un ingreso familiar de emergencia",
+    "sabor": "Transferencias mensuales a los hogares sin ingresos durante la pandemia.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2,
+      "alcance": "nacional",
+      "campana": 2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.230 de 2020 creó el Ingreso Familiar de Emergencia.",
+    "fuente": "BCN Ley Chile: Ley 21.230 (2020), Ingreso Familiar de Emergencia"
+   }
+  },
+  {
+   "desde": 2020,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_proteccion_empleo",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Suspender contratos con cargo al seguro de cesantía",
+    "sabor": "Las empresas cerradas suspenden sin despedir; los trabajadores cobran del seguro.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.227 de 2020 permitió suspender la relación laboral con pago desde el seguro de cesantía durante la pandemia.",
+    "fuente": "BCN Ley Chile: Ley 21.227 (2020), protección del empleo"
+   }
+  },
+  {
+   "desde": 2019,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_senapred",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Crear un servicio nacional de prevención de desastres",
+    "sabor": "La antigua oficina de emergencias se convierte en un servicio con planes de riesgo en cada región.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "La Ley 21.364 de 2021 creó el Sistema Nacional de Prevención y Respuesta ante Desastres y el Senapred.",
+    "fuente": "BCN Ley Chile: Ley 21.364 (2021), Sistema Nacional de Prevención y Respuesta ante Desastres"
+   }
+  },
+  {
+   "desde": 2018,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_transformacion_digital",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Digitalizar los trámites del Estado",
+    "sabor": "Expedientes electrónicos y fin del papel en los servicios públicos, por etapas.",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "La Ley 21.180 de 2019 de transformación digital del Estado ordenó que los procedimientos administrativos sean electrónicos.",
+    "fuente": "BCN Ley Chile: Ley 21.180 (2019), transformación digital del Estado"
+   }
+  },
+  {
+   "desde": 1973,
+   "hasta": 1974,
+   "carta": {
+    "id": "esc_c_rm_libertad_precios",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Liberar los precios",
+    "sabor": "Se eliminan los precios oficiales de miles de productos. Vuelven a las vitrinas, pero más caros.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "dato_real": "En octubre de 1973 se liberó la mayoría de los precios fijados; según el INE el IPC subió 508,1 % entre diciembre de 1972 y diciembre de 1973.",
+    "fuente": "INE: Índice de Precios al Consumidor, variación de diciembre de 1973"
+   }
+  },
+  {
+   "desde": 1973,
+   "hasta": 1975,
+   "carta": {
+    "id": "esc_c_rm_devolucion_empresas",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Devolver las empresas intervenidas",
+    "sabor": "Las industrias requisadas vuelven a sus dueños; las que compró el Estado se ponen a la venta.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "Desde fines de 1973 las empresas requisadas o intervenidas durante la Unidad Popular volvieron a sus dueños, y en 1974 Corfo empezó a vender las que había comprado.",
+    "fuente": "CIEPLAN: Balance económico-social del régimen militar (30-abr-1988)"
+   }
+  },
+  {
+   "desde": 1973,
+   "hasta": 1975,
+   "carta": {
+    "id": "esc_c_rm_conara",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Crear una comisión de reforma administrativa",
+    "sabor": "Un equipo estudia cómo reorganizar ministerios, servicios y provincias.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "El Decreto Ley 212 de 1973 creó la Comisión Nacional de la Reforma Administrativa (Conara), que preparó la regionalización.",
+    "fuente": "BCN Ley Chile: Decreto Ley 212 (1973), Comisión Nacional de la Reforma Administrativa"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1975,
+   "carta": {
+    "id": "esc_c_rm_impuesto_renta",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Dictar una nueva ley de impuesto a la renta",
+    "sabor": "Un solo cuerpo legal para el impuesto de las empresas y de las personas.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "El Decreto Ley 824 de 1974 fijó la ley sobre impuesto a la renta, que con muchas reformas sigue vigente.",
+    "fuente": "BCN Ley Chile: Decreto Ley 824 (1974), ley sobre impuesto a la renta"
+   }
+  },
+  {
+   "desde": 1974,
+   "hasta": 1978,
+   "carta": {
+    "id": "esc_c_rm_parcelas",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Asignar parcelas de la reforma agraria",
+    "sabor": "Las tierras expropiadas se dividen: parte vuelve a sus antiguos dueños, parte se entrega en parcelas y parte se remata.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     }
+    ],
+    "dato_real": "Desde 1974 la Corporación de la Reforma Agraria devolvió tierras a sus antiguos dueños y asignó parcelas individuales; muchos asignatarios terminaron vendiéndolas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Reforma agraria (1962-1973)"
+   }
+  },
+  {
+   "desde": 1975,
+   "hasta": 1975,
+   "carta": {
+    "id": "esc_c_rm_peso",
+    "categoria": "hacienda",
+    "costo_pa": 1,
+    "titulo": "Cambiar el escudo por el peso",
+    "sabor": "Una moneda nueva con tres ceros menos, para dejar atrás la inflación de tres dígitos.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.2,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.3
+     }
+    ],
+    "dato_real": "El Decreto Ley 1.123 de 1975 reemplazó el escudo por el peso, a razón de mil escudos por peso, desde el 29 de septiembre de 1975.",
+    "fuente": "BCN Ley Chile: Decreto Ley 1.123 (1975), nueva unidad monetaria"
+   }
+  },
+  {
+   "desde": 1981,
+   "hasta": 1985,
+   "carta": {
+    "id": "esc_c_rm_codigo_aguas",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Dictar el Código de Aguas",
+    "sabor": "El derecho a usar el agua se separa de la tierra y se puede comprar y vender.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "El DFL 1.122 de 1981 fijó el Código de Aguas, que separó los derechos de agua de la propiedad de la tierra y permitió transarlos.",
+    "fuente": "BCN Ley Chile: DFL 1.122 (1981), Código de Aguas"
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_fosis",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Crear un fondo de inversión social",
+    "sabor": "Recursos para proyectos de las organizaciones de los barrios y del campo más pobres.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 18.989 de 1990 creó el Ministerio de Planificación y Cooperación y el Fondo de Solidaridad e Inversión Social (Fosis).",
+    "fuente": "BCN Ley Chile: Ley 18.989 (1990), Ministerio de Planificación y Fosis"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_sernam",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Crear el Servicio Nacional de la Mujer",
+    "sabor": "Un servicio público para las políticas de igualdad entre hombres y mujeres.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "La Ley 19.023 de 1991 creó el Servicio Nacional de la Mujer (Sernam).",
+    "fuente": "BCN Ley Chile: Ley 19.023 (1991), Servicio Nacional de la Mujer"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1993,
+   "carta": {
+    "id": "esc_c_tr_injuv",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Crear el Instituto Nacional de la Juventud",
+    "sabor": "Programas para los jóvenes que crecieron en dictadura y no encuentran trabajo.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.6,
+      "alcance": "nacional",
+      "campana": 0.6
+     },
+     {
+      "ind": "capital",
+      "delta": -0.2
+     }
+    ],
+    "dato_real": "La Ley 19.042 de 1991 creó el Instituto Nacional de la Juventud.",
+    "fuente": "BCN Ley Chile: Ley 19.042 (1991), Instituto Nacional de la Juventud"
+   }
+  },
+  {
+   "desde": 1992,
+   "hasta": 1994,
+   "carta": {
+    "id": "esc_c_tr_ley_indigena",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Dictar una ley indígena",
+    "sabor": "Reconocer a los pueblos originarios, proteger sus tierras y crear una corporación de desarrollo.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.2,
+      "alcance": "nacional",
+      "campana": 1.2
+     },
+     {
+      "ind": "capital",
+      "delta": -0.8
+     }
+    ],
+    "dato_real": "La Ley 19.253 de 1993 reconoció a los pueblos indígenas, protegió sus tierras y creó la Corporación Nacional de Desarrollo Indígena (Conadi).",
+    "fuente": "BCN Ley Chile: Ley 19.253 (1993), ley indígena"
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1992,
+   "carta": {
+    "id": "esc_c_tr_reforma_laboral",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Reformar el Plan Laboral",
+    "sabor": "Nuevas reglas de despido, sindicatos y negociación colectiva, pactadas con empresarios y la CUT.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "requisitos": {
+     "ley": "ley_simple",
+     "quorum": "ley_simple"
+    },
+    "dato_real": "Las leyes 19.010 de 1990 y 19.069 de 1991 cambiaron las reglas de despido, de organización sindical y de negociación colectiva.",
+    "fuente": "BCN Ley Chile: Leyes 19.010 (1990) y 19.069 (1991)"
+   }
+  },
+  {
+   "desde": 1991,
+   "hasta": 1992,
+   "carta": {
+    "id": "esc_c_tr_municipales",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Elegir alcaldes y concejales",
+    "sabor": "Los municipios vuelven a ser elegidos por los vecinos después de casi veinte años.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.6,
+      "alcance": "regional",
+      "campana": 1.6
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "dato_real": "La Ley 19.097 de 1991 reformó la Constitución para elegir concejales; las primeras elecciones municipales democráticas desde 1971 fueron el 28 de junio de 1992.",
+    "fuente": "BCN Ley Chile: Ley 19.097 (1991), reforma constitucional sobre municipios"
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1994,
+   "carta": {
+    "id": "esc_c_tr_p900",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Apoyar a las 900 escuelas más pobres",
+    "sabor": "Talleres, textos y monitores para las escuelas básicas con peores resultados.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1,
+      "alcance": "nacional",
+      "campana": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.3
+     }
+    ],
+    "dato_real": "Desde 1990 el programa de las 900 escuelas (P-900) apoyó a las escuelas básicas con peores resultados de aprendizaje.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-"
+   }
+  },
+  {
+   "desde": 1990,
+   "hasta": 1991,
+   "carta": {
+    "id": "esc_c_tr_indultos",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Revisar las causas de los presos políticos",
+    "sabor": "Leyes que pasan sus procesos a la justicia civil y permiten indultarlos.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "En 1991 un conjunto de leyes pasó a la justicia ordinaria causas de presos políticos y permitió al Presidente indultarlos.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-"
+   }
+  },
+  {
+   "desde": 1996,
+   "hasta": 1999,
+   "carta": {
+    "id": "esc_c_tr_mercosur",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Asociarse al Mercosur",
+    "sabor": "Un acuerdo con los vecinos del Atlántico para comerciar con menos aranceles.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "En 1996 Chile firmó un acuerdo de complementación económica que lo hizo país asociado del Mercosur.",
+    "fuente": "Biblioteca del Congreso Nacional (BCN), Historia Política: Periodo 1990-"
+   }
+  },
+  {
+   "desde": 1997,
+   "hasta": 2000,
+   "carta": {
+    "id": "esc_c_tr_puertos",
+    "categoria": "transportes",
+    "costo_pa": 2,
+    "titulo": "Modernizar los puertos del Estado",
+    "sabor": "Cada puerto estatal se convierte en una empresa y concesiona sus frentes de atraque.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.2,
+      "alcance": "regional",
+      "campana": 1.2
+     },
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 19.542 de 1997 modernizó el sector portuario estatal: dividió la Empresa Portuaria de Chile en empresas autónomas por puerto.",
+    "fuente": "BCN Ley Chile: Ley 19.542 (1997), modernización del sector portuario estatal"
+   }
+  },
+  {
+   "desde": 1997,
+   "hasta": 2000,
+   "carta": {
+    "id": "esc_c_tr_consumidor",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Proteger los derechos de los consumidores",
+    "sabor": "Una ley para reclamar contra cobros abusivos y publicidad engañosa.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 19.496 de 1997 estableció normas sobre protección de los derechos de los consumidores.",
+    "fuente": "BCN Ley Chile: Ley 19.496 (1997), protección de los derechos de los consumidores"
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_desarrollo_social",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Crear el Ministerio de Desarrollo Social",
+    "sabor": "Un ministerio que coordine los programas sociales y evalúe si funcionan.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.4,
+      "alcance": "nacional",
+      "campana": 0.4
+     }
+    ],
+    "dato_real": "La Ley 20.530 de 2011 creó el Ministerio de Desarrollo Social.",
+    "fuente": "BCN Ley Chile: Ley 20.530 (2011), Ministerio de Desarrollo Social"
+   }
+  },
+  {
+   "desde": 2012,
+   "hasta": 2013,
+   "carta": {
+    "id": "esc_c_s21_ingreso_etico",
+    "categoria": "social",
+    "costo_pa": 2,
+    "titulo": "Crear el ingreso ético familiar",
+    "sabor": "Bonos para las familias más pobres por asistencia escolar, controles de salud y trabajo.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5,
+      "alcance": "nacional",
+      "campana": 1.5
+     }
+    ],
+    "dato_real": "La Ley 20.595 de 2012 creó el Ingreso Ético Familiar, con bonos por deberes y por logros.",
+    "fuente": "BCN Ley Chile: Ley 20.595 (2012), Ingreso Ético Familiar"
+   }
+  },
+  {
+   "desde": 2011,
+   "hasta": 2012,
+   "carta": {
+    "id": "esc_c_s21_sernac_financiero",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Proteger a los deudores de bancos y casas comerciales",
+    "sabor": "Nuevas facultades para fiscalizar contratos de créditos y tarjetas.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 20.555 de 2011 dio al Sernac facultades sobre los servicios financieros.",
+    "fuente": "BCN Ley Chile: Ley 20.555 (2011), Sernac Financiero"
+   }
+  },
+  {
+   "desde": 2013,
+   "hasta": 2014,
+   "carta": {
+    "id": "esc_c_s21_deporte",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Crear el Ministerio del Deporte",
+    "sabor": "Recintos, ligas escolares y apoyo a deportistas bajo un ministerio propio.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.2
+     }
+    ],
+    "dato_real": "La Ley 20.686 de 2013 creó el Ministerio del Deporte.",
+    "fuente": "BCN Ley Chile: Ley 20.686 (2013), Ministerio del Deporte"
+   }
+  },
+  {
+   "desde": 2015,
+   "hasta": 2016,
+   "carta": {
+    "id": "esc_c_s21_ministerio_mujer",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Crear el Ministerio de la Mujer y la Equidad de Género",
+    "sabor": "El servicio de la mujer se convierte en ministerio.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.7,
+      "alcance": "nacional",
+      "campana": 0.7
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "La Ley 20.820 de 2015 creó el Ministerio de la Mujer y la Equidad de Género.",
+    "fuente": "BCN Ley Chile: Ley 20.820 (2015), Ministerio de la Mujer y la Equidad de Género"
+   }
+  },
+  {
+   "desde": 2018,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_ciencia",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Crear el Ministerio de Ciencia",
+    "sabor": "Un ministerio para la ciencia, la tecnología y la innovación.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.4,
+      "alcance": "nacional",
+      "campana": 0.4
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.3
+     }
+    ],
+    "dato_real": "La Ley 21.105 de 2018 creó el Ministerio de Ciencia, Tecnología, Conocimiento e Innovación.",
+    "fuente": "BCN Ley Chile: Ley 21.105 (2018), Ministerio de Ciencia"
+   }
+  },
+  {
+   "desde": 2018,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_defensoria_ninez",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Instalar la Defensoría de la Niñez",
+    "sabor": "Una institución autónoma que vigile los derechos de niños y niñas.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.8,
+      "alcance": "nacional",
+      "campana": 0.8
+     },
+     {
+      "ind": "capital",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "La Ley 21.067 de 2018 creó la Defensoría de los Derechos de la Niñez.",
+    "fuente": "BCN Ley Chile: Ley 21.067 (2018), Defensoría de los Derechos de la Niñez"
+   }
+  },
+  {
+   "desde": 2018,
+   "hasta": 2019,
+   "carta": {
+    "id": "esc_c_s21_aula_segura",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Facultar a los directores para expulsar por violencia",
+    "sabor": "Los directores podrán suspender y expulsar a estudiantes involucrados en hechos graves.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "La Ley 21.128 de 2018, llamada Aula Segura, facultó a los directores para suspender y expulsar por actos de violencia grave.",
+    "fuente": "BCN Ley Chile: Ley 21.128 (2018), Aula Segura"
+   }
+  },
+  {
+   "desde": 2021,
+   "hasta": 2021,
+   "carta": {
+    "id": "esc_c_s21_migracion",
+    "categoria": "estado",
+    "costo_pa": 2,
+    "titulo": "Dictar una nueva ley de migración",
+    "sabor": "Reemplazar el decreto de 1975 con un servicio nacional de migraciones y nuevas visas.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "La Ley 21.325 de 2021 de Migración y Extranjería reemplazó al decreto ley de 1975 y creó el Servicio Nacional de Migraciones.",
+    "fuente": "BCN Ley Chile: Ley 21.325 (2021), Migración y Extranjería"
+   }
+  },
+  {
+   "desde": 1814,
+   "hasta": 1817,
+   "carta": {
+    "id": "esc_c_ind_audiencia_restablecida",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Restablecer la Real Audiencia",
+    "sabor": "El tribunal del rey vuelve a sesionar en Santiago y revisa lo que hicieron los patriotas.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "La Real Audiencia de Santiago, disuelta por los patriotas en 1811, fue restablecida durante la Reconquista.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
+   }
+  },
+  {
+   "desde": 1814,
+   "hasta": 1817,
+   "carta": {
+    "id": "esc_c_ind_vindicacion",
+    "categoria": "seguridad",
+    "costo_pa": 1,
+    "titulo": "Crear un tribunal de vindicación",
+    "sabor": "Los vecinos sospechosos deben probar su lealtad al rey para recuperar sus bienes.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Durante la Reconquista funcionó un Tribunal de Vindicación que juzgaba la conducta de los vecinos durante la Patria Vieja.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
+   }
+  },
+  {
+   "desde": 1814,
+   "hasta": 1817,
+   "carta": {
+    "id": "esc_c_ind_cerrar_instituto",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Cerrar el Instituto Nacional",
+    "sabor": "El colegio de los patriotas se clausura y vuelven las aulas de la Universidad de San Felipe.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Durante la Reconquista se cerraron el Instituto Nacional y la Biblioteca Nacional; el Instituto reabrió en 1819.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
+   }
+  },
+  {
+   "desde": 1813,
+   "hasta": 1817,
+   "carta": {
+    "id": "esc_c_ind_requisas",
+    "categoria": "seguridad",
+    "costo_pa": 1,
+    "titulo": "Requisar caballos y ganado para el ejército",
+    "sabor": "Las haciendas entregan caballos, mulas y reses para mover a la tropa.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "En la guerra de la Independencia los dos bandos requisaron caballos, mulas y ganado de las haciendas para sus ejércitos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1811,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_aduana_talcahuano",
+    "categoria": "hacienda",
+    "costo_pa": 1,
+    "titulo": "Cobrar derechos en los puertos abiertos",
+    "sabor": "Los barcos extranjeros pagan al llegar; la caja patriota respira.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.3
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.3
+     }
+    ],
+    "dato_real": "El reglamento de libre comercio de 1811 abrió los puertos de Valdivia, Talcahuano, Valparaíso y Coquimbo al comercio extranjero, con derechos de aduana.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1600,
+   "carta": {
+    "id": "esc_c_col_lavaderos",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Explotar los lavaderos de oro",
+    "sabor": "El oro de los esteros paga las campañas, a costa del trabajo forzado de los indígenas.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ],
+    "dato_real": "En los primeros años de la conquista se explotaron lavaderos de oro como los de Marga Marga, con trabajo forzado de indígenas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1650,
+   "carta": {
+    "id": "esc_c_col_ganado",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Repartir semillas y ganado",
+    "sabor": "Trigo, vides, vacas y caballos de Europa cambian el valle central.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.2,
+      "alcance": "nacional",
+      "campana": 0.2
+     }
+    ],
+    "dato_real": "Con la conquista llegaron el trigo, la vid y el ganado europeo; a fines del siglo XVI el sebo y los cueros ya se embarcaban al Perú.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1600,
+   "carta": {
+    "id": "esc_c_col_refuerzos_peru",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Enviar a un capitán por refuerzos al Perú",
+    "sabor": "Un capitán parte con oro para traer soldados, caballos y armas.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "En los primeros años los gobernadores enviaron capitanes al Perú a buscar hombres y pertrechos; sin esos refuerzos la conquista no se sostenía.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
   }
  ]
 }

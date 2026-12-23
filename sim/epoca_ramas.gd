@@ -1,7 +1,7 @@
 class_name EpocaRamas
 extends RefCounted
 ## Ramas de los hechos de una época (ronda 2, área épocas; dueño: las protestas de 1957 y las huelgas reprimidas siguen siendo decisiones
-## interactivas). Contenido curado en tools/epocas_ramas.json, que tools/importar_epocas.py copia a indice.json › escenario.ramas:
+## interactivas). Contenido curado en tools/epocas_ramas.json, que tools/importar_epocas.py copia a indice.json › escenario.propias.ramas:
 ##   {"ramas": [{"evento": "esc_ev_1957_abril", "opciones": [{texto, efectos, cadena: {evento: "r_…", semanas}}],
 ##               "siguientes": [{id: "r_…", titulo, descripcion, familia, fuente, historia, opciones: [...]}]}]}
 ## Para cada rama cuyo evento está en el escenario (un hecho «esc_…» o un evento de la época «esc_g_…»), sus opciones reemplazan a las del
@@ -15,7 +15,7 @@ const PREFIJO := "esc_r_"
 
 static func aplicar(cfg: Dictionary, evs: Array, r: Dictionary) -> Array:
 	## Copia de `evs` con las ramas de cfg › ramas (ver la cabecera).
-	var lista: Array = ((cfg.get("ramas", {}) as Dictionary).get("ramas", [])) if cfg.get("ramas") is Dictionary else []
+	var lista: Array = (cfg.get("propias", {}) as Dictionary).get("ramas", []) if cfg.get("propias") is Dictionary else []
 	if lista.is_empty():
 		return evs
 	var out: Array = evs.duplicate()

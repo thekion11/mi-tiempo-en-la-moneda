@@ -3,12 +3,14 @@ sim/escenario_eventos.gd › EscenarioEventos; docs/ESCENARIOS.md): mismas regla
 
 medidor = {"id", "rotulo", "descripcion", "fuente", "inicial", "semanal", "desde", "hasta", "sigue": [{ind, peso}], "decisiones": [{evento,
 deltas}], "tramos": [{desde, hasta, texto, efectos, economia, aviso, censura}], "carteras": [ministerio], "rebote", "votacion": {semana, umbral,
-si, no}}: valor de 0 a 100; semanal, pesos y efectos de un tramo hasta max_semanal_medidor; deltas de una decisión hasta max_delta_medidor;
+si, no}, "lectura": {cada, titulo, descripcion, normal}}: valor de 0 a 100; semanal, pesos y efectos de un tramo hasta max_semanal_medidor; deltas de una decisión hasta max_delta_medidor;
 hasta max_tramos_medidor tramos; los eventos de «decisiones» son del escenario y tienen al menos tantas opciones como deltas.
 Ramas: la «cadena» de una opción es {evento, semanas}, con un evento de tipo «cadena» del mismo escenario y de 1 a las semanas del mandato."""
 import math
 
-CLAVES = {"id", "rotulo", "descripcion", "fuente", "inicial", "semanal", "desde", "hasta", "sigue", "decisiones", "tramos", "carteras", "rebote", "votacion"}
+CLAVES = {"id", "rotulo", "descripcion", "fuente", "inicial", "semanal", "desde", "hasta", "sigue", "decisiones", "tramos", "carteras", "rebote", "votacion",
+          "lectura"}
+CLAVES_LECTURA = {"cada", "titulo", "descripcion", "normal"}
 CLAVES_TRAMO = {"desde", "hasta", "texto", "efectos", "economia", "aviso", "censura"}
 CLAVES_AVISO = {"titulo", "descripcion", "efectos"}
 ESCALA = 100.0  # = EscenarioMedidor.ESCALA
@@ -88,6 +90,9 @@ def ramas(e: dict, leyes: dict, err: list) -> None:
             if not isinstance(c, dict) or len(c) != 2 or c.get("evento") not in destinos or not _entero(c.get("semanas")) or not 1 <= c["semanas"] <= semanas:
                 err.append(f"evento «{ev.get('id')}»: «cadena» lleva {{evento, semanas}} con un evento «cadena» del escenario y de 1 a {semanas} semanas")
                 return
+    pedidos = {op["cadena"]["evento"] for ev in lista if isinstance(ev, dict) for op in (ev.get("opciones") if isinstance(ev.get("opciones"), list) else [])
+               if isinstance(op, dict) and isinstance(op.get("cadena"), dict)}
+    err += [f"evento «{d}»: ninguna opción lo pide con «cadena», así que nunca llegaría" for d in sorted(destinos - pedidos, key=str)]
 
 
 def errores(e: dict, reglas: dict, leyes: dict, ministros: list, texto, err: list) -> None:
@@ -154,6 +159,15 @@ def errores(e: dict, reglas: dict, leyes: dict, ministros: list, texto, err: lis
         else:
             for lado in ("si", "no"):
                 _aviso(v.get(lado), f"«medidor.votacion.{lado}»", reglas, leyes, texto, err, True)
+    if "lectura" in c:
+        x = c["lectura"]
+        if not isinstance(x, dict) or any(k not in CLAVES_LECTURA for k in x) or not _entero(x.get("cada")) or not 1 <= x["cada"] <= semanas:
+            err.append(f"«medidor.lectura» lleva {{cada, titulo, descripcion, normal}}: «cada» va de 1 a {semanas} semanas")
+        else:
+            for k, m, obl in (("titulo", "max_titulo_evento", True), ("descripcion", "max_texto_evento", True), ("normal", "max_texto_presion", False)):
+                msg = texto(x.get(k), reglas[m], reglas, obl)
+                if msg:
+                    err.append(f"«medidor.lectura.{k}» {msg}")
 
 
 def autoprueba(validar, base: dict, args: tuple) -> list:
@@ -166,7 +180,8 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
     ok = {"id": "pol", "rotulo": "Polarización", "inicial": 40, "semanal": 0.5, "desde": 1, "hasta": 10, "sigue": [{"ind": "cohesion", "peso": -0.5}],
           "decisiones": [{"evento": "esc_x", "deltas": [-5, 5]}], "carteras": ["min_interior"], "rebote": 20,
           "tramos": [{"desde": 60, "texto": "Paros", "efectos": [{"ind": "aprobacion", "delta": -0.5}], "economia": {"inflacion": 1}, "aviso": aviso, "censura": True}],
-          "votacion": {"semana": 5, "umbral": 50, "si": dict(aviso, efectos=[{"ind": "capital", "delta": 2}]), "no": aviso}}
+          "votacion": {"semana": 5, "umbral": 50, "si": dict(aviso, efectos=[{"ind": "capital", "delta": 2}]), "no": aviso},
+          "lectura": {"cada": 4, "titulo": "Lectura", "descripcion": "$rotulo: $valor. $estado", "normal": "Calma."}}
     con = lambda **k: dict(base, eventos=[ev, rama], medidor=dict(ok, **k))  # noqa: E731
     malos = [dict(base, medidor=[]), con(inicial=101), con(semanal=reglas["max_semanal_medidor"] + 1), con(otra=1), con(rotulo=""),
              con(decisiones=[{"evento": "esc_z", "deltas": [1]}]), con(decisiones=[{"evento": "esc_x", "deltas": [1, 2, 3]}]),
@@ -175,8 +190,11 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
              con(tramos=[dict(ok["tramos"][0], efectos=[{"ind": "capital", "delta": 9}])]), con(tramos=[dict(ok["tramos"][0], censura="si")]),
              con(tramos=[ok["tramos"][0]] * (reglas["max_tramos_medidor"] + 1)), con(votacion={"semana": 0, "umbral": 50, "si": aviso, "no": aviso}),
              con(votacion={"semana": 5, "umbral": 50, "si": aviso}), con(hasta=999), con(desde=5, hasta=2),
+             con(lectura={"cada": 0, "titulo": "a", "descripcion": "b"}), con(lectura={"cada": 2, "titulo": "", "descripcion": "b"}),
+             con(lectura={"cada": 2, "titulo": "a", "descripcion": "b", "otra": 1}),
              dict(base, eventos=[dict(ev, opciones=[{"texto": "a", "efectos": [], "cadena": {"evento": "esc_x", "semanas": 2}}]), rama]),
              dict(base, eventos=[ev, dict(rama, tipo="programado")]), dict(base, eventos=[ev, dict(rama, dia_objetivo=3)]),
+             dict(base, eventos=[dict(ev, opciones=[{"texto": "a", "efectos": []}]), rama]),
              dict(base, eventos=[dict(ev, opciones=[{"texto": "a", "efectos": [], "cadena": {"evento": "esc_y", "semanas": 0}}]), rama])]
     fallos = []
     for c in malos:
