@@ -250,18 +250,18 @@ static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 			continue
 		if String(r["motivo"]) != "fin_mandato" or (cfg.get("prioridad", []) as Array).has(String(f["id"])):
 			return String(f["id"])
-		var v := _destaca(f, r, cfg.get("escalas", {}))
+		var v := _destaca(f, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))
 		if v > mejor_v:
 			mejor_v = v
 			mejor = String(f["id"])
 	return mejor
 
 
-static func _destaca(f: Dictionary, r: Dictionary, escalas: Dictionary) -> float:
+static func _destaca(f: Dictionary, r: Dictionary, escalas: Dictionary, bono: float) -> float:
 	## Cuánto sobresale el gobierno en el rasgo del final: lo que pasa su primera condición numérica (campo_min o campo_max) dividido
-	## por la escala del campo, más 0,1 por cada condición adicional (los finales más exigentes ganan el empate). Sin condición numérica:
+	## por la escala del campo, más `bono` (desenlaces › bono_condicion) por cada condición adicional (los finales más exigentes ganan el empate). Sin condición numérica:
 	## −1 (el final genérico solo gana si no hay otro).
-	var extra := 0.1 * float(f.size() - 3)  # id, motivo y la primera condición no suman
+	var extra := bono * float(f.size() - 3)  # id, motivo y la primera condición no suman
 	for k in f:
 		var clave := String(k)
 		if not (clave.ends_with("_min") or clave.ends_with("_max")) or clave.begins_with("tramo_"):
