@@ -58,9 +58,9 @@ static func texto_titular(motor: MotorTurno, t: Dictionary) -> String:
 	## Titular ya armado de un medio (TextosPrensa con el estilo del medio). La «ref» del estado va en español (no cambia con el
 	## idioma): se traduce aquí, antes de ponerla en la plantilla.
 	var r := String(t.get("ref", ""))
-	if r != "" and not r.begins_with("@") and Idioma.t(r) != r:
+	if r != "" and not r.begins_with("@") and Idioma.ref(r) != r:
 		t = t.duplicate()
-		t["ref"] = Idioma.t(r)
+		t["ref"] = Idioma.ref(r)
 	return TextosPrensa.titular(t, estilo(motor, String(t["medio"])))
 
 
