@@ -109,8 +109,8 @@ func _armar() -> void:
 	v.add_child(_texto)
 	_pista = Tema.etiqueta("Toca para seguir", 11, Tema.GRIS_CLARO, false, 600)
 	_pista.name = "Pista"
-	_pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	v.add_child(_pista)
+	_pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; _pista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var pie := HBoxContainer.new(); pie.name = "Pie"; pie.alignment = BoxContainer.ALIGNMENT_END; v.add_child(pie); pie.add_child(_pista)  # §R13: «Saltar» va dentro de la burbuja
 	_cola = Control.new()
 	_cola.name = "Cola"
 	_cola.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -128,7 +128,7 @@ func _armar() -> void:
 	_saltar = Tema.boton_secundario("Saltar", Tema.CREMA, Tema.TACTIL)
 	_saltar.name = "Saltar"; _saltar.custom_minimum_size = Vector2(104, Tema.TACTIL)
 	_saltar.pressed.connect(saltar)
-	add_child(_saltar)
+	pie.add_child(_saltar)
 	_burbuja.resized.connect(_colocar)
 	_lista.resized.connect(_colocar)
 
@@ -369,7 +369,7 @@ func _colocar() -> void:
 		return
 	var ancho := w > h or Disposicion.activa()
 	var m := 24.0 if ancho else 14.0
-	var abajo := h - Tema.margen_inferior(14.0)
+	var abajo := h * float(get_meta("arriba")) if has_meta("arriba") and not _scroll.visible else h - Tema.margen_inferior(14.0)  # §R13: meta «arriba» = la burbuja sobre el mapa
 	var esc := 5 if ancho else 4  # px por pixel del busto (32 × 36): 160 × 180 en horizontal, 128 × 144 en el teléfono
 	if h < 700.0 and not ancho:
 		esc = 3
@@ -386,9 +386,7 @@ func _colocar() -> void:
 	var bx := clampf(punta.x - 70.0 if _activo == 0 else punta.x + 70.0 - bw, m, w - m - bw)  # la burbuja se acerca a quien habla
 	var base_burbuja := abajo - alto_pers - COLA + 4.0
 	var interior := bw - 46.0  # márgenes de la burbuja (20 + 20) y su borde (3 + 3)
-	for l in [_texto, _pista]:
-		l.custom_minimum_size.x = interior  # el alto del texto con ajuste de línea se calcula ya a este ancho
-		l.size.x = interior
+	_texto.custom_minimum_size.x = interior; _texto.size.x = interior; _pista.custom_minimum_size.x = maxf(0.0, interior - _saltar.custom_minimum_size.x - 8.0)  # alto del texto ya a este ancho
 	_burbuja.custom_minimum_size.x = bw
 	_burbuja.size = Vector2(bw, 0.0)  # se ajusta a su alto mínimo
 	var bh := _burbuja.get_combined_minimum_size().y
@@ -400,7 +398,6 @@ func _colocar() -> void:
 	_cola.set_meta("base", clampf(punta.x, bx + 40.0, bx + bw - 40.0))
 	_cola.queue_redraw()
 	var arriba := Tema.margen_superior(12.0)
-	_saltar.size = _saltar.custom_minimum_size
 	if _scroll.visible:
 		var tope := arriba + Tema.TACTIL + 12.0
 		var fin := _burbuja.position.y - 12.0
@@ -411,8 +408,6 @@ func _colocar() -> void:
 		var alto := minf(contenido, minf(max_vis, maxf(fin - tope, Tema.TACTIL + 20.0)))
 		_scroll.position = Vector2(bx, fin - alto)
 		_scroll.size = Vector2(bw, alto)
-	var sobre := (_scroll.position.y if _scroll.visible else _burbuja.position.y) - _saltar.size.y - 8.0  # F4: sobre la burbuja, no tapa el contador
-	_saltar.position = Vector2(bx + bw - _saltar.size.x, maxf(arriba, sobre))
 
 
 func _dibujar_cola() -> void:
