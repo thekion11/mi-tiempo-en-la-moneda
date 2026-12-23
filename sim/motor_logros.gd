@@ -45,7 +45,7 @@ func catalogo() -> Array:
 
 func unico() -> bool:
 	## R1-equilibrio (22-dic-2026): con modo «unico» cada logro suma su bono una sola vez, al desbloquearse, en vez de cada semana.
-	return String(_cfg().get("modo", "semanal")) == "unico"
+	return String(_cfg().get("modo", "semanal")) == "unico" and not sin_tope()  # §R14: la habilidad oculta también quita este tope (vuelve el bono semanal)
 
 
 func bono_de(id: String) -> float:

@@ -746,6 +746,22 @@
 - `variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary` — Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
 - `advertencias(v: Dictionary, prop: Dictionary) -> Array[String]` — Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
 
+## `HabilidadMaestria` (`sim/habilidad_maestria.gd`)
+
+- `cumple(cond: Dictionary) -> bool` — ¿Se cumple ahora una condición de la habilidad oculta o de un req_cond?
+- `ramas_con_nivel(nivel: int) -> int` — Ramas principales (negociación, comunicación, gestión, hacienda) con algún nodo comprado de ese nivel o más.
+- `revelada() -> bool` — ¿Ya se reveló la habilidad oculta en esta carrera?
+- `senales() -> Dictionary` — {cumplidas, total}: cuántas condiciones de la habilidad oculta se cumplen ahora (la interfaz muestra solo la cuenta, no cuáles).
+- `amanecer() -> void` — Cada semana de gobierno (desde MotorHabilidades.amanecer): revela la habilidad oculta si se cumplen todas sus condiciones.
+- `eventos_semana() -> Array[Dictionary]` — Aviso breve de la semana en que se reveló la habilidad oculta (sin decisión; no gasta fichas del ritmo).
+- `poderes() -> Array[Dictionary]` — Poderes de los nodos comprados: [{id (del nodo), nombre, texto, costo, recarga, semanas (para volver), activo (semanas de efecto que quedan)}].
+- `recarga_restante(id: String) -> int` — Semanas que faltan para volver a usar el poder del nodo `id` (0 = listo).
+- `verificar_poder(id: String) -> Dictionary` — ¿Se puede usar ahora el poder del nodo `id`? {ok, costo} o {ok:false, razon}.
+- `usar_poder(id: String) -> Dictionary` — Usa el poder del nodo `id`: cobra movimientos, aplica sus efectos y lo deja en recarga. {ok} o {ok:false, razon} sin cambiar nada.
+- `reglas_temporales() -> Array` — Reglas de los poderes que siguen en efecto (para ReglasVigentes): [{clave: valor}].
+- `firma_temporales() -> Array` — Ids de los poderes con reglas en efecto (para la caché de ReglasVigentes).
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» (módulo habilidad, accion «poder»).
+
 ## `HechosPersonajes` (`sim/hechos_personajes.gd`)
 
 - `static titulo(_m: MotorTurno, carta_id: String) -> String` — Título de una carta (su id si no está en el catálogo).
@@ -1214,15 +1230,21 @@
 - `hitos_actuales() -> int` — Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
 - `puntos_semestres() -> int` — §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
 - `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
-- `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos).
+- `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos + puntos de otras fuentes, §R14).
+- `puntos_externos() -> int` — §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos.
+- `fijar_externos(fuente: String, n: int) -> void` — §R14: fija (no suma) los puntos que da una fuente externa al árbol, p. ej. fijar_externos("carrera", 3). Idempotente: el replay puede
+- `brillo_actual() -> int` — §R14: semestres de este gobierno que cerraron con la aprobación sobre semestre_brillante.umbral_aprobacion.
+- `puntos_brillo() -> int` — §R14: puntos por semestres brillantes del gobierno en curso (por_semestre cada uno, hasta tope_mandato).
 - `puntos_gastados() -> int` — Suma del costo de los nodos comprados.
 - `disponibles() -> int` — Puntos que puedes gastar ahora.
 - `mod(clave: String) -> float` — Modificador total de una clave (p. ej. "cohesion_desgaste", "cupos_tecnologia") sumando los nodos comprados. Las claves
+- `suma_mod(clave: String) -> float` — Suma sin tope de una clave de mods de los nodos comprados (§R14: tope_extra, sin_exclusion, logros_sin_tope).
 - `verificar(id: String) -> Dictionary` — ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
 - `comprar(id: String) -> Dictionary` — Compra el nodo `id`. {ok} o {ok:false, razon} sin cambiar nada.
 - `verificar_olvidar() -> Dictionary` — ¿Se puede «olvidar» (devolver todos los puntos)? Solo entre gobiernos.
 - `olvidar() -> Dictionary` — Devuelve todos los puntos gastados. {ok} o {ok:false, razon}.
-- `arbol() -> Array[Dictionary]` — Salida para la UI: nodos con {id, rama, nombre, texto, costo, comprado, motivo} (motivo "" = se puede comprar).
+- `arbol() -> Array[Dictionary]` — Salida para la UI: nodos con {id, rama, nivel, nombre, texto, costo, exp_min, comprado, motivo (""= se puede comprar), oculto (sin revelar:
+- `maximo() -> Dictionary` — §R14: cuánto falta para el personaje maximizado: {nodos, total, puntos_faltan} (puntos que cuestan los nodos sin comprar).
 - `amanecer() -> void` — Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo habilidad.
 
@@ -1290,6 +1312,7 @@
 - `unico() -> bool` — R1-equilibrio (22-dic-2026): con modo «unico» cada logro suma su bono una sola vez, al desbloquearse, en vez de cada semana.
 - `bono_de(id: String) -> float` — Bono de aprobación de un logro: el de las promesas o el común.
 - `bono_semanal() -> float` — Aprobación que suman los logros cada semana (0 en una partida con trucos y en modo «unico», donde suman una sola vez).
+- `sin_tope() -> bool` — §R14: la habilidad oculta «Leyenda viva» (mods.logros_sin_tope) quita el tope de los logros: cada uno vuelve a rendir completo.
 - `revisar() -> Array[String]` — Desbloquea los logros cuyas condiciones se cumplen ahora. Devuelve los ids nuevos.
 - `amanecer() -> void` — Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
 
@@ -1340,6 +1363,7 @@
 - `bono_aprobacion() -> int` — DISENO_V2 §11: movimientos extra por cada umbral de aprobación superado (tramos en leyes.json › bono_movimientos).
 - `fijar_movimientos() -> void` — Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 - `ahorro_movimientos() -> Dictionary` — Salida para la UI (solo lectura): {disponibles, ingreso, tope, tope_efectivo, se_guardan, se_pierden}. `ingreso` = base + bono + asesores de esta semana;
+- `costo_capital_meta() -> float` — §R12: capital político que cuesta cumplir una meta interna (sistemas_r8 › metas › costo_capital; 0 si no está).
 - `costo_capital() -> float` — Capital político que cuesta cada movimiento interno (leyes.json › movimientos_internos.costo_capital; R1-equilibrio, 22-dic-2026).
 - `metas_disponibles() -> Array[Dictionary]` — Metas que el jugador puede intentar ahora (sector con ministro, requisito previo cumplido, sin cumplir).
 - `tope_anual() -> int` — §R8: metas internas que se pueden cumplir en un año de gobierno.
@@ -1505,6 +1529,8 @@
 - `activos() -> Dictionary` — {id: semanas avanzadas} de los programas en curso.
 - `completas() -> Array` — Ids de las tecnologías ya completadas.
 - `estado_de(id: String) -> String` — «completa», «activa», «disponible» o «bloqueada» (le falta un requisito).
+- `faltan(id: String) -> Array[String]` — §R14, para la interfaz: nombres de lo que falta para investigar `id` (tecnologías y nodos de habilidad).
+- `abre(id: String) -> Array[String]` — §R14, para la interfaz: nombres de las tecnologías que piden `id`.
 - `semanas_restantes(id: String) -> int` — Semanas que le faltan a un programa activo (o su duración total si no ha empezado).
 - `verificar_inicio(id: String) -> Dictionary` — ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
 - `iniciar(id: String) -> Dictionary` — Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
@@ -1847,6 +1873,7 @@
 - `costo_tc(accion: String) -> Dictionary` — Costo de la preparación hoy: {movimientos, capital, fiscal, cohesion}. Negociar cuesta menos con el nodo «Mesa de coalición».
 - `verificar_tc(accion: String) -> Dictionary` — ¿Se puede preparar ahora? {ok, costo} o {ok:false, razon}.
 - `preparar_tc(accion: String) -> Dictionary` — Encarga el informe en derecho o negocia con la oposición. {ok, semanas} o {ok:false, razon} sin cambiar nada.
+- `cae_tc() -> void` — §R12: el Tribunal Constitucional derribó una ley del gobierno: cuesta capital (tc › capital_perdido_si_cae) y aprobación
 - `blindar_tc() -> void` — Bala «nombramiento»: el TC queda más favorable el resto del mandato.
 - `frenar_crisis() -> int` — Bala «estado de excepción»: quita los ecos negativos que la sala de crisis cobra cada semana. Devuelve cuántos quitó.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo r8.

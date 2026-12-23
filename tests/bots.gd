@@ -300,8 +300,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 	if est.etapa == "gobierno" and politica != "pasivo" and not motor.mod.consultas.pendiente().is_empty():  # §R7: posponer ya cuesta
 		_consulta(motor, politica, rng)
 	var max_jugadas := 12
-	var usa_redes := politica == "completo" or politica == "experto"
-	var reserva := -1.0  # §R12: el prudente no juega cartas que dejan la caja bajo esta reserva
+	var usa_redes := politica == "completo" or politica == "experto"; var reserva := -1.0  # R1: redes; §R12: el prudente no juega cartas que dejan la caja bajo esta reserva
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:
 			return

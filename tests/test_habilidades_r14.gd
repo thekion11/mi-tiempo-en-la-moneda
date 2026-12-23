@@ -69,6 +69,9 @@ func _init() -> void:
 	_logros(m, 9, m.eventos.semana_abs() - 150)
 	var sin_tope := m.mod.logros.bono_semanal()
 	_check(absf(sin_tope - 8.0 * bpl) < 0.001, "la habilidad oculta quita el tope de los logros (%.2f = %.2f)" % [sin_tope, 8.0 * bpl])
+	m.catalogo_leyes["logros"]["modo"] = "unico"  # integración: con el modo «unico» de R1 la habilidad oculta también quita el tope (vuelve el bono semanal)
+	_check(not m.mod.logros.unico() and m.mod.logros.bono_semanal() > 0.0, "en modo «unico» la habilidad oculta devuelve el bono semanal")
+	m.catalogo_leyes["logros"]["modo"] = "semanal"
 	LiberarMotor.liberar(m)
 	# 3. Poderes: acción nueva con efectos grandes, recarga y reglas temporales.
 	m = AyudaV2.gobierno(datos, 1402)

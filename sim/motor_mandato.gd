@@ -234,7 +234,7 @@ func continuar_segundo_mandato() -> Dictionary:
 	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1
-	_abrir_periodo("gobierno", (e.turno_actual - 1) * e.dias_por_turno)
+	_abrir_periodo("gobierno", (e.turno_actual - 1) * e.dias_por_turno); LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada
 	return {"ok": true, "etapa": e.etapa}
 
 
@@ -440,6 +440,7 @@ func asumir_gobierno() -> void:
 	e.etapa = "gobierno"
 	e.turno_actual = 1
 	e.dia_actual = 1
+	LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
 
 
 func _dec(v) -> String:

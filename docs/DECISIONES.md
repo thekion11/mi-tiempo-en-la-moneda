@@ -2064,3 +2064,43 @@ Aprobación del experto por año (normal): sin tope 65,4 · 63,0 · 67,7 · 65,9
 - **Burbuja del primer día, de paso:** la meta «arriba» se ponía después de que el diálogo ya se había colocado, así que en la partida real la burbuja quedaba abajo hasta otro cambio de tamaño; ahora `AsistenteSemana.abrir` la recoloca al abrir (lo mostró la captura de referencia). Capturas de referencia (`tests/golden`, 3 tamaños) regeneradas en español.
 - **Oros:** cambia la simulación (dificultad, intermedias, primarias, arrastre, mazo, ambición guardada en cada promesa, castigo de la derrota): `ORO` de `test_prueba_oro_completa`, `tests/oro/huellas.json` y la partida de muestra regenerados; 4 semanas y 30 días no cambian. Esqueleto de tipos regenerado; capa en inglés sellada al 100 %.
 - **Pendiente:** la oposición ofensiva sigue 6 puntos sobre la meta tras perder (66 %); los eventos de rasgo existen solo en la campaña (los de gobierno irían en `eventos.json`, que es del PR #263); 10 de los 27 finales no salieron en 120 partidas de bots (dinastía, intrascendente, acusación en puerta, caída por coalición o por emergencias, tecnócrata, constructor, endeudado, «un gobierno que se extraña» y la derrota en primarias, que sí sale en las carreras con oposición de `opo.sh`); en el test ideológico la explicación alarga la pantalla y la brújula queda más abajo (la evaluación pedía verla sin desplazar); falta el resumen de campaña al cierre («lo que te dio cada acción»); el arrastre parlamentario nuevo no se midió con bots (solo pruebas); los bots no eligen la ambición de las promesas, así que «grandes» no está medido en partidas completas; la etapa previa sigue sin volver en cada campaña.
+
+## §R12-R14 Integración de las rondas 12, 13 y 14 con main (23-dic-2026)
+
+**Origen:** unir las rondas 12 (mecánicas), 13 (campaña) y 14 (habilidades, tope de los logros) con main, que ya trae la ronda 1 y las cuatro ramas de la ronda 2 (PR #271). Rama `revision/integracion-2` (PR #273, #274 y #275 reunidos). No se une.
+
+- **Choques resueltos.** JSON (`data/leyes.json`, su inglés, `_origen.json`, `tools/esqueleto_leyes.json`): merge de tres vías por clave sin claves en choque; DECISIONES y `en.po` conservan los dos lados sin msgid repetidos. `sim/modulos_extra.gd`: eventos de la semana = bancadas + plebiscito + medidor (R2) + campaña (§R9) + exigencia (§R7) + habilidad oculta (§R14). `sim/motor_movimientos.gd`: una meta interna cobra el capital de sus movimientos (R1) y además el de la meta (§R12); la razón `meta_sin_capital` mira los dos. `tests/bots.gd`: redes del experto (R1) y reserva del prudente (§R12). Pantalla de fin: el texto completo se desplaza (R1) y queda un solo botón principal en el pie, «Seguir tu carrera» o «Postularte a la reelección» (§R13), con «Intentar de nuevo» y «Volver al inicio» como secundarios; título de primarias perdidas (§R13) junto al final histórico de la época (R2). `tools/i18n_cobertura.py`: subsidios (main) y banco del test ideológico (§R13). `test_balance`: techo de crisis del completo de R1 (0,22) y piso de elección de §R13 (0,55). `tests/primera_ejecucion.gd`: busca botones por nombre accesible (§R13) y por texto traducido (main). Dos líneas juntadas con «;» en `pantalla_dia.gd` y `tests/bots.gd` para quedar en 450.
+- **Logros: modo «semanal» con el tope de §R14.** R1-equilibrio había pasado los logros a modo «unico» (cada uno suma una vez) y pedía la confirmación del dueño; el 23-dic el dueño decidió «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope», que solo tiene sentido con un bono que sigue: vuelven 1,0 y 0,4 por semana con el tope por cantidad de §R14 (×0,75 por logro). `MotorLogros.unico()` es falso con la habilidad oculta: en modo «unico» también devuelve el bono semanal completo. Para no subir el gobierno, `dinamica.ancla_base` baja de 29 (R1, puesta para compensar los logros que dejaron de sumar) a 19, medido con bots (48 semillas, primer gobierno; aprobación media · caídas de los gobiernos jugados):
+
+| Estilo | Normal, main (unico, ancla 29) | Normal, integración (semanal con tope, ancla 19) | Difícil, main | Difícil, integración |
+|---|---|---|---|---|
+| experto | 60,7 · 0/32 | 61,7 · 0/32 | 54,7 · 2/17 | 54,3 · 3/17 |
+| sistemas | 63,9 · 0/32 | 64,0 · 1/32 | 59,0 · 2/17 | 58,1 · 2/17 |
+| humano | 59,3 · 0/25 | 59,3 · 0/25 | 53,9 · 0/10 | 55,4 · 1/10 |
+
+  Con ancla 29 y logros semanales el experto subía a 65,3 y el humano a 65,5 (16 semillas); con ancla 14, 18 y 22 el experto quedaba en 58,8, 60,5 y 63,2.
+
+### §R14b Legado del gobierno anterior
+
+**Pedido:** con el tope de los logros, en una carrera de varios gobiernos el segundo y los siguientes caían 6 de 23 en normal (antes casi nunca); que el legado del gobierno anterior ayude más al siguiente sin aflojar el primero.
+
+**Lo que se encontró:** la ayuda que se probó primero, subir el ancla de aprobación según el tramo del gobierno anterior (recordado 4-6, correcto 3-4, sin huella 2), no bajó las caídas (experto 1,9-2,0 de cada 10, igual que sin ella). Las caídas venían de la **deuda heredada**: el primer gobierno parte con 42 % del PIB y termina cerca de 75-80 %, el siguiente parte ahí (la deuda no se mueve en la oposición) y el riesgo país de §R12 le resta 70-240 puntos de aprobación por mandato, contra 20-50 en el primero.
+
+**Cambio** (`data/leyes.json › legado_gobierno`, `sim/legado_gobierno.gd`, llamado desde `MotorTurno.ejecutar_amanecer`, `MotorMandato.asumir_gobierno` y `continuar_segundo_mandato`, y `FondoEstabilizacion._riesgo_pais`): según el tramo del último gobierno cerrado de la carrera (`legado_carrera › tramos`, o caído),
+1. `ancla_por_tramo`: recordado +2, correcto +1,5, sin huella +1, caído 0 puntos al ancla de aprobación en cada semana del gobierno siguiente (motivo «El legado de tu gobierno anterior», con su inglés);
+2. `deuda_heredada_por_tramo`: la deuda con que asume el gobierno queda en `estado.extra.deuda_heredada` y el riesgo país no cobra esa fracción de lo que pasa del umbral: recordado y correcto 1,0, sin huella 0,9, caído 0,6. La deuda que agrega el gobierno nuevo cuesta lo mismo que antes.
+
+El primer gobierno de la carrera (y una partida de época, que no tiene carrera) no cambia: sin gobierno anterior no hay ancla extra ni deuda perdonada.
+
+**Medido** (`/home/claude/r14tools/carrera.gd`, carreras de 4 gobiernos en normal, 24 semillas por estilo; caídas de los gobiernos 2.º a 4.º):
+
+| Estilo | Antes (sin §R14b) | Solo ancla (6/4/2) | Ancla 2/1/0 + deuda 1/0,9/0,75/0,5 (16 semillas) | **Elegido:** ancla 2/1,5/1 + deuda 1/1/0,9/0,6 |
+|---|---|---|---|---|
+| experto | 14 de 67 (2,1 de 10) · 57,7 | 9 de 45 (2,0) · 59,7 | 5 de 44 (1,1) · 67,1 | **4 de 68 (0,6) · 67,4** |
+| sistemas | 10 de 67 (1,5 de 10) · 63,5 | 9 de 45 (2,0) · 65,4 | 4 de 45 (0,9) · 72,3 | **7 de 68 (1,0) · 74,4** |
+
+Primer gobierno de esas carreras, igual antes y después: experto 60,6 y sistemas 63,9 de aprobación media, 0 caídas de 24. Las caídas que quedan son de carreras que ya partieron débiles (primer gobierno «sin huella», 45-55 de aprobación) y encadenan gobiernos caídos. Con el árbol y la habilidad oculta (revelada en 29 de 68 gobiernos siguientes de «sistemas») los gobiernos siguientes quedan por encima del primero, como pidió el dueño («bonos sobre humanos» para quien juega bien).
+
+**Pruebas:** `tests/test_legado_gobierno.gd` (nueva: primer gobierno sin bono; tramo del último gobierno, que una derrota electoral no borra; mejor tramo, más ayuda; la semana sube la aprobación en ancla × reversión; deuda heredada anotada al asumir y perdonada en la fracción del tramo; con ella el riesgo país resta menos). `test_logros`: los datos usan el modo «semanal» (1,0 y 0,4) y el modo «unico» se prueba con una copia de los datos. `test_habilidades_r14`: en modo «unico» la habilidad oculta devuelve el bono semanal.
+
+**Para el dueño:** (1) R1-equilibrio dejó los logros «de una vez» esperando tu confirmación; con tu decisión del 23-dic vuelven a sumar cada semana, con tope, y la habilidad oculta lo quita. Si prefieres «de una vez», es una fila de datos (`logros.modo`) y la habilidad oculta sigue quitando ese tope. (2) La deuda que hereda un gobierno ya no lo hunde si el anterior fue bueno; si quieres que la carrera pese más, se bajan las fracciones de `deuda_heredada_por_tramo`.

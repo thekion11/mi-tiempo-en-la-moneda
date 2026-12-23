@@ -74,7 +74,7 @@ FUENTES = {
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
                             "compartir_final.diario", "compartir_final.titulares.*.*",
-                            "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre",
+                            "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre", "legado_gobierno.texto_motivo",
                             "personaje.estilos.*.reaccion",
                             # §R9: campaña activa, campaña que importa y debates (antes salían en español jugando en inglés)
                             "campana_activa.spot.*.*.nombre", "campana_activa.spot.publicos.*.descripcion",

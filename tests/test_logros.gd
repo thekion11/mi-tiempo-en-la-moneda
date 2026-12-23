@@ -25,10 +25,13 @@ func _motor(datos: Dictionary, leyes: Dictionary = {}) -> MotorTurno:
 
 
 func _unico(datos: Dictionary) -> void:
-	## Modo «unico» (el de los datos): el bono llega una vez, en la semana en que se desbloquea, y no se repite.
-	var cfg: Dictionary = datos["leyes"]["logros"]
-	_check(String(cfg["modo"]) == "unico", "los datos usan el modo «unico»")
-	var m := _motor(datos)
+	## Modo «unico» (R1-equilibrio; sigue en el código, los datos usan «semanal» con el tope de §R14): el bono llega una vez, al desbloquearse.
+	var unico: Dictionary = datos["leyes"].duplicate(true)
+	unico["logros"]["modo"] = "unico"
+	unico["logros"]["bono_promesas"] = 3.0
+	unico["logros"]["bono_por_logro"] = 1.0
+	var cfg: Dictionary = unico["logros"]
+	var m := _motor(datos, unico)
 	var lg: MotorLogros = m.mod.logros
 	m.fx.sumar_ind("aprobacion", -30.0)  # la cifra nacional sale de las regiones: se mueve por ellas, lejos del techo
 	var paso := func() -> float:  # un amanecer: devuelve cuánto subió la aprobación y comprueba que sea el bono de los logros nuevos
@@ -53,11 +56,9 @@ func _unico(datos: Dictionary) -> void:
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_unico(datos)
-	var semanal: Dictionary = datos["leyes"].duplicate(true)  # la regla del 7-dic (modo «semanal», 1,0 y 0,4) sigue disponible en los datos
-	semanal["logros"]["modo"] = "semanal"
-	semanal["logros"]["bono_promesas"] = 1.0
-	semanal["logros"]["bono_por_logro"] = 0.4
+	var semanal: Dictionary = datos["leyes"]  # §R14 (dueño, 23-dic): los datos usan el modo «semanal» (1,0 y 0,4) con tope
 	var cfg: Dictionary = semanal["logros"]
+	_check(String(cfg.get("modo", "semanal")) == "semanal" and is_equal_approx(float(cfg["bono_promesas"]), 1.0) and is_equal_approx(float(cfg["bono_por_logro"]), 0.4), "los datos usan el modo «semanal» con 1,0 y 0,4")
 	var m := _motor(datos, semanal)
 	var lg: MotorLogros = m.mod.logros
 	m.estado.indicadores["aprobacion"] = 40.0

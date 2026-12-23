@@ -73,13 +73,14 @@ func _riesgo_pais(_m: MotorTurno, dc: Dictionary) -> void:
 	var rp: Dictionary = dc.get("riesgo_pais", {})
 	if rp.is_empty():
 		return
-	var sobre := _m.economia.valor("deuda") - float(rp["umbral"])
+	var hol := LegadoGobierno.holgura_deuda(_m, float(rp["umbral"]))  # §R14b: la deuda heredada del gobierno anterior cuesta menos
+	var sobre := _m.economia.valor("deuda") - float(rp["umbral"]) - hol
 	if sobre <= 0.0:
 		return
 	var texto := String(rp["texto_motivo"])
 	_m.fx.sumar_ind("fiscal", -minf(sobre * float(rp["intereses_por_punto"]), float(rp["tope_intereses"])), texto)
 	var tr: Dictionary = rp.get("tramo_alto", {})  # §R12: desde tramo_alto.desde cada punto cuesta además su aprobacion_por_punto
-	var alto := maxf(0.0, _m.economia.valor("deuda") - float(tr["desde"])) if tr.has("desde") else 0.0
+	var alto := maxf(0.0, _m.economia.valor("deuda") - float(tr["desde"]) - hol) if tr.has("desde") else 0.0
 	var apr := minf(sobre * float(rp["aprobacion_por_punto"]) + alto * float(tr.get("aprobacion_por_punto", 0.0)), float(rp["tope_aprobacion"]))
 	_m.fx.delta_aprobacion(-apr, "")
 	_m.fx.anotar("aprobacion", texto, -apr)
