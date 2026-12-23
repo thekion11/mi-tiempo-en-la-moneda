@@ -63,11 +63,21 @@ static func entrar_pantalla(p: Control) -> void:
 
 static func aparecer(c: Control, demora: float = 0.0, dur: float = BASE) -> void:
 	## Un bloque se funde y crece de 0,96 a 1 desde su centro (seguro dentro de contenedores: no toca su posición).
-	if not activo() or c == null:
+	if c == null:
+		return
+	if c.has_meta("_tw_aparecer"):  # repetida antes de terminar: parte del estado final de la anterior, no de donde iba
+		var viejo: Variant = c.get_meta("_tw_aparecer")
+		if is_instance_valid(viejo) and (viejo as Tween).is_valid():
+			c.modulate.a = float(c.get_meta("_alfa_aparecer", 1.0))
+			c.scale = Vector2.ONE
+		_matar(c, "_tw_aparecer")
+	if not activo():
 		return
 	var alfa := c.modulate.a
 	c.modulate.a = 0.0
 	var tw := c.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	c.set_meta("_tw_aparecer", tw)
+	c.set_meta("_alfa_aparecer", alfa)
 	tw.tween_property(c, "modulate:a", alfa, dur).set_delay(demora)
 	if not intenso():  # «Reducir movimiento»: solo el fundido
 		return
@@ -274,6 +284,10 @@ static func _respirar(h: Panel, intenso: bool) -> void:
 	var tw := h.create_tween().set_loops()
 	tw.tween_property(h, "modulate:a", 1.0 if intenso else 0.9, d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(h, "modulate:a", 0.35 if intenso else 0.1, d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void:
+		if not activo():  # se encendió el ahorro de batería (o se apagaron las animaciones) con el halo ya respirando: queda quieto
+			h.modulate.a = 0.6
+			tw.kill())
 	h.set_meta("_tw", tw)
 
 
@@ -281,10 +295,12 @@ static func realzar(b: Control, intenso: bool) -> void:
 	## El halo del botón principal pulsa más rápido y fuerte (p. ej. sin movimientos: toca terminar la semana).
 	if not activo() or not b.has_meta("_halo_panel"):
 		return
-	if bool(b.get_meta("_intenso", false)) == intenso:
+	var h := b.get_meta("_halo_panel") as Panel
+	var respira: Variant = h.get_meta("_tw", null)
+	if bool(b.get_meta("_intenso", false)) == intenso and is_instance_valid(respira) and (respira as Tween).is_valid():
 		return
 	b.set_meta("_intenso", intenso)
-	_respirar(b.get_meta("_halo_panel"), intenso)
+	_respirar(h, intenso)
 
 
 static func movimientos(pastilla: Control, boton: Control, quedan: int, cambio: bool) -> void:
@@ -304,11 +320,13 @@ static func movimientos(pastilla: Control, boton: Control, quedan: int, cambio: 
 
 static func contar(l: Label, hasta: float, formato: Callable, desde: float = 0.0, dur: float = ENFASIS, demora: float = 0.0) -> void:
 	## La cifra cuenta de `desde` a `hasta`. `formato` recibe el número y devuelve el texto. Sin animaciones, pone el final.
+	_matar(l, "_tw_contar")  # la cuenta anterior de la misma etiqueta no pisa la cifra nueva
 	if not activo() or lector() or is_equal_approx(desde, hasta):
 		l.text = formato.call(hasta)
 		return
 	l.text = formato.call(desde)
 	var tw := l.create_tween()
+	l.set_meta("_tw_contar", tw)
 	tw.tween_method(func(v: float) -> void: l.text = formato.call(v), desde, hasta, dur).set_delay(demora).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
@@ -322,12 +340,15 @@ static func destello(c: CanvasItem, color: Color, dur: float = 0.6) -> void:
 
 static func barra(b: Range, valor: float, desde: float = -1.0, dur: float = ENFASIS) -> void:
 	## Barra que se llena hasta `valor` (desde su valor actual, o desde `desde` si se indica).
+	_matar(b, "_tw_barra")
 	if not activo():
 		b.value = valor
 		return
 	if desde >= 0.0:
 		b.value = desde
-	b.create_tween().tween_property(b, "value", valor, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tw := b.create_tween()
+	b.set_meta("_tw_barra", tw)
+	tw.tween_property(b, "value", valor, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 static func ancho(c: Control, w: float, demora: float = 0.0, dur: float = ENFASIS) -> void:
@@ -347,3 +368,6 @@ static func mecer(c: Control, y: float, amplitud: float = 3.0, demora: float = 0
 	tw.tween_interval(demora)
 	tw.tween_property(c, "position:y", y - amplitud, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(c, "position:y", y, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void:
+		if not intenso():  # se encendió el ahorro o «Reducir movimiento» con la carta ya meciéndose: se queda en su sitio
+			tw.kill())
