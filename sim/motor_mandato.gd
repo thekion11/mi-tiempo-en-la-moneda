@@ -192,6 +192,7 @@ func continuar_carrera() -> Dictionary:
 	var previa := e.etapa
 	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
 	e.registrar_entrada("continuar", {})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	if previa == "derrota_electoral":
@@ -231,6 +232,7 @@ func continuar_segundo_mandato() -> Dictionary:
 	if not puede_segundo_mandato():
 		return {"ok": false, "razon": "sin_segundo_mandato"}
 	e.registrar_entrada("continuar", {"segundo": true})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15
 	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1

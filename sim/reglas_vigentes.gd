@@ -42,6 +42,9 @@ func _fuentes() -> Array:
 				res.append(nodos[id]["reglas"])
 	if ex.get("habilidad", {}).has("temp"):  # §R14: reglas de los poderes que siguen en efecto unas semanas
 		res.append_array(_m.mod.maestria.reglas_temporales())
+	var leg := LegadoGobierno.reglas_activas(_m)  # §R15: sello del legado del gobierno anterior
+	if not leg.is_empty():
+		res.append(leg)
 	var tec: Array = ex.get("tec", {}).get("completas", [])
 	if not tec.is_empty():
 		for t in _m.catalogo_leyes.get("tecnologias", {}).get("catalogo", []):
@@ -63,10 +66,11 @@ func _todas() -> Dictionary:
 	var nod: Array = hab.get("nodos", _VACIA)
 	var com: Array = (ex.get("tec", _VACIO) as Dictionary).get("completas", _VACIA)
 	var temp := hab.has("temp")
-	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp  # lo común (los bots no compran nodos ni investigan)
+	var leg := LegadoGobierno.reglas_activas(_m)  # §R15
+	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp and leg.is_empty()  # lo común (los bots no compran nodos ni investigan)
 	if vacio and _hay_firma and _sin_fuentes:
 		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
-	var f := 0 if vacio else hash([vig, nod, com, _m.mod.maestria.firma_temporales() if temp else []])
+	var f := 0 if vacio else hash([vig, nod, com, _m.mod.maestria.firma_temporales() if temp else [], leg])
 	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}
