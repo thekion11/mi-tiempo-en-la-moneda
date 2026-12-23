@@ -43,3 +43,11 @@ static func holgura_deuda(m: MotorTurno, umbral: float) -> float:
 		return 0.0
 	var fr := float(m.catalogo_leyes["legado_gobierno"]["deuda_heredada_por_tramo"].get(tramo_anterior(e, m.catalogo_leyes), 0.0))
 	return fr * maxf(0.0, float(e.extra["deuda_heredada"]) - umbral)
+
+
+static func ancla_semana(m: MotorTurno) -> float:
+	## Bono del ancla de esta semana de gobierno, anotado en los motivos (ancla × reversión: lo que sube la aprobación por él).
+	var lg := bono_ancla(m.estado, m.catalogo_leyes)
+	if lg != 0.0 and m.fx.motivos_activos:
+		m.fx.anotar("aprobacion", String(m.catalogo_leyes["legado_gobierno"]["texto_motivo"]), lg * float(m.catalogo_leyes["dinamica"]["reversion_semanal"]))  # solo salida
+	return lg

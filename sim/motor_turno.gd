@@ -137,11 +137,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
 	if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))  # solo salida
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
-	ancla += float(lm["ancla"])
-	var lg := LegadoGobierno.bono_ancla(estado, catalogo_leyes)  # §R14b: el legado del gobierno anterior sube el ancla del siguiente
-	if lg != 0.0:
-		ancla += lg
-		if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["legado_gobierno"]["texto_motivo"]), lg * float(d["reversion_semanal"]))  # solo salida
+	ancla += float(lm["ancla"]) + LegadoGobierno.ancla_semana(self)  # §R14b: el legado del gobierno anterior sube el ancla del siguiente
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
 	if regiones.pesos.is_empty():
 		fx.sumar_ind("aprobacion", (ancla - float(estado.indicadores.get("aprobacion", 0.0))) * float(d["reversion_semanal"]))
