@@ -38,6 +38,16 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	return base if riesgo <= 0.0 else Idioma.t("%s · %d %% de riesgo de que el ataque se devuelva") % [base, roundi(100.0 * riesgo)]
 
 
+static func _prefiere(publico: Dictionary) -> String:
+	## §R11: segunda línea del botón de público antes de armar el spot: los tonos que más le llegan.
+	var t: Dictionary = publico.get("tonos", {})
+	var ks: Array = t.keys().filter(func(k: Variant) -> bool: return float(t[k]) > 1.0)
+	ks.sort_custom(func(x: Variant, y: Variant) -> bool: return float(t[x]) > float(t[y]))
+	if not ks.is_empty():
+		return Idioma.t("Prefiere: %s") % ", ".join(ks.map(func(k: Variant) -> String: return Idioma.t(String(TONOS.get(k, k)))))
+	return Idioma.t("Ordena tu partido") if publico.has("efectos_extra") else Idioma.t("Sin foco")
+
+
 static func texto_momento(motor: MotorTurno) -> String:
 	## C9: «Vas detrás en la encuesta: los mensajes de Cambio rinden ×1,5 y los de Esperanza ×0,7.»
 	var mo := motor.mod.campana.momento()
@@ -165,7 +175,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 				var elegido := String(sel.get("p", "general")) == String(op["id"])
 				var tono := String(Datos.por_id(cfg["spot"]["mensajes"], String(sel["b"])).get("tono", ""))
 				var f := motor.mod.campana.factor_publico(String(sel["a"]), String(sel["b"]), String(sel["c"]), String(op["id"])) if tono != "" and String(sel["a"]) != "" and String(sel["c"]) != "" else 1.0
-				var bp := Tema.boton("%s\n%s" % [Idioma.t(String(op["nombre"])), Idioma.t("rinde ×%s") % Tema.dec(f, 2) if tono != "" and String(sel["a"]) != "" and String(sel["c"]) != "" else Idioma.t(String(op["nombre"]))], Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
+				var bp := Tema.boton("%s\n%s" % [Idioma.t(String(op["nombre"])), Idioma.t("rinde ×%s") % Tema.dec(f, 2) if tono != "" and String(sel["a"]) != "" and String(sel["c"]) != "" else _prefiere(op)], Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
 				bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				bp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				bp.accessibility_name = Idioma.t(String(op["nombre"]))

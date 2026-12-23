@@ -12953,17 +12953,29 @@ msgstr "Ad on air for %s:"
 msgid "rinde ×%s"
 msgstr "yields ×%s"
 
-msgid "Es temprano para pactar: los partidos conversan alianzas después de las primeras semanas."
-msgstr "It is too early for pacts: parties discuss alliances after the first few weeks."
+msgid "Es temprano para pactar: vuelve después de las primeras semanas, cuando los partidos conversan alianzas."
+msgstr "It is too early for pacts: come back after the first few weeks, when parties discuss alliances."
 
 msgid "Este pacto se arma con quienes apoyaron tus leyes alternativas: presenta al menos dos primero."
 msgstr "This pact is built with those who backed your alternative bills: submit at least two first."
 
-msgid "No juntas las firmas que pide la Constitución: haz una alianza o sube la cohesión para que el resto de la oposición te acompañe."
-msgstr "You lack the signatures the Constitution requires: form an alliance or raise cohesion so the rest of the opposition joins you."
+msgid "No juntas las firmas que pide la Constitución: primero sella una alianza o sube la cohesión para que el resto de la oposición te acompañe."
+msgstr "You lack the signatures the Constitution requires: first seal an alliance or raise cohesion so the rest of the opposition joins you."
 
 msgid "Te faltan antecedentes: fiscaliza o crea una comisión investigadora antes de acusar."
 msgstr "You need more evidence: scrutinize or set up an investigative committee before impeaching."
 
-msgid "Ya lo hiciste todas las veces que permite este periodo de oposición."
-msgstr "You have already done this as many times as this opposition term allows."
+msgid "Ya lo hiciste todas las veces que permite este periodo de oposición: elige otra acción."
+msgstr "You have already done this as many times as this opposition term allows: choose another action."
+
+msgid "Prefiere: %s"
+msgstr "Prefers: %s"
+
+msgid "Ordena tu partido"
+msgstr "Rallies your party"
+
+msgid "Sin foco"
+msgstr "No focus"
+
+msgid "Todavía no dejas votos para la próxima campaña: las leyes alternativas y la alianza los dejan (tope %s)."
+msgstr "You are not yet leaving votes for the next campaign: alternative bills and the alliance leave them (cap %s)."

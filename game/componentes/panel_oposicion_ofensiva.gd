@@ -49,7 +49,7 @@ static func tarjetas(motor: MotorTurno, boton: Callable) -> Array[Control]:
 	var lg := float(v["legado"])
 	var c_leg := FilasUI.col(4)
 	c_leg.add_child(Tema.etiqueta_corta(Idioma.t("PARA LA PRÓXIMA CAMPAÑA"), 10, Tema.ORO, true))
-	var t_leg := Tema.etiqueta(Idioma.t("Tu oposición deja %s puntos de voto para el primer día de la campaña (leyes alternativas y alianza; tope %s).") % [Tema.dec_signo(lg), Tema.num(float(c["legado_tope"]))], 12, Tema.TEXTO)
+	var t_leg := Tema.etiqueta(Idioma.t("Tu oposición deja %s puntos de voto para el primer día de la campaña (leyes alternativas y alianza; tope %s).") % [Tema.dec_signo(lg), Tema.num(float(c["legado_tope"]))] if absf(lg) >= 0.05 else Idioma.t("Todavía no dejas votos para la próxima campaña: las leyes alternativas y la alianza los dejan (tope %s).") % Tema.num(float(c["legado_tope"])), 12, Tema.TEXTO)
 	t_leg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	c_leg.add_child(t_leg)
 	res.append(FilasUI.tarjeta(c_leg))
