@@ -11776,6 +11776,300 @@
       "dato_real": "En los primeros años los gobernadores enviaron capitanes al Perú a buscar hombres y pertrechos; sin esos refuerzos la conquista no se sostenía.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
      }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1650,
+     "carta": {
+      "id": "esc_c_col_quinto_real",
+      "categoria": "hacienda",
+      "costo_pa": 1,
+      "titulo": "Fundir y quintar el oro",
+      "sabor": "Todo el oro pasa por la fundición: la quinta parte es del rey.",
+      "efectos": [
+       {
+        "ind": "fiscal",
+        "delta": 1.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -0.3,
+        "alcance": "nacional"
+       },
+       {
+        "ind": "cohesion",
+        "delta": -0.2
+       }
+      ],
+      "dato_real": "El oro extraído debía fundirse y pagar el quinto real a la Corona antes de circular.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1600,
+     "carta": {
+      "id": "esc_c_col_repartir_encomiendas",
+      "categoria": "politica",
+      "costo_pa": 2,
+      "titulo": "Repartir encomiendas entre los capitanes",
+      "sabor": "Premiar a los soldados con indígenas encomendados asegura su lealtad y castiga a los pueblos.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": -1,
+        "alcance": "nacional"
+       }
+      ],
+      "dato_real": "Pedro de Valdivia repartió encomiendas de indígenas entre sus capitanes y vecinos para premiar la conquista; la Corona intentó limitarlas con tasas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1810,
+     "carta": {
+      "id": "esc_c_col_alcaldes_cabildo",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Confirmar a los alcaldes del cabildo",
+      "sabor": "Cada año el cabildo elige a sus alcaldes; el gobernador decide si los confirma.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 0.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "Los cabildos elegían cada año a sus alcaldes ordinarios y regidores, cuya elección confirmaba el gobernador.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): El Cabildo colonial"
+     }
+    },
+    {
+     "desde": 1544,
+     "hasta": 1700,
+     "carta": {
+      "id": "esc_c_col_puerto_valparaiso",
+      "categoria": "obras",
+      "costo_pa": 2,
+      "titulo": "Habilitar el puerto de Valparaíso",
+      "sabor": "Una bodega, un camino y un muelle de madera para el puerto de Santiago.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 1.2,
+        "alcance": "regional",
+        "campana": 1.2
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1
+       },
+       {
+        "ind": "capital",
+        "delta": 0.3
+       }
+      ],
+      "dato_real": "Valparaíso fue designado puerto de Santiago en 1544, cuando llegó el barco de Juan Bautista Pastene.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+     }
+    },
+    {
+     "desde": 1550,
+     "hasta": 1600,
+     "carta": {
+      "id": "esc_c_col_ciudades_sur",
+      "categoria": "seguridad",
+      "costo_pa": 2,
+      "titulo": "Poblar ciudades al sur del Biobío",
+      "sabor": "Fundar ciudades en tierra mapuche promete oro y encomiendas, y multiplica los frentes de guerra.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 1
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1.5
+       },
+       {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+       }
+      ],
+      "dato_real": "Entre 1550 y 1553 se fundaron Concepción, La Imperial, Valdivia, Villarrica y Angol; tras Curalaba, en 1598, casi todas fueron abandonadas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+     }
+    },
+    {
+     "desde": 1541,
+     "hasta": 1700,
+     "carta": {
+      "id": "esc_c_col_iglesia_mayor",
+      "categoria": "estado",
+      "costo_pa": 1,
+      "titulo": "Levantar la iglesia mayor",
+      "sabor": "La iglesia de la plaza será también el centro de la vida de la ciudad.",
+      "efectos": [
+       {
+        "ind": "cohesion",
+        "delta": 0.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "La iglesia mayor de Santiago se levantó en la plaza de armas; el obispado de Santiago se creó en 1561.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+     }
+    },
+    {
+     "desde": 1811,
+     "hasta": 1814,
+     "carta": {
+      "id": "esc_c_ind_libertad_imprenta",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Decretar la libertad de imprenta",
+      "sabor": "Cualquiera podrá publicar sin censura previa, bajo la vigilancia de una junta protectora.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+       },
+       {
+        "ind": "capital",
+        "delta": -0.3
+       },
+       {
+        "ind": "cohesion",
+        "delta": -0.3
+       }
+      ],
+      "dato_real": "En junio de 1813 un decreto del gobierno patriota estableció la libertad de imprenta, con una junta protectora que juzgaba los abusos.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+     }
+    },
+    {
+     "desde": 1812,
+     "hasta": 1814,
+     "carta": {
+      "id": "esc_c_ind_escuelas_pueblos",
+      "categoria": "educacion",
+      "costo_pa": 1,
+      "titulo": "Ordenar una escuela en cada pueblo",
+      "sabor": "Cada pueblo con cincuenta familias deberá sostener una escuela de primeras letras.",
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 0.2
+       }
+      ],
+      "dato_real": "Un decreto de 1813 ordenó que cada pueblo de cincuenta familias o más tuviera una escuela de primeras letras, también para niñas.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+     }
+    },
+    {
+     "desde": 1811,
+     "hasta": 1814,
+     "carta": {
+      "id": "esc_c_ind_agente_buenos_aires",
+      "categoria": "politica",
+      "costo_pa": 1,
+      "titulo": "Enviar un representante a Buenos Aires",
+      "sabor": "Coordinar con el gobierno del Río de la Plata la defensa contra el virrey del Perú.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 0.3
+       },
+       {
+        "ind": "fiscal",
+        "delta": -0.3
+       }
+      ],
+      "dato_real": "En 1811 la Junta envió un representante a Buenos Aires para coordinar la defensa con el gobierno del Río de la Plata.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+     }
+    },
+    {
+     "desde": 1810,
+     "hasta": 1814,
+     "carta": {
+      "id": "esc_c_ind_batallones",
+      "categoria": "seguridad",
+      "costo_pa": 2,
+      "titulo": "Formar nuevos batallones",
+      "sabor": "Las milicias del reino no bastan: hacen falta tropas pagadas y entrenadas.",
+      "efectos": [
+       {
+        "ind": "capital",
+        "delta": 0.5
+       },
+       {
+        "ind": "fiscal",
+        "delta": -1.5
+       },
+       {
+        "ind": "cohesion",
+        "delta": 0.5
+       },
+       {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+       }
+      ],
+      "dato_real": "Entre 1810 y 1813 los gobiernos patriotas crearon nuevos cuerpos de infantería y caballería sobre la base de las milicias coloniales.",
+      "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+     }
     }
    ],
    "eventos": [
@@ -18295,15 +18589,15 @@
       "descripcion": "La tensión entre el gobierno y la oposición. Sube sola cada semana y con las decisiones que no negocian; baja cuando negocias y cuando el gobierno está unido y tiene apoyo. Alta, trae paros, desabastecimiento e inflación sin techo.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973); Inflación en Chile (1878-2002)",
       "inicial": 40,
-      "semanal": 0.3,
+      "semanal": 0.6,
       "sigue": [
        {
         "ind": "cohesion",
-        "peso": -0.3
+        "peso": -0.15
        },
        {
         "ind": "aprobacion",
-        "peso": -0.3
+        "peso": -0.15
        }
       ],
       "decisiones": [
@@ -18432,7 +18726,7 @@
         "efectos": [
          {
           "ind": "aprobacion",
-          "delta": -0.3
+          "delta": -0.4
          },
          {
           "ind": "riesgo_ejecucion",
@@ -18454,7 +18748,7 @@
         "efectos": [
          {
           "ind": "aprobacion",
-          "delta": -0.5
+          "delta": -0.8
          },
          {
           "ind": "fiscal",
@@ -18476,11 +18770,11 @@
         "efectos": [
          {
           "ind": "aprobacion",
-          "delta": -0.8
+          "delta": -1.2
          },
          {
           "ind": "capital",
-          "delta": -0.5
+          "delta": -0.6
          },
          {
           "ind": "cohesion",
@@ -18499,7 +18793,8 @@
       "lectura": {
        "cada": 13,
        "titulo": "Cómo está la polarización",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "La tensión se mantiene contenida."
       }
      }
     },
@@ -18512,8 +18807,8 @@
       "rotulo": "Garantías del proceso",
       "descripcion": "Cuánta confianza hay en que el plebiscito será limpio: inscripción, franja de televisión, observadores y conteo. La noche de la votación decide cómo se recibe el resultado.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988; U. de Chile: el recuento paralelo del plebiscito",
-      "inicial": 35,
-      "semanal": 0,
+      "inicial": 30,
+      "semanal": -0.5,
       "desde_fecha": "1988-08-30",
       "hasta_fecha": "1988-11-08",
       "decisiones": [
@@ -18655,7 +18950,8 @@
       "lectura": {
        "cada": 3,
        "titulo": "Cómo van las garantías",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El proceso avanza entre dudas."
       }
      }
     },
@@ -18779,7 +19075,8 @@
       "lectura": {
        "cada": 13,
        "titulo": "Cómo está el Congreso",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "La mayoría tolera al gabinete, por ahora."
       }
      }
     },
@@ -18793,17 +19090,17 @@
       "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lo mueven tus decisiones militares, la caja para armar al ejército y la unidad del gobierno. Mientras dura la guerra, cuesta cada semana.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
       "inicial": 45,
-      "semanal": 0,
+      "semanal": -0.3,
       "desde_fecha": "1879-04-05",
       "hasta_fecha": "1881-09-18",
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.5
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.4
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -18922,7 +19219,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       }
      }
     },
@@ -18936,16 +19234,16 @@
       "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lima está ocupada, pero en la sierra siguen las montoneras. Mientras dura la guerra, cuesta cada semana.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
       "inicial": 72,
-      "semanal": -0.2,
+      "semanal": -0.3,
       "hasta_fecha": "1883-10-20",
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.5
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.4
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19036,7 +19334,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       }
      }
     },
@@ -19049,15 +19348,15 @@
       "rotulo": "Frente patriota",
       "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-      "semanal": 0,
+      "semanal": -0.3,
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.4
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.5
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19148,7 +19447,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       },
       "inicial": 50,
       "desde_fecha": "1813-03-26"
@@ -19163,15 +19463,15 @@
       "rotulo": "Frente patriota",
       "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-      "semanal": 0,
+      "semanal": -0.3,
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.4
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.5
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19262,7 +19562,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       },
       "inicial": 45
      }
@@ -19276,15 +19577,15 @@
       "rotulo": "Frente patriota",
       "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-      "semanal": 0,
+      "semanal": -0.3,
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.4
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.5
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19375,7 +19676,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       },
       "inicial": 40
      }
@@ -19389,15 +19691,15 @@
       "rotulo": "Frente patriota",
       "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-      "semanal": 0,
+      "semanal": -0.3,
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.4
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.5
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19495,7 +19797,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       },
       "inicial": 35
      }
@@ -19509,15 +19812,15 @@
       "rotulo": "Frente patriota",
       "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-      "semanal": 0,
+      "semanal": -0.3,
       "sigue": [
        {
         "ind": "fiscal",
-        "peso": 0.4
+        "peso": 0.3
        },
        {
         "ind": "cohesion",
-        "peso": 0.5
+        "peso": 0.2
        }
       ],
       "decisiones": [
@@ -19622,7 +19925,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Parte de guerra",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El frente se mantiene sin cambios grandes."
       },
       "inicial": 60,
       "hasta_fecha": "1820-08-20"
@@ -19729,7 +20033,8 @@
       "lectura": {
        "cada": 8,
        "titulo": "Cómo está el reino",
-       "descripcion": "$rotulo: $valor de 100. $estado"
+       "descripcion": "$rotulo: $valor de 100. $estado",
+       "normal": "El reino vive una calma tensa."
       }
      }
     }

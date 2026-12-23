@@ -54,7 +54,8 @@ static func aplicar(datos: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictio
 		for k in range(n):
 			var dv := float(dx["deltas"][k])
 			if dv != 0.0:
-				var cola := " (%s %s%s)" % [String(c.get("rotulo", "")), "+" if dv > 0.0 else MENOS, String.num(absf(dv))]
+				var cifra := str(int(absf(dv))) if absf(dv) == floorf(absf(dv)) else String.num(absf(dv), 1).replace(".", ",")
+				var cola := " (%s %s%s)" % [String(c.get("rotulo", "")), "+" if dv > 0.0 else MENOS, cifra]
 				var t := String(ev["opciones"][k]["texto"])
 				ev["opciones"][k]["texto"] = Epoca._texto(t, int(r.get("max_opcion_evento", 0)) - cola.length(), r) + cola
 		evs[i] = ev

@@ -9036,6 +9036,300 @@
     "dato_real": "En los primeros años los gobernadores enviaron capitanes al Perú a buscar hombres y pertrechos; sin esos refuerzos la conquista no se sostenía.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
    }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1650,
+   "carta": {
+    "id": "esc_c_col_quinto_real",
+    "categoria": "hacienda",
+    "costo_pa": 1,
+    "titulo": "Fundir y quintar el oro",
+    "sabor": "Todo el oro pasa por la fundición: la quinta parte es del rey.",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.3,
+      "alcance": "nacional"
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.2
+     }
+    ],
+    "dato_real": "El oro extraído debía fundirse y pagar el quinto real a la Corona antes de circular.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1600,
+   "carta": {
+    "id": "esc_c_col_repartir_encomiendas",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Repartir encomiendas entre los capitanes",
+    "sabor": "Premiar a los soldados con indígenas encomendados asegura su lealtad y castiga a los pueblos.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1,
+      "alcance": "nacional"
+     }
+    ],
+    "dato_real": "Pedro de Valdivia repartió encomiendas de indígenas entre sus capitanes y vecinos para premiar la conquista; la Corona intentó limitarlas con tasas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1810,
+   "carta": {
+    "id": "esc_c_col_alcaldes_cabildo",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Confirmar a los alcaldes del cabildo",
+    "sabor": "Cada año el cabildo elige a sus alcaldes; el gobernador decide si los confirma.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "Los cabildos elegían cada año a sus alcaldes ordinarios y regidores, cuya elección confirmaba el gobernador.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): El Cabildo colonial"
+   }
+  },
+  {
+   "desde": 1544,
+   "hasta": 1700,
+   "carta": {
+    "id": "esc_c_col_puerto_valparaiso",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Habilitar el puerto de Valparaíso",
+    "sabor": "Una bodega, un camino y un muelle de madera para el puerto de Santiago.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.2,
+      "alcance": "regional",
+      "campana": 1.2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 0.3
+     }
+    ],
+    "dato_real": "Valparaíso fue designado puerto de Santiago en 1544, cuando llegó el barco de Juan Bautista Pastene.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1550,
+   "hasta": 1600,
+   "carta": {
+    "id": "esc_c_col_ciudades_sur",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Poblar ciudades al sur del Biobío",
+    "sabor": "Fundar ciudades en tierra mapuche promete oro y encomiendas, y multiplica los frentes de guerra.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5,
+      "alcance": "nacional",
+      "campana": 0.5
+     }
+    ],
+    "dato_real": "Entre 1550 y 1553 se fundaron Concepción, La Imperial, Valdivia, Villarrica y Angol; tras Curalaba, en 1598, casi todas fueron abandonadas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1541,
+   "hasta": 1700,
+   "carta": {
+    "id": "esc_c_col_iglesia_mayor",
+    "categoria": "estado",
+    "costo_pa": 1,
+    "titulo": "Levantar la iglesia mayor",
+    "sabor": "La iglesia de la plaza será también el centro de la vida de la ciudad.",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "La iglesia mayor de Santiago se levantó en la plaza de armas; el obispado de Santiago se creó en 1561.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): La conquista de Chile (1540-1598)"
+   }
+  },
+  {
+   "desde": 1811,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_libertad_imprenta",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Decretar la libertad de imprenta",
+    "sabor": "Cualquiera podrá publicar sin censura previa, bajo la vigilancia de una junta protectora.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.4,
+      "alcance": "nacional",
+      "campana": 0.4
+     },
+     {
+      "ind": "capital",
+      "delta": -0.3
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "En junio de 1813 un decreto del gobierno patriota estableció la libertad de imprenta, con una junta protectora que juzgaba los abusos.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1812,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_escuelas_pueblos",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Ordenar una escuela en cada pueblo",
+    "sabor": "Cada pueblo con cincuenta familias deberá sostener una escuela de primeras letras.",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.4,
+      "alcance": "nacional",
+      "campana": 0.4
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.2
+     }
+    ],
+    "dato_real": "Un decreto de 1813 ordenó que cada pueblo de cincuenta familias o más tuviera una escuela de primeras letras, también para niñas.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1811,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_agente_buenos_aires",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Enviar un representante a Buenos Aires",
+    "sabor": "Coordinar con el gobierno del Río de la Plata la defensa contra el virrey del Perú.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.3
+     },
+     {
+      "ind": "fiscal",
+      "delta": -0.3
+     }
+    ],
+    "dato_real": "En 1811 la Junta envió un representante a Buenos Aires para coordinar la defensa con el gobierno del Río de la Plata.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
+  },
+  {
+   "desde": 1810,
+   "hasta": 1814,
+   "carta": {
+    "id": "esc_c_ind_batallones",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Formar nuevos batallones",
+    "sabor": "Las milicias del reino no bastan: hacen falta tropas pagadas y entrenadas.",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.3,
+      "alcance": "nacional",
+      "campana": 0.3
+     }
+    ],
+    "dato_real": "Entre 1810 y 1813 los gobiernos patriotas crearon nuevos cuerpos de infantería y caballería sobre la base de las milicias coloniales.",
+    "fuente": "Memoria Chilena (Biblioteca Nacional): Inicios del proceso revolucionario o \"Patria Vieja\" (1810-1814)"
+   }
   }
  ]
 }

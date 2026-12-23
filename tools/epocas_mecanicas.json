@@ -18,15 +18,15 @@
     "descripcion": "La tensión entre el gobierno y la oposición. Sube sola cada semana y con las decisiones que no negocian; baja cuando negocias y cuando el gobierno está unido y tiene apoyo. Alta, trae paros, desabastecimiento e inflación sin techo.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Unidad Popular (1970-1973); Inflación en Chile (1878-2002)",
     "inicial": 40,
-    "semanal": 0.3,
+    "semanal": 0.6,
     "sigue": [
      {
       "ind": "cohesion",
-      "peso": -0.3
+      "peso": -0.15
      },
      {
       "ind": "aprobacion",
-      "peso": -0.3
+      "peso": -0.15
      }
     ],
     "decisiones": [
@@ -155,7 +155,7 @@
       "efectos": [
        {
         "ind": "aprobacion",
-        "delta": -0.3
+        "delta": -0.4
        },
        {
         "ind": "riesgo_ejecucion",
@@ -177,7 +177,7 @@
       "efectos": [
        {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.8
        },
        {
         "ind": "fiscal",
@@ -199,11 +199,11 @@
       "efectos": [
        {
         "ind": "aprobacion",
-        "delta": -0.8
+        "delta": -1.2
        },
        {
         "ind": "capital",
-        "delta": -0.5
+        "delta": -0.6
        },
        {
         "ind": "cohesion",
@@ -222,7 +222,8 @@
     "lectura": {
      "cada": 13,
      "titulo": "Cómo está la polarización",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "La tensión se mantiene contenida."
     }
    }
   },
@@ -235,8 +236,8 @@
     "rotulo": "Garantías del proceso",
     "descripcion": "Cuánta confianza hay en que el plebiscito será limpio: inscripción, franja de televisión, observadores y conteo. La noche de la votación decide cómo se recibe el resultado.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Plebiscito del 5 de octubre de 1988; U. de Chile: el recuento paralelo del plebiscito",
-    "inicial": 35,
-    "semanal": 0,
+    "inicial": 30,
+    "semanal": -0.5,
     "desde_fecha": "1988-08-30",
     "hasta_fecha": "1988-11-08",
     "decisiones": [
@@ -378,7 +379,8 @@
     "lectura": {
      "cada": 3,
      "titulo": "Cómo van las garantías",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El proceso avanza entre dudas."
     }
    }
   },
@@ -502,7 +504,8 @@
     "lectura": {
      "cada": 13,
      "titulo": "Cómo está el Congreso",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "La mayoría tolera al gabinete, por ahora."
     }
    }
   },
@@ -516,17 +519,17 @@
     "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lo mueven tus decisiones militares, la caja para armar al ejército y la unidad del gobierno. Mientras dura la guerra, cuesta cada semana.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
     "inicial": 45,
-    "semanal": 0,
+    "semanal": -0.3,
     "desde_fecha": "1879-04-05",
     "hasta_fecha": "1881-09-18",
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.5
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.4
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -645,7 +648,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     }
    }
   },
@@ -659,16 +663,16 @@
     "descripcion": "Cómo va la guerra: 0 es la derrota y 100 la victoria. Lima está ocupada, pero en la sierra siguen las montoneras. Mientras dura la guerra, cuesta cada semana.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Guerra del Pacífico",
     "inicial": 72,
-    "semanal": -0.2,
+    "semanal": -0.3,
     "hasta_fecha": "1883-10-20",
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.5
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.4
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -759,7 +763,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     }
    }
   },
@@ -772,15 +777,15 @@
     "rotulo": "Frente patriota",
     "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-    "semanal": 0,
+    "semanal": -0.3,
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.4
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.5
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -871,7 +876,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     },
     "inicial": 50,
     "desde_fecha": "1813-03-26"
@@ -886,15 +892,15 @@
     "rotulo": "Frente patriota",
     "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-    "semanal": 0,
+    "semanal": -0.3,
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.4
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.5
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -985,7 +991,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     },
     "inicial": 45
    }
@@ -999,15 +1006,15 @@
     "rotulo": "Frente patriota",
     "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-    "semanal": 0,
+    "semanal": -0.3,
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.4
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.5
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -1098,7 +1105,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     },
     "inicial": 40
    }
@@ -1112,15 +1120,15 @@
     "rotulo": "Frente patriota",
     "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-    "semanal": 0,
+    "semanal": -0.3,
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.4
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.5
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -1218,7 +1226,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     },
     "inicial": 35
    }
@@ -1232,15 +1241,15 @@
     "rotulo": "Frente patriota",
     "descripcion": "La suerte de la guerra contra el ejército realista: 0 es la derrota y 100 la victoria. La mueven las batallas que decides, la caja para pagar soldados y la unidad del bando patriota.",
     "fuente": "Memoria Chilena (Biblioteca Nacional): Batallas durante la Reconquista y la Patria Nueva (1814-1819)",
-    "semanal": 0,
+    "semanal": -0.3,
     "sigue": [
      {
       "ind": "fiscal",
-      "peso": 0.4
+      "peso": 0.3
      },
      {
       "ind": "cohesion",
-      "peso": 0.5
+      "peso": 0.2
      }
     ],
     "decisiones": [
@@ -1345,7 +1354,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Parte de guerra",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El frente se mantiene sin cambios grandes."
     },
     "inicial": 60,
     "hasta_fecha": "1820-08-20"
@@ -1452,7 +1462,8 @@
     "lectura": {
      "cada": 8,
      "titulo": "Cómo está el reino",
-     "descripcion": "$rotulo: $valor de 100. $estado"
+     "descripcion": "$rotulo: $valor de 100. $estado",
+     "normal": "El reino vive una calma tensa."
     }
    }
   }
