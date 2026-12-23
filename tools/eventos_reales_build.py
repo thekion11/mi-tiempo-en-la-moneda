@@ -42,6 +42,27 @@ CURADOS = [
 ]
 
 
+def fusionar_leyes(ev: list) -> list:
+    """Dos boletines que terminan en la misma ley publicada (p. ej. 18237-33 y 18157-33 -> Ley 21.841) son un solo hecho: queda el
+    primero, con las fuentes y los títulos de ambos (R1-contenido, 22-dic-2026). Los ids ya están puestos, así que no se corren."""
+    res, por_ley = [], {}
+    for e in ev:
+        m = re.match(r"Se publica la Ley N° ([\d.]+): (.*) \(boletín ([\d-]+)\)\.$", e["descripcion"])
+        if not m:
+            res.append(e)
+            continue
+        if m.group(1) not in por_ley:
+            por_ley[m.group(1)] = (e, [m.group(2)], [m.group(3)])
+            res.append(e)
+            continue
+        primero, titulos, boletines = por_ley[m.group(1)]
+        titulos.append(m.group(2)[:1].lower() + m.group(2)[1:])
+        boletines.append(m.group(3))
+        primero["fuentes"] += e["fuentes"]
+        primero["descripcion"] = f"Se publica la Ley N° {m.group(1)}: {'; además, '.join(titulos)} (boletines {' y '.join(boletines)})."
+    return res
+
+
 def main():
     ev = []
     for fecha, desc, cat, regs, fuentes, nivel in CURADOS:
@@ -66,6 +87,7 @@ def main():
     ev.sort(key=lambda e: (e["fecha"], e["descripcion"]))
     for i, e in enumerate(ev, 1):
         e["id"] = f"real_{e['fecha'].replace('-', '')}_{i:03d}"
+    ev = fusionar_leyes(ev)
     doc = {"fecha_corte": time.strftime("%Y-%m-%d"), "aviso": "Hechos públicos, sin alias ni opinión: el juego aplica alias satíricos después. verificado=true sólo con fuente primaria.",
            "huecos": ["IPC, dólar, cobre y TPM: mindicador.cl y las APIs del Banco Central no son accesibles desde el entorno; sin series no se inventan eventos económicos.",
                       "Resultados de primera vuelta por región: no hay fuente primaria transcrita (la tabla secundaria no cuadra).",

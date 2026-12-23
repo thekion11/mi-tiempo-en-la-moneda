@@ -270,6 +270,8 @@
 - `es_menor(evt: Dictionary) -> bool` — Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
 - `elegir_en_cupo(grupo: Dictionary) -> Dictionary` — En gobierno, con el cupo compartido abierto (sim/ritmo_eventos.gd ya tiró la probabilidad de la semana): sortea el evento al azar,
+- `elegir_reserva(grupo: Dictionary, familia: String, mult_raiz: float) -> Dictionary` — Cupo propio de la reserva (sim/ritmo_eventos.gd › reserva): un evento de `familia`, con los descansos por evento, por familia y entre
+- `static abre_cadena(evt: Dictionary) -> bool` — El evento tiene alguna opción que encadena otro evento.
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
 
 ## `EjecucionPresupuesto` (`sim/ejecucion_presupuesto.gd`)
@@ -1669,6 +1671,12 @@
 - `sentimiento() -> int` — Ánimo de la conversación de −100 (furia) a 100 (celebración): el del tipo, corrido por la aprobación y por tu respuesta.
 - `volumen() -> int` — Publicaciones de la tendencia en miles (ilustrativo; varía con la semana).
 - `reacciones(n: int = 3) -> Array` — Cómo reaccionan los medios con periodista a la tendencia y a tu respuesta: [{medio, personaje, tono}] (el más crítico, el más afín y
+
+## `TextoEs` (`sim/texto_es.gd`)
+
+- `static contraer(t: String) -> String` — Contracciones del español en un texto ya armado. Idempotente.
+- `static contraer_evento(e: Dictionary) -> void` — Aplica `contraer` al título y a la descripción de un evento de la semana (solo si cambian).
+- `static recortar(t: String, n: int) -> String` — `t` en a lo más `n` letras: corta en el último espacio (nunca a mitad de palabra), sin dejar al final una preposición, un artículo
 
 ## `TextosPrensa` (`sim/textos_prensa.gd`)
 

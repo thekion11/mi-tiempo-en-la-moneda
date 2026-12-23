@@ -53,7 +53,7 @@ FUENTES = {
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
-                            "bancadas.texto_motivo", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
+                            "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
@@ -87,7 +87,7 @@ FUENTES = {
                                    "lineas.*.*.*", "regiones.*.obras.*", "alcaldes.*.obra"]),
 }
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
-PLANTILLAS = {"Inaugurar: ", "Acelerar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
+PLANTILLAS = {"Inaugurar: ", "Acelerar: ", "Relicitar: ", "Ampliar: ", "Conservar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
 LITERAL = re.compile(r'''(&|\^)?"((?:[^"\\]|\\.)*)"''')
 NO_UI = re.compile(r"\b(print|prints|printerr|push_error|push_warning|assert|set_meta|get_meta|has_meta|remove_meta|connect|disconnect|"

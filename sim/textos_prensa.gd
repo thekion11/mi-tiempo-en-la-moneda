@@ -73,7 +73,7 @@ static func titular(t: Dictionary, estilo: String) -> String:
 		rt = "«%s»" % rt  # título de una ley o de un evento en medio de la frase: entre comillas, como en la prensa
 	s = s.replace("{ref}", rt).replace("{cifra}", cifra(float(t.get("cifra", 0.0)), r))
 	s = s.replace("{cat}", String(datos().get("categorias", _NADA).get(String(t.get("cat", "")), "")))
-	return _mayuscula(s)
+	return _mayuscula(TextoEs.contraer(s))
 
 
 static func columna(c: Dictionary) -> Dictionary:
@@ -85,7 +85,8 @@ static func columna(c: Dictionary) -> Dictionary:
 	var tits: Array = col.get("titulo", _NADA).get(String(c["tono"]), [""])
 	var cuerpos: Array = col.get("cuerpo", _NADA).get(String(c["tono"]), [""])
 	var h := int(c["h"])
-	return {"titulo": _mayuscula(String(tits[h % tits.size()]).replace("{tema}", tema)), "cuerpo": _mayuscula(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema)), "tema": tema}
+	return {"titulo": _mayuscula(TextoEs.contraer(String(tits[h % tits.size()]).replace("{tema}", tema))),
+		"cuerpo": _mayuscula(TextoEs.contraer(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema))), "tema": tema}  # «de el gabinete» -> «del gabinete»
 
 
 static func encuestadora(id: String) -> Dictionary:

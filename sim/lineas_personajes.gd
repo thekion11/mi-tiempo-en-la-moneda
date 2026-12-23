@@ -24,7 +24,7 @@ static func _llenar(t: String, f: Dictionary, vars: Dictionary) -> String:
 	var r := t.replace("{nombre}", String(f.get("nombre", ""))).replace("{cargo}", String(f.get("cargo", ""))).replace("{cartera}", String(f.get("cargo", "")))
 	for k in vars:
 		r = r.replace("{%s}" % String(k), String(vars[k]))
-	return r
+	return TextoEs.contraer(r)
 
 
 static func _clave(m: MotorTurno, id: String, que: String) -> String:

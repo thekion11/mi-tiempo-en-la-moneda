@@ -11,6 +11,7 @@ from pathlib import Path
 
 from cartas_arte import asignar_arte
 from cartas_efectos import efectos_y_costo
+from validate_contenido import titulo_valido  # un título se entiende solo (R1-contenido)
 from cartas_util import CATEGORIAS, anonimizar, categoria_proyecto_ley, disp_ley, disp_obra, h, recortar, resumir_titulo, unico
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,13 @@ ABREV = [(r"^Concesi[óo]n ", ""), (r"Primera Concesi[óo]n", "1.ª Concesión")
 def corto(nombre: str, n: int) -> str:
     for rx, rep in ABREV:
         nombre = re.sub(rx, rep, nombre)
-    return recortar(nombre, n, 12)
+    for minimo in (12, 24, n // 2):  # el corte más corto que deje un título que se entienda
+        t = recortar(nombre, n, minimo)
+        if ": " in t and not titulo_valido(t):
+            t = t.rsplit(": ", 1)[0]  # «Red Copiapó de Movilidad: sistema» -> «Red Copiapó de Movilidad»
+        if titulo_valido(t):
+            return t
+    return t
 
 
 def carta_obra(p: dict) -> dict:
@@ -68,9 +75,11 @@ def carta_obra(p: dict) -> dict:
     base = {"id": "real_obra_" + p["id"].replace("-", "_").replace(".", "_"), "categoria": SECTOR_CAT.get(p["sector"], "obras"),
             "requisitos": {"ley": None, "quorum": None}, "corrector": None, "abre_propuesta_comite": None, "fuente": p["fuente"], "meta": meta, "disponibilidad": None}
     if est == "terminado":
-        meta["modo"] = "inauguracion"
-        base["disponibilidad"] = disp_obra(p, inv, "inauguracion")
-        return dict(base, costo_pa=1, titulo="Inaugurar: " + corto(p["nombre"], 49), efectos=[{"ind": "aprobacion", "delta": 1.5}, {"ind": "capital", "delta": 0.5}])
+        if (p.get("fecha_fin") or "") >= INICIO_MANDATO:  # terminada en el mandato: la inaugura el jugador
+            meta["modo"], meta["fecha_fin"] = "inauguracion", p["fecha_fin"]
+            base["disponibilidad"] = disp_obra(p, inv, "inauguracion")
+            return dict(base, costo_pa=1, titulo="Inaugurar: " + corto(p["nombre"], 49), efectos=[{"ind": "aprobacion", "delta": 1.5}, {"ind": "capital", "delta": 0.5}])
+        return carta_terminada(p, base, meta, inv)
     if est == "ejecucion":
         meta["modo"] = "acelerar"
         base["disponibilidad"] = disp_obra(p, inv, "acelerar")
@@ -83,6 +92,27 @@ def carta_obra(p: dict) -> dict:
     if grande:
         efectos.append({"ind": "riesgo_ejecucion", "delta": 1})
     return dict(base, costo_pa=3 if grande else 2, titulo=corto(p["nombre"], 60), efectos=efectos, obra={"nombre": recortar(p["nombre"], 80), "dias_totales": dias})
+
+
+INICIO_MANDATO = json.load(open(D / "leyes.json", encoding="utf-8"))["calendario"]["fecha_inicio_mandato"]
+SECTOR_AMPLIAR = {"edificacion", "salud", "educacion", "seguridad", "vivienda_urbana"}
+
+
+def carta_terminada(p: dict, base: dict, meta: dict, inv) -> dict:
+    """Obra ya terminada antes del mandato (R1-contenido, 22-dic-2026: antes era «Inaugurar», anacrónico para obras de hace décadas).
+    Concesión -> «Relicitar» (nuevo contrato; efecto inmediato); edificio público -> «Ampliar» (obra corta); el resto -> «Conservar»."""
+    base["disponibilidad"] = disp_obra(p, inv, "inauguracion")
+    if p["id"].startswith("conc-"):
+        meta["modo"] = "relicitar"
+        return dict(base, costo_pa=1, titulo="Relicitar: " + corto(p["nombre"], 48), efectos=[{"ind": "aprobacion", "delta": 1.0}, {"ind": "fiscal", "delta": 0.3}])
+    conserva = re.match(r"(?:Conservaci[óo]n|Mantenci[óo]n)(?: del| de la| de los| de)? ", p["nombre"])
+    if p["sector"] in SECTOR_AMPLIAR and not conserva:
+        meta["modo"] = "ampliar"
+        return dict(base, costo_pa=2, titulo="Ampliar: " + corto(p["nombre"], 50), efectos=[{"ind": "aprobacion", "delta": 2.0}, {"ind": "fiscal", "delta": -0.5}],
+                    obra={"nombre": recortar("Ampliación: " + p["nombre"], 80), "dias_totales": 90})
+    meta["modo"] = "conservar"
+    nombre = p["nombre"][conserva.end():] if conserva else p["nombre"]
+    return dict(base, costo_pa=1, titulo="Conservar: " + corto(nombre[:1].upper() + nombre[1:], 48), efectos=[{"ind": "aprobacion", "delta": 1.0}, {"ind": "fiscal", "delta": -0.3}])
 
 
 def seleccionar_obras(proys: list) -> list:
@@ -182,6 +212,7 @@ def main() -> None:
     ids = [c["id"] for c in cartas]
     assert len(ids) == len(set(ids)), "ids duplicados"
     assert all(len(c["titulo"]) <= 60 for c in cartas), "título > 60"
+    assert all(titulo_valido(c["titulo"]) for c in cartas), "título de una sola palabra: " + str([c["titulo"] for c in cartas if not titulo_valido(c["titulo"])])
     json.dump(cartas, open(D / "cartas_reales.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     por = Counter(c["meta"]["tipo"] for c in cartas)
     print(f"{len(cartas)} cartas reales: {dict(por)}")

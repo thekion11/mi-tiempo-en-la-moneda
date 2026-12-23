@@ -100,6 +100,8 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
 	if _m.estado.etapa == "gobierno":
 		ritmo.cerrar_semana(ocurridos)
+	for e in ocurridos:
+		TextoEs.contraer_evento(e)  # «de el terremoto» -> «del terremoto» en todo lo armado con plantillas (R1-contenido)
 	return ocurridos
 
 
@@ -430,4 +432,4 @@ func _titulo_consecuencia(origen: String) -> String:
 		_indice()
 		t = String(_por_id.get(origen, {}).get("titulo", ""))
 	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
-	return "Consecuencia: «%s»" % (t if t.length() <= n else t.left(n - 1) + "…") if t != "" else "Consecuencia de tu decisión"
+	return "Consecuencia: «%s»" % TextoEs.recortar(t, n) if t != "" else "Consecuencia de tu decisión"  # corte por palabra (R1-contenido)

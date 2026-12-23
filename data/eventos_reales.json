@@ -1500,25 +1500,12 @@
    "regiones": [
     "nacional"
    ],
-   "descripcion": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas (boletín 18237-33).",
+   "descripcion": "Se publica la Ley N° 21.841: Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas; además, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas hasta el año 2030 (boletines 18237-33 y 18157-33).",
    "fuentes": [
     {
      "titulo": "Tramitación Senado, boletín 18237-33",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18237-33"
-    }
-   ],
-   "nivel_verificacion": "primaria",
-   "verificado": true,
-   "id": "real_20261009_087"
-  },
-  {
-   "fecha": "2026-10-09",
-   "categoria": "legislativo",
-   "regiones": [
-    "nacional"
-   ],
-   "descripcion": "Se publica la Ley N° 21.841: Prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas hasta el año 2030 (boletín 18157-33).",
-   "fuentes": [
+    },
     {
      "titulo": "Tramitación Senado, boletín 18157-33",
      "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18157-33"
@@ -1526,7 +1513,7 @@
    ],
    "nivel_verificacion": "primaria",
    "verificado": true,
-   "id": "real_20261009_088"
+   "id": "real_20261009_087"
   },
   {
    "fecha": "2026-10-16",
