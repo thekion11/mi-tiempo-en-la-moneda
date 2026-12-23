@@ -159,10 +159,12 @@ func _finales(datos: Dictionary) -> void:
 		var m := _final(datos, par[0], true)
 		_check(m.estado.etapa == "crisis" and String(m.estado.resultado_final.get("final_historico", "")) == par[1], "%s: termina con «%s» si se cumple la condición" % par)
 		_check(String(EscenarioFinales.historico(m).get("fuente", "")) != "", "%s: el final trae su fuente" % par[0])
+		_check(SeccionHistoria.resultado(m).contains("Como en la historia real"), "%s: «Cambiar la historia» dice que llegó como en la historia (%s)" % [par[0], SeccionHistoria.resultado(m)])
 		m.cerrar()
 		var ev := _final(datos, par[0], false)
 		_check(ev.estado.etapa == "gobierno" and (ev.estado.extra.get(EscenarioFinales.EXTRA, []) as Array).has(par[1]), "%s: «%s» evitado sigue gobernando" % par)
 		_check(EscenarioFinales.evitados(ev).size() == 1, "%s: un final evitado" % par[0])
+		_check(SeccionHistoria.resultado(ev).contains(String(EscenarioFinales.evitados(ev)[0]["evitado"]).left(30)), "%s: el final evitado se cuenta al terminar" % par[0])
 		ev.cerrar()
 	var c2 := _motor(datos, "gob_allende_1970")
 	c2.estado.ciclo = 2
