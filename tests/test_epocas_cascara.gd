@@ -69,7 +69,8 @@ func _campos(datos: Dictionary) -> void:
 		_check(carteras.contains(n), "1891: «%s» en el gabinete (%s)" % [n, carteras])
 	for k in ["mundo", "empresas", "comite", "redes", "fees", "nombramientos", "ciencia"]:
 		_check(EscenarioCascara.oculto(e91, k), "1891: «%s» oculto" % k)
-	_check(not EscenarioCascara.oculto(e91, "continente"), "1891: relaciones con los vecinos visibles")
+	_check(EscenarioCascara.oculto(e91, "continente"), "1891: sin el panel de vecinos de hoy (Estado Plurinacional, Colchane)")
+	_check(not EscenarioCascara.oculto(_esc(datos, "gob_presidencia_2010"), "continente"), "2010: el panel de vecinos")
 	_check(not EscenarioCascara.regiones_fuera(e91).has("antofagasta") and not EscenarioCascara.regiones_fuera(e91).has("tarapaca"), "1891: el norte ya es territorio")
 	var e41 := _esc(datos, "gob_valdivia_1541")
 	_check(Escenario.errores(e41, datos).is_empty(), "1541 válido (%s)" % str(Escenario.errores(e41, datos)))
@@ -95,8 +96,9 @@ func _aplicado(datos: Dictionary) -> void:
 	var cargos := {}
 	for id in m.catalogo_ministros:
 		cargos[String(m.catalogo_ministros[id]["ministerio"])] = String(m.catalogo_ministros[id].get("corto", ""))
-	_check(cargos.size() == 6 and cargos.get("min_defensa", "") == "Guerra y Marina", "1891: el catálogo tiene 6 cargos con nombre de época (%s)" % str(cargos))
+	_check(cargos.size() == 6 and cargos.get("min_defensa", "") == "Guerra", "1891: el catálogo tiene 6 cargos con nombre de época (%s)" % str(cargos))
 	_check(m.estado.gabinete.size() == 6 and int(m.catalogo_leyes["gabinete"]["tamano"]) == 6, "1891: gabinete de 6 (%d)" % m.estado.gabinete.size())
+	_check(not m.mod.exterior.activo() and not m.redes.activa() and bool(datos["leyes"]["redes"]["activo"]), "1891: vecinos y redes apagados en la copia, no en los datos")
 	for _i in range(6):
 		m.terminar_turno()
 	_check(m.estado.etapa == "gobierno" and not m.estado.mano.is_empty(), "1891: se juega con la mano llena")

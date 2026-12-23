@@ -14,7 +14,9 @@ extends RefCounted
 ##   dejan de pedir los ministerios que no existen (ministerios_pedidos).
 ## - `regiones_fuera`: regiones que no eran parte del territorio (Arica antes de 1880, Magallanes antes de 1843…): en la copia su
 ##   población es 0, así que no pesan en la aprobación nacional ni en el voto; el mapa las muestra apagadas.
-## - `ocultar`: sistemas de hoy que no calzan en la época (OCULTABLES): la interfaz no los muestra (Desbloqueos.visible).
+## - `ocultar`: sistemas de hoy que no calzan en la época (OCULTABLES): la interfaz no los muestra (Desbloqueos.visible); «continente» y
+##   «redes» además se apagan en la copia de las leyes (APAGA: exterior.activo y redes.activo en false), así no hay incidentes con los
+##   gobiernos vecinos de hoy (Colchane, el Estado Plurinacional) ni redes sociales que muevan la aprobación.
 ## - `quitar_elenco`: personajes del elenco ampliado cuya institución aún no existía (Fiscal Nacional antes de 1999…): salen de la copia
 ##   del elenco, con sus agendas y, si eran delegados, sus delegaciones.
 ## Seguridad: tipos, claves e ids conocidos, sin repetir; están los cargos OBLIGATORIOS (los usan la sala de crisis y la ejecución del
@@ -26,6 +28,7 @@ const CLAVES := ["ministerios", "absorbe", "regiones_fuera", "ocultar", "quitar_
 const CLAVES_MIN := ["id", "cartera", "corto"]
 const OCULTABLES := ["continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"]
 const OBLIGATORIOS := ["min_interior", "min_hacienda"]
+const APAGA := {"continente": "exterior", "redes": "redes"}  # sistema oculto -> sección de leyes.json que se apaga («activo» false) en la copia
 
 
 static func de(esc: Variant) -> Dictionary:
@@ -163,6 +166,14 @@ static func aplicar(d: Dictionary, datos: Dictionary, e: Dictionary) -> void:
 		return
 	if c.get("ministerios") is Array:
 		_ministerios(d, datos, c)
+	for k in APAGA.keys():  # oculto y también apagado: sin incidentes con los vecinos de hoy ni redes que muevan la aprobación
+		var sec := String(APAGA[k])
+		if oculto(e, String(k)) and (d["leyes"] as Dictionary).get(sec) is Dictionary:
+			var l: Dictionary = (d["leyes"] as Dictionary).duplicate()
+			var x: Dictionary = (l[sec] as Dictionary).duplicate()
+			x["activo"] = false
+			l[sec] = x
+			d["leyes"] = l
 	var fuera := regiones_fuera(e)
 	if not fuera.is_empty():
 		var regs: Array = []

@@ -194,6 +194,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_tr.name = "BotonTransporte"
 	b_tr.tooltip_text = "Transporte público (Metro y trenes)"
 	b_tr.pressed.connect(d._abrir_urbano)
+	b_tr.visible = Desbloqueos.visible(d.motor, "comite")  # R2: sin Metro ni trenes de hoy antes de 1968 (cáscara de época)
 	var b_mu := Barras.boton_redondo("globe")
 	b_mu.name = "AccesoMundo"
 	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DW

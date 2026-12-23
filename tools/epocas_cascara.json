@@ -30,17 +30,17 @@
       {"desde": 2011, "cartera": "Ministerio del Interior y Seguridad Pública", "corto": "Interior", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 2025, "cartera": "Ministerio del Interior", "corto": "Interior", "fuente": "bcn_nueva_estructuracion"}]},
     "min_hacienda": {"si_falta": [], "nombres": [
-      {"desde": 1541, "cartera": "Real Hacienda (oficiales reales)", "corto": "Real Hacienda", "fuente": "mc_situado"},
+      {"desde": 1541, "cartera": "Real Hacienda (oficiales reales)", "corto": "Hacienda", "fuente": "mc_situado"},
       {"desde": 1810, "cartera": "Secretaría de Hacienda", "corto": "Hacienda", "fuente": "mc_prieto_admin"},
       {"desde": 1837, "cartera": "Ministerio de Hacienda", "corto": "Hacienda", "fuente": "mc_prieto_admin"}]},
     "min_defensa": {"si_falta": ["min_interior"], "nombres": [
-      {"desde": 1541, "cartera": "Maestre de campo general del Reino", "corto": "Maestre de campo", "fuente": "mc_gobernador"},
+      {"desde": 1541, "cartera": "Maestre de campo general del Reino", "corto": "Maestre", "fuente": "mc_gobernador"},
       {"desde": 1810, "cartera": "Secretaría de Guerra", "corto": "Guerra", "fuente": "mc_prieto_admin"},
-      {"desde": 1837, "cartera": "Ministerio de Guerra y Marina", "corto": "Guerra y Marina", "fuente": "mc_prieto_admin"},
+      {"desde": 1837, "cartera": "Ministerio de Guerra y Marina", "corto": "Guerra", "fuente": "mc_prieto_admin"},
       {"desde": 1924, "cartera": "Ministerio de Guerra", "corto": "Guerra", "fuente": "bcn_dfl_7912", "nota": "Marina tuvo ministerio propio de 1924 a 1932; el juego tiene un solo cargo de defensa"},
       {"desde": 1932, "cartera": "Ministerio de Defensa Nacional", "corto": "Defensa", "fuente": "bcn_nueva_estructuracion"}]},
     "min_justicia": {"si_falta": ["min_interior"], "nombres": [
-      {"desde": 1541, "cartera": "Justicia mayor del Reino", "corto": "Justicia mayor", "fuente": "mc_gobernador"},
+      {"desde": 1541, "cartera": "Justicia mayor del Reino", "corto": "Justicia", "fuente": "mc_gobernador"},
       {"desde": 1810, "cartera": "", "corto": "", "fuente": "mc_prieto_admin", "nota": "sin ministerio propio hasta 1837: la justicia dependía de la Secretaría de Gobierno"},
       {"desde": 1837, "cartera": "Ministerio de Justicia, Culto e Instrucción Pública", "corto": "Justicia", "fuente": "mc_prieto_admin"},
       {"desde": 1887, "cartera": "Ministerio de Justicia e Instrucción Pública", "corto": "Justicia", "fuente": "mc_industria_oopp"},
@@ -51,16 +51,16 @@
       {"desde": 1887, "cartera": "Ministerio de Relaciones Exteriores, Culto y Colonización", "corto": "Exteriores", "fuente": "mc_industria_oopp"},
       {"desde": 1927, "cartera": "Ministerio de Relaciones Exteriores", "corto": "Exteriores", "fuente": "bcn_dfl_7912"}]},
     "min_obras": {"si_falta": ["min_interior"], "nombres": [
-      {"desde": 1887, "cartera": "Ministerio de Industria y Obras Públicas", "corto": "Industria y Obras", "fuente": "mc_industria_oopp"},
+      {"desde": 1887, "cartera": "Ministerio de Industria y Obras Públicas", "corto": "Industria", "fuente": "mc_industria_oopp"},
       {"desde": 1927, "cartera": "Ministerio de Fomento", "corto": "Fomento", "fuente": "bcn_dfl_7912"},
-      {"desde": 1942, "cartera": "Ministerio de Obras Públicas y Vías de Comunicación", "corto": "Obras Públicas", "fuente": "bcn_ministerios_1942"},
+      {"desde": 1942, "cartera": "Ministerio de Obras Públicas y Vías de Comunicación", "corto": "Obras", "fuente": "bcn_ministerios_1942"},
       {"desde": 1953, "cartera": "Ministerio de Obras Públicas", "corto": "Obras", "fuente": "bcn_nueva_estructuracion"}]},
     "min_educacion": {"si_falta": ["min_justicia", "min_interior"], "nombres": [
       {"desde": 1927, "cartera": "Ministerio de Educación Pública", "corto": "Educación", "fuente": "bcn_dfl_7912"},
       {"desde": 1990, "cartera": "Ministerio de Educación", "corto": "Educación", "fuente": "bcn_nueva_estructuracion"}]},
     "min_salud": {"si_falta": ["min_interior"], "nombres": [
       {"desde": 1924, "cartera": "Ministerio de Higiene, Asistencia y Previsión Social", "corto": "Higiene", "fuente": "bcn_dfl_7912"},
-      {"desde": 1927, "cartera": "Ministerio de Bienestar Social", "corto": "Bienestar Social", "fuente": "bcn_dfl_7912"},
+      {"desde": 1927, "cartera": "Ministerio de Bienestar Social", "corto": "Bienestar", "fuente": "bcn_dfl_7912"},
       {"desde": 1932, "cartera": "Ministerio de Salubridad Pública", "corto": "Salubridad", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1959, "cartera": "Ministerio de Salud Pública", "corto": "Salud", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1990, "cartera": "Ministerio de Salud", "corto": "Salud", "fuente": "bcn_nueva_estructuracion"}]},
@@ -94,7 +94,7 @@
     "min_segegob": {"si_falta": ["min_interior"], "nombres": [
       {"desde": 1976, "cartera": "Ministerio Secretaría General de Gobierno", "corto": "Segegob", "fuente": "bcn_nueva_estructuracion"}]},
     "min_social": {"si_falta": ["min_trabajo", "min_salud", "min_interior"], "nombres": [
-      {"desde": 1990, "cartera": "Ministerio de Planificación y Cooperación", "corto": "Planificación", "fuente": "bcn_nueva_estructuracion"},
+      {"desde": 1990, "cartera": "Ministerio de Planificación y Cooperación", "corto": "Mideplan", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 2011, "cartera": "Ministerio de Desarrollo Social", "corto": "Social", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 2019, "cartera": "Ministerio de Desarrollo Social y Familia", "corto": "Social", "fuente": "bcn_nueva_estructuracion"}]},
     "min_deporte": {"si_falta": ["min_educacion", "min_justicia", "min_interior"], "nombres": [
@@ -127,7 +127,7 @@
     "magallanes": {"tramos": [[1843, null]], "razon": "Chile tomó posesión del estrecho con el Fuerte Bulnes en 1843."}
   },
   "sistemas": {
-    "continente": {"desde": 1817, "razon": "Relaciones con Estados vecinos independientes: desde la independencia."},
+    "continente": {"desde": 2010, "razon": "El panel de vecinos y sus incidentes son los de hoy: el Presidente del Estado Plurinacional de Bolivia (Constitución boliviana de 2009), el límite marítimo con el Perú y la migración por Colchane. Antes de 2010 se oculta y se apaga (exterior.activo)."},
     "mundo": {"desde": 1945, "razon": "Los 193 miembros de la ONU y el Consejo de Seguridad: la ONU se fundó en 1945 (Chile, miembro fundador)."},
     "empresas": {"desde": 1939, "razon": "Empresas del Estado: Corfo se creó en 1939."},
     "ciencia": {"desde": 1967, "razon": "Investigación de tecnologías: Conicyt se creó en 1967."},
@@ -238,8 +238,8 @@
       "fuente": "mc_golpe_1973"}],
     "gob_plebiscito_1988": [{"id": "plebiscito_1988", "fecha": "1988-10-05", "si": [{"ind": "aprobacion", "bajo": 56}],
       "titulo": "El No ganó el plebiscito",
-      "texto": "El 5 de octubre de 1988 el No obtuvo el 55,99 % de los votos válidos frente al 44,01 % del Sí. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
-      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real ganó el No con el 55,99 % de los votos válidos y Chile volvió a la democracia en marzo de 1990.",
+      "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
+      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990.",
       "fuente": "tricel_1988"}]
   }
 }

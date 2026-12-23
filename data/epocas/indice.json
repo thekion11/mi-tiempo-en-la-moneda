@@ -9341,7 +9341,7 @@
       {
        "desde": 1541,
        "cartera": "Real Hacienda (oficiales reales)",
-       "corto": "Real Hacienda"
+       "corto": "Hacienda"
       },
       {
        "desde": 1810,
@@ -9363,7 +9363,7 @@
       {
        "desde": 1541,
        "cartera": "Maestre de campo general del Reino",
-       "corto": "Maestre de campo"
+       "corto": "Maestre"
       },
       {
        "desde": 1810,
@@ -9373,7 +9373,7 @@
       {
        "desde": 1837,
        "cartera": "Ministerio de Guerra y Marina",
-       "corto": "Guerra y Marina"
+       "corto": "Guerra"
       },
       {
        "desde": 1924,
@@ -9395,7 +9395,7 @@
       {
        "desde": 1541,
        "cartera": "Justicia mayor del Reino",
-       "corto": "Justicia mayor"
+       "corto": "Justicia"
       },
       {
        "desde": 1810,
@@ -9454,7 +9454,7 @@
       {
        "desde": 1887,
        "cartera": "Ministerio de Industria y Obras Públicas",
-       "corto": "Industria y Obras"
+       "corto": "Industria"
       },
       {
        "desde": 1927,
@@ -9464,7 +9464,7 @@
       {
        "desde": 1942,
        "cartera": "Ministerio de Obras Públicas y Vías de Comunicación",
-       "corto": "Obras Públicas"
+       "corto": "Obras"
       },
       {
        "desde": 1953,
@@ -9504,7 +9504,7 @@
       {
        "desde": 1927,
        "cartera": "Ministerio de Bienestar Social",
-       "corto": "Bienestar Social"
+       "corto": "Bienestar"
       },
       {
        "desde": 1932,
@@ -9712,7 +9712,7 @@
       {
        "desde": 1990,
        "cartera": "Ministerio de Planificación y Cooperación",
-       "corto": "Planificación"
+       "corto": "Mideplan"
       },
       {
        "desde": 2011,
@@ -9941,7 +9941,7 @@
    },
    "sistemas": {
     "continente": {
-     "desde": 1817
+     "desde": 2010
     },
     "mundo": {
      "desde": 1945
@@ -10302,8 +10302,8 @@
        }
       ],
       "titulo": "El No ganó el plebiscito",
-      "texto": "El 5 de octubre de 1988 el No obtuvo el 55,99 % de los votos válidos frente al 44,01 % del Sí. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
-      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real ganó el No con el 55,99 % de los votos válidos y Chile volvió a la democracia en marzo de 1990.",
+      "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
+      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990.",
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]
