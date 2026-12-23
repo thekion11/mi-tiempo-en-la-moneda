@@ -75,7 +75,44 @@ func factor_momento(mensaje: String) -> float:
 	return float((momento()["mult"] as Dictionary).get(String(it.get("tono", "")), 1.0)) if not it.is_empty() else 1.0
 
 
-func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
+func fase_semana() -> String:
+	## §R11: «temprano» (primeras semanas), «final» (las últimas antes de la elección) o «medio».
+	var _m: MotorTurno = _ref.get_ref()
+	var sw: Dictionary = _cfg()["spot"].get("semana", {})
+	if sw.is_empty():
+		return "medio"
+	var restantes := int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"]) - _m.estado.turno_actual
+	if _m.estado.ronda_electoral == 1 and _m.estado.turno_actual <= int(sw["temprano_hasta"]):
+		return "temprano"
+	return "final" if restantes < int(sw["final_ultimas"]) or _m.estado.ronda_electoral == 2 else "medio"
+
+
+func factor_publico(apertura: String, mensaje: String, cierre: String, publico: String) -> float:
+	## §R11: cuánto rinde el mensaje con ese público (tono del mensaje, afinidad de las piezas y semana de la campaña). 0 si el público no existe.
+	var s: Dictionary = _cfg()["spot"]
+	if publico == "" or not s.has("publicos"):
+		return 1.0
+	var pu := Datos.por_id(s["publicos"], publico)
+	if pu.is_empty():
+		return 0.0
+	var tono := String(Datos.por_id(s["mensajes"], mensaje).get("tono", ""))
+	var f := float((pu["tonos"] as Dictionary).get(tono, 1.0))
+	for par in [[s["aperturas"], apertura], [s["mensajes"], mensaje], [s["cierres"], cierre]]:
+		f *= float((Datos.por_id(par[0], String(par[1])).get("publico", {}) as Dictionary).get(publico, 1.0))
+	var fase := fase_semana()
+	f *= float(pu.get(fase, 1.0))
+	if s.has("semana") and fase != "medio":
+		f *= float((s["semana"][fase] as Dictionary).get(tono, 1.0))
+	return f
+
+
+func multiplicador_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> float:
+	## Cuánto rinde el mensaje: coherencia × momento × público y semana (§R11), acotado a spot.mult_max. 0 si una parte no existe.
+	var f := coherencia(apertura, mensaje, cierre) * factor_momento(mensaje) * factor_publico(apertura, mensaje, cierre, publico)
+	return minf(f, float(_cfg()["spot"].get("mult_max", f)))
+
+
+func verificar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary:
 	## ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "campana" or _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
@@ -83,7 +120,7 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 	var s: Dictionary = _cfg()["spot"]
 	var st := _st()
 	var c := coherencia(apertura, mensaje, cierre)
-	if c <= 0.0:
+	if c <= 0.0 or factor_publico(apertura, mensaje, cierre, publico) <= 0.0:
 		return {"ok": false, "razon": "camp_opcion_invalida"}
 	if int(st["spots"]) >= int(s["max_por_campana"]):
 		return {"ok": false, "razon": "camp_tope_spots"}
@@ -91,7 +128,7 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 		return {"ok": false, "razon": "camp_ya_esta_semana"}
 	if float(st["fondo"]) < float(s["costo_fondo"]):
 		return {"ok": false, "razon": "camp_sin_fondo"}
-	return {"ok": true, "costo": float(s["costo_fondo"]), "coherencia": c, "momento": factor_momento(mensaje)}
+	return {"ok": true, "costo": float(s["costo_fondo"]), "coherencia": c, "momento": factor_momento(mensaje), "mult": multiplicador_spot(apertura, mensaje, cierre, publico)}
 
 
 func verificar_terreno(accion: String, region: String) -> Dictionary:
@@ -122,17 +159,18 @@ func _aplicar(efectos: Array, escala: float, region: String) -> Array:
 	return hechos
 
 
-func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
-	## Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
-	## Se registra en el guardado. {ok, coherencia, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
+func grabar_spot(apertura: String, mensaje: String, cierre: String, publico := "") -> Dictionary:
+	## Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono, el momento y (§R11) el público y la
+	## semana; un cierre de ataque puede salir mal. Se registra en el guardado (con público, la acción es «spot:<público>»).
+	## {ok, coherencia, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var v := verificar_spot(apertura, mensaje, cierre)
+	var v := verificar_spot(apertura, mensaje, cierre, publico)
 	if not bool(v["ok"]):
 		return v
 	var e := _m.estado
 	var s: Dictionary = _cfg()["spot"]
 	var st := _st()
-	e.registrar_entrada("camp", {"accion": "spot", "a": apertura, "b": mensaje, "c": cierre})
+	e.registrar_entrada("camp", {"accion": "spot" if publico == "" else "spot:" + publico, "a": apertura, "b": mensaje, "c": cierre})
 	st["fondo"] = float(st["fondo"]) - float(v["costo"])
 	st["spots"] = int(st["spots"]) + 1
 	st["usos"]["spot"] = e.turno_actual
@@ -140,13 +178,33 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionar
 	var ci := Datos.por_id(s["cierres"], cierre)
 	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, _m.eventos.semana_abs(), apertura, mensaje, cierre])
 	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
-	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]) * float(v["momento"]), "")  # C9: el momento de la campaña
-	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
+	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["mult"]), "")  # C9 y §R11: momento, público y semana
+	var pu := Datos.por_id(s.get("publicos", []), publico)
+	if not mal and pu.has("efectos_extra"):
+		efectos.append_array(_aplicar(pu["efectos_extra"], 1.0, ""))
+	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal, "publico": publico})
 	var aprob := 0.0
 	for h in efectos:
 		aprob += float(h["delta"]) if String(h["ind"]) == "aprobacion" else 0.0
 	var huella := _m.mod.campana_dec.al_spot(aprob, mal)  # §R9: lo que deja hasta el día de la elección
-	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "salio_mal": mal, "efectos": efectos, "huella": huella}
+	if not mal and float(pu.get("huella_regional", 0.0)) > 0.0:
+		for r in _regiones_bajas(int(pu["regiones"]), pu.get("excluir", [])):  # §R11: el spot para regiones deja votos donde vas peor
+			_m.mod.campana_dec.sumar("spot_regiones", 0.0, r, float(pu["huella_regional"]))
+	return {"ok": true, "coherencia": float(v["coherencia"]), "momento": float(v["momento"]), "mult": float(v["mult"]), "salio_mal": mal, "efectos": efectos, "huella": huella, "publico": publico, "publico_nombre": String(pu.get("nombre", ""))}
+
+
+func _regiones_bajas(n: int, excluir: Array) -> Array[String]:
+	## Las n regiones (sin las de `excluir`) con menos aprobación, en orden estable (empate: por id).
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var ids: Array[String] = []
+	for r in e.aprobacion_regional.keys():
+		if not excluir.has(String(r)):
+			ids.append(String(r))
+	ids.sort_custom(func(x: String, y: String) -> bool:
+		var ax := float(e.aprobacion_regional[x])
+		var ay := float(e.aprobacion_regional[y])
+		return ax < ay or (ax == ay and x < y))
+	return ids.slice(0, n)
 
 
 func terreno(accion: String, region: String) -> Dictionary:
@@ -169,8 +227,9 @@ func terreno(accion: String, region: String) -> Dictionary:
 
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «camp» del guardado.
-	if String(ent["accion"]) == "spot":
-		grabar_spot(String(ent["a"]), String(ent["b"]), String(ent["c"]))
+	var acc := String(ent["accion"])
+	if acc == "spot" or acc.begins_with("spot:"):
+		grabar_spot(String(ent["a"]), String(ent["b"]), String(ent["c"]), acc.trim_prefix("spot").trim_prefix(":"))
 	else:
 		terreno(String(ent["accion"]), String(ent["a"]))
 

@@ -1,7 +1,7 @@
 class_name PanelCampana
 extends RefCounted
 ## Campaña activa (docs/DECISIONES.md §CV): el presupuesto de campaña, el armador del spot de la franja (apertura + mensaje + cierre, con la
-## coherencia de tono a la vista) y el trabajo en terreno por región. Vive en el panel «Nación» durante la campaña. Solo presentación: todo
+## coherencia de tono a la vista, y desde §R11 el público al que le hablas) y el trabajo en terreno por región. Vive en el panel «Nación» durante la campaña. Solo presentación: todo
 ## lo decide MotorCampana.
 
 const TONOS := {"cercania": "Cercanía", "esperanza": "Esperanza", "cambio": "Cambio", "orden": "Orden"}
@@ -14,7 +14,8 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	if String(sel["a"]) == "" or String(sel["b"]) == "" or String(sel["c"]) == "":
 		return Idioma.t("Elige una apertura, un mensaje y un cierre. Si comparten tono, el mensaje rinde más.")
 	var coh := motor.mod.campana.coherencia(String(sel["a"]), String(sel["b"]), String(sel["c"]))
-	var c := coh * motor.mod.campana.factor_momento(String(sel["b"]))  # C9: el momento de la campaña
+	var pub := "" if String(sel.get("p", "general")) == "general" else String(sel.get("p", ""))
+	var c := motor.mod.campana.multiplicador_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), pub)  # C9 y §R11: momento, público y semana
 	var iguales := 1
 	for k in cfg["coherencia"].keys():
 		if is_equal_approx(float(cfg["coherencia"][k]), coh):
@@ -28,7 +29,12 @@ static func texto_spot(motor: MotorTurno, sel: Dictionary) -> String:
 	for x in cfg["cierres"]:
 		if String(x["id"]) == String(sel["c"]):
 			riesgo = float(x.get("riesgo", 0.0))
+	var pu := Datos.por_id(cfg.get("publicos", []), pub)
+	for ef in pu.get("efectos_extra", []):
+		efectos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	var base := Idioma.t("%s · rinde ×%s · %s") % [Idioma.t("Las 3 partes comparten tono") if iguales == 3 else (Idioma.t("2 de 3 partes comparten tono") if iguales == 2 else Idioma.t("Cada parte va por su lado")), Tema.dec(c), PanelRedes.texto_efectos(efectos)]
+	if not pu.is_empty():
+		base = "%s\n%s: %s" % [base, Idioma.t(String(pu["nombre"])), Idioma.t(String(pu["descripcion"]))]
 	return base if riesgo <= 0.0 else Idioma.t("%s · %d %% de riesgo de que el ataque se devuelva") % [base, roundi(100.0 * riesgo)]
 
 
@@ -59,7 +65,9 @@ static func texto_resultado(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
 	if r.has("salio_mal"):
-		return "%s %s.%s" % [Idioma.t("El spot salió mal:") if bool(r["salio_mal"]) else Idioma.t("Spot al aire:"), PanelRedes.texto_efectos(r["efectos"]), _queda(r)]
+		var para := String(r.get("publico", ""))
+		var cab := Idioma.t("El spot salió mal:") if bool(r["salio_mal"]) else (Idioma.t("Spot al aire:") if para == "" else Idioma.t("Spot al aire para %s:") % Idioma.t(String(r.get("publico_nombre", para))))
+		return "%s %s.%s" % [cab, PanelRedes.texto_efectos(r["efectos"]), _queda(r)]
 	if bool(r.get("salio_mal_terreno", false)):
 		return Idioma.t("Salió mal: llegó poca gente o hubo incidentes.") + _queda(r)
 	return Idioma.t("Hecho: %s.") % PanelRedes.texto_efectos(r["efectos"]) + _queda(r)
@@ -98,7 +106,7 @@ static func crear(motor: MotorTurno, regiones: Array, al_cambiar: Callable) -> C
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := FilasUI.scroll(col)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_armar(col, motor, regiones, al_cambiar, {"a": "", "b": "", "c": "", "region": String(motor.estado.partido.get("region_bastion", regiones[0]["id"]))})
+	_armar(col, motor, regiones, al_cambiar, {"a": "", "b": "", "c": "", "p": "general", "region": String(motor.estado.partido.get("region_bastion", regiones[0]["id"]))})
 	return sc
 
 
@@ -146,14 +154,39 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 				grilla.add_child(b)
 			cuerpo.add_child(grilla)
 			col.add_child(FilasUI.tarjeta(cuerpo))
+		if cfg["spot"].has("publicos"):  # §R11: a quién le hablas
+			var cuerpo_p := FilasUI.col(6)
+			cuerpo_p.add_child(Tema.etiqueta_corta(Idioma.t("4. Público"), 12, Tema.TEXTO, false, 600))
+			var grilla_p := GridContainer.new()
+			grilla_p.columns = 2
+			grilla_p.add_theme_constant_override("h_separation", 6)
+			grilla_p.add_theme_constant_override("v_separation", 6)
+			for op in cfg["spot"]["publicos"]:
+				var elegido := String(sel.get("p", "general")) == String(op["id"])
+				var tono := String(Datos.por_id(cfg["spot"]["mensajes"], String(sel["b"])).get("tono", ""))
+				var f := motor.mod.campana.factor_publico(String(sel["a"]), String(sel["b"]), String(sel["c"]), String(op["id"])) if tono != "" and String(sel["a"]) != "" and String(sel["c"]) != "" else 1.0
+				var bp := Tema.boton("%s\n%s" % [Idioma.t(String(op["nombre"])), Idioma.t("rinde ×%s") % Tema.dec(f, 2) if tono != "" and String(sel["a"]) != "" and String(sel["c"]) != "" else Idioma.t(String(op["nombre"]))], Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 12, 52)
+				bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				bp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				bp.accessibility_name = Idioma.t(String(op["nombre"]))
+				bp.accessibility_description = Idioma.t(String(op["descripcion"]))
+				bp.tooltip_text = Idioma.t(String(op["descripcion"]))
+				bp.set_meta("parte", "p:%s" % op["id"])
+				bp.pressed.connect(func() -> void:
+					sel["p"] = String(op["id"])
+					rearmar.call())
+				grilla_p.add_child(bp)
+			cuerpo_p.add_child(grilla_p)
+			col.add_child(FilasUI.tarjeta(cuerpo_p))
 		var previa := Tema.etiqueta(texto_spot(motor, sel), 12, Tema.TEXTO)
 		previa.name = "PreviaSpot"
 		col.add_child(previa)
 		var grabar := Tema.boton("Grabar y emitir el spot", Tema.ORO, Tema.TINTA, 14, 48)
 		grabar.name = "GrabarSpot"
-		grabar.disabled = not bool(motor.mod.campana.verificar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]))["ok"])
+		var pub_sel := "" if String(sel.get("p", "general")) == "general" else String(sel.get("p", ""))  # «Todo el país» es el spot de siempre
+		grabar.disabled = not bool(motor.mod.campana.verificar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), pub_sel)["ok"])
 		grabar.pressed.connect(func() -> void:
-			var r := motor.mod.campana.grabar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]))
+			var r := motor.mod.campana.grabar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), pub_sel)
 			if bool(r["ok"]):
 				sel["a"] = ""; sel["b"] = ""; sel["c"] = ""
 			avisar.call(r))

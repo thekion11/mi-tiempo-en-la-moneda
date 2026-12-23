@@ -468,7 +468,21 @@
     "fondo_inicial": 100.0,
     "spot": {
       "max_por_campana": 2,
-      "momento": {"nota": "C9 (revisión ronda 5): el mensaje que conviene depende del momento de la campaña. Detrás en la última encuesta (intención bajo el umbral de victoria), los mensajes de cambio rinden más y los de esperanza menos; adelante, al revés. Con la cohesión bajo su umbral, los de orden rinden más. Cercanía no cambia. Cifras ilustrativas.", "detras": {"cambio": 1.5, "esperanza": 0.7}, "adelante": {"esperanza": 1.3, "cambio": 0.8}, "cohesion_baja": {"umbral": 50.0, "orden": 1.5}},
+      "momento": {
+        "nota": "C9 (revisión ronda 5): el mensaje que conviene depende del momento de la campaña. Detrás en la última encuesta (intención bajo el umbral de victoria), los mensajes de cambio rinden más y los de esperanza menos; adelante, al revés. Con la cohesión bajo su umbral, los de orden rinden más. Cercanía no cambia. Cifras ilustrativas.",
+        "detras": {
+          "cambio": 1.5,
+          "esperanza": 0.7
+        },
+        "adelante": {
+          "esperanza": 1.3,
+          "cambio": 0.8
+        },
+        "cohesion_baja": {
+          "umbral": 50.0,
+          "orden": 1.5
+        }
+      },
       "costo_fondo": 25.0,
       "coherencia": {
         "3": 1.5,
@@ -505,6 +519,22 @@
           "id": "equipo",
           "nombre": "Tu equipo trabajando",
           "tono": "orden"
+        },
+        {
+          "id": "estadio",
+          "nombre": "Un estadio lleno",
+          "tono": "esperanza",
+          "publico": {
+            "jovenes": 1.15
+          }
+        },
+        {
+          "id": "archivo",
+          "nombre": "Imágenes de archivo del país",
+          "tono": "orden",
+          "publico": {
+            "mayores": 1.15
+          }
         }
       ],
       "mensajes": [
@@ -563,6 +593,39 @@
               "delta": 1.0
             }
           ]
+        },
+        {
+          "id": "seguridad",
+          "nombre": "Barrios más seguros",
+          "tono": "orden",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.3
+            },
+            {
+              "ind": "cohesion",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "regiones",
+          "nombre": "Chile no es solo Santiago",
+          "tono": "cercania",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            },
+            {
+              "ind": "capital",
+              "delta": 0.5
+            }
+          ],
+          "publico": {
+            "regiones": 1.2
+          }
         }
       ],
       "cierres": [
@@ -586,6 +649,111 @@
           "nombre": "Un golpe al favorito",
           "tono": "cambio",
           "riesgo": 0.3
+        },
+        {
+          "id": "voces",
+          "nombre": "Voces de la calle",
+          "tono": "cercania",
+          "publico": {
+            "indecisos": 1.1
+          }
+        },
+        {
+          "id": "reto",
+          "nombre": "Un reto a debatir",
+          "tono": "cambio",
+          "riesgo": 0.15,
+          "publico": {
+            "jovenes": 1.1
+          }
+        }
+      ],
+      "mult_max": 2.6,
+      "nota_r11": "§R11: más piezas y público objetivo. El rendimiento del mensaje es coherencia × momento (C9) × público × semana, acotado a mult_max. publicos.*.tonos multiplica según el tono del mensaje; temprano/final y semana.*, según la semana, solo en un spot con público (el de «Todo el país» rinde como antes; temprano: semanas 1 a semana.temprano_hasta; final: las últimas semana.final_ultimas semanas antes de la elección); una pieza con «publico» suma su afinidad con ese público; efectos_extra se suman tal cual; huella_regional deja votos en las «regiones» regiones (fuera de la Metropolitana) donde vas peor. Cifras ILUSTRATIVAS.",
+      "semana": {
+        "temprano_hasta": 3,
+        "temprano": {
+          "cercania": 1.15,
+          "esperanza": 1.15
+        },
+        "final_ultimas": 2,
+        "final": {
+          "cambio": 1.15,
+          "orden": 1.1
+        }
+      },
+      "publicos": [
+        {
+          "id": "general",
+          "nombre": "Todo el país",
+          "descripcion": "Sin foco: rinde lo normal.",
+          "tonos": {}
+        },
+        {
+          "id": "jovenes",
+          "nombre": "Jóvenes",
+          "descripcion": "Votan menos, pero se mueven con el cambio y la esperanza; el orden les aburre.",
+          "tonos": {
+            "cambio": 1.35,
+            "esperanza": 1.2,
+            "orden": 0.7,
+            "cercania": 0.9
+          }
+        },
+        {
+          "id": "mayores",
+          "nombre": "Personas mayores",
+          "descripcion": "Votan siempre: les llegan la cercanía y el orden; el cambio los inquieta.",
+          "tonos": {
+            "cercania": 1.3,
+            "orden": 1.25,
+            "cambio": 0.7,
+            "esperanza": 0.95
+          }
+        },
+        {
+          "id": "regiones",
+          "nombre": "Regiones",
+          "descripcion": "Fuera de Santiago valoran que los mires: rinden la cercanía y la esperanza, y deja votos donde vas peor.",
+          "tonos": {
+            "cercania": 1.25,
+            "esperanza": 1.15,
+            "orden": 0.9
+          },
+          "huella_regional": 0.6,
+          "regiones": 3,
+          "excluir": [
+            "metropolitana"
+          ]
+        },
+        {
+          "id": "indecisos",
+          "nombre": "Indecisos",
+          "descripcion": "Deciden al final: rinden poco al principio y mucho en las dos últimas semanas.",
+          "tonos": {
+            "orden": 1.15,
+            "cercania": 1.1,
+            "cambio": 0.9
+          },
+          "temprano": 0.75,
+          "final": 1.35
+        },
+        {
+          "id": "base",
+          "nombre": "Tu base",
+          "descripcion": "Movilizar a los tuyos: ordena el partido, pero convence a pocos nuevos.",
+          "tonos": {
+            "cercania": 0.8,
+            "esperanza": 0.8,
+            "cambio": 0.8,
+            "orden": 0.8
+          },
+          "efectos_extra": [
+            {
+              "ind": "cohesion",
+              "delta": 2.0
+            }
+          ]
         }
       ]
     },
