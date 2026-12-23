@@ -44,6 +44,13 @@ static func lista(ed: PantallaEditorEscenario) -> void:
 	var avisos := VBoxContainer.new()
 	ed.cuerpo.add_child(avisos)
 	EditorCongreso.poner_avisos(ed, avisos)
+	if not EscenarioCongreso.hay(ed.escenario):  # R2-editor: llenar las cámaras en proporción a los escaños de hoy
+		var rep := Tema.boton_secundario(ed.tr("Repartir en proporción hasta llenar las cámaras"), Tema.ORO, 46)
+		rep.name = "RepartirEscanos"
+		rep.pressed.connect(func() -> void:
+			repartir(ed)
+			ed.ir("partidos"))
+		ed.cuerpo.add_child(rep)
 	ed.cuerpo.add_child(Tema.etiqueta("Toca un partido para cambiarlo o quitarlo.", 11, Tema.TEXTO_SUAVE))
 	for i in cat.size():
 		var p: Dictionary = cat[i]
@@ -71,6 +78,27 @@ static func lista(ed: PantallaEditorEscenario) -> void:
 			devolver(ed, String(q))
 			ed.ir("partidos"))
 		ed.cuerpo.add_child(d)
+
+
+static func repartir(ed: PantallaEditorEscenario) -> void:
+	## Reparte los escaños de cada cámara entre los partidos del escenario, en proporción a los que tienen hoy (restos mayores), hasta
+	## llenar lo que deja libre tu bancada fija. Si nadie tiene escaños en una cámara, usa los de la otra y, si tampoco, partes iguales.
+	var cat := ed.catalogo()
+	if cat.is_empty():
+		return
+	var cu := EditorCongreso.cuentas(ed)
+	for k in 2:
+		var campo := "escanos_senado" if k == 0 else "escanos_camara"
+		var otro := "escanos_camara" if k == 0 else "escanos_senado"
+		var libre := maxi(0, int(cu[k]["total"]) - int(cu[k]["bancada"]))
+		var pesos: Array = cat.map(func(p: Dictionary) -> float: return float(p.get(campo, 0)))
+		if pesos.all(func(x: float) -> bool: return x <= 0.0):
+			pesos = cat.map(func(p: Dictionary) -> float: return float(p.get(otro, 0)))
+		if pesos.all(func(x: float) -> bool: return x <= 0.0):
+			pesos = cat.map(func(_p: Dictionary) -> float: return 1.0)
+		var reparto := EscenarioCongreso.restos_mayores(pesos, libre)
+		for i in cat.size():
+			ed.poner_partido(String(cat[i]["id"]), campo, int(reparto[i]))
 
 
 static func _agregar_ui(ed: PantallaEditorEscenario) -> void:
@@ -199,7 +227,7 @@ static func formulario(ed: PantallaEditorEscenario, id: String) -> void:
 	var c := ed.cuerpo
 	c.add_child(Tema.etiqueta("%s · %s" % [str(ed.valor(id, "sigla")), Idioma.t(str(ed.valor(id, "nombre")))], 16, Tema.ORO, true))
 	var lim := Escenario.reglas(ed.datos)
-	for f in [["Nombre", "nombre", int(lim.get("max_nombre", 40))], ["Sigla (2 a 5 letras)", "sigla", int(lim.get("max_sigla", 5))], ["Bloque", "alias_bloque", int(lim.get("max_nombre", 40))], ["Jefe de bancada", "lider_nombre", int(lim.get("max_alias", 60))]]:
+	for f in [["Nombre", "nombre", int(lim.get("max_nombre", 40))], ["Sigla (2 a 5 letras)", "sigla", int(lim.get("max_sigla", 5))], ["Bloque (los partidos con el mismo bloque votan unidos)", "alias_bloque", int(lim.get("max_nombre", 40))], ["Jefe de bancada", "lider_nombre", int(lim.get("max_alias", 60))]]:
 		c.add_child(Tema.etiqueta(String(f[0]), 12, Tema.TEXTO_SUAVE))
 		var campo := String(f[1])
 		var le := Tema.campo("", int(f[2]), str(ed.valor(id, campo)))

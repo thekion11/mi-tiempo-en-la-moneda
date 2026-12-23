@@ -1,13 +1,17 @@
 ## Presidente sin mayoría
 Autor: Mis Años en La Moneda
-Un centro independiente fuerte decide cada votación: ningún bloque tiene la mitad del Congreso.
+Llegas a La Moneda con 18 senadores y 64 diputados, lejos de la mayoría, y un centro independiente fuerte decide cada votación. Cada ley se negocia.
 
 - Tipo: ficción
-- Empieza: en la campaña (se puede elegir el gobierno)
+- Empieza: en el gobierno, semana 1 (se puede elegir la campaña)
+- Dificultad: normal (medida con bots: aprobación final de 38 % y 53 % de las leyes aprobadas)
+- Duración: 208 semanas de gobierno (4 años); desde la campaña, 16 semanas antes
 - Partidos: 15
-- Cambiados (15): Movimiento Laborista Reformista (color); Convergencia Progresista Cívica (color); Concordia Comunitaria de Centro (color); Frente Obrero Popular (color); Movimiento Horizonte Común (color, diputados); Sociedad Abierta Ciudadana (color); Liga Laica Reformista (color); Confederación Territorial Ecosocial (color); Compromiso Cívico Austral (color, senadores); Cuerpo Gremial Solidario (color); Vanguardia Cívica Moderna (color); Frente por la Tradición y el Orden (color, diputados); Liga de la Libertad Individual (color); Plataforma Voz Directa (color, diputados, senadores); Concilio Cívico por la Familia (color)
-- Congreso: escaños fijos, 50 senadores y 149 diputados entre los partidos
+- Cambiados (15): Movimiento Laborista Reformista (color, senadores, diputados); Convergencia Progresista Cívica (color, senadores, diputados); Concordia Comunitaria de Centro (color, senadores, diputados); Frente Obrero Popular (color, senadores, diputados); Movimiento Horizonte Común (color, diputados, senadores); Sociedad Abierta Ciudadana (color, diputados); Liga Laica Reformista (color); Confederación Territorial Ecosocial (color, senadores); Compromiso Cívico Austral (color, senadores, diputados); Cuerpo Gremial Solidario (color, senadores, diputados); Vanguardia Cívica Moderna (color, senadores, diputados); Frente por la Tradición y el Orden (color, diputados, senadores); Liga de la Libertad Individual (color, diputados); Plataforma Voz Directa (color, diputados, senadores); Concilio Cívico por la Familia (color)
+- Congreso: escaños fijos, 32 senadores y 91 diputados entre los partidos
+- Tu bancada: 18 senadores y 64 diputados
 - Gabinete sugerido: ninguno (relleno automático)
-- Tamaño: 1,5 KB
+- Eventos propios: 3
+- Tamaño: 5,7 KB
 
 Cómo jugarlo: Nueva partida → Escenarios → Importar. Pega el texto del escenario (o el contenido del archivo .json) y juégalo desde «Importados».

@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
         "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
-NO_ESCENARIOS = {"reglas.json", "logros.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
+NO_ESCENARIOS = {"reglas.json", "logros.json", "medidas.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}

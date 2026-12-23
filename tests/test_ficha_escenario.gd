@@ -2,7 +2,7 @@ extends SceneTree
 ## Galería (§FD, docs/ESCENARIOS.md): la ficha de un escenario. La versión del juego (FichaEscenario, botón «Copiar ficha») debe dar el mismo
 ## texto que tools/ficha_escenario.py para los 7 escenarios de muestra (fichas guardadas en tests/datos/fichas/, que el CI revisa con
 ## `python3 tools/ficha_escenario.py --verificar`). Además: un borrador no tiene ficha, una época se presenta como tal, los campos de la
-## Fase 4 aparecen y el botón está en «Míos» e «Importados» (no en «Del juego»), mide 44 px y copia la ficha.
+## Fase 4 aparecen y el botón (en la hoja «Compartir» de cada tarjeta desde R2-editor) mide 44 px y copia la ficha.
 
 var _fallos := 0
 const CARPETA := "user://prueba_ficha_escenarios"
@@ -97,9 +97,14 @@ func _boton(datos: Dictionary) -> void:
 	PantallaEscenarios.pestana = "juego"
 	root.add_child(pe)
 	await _cuadros(3)
-	_check(pe.find_children("CopiarFicha", "Button", true, false).is_empty(), "«Del juego» no lleva «Copiar ficha»")
+	_check(pe.find_children("CopiarFicha", "Button", true, false).is_empty(), "la tarjeta no lleva «Copiar ficha»: va en la hoja «Compartir» (R2-editor)")
 	pe._ir("mios")
 	await _cuadros(3)
+	var cms := pe.find_children("Compartir", "Button", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
+	_check(cms.size() == 1, "«Míos» lleva «Compartir»")
+	if cms.size() == 1:
+		(cms[0] as Button).pressed.emit()
+		await _cuadros(2)
 	var bs := pe.find_children("CopiarFicha", "Button", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
 	_check(bs.size() == 1, "«Míos» lleva «Copiar ficha»")
 	if bs.size() == 1:
@@ -111,6 +116,9 @@ func _boton(datos: Dictionary) -> void:
 		b.pressed.emit()
 		_check(not con_portapapeles or DisplayServer.clipboard_get() == FichaEscenario.texto(esc, datos), "copia la ficha del escenario")
 		_check(pe._aviso.visible and pe._aviso.text.begins_with("Ficha copiada"), "avisa que copió la ficha")
+	var hoja := pe.find_child("HojaCompartir", false, false)
+	if hoja != null:
+		hoja.free()
 	pe._ir("importados")
 	await _cuadros(1)
 	_check(pe.find_children("CopiarFicha", "Button", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "sin importados no hay botones")

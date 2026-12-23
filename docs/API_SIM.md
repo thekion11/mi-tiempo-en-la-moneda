@@ -430,6 +430,13 @@
 - `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
 
+## `EscenarioBloques` (`sim/escenario_bloques.gd`)
+
+- `static marcar(final: Array, e: Dictionary) -> void` — Marca con CAMPO los partidos de `final` (copias) cuyo bloque declaró el escenario `e` y que tienen al menos un compañero.
+- `static hay(partidos: Variant) -> bool` — true si algún partido del catálogo (lista o diccionario id -> partido) pertenece a un bloque declarado.
+- `static bloques(partidos: Array) -> Dictionary` — alias -> [siglas] de los bloques declarados (para el editor y la ficha), en el orden del catálogo.
+- `static factores(partidos: Dictionary, coalicion: Dictionary, pacto: Array) -> Dictionary` — id -> fracción (0 a 1) de sus escaños que vota con el gobierno. Los aliados votan según su satisfacción, como siempre; los de un
+
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
