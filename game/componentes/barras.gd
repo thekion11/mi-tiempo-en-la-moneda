@@ -407,6 +407,9 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		l.set_meta("ind", ind)
 		Movimiento.contar(l, nuevo, func(x: float) -> String: return str(roundi(x)), previo, 0.55)  # la cifra cuenta hasta su valor
 		var chip: Control = l.get_parent().get_parent()
+		var acc := Accesible.indicador(ind, nuevo, previo)  # §R11: el lector de pantalla lee el chip con su nombre completo y cómo se movió
+		chip.accessibility_name = String(acc["nombre"])
+		chip.accessibility_description = String(acc["descripcion"])
 		if k == "aprobacion":  # mejora #87: en campaña, una marca dorada en la barra señala el umbral para ganar la elección
 			chip.set_meta("meta", umbral_eleccion / 100.0 if est.etapa == "campana" and umbral_eleccion > 0.0 else -1.0)
 		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana

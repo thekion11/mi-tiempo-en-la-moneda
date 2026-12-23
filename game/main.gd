@@ -118,7 +118,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	Feedback.iniciar(self); Musica.iniciar(self); Voces.iniciar(self); RitmoCuadros.iniciar(self)  # #232: 60 fps en el día y 30 en menús (teléfono)
-	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura del video (Fondo Audiovisual)
+	Metricas.iniciar(self); LogrosSteam.iniciar(self, datos["leyes"]); ModoCaptura.iniciar(self); Accesible.iniciar(self)  # §DY métricas; logros de Steam solo si existe GodotSteam; modo captura (Fondo Audiovisual); §R11 foco con teclado
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred(tr("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas."))
@@ -129,7 +129,7 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n); Feedback.enganchar(n as BaseButton)  # toque de botón genérico (Fondo Audiovisual, punto 5)
+		Movimiento.presion(n); Feedback.enganchar(n as BaseButton); Accesible.etiquetar_boton(n as BaseButton)  # toque genérico (Fondo Audiovisual, punto 5); §R11: nombre accesible del botón de ícono
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
@@ -143,7 +143,7 @@ func _cambiar(p: Control) -> void:
 	p.offset_left = lado
 	p.offset_right = -lado
 	add_child(p)
-	Movimiento.entrar_pantalla(p)  # se funde y sube; el tween muere con la pantalla
+	Movimiento.entrar_pantalla(p); Accesible.foco_inicial(p, not (p is PantallaDia))  # se funde y sube; §R11: con teclado, el foco en su primer control
 
 
 func mostrar_error_datos(faltan: Array) -> void:
