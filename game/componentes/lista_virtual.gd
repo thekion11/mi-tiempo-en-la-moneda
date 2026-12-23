@@ -10,9 +10,11 @@ var alto: float = 60.0
 var crear_fila := Callable()  # () -> Button
 var pintar_fila := Callable()  # (fila: Button, dato: Dictionary) -> void
 var al_elegir := Callable()  # (dato: Dictionary) -> void
+var salida: Control  # a dónde va Tab desde una fila (las flechas recorren la lista, que puede tener miles)
 var _datos: Array = []
 var _lienzo: Control
 var _filas: Array[Button] = []
+var _pide_foco: Array = []  # [id, sin_anillo] de un enfocar() que llegó antes que las filas
 
 
 func _init() -> void:
@@ -44,6 +46,22 @@ func datos() -> Array:
 	return _datos
 
 
+func enfocar(id: String, sin_anillo: bool) -> bool:
+	## Pone el foco en la fila de ese dato, si está armada; si no, en la primera que se ve entera.
+	var primera: Button = null
+	for f in filas_visibles():
+		if String(_datos[int(f.get_meta("indice"))]["id"]) == id:
+			f.grab_focus(sin_anillo)
+			return true
+		if f.position.y >= float(scroll_vertical) and (primera == null or f.position.y < primera.position.y):
+			primera = f
+	if primera != null:
+		primera.grab_focus(sin_anillo)
+	elif not _datos.is_empty():  # recién mostrada: todavía no tiene alto ni filas
+		_pide_foco = [id, sin_anillo]
+	return primera != null or not _datos.is_empty()
+
+
 func filas_visibles() -> Array[Button]:
 	return _filas.filter(func(f: Button) -> bool: return f.visible)
 
@@ -61,6 +79,8 @@ func _acomodar() -> void:
 		b.pressed.connect(func() -> void: _pulsada(b))
 		_lienzo.add_child(b)
 		_filas.append(b)
+		if salida != null:
+			b.focus_next = b.get_path_to(salida)
 		for f in _filas:
 			f.set_meta("indice", -1)  # cambió el tamaño de la reserva: se reparten de nuevo
 	var total := _filas.size()
@@ -78,6 +98,15 @@ func _acomodar() -> void:
 		if int(f.get_meta("indice")) != i:
 			f.set_meta("indice", i)
 			pintar_fila.call(f, _datos[i])
+	for i in range(n):  # el lector de pantalla lee en el orden del árbol: el mismo de la lista, aunque las filas se reutilicen
+		var f := _filas[(primero + i) % total]
+		if f.get_index() != i:
+			_lienzo.move_child(f, i)
+	if not _pide_foco.is_empty() and n > 0 and is_visible_in_tree():
+		var pide := _pide_foco
+		_pide_foco = []
+		if get_viewport().gui_get_focus_owner() == null:
+			enfocar(pide[0], pide[1])
 
 
 func repintar() -> void:
