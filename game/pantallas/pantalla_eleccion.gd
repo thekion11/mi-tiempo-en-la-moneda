@@ -362,9 +362,9 @@ static func texto_campana(motor: MotorTurno) -> String:
 	var cd := motor.mod.campana_dec
 	var total := cd.nacional() + cd.equivalente_nacional()
 	var riv := cd.rival()
-	var t := Idioma.t("Tu campaña dejó %s para hoy (spots, terreno, debates y apoyos).") % (Idioma.t("%s puntos") % Tema.dec_signo(total))
+	var t := "" if absf(total) < 0.05 else Idioma.t("Tu campaña dejó %s para hoy (spots, terreno, debates y apoyos).") % (Idioma.t("%s puntos") % Tema.dec_signo(total))  # sin «+0,0»
 	if not riv.is_empty():
-		t += " " + Idioma.t("Rival: %s.") % String(riv["nombre"])
+		t += (" " if t != "" else "") + Idioma.t("Rival: %s.") % String(riv["nombre"])
 	return t
 
 
