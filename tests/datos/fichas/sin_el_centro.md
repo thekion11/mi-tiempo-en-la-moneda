@@ -4,7 +4,7 @@ Los partidos de centro desaparecieron y quedan los extremos. Tu bancada, 18 sena
 
 - Tipo: ficción
 - Empieza: en el gobierno, semana 1 (se puede elegir la campaña)
-- Dificultad: fácil (medida con bots: aprobación final de 55 % y 52 % de las leyes aprobadas)
+- Dificultad: normal (medida con bots: aprobación final de 48 % y 45 % de las leyes aprobadas)
 - Duración: 208 semanas de gobierno (4 años); desde la campaña, 16 semanas antes
 - Partidos: 10
 - Cambiados (10): Movimiento Laborista Reformista (color, senadores, diputados); Frente Obrero Popular (color, diputados, senadores); Movimiento Horizonte Común (color, diputados, senadores); Confederación Territorial Ecosocial (color, senadores, diputados); Compromiso Cívico Austral (color, senadores, diputados); Cuerpo Gremial Solidario (color, senadores, diputados); Frente por la Tradición y el Orden (color, diputados, senadores); Liga de la Libertad Individual (color, diputados, senadores); Plataforma Voz Directa (color, diputados); Concilio Cívico por la Familia (color)
