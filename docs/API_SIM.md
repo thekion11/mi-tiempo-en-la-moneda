@@ -2,6 +2,13 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `ActaLegado` (`sim/acta_legado.gd`)
+
+- `static armar(m: MotorTurno) -> Dictionary` — Acta del gobierno que está cerrando (etapa fin_mandato o crisis). {} en cualquier otra etapa.
+- `static guardar(m: MotorTurno) -> void` — Anota el acta del gobierno que se cierra (si es un gobierno) en estado.extra.actas_legado. Lo llama MotorMandato al seguir la carrera.
+- `static ultima(estado: EstadoSimulacion) -> Dictionary` — Acta del último gobierno cerrado de la carrera ({} si no hay).
+- `static obras_por_region(acta: Dictionary) -> Dictionary` — {región: obras terminadas} de un acta (para el mapa y las obras recordadas).
+
 ## `AgendasElenco` (`sim/agendas_elenco.gd`)
 
 - `cargar(elenco: Variant) -> void` — Lee el elenco y suma al catálogo de eventos del motor uno por cada agenda con tipo conocido (sin sección en leyes, no suma nada).
@@ -94,6 +101,12 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `prob_senado() -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo al consejero que propongas hoy (sin azar).
 - `amanecer() -> void` — Cada semana de gobierno: gasto de la semana → expectativas → inflación; ancla fiscal; efecto de la tasa; reunión de tasa con el
+
+## `BitacoraLegado` (`sim/bitacora_legado.gd`)
+
+- `static foto(m: MotorTurno) -> Dictionary` — Valores de hoy de los indicadores del estado que el informe sigue (y de los índices sociales que estén en el estado).
+- `static amanecer(m: MotorTurno) -> void` — Cada semana de gobierno: al asumir abre la bitácora del periodo; cada `cada_semanas` anota una foto.
+- `static informe(m: MotorTurno) -> Dictionary` — {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, suben y bajan: [{origen, delta, veces}]}], areas: {area: [ids de carta]},
 
 ## `CadenaNacional` (`sim/cadena_nacional.gd`)
 
@@ -1249,7 +1262,13 @@
 
 - `static tramo_anterior(estado: EstadoSimulacion, leyes: Dictionary) -> String` — Id del tramo del último gobierno cerrado de la carrera ("" si no hubo ninguno: primer gobierno o solo derrotas electorales).
 - `static bono_ancla(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Puntos que se suman al ancla de aprobación en cada semana de gobierno por el tramo del gobierno anterior (0 en el primero).
-- `static al_asumir(m: MotorTurno) -> void` — Anota la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+- `static sello_de(estado: EstadoSimulacion, ciclo: int, leyes: Dictionary) -> String` — Sello elegido para el gobierno que viene después del gobierno del ciclo `ciclo` (el de defecto si no se eligió).
+- `static ciclo_para_sello(m: MotorTurno) -> int` — Ciclo del gobierno cuyo sello se puede elegir ahora (-1 si ninguno): el que acaba de cerrar sin caer, o el último cerrado mientras no
+- `static elegir_sello(m: MotorTurno, id: String) -> Dictionary` — Elige el sello para tu próximo gobierno. {ok} o {ok: false, razon}.
+- `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo legado.
+- `static al_asumir(m: MotorTurno) -> void` — Al asumir un gobierno: anota la deuda con que parte y, si hay un gobierno anterior en la carrera, lo que hereda de él (deuda que se
+- `static reglas_activas(m: MotorTurno) -> Dictionary` — Reglas del sello heredado, solo durante el gobierno (ReglasVigentes las suma a las demás fuentes).
+- `static amanecer(m: MotorTurno) -> void` — Cada semana de las primeras memoria_actores.semanas del gobierno: los aliados y enemigos que dejaste en tu gobierno anterior te
 - `static holgura_deuda(m: MotorTurno, umbral: float) -> float` — Puntos de deuda (% del PIB) que el riesgo país no cobra en este gobierno: la fracción del tramo anterior de la deuda heredada sobre el umbral.
 - `static ancla_semana(m: MotorTurno) -> float` — Bono del ancla de esta semana de gobierno, anotado en los motivos (ancla × reversión: lo que sube la aprobación por él).
 
@@ -1316,6 +1335,8 @@
 - `static sortear(m: MotorTurno, hechos: Dictionary, desde: int) -> Dictionary` — Pendiente nueva del mazo para esta semana ({} si no toca): una sola tirada por semana (queda marcada en `hechos`).
 - `static opciones(m: MotorTurno, p: Dictionary) -> Array` — Opciones del evento pendiente (sin las de un rasgo que no tienes), en el formato que resuelve CampanaDecisiones._resolver:
 - `static evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary` — Título y descripción del evento pendiente, con la región y el rival puestos. Si es de un rasgo, `insignia` lleva su nombre.
+- `static variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — §R15 («Campaña más viva»): un evento fijo de la campaña puede salir como una de sus versiones alternativas
+- `static con_variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — El evento con la variante elegida para él (estado.extra.camp_var), o el mismo evento si salió el original.
 
 ## `MazoNativo` (`sim/mazo_nativo.gd`)
 
@@ -1758,7 +1779,7 @@
 
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
-- `evaluar_legado() -> void` — En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
+- `evaluar_legado() -> void` — En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
 - `turnos_legado() -> Array` — Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
 - `es_corta() -> bool` — true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
 - `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
@@ -1768,7 +1789,7 @@
 - `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
-- `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
+- `sucesion() -> String` — Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.

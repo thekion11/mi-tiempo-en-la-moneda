@@ -12258,7 +12258,7 @@ msgid "Aislamiento internacional del régimen"
 msgstr "International isolation of the regime"
 
 msgid "El Comité Pro Paz defiende a los perseguidos"
-msgstr "The Pro Peace Committee defends the persecuted"
+msgstr "The Comité Pro Paz (Committee of Cooperation for Peace) defends the persecuted"
 
 msgid "Condena de la Asamblea General de la ONU"
 msgstr "Condemnation by the UN General Assembly"
@@ -12267,7 +12267,7 @@ msgid "Recesión de 1975: el PIB se hunde"
 msgstr "1975 recession: GDP collapses"
 
 msgid "La Vicaría de la Solidaridad documenta y denuncia"
-msgstr "The Vicariate of Solidarity documents and denounces"
+msgstr "The Vicaría de la Solidaridad (Vicariate of Solidarity) documents and denounces"
 
 msgid "Embargo de armas de Estados Unidos"
 msgstr "United States arms embargo"
@@ -12282,7 +12282,7 @@ msgid "La franja del No en la televisión"
 msgstr "The No campaign's television slot"
 
 msgid "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales."
-msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory, Universidad Diego Portales."
+msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory (Observatorio de DD.HH.), Universidad Diego Portales."
 
 msgid "Todas las épocas"
 msgstr "All eras"
@@ -15935,7 +15935,7 @@ msgid "Derrota en la guerra civil de 1891"
 msgstr "Defeat in the 1891 civil war"
 
 msgid "El Congreso desconoció tu gobierno, la Escuadra se sublevó en enero y el ejército constitucional desembarcó en Quintero. El 28 de agosto, en Placilla, tus tropas fueron derrotadas y entregaste el mando. En la historia real, José Manuel Balmaceda se asiló en la legación argentina y se quitó la vida el 19 de septiembre de 1891, al día siguiente del fin de su periodo."
-msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and took his own life on 19 September 1891, the day after his term ended."
+msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and died by suicide on 19 September 1891, the day after the end of the presidential term."
 
 msgid "Llegaste a Placilla con respaldo suficiente: el Congreso no logró derrotar a tu gobierno y terminaste el periodo. En la historia real, el ejército gobiernista cayó el 28 de agosto de 1891 y comenzó la república parlamentaria."
 msgstr "You reached Placilla with enough support: Congress could not defeat your government and you finished your term. In real history, the government army fell on 28 August 1891 and the parliamentary republic began."
@@ -18284,6 +18284,170 @@ msgstr "Local: your attempt is stored only on this device and is not sent anywhe
 
 msgid "Mismo país y misma crisis para todos. Nuevo desafío en %s."
 msgstr "Same country and same crisis for everyone. New challenge in %s."
+
+msgid "%s aprobadas · %s vigentes"
+msgstr "%s passed · %s in force"
+
+msgid "%s terminadas · %s en curso"
+msgstr "%s finished · %s under way"
+
+msgid "Aliados: %s"
+msgstr "Allies: %s"
+
+msgid "Deuda: la tomaste en %s %% del PIB y la dejas en %s %%"
+msgstr "Debt: you took it at %s %% of GDP and leave it at %s %%"
+
+msgid "El Chile que dejaste"
+msgstr "The Chile you left behind"
+
+msgid "Elige el sello de tu legado"
+msgstr "Choose your legacy's seal"
+
+msgid "Enemigos: %s"
+msgstr "Enemies: %s"
+
+msgid "Faltan %s puntos para «%s»."
+msgstr "%s points to go for «%s»."
+
+msgid "Heredaste un «%s»."
+msgstr "You inherited a «%s»."
+
+msgid "Las regiones donde terminaste obras te recuerdan: parten con más aprobación."
+msgstr "The regions where you finished public works remember you: they start with higher approval."
+
+msgid "Mapa del Chile que dejaste: aprobación final de cada región y tus obras terminadas"
+msgstr "Map of the Chile you left behind: final approval in each region and your finished works"
+
+msgid "Si tu gobierno terminara hoy: %s puntos."
+msgstr "If your government ended today: %s points."
+
+msgid "Tocar para elegir"
+msgstr "Tap to choose"
+
+msgid "Tu aprobación tiende a %s%s puntos más cada semana de gobierno."
+msgstr "Your approval drifts %s%s points higher every week in office."
+
+msgid "Tu legado en curso"
+msgstr "Your legacy so far"
+
+msgid "Tu próximo gobierno hereda"
+msgstr "Your next government inherits"
+
+msgid "Tu sello: %s."
+msgstr "Your seal: %s."
+
+msgid "Tus aliados te ayudan y tus enemigos te estorban las primeras %s."
+msgstr "Your allies help you and your enemies get in your way for the first %s."
+
+msgid "Vale todo tu próximo gobierno, y más cuanto mejor fue este."
+msgstr "It lasts your whole next government, and counts for more the better this one was."
+
+msgid "reforma"
+msgstr "reform"
+
+msgid "reformas"
+msgstr "reforms"
+
+msgid "%s en la carrera"
+msgstr "%s in your career"
+
+msgid "punto para gastar"
+msgstr "point to spend"
+
+msgid "puntos para gastar"
+msgstr "points to spend"
+
+msgid "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello)."
+msgstr "There is no closed government whose legacy seal you can choose right now (a fallen government leaves no seal)."
+
+msgid "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste»."
+msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chile you left behind» card."
+
+msgid "%d de %d índices mejoraron"
+msgstr "%d of %d indicators improved"
+
+
+msgid "Cumpliste %d de %d promesas de campaña."
+msgstr "You kept %d of %d campaign promises."
+
+msgid "Esta partida no guardó la evolución de los índices (se jugó antes de este informe)."
+msgstr "This game did not record how the indicators changed (it was played before this report existed)."
+
+msgid "Gobierno de %s."
+msgstr "%s government."
+
+msgid "INFORME DEL LEGADO · PERIODO %d"
+msgstr "LEGACY REPORT · TERM %d"
+
+msgid "La visión de tu gobierno"
+msgstr "Your government's vision"
+
+msgid "Leyes de esta herencia: %d"
+msgstr "Laws in this legacy: %d"
+
+
+msgid "Volver al balance"
+msgstr "Back to the summary"
+
+msgid "empeoró"
+msgstr "got worse"
+
+msgid "evento"
+msgstr "event"
+
+msgid "mejoró"
+msgstr "improved"
+
+msgid "sin cambio claro"
+msgstr "no clear change"
+
+msgid "y %d más"
+msgstr "and %d more"
+
+msgid "Cierre del periodo"
+msgstr "End of the term"
+
+msgid "Cinemática del legado. Toca para saltarla."
+msgstr "Legacy cinematic. Tap to skip it."
+
+msgid "Dejas La Moneda."
+msgstr "You leave La Moneda."
+
+msgid "El periodo se cierra."
+msgstr "The term comes to a close."
+
+msgid "PERIODO %d · %s"
+msgstr "TERM %d · %s"
+
+msgid "Sigues en carrera: el país te vuelve a medir."
+msgstr "You are still in the race: the country will judge you again."
+
+msgid "Toca para seguir: el informe completo está en tu balance"
+msgstr "Tap to continue: the full report is in your summary"
+
+msgid "Tu gobierno no terminó el periodo."
+msgstr "Your government did not finish its term."
+
+msgid "Tu legado"
+msgstr "Your legacy"
+
+msgid "Leer el informe del legado"
+msgstr "Read the legacy report"
+
+msgid "Lo bajó: %s"
+msgstr "What lowered it: %s"
+
+msgid "Lo subió: %s"
+msgstr "What raised it: %s"
+
+msgid "Al asumir %s"
+msgstr "When you took office %s"
+
+msgid "al entregar %s"
+msgstr "when you handed over %s"
+
+msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
+msgstr "No card or event moved it directly: it changed with the country's course."
 
 msgid "Países y organismos"
 msgstr "Countries and organizations"

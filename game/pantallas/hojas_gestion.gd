@@ -218,6 +218,8 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tl)
+	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("legado_gobierno"):  # §R15: el legado en curso y lo heredado
+		col.add_child(TarjetaLegado.gobierno(motor))
 	if motor.catalogo_leyes.has("personaje"):  # V3-20: la ficha del personaje (en el teléfono no hay menú de pausa)
 		var bp := Tema.boton("Tu personaje  ›", Tema.ORO, Tema.TINTA, 14, 48)
 		bp.name = "AbrirFichaPersonaje"

@@ -138,7 +138,7 @@ func _ready() -> void:
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
 	if not fh.is_empty():
-		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % String(fh["fuente"])]
+		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % TextosEpoca.fuente(String(fh["fuente"]))]
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "" and not sobrio:  # R1-dictadura: «tu candidato ganó, el proyecto continúa» no corre para la Junta
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
@@ -185,10 +185,14 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
 			lista.add_child(Tema.etiqueta(tr("· Periodo %d: %s (aprobación %.0f %%)") % [int(c["ciclo"]), String({"fin_mandato": tr("mandato completo"), "crisis": tr("gobierno caído"), "derrota_electoral": tr("derrota electoral")}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
-	for linea in lineas_legado(motor):
-		lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
+	var leg := TarjetaLegado.fin(motor)  # §R15: «El Chile que dejaste», lo que hereda tu próximo gobierno y el sello del legado
+	if leg.get_child_count() > 0:
+		lista.add_child(leg)
+	else:
+		for linea in lineas_legado(motor):
+			lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
-		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno"))
+		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno", false))
 	var total_prom := est.promesas_campana.size()
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()
@@ -305,6 +309,7 @@ func _ready() -> void:
 		sec.pressed.connect(func() -> void: senal.emit())
 		fila.add_child(sec)
 	add_child(fila)
+	CinematicaLegado.una_vez(self, motor)  # dueño, 24-dic-2026: el legado se ve épico (una vez por gobierno cerrado; se salta con un toque)
 
 
 static func _secundario(b: Button) -> Button:
