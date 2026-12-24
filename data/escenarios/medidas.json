@@ -21,9 +21,9 @@
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 57.0,
-      "leyes_pct": 63.0,
-      "nivel": "facil"
+      "aprobacion": 47.0,
+      "leyes_pct": 64.0,
+      "nivel": "normal"
     },
     "regiones_primero": {
       "aprobacion": 61.0,
