@@ -379,7 +379,14 @@
     "evt_cad_banos_t_bien": 2020,
     "evt_cad_banos_t_recorte": 2020,
     "evt_cad_banos_t_sobreprecio": 2020,
-    "evt_cad_banos_t_abandono": 2020
+    "evt_cad_banos_t_abandono": 2020,
+    "evt_hr_estado": 2026,
+    "evt_hr_emprende": 2026,
+    "evt_hr_regiones": 2026,
+    "evt_hr_acuerdo": 2026,
+    "evt_hr_tranquilos": 2026,
+    "evt_hr_vida": 2026,
+    "evt_hr_mundo": 2026
    },
    "fecha_fija": {
     "evt_cuenta_publica_a1": {

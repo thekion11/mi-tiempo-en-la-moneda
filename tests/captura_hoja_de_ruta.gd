@@ -141,4 +141,29 @@ func _correr() -> void:
 	await _guardar("ruta_11_ingles")
 	DetalleRuta.abrir(dia, m, "est_4", func(_t: String) -> void: pass, func() -> void: pass)
 	await _guardar("ruta_12_ficha_ingles")
+	await _limpiar(dia)
+	# Pantalla final: el acta del legado dice qué camino elegiste y si lo completaste (en español y en inglés).
+	var e3: Dictionary = m.estado.extra["ruta"]
+	for id in ["est_4", "est_5"]:
+		if not (e3["hechos"] as Array).has(id):
+			e3["hechos"].append(id)
+	e3["act"] = ""
+	m.estado.etapa = "fin_mandato"
+	for idioma in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		var fondo := PanelContainer.new()
+		fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		var tarjeta := TarjetaLegado.fin(m)
+		tarjeta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(tarjeta)
+		fondo.add_child(sc)
+		dia._capa.add_child(fondo)
+		await process_frame
+		await process_frame
+		sc.scroll_vertical = 300 if root.size.y < root.size.x else 160
+		await _guardar("ruta_13_legado_" + idioma)
+		fondo.queue_free()
+		await process_frame
 	quit(0)

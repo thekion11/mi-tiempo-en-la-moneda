@@ -213,6 +213,15 @@ func _huella_y_ciclo(datos: Dictionary) -> void:
 	_check(hr.estado_de("acu_5") == "hecho" and (e["huellas"] as Dictionary).has("acuerdo"), "el último paso deja su huella")
 	_check(hr.huellas().is_empty(), "la huella no vale en el mismo gobierno (ya están las reglas completas)")
 	_check(m.mod.reglas.suma("apoyo_congreso") > apoyo_gob, "las reglas del último paso entran")
+	# El acta del legado anota el camino y si lo completaste (la pantalla final lo dice).
+	var et := m.estado.etapa
+	m.estado.etapa = "fin_mandato"
+	var acta := ActaLegado.armar(m)
+	m.estado.etapa = et
+	_check(acta.get("ruta", {}) == {"camino": "acuerdo", "pasos": 5, "completo": true}, "el acta del legado anota el camino completo: %s" % str(acta.get("ruta")))
+	var lineas := TarjetaLegado.lineas_acta(acta, m)
+	_check(lineas.any(func(l: String) -> bool: return l.contains("Gran acuerdo") and l.contains("completa")), "la pantalla final dice qué camino y si se completó")
+	_check(TarjetaLegado.herencia(m, String(acta["tramo"]), acta).any(func(l: String) -> bool: return l.contains("Gran acuerdo")), "y que su huella sigue")
 	# Gobierno siguiente: las reglas se van, la huella queda.
 	m.estado.ciclo += 2
 	_check(hr.hechos().is_empty() and hr.huellas() == ["acuerdo"], "en el gobierno siguiente el árbol se reinicia y queda la huella")
@@ -302,3 +311,4 @@ func _sin_elegir(datos: Dictionary) -> void:
 		_check(a.estado.indicadores == b.estado.indicadores and a.estado.registro_acciones.size() == b.estado.registro_acciones.size() \
 			and a.estado.etapa == b.estado.etapa, "semilla %d: sin elegir, el mismo resultado que sin la hoja de ruta" % sd)
 		_check(not a.estado.extra.has("ruta"), "los bots no crean la hoja de ruta")
+		_check((a.estado.extra.get("actas_legado", []) as Array).all(func(x: Dictionary) -> bool: return not x.has("ruta")), "sin elegir, el acta del legado no cambia")

@@ -18706,3 +18706,18 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Hoja de ruta: «%s», completa"
+msgstr "Roadmap: «%s», completed"
+
+msgid "Hoja de ruta: «%s», %s"
+msgstr "Roadmap: «%s», %s"
+
+msgid "paso"
+msgstr "step"
+
+msgid "pasos"
+msgstr "steps"
+
+msgid "La huella de «%s» sigue en tus próximos gobiernos."
+msgstr "The mark of «%s» stays with your next governments."

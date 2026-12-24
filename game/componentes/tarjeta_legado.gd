@@ -33,7 +33,7 @@ static func _llenar_fin(caja: VBoxContainer, motor: MotorTurno) -> void:
 	fila.add_child(_mapa(acta))
 	var datos := FilasUI.col(6)
 	datos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for linea in lineas_acta(acta):
+	for linea in lineas_acta(acta, motor):
 		datos.add_child(Tema.etiqueta(linea, 12, Tema.TEXTO))
 	fila.add_child(datos)
 	col.add_child(fila)
@@ -49,7 +49,7 @@ static func _llenar_fin(caja: VBoxContainer, motor: MotorTurno) -> void:
 	caja.add_child(FilasUI.tarjeta(col, Tema.PANEL, Color(COLOR_TRAMO.get(String(acta["tramo"]), Tema.ORO)).darkened(0.3)))
 
 
-static func lineas_acta(acta: Dictionary) -> Array[String]:
+static func lineas_acta(acta: Dictionary, motor: MotorTurno = null) -> Array[String]:
 	## Las cifras del acta en frases cortas: obras, deuda, leyes y reformas, aliados y enemigos.
 	var res: Array[String] = []
 	res.append(Idioma.t("%s terminadas · %s en curso") % [Tema.cuantos((acta["obras"] as Array).size(), Idioma.t("obra"), Idioma.t("obras")), str((acta["obras_en_curso"] as Array).size())])
@@ -60,6 +60,8 @@ static func lineas_acta(acta: Dictionary) -> Array[String]:
 		res.append(Idioma.t("Aliados: %s") % ", ".join(_nombres(acta["aliados"])))
 	if not (acta["enemigos"] as Array).is_empty():
 		res.append(Idioma.t("Enemigos: %s") % ", ".join(_nombres(acta["enemigos"])))
+	if acta.has("ruta"):  # §HR: el camino que elegiste y hasta dónde llegaste
+		res.append(_linea_ruta(acta["ruta"], motor))
 	return res
 
 
@@ -76,6 +78,8 @@ static func herencia(motor: MotorTurno, tramo: String, acta: Dictionary) -> Arra
 		res.append(Idioma.t("Las regiones donde terminaste obras te recuerdan: parten con más aprobación."))
 	if not (acta["aliados"] as Array).is_empty() or not (acta["enemigos"] as Array).is_empty():
 		res.append(Idioma.t("Tus aliados te ayudan y tus enemigos te estorban las primeras %s.") % Tema.cuantos(int(cfg["memoria_actores"]["semanas"]), "semana", "semanas"))
+	if bool((acta.get("ruta", {}) as Dictionary).get("completo", false)):
+		res.append(Idioma.t("La huella de «%s» sigue en tus próximos gobiernos.") % TextosRuta.nombre_camino(motor, String(acta["ruta"]["camino"])))
 	return res
 
 
@@ -178,6 +182,13 @@ static func gobierno(motor: MotorTurno) -> Control:
 			linea += " " + Idioma.t("Tu sello: %s.") % Idioma.t(String(motor.catalogo_leyes["legado_gobierno"]["sellos"]["lista"][String(act["sello"])]["nombre"]))
 		col.add_child(Tema.etiqueta(linea, 11, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(col, Tema.PANEL)
+
+
+static func _linea_ruta(r: Dictionary, motor: MotorTurno) -> String:
+	var nombre := TextosRuta.nombre_camino(motor, String(r["camino"])) if motor != null else String(r["camino"])
+	if bool(r["completo"]):
+		return Idioma.t("Hoja de ruta: «%s», completa") % nombre
+	return Idioma.t("Hoja de ruta: «%s», %s") % [nombre, Tema.cuantos(int(r["pasos"]), Idioma.t("paso"), Idioma.t("pasos"))]
 
 
 static func _nombres(lista: Array) -> PackedStringArray:

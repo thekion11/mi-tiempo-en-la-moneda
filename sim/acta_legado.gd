@@ -12,7 +12,7 @@ extends RefCounted
 ##    sello (id de legado_gobierno › sellos elegido para el gobierno siguiente, o el de defecto), obras: [{nombre, region}],
 ##    obras_en_curso: [{nombre, region, avance (0..1)}], deuda_inicio y deuda_fin (% del PIB; -1 sin economía), leyes: [ids de carta],
 ##    reformas: [ids vigentes], aliados y enemigos: [{id, nombre, relacion}] (hasta legado_gobierno › memoria_actores.max de cada uno),
-##    regiones: {id: aprobación final}}.
+##    regiones: {id: aprobación final}, ruta (solo si elegiste camino en la hoja de ruta, §HR): {camino, pasos hechos, completo}}.
 ## Se escribe al seguir la carrera (MotorMandato.continuar_carrera y continuar_segundo_mandato), que es una entrada del guardado: el replay
 ## la vuelve a escribir igual. Solo lee el estado; no cambia nada más.
 
@@ -33,11 +33,29 @@ static func armar(m: MotorTurno) -> Dictionary:
 	for o in e.obras_en_curso:
 		en_curso.append({"nombre": String(o.get("nombre", "")), "region": String(o.get("region", "")), "avance": float(o["dias_avanzados"]) / maxf(1.0, float(o["dias_totales"]))})
 	var ac := _actores(m)
-	return {"ciclo": e.ciclo, "resultado": e.etapa, "tramo": String(tramo.get("id", "")), "puntaje": puntaje,
+	var acta := {"ciclo": e.ciclo, "resultado": e.etapa, "tramo": String(tramo.get("id", "")), "puntaje": puntaje,
 			"sello": LegadoGobierno.sello_de(e, e.ciclo, m.catalogo_leyes), "obras": obras, "obras_en_curso": en_curso,
 			"deuda_inicio": float(e.extra.get("deuda_al_asumir", -1.0)), "deuda_fin": m.economia.valor("deuda") if m.economia.tiene("deuda") else -1.0,
 			"leyes": Array(Desenlaces.leyes_del_periodo(m)), "reformas": (e.extra.get("inst", {}) as Dictionary).get("vigentes", {}).keys(),
 			"aliados": ac[0], "enemigos": ac[1], "regiones": e.aprobacion_regional.duplicate()}
+	var ruta := _ruta(m)
+	if not ruta.is_empty():
+		acta["ruta"] = ruta
+	return acta
+
+
+static func _ruta(m: MotorTurno) -> Dictionary:
+	## §HR: el camino de la hoja de ruta que elegiste en este gobierno ({} si no elegiste ninguno; así el acta de quien no la usa no cambia).
+	var hr: HojaDeRuta = m.mod.ruta if m.mod != null else null
+	if hr == null or not hr.hay() or hr.camino() == "":
+		return {}
+	var ids: Array = hr.pasos_de(hr.camino())
+	var hechos: Array = hr.hechos()
+	var n := 0
+	for id in ids:
+		if hechos.has(id):
+			n += 1
+	return {"camino": hr.camino(), "pasos": n, "completo": not ids.is_empty() and hechos.has(ids[ids.size() - 1])}
 
 
 static func _actores(m: MotorTurno) -> Array:
