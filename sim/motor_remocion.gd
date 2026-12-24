@@ -136,7 +136,7 @@ func amanecer() -> void:
 		proc.erase(cid)
 		var c := cargo(String(cid))
 		_azar.seed = Huella.fnv32("%d:%d:remocion:%s" % [_m.estado.semilla, sem, String(cid)])
-		var ok := _azar.randf() < float(c["prob_exito"])
+		var ok := _azar.randf() < float(c["prob_exito"]) + _m.mod.nom.ajuste_remocion(String(cid))  # §IN: la Corte que nombraste pesa en la del Fiscal
 		if ok:
 			(st["vacantes"] as Array).append(cid)
 			if al_remover.is_valid():
