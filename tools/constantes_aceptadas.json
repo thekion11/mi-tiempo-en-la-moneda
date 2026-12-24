@@ -26,6 +26,7 @@
   "campana_decisiones.gd": "§R9: 0.01 es el redondeo del historial de la huella (solo salida para la pantalla).",
   "motor_mandato.gd": "§R9: 10001 es el rango del hash que da un número entre 0 y 1 (igual que encuestas y VotoRegional).",
   "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin.",
+  "indices_vista.gd": "10.0: base decimal del redondeo de presentación (cambio al redondear con los decimales de cada indicador); no es balance.",
   "desafio_v2": "desafio_semanal.gd: 86400, 86400.0 y 3600 (segundos por día y por hora; 7.0, días por semana, para pasar un instante UTC a fecha civil en Chile); desafio_verificar.gd: 0.1 (redondeo de los indicadores del resumen), 12 y 16 (largos de la huella de los datos y de la huella final en el código del resultado), 20000 (tope de entradas de un código: una partida corta tiene unas pocas centenas). Desafío de la semana v2, 24-dic-2026; no son balance."
  },
  "aceptadas": {
@@ -326,6 +327,9 @@
   ],
   "entrevistas_campana.gd": [
    "0.01"
+  ],
+  "indices_vista.gd": [
+   "10.0"
   ],
   "primarias_partido.gd": [
    "0.1",
