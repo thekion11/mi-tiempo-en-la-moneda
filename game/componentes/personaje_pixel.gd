@@ -86,7 +86,9 @@ var _boca_abierta := false
 var _reloj_boca := 0.0
 var _bob := 0.0
 var _tex: ImageTexture
-var _firma_tex := ""
+var _tex_encuadre := ""  # recorte con que se armó _tex ("" = hay que rehacerla)
+static var _texturas: Dictionary = {}  # firma -> ImageTexture: la misma cara con el mismo gesto se arma una sola vez
+const MAX_TEXTURAS := 256  # de 4,5 KB cada una como máximo
 
 
 func _init() -> void:
@@ -202,6 +204,7 @@ func _asegurar() -> void:
 	if not _sucio:
 		return
 	_sucio = false
+	_tex_encuadre = ""
 	_rejilla = RostroPixel.cuadricula(_rasgos, _rol_efectivo(), _emocion, _parpado > 0.0, _boca_abierta)
 
 
@@ -235,22 +238,27 @@ func _draw() -> void:
 	## Una sola textura de una celda por pixel, ampliada `escala` veces sin suavizado (texture_filter NEAREST): nítida y barata.
 	_asegurar()
 	var rc: Rect2i = ENCUADRES[encuadre]
-	var firma := "%d|%d|%s" % [_rejilla.hash(), _colores.hash(), encuadre]
-	if _tex == null or firma != _firma_tex:
-		_firma_tex = firma
-		var bytes := PackedByteArray()
-		var paleta := PackedByteArray()
-		for col in _colores:
-			paleta.append_array([col.r8, col.g8, col.b8, col.a8])
-		for f in range(rc.position.y, rc.end.y):
-			var fila: PackedInt32Array = _rejilla[f]
-			for c in range(rc.position.x, rc.end.x):
-				var i := fila[c] * 4
-				bytes.append_array(paleta.slice(i, i + 4))
-		var img := Image.create_from_data(rc.size.x, rc.size.y, false, Image.FORMAT_RGBA8, bytes)
-		if _tex != null and _tex.get_size() == Vector2(rc.size):
-			_tex.update(img)
-		else:
-			_tex = ImageTexture.create_from_image(img)
+	if _tex_encuadre != encuadre:  # el vaivén solo mueve la textura: no hay nada que rehacer
+		_tex_encuadre = encuadre
+		_tex = _textura(rc)
 	var lado := float(escala)
 	draw_texture_rect(_tex, Rect2(0.0, roundf(_bob * lado * 0.5), rc.size.x * lado, rc.size.y * lado), false)
+
+
+func _textura(rc: Rect2i) -> ImageTexture:
+	var firma := "%d|%d|%s" % [_rejilla.hash(), _colores.hash(), encuadre]
+	if _texturas.has(firma):
+		return _texturas[firma]
+	var paleta := PackedInt32Array()
+	for col in _colores:
+		paleta.append(col.to_abgr32())  # en memoria: R, G, B, A
+	var celdas := PackedInt32Array()
+	for f in range(rc.position.y, rc.end.y):
+		var fila: PackedInt32Array = _rejilla[f]
+		for c in range(rc.position.x, rc.end.x):
+			celdas.append(paleta[fila[c]])
+	if _texturas.size() >= MAX_TEXTURAS:
+		_texturas.clear()  # quien aún use una la conserva
+	var t := ImageTexture.create_from_image(Image.create_from_data(rc.size.x, rc.size.y, false, Image.FORMAT_RGBA8, celdas.to_byte_array()))
+	_texturas[firma] = t
+	return t

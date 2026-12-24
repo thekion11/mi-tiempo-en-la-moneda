@@ -12,6 +12,8 @@ const BUENOS := ["Salió bien:", "Funcionó:"]  # comienzos de un aviso con buen
 const MALOS := ["Salió mal:", "Salió mal: %s", "Falló", "Fracasó"]  # y con mala noticia («%s» se quita al comparar en inglés)
 const SOLAPE := 10.0  # la cinta baja un poco sobre la ranura de la mano (sus cartas empiezan más abajo)
 
+const ALZA := 12.0  # px que baja al entrar y sube al irse
+
 var _tween: Tween
 var _destino: Callable = Callable()  # mejora #34: panel que abre el aviso al tocarlo (vacío: el aviso no se toca)
 var ancla: Control = null  # modo cinta: la cinta se apoya sobre el borde superior de este control
@@ -50,6 +52,7 @@ func mostrar(txt: String, destino: Callable = Callable()) -> void:
 	add_theme_color_override("font_color", Tema.CREMA if mal else Tema.TINTA)
 	add_theme_stylebox_override("normal", Tema.caja(Tema.ROJO if mal else Tema.ORO, 12))
 	size = Vector2(350, 30)  # se reajusta al alto del texto
+	var estaba := visible
 	desplegado = false
 	visible = true
 	if es_cinta():
@@ -60,17 +63,43 @@ func mostrar(txt: String, destino: Callable = Callable()) -> void:
 			_pendiente = true
 		else:
 			_poner_cinta()
-	if _tween != null and _tween.is_valid():
-		_tween.kill()  # un aviso nuevo no debe ser ocultado por el temporizador del anterior
-	_temporizar(Toast.duracion())
+	_temporizar(Toast.duracion(), 0.55 if estaba else 0.0)
 
 
-func _temporizar(segundos: float) -> void:
+func _temporizar(segundos: float, desde: float = 1.0) -> void:
+	## Entra (si `desde` es menor que 1), queda a la vista `segundos` y se va. El desliz es solo visual (offset_transform): no toca la
+	## posición, así la cinta puede seguir a la mano a mitad de la animación.
+	_reposar()  # un aviso nuevo no debe ser ocultado por el temporizador del anterior
+	_tween = create_tween()
+	if not Movimiento.activo():
+		_tween.tween_interval(segundos)
+		_tween.tween_callback(_cerrar)
+		return
+	var alza := Vector2(0.0, -ALZA if Movimiento.intenso() else 0.0)
+	offset_transform_enabled = true
+	if desde < 1.0:
+		modulate.a = desde
+		offset_transform_position = alza * (1.0 - desde)
+		_tween.tween_property(self, "modulate:a", 1.0, 0.18)
+		_tween.parallel().tween_property(self, "offset_transform_position", Vector2.ZERO, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_interval(segundos)
+	_tween.tween_property(self, "modulate:a", 0.0, 0.2)
+	_tween.parallel().tween_property(self, "offset_transform_position", alza, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_tween.tween_callback(_cerrar)
+
+
+func _reposar() -> void:
+	## Detiene la animación en curso y deja el aviso opaco y en su lugar.
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
-	_tween = create_tween()
-	_tween.tween_interval(segundos)
-	_tween.tween_callback(func() -> void: visible = false)
+	offset_transform_position = Vector2.ZERO
+	offset_transform_enabled = false
+	modulate.a = 1.0
+
+
+func _cerrar() -> void:
+	visible = false
+	_reposar()
 
 
 func _reubicar() -> void:
@@ -144,7 +173,7 @@ func _gui_input(ev: InputEvent) -> void:
 	if toque and _destino.is_valid():
 		var d := _destino
 		_destino = Callable()
-		visible = false
+		_cerrar()
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		accept_event()
 		d.call()

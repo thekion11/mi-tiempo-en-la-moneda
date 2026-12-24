@@ -39,7 +39,7 @@ static func accion(ev: InputEvent, cartas: int) -> Dictionary:
 static func ejecutar(dia: PantallaDia, ev: InputEvent) -> void:
 	if not Disposicion.escritorio or dia.motor == null:
 		return
-	if dia._capa.get_children().any(func(h: Node) -> bool: return h != dia._toast):
+	if TransicionVista.abiertos(dia._capa, dia._toast):
 		return
 	if AtajosPestanas.ejecutar(dia, ev) or dia._panel_actual != "mapa":  # #28: F1-F6 o Ctrl+1-6 cambian de pestaña desde cualquiera
 		return
