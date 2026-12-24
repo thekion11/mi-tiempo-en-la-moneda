@@ -61,7 +61,21 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
 		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Sala de crisis"), "estado": Idioma.t("Hay decisiones pendientes: si no decides esta semana, se resuelven solas.")})
 	if CadenaDebateUI.visible(motor):
-		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena nacional y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
+		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena, prensa y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza de un vistazo
+		var nm := motor.mod.nemesis
+		out.append({"id": "rival", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Tu rival: %s") % String(nm.ficha()["nombre"]),
+			"estado": Idioma.t("Fuerza %d de 100 · %s.") % [roundi(nm.fuerza()), Idioma.t(String(TarjetaRival.NIVELES.get(nm.nivel(), "")))]})
+	if gob and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # facciones de tu partido (r16)
+		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
+	if gob and motor.mod.bc.activo() and not motor.mod.bc.estado().is_empty():  # Banco Central (r16)
+		out.append({"id": "banco_central", "rol": "hacienda", "categoria": "hacienda", "titulo": Idioma.t("Banco Central"), "estado": PanelBancoCentral.estado_corto(motor)})
+	if gob and motor.mod.tabla.activo() and not motor.mod.tabla.estado().is_empty():  # tabla de la sala y comisiones (r17)
+		out.append({"id": "tabla", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tabla y comisiones"), "estado": PanelTabla.estado_corto(motor)})
+	if gob and motor.mod.foco.ofrecido():  # foco de la semana (r17): solo en las semanas sin decisiones en pantalla
+		out.append({"id": "foco", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Foco de la semana"), "estado": PanelFoco.estado_corto(motor)})
+	if gob and not motor.mod.giras.cfg().is_empty():  # giras regionales (r13)
+		out.append({"id": "gira", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Giras regionales"), "estado": PanelGira.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
 		out.append({"id": "mundo", "rol": "mundo", "categoria": "", "titulo": Idioma.t("Mundo"), "estado": Idioma.t("Países, visitas de Estado y organismos.")})
 	out.append({"id": "partido", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Partido y personaje"), "estado": Idioma.t("Tu partido, tu legado y tus habilidades.")})
@@ -139,8 +153,32 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(Idioma.t("Aquí ves tu partido, el legado de tu carrera y las habilidades de tu personaje."))
 		"crisis":
 			out.append(Idioma.t("La emergencia sigue en curso y el reloj corre: cada hora que pasa, las decisiones pesan menos y la gente espera más."))
+		"rival":
+			var reac := motor.mod.nemesis.reaccion()
+			if not reac.is_empty() and TarjetaRival.declaracion(reac) != "":
+				out.append(Idioma.t("%s dijo esta semana: «%s»") % [String(motor.mod.nemesis.ficha()["nombre"]), TarjetaRival.declaracion(reac)])
+			out.append(TarjetaRival.linea_eleccion(motor) + Idioma.t(" Tus errores lo hacen crecer; tus aciertos lo achican."))
+		"facciones":
+			out.append(PanelFacciones.estado_corto(motor) + Idioma.t(" Cada ala te acompaña según lo que haces: escúchalas antes de que sus díscolos te cuesten una votación."))
+			for f in motor.mod.facc.lista():
+				var dm := PanelFacciones.texto_demanda(motor, f["dem"])
+				if dm != "":
+					out.append("%s. %s" % [Idioma.t(motor.mod.facc.nombre(FaccionesPartido.IDS.find(String(f["id"])))), dm])
+					break
+		"tabla":
+			out.append(PanelTabla.estado_corto(motor) + Idioma.t(" Si una comisión de oposición congela un proyecto, acepta sus indicaciones o ponle urgencia antes de que se archive."))
+		"foco":
+			out.append(PanelFoco.estado_corto(motor))
+		"banco_central":
+			out.append(PanelBancoCentral.estado_corto(motor))
+			out.append(Idioma.t("Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."))
+		"gira":
+			out.append(PanelGira.estado_corto(motor) + Idioma.t(" Cada semana fuera sube el apoyo en las regiones y deja pendientes en Santiago."))
 		"cadena":
 			out.append(CadenaDebateUI.estado_corto(motor) + Idioma.t(" Cada tono le llega distinto a cada sector: sindicatos, gremios, oposición, prensa, tu partido, alcaldes."))
+			var cp := DiscursosUI.compromisos_texto(motor)  # ronda 13: lo anunciado en la Cuenta Pública
+			if cp != "":
+				out.append(cp)
 	return out
 
 
@@ -203,6 +241,26 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			if motor.estado.etapa == "gobierno" and motor.mod.profundidad.activo():
 				ops.append({"texto": Idioma.t("Conversar con otro ministro"), "detalle": Idioma.t("Elige a quién escuchar: cada uno habla a su manera."), "accion": func() -> void: elegir_ministro(d, cambio)})
 			return ops
+		"rival":
+			return [{"texto": Idioma.t("Ver su ficha y la prensa"), "detalle": Idioma.t("Su fuerza, qué lo movió y lo que dijo."), "accion": func() -> void:
+				PanelPrensa.pestana_inicial = 1 if motor.mod.prensa.activa() else 0
+				Despacho.ir_nacion(d, 2)}]
+		"gira":
+			var g_txt := Idioma.t("Ver la gira") if not motor.mod.giras.activa().is_empty() else Idioma.t("Planear una gira")
+			return [{"texto": g_txt, "detalle": Idioma.t("Regiones, semanas fuera y lo que cuesta en Santiago."), "accion": func() -> void:
+				d._capa.add_child(PanelGira.crear(motor, "", func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"facciones":
+			return [{"texto": Idioma.t("Ver las facciones"), "detalle": Idioma.t("Lealtad, díscolos, lo que piden y tus decisiones."), "accion": func() -> void:
+				d._capa.add_child(PanelFacciones.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"tabla":
+			return [{"texto": Idioma.t("Ver la tabla"), "detalle": Idioma.t("Lo que se vota, lo que espera y cada comisión."), "accion": func() -> void:
+				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"foco":
+			return [{"texto": Idioma.t("Elegir el foco"), "detalle": Idioma.t("Un tema para la agenda de esta semana."), "accion": func() -> void:
+				d._capa.add_child(PanelFoco.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"banco_central":
+			return [{"texto": Idioma.t("Ver el Banco Central"), "detalle": Idioma.t("Tasa, expectativas, el Consejo y tus decisiones."), "accion": func() -> void:
+				d._capa.add_child(PanelBancoCentral.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"mundo":
 			return [{"texto": Idioma.t("Abrir Mundo"), "detalle": Idioma.t("Países, organismos y acuerdos."), "accion": func() -> void: Despacho.ir_nacion(d, 4)}]
 		"cadena":

@@ -1,13 +1,17 @@
 // Tendencia del día de las redes en C++ (ruta nativa de TendenciaRedes.semana, sim/tendencia_redes.gd): mismo resultado bit a bit.
+// Desde la versión 2 también elige el muro de la semana (MotorRedes._elegir, sim/motor_redes.gd).
 // Segundo núcleo portado con el patrón de docs/NATIVO.md: configuración compilada una vez, recorrido del registro sin diccionarios
 // intermedios (el candidato es un struct) y un solo diccionario al final, con las claves en el mismo orden que la ruta GDScript.
 #pragma once
 
 #include <vector>
 
+#include <godot_cpp/classes/random_number_generator.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
+#include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/variant.hpp>
 
@@ -46,6 +50,7 @@ public:
 	int64_t version() const;
 	bool configurar(const Dictionary &cfg, const Dictionary &catalogo_leyes, const Array &regiones);
 	void semana(const Dictionary &s, const Array &reg, int64_t cur, int64_t sem, int64_t semilla, double apr, const Dictionary &imp, const Array &catalogos);
+	Variant elegir_muro(const Array &grupo, const Dictionary &f, const Dictionary &rec, int64_t sem, int64_t n, const Array &autores, const Array &gemelos, Object *azar) const;
 };
 
 } // namespace godot

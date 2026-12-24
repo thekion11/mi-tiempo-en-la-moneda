@@ -53,7 +53,7 @@ func _init() -> void:
 	_check(String(po.actuar("cargo", "tesoreria", "valdes").get("razon", "")) == "figura_con_cargo", "una figura, un cargo")
 	_check(String(po.actuar("cargo", "nada", "leiva").get("razon", "")) == "opcion_invalida", "cargo inválido")
 	var cap := m.estado.ind("capital")
-	_check(bool(po.actuar("cargo", "tesoreria", "leiva")["ok"]) and is_equal_approx(m.estado.ind("capital"), cap + float(puestos["tesoreria"]["capital"])), "tesorería sin oficio: capital x1")
+	_check(bool(po.actuar("cargo", "tesoreria", "leiva")["ok"]) and is_equal_approx(m.estado.ind("capital"), cap + float(puestos["tesoreria"]["capital"]) - m.mod.personal.pretension("leiva")), "tesorería sin oficio: capital x1, menos su pretensión (§R12-estructura)")
 	var cal0 := po.calidad_extra()
 	_check(bool(po.actuar("cargo", "secretaria", "carrasco")["ok"]) and is_equal_approx(po.calidad_extra(), cal0 + float(puestos["secretaria"]["calidad_extra"]) * float(cc["multiplicador_oficio"])), "secretaría: más preparación por carta")
 	var apr := m.estado.ind("aprobacion")

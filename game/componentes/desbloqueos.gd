@@ -11,7 +11,7 @@ const PISTA := "¿Prefieres verlo todo ya? Toca «Mostrar todo» en Gabinete."  
 const SIMPLES := ["mundo", "empresas", "ciencia", "fondos", "instituciones"]  # §EG (dueño, 8-dic-2026, «3 a»): «Modo simple» las oculta siempre
 const TEXTOS := {
 	"equipo": ["Equipo", "En Gabinete › Equipo contratas asesores que suman movimientos cada semana."],
-	"redes": ["Redes", "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
+	"redes": ["Redes", "El botón Redes, sobre el mapa, abre el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
 	"coalicion": ["Coalición", "En Gabinete › Coalición negocias con los partidos aliados: sus cuotas y su apoyo en el Congreso."],
 	"continente": ["Continente", "En Mapa › Continente ves tu relación con los países vecinos y tus gestiones exteriores."],
 	"mundo": ["Mundo", "En Mapa › Mundo haces visitas de Estado y postulas a organismos internacionales."],
@@ -20,6 +20,7 @@ const TEXTOS := {
 	"empresas": ["Empresas del Estado", "En Gabinete › Hacienda, el botón Empresas del Estado muestra cómo rinden Codelco, ENAP y las demás."],
 	"ciencia": ["Ciencia", "En Gabinete › Ciencia investigas tecnologías que dan cartas permanentes."],
 }
+const PESTANA := {"redes": "Mapa"}  # textos que no empiezan con «En <pestaña> ›» (R12: el botón Redes vive sobre el mapa)
 
 
 static func _semanas(motor: MotorTurno) -> Dictionary:
@@ -100,7 +101,9 @@ static func texto_aviso(claves: Array[String]) -> String:
 
 
 static func donde(clave: String) -> String:
-	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …».
+	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …» (o de PESTANA si el texto no la nombra así).
+	if PESTANA.has(clave):
+		return String(PESTANA[clave])
 	var t := String(TEXTOS[clave][1])
 	return t.substr(3, t.find(" ›") - 3) if t.begins_with("En ") and t.find(" ›") > 3 else ""
 

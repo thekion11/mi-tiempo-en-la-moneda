@@ -33,6 +33,12 @@ static func texto_cupo(motor: MotorTurno) -> String:
 	return txt
 
 
+static func pendientes(motor: MotorTurno) -> int:
+	## Lo que espera en el muro (globo del botón Redes del mapa): interacciones que quedan y la tendencia del día sin responder.
+	var td := motor.mod.tendencia
+	return motor.redes.restantes() + (1 if td.activa() and not td.actual().is_empty() and td.respuesta() == "" else 0)
+
+
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	var col := FilasUI.col(10)
 	col.name = "PanelRedes"
@@ -49,6 +55,12 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 		h.queue_free()
 	if motor.mod.tendencia.activa() and not motor.mod.tendencia.actual().is_empty():  # tendencia del día (15-dic-2026): arriba de todo
 		col.add_child(TarjetaTendencia.crear(motor, al_cambiar, func() -> void: _armar(col, motor, al_cambiar)))
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): sin prensa (campaña) va su tarjeta; su última publicación queda fijada arriba del muro
+		if not motor.mod.prensa.activa():
+			col.add_child(TarjetaRival.crear(motor))
+		var pub := TarjetaRival.publicacion_muro(motor)
+		if pub != null:
+			col.add_child(pub)
 	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("voceria"):  # P07-03: la vocería va sobre el muro
 		col.add_child(SeccionVoceria.crear(motor, func(txt: String) -> void:
 			if al_cambiar.is_valid():

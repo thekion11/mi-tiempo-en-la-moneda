@@ -18,6 +18,14 @@ var m: MotorTurno:
 var _firma: int = 0  # caché de la suma de reglas: se rearma cuando cambian las reformas, los nodos o las tecnologías
 var _cache: Dictionary = {}
 var _hay_firma := false
+# r14-rendimiento (23-dic-2026): _todas() se consulta ~13 veces por semana y el hash de las tres fuentes era lo caro. Si son los mismos
+# contenedores, con el mismo tamaño y sin invalidar(), no cambiaron: las reformas se aprueban sobre una copia (MotorInstituciones), y los
+# nodos y las tecnologías que cambian en su lugar avisan con invalidar() (MotorHabilidades, MotorTecnologias). Si no, o con poderes
+# temporales (§R14 de main), el hash como antes.
+var _f_fuentes: Array = [null, null, null]
+var _f_tam := PackedInt32Array([-1, -1, -1])
+var _f_temp: Array = []  # los poderes temporales en efecto en la última consulta (cambian sin invalidar(): se comparan siempre)
+var _f_leg: Dictionary = {}  # §R15: las reglas del legado activas en la última consulta
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -70,7 +78,15 @@ func _todas() -> Dictionary:
 	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp and leg.is_empty()  # lo común (los bots no compran nodos ni investigan)
 	if vacio and _hay_firma and _sin_fuentes:
 		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
-	var f := 0 if vacio else hash([vig, nod, com, _m.mod.maestria.firma_temporales() if temp else [], leg])
+	var ft: Array = _m.mod.maestria.firma_temporales() if temp else _VACIA  # poderes en efecto (cambian con la semana: se comparan siempre)
+	if _hay_firma and not vacio and not _sin_fuentes and ft == _f_temp and leg == _f_leg and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
+			and is_same(com, _f_fuentes[2]) and vig.size() == _f_tam[0] and nod.size() == _f_tam[1] and com.size() == _f_tam[2]:
+		return _cache  # r14: los mismos contenedores, sin invalidar() y los mismos poderes en efecto: no cambiaron
+	_f_fuentes = [vig, nod, com]
+	_f_tam = PackedInt32Array([vig.size(), nod.size(), com.size()])
+	_f_temp = ft
+	_f_leg = leg
+	var f := 0 if vacio else hash([vig, nod, com, ft, leg])
 	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}
@@ -91,6 +107,11 @@ func _todas() -> Dictionary:
 	_sin_fuentes = vacio
 	_hay_firma = true
 	return suma
+
+
+func invalidar() -> void:
+	## Los nodos comprados o las tecnologías completas cambiaron en su lugar: la próxima consulta vuelve a comparar las fuentes.
+	_f_fuentes = [null, null, null]
 
 
 func suma(clave: String) -> float:

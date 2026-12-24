@@ -69,15 +69,27 @@ static func lineas(motor: MotorTurno) -> Array:
 	var mano := Idioma.t("tienes %s y %s en la mano") % [Tema.cuantos(e.pa_actual, "movimiento", "movimientos"), Tema.cuantos(e.mano.size(), "carta", "cartas")]
 	var abre := "%s: %s%s." % [semana, mano, Idioma.t(", %d con estrella cumplen promesas de campaña") % promesas if promesas > 0 else ""]
 	out.append(Elenco.linea("asistente", VozEscrita.adornar("elenco:asistente", abre, motor.eventos.semana_abs())))  # con su voz (15-dic-2026)
-	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano
+	var sug := SugerenciaCarta.texto(motor)  # #79: primera semana guiada, la carta marcada en verde en la mano; va segunda (antes que las rondas 14 a 17)
 	if sug != "":
 		out.append(Elenco.linea("asistente", sug))
+	var cuenta := DiscursosUI.linea_resueltos(motor) if e.etapa == "gobierno" else ""  # ronda 14: lo anunciado en la Cuenta Pública se cobra
+	if cuenta != "":
+		out.append(Elenco.linea("vocera", cuenta))
+	var r16 := AvisosPartidoBanco.linea(motor)  # ronda 16: facciones de tu partido y Banco Central
+	if not r16.is_empty():
+		out.append(r16)
+	var r17 := AvisosTabla.linea(motor)  # ronda 17: comisiones, glosas, urgencias y foco de la semana
+	if not r17.is_empty():
+		out.append(r17)
 	var pend := Pendientes.lista(motor)
 	if not pend.is_empty():
 		var t: Array[String] = []
 		for p in pend.slice(0, 3):
 			t.append(Idioma.t(String(p["texto"])))
 		out.append(Elenco.linea("asistente", Idioma.t("Te queda por hacer: %s.") % ", ".join(t)))
+	var obras := ObrasVista.linea(motor)  # ronda 12: lo que avanzó o se inauguró en las obras esta semana
+	if obras != "":
+		out.append(Elenco.linea("asistente", obras))
 	out.append_array(Hitos.linea_asistente(motor))  # #37: «Próximo hito: faltan N semanas para…»
 	var hecho := carta_por_hecho(motor)
 	if hecho != "":
