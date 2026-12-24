@@ -197,6 +197,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"], "familia": evt.get("familia", "")}  # la familia elige la ilustración (antes no llegaba y casi ningún evento la mostraba)
 	_m.economia.choque_evento(String(evt["id"]))
+	_m.mod.indices.choque_evento(evt)  # índices sociales: desastres por familia y choques del empleo por id
 	if evt.has("opciones") and not _m.legal.sin_congreso() and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
 	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala

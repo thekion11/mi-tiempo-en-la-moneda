@@ -8333,5 +8333,327 @@
   "primarias_partido": {"nota": "§R13 (23-dic-2026, dueño: «que en todo las partes superemos el ochenta de 100»). Perder debe costar: al terminar la oposición tu partido elige a su candidato en primarias internas y las puedes perder. Tu apoyo interno parte en base y suma o resta según la cohesión de tu partido (por_cohesion por punto sobre o bajo 50), tu aprobación (por_aprobacion por punto sobre o bajo 40), la derrota anterior (por_castigo por cada punto de castigo_derrota), lo que hiciste en la oposición (oposicion: cada acción ofensiva que resultó suma ok y la que salió mal resta mal, con tope) y la alianza que elegiste (alianza). El retador interno tiene una fuerza fija por semilla y ciclo (± retador_fuerza) y la votación suma un azar propio (± ruido). Ganas con umbral o más. Si las pierdes, la carrera sigue en otra oposición (como una derrota). La vía independiente no tiene primarias de partido. Votos de militantes ILUSTRATIVOS.", "base": 52.5, "umbral": 50.0, "por_cohesion": 0.12, "centro_cohesion": 70.0, "centro_aprobacion": 45.0, "por_aprobacion": 0.2, "por_castigo": -0.9, "retador_fuerza": 6.0, "ruido": 3.0, "ronda_retador": 21, "ronda_voto": 22, "comodo": 6.0, "riesgo": 1.0, "tope_oposicion": 7.0, "oposicion": {"fiscalizar": {"ok": 0.3, "mal": 0.0}, "investigadora": {"ok": 1.0, "mal": -1.0}, "interpelar": {"ok": 1.2, "mal": -2.0}, "acusar": {"ok": 3.0, "mal": -3.0}, "ley_alt": {"ok": 0.8, "mal": -0.3}}, "alianza": {"pacto_amplio": -2.0, "pacto_programatico": 0.5, "primarias": -2.5, "solo": 1.0}, "retadores": [{"nombre": "Tomás Echeverría Lagos", "perfil": "Diputado joven que llena los auditorios de las universidades."}, {"nombre": "Carolina Urrutia Paredes", "perfil": "Senadora con años en el partido y amigos en cada directiva regional."}, {"nombre": "Ignacio Barrientos Vera", "perfil": "Alcalde popular que pide «renovar la cara del partido»."}, {"nombre": "Daniela Fuenzalida Rojas", "perfil": "Exdirigenta estudiantil que habla de lealtad a las bases."}, {"nombre": "Héctor Sanhueza Molina", "perfil": "Exministro que cree que el partido le debe una candidatura."}, {"nombre": "Valentina Ortúzar Peña", "perfil": "Economista del ala moderada, preferida por los empresarios."}]},
   "promesas_ambicion": {"nota": "§R13 (23-dic-2026; evaluación 2: «elegir cuántas promesas y su ambición (pequeña, media, grande) con costo y premio explícitos»): en el panel de campaña eliges la ambición de las promesas que vienen. `aprobacion` multiplica lo que rinde cada promesa en la campaña; `costo` multiplica lo que cuesta cada una que siga pendiente al evaluar el legado (legado › penal_capital y penal_aprobacion, con sus topes). Sin elegir, medianas (los bots no eligen). Cuántas promesas haces lo decides tú al jugar cartas en la campaña; el panel muestra cuánto te costarían las que llevas. Cifras ILUSTRATIVAS del juego.", "defecto": "media", "niveles": {"pequena": {"nombre": "Pequeñas", "aprobacion": 0.7, "costo": 0.5, "descripcion": "Rinden menos en la campaña y, si no las cumples, cuestan la mitad."}, "media": {"nombre": "Medianas", "aprobacion": 1.0, "costo": 1.0, "descripcion": "Lo de siempre: rinden y cuestan lo normal."}, "grande": {"nombre": "Grandes", "aprobacion": 1.4, "costo": 1.8, "descripcion": "Rinden mucho más en la campaña, pero cada una que no cumplas te costará casi el doble."}}},
   "legado_gobierno": {"nota": "§R14b (integración de las rondas 12 a 14, 23-dic-2026): con el tope de los logros (§R14) el segundo gobierno de la carrera y los siguientes caían 6 de 23 en normal con los bots (antes casi nunca). La causa principal resultó ser la deuda: el gobierno siguiente hereda la del anterior (cerca de 75-80 % del PIB) y el riesgo país de §R12 le restaba 70-240 puntos de aprobación por mandato. Dos ayudas del legado del último gobierno cerrado (su tramo en legado_carrera › tramos, o «caido»): ancla_por_tramo suma puntos al ancla de aprobación en cada semana del gobierno siguiente (la aprobación tiende al ancla un 10 % por semana) y deuda_heredada_por_tramo es la fracción de la deuda heredada sobre el umbral del riesgo país que no se cobra en ese gobierno (los mercados cobran la deuda que agrega el gobierno nuevo). El primer gobierno no cambia. sim/legado_gobierno.gd. Cifras ILUSTRATIVAS, medidas con bots en docs/DECISIONES.md §R14b.", "ancla_por_tramo": {"recordado": 3.0, "correcto": 2.0, "sin_huella": 1.0, "caido": -1.0}, "texto_motivo": "El legado de tu gobierno anterior", "deuda_heredada_por_tramo": {"recordado": 1.0, "correcto": 1.0, "sin_huella": 0.9, "caido": 0.6}, "nota_r15": "§R15 (dueño, 23-dic-2026: «legado debe ser mas importante» y «dale con las 5 ideas», idea «El Chile que dejaste»): el legado pesa más y se elige. ancla_por_tramo sube (recordado 2→3, correcto 1,5→2) y un gobierno caído resta 1 punto de ancla. sellos: al cerrar un gobierno que no cayó eliges uno para tu próximo gobierno (si no eliges, defecto); sus reglas se suman a las reglas vigentes durante todo ese gobierno, multiplicadas por mult_por_tramo del tramo que dejaste. obras_recordadas: al asumir, cada región suma por_obra de aprobación por cada obra que terminaste en ella en tu gobierno anterior, hasta tope_region. memoria_actores: los actores que dejaste como aliados o enemigos (relación ≥ umbral_aliado o ≤ umbral_hostil de actores › consecuencias, hasta max de cada uno) aplican su consecuencia de aliado u hostil (o defecto) × factor cada semana de las primeras semanas de tu próximo gobierno. sim/legado_gobierno.gd y sim/acta_legado.gd. Cifras ILUSTRATIVAS, medidas con bots en docs/DECISIONES.md §R15.", "sellos": {"defecto": "calle", "orden": ["calle", "partido", "cuentas"], "mult_por_tramo": {"recordado": 1.5, "correcto": 1.0, "sin_huella": 0.5, "caido": 0.0}, "lista": {"calle": {"nombre": "Una calle que te recuerda", "texto": "La gente vuelve a confiar en ti: tu aprobación sube un poco cada semana de tu próximo gobierno.", "reglas": {"aprobacion_semanal": 0.1}}, "partido": {"nombre": "Un partido que te sigue", "texto": "Tus parlamentarios aprendieron a gobernar contigo: el Congreso te apoya más en tu próximo gobierno.", "reglas": {"apoyo_congreso": 0.04}}, "cuentas": {"nombre": "Cuentas en orden", "texto": "Dejaste una forma de administrar: la caja fiscal se recupera un poco cada semana de tu próximo gobierno.", "reglas": {"fiscal_semanal": 0.05}}}}, "obras_recordadas": {"por_obra": 0.5, "tope_region": 2.0}, "memoria_actores": {"semanas": 52, "max": 3, "factor": 1.0, "texto_motivo": "Aliados y enemigos de tu gobierno anterior", "defecto": {"ind": "cohesion", "aliado": 0.05, "hostil": -0.1}}},
-  "legado_informe": {"nota": "Informe del legado (dueño, 24-dic-2026: «a detalle tu legado, la vision y herencia cultural, social, economica»; sim/bitacora_legado.gd). cada_semanas: cada cuántas semanas de gobierno se anota una foto de los indicadores del estado (los económicos, sociales y de educación ya tienen su serie en la economía, cada 13 semanas). max_motores: cuántas decisiones o eventos se muestran como lo que más movió cada indicador (los efectos declarados de las cartas jugadas y de los eventos del periodo). estado: indicadores del estado que sigue el informe, con su área. area_por_grupo y area_por_categoria: a qué herencia va cada grupo de la economía y cada categoría de carta. areas: el orden y el nombre de cada herencia en el informe.", "cada_semanas": 13, "max_motores": 3, "estado": [{"id": "aprobacion", "nombre": "Aprobación", "unidad": "%", "bueno_si_sube": true, "area": "politica"}, {"id": "capital", "nombre": "Capital político", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "cohesion", "nombre": "Cohesión de tu partido", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "fiscal", "nombre": "Caja fiscal", "unidad": "puntos", "bueno_si_sube": true, "area": "economica"}, {"id": "viviendas_anio", "nombre": "Viviendas al año", "unidad": "viviendas", "bueno_si_sube": true, "area": "social"}], "area_por_grupo": {"precios": "economica", "actividad": "economica", "empleo": "economica", "externo": "economica", "fiscal": "economica", "educacion": "cultural", "social": "social"}, "area_por_categoria": {"hacienda": "economica", "economia": "economica", "energia": "economica", "obras": "economica", "transportes": "economica", "social": "social", "salud": "social", "vivienda": "social", "seguridad": "social", "educacion": "cultural", "medioambiente": "cultural", "descentralizacion": "institucional", "politica": "institucional", "estado": "institucional", "comite": "institucional", "oposicion": "institucional"}, "areas": [{"id": "politica", "nombre": "Tu gobierno", "texto": "Cómo terminó tu relación con el país, tu partido y el Congreso."}, {"id": "economica", "nombre": "Herencia económica", "texto": "Crecimiento, precios, empleo, comercio exterior y cuentas fiscales que recibe el próximo gobierno."}, {"id": "social", "nombre": "Herencia social", "texto": "Pobreza, salud, seguridad, vivienda y calidad de vida."}, {"id": "cultural", "nombre": "Herencia cultural y educativa", "texto": "Escuelas, universidades y medio ambiente: lo que tarda una generación en notarse."}, {"id": "institucional", "nombre": "Herencia institucional", "texto": "Leyes de Estado, regiones y reformas que siguen vigentes."}]}
+  "legado_informe": {"nota": "Informe del legado (dueño, 24-dic-2026: «a detalle tu legado, la vision y herencia cultural, social, economica»; sim/bitacora_legado.gd). cada_semanas: cada cuántas semanas de gobierno se anota una foto de los indicadores del estado (los económicos, sociales y de educación ya tienen su serie en la economía, cada 13 semanas). max_motores: cuántas decisiones o eventos se muestran como lo que más movió cada indicador (los efectos declarados de las cartas jugadas y de los eventos del periodo). estado: indicadores del estado que sigue el informe, con su área. area_por_grupo y area_por_categoria: a qué herencia va cada grupo de la economía y cada categoría de carta. areas: el orden y el nombre de cada herencia en el informe.", "cada_semanas": 13, "max_motores": 3, "estado": [{"id": "aprobacion", "nombre": "Aprobación", "unidad": "%", "bueno_si_sube": true, "area": "politica"}, {"id": "capital", "nombre": "Capital político", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "cohesion", "nombre": "Cohesión de tu partido", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "fiscal", "nombre": "Caja fiscal", "unidad": "puntos", "bueno_si_sube": true, "area": "economica"}, {"id": "viviendas_anio", "nombre": "Viviendas al año", "unidad": "viviendas", "bueno_si_sube": true, "area": "social"}], "area_por_grupo": {"precios": "economica", "actividad": "economica", "empleo": "economica", "externo": "economica", "fiscal": "economica", "educacion": "cultural", "social": "social"}, "area_por_categoria": {"hacienda": "economica", "economia": "economica", "energia": "economica", "obras": "economica", "transportes": "economica", "social": "social", "salud": "social", "vivienda": "social", "seguridad": "social", "educacion": "cultural", "medioambiente": "cultural", "descentralizacion": "institucional", "politica": "institucional", "estado": "institucional", "comite": "institucional", "oposicion": "institucional"}, "areas": [{"id": "politica", "nombre": "Tu gobierno", "texto": "Cómo terminó tu relación con el país, tu partido y el Congreso."}, {"id": "economica", "nombre": "Herencia económica", "texto": "Crecimiento, precios, empleo, comercio exterior y cuentas fiscales que recibe el próximo gobierno."}, {"id": "social", "nombre": "Herencia social", "texto": "Pobreza, salud, seguridad, vivienda y calidad de vida."}, {"id": "cultural", "nombre": "Herencia cultural y educativa", "texto": "Escuelas, universidades y medio ambiente: lo que tarda una generación en notarse."}, {"id": "institucional", "nombre": "Herencia institucional", "texto": "Leyes de Estado, regiones y reformas que siguen vigentes."}]},
+  "indices_sociales": {
+    "nota": "Índices sociales con fuente oficial (dueño, 23-dic-2026: «nos faltan índices sociales en el juego, un apartado solo de los indicadores generales»; docs/INDICES_SOCIALES.md). Cada índice parte de su última cifra oficial (data/indicadores_reales.json con su fuente en data/fuentes.json) y se mueve cada semana de gobierno hacia una meta: inicial + Σ sigue[x] × (x − su valor de partida) + impulso. x son indicadores de la economía (leyes.json › economia › indicadores, contra su «inicial») o del núcleo (contra nucleo › ref). El impulso suma lo que dejan las cartas por categoría (cartas; las leyes por factor_ley) y los eventos (familias_evento y eventos), que llegan «rezago» semanas después y se desgastan un «desgaste» por semana. El valor avanza «ajuste» de la distancia a la meta por semana. Sin azar. En un gobierno de época (calendario anterior a anio_base) no se calculan ni se muestran: no hay cifras de la época. Cifras de movimiento ILUSTRATIVAS.",
+    "anio_base": 2026,
+    "semanas_serie": 8,
+    "max_puntos_serie": 60,
+    "max_mandatos": 8,
+    "factor_ley": 1.5,
+    "nucleo": {
+      "aprobacion": {
+        "nombre": "Aprobación",
+        "unidad": "%",
+        "decimales": 1,
+        "bueno_si_sube": true,
+        "ref": 50.0
+      },
+      "capital": {
+        "nombre": "Capital político",
+        "unidad": "puntos",
+        "decimales": 0,
+        "bueno_si_sube": true,
+        "ref": 60.0
+      },
+      "cohesion": {
+        "nombre": "Cohesión de la coalición",
+        "unidad": "puntos",
+        "decimales": 0,
+        "bueno_si_sube": true,
+        "ref": 70.0
+      },
+      "fiscal": {
+        "nombre": "Caja fiscal",
+        "unidad": "puntos",
+        "decimales": 0,
+        "bueno_si_sube": true,
+        "ref": 60.0
+      }
+    },
+    "indices": [
+      {
+        "id": "pobreza_multi",
+        "nombre": "Pobreza multidimensional",
+        "unidad": "% de personas",
+        "decimales": 1,
+        "inicial": 17.7,
+        "min": 3.0,
+        "max": 60.0,
+        "bueno_si_sube": false,
+        "ajuste": 0.04,
+        "desgaste": 0.004,
+        "rezago": 12,
+        "sigue": {
+          "pobreza": 0.4,
+          "desempleo": 0.2
+        }
+      },
+      {
+        "id": "gini",
+        "nombre": "Desigualdad (Gini)",
+        "unidad": "de 0 a 1",
+        "decimales": 3,
+        "inicial": 0.488,
+        "min": 0.35,
+        "max": 0.65,
+        "bueno_si_sube": false,
+        "ajuste": 0.03,
+        "desgaste": 0.003,
+        "rezago": 16,
+        "sigue": {
+          "desempleo": 0.002,
+          "salarios": -0.001
+        }
+      },
+      {
+        "id": "informalidad",
+        "nombre": "Informalidad laboral",
+        "unidad": "% de ocupados",
+        "decimales": 1,
+        "inicial": 26.4,
+        "min": 15.0,
+        "max": 45.0,
+        "bueno_si_sube": false,
+        "ajuste": 0.06,
+        "desgaste": 0.005,
+        "rezago": 8,
+        "sigue": {
+          "desempleo": 0.4,
+          "crecimiento": -0.2
+        }
+      },
+      {
+        "id": "deficit_habitacional",
+        "nombre": "Déficit habitacional",
+        "unidad": "miles de viviendas",
+        "decimales": 1,
+        "inicial": 491.804,
+        "min": 100.0,
+        "max": 1200.0,
+        "bueno_si_sube": false,
+        "ajuste": 0.03,
+        "desgaste": 0.002,
+        "rezago": 26,
+        "sigue": {
+          "crecimiento": -2.0,
+          "tasa": 3.0
+        }
+      },
+      {
+        "id": "victimizacion",
+        "nombre": "Hogares víctimas de delitos",
+        "unidad": "% de hogares",
+        "decimales": 1,
+        "inicial": 37.7,
+        "min": 15.0,
+        "max": 60.0,
+        "bueno_si_sube": false,
+        "ajuste": 0.05,
+        "desgaste": 0.006,
+        "rezago": 10,
+        "sigue": {
+          "homicidios": 0.8,
+          "desempleo": 0.2
+        }
+      },
+      {
+        "id": "inseguridad",
+        "nombre": "Percepción de inseguridad",
+        "unidad": "% que cree que la delincuencia subió",
+        "decimales": 1,
+        "inicial": 82.9,
+        "min": 40.0,
+        "max": 98.0,
+        "bueno_si_sube": false,
+        "ajuste": 0.06,
+        "desgaste": 0.008,
+        "rezago": 6,
+        "sigue": {
+          "homicidios": 2.0,
+          "aprobacion": -0.08
+        }
+      },
+      {
+        "id": "confianza_gobierno",
+        "nombre": "Confianza en el Gobierno",
+        "unidad": "% con mucha o bastante",
+        "decimales": 0,
+        "inicial": 17.0,
+        "min": 3.0,
+        "max": 70.0,
+        "bueno_si_sube": true,
+        "ajuste": 0.08,
+        "desgaste": 0.01,
+        "rezago": 4,
+        "sigue": {
+          "aprobacion": 0.35,
+          "cohesion": 0.05
+        }
+      },
+      {
+        "id": "participacion_cultural",
+        "nombre": "Participación cultural",
+        "unidad": "% de personas",
+        "decimales": 1,
+        "inicial": 75.4,
+        "min": 40.0,
+        "max": 95.0,
+        "bueno_si_sube": true,
+        "ajuste": 0.03,
+        "desgaste": 0.003,
+        "rezago": 20,
+        "sigue": {
+          "salarios": 0.4,
+          "calidad_vida": 0.03,
+          "desempleo": -0.2
+        }
+      }
+    ],
+    "cartas": {
+      "social": {
+        "pobreza_multi": -0.02,
+        "gini": -0.0001,
+        "participacion_cultural": 0.005
+      },
+      "vivienda": {
+        "deficit_habitacional": -1.2,
+        "pobreza_multi": -0.02
+      },
+      "obras": {
+        "deficit_habitacional": -0.1,
+        "informalidad": -0.01
+      },
+      "salud": {
+        "pobreza_multi": -0.008
+      },
+      "educacion": {
+        "pobreza_multi": -0.006,
+        "gini": -2e-05,
+        "participacion_cultural": 0.008
+      },
+      "economia": {
+        "informalidad": -0.03
+      },
+      "hacienda": {
+        "gini": -8e-05,
+        "informalidad": 0.005
+      },
+      "seguridad": {
+        "victimizacion": -0.06,
+        "inseguridad": -0.08
+      },
+      "descentralizacion": {
+        "participacion_cultural": 0.015
+      },
+      "estado": {
+        "confianza_gobierno": 0.3
+      },
+      "medioambiente": {
+        "participacion_cultural": 0.005
+      },
+      "transportes": {
+        "informalidad": -0.005
+      },
+      "politica": {
+        "confianza_gobierno": 0.04
+      }
+    },
+    "familias_evento": {
+      "naturaleza": {
+        "deficit_habitacional": 1.5,
+        "pobreza_multi": 0.05
+      }
+    },
+    "eventos": {
+      "evt_inf26_desempleo": {
+        "informalidad": 0.5
+      },
+      "evt_inversion_privada": {
+        "informalidad": -0.3
+      },
+      "evt_inf26_cotizacion_empleador": {
+        "informalidad": 0.2
+      }
+    },
+    "panel": [
+      {
+        "id": "generales",
+        "nombre": "Generales",
+        "texto": "Lo que mide tu gobierno en la parte de arriba de la pantalla.",
+        "ids": [
+          "aprobacion",
+          "capital",
+          "cohesion",
+          "fiscal"
+        ]
+      },
+      {
+        "id": "economicos",
+        "nombre": "Económicos",
+        "texto": "Actividad, precios, empleo y cuentas con el exterior.",
+        "ids": [
+          "crecimiento",
+          "inflacion",
+          "subyacente",
+          "tasa",
+          "desempleo",
+          "salarios",
+          "consumo",
+          "inversion",
+          "exportaciones",
+          "cuenta",
+          "deuda",
+          "riesgo",
+          "dolar",
+          "cobre",
+          "petroleo"
+        ]
+      },
+      {
+        "id": "sociales",
+        "nombre": "Sociales",
+        "texto": "Cómo vive la gente: ingresos, trabajo, salud y vivienda.",
+        "ids": [
+          "pobreza",
+          "pobreza_multi",
+          "gini",
+          "informalidad",
+          "listas_espera",
+          "esperanza_vida",
+          "deficit_habitacional",
+          "calidad_vida"
+        ]
+      },
+      {
+        "id": "culturales",
+        "nombre": "Educación y cultura",
+        "texto": "Lo que aprenden los niños y lo que hace la gente con su tiempo.",
+        "ids": [
+          "simce",
+          "desercion",
+          "cobertura_superior",
+          "participacion_cultural"
+        ]
+      },
+      {
+        "id": "seguridad",
+        "nombre": "Seguridad",
+        "texto": "Los delitos y el miedo a ellos, que no siempre van juntos.",
+        "ids": [
+          "homicidios",
+          "victimizacion",
+          "inseguridad"
+        ]
+      },
+      {
+        "id": "institucionales",
+        "nombre": "Instituciones",
+        "texto": "Cuánto confía la gente en quien gobierna.",
+        "ids": [
+          "confianza_gobierno"
+        ]
+      }
+    ]
+  }
 }
