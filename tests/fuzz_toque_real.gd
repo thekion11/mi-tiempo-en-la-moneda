@@ -141,7 +141,7 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 				await _tocar(_punto(c))
 				if (id_encima == id_c or not emulacion) and not tapada:  # si la elegida (más grande) tapa el punto, el toque cae sobre ella y la juega: es lo esperado
 					_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s op %d: un toque sobre una carta no elegida jugó o gastó movimientos (entradas +%d, pa %d->%d; encima %s, carta %s)" % [ctx, i, est.entradas.size() - e0, pa0, est.pa_actual, id_encima, id_c])
-				if emulacion and id_encima == id_c and sel0 == dia._sel and not dia._zona_panel.visible and not _modal(dia):  # con un panel u overlay (evento, ficha) abierto la mano queda tapada
+				if emulacion and id_encima == id_c and sel0 == dia._sel and not dia._zona_panel.visible and not tapada and not _modal(dia):  # §R15: si un evento tapaba la mano, el toque pudo decidirlo y cerrarlo  # con un panel u overlay (evento, ficha) abierto la mano queda tapada
 					_check(false, "%s op %d: el toque no eligió la carta %s (sel %d->%d, mano %d)" % [ctx, i, id_c, sel0, dia._sel, est.mano.size()])
 			2:  # tocar la elegida: la juega como mucho una vez
 				if elegidas.is_empty():
@@ -179,12 +179,14 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 				if cs.is_empty():
 					continue
 				var pf := _punto(cs[rng.randi_range(0, cs.size() - 1)])
+				var tapada_f := _modal(dia)  # §R15: un evento con decisión abierto tapa la mano; soltar el dedo sobre una de sus opciones la elige (es lo esperado)
 				_toque(pf, true)
 				await create_timer(ManoUI.PULSACION_LARGA_MS / 1000.0 + 0.15).timeout
 				await _cuadros(1)
 				_toque(pf, false)
 				await _cuadros(3)
-				_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s op %d: mantener el dedo jugó o gastó movimientos" % [ctx, i])
+				if not tapada_f:
+					_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s op %d: mantener el dedo jugó o gastó movimientos" % [ctx, i])
 			7:  # tocar la tarjeta de la región: abre el mapa urbano o el panel de la nación UNA sola vez (no por el toque y además por el clic emulado)
 				if dia._mapa.enlace == null:
 					continue
