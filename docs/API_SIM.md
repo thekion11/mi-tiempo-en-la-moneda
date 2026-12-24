@@ -923,6 +923,8 @@
 - `static sortear(m: MotorTurno, hechos: Dictionary, desde: int) -> Dictionary` — Pendiente nueva del mazo para esta semana ({} si no toca): una sola tirada por semana (queda marcada en `hechos`).
 - `static opciones(m: MotorTurno, p: Dictionary) -> Array` — Opciones del evento pendiente (sin las de un rasgo que no tienes), en el formato que resuelve CampanaDecisiones._resolver:
 - `static evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary` — Título y descripción del evento pendiente, con la región y el rival puestos. Si es de un rasgo, `insignia` lleva su nombre.
+- `static variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — §R15 («Campaña más viva»): un evento fijo de la campaña puede salir como una de sus versiones alternativas
+- `static con_variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — El evento con la variante elegida para él (estado.extra.camp_var), o el mismo evento si salió el original.
 
 ## `MazoNativo` (`sim/mazo_nativo.gd`)
 
