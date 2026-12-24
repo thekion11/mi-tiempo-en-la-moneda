@@ -127,7 +127,9 @@ static func _cifras(motor: MotorTurno, e: Dictionary) -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	var musd := roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, r))
-	fila.add_child(_dato(Idioma.t("Utilidad") if r >= 0.0 else Idioma.t("Déficit"), "%sUS$%s M" % ["−" if r < 0.0 else "", Tema.miles(absi(musd))], Tema.bien() if r >= 0.0 else Tema.mal()))
+	var res := _dato(Idioma.t("Utilidad") if r >= 0.0 else Idioma.t("Déficit"), "%sUS$%s M" % ["−" if r < 0.0 else "", Tema.miles(absi(musd))], Tema.bien() if r >= 0.0 else Tema.mal())
+	fila.add_child(res)
+	CifraViva.rehecha(res.get_child(1) as Label, motor, "empresa." + String(e["id"]), float(musd), func(x: float) -> String: return "%sUS$%s M" % ["−" if x < 0.0 else "", Tema.miles(absi(roundi(x)))])  # tras una decisión cuenta desde lo que se veía antes
 	if String(e["control"]) == "total":
 		fila.add_child(_dato(Idioma.t("Al Fisco"), Tema.pct_frac(float(s["retiro"])), Tema.ORO))
 	fila.add_child(_dato(Idioma.t("Personal"), "%s" % Tema.miles(roundi(float(e.get("dotacion", 0)) * float(s["dot"]))), Tema.TEXTO))

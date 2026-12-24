@@ -273,6 +273,36 @@ Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equi
   (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
   sin un bucle que leer en C++.
 
+## Interfaz (22-dic-2026, rama `wt/optimiza`): sitio para más animaciones
+
+Solo presentación (`game/`); `sim/` y `data/` no cambian, así que el tiempo por semana es el mismo. Mínimos de 3 rondas alternadas
+(antes y después), `tests/medir_interfaz.gd`, 4 núcleos compartidos: las diferencias de menos de ~10 % son ruido.
+
+| Medición | Antes | Después |
+|---|---|---|
+| Armar «Congreso» y pintar 2 cuadros | 88,2 ms | 65,6 ms (−26 %) |
+| Armar «Gabinete» | 37,9 ms | 27,5 ms (−27 %) |
+| Gabinete › Coalición | 42,5 ms | 24,1 ms (−43 %) |
+| Gabinete › Internos | 41,5 ms | 24,2 ms (−42 %) |
+| Gabinete › Equipo | 26,2 ms | 15,8 ms (−40 %) |
+| Gabinete › Remover / Nombramientos / Cambio | 36,4 / 25,5 / 29,1 ms | 27,3 / 19,2 / 23,6 ms |
+| Comité | 10,5 ms | 8,5 ms (−19 %) |
+| Nación, telón, refrescar el día, elegir carta o región, pantalla del día | — | sin diferencia clara |
+| Mapa con las 16 regiones latiendo: CPU de render por cuadro (mediana de 5 rondas) | 3,4 ms | 2,5 ms |
+| Ídem: GDScript por repintado de la capa viva | ~54 µs | ~16 µs |
+| 800 retratos nuevos (tandas de 100) | ~125 ms por tanda | ~70 ms por tanda |
+
+- **Etiquetas con ajuste de línea** (`Tema.etiqueta`): nacían de ancho 0 y Godot las partía letra por letra antes de recibir su ancho real.
+  Nacen con un ancho provisional que el contenedor reemplaza. Quien mide su alto al entrar (burbujas de `DialogoPersonaje` y
+  `AvisoPersonaje`, `RanuraTecnologia`, la franja de Nación) lo quita con `offset_right = 0.0`: sin eso la burbuja cambiaba 12 px.
+- **Regiones que laten** (`TrazoTendencia`): una malla por color; el latido mueve grosor (sombreador) y opacidad. Las llamadas de dibujo no bajan.
+- **Retratos** (`PersonajePixel`): una textura por cara y gesto, compartida; el vaivén ya no la recalcula.
+
+Comprobado: 42.733 controles con la misma posición, tamaño y número de líneas (4 altos y letras, vertical y horizontal) y capturas con reloj
+fijo iguales, salvo ±1 nivel de color en los contornos que laten y 1 px en «Cerrar» de los créditos (la hoja ahora entra ya con su alto).
+
+**Descartado por no rendir:** ancho provisional en botones, compartir cajas de estilo en botones, guardar en memoria las preferencias del
+tutorial (~0,4 ms por panel) y separar las anclas del mapa (~0,02 ms por repintado).
 ## R14: unión con main y rendimiento (23-dic-2026, rama `r14-profundidad`)
 
 Encargo del integrador: el trabajo «nativo» del PR #263 falló en `test_rendimiento` (turno medio 2,00 ms, peor 2,11 ms, reproducir 456 ms); meta ≤ 1,8 ms y ≤ 360 ms en las mismas condiciones, con el mismo resultado.
@@ -306,3 +336,7 @@ Cachés nuevas (no son estado; se rehacen si cambia lo que miran): `RivalNemesis
 
 **No alcanza la meta.** 12,25 M está ~6 % sobre los ~11,5 M pedidos; con la proporción de la corrida fallida daría ≈ 2,0 ms en ese equipo de CI (en el límite del tope). Lo que queda se reparte en decenas de funciones de 1 a 3 µs que se llaman muchas veces por semana (`ReglasVigentes._todas` ~13 veces, `semana_abs` ~34, `registrar_accion` ~12, `sumar_ind` ~14) y en el costo de leer y escribir los diccionarios del estado; no queda un bucle grande. Candidatos siguientes: pasar a C++ el recorrido semanal de las facciones y del Banco Central (cada uno ~2 %), contar las promesas pendientes una vez por semana para todos los lectores (logros, cadena, evolución: ~1 %; hoy varias pruebas marcan promesas a mano, así que la caché tendría que ser explícita) y que los módulos reciban la semana en vez de pedirla.
 
+
+## R18: La Moneda de noche (23-dic-2026, rama `r18-noche`)
+
+Tope del encargo: el turno no sube más de 0,05 ms. Mismo método que §R14 (callgrind solo durante las reproducciones; guardados 1 y 3 de `test_rendimiento`, 208 semanas cada uno, 3 reproducciones; base `c99d5a3`): base 19,34 G instrucciones (15,5 M por semana), noche apagada en `leyes.json` 19,36 G, noche elegida al amanecer 22,62 G (+2,6 M por semana: cada elección recorría el gabinete una vez por tipo de ministro), con una sola pasada por el gabinete 19,65 G (+0,23 M), y **elegida solo cuando la interfaz la pide** (`NocheMoneda.oferta()`, caché por semana fuera del estado) **19,40 G: +47 mil por semana (+0,3 %), ≈ 0,008 ms** con la proporción del CI. El replay aplica la respuesta guardada sin volver a elegir.
