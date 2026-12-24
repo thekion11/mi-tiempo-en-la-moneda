@@ -18561,3 +18561,55 @@ msgstr "Back on the streets asking for votes."
 
 msgid "Terminar aquí esta partida."
 msgstr "End this game here."
+
+# §R23 «Buscar otro cargo público»
+msgid "Congreso o La Moneda: inscripción %s."
+msgstr "Congress or La Moneda: registration %s."
+
+msgid "Expresidente de la República"
+msgstr "Former President of the Republic"
+
+msgid "Gobierna el otro sector: %s."
+msgstr "The other side governs: %s."
+
+msgid "Gobierna tu sector: %s."
+msgstr "Your side governs: %s."
+
+msgid "Ministerios y Alta Dirección Pública: desde ya, si te llaman o concursas."
+msgstr "Ministries and senior civil service posts: from now on, if they call you or you apply."
+
+msgid "Municipales y regionales: inscripción %s."
+msgstr "Municipal and regional: registration %s."
+
+msgid "Presidente por un tiempo"
+msgstr "President for a while"
+
+msgid "Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You receive the former president's allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
+
+msgid "Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
+msgstr "Your former president's allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
+
+msgid "Tu gobierno no llegó al final: no hay dieta de expresidente."
+msgstr "Your government did not last its term: there is no former president's allowance."
+
+msgid "el próximo semestre"
+msgstr "next semester"
+
+msgid "en %d semestres"
+msgstr "in %d semesters"
+
+msgid "este semestre"
+msgstr "this semester"
+
+msgid "Asumiste la Presidencia de la República."
+msgstr "You took office as President of the Republic."
+
+msgid "Terminaste tu mandato y dejaste La Moneda. Gobierna el otro sector."
+msgstr "You completed your term and left La Moneda. The other side governs."
+
+msgid "Terminaste tu mandato y dejaste La Moneda. Tu sector sigue gobernando."
+msgstr "You completed your term and left La Moneda. Your side stays in power."
+
+msgid "Tu gobierno no llegó al final y dejaste La Moneda. Gobierna el otro sector."
+msgstr "Your government did not last its term and you left La Moneda. The other side governs."

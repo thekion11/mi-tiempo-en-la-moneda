@@ -114,6 +114,8 @@ func _vida() -> void:
 		_tarjeta(CarreraTarjetas.resultado(self, res))
 	if CarreraPolitica.en_campana(vida) and String(vida.st["pendiente"]) == "":
 		_tarjeta(CarreraTarjetas.campana(self), Tema.ORO)
+	if CarreraMoneda.activa(vida) and CarreraGobierno.ciclo(vida) == CarreraGobierno.ciclo(vida, int(vida.st[CarreraMoneda.CLAVE]["t"])):  # §R23: mientras gobierna quien te sucedió
+		_tarjeta(CarreraTarjetasVida.moneda(self), Tema.ORO)
 	_tarjeta(CarreraTarjetas.indicadores(self))
 	if CarreraTarjetasVida.GOBIERNO.has(String(vida.st["cargo"])):
 		_tarjeta(CarreraTarjetasVida.mandato(self))
