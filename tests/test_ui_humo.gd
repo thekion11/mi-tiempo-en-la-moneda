@@ -46,7 +46,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		main.mostrar_afiliacion()
 		await process_frame
 		var af: Node = main._pantalla
-		_check(af.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return not (String(b.name) in ["Escenarios", "VolverMenu"])).size() == 3, "afiliación: tres tarjetas (más Escenarios, §FD, y Volver, §R13)")
+		_check(af.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return not (String(b.name) in ["ModoCarrera", "Escenarios", "VolverMenu"])).size() == 3 and af.find_child("ModoCarrera", true, false) != null and af.find_child("Escenarios", true, false) != null, "afiliación: tres tarjetas, el modo carrera aparte (§R15) y la entrada a Escenarios (§FD)")
 		af._elegir("existente")
 		await process_frame
 		await process_frame

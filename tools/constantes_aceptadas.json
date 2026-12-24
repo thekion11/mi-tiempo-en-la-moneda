@@ -14,6 +14,8 @@
   "plebiscito.gd": "0.1: redondeo a un decimal; 1000.0: hash a probabilidad; 50.0: mayoría de los votos válidos; 86400: segundos de un día (fechas del calendario).",
   "mazo_nativo.gd": "mazo_nativo.gd (ronda 10, C++): 62 en SIN_LIM = -(1 << 62), centinela que el núcleo nativo devuelve cuando no fijó MotorMazo._rec_lim (= SIN_LIM de nativo/src/nucleo_mazo.cpp); no es balance",
   "regiones.gd": "regiones.gd (ronda 10, C++): -2 = «sin región objetivo» en la llamada a NucleoRegiones.delta (-1 ya significa región inexistente); no es balance",
+  "carrera_vida": "§R15 modo carrera: 0.1 redondea notas (escala chilena con un decimal) y porcentajes de votos para mostrarlos; 4294967296.0 = 2^32, escala del FNV-1a de 32 bits a [0, 1) (azar sin estado). §R15 fase 2: también 0.1 en carrera_red.gd (vínculos y bonos con un decimal) y carrera_presidencia.gd (bonos de la presidencia, antes en carrera_politica.gd). carrera_listas.gd: 50.0 = mitad de la escala 0..100 (centro de la fuerza personal y punto de partida de una segunda vuelta entre dos). No son balance: las cifras están en data/carrera_vida.json",
+  "carrera_fase3": "§R15c modo carrera fase 3: 0.1 redondea votos, vínculos y cifras del resumen de la vida (carrera_herencia.gd, carrera_partido.gd, carrera_epilogo.gd, carrera_adp.gd); 30 es el desplazamiento de 1 << 30, «sin fin» para la presidencia de tu propio partido (carrera_partido.gd). No son balance: las cifras están en data/carrera_vida.json",
   "escenario.gd": "32: primer carácter imprimible de Unicode (los menores son de control y no se aceptan en textos de un escenario). No es balance.",
   "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance.",
   "epoca.gd": "32: primer carácter imprimible de Unicode (los menores son de control y se limpian de los textos del escenario de una época, igual que en escenario.gd). No es balance.",
@@ -245,6 +247,36 @@
   ],
   "mazo_nativo.gd": [
    "62"
+  ],
+  "carrera_politica.gd": [
+   "0.1"
+  ],
+  "carrera_vida.gd": [
+   "0.1",
+   "4294967296.0"
+  ],
+  "carrera_red.gd": [
+   "0.1"
+  ],
+  "carrera_presidencia.gd": [
+   "0.1"
+  ],
+  "carrera_listas.gd": [
+   "0.1",
+   "50.0"
+  ],
+  "carrera_herencia.gd": [
+   "0.1"
+  ],
+  "carrera_partido.gd": [
+   "0.1",
+   "30"
+  ],
+  "carrera_epilogo.gd": [
+   "0.1"
+  ],
+  "carrera_adp.gd": [
+   "0.1"
   ],
   "escenario.gd": [
    "32"

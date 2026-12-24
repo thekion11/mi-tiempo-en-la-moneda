@@ -6,12 +6,14 @@ extends Control
 ## logros que piden una cifra muestran tu mejor marca.
 
 var leyes: Dictionary = {}
+var vida: Array = []  # §R15c: catálogo de logros de la vida del modo carrera (data/carrera_vida.json › logros)
 
 
-static func crear(p_leyes: Dictionary) -> GaleriaFinales:
+static func crear(p_leyes: Dictionary, p_vida: Array = []) -> GaleriaFinales:
 	var g := GaleriaFinales.new()
 	g.name = "GaleriaFinales"
 	g.leyes = p_leyes
+	g.vida = p_vida
 	g.set_meta("atras", g.queue_free)  # botón Atrás de Android
 	return g
 
@@ -68,6 +70,15 @@ func _ready() -> void:
 		col.add_child(FilasUI.titulo(tr("Logros para rejugar: %d de %d") % [d["n_carrera"], d["carrera"].size()]))
 		for l in d["carrera"]:
 			col.add_child(_ficha({"id": l["id"], "titulo": l["nombre"], "texto": l["texto"], "logrado": l["logrado"], "progreso": l["progreso"], "meta": l["meta"]}))
+	if not vida.is_empty():  # §R15c: logros del modo carrera (los secretos no logrados se ven como «Logro secreto»)
+		var logrados: Dictionary = Coleccion.cargar()["logros"]
+		var fichas: Array = vida.map(func(l: Dictionary) -> Dictionary:
+			var ok := logrados.has(String(l["id"]))
+			var oculto := bool(l.get("secreto", false)) and not ok
+			return {"id": l["id"], "titulo": "Logro secreto" if oculto else l["nombre"], "texto": "Se descubre al lograrlo." if oculto else l["texto"], "logrado": ok})
+		col.add_child(FilasUI.titulo(tr("Logros de tu vida (modo carrera): %d de %d") % [fichas.filter(func(f: Dictionary) -> bool: return f["logrado"]).size(), fichas.size()]))
+		for f in fichas.filter(func(f: Dictionary) -> bool: return f["logrado"]) + fichas.filter(func(f: Dictionary) -> bool: return not f["logrado"]):
+			col.add_child(_ficha(f))
 	var esc := LogrosEscenario.filas()  # §FD: los logros de escenario van aparte (las partidas con escenario no suman a lo de arriba)
 	if not esc.is_empty():
 		col.add_child(FilasUI.titulo(tr("Logros de escenario: %d de %d") % [esc.filter(func(x: Dictionary) -> bool: return x["logrado"]).size(), esc.size()]))

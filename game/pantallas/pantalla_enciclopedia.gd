@@ -288,7 +288,7 @@ func _mosaico(id: String, nombre: String, icono: String) -> Button:
 	b.custom_minimum_size.y = maxf(68.0, roundf(28.0 + 40.0 * Ajustes.escala_texto()))
 	b.pressed.connect(func() -> void:
 		if id == "finales":
-			add_child(GaleriaFinales.crear(cat.leyes))
+			add_child(GaleriaFinales.crear(cat.leyes, cat.vida))
 		else:
 			ir_a(id))
 	return b
