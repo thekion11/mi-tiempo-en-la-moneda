@@ -74,6 +74,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "tabla", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tabla y comisiones"), "estado": PanelTabla.estado_corto(motor)})
 	if gob and motor.mod.foco.ofrecido():  # foco de la semana (r17): solo en las semanas sin decisiones en pantalla
 		out.append({"id": "foco", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Foco de la semana"), "estado": PanelFoco.estado_corto(motor)})
+	if gob and motor.mod.noche.activo():  # La Moneda de noche (r18): quién te busca esta noche y tu gente
+		out.append({"id": "noche", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("La Moneda de noche"), "estado": PanelNoche.estado_corto(motor)})
 	if gob and not motor.mod.giras.cfg().is_empty():  # giras regionales (r13)
 		out.append({"id": "gira", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Giras regionales"), "estado": PanelGira.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -172,6 +174,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelTabla.estado_corto(motor) + Idioma.t(" Si una comisión de oposición congela un proyecto, acepta sus indicaciones o ponle urgencia antes de que se archive."))
 		"foco":
 			out.append(PanelFoco.estado_corto(motor))
+		"noche":
+			out.append(PanelNoche.estado_corto(motor))
 		"banco_central":
 			out.append(PanelBancoCentral.estado_corto(motor))
 			out.append(Idioma.t("Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."))
@@ -265,6 +269,9 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"foco":
 			return [{"texto": Idioma.t("Elegir el foco"), "detalle": Idioma.t("Un tema para la agenda de esta semana."), "accion": func() -> void:
 				d._capa.add_child(PanelFoco.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"noche":
+			return [{"texto": Idioma.t("Ver la noche"), "detalle": Idioma.t("Quién te busca, tu familia, tu jefe de gabinete y tu desvelo."), "accion": func() -> void:
+				d._capa.add_child(PanelNoche.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"banco_central":
 			return [{"texto": Idioma.t("Ver el Banco Central"), "detalle": Idioma.t("Tasa, expectativas, el Consejo y tus decisiones."), "accion": func() -> void:
 				d._capa.add_child(PanelBancoCentral.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]

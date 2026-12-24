@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "27185daec2a84b2debf01986eb792f9d62bf4a5b40913f6c35da7f93c9e89a1e"  # medios interactivos (24-dic-2026, PR #284): estado del módulo medios y sus filtraciones; con medios_accion.activo = false sale el de main (b9c53b70…)
+const ORO := "a3be0e7a76b07876914cc0fcb2b4b2d54f19030999ad69bd01a76f2ea3d09c28"
 
 var _fallos: int = 0
 
