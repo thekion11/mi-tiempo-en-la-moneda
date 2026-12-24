@@ -4,7 +4,7 @@ Dos grandes bloques que votan unidos y casi nada al medio. Tu bancada, 24 senado
 
 - Tipo: ficción
 - Empieza: en el gobierno, semana 1 (se puede elegir la campaña)
-- Dificultad: fácil (medida con bots: aprobación final de 63 % y 91 % de las leyes aprobadas)
+- Dificultad: fácil (medida con bots: aprobación final de 66 % y 96 % de las leyes aprobadas)
 - Duración: 208 semanas de gobierno (4 años); desde la campaña, 16 semanas antes
 - Partidos: 12
 - Cambiados (12): Movimiento Laborista Reformista (color, diputados, senadores); Convergencia Progresista Cívica (color, senadores, diputados); Frente Obrero Popular (color, senadores, diputados); Movimiento Horizonte Común (color, senadores, diputados); Liga Laica Reformista (color, diputados); Confederación Territorial Ecosocial (color, bloque, senadores, diputados); Compromiso Cívico Austral (color, senadores, diputados); Cuerpo Gremial Solidario (color, diputados, senadores); Vanguardia Cívica Moderna (color, senadores, diputados); Frente por la Tradición y el Orden (color, bloque, diputados, senadores); Liga de la Libertad Individual (color, bloque, diputados); Concilio Cívico por la Familia (color, bloque, diputados, senadores)
