@@ -263,7 +263,7 @@ func cerrar_oposicion() -> void:
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.salto(_m))  # §R22: la campaña parte cuando toca la primera vuelta
+	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta
 
 
 func e_dias_oposicion() -> int:

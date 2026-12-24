@@ -4864,10 +4864,13 @@
       "renida": "Fue reñida y se definió en segunda vuelta; el resultado quedó abierto.",
       "pierde": "La oposición ganó la presidencia: parte de tus reformas quedará en discusión.",
       "renida_gana": "Fue reñida y se definió en segunda vuelta: ganó tu candidato y tu sector sigue en La Moneda.",
-      "renida_pierde": "Fue reñida y se definió en segunda vuelta: ganó la oposición y parte de tus reformas quedará en discusión."
+      "renida_pierde": "Fue reñida y se definió en segunda vuelta: ganó la oposición y parte de tus reformas quedará en discusión.",
+      "salto": "Pasaron {n} años. El país vuelve a votar en noviembre de {anio}.",
+      "salto_uno": "Pasó un año. El país vuelve a votar en noviembre de {anio}."
     },
     "romper_cohesion": 8.0,
-    "anios_entre_elecciones": 4
+    "anios_entre_elecciones": 4,
+    "dias_por_anio": 365.25
   },
   "finales": {
     "nota": "Epílogos del mandato. Se evalúan en orden y gana el primero que cumpla todas sus condiciones (motivo, aprobacion_min/max, obras_min, legado_min = proporción de promesas cumplidas, fiscal_min/max, tramo_min = tramo mínimo de legado_carrera según el puntaje, para que el epílogo no contradiga el tramo que se muestra al lado). Solo texto: no cambia el estado ni el puntaje.",

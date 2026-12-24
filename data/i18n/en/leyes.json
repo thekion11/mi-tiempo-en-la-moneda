@@ -212,6 +212,8 @@
     "expresidente.lineas.formalizado": "The investigation you ignored ended in criminal charges.",
     "expresidente.lineas.investigacion_abierta": "The investigation stayed open, with no charges for now.",
     "sucesion.textos.renida_gana": "It was close and went to a runoff: your candidate won and your side stays in La Moneda.",
+    "sucesion.textos.salto": "{n} years went by. The country votes again in November {anio}.",
+    "sucesion.textos.salto_uno": "A year went by. The country votes again in November {anio}.",
     "sucesion.textos.renida_pierde": "It was close and went to a runoff: the opposition won and some of your reforms will be up for debate.",
     "expresidente.noticias.propio.0": "“{ley}” still stands, with another name on the poster.",
     "expresidente.noticias.propio.1": "The new government defended “{ley}” in Congress and quoted you in the speech.",
