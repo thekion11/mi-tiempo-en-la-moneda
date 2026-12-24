@@ -16,7 +16,7 @@ const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion":
 
 
 static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1) -> CartaOpcion:
-	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?}) con índice `k` en el dato (desde 0); `pos` es el lugar en que se
+	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?, nota?}) con índice `k` en el dato (desde 0); `pos` es el lugar en que se
 	## muestra (el número «OPCIÓN n»), por defecto el mismo `k`.
 	var c := CartaOpcion.new()
 	c.name = "CartaOpcion%d" % k
@@ -66,7 +66,11 @@ static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1
 	var votos: Array = op.get("votos", [])  # jugadas de la oposición (§C5-2): votos que gana o pierde tu proyecto
 	if not votos.is_empty():
 		fichas.add_child(_ficha(Idioma.t("Votos en el Congreso %s") % ("↑" if float(votos[0]) > 0.0 else "↓"), float(votos[0]) > 0.0))
-	if fichas.get_child_count() == 0:
+	if op.has("nota"):  # cartas ciudadanas (§VC): qué cuesta o qué arriesgas, en palabras
+		var nota := Tema.etiqueta(String(op["nota"]), 12, Tema.GRIS_CLARO)
+		nota.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(nota)
+	elif fichas.get_child_count() == 0:
 		fichas.add_child(_ficha(Idioma.t("Sin cambios inmediatos"), true, true))
 	v.add_child(fichas)
 	m.add_child(v)

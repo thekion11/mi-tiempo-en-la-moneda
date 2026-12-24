@@ -75,6 +75,7 @@ var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno c
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
 var indices: MotorIndices  # índices sociales con fuente oficial y foto de los indicadores por gobierno (docs/INDICES_SOCIALES.md)
@@ -156,6 +157,7 @@ func _init(p_motor: MotorTurno) -> void:
 	reeleccion = ReformaReeleccion.new(p_motor)
 	opos_gob = OposicionGobierno.new(p_motor)
 	indultos = Indultos.new(p_motor)
+	ciudadanos = VozCiudadana.new(p_motor)
 	indices = MotorIndices.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
@@ -211,6 +213,7 @@ func amanecer_gobierno() -> void:
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	indultos.amanecer()  # §IN: carpetas de indulto (plazo, epílogos y la carpeta nueva)
+	ciudadanos.amanecer()  # §VC: cartas de vecinos, compromisos y opiniones
 	indices.amanecer()  # índices sociales: con la economía y los cuatro de arriba ya al día
 	LegadoGobierno.amanecer(veto.m)  # §R15: aliados y enemigos de tu gobierno anterior, sus primeras semanas
 	BitacoraLegado.amanecer(veto.m)  # informe del legado: foto de los indicadores cada pocas semanas
@@ -322,6 +325,8 @@ func reproducir(ent: Dictionary) -> void:
 		opos_gob.reproducir(ent)
 	elif String(ent["modulo"]) == Indultos.MODULO:
 		indultos.reproducir(ent)
+	elif String(ent["modulo"]) == VozCiudadana.MODULO:
+		ciudadanos.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

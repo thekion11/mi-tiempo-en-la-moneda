@@ -135,6 +135,12 @@
    "emocion": "Hay familias que todavía pagan sus errores.",
    "golpe": "Tuvo su oportunidad. El país no es una escuela.",
    "promesa": "Yo parto de cero, sin mochila."
+  },
+  "palabra": {
+   "cifras": "Tengo la grabación, con fecha y hora. ¿La ponemos?",
+   "emocion": "Hubo gente que le creyó. Esa gente está mirando esto.",
+   "golpe": "Usted tiene opiniones de temporada.",
+   "promesa": "Lo que yo digo hoy lo voy a decir mañana. Anótelo."
   }
  },
  "hechos": {
@@ -620,6 +626,27 @@
     "conciliador": "Para terminar lo que empezamos entre todos."
    },
    "porque": "Hay un gobierno completo que mostrar: las cifras pesan más que las frases."
+  },
+  "contradiccion": {
+   "tipo": "palabra",
+   "peso": 3.0,
+   "postura": {
+    "tecnico": 0.5,
+    "empatico": 0,
+    "combativo": -1.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "Sobre «{ref}» usted dijo: «{op}» {n} semanas después hizo lo contrario. ¿Qué cambió?",
+    "Le leo sus palabras sobre «{ref}»: «{op}» Y después firmó otra cosa. ¿Cuál de los dos gobierna?"
+   ],
+   "respuestas": {
+    "tecnico": "Llegaron datos nuevos y cambié la decisión. Los datos son públicos.",
+    "empatico": "Entiendo que moleste. A mí tampoco me gusta corregirme en cámara.",
+    "combativo": "Saca una frase de contexto porque no tiene otra cosa que mostrar.",
+    "conciliador": "Me equivoqué al decirlo así. Debí explicarlo antes de actuar."
+   },
+   "porque": "La grabación existe: negarla cuesta más que reconocer el cambio."
   }
  }
 }
