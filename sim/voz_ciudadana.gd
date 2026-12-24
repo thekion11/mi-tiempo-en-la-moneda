@@ -64,7 +64,7 @@ func ficha(t: String, id: String) -> Dictionary:
 func abiertas() -> Array[Dictionary]:
 	## Lo que espera respuesta, lo que vence antes primero: [{t, id, sem, vence, av, quedan, datos}].
 	var res: Array[Dictionary] = []
-	if activo():
+	if not (estado().get("ab", _TODOS) as Array).is_empty() and activo():
 		var sem := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 		for x in estado()["ab"]:
 			var y: Dictionary = (x as Dictionary).duplicate()
@@ -131,7 +131,7 @@ func amanecer() -> void:
 
 func _nuevo(_m: MotorTurno, r: Dictionary, viejo: Dictionary, sem: int) -> Dictionary:
 	## Estado del gobierno que empieza: tu palabra, los nombres que pusiste y lo ya visto siguen contigo; lo pendiente no.
-	var s := {"c": _m.estado.ciclo, "off": not bool(r["activo"]) or EpocaModos.de_epoca(_m.estado.partido.get("escenario")),
+	var s := {"c": _m.estado.ciclo, "off": not bool(r["activo"]) or EscenarioCalendario.otro_tiempo(_m.estado.partido.get("escenario")),
 		"pal": float(viejo.get("pal", r["palabra"]["inicial"])), "n": int(viejo.get("n", 0)), "px": sem + int(r["exigencias"]["semana_min"]) - 1,
 		"pc": sem + int(r["contingencias"]["semana_min"]) - 1, "ab": [], "comp": [], "vis": viejo.get("vis", {}), "op": {}, "nom": viejo.get("nom", []),
 		"h": [], "cur": 0}
@@ -245,7 +245,7 @@ func _efecto(_m: MotorTurno, s: Dictionary, caso: Dictionary, t: String, id: Str
 		_m.fx.aplicar_efecto(e, mult if d > 0.0 and String(par[1]) == "aprobacion" else 1.0, String(ficha(t, id).get("region", "")))
 	_m.fx.causa_en_curso = ""
 	if ef.has("sectores"):
-		SectoresCadena.aplicar(_m, ef["sectores"], "%s:%s" % [MODULO, id])
+		SectoresCadena.mover(_m, ef["sectores"], "%s:%s" % [MODULO, id])
 	s["pal"] = clampf(float(s["pal"]) + float(caso.get("palabra", 0.0)), 0.0, 100.0)
 
 

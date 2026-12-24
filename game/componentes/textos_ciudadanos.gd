@@ -54,9 +54,9 @@ static func efectos(m: MotorTurno, d: Dictionary, ef: Dictionary) -> Array:
 		var v := float(ef.get(par[0], 0.0))
 		if v != 0.0:
 			res.append({"ind": region(m, String(d["region"])) if String(par[0]) == "regional" else String(par[1]), "delta": signf(v) * (3.0 if absf(v) >= 1.2 else 1.0)})
-	for s in ef.get("sectores", {}):
-		var v := float(ef["sectores"][s])
-		res.append({"ind": SectoresCadena.nombre(m, String(s)), "delta": signf(v) * (3.0 if absf(v) >= 1.5 else 1.0)})
+	for sec in ef.get("sectores", {}):
+		var v := float(ef["sectores"][sec])
+		res.append({"ind": SectoresCadena.nombre(m, String(sec)), "delta": signf(v) * (3.0 if absf(v) >= 1.5 else 1.0)})
 	return res
 
 
