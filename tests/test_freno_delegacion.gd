@@ -53,7 +53,7 @@ func _correr() -> void:
 	var idx := _poner(m, obra_c)
 	var r := m.delegar_carta(idx, _ministro_afin(m, String(obra_c["categoria"])))
 	_check(not bool(r["ok"]) and String(r["razon"]) == "capacidad_obras", "delegar la obra se rechaza por capacidad (%s)" % r)
-	_check(Razones.texto(r).contains("Puedes jugarla tú mismo"), "el aviso dice qué hacer")
+	_check(Razones.texto(r).contains("Juégala tú mismo"), "el aviso dice qué hacer")
 	var antes := m.estado.obras_en_curso.size()
 	r = m.jugar_carta(idx, "", "metropolitana")
 	_check(bool(r["ok"]) and m.estado.obras_en_curso.size() == antes + 1, "jugarla tú mismo abre la obra (%s)" % r)
