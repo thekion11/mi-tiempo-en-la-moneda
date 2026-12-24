@@ -2368,6 +2368,15 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 | solo avisaje | 56,01 | 1.221 | 38 de 39 | 36,7 |
 | todo | 55,70 | 1.256 | 38 de 39 | 39,7 |
 
-Usar los medios con criterio rinde algo (hasta +2,4 de aprobación y +3 % de puntaje) sin dominar: no cambia quién termina el mandato y el que lo usa todo (unas 150 acciones por gobierno) gana poco más que el que solo replica, porque el movimiento que va a los medios no va a las cartas. Filtraciones: unas 15 por gobierno.
+Repetida tras unir #263 (mecánicas de las rondas 12, 14 y 16) a esta rama, mismas semillas:
+
+| uso | aprobación final | puntaje | terminan el mandato | relación media con los medios |
+|---|---|---|---|---|
+| ninguno | 53,41 | 1.187 | 38 de 39 | 29,4 |
+| solo réplica | 55,02 | 1.235 | 37 de 39 | 30,8 |
+| solo avisaje | 52,66 | 1.193 | 37 de 39 | 36,7 |
+| todo | 53,35 | 1.205 | 36 de 39 | 40,0 |
+
+Usar los medios con criterio rinde algo (antes de #263 hasta +2,4 de aprobación y +3 % de puntaje; después +1,6 y +4 % con la réplica) sin dominar: quién termina el mandato casi no cambia (con #263, uno o dos gobiernos de 39 menos en crisis según el uso, dentro del ruido de 40 semillas) y el que lo usa todo (unas 150 acciones por gobierno) gana menos que el que solo replica, porque el movimiento que va a los medios no va a las cartas y el avisaje frecuente cuesta caja. El avisaje solo no compensa en aprobación: compra relación (+7 de media) para las semanas en que hace falta. Filtraciones: unas 15 por gobierno.
 
 **Arreglo de paso:** la pestaña Prensa llamaba al aviso de la pantalla del día sin texto (la firma es `al_cambiar(texto)`), un error de script al actuar; ahora pasa el resultado, que la pantalla muestra como aviso mientras refresca movimientos y caja. Con «Reducir movimiento» la filtración y la marca de la pestaña ya no laten (solo el fundido). Prueba de interfaz nueva: `tests/test_medios_ui.gd`.

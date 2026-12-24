@@ -88,18 +88,19 @@ static func _llenar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable)
 		_llenar(col, motor, al_cambiar)
 		if aviso != "" and al_cambiar.is_valid():
 			al_cambiar.call(aviso)  # la pantalla del día refresca movimientos y caja y muestra el aviso
-	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza y su declaración, arriba de la portada
-		col.add_child(TarjetaRival.crear(motor))
 	var ed := motor.mod.prensa.ultima()
-	if ed.is_empty():
-		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
-	else:
+	if not ed.is_empty():  # lo que acabas de hacer y lo que espera respuesta van primero, sobre el rival y la portada
 		var res := MediosAccionUI.resultado()
 		if res != null:
 			col.add_child(res)
 		var fil := MediosAccionUI.filtracion(motor, refrescar)
 		if fil != null:
 			col.add_child(fil)
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza y su declaración, arriba de la portada
+		col.add_child(TarjetaRival.crear(motor))
+	if ed.is_empty():
+		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
+	else:
 		var tits: Array = motor.mod.prensa.titulares(ed)
 		col.add_child(_pieza(motor, ed, tits[0], true, refrescar))
 		var ancho := Disposicion.activa()
