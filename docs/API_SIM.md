@@ -2692,6 +2692,13 @@
 - `noticias() -> Array[Dictionary]` — Lo que pasó solo esta semana (compromisos, contradicciones, silencios) y todavía no abres.
 - `leer() -> void` — La persona abrió el panel: las noticias dejan de contar.
 
+## `VozCiudadanaLectura` (`sim/voz_ciudadana_lectura.gd`)
+
+- `static sirve(m: MotorTurno, jugada: Dictionary, region_pedida: String) -> bool` — ¿Esta carta jugada llega al vecino que la pidió? Las nacionales, siempre; las regionales, solo si las jugaste en su región.
+- `static contra(m: MotorTurno, carta_id: String) -> int` — Semanas desde que dijiste en público lo contrario de lo que hace esta carta; -1 si no te contradice.
+- `static nombres(m: MotorTurno, region: String = "") -> Array[Dictionary]` — Los lugares con el nombre que propusiste o votaron los vecinos: todos o los de una región.
+- `static contradicciones(m: MotorTurno) -> Array[Dictionary]` — Las veces que hiciste lo contrario de lo que habías dicho en este gobierno: [{titulo, dicho, hace, turno}].
+
 ## `VozNativo` (`sim/voz_nativo.gd`)
 
 - `pase(v: VozRegional, ahora: int) -> bool` — = VozRegional._pase por la ruta nativa; false si no hay ruta nativa (sin binario, SIM_SIN_NATIVO=1 o datos que el núcleo no sabe
