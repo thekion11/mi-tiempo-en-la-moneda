@@ -264,7 +264,7 @@ func _dibujar_fondo() -> void:
 	## Cielo (atardecer dorado o gris sobrio), sol que baja, La Moneda y su bandera (baja a media asta en la despedida).
 	var w := size.x
 	var h := size.y
-	var arriba := Color("#2E3B4A") if sobria else Color("#3A2E4F")
+	var arriba := Color("#2E3B4A") if sobria else Tema.OCEANO.lerp(Tema.ROJO, 0.22)
 	var abajo := Color("#55606B") if sobria else Color("#E0874A")
 	var franjas := 24
 	for i in range(franjas):
@@ -290,7 +290,7 @@ func _dibujar_fondo() -> void:
 	var by := cima.y + asta.size.y * bajada
 	var bw := 22.0
 	var bh := 14.0
-	_fondo.draw_rect(Rect2(cima.x, by, bw * 0.34, bh * 0.5), Color("#1F5FAD"))
+	_fondo.draw_rect(Rect2(cima.x, by, bw * 0.34, bh * 0.5), Tema.PANEL.lightened(0.12))
 	_fondo.draw_rect(Rect2(cima.x + bw * 0.34, by, bw * 0.66, bh * 0.5), Tema.CREMA)
 	_fondo.draw_rect(Rect2(cima.x, by + bh * 0.5, bw, bh * 0.5), Tema.ROJO)
 	var brillo := clampf((_t - 0.75) / 0.12, 0.0, 1.0)
